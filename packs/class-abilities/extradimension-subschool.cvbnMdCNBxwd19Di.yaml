@@ -15,14 +15,8 @@ system:
       Powers:</strong> This subschool replaces the
       @UUID[Compendium.pf1.class-abilities.yTfzAVpEYSJaPQVZ]{summoner’s charm}
       power of the conjuration
-      school.</p><p>@UUID[Compendium.pf1.class-abilities.ExWRko4dFi2DV7ZP]{Reshape
-      Space (Su)}: Whenever you cast a spell that creates an extradimensional
-      space or demiplane, increase the duration by a number of units (rounds,
-      minutes, hours, etc.) equal to 1/2 your wizard level (minimum 1). At 20th
-      level, you can make one spell that creates an extradimensional space or
-      demiplane permanent. You can have no more than one such spell made
-      permanent in this way at a time. If you designate another spell as
-      permanent, the previous permanent spell ends.</p>
+      school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.ExWRko4dFi2DV7ZP
+      inline=true]</p>
   sources:
     - id: PZO9462
       pages: '26'

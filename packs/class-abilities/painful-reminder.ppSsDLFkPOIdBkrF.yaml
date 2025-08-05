@@ -15,7 +15,9 @@ system:
           type: action
       damage:
         parts:
-          - formula: (1 + if(gte(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 15), 1))d6
+          - formula: >-
+              (1 + if(gte(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 15),
+              1))d6
             types:
               - untyped
       duration:

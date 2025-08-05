@@ -17,18 +17,9 @@ system:
       Blessing</strong>: The following major blessing replaces the
       @UUID[Compendium.pf1.class-abilities.Item.WdUiIGyGEQIzVhsK]{lead by
       example} ability of the Nobility
-      blessing.</p><p>@UUID[Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH]{Inspiring
-      Word} (minor): At 1st level, you can speak a few words to a creature
-      within 30 feet that fill them with inspiration. You can grant that
-      creature a +2 morale bonus on attack rolls, ability checks, skill checks,
-      or saving throws (your choice). This effect lasts for 1
-      minute.</p><p>@UUID[Compendium.pf1.class-abilities.Item.e4LZ1B6MNnCMKzlt]{Martyr’s
-      Sacrifice} (Major): At 10th level, your body can accept wounds meant for
-      others you deem worthy. You can shoulder the wounds of an ally within 50
-      feet for 1 minute, and during this time, the ally is affected as if you
-      had cast shield other on her (except with a range of 50 feet). You can
-      have only one use of this ability active at a time; if you use this major
-      blessing again, the previous use immediately expires.</p>
+      blessing.</p><p>@Embed[Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.e4LZ1B6MNnCMKzlt
+      inline=true]</p>
   sources:
     - id: PZO9475
       pages: '13'

@@ -18,17 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.4r1t3LvBKkw2RCq6]{Azata},
       @UUID[Compendium.pf1.class-abilities.Item.DPaGRvfkKANynD7M]{Friendship},
       @UUID[Compendium.pf1.class-abilities.Item.KcRbd3s76GwqyJi1]{Redemption}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.7td8qAPvj9YEasha]{Touch
-      of Good (Sp)}: You can touch a creature as a standard action, granting a
-      sacred bonus on attack rolls, skill checks, ability checks, and saving
-      throws equal to half your cleric level (minimum 1) for 1 round. You can
-      use this ability a number of times per day equal to 3 + your Wisdom
-      modifier.
-      </p><p>@UUID[Compendium.pf1.class-abilities.Item.t3eiENbbesGZBnc2]{Holy
-      Lance (Su)}: At 8th level, you can give a weapon you touch the holy
-      special weapon quality for a number of rounds equal to 1/2 your cleric
-      level. You can use this ability once per day at 8th level, and an
-      additional time per day for every four levels beyond 8th.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.7td8qAPvj9YEasha
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.t3eiENbbesGZBnc2
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.skgjjub1hng29nwo]{Protection
       From Evil}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
       Weapon} (good

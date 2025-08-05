@@ -15,14 +15,8 @@ system:
       Powers:</strong> This subschool replaces the
       @UUID[Compendium.pf1.class-abilities.biOw5dSbJGsGVFwN]{acid dart} power of
       the conjuration
-      school.</p><p>@UUID[Compendium.pf1.class-abilities.Ox5Sq8qp4gBjQpyu]{Shift
-      (Su)}: At 1st level, you can teleport to a nearby space as a swift action
-      as if using dimension door. This movement does not provoke an attack of
-      opportunity. You must be able to see the space that you are moving into.
-      You cannot take other creatures with you when you use this ability (except
-      for familiars). You can move 5 feet for every two wizard levels you
-      possess (minimum 5 feet). You can use this ability a number of times per
-      day equal to 3 + your Intelligence modifier.</p>
+      school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ox5Sq8qp4gBjQpyu
+      inline=true]</p>
   sources:
     - id: PZO1115
       pages: '147'

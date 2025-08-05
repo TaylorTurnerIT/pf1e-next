@@ -20,16 +20,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.tPYmbs5ChEojyPSe]{Ice},
       @UUID[Compendium.pf1.class-abilities.Item.uFSLnLZkYJycxB6b]{Oceans},
       @UUID[Compendium.pf1.class-abilities.Item.9L6D7WcLuGX58Wc6]{Rivers}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.ructcpEg6rejcpYQ]{Icicle
-      (Sp)}: As a standard action, you can fire an icicle from your finger,
-      targeting any foe within 30 feet as a ranged touch attack. The icicle
-      deals 1d6 points of cold damage + 1 point for every two cleric levels you
-      possess. You can use this ability a number of times per day equal to 3 +
-      your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.K7R4SXNKvzq5xmQK]{Cold
-      Resistance (Ex)}: At 6th level, you gain resist cold 10. This resistance
-      increases to 20 at 12th level. At 20th level, you gain immunity to
-      cold.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.ructcpEg6rejcpYQ
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.K7R4SXNKvzq5xmQK
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
       Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog
       Cloud}</li><li>3rd—@UUID[Compendium.pf1.spells.7m5us8d4a9lwh1ap]{Water

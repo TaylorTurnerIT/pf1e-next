@@ -20,24 +20,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.BwDN5DEhxdzLrPLZ]{Honor},
       @UUID[Compendium.pf1.class-abilities.Item.S3e7NaopczIYCfO8]{Hubris},
       @UUID[Compendium.pf1.class-abilities.Item.51FDels17DGl7Yq9]{Legend}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.0BFuaPpChxXneJwF]{Touch
-      of Glory (Sp)}: You can cause your hand to shimmer with divine radiance,
-      allowing you to touch a creature as a standard action and give it a bonus
-      equal to your cleric level on a single Charisma-based skill check or
-      Charisma ability check. This ability lasts for 1 hour or until the
-      creature touched elects to apply the bonus to a roll. You can use this
-      ability to grant the bonus a number of times per day equal to 3 + your
-      Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.KXN1Y4DDcWd8ZraE]{Divine
-      Presence (Su)}: At 8th level, you can emit a 30-foot aura of divine
-      presence for a number of rounds per day equal to your cleric level. All
-      allies within this aura are treated as if under the effects of a
-      @UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]{sanctuary} spell with a
-      DC equal to 10 + 1/2 your cleric level + your Wisdom modifier. These
-      rounds do not need to be consecutive. Activating this ability is a
-      standard action. If an ally leaves the area or makes an attack, the effect
-      ends for that ally. If you make an attack, the effect ends for you and
-      your allies.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.0BFuaPpChxXneJwF
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.KXN1Y4DDcWd8ZraE
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.y2uhoqr4itdbw5g4]{Shield
       Of Faith}</li><li>2nd—@UUID[Compendium.pf1.spells.hl9l92qfalq6c55z]{Bless
       Weapon}</li><li>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]{Searing

@@ -43,28 +43,12 @@ system:
       feat.</p><p><strong>Bloodline Powers:</strong> Aberrant sorcerers show
       increasing signs of their tainted heritage as they increase in level,
       although they are only visible when
-      used.</p><p>@UUID[Compendium.pf1.class-abilities.Item.NpZbdMOBzmmIFRNx]{Acidic
-      Ray (Sp)}: Starting at 1st level, you can fire an acidic ray as a standard
-      action, targeting any foe within 30 feet as a ranged touch attack. The
-      acidic ray deals 1d6 points of acid damage + 1 for every two sorcerer
-      levels you possess. You can use this ability a number of times per day
-      equal to 3 + your Charisma
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.iMzXKM0Dty4c5c3i]{Long
-      Limbs (Ex)}: At 3rd level, your reach increases by 5 feet whenever you are
-      making a melee touch attack. This ability does not otherwise increase your
-      threatened area. At 11th level, this bonus to your reach increases to 10
-      feet. At 17th level, this bonus to your reach increases to 15
-      feet.</p><p>@UUID[Compendium.pf1.class-abilities.Item.z2URRzGWq6nmb9Lp]{Unusual
-      Anatomy (Ex)}: At 9th level, your anatomy changes, giving you a 25% chance
-      to ignore any critical hit or sneak attack scored against you. This chance
-      increases to 50% at 13th
-      level.</p><p>@UUID[Compendium.pf1.class-abilities.Item.QpujcXO1o1hpGHYo]{Alien
-      Resistance (Su)}: At 15th level, you gain spell resistance equal to your
-      sorcerer level +
-      10.</p><p>@UUID[Compendium.pf1.class-abilities.Item.F3X4VAPZQdCLlmAi]{Aberrant
-      Form (Ex)}: At 20th level, your body becomes truly unnatural. You are
-      immune to critical hits and sneak attacks. In addition, you gain
-      blindsight with a range of 60 feet and damage reduction 5/—.</p>
+      used.</p><p>@Embed[Compendium.pf1.class-abilities.Item.NpZbdMOBzmmIFRNx
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.iMzXKM0Dty4c5c3i
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.z2URRzGWq6nmb9Lp
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.QpujcXO1o1hpGHYo
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.F3X4VAPZQdCLlmAi
+      inline=true]</p>
   sources:
     - id: PZO1110
       pages: '72'

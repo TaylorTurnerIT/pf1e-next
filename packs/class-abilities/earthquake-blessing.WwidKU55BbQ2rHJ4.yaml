@@ -16,15 +16,9 @@ system:
       faith.</em></p><p><strong>Deities</strong>: Evil deities that offer the
       @UUID[Compendium.pf1.class-abilities.Item.MeZHLa8zr2QTudpr]{Earth
       blessing} or nonevil deities with disasters in their
-      portfolios</p><p>@UUID[Compendium.pf1.class-abilities.Item.0KEzOqgQiWjt7m1E]{Stone's
-      Base} (minor): You can touch an ally to bless it with the stalwart
-      resilience of stone. For 1 minute, the creature gains a +4 bonus to its
-      CMD against maneuvers that would move the ally or knock it
-      prone.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Yq1BaEV5Y2b9Nqqm]{Earth
-      Hammer} (major): At 10th level, you can touch a weapon to bless it with
-      the force of a mighty earthquake for 1 minute. When the weapon hits a
-      creature, the target must succeed at a Reflex save or fall prone; either
-      way, the creature is immune to this ability for 24 hours.</p>
+      portfolios</p><p>@Embed[Compendium.pf1.class-abilities.Item.0KEzOqgQiWjt7m1E
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Yq1BaEV5Y2b9Nqqm
+      inline=true]</p>
   sources:
     - id: PZO1140
       pages: '97'

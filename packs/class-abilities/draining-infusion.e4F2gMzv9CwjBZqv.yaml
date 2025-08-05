@@ -22,7 +22,9 @@ system:
         Overflow]
       damage:
         parts:
-          - formula: (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level Bonus]
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus]
       duration:
         units: inst
       name: Use

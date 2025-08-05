@@ -16,9 +16,9 @@ system:
         your foe are touching the ground
     - target: cmd
       text: >-
-        [[2 + floor(@class.unlevel / 5)]] enhancement bonus to your CMD to resist
-        bull rush, reposition, trip, and overrun attempts as long as you are
-        touching the ground.
+        [[2 + floor(@class.unlevel / 5)]] enhancement bonus to your CMD to
+        resist bull rush, reposition, trip, and overrun attempts as long as you
+        are touching the ground.
   description:
     value: >-
       <p>You gain a +2 enhancement bonus to your CMD to resist bull rush,

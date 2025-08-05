@@ -17,14 +17,9 @@ system:
       Blessing</strong>: The following major blessing replaces the
       @UUID[Compendium.pf1.class-abilities.Item.HMbeQWFKX02f5NFy]{freedom’s
       shout} ability of the Liberation
-      blessing.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T]{Liberation}
-      (minor): At 1st level, for 1 round as a swift action, you can ignore
-      impediments to your mobility and effects that cause paralysis (as freedom
-      of movement). You can activate this blessing even if you’re otherwise
-      unable to take actions, but not if you’re
-      unconscious.</p><p>@UUID[Compendium.pf1.class-abilities.Item.AV064lOv56JU1oIS]{Greater
-      Liberation} (Major): At 10th level, when you use the liberation ability of
-      the Liberation blessing, its effects last for 1 minute.</p>
+      blessing.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.AV064lOv56JU1oIS
+      inline=true]</p>
   sources:
     - id: PZO9475
       pages: '13'

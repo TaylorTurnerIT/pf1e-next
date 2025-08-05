@@ -27,8 +27,8 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: >-
-        Perfected Form: +[[1 + floor(@class.unlevel / 5)]] sacred or profane bonus
-        against polymorph effects
+        Perfected Form: +[[1 + floor(@class.unlevel / 5)]] sacred or profane
+        bonus against polymorph effects
   description:
     value: >-
       <p>You maintain an unshakable sense of who you are, and no force can

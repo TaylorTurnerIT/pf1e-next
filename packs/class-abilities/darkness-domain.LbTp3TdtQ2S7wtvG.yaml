@@ -21,18 +21,9 @@ system:
       @UUID[Compendium.pf1.feats.Item.pmAO1Sni8xx71pLF]{Blind-Fight} as a bonus
       feat.</p><p><strong>Subdomains:</strong> Loss, Moon, Night,
       Shadow</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.Le6qmKF8wkhVCPCz]{Touch
-      of Darkness (Sp)}: As a melee touch attack, you can cause a creature's
-      vision to be fraught with shadows and darkness. The creature touched
-      treats all other creatures as if they had concealment, suffering a 20%
-      miss chance on all attack rolls. This effect lasts for a number of rounds
-      equal to 1/2 your cleric level (minimum 1). You can use this ability a
-      number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.M8IQnVMYyqh1Mrl7]{Eyes
-      of Darkness (Su)}: At 8th level, your vision is not impaired by lighting
-      conditions, even in absolute darkness and magic darkness. You can use this
-      ability for a number of rounds per day equal to 1/2 your cleric level.
-      These rounds do not need to be consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Le6qmKF8wkhVCPCz
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.M8IQnVMYyqh1Mrl7
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
       Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.k7cf5gshkp8xxqux]{Blindness/Deafness}
       (only to cause

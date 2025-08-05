@@ -17,17 +17,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.TsVqYiOKJyrLT9pF]{Blood},
       @UUID[Compendium.pf1.class-abilities.Item.fOrSCrSzq2R79Xne]{Duels},
       @UUID[Compendium.pf1.class-abilities.Item.yJr2uciQYegfwwcv]{Tactics}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.PXdTxpse6nHDdQyR]{Battle
-      Rage (Sp)}: You can touch a creature as a standard action to give it a
-      bonus on melee damage rolls equal to 1/2 your cleric level for 1 round
-      (minimum +1). You can do so a number of times per day equal to 3 + your
-      Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.NDysrxC1AH0gLcqd]{Weapon
-      Master (Su)}: At 8th level, as a swift action, you gain the use of one
-      combat feat for a number of rounds per day equal to your cleric level.
-      These rounds do not need to be consecutive and you can change the feat
-      chosen each time you use this ability. You must meet the prerequisites to
-      use this feat.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.PXdTxpse6nHDdQyR
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.NDysrxC1AH0gLcqd
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.cvv6oimqks9n62vy]{Magic
       Weapon}</li><li>2nd—@UUID[Compendium.pf1.spells.avofn5q2v0f0qxjy]{Spiritual
       Weapon}</li><li>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic

@@ -19,16 +19,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.hFHJ4B9hwrGll8o4]{Metal},
       @UUID[Compendium.pf1.class-abilities.Item.p9yDKj9mQz1bBiJp]{Petrification},
       @UUID[Compendium.pf1.class-abilities.Item.LwwjHf6ORZKi0tTa]{Radiation}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.L5jrgNDA43dMH1wm]{Acid
-      Dart (Sp)}: As a standard action, you can unleash an acid dart targeting
-      any foe within 30 feet as a ranged touch attack. This acid dart deals 1d6
-      points of acid damage + 1 point for every two cleric levels you possess.
-      You can use this ability a number of times per day equal to 3 + your
-      Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.An77ZbKHexO7P0UC]{Acid
-      Resistance (Ex)}: At 6th level, you gain resist acid 10. This resistance
-      increases to 20 at 12th level. At 20th level, you gain immunity to
-      acid.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.L5jrgNDA43dMH1wm
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.An77ZbKHexO7P0UC
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.fv9mgob508qv99zz]{Magic
       Stone}</li><li>2nd—@UUID[Compendium.pf1.spells.i8yzlekyl29dm3zz]{Soften
       Earth and

@@ -12,12 +12,12 @@ system:
   contextNotes:
     - target: skill.per
       text: >-
-        +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such as
-        outsiders, fey, and incorporeal undead.
+        +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such
+        as outsiders, fey, and incorporeal undead.
     - target: skill.sen
       text: >-
-        +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such as
-        outsiders, fey, and incorporeal undead.
+        +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such
+        as outsiders, fey, and incorporeal undead.
   description:
     value: >-
       <p>When casting @UUID[Compendium.pf1.spells.Item.uqh87jz757r2cb7r]{detect

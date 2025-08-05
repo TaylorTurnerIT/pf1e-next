@@ -30,17 +30,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.rOSQZD57Jz4eNLt3]{Espionage},
       @UUID[Compendium.pf1.class-abilities.Item.52sdtdkBoRICEFaU]{Memory},
       @UUID[Compendium.pf1.class-abilities.Item.4eIRlzM1ODGr9aDq]{Thought}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.iv3eNHISB84mHLox]{Lore
-      Keeper (Sp)}: You can touch a creature to learn about its abilities and
-      weaknesses. With a successful touch attack, you gain information as if you
-      made the appropriate Knowledge skill check with a result equal to 15 +
-      your cleric level + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.yUdt1JIkSsQabXTF]{Remote
-      Viewing (Sp)}: Starting at 6th level, you can use
-      Clairaudience/Clairvoyance at will as a spell-like ability using your
-      cleric level as the caster level. You can use this ability for a number of
-      rounds per day equal to your cleric level. These rounds do not need to be
-      consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.iv3eNHISB84mHLox
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.yUdt1JIkSsQabXTF
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.jcs7ba5depdyitey]{Comprehend
       Languages},</li><li>2nd—@UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect
       Thoughts},</li><li>3rd—@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak

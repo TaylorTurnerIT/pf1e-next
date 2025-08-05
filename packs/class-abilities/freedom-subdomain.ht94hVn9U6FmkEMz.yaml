@@ -15,23 +15,9 @@ system:
       staunch foe against all who would enslave and
       oppress.</p><p><strong>Associated Domain:</strong>
       @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC]{Liberty’s
-      Blessing (Sp)}: You touch a willing creature as a standard action,
-      granting it a boon. A creature with this boon can, as a swift action, make
-      a saving throw against a single spell or effect it is suffering from that
-      grants a save. The DC of the saving throw is equal to the original DC of
-      the spell or effect. If the saving throw is successful, the effect ends.
-      This boon lasts for 1 minute or until successfully used to remove a spell
-      or effect, whichever duration is shorter. You can use this ability for a
-      number of times equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU]{Freedom's
-      Call (Su)}: At 8th level, you can emit a 30-foot aura of freedom for a
-      number of rounds per day equal to your cleric level. Allies within this
-      aura are not affected by the confused, grappled, frightened, panicked,
-      paralyzed, pinned, or shaken conditions. This aura only suppresses these
-      effects, and they return once a creature leaves the aura or when the aura
-      ends, if applicable. These rounds do not need to be
-      consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@UUID[Compendium.pf1.spells.7xdn59ffjaqchhrz]{Remove
       Paralysis}</li><li>3rd—@UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove
       Curse}</li><li>4th—@UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom

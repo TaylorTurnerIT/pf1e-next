@@ -16,18 +16,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.bCyOJTqkHjOCgPzx]{Curse},
       @UUID[Compendium.pf1.class-abilities.Item.9CCh20rnR8xpYiEn]{Fate},
       @UUID[Compendium.pf1.class-abilities.Item.mKu7cXOlntB043QS]{Imagination}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.FcJawJG5igJPDHnQ]{Bit
-      of Luck (Sp)}: You can touch a willing creature as a standard action,
-      giving it a bit of luck. For the next round, any time the target rolls a
-      d20, he may roll twice and take the more favorable result. You can use
-      this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.APcvztd1jGZJ4xm7]{Good
-      Fortune (Ex)}: At 6th level, as an immediate action, you can reroll any
-      one d20 roll that you have just made before the results of the roll are
-      revealed. You must take the result of the reroll, even if it's worse than
-      the original roll. You can use this ability once per day at 6th level, and
-      one additional time per day for every six cleric levels beyond
-      6th.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.FcJawJG5igJPDHnQ
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.APcvztd1jGZJ4xm7
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True
       Strike}</li><li>2nd—@UUID[Compendium.pf1.spells.ibk7jrc5rwubpia6]{Aid}</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection
       from

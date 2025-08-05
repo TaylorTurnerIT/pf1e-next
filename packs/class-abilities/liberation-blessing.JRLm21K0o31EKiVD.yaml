@@ -13,15 +13,9 @@ system:
   description:
     value: >-
       <p><strong>Deities</strong>:
-      Desna.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T]{Liberation}
-      (minor): At 1st level, for 1 round as a swift action, you can ignore
-      impediments to your mobility and effects that cause paralysis (as freedom
-      of movement). You can activate this blessing even if you’re otherwise
-      unable to take actions, but not if you’re
-      unconscious.</p><p>@UUID[Compendium.pf1.class-abilities.Item.nBpCfDWgxcTQikDO]{Freedom's
-      Shout} (major): At 10th level, as a swift action you can emit a 30-foot
-      aura that affects all allies with the liberation blessing described above.
-      This effect lasts for 1 round.</p>
+      Desna.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ho30lqNDAwpOvH9T
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.nBpCfDWgxcTQikDO
+      inline=true]</p>
   sources:
     - id: PZO1129
       pages: '66'

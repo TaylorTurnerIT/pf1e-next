@@ -20,16 +20,9 @@ system:
       (Death)},
       @UUID[Compendium.pf1.class-abilities.Item.H5BScdULGUCOEt5L]{Shadow},
       @UUID[Compendium.pf1.class-abilities.Item.og1N9lhODpNDQqEu]{Undead}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.u5LefrXZxQgLqmyJ]{Bleeding
-      Touch (Sp)}: As a melee touch attack, you can cause a living creature to
-      take 1d6 points of damage per round. This effect persists for a number of
-      rounds equal to 1/2 your cleric level (minimum 1) or until stopped with a
-      DC 15 Heal check or any spell or effect that heals damage. You can use
-      this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.IJo18Mq51RssxEqr]{Death's
-      Embrace (Ex)}: At 8th level, you heal damage instead of taking damage from
-      channeled negative energy. If the channeled negative energy targets
-      undead, you heal hit points just like undead in the area.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.u5LefrXZxQgLqmyJ
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.IJo18Mq51RssxEqr
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause
       Fear}</li><li>2nd—@UUID[Compendium.pf1.spells.k0k8gvqyy3rd5gke]{Death
       Knell}</li><li>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate

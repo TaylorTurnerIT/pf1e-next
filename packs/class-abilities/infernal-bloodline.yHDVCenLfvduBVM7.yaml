@@ -44,36 +44,12 @@ system:
       +2.</p><p><strong>Bloodline Powers:</strong> You can draw upon the power
       of Hell, although you must be wary of its corrupting influence. Such power
       does not come without a
-      price.</p><p>@UUID[Compendium.pf1.class-abilities.Item.XUMkVRv3gMsysVbh]{Corrupting
-      Touch (Sp)}: At 1st level, you can cause a creature to become shaken as a
-      melee touch attack. This effect persists for a number of rounds equal to
-      1/2 your sorcerer level (minimum 1). Creatures shaken by this ability
-      radiate an aura of evil, as if they were an evil outsider (see detect
-      evil). Multiple touches do not stack, but they do add to the duration. You
-      can use this ability a number of times per day equal to 3 + your Charisma
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.duTYxfPMR1dCmpd8]{Infernal
-      Resistances (Ex)}: At 3rd level, you gain resist fire 5 and a +2 bonus on
-      saving throws made against poison. At 9th level, your resistance to fire
-      increases to 10 and your bonus on poison saving throws increases to
-      +4.</p><p>@UUID[Compendium.pf1.class-abilities.Item.GYsnN9R8iakvAopY]{Hellfire
-      (Sp)}: At 9th level, you can call down a column of hellfire. This
-      10-foot-radius burst does 1d6 points of fire damage per sorcerer level.
-      Those caught in the area of your blast receive a Reflex save for half
-      damage. Good creatures that fail their saves are shaken for a number of
-      rounds equal to your sorcerer level. The DC of this save is equal to 10 +
-      1/2 your sorcerer level + your Charisma modifier. At 9th level, you can
-      use this ability once per day. At 17th level, you can use this ability
-      twice per day. At 20th level, you can use this ability three times per
-      day. This power has a range of 60
-      feet.</p><p>@UUID[Compendium.pf1.class-abilities.Item.o0EifCkU3QUraDF3]{On
-      Dark Wings (Su)}: At 15th level, you can grow fearsome bat wings as a
-      standard action, giving you a fly speed of 60 feet with average
-      maneuverability. The wings can be dismissed as a free
-      action.</p><p>@UUID[Compendium.pf1.class-abilities.Item.wzNzs5M71JUjktPz]{Power
-      of the Pit (Su)}: At 20th level, your form becomes infused with vile
-      power. You gain immunity to fire and poison. You also gain resistance to
-      acid 10 and cold 10, and the ability to see perfectly in darkness of any
-      kind to a range of 60 feet.</p>
+      price.</p><p>@Embed[Compendium.pf1.class-abilities.Item.XUMkVRv3gMsysVbh
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.duTYxfPMR1dCmpd8
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.GYsnN9R8iakvAopY
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.o0EifCkU3QUraDF3
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.wzNzs5M71JUjktPz
+      inline=true]</p>
   sources:
     - id: PZO1110
       pages: 76-77

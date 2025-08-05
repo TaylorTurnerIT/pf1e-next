@@ -28,8 +28,8 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: >-
-        +[[2 + floor(@class.unlevel / 5)]] insight bonus on saving throws against
-        spells and spell-like abilities.
+        +[[2 + floor(@class.unlevel / 5)]] insight bonus on saving throws
+        against spells and spell-like abilities.
   description:
     value: >-
       <p>When you activate this school power as a standard action, you select a

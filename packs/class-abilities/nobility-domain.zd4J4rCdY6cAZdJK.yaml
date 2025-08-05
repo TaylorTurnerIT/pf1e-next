@@ -18,17 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.S3e7NaopczIYCfO8]{Hubris},
       @UUID[Compendium.pf1.class-abilities.Item.Nc629yyeBE0UeG2n]{Leadership},
       @UUID[Compendium.pf1.class-abilities.Item.Rfib6GcSF86xCZZu]{Martyr}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.8hVa9HwekAWpgHid]{Inspiring
-      Word (Sp)}: As a standard action, you can speak an inspiring word to a
-      creature within 30 feet. That creature receives a +2 morale bonus on
-      attack rolls, skill checks, ability checks, and saving throws for a number
-      of rounds equal to 1/2 your cleric level (minimum 1). You can use this
-      power a number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.hd6MiVc69RyEuDpU]{Leadership
-      (Ex)}: At 8th level, you receive Leadership as a bonus feat. In addition,
-      you gain a +2 bonus on your leadership score as long as you uphold the
-      tenets of your deity (or divine concept if you do not venerate a
-      deity).</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.8hVa9HwekAWpgHid
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hd6MiVc69RyEuDpU
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]{Divine
       Favor}</li><li>2nd—@UUID[Compendium.pf1.spells.v3d3lnjj7ks0ztii]{Enthrall}</li><li>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic
       Vestment}</li><li>4th—@UUID[Compendium.pf1.spells.9vdjohbrj896e2ot]{Discern

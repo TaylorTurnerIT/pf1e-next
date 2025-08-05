@@ -16,20 +16,9 @@ system:
       and wind, traffic with air creatures, and are resistant to electricity
       damage.</p><p><strong>Associated Domain:</strong>
       @UUID[Compendium.pf1.class-abilities.Item.flMrvQOBVwXagqow]{Air}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu]{Lightning
-      Arc (Sp)}: As a standard action, you can unleash an arc of electricity
-      targeting any foe within 30 feet as a ranged touch attack. This arc of
-      electricity deals 1d6 points of electricity damage + 1 point for every two
-      cleric levels you possess. You can use this ability a number of times per
-      day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.YvEe9B32X53ZCuWs]{Thundercloud
-      (Su)}: At 8th level, you can, as a standard action, summon a storm cloud.
-      This power functions as fog cloud except that creatures inside the cloud
-      are deafened and take 2d6 points of electricity damage each round from the
-      flashes of thunder and lightning. Once created, you can concentrate on the
-      cloud to move it up to 30 feet each round. You can use this ability for a
-      number of rounds per day equal to your cleric level. These rounds do not
-      need to be consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.YvEe9B32X53ZCuWs
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
       Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
       Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous

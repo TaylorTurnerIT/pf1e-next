@@ -18,20 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.cwenReAVnI9Dtp4R]{Arcane},
       @UUID[Compendium.pf1.class-abilities.Item.ldjn3XcCkF7CqmNH]{Divine},
       @UUID[Compendium.pf1.class-abilities.Item.gOMQuX8vUnNclNXT]{Rites}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.01m5lHnOP2E2FS5B]{Hand
-      of the Acolyte (Su)}: You can cause your melee weapon to fly from your
-      grasp and strike a foe before instantly returning. As a standard action,
-      you can make a single attack using a melee weapon at a range of 30 feet.
-      This attack is treated as a ranged attack with a thrown weapon, except
-      that you add your Wisdom modifier to the attack roll instead of your
-      Dexterity modifier (damage still relies on Strength). This ability cannot
-      be used to perform a combat maneuver. You can use this ability a number of
-      times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.hslkjPA3AVl3hDWu]{Dispelling
-      Touch (Sp)}: At 8th level, you can use a targeted dispel magic effect as a
-      melee touch attack. You can use this ability once per day at 8th level and
-      one additional time per day for every four cleric levels beyond
-      8th.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.01m5lHnOP2E2FS5B
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hslkjPA3AVl3hDWu
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.llxrra87kbofmyhl]{Identify}</li><li>2nd—@UUID[Compendium.pf1.spells.7vamkma4y88ek4q6]{Magic
       Mouth}</li><li>3rd—@UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel
       Magic}</li><li>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]{Imbue

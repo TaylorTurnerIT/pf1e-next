@@ -12,8 +12,8 @@ system:
   contextNotes:
     - target: skill.crf
       text: >-
-        +[[@class.unlevel]] Competence bonus, when using Craft (alchemy) to create
-        an alchemical item.
+        +[[@class.unlevel]] Competence bonus, when using Craft (alchemy) to
+        create an alchemical item.
     - target: skill.crf
       text: >-
         The investigator can use Craft (alchemy) to identify potions as if using

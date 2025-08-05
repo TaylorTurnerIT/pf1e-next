@@ -18,18 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.U0EqUtAbofuADisW]{Light},
       @UUID[Compendium.pf1.class-abilities.Item.yPoebbIxW5vyKOZN]{Revelation},
       @UUID[Compendium.pf1.class-abilities.Item.LIb8sgvAtUL7r11Q]{Thirst}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.Dre4YCOxboyBbIjg]{Sun's
-      Blessing (Su)}: Whenever you channel positive energy to harm undead
-      creatures, add your cleric level to the damage dealt. Undead do not add
-      their channel resistance to their saves when you channel positive
-      energy.</p><p>@UUID[Compendium.pf1.class-abilities.Item.QZJtfwamnWW0mHjJ]{Nimbus
-      of Light (Su)}: At 8th level, you can emit a 30-foot nimbus of light for a
-      number of rounds per day equal to your cleric level. This acts as a
-      daylight spell. In addition, undead within this radius take an amount of
-      damage equal to your cleric level each round that they remain inside the
-      nimbus. Spells and spell-like abilities with the darkness descriptor are
-      automatically dispelled if brought inside this nimbus. These rounds do not
-      need to be consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Dre4YCOxboyBbIjg
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.QZJtfwamnWW0mHjJ
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure
       Elements}</li><li>2nd—@UUID[Compendium.pf1.spells.3b1x69kfhnsa2d54]{Heat
       Metal}</li><li>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]{Searing

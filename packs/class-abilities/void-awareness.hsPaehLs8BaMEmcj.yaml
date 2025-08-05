@@ -12,8 +12,8 @@ system:
   contextNotes:
     - target: allSavingThrows
       text: >-
-        +[[2 + floor(@class.unlevel / 5)]] insight bonus on saving throws against
-        spells and spell-like abilities.
+        +[[2 + floor(@class.unlevel / 5)]] insight bonus on saving throws
+        against spells and spell-like abilities.
   description:
     value: >-
       <p>Your ability to recognize the void allows your body to react to magical

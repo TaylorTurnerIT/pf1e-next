@@ -19,21 +19,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.J1v8s4Ao05VehDTq]{Industry},
       @UUID[Compendium.pf1.class-abilities.Item.6rqIMKpnCiimDyLo]{Toil},
       @UUID[Compendium.pf1.class-abilities.Item.MOfNOb76twm8Rhse]{Trap}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.zeLaBkwTp9wlzZJv]{Artificer's
-      Touch (Sp)}: You can cast
-      @UUID[Compendium.pf1.spells.Item.24zg8a05hqum3e6j]{mending} at will, using
-      your cleric level as the caster level to repair damaged objects. In
-      addition, you can cause damage to objects and construct creatures by
-      striking them with a melee touch attack. Objects and constructs take 1d6
-      points of damage +1 for every two cleric levels you possess. This attack
-      bypasses an amount of damage reduction and hardness equal to your cleric
-      level. You can use this ability a number of times per day equal to 3 +
-      your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.9ezUAbso44HrKLyr]{Dancing
-      Weapons (Su)}: At 8th level, you can give a weapon touched the dancing
-      special weapon quality for 4 rounds. You can use this ability once per day
-      at 8th level, and an additional time per day for every four levels beyond
-      8th.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.zeLaBkwTp9wlzZJv
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.9ezUAbso44HrKLyr
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.7k5ypftnzy9r7mzz]{Animate
       Rope}</li><li>2nd—@UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]{Wood
       Shape}</li><li>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone

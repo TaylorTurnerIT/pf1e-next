@@ -15,17 +15,9 @@ system:
       and your healing magic is particularly vital and
       potent.</p><p><strong>Subdomains:</strong> Medicine, Restoration,
       Resurrection</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5]{Rebuke
-      Death (Sp)}: You can touch a living creature as a standard action, healing
-      it for 1d4 points of damage plus 1 for every two cleric levels you
-      possess. You can only use this ability on a creature that is below 0 hit
-      points. You can use this ability a number of times per day equal to 3 +
-      your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.a7yviTyteK4X7A0c]{Healer's
-      Blessing (Su)}: At 6th level, all of your cure spells are treated as if
-      they were empowered, increasing the amount of damage healed by half
-      (+50%). This does not apply to damage dealt to undead with a cure spell.
-      This does not stack with the Empower Spell metamagic feat.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.a7yviTyteK4X7A0c
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure
       Light
       Wounds},</li><li>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure

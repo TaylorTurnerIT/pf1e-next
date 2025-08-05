@@ -1,0 +1,5 @@
+{
+  "message": "Added `@Embed` enricher usage for class features like domains, blessings, schools or bloodlines to reduce redundant text duplication.",
+  "type": "Compendium",
+  "issue": "4364"
+}

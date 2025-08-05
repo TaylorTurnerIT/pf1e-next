@@ -17,23 +17,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.xHg1RuRmKpSKbSsd]{blinding ray} and
       @UUID[Compendium.pf1.class-abilities.pDaXowPKX4scZL0E]{extended illusions}
       powers of the illusion
-      school.</p><p>@UUID[Compendium.pf1.class-abilities.TF9JLx9PwVnN5QPx]{Deceptive
-      Flourish (Su)}: You gain a +2 enhancement bonus on Bluff and Disguise
-      skill checks. This bonus increases by 1 for every 5 wizard levels you
-      have, up to a maximum of +6 at 20th level. At 20th level, you gain the
-      benefits of misdirection (Will DC = 20 + your Intelligence modifier) or
-      nondetection permanently. At will as a standard action, you can change
-      which of the two spells is active, and each time you activate
-      misdirection, you can choose a new creature or object as the secondary
-      object.</p><p>@UUID[Compendium.pf1.class-abilities.OWWDDPpcBLyZAXAr]{Subtle
-      Misdirection (Sp)}: As a standard action, you can touch a creature or an
-      object that weighs no more than 25 pounds per caster level to impart an
-      illusory ward that lasts for 1 minute. Attacks against a warded creature
-      suffer a 20% miss chance, and the ward ends once it negates an attack. The
-      DC of any caster level check, skill check, or saving throw to detect or
-      determine the properties of a warded item increases by 1, plus 1 for every
-      5 wizard levels you have. You can use this ability a number of times per
-      day equal to 3 + your Intelligence modifier.</p>
+      school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.TF9JLx9PwVnN5QPx
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.OWWDDPpcBLyZAXAr
+      inline=true]</p>
   sources:
     - id: PZO1138
       pages: '53'

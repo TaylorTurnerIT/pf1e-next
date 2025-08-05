@@ -20,15 +20,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.hLrCEEh06Nsfrhe9]{Feather},
       @UUID[Compendium.pf1.class-abilities.Item.EZXEjeRFfHbfCvub]{Fur},
       @UUID[Compendium.pf1.class-abilities.Item.HeeQpOyLQXsOtIJG]{Insect}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.YeNdVzgR4OZMezrx]{Speak
-      with Animals (Sp)}: You can speak with animals, as per the spell, for a
-      number of rounds per day equal to 3 + your cleric
-      level.</p><p>@UUID[Compendium.pf1.class-abilities.Item.1jMb1iCiNjS5yfwe]{Animal
-      Companion (Ex)}: At 4th level, you gain the service of an animal
-      companion. Your effective druid level for this animal companion is equal
-      to your cleric level – 3. (Druids who take this ability through their
-      nature bond class feature use their druid level – 3 to determine the
-      abilities of their animal companions).</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.YeNdVzgR4OZMezrx
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.1jMb1iCiNjS5yfwe
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.5s4e2iifhflglr1t]{Calm
       Animals}</li><li>2nd—@UUID[Compendium.pf1.spells.yyzf346hiq8ixt0u]{Hold
       Animal}</li><li>3rd—@UUID[Compendium.pf1.spells.io2yjhr42chvcfb4]{Dominate

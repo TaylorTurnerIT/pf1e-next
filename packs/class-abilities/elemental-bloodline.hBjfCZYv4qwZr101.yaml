@@ -53,32 +53,12 @@ system:
       elements: air, earth, fire, or water. This choice cannot be changed. A
       number of your abilities grant resistances and deal damage based on your
       element, as noted
-      below.</p><p>@UUID[Compendium.pf1.class-abilities.Item.zcFwzE3jAqNKY9Xn]{Elemental
-      Ray (Sp)}: Starting at 1st level, you can unleash an elemental ray as a
-      standard action, targeting any foe within 30 feet as a ranged touch
-      attack. This ray deals 1d6 points of damage of your energy type + 1 for
-      every two sorcerer levels you possess. You can use this ability a number
-      of times per day equal to 3 + your Charisma
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.g9SoLRJqSd2uvkG3]{Elemental
-      Resistance (Ex)}: At 3rd level, you gain energy resistance 10 against your
-      energy type. At 9th level, your energy resistance increases to
-      20.</p><p>@UUID[Compendium.pf1.class-abilities.Item.rAXKZrrdKNJdXbWC]{Elemental
-      Blast (Sp)}: At 9th level, you can unleash a blast of elemental power once
-      per day. This 20-foot-radius burst does 1d6 points of damage of your
-      energy type per sorcerer level. Those caught in the area of your blast
-      receive a Reflex save for half damage. Creatures that fail their saves
-      gain vulnerability to your energy type until the end of your next turn.
-      The DC of this save is equal to 10 + 1/2 your sorcerer level + your
-      Charisma modifier. At 9th level, you can use this ability once per day. At
-      17th level, you can use this ability twice per day. At 20th level, you can
-      use this ability three times per day. This power has a range of 60
-      feet.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Zcatqkdn6BuGYdsM]{Elemental
-      Movement (Su)}: At 15th level, you gain a special movement type or bonus.
-      This ability is based on your chosen element, as indicated on the above
-      chart.</p><p>@UUID[Compendium.pf1.class-abilities.Item.r1hLFYVGSEoSc50J]{Elemental
-      Body (Su)}: At 20th level, elemental power surges through your body. You
-      gain immunity to sneak attacks, critical hits, and damage from your energy
-      type.</p>
+      below.</p><p>@Embed[Compendium.pf1.class-abilities.Item.zcFwzE3jAqNKY9Xn
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.g9SoLRJqSd2uvkG3
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.rAXKZrrdKNJdXbWC
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Zcatqkdn6BuGYdsM
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.r1hLFYVGSEoSc50J
+      inline=true]</p>
   sources:
     - id: PZO1110
       pages: 75-76

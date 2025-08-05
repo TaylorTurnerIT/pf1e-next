@@ -22,16 +22,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.LdTgQd53LA9JUQaj]{Revelry},
       @UUID[Compendium.pf1.class-abilities.Item.7RxmCyoga9W3WADT]{Riot},
       @UUID[Compendium.pf1.class-abilities.Item.9lg0RmVr8Qw2kkI9]{Whimsy}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.eZ569ZcO7BeZAqB6]{Touch
-      of Chaos (Sp)}: You can imbue a target with chaos as a melee touch attack.
-      For the next round, anytime the target rolls a d20, he must roll twice and
-      take the less favorable result. You can use this ability a number of times
-      per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Vf0LVJue8NkXSupp]{Chaos
-      Blade (Su)}: At 8th level, you can give a weapon touched the anarchic
-      special weapon quality for a number of rounds equal to 1/2 your cleric
-      level. You can use this ability once per day at 8th level, and an
-      additional time per day for every four levels beyond 8th.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.eZ569ZcO7BeZAqB6
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Vf0LVJue8NkXSupp
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.ekhygw5fzfe52n35]{Protection
       From Law}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
       Weapon} (chaos

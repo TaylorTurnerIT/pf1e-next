@@ -23,26 +23,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.Lb3YISPq7wexIalZ]{Language},
       @UUID[Compendium.pf1.class-abilities.Item.mO0pMgYsKx98oiHg]{Legislation},
       @UUID[Compendium.pf1.class-abilities.Item.63vMiCfBi4PWsZQo]{Wards}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.Wj2W2g5Ive3PlIlg]{Blast
-      Rune (Sp)}: As a standard action, you can create a blast rune in any
-      adjacent square. Any creature entering this square takes 1d6 points of
-      damage + 1 point for every two cleric levels you possess. This rune deals
-      either acid, cold, electricity, or fire damage, decided when you create
-      the rune. The rune is invisible and lasts a number of rounds equal to your
-      cleric level or until discharged. You cannot create a blast rune in a
-      square occupied by another creature. This rune counts as a 1st-level spell
-      for the purposes of dispelling. It can be discovered with a DC 26
-      Perception skill check and disarmed with a DC 26 Disable Device skill
-      check. You can use this ability a number of times per day equal to 3 +
-      your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.ZJORj88OzUMjc1dB]{Spell
-      Rune (Sp)}: At 8th level, you can attach another spell that you cast to
-      one of your blast runes, causing that spell to affect the creature that
-      triggers the rune, in addition to the damage. This spell must be of at
-      least one level lower than the highest-level cleric spell you can cast and
-      it must target one or more creatures. Regardless of the number of targets
-      the spell can normally affect, it only affects the creature that triggers
-      the rune.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Wj2W2g5Ive3PlIlg
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ZJORj88OzUMjc1dB
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.qvpzcjm5lmtn389j]{Erase}</li><li>2nd—@UUID[Compendium.pf1.spells.6klw6f8yrhu9z9mn]{Secret
       Page}</li><li>3rd—@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph Of
       Warding}</li><li>4th—@UUID[Compendium.pf1.spells.o4ywdvsm1oty8blq]{Explosive

@@ -19,20 +19,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.U14SmZ4MKr2UksTu]{Growth},
       @UUID[Compendium.pf1.class-abilities.Item.9EGisgvR26lfHRbq]{Leshy},
       @UUID[Compendium.pf1.class-abilities.Item.O2TI9qvCdf45jvBX]{Thorns}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.LY6y8GWhXzK8wDDZ]{Wooden
-      Fist (Su)}: As a free action, your hands can become as hard as wood,
-      covered in tiny thorns. While you have wooden fists, your unarmed strikes
-      do not provoke attacks of opportunity, deal lethal damage, and gain a
-      bonus on damage rolls equal to 1/2 your cleric level (minimum +1). You can
-      use this ability for a number of rounds per day equal to 3 + your Wisdom
-      modifier. These rounds do not need to be
-      consecutive.</p><p>@UUID[Compendium.pf1.class-abilities.Item.GidNLmDQBdokwgUn]{Bramble
-      Armor (Su)}: At 6th level, you can cause a host of wooden thorns to burst
-      from your skin as a free action. While bramble armor is in effect, any foe
-      striking you with an unarmed strike or a melee weapon without reach takes
-      1d6 points of piercing damage + 1 point per two cleric levels you possess.
-      You can use this ability for a number of rounds per day equal to your
-      cleric level. These rounds do not need to be consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.LY6y8GWhXzK8wDDZ
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.GidNLmDQBdokwgUn
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.2nn2tshkn4p7k25l]{Entangle}</li><li>2nd—@UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin}</li><li>3rd—@UUID[Compendium.pf1.spells.tvhm9lzgnjlcucsn]{Plant
       Growth}</li><li>4th—@UUID[Compendium.pf1.spells.wi9uvm8p12qvq616]{Command
       Plants}</li><li>5th—@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]{Wall Of

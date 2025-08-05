@@ -16,17 +16,9 @@ system:
       and wind, traffic with air creatures, and are resistant to electricity
       damage.</p><p><strong>Associated Domain:</strong>
       @UUID[Compendium.pf1.class-abilities.Item.flMrvQOBVwXagqow]{Air}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.4KrSL8mgSPLF7f9c]{Wind
-      Blast (Su)}: As a standard action, you can unleash a blast of air in a
-      30-foot line. Make a combat maneuver check against each creature in the
-      line, using your caster level as your base attack bonus and your Wisdom
-      modifier in place of your Strength modifier. Treat the results as a bull
-      rush attempt. You can use this ability a number of times per day equal to
-      3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv]{Electricity
-      Resistance (Ex)}: At 6th level, you gain resist electricity 10. This
-      resistance increases to 20 at 12th level. At 20th level, you gain immunity
-      to electricity.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.4KrSL8mgSPLF7f9c
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.v8czhud6wpmc9esu]{Whispering
       Wind}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
       Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous

@@ -18,16 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.fsDZNtCRYiKuPETc]{Cloud},
       @UUID[Compendium.pf1.class-abilities.Item.0K8W2ltmbiO71iXY]{Lightning},
       @UUID[Compendium.pf1.class-abilities.Item.Jjo1BND4tvEJnO1I]{Wind}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu]{Lightning
-      Arc (Sp)}: As a standard action, you can unleash an arc of electricity
-      targeting any foe within 30 feet as a ranged touch attack. This arc of
-      electricity deals 1d6 points of electricity damage + 1 point for every two
-      cleric levels you possess. You can use this ability a number of times per
-      day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv]{Electricity
-      Resistance (Ex)}: At 6th level, you gain resist electricity 10. This
-      resistance increases to 20 at 12th level. At 20th level, you gain immunity
-      to electricity.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
       Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
       Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous

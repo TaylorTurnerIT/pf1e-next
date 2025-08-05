@@ -19,21 +19,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.S0CoHzJwn5NlgQU9]{forewarned} and
       @UUID[Compendium.pf1.class-abilities.ID7tKA56K3gOoWBM]{scrying adept}
       powers of the divination
-      school.</p><p>@UUID[Compendium.pf1.class-abilities.W1gEXsOJYt7oDOr7]{Inspiring
-      Prediction (Su)}: A number of times per day equal to 3 + your Intelligence
-      modifier, you can predict an ally’s success, bolstering others’ resolve.
-      As a swift action, you can shout an inspiring prediction, granting each
-      ally within 50 feet who can hear you a +4 luck bonus on her next attack
-      roll, saving throw, or skill
-      check.</p><p>@UUID[Compendium.pf1.class-abilities.fOGTp6cD9Oy33dcu]{In
-      Accordance with the Prophecy (Su)}: A number of times per day equal to
-      your Intelligence modifier, you can publicly declare that your next spell
-      is guided by prophecy. When you do, the next spell you cast has a 20%
-      chance of fizzling (1–20 on a d%). If the spell does not fail, treat the
-      spell as if it had been modified by the Empower Spell feat, even if you do
-      not have that feat. At 12th level, the chance that the spell fizzles is
-      reduced to 15% (1–15 on a d%). At 16th level, the chance is reduced to 10%
-      (1–10 on a d%).</p>
+      school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.W1gEXsOJYt7oDOr7
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.fOGTp6cD9Oy33dcu
+      inline=true]</p>
   sources:
     - id: PZO9488
       pages: '10'

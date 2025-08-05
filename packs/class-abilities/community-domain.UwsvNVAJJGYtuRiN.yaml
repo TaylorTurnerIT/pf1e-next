@@ -18,20 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.cILuW33UDhe2DYsk]{Education},
       @UUID[Compendium.pf1.class-abilities.Item.OxLSX3yUpgcf1J5O]{Family},
       @UUID[Compendium.pf1.class-abilities.Item.eUqLGyU8jR5vIhgE]{Home}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.4diLPqggIUsWxR0N]{Calming
-      Touch (Sp):} You can touch a creature as a standard action to heal it of
-      1d6 points of nonlethal damage + 1 point per cleric level. This touch also
-      removes the fatigued, shaken, and sickened conditions (but has no effect
-      on more severe conditions). You can use this ability a number of times per
-      day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.eEuj2X72Q5jP6xAj]{Unity
-      (Su):} At 8th level, whenever a spell or effect targets you and one or
-      more allies within 30 feet, you can use this ability to allow your allies
-      to use your saving throw against the effect in place of their own. Each
-      ally must decide individually before the rolls are made. Using this
-      ability is an immediate action. You can use this ability once per day at
-      8th level, and one additional time per day for every four cleric levels
-      beyond 8th.</p><h3>Domain Spells</h3><p><strong>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.4diLPqggIUsWxR0N
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.eEuj2X72Q5jP6xAj
+      inline=true]</p><h3>Domain Spells</h3><p><strong>Domain
       Spells:</strong></p><ul><li>1st—@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless}</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield
       Other}</li><li>3rd—@UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li><li>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]{Imbue
       with Spell

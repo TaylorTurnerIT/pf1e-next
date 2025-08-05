@@ -19,19 +19,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.YvkymTmb5YLbqsjK]{Fist},
       @UUID[Compendium.pf1.class-abilities.Item.VciWXEALxtJwwIYk]{Resolve},
       @UUID[Compendium.pf1.class-abilities.Item.saF6hO5sv9oy1LyN]{Self-Realization}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.Iu8gyBT93dRpGtgH]{Strength
-      Surge (Sp)}: As a standard action, you can touch a creature to give it
-      great strength. For 1 round, the target gains an enhancement bonus equal
-      to 1/2 your cleric level (minimum +1) to melee attacks, combat maneuver
-      checks that rely on Strength, Strength-based skills, and Strength checks.
-      You can use this ability a number of times per day equal to 3 + your
-      Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.WMtJbAlvzaLnzYVy]{Might
-      of the Gods (Su)}: At 8th level, you can add your cleric level as an
-      enhancement bonus to your Strength score for a number of rounds per day
-      equal to your cleric level. This bonus only applies on Strength checks and
-      Strength-based skill checks. These rounds do not need to be
-      consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Iu8gyBT93dRpGtgH
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.WMtJbAlvzaLnzYVy
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
       Person}</li><li>2nd—@UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's
       Strength}</li><li>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic

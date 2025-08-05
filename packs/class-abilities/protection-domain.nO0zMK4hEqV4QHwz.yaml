@@ -24,19 +24,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.IdmbX3dusso7BYbO]{Fortifications},
       @UUID[Compendium.pf1.class-abilities.Item.2na2nqI5wxvd86kg]{Purity},
       @UUID[Compendium.pf1.class-abilities.Item.rUtu6rTWk3yMAsB0]{Solitude}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI]{Resistant
-      Touch (Sp)}: As a standard action, you can touch an ally to grant him your
-      resistance bonus for 1 minute. When you use this ability, you lose your
-      resistance bonus granted by the Protection domain for 1 minute. You can
-      use this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3]{Aura
-      of Protection (Su)}: At 8th level, you can emit a 30-foot aura of
-      protection for a number of rounds per day equal to your cleric level. You
-      and your allies within this aura gain a +1 deflection bonus to AC and
-      resistance 5 against all elements (acid, cold, electricity, fire, and
-      sonic). The deflection bonus increases by +1 for every four cleric levels
-      you possess beyond 8th. At 14th level, the resistance against all elements
-      increases to 10. These rounds do not need to be consecutive.</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
+      inline=true]</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield
       Other}</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]{Protection
       from

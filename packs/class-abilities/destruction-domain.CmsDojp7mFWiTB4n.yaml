@@ -18,13 +18,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.MMzblKaO4G5vayvK]{Hatred},
       @UUID[Compendium.pf1.class-abilities.Item.8aFTPx0YF8gKMOYN]{Rage},
       @UUID[Compendium.pf1.class-abilities.Item.AW8RWHDiMKhwglcQ]{Torture}</p><h3>Domain
-      Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT]{Destructive
-      Smite (Su)}: You gain the destructive smite power: the supernatural
-      ability to make a single melee attack with a morale bonus on damage rolls
-      equal to 1/2 your cleric level (minimum 1). You must declare the
-      destructive smite before making the attack. You can use this ability a
-      number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>Destructive Aura (Su): At 8th level, you can emit a
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT
+      inline=true]</p><p>Destructive Aura (Su): At 8th level, you can emit a
       30-foot aura of destruction for a number of rounds per day equal to your
       cleric level. All attacks made against targets in this aura (including
       you) gain a morale bonus on damage equal to 1/2 your cleric level and all

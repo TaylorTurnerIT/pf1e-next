@@ -43,37 +43,12 @@ system:
       have.</p><p><strong>Bloodline Powers:</strong> Your celestial heritage
       grants you a great many powers, but they come at a price. The lords of the
       higher planes are watching you and your actions
-      closely.</p><p>@UUID[Compendium.pf1.class-abilities.Item.Z2zeMoT94hK5jkCx]{Heavenly
-      Fire (Sp)}: Starting at 1st level, you can unleash a ray of heavenly fire
-      as a standard action, targeting any foe within 30 feet as a ranged touch
-      attack. Against evil creatures, this ray deals 1d4 points of damage + 1
-      for every two sorcerer levels you possess. This damage is divine and not
-      subject to energy resistance or immunity. This ray heals good creatures of
-      1d4 points of damage + 1 for every two sorcerer levels you possess. A good
-      creature cannot benefit from your heavenly fire more than once per day.
-      Neutral creatures are neither harmed nor healed by this effect. You can
-      use this ability a number of times per day equal to 3 + your Charisma
-      modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.DuEqvGxKmWHYxQYf]{Celestial
-      Resistances (Ex)}: At 3rd level, you gain resist acid 5 and resist cold 5.
-      At 9th level, your resistances increase to
-      10.</p><p>@UUID[Compendium.pf1.class-abilities.Item.IcChR6pf8RMqs4yK]{Wings
-      of Heaven (Su)}: At 9th level, you can sprout feathery wings and fly for a
-      number of minutes per day equal to your sorcerer level, with a speed of 60
-      feet and good maneuverability. This duration does not need to be
-      consecutive, but it must be used in 1 minute
-      increments.</p><p>@UUID[Compendium.pf1.class-abilities.Item.vaFFJInxDUOQmIsz]{Conviction
-      (Su)}: At 15th level, you can reroll any one ability check, attack roll,
-      skill check, or saving throw you just made. You must decide to use this
-      ability after the die is rolled, but before the results are revealed by
-      the GM. You must take the second result, even if it is worse. You can use
-      this ability once per
-      day.</p><p>@UUID[Compendium.pf1.class-abilities.Item.KR6Hhz4S7ZIegQCx]{Ascension
-      (Su)}:  At 20th level, you become infused with the power of the heavens.
-      You gain immunity to acid, cold, and petrification. You also gain resist
-      electricity 10, resist fire 10, and a +4 racial bonus on saves against
-      poison. Finally, you gain unlimited use of the wings of heaven ability.
-      Finally, you gain the ability to speak with any creature that has a
-      language (as per the tongues spell).</p>
+      closely.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Z2zeMoT94hK5jkCx
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.DuEqvGxKmWHYxQYf
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.IcChR6pf8RMqs4yK
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.vaFFJInxDUOQmIsz
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.KR6Hhz4S7ZIegQCx
+      inline=true]</p>
   sources:
     - id: PZO1110
       pages: '74'
