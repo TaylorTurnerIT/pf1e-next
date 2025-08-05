@@ -40,33 +40,21 @@ const TEMPLATE_EXCEPTION_PATHS = {
  * Same as TEMPLATE_EXCEPTION_PATHS but limited to type.
  */
 const TEMPLATE_EXCEPTION_PATHS_BY_TYPE = {
-  Item: {
-    attack: ["weapon"],
-    loot: ["recoverChance"],
-    container: ["items"],
-    class: ["casting"],
-    spell: ["learnedAt"],
-  },
+  Item: { attack: ["weapon"], loot: ["recoverChance"], container: ["items"], class: ["casting"], spell: ["learnedAt"] },
 };
 
 /**
  * Alternate exception paths, but only accepted if they validate with {@link utils.isDefined}.
  */
-const TEMPLATE_EXCEPTION_PATHS_ALT = {
-  Item: ["hp.base", "creatureTypes", "creatureSubtypes"],
-};
+const TEMPLATE_EXCEPTION_PATHS_ALT = { Item: ["hp.base", "creatureTypes", "creatureSubtypes"] };
 
 // Template exceptions only when the document is owned by an actor
-const TEMPLATE_ACTOR_EXCEPTION_PATHS = {
-  Item: ["class"],
-};
+const TEMPLATE_ACTOR_EXCEPTION_PATHS = { Item: ["class"] };
 
 /**
  * Inverted exception paths. These must always be cleared unless the document is child of another or in other excemption list.
  */
-const TEMPLATE_ENFORCED_CLEARING = {
-  Item: [],
-};
+const TEMPLATE_ENFORCED_CLEARING = { Item: [] };
 
 const templateData = loadDocumentTemplates();
 const manifest = loadManifest();
@@ -119,10 +107,7 @@ if (process.argv[1] === __filename) {
       builder: (yargs) =>
         yargs
           // Limit extraction to certain packs
-          .positional("packs", {
-            describe: "Limit extraction to the defined packs",
-            type: "string",
-          })
+          .positional("packs", { describe: "Limit extraction to the defined packs", type: "string" })
           // Option to overwrite the default `reset` option
           .option("keepDeleted", {
             alias: "k",
@@ -416,7 +401,7 @@ function sanitizeStats(entry, keep = []) {
     delete entry._stats[key];
   }
 
-  if (Object.keys(entry._stats).length === 0) delete entry._stats;
+  if (utils.isEmpty(entry._stats)) delete entry._stats;
 }
 
 function sanitizeActiveEffects(effects) {
@@ -462,12 +447,24 @@ function sanitizeItem(entry) {
   // Compact DR/ER
   if (entry.system.dr) {
     for (const e of entry.system.dr) {
-      if (e.types.length === 0) delete e.types;
+      if (!e.types?.length) delete e.types;
     }
   }
   if (entry.system.eres) {
     for (const e of entry.system.eres) {
-      if (e.types.length === 0) delete e.types;
+      if (!e.types?.length) delete e.types;
+    }
+  }
+
+  // Delete ammo type when empty
+  if (!entry.system.ammo?.type) {
+    delete entry.system.ammo?.type;
+  }
+
+  // Delete non-set weapon properties
+  if (["weapon", "attack"].includes(entry.type) && entry.system.properties) {
+    for (const [key, have] of Object.entries(entry.system.properties)) {
+      if (!have) delete entry.system.properties[key];
     }
   }
 }
@@ -475,6 +472,19 @@ function sanitizeItem(entry) {
 function sanitizeActor(entry) {
   for (const key of Object.keys(entry)) {
     if (!allowedCoreFields.includes(key)) delete entry[key];
+  }
+}
+
+function sanitizeAction(action) {
+  // Special cleanup
+  if (!action.ability?.damage) delete action.ability?.damageMult;
+  if (utils.isEmpty(action.ability)) delete action.ability;
+
+  if (action.activation?.cost === null) {
+    delete action.activation.cost;
+  }
+  if (action.activation?.unchained?.cost === null) {
+    delete action.activation.unchained.cost;
   }
 }
 
@@ -736,24 +746,6 @@ function enforceTemplate(object, template, options = {}) {
     if (path.includes(".-=")) {
       delete flattened[path];
     }
-
-    // Item cleanup
-    if (options.documentName === "Item") {
-      // Delete ammo type when empty
-      if (!flattened["system.ammo.type"]) {
-        delete flattened["system.ammo.type"];
-      }
-
-      // Delete non-set class skills
-      if (path.startsWith("classSkills.") && flattened[path] === false) {
-        delete flattened[path];
-      }
-
-      // Delete non-set properties in weapons
-      if (options.type === "weapon" && path.startsWith("properties.") && flattened[path] === false) {
-        delete flattened[path];
-      }
-    }
   }
 
   /* -------------------------------------------- */
@@ -764,9 +756,7 @@ function enforceTemplate(object, template, options = {}) {
     flattened.actions = flattened.actions.map((action) => {
       action = enforceTemplate(action, defaultData, { documentName: "Component", componentName: "Action" });
 
-      // Special cleanup
-      if (!action.ability?.damage) delete action.ability?.damageMult;
-      if (utils.isEmpty(action.ability)) delete action.ability;
+      sanitizeAction(action);
 
       return action;
     });
