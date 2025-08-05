@@ -900,10 +900,113 @@ export class ActionUse {
    * @property {Function} [place] - Function to place the template, if an area was selected.
    * @property {Function} [delete] - Function to delete the template, if it has been placed.
    */
+
+  /**
+   * Prompts the user for areas, based on the attack's measure templates.
+   *
+   * @returns {Promise<boolean>} True if the placement process was skipped or successful, false if cancelled.
+   */
+  async promptMeasureTemplates() {
+    // Create templates
+    this.shared.templates = [];
+    Object.defineProperty(this.shared, "template", {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "shared.template has been deprecated and will be removed in a future version. Use shared.templates instead.",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+
+        return this.templates[0] || null;
+      },
+      set(value) {
+        foundry.utils.logCompatibilityWarning(
+          "shared.template has been deprecated and will be removed in a future version. Use shared.templates instead.",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+
+        this.templates[0] = value;
+      },
+    });
+
+    if (!this.shared.useMeasureTemplate || !canvas.scene) return true;
+
+    const templatesToPlace = this.shared.templateCount;
+    if (templatesToPlace <= 1) {
+      ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementCountIsZeroOrNegative", { localize: true });
+      return false;
+    }
+
+    const actorSheet = this.item.actor?.sheet;
+    const sheetRendered = actorSheet?._element != null;
+    if (sheetRendered) actorSheet.minimize();
+
+    let progressMessage;
+    if (templatesToPlace > 1) {
+      // Display progress message if we're placing more than one template
+      progressMessage = ui.notifications.info("", { progress: true, console: false });
+    }
+
+    let shiftHeld = false;
+    const shiftClickTracker = (event) => (shiftHeld = event.shiftKey);
+    canvas.stage.on("click", shiftClickTracker);
+    const endProcess = () => {
+      // Clean up after template placement has been completed or cancelled
+      canvas.stage.off("click", shiftClickTracker);
+      if (progressMessage) progressMessage.remove();
+      if (sheetRendered) actorSheet.maximize();
+    };
+
+    let isSuccess = true;
+
+    while (this.shared.templates.length < templatesToPlace) {
+      progressMessage?.update({
+        message: "PF1.Application.ActionUse.PlacingTemplateXOfY",
+        format: {
+          current: this.shared.templates.length + 1,
+          total: templatesToPlace,
+        },
+        pct: this.shared.templates.length / templatesToPlace,
+      });
+
+      const measureResult = await this.promptMeasureTemplate();
+
+      if (!measureResult) {
+        // Measure has been cancelled with right click. Undo last placed template,
+        // and cancel action if no templates are left, otherwise prompt again.
+        const prevTemplate = this.shared.templates.pop();
+        if (!prevTemplate) {
+          ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementAborted", { localize: true });
+          isSuccess = false;
+          break;
+        }
+
+        prevTemplate.delete();
+        continue;
+      }
+
+      if (shiftHeld) {
+        // Template has been placed with Shift+Click, end placement.
+        break;
+      }
+
+      // Template has been placed without Shift+Click, add it to the list.
+      this.shared.templates.push(await measureResult.place());
+    }
+
+    endProcess();
+    return isSuccess;
+  }
+
   /**
    * Prompts the user for an area, based on the attack's measure template.
    *
-   * @returns {Promise.<Attack_MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
+   * @returns {Promise<Attack_MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
    */
   async promptMeasureTemplate() {
     const mt = this.shared.action.measureTemplate;
@@ -937,21 +1040,8 @@ export class ActionUse {
       },
     };
 
-    // Create template
-    this.shared.template = null;
     const template = pf1.canvas.AbilityTemplate.fromData(templateData, { action: this.shared.action });
-    let result;
-    if (template) {
-      const actorSheet = this.item.actor?.sheet;
-      const sheetRendered = actorSheet?._element != null;
-      if (sheetRendered) actorSheet.minimize();
-      result = await template.drawPreview(this.shared.event).catch((e) => null);
-      if (sheetRendered) actorSheet.maximize();
-    }
-
-    if (result) this.shared.template = await result.place();
-
-    return result;
+    return await template.drawPreview(this.shared.event).catch(() => null);
   }
 
   /**
@@ -1425,7 +1515,7 @@ export class ActionUse {
       item: { id: this.item.id },
       action: { id: this.action.id },
       combat: undefined,
-      template: this.shared.template?.uuid ?? null,
+      templates: this.shared.templates.map((t) => t.uuid),
       rolls: {
         attacks: [],
       },
@@ -1555,9 +1645,22 @@ export class ActionUse {
   async getTargets() {
     // Get targets from template, and if no template is present, from explicitly targeted tokens list
     /** @type {MeasuredTemplatePF|null} */
-    const template = this.shared.template?.object;
-    let targets = template ? await template.getTokensWithin() : null;
-    targets ??= Array.from(game.user.targets);
+
+    let targets = new Set();
+
+    if (this.shared.templates.length) {
+      await Promise.all(
+        this.shared.templates?.map(async (template) => {
+          const tokens = await template.object.getTokensWithin();
+          tokens.forEach((token) => targets.add(token));
+        })
+      );
+    }
+    // If no targets were found, use the current user targets
+    else {
+      targets = new Set(game.user.targets);
+    }
+
     // Ignore defeated and secret tokens
     this.shared.targets = targets.filter((t) => t.combatant?.isDefeated !== true);
   }
@@ -1635,6 +1738,11 @@ export class ActionUse {
     // Get new roll data
     this.getRollData();
 
+    shared.templateCount = RollPF.safeRollSync(
+      this.shared.action.measureTemplate.count || "1",
+      this.shared.rollData
+    ).total;
+
     // let modules modify the ActionUse before attacks are rolled
     Hooks.callAll("pf1CreateActionUse", this);
 
@@ -1699,11 +1807,8 @@ export class ActionUse {
     if (reqErr > 0) return { err: pf1.actionUse.ERR_REQUIREMENT, code: reqErr };
 
     // Prompt measure template
-    let measureResult;
-    if (shared.useMeasureTemplate && canvas.scene) {
-      measureResult = await this.promptMeasureTemplate();
-      if (measureResult === null) return; // Cancelled
-    }
+    const measureResult = await this.promptMeasureTemplates();
+    if (!measureResult) return; // Action was cancelled
 
     await this.getTargets();
 
@@ -1716,14 +1821,20 @@ export class ActionUse {
 
     // Call itemUse hook and determine whether the item can be used based off that
     if (Hooks.call("pf1PreActionUse", this) === false) {
-      await measureResult?.delete();
+      await canvas.scene.deleteEmbeddedDocuments(
+        "MeasuredTemplate",
+        this.shared.templates.map((m) => m.id)
+      );
       return;
     }
 
     // Call script calls
     await this.executeScriptCalls();
     if (shared.scriptData?.reject) {
-      await measureResult?.delete();
+      await canvas.scene.deleteEmbeddedDocuments(
+        "MeasuredTemplate",
+        this.shared.templates.map((m) => m.id)
+      );
       return;
     }
 

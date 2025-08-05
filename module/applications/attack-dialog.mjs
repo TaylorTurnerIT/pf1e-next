@@ -64,6 +64,7 @@ export class AttackDialog extends Application {
       "sl-offset": "0",
       rollMode: shared.rollMode || game.settings.get("core", "rollMode"),
       "damage-ability-multiplier": damageMult,
+      "measure-template-count": shared.templateCount,
       held: useOptions.held || this.rollData.action?.held || this.rollData.item?.held || "1h",
     };
 

@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ActionUse#shared.template` has been replaced by `ActionUse#shared.templates`.",
+  "type": "API",
+  "issue": "1620"
+}

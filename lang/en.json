@@ -2355,6 +2355,8 @@
     "TemplateType": "Template Type",
     "TemplateSizeFormula": "Size Formula (ft)",
     "TemplateSizeFormulaHint": "Defines cone's & ray's distance, circle's radius, and rectangle's side.",
+    "TemplateCountFormula": "Count Formula",
+    "TemplateCountFormulaHint": "Defines how many templates to create.",
     "LearnedAt": "Learned At",
     "EquipmentType": "Equipment Type",
     "EquipmentSubtype": "Equipment Subtype",
@@ -2645,6 +2647,11 @@
     },
 
     "Application": {
+      "ActionUse": {
+        "PlacingTemplateXOfY": "Placing template {current} of {total}. Shift-click to end placement.",
+        "TemplatePlacementAborted": "Template placement aborted. Action was cancelled.",
+        "TemplatePlacementCountIsZeroOrNegative": "Template placement count is zero or negative. Action was cancelled."
+      },
       "Damage": {
         "Instances": "Instances",
         "ReduceBy": "Reduce by",

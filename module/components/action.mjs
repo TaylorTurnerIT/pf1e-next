@@ -103,6 +103,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       measureTemplate: new fields.SchemaField({
         type: new fields.StringField(),
         size: new FormulaField(),
+        count: new FormulaField(),
         color: new fields.ColorField(),
         texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       }),

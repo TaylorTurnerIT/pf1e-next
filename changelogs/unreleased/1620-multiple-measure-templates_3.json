@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ItemMessage#template` has been replaced by `ItemMessage#templates`.",
+  "type": "API",
+  "issue": "1620"
+}
