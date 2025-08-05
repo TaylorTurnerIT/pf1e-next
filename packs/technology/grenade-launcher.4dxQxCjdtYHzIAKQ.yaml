@@ -26,6 +26,7 @@ system:
   baseTypes:
     - Grenade launcher
   description:
+    unidentified: <p>A small cylindrical device.</p>
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
       <strong>Proficiency</strong> exotic (heavy
