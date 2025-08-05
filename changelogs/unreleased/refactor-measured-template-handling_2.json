@@ -1,0 +1,5 @@
+{
+  "message": "Ray templates no longer use larger rotational steps with shift key held in hex grids compared to square grids.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

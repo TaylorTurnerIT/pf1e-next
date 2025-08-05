@@ -4,12 +4,16 @@ import { MeasuredTemplatePF } from "./measure.mjs";
  * A helper class for building MeasuredTemplates for PF1 spells and abilities
  */
 export class AbilityTemplate extends MeasuredTemplatePF {
-  /**
-   * Preview movement and rotation re-render throttle time in milliseconds.
-   *
-   * @private
-   */
-  static RENDER_THROTTLE = 30;
+  /** @type {boolean} */
+  #isHexagonal = canvas.grid.isHexagonal;
+  #isCone = this.document.t === "cone";
+  //#isRect = this.document.t === "rect";
+
+  // Use system style
+  #PF_STYLE = game.settings.get("pf1", "measureStyle") === true;
+
+  SNAP_MODE =
+    CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
 
   /**
    * A factory method to create an AbilityTemplate instance using provided data
@@ -44,22 +48,18 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     // Additional type-specific data
     switch (type) {
       case "cone":
-        templateData.angle = game.settings.get("pf1", "measureStyle")
+        templateData.angle = this.pfStyle
           ? game.canvas.grid.isHexagonal
             ? 60
             : CONFIG.MeasuredTemplate.defaults.angle
           : CONFIG.MeasuredTemplate.defaults.originalAngle;
         break;
-
       case "rect":
         templateData.distance = Math.sqrt(Math.pow(distance, 2) + Math.pow(distance, 2));
         templateData.direction = 45;
         break;
-
       case "ray":
         templateData.width = CONFIG.MeasuredTemplate.defaults.width;
-        break;
-      default:
         break;
     }
 
@@ -90,11 +90,13 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
   /* -------------------------------------------- */
 
-  // Use system style
-  pfStyle = true;
-
   // Event handlers
-  #events;
+  #events = {
+    confirm: this._onConfirm.bind(this),
+    cancel: this._onCancel.bind(this),
+    move: this._onMove.bind(this),
+    rotate: this._onRotate.bind(this),
+  };
 
   // Initial layer
   #initialLayer;
@@ -107,46 +109,32 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    */
   activatePreviewListeners(initialLayer) {
     this.#initialLayer = initialLayer;
-    this.pfStyle = game.settings.get("pf1", "measureStyle") === true;
 
-    return new Promise((resolve, reject) => {
-      // Prepare events
-      this.#events = {
-        confirm: this._onConfirm.bind(this),
-        cancel: this._onCancel.bind(this),
-        move: this._onMove.bind(this),
-        rotate: this._onRotate.bind(this),
-        resolve,
-        reject,
-      };
+    const { resolve, reject, promise } = Promise.withResolvers();
 
-      // Prevent interactions with control icon
-      // This also allows left and right click to work correctly
-      if (this.controlIcon) this.controlIcon.removeAllListeners();
+    // Prepare events
+    this.#events.resolve = resolve;
+    this.#events.reject = reject;
 
-      // Activate listeners
-      canvas.stage.on("pointermove", this.#events.move);
-      canvas.stage.on("click", this.#events.confirm);
-      canvas.app.view.addEventListener("contextmenu", this.#events.cancel);
-      canvas.app.view.addEventListener("wheel", this.#events.rotate);
-    });
+    // Prevent interactions with control icon
+    // This also allows left and right click to work correctly
+    if (this.controlIcon) this.controlIcon.removeAllListeners();
+
+    // Activate listeners
+    canvas.stage.on("pointermove", this.#events.move);
+    canvas.stage.on("click", this.#events.confirm);
+    canvas.app.view.addEventListener("contextmenu", this.#events.cancel);
+    canvas.app.view.addEventListener("wheel", this.#events.rotate);
+
+    return promise;
   }
-
-  #lastMove = 0;
 
   // Update placement (mouse-move)
   _onMove(event) {
     event.stopPropagation();
 
-    // Throttle
-    const now = performance.now();
-    if (now - this.#lastMove <= this.constructor.RENDER_THROTTLE) return;
-
-    const snapMode =
-      CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
-
     const center = event.data.getLocalPosition(this.layer);
-    const pos = canvas.grid.getSnappedPoint(center, { mode: snapMode });
+    const pos = canvas.grid.getSnappedPoint(center, { mode: this.SNAP_MODE });
 
     // TODO: Adjust template size if placing in middle of a square (especially if on a token)
 
@@ -156,8 +144,6 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     });
 
     this.refresh();
-
-    this.#lastMove = now;
   }
 
   /**
@@ -186,12 +172,10 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     const result = {
       result: true,
       place: async () => {
-        this.document = await MeasuredTemplateDocument.create(this.document.toObject(false), { parent: canvas.scene });
+        this.document = await MeasuredTemplateDocument.create(this.document.toObject(), { parent: canvas.scene });
         return this.document;
       },
-      delete: () => {
-        return this.document.delete();
-      },
+      delete: () => this.document.delete(),
     };
 
     this.#events.resolve(result);
@@ -209,25 +193,22 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     let { distance, direction } = this.document,
       delta;
 
+    // Direction of rotation
+    const wheelDir = Math.sign(event.deltaY);
+
     if (event.ctrlKey) {
-      delta = canvas.dimensions.distance * -Math.sign(event.deltaY);
-      distance += delta;
-      if (distance < 0) distance = 0;
+      delta = canvas.dimensions.distance * -wheelDir;
+      distance = Math.max(0, distance + delta); // Should limit to single grid cell instead
     } else {
       let snap;
-      if (this.pfStyle && this.document.t === "cone") {
-        delta = game.canvas.grid.isHexagonal ? 60 : 90;
-        snap = event.shiftKey ? delta : game.canvas.grid.isHexagonal ? 30 : 45;
+      const isHex = this.#isHexagonal;
+      if (this.#PF_STYLE && this.#isCone) {
+        snap = event.shiftKey ? (isHex ? 60 : 90) : isHex ? 30 : 45;
       } else {
-        delta = canvas.grid.type > CONST.GRID_TYPES.SQUARE ? 30 : 15;
-        snap = event.shiftKey ? delta : 5;
+        snap = event.shiftKey ? 15 : 5;
       }
-      if (this.document.t === "rect") {
-        snap = Math.sqrt(Math.pow(5, 2) + Math.pow(5, 2));
-        distance += snap * -Math.sign(event.deltaY);
-      } else {
-        direction += snap * Math.sign(event.deltaY);
-      }
+
+      direction += snap * wheelDir;
     }
 
     this.document.updateSource({ distance, direction });
