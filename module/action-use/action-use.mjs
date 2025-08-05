@@ -937,7 +937,7 @@ export class ActionUse {
     if (!this.shared.useMeasureTemplate || !canvas.scene) return true;
 
     const templatesToPlace = this.shared.templateCount;
-    if (templatesToPlace <= 1) {
+    if (templatesToPlace <= 0) {
       ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementCountIsZeroOrNegative", { localize: true });
       return false;
     }
