@@ -481,20 +481,21 @@ export function parseResistanceEntry(entry, resistanceType = "dr") {
   }
   // Parse normal entry
   else {
-    const types = entry.types.map((t) => getType(t));
+    const types = entry.types?.map((t) => getType(t)) ?? [];
     const typeNames = types.map((t) => t?.shortName || t?.name);
 
     const entryData = {
       amount: entry.amount,
-      label: format(entry.amount, typeNames || [entry.types[0]]),
+      label: format(entry.amount, typeNames),
       isDR,
       isER,
       custom: !types?.some((t) => t.id),
-      types: entry.types.map((t, ix) => ({
-        id: t,
-        name: typeNames[ix],
-        data: types[ix],
-      })),
+      types:
+        entry.types?.map((t, ix) => ({
+          id: t,
+          name: typeNames[ix],
+          data: types[ix],
+        })) ?? [],
     };
 
     return entryData;
