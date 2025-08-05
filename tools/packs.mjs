@@ -437,6 +437,47 @@ function sanitizeFolder(folder) {
   if (utils.isEmpty(folder.flags)) delete folder.flags;
 }
 
+// Remove Actor/Item top-level keys not part of Foundry's core data model
+// For usual documents, this is enforced by Foundry. For inventoy items, it is not.
+const allowedCoreFields = [
+  "name",
+  "type",
+  "img",
+  "flags",
+  "items",
+  "effects",
+  "system",
+  "prototypeToken",
+  "_id",
+  "_key",
+  "_stats",
+  "folder",
+];
+
+function sanitizeItem(entry) {
+  for (const key of Object.keys(entry)) {
+    if (!allowedCoreFields.includes(key)) delete entry[key];
+  }
+
+  // Compact DR/ER
+  if (entry.system.dr) {
+    for (const e of entry.system.dr) {
+      if (e.types.length === 0) delete e.types;
+    }
+  }
+  if (entry.system.eres) {
+    for (const e of entry.system.eres) {
+      if (e.types.length === 0) delete e.types;
+    }
+  }
+}
+
+function sanitizeActor(entry) {
+  for (const key of Object.keys(entry)) {
+    if (!allowedCoreFields.includes(key)) delete entry[key];
+  }
+}
+
 function sanitizeActiveEffect(ae) {
   sanitizeStats(ae);
 
@@ -508,24 +549,6 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     if (utils.isEmpty(entry.flags)) delete entry.flags;
   }
 
-  // Remove Actor/Item top-level keys not part of Foundry's core data model
-  // For usual documents, this is enforced by Foundry. For inventoy items, it is not.
-  const allowedCoreFields = [
-    "name",
-    "type",
-    "img",
-    "data",
-    "flags",
-    "items",
-    "effects",
-    "system",
-    "prototypeToken",
-    "_id",
-    "_key",
-    "_stats",
-    "folder",
-  ];
-
   const htmlFieldsByType = {
     Actor: ["system.details.biography.value", "system.details.notes.value"],
     Item: ["system.description.value", "system.description.unidentified"],
@@ -542,10 +565,10 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
 
   switch (documentType) {
     case "Actor":
+      sanitizeActor(entry);
+      break;
     case "Item": {
-      for (const key of Object.keys(entry)) {
-        if (!allowedCoreFields.includes(key)) delete entry[key];
-      }
+      sanitizeItem(entry);
       break;
     }
     case "JournalEntry": {
