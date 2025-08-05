@@ -3159,12 +3159,15 @@ function _migrateActorDRandER(ent, updateData) {
   const oldDR = ent.system.traits?.dr;
   const oldER = ent.system.traits?.eres;
 
-  const transformCustomTrait = (trait) => {
-    trait
-      .split(pf1.config.re.traitSeparator)
-      .map((entry) => {
-        if (entry.length === 0) return; // Skip empty names
+  // Transform string format trait
+  const transformStringRes = (res) => {
+    if (!res) return [];
+    if (Array.isArray(res)) return res;
 
+    return res
+      .split(pf1.config.re.traitSeparator)
+      .filter((t) => t?.trim().length)
+      .map((entry) => {
         const re = /(?<value>\d+)/.exec(entry);
         const amount = parseInt(re?.groups.value || "0");
         const type = entry.replace(/\d+\s*\/?/, "").trim();
@@ -3173,50 +3176,66 @@ function _migrateActorDRandER(ent, updateData) {
           types: [type],
           amount,
         };
-      })
-      .filter((e) => !!e);
+      });
   };
 
+  const transformArrayRes = (res) => {
+    if (!res) return [];
+    return res.reduce((arr, e) => {
+      const isAND = e.operator === false;
+      if (isAND && e.types?.length > 1) {
+        arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
+      } else {
+        delete e.operator; // Not used anymore
+        arr.push(e);
+      }
+      return arr;
+    }, []);
+  };
+
+  // Clear empty types
+  const cleanTypes = (res) => {
+    for (const r of res) {
+      r.types = r.types.filter((t) => !!t);
+    }
+    return res;
+  };
+
+  let newDR;
   if (typeof oldDR === "string") {
-    updateData["system.traits.dr"] = transformCustomTrait(oldDR);
+    newDR = transformStringRes(oldDR);
   } else if (oldDR && !Array.isArray(oldDR)) {
-    const customDR = transformCustomTrait(oldDR.custom);
+    let customDR = transformStringRes(oldDR.custom);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.amount !== 0);
 
-    const valueDR =
-      oldDR.value
-        ?.reduce((arr, e) => {
-          if (!e.operator && e.types?.length > 1) {
-            arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
-          } else {
-            delete e.operator; // Remove operator, not used anymore
-            arr.push(e);
-          }
-          return arr;
-        }, [])
-        .filter((e) => e.types[0]) ?? [];
+    const valueDR = transformArrayRes(oldDR.value);
 
-    updateData["system.traits.dr"] = [...valueDR, ...customDR];
+    newDR = [...valueDR, ...customDR];
   }
 
+  let newER;
   if (typeof oldER === "string") {
-    updateData["system.traits.eres"] = transformCustomTrait(oldER);
+    newER = transformStringRes(oldER);
   } else if (oldER && !Array.isArray(oldER)) {
-    const customER = transformCustomTrait(oldER.custom);
+    let customER = transformStringRes(oldER.custom);
+    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.amount !== 0);
 
-    const valueER =
-      oldER.value
-        ?.reduce((arr, e) => {
-          if (!e.operator || e.types?.length > 1) {
-            arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
-          } else {
-            delete e.operator; // Remove operator, not used anymore
-            arr.push(e);
-          }
-          return arr;
-        }, [])
-        .filter((e) => e.types[0]) ?? [];
+    const valueER = transformArrayRes(oldER.value);
 
-    updateData["system.traits.eres"] = [...valueER, ...customER];
+    newER = [...valueER, ...customER];
+  }
+
+  // Common finalization and cleanup
+  if (newDR) {
+    updateData["system.traits.dr"] = cleanTypes(newDR)
+      // Scrap DR with zero amount
+      .filter((e) => e.amount);
+  }
+
+  if (newER) {
+    updateData["system.traits.eres"] = cleanTypes(newER)
+      // Scrap ER that doesn't do anything or has no types
+      .filter((e) => e.amount && e.types[0]);
   }
 }
 
