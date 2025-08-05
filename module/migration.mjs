@@ -983,7 +983,6 @@ function migrateActorSystemData(actorData, updateData, token, actor) {
   _migrateActorDefenseAbility(actorData, updateData);
   _migrateActorSpellbookUsage(actorData, updateData);
   _migrateActorNullValues(actorData, updateData);
-  _migrateActorSpellbookDomainSlots(actorData, updateData);
   _migrateActorStatures(actorData, updateData);
   _migrateActorInitAbility(actorData, updateData);
   _migrateActorChangeRevamp(actorData, updateData);
@@ -1139,7 +1138,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemFlags(itemData, updateData);
   _migrateItemArrayTypes(itemData, updateData);
   _migrateFlagsArrayToObject(itemData, updateData);
-  _migrateWeaponImprovised(itemData, updateData);
   _migrateItemSpellDescription(itemData, updateData);
   _migrateSpellDivineFocus(itemData, updateData);
   _migrateWeaponCategories(itemData, updateData);
@@ -1160,7 +1158,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateLootEquip(itemData, updateData);
   await _migrateItemLinks(itemData, updateData, { item, actor });
   _migrateItemProficiencies(itemData, updateData);
-  _migrateItemNotes(itemData, updateData);
   _migrateScriptCalls(itemData, updateData);
   _migrateItemActionToActions(itemData, updateData, { item, actor });
   _migrateItemChargeCost(itemData, updateData);
@@ -1480,21 +1477,14 @@ function _migrateActorSpeed(ent, updateData) {
 }
 
 function _migrateActorSpellbookSlots(ent, updateData) {
-  for (const spellbookSlot of Object.keys(
-    foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {}
-  )) {
-    if (
-      foundry.utils.getProperty(ent.system, `attributes.spells.spellbooks.${spellbookSlot}.autoSpellLevels`) == null
-    ) {
-      updateData[`system.attributes.spells.spellbooks.${spellbookSlot}.autoSpellLevels`] = true;
-    }
-
+  const books = foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {};
+  for (const bookId of Object.keys(books)) {
     for (let a = 0; a < 10; a++) {
-      const baseKey = `system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.base`;
+      const baseKey = `system.attributes.spells.spellbooks.${bookId}.spells.spell${a}.base`;
       const base = foundry.utils.getProperty(ent, baseKey);
 
       if (base === undefined) {
-        const maxKey = `system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.max`;
+        const maxKey = `system.attributes.spells.spellbooks.${bookId}.spells.spell${a}.max`;
         const max = foundry.utils.getProperty(ent, maxKey);
         if (typeof max === "number" && max > 0) {
           updateData[baseKey] = max.toString();
@@ -1505,7 +1495,7 @@ function _migrateActorSpellbookSlots(ent, updateData) {
           if (newBase !== base) updateData[baseKey] = newBase;
         } else {
           // Remove pointless default value not present in new actors either
-          updateData[`system.attributes.spells.spellbooks.${spellbookSlot}.spells.spell${a}.-=base`] = null;
+          updateData[`system.attributes.spells.spellbooks.${bookId}.spells.spell${a}.-=base`] = null;
         }
       }
     }
@@ -1545,26 +1535,26 @@ function _migrateActorSpellbookPrep(actorData, updateData) {
  * @param {Actor} actor - Actor document
  */
 function _migrateActorSpellbookKind(actorData, updateData, actor) {
-  for (const [bookId, book] of Object.entries(
-    foundry.utils.getProperty(actorData.system, "attributes.spells.spellbooks") || {}
-  )) {
-    if (book.kind === undefined && book.inUse) {
-      // Attempt to get data from class
-      const castingClass =
-        !!book.class && book.class !== "_hd" ? actor.itemTypes.class.find((i) => i.system.tag === book.class) : null;
-      let kind = castingClass?.system.casting?.spells;
+  const books = foundry.utils.getProperty(actorData.system, "attributes.spells.spellbooks") || {};
+  for (const [bookId, book] of Object.entries(books)) {
+    if (!book.inUse) continue;
+    if (book.kind !== undefined) continue;
 
-      if (!kind) {
-        // Attempt to determine kind without access to source class
-        kind = "arcane"; // Default to arcane if all else fails
-        if (book.arcaneSpellFailure) kind = "arcane";
-        else if (book.psychic) kind = "psychic";
-        else if (book.spellPreparationMode === "prepared" && book.ability === "int") kind = "alchemy";
-        else if (book.class !== "_hd") kind = "divine";
-      }
+    // Attempt to get data from class
+    const castingClass =
+      !!book.class && book.class !== "_hd" ? actor.itemTypes.class.find((i) => i.system.tag === book.class) : null;
+    let kind = castingClass?.system.casting?.spells;
 
-      updateData[`system.attributes.spells.spellbooks.${bookId}.kind`] = kind;
+    if (!kind) {
+      // Attempt to determine kind without access to source class
+      kind = "arcane"; // Default to arcane if all else fails
+      if (book.arcaneSpellFailure) kind = "arcane";
+      else if (book.psychic) kind = "psychic";
+      else if (book.spellPreparationMode === "prepared" && book.ability === "int") kind = "alchemy";
+      else if (book.class !== "_hd") kind = "divine";
     }
+
+    updateData[`system.attributes.spells.spellbooks.${bookId}.kind`] = kind;
   }
 }
 
@@ -1684,16 +1674,6 @@ function _migrateItemArrayTypes(ent, updateData) {
   }
 }
 
-function _migrateWeaponImprovised(ent, updateData) {
-  if (ent.type !== "weapon") return;
-
-  const value = foundry.utils.getProperty(ent.system, "weaponType");
-  if (value === "improv") {
-    updateData["system.weaponType"] = "misc";
-    updateData["system.properties.imp"] = true;
-  }
-}
-
 // Migrates the weird .shortDescription back to .description.value
 // Added with PF1 v10
 function _migrateItemSpellDescription(itemData, updateData) {
@@ -1720,11 +1700,19 @@ function _migrateWeaponCategories(ent, updateData) {
   // Change category
   const type = ent.system.weaponType;
   if (type === "misc") {
-    updateData["system.weaponType"] = "misc";
+    updateData["system.subType"] = "misc";
     updateData["system.weaponSubtype"] = "other";
   } else if (type === "splash") {
-    updateData["system.weaponType"] = "misc";
+    updateData["system.subType"] = "misc";
     updateData["system.weaponSubtype"] = "splash";
+  } else if (type === "improv") {
+    updateData["system.subType"] = "misc";
+    updateData["system.weaponSubtype"] = "other";
+    updateData["system.properties.imp"] = true;
+  }
+
+  if (type) {
+    updateData["system.-=weaponType"] = null;
   }
 
   const changeProp = ["simple", "martial", "exotic"].includes(type);
@@ -1763,21 +1751,32 @@ function _migrateWeaponCategories(ent, updateData) {
 function _migrateArmorCategories(ent, updateData) {
   if (ent.type !== "equipment") return;
 
-  const oldType = foundry.utils.getProperty(ent.system, "armor.type");
-  if (oldType == null) return;
+  const oldType = ent.system.armor?.type;
+  if (oldType == undefined) return;
 
-  if (oldType === "clothing") {
-    updateData["system.equipmentType"] = "misc";
-    updateData["system.equipmentSubtype"] = "clothing";
-  } else if (oldType === "shield") {
-    updateData["system.equipmentType"] = "shield";
-    updateData["system.equipmentSubtype"] = "lightShield";
-  } else if (oldType === "misc") {
-    updateData["system.equipmentType"] = "misc";
-    updateData["system.equipmentSubtype"] = "wondrous";
-  } else if (["light", "medium", "heavy"].includes(oldType)) {
-    updateData["system.equipmentType"] = "armor";
-    updateData["system.equipmentSubtype"] = `${oldType}Armor`;
+  switch (oldType) {
+    case "clothing":
+      updateData["system.subType"] = "clothing";
+      updateData["system.slot"] = "clothing";
+      updateData["system.equipmentSubtype"] = "";
+      break;
+    case "shield":
+      updateData["system.subType"] = "shield";
+      updateData["system.equipmentSubtype"] = "lightShield";
+      break;
+    case "misc":
+      updateData["system.subType"] = "wondrous";
+      if (!ent.system.slot) {
+        updateData["system.slot"] = "slotless";
+      }
+      updateData["system.equipmentSubtype"] = "";
+      break;
+    case "light":
+    case "medium":
+    case "heavy":
+      updateData["system.subType"] = "armor";
+      updateData["system.equipmentSubtype"] = `${oldType}Armor`;
+      break;
   }
 
   updateData["system.armor.-=type"] = null;
@@ -1901,7 +1900,8 @@ function _migrateSpellSubschool(item, updateData) {
 
 function _migrateItemDefaultAmmo(itemData, updateData) {
   const ammoId = itemData.flags?.pf1?.defaultAmmo;
-  if (!ammoId) return;
+  if (ammoId === undefined) return;
+
   if (!itemData.system?.ammo?.default) {
     updateData["system.ammo.default"] = ammoId;
   }
@@ -1957,7 +1957,7 @@ function _migrateItemDurability(itemData, updateData) {
 function _migrateItemSize(ent, updateData) {
   // Convert custom sizing in weapons
   if (ent.type === "weapon") {
-    const wdSize = foundry.utils.getProperty(ent.system, "weaponData.size");
+    const wdSize = ent.system.weaponData?.size;
     if (wdSize) {
       // Move old
       updateData["system.size"] = wdSize;
@@ -2228,7 +2228,10 @@ function _migrateSpellPreparation(itemData, updateData, { item = null } = {}) {
 }
 
 function _migrateLootEquip(ent, updateData) {
-  if (ent.type === "loot" && typeof ent.system.equipped !== "boolean") {
+  if (ent.type !== "loot") return;
+  if (ent.system.equipped === undefined) return;
+
+  if (typeof ent.system.equipped !== "boolean") {
     updateData["system.equipped"] = false;
   }
 }
@@ -2336,20 +2339,6 @@ function _migrateItemProficiencies(item, updateData) {
   }
 }
 
-function _migrateItemNotes(ent, updateData) {
-  const list = ["system.attackNotes", "system.effectNotes"];
-  for (const k of list) {
-    const value = foundry.utils.getProperty(ent, k);
-    const hasValue = foundry.utils.hasProperty(ent, k);
-    if (hasValue && !(value instanceof Array)) {
-      updateData[k] = [];
-      if (typeof value === "string" && value.length > 0) {
-        updateData[k] = value.trim().split(/[\n\r]/);
-      }
-    }
-  }
-}
-
 /**
  * @remarks
  * - Exposed in API solely to provide for system tests.
@@ -2425,8 +2414,17 @@ export function _migrateItemActionToActions(itemData, updateData, { actor, item 
   }
 
   // Clean out old attack and effect notes
-  if (itemData.system.attackNotes !== undefined) updateData["system.-=attackNotes"] = null;
-  if (itemData.system.effectNotes !== undefined) updateData["system.-=effectNotes"] = null;
+  for (const k of ["attackNotes", "effectNotes"]) {
+    if (itemData.system[k] !== undefined) updateData[`system.-=${k}`] = null;
+    const value = actionData[k];
+    if (typeof value !== "string") continue;
+
+    if (value.length > 0) {
+      actionData[k] = value.trim().split(/[\n\r]/);
+    } else {
+      delete actionData[k];
+    }
+  }
 
   updateData["system.actions"] = [new pf1.components.ItemAction(actionData).toObject()];
 }
@@ -2438,12 +2436,12 @@ function _migrateScriptCalls(item, updateData) {
   // Clear out unused name and image for linked macros.
   const scripts = foundry.utils.deepClone(item.system.scriptCalls);
   for (const script of scripts) {
-    if (script.type == "macro") {
-      if (script.name || script.img) {
-        script.name = "";
-        script.img = "";
-        updated = true;
-      }
+    if (script.type !== "macro") continue;
+
+    if (script.name || script.img) {
+      script.name = "";
+      script.img = "";
+      updated = true;
     }
   }
 
@@ -2461,18 +2459,18 @@ function _migrateScriptCalls(item, updateData) {
 function _migrateItemLearnedAt(item, updateData) {
   const learnedAt = item.system.learnedAt ?? {};
   for (const [category, value] of Object.entries(learnedAt)) {
-    if (Array.isArray(value)) {
-      updateData[`system.learnedAt.${category}`] = value.reduce((learned, [classId, level]) => {
-        // Skip invalid entries
-        if (typeof classId !== "string" || classId.length == 0) return learned;
-        // Split combined entries and transform them to object format
-        for (let clsId of classId.split("/")) {
-          clsId = clsId.trim().replace(".", "-"); // Sanitize
-          if (clsId) learned[clsId] = level;
-        }
-        return learned;
-      }, {});
-    }
+    if (!Array.isArray(value)) continue;
+
+    updateData[`system.learnedAt.${category}`] = value.reduce((learned, [classId, level]) => {
+      // Skip invalid entries
+      if (typeof classId !== "string" || classId.length == 0) return learned;
+      // Split combined entries and transform them to object format
+      for (let clsId of classId.split("/")) {
+        clsId = clsId.trim().replace(".", "-"); // Sanitize
+        if (clsId) learned[clsId] = level;
+      }
+      return learned;
+    }, {});
   }
 }
 
@@ -2661,7 +2659,7 @@ function _migrateActionExtraAttacks(action, itemData) {
     if (!action.extraAttacks.formula?.count) delete action.extraAttacks?.formula?.count;
     if (!action.extraAttacks.formula?.bonus) delete action.extraAttacks?.formula?.bonus;
     if (!action.extraAttacks.formula?.label) delete action.extraAttacks?.formula?.label;
-    if (!(action.extraAttacks.manual?.length > 0)) delete action.extraAttacks?.manual;
+    if (!action.extraAttacks.manual?.length) delete action.extraAttacks?.manual;
   }
 
   if (foundry.utils.isEmpty(action.extraAttacks.formula)) {
@@ -2767,20 +2765,8 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
     }
 
     for (const modifier of conditional.modifiers) {
-      // Create modifier ID
+      // Ensure ID is present
       modifier._id ??= foundry.utils.randomID(16);
-
-      let reResult;
-      // Convert modifier subtarget
-      if ((reResult = modifier.subTarget?.match(/^attack\.([0-9]+)/))) {
-        modifier.subTarget = `attack_${reResult[1]}`;
-      }
-
-      // Remove excess sheet data that was previously incorrectly added
-      delete modifier.targets;
-      delete modifier.subTargets;
-      delete modifier.conditionalModifierTypes;
-      delete modifier.conditionalCritical;
 
       // Convert modifier damage type
       if (modifier.target === "damage" && !modifier.damageType?.length && modifier.type) {
@@ -2788,9 +2774,12 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
         if (!modifier.damageType.length) modifier.damageType = modifier.type.split(";");
         modifier.type = "";
       }
-
-      pf1.components.ItemConditionalModifier.pruneData(modifier);
     }
+
+    // Handle most modifications and pruning through datamodel
+    conditional.modifiers = conditional.modifiers.map((m) =>
+      new pf1.components.ItemConditionalModifier(m).toObject(true, true)
+    );
   }
 
   // Filter through the datamodel
@@ -2861,16 +2850,6 @@ function _migrateActorNullValues(ent, updateData) {
     if (v === null) {
       updateData[k] = 0;
     }
-  }
-}
-
-function _migrateActorSpellbookDomainSlots(ent, updateData) {
-  const spellbooks = foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {};
-
-  for (const [k, b] of Object.entries(spellbooks)) {
-    if (b.domainSlotValue !== undefined) continue;
-    const key = `system.attributes.spells.spellbooks.${k}.domainSlotValue`;
-    updateData[key] = 1;
   }
 }
 
@@ -2946,21 +2925,21 @@ function _migrateActorChangeRevamp(ent, updateData) {
 
   // Remove derived data
   const derivedKeys = {
-    "system.attributes.hp.max": "attributes.hp.-=max",
-    "system.attributes.ac.normal.total": "attributes.ac.normal.-=total",
-    "system.attributes.ac.touch.total": "attributes.ac.touch.-=total",
-    "system.attributes.ac.flatFooted.total": "attributes.ac.flatFooted.-=total",
-    "system.attributes.cmd.total": "attributes.cmd.-=total",
-    "system.attributes.cmd.flatFootedTotal": "attributes.cmd.-=flatFootedTotal",
-    "system.attributes.sr.total": "attributes.sr.-=total",
-    "system.attributes.init.total": "attributes.init.-=total",
+    "attributes.hp.max": "attributes.hp.-=max",
+    "attributes.ac.normal.total": "attributes.ac.normal.-=total",
+    "attributes.ac.touch.total": "attributes.ac.touch.-=total",
+    "attributes.ac.flatFooted.total": "attributes.ac.flatFooted.-=total",
+    "attributes.cmd.total": "attributes.cmd.-=total",
+    "attributes.cmd.flatFootedTotal": "attributes.cmd.-=flatFootedTotal",
+    "attributes.sr.total": "attributes.sr.-=total",
+    "attributes.init.total": "attributes.init.-=total",
   };
 
-  Object.entries(derivedKeys).forEach(([key, updateKey]) => {
-    if (foundry.utils.getProperty(ent, key) !== undefined) {
+  for (const [key, updateKey] of Object.entries(derivedKeys)) {
+    if (foundry.utils.getProperty(ent.system, key) !== undefined) {
       updateData["system." + updateKey] = null;
     }
-  });
+  }
 }
 
 function _migrateActorInvaliddSkills(actor, updateData) {
@@ -3005,64 +2984,64 @@ function _migrateCarryBonus(ent, updateData) {
     if (bonus !== undefined) {
       bonus = bonus || 0;
       updateData["system.details.carryCapacity.bonus.user"] = bonus;
+      updateData["system.abilities.str.-=carryBonus"] = null;
     }
-    updateData["system.abilities.str.-=carryBonus"] = null;
   }
+
   if (foundry.utils.getProperty(ent.system, "details.carryCapacity.multiplier.user") === undefined) {
     let mult = foundry.utils.getProperty(ent.system, "abilities.str.carryMultiplier");
     if (mult !== undefined) {
       mult = mult || 1;
       updateData["system.details.carryCapacity.multiplier.user"] = mult - 1;
+      updateData["system.abilities.str.-=carryMultiplier"] = null;
     }
-    updateData["system.abilities.str.-=carryMultiplier"] = null;
   }
 }
 
 function _migrateActorInvalidNumbers(ent, updateData) {
   // Convert to integers
   const convertToInt = [
-    "system.details.xp.value",
-    "system.currency.pp",
-    "system.currency.gp",
-    "system.currency.sp",
-    "system.currency.cp",
-    "system.altCurrency.pp",
-    "system.altCurrency.gp",
-    "system.altCurrency.sp",
-    "system.altCurrency.cp",
+    "details.xp.value",
+    "currency.pp",
+    "currency.gp",
+    "currency.sp",
+    "currency.cp",
+    "altCurrency.pp",
+    "altCurrency.gp",
+    "altCurrency.sp",
+    "altCurrency.cp",
   ];
+
   for (const key of convertToInt) {
-    const oldValue = foundry.utils.getProperty(ent, key);
+    const oldValue = foundry.utils.getProperty(ent.system, key);
     if (oldValue === undefined) continue;
-    if (typeof oldValue === "string") {
-      const value = parseInt(oldValue ?? 0);
-      if (oldValue !== value) {
-        updateData[key] = value;
-      }
+    if (typeof oldValue !== "string") continue;
+
+    const value = parseInt(oldValue || 0);
+    if (oldValue !== value) {
+      updateData[key] = value;
     }
   }
 }
 
 function _migrateSpellbookUsage(ent, updateData) {
-  const usedSpellbooks = ent.items
-    .filter((i) => i.type === "spell")
-    .reduce((cur, i) => {
-      if (!i.system.spellbook) return cur;
-      if (cur.includes(i.system.spellbook)) return cur;
-      cur.push(i.system.spellbook);
-      return cur;
-    }, []);
+  const spells = ent.items.filter((i) => i.type === "spell");
+  const usedSpellbooks = new Set(spells.map((i) => i.system.spellbook || ""));
+  usedSpellbooks.delete("");
 
-  for (const bookKey of usedSpellbooks) {
-    const path = `system.attributes.spells.spellbooks.${bookKey}.inUse`;
-    if (foundry.utils.getProperty(ent, path) !== true) {
-      updateData[path] = true;
+  for (const bookId of usedSpellbooks) {
+    const bookPath = `system.attributes.spells.spellbooks.${bookId}`;
+    const book = foundry.utils.getProperty(ent, bookPath);
+    if (!book) continue;
+
+    if (book.inUse !== true) {
+      updateData[`system.attributes.spells.spellbooks.${bookId}.inUse`] = true;
     }
   }
 }
 
+// Migrate HP, Wounds and Vigor values from absolutes to relatives, which is a change in 0.80.16
 function _migrateActorHP(ent, updateData) {
-  // Migrate HP, Wounds and Vigor values from absolutes to relatives, which is a change in 0.80.16
   for (const k of ["system.attributes.hp", "system.attributes.wounds", "system.attributes.vigor"]) {
     const value = foundry.utils.getProperty(ent, `${k}.value`);
 
@@ -3071,8 +3050,8 @@ function _migrateActorHP(ent, updateData) {
       const max = foundry.utils.getProperty(ent, `${k}.max`) ?? 0;
       updateData[`${k}.offset`] = (value ?? 0) - max;
     }
-    // Value is no longer used if it exists
 
+    // Value is no longer used if it exists
     if (value !== undefined) {
       updateData[`${k}.-=value`] = null;
     }
@@ -3156,6 +3135,11 @@ function _migrateActorSubskillData(actor, updateData) {
   }
 }
 
+/**
+ * @param {*} ent
+ * @param {*} updateData
+ * @since PF1 vNEXT
+ */
 function _migrateActorDRandER(ent, updateData) {
   const oldDR = ent.system.traits?.dr;
   const oldER = ent.system.traits?.eres;
@@ -3483,16 +3467,16 @@ function _migrateContainerPrice(item, updateData) {
 
 function _migrateContainerReduction(item, updateData) {
   if (item.type !== "container") return;
-  if (item.system.weightReduction !== undefined) {
-    updateData["system.weight.reduction.percent"] = item.system.weightReduction;
-    updateData["system.-=weightReduction"] = null;
-  }
+  if (item.system.weightReduction === undefined) return;
+
+  updateData["system.weight.reduction.percent"] = item.system.weightReduction;
+  updateData["system.-=weightReduction"] = null;
 }
 
 function _migrateItemType(ent, updateData) {
   const type = ent.type;
   const oldType = ent.system[`${type}Type`];
-  if (oldType == null) return;
+  if (oldType === undefined) return;
   updateData["system.subType"] = oldType;
   updateData[`system.-=${type}Type`] = null;
 }

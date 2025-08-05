@@ -227,6 +227,14 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   }
 
   static migrateData(source) {
+    if (!source) return;
+
+    // Convert subtarget
+    const reResult = source.subTarget?.match(/^attack\.([0-9]+)/);
+    if (reResult) {
+      source.subTarget = `attack_${reResult[1]}`;
+    }
+
     if (source.damageType && !Array.isArray(source.damageType)) {
       const custom =
         source.damageType.custom
