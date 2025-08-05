@@ -28,6 +28,7 @@ People and credits are listed in no particular order.
 - [Nauseated](https://game-icons.net/1x1/lorc/vomiting.html)
 - [Paralyzed](https://game-icons.net/1x1/lorc/deadly-strike.html)
 - [Punch Blast](https://game-icons.net/1x1/lorc/punch-blast.html)
+- [Magnifying Glass](https://game-icons.net/1x1/lorc/magnifying-glass.html)
 - [Quill and Ink](https://game-icons.net/1x1/lorc/quill-ink.html)
 - [Shaken](https://game-icons.net/1x1/lorc/suspicious.html)
 - [Staggered](https://game-icons.net/1x1/lorc/two-shadows.html)
