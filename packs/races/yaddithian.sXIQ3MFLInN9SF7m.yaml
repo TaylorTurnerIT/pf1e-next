@@ -25,43 +25,7 @@ system:
       type: base
     - _id: 7qtnx2wd
       formula: '2'
-      target: skill.kar
-      type: racial
-    - _id: kygc6jl6
-      formula: '2'
-      target: skill.kdu
-      type: racial
-    - _id: 3v7zg6h2
-      formula: '2'
-      target: skill.ken
-      type: racial
-    - _id: hrijl2vg
-      formula: '2'
-      target: skill.kge
-      type: racial
-    - _id: 54pugikv
-      formula: '2'
-      target: skill.khi
-      type: racial
-    - _id: adiosrlh
-      formula: '2'
-      target: skill.klo
-      type: racial
-    - _id: tz278l3k
-      formula: '2'
-      target: skill.kna
-      type: racial
-    - _id: olntu3vg
-      formula: '2'
-      target: skill.kno
-      type: racial
-    - _id: jf5ajvcz
-      formula: '2'
-      target: skill.kpl
-      type: racial
-    - _id: krw4yj6d
-      formula: '2'
-      target: skill.kre
+      target: skill.knowledge
       type: racial
     - _id: 49umhs7d
       formula: '2'

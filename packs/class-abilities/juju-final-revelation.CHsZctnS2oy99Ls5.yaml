@@ -37,43 +37,7 @@ system:
       type: insight
     - _id: EqQmdVpk
       formula: '@abilities.cha.mod'
-      target: skill.kar
-      type: insight
-    - _id: OHvZSscI
-      formula: '@abilities.cha.mod'
-      target: skill.kdu
-      type: insight
-    - _id: ieRxPK8G
-      formula: '@abilities.cha.mod'
-      target: skill.ken
-      type: insight
-    - _id: 1Jpm4hXQ
-      formula: '@abilities.cha.mod'
-      target: skill.kge
-      type: insight
-    - _id: 7QoLRnPE
-      formula: '@abilities.cha.mod'
-      target: skill.khi
-      type: insight
-    - _id: CMTp8YX0
-      formula: '@abilities.cha.mod'
-      target: skill.klo
-      type: insight
-    - _id: DkYHeCS4
-      formula: '@abilities.cha.mod'
-      target: skill.kna
-      type: insight
-    - _id: 93Q4rtne
-      formula: '@abilities.cha.mod'
-      target: skill.kno
-      type: insight
-    - _id: asQpySpa
-      formula: '@abilities.cha.mod'
-      target: skill.kpl
-      type: insight
-    - _id: BFkCRU3Y
-      formula: '@abilities.cha.mod'
-      target: skill.kre
+      target: skill.knowledge
       type: insight
   description:
     value: >-

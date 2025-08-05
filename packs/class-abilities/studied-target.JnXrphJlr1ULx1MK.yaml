@@ -19,25 +19,7 @@ system:
   contextNotes:
     - target: skill.blf
       text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kar
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kdu
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.ken
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kge
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.khi
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.klo
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kna
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kno
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kpl
-      text: +[[floor(@class.level / 5) + 1]] against studied target
-    - target: skill.kre
+    - target: skill.knowledge
       text: +[[floor(@class.level / 5) + 1]] against studied target
     - target: skill.per
       text: +[[floor(@class.level / 5) + 1]] against studied target
