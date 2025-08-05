@@ -989,7 +989,7 @@ function migrateActorSystemData(actorData, updateData, token, actor) {
   _migrateActorChangeRevamp(actorData, updateData);
   _migrateActorCMBRevamp(actorData, updateData);
   _migrateCarryBonus(actorData, updateData);
-  _migrateBuggedValues(actorData, updateData);
+  _migrateActorInvalidNumbers(actorData, updateData);
   _migrateSpellbookUsage(actorData, updateData);
   _migrateActorHP(actorData, updateData);
   _migrateActorSenses(actorData, updateData, token);
@@ -3017,7 +3017,7 @@ function _migrateCarryBonus(ent, updateData) {
   }
 }
 
-function _migrateBuggedValues(ent, updateData) {
+function _migrateActorInvalidNumbers(ent, updateData) {
   // Convert to integers
   const convertToInt = [
     "system.details.xp.value",
@@ -3031,10 +3031,13 @@ function _migrateBuggedValues(ent, updateData) {
     "system.altCurrency.cp",
   ];
   for (const key of convertToInt) {
-    const oldValue = foundry.utils.getProperty(ent, key),
-      value = parseInt(oldValue ?? 0);
-    if (oldValue !== value) {
-      updateData[key] = value;
+    const oldValue = foundry.utils.getProperty(ent, key);
+    if (oldValue === undefined) continue;
+    if (typeof oldValue === "string") {
+      const value = parseInt(oldValue ?? 0);
+      if (oldValue !== value) {
+        updateData[key] = value;
+      }
     }
   }
 }
