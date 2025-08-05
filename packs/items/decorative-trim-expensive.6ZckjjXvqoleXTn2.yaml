@@ -1,0 +1,26 @@
+_id: 6ZckjjXvqoleXTn2
+_key: '!items!6ZckjjXvqoleXTn2'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/commodities/cloth/ribbon-bolt-blue.webp
+name: Decorative Trim, expensive
+system:
+  description:
+    value: >-
+      <p>This decorative set of collars, cuffs, and trim pieces attaches to
+      otherwise plain clothes. Frequent travelers, such as merchants or
+      entertainers, use trim to blend in with the local styles without buying a
+      new wardrobe. A traveling noble keeps extra sets for use by temporary
+      staff and loaned guards.</p>
+  equipmentSubtype: ''
+  equipped: false
+  hp:
+    base: 10
+  price: 50
+  slot: clothing
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
+type: equipment

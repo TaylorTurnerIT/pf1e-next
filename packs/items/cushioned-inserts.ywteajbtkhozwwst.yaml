@@ -1,19 +1,28 @@
 _id: ywteajbtkhozwwst
 _key: '!items!ywteajbtkhozwwst'
 _stats:
-  coreVersion: '12.343'
-img: systems/pf1/icons/items/inventory/dice.jpg
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/feet/shoes-collared-leather-blue.webp
 name: Cushioned Inserts
 system:
+  contextNotes:
+    - target: conChecks
+      text: +[[1]] to avoid nonlethal damage from a forced march
   description:
     value: >-
       <p>These rubber boot or shoe inserts cushion your feet and improve your
       gait, granting you a +1 <em>circumstance bonus</em> on
       <em>Constitution</em> checks to continue running and to avoid
       <em>nonlethal damage</em> from a forced march.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 0.5
-  subType: gear
-type: loot
+  slot: clothing
+  sources:
+    - id: PZO1140
+      pages: '243'
+  subType: clothing
+type: equipment

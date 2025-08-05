@@ -1,10 +1,16 @@
 _id: gohphqpkgmhnkniz
 _key: '!items!gohphqpkgmhnkniz'
 _stats:
-  coreVersion: '12.343'
-img: icons/equipment/chest/breastplate-layered-steel.webp
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/tools/nautical/diving-helmet.webp
 name: Diving Suit
 system:
+  changes:
+    - _id: WVex5L8b
+      formula: '1'
+      target: skill.swm
+      type: circumstance
   description:
     value: >-
       <p>This one-piece suit of clothing reduces one's drag in the water, making
@@ -14,14 +20,16 @@ system:
       or with cumbersome gear (such as a backpack, large weapons, and so on).
       Damage to the suit (such as from several rounds of combat against slashing
       and piercing attacks) negates the suit's bonus until it is repaired.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 10
+  slot: clothing
   sources:
     - id: PZO1123
       pages: '89'
-  subType: gear
+  subType: clothing
   weight:
     value: 2
-type: loot
+type: equipment

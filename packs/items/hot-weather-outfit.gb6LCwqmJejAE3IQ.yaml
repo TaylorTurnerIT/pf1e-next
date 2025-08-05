@@ -1,9 +1,10 @@
 _id: gb6LCwqmJejAE3IQ
 _key: '!items!gb6LCwqmJejAE3IQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
-name: Outfit, Hot Weather
+name: Hot Weather Outfit
 system:
   armor:
     material:

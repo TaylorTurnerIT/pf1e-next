@@ -1,29 +1,29 @@
 _id: YrttT8JIjpP3nmgv
 _key: '!items!YrttT8JIjpP3nmgv'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/collar-rough-stone-cubes.webp
 name: Fashionable accessories
 system:
   description:
     value: >-
-      <p><strong>Category</strong> Clothing</p><h3>Description</h3><p>These
-      accessories allow a courtier’s, entertainer’s, or noble’s outfit to match
-      the height of style in a particular city for 2d4 months. You gain a +2
-      circumstance bonus on Diplomacy checks to make requests of denizens of
-      that city while wearing the accessories and an appropriate outfit. The
+      <p>These accessories allow a courtier’s, entertainer’s, or noble’s outfit
+      to match the height of style in a particular city for 2d4 months. You gain
+      a +2 circumstance bonus on Diplomacy checks to make requests of denizens
+      of that city while wearing the accessories and an appropriate outfit. The
       bonus also applies on Bluff and Disguise checks to convince others that
       you hail from that city.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 20
+  slot: clothing
   sources:
     - id: PZO9460
       pages: '13'
-  subType: gear
-  tags:
-    - Clothing
+  subType: clothing
   weight:
     value: 5
-type: loot
+type: equipment

@@ -1,9 +1,10 @@
 _id: nuzdbuwlphkhtvtz
 _key: '!items!nuzdbuwlphkhtvtz'
 _stats:
-  coreVersion: '12.343'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Cape, Billow
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/back/cape-layered-blue.webp
+name: Billow Cape
 system:
   description:
     value: >-
@@ -18,13 +19,16 @@ system:
       construction of this cape, only Small or smaller billow capes function
       properly. Larger billow capes take all the penalties resulting from high
       winds, but grant none of the benefits when the wearer falls.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 100
+  slot: clothing
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '65'
+  subType: clothing
   weight:
     value: 4
-type: loot
+type: equipment

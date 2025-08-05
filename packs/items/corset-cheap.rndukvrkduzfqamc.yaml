@@ -1,0 +1,31 @@
+_id: rndukvrkduzfqamc
+_key: '!items!rndukvrkduzfqamc'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/chest/robe-layered-red.webp
+name: Corset, cheap
+system:
+  description:
+    value: >-
+      <p>Sewn-in boning and laces allow this bodice to adjust your waist size in
+      a way considered alluring by some cultures. The restrictive nature of this
+      garment makes it a poor choice for combat or other athletic exertions, but
+      you can easily conceal a thin knife in the corset's boning. The price
+      varies greatly depending on the corset's quality; the cheapest corsets are
+      made of simple cloth and cost mere silver pieces, while the most expensive
+      feature silk brocade and are decorated with pearls or other costly
+      adornments.</p>
+  equipmentSubtype: ''
+  equipped: false
+  hp:
+    base: 10
+  price: 0.1
+  slot: clothing
+  sources:
+    - id: PZO9481
+      pages: '20'
+  subType: clothing
+  weight:
+    value: 3
+type: equipment

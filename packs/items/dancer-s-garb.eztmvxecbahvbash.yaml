@@ -1,11 +1,13 @@
 _id: eztmvxecbahvbash
 _key: '!items!eztmvxecbahvbash'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/vest-leather-pink.webp
 name: Dancer's Garb
 system:
   description:
+    instructions: <p>Add +[[2]] for perform (dance) skill after dragged to actor</p>
     value: >-
       <p>This combination of loose-fitting sashes, veils, and ornamentation
       accentuates a dancer's form and movements.</p><p>Dancer's garb provides a
@@ -13,16 +15,16 @@ system:
       to that provided by masterwork instruments for other <em>Perform</em>
       skills, but does not grant this benefit when worn with armor or other
       concealing clothing.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 100
+  slot: clothing
   sources:
     - id: PZO9481
       pages: '29'
-  subType: gear
-  tags:
-    - Clothing
+  subType: clothing
   weight:
     value: 5
-type: loot
+type: equipment

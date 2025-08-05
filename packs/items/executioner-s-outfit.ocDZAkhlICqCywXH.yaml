@@ -1,9 +1,10 @@
 _id: ocDZAkhlICqCywXH
 _key: '!items!ocDZAkhlICqCywXH'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cowl.jpg
-name: Outfit, Executioner's
+name: Executioner's Outfit
 system:
   armor:
     material:

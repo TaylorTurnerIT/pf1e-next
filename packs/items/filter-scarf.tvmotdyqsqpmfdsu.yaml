@@ -1,9 +1,9 @@
 _id: tvmotdyqsqpmfdsu
 _key: '!items!tvmotdyqsqpmfdsu'
 _stats:
-  coreVersion: '12.343'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Scarf, Filter
+  coreVersion: '13.346'
+img: icons/equipment/head/hood-purple-mask.webp
+name: Filter Scarf
 system:
   contextNotes:
     - target: allSavingThrows
@@ -12,8 +12,6 @@ system:
         require breathing
   description:
     value: >-
-      <p><b>Price</b> 5 gp; <b>Weight</b> -</p>
-
       <p>Made of heavy material, this <em>scarf</em> filters out dust, sand,
       smoke, and other airborne contaminants. When worn over your nose and
       mouth, this <em>scarf</em> grants you a +1 <em>resistance bonus</em> on
@@ -23,5 +21,8 @@ system:
   hp:
     base: 10
   price: 5
+  sources:
+    - id: PZO1140
+      pages: '243'
   subType: gear
 type: loot

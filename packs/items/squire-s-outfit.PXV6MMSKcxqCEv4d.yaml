@@ -1,9 +1,10 @@
 _id: PXV6MMSKcxqCEv4d
 _key: '!items!PXV6MMSKcxqCEv4d'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-buckle.jpg
-name: Outfit, Squire's
+name: Squire's Outfit
 system:
   armor:
     material:

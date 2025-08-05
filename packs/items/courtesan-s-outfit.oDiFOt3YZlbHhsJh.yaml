@@ -1,9 +1,10 @@
 _id: oDiFOt3YZlbHhsJh
 _key: '!items!oDiFOt3YZlbHhsJh'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-pink.jpg
-name: Outfit, Courtesan's
+name: Courtesan's Outfit
 system:
   armor:
     material:

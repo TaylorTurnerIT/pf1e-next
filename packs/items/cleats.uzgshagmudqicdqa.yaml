@@ -1,7 +1,8 @@
 _id: uzgshagmudqicdqa
 _key: '!items!uzgshagmudqicdqa'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-leather-engraved-brown.webp
 name: Cleats
 system:
@@ -13,13 +14,22 @@ system:
       normally costs 2 squares for every square of movement, but with cleats it
       costs only 1.5 squares for every square. Cleats cause damage to any type
       of finished flooring.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 5
+  slot: clothing
   sources:
     - id: PZO1115
-  subType: gear
+      pages: '185'
+    - id: PZO1123
+      pages: '89'
+    - id: PZO9410
+      pages: '19'
+    - id: PZO9051
+      pages: '67'
+  subType: clothing
   weight:
     value: 2
-type: loot
+type: equipment

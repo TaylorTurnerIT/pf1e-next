@@ -1,19 +1,23 @@
 _id: pcwbfyngrrspmxkv
 _key: '!items!pcwbfyngrrspmxkv'
 _stats:
-  coreVersion: '12.343'
-img: icons/equipment/head/hood-cloth-pink-red.webp
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/back/cape-layered-brown-gold.webp
 name: Caul
 system:
   description:
     value: >-
-      <p><b>Price</b> varies; <b>Weight</b> -</p>
-
       <p>This ornate hairnet, fashioned from silk, cloth of gold, and jewels, is
       most commonly worn by royal or aristocratic women.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 10
-  subType: gear
-type: loot
+  slot: clothing
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
+type: equipment

@@ -1,7 +1,8 @@
 _id: djcqqgwwpftzjslm
 _key: '!items!djcqqgwwpftzjslm'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/waist/belt-ring-steel.webp
 name: Chain Belt
 system:
@@ -15,13 +16,16 @@ system:
       up to 30 pounds of small items. A swimming <em>undine</em> can unwrap the
       belt as <em>swift action</em> if she needs to remove it to decrease her
       weight load.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 15
+  slot: clothing
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '177'
+  subType: clothing
   weight:
     value: 0.25
-type: loot
+type: equipment

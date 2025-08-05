@@ -1,9 +1,10 @@
 _id: 69OvRQZBk0nhhpAK
 _key: '!items!69OvRQZBk0nhhpAK'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-leather.jpg
-name: Outfit, Dilettante's
+name: Dilettante's Outfit
 system:
   armor:
     material:
@@ -11,6 +12,9 @@ system:
         value: leather
       normal:
         value: leather
+  contextNotes:
+    - target: skill.slt
+      text: +[[2]] circumstance to conceal a small object on your body
   description:
     value: >-
       <p>These clothes are favored by
@@ -20,20 +24,22 @@ system:
       straps, and accessories (such as scarves, a vest, bits of rope or twine,
       and bandoleers). These items are generally mismatched, each having been
       selected as "superior" from some other set of clothing, and are rife with
-      pockets and small hidey-holes. It the wearer a +2 <em>circumstance
+      pockets and small hidey-holes. It grants the wearer a +2 <em>circumstance
       bonus</em> on
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7]{Sleight
-      of Hand} checks made to conceal a small object on her body.</p>
-
-      <p>As this outfit does not cost 10 gp or less, player characters can not
-      choose this outfit for free when first beginning play.</p>
+      of Hand} checks made to conceal a small object on her body.</p><p>As this
+      outfit does not cost 10 gp or less, player characters can not choose this
+      outfit for free when first beginning play.</p>
   hp:
     base: 10
   price: 20
   slot: clothing
   sources:
     - id: PZO1121
+      pages: '36'
   subType: clothing
+  tags:
+    - Gnome
   weight:
     value: 8
 type: equipment
