@@ -1,0 +1,37 @@
+_id: 9t3vdUAOnJICe83K
+_key: '!items!9t3vdUAOnJICe83K'
+_stats:
+  coreVersion: '13.346'
+img: icons/weapons/staves/staff-ornate-jeweled-blue.webp
+name: Metacharge
+system:
+  abilityType: ex
+  associations:
+    classes:
+      - Wizard
+  changes:
+    - _id: d3PXkJ4n
+      formula: min(floor(@class.level / 3), 1)
+      target: bonusFeats
+      type: untyped
+  contextNotes:
+    - target: skill.spl
+      text: +[[2]] when crafting an item using metamagics
+  description:
+    instructions: >-
+      <p>Change context note to appropriate craft skill instead of spellcraft,
+      if used for crafting.</p>
+    value: >-
+      <p>As an Arcanamirium crafter, you gain a bonus feat at 3rd level, which
+      must be an item creation feat or metamagic feat. You must still meet all
+      prerequisites for a bonus feat, including caster level minimums. When
+      using metamagic feats to create magic items, your skill and understanding
+      of the principles involved in the item’s creation give you a +2 bonus on
+      the skill check made to create the item.</p>
+  sources:
+    - id: PZO9414
+      pages: '28'
+  subType: classFeat
+  tags:
+    - Arcanamirium Crafter School
+type: feat
