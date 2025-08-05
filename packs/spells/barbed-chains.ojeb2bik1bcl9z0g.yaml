@@ -46,6 +46,7 @@ system:
         value: One Target
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: 83KH56FqL4OchAZ5
       ability:
         attack: _key
@@ -64,6 +65,7 @@ system:
         value: One Target
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true

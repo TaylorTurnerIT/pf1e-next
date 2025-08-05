@@ -41,6 +41,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: nBZ475gd3ehmtQna
       ability:
         attack: dex
@@ -58,6 +59,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

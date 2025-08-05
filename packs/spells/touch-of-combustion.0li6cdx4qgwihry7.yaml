@@ -52,6 +52,7 @@ system:
         value: creatures adjacent to target
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

@@ -47,6 +47,7 @@ system:
       name: Continious Damage
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true

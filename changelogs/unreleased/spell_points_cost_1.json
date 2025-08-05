@@ -1,0 +1,5 @@
+{
+  "message": "Spell point cost was set to zero for spells with zero charge cost.",
+  "type": "Compendium",
+  "issue": "4101"
+}

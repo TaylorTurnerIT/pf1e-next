@@ -37,6 +37,7 @@ system:
       name: Haunt Effect
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     divineFocus: 2
     material: true

@@ -61,6 +61,7 @@ system:
             grants a +10 bonus on this combat maneuver check.
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true

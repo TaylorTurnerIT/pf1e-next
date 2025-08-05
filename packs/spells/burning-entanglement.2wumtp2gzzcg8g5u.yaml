@@ -51,6 +51,7 @@ system:
         value: creature that begins its turn entangled
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: hvJssDKK6AGgmq0G
       actionType: spellsave
       activation:
@@ -75,6 +76,7 @@ system:
         value: creature that begins its turn in the area but is not entangled
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     divineFocus: 1
     somatic: true

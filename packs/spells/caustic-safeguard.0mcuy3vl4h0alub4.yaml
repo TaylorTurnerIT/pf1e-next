@@ -42,6 +42,7 @@ system:
         type: ref
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true

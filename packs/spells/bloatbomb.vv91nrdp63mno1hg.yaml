@@ -49,6 +49,7 @@ system:
         type: ref
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

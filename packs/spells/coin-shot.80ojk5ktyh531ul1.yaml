@@ -54,6 +54,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: MMOOI9N4CI4US31p
       ability:
         attack: dex
@@ -87,6 +88,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: B8qhMe7woc9KKG8s
       ability:
         attack: dex
@@ -116,6 +118,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: maSVBmkyNyLGbmIU
       ability:
         attack: dex
@@ -150,6 +153,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
   description:

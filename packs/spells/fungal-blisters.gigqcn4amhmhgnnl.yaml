@@ -46,6 +46,7 @@ system:
         type: fort
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
         self:
           per: charges
   components:

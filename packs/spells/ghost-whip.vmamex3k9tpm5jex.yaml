@@ -47,6 +47,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: wrIgu1Lyhz64OlSZ
       ability:
         attack: str
@@ -63,6 +64,7 @@ system:
       touch: true
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

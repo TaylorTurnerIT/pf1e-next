@@ -9,7 +9,6 @@ system:
   actions:
     - _id: 058sib0jo7n60nzi
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2
@@ -27,7 +26,6 @@ system:
     - _id: YYhdZhvUaDNj67lp
       actionType: spellsave
       activation:
-        cost: null
         type: nonaction
         unchained:
           type: nonaction
@@ -51,6 +49,7 @@ system:
         type: ref
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true

@@ -43,6 +43,7 @@ system:
         value: '20'
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   attackNotes:
     - 'Depth: [[min(3, floor(@cl / 2)) * 10]] ft'
   components:

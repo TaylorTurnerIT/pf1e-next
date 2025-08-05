@@ -34,6 +34,7 @@ system:
         value: One Creature
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     focus: true
     somatic: true

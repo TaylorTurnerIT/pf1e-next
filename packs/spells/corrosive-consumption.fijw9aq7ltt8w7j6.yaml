@@ -45,6 +45,7 @@ system:
       name: 2nd Round
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
     - _id: VhQizXGdlBtU8k26
       activation:
         type: nonaction
@@ -60,6 +61,7 @@ system:
       name: 3nd Round
       uses:
         autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true
