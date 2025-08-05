@@ -2642,13 +2642,13 @@ export class ItemPF extends ItemBasePF {
   }
 
   /** @inheritDoc */
-  async _createFigureEmbed(content, config, options) {
-    const { cite, captionPosition, label } = config;
+  async _createInlineEmbed(content, config, options) {
+    const { cite, caption, label } = config;
 
     // Parse it to book-like representation
-    // For that the @Embed enricher needs to meet the requirements `cite=false` and `captionPosition=start`
-    if (captionPosition !== "start" || cite === false) {
-      return super._createFigureEmbed(content, config, options);
+    // If caption is not disabled
+    if (caption === false) {
+      return super._createInlineEmbed(content, config, options);
     }
 
     // Use explicit label or item name with ability type if it has one
@@ -2662,7 +2662,7 @@ export class ItemPF extends ItemBasePF {
     /**
      * @type {HTMLLinkElement}
      */
-    const enrichedHeader = this.toAnchor({ name: displayName });
+    const enrichedHeader = cite ? this.toAnchor({ name: displayName }) : displayName;
 
     /** @type {HTMLElement | undefined} */
     const firstElement = content.firstElementChild;
@@ -2684,11 +2684,11 @@ export class ItemPF extends ItemBasePF {
       content.prepend(paragraph);
     }
 
-    // See Document#_createFigureEmbed
-    const figure = document.createElement("figure");
-    if (content instanceof HTMLCollection) figure.append(...content);
-    else figure.append(content);
-    return figure;
+    // See Document#_createInlineEmbed
+    const embed = new foundry.applications.elements.HTMLDocumentEmbedElement();
+    if (content instanceof HTMLCollection) embed.append(...content);
+    else embed.append(content);
+    return embed;
   }
 
   /**
