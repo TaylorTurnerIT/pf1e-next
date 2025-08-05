@@ -2776,6 +2776,12 @@ export const buffTargets = /** @type {const} */ ({
     deferred: true,
     types: { ...baseTypeFilters() },
   },
+  "skill.knowledge": {
+    label: "PF1.SkillKnowledgeAll",
+    category: "skill",
+    sort: 80_000,
+    types: { ...baseTypeFilters() },
+  },
   // Ability checks
   allChecks: {
     label: "PF1.BuffTarAllAbilityChecks",

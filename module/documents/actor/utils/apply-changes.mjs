@@ -355,6 +355,19 @@ export function getChangeFlat(actor, target, modifierType, value) {
         result.push(`system.skills.${skillId}.mod`);
       }
       break;
+    case "skill.knowledge": {
+      result.push("system.skills.kar.mod");
+      result.push("system.skills.kdu.mod");
+      result.push("system.skills.ken.mod");
+      result.push("system.skills.kge.mod");
+      result.push("system.skills.khi.mod");
+      result.push("system.skills.klo.mod");
+      result.push("system.skills.kna.mod");
+      result.push("system.skills.kno.mod");
+      result.push("system.skills.kpl.mod");
+      result.push("system.skills.kre.mod");
+      break;
+    }
     case "reach":
       // Natural reach
       result.push("system.traits.reach.total.melee");
