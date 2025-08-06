@@ -1,0 +1,22 @@
+_id: wvde5Vzbewr10zaf
+_key: '!items!wvde5Vzbewr10zaf'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/commodities/wood/logs-pile-rough-brown.webp
+name: Wooden Struts
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Planks of wood hold up the taxidermic creature's frame. It is
+      vulnerable to fire and counts as wood for the purposes of abilities and
+      spells that affect wood (such as
+      @UUID[Compendium.pf1.spells.Item.mt3gozaeg6qqy180]).</p>
+  dv:
+    - fire
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

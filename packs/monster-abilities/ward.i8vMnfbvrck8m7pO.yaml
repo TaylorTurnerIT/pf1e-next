@@ -1,0 +1,28 @@
+_id: i8vMnfbvrck8m7pO
+_key: '!items!i8vMnfbvrck8m7pO'
+_stats:
+  coreVersion: '13.346'
+folder: Gjapn0kPQLw2o8Zg
+img: icons/environment/settlement/graveyard.webp
+name: Ward
+system:
+  description:
+    value: >-
+      <p>A kami has a specific ward—a creature with an Intelligence score of 2
+      or lower (usually an animal or vermin), a plant (not a plant creature), an
+      object, or a location. The type of ward is listed in parentheses in the
+      kami's stat block. Several of a kami's abilities function only when it is
+      either merged with its ward or within 120 feet of it. If a kami's ward is
+      portable and travels with the kami to another plane, the kami does not
+      gain the extraplanar subtype on that other plane as long as its ward
+      remains within 120 feet. If a ward is destroyed while a kami is merged
+      with it, the kami dies (no save). If a ward is destroyed while a kami is
+      not merged with it, the kami loses its merge with ward ability and its
+      fast healing, and becomes permanently sickened.</p>
+  sources:
+    - id: PZO1133
+      pages: '306'
+    - id: PZO1120
+      pages: '306'
+  subType: misc
+type: feat

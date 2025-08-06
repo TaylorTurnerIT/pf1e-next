@@ -1,0 +1,45 @@
+_id: dsz4asyww19G7bAA
+_key: '!items!dsz4asyww19G7bAA'
+_stats:
+  coreVersion: '13.346'
+folder: NGgt5Au4eLsVKYsz
+img: icons/skills/wounds/illness-disease-glowing-green.webp
+name: Insidious Mummy Rot
+system:
+  abilityType: su
+  actions:
+    - _id: 0jIHquUNfGblqIjL
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>Curse and disease—slam; <em>save</em> Fortitude DC 10 + 1/2 the mummy
+      lord's Hit Dice + its Charisma modifier; <em>onset</em> 1 minute;
+      <em>frequency</em> 1/day; <em>effect</em> [[/r 2d4]] Constitution and [[/r
+      2d4]] Charisma damage; <em>cure</em> —. Insidious mummy rot is both a
+      curse and disease, and can be cured only by first removing the curse and
+      then curing the disease. Even after the curse element of insidious mummy
+      rot is lifted, a creature suffering from it cannot recover naturally over
+      time. Anyone casting a conjuration (healing) spell on the afflicted
+      creature must succeed at a caster level check (DC = 20 or 11 + the mummy
+      lord's CR, whichever is higher), or the spell is wasted and the healing
+      has no effect. Anyone who dies from insidious mummy rot transforms into a
+      pile of sand and cannot be raised by means other than
+      @UUID[Compendium.pf1.spells.Item.thh46ghi51lrl3cl] or greater magic. </p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '177'
+  subType: misc
+type: feat

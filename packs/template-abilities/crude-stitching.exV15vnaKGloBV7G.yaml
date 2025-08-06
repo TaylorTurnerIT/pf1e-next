@@ -1,0 +1,20 @@
+_id: exV15vnaKGloBV7G
+_key: '!items!exV15vnaKGloBV7G'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/skills/wounds/injury-stapled-flesh-tan.webp
+name: Crude Stitching
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Massive open stitches mar the surface of the taxidermic creature. It
+      gains vulnerability to slashing weapons.</p>
+  di:
+    - slashing
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

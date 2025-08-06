@@ -1,0 +1,35 @@
+_id: VwKG1tO2k0jDJFpt
+_key: '!items!VwKG1tO2k0jDJFpt'
+_stats:
+  coreVersion: '13.346'
+folder: ITC0W6YMIQQ4AHnI
+img: icons/commodities/leather/scales-green.webp
+name: Blended Beast
+system:
+  abilityType: su
+  description:
+    instructions: >-
+      <p>Add the additional <strong>Natural Attack</strong>.</p><p>Depending on
+      the selected addional form of movement change the <strong>Creature
+      Subtype</strong> on the <strong>Detail tab</strong> and add the
+      <strong>Special Qualities</strong> if needed.</p>
+    value: >-
+      <p>A vahana's creator blends animal features to strengthen the vahana.
+      Each vahana gains one additional natural attack, with damage typical for
+      its size (usually a
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack). A
+      vahana gains one additional form of movement speed at its new base speed,
+      usually a swim speed or a fly speed. If it gains a swim speed, it gains
+      the aquatic subtype, the
+      @UUID[Compendium.pf1.monster-abilities.Item.3K2fqdRb27rEsoFF] special
+      quality, and the ability to grant its rider constant
+      @UUID[Compendium.pf1.spells.Item.7m5us8d4a9lwh1ap]. If it gains a fly
+      speed, both the vahana and its rider benefit from constant
+      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6] (in the rider's case,
+      this includes when she falls off the vahana). Additionally, all vahana
+      gain the devotion special ability of an animal companion.</p>
+  sources:
+    - id: PZO1133
+      pages: '262'
+  subType: misc
+type: feat

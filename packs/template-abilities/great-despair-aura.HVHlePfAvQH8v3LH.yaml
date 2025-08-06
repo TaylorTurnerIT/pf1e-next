@@ -1,0 +1,39 @@
+_id: HVHlePfAvQH8v3LH
+_key: '!items!HVHlePfAvQH8v3LH'
+_stats:
+  coreVersion: '13.346'
+folder: NGgt5Au4eLsVKYsz
+img: icons/magic/control/fear-fright-white.webp
+name: Great Despair Aura
+system:
+  abilityType: su
+  actions:
+    - _id: 8s7ZJ9IKKGKAaonj
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>All creatures within a 30-foot radius that see a mummy lord must
+      succeed at a Will saving throw or be @Condition[paralyzed] with fear for
+      [[/r 1d4]] rounds, then @Condition[shaken] for the following [[/r 1d4]]
+      rounds. Whether or not the saving throw is successful, that creature
+      cannot be affected again by the same mummy lord's great despair aura
+      ability for 24 hours. This is a mind-affecting paralysis and fear affect.
+      The save DC is Charisma-based.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '176'
+  subType: misc
+type: feat

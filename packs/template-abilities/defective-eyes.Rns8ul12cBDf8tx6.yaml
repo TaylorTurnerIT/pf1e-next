@@ -1,0 +1,23 @@
+_id: Rns8ul12cBDf8tx6
+_key: '!items!Rns8ul12cBDf8tx6'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/skills/wounds/injury-eyes-blood-red.webp
+name: Defective Eyes
+system:
+  abilityType: ex
+  contextNotes:
+    - target: attack
+      text: '[[/r d100]]{10%} miss chance'
+  description:
+    value: >-
+      <p>Whether from cracks in a glass eye or cloudiness from preservatives
+      applied too late, the eyes on the taxidermic creature are damaged. Every
+      attack, melee or ranged, made by the taxidermic creature suffers a 10%
+      miss chance.</p>
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

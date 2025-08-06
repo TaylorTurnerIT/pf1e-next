@@ -1,0 +1,25 @@
+_id: EK6ehTRvcfkAyYUC
+_key: '!items!EK6ehTRvcfkAyYUC'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/magic/unholy/strike-body-explode-disintegrate.webp
+name: Defect
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Every taxidermic creature has one major defect. This manifests as a
+      unique weakness, based on the reconstruction method used on the subject.
+      Select one of the
+      following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.exV15vnaKGloBV7G
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Rns8ul12cBDf8tx6
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.woxFRs7wzypMp4fZ
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.3TdUyqCBvoNrIhv9
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.wvde5Vzbewr10zaf
+      inline=true]</p></li></ul>
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

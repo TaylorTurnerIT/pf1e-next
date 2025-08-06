@@ -1,0 +1,36 @@
+_id: eEWZY0diX2je9krb
+_key: '!items!eEWZY0diX2je9krb'
+_stats:
+  coreVersion: '13.346'
+folder: ITC0W6YMIQQ4AHnI
+img: icons/magic/control/energy-stream-link-white.webp
+name: Rider Bond
+system:
+  abilityType: su
+  actions:
+    - _id: Bh0wZeteTUHRE3u6
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: seeText
+  description:
+    value: >-
+      <p>A vahana's bond with its rider allows them to communicate
+      telepathically as long as they're on the same plane. As a free action that
+      the rider can take even when it is not her turn, a vahana's rider can
+      choose to redirect damage dealt to the vahana to instead affect the
+      rider.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '262'
+  subType: misc
+type: feat

@@ -1,0 +1,21 @@
+_id: ZE82qt7AVCZP8dbr
+_key: '!items!ZE82qt7AVCZP8dbr'
+_stats:
+  coreVersion: '13.346'
+folder: NGgt5Au4eLsVKYsz
+img: icons/magic/unholy/hand-claw-fire-green.webp
+name: Channel Rot
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A mummy lord can deliver its
+      @UUID[Compendium.pf1.template-abilities.Item.dsz4asyww19G7bAA] through
+      melee weapon attacks, its
+      @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack, and
+      any natural attacks it possesses.</p>
+  sources:
+    - id: PZO1133
+      pages: '177'
+  subType: misc
+type: feat

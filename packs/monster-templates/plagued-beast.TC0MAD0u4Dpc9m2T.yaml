@@ -1,56 +1,98 @@
 _id: TC0MAD0u4Dpc9m2T
 _key: '!items!TC0MAD0u4Dpc9m2T'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Plagued Beast
 system:
+  acquired: true
   changes:
     - _id: p32n5m9g
       formula: '2'
       target: nac
       type: untyped
     - _id: 6sangwbz
-      formula: '2'
+      formula: '4'
       target: str
       type: untyped
     - _id: 9zxmh9vw
       formula: '2'
       target: dex
       type: untyped
+    - _id: VxhjvEcz
+      formula: ifelse(gte(@abilities.cha.total, 15), 0, 15 - @abilities.cha.total)
+      target: cha
+      type: untyped
+    - _id: jFycKINY
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   crOffset: '1'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - undead
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Change all <strong>racial HD</strong> to
+      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
+      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
+      <strong>Charisma</strong>.</p><p>Change the given <strong>Channel
+      Resistance</strong> to be <strong>+2</strong> instead of
+      <strong>+4</strong>.</p><p>If the creature already had a
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack,
+      remove the given one and set damage on the other to be one size category
+      larger.</p><p>Change <strong>Constitution</strong> in the
+      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>When animals are stricken with demon
-      plague, they may arise as undead and further spread the disease. Some
-      demons and cultists are fond of using plagued horses as mounts.<p>"Plagued
-      beast" is an acquired template that can be added to a living, corporeal
-      creature with an Intelligence score of 1 or 2. A plagued beast uses all of
-      the creature’s statistics and special abilities except as noted
-      here.<p><b>Challenge Rating:</b> Base creature’s CR +
-      1.<p><b>Alignment:</b> Neutral evil.<p><b>Type:</b> The creature’s type
-      changes to undead (augmented). It retains all subtypes except alignment
-      subtypes and subtypes that indicate kind. Do not recalculate its saves,
-      BAB, or skill ranks.<p><b>Armor Class:</b> Increase the base creature’s AC
-      by 2.<p><b>Hit Dice:</b> Change all of the creature’s racial Hit Dice to
-      d8s. As undead, plagued beasts use their Charisma modifiers to determine
-      bonus hit points.<p><b>Defensive Abilities:</b> Plagued beasts gain
-      darkvision 60 feet, channel resistance +2, and DR 5/slashing. They are
-      immune to cold, and gain all of the standard undead
-      traits.<p><b>Melee:</b> A plagued beast gains a bite attack that deals
-      damage based on the plagued beast’s size. If the beast already has a bite
-      attack, the bite’s damage increases by one step, as if it had increased
-      one size category.<p><b>Special Attacks:</b> A plagued beast inflicts
-      demon plague with each successful bite attack (DC = 10 + 1/2 the plagued
-      beast’s Hit Dice + the plagued beast’s Charisma modifier).<p><b>Ability
-      Scores:</b> +4 Strength, +2 Dexterity. A plagued beast has a minimum
-      Charisma score of 15—if the base creature’s Charisma score is lower,
-      increase it to 15. A plagued beast has no Constitution score; as an
-      undead, it uses its Charisma when calculating its hit points, Fortitude
-      saves, and any special abilities that rely on
-      Constitution.<p><b>Feats:</b> A plagued beast gains <a
-      href="https://aonprd.com/FeatDisplay.aspx?ItemName=Toughness">Toughness</a>
-      as a bonus feat.</p>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>When animals are stricken with demon plague,
+      they may arise as undead and further spread the disease. Some demons and
+      cultists are fond of using plagued horses as mounts.</p><p>"Plagued beast"
+      is an acquired template that can be added to a living, corporeal creature
+      with an Intelligence score of 1 or 2. A plagued beast uses all of the
+      creature's statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
+      1.</p><p><strong>Alignment:</strong> Neutral
+      evil.</p><p><strong>Type:</strong> The creature's type changes to undead
+      (augmented). It retains all subtypes except alignment subtypes and
+      subtypes that indicate kind. Do not recalculate its saves, BAB, or skill
+      ranks.</p><p><strong>Armor Class:</strong> Increase the base creature's AC
+      by 2.</p><p><strong>Hit Dice:</strong> Change all of the creature's racial
+      Hit Dice to d8s. As undead, plagued beasts use their Charisma modifiers to
+      determine bonus hit points.</p><p><strong>Defensive Abilities:</strong>
+      Plagued beasts gain darkvision 60 feet, channel resistance +2, and DR
+      5/slashing. They are immune to cold, and gain all of the standard undead
+      traits.</p><p><strong>Melee:</strong> A plagued beast gains a bite attack
+      that deals damage based on the plagued beast's size. If the beast already
+      has a bite attack, the bite's damage increases by one step, as if it had
+      increased one size category.</p><p><strong>Special Attacks:</strong> A
+      plagued beast inflicts demon plague with each successful bite attack (DC =
+      10 + 1/2 the plagued beast's Hit Dice + the plagued beast's Charisma
+      modifier).</p><p><strong>Ability Scores:</strong> +4 Strength, +2
+      Dexterity. A plagued beast has a minimum Charisma score of 15—if the base
+      creature's Charisma score is lower, increase it to 15. A plagued beast has
+      no Constitution score; as an undead, it uses its Charisma when calculating
+      its hit points, Fortitude saves, and any special abilities that rely on
+      Constitution.</p><p><strong>Feats:</strong> A plagued beast gains
+      Toughness as a bonus feat.</p>
+  di:
+    - cold
+  dr:
+    - amount: 5
+      types:
+        - slashing
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.1e5wGWxYWt0maxmB
+      - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
+      - uuid: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
+      - uuid: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
+  sources:
+    - id: PZO1133
+      pages: '194'
   subType: template
 type: feat

@@ -1,0 +1,22 @@
+_id: woxFRs7wzypMp4fZ
+_key: '!items!woxFRs7wzypMp4fZ'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/commodities/materials/material-cotton-white.webp
+name: Understuffed
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Half the amount of <strong>HP</strong> gained from being a construct if
+      creature is <strong>Large or larger</strong>.</p>
+    value: >-
+      <p>Reduce the number of bonus hit points the taxidermic creature receives
+      from being a construct by half. Only taxidermic creatures of Medium size
+      or smaller can have this defect.</p>
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

@@ -1,0 +1,54 @@
+_id: 4bUnNnNJyEO6UyuU
+_key: '!items!4bUnNnNJyEO6UyuU'
+_stats:
+  coreVersion: '13.346'
+folder: NGgt5Au4eLsVKYsz
+img: icons/magic/death/undead-skeleton-energy-green.webp
+name: Undead Mastery
+system:
+  abilityType: su
+  actions:
+    - _id: gj0h8CuiN5FsS0R9
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Use
+      range:
+        units: ft
+        value: '50'
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      target:
+        value: any undead creature
+  description:
+    value: >-
+      <p>As a standard action, a mummy lord can attempt to bend any undead
+      creature within 50 feet to its will. The targeted undead must succeed at a
+      Will save or fall under the mummy lord's control (the save DC is
+      Charisma-based). An undead with an Intelligence score is allowed an
+      additional save every day to break free of the mummy lord's control; for
+      undead without an Intelligence score, the control is permanent. A creature
+      that succeeds at its Will save cannot be affected again by the same mummy
+      lord's undead mastery for 24 hours. A mummy lord can control 6 Hit Dice of
+      undead creatures for every Hit Die it has. If the mummy lord exceeds this
+      limit, any excess undead from earlier uses of this ability become
+      uncontrolled, as per @UUID[Compendium.pf1.spells.Item.8uwmrygxgih1fb57].
+      If another creature is currently controlling an undead that fails its save
+      against undead mastery, the mummy lord must roll an opposed Charisma check
+      against the current controller. If the mummy lord succeeds, it wrests away
+      control of the undead. Otherwise, the mummy lord's undead mastery attempt
+      has no effect.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '177'
+  subType: misc
+type: feat

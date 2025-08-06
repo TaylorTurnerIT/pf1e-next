@@ -1,0 +1,54 @@
+_id: IjotvSPhvfRFrZCm
+_key: '!items!IjotvSPhvfRFrZCm'
+_stats:
+  coreVersion: '13.346'
+folder: Gjapn0kPQLw2o8Zg
+img: icons/magic/symbols/mask-yellow-orange.webp
+name: Merge with Ward
+system:
+  actions:
+    - _id: ZwvO09umiToRdaCk
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+    - _id: cnOrK0g332Lbf6b4
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Emerge
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>As a standard action, a kami can merge its body and mind with its ward.
+      When merged, the kami can observe the surrounding region with its senses
+      as if it were using its own body, as well as via any senses its ward might
+      have. It has no control over its ward, nor can it communicate or otherwise
+      take any action other than to emerge from its ward as a standard action. A
+      kami must be adjacent to its ward to merge with or emerge from it. If its
+      ward is a creature, plant, or object, the kami can emerge mounted on the
+      creature provided the kami's body is at least one size category smaller
+      than the creature. If its ward is a location, the kami may emerge at any
+      point within that location. </p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '306'
+    - id: PZO1120
+      pages: '306'
+  subType: misc
+type: feat

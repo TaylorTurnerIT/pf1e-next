@@ -1,0 +1,20 @@
+_id: 8OZeyv2et79LhypP
+_key: '!items!8OZeyv2et79LhypP'
+_stats:
+  coreVersion: '13.346'
+folder: dxDxPM99bYjv8DQG
+img: icons/magic/control/debuff-energy-hold-pink.webp
+name: Creator Link
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A tulpa has a special link with its creator or a creature that it
+      treats as its creator. By concentrating for 1 minute, the tulpa can sense
+      the direction and relative distance of its creator, as long as they are
+      both on the same plane</p>
+  sources:
+    - id: PZO1133
+      pages: '255'
+  subType: misc
+type: feat

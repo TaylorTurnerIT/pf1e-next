@@ -1,0 +1,52 @@
+_id: SjZwLarX0B0yhUUT
+_key: '!items!SjZwLarX0B0yhUUT'
+_stats:
+  coreVersion: '13.346'
+folder: NGgt5Au4eLsVKYsz
+img: icons/magic/air/fog-gas-smoke-swirling-yellow.webp
+name: Sandstorm Wrath
+system:
+  abilityType: su
+  actions:
+    - _id: hKOuJHc7lc4YEXcf
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: ((2 * max(1, floor(@attributes.hd.total / 3)))d8)
+            types:
+              - fire
+              - slashing
+      duration:
+        units: inst
+      measureTemplate:
+        size: '40'
+        type: cone
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Reflex half
+        type: ref
+  description:
+    value: >-
+      <p>Three times per day as a standard action, a mummy lord can exhale a
+      blast of superheated sand in a 40-foot cone. The blast deals 2d8 points of
+      fire and slashing damage for every 3 Hit Dice a mummy lord possesses. A
+      successful Reflex save halves this damage. Creatures that fail this save
+      are @Condition[blinded] for [[/r 2d4]] rounds.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '177'
+  subType: misc
+  uses:
+    maxFormula: '3'
+    per: day
+    value: 3
+type: feat

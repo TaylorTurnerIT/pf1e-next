@@ -1,0 +1,23 @@
+_id: 3TdUyqCBvoNrIhv9
+_key: '!items!3TdUyqCBvoNrIhv9'
+_stats:
+  coreVersion: '13.346'
+folder: SUS19qvDZ1ivqZbV
+img: icons/commodities/tech/metal-claws.webp
+name: Wire Frame
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Thick metal wiring supports the taxidermic creature. It is vulnerable
+      to electricity and counts as metal for the purposes of abilities and
+      spells that affect metal (such as
+      @UUID[Compendium.pf1.spells.Item.3p5s2rkpe7u7ifzn] or
+      @UUID[Compendium.pf1.spells.Item.33pe0bge7b7aq3io]).</p>
+  dv:
+    - electric
+  sources:
+    - id: PZO1133
+      pages: '241'
+  subType: misc
+type: feat

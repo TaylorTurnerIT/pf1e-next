@@ -1,7 +1,7 @@
 _id: ebelkwSiOkbnwHiT
 _key: '!items!ebelkwSiOkbnwHiT'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Tulpa
 system:
@@ -22,18 +22,39 @@ system:
       formula: '2'
       target: str
       type: untyped
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[4]] to resist mind-affecting effects
+    - target: skill.blf
+      text: +[[8]] racial vs their creator
+    - target: skill.dip
+      text: +[[8]] racial vs their creator
+    - target: skill.int
+      text: +[[8]] racial vs their creator
+    - target: skill.sen
+      text: +[[8]] racial vs their creator
   crOffset: '2'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - outsider
   description:
+    instructions: >-
+      <p>Add a <strong>new spellbook</strong> that uses <strong>Spell
+      Points</strong> and add the mentioned spells to it.</p><p>Change the given
+      <strong>Ability Score</strong> increments to those chosen by the
+      creator.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Tulpas are constructed of ideas and
-      imagination. Beings of pure thought (some theorize that they are made of
-      the same mysterious substance as the Astral Plane), tulpas are made
-      physical by a powerful mind that is either psychically attuned or has some
-      amount of latent psychic power.<p>The exact process that creates a tulpa
-      is not well understood. Sometimes such beings come about after years of
-      practice and meditation followed by an occult ritual. Other times they
-      seem to appear spontaneously, often after their creators suffer traumatic
+      <p><strong>Acquired/Inherited Template</strong> Inherited<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>Tulpas are constructed of ideas and imagination.
+      Beings of pure thought (some theorize that they are made of the same
+      mysterious substance as the Astral Plane), tulpas are made physical by a
+      powerful mind that is either psychically attuned or has some amount of
+      latent psychic power.</p><p>The exact process that creates a tulpa is not
+      well understood. Sometimes such beings come about after years of practice
+      and meditation followed by an occult ritual. Other times they seem to
+      appear spontaneously, often after their creators suffer traumatic
       experiences. More often than not, in these latter cases, the creators are
       children. Such a child witnesses something horrific or far too strange for
       her nascent imagination to comprehend, and ends up creating an imaginary
@@ -42,126 +63,79 @@ system:
       than figments of her mind, every so often they manifest as tulpas. Some
       such tulpas are noble creatures that protect the child who created them,
       but just as many are malicious entities that subtly torment the child or
-      lead her astray.<p>While a tulpa is a creature of thought created by the
-      imagination of another being, it has a will and a mind of its own. This
-      often leads to conflict between a tulpa and its creator. In order to
+      lead her astray.</p><p>While a tulpa is a creature of thought created by
+      the imagination of another being, it has a will and a mind of its own.
+      This often leads to conflict between a tulpa and its creator. In order to
       protect itself from banishment or worse, a tulpa often attempts to compel
       others to think and concentrate on its existence. This allows the tulpa to
       create havens of other "creators" in case its original creator forgets
       about the tulpa or becomes incapacitated. Nonetheless, even a sadistic
       tulpa or a tulpa with an actively belligerent creator must protect its
-      creator’s life in order to preserve its own existence.<p>"Tulpa" is an
+      creator's life in order to preserve its own existence.</p><p>"Tulpa" is an
       inherited template that can be added to any corporeal creature, referred
       to hereafter as the base creature. Most tulpas take the form of humanoids,
       and most of those take the form of their creator, but these creatures can
       be nearly anything their creator imagines. Tulpas have a strangely
-      parallel existence with unfettered eidolons (Pathfinder RPG Bestiary 3
-      110), and tulpas with a particularly bizarre form not based on an original
+      parallel existence with unfettered eidolons (@Source[PZO1120;pages=110]),
+      and tulpas with a particularly bizarre form not based on an original
       creature can be represented as unfettered eidolons instead. A tulpa uses
-      the base creature’s stats and abilities except as noted here. A tulpa can
+      the base creature's stats and abilities except as noted here. A tulpa can
       be created either intentionally or unintentionally, and this distinction
-      affects the way the template applies to the base creature.<p><b>Challenge
-      Rating:</b> Base creature’s CR + 2.<p><b>Alignment:</b> Tulpas can have
-      any alignment, and their alignments vary wildly. An intentionally created
-      tulpa’s creator can choose the tulpa’s alignment. Unintentionally created
-      tulpas can be of any alignment, though in general an unintentionally
-      created tulpa’s alignment is in opposition to that of the creature who
-      created it. Tulpas often have alignments that are different from the base
-      creature they resemble—they may manifest as a friendly red dragon, a
-      nightmarishly evil unicorn, or a fun-loving prankster
-      inevitable.<p><b>Type:</b> The creature’s type changes to outsider with
-      the augmented subtype. Do not recalculate the creature’s Hit Dice, BAB, or
-      saves.<p><b>Defensive Abilities:</b> As a being of mental energy, tulpas
-      naturally resist mental attacks. It gains a +4 racial bonus on saving
-      throws to resist mind-affecting effects.<p><b>Psychic Magic:</b> A tulpa
-      is able to use a limited amount of psychic magic, though only to affect
-      itself or its creator. The tulpa can store a maximum amount of psychic
-      energy equal to 3 + its Hit Dice. The tulpa can use <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=burst%20of%20adrenaline">burst
-      of adrenaline</a> (1 PE), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=burst%20of%20insight">burst
-      of insight</a> (1 PE), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=ego%20whip%20I">ego
-      whip I</a> (3 PE), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=levitate">levitate</a>
-      (2 PE), and <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=paranoia">paranoia</a>
-      (2 PE) as psychic magic spells. If the tulpa has at least 9 Hit Dice, it
-      can also use <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=create%20mindscape">create
-      mindscape</a> (5 PE), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=foster%20hatred">foster
-      hatred</a> (5 PE), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=mind%20probe">mind
-      probe</a> (4 PE), and <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=possession">possession</a>
-      (5 PE). A tulpa’s caster level equals its Hit Dice.<p><b>Special
-      Qualities:</b> A tulpa gains the following special
-      qualities.<p><em>Creator Link (Su):</em> A tulpa has a special link with
-      its creator or a creature that it treats as its creator. By concentrating
-      for 1 minute, the tulpa can sense the direction and relative distance of
-      its creator, as long as they are both on the same plane.<p><em>Mental Form
-      (Su): </em>A tulpa is capable of existing in an entirely mental state,
-      ceasing to exist as a physical creature and taking refuge within its
-      creator’s mind. The tulpa can attempt to enter this mental form as a
-      full-round action that does not provoke attacks of opportunity as long as
-      it is within 60 feet of its creator. The tulpa’s creator may attempt a
-      Will save (DC = 10 + 1/2 the tulpa’s Hit Dice + the tulpa’s Intelligence
-      modifier) to prevent it from entering the creator’s mind with this
-      ability. If the creator succeeds at the saving throw, she cannot be
-      affected by this ability for 24 hours. While in its mental form, the
-      tulpa’s physical body ceases to exist, and it cannot be affected by
-      attacks, spells, or other abilities. It perceives everything that its
-      creator perceives (and is limited to the senses that its creator
-      possesses, rather than using its own senses). While the tulpa is in its
-      mental form, it is treated as though under the effects of a <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=riding%20possession">riding
-      possession</a> spell, although the effect lasts indefinitely, and the
-      creator does not gain another saving throw if the tulpa casts a
-      mind-affecting spell on the creator. The tulpa is also able to read its
-      creator’s surface thoughts, as the <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=detect%20thoughts">detect
-      thoughts</a> spell, but the creator does not get a saving throw against
-      this effect. The creator can attempt to force the tulpa out once per day
-      with a new Will save. A tulpa that leaves its mental state appears in an
-      unoccupied space of its choice within 60 feet of its
-      creator.<p><em>Sustained by Thought (Su): </em>Tulpas sustain themselves
-      on and gain their power from the mental energy of living creatures
-      concentrating on the tulpa itself. Tulpas do not heal or regain psychic
-      energy naturally. Instead, whenever a living creature spends at least 10
-      minutes mentally picturing the tulpa, or interacting with it in some way,
-      the tulpa heals 5 hit points and gains 1 point of psychic energy. A
-      creature other than its creator can’t provide more than 5 hit points and 1
-      PE to the tulpa per day with this activity, but its creator can feed its
-      tulpa indefinitely, granting 5 hit points and 1 PE for every 10 minutes
-      she spends in this way, up to the tulpa’s maximum hit points and PE.<p>A
-      creature that regularly spends time mentally picturing or interacting with
-      the tulpa may eventually forge a powerful link with the tulpa, and
-      effectively be treated as though she is the tulpa’s creator (though this
-      does not supplant the original creator or other creatures treated as the
-      creator by use of this ability). A creature other than the creator that
-      focuses on the tulpa enough to provide it with psychic energy each day for
-      7 consecutive days must succeed at a DC 20 Will saving throw or forge such
-      a link. Even when killed, a tulpa is not truly banished as long as its
-      original creator still lives. Most tulpas come back to their creator
-      within a month of the tulpa’s physical death.<p>If a tulpa’s original
-      creator dies, so does the tulpa. The original creator can also get rid of
-      a tulpa either by completing an occult quest, the details of which are
-      specific to the creator and its tulpa, or by means of a <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=wish">wish</a> or a <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=miracle">miracle</a>.<p><b>Skills:</b>
-      Tulpas know their creators’ minds extremely well and are adept at
-      manipulating them. They gain a +8 racial bonus on Bluff, Diplomacy,
-      Intimidate, and Sense Motive checks against their creators.<p><b>Ability
-      Scores:</b> When a tulpa comes into being intentionally, its creator
-      chooses two of the tulpa’s ability scores to increase by 4, and two of its
+      affects the way the template applies to the base
+      creature.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
+      2.</p><p><strong>Alignment:</strong> Tulpas can have any alignment, and
+      their alignments vary wildly. An intentionally created tulpa's creator can
+      choose the tulpa's alignment. Unintentionally created tulpas can be of any
+      alignment, though in general an unintentionally created tulpa's alignment
+      is in opposition to that of the creature who created it. Tulpas often have
+      alignments that are different from the base creature they resemble—they
+      may manifest as a friendly red dragon, a nightmarishly evil unicorn, or a
+      fun-loving prankster inevitable.</p><p><strong>Type:</strong> The
+      creature's type changes to outsider with the augmented subtype. Do not
+      recalculate the creature's Hit Dice, BAB, or
+      saves.</p><p><strong>Defensive Abilities:</strong> As a being of mental
+      energy, tulpas naturally resist mental attacks. It gains a +4 racial bonus
+      on saving throws to resist mind-affecting effects.</p><p><strong>Psychic
+      Magic:</strong> A tulpa is able to use a limited amount of psychic magic,
+      though only to affect itself or its creator. The tulpa can store a maximum
+      amount of psychic energy equal to 3 + its Hit Dice. The tulpa can use
+      @UUID[Compendium.pf1.spells.Item.0vi272dchokb72pf] (1 PE),
+      @UUID[Compendium.pf1.spells.Item.ndvks6ztnxhj6oxh] (1 PE),
+      @UUID[Compendium.pf1.spells.Item.z6xg1ckozmmx2s3q] (3 PE),
+      @UUID[Compendium.pf1.spells.Item.plou8h168bfn5hq6] (2 PE), and
+      @UUID[Compendium.pf1.spells.Item.91rt7847dbgccbjk] (2 PE) as psychic magic
+      spells. If the tulpa has at least 9 Hit Dice, it can also use
+      @UUID[Compendium.pf1.spells.Item.nn4gjuby3uovsv78] (5 PE),
+      @UUID[Compendium.pf1.spells.Item.iqamm8pyipsnfw96] (5 PE),
+      @UUID[Compendium.pf1.spells.Item.vrzgrnmiz8kmz6di] (4 PE), and
+      @UUID[Compendium.pf1.spells.Item.4mw83czf7b62rar3] (5 PE). A tulpa's
+      caster level equals its Hit Dice.</p><p><strong>Special
+      Qualities:</strong> A tulpa gains the following special
+      qualities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.8OZeyv2et79LhypP
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Ycz1qa8O5r7ciFyh
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hpIEaS3Jnna2fMBR
+      inline=true]</p></li></ul><p><strong>Skills:</strong> Tulpas
+      know their creators' minds extremely well and are adept at manipulating
+      them. They gain a +8 racial bonus on Bluff, Diplomacy, Intimidate, and
+      Sense Motive checks against their creators.</p><p><strong>Ability
+      Scores:</strong> When a tulpa comes into being intentionally, its creator
+      chooses two of the tulpa's ability scores to increase by 4, and two of its
       ability scores to increase by 2 (These can be chosen under the "Changes"
       tab of this window). Otherwise, the ability scores increase randomly.
-      Either way, the tulpa’s Intelligence score cannot exceed the Intelligence
+      Either way, the tulpa's Intelligence score cannot exceed the Intelligence
       score of its creator, so if its Intelligence score would be higher than
-      its creator’s, reduce its Intelligence to be the same as its creator’s
+      its creator's, reduce its Intelligence to be the same as its creator's
       instead (an unintentionally created tulpa already at maximum Intelligence
       never randomly gains an ability score increase to its Intelligence
       score).</p>
+  inherited: true
+  links:
+    supplements:
+      - uuid: Compendium.pf1.template-abilities.Item.8OZeyv2et79LhypP
+      - uuid: Compendium.pf1.template-abilities.Item.Ycz1qa8O5r7ciFyh
+      - uuid: Compendium.pf1.template-abilities.Item.hpIEaS3Jnna2fMBR
+  sources:
+    - id: PZO1133
+      pages: 254-255
   subType: template
 type: feat

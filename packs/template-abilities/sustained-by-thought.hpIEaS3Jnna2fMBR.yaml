@@ -1,0 +1,41 @@
+_id: hpIEaS3Jnna2fMBR
+_key: '!items!hpIEaS3Jnna2fMBR'
+_stats:
+  coreVersion: '13.346'
+folder: dxDxPM99bYjv8DQG
+img: icons/magic/symbols/triangle-glow-purple.webp
+name: Sustained by Thought
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Tulpas sustain themselves on and gain their power from the mental
+      energy of living creatures concentrating on the tulpa itself. Tulpas do
+      not heal or regain psychic energy naturally. Instead, whenever a living
+      creature spends at least 10 minutes mentally picturing the tulpa, or
+      interacting with it in some way, the tulpa heals 5 hit points and gains 1
+      point of psychic energy. A creature other than its creator can't provide
+      more than 5 hit points and 1 PE to the tulpa per day with this activity,
+      but its creator can feed its tulpa indefinitely, granting 5 hit points and
+      1 PE for every 10 minutes she spends in this way, up to the tulpa's
+      maximum hit points and PE.</p><p>A creature that regularly spends time
+      mentally picturing or interacting with the tulpa may eventually forge a
+      powerful link with the tulpa, and effectively be treated as though she is
+      the tulpa's creator (though this does not supplant the original creator or
+      other creatures treated as the creator by use of this ability). A creature
+      other than the creator that focuses on the tulpa enough to provide it with
+      psychic energy each day for 7 consecutive days must succeed at a
+      @Save[will;dc=20] saving throw or forge such a link. Even when killed, a
+      tulpa is not truly banished as long as its original creator still lives.
+      Most tulpas come back to their creator within a month of the tulpa's
+      physical death.</p><p>If a tulpa's original creator dies, so does the
+      tulpa. The original creator can also get rid of a tulpa either by
+      completing an occult quest, the details of which are specific to the
+      creator and its tulpa, or by means of a
+      @UUID[Compendium.pf1.spells.Item.nnj51dwfkwd15ngj] or a
+      @UUID[Compendium.pf1.spells.Item.suel7sgnztenv551].</p>
+  sources:
+    - id: PZO1133
+      pages: '255'
+  subType: misc
+type: feat

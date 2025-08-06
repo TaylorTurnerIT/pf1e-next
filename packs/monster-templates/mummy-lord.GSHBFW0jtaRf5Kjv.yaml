@@ -1,10 +1,11 @@
 _id: GSHBFW0jtaRf5Kjv
 _key: '!items!GSHBFW0jtaRf5Kjv'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummy Lord
 system:
+  acquired: true
   changes:
     - _id: 4qvp061g
       formula: >-
@@ -32,116 +33,120 @@ system:
       formula: '8'
       target: skill.ste
       type: untyped
+    - _id: dC4ESspa
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+  classSkills:
+    - clm
+    - dis
+    - fly
+    - int
+    - kar
+    - kre
+    - per
+    - sen
+    - spl
+    - ste
   crOffset: '2'
+  creatureSubtypes:
+    - augmented
+  creatureTypes:
+    - undead
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      evil.</p><p>Change all <strong>racial HD</strong> to
+      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
+      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
+      <strong>Charisma</strong>.</p><p>Add a
+      @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack with
+      damage one size category larger if the creature doesn't have any natural
+      attack.</p><p>Change <strong>Constitution</strong> in the
+      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Many cultures practice the sacred
-      art of mummification, though the sinister magical techniques used to imbue
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>Many cultures practice the sacred art of
+      mummification, though the sinister magical techniques used to imbue
       corpses with undead vitality are far less widespread. In certain ancient
       lands, such blasphemous techniques have been refined through centuries of
       ceremony and countless deaths, giving rise to mummies of terrible power.
       On rare occasions, if the deceased was of great rank and exceeding
       malevolence, he might undergo such elaborate rituals, rising from his tomb
-      as a fearful <a
-      href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Mummy%20Lord">mummy
-      lord</a>. Similarly, a ruler known for his malice or who died in a moment
-      of great rage might spontaneously arise as such a vengeful despot.
-      Regardless of the exact circumstances of his resurrection, a mummy lord
-      retains the abilities he had in life, becoming a creature consumed by the
-      desire to restore his rule and dominate both the living and dead.<p>"Mummy
-      lord" is an acquired template that can be added to any living corporeal
-      creature (referred to hereafter as the base creature) that has at least 8
-      Hit Dice. The process of creating a mummy lord requires 50,000 gp worth of
-      rare herbs, oils, and other mummification materials. The mummy lord
-      retains all of the base creature’s statistics and special abilities,
-      except as listed below.<p><b>Challenge Rating:</b> Base creature’s CR +
-      2.<p><b>Alignment:</b> Any evil alignment.<p><b>Type:</b> The creature’s
-      type changes to undead (augmented). Do not recalculate its base attack
-      bonus, saves, or skill ranks.<p><b>Senses:</b> A mummy lord gains
-      darkvision with a range of 60 feet.<p><b>Aura:</b> A mummy lord gains the
-      following aura.<p><em>Great Despair Aura (Su): </em>All creatures within a
-      30-foot radius that see a mummy lord must succeed at a Will saving throw
-      or be paralyzed with fear for 1d4 rounds, then shaken for the following
-      1d4 rounds. Whether or not the saving throw is successful, that creature
-      cannot be affected again by the same mummy lord’s great despair aura
-      ability for 24 hours. This is a mind-affecting paralysis and fear affect.
-      The save DC is Charisma-based.<p><b>Armor Class:</b> A mummy lord has
-      either a +1 natural armor bonus for every 2 Hit Dice it possesses or the
-      base creature’s natural armor bonus, whichever of the two leads to a
-      higher result.<p><b>Hit Dice:</b> Change the creature’s racial Hit Dice to
-      d8s. All Hit Dice derived from class levels remain unchanged. As undead,
-      mummy lords use their Charisma modifiers to determine bonus hit
-      points.<p><b>Defensive Abilities:</b> A mummy lord gains channel
-      resistance +4, DR 10/—, immunity to cold and electricity (in addition to
-      the immunities granted by its undead traits), and the following defensive
-      ability.<p><em>Rejuvenation (Su):</em> One day after a mummy lord is
-      destroyed, the necromantic energies that created the abomination begin to
-      rebuild its body. This process takes 1d10 days. If the body is destroyed
-      before that time passes, the process starts anew. After this time, the
-      mummy lord awakens fully healed in its tomb. To permanently destroy a
-      mummy lord, it must be destroyed and then its remains must be targeted by
-      <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=consecrate">consecrate</a>,
-      <a href="https://aonprd.com/SpellDisplay.aspx?ItemName=hallow">hallow</a>,
-      and then <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=dispel%20evil">dispel
-      evil</a>, cast in consecutive rounds and in that order.<p><b>Attacks:</b>
-      The mummification process hardens the mummy lord’s bones to a stone-like
+      as a fearful mummy lord. Similarly, a ruler known for his malice or who
+      died in a moment of great rage might spontaneously arise as such a
+      vengeful despot. Regardless of the exact circumstances of his
+      resurrection, a mummy lord retains the abilities he had in life, becoming
+      a creature consumed by the desire to restore his rule and dominate both
+      the living and dead.</p><p>"Mummy lord" is an acquired template that can
+      be added to any living corporeal creature (referred to hereafter as the
+      base creature) that has at least 8 Hit Dice. The process of creating a
+      mummy lord requires 50,000 gp worth of rare herbs, oils, and other
+      mummification materials. The mummy lord retains all of the base creature's
+      statistics and special abilities, except as listed
+      below.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
+      2.</p><p><strong>Alignment:</strong> Any evil
+      alignment.</p><p><strong>Type:</strong> The creature's type changes to
+      undead (augmented). Do not recalculate its base attack bonus, saves, or
+      skill ranks.</p><p><strong>Senses:</strong> A mummy lord gains darkvision
+      with a range of 60 feet.</p><p><strong>Aura:</strong> A mummy lord gains
+      the following
+      aura.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.HVHlePfAvQH8v3LH
+      inline=true]</p></li></ul><p><strong>Armor Class:</strong> A
+      mummy lord has either a +1 natural armor bonus for every 2 Hit Dice it
+      possesses or the base creature's natural armor bonus, whichever of the two
+      leads to a higher result.</p><p><strong>Hit Dice:</strong> Change the
+      creature's racial Hit Dice to d8s. All Hit Dice derived from class levels
+      remain unchanged. As undead, mummy lords use their Charisma modifiers to
+      determine bonus hit points.</p><p><strong>Defensive Abilities:</strong> A
+      mummy lord gains channel resistance +4, DR 10/—, immunity to cold and
+      electricity (in addition to the immunities granted by its undead traits),
+      and the following defensive
+      ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.JyAo9uRz3QFWyKLz
+      inline=true]</p></li></ul><p><strong>Attacks:</strong> The
+      mummification process hardens the mummy lord's bones to a stone-like
       density, granting it a powerful slam attack if the base creature has no
-      other natural attacks. <a
-      href="https://aonprd.com/UMR.aspx?ItemName=Natural%20Attacks">This slam
-      attack deals damage based on the mummy lord’s size</a>, treating the
-      creature as if it were one size category larger. Those hit by a mummy
-      lord’s slam attack also run the risk of succumbing to insidious mummy rot
-      (see Special Attacks below).<p><b>Special Attacks:</b> A mummy lord gains
-      the following special attacks. The attacks’ save DCs are equal to 10 + 1/2
-      the mummy lord’s Hit Dice + the mummy lord’s Charisma modifier unless
-      otherwise noted.<p><em>Channel Rot (Su): </em>A mummy lord can deliver its
-      insidious mummy rot through melee weapon attacks, its slam attack, and any
-      natural attacks it possesses.<p><em>Insidious Mummy Rot (Su):</em> Curse
-      and disease—slam; save Fortitude DC 10 + 1/2 the mummy lord’s Hit Dice +
-      its Charisma modifier; onset 1 minute; frequency 1/day; effect 2d4
-      Constitution and 2d4 Charisma damage; cure —. Insidious mummy rot is both
-      a curse and disease, and can be cured only by first removing the curse and
-      then curing the disease. Even after the curse element of insidious mummy
-      rot is lifted, a creature suffering from it cannot recover naturally over
-      time. Anyone casting a conjuration (healing) spell on the afflicted
-      creature must succeed at a caster level check (DC = 20 or 11 + the mummy
-      lord’s CR, whichever is higher), or the spell is wasted and the healing
-      has no effect. Anyone who dies from insidious mummy rot transforms into a
-      pile of sand and cannot be raised by means other than <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=resurrection">resurrection</a>
-      or greater magic.<p><em>Sandstorm Wrath (Su): </em>Three times per day as
-      a standard action, a mummy lord can exhale a blast of superheated sand in
-      a 40-foot cone. The blast deals 2d8 points of fire and slashing damage for
-      every 3 Hit Dice a mummy lord possesses. A successful Reflex save halves
-      this damage. Creatures that fail this save are blinded for 2d4
-      rounds.<p><em>Undead Mastery (Su):</em> As a standard action, a mummy lord
-      can attempt to bend any undead creature within 50 feet to its will. The
-      targeted undead must succeed at a Will save or fall under the mummy lord’s
-      control (the save DC is Charisma-based). An undead with an Intelligence
-      score is allowed an additional save every day to break free of the mummy
-      lord’s control; for undead without an Intelligence score, the control is
-      permanent. A creature that succeeds at its Will save cannot be affected
-      again by the same mummy lord’s undead mastery for 24 hours. A mummy lord
-      can control 6 Hit Dice of undead creatures for every Hit Die it has. If
-      the mummy lord exceeds this limit, any excess undead from earlier uses of
-      this ability become uncontrolled, as per <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=animate%20dead">animate
-      dead</a>. If another creature is currently controlling an undead that
-      fails its save against undead mastery, the mummy lord must roll an opposed
-      Charisma check against the current controller. If the mummy lord succeeds,
-      it wrests away control of the undead. Otherwise, the mummy lord’s undead
-      mastery attempt has no effect.<p><b>Ability Scores:</b> Strength +8,
-      Charisma +6. As an undead creature, a mummy lord has no Constitution
-      score.<p><b>Skills:</b> A mummy lord gains a +8 racial bonus on
-      Intimidate, Sense Motive, and Stealth checks. It always treats Climb,
-      Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge (religion),
-      Perception, Sense Motive, Spellcraft, and Stealth as class skills.
-      Otherwise, its skills are the same as those of the base
-      creature.<p><b>Feats</b>: A mummy lord gains <a
-      href="https://aonprd.com/FeatDisplay.aspx?ItemName=Toughness">Toughness</a>as
-      a bonus feat.</p>
+      other natural attacks. This slam attack deals damage based on the mummy
+      lord's size, treating the creature as if it were one size category larger.
+      Those hit by a mummy lord's slam attack also run the risk of succumbing to
+      insidious mummy rot (see Special Attacks below).</p><p><strong>Special
+      Attacks:</strong> A mummy lord gains the following special attacks. The
+      attacks' save DCs are equal to 10 + 1/2 the mummy lord's Hit Dice + the
+      mummy lord's Charisma modifier unless otherwise
+      noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZE82qt7AVCZP8dbr
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.dsz4asyww19G7bAA
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.SjZwLarX0B0yhUUT
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.4bUnNnNJyEO6UyuU
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong>
+      Strength +8, Charisma +6. As an undead creature, a mummy lord has no
+      Constitution score.</p><p><strong>Skills:</strong> A mummy lord gains a +8
+      racial bonus on Intimidate, Sense Motive, and Stealth checks. It always
+      treats Climb, Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge
+      (religion), Perception, Sense Motive, Spellcraft, and Stealth as class
+      skills. Otherwise, its skills are the same as those of the base
+      creature.</p><p><strong>Feats</strong>: A mummy lord gains Toughness as a
+      bonus feat.</p>
+  di:
+    - cold
+    - electric
+  dr:
+    - amount: 10
+      types: []
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.template-abilities.Item.HVHlePfAvQH8v3LH
+      - uuid: Compendium.pf1.monster-abilities.Item.1e5wGWxYWt0maxmB
+      - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
+      - uuid: Compendium.pf1.template-abilities.Item.JyAo9uRz3QFWyKLz
+      - uuid: Compendium.pf1.template-abilities.Item.ZE82qt7AVCZP8dbr
+      - uuid: Compendium.pf1.template-abilities.Item.dsz4asyww19G7bAA
+      - uuid: Compendium.pf1.template-abilities.Item.SjZwLarX0B0yhUUT
+      - uuid: Compendium.pf1.template-abilities.Item.4bUnNnNJyEO6UyuU
+      - uuid: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
+  sources:
+    - id: PZO1133
+      pages: 176-177
   subType: template
 type: feat

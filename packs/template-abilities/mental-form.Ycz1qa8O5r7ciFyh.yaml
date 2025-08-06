@@ -1,0 +1,53 @@
+_id: Ycz1qa8O5r7ciFyh
+_key: '!items!Ycz1qa8O5r7ciFyh'
+_stats:
+  coreVersion: '13.346'
+folder: dxDxPM99bYjv8DQG
+img: icons/magic/control/silhouette-aura-energy.webp
+name: Mental Form
+system:
+  abilityType: su
+  actions:
+    - _id: uG7m6USusFMF01Op
+      actionType: save
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: perm
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.int.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>A tulpa is capable of existing in an entirely mental state, ceasing to
+      exist as a physical creature and taking refuge within its creator's mind.
+      The tulpa can attempt to enter this mental form as a full-round action
+      that does not provoke attacks of opportunity as long as it is within 60
+      feet of its creator. The tulpa's creator may attempt a Will save (DC = 10
+      + 1/2 the tulpa's Hit Dice + the tulpa's Intelligence modifier) to prevent
+      it from entering the creator's mind with this ability. If the creator
+      succeeds at the saving throw, she cannot be affected by this ability for
+      24 hours. While in its mental form, the tulpa's physical body ceases to
+      exist, and it cannot be affected by attacks, spells, or other abilities.
+      It perceives everything that its creator perceives (and is limited to the
+      senses that its creator possesses, rather than using its own senses).
+      While the tulpa is in its mental form, it is treated as though under the
+      effects of a @UUID[Compendium.pf1.spells.Item.vpqwav2vexafom8c] spell,
+      although the effect lasts indefinitely, and the creator does not gain
+      another saving throw if the tulpa casts a mind-affecting spell on the
+      creator. The tulpa is also able to read its creator's surface thoughts, as
+      the @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5] spell, but the
+      creator does not get a saving throw against this effect. The creator can
+      attempt to force the tulpa out once per day with a new Will save. A tulpa
+      that leaves its mental state appears in an unoccupied space of its choice
+      within 60 feet of its creator.</p>
+  sources:
+    - id: PZO1133
+      pages: '255'
+  subType: misc
+type: feat

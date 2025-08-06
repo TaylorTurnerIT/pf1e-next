@@ -1,165 +1,140 @@
 _id: HrbdB5h8EiWyMHo5
 _key: '!items!HrbdB5h8EiWyMHo5'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Tsukumogami
 system:
+  acquired: true
   changes:
     - _id: 9jbfurrt
       formula: '2'
       target: nac
       type: untyped
+    - _id: r8L4xojd
+      formula: '15'
+      operator: set
+      target: int
+      type: untyped
+    - _id: 0E2bMflG
+      formula: '17'
+      operator: set
+      target: wis
+      type: untyped
+    - _id: ASr3xL3Y
+      formula: '14'
+      operator: set
+      target: cha
+      type: untyped
+    - _id: wvjTVVYc
+      formula: ifelse(gte(@size, 4), 4, 0)
+      target: str
+      type: untyped
+    - _id: PIrX4uHL
+      formula: ifelse(gte(@size, 4), 4, 0)
+      target: dex
+      type: untyped
+    - _id: zb0WVIyG
+      formula: ifelse(gte(@size, 4), 19, @abilities.con.total)
+      operator: set
+      target: con
+      type: untyped
+  ci:
+    - petrify
+    - polymorph
+  classSkills:
+    - dis
+    - khi
+    - slt
   crOffset: '2'
   description:
+    instructions: >-
+      <p>Change the <strong>Outsider HD</strong> so <strong>Skill
+      Points</strong> equal to <strong>6 + Int mod</strong>.</p><p>Select a
+      <strong>Perform</strong> skill and add it as <strong>Class Skill</strong>
+      in the <strong>Details tab</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>When an object reaches the 100-year
-      anniversary of its crafting, sometimes it forms an amalgam with a <a
-      href="https://aonprd.com/MonsterFamilies.aspx?ItemName=Kami">kami</a>,
-      creating a creature known as a tsukumogami. Tsukumogami run the gamut in
-      personality, outlook, and function. Objects that are well kept and cared
-      for often form curious and helpful tsukumogami. Most commonly, tsukumogami
-      are mischievous and frightening but not actually malign. Tsukumogami
-      formed from objects that have been abandoned, neglected, or misused are
-      dangerous both to the humans around and to themselves, as their
-      uncontrolled rage might eventually transform them into <a
-      href="https://aonprd.com/MonsterFamilies.aspx?ItemName=Oni">oni</a>.<p>Tsukumogami
-      is an acquired template that can be added to any animated object (referred
-      to hereafter as the base creature). A tsukumogami retains all the base
-      creature’s statistics and special abilities except as noted
-      here.<p><b>Challenge Rating:</b> Base creature’s CR +
-      2.<p><b>Alignment:</b> Any.<p><b>Type:</b> The creature’s type changes to
-      outsider (kami, native). Tsukumogami have good Reflex and Will saves, so
-      increase the base creature’s Reflex and Will saves to 2 + 1/2 its Hit Dice
-      + the relevant ability modifier.<p><b>Armor Class:</b> A tsukumogami’s
-      natural armor bonus increases by 2.<p><b>Hit Dice:</b> Retain the base
-      creature’s construct bonus hit points from size (if any). As outsiders,
-      tsukumogami gain bonus hit points from high Constitution
-      scores.<p><b>Spell-Like Abilities:</b> Tsukumogami gain spell-like
-      abilities based on their size, usable at will. The caster level is equal
-      to the tsukumogami’s Hit Dice.</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Size</b></td>
-
-      <td><b>Abilities</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Tiny+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Decrepit%20disguise"><em>Decrepit
-      disguise</em></a> (self only), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=ghost%20sound"><em>ghost
-      sound</em></a>, <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=mending"><em>mending</em></a>,
-      <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=quintessence"><em>quintessence</em></a>
-      (self only)</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Small+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Invisibility"><em>Invisibility</em></a>
-      (self only), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=ventriloquism"><em>ventriloquism</em></a></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Medium+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Levitate"><em>Levitate</em></a>,
-      <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=silent%20image"><em>silent
-      image</em></a></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Large+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Fly"><em>Fly</em></a>,
-      <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=make%20whole"><em>make
-      whole</em></a></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Huge+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Obscure%20object"><em>Obscure
-      object</em></a> (self only), <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=shrink%20item"><em>shrink
-      item</em></a> (self only, no volume limit)</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Gargantuan+</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Animate%20objects"><em>Animate
-      objects</em></a> (each casting ends any previous castings)</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Colossal</td>
-
-      <td><a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=Sympathy"><em>Sympathy</em></a>
-      (self only)</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <p><br><b>Special Qualities and Defensive Abilities:</b> Because it grows
-      additional features such as a tongue, arms, or legs, a tsukumogami gains
-      the additional attack animated object quality without spending
-      Construction Points, and all its attacks increase their damage dice by one
-      step. A tsukumogami can gain 10 bonus hit points as an additional option
-      costing 1 CP. It gains the freeze special quality. As kami, tsukumogami
-      gain immunity to petrification and polymorph effects; resist acid 10,
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>When an object reaches the 100-year anniversary
+      of its crafting, sometimes it forms an amalgam with a kami, creating a
+      creature known as a tsukumogami. Tsukumogami run the gamut in personality,
+      outlook, and function. Objects that are well kept and cared for often form
+      curious and helpful tsukumogami. Most commonly, tsukumogami are
+      mischievous and frightening but not actually malign. Tsukumogami formed
+      from objects that have been abandoned, neglected, or misused are dangerous
+      both to the humans around and to themselves, as their uncontrolled rage
+      might eventually transform them into oni.</p><p>Tsukumogami is an acquired
+      template that can be added to any animated object (referred to hereafter
+      as the base creature). A tsukumogami retains all the base creature's
+      statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
+      2.</p><p><strong>Alignment:</strong> Any.</p><p><strong>Type:</strong> The
+      creature's type changes to outsider (kami, native). Tsukumogami have good
+      Reflex and Will saves, so increase the base creature's Reflex and Will
+      saves to 2 + 1/2 its Hit Dice + the relevant ability
+      modifier.</p><p><strong>Armor Class:</strong> A tsukumogami's natural
+      armor bonus increases by 2.</p><p><strong>Hit Dice:</strong> Retain the
+      base creature's construct bonus hit points from size (if any). As
+      outsiders, tsukumogami gain bonus hit points from high Constitution
+      scores.</p><p><strong>Spell-Like Abilities:</strong> Tsukumogami gain
+      spell-like abilities based on their size, usable at will. The caster level
+      is equal to the tsukumogami's Hit Dice.</p><hr
+      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>Tiny+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7u45op4znvtkvgv3]
+      (self only), @UUID[Compendium.pf1.spells.Item.mtxqp85izkb20djq],
+      @UUID[Compendium.pf1.spells.Item.24zg8a05hqum3e6j],
+      @UUID[Compendium.pf1.spells.Item.pumqlg17ixbjp6s3] (self
+      only)</p></td></tr><tr><td><p>Small+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]
+      (self only),
+      @UUID[Compendium.pf1.spells.Item.0onqjy8gfgop1xsi]</p></td></tr><tr><td><p>Medium+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.plou8h168bfn5hq6],
+      @UUID[Compendium.pf1.spells.Item.kq916lznxo0ig68v]</p></td></tr><tr><td><p>Large+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7d6sv5ecvi7kho3m],
+      @UUID[Compendium.pf1.spells.Item.x23pz2agjub1eh89]</p></td></tr><tr><td><p>Huge+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.x5hunybxpzhd3gcm]
+      (self only), @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf] (self
+      only, no volume
+      limit)</p></td></tr><tr><td><p>Gargantuan+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.k9iu3d82hlo7coct]
+      (each casting ends any previous
+      castings)</p></td></tr><tr><td><p>Colossal</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7wcosqq4v4x0bvep]
+      (self only)</p></td></tr></tbody></table><p><br /><strong>Special
+      Qualities and Defensive Abilities:</strong> Because it grows additional
+      features such as a tongue, arms, or legs, a tsukumogami gains the
+      additional attack animated object quality without spending Construction
+      Points, and all its attacks increase their damage dice by one step. A
+      tsukumogami can gain 10 bonus hit points as an additional option costing 1
+      CP. It gains the freeze special quality. As kami, tsukumogami gain
+      immunity to petrification and polymorph effects; resist acid 10,
       electricity 10, and fire 10; telepathy 100 feet; fast healing 5; merge
       with ward; and ward. Though a tsukumogami loses its construct type, it
       keeps its hardness, low-light vision, and all its construct immunities. It
       can still be affected by spells that affect objects or constructs. A
       tsukumogami is always merged with its ward, and unlike most kami, it forms
       an amalgam with its ward, so it can move and communicate while
-      merged.<p><b>Ability Scores:</b> A tsukumogami has a 15 Intelligence, 17
-      Wisdom, and 14 Charisma. A Medium tsukumogami receives a +4 bonus to
-      Strength, a +4 bonus to Dexterity, and a Constitution score of 19. These
-      ability scores are adjusted for size.<p><b>Skills:</b> A tsukumogami has a
-      number of skill points per racial Hit Die equal to 6 + its Intelligence
-      modifier. Its racial class skills are the base outsider class skills plus
-      Disguise, Knowledge (history), Perform (any one), and Sleight of Hand.</p>
+      merged.</p><p><strong>Ability Scores:</strong> A tsukumogami has a 15
+      Intelligence, 17 Wisdom, and 14 Charisma. A Medium tsukumogami receives a
+      +4 bonus to Strength, a +4 bonus to Dexterity, and a Constitution score of
+      19. These ability scores are adjusted for
+      size.</p><p><strong>Skills:</strong> A tsukumogami has a number of skill
+      points per racial Hit Die equal to 6 + its Intelligence modifier. Its
+      racial class skills are the base outsider class skills plus Disguise,
+      Knowledge (history), Perform (any one), and Sleight of Hand.</p>
+  eres:
+    - amount: 10
+      types:
+        - acid
+    - amount: 10
+      types:
+        - electric
+    - amount: 10
+      types:
+        - fire
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.P3r81I2PlyyDXkzL
+      - uuid: Compendium.pf1.monster-abilities.Item.i8vMnfbvrck8m7pO
+      - uuid: Compendium.pf1.monster-abilities.Item.IjotvSPhvfRFrZCm
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+      - uuid: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
+  sources:
+    - id: PZO1133
+      pages: '253'
   subType: template
 type: feat

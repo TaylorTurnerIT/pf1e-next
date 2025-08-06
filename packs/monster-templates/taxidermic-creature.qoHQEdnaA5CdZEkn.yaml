@@ -1,11 +1,26 @@
 _id: qoHQEdnaA5CdZEkn
 _key: '!items!qoHQEdnaA5CdZEkn'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Taxidermic Creature
 system:
+  acquired: true
   changes:
+    - _id: Sw2Eiu9w
+      formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
+      target: nac
+      type: untyped
+    - _id: cWUz5f1A
+      formula: lookup(@size, 0, 0, 0, 10, 20, 30, 40, 60, 80)
+      target: mhp
+      type: untyped
+    - _id: ezRL6wmf
+      formula: >-
+        -ifelse(lte(@attributes.speed.land.base - 10, 20),
+        @attributes.speed.land.base - 20, 10)
+      target: landSpeed
+      type: untyped
     - _id: 1zxhv0z1
       formula: '-2'
       target: str
@@ -14,399 +29,139 @@ system:
       formula: '-2'
       target: dex
       type: untyped
+    - _id: rERpSmVz
+      formula: '10'
+      operator: set
+      target: wis
+      type: untyped
+    - _id: ZpxMOnyN
+      formula: '3'
+      operator: set
+      target: cha
+      type: untyped
+  creatureTypes:
+    - construct
   description:
+    instructions: >-
+      <p>Set the <strong>CR</strong> depending on the base creature <strong>Hit
+      Dice</strong> as per the table.</p><p>Change your alignment in the
+      <strong>Summary tab</strong> to neutral.</p><p>Remove the
+      <strong>class-based</strong> <strong>Hit Dice</strong>.</p><p>Change all
+      <strong>racial HD</strong> to <strong>D10</strong>s. Add <strong>missing
+      HD</strong> depending on the <strong>size</strong>.</p><p>Change the
+      <strong>Saving Throws</strong> in the <strong>Details tab</strong> in the
+      <strong>Racial HD</strong> or <strong>gained one</strong> to
+      <strong>Fortitude poor</strong>, <strong>Reflex poor</strong> and
+      <strong>Will poor</strong>.</p><p>Change <strong>Fly
+      Maneuverability</strong> to
+      <strong>Clumsy</strong>.</p><p><strong>Remove</strong> base creature
+      <strong>Special Attacks</strong>.</p><p>Change
+      <strong>Constitution</strong> and <strong>Intelligence</strong> in the
+      <strong>Attributes tab</strong> and set it to
+      <strong>-</strong>.</p><p>Change the <strong>BAB</strong> in the
+      <strong>Details tab</strong> in the <strong>Racial HD</strong> or
+      <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Remove
+      <strong>all Skill Ranks</strong>.</p><p>Remove <strong>all
+      Feats</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Taxidermic creatures are the work of
-      obsessed individuals seeking to use their alchemical or occult talents to
-      preserve and reanimate lifeless beings. The abilities of taxidermic
-      creatures often pale in comparison to those of their living counterparts,
-      as they are bereft of intelligence or an animate life force to guide them.
-      Instead, taxidermic creatures possess a rudimentary form of instinct,
-      though they are still able to follow basic instructions from their
-      creators.<p>Less refined than the magic used to animate undead, golems,
-      and other constructs, the creation of a taxidermic creature is at best an
-      inaccurate science. There is no one method of crafting a taxidermic
-      creature, so each result is different. Every creature crafted in such a
-      manner is prone to inherent defects based on the materials used or
-      shortcuts taken during the process, and may or may not be able to obey its
-      creators commands in a satisfactory manner. Because of taxidermic
-      creatures’ limited mental faculties, their creators must be extremely
-      careful and literal when commanding them.<p>Left unattended, taxidermic
-      creatures stand in place, having no need to drink, eat, or sleep. Unless
-      given specific commands, the actions of these creatures are unpredictable.
-      Each taxidermic creature behaves differently, depending on the quirks of
-      its individual construction. Some taxidermic creatures move and act like
-      prowling animals, while others move with the rigidity and unerring purpose
-      of animated objects. Some twisted taxidermists have gone so far as to
-      create taxidermic humanoids, aberrations, and even fey.<p>"Taxidermic
-      creature" is an acquired template that can be added to any corporeal
-      creature (other than constructs or undead), referred to hereafter as the
-      base creature.<p><b>Challenge Rating:</b> This depends on the creature’s
-      original number of Hit Dice, as noted on the following table, and is
-      further adjusted based on its size, as noted in the Hit Dice entry
-      below.</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Hit Dice</b></td>
-
-      <td><b>CR</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1</td>
-
-      <td>1/4</td>
-
-      </tr>
-
-      <tr>
-
-      <td>2</td>
-
-      <td>1/2</td>
-
-      </tr>
-
-      <tr>
-
-      <td>3-4</td>
-
-      <td>1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>5-6</td>
-
-      <td>2</td>
-
-      </tr>
-
-      <tr>
-
-      <td>7-8</td>
-
-      <td>3</td>
-
-      </tr>
-
-      <tr>
-
-      <td>9-10</td>
-
-      <td>4</td>
-
-      </tr>
-
-      <tr>
-
-      <td>11-12</td>
-
-      <td>5</td>
-
-      </tr>
-
-      <tr>
-
-      <td>13-16</td>
-
-      <td>6</td>
-
-      </tr>
-
-      <tr>
-
-      <td>17-20</td>
-
-      <td>7</td>
-
-      </tr>
-
-      <tr>
-
-      <td>21-24</td>
-
-      <td>8</td>
-
-      </tr>
-
-      <tr>
-
-      <td>25-28</td>
-
-      <td>9</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <p><br><b>Alignment:</b> Always neutral.<p><b>Type:</b> The creature’s
-      type changes to construct. It retains all subtypes except for alignment
-      subtypes (such as good) and subtypes that indicate kind. It does not gain
-      the augmented subtype. It uses all the base creature’s statistics and
-      special abilities except as noted here.<p><b>Senses:</b> The creature
-      gains darkvision 60 feet and lowlight vision if it does not already
-      possess them.<p><b>Armor Class:</b> The taxidermic creature’s natural
-      armor bonus is based on its size.</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Size</b></td>
-
-      <td><b>Natural Armor Bonus</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Tiny or smaller</td>
-
-      <td>+0</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Small</td>
-
-      <td>+1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Medium</td>
-
-      <td>+2</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Large</td>
-
-      <td>+3</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Huge</td>
-
-      <td>+4</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Gargantuan</td>
-
-      <td>+7</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Colossal</td>
-
-      <td>+11</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <p><br><b>Hit Dice:</b> Remove Hit Dice gained from class levels (minimum
-      of 1) and change all racial Hit Dice to d10s. As constructs, taxidermic
-      creatures gain a number of bonus hit points based on their size. This
-      information is repeated in the table below. Taxidermic creatures also gain
-      bonus Hit Dice based on their size, as noted on the following table.</p>
-
-      <hr>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Size</b></td>
-
-      <td><b>Bonus Hit Dice</b></td>
-
-      <td><b>Bonus Construct hp</b></td>
-
-      <td><b>CR Increase</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>Tiny or smaller</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Small</td>
-
-      <td>—</td>
-
-      <td>+10</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Medium</td>
-
-      <td>—</td>
-
-      <td>+20</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Large</td>
-
-      <td>+1 HD</td>
-
-      <td>+30</td>
-
-      <td>+1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Huge</td>
-
-      <td>+2 HD</td>
-
-      <td>+40</td>
-
-      <td>+1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Gargantuan</td>
-
-      <td>+3 HD</td>
-
-      <td>+60</td>
-
-      <td>+1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>Colossal</td>
-
-      <td>+4 HD</td>
-
-      <td>+80</td>
-
-      <td>+2</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
-
-      <p><br><b>Saves:</b> The creature’s base save bonuses are Fortitude +1/3
-      Hit Dice, Reflex +1/3 Hit Dice, and Will +1/3 Hit Dice.<p><b>Defensive
-      Abilities:</b> Taxidermic creatures lose their defensive abilities and
-      gain all the qualities and immunities granted by the construct
-      type.<p><b>Weaknesses:</b> A taxidermic creature gains the following
-      weakness.<p><em>Defect (Ex):</em> Every taxidermic creature has one major
-      defect. This manifests as a unique weakness, based on the reconstruction
-      method used on the subject. Select one of the following.</p>
-
-      <ul>
-
-      <li>Crude Stitching: Massive open stitches mar the surface of the
-      taxidermic creature. It gains vulnerability to slashing weapons.</li>
-
-      <li>Defective Eyes: Whether from cracks in a glass eye or cloudiness from
-      preservatives applied too late, the eyes on the taxidermic creature are
-      damaged. Every attack, melee or ranged, made by the taxidermic creature
-      suffers a 10% miss chance.</li>
-
-      <li>Understuffed: Reduce the number of bonus hit points the taxidermic
-      creature receives from being a construct by half. Only taxidermic
-      creatures of Medium size or smaller can have this defect.</li>
-
-      <li>Wire Frame: Thick metal wiring supports the taxidermic creature. It is
-      vulnerable to electricity and counts as metal for the purposes of
-      abilities and spells that affect metal (such as <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=chill%20metal">chill
-      metal</a> or <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=shocking%20grasp">shocking
-      grasp</a>).</li>
-
-      <li>Wooden Struts: Planks of wood hold up the taxidermic creature’s frame.
-      It is vulnerable to fire and counts as wood for the purposes of abilities
-      and spells that affect wood (such as <a
-      href="https://aonprd.com/SpellDisplay.aspx?ItemName=warp%20wood">warp
-      wood</a>).</li>
-
-      </ul>
-
-      <p><br><b>Speed:</b> Reduce the base speed of a taxidermic creature by 10
-      feet, to a minimum of 20 feet. Winged taxidermic creatures can fly, but
-      their maneuverability drops to clumsy. If the base creature flew
-      magically, the taxidermic creature loses this ability. Retain all other
-      movement types.<p><b>Attacks:</b> A taxidermic creature retains all
-      natural weapons, manufactured weapon attacks, and weapon proficiencies of
-      the base creature. It also gains a slam attack that deals damage based on
-      the taxidermic creature’s size.<p><b>Special Attacks:</b> A taxidermic
-      creature retains none of the base creature’s special attacks.<p><b>Ability
-      Scores:</b> Strength –2, Dexterity –2. A taxidermic creature has no
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      Summons</strong> No</p><p>Taxidermic creatures are the work of obsessed
+      individuals seeking to use their alchemical or occult talents to preserve
+      and reanimate lifeless beings. The abilities of taxidermic creatures often
+      pale in comparison to those of their living counterparts, as they are
+      bereft of intelligence or an animate life force to guide them. Instead,
+      taxidermic creatures possess a rudimentary form of instinct, though they
+      are still able to follow basic instructions from their
+      creators.</p><p>Less refined than the magic used to animate undead,
+      golems, and other constructs, the creation of a taxidermic creature is at
+      best an inaccurate science. There is no one method of crafting a
+      taxidermic creature, so each result is different. Every creature crafted
+      in such a manner is prone to inherent defects based on the materials used
+      or shortcuts taken during the process, and may or may not be able to obey
+      its creators commands in a satisfactory manner. Because of taxidermic
+      creatures' limited mental faculties, their creators must be extremely
+      careful and literal when commanding them.</p><p>Left unattended,
+      taxidermic creatures stand in place, having no need to drink, eat, or
+      sleep. Unless given specific commands, the actions of these creatures are
+      unpredictable. Each taxidermic creature behaves differently, depending on
+      the quirks of its individual construction. Some taxidermic creatures move
+      and act like prowling animals, while others move with the rigidity and
+      unerring purpose of animated objects. Some twisted taxidermists have gone
+      so far as to create taxidermic humanoids, aberrations, and even
+      fey.</p><p>"Taxidermic creature" is an acquired template that can be added
+      to any corporeal creature (other than constructs or undead), referred to
+      hereafter as the base creature.</p><p><strong>Challenge Rating:</strong>
+      This depends on the creature's original number of Hit Dice, as noted on
+      the following table, and is further adjusted based on its size, as noted
+      in the Hit Dice entry below.</p><hr /><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>CR</strong></p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td></tr><tr><td><p>3-4</p></td><td><p>1</p></td></tr><tr><td><p>5-6</p></td><td><p>2</p></td></tr><tr><td><p>7-8</p></td><td><p>3</p></td></tr><tr><td><p>9-10</p></td><td><p>4</p></td></tr><tr><td><p>11-12</p></td><td><p>5</p></td></tr><tr><td><p>13-16</p></td><td><p>6</p></td></tr><tr><td><p>17-20</p></td><td><p>7</p></td></tr><tr><td><p>21-24</p></td><td><p>8</p></td></tr><tr><td><p>25-28</p></td><td><p>9</p></td></tr></tbody></table><p><br
+      /><strong>Alignment:</strong> Always neutral.</p><p><strong>Type:</strong>
+      The creature's type changes to construct. It retains all subtypes except
+      for alignment subtypes (such as good) and subtypes that indicate kind. It
+      does not gain the augmented subtype. It uses all the base creature's
+      statistics and special abilities except as noted
+      here.</p><p><strong>Senses:</strong> The creature gains darkvision 60 feet
+      and lowlight vision if it does not already possess
+      them.</p><p><strong>Armor Class:</strong> The taxidermic creature's
+      natural armor bonus is based on its size.</p><hr
+      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Natural
+      Armor Bonus</strong></p></td></tr><tr><td><p>Tiny or
+      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><p><br
+      /><strong>Hit Dice:</strong> Remove Hit Dice gained from class levels
+      (minimum of 1) and change all racial Hit Dice to d10s. As constructs,
+      taxidermic creatures gain a number of bonus hit points based on their
+      size. This information is repeated in the table below. Taxidermic
+      creatures also gain bonus Hit Dice based on their size, as noted on the
+      following table.</p><hr
+      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Bonus
+      Hit Dice</strong></p></td><td><p><strong>Bonus Construct
+      hp</strong></p></td><td><p><strong>CR
+      Increase</strong></p></td></tr><tr><td><p>Tiny or
+      smaller</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>Small</p></td><td><p>—</p></td><td><p>+10</p></td><td><p>—</p></td></tr><tr><td><p>Medium</p></td><td><p>—</p></td><td><p>+20</p></td><td><p>—</p></td></tr><tr><td><p>Large</p></td><td><p>+1
+      HD</p></td><td><p>+30</p></td><td><p>+1</p></td></tr><tr><td><p>Huge</p></td><td><p>+2
+      HD</p></td><td><p>+40</p></td><td><p>+1</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+3
+      HD</p></td><td><p>+60</p></td><td><p>+1</p></td></tr><tr><td><p>Colossal</p></td><td><p>+4
+      HD</p></td><td><p>+80</p></td><td><p>+2</p></td></tr></tbody></table><p><br
+      /><strong>Saves:</strong> The creature's base save bonuses are Fortitude
+      +1/3 Hit Dice, Reflex +1/3 Hit Dice, and Will +1/3 Hit
+      Dice.</p><p><strong>Defensive Abilities:</strong> Taxidermic creatures
+      lose their defensive abilities and gain all the qualities and immunities
+      granted by the construct type.</p><p><strong>Weaknesses:</strong> A
+      taxidermic creature gains the following
+      weakness.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.EK6ehTRvcfkAyYUC
+      inline=true]</p></li></ul><p><br /><strong>Speed:</strong> Reduce the base
+      speed of a taxidermic creature by 10 feet, to a minimum of 20 feet. Winged
+      taxidermic creatures can fly, but their maneuverability drops to clumsy.
+      If the base creature flew magically, the taxidermic creature loses this
+      ability. Retain all other movement types.</p><p><strong>Attacks:</strong>
+      A taxidermic creature retains all natural weapons, manufactured weapon
+      attacks, and weapon proficiencies of the base creature. It also gains a
+      slam attack that deals damage based on the taxidermic creature's
+      size.</p><p><strong>Special Attacks:</strong> A taxidermic creature
+      retains none of the base creature's special attacks.</p><p><strong>Ability
+      Scores:</strong> Strength –2, Dexterity –2. A taxidermic creature has no
       Constitution or Intelligence score. Its Wisdom becomes 10 and Charisma
-      becomes 3.<p><b>Base Attack Bonus:</b> A taxidermic creature’s base attack
-      bonus is equal to 3/4 of its Hit Dice, even though most constructs have
-      base attack bonuses equal to their Hit Dice.<p><b>Skills:</b> A taxidermic
-      creature has no skill ranks. It loses all racial bonuses on skill checks
-      that are not directly related to its physical form.<p><b>Feats:</b> A
-      taxidermic creature loses all feats possessed by the base creature, and
-      does not gain feats as its Hit Dice increase.<p><b>Special Qualities:</b>
+      becomes 3.</p><p><strong>Base Attack Bonus:</strong> A taxidermic
+      creature's base attack bonus is equal to 3/4 of its Hit Dice, even though
+      most constructs have base attack bonuses equal to their Hit
+      Dice.</p><p><strong>Skills:</strong> A taxidermic creature has no skill
+      ranks. It loses all racial bonuses on skill checks that are not directly
+      related to its physical form.</p><p><strong>Feats:</strong> A taxidermic
+      creature loses all feats possessed by the base creature, and does not gain
+      feats as its Hit Dice increase.</p><p><strong>Special Qualities:</strong>
       A taxidermic creature loses most special qualities of the base creature.
       It retains any extraordinary special qualities that improve its melee or
       ranged attacks.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+      - uuid: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
+      - uuid: Compendium.pf1.template-abilities.Item.EK6ehTRvcfkAyYUC
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+  sources:
+    - id: PZO1133
+      pages: 240-241
   subType: template
 type: feat
