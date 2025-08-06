@@ -1,7 +1,7 @@
 _id: eSBAqJV9AZLiWdux
 _key: '!items!eSBAqJV9AZLiWdux'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Force Barrier
@@ -21,7 +21,6 @@ system:
       activation:
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
       name: Extend Duration
   associations:

@@ -1,7 +1,7 @@
 _id: ljdRSNZRFdr25jDd
 _key: '!items!ljdRSNZRFdr25jDd'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 folder: PNE9FW8b0pdgF5DJ
 img: icons/magic/death/skull-flames-white-blue.webp
 name: Baleful Gaze
@@ -11,7 +11,6 @@ system:
     - _id: RHYMukLqicTc0Ugd
       actionType: save
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2

@@ -1,7 +1,7 @@
 _id: JxHgV6hfdnV2PgAR
 _key: '!items!JxHgV6hfdnV2PgAR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: U5q4LhZ06bCIZWVh
 img: icons/equipment/finger/ring-cabochon-engraved-purple.webp
 name: Ring of Shooting Stars
@@ -59,9 +59,6 @@ system:
         size: '5'
         type: circle
       name: Ball Lightning, cast
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       range:
         units: ft
         value: '120'
@@ -92,9 +89,6 @@ system:
         size: '3'
         type: circle
       name: Ball Lightning damage, 1 ball
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       target:
         value: any creature within 5 feet
     - _id: cjuP3P5R2DFYTGOl
@@ -119,9 +113,6 @@ system:
         size: '3'
         type: circle
       name: Ball Lightning damage, 2 balls
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       target:
         value: any creature within 5 feet
     - _id: XOYiAJRjdS4IiXIi
@@ -146,9 +137,6 @@ system:
         size: '3'
         type: circle
       name: Ball Lightning damage, 3 balls
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       target:
         value: any creature within 5 feet
     - _id: ESplflYY7Sv42Qub
@@ -173,9 +161,6 @@ system:
         size: '3'
         type: circle
       name: Ball Lightning damage, 4 balls
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       target:
         value: any creature within 5 feet
     - _id: 8wmKrxiYOxTObPN1

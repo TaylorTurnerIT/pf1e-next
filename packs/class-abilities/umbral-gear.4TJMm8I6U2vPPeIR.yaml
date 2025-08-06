@@ -1,7 +1,7 @@
 _id: 4TJMm8I6U2vPPeIR
 _key: '!items!4TJMm8I6U2vPPeIR'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Umbral Gear
 system:
@@ -17,9 +17,6 @@ system:
         units: minute
         value: '1'
       name: Use
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       range:
         units: personal
       target:

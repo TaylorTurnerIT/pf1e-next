@@ -1,7 +1,7 @@
 _id: JwUAifKIprk1G8mO
 _key: '!items!JwUAifKIprk1G8mO'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fungal Creature
 system:
@@ -125,12 +125,12 @@ system:
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.N4KxLX1cqoQvSflU
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.bf3EBXbwhT85Qq16
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Qro9B56QDRTww4or
-      inline=true]</p></li></ul><p><strong>Special Qualities</strong>:
-      A fungal creature gains the
+      inline=true]</p></li></ul><p><strong>Special Qualities</strong>: A fungal
+      creature gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ACL0mkNk1NsiIYah
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.bArhYgudJyN9HB0S
-      inline=true]</p></li></ul><p><strong>Abilities</strong>: Str +4,
-      Dex –2 (minimum 1), Con +4.</p><p><strong>Languages</strong>: If a fungal
+      inline=true]</p></li></ul><p><strong>Abilities</strong>: Str +4, Dex –2
+      (minimum 1), Con +4.</p><p><strong>Languages</strong>: If a fungal
       creature is able to speak, it gains the ability to speak Sylvan in
       addition to any other languages the base creature knows.</p>
   inherited: true

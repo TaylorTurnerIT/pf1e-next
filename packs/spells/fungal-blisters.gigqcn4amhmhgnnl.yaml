@@ -1,7 +1,7 @@
 _id: gigqcn4amhmhgnnl
 _key: '!items!gigqcn4amhmhgnnl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Fungal Blisters
@@ -46,9 +46,9 @@ system:
         type: fort
       uses:
         autoDeductChargesCost: '0'
-        spellPointCost: '0'
         self:
           per: charges
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

@@ -1,7 +1,7 @@
 _id: V6gex88vDD4IQqog
 _key: '!items!V6gex88vDD4IQqog'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Sneak Attack (CAV)
 system:
@@ -18,9 +18,6 @@ system:
             types:
               - precision
       name: Use
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
   associations:
     classes:
       - Cavalier

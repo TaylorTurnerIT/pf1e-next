@@ -1,7 +1,7 @@
 _id: fwdVN17CK9Ok3vAL
 _key: '!items!fwdVN17CK9Ok3vAL'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 folder: PNE9FW8b0pdgF5DJ
 img: icons/skills/wounds/injury-hand-blood-red.webp
 name: Torturous Touch
@@ -11,10 +11,8 @@ system:
     - _id: VIuIa78fQYnxI9nQ
       actionType: mwak
       activation:
-        cost: null
         type: attack
         unchained:
-          cost: null
           type: attack
       damage:
         parts:

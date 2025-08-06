@@ -1,7 +1,7 @@
 _id: 1a2dHUy0QLVPuZxX
 _key: '!items!1a2dHUy0QLVPuZxX'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/greatsword-evil-green.webp
 name: Null blade
@@ -76,9 +76,6 @@ system:
       duration:
         units: inst
       name: Activate Blade
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
       range:
         units: personal
     - _id: 6P6KLkafruEOsiYp

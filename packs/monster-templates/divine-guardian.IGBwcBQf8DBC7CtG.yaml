@@ -1,7 +1,7 @@
 _id: IGBwcBQf8DBC7CtG
 _key: '!items!IGBwcBQf8DBC7CtG'
 _stats:
-  coreVersion: '13.345'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Divine Guardian
 system:
@@ -94,13 +94,12 @@ system:
       all mind-affecting effects. It also gains fast healing 5. In addition, it
       gains the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.aSFG2qpQsyjVG1T8
-      inline=true]</p></li></ul><p><strong>Special Attacks:</strong> A
-      divine guardian gains the following.</p><p><strong>Spell-Like
-      Abilities:</strong> A divine guardian has a cumulative number of
-      spell-like abilities depending on its Hit Dice. Unless otherwise noted,
-      these abilities are usable 1/day. CL is equal to the divine guardian's HD
-      or the CL of the base creature's spell-like abilities, whichever is
-      higher.</p><hr
+      inline=true]</p></li></ul><p><strong>Special Attacks:</strong> A divine
+      guardian gains the following.</p><p><strong>Spell-Like Abilities:</strong>
+      A divine guardian has a cumulative number of spell-like abilities
+      depending on its Hit Dice. Unless otherwise noted, these abilities are
+      usable 1/day. CL is equal to the divine guardian's HD or the CL of the
+      base creature's spell-like abilities, whichever is higher.</p><hr
       /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.nee6cxpoekp3aklq]
       3/day, @UUID[Compendium.pf1.spells.Item.ojwg1ki98tq8xyh9]<em> </em>at will
       (within sacred site only),
@@ -112,10 +111,10 @@ system:
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.sl3K8MzsL9cJ7xH7
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1GhDRENe7E1UQFzP
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.nDEDfbhO6fIX0h3O
-      inline=true]</p></li></ul><p><strong>Abilities:</strong> Wis +4,
-      Cha +4. If the base creature has an Intelligence score of 2 or lower, it
-      also gains Int +4.</p><p><strong>Skills:</strong> A divine guardian gains
-      a +5 racial bonus on Perception and Sense Motive
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Wis +4, Cha +4.
+      If the base creature has an Intelligence score of 2 or lower, it also
+      gains Int +4.</p><p><strong>Skills:</strong> A divine guardian gains a +5
+      racial bonus on Perception and Sense Motive
       checks.</p><p><strong>Organization:</strong> Solitary.</p>
   links:
     supplements:

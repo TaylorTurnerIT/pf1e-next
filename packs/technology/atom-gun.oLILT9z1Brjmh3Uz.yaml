@@ -1,7 +1,7 @@
 _id: oLILT9z1Brjmh3Uz
 _key: '!items!oLILT9z1Brjmh3Uz'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Atom gun
@@ -12,7 +12,6 @@ system:
         attack: _default
       actionType: rwak
       activation:
-        cost: null
         type: full
         unchained:
           cost: 3

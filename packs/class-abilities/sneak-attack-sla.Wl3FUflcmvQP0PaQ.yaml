@@ -1,7 +1,7 @@
 _id: Wl3FUflcmvQP0PaQ
 _key: '!items!Wl3FUflcmvQP0PaQ'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/feats/weapon-finesse.jpg
 name: Sneak Attack (SLA)
 system:
@@ -17,9 +17,6 @@ system:
             types:
               - precision
       name: Use
-      powerAttack:
-        critMultiplier: null
-        damageBonus: null
   associations:
     classes:
       - Slayer
