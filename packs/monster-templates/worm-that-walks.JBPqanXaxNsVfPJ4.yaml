@@ -93,10 +93,10 @@ system:
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.79AXq4OmataZHDe8
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.7OTFbD9OXXSdFd3Y
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mbbVZLwIlTfJ5cmR
-      inline=true]</p></li></ul><p><strong>Melee Attacks:</strong> A
-      worm that walks loses any natural attacks the base creature had, but gains
-      a slam attack that deals damage based on its size (see Table 3–1: Natural
-      Attacks by Size, on page 299). This slam has the grab ability and affects
+      inline=true]</p></li></ul><p><strong>Melee Attacks:</strong> A worm that
+      walks loses any natural attacks the base creature had, but gains a slam
+      attack that deals damage based on its size (see Table 3–1: Natural Attacks
+      by Size, on page 299). This slam has the grab ability and affects
       creatures up to one size larger than the worm that walks. A worm that
       walks retains any weapon proficiencies the base creature
       had.</p><p><strong>Special Attacks:</strong> A worm that walks retains all
@@ -105,9 +105,9 @@ system:
       attacks.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.3gD2efmQPCsQhO0f
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.AXuoptq4z2QazV79
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.psj2v8c5MXmTNNEj
-      inline=true]</p></li></ul><p><strong>Abilities:</strong> Dex +4,
-      Con +4.</p><p><strong>Skills:</strong> Worms that walk gain a +8 racial
-      bonus on Perception, Sense Motive, and Stealth
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Dex +4, Con
+      +4.</p><p><strong>Skills:</strong> Worms that walk gain a +8 racial bonus
+      on Perception, Sense Motive, and Stealth
       checks.</p><p><strong>Feats:</strong> Worms that walk gain
       @UUID[Compendium.pf1.feats.Item.O0e0UCim27GPKFuW] as a bonus feat.</p>
   links:

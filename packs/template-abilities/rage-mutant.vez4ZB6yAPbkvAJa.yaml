@@ -10,10 +10,8 @@ system:
   actions:
     - _id: erYnFDokSPM5TjHR
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
       duration:
         units: seeText

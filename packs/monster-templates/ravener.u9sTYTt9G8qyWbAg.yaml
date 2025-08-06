@@ -94,24 +94,23 @@ system:
       immunities derived from undead traits. Its damage reduction changes from
       DR/magic to DR/good. A ravener also gains the following
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ShmSmPqR8V2mcver
-      inline=true]</p></li></ul><p><strong>Attacks:</strong> A ravener
-      retains all of the natural attacks of the base creature, but each of these
-      attacks threatens a critical hit on a 19 or 20. Feats like Improved
-      Critical can increase this range further. If the ravener scores a critical
-      hit with a natural weapon, the target gains 1 negative level. The DC to
-      remove this negative level is equal to 10 + 1/2 the ravener's Hit Dice +
-      the ravener's Charisma modifier. Whenever a creature gains a negative
-      level in this way, the ravener adds 5 points to its soul
-      ward.</p><p><strong>Special Attacks:</strong> A ravener retains all of the
-      special attacks of the base creature and gains the following special
-      attacks as described below. All save DCs are equal to 10 + 1/2 the
-      ravener's HD + the ravener's Charisma
+      inline=true]</p></li></ul><p><strong>Attacks:</strong> A ravener retains
+      all of the natural attacks of the base creature, but each of these attacks
+      threatens a critical hit on a 19 or 20. Feats like Improved Critical can
+      increase this range further. If the ravener scores a critical hit with a
+      natural weapon, the target gains 1 negative level. The DC to remove this
+      negative level is equal to 10 + 1/2 the ravener's Hit Dice + the ravener's
+      Charisma modifier. Whenever a creature gains a negative level in this way,
+      the ravener adds 5 points to its soul ward.</p><p><strong>Special
+      Attacks:</strong> A ravener retains all of the special attacks of the base
+      creature and gains the following special attacks as described below. All
+      save DCs are equal to 10 + 1/2 the ravener's HD + the ravener's Charisma
       modifier.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.AC4OJ8KUjWOmR9AB
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ambL7m669puVDCH1
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.UVNAs1atF6WGoy2P
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.wex4REzhPY9keumz
-      inline=true]</p></li></ul><p><strong>Abilities:</strong> Str +4,
-      Int +4, Wis +4, Cha +6. Being undead, a ravener has no Constitution
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Str +4, Int +4,
+      Wis +4, Cha +6. Being undead, a ravener has no Constitution
       score.</p><p><strong>Skills:</strong> A ravener has a +8 racial bonus on
       Intimidate, Perception, and Stealth checks. The ravener's class skills are
       otherwise the same as those of the base creature.</p>

@@ -87,9 +87,9 @@ system:
       speed).</p><p><strong>Special Abilities:</strong> A vahana gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.VwKG1tO2k0jDJFpt
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.eEWZY0diX2je9krb
-      inline=true]</p></li></ul><p><strong>Abilities:</strong>
-      Increase from the base creature as follows: Str +4, Dex +4, Con +4, Int
-      +10, Wis +2, Cha +2.</p>
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> Increase from the
+      base creature as follows: Str +4, Dex +4, Con +4, Int +10, Wis +2, Cha
+      +2.</p>
   dr:
     - amount: 10
       types:

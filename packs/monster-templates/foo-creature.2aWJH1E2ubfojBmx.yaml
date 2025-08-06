@@ -78,14 +78,14 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.sY8RqBBoh6bH3QRy
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.WwcG2s4Tf2yiFgLs
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.YrOCTRVwjxSWVhmr
-      inline=true]</p></li></ul><p><strong>Special Abilities:</strong>
-      A foo creature retains all of the base creature's special attacks and
-      special abilities. It also gains the following special
+      inline=true]</p></li></ul><p><strong>Special Abilities:</strong> A foo
+      creature retains all of the base creature's special attacks and special
+      abilities. It also gains the following special
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.7bilKrHuDzEp67rH
-      inline=true]</p></li></ul><p><strong>Abilities:</strong> +2
-      Strength, +2 Constitution, +4 Intelligence.</p><p><strong>Feats:</strong>
-      All foo creatures gain @UUID[Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt]
-      as a bonus feat.</p><p><strong>Languages:</strong> All foo creatures speak
+      inline=true]</p></li></ul><p><strong>Abilities:</strong> +2 Strength, +2
+      Constitution, +4 Intelligence.</p><p><strong>Feats:</strong> All foo
+      creatures gain @UUID[Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt] as a
+      bonus feat.</p><p><strong>Languages:</strong> All foo creatures speak
       Common and Celestial.</p>
   inherited: true
   languages:

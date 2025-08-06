@@ -72,9 +72,9 @@ system:
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.SWiSBL5OiQbWcl60
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.cM2KKcMpvyJxK49U
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.8sYuX0IAxlWe52pY
-      inline=true]</p></li></ul><p><strong>Speed:</strong> Same as the
-      base creature. If the base creature does not have a fly speed, the
-      nightmare creature gains a fly speed of 10 (perfect maneuverability) as a
+      inline=true]</p></li></ul><p><strong>Speed:</strong> Same as the base
+      creature. If the base creature does not have a fly speed, the nightmare
+      creature gains a fly speed of 10 (perfect maneuverability) as a
       supernatural ability.</p><p><strong>Special Attacks:</strong> A nightmare
       creature gains several special attacks. Save DCs are equal to 10 + 1/2 the
       nightmare creature's Hit Dice + its Charisma modifier unless otherwise
@@ -84,9 +84,9 @@ system:
       higher).</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.qX4GXcNxcEHMA0zq
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.Q10tRa6OLKYQ7WIi
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.HT9aXJi9lyyPArF5
-      inline=true]</p></li></ul><p><strong>Spell-Like
-      Abilities:</strong> A nightmare creature gains the following spell-like
-      abilities: Constant—@UUID[Compendium.pf1.spells.Item.71g6nmvy8qnodwyz];
+      inline=true]</p></li></ul><p><strong>Spell-Like Abilities:</strong> A
+      nightmare creature gains the following spell-like abilities:
+      Constant—@UUID[Compendium.pf1.spells.Item.71g6nmvy8qnodwyz];
       3/day—@UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5],
       @UUID[Compendium.pf1.spells.Item.ifcnx1yyw6e7ousm],
       @UUID[Compendium.pf1.spells.Item.siv3ub7hbmcklf8c],

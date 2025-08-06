@@ -11,10 +11,8 @@ system:
     - _id: I9lghg4wC6VvsGCH
       actionType: save
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
       duration:
         units: round

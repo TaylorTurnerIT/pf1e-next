@@ -80,12 +80,11 @@ system:
       gains two claw attacks and a bite attack. Damage depends on its
       size.</p><p><strong>Special Attacks:</strong> A half-fiend gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.3XEQ0B8GADTxGKKD
-      inline=true]</p></li></ul><p><strong>Spell-Like
-      Abilities:</strong> A half-fiend with an Int or Wis score of 8 or higher
-      has a cumulative number of spell-like abilities set by its HD. Unless
-      otherwise noted, an ability is usable 1/day. CL equals the creature's HD
-      (or the CL of the base creature's spell-like abilities, whichever is
-      higher).</p><hr
+      inline=true]</p></li></ul><p><strong>Spell-Like Abilities:</strong> A
+      half-fiend with an Int or Wis score of 8 or higher has a cumulative number
+      of spell-like abilities set by its HD. Unless otherwise noted, an ability
+      is usable 1/day. CL equals the creature's HD (or the CL of the base
+      creature's spell-like abilities, whichever is higher).</p><hr
       /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]
       3/day</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ffsr22oaciurke4e]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.vdh0yuzpjwhky6kr]3/day</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ppeb97nxg1rmdpme]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.baocube6vvey9zlc]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.flrn1xmm2wfrxbkf]<em>
       </em>3/day,

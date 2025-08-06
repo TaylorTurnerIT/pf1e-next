@@ -10,7 +10,6 @@ system:
   actions:
     - _id: e9mLLCADPmhL8Hfa
       activation:
-        cost: null
         type: move
         unchained:
           type: action

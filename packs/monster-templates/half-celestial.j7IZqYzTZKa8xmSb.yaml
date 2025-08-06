@@ -82,12 +82,12 @@ system:
       maneuverability).</p><p><strong>Special Abilities:</strong> A
       half-celestial gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.y1wyWYIpRmchAFO6
-      inline=true]</p></li></ul><p><strong>Spell-Like
-      Abilities:</strong> A half-celestial with an Int or Wis score of 8 or
-      higher has a cumulative number of spell-like abilities depending on its
-      Hit Dice. Unless otherwise noted, an ability is usable once per day.
-      Caster level equals the creature's HD (or the caster evel of the base
-      creature's spell-like abilities, whichever is higher).</p><hr
+      inline=true]</p></li></ul><p><strong>Spell-Like Abilities:</strong> A
+      half-celestial with an Int or Wis score of 8 or higher has a cumulative
+      number of spell-like abilities depending on its Hit Dice. Unless otherwise
+      noted, an ability is usable once per day. Caster level equals the
+      creature's HD (or the caster evel of the base creature's spell-like
+      abilities, whichever is higher).</p><hr
       /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ibk7jrc5rwubpia6],

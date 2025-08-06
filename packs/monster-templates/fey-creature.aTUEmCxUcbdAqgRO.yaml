@@ -122,12 +122,12 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1bzfZmr8EfJ1iyPg
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.d3XNifdnQXOK3wul
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.hAlJoAofhar5Eps2
-      inline=true]</p></li></ul><p><strong>Spell-Like
-      Abilities:</strong> A fey creature with an Intelligence or Wisdom score of
-      8 or more has a cumulative number of spell-like abilities depending on its
-      Hit Dice. Unless otherwise noted, an ability is usable once per day.
-      Caster level equals the creature's HD (or the caster level of the base
-      creature's spell-like abilities, whichever is higher).</p><hr
+      inline=true]</p></li></ul><p><strong>Spell-Like Abilities:</strong> A fey
+      creature with an Intelligence or Wisdom score of 8 or more has a
+      cumulative number of spell-like abilities depending on its Hit Dice.
+      Unless otherwise noted, an ability is usable once per day. Caster level
+      equals the creature's HD (or the caster level of the base creature's
+      spell-like abilities, whichever is higher).</p><hr
       /><table><tbody><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.2nn2tshkn4p7k25l],

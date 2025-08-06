@@ -75,19 +75,19 @@ system:
       also gains spell resistance equal to 11 + its newly adjusted
       CR.</p><p>Additionally, a blighted fey gains the following
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.PpTqLo0DvrJBJTcC
-      inline=true]</p></li></ul><p><strong>Special Attacks:</strong> A
-      blighted fey gains the following special attacks. Unless otherwise noted,
-      save DCs are equal to 10 + half the blighted fey's Hit Dice + the blighted
-      fey's Constitution
+      inline=true]</p></li></ul><p><strong>Special Attacks:</strong> A blighted
+      fey gains the following special attacks. Unless otherwise noted, save DCs
+      are equal to 10 + half the blighted fey's Hit Dice + the blighted fey's
+      Constitution
       modifier.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.oxCP28AAdPER7l3D
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.LT4HY34hTxLd2Fq0
-      inline=true]</p></li></ul><p><strong>Special Qualities:</strong>
-      A blighted fey gains the following special
+      inline=true]</p></li></ul><p><strong>Special Qualities:</strong> A
+      blighted fey gains the following special
       qualities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.NHQevbJKqM6BKKQt
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.7JXzAkDvUXAsRIcN
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.qFQxsgSMVE79zE9k
-      inline=true]</p></li></ul><p><strong>Ability Scores:</strong>
-      Str +4, Con +4, Cha +2.</p><p><strong>Feats:</strong> Blighted fey gain
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong> Str +4, Con
+      +4, Cha +2.</p><p><strong>Feats:</strong> Blighted fey gain
       @UUID[Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq] as a bonus
       feat.</p><p><strong>Skills:</strong> A blighted fey gains a +2 racial
       bonus on Knowledge (nature), Perception, and Stealth checks.</p>

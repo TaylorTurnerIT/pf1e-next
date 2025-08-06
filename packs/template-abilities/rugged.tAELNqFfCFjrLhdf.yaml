@@ -11,7 +11,6 @@ system:
     value: <p>The mutant has DR 5/—.</p>
   dr:
     - amount: 5
-      types: []
   sources:
     - id: PZO1133
       pages: '181'

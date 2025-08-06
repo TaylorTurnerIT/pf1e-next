@@ -11,7 +11,6 @@ system:
     - _id: IxPyWk7Mt1c4hGoe
       actionType: save
       activation:
-        cost: null
         type: swift
         unchained:
           type: action

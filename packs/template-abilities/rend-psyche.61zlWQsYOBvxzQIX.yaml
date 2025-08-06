@@ -13,7 +13,6 @@ system:
         attack: _default
       actionType: rwak
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2

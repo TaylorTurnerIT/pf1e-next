@@ -80,25 +80,25 @@ system:
       all of the base creature's special abilities and gains the following
       special
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.9YsTT3kqnej4W0Fi
-      inline=true]</p></li></ul><p><strong>Ability Scores:</strong> If
-      a base creature's Intelligence score is 10 or lower, the hivemind swarm
-      gains a base Intelligence score of 11. A hivemind swarm's Intelligence
-      score increases by 1 point for every Hit Die it gains beyond the base
-      creature's Hit Dice. If the base creature's Charisma is lower than 10, the
-      hivemind swarm gains a base Charisma score of 10. For every 4 Hit Dice the
-      hivemind swarm gains beyond the base creature's Hit Dice, it gains a +1
-      bonus to an ability score of its choice (this bonus can be applied to
-      Intelligence, and it stacks with the bonus to Intelligence that a hivemind
-      swarm gains for every Hit Die it attains).</p><p><strong>BAB:</strong> A
-      swarm's base attack bonus increases as it gains racial Hit Dice as
-      appropriate for a creature of its type.</p><p><strong>Feats:</strong> A
-      hivemind swarm loses all feats that the base creature had but gains a
-      number of feats as normal for a creature of its Hit Dice (as presented on
-      Table 1–6 @Source[PZO1112;pages=293]).</p><p><strong>Skills:</strong> A
-      hivemind swarm loses all skill ranks that the base creature had but has
-      skill ranks per racial Hit Die as defined by its creature type. A hivemind
-      swarm's class skills are the same as those that its creature type had and
-      also include all Knowledge skills and
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong> If a base
+      creature's Intelligence score is 10 or lower, the hivemind swarm gains a
+      base Intelligence score of 11. A hivemind swarm's Intelligence score
+      increases by 1 point for every Hit Die it gains beyond the base creature's
+      Hit Dice. If the base creature's Charisma is lower than 10, the hivemind
+      swarm gains a base Charisma score of 10. For every 4 Hit Dice the hivemind
+      swarm gains beyond the base creature's Hit Dice, it gains a +1 bonus to an
+      ability score of its choice (this bonus can be applied to Intelligence,
+      and it stacks with the bonus to Intelligence that a hivemind swarm gains
+      for every Hit Die it attains).</p><p><strong>BAB:</strong> A swarm's base
+      attack bonus increases as it gains racial Hit Dice as appropriate for a
+      creature of its type.</p><p><strong>Feats:</strong> A hivemind swarm loses
+      all feats that the base creature had but gains a number of feats as normal
+      for a creature of its Hit Dice (as presented on Table 1–6
+      @Source[PZO1112;pages=293]).</p><p><strong>Skills:</strong> A hivemind
+      swarm loses all skill ranks that the base creature had but has skill ranks
+      per racial Hit Die as defined by its creature type. A hivemind swarm's
+      class skills are the same as those that its creature type had and also
+      include all Knowledge skills and
       Spellcraft.</p><p><strong>Languages:</strong> A hivemind creature gains
       telepathy (100 ft.) and can speak a number of languages of its choice
       equal to 1 + its Intelligence modifier.</p><p><strong>Special

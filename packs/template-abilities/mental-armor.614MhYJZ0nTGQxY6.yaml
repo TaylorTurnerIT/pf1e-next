@@ -10,7 +10,6 @@ system:
   actions:
     - _id: IfvBCkot5ed6rdp2
       activation:
-        cost: null
         type: swift
         unchained:
           type: action

@@ -10,7 +10,6 @@ system:
   actions:
     - _id: gj0h8CuiN5FsS0R9
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2

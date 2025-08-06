@@ -11,7 +11,6 @@ system:
     - _id: gdEiZ7XjWsMoY2Uv
       actionType: save
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2

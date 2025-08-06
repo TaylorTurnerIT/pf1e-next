@@ -10,10 +10,8 @@ system:
   actions:
     - _id: Bh0wZeteTUHRE3u6
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
       duration:
         units: inst

@@ -11,10 +11,8 @@ system:
     - _id: ngH2Ga6IVltuGNSv
       actionType: save
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
       name: Use
       save:

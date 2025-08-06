@@ -10,10 +10,8 @@ system:
     - _id: 37t7AtrsxJOZ8i63
       actionType: save
       activation:
-        cost: null
         type: attack
         unchained:
-          cost: null
           type: attack
       damage:
         parts:
@@ -37,29 +35,6 @@ system:
       the shadow lord's touch attack also deals 1 point of Constitution damage
       (also negated by the saving throw).</p>
   held: null
-  properties:
-    ato: false
-    blc: false
-    brc: false
-    dbl: false
-    dea: false
-    dis: false
-    dst: false
-    fin: false
-    frg: false
-    grp: false
-    imp: false
-    mnk: false
-    nnl: false
-    prf: false
-    rch: false
-    sct: false
-    slf: false
-    sma: false
-    snd: false
-    spc: false
-    thr: false
-    trp: false
   sources:
     - id: PZO1127
       pages: '239'

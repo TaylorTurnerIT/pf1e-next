@@ -10,10 +10,8 @@ system:
   actions:
     - _id: 7ekj6K2kKYLIGczm
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
       duration:
         units: inst
@@ -22,10 +20,8 @@ system:
         units: personal
     - _id: peV2RasiN5uhV9eC
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
       duration:
         units: inst

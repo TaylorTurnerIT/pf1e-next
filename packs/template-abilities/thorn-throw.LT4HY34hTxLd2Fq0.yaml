@@ -14,7 +14,6 @@ system:
         damageMult: 1
       actionType: twak
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2
@@ -40,29 +39,6 @@ system:
       fey), except the attack is resolved as a thrown ranged attack instead of a
       melee attack. Thorn throw is always a primary attack.</p>
   held: null
-  properties:
-    ato: false
-    blc: false
-    brc: false
-    dbl: false
-    dea: false
-    dis: false
-    dst: false
-    fin: false
-    frg: false
-    grp: false
-    imp: false
-    mnk: false
-    nnl: false
-    prf: false
-    rch: false
-    sct: false
-    slf: false
-    sma: false
-    snd: false
-    spc: false
-    thr: false
-    trp: false
   sources:
     - id: PZO1137
       pages: '47'

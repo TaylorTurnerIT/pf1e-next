@@ -11,10 +11,8 @@ system:
     - _id: Xxh0z8moxoPIU7I8
       actionType: save
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
       measureTemplate:
         size: '30'

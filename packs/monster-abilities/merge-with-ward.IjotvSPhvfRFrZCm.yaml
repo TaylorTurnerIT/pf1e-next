@@ -9,7 +9,6 @@ system:
   actions:
     - _id: ZwvO09umiToRdaCk
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2
@@ -21,7 +20,6 @@ system:
         units: personal
     - _id: cnOrK0g332Lbf6b4
       activation:
-        cost: null
         type: standard
         unchained:
           cost: 2

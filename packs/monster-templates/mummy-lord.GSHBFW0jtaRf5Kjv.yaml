@@ -93,24 +93,24 @@ system:
       with a range of 60 feet.</p><p><strong>Aura:</strong> A mummy lord gains
       the following
       aura.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.HVHlePfAvQH8v3LH
-      inline=true]</p></li></ul><p><strong>Armor Class:</strong> A
-      mummy lord has either a +1 natural armor bonus for every 2 Hit Dice it
-      possesses or the base creature's natural armor bonus, whichever of the two
-      leads to a higher result.</p><p><strong>Hit Dice:</strong> Change the
-      creature's racial Hit Dice to d8s. All Hit Dice derived from class levels
-      remain unchanged. As undead, mummy lords use their Charisma modifiers to
+      inline=true]</p></li></ul><p><strong>Armor Class:</strong> A mummy lord
+      has either a +1 natural armor bonus for every 2 Hit Dice it possesses or
+      the base creature's natural armor bonus, whichever of the two leads to a
+      higher result.</p><p><strong>Hit Dice:</strong> Change the creature's
+      racial Hit Dice to d8s. All Hit Dice derived from class levels remain
+      unchanged. As undead, mummy lords use their Charisma modifiers to
       determine bonus hit points.</p><p><strong>Defensive Abilities:</strong> A
       mummy lord gains channel resistance +4, DR 10/—, immunity to cold and
       electricity (in addition to the immunities granted by its undead traits),
       and the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.JyAo9uRz3QFWyKLz
-      inline=true]</p></li></ul><p><strong>Attacks:</strong> The
-      mummification process hardens the mummy lord's bones to a stone-like
-      density, granting it a powerful slam attack if the base creature has no
-      other natural attacks. This slam attack deals damage based on the mummy
-      lord's size, treating the creature as if it were one size category larger.
-      Those hit by a mummy lord's slam attack also run the risk of succumbing to
-      insidious mummy rot (see Special Attacks below).</p><p><strong>Special
+      inline=true]</p></li></ul><p><strong>Attacks:</strong> The mummification
+      process hardens the mummy lord's bones to a stone-like density, granting
+      it a powerful slam attack if the base creature has no other natural
+      attacks. This slam attack deals damage based on the mummy lord's size,
+      treating the creature as if it were one size category larger. Those hit by
+      a mummy lord's slam attack also run the risk of succumbing to insidious
+      mummy rot (see Special Attacks below).</p><p><strong>Special
       Attacks:</strong> A mummy lord gains the following special attacks. The
       attacks' save DCs are equal to 10 + 1/2 the mummy lord's Hit Dice + the
       mummy lord's Charisma modifier unless otherwise
@@ -118,13 +118,13 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.dsz4asyww19G7bAA
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.SjZwLarX0B0yhUUT
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.4bUnNnNJyEO6UyuU
-      inline=true]</p></li></ul><p><strong>Ability Scores:</strong>
-      Strength +8, Charisma +6. As an undead creature, a mummy lord has no
-      Constitution score.</p><p><strong>Skills:</strong> A mummy lord gains a +8
-      racial bonus on Intimidate, Sense Motive, and Stealth checks. It always
-      treats Climb, Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge
-      (religion), Perception, Sense Motive, Spellcraft, and Stealth as class
-      skills. Otherwise, its skills are the same as those of the base
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong> Strength +8,
+      Charisma +6. As an undead creature, a mummy lord has no Constitution
+      score.</p><p><strong>Skills:</strong> A mummy lord gains a +8 racial bonus
+      on Intimidate, Sense Motive, and Stealth checks. It always treats Climb,
+      Disguise, Fly, Intimidate, Knowledge (arcana), Knowledge (religion),
+      Perception, Sense Motive, Spellcraft, and Stealth as class skills.
+      Otherwise, its skills are the same as those of the base
       creature.</p><p><strong>Feats</strong>: A mummy lord gains Toughness as a
       bonus feat.</p>
   di:
@@ -132,7 +132,6 @@ system:
     - electric
   dr:
     - amount: 10
-      types: []
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

@@ -116,7 +116,6 @@ items:
             attack: dex
           actionType: mwak
           activation:
-            cost: null
             type: nonaction
             unchained:
               type: nonaction

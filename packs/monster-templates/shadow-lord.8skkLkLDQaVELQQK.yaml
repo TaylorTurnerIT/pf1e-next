@@ -40,19 +40,19 @@ system:
       Abilities</strong>: A shadow lord gains the following defensive
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.N6phN54CSyfxWDGE
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.So7ITiyAEuINBETo
-      inline=true]</p></li></ul><p><strong>Attacks</strong>: A shadow
-      lord gains a melee touch attack that deals 1d6 points of damage (Fortitude
-      negates). The save DC is equal to 10 + 1/2 the shadow lord's Hit Dice +
-      the shadow lord's Charisma modifier. On a critical hit, the shadow lord's
-      touch attack also deals 1 point of Constitution damage (also negated by
-      the saving throw).</p><p><strong>Special Attacks</strong>: A shadow lord
-      gains the following special attacks. Their saving throw DCs for these
-      attacks are equal to 10 + 1/2 the shadow lord's Hit Dice + the shadow
-      lord's Charisma modifier, unless otherwise
+      inline=true]</p></li></ul><p><strong>Attacks</strong>: A shadow lord gains
+      a melee touch attack that deals 1d6 points of damage (Fortitude negates).
+      The save DC is equal to 10 + 1/2 the shadow lord's Hit Dice + the shadow
+      lord's Charisma modifier. On a critical hit, the shadow lord's touch
+      attack also deals 1 point of Constitution damage (also negated by the
+      saving throw).</p><p><strong>Special Attacks</strong>: A shadow lord gains
+      the following special attacks. Their saving throw DCs for these attacks
+      are equal to 10 + 1/2 the shadow lord's Hit Dice + the shadow lord's
+      Charisma modifier, unless otherwise
       noted.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.izOLrpaR7daioVgm
-      inline=true]</p></li></ul><p><strong>Spell-Like
-      Abilities</strong>: A shadow lord gains the following spell-like
-      abilities, with a caster level equal to its Hit Dice: at
+      inline=true]</p></li></ul><p><strong>Spell-Like Abilities</strong>: A
+      shadow lord gains the following spell-like abilities, with a caster level
+      equal to its Hit Dice: at
       will—@UUID[Compendium.pf1.spells.Item.c3iz720zjv922b6j];
       3/day—@UUID[Compendium.pf1.spells.Item.ed7fvzc2p4m6n7a2],
       @UUID[Compendium.pf1.spells.Item.cmwcavfyc1vbehy8]; 1/day—
@@ -68,9 +68,9 @@ system:
       creature} template.</p><p><strong>Special Qualities</strong>: A shadow
       lord gains the following special
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.QWeiwOLntur04Bbu
-      inline=true]</p></li></ul><p><strong>Ability Scores</strong>:
-      Dex +4, Cha +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8
-      racial bonus on all Stealth checks.</p>
+      inline=true]</p></li></ul><p><strong>Ability Scores</strong>: Dex +4, Cha
+      +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8 racial bonus
+      on all Stealth checks.</p>
   dr:
     - amount: 10
       types:

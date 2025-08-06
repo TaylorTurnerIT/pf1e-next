@@ -100,27 +100,27 @@ system:
       incorporeal ability, and all of the immunities granted by its undead
       traits. An animus shade also gains the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.mTXwy22RE0LXt4JT
-      inline=true]</p></li></ul><p><strong>Speed:</strong> An animus
-      shade loses its previous speeds and gains a fly speed of 30 feet
-      (perfect), unless the base creature has a better fly
-      speed.</p><p><strong>Attacks:</strong> An animus shade loses all of the
-      base creature's natural and unarmed attacks.</p><p><strong>Special
-      Attacks:</strong> An animus shade retains all special attacks of the
-      original creature that do not require a corporeal body to function. In
-      addition, it gains the following special attacks. The save DC of an animus
-      shade's special attacks is equal to 10 + half the animus shade's Hit Dice
-      + the animus shade's Charisma modifier. These are mind-affecting
+      inline=true]</p></li></ul><p><strong>Speed:</strong> An animus shade loses
+      its previous speeds and gains a fly speed of 30 feet (perfect), unless the
+      base creature has a better fly speed.</p><p><strong>Attacks:</strong> An
+      animus shade loses all of the base creature's natural and unarmed
+      attacks.</p><p><strong>Special Attacks:</strong> An animus shade retains
+      all special attacks of the original creature that do not require a
+      corporeal body to function. In addition, it gains the following special
+      attacks. The save DC of an animus shade's special attacks is equal to 10 +
+      half the animus shade's Hit Dice + the animus shade's Charisma modifier.
+      These are mind-affecting
       effects.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.JuP9zPXUJ1B31X2F
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.a2onQfehBz8zEtJb
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.61zlWQsYOBvxzQIX
-      inline=true]</p></li></ul><p><strong>Ability Scores:</strong>
-      Cha +4. In addition, as an incorporeal creature, an animus shade has no
-      Strength or Constitution score.</p><p><strong>Skills:</strong> An animus
-      shade gains a +8 racial bonus on Intimidate and Perception checks (which
-      stacks with other racial bonuses). An animus shade treats Climb, Disguise,
-      Fly, Intimidate, Knowledge (arcana), Knowledge (religion), Perception,
-      Sense Motive, Spellcraft, and Stealth as class skills. Otherwise, its
-      skills are the same as those of the base creature.</p>
+      inline=true]</p></li></ul><p><strong>Ability Scores:</strong> Cha +4. In
+      addition, as an incorporeal creature, an animus shade has no Strength or
+      Constitution score.</p><p><strong>Skills:</strong> An animus shade gains a
+      +8 racial bonus on Intimidate and Perception checks (which stacks with
+      other racial bonuses). An animus shade treats Climb, Disguise, Fly,
+      Intimidate, Knowledge (arcana), Knowledge (religion), Perception, Sense
+      Motive, Spellcraft, and Stealth as class skills. Otherwise, its skills are
+      the same as those of the base creature.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
