@@ -538,7 +538,11 @@ let attackReachHighlight;
  * @throws {Error} - In case the parameters are invalid
  */
 export async function render(token, action) {
-  if (token instanceof TokenDocument) token = token.object;
+  if (token instanceof TokenDocument) {
+    if (token.scene !== canvas.scene) return;
+    token = token.object;
+  }
+
   if (!(token instanceof foundry.canvas.placeables.Token)) throw new Error("token must be an instanceof Token");
 
   // Check scene
