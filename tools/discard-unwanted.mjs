@@ -201,12 +201,13 @@ new Listr(
           }
 
           discarded += discards.length;
-          task.title = `Discarded ${discarded} of ${discardTotal} (${pct(discarded / discardTotal)})`;
+          task.title = `Discarded ${discarded} of ${discardTotal} (${pct(discarded / processed)})`;
 
           if (!paths.at(-1)) break; // So stupid
         }
 
-        task.title = `Discarded ${discarded} file(s)`;
+        const kept = processed - discarded;
+        task.title = `Discarded ${discarded} file(s) (${pct(discarded / processed)}); Kept ${kept} (${pct(kept / processed)})`;
       },
     },
   ],
