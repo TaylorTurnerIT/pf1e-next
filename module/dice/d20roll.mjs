@@ -557,8 +557,7 @@ export class D20RollPF extends RollPF {
     messageData = message.toObject();
 
     if (options.create ?? true) {
-      // TODO: Once v12 support is removed, experiment if this doubled rollmode is still necessary
-      return ChatMessage.implementation.create(messageData, { rollMode });
+      return ChatMessage.implementation.create(messageData);
     } else {
       return messageData;
     }
