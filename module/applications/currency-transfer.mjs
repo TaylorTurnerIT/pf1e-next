@@ -198,7 +198,7 @@ export class CurrencyTransfer extends FormApplication {
 
     this.order.forEach((c) => (amount[c] = amount[c] ?? 0));
     if (!Object.values(amount).find((a) => a > 0))
-      return this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false;
+      return (this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false);
 
     let sourceCurrency = foundry.utils.deepClone(
       sourceAlt ? sourceDoc?.system.altCurrency : sourceDoc?.system.currency
@@ -210,7 +210,7 @@ export class CurrencyTransfer extends FormApplication {
     const totalAmount = this.order.reduce((acc, c, idx) => acc + amount[c] * 10 ** (1 - idx), 0);
     const totalSource = this.order.reduce((acc, c, idx) => acc + sourceCurrency[c] * 10 ** (1 - idx), 0);
 
-    if (totalAmount > totalSource) return this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false;
+    if (totalAmount > totalSource) return (this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false);
 
     if (sourceCurrency) {
       this.order.some((a) => {
@@ -228,7 +228,7 @@ export class CurrencyTransfer extends FormApplication {
 
     if (!sourceDoc.isOwner || !destDoc.isOwner) {
       if (!game.users.find((o) => o.active && o.isGM))
-        return this._failed("PF1.Application.CurrencyTransfer.GMRequired"), false;
+        return (this._failed("PF1.Application.CurrencyTransfer.GMRequired"), false);
 
       game.socket.emit("system.pf1", {
         eventType: "currencyTransfer",

@@ -143,14 +143,12 @@ This linking is not required, but does make coding much easier with proper autoc
 To build the system, you now have multiple options:
 
 - Recommended:
-
   - Run `npm run build:serve`.
 
     This builds the system _and_ starts a Vite development server, which serves as a proxy for a Foundry server running on port `30000`.
     File changes will either trigger a reload of the browser page, or be hot reloaded (in case of less or handlebars files).
 
 - Alternative methods:
-
   - Run `npm run build`.
 
     This builds the complete, production-ready system into a `dist` directory.
