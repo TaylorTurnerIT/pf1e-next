@@ -141,7 +141,6 @@ Hooks.once("init", function () {
 
   // Active Effects
   CONFIG.ActiveEffect.documentClass = documents.ActiveEffectPF;
-  CONFIG.ActiveEffect.legacyTransferral = false; // TODO: Remove once legacy transferral is no longer default.
   CONFIG.ActiveEffect.dataModels.base = models.ae.AEBaseModel;
   CONFIG.ActiveEffect.dataModels.buff = models.ae.AEBuffModel;
 
