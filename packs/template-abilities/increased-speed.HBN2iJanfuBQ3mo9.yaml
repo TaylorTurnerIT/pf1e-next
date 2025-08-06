@@ -1,0 +1,26 @@
+_id: HBN2iJanfuBQ3mo9
+_key: '!items!HBN2iJanfuBQ3mo9'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/movement/feet-winged-boots-glowing-yellow.webp
+name: Increased Speed
+system:
+  abilityType: ex
+  changes:
+    - _id: lA4CnuBy
+      formula: '10'
+      target: landSpeed
+      type: untyped
+  description:
+    instructions: >-
+      <p>Change the given <strong>Speed</strong> on the <strong>Changes
+      tab</strong> to the one of your choice.</p>
+    value: >-
+      <p>One of the mutant's speeds increases by 10 feet. If this mutation is
+      taken multiple times, apply it to a different speed each time.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

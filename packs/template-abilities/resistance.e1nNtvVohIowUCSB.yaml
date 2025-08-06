@@ -1,0 +1,28 @@
+_id: e1nNtvVohIowUCSB
+_key: '!items!e1nNtvVohIowUCSB'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+name: Resistance
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Change the given <strong>ER</strong> on the <strong>Changes
+      tab</strong> to the selected one. Change it two <strong>20</strong> if
+      needed.</p>
+    value: >-
+      <p>The mutant has resistance 10 to a single energy type. This special
+      ability can be selected multiple times, for the same or different types.
+      Selecting it twice for one energy type grants resistance 20; taking it
+      three times for the same energy type provides immunity.</p>
+  eres:
+    - amount: 10
+      types:
+        - acid
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

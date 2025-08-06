@@ -1,0 +1,20 @@
+_id: mTXwy22RE0LXt4JT
+_key: '!items!mTXwy22RE0LXt4JT'
+_stats:
+  coreVersion: '13.346'
+folder: 1WIvYpvFLXVrZOdR
+img: icons/magic/defensive/shield-barrier-flaming-diamond-teal.webp
+name: Mental Schism
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>An animus shade's mind is a chaotic tangle of shredded remnants of the
+      dominant personality that once subsumed it. This mercurial state of being
+      is too piecemeal for alignment-based effects to take hold. The animus
+      shade is immune to all effects that are dependent on alignment.</p>
+  sources:
+    - id: PZO1137
+      pages: '11'
+  subType: misc
+type: feat

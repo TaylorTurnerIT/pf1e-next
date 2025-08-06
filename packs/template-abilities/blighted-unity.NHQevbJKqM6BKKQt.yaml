@@ -1,0 +1,22 @@
+_id: NHQevbJKqM6BKKQt
+_key: '!items!NHQevbJKqM6BKKQt'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/magic/control/debuff-chains-ropes-green.webp
+name: Blighted Unity
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Blighted fey within 100 feet of one other can communicate through a
+      shared fungal mind. This does not permit blighted fey to see and hear
+      through each other's senses, but they can share specific situational
+      information and tactics through telepathy. If one blighted fey within
+      range is aware of danger, they are all aware of danger and cannot be
+      surprised.</p>
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: misc
+type: feat

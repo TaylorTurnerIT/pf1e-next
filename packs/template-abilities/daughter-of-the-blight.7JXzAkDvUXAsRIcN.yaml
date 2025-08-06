@@ -1,0 +1,22 @@
+_id: 7JXzAkDvUXAsRIcN
+_key: '!items!7JXzAkDvUXAsRIcN'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/magic/nature/tree-spirit-glow-black-yellow.webp
+name: Daughter of the Blight
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>Fey creatures who normally have close ties to a specific plant gain
+      this specific quality. For example, blighted fey dryads are no longer
+      dependent upon a specific tree. A dryad's tree dependent special ability
+      is modified (but not replaced) so blighted fey dryads are required only to
+      remain within 300 yards of any blighted tree. This ability applies only to
+      dryads and other fey who bond with plants in a similar manner.</p>
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: misc
+type: feat

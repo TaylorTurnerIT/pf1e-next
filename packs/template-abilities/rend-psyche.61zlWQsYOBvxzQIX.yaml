@@ -1,0 +1,47 @@
+_id: 61zlWQsYOBvxzQIX
+_key: '!items!61zlWQsYOBvxzQIX'
+_stats:
+  coreVersion: '13.346'
+folder: 1WIvYpvFLXVrZOdR
+img: icons/magic/perception/eye-ringed-glow-angry-large-red.webp
+name: Rend Psyche
+system:
+  abilityType: su
+  actions:
+    - _id: NGbya1zjjMNsbi0F
+      ability:
+        attack: _default
+      actionType: rwak
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will halves; see text
+        type: will
+      touch: true
+  description:
+    value: >-
+      <p>As a standard action, an animus shade can unleash a jet of dark energy
+      at a creature within 30 feet. On a successful ranged touch attack, the
+      target is wracked with mental agony as its own animus attempts to wrench
+      free from its physical form. This violent struggle deals a number of d4s
+      of damage equal to the animus shade's CR, as well as [[1d6]] points of
+      Charisma damage. A successful Will save halves the damage and negates the
+      Charisma damage.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '11'
+  subType: misc
+type: feat

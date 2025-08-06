@@ -1,0 +1,22 @@
+_id: vUgD8OJ9fAMalD3d
+_key: '!items!vUgD8OJ9fAMalD3d'
+_stats:
+  coreVersion: '13.346'
+folder: g7VZriaqiDC4szWi
+img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
+name: Sense Progenitor
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>An alter ego creature knows the direction and distance to the original
+      creature of which it is a copy. This sense can be blocked by any effect
+      that blocks scrying. An alter ego has
+      @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5] and
+      @UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv] against its progenitor
+      in effect at all times (CL 20th); these abilities cannot be dispelled.</p>
+  sources:
+    - id: PZO1137
+      pages: '9'
+  subType: misc
+type: feat

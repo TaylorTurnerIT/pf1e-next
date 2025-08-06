@@ -1,0 +1,24 @@
+_id: EFr1vhIFgZUFhEmo
+_key: '!items!EFr1vhIFgZUFhEmo'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/creatures/eyes/humanoid-single-blind.webp
+name: Blind
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Create a <strong>buff</strong> that grants <strong>Blind</strong>
+      condition and set it to <strong>Permanent</strong>.</p>
+    value: >-
+      <p>The mutant can't see, and gains the blinded condition unless it
+      possesses a means of seeing other than normal vision,
+      @UUID[Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq], or
+      @UUID[Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt]. This
+      blindness can't be magically removed.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

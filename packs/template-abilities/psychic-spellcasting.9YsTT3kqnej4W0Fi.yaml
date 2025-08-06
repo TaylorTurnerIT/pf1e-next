@@ -1,0 +1,21 @@
+_id: 9YsTT3kqnej4W0Fi
+_key: '!items!9YsTT3kqnej4W0Fi'
+_stats:
+  coreVersion: '13.346'
+folder: whxCKxpw7nD7BOfz
+img: icons/magic/light/beams-rays-orange-purple.webp
+name: Psychic Spellcasting
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A hivemind creature gains the ability to cast psychic spells as per a
+      psychic of a caster level equal to the number of additional Hit Dice it
+      gains when it gains this template. A hivemind swarm can still deal swarm
+      damage to creatures whose space it occupies at the end of its move, even
+      if it has already cast a psychic spell in that round.</p>
+  sources:
+    - id: PZO1137
+      pages: '157'
+  subType: misc
+type: feat

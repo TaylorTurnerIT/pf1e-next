@@ -1,0 +1,19 @@
+_id: eBclJmWWG1VwVadt
+_key: '!items!eBclJmWWG1VwVadt'
+_stats:
+  coreVersion: '13.346'
+folder: g7VZriaqiDC4szWi
+img: icons/magic/control/energy-stream-link-white.webp
+name: Progenitor Dependence
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>An alter ego is @Condition[nauseated] whenever it is more than 1 mile
+      from the original creature of which it is a copy, so long as the original
+      creature is alive.</p>
+  sources:
+    - id: PZO1137
+      pages: '9'
+  subType: misc
+type: feat

@@ -1,0 +1,22 @@
+_id: jPtoDPAqJrzhMpyk
+_key: '!items!jPtoDPAqJrzhMpyk'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/commodities/biological/eye-brown.webp
+name: Bulbous Eyes
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>The mutant has darkvision with a range of 60 feet and low-light
+      vision.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

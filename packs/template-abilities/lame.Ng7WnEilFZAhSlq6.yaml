@@ -1,0 +1,24 @@
+_id: Ng7WnEilFZAhSlq6
+_key: '!items!Ng7WnEilFZAhSlq6'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/commodities/bones/bone-broken-brown.webp
+name: Lame
+system:
+  abilityType: ex
+  changes:
+    - _id: Sn0DUDOW
+      formula: '-10'
+      target: landSpeed
+      type: untyped
+  description:
+    value: >-
+      <p>The mutant's stunted legs reduce its base speed by 10 feet. This
+      deformity can't be taken if the mutant's base speed is already slower than
+      20 feet.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

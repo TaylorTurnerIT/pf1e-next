@@ -1,0 +1,20 @@
+_id: rzKpL9UotRN27zPq
+_key: '!items!rzKpL9UotRN27zPq'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/magic/light/explosion-star-large-orange-purple.webp
+name: Light Blindness
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>The mutant has the light blindness special ability. This deformity
+      can't be taken in conjunction with the
+      @UUID[Compendium.pf1.template-abilities.Item.EFr1vhIFgZUFhEmo]
+      deformity.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

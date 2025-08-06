@@ -1,0 +1,59 @@
+_id: Ja2dFCsp7i7aT9w4
+_key: '!items!Ja2dFCsp7i7aT9w4'
+_stats:
+  coreVersion: '13.346'
+folder: ks1gs7KC2CO3U9hN
+img: icons/magic/air/fog-gas-smoke-dense-green.webp
+name: Stench
+system:
+  abilityType: ex
+  actions:
+    - _id: Xxh0z8moxoPIU7I8
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      measureTemplate:
+        size: '30'
+        type: circle
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
+        description: Fortitude negates
+        type: fort
+      target:
+        value: living creatures within 30ft
+  description:
+    value: >-
+      <p>A creature with the stench special ability secretes an oily chemical
+      that other creatures find offensive. All living creatures (except those
+      with the stench special ability) within 30 feet must succeed at a
+      Fortitude save or be @Condition[sickened] (DC = 10 + 1/2 the racial HD of
+      the creature with stench + that creature's Constitution modifier; the
+      exact DC is given in the creature's descriptive text) . The duration of
+      the sickened condition is given in the creature's descriptive text.
+      Creatures that successfully save cannot be affected by the same creature's
+      stench for 24 hours. A @UUID[Compendium.pf1.spells.Item.l7e01shgg8c44zfg]
+      or @UUID[Compendium.pf1.spells.Item.6l904edkt8jv9jor] spell removes the
+      effect from the sickened creature. Creatures with immunity to poison are
+      unaffected, and creatures resistant to poison receive their normal bonus
+      on their saving throws.</p><p><em>Format</em>: stench (DC 15, 10
+      rounds)</p><p><em>Location</em>: Aura.</p>
+  sources:
+    - id: PZO1137
+      pages: '299'
+    - id: PZO1112
+      pages: '304'
+    - id: PZO1116
+      pages: '302'
+    - id: PZO1120
+      pages: '300'
+    - id: PZO1127
+      pages: '300'
+    - id: PZO1133
+      pages: '300'
+  subType: misc
+type: feat

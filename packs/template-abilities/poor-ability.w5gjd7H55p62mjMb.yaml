@@ -1,0 +1,26 @@
+_id: w5gjd7H55p62mjMb
+_key: '!items!w5gjd7H55p62mjMb'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/skills/wounds/bone-broken-knee-beam.webp
+name: Poor Ability
+system:
+  abilityType: ex
+  changes:
+    - _id: 7NuNGdaG
+      formula: '-4'
+      target: str
+      type: untyped
+  description:
+    instructions: >-
+      <p>Change the given <strong>-4</strong> to the <strong>Ability
+      Score</strong> of your choice.</p>
+    value: >-
+      <p>The mutant takes a –4 penalty to one ability score in addition to the
+      normal ability score penalties applied by the template.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

@@ -1,0 +1,36 @@
+_id: O99tATglvlozDgXI
+_key: '!items!O99tATglvlozDgXI'
+_stats:
+  coreVersion: '13.346'
+folder: whxCKxpw7nD7BOfz
+img: icons/skills/targeting/target-strike-triple-blue.webp
+name: Hivemind Nexus
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>The collective intelligence of the hivemind comprises a complex series
+      of connections and pathways among the members of the swarm. In order to
+      focus the mental power of the swarm, the collective network of minds
+      selects an individual member known as a "nexus." It is through the nexus
+      that all actions and decisions are routed to the entire hivemind. A
+      hivemind nexus often acts in a slightly different manner than the other
+      members of the swarm, and an observer can single out a hivemind swarm's
+      nexus as a move action with a successful @Skill[per] check opposed by the
+      hivemind's @Skill[blf] or @Skill[ste] check (whichever skill has a higher
+      modifier for the hivemind). The hivemind gains a racial modifier of +10 on
+      this @Skill[blf;info] or @Skill[ste;info] check, due to the hundreds of
+      similar-looking creatures constantly moving around it. Once a nexus is
+      spotted, it can be slain if the observer manages to deal at least 1 point
+      of damage to the swarm, provided that damage is applied in the same round
+      that the observer managed to identify the nexus. If a nexus is destroyed,
+      the hivemind swarm is @Condition[staggered] and must succeed at a
+      concentration check (DC = 15 + twice the spell level) in order to cast a
+      spell. A hivemind swarm is able to create a new nexus by spending [[/r
+      1d6]] rounds concentrating, during which time it can take no other action
+      (including making any swarm attacks).</p>
+  sources:
+    - id: PZO1137
+      pages: '157'
+  subType: misc
+type: feat

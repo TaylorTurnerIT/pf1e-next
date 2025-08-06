@@ -1,0 +1,21 @@
+_id: A6UQXYB7fk2AF7YG
+_key: '!items!A6UQXYB7fk2AF7YG'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/svg/sound-off.svg
+name: Deaf
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Create a <strong>buff</strong> that grants <strong>Deaf</strong>
+      condition and set it to <strong>Permanent</strong>.</p>
+    value: >-
+      <p>The mutant can't hear, and gains the deafened condition. This deafness
+      can't be magically removed.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

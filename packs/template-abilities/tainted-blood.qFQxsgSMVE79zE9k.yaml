@@ -1,0 +1,42 @@
+_id: qFQxsgSMVE79zE9k
+_key: '!items!qFQxsgSMVE79zE9k'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/skills/wounds/blood-cells-disease-green.webp
+name: Tainted Blood
+system:
+  abilityType: ex
+  actions:
+    - _id: ngH2Ga6IVltuGNSv
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>A blighted fey's blood and flesh are rife with disease. Any creature
+      that deals damage with a
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack
+      against a blighted fey, swallows one whole, or otherwise ingests part of
+      one must succeed at a Fortitude save (as per Special Attacks) or take 1
+      point of Strength damage and 1 point of Dexterity damage. One minute
+      later, the affected creature must succeed at a second save at the same DC
+      or be @Condition[nauseated] for 1 minute and take [[/r 1d6]] points of
+      Strength damage and [[/r 1d6]] points of Dexterity damage. This is a
+      disease effect.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: misc
+type: feat

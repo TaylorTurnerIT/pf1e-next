@@ -1,7 +1,7 @@
 _id: zAm6hRD11BS0r7xl
 _key: '!items!zAm6hRD11BS0r7xl'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mana Wastes Mutant
 system:
@@ -30,12 +30,12 @@ system:
       Mana Wastes often extend to the very life force of creatures who wander
       the trackless deserts. The dangerous radiations of magic gone afoul infuse
       the bodies and essences of these wanderers. Those who spend too much time
-      in the Spellscar Desert or the wasteland’s other treacherous environs
+      in the Spellscar Desert or the wasteland's other treacherous environs
       occasionally fall prey to the deadly energies that persist in these
       regions, and their bodies gradually decay more and more until they are so
       far removed from their original forms that they can be described only as
       mutants. These twisted and degenerate creatures roam in packs throughout
-      the Mana Wastes.<p>Because those who succumb to the Mana Wastes’ mutagenic
+      the Mana Wastes.<p>Because those who succumb to the Mana Wastes' mutagenic
       effects often hail from the Grand Duchy of Alkenstar or one of its smaller
       holdings in the region, numerous humanoid mutants are proficient in the
       use of firearms, having learned to wield the weapons in place of the
@@ -55,25 +55,25 @@ system:
       Spellscar Desert, and occasionally entreat them to leave their blasted
       home and relocate to the heart of Geb in Yled by promising a life of
       comfort and acceptance. In actuality, such mutants are taken to the
-      infamous Mortuarium, where Geb’s cruelest wizards perform unholy
-      experiments on Alkenstar’s deformed expatriates and turn them into undead
-      abominations to serve in Geb’s lurching army.<p>"Mana Wastes Mutant" is an
+      infamous Mortuarium, where Geb's cruelest wizards perform unholy
+      experiments on Alkenstar's deformed expatriates and turn them into undead
+      abominations to serve in Geb's lurching army.<p>"Mana Wastes Mutant" is an
       acquired template that can be added to any living, corporeal creature. A
-      Mana Wastes mutant retains the base creature’s statistics and special
+      Mana Wastes mutant retains the base creature's statistics and special
       abilities except as noted here.<p><b>CR:</b> As base creature
-      +1.<p><b>Alignment:</b> Any non-lawful.<p><b>Type:</b> The creature’s type
+      +1.<p><b>Alignment:</b> Any non-lawful.<p><b>Type:</b> The creature's type
       changes to aberration. Do not recalculate HD, BAB, or saves.<p><b>Armor
       Class:</b> A Mana Wastes mutant gains a +2 bonus to its natural armor over
-      the base creature’s natural armor bonus.<p><b>Defensive Abilities:</b> A
+      the base creature's natural armor bonus.<p><b>Defensive Abilities:</b> A
       Mana Wastes mutant gains a +4 bonus on saves against mind-affecting
       effects, DR 5/cold iron (or DR 10/cold iron if the base creature has 11 HD
       or more), and spell resistance equal to 11 + its adjusted CR. Mana Wastes
       mutants are immune to disease and poison.<p><b>Speed:</b> A winged Mana
-      Wastes mutant’s maneuverability drops to clumsy. If the base creature flew
+      Wastes mutant's maneuverability drops to clumsy. If the base creature flew
       magically, it loses this ability.<p><b>Melee:</b> A Mana Wastes mutant
       retains all the natural weapons, manufactured weapon attacks, and weapon
       proficiencies of the base creature. It also gains a slam attack that deals
-      damage based on the mutant’s size.<p><b>Spell-Like Abilities:</b> A Mana
+      damage based on the mutant's size.<p><b>Spell-Like Abilities:</b> A Mana
       Wastes mutant loses access to any spell-like abilities the base creature
       may have had. Any spellcasting abilities gained from class levels remain
       unchanged.<p><b>Special Abilities:</b> A Mana Wastes mutant retains any
@@ -88,8 +88,8 @@ system:
       Mana Wastes mutants are often covered in necrotic pustules that burst at
       the slightest touch. Whenever a creature deals piercing or slashing damage
       to a Mana Wastes mutant, all creatures adjacent to the Mana Wastes mutant
-      must succeed at a Reflex save (DC = 10 + 1/2 the Mana Wastes mutant’s Hit
-      Dice + the Mana Wastes mutant’s Constitution modifier) or take acid damage
+      must succeed at a Reflex save (DC = 10 + 1/2 the Mana Wastes mutant's Hit
+      Dice + the Mana Wastes mutant's Constitution modifier) or take acid damage
       as its boils and blisters pop and spray about. A Mana Wastes mutant deals
       an amount of acid damage in this way based on its size (1d4 points of acid
       damage for a Medium Mana Wastes mutant, 1d6 for a Large mutant, and so
@@ -97,12 +97,12 @@ system:
       30-foot cone of acidic bile from its mouth as a standard action once every
       1d4 rounds. The acid damage caused by this attack is equal to 1d6 per two
       Hit Dice the mutant possesses. A successful Reflex save (DC = 10 + 1/2 the
-      Mana Waste mutant’s Hit Dice + the Mana Waste mutant’s Constitution
+      Mana Waste mutant's Hit Dice + the Mana Waste mutant's Constitution
       modifier) halves any damage taken from this attack.<p><em>Disease (Su):
       </em>Even though Mana Wastes mutants are immune to disease, they carry a
       deadly magical contagion that they spread with their slam attacks. Mana
-      fever: injury; save Fort DC = 10 + 1/2 the Mana Wastes mutant’s Hit Dice +
-      the Mana Wastes mutant’s Constitution modifier; onset 1d4 minutes;
+      fever: injury; save Fort DC = 10 + 1/2 the Mana Wastes mutant's Hit Dice +
+      the Mana Wastes mutant's Constitution modifier; onset 1d4 minutes;
       frequency 1/day; effect 1d2 Con damage, 1d2 Cha drain (or 1d3 Con damage,
       1d3 Cha drain if the base creature has 8 HD or more); cure 2 consecutive
       saves. Anyone who lives with mana fever for a week straight without dying
@@ -130,7 +130,7 @@ system:
 
       <td>1</td>
 
-      <td><em>Deformed Arm</em>: One hand can’t wield weapons, but the mutant’s
+      <td><em>Deformed Arm</em>: One hand can't wield weapons, but the mutant's
       slam attack deals damage as if it were two size categories larger than its
       actual size.</td>
 
@@ -140,7 +140,7 @@ system:
 
       <td>2</td>
 
-      <td><em>Deformed Leg</em>: The mutant’s base speed is reduced by 10 feet
+      <td><em>Deformed Leg</em>: The mutant's base speed is reduced by 10 feet
       (minimum base speed of 5 feet), but it gains a +4 racial bonus to its
       CMD.</td>
 

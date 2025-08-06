@@ -1,0 +1,46 @@
+_id: gbSfXmwZjoOBq9K2
+_key: '!items!gbSfXmwZjoOBq9K2'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/movement/feet-winged-boots-brown.webp
+name: Celerity
+system:
+  abilityType: ex
+  actions:
+    - _id: ofT2WbwBAv4HKMrw
+      activation:
+        cost: null
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: round
+        value: '1'
+      name: Use
+      range:
+        units: personal
+  changes:
+    - _id: nrFksmrj
+      formula: '2'
+      target: init
+      type: untyped
+  description:
+    value: >-
+      <p>As a swift action, the mutant gains the benefits of
+      @UUID[Compendium.pf1.spells.Item.s9amdo5398alb5p0] for 1 round. This
+      ability can be used once every [[/r 1d4]] rounds. The mutant gains a +2
+      bonus on Initiative checks.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+  uses:
+    autoDeductChargesCost: 1d4 + 1
+    maxFormula: '5'
+    per: round
+    rechargeFormula: '@item.uses.value + 1'
+    value: 5
+type: feat

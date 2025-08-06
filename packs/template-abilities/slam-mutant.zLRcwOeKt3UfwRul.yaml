@@ -1,0 +1,30 @@
+_id: zLRcwOeKt3UfwRul
+_key: '!items!zLRcwOeKt3UfwRul'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/melee/unarmed-punch-fist.webp
+name: Slam (Mutant)
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Change the given
+      @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack to
+      account for the amount of limbs. If the creature already has
+      <strong>Slam</strong> change the damage to be one size category
+      larger.</p>
+    value: >-
+      <p>The mutant gains a
+      @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack for
+      each arm or forelimb. These attacks deal damage based on the mutant's
+      size. If the mutant already has a slam attack, its slam damage improves by
+      one size category.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

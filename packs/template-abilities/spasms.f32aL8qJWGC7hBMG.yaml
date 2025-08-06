@@ -1,0 +1,24 @@
+_id: f32aL8qJWGC7hBMG
+_key: '!items!f32aL8qJWGC7hBMG'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/magic/unholy/strike-body-life-soul-green.webp
+name: Spasms
+system:
+  contextNotes:
+    - target: ref
+      text: Can't take AoO or immediate actions on fail.
+    - target: ref
+      text: Loses Dex bonus to AC and checks on fail.
+  description:
+    value: >-
+      <p>When the mutant fails a Reflex save, for 1 round it can't take attacks
+      of opportunity or immediate actions and loses its Dexterity bonus to AC,
+      on ranged attack rolls and attack rolls made using finesse weapons, and on
+      ability checks and skill checks.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

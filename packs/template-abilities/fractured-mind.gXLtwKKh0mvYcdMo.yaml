@@ -1,0 +1,21 @@
+_id: gXLtwKKh0mvYcdMo
+_key: '!items!gXLtwKKh0mvYcdMo'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
+name: Fractured Mind
+system:
+  abilityType: ex
+  contextNotes:
+    - target: will
+      text: '@Condition[confused] on fail.'
+  description:
+    value: >-
+      <p>When the mutant fails a Will save, it is @Condition[confused] for 1
+      round.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

@@ -1,0 +1,16 @@
+_id: wN8gymG8t0p2RPqG
+_key: '!items!wN8gymG8t0p2RPqG'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Fast Healing (Mutant)
+system:
+  abilityType: ex
+  description:
+    value: <p>The mutant gains fast healing 5.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

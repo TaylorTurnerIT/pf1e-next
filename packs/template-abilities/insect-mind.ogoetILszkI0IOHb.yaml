@@ -1,0 +1,21 @@
+_id: ogoetILszkI0IOHb
+_key: '!items!ogoetILszkI0IOHb'
+_stats:
+  coreVersion: '13.346'
+folder: PrB31VpOtnLKHzuh
+img: icons/creatures/invertebrates/dragonfly-teal.webp
+name: Insect Mind
+system:
+  abilityType: ex
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[4]] against mind-affecting effects while in human or hybrid form.
+  description:
+    value: >-
+      <p>In human or hybrid form, an entothrope gains a +4 bonus on saves
+      against mind-affecting effects.</p>
+  sources:
+    - id: PZO1137
+      pages: '116'
+  subType: misc
+type: feat

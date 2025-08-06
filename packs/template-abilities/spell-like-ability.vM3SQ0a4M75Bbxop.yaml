@@ -1,0 +1,40 @@
+_id: vM3SQ0a4M75Bbxop
+_key: '!items!vM3SQ0a4M75Bbxop'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/lightning/bolt-strike-embers-teal.webp
+name: Spell-Like Ability
+system:
+  abilityType: sp
+  description:
+    instructions: >-
+      <p>Add the <strong>Spell-Like Abilities</strong> by creating a new
+      <strong>Spellbook</strong>.</p>
+    value: >-
+      <p>The mutant has one of the following spell-like abilities, usable at
+      will unless noted otherwise:
+      @UUID[Compendium.pf1.spells.Item.smbkd2yobhshbpqf],
+      @UUID[Compendium.pf1.spells.Item.tjog6bufg5b08lvq],
+      @UUID[Compendium.pf1.spells.Item.3p5s2rkpe7u7ifzn],
+      @UUID[Compendium.pf1.spells.Item.qgmlu83z2l84kjde],
+      @UUID[Compendium.pf1.spells.Item.ojwg1ki98tq8xyh9] (3/day),
+      @UUID[Compendium.pf1.spells.Item.q070n0zoq3zojpas] (dominating a new
+      character frees any previously dominated creature),
+      @UUID[Compendium.pf1.spells.Item.3b1x69kfhnsa2d54],
+      @UUID[Compendium.pf1.spells.Item.4jsss37x0pplib8f],
+      @UUID[Compendium.pf1.spells.Item.5ll7q13p0skbgonc],
+      @UUID[Compendium.pf1.spells.Item.8u1xa5javcxc6szk],
+      @UUID[Compendium.pf1.spells.Item.33pe0bge7b7aq3io],
+      @UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48],
+      @UUID[Compendium.pf1.spells.Item.3plb67e51webutdz],
+      @UUID[Compendium.pf1.spells.Item.zqj5qzyl46af27v0],
+      @UUID[Compendium.pf1.spells.Item.3lfx1ccxo2hdqrf3]. The mutant's caster
+      level is equal to its Hit Dice. The mutant can choose only spells with a
+      level no higher than half its Hit Dice. This ability can be taken multiple
+      times, choosing a different spell each time.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

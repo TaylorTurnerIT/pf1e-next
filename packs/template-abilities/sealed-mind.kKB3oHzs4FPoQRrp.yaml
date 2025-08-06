@@ -1,0 +1,18 @@
+_id: kKB3oHzs4FPoQRrp
+_key: '!items!kKB3oHzs4FPoQRrp'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp
+name: Sealed Mind
+system:
+  abilityType: ex
+  ci:
+    - mindAffecting
+  description:
+    value: <p>The mutant is immune to mind-affecting effects.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

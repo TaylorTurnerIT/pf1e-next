@@ -1,0 +1,61 @@
+_id: 6eg1Ty9OTGAwsg3l
+_key: '!items!6eg1Ty9OTGAwsg3l'
+_stats:
+  coreVersion: '13.346'
+folder: PrB31VpOtnLKHzuh
+img: icons/magic/control/silhouette-hold-change-green.webp
+name: Change Shape (Entothrope)
+system:
+  abilityType: su
+  actions:
+    - _id: e9mLLCADPmhL8Hfa
+      activation:
+        cost: null
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+    - _id: 0Ys0JohANb9OAmI9
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: inst
+      name: Afflicted
+      range:
+        units: personal
+  contextNotes:
+    - target: conChecks
+      text: +[[5]] morale bonus to assume hybrid or vermin form on new moon.
+    - target: conChecks
+      text: '-[[5]] penalty to assume humanoid form on new moon.'
+  description:
+    value: >-
+      <p>All entothropes have three forms—a humanoid form, a vermin form, and a
+      hybrid form. Equipment doesn’t meld with the new form between humanoid and
+      hybrid form, but does between those forms and vermin form. A natural
+      entothrope can shift into any of its three alternate forms as a move
+      action. An afflicted entothrope can assume vermin or hybrid form as a
+      fullround action by succeeding at a @Ability[con;dc=15]{DC 15
+      Constitution} check, or humanoid form as a full-round action by succeeding
+      at a @Ability[con;dc=20]{DC 20 Constitution} check. On nights when the
+      moon is new, an afflicted entothrope gains a +5 morale bonus on
+      Constitution checks to assume hybrid or vermin form, but a –5 penalty on
+      Constitution checks to assume humanoid form. An afflicted entothrope
+      reverts to its humanoid form automatically with the next sunrise, or after
+      8 hours of rest, whichever comes first. A slain entothrope reverts to its
+      humanoid form, although it remains dead. For additional rules on this
+      supernatural ability, see @Source[PZO1137;pages=291].</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '116'
+  subType: misc
+type: feat

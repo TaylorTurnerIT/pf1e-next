@@ -1,0 +1,23 @@
+_id: PpTqLo0DvrJBJTcC
+_key: '!items!PpTqLo0DvrJBJTcC'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Fungal Rejuvenation
+system:
+  abilityType: su
+  description:
+    instructions: >-
+      <p>Change <strong>Fast Healing</strong> in <strong>Attributes tab</strong>
+      in the sheet.</p>
+    value: >-
+      <p>So long as it remains within 300 yards of any blighted plant of
+      significant size (such as a tree) and remains standing on moist earth, the
+      blighted fey gains fast healing 5. The infected tree does not need to be
+      specifically bonded to the blighted fey for this ability to function.</p>
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: misc
+type: feat

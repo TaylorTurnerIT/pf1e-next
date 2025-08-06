@@ -1,0 +1,28 @@
+_id: afr4ozW3FnCJz5Le
+_key: '!items!afr4ozW3FnCJz5Le'
+_stats:
+  coreVersion: '13.346'
+folder: PrB31VpOtnLKHzuh
+img: icons/creatures/invertebrates/bee-simple-green.webp
+name: Entothropic Empathy
+system:
+  abilityType: ex
+  contextNotes:
+    - target: skill.dip
+      text: >-
+        +[[4]] racial bonus to alter creature attitude if the vermin form is
+        related.
+  description:
+    value: >-
+      <p>In any form, natural entothropes can communicate with vermin related to
+      their vermin forms, even though most vermin are mindless. Entothropes can
+      attempt Diplomacy checks to alter such a creature’s attitude, and when
+      doing so gain a +4 racial bonus on the check. This act implants the vermin
+      with a modicum of intelligence, allowing the entothrope to train these
+      vermin or otherwise use them as effective allies. Afflicted entothropes
+      gain this ability only in hybrid or insect form.</p>
+  sources:
+    - id: PZO1137
+      pages: '116'
+  subType: misc
+type: feat

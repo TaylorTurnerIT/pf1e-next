@@ -1,0 +1,21 @@
+_id: lZW7kBFcP8N9dQrQ
+_key: '!items!lZW7kBFcP8N9dQrQ'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/skills/wounds/bone-broken-marrow-yellow.webp
+name: Fragile
+system:
+  abilityType: ex
+  contextNotes:
+    - target: fort
+      text: '@Condition[staggered] 1 round when failing.'
+  description:
+    value: >-
+      <p>When the mutant fails a Fortitude save, it is @Condition[staggered] for
+      1 round.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

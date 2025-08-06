@@ -1,0 +1,29 @@
+_id: QXXOi5gHDzfyCfMb
+_key: '!items!QXXOi5gHDzfyCfMb'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/creatures/fish/fish-man-eye-green.webp
+name: Gills
+system:
+  abilityType: ex
+  changes:
+    - _id: q29xJPK9
+      formula: '@attributes.speed.land.total'
+      target: swimSpeed
+      type: untyped
+  creatureSubtypes:
+    - aquatic
+  description:
+    value: >-
+      <p>The mutant has the aquatic subtype, the
+      @UUID[Compendium.pf1.monster-abilities.Item.3K2fqdRb27rEsoFF] ability, and
+      a swim speed equal to its base speed.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.3K2fqdRb27rEsoFF
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

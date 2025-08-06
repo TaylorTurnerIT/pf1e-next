@@ -1,7 +1,7 @@
 _id: F4glao5wCxrNEsw4
 _key: '!items!F4glao5wCxrNEsw4'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mutant Goblin
 system:
@@ -24,7 +24,7 @@ system:
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
       No<br><b>Usable with Summons</b> No<p>No description provided.<p>"Mutant
       goblin" is an acquired template that can be added to a goblin (referred to
-      hereafter as the base creature). A mutant goblin uses the base creature’s
+      hereafter as the base creature). A mutant goblin uses the base creature's
       statistics and special abilities except as noted here.<p><b>CR:</b> Same
       as the base creature + 1.</p>
 
@@ -40,7 +40,7 @@ system:
       1d4 rounds). If it has 5 or more HD, the range increases to 30 feet and
       the damage increases to 1d6 points of acid damage per HD.</p>
 
-      <p><em>Claws (Ex): </em>The goblin’s hands become claws. It gains a
+      <p><em>Claws (Ex): </em>The goblin's hands become claws. It gains a
       natural claw attack for each hand that deals damage appropriate to its
       size, and gains the grab ability with its claws.</p>
 

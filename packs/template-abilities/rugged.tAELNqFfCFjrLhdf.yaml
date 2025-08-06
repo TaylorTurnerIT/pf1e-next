@@ -1,0 +1,19 @@
+_id: tAELNqFfCFjrLhdf
+_key: '!items!tAELNqFfCFjrLhdf'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/wounds/injury-stitched-flesh-red.webp
+name: Rugged
+system:
+  abilityType: ex
+  description:
+    value: <p>The mutant has DR 5/—.</p>
+  dr:
+    - amount: 5
+      types: []
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

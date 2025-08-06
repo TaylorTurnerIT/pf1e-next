@@ -1,7 +1,7 @@
 _id: NnsKur4FhOsxb5ci
 _key: '!items!NnsKur4FhOsxb5ci'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.346'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Id Mutant
 system:
@@ -53,7 +53,7 @@ system:
       mild-mannered person would revert to a savage, bestial state; some even
       theorize that when a barbarian enters a rage, he is in fact tapping into
       the id to empower his wrath. But what would happen if powerful magic were
-      to act upon the id and make it transform not only a person’s mind, but his
+      to act upon the id and make it transform not only a person's mind, but his
       physical being as well? One such method by which this can occur is via the
       curse of bestial dreams, an affliction that arises when the wishcraft of a
       vespergaunt interacts with powerful magical crystals infused with mortal
@@ -65,13 +65,13 @@ system:
       societal affiliations it had prior to devolving. Survival becomes the
       paramount concern for an id mutant, and it focuses more on base
       animalistic desires—the thrill of the hunt, securing a safe lair, and
-      procreation. An id mutant’s personality is entirely new—one based on
-      fulfilling base needs, and as such an id mutant’s alignment changes to
+      procreation. An id mutant's personality is entirely new—one based on
+      fulfilling base needs, and as such an id mutant's alignment changes to
       chaotic neutral.<p>When a humanoid becomes an id mutant, its physical
       deformations almost always result in a resemblance to a specific animal.
       Some believe this animal to be a sort of spirit animal, but in fact the
       animal associated with the mutation is somewhat arbitrary, influenced in
-      part by the original creature’s temperament and personality. For up to 10
+      part by the original creature's temperament and personality. For up to 10
       days after a humanoid transforms into an id mutant, break enchantment or
       remove curse can remove the template. After this window of time closes,
       the condition becomes much more difficult to reverse. Both miracle and
@@ -83,7 +83,7 @@ system:
 
       <p>"Id mutant" is an acquired template that can be added to any humanoid
       (referred to hereafter as the base creature). An id mutant retains all the
-      base creature’s statistics and special abilities except as noted here.
+      base creature's statistics and special abilities except as noted here.
       Statistics for several example id mutants can be found throughout this
       adventure.<p><b>CR:</b> Same as the base creature +1.</p>
 
@@ -91,15 +91,15 @@ system:
 
       <p><b>Senses:</b> An id mutant gains low-light vision.</p>
 
-      <p><b>AC:</b> An id mutant’s natural armor bonus increases by 2.</p>
+      <p><b>AC:</b> An id mutant's natural armor bonus increases by 2.</p>
 
-      <p><b>Speed:</b> An id mutant’s base speed increases by 10 feet. Some id
+      <p><b>Speed:</b> An id mutant's base speed increases by 10 feet. Some id
       mutants gain an additional movement type as well (see Special Qualities,
       below).</p>
 
       <p><b>Melee:</b> An id mutant gains a single natural attack. This can be a
       bite, a claw, a gore, a slam, or a talon. Damage caused by this natural
-      attack depends on the id mutant’s size (see Table 3–1 on page 302 of the
+      attack depends on the id mutant's size (see Table 3–1 on page 302 of the
       Pathfinder RPG Bestiary).</p>
 
       <p><b>Feats:</b> An id mutant gains one of the following as a bonus feat:
@@ -112,14 +112,14 @@ system:
       (minimum 1).</p>
 
       <p><b>Special Qualities:</b> An id mutant gains one mutation from the list
-      below for every 3 points of the base creature’s adjusted CR (minimum 1).
-      Additional mutations beyond these can be designed at the GM’s discretion
+      below for every 3 points of the base creature's adjusted CR (minimum 1).
+      Additional mutations beyond these can be designed at the GM's discretion
       (although id mutants never gain supernatural or spell-like abilities in
       this manner, with the exception of the infectious mutation, described
       below).</p>
 
       <p><em>Additional Movement (Ex): </em>The id mutant gains a burrow, climb,
-      or fly speed (average maneuverability) equal to the base creature’s
+      or fly speed (average maneuverability) equal to the base creature's
       unmodified speed. This mutation can be selected up to three times—each
       time, a different form of movement must be chosen.</p>
 
@@ -139,22 +139,22 @@ system:
 
       <p><em>Infectious (Su): </em>Whenever an infectious id mutant damages a
       humanoid with one of its natural attacks, that humanoid must succeed at a
-      Fortitude save (DC = 10 + 1/2 the id mutant’s HD + the id mutant’s
+      Fortitude save (DC = 10 + 1/2 the id mutant's HD + the id mutant's
       Constitution modifier) or be afflicted by the curse of bestial dreams (see
       page 4).</p>
 
       <p><em>Scent (Ex): </em>The id mutant gains the scent ability.</p>
 
-      <p><em>Swift (Ex): </em>The id mutant’s base speed increases by an
+      <p><em>Swift (Ex): </em>The id mutant's base speed increases by an
       additional 20 feet.</p>
 
       <p><em>Tentacled (Ex): </em>The id mutant gains a number of tentacle
       attacks equal to its adjusted CR divided by 5 (minimum 2). Each tentacle
       also has the grab and constrict special attack (constrict damage equals
-      the tentacle’s damage). This mutation can only be selected by id mutants
+      the tentacle's damage). This mutation can only be selected by id mutants
       of CR 10 or higher.</p>
 
-      <p><em>Thick Hide (Ex): </em>The id mutant’s thick hide grants it DR
+      <p><em>Thick Hide (Ex): </em>The id mutant's thick hide grants it DR
       2/piercing. This mutation can be selected multiple times—each time it is
       selected, the DR increases by 2.</p>
   subType: template

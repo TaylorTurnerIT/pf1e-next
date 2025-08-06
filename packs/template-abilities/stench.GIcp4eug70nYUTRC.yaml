@@ -1,0 +1,22 @@
+_id: GIcp4eug70nYUTRC
+_key: '!items!GIcp4eug70nYUTRC'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/air/fog-gas-smoke-dense-green.webp
+name: Stench
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>The mutant has the
+      @UUID[Compendium.pf1.monster-abilities.Item.Ja2dFCsp7i7aT9w4] ability,
+      with a duration of 1 minute.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.Ja2dFCsp7i7aT9w4
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

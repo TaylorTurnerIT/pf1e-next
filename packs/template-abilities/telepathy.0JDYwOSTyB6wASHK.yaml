@@ -1,0 +1,19 @@
+_id: 0JDYwOSTyB6wASHK
+_key: '!items!0JDYwOSTyB6wASHK'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/perception/eye-ringed-green.webp
+name: Telepathy
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>The mutant has telepathy with a range of 100 feet as a supernatural
+      ability and @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5] as a
+      spell-like ability, usable at will.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

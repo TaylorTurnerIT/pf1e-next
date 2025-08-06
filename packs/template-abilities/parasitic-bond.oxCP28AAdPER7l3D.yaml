@@ -1,0 +1,50 @@
+_id: oxCP28AAdPER7l3D
+_key: '!items!oxCP28AAdPER7l3D'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/creatures/magical/spirit-poison-smoke-green.webp
+name: Parasitic Bond
+system:
+  abilityType: su
+  actions:
+    - _id: h7XVCGfrs1jJsod6
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      duration:
+        units: round
+        value: '5'
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>Once per day with a successful
+      @UUID[Compendium.pf1.template-abilities.Item.LT4HY34hTxLd2Fq0] attack, the
+      blighted fey can transform the thorns into a single burrowing, wriggling
+      maggot that infests and infuses the target with a short-term curse from
+      within unless the target succeeds at a Fortitude save. This parasite
+      creates an unholy link to the target, binding it to the blighted fey. This
+      binding persists for 5 rounds, during which half of any hit point damage
+      taken by the blighted fey is dealt to the linked target instead. The type
+      of damage remains consistent with the damage dealt to the blighted fey.
+      Only one parasitic bond can be maintained with one creature at a time.
+      This bond is a curse and a disease effect.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: misc
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+type: feat

@@ -1,0 +1,19 @@
+_id: Sf6qF1Y4mtdmAgmp
+_key: '!items!Sf6qF1Y4mtdmAgmp'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/commodities/bones/bones-broken-rib-tan.webp
+name: Misshapen
+system:
+  abilityType: ex
+  description:
+    value: >-
+      <p>Humanoid mutants only. The mutant can't wear armor (including magic
+      armor) fashioned for humanoid creatures. Armor made to fit the mutant
+      costs twice as much.</p>
+  sources:
+    - id: PZO1133
+      pages: '180'
+  subType: misc
+type: feat

@@ -1,0 +1,30 @@
+_id: vBfqpi3uPU8kGiOH
+_key: '!items!vBfqpi3uPU8kGiOH'
+_stats:
+  coreVersion: '13.346'
+folder: ks1gs7KC2CO3U9hN
+img: icons/magic/control/hypnosis-mesmerism-swirl.webp
+name: Mental Static Aura
+system:
+  abilityType: su
+  description:
+    value: >-
+      <p>A creature with this ability creates a field around itself that makes
+      concentrating difficult for those without this ability. Living creatures
+      within 30 feet must succeed at a concentration check (DC = 10 + 1/2 the HD
+      of the creature with the mental static aura + that creature's Charisma
+      modifier) to cast a spell with a thought component. Failing this check
+      causes the spell to be lost with no effect. In addition, all spellcasters
+      must attempt this check at the start of their turns if they are
+      concentrating on an active spell or effect. Failing it means that they
+      cease concentrating on the spell or effect. Creatures with this ability
+      are immune to its effects and can cast spells
+      normally.</p><p><em>Format</em>: mental static (DC
+      18)</p><p><em>Location</em>: Aura.</p>
+  sources:
+    - id: PZO1133
+      pages: '295'
+    - id: PZO1137
+      pages: '295'
+  subType: misc
+type: feat

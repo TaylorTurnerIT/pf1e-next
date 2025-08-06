@@ -1,0 +1,70 @@
+_id: LT4HY34hTxLd2Fq0
+_key: '!items!LT4HY34hTxLd2Fq0'
+_stats:
+  coreVersion: '13.346'
+folder: sE1qeAJuPSKW6E8C
+img: icons/skills/ranged/dart-thrown-poison-green.webp
+name: Thorn Throw
+system:
+  actions:
+    - _id: C8OzxdLBe9Qk6dM3
+      ability:
+        attack: _default
+        damage: _default
+        damageMult: 1
+      actionType: twak
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Attack
+      range:
+        units: ft
+        value: '20'
+  description:
+    value: >-
+      <p>A blighted fey can shoot a fistful of needle-sharp thorns at a single
+      target within 20 feet as a standard action. The thorn attack deals an
+      amount of damage equal to a
+      @UUID[Compendium.pf1.monster-abilities.Item.cuOCNj2vlx0Q1X3J] natural
+      attack, with damage based on the blighted fey's size (1d4 for a Medium
+      fey), except the attack is resolved as a thrown ranged attack instead of a
+      melee attack. Thorn throw is always a primary attack.</p>
+  held: null
+  properties:
+    ato: false
+    blc: false
+    brc: false
+    dbl: false
+    dea: false
+    dis: false
+    dst: false
+    fin: false
+    frg: false
+    grp: false
+    imp: false
+    mnk: false
+    nnl: false
+    prf: false
+    rch: false
+    sct: false
+    slf: false
+    sma: false
+    snd: false
+    spc: false
+    thr: false
+    trp: false
+  sources:
+    - id: PZO1137
+      pages: '47'
+  subType: natural
+type: attack

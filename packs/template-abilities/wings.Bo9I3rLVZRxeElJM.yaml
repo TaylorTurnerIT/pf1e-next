@@ -1,0 +1,26 @@
+_id: Bo9I3rLVZRxeElJM
+_key: '!items!Bo9I3rLVZRxeElJM'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/commodities/biological/wing-bird-white.webp
+name: Wings
+system:
+  abilityType: ex
+  changes:
+    - _id: aWFPwY0D
+      formula: '40'
+      target: flySpeed
+      type: untyped
+  description:
+    instructions: >-
+      <p>Change <strong>Fly Maneuverability</strong> to
+      <strong>Average</strong>.</p>
+    value: >-
+      <p>The mutant grows wings, gaining a fly speed of 40 feet with average
+      maneuverability.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

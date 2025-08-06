@@ -1,0 +1,45 @@
+_id: JuP9zPXUJ1B31X2F
+_key: '!items!JuP9zPXUJ1B31X2F'
+_stats:
+  coreVersion: '13.346'
+folder: 1WIvYpvFLXVrZOdR
+img: icons/magic/control/silhouette-aura-energy.webp
+name: Animus Insinuation
+system:
+  abilityType: sp
+  actions:
+    - _id: W6ejtdtiRTMENPYx
+      actionType: save
+      activation:
+        cost: null
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@attributes.hd.total'
+      name: Use
+      range:
+        units: touch
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>When an animus shade touches a creature, it inspires that creature's
+      animus to rise up and overthrow the creature's personality. This effect
+      functions as per @UUID[Compendium.pf1.spells.Item.j7l8cd9r8qog3jpl] if the
+      animus shade's CR is 7 or less or
+      @UUID[Compendium.pf1.spells.Item.iozmdsjbacq5ka1i] if the animus shade's
+      CR is 8 or higher, except that either way, the effect targets only a
+      single creature touched and the duration is 1 round per Hit Die of the
+      animus shade, without the need for concentration.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '11'
+  subType: misc
+type: feat

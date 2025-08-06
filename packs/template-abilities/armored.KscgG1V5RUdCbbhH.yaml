@@ -1,0 +1,23 @@
+_id: KscgG1V5RUdCbbhH
+_key: '!items!KscgG1V5RUdCbbhH'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/commodities/leather/scales-brown.webp
+name: Armored
+system:
+  abilityType: ex
+  changes:
+    - _id: uqpSVlGy
+      formula: '2'
+      target: nac
+      type: untyped
+  description:
+    value: >-
+      <p>The mutant's natural armor bonus to its AC increases by 2. This ability
+      can be taken multiple times.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

@@ -1,0 +1,26 @@
+_id: BT0Ka35TvXbVIsnd
+_key: '!items!BT0Ka35TvXbVIsnd'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/movement/arrow-upward-yellow.webp
+name: Leaping
+system:
+  abilityType: ex
+  classSkills:
+    - acr
+  contextNotes:
+    - target: skill.acr
+      text: +[[10]] when jumping.
+    - target: skill.acr
+      text: Always count as running.
+  description:
+    value: >-
+      <p>The mutant gains Acrobatics as a class skill and a +10 bonus on
+      Acrobatics checks to jump. The mutant always counts as having a running
+      start when jumping.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

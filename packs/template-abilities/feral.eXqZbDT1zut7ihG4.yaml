@@ -1,0 +1,30 @@
+_id: eXqZbDT1zut7ihG4
+_key: '!items!eXqZbDT1zut7ihG4'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/creatures/claws/claw-hooked-barbed.webp
+name: Feral
+system:
+  abilityType: ex
+  description:
+    instructions: >-
+      <p>Modify damage if the creature already has
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] or
+      @UUID[Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT] attacks.</p>
+    value: >-
+      <p>The mutant gains a
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack and
+      gains one @UUID[Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT]
+      attack for each arm or forelimb. These natural weapons deal damage based
+      on the mutant's size. If it already has these attacks, their damage
+      improves by one size category.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
+      - uuid: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

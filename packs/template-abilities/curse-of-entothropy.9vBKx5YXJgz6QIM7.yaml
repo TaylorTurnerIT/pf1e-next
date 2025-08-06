@@ -1,0 +1,38 @@
+_id: 9vBKx5YXJgz6QIM7
+_key: '!items!9vBKx5YXJgz6QIM7'
+_stats:
+  coreVersion: '13.346'
+folder: PrB31VpOtnLKHzuh
+img: icons/magic/time/day-night-sun-moon.webp
+name: Curse of Entothropy
+system:
+  abilityType: su
+  actions:
+    - _id: 03agpjjW2ysJ31RA
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      name: Use
+      save:
+        dc: '15'
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>A natural entothrope’s
+      @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] or
+      @UUID[Compendium.pf1.monster-abilities.Item.cuOCNj2vlx0Q1X3J] attack in
+      hybrid or vermin form infects a humanoid target with entothropy
+      (@Save[fort;dc=15] negates). If the victim’s size is not within one size
+      category of the entothrope, this ability has no effect.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '116'
+  subType: misc
+type: feat

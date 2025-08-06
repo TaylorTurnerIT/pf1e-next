@@ -1,0 +1,41 @@
+_id: vez4ZB6yAPbkvAJa
+_key: '!items!vez4ZB6yAPbkvAJa'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/skills/wounds/injury-face-impact-orange.webp
+name: Rage (Mutant)
+system:
+  abilityType: ex
+  actions:
+    - _id: erYnFDokSPM5TjHR
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      duration:
+        units: seeText
+      name: Use
+      range:
+        units: personal
+      target:
+        value: self
+  description:
+    value: >-
+      <p>The mutant gains the ability to enter a manic rage, as per the
+      @UUID[Compendium.pf1.classes.Item.g3pq7xWWdUVYw6ai]
+      @UUID[Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV] class feature.
+      The mutant uses its Hit Dice as its barbarian level. If it also has levels
+      in barbarian, it adds its racial Hit Dice to its barbarian levels to
+      determine its number of rounds of rage per day.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+  uses:
+    maxFormula: 4 + @abilities.con.mod + (2 * (@attributes.hd.total - 1))
+    per: day
+    value: 2
+type: feat

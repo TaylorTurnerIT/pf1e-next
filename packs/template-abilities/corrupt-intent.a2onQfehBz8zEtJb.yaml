@@ -1,0 +1,43 @@
+_id: a2onQfehBz8zEtJb
+_key: '!items!a2onQfehBz8zEtJb'
+_stats:
+  coreVersion: '13.346'
+folder: 1WIvYpvFLXVrZOdR
+img: icons/magic/control/voodoo-doll-pain-damage-red.webp
+name: Corrupt Intent
+system:
+  abilityType: su
+  actions:
+    - _id: I9lghg4wC6VvsGCH
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      duration:
+        units: round
+        value: 1d4
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+  description:
+    value: >-
+      <p>An animus shade subverts the intent and willpower of its enemies,
+      filling them with doubt and conflicting desires that play into the animus
+      shade's hands. Anytime a creature strikes the animus shade with a melee or
+      ranged attack, it must succeed at a Will save or take a –1 penalty on all
+      further attacks against the animus shade for [[/r 1d4]] rounds. Each
+      subsequent failed save against this ability by a creature already under
+      its effect increases the total penalty by 1 and extends the duration of
+      the effect by 1 round.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '11'
+  subType: misc
+type: feat

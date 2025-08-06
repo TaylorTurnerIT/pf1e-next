@@ -1,0 +1,48 @@
+_id: tMpw0Jcn5d3jmmWc
+_key: '!items!tMpw0Jcn5d3jmmWc'
+_stats:
+  coreVersion: '13.346'
+folder: qj4roBOShMwyBzTp
+img: icons/magic/air/fog-gas-smoke-dense-brown.webp
+name: Burst
+system:
+  abilityType: ex
+  actions:
+    - _id: Pd5mNXJwYlx8G8v1
+      actionType: save
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      duration:
+        units: round
+        value: '1'
+      measureTemplate:
+        size: '5'
+        type: rect
+      name: Use
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
+        description: Fortitude negates
+        type: fort
+      target:
+        value: any creature adjacent
+  description:
+    value: >-
+      <p>When an exoskeleton is destroyed, its desiccated husk bursts, releasing
+      the dusty remains of the vermin's insides into the surrounding air. Any
+      creature adjacent to an exoskeleton when it bursts must succeed at a
+      Fortitude save or become @Condition[staggered] for 1 round as it coughs
+      and sneezes. Creatures that don't need to breathe are immune to this
+      effect. If the exoskeleton has 10 or more Hit Dice, the victim is instead
+      @Condition[nauseated] for 1 round. The save DC is equal to 10 + half the
+      exoskeleton's Hit Dice + its Charisma modifier.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1137
+      pages: '125'
+  subType: misc
+type: feat

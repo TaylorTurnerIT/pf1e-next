@@ -1,0 +1,16 @@
+_id: woBZTw0FkmtXcUqq
+_key: '!items!woBZTw0FkmtXcUqq'
+_stats:
+  coreVersion: '13.346'
+folder: oRhfygNzbaSu78uC
+img: icons/magic/death/hand-withered-gray.webp
+name: Useless Arm
+system:
+  abilityType: ex
+  description:
+    value: <p>One of the mutant's arms is malformed and useless.</p>
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

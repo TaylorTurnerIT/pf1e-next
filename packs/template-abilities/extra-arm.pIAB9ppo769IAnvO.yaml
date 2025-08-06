@@ -1,0 +1,28 @@
+_id: pIAB9ppo769IAnvO
+_key: '!items!pIAB9ppo769IAnvO'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/commodities/biological/hand-gnarled-green.webp
+name: Extra Arm
+system:
+  abilityType: ex
+  changes:
+    - _id: 1a67Qprb
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+  description:
+    value: >-
+      <p>The mutant has an extra arm and gains
+      @UUID[Compendium.pf1.feats.Item.vhN413T0ASvOxBL1] as a bonus feat if this
+      mutation brings its total number of arms above two. This ability can be
+      taken multiple times, adding an arm each time.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.vhN413T0ASvOxBL1
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat

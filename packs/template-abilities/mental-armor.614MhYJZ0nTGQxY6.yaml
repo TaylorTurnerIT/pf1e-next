@@ -1,0 +1,37 @@
+_id: 614MhYJZ0nTGQxY6
+_key: '!items!614MhYJZ0nTGQxY6'
+_stats:
+  coreVersion: '13.346'
+folder: 0y2cgobZNfa9N8ms
+img: icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp
+name: Mental Armor
+system:
+  abilityType: su
+  actions:
+    - _id: IfvBCkot5ed6rdp2
+      activation:
+        cost: null
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: seeText
+      name: Restore
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>The mutant generates a protective field (as
+      @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh]) while conscious. If
+      its mental armor is removed, the mutant can restore it as a swift
+      action.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.IlO0CNpAIKZtNYu8
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1133
+      pages: '181'
+  subType: misc
+type: feat
