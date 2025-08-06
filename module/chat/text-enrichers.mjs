@@ -99,14 +99,14 @@ export class PF1TextEnricher {
    * @param {Event} event Click event
    * @param {HTMLElement} target Target element
    */
-  click(event, target) {}
+  click;
 
   /**
    * @abstract
    * @param {Event} event Drag event
    * @param {HTMLElement} target Target element
    */
-  drag(event, target) {}
+  drag;
 
   /**
    * @param {string} id Unique identifier
@@ -125,6 +125,28 @@ export class PF1TextEnricher {
     this.enricher = enricher.bind(this);
     if (click) this.click = click;
     if (drag) this.drag = drag;
+
+    // Prevent Foundry from wrapping enrichers with no functionality
+    if (!click && !drag) this.onRender = null;
+  }
+
+  /**
+   * @param {foundry.applications.elements.HTMLEnrichedContentElement} element
+   */
+  onRender(element) {
+    if (this.click) {
+      element.addEventListener("click", (event) => {
+        if (element.classList.contains("broken")) return;
+        event.stopPropagation();
+        event.preventDefault();
+
+        this.click(event, element.firstElementChild);
+      });
+    }
+
+    if (this.drag) {
+      element.addEventListener("drag", (event) => this.drag(event, element.firstElementChild));
+    }
   }
 }
 
@@ -1400,35 +1422,4 @@ export const enrichers = [
  */
 Hooks.once("setup", () => {
   CONFIG.TextEditor.enrichers.push(...enrichers);
-});
-
-/**
- * Proxy click and drag events to the enrichers
- *
- * @param {JQuery<MouseEvent>} event Click event
- * @param click
- */
-const onEnrichedInteraction = (event, click = true) => {
-  const target = event.currentTarget,
-    handler = target.dataset.handler,
-    enricher = enrichers.find((e) => e.id === handler);
-
-  if (!enricher) throw new Error(`Relevant enricher not found: ${handler}`);
-
-  if (target.classList.contains("broken")) return;
-
-  event.stopPropagation();
-  event.preventDefault();
-
-  if (click) enricher.click(event, target);
-  else enricher.drag(event, target);
-};
-
-// Register click & drag handlers
-Hooks.once("ready", () => {
-  // Mimic Foundry listener handling for simplicity
-  // TODO: Use plain DOM instead
-  const body = $("body");
-  body.on("click", "a.pf1-enriched-button", (event) => onEnrichedInteraction(event, true));
-  //body.on("drag", "a.pf1-link.content", (event) => onEnrichedInteraction(event, false));
 });
