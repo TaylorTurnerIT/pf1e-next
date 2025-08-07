@@ -920,7 +920,8 @@
       "HidePack": "Hide in compendium browsers",
       "ActiveFilters": "Active Filters<br><br>Click to clear",
       "ClearFilters": "Clear Filters",
-      "ReloadPacks": "Reload Packs"
+      "ReloadPacks": "Reload Packs",
+      "NoResults": "No results found."
     },
     "CompendiumBrowserTitle": "Compendium Browser: {type}",
     "Any": "Any",

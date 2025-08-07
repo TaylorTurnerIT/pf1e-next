@@ -225,7 +225,7 @@ form.application.pf1-v2.compendium-browser {
         grid-auto-rows: max-content;
         .scrollbar();
 
-        .compendium-loading {
+        :is(.compendium-loading, .compendium-message) {
           display: flex;
           line-height: 100px;
           font-size: var(--font-size-28);
