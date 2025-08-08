@@ -60,7 +60,7 @@ export class SourceFilter extends CheckboxFilter {
 
       constructor(id, label) {
         this.id = id;
-        this.label = label;
+        this.label = label || id;
       }
     }
 
