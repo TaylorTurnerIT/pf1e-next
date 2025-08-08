@@ -957,7 +957,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   _getContentSources() {
     /** @type {pf1.models.components.SourceModel[]} */
     const sources = this.item.system.sources ?? [];
-    return sources.map((source) => source.getFullInfo());
+    return sources.map((source) => {
+      const info = source.getFullInfo();
+      info.title ||= source.id || game.i18n.localize("PF1.Unknown"); // Attempt to amend invalid/bad entries
+      return info;
+    });
   }
 
   _prepareAlignments(alignments) {
