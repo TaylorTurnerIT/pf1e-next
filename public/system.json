@@ -287,6 +287,9 @@
   "primaryTokenAttribute": "attributes.hp",
   "secondaryTokenAttribute": null,
   "documentTypes": {
+    "Item": {
+      "class": {}
+    },
     "ActiveEffect": {
       "buff": {}
     },
