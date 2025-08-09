@@ -370,7 +370,7 @@ export class Sources extends Registry {
     },
     {
       _id: "PZO1002-PGE",
-      name: "Rise of the Runelords Player's Guide",
+      name: "Rise of the Runelords Anniversary Edition Player's Guide",
       date: "2007-09-01",
       pages: 16,
       isbn: "978-1-60125-059-9",
@@ -4078,6 +4078,26 @@ export class Sources extends Registry {
       date: "2019-08-09",
       pages: 44,
       type: "pfs",
+    },
+    {
+      _id: "ZOGWK0001",
+      name: "Thornkeep",
+      date: "2013-01",
+      isbn: "978-1-60125-519-8",
+      pages: 96,
+      publisher: "Paizo and Goblinworks",
+      type: "module",
+      url: "https://paizo.com/products/btpy8tb0",
+    },
+    {
+      _id: "PZO9000-S",
+      name: "Rise of the Runelords Player's Guide",
+      date: "2007-08",
+      isbn: "978-1-60125-059-9",
+      pages: 16,
+      publisher: "Paizo",
+      type: "pg",
+      url: "https://paizo.com/products/btpy8bd9",
     },
   ]);
 }
