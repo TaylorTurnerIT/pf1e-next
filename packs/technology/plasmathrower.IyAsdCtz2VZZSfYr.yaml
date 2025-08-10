@@ -116,7 +116,7 @@ system:
   sources:
     - id: PZO9272
       pages: '21'
-  subType: exotic
+  subType: heavy
   uses:
     autoDeductChargesCost: '2'
     maxFormula: '20'

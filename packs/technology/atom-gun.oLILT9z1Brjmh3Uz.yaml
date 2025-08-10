@@ -70,7 +70,7 @@ system:
   sources:
     - id: PZO9272
       pages: '21'
-  subType: exotic
+  subType: heavy
   uses:
     maxFormula: '3'
     per: day

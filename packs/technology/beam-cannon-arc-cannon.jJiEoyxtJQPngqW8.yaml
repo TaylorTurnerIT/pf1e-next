@@ -112,7 +112,7 @@ system:
   sources:
     - id: PZO9089
       pages: '62'
-  subType: exotic
+  subType: heavy
   uses:
     maxFormula: '50'
     per: charges
