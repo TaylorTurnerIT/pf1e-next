@@ -87,7 +87,7 @@ pages:
   script:
     - mv public vite-public
     - npm run docs
-    - mv docs public
+    - mv docs/api public
   artifacts:
     paths:
       - public

@@ -1,0 +1,48 @@
+# Code Contributions
+
+## Good Practices
+
+Here's some guidelines for longevity of the project.
+
+### Readability
+
+First and foremost, the code must remain readable. Obscure math should be explained what it does and why for example.
+
+Some bullet points here:
+
+- Favor simplicity over novel solutions.
+  - Performance critical code is allowed to ignore this. But please document it well.
+- Use numeric separators
+  - `9_830_400` is much better than `9830400`
+- Favor descriptive variables
+  - We do code minification, you minifying doesn't serve a purpose. Though on the flipside, avoid overtly descriptive variables as well (as in, avoid extremes).
+  - `data` for example is one of the least useful names for anything, everything is data, though this is unavoidable at times.
+  - `o` is similarly obtuse in its simplicity and at most serves as shorthand for `obj` or `object`.
+  - One-liners can ignore this partially, such as in `someArray.map(o => o.bob)` the `o` does not need to be verbose.
+- Comment the workflow as much as possible, mostly on the Why something is done when not immediately obvious, not on what it is doing unless the code is obtuse.
+  - Example cases where comments are especially welcome:
+    - Complex math
+    - Data juggling
+    - Actions that seem to have no effect in context (e.g. because it has side effects elsewhere)
+    - Any code for legacy support.
+
+### Growing API
+
+Low priority, but favor solutions that leave the door open for configurability. This helps support module development and homebrew.
+
+### Misc Notes
+
+Although taking examples from existing project code is fine, you should avoid taking examples from too old code. Even recent code can be badly written.
+
+Foundry specifically requires `ES2022` support. Anything that can be done better with newer standards up to that should be.
+
+## Better Options
+
+There's variety of options that have generally better options available.
+
+- Favor `for-loop` over `forEach()`
+  - This doesn't matter most of the time, but for-loop is more readable and it is more performant.
+- Avoid `mergeObject()` unless you have additional needs.
+  - There's likely something else simpler you can use.
+    - `{ ...other, foo: true }` for example
+    - Simple assignments

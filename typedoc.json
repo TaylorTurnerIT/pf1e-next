@@ -1,6 +1,6 @@
 {
   "$schema": "https://typedoc.org/schema.json",
-  "out": "docs",
+  "out": "docs/api/",
   "tsconfig": "jsconfig.json",
   "name": "Pathfinder 1e for Foundry VTT",
   "logLevel": "Error",

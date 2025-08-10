@@ -20,7 +20,7 @@ public/help/
 /.eslintcache
 stats.html
 foundryconfig.json
-/docs/
+/docs/api/
 
 # Local configuration
 .env.local

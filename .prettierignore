@@ -13,7 +13,7 @@ module/utils/semver.mjs
 
 # Built files
 dist/
-docs/
+docs/api/
 *.css
 public/lang/
 public/packs/

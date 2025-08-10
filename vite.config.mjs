@@ -32,6 +32,9 @@ const config = defineConfig(({ command, mode }) => {
           ws: true,
         },
       },
+      watch: {
+        ignored: ["**/docs/api/**/*"],
+      },
     },
     build: {
       minify: false,
