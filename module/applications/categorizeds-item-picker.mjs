@@ -41,6 +41,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     return this.#promise;
   }
 
+  #controller = new AbortController();
+
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "categorized-item-picker"],
     window: {
@@ -158,7 +160,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
 
     // Cancel dialog
     setTimeout(() => {
-      document.addEventListener("click", this.events.cancel);
+      document.addEventListener("click", this.events.cancel, { signal: this.#controller.signal });
     }, 10);
   }
 
@@ -167,7 +169,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
 
     this.#resolve(null);
 
-    document.removeEventListener("click", this.events.cancel);
+    this.#controller.abort();
   }
 
   events = {

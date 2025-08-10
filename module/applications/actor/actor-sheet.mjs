@@ -3186,17 +3186,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       elem.select();
     }
 
+    const ac = new AbortController();
+
     const handler = (event) => {
       // Clear selection if any
       const s = document.getSelection();
       if (s.anchorNode === elem || s.anchorNode === elem.parentElement) s.removeAllRanges();
 
-      if (wheelEvent) elem.removeEventListener("pointerout", handler);
-      else {
-        elem.removeEventListener("focusout", handler);
-        elem.removeEventListener("keydown", keyHandler);
-      }
-      elem.removeEventListener("click", handler);
+      ac.abort();
 
       changed ||= `${value}` !== elem.value;
 
@@ -3215,13 +3212,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
 
     if (wheelEvent) {
-      elem.addEventListener("pointerout", handler, { passive: true });
+      elem.addEventListener("pointerout", handler, { passive: true, signal: ac.signal });
       changed = true;
     } else {
-      elem.addEventListener("focusout", handler, { passive: true });
-      elem.addEventListener("keydown", keyHandler, { passive: true });
+      elem.addEventListener("focusout", handler, { passive: true, signal: ac.signal });
+      elem.addEventListener("keydown", keyHandler, { passive: true, signal: ac.signal });
     }
-    elem.addEventListener("click", handler, { passive: true });
+    elem.addEventListener("click", handler, { passive: true, signal: ac.signal });
   }
 
   /* -------------------------------------------- */

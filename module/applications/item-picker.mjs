@@ -1,4 +1,6 @@
 export class Widget_ItemPicker {
+  #controller = new AbortController();
+
   constructor(callback, { items, columns = 3 } = {}) {
     /**
      * @property
@@ -71,7 +73,7 @@ export class Widget_ItemPicker {
 
     // Cancel widget
     this._cancelCallback = this._onCancel.bind(this);
-    document.addEventListener("click", this._cancelCallback);
+    document.addEventListener("click", this._cancelCallback, { signal: this.#controller.signal });
   }
 
   _onCancel(event) {
@@ -97,7 +99,7 @@ export class Widget_ItemPicker {
   }
 
   cancel() {
-    document.removeEventListener("click", this._cancelCallback);
+    this.#controller.abort();
     this.element.remove();
   }
 }

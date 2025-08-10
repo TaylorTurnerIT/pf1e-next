@@ -13,6 +13,9 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * @abstract
  */
 export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @type {AbortController} */
+  #controller;
+
   /**
    * The document name of entries this browser displays.
    *
@@ -126,8 +129,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this._debouncedRender = foundry.utils.debounce(this.render, 300);
 
     this._boundResetDragHide = this._resetDragHide.bind(this);
-
-    this.addEventListener("close", () => this._stopGlobalListeners());
   }
 
   static DEFAULT_OPTIONS = {
@@ -539,18 +540,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 
-  async _onFirstRender(context, options) {
-    await super._onFirstRender(context, options);
-
-    this._startGlobalListeners();
-  }
-
   /**
    * @override
    * @param {HTMLElement} html
    */
   _onRender(context, options) {
     super._onRender(context, options);
+
+    this._startGlobalListeners();
 
     /** @type {HTMLElement} */
     const html = this.element.querySelector(".window-content > [data-application-part]");
@@ -590,6 +587,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       jQuery: false, // Defaults to true on v13 still
       fixed: true,
     });
+  }
+
+  _onClose() {
+    super._onClose();
+
+    this.#controller?.abort();
+    this.#controller = null;
   }
 
   /**
@@ -706,20 +710,24 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @internal
    */
   _startGlobalListeners() {
-    document.addEventListener("visibilitychange", this._boundResetDragHide, { passive: true, capture: true });
-    document.body.addEventListener("dragend", this._boundResetDragHide, { passive: true, capture: true });
-    window.addEventListener("pointerup", this._boundResetDragHide, { passive: true, capture: true });
-  }
+    this.#controller?.abort(); // Abort old listeners if they exist
+    this.#controller = new AbortController();
 
-  /**
-   * Remove global listeners
-   *
-   * @internal
-   */
-  _stopGlobalListeners() {
-    document.removeEventListener("visibilitychange", this._boundResetDragHide);
-    document.body.removeEventListener("dragend", this._boundResetDragHide);
-    window.removeEventListener("pointerup", this._boundResetDragHide);
+    document.addEventListener("visibilitychange", this._boundResetDragHide, {
+      passive: true,
+      capture: true,
+      signal: this.#controller.signal,
+    });
+    document.body.addEventListener("dragend", this._boundResetDragHide, {
+      passive: true,
+      capture: true,
+      signal: this.#controller.signal,
+    });
+    window.addEventListener("pointerup", this._boundResetDragHide, {
+      passive: true,
+      capture: true,
+      signal: this.#controller.signal,
+    });
   }
 
   _resetDragHide() {

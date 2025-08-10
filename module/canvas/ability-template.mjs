@@ -4,6 +4,8 @@ import { MeasuredTemplatePF } from "./measure.mjs";
  * A helper class for building MeasuredTemplates for PF1 spells and abilities
  */
 export class AbilityTemplate extends MeasuredTemplatePF {
+  #controller = new AbortController();
+
   /** @type {boolean} */
   #isHexagonal = canvas.grid.isHexagonal;
   #isCone = this.document.t === "cone";
@@ -123,8 +125,8 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     // Activate listeners
     canvas.stage.on("pointermove", this.#events.move);
     canvas.stage.on("click", this.#events.confirm);
-    canvas.app.view.addEventListener("contextmenu", this.#events.cancel);
-    canvas.app.view.addEventListener("wheel", this.#events.rotate);
+    canvas.app.view.addEventListener("contextmenu", this.#events.cancel, { signal: this.#controller.signal });
+    canvas.app.view.addEventListener("wheel", this.#events.rotate, { signal: this.#controller.signal });
 
     return promise;
   }
@@ -228,12 +230,13 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     // Call Foundry's preview cleanup
     this.layer._onDragLeftCancel(event);
 
-    // Remove listeners
+    // Remove event listeners
+    this.#controller.abort();
+    // PIXI containers do not support AbortController
     canvas.stage.off("pointermove", this.#events.move);
     canvas.stage.off("click", this.#events.confirm);
-    canvas.app.view.removeEventListener("contextmenu", this.#events.cancel);
-    canvas.app.view.removeEventListener("wheel", this.#events.rotate);
 
+    // Restore previously used later
     this.#initialLayer.activate();
   }
 }
