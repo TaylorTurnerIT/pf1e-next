@@ -249,6 +249,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // Add `pack` related fields to allow filtering by pack and label display
     result.__pack = pack.collection;
     result.__packLabel = pack.metadata.label;
+    result.__packType = pack.metadata.packageType;
+    result.__packTypeLabel = game.i18n.format(`PF1.CompendiumBrowser.PackType.${result.__packType}`, {
+      moduleName: game.modules.get(pack.metadata.packageName)?.title || "",
+    });
+    result.__packTypeIcon = foundry.packages.PACKAGE_TYPES[result.__packType]?.icon || "";
 
     result.__uuid = pack.getUuid(entry._id);
     // Prepare `__name` field for fuzzy search optimisation

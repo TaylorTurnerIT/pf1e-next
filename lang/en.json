@@ -921,7 +921,12 @@
       "ActiveFilters": "Active Filters<br><br>Click to clear",
       "ClearFilters": "Clear Filters",
       "ReloadPacks": "Reload Packs",
-      "NoResults": "No results found."
+      "NoResults": "No results found.",
+      "PackType": {
+        "world": "World Content",
+        "system": "System Content",
+        "module": "Module Content: {moduleName}"
+      }
     },
     "CompendiumBrowserTitle": "Compendium Browser: {type}",
     "Any": "Any",
