@@ -1,0 +1,177 @@
+_id: pHemLtQv1mupEXfX
+_key: '!tables!pHemLtQv1mupEXfX'
+_stats:
+  coreVersion: '13.346'
+description: <p>AVERAGE VALUE 10,000 GP</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 6 Art Objects
+replacement: true
+results:
+  - _id: On7QpIDjTmB4dGBb
+    _key: '!tables.results!pHemLtQv1mupEXfX.On7QpIDjTmB4dGBb'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Frozen vampire soul (7,000 gp)
+    range:
+      - 1
+      - 6
+    type: text
+    weight: 6
+  - _id: 42B416VGfvKhWxIu
+    _key: '!tables.results!pHemLtQv1mupEXfX.42B416VGfvKhWxIu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mithral-inlaid unicorn horn (7,000 gp)
+    range:
+      - 7
+      - 13
+    type: text
+    weight: 7
+  - _id: vzsTbMKpIweziygK
+    _key: '!tables.results!pHemLtQv1mupEXfX.vzsTbMKpIweziygK'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Crystallized god breath (10,000 gp)
+    range:
+      - 14
+      - 16
+    type: text
+    weight: 3
+  - _id: zLEPB2O95p7Rggrq
+    _key: '!tables.results!pHemLtQv1mupEXfX.zLEPB2O95p7Rggrq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Essence of truth (10,000 gp)
+    range:
+      - 17
+      - 22
+    type: text
+    weight: 6
+  - _id: ylhmlmdHypbTReKi
+    _key: '!tables.results!pHemLtQv1mupEXfX.ylhmlmdHypbTReKi'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Globe of pristine air (10,000 gp)
+    range:
+      - 23
+      - 31
+    type: text
+    weight: 9
+  - _id: VEnfLS0LA9Vra1PA
+    _key: '!tables.results!pHemLtQv1mupEXfX.VEnfLS0LA9Vra1PA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Heart of the mountain (10,000 gp)
+    range:
+      - 32
+      - 40
+    type: text
+    weight: 9
+  - _id: j6741W25mIqgs2cJ
+    _key: '!tables.results!pHemLtQv1mupEXfX.j6741W25mIqgs2cJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Inverted soul gem (10,000 gp)
+    range:
+      - 41
+      - 46
+    type: text
+    weight: 6
+  - _id: r0zYzGI4tQtac2Y2
+    _key: '!tables.results!pHemLtQv1mupEXfX.r0zYzGI4tQtac2Y2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Orb of living water (10,000 gp)
+    range:
+      - 47
+      - 55
+    type: text
+    weight: 9
+  - _id: zN70t8cnyAh369UV
+    _key: '!tables.results!pHemLtQv1mupEXfX.zN70t8cnyAh369UV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Shard of pure fire (10,000 gp)
+    range:
+      - 56
+      - 64
+    type: text
+    weight: 9
+  - _id: M0noCNo4xuBxRH4W
+    _key: '!tables.results!pHemLtQv1mupEXfX.M0noCNo4xuBxRH4W'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Unmelting ice (10,000 gp)
+    range:
+      - 65
+      - 72
+    type: text
+    weight: 8
+  - _id: YA2sCQz6fP1P2UQc
+    _key: '!tables.results!pHemLtQv1mupEXfX.YA2sCQz6fP1P2UQc'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Time jewel (11,000 gp)
+    range:
+      - 73
+      - 79
+    type: text
+    weight: 7
+  - _id: Dk0iQA20sIoOrrCk
+    _key: '!tables.results!pHemLtQv1mupEXfX.Dk0iQA20sIoOrrCk'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Adamantine poiuyt (12,000 gp)
+    range:
+      - 80
+      - 83
+    type: text
+    weight: 4
+  - _id: RjhqaE6PwuAuZASU
+    _key: '!tables.results!pHemLtQv1mupEXfX.RjhqaE6PwuAuZASU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Holy text written in saint’s blood (12,000 gp)
+    range:
+      - 84
+      - 89
+    type: text
+    weight: 6
+  - _id: P3PG1TVurNoUc1Sp
+    _key: '!tables.results!pHemLtQv1mupEXfX.P3PG1TVurNoUc1Sp'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mithral tribar (12,000 gp)
+    range:
+      - 90
+      - 93
+    type: text
+    weight: 4
+  - _id: I7YU7K5f6t3tMxli
+    _key: '!tables.results!pHemLtQv1mupEXfX.I7YU7K5f6t3tMxli'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ethereal tapestry (13,000 gp)
+    range:
+      - 94
+      - 100
+    type: text
+    weight: 7
+sort: 0

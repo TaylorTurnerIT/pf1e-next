@@ -2,10 +2,9 @@ _id: tZRMfjJerg5a9O5N
 _key: '!tables!tZRMfjJerg5a9O5N'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 4 Wands
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.MxUFM00BMW8uZvwV'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Air Walk
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.e4v1uv8hexeu9sxj]
     range:
       - 1
       - 2
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.igJkiSzOpUwYsoEq'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Beast Shape II
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.774kmgcb7ygviht0]
     range:
       - 3
       - 4
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.rgVKQnc3iG8oZpek'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Black Tentacles
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.wralcmyi4tdcai24]
     range:
       - 5
       - 7
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.N75AE2UzIwqjyAeb'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Chaos Hammer
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.3a8l9mkxhob2gbbr]
     range:
       - 8
       - 8
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.xeeMa8ZvoUhIuXEA'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Charm Monster
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.smbkd2yobhshbpqf]
     range:
       - 9
       - 11
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.nPeLUzQY25MgIIa1'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Confusion
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.n0bsyxchnigkkuqo]
     range:
       - 12
       - 14
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.ksPNJ1F8Mi3uFQ3j'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Crushing Despair
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.zt7cje76dck9hwp9]
     range:
       - 15
       - 16
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.LaDdLo51TAxOjfL3'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Cure Critical Wounds
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.sa076xymi52eq3to]
     range:
       - 17
       - 22
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.k64FY6cbbuURR4ew'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Death Ward
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.e0rlki4hwu76l5ya]
     range:
       - 23
       - 24
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.ufmNrZRG9DlYeyNV'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Dimension Door
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ojwg1ki98tq8xyh9]
     range:
       - 25
       - 28
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.ZG49ZmPhFtnBcoy1'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Dimensional Anchor
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.0vmz2klcfvkc3h0v]
     range:
       - 29
       - 29
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.dKo1vJNmg8DGQ3aI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Dismissal
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.k3zn13pbr5tr9zac]
     range:
       - 30
       - 30
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.ZisbWHrlk5gbgWz6'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Divine Power
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.0yvwyclhkf76veo1]
     range:
       - 31
       - 33
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.6YwKNlIljtfs82D7'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Elemental Body I
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.pawbnw1nm4f0b98e]
     range:
       - 34
       - 35
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.qEBMAqPtlVRNuf73'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Enervation
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.bc3nc0ri47egssht]
     range:
       - 36
       - 37
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.722wFeIEC0jFMssf'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Enlarge Person, Mass
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.isfcr7k77gppxnwq]
     range:
       - 38
       - 39
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.cmm7lHUMPA5ksq0l'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Fear
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.be88e90guqbi1q1z]
     range:
       - 40
       - 42
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.6K7OjVUiIl6DR30H'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Fire Shield
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.nfm6i9z9r3n2fku7]
     range:
       - 43
       - 44
@@ -229,9 +228,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.HoTb2mDR9VSR7Ws1'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Flame Strike
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.gmugktarbieojt59]
     range:
       - 45
       - 48
@@ -241,9 +240,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.LyTACoXWeq4O1iWg'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Freedom of Movement
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.lvzq2mwkqmozolpl]
     range:
       - 49
       - 51
@@ -253,9 +252,11 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.LaKFT88X8Pl7m5rC'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Globe of Invulnerability, Lesser
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Wand of @Compendium[pf1.spells.exwa9xra4u82j0sx]{Globe of Invulnerability,
+      Lesser}
     range:
       - 52
       - 53
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.j9xLrr5wynX3z56V'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Holy Smite
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.erndkoe44rgj0lob]
     range:
       - 54
       - 54
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.tKCYicVYJlaCx9dq'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Ice Storm
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.t1uhggjfimtabp4v]
     range:
       - 55
       - 56
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.TVv4yo2XQRlVk1dr'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Imbue With Spell Ability
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.0axqb92kzlesc24q]
     range:
       - 57
       - 58
@@ -301,9 +302,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.QdoqWIwQd2w90WSa'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Inflict Critical Wounds
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.647bhflomshdufmf]
     range:
       - 59
       - 61
@@ -313,9 +314,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.0CVNDp00XI8A68La'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Invisibility, Greater
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.cxgi0ub77t6aink1]
     range:
       - 62
       - 65
@@ -325,9 +326,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.Bwjxa2kmmTHyqsKg'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Order's Wrath
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.8zeulunjetwrdgwj]
     range:
       - 66
       - 66
@@ -337,9 +338,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.QnfWJddMYgwpqPGI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Phantasmal Killer
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.6efjgs1qvmj6yxqv]
     range:
       - 67
       - 69
@@ -349,9 +350,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.LeBDRwbr6In745TZ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Resilient Sphere
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.p0bhjyhpgn4pfgzi]
     range:
       - 70
       - 70
@@ -361,9 +362,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.EtSHwBkQEstIzogn'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Scrying
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.g66w32kdup1f43bp]
     range:
       - 71
       - 72
@@ -373,9 +374,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.EE6jJFuwZ2L5grdS'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Sending
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.d0d86z521shpman1]
     range:
       - 73
       - 73
@@ -385,9 +386,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.IucKJm2Shsk4UMcw'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Shout
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.bacuzpculp9tld48]
     range:
       - 74
       - 74
@@ -397,9 +398,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.Pd4e82jBceLefOKJ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Solid Fog
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.g0q8c0ni0rvipjpn]
     range:
       - 75
       - 76
@@ -409,9 +410,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.o8vjhtLAPml5rKjw'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Spell Immunity
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ui70binwqvjsgaam]
     range:
       - 77
       - 79
@@ -421,9 +422,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.NizvqomxKzwH018r'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Summon Monster IV
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.aqri3zf6mzgd4di6]
     range:
       - 80
       - 80
@@ -433,9 +434,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.fvVvfVhHdCfVQs6W'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Summon Nature's Ally IV
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.choriern682hgptb]
     range:
       - 81
       - 81
@@ -445,9 +446,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.Uy88TCDmnLZ5RH9A'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Unholy Blight
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.okui7mft5bquqfrg]
     range:
       - 82
       - 82
@@ -457,9 +458,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.JcEQqQvBfj0qjIDq'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Wall of Fire
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.92hth51cs9oi0nfe]
     range:
       - 83
       - 87
@@ -469,9 +470,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.yXmWnpUYMB7G7nn4'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Wall of Ice
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ijui94bv4uzu8awb]
     range:
       - 88
       - 91
@@ -481,9 +482,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.AjNUpsI0l377ohPa'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Divination
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.pwueht12qqo0268e]
     range:
       - 92
       - 93
@@ -493,9 +494,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.iwwbaY9hBTJiOyMp'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Restoration
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.anya5qwdjhdfyk8u]
     range:
       - 94
       - 95
@@ -505,9 +506,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.qwAMSbF6IzC9EubU'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Break Enchantment
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.myg2b9ww43nnlbr2]
     range:
       - 96
       - 96
@@ -517,9 +518,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.O0Ez4GjRiRl4px04'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Stoneskin
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.knyako6zopc1chrv]
     range:
       - 97
       - 98
@@ -529,9 +530,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.lWw9RBBMVX6LTusc'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Planar Ally, Lesser
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.c3vws58yy0pk47gs]
     range:
       - 99
       - 99
@@ -541,9 +542,9 @@ results:
     _key: '!tables.results!tZRMfjJerg5a9O5N.GeEKOZLkhkaQx0ze'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Restoration
+    description: <p>Level 4</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.anya5qwdjhdfyk8u]
     range:
       - 100
       - 100

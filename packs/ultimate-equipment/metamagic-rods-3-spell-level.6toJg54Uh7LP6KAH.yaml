@@ -1,0 +1,55 @@
+_id: 6toJg54Uh7LP6KAH
+_key: '!tables!6toJg54Uh7LP6KAH'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Metamagic Rods (+3 Spell Level)
+replacement: true
+results:
+  - _id: nMmT4Tlgy10acJHa
+    _key: '!tables.results!6toJg54Uh7LP6KAH.nMmT4Tlgy10acJHa'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rod of Dazing
+    range:
+      - 1
+      - 20
+    type: text
+    weight: 20
+  - _id: TrLTBtiTtZOjZaFZ
+    _key: '!tables.results!6toJg54Uh7LP6KAH.TrLTBtiTtZOjZaFZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rod of Echoing
+    range:
+      - 21
+      - 40
+    type: text
+    weight: 20
+  - _id: cfJZuiDHK9Kj2UV4
+    _key: '!tables.results!6toJg54Uh7LP6KAH.cfJZuiDHK9Kj2UV4'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rod of Maximize
+    range:
+      - 41
+      - 70
+    type: text
+    weight: 30
+  - _id: VbF6GUN6xiMUEVnT
+    _key: '!tables.results!6toJg54Uh7LP6KAH.VbF6GUN6xiMUEVnT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rod of Widen
+    range:
+      - 71
+      - 100
+    type: text
+    weight: 30
+sort: 0

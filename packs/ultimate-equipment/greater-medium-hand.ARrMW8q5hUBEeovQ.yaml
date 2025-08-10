@@ -2,10 +2,9 @@ _id: ARrMW8q5hUBEeovQ
 _key: '!tables!ARrMW8q5hUBEeovQ'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Hand
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ARrMW8q5hUBEeovQ.yW8bMDLhjwuwUJB7'
     _stats:
       coreVersion: '13.346'
-    description: Vampiric Gloves
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vampiric Gloves
     range:
       - 1
       - 30
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ARrMW8q5hUBEeovQ.h0bb1rqkfzLVBvuU'
     _stats:
       coreVersion: '13.346'
-    description: Giant Fist Gauntlets
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Giant Fist Gauntlets
     range:
       - 31
       - 65
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!ARrMW8q5hUBEeovQ.74gQx2jTLhQiSIuV'
     _stats:
       coreVersion: '13.346'
-    description: Gloves of the Shortened Path
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gloves of the Shortened Path
     range:
       - 66
       - 100

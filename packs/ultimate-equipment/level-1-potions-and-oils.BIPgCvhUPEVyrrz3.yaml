@@ -1,0 +1,35 @@
+_id: BIPgCvhUPEVyrrz3
+_key: '!tables!BIPgCvhUPEVyrrz3'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 1 Potions and Oils
+replacement: true
+results:
+  - _id: PLSvWCyc8T6kiRUO
+    _key: '!tables.results!BIPgCvhUPEVyrrz3.PLSvWCyc8T6kiRUO'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.iZ6RDY3vBx0QF5fg
+    img: icons/svg/d20-black.svg
+    name: Common Level 1 Potions and Oils
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: Z6njGzrMGbFN9Dfb
+    _key: '!tables.results!BIPgCvhUPEVyrrz3.Z6njGzrMGbFN9Dfb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zoLdpdkFQbmOIAkO
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 1 Potions and Oils
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

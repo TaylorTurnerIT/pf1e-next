@@ -2,10 +2,9 @@ _id: jmi3gPkX113TTGb3
 _key: '!tables!jmi3gPkX113TTGb3'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Wrists
 replacement: true
 results:
@@ -13,22 +12,24 @@ results:
     _key: '!tables.results!jmi3gPkX113TTGb3.2EawJ9zWTMyJtKp6'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +7
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.iy8fnklZlbFWUpHW
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +7
     range:
       - 1
       - 60
-    type: text
+    type: document
     weight: 60
   - _id: qHOh897WHU27rBhv
     _key: '!tables.results!jmi3gPkX113TTGb3.qHOh897WHU27rBhv'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +8
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.abpN0wqyVQdBg9yj
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +8
     range:
       - 61
       - 100
-    type: text
+    type: document
     weight: 40
 sort: 0

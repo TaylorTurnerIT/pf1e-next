@@ -1,0 +1,59 @@
+_id: LlNwLoKdMr0fM5hQ
+_key: '!tables!LlNwLoKdMr0fM5hQ'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 8 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!LlNwLoKdMr0fM5hQ.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BcbSK4mseC5Jpuws
+    img: icons/svg/d20-black.svg
+    name: Common Level 8 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!LlNwLoKdMr0fM5hQ.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.7tvttdUlIEWLH73K
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 8 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!LlNwLoKdMr0fM5hQ.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.aZuyEx9fl73CVy60
+    img: icons/svg/d20-black.svg
+    name: Common Level 8 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!LlNwLoKdMr0fM5hQ.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.eFfS7VTnbmSRl9n2
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 8 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

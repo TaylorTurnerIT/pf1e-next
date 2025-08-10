@@ -1,0 +1,320 @@
+_id: r6DA9lsIDSa20K9o
+_key: '!tables!r6DA9lsIDSa20K9o'
+_stats:
+  coreVersion: '13.346'
+description: <p>LEAST SEMI-PRECIOUS STONES (CRAFT DC 12)</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 2 Gemstones
+replacement: true
+results:
+  - _id: iW3BO9dek8UtWHVw
+    _key: '!tables.results!r6DA9lsIDSa20K9o.iW3BO9dek8UtWHVw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Bloodstone worth [[((2d4*5)+25)]] gp
+    range:
+      - 1
+      - 3
+    type: text
+    weight: 3
+  - _id: 9Pz0LwM4UgSeWg4A
+    _key: '!tables.results!r6DA9lsIDSa20K9o.9Pz0LwM4UgSeWg4A'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Bloodstone worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 4
+      - 6
+    type: text
+    weight: 3
+  - _id: tsPgzVQV1bdc1u2e
+    _key: '!tables.results!r6DA9lsIDSa20K9o.tsPgzVQV1bdc1u2e'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Carnelian worth [[((2d4*5)+25)]] gp
+    range:
+      - 7
+      - 9
+    type: text
+    weight: 3
+  - _id: jsxtOuNqEwl25e9e
+    _key: '!tables.results!r6DA9lsIDSa20K9o.jsxtOuNqEwl25e9e'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Carnelian worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 10
+      - 12
+    type: text
+    weight: 3
+  - _id: 6nVZabAUpA7GhyrC
+    _key: '!tables.results!r6DA9lsIDSa20K9o.6nVZabAUpA7GhyrC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Chrysoprase worth [[((2d4*5)+25)]] gp
+    range:
+      - 13
+      - 15
+    type: text
+    weight: 3
+  - _id: UVR6iqRCNPRagWN9
+    _key: '!tables.results!r6DA9lsIDSa20K9o.UVR6iqRCNPRagWN9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Chrysoprase worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 16
+      - 18
+    type: text
+    weight: 3
+  - _id: E9rG5fxfNmfEUMfB
+    _key: '!tables.results!r6DA9lsIDSa20K9o.E9rG5fxfNmfEUMfB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Citrine worth [[((2d4*5)+25)]] gp
+    range:
+      - 19
+      - 21
+    type: text
+    weight: 3
+  - _id: opkth9WbHTTk3xfj
+    _key: '!tables.results!r6DA9lsIDSa20K9o.opkth9WbHTTk3xfj'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Citrine worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 22
+      - 24
+    type: text
+    weight: 3
+  - _id: 1uu3QHPT0zbozVmx
+    _key: '!tables.results!r6DA9lsIDSa20K9o.1uu3QHPT0zbozVmx'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Ivory worth [[((2d4*5)+25)]] gp
+    range:
+      - 25
+      - 28
+    type: text
+    weight: 4
+  - _id: VUIOdh8vmIUHvuIn
+    _key: '!tables.results!r6DA9lsIDSa20K9o.VUIOdh8vmIUHvuIn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Ivory worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 29
+      - 32
+    type: text
+    weight: 4
+  - _id: rNcFwReyuO4GylJB
+    _key: '!tables.results!r6DA9lsIDSa20K9o.rNcFwReyuO4GylJB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Jasper worth [[((2d4*5)+25)]] gp
+    range:
+      - 33
+      - 35
+    type: text
+    weight: 3
+  - _id: 8qZYSge3Whe8NJFP
+    _key: '!tables.results!r6DA9lsIDSa20K9o.8qZYSge3Whe8NJFP'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Jasper worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 36
+      - 38
+    type: text
+    weight: 3
+  - _id: TAyaMIvlcOQgahqK
+    _key: '!tables.results!r6DA9lsIDSa20K9o.TAyaMIvlcOQgahqK'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Moonstone worth [[((2d4*5)+25)]] gp
+    range:
+      - 39
+      - 41
+    type: text
+    weight: 3
+  - _id: IefopfVjyddcnHVW
+    _key: '!tables.results!r6DA9lsIDSa20K9o.IefopfVjyddcnHVW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Moonstone worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 42
+      - 44
+    type: text
+    weight: 3
+  - _id: OFTCw4xswhPg3EMF
+    _key: '!tables.results!r6DA9lsIDSa20K9o.OFTCw4xswhPg3EMF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Onyx worth [[((2d4*5)+25)]] gp
+    range:
+      - 45
+      - 47
+    type: text
+    weight: 3
+  - _id: JlvdOsC6GSSfqwb8
+    _key: '!tables.results!r6DA9lsIDSa20K9o.JlvdOsC6GSSfqwb8'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Onyx worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 48
+      - 50
+    type: text
+    weight: 3
+  - _id: Wb1hEGzuWefwuLO3
+    _key: '!tables.results!r6DA9lsIDSa20K9o.Wb1hEGzuWefwuLO3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Peridot worth [[((2d4*5)+25)]] gp
+    range:
+      - 51
+      - 53
+    type: text
+    weight: 3
+  - _id: PekG4LEEfFbU4fay
+    _key: '!tables.results!r6DA9lsIDSa20K9o.PekG4LEEfFbU4fay'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Peridot worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 54
+      - 56
+    type: text
+    weight: 3
+  - _id: rfqE5JpvsVonL3JP
+    _key: '!tables.results!r6DA9lsIDSa20K9o.rfqE5JpvsVonL3JP'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Quartz, milky, rose, or smoky worth [[((2d4*5)+25)]] gp
+    range:
+      - 57
+      - 65
+    type: text
+    weight: 9
+  - _id: bVp0W4wQRCrn7QmS
+    _key: '!tables.results!r6DA9lsIDSa20K9o.bVp0W4wQRCrn7QmS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Quartz, milky, rose, or smoky worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 66
+      - 74
+    type: text
+    weight: 9
+  - _id: Q3gJsSh9rpcgyfZn
+    _key: '!tables.results!r6DA9lsIDSa20K9o.Q3gJsSh9rpcgyfZn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Sard worth [[((2d4*5)+25)]] gp
+    range:
+      - 75
+      - 77
+    type: text
+    weight: 3
+  - _id: Ke2ueGW8F47P5gdq
+    _key: '!tables.results!r6DA9lsIDSa20K9o.Ke2ueGW8F47P5gdq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Sard worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 78
+      - 80
+    type: text
+    weight: 3
+  - _id: Bc20OIvWYH7vGpt1
+    _key: '!tables.results!r6DA9lsIDSa20K9o.Bc20OIvWYH7vGpt1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Sardonyx worth [[((2d4*5)+25)]] gp
+    range:
+      - 81
+      - 83
+    type: text
+    weight: 3
+  - _id: QYGzEhA0EB6p2BRw
+    _key: '!tables.results!r6DA9lsIDSa20K9o.QYGzEhA0EB6p2BRw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Sardonyx worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 84
+      - 86
+    type: text
+    weight: 3
+  - _id: vlm5fC3EJ7nAA1El
+    _key: '!tables.results!r6DA9lsIDSa20K9o.vlm5fC3EJ7nAA1El'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Spinel, red or green worth [[((2d4*5)+25)]] gp
+    range:
+      - 87
+      - 89
+    type: text
+    weight: 3
+  - _id: PRUNTLK9cEueU1za
+    _key: '!tables.results!r6DA9lsIDSa20K9o.PRUNTLK9cEueU1za'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Spinel, red or green worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 90
+      - 92
+    type: text
+    weight: 3
+  - _id: yvbcV6qWQo5XprJG
+    _key: '!tables.results!r6DA9lsIDSa20K9o.yvbcV6qWQo5XprJG'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Zircon worth [[((2d4*5)+25)]] gp
+    range:
+      - 93
+      - 96
+    type: text
+    weight: 4
+  - _id: xvDFah1mCjuCZoYw
+    _key: '!tables.results!r6DA9lsIDSa20K9o.xvDFah1mCjuCZoYw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Zircon worth [[((2d4*5)+25)/2]] gp
+    range:
+      - 97
+      - 100
+    type: text
+    weight: 4
+sort: 0

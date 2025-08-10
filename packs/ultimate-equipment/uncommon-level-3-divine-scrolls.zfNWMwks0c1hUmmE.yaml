@@ -2,10 +2,9 @@ _id: zfNWMwks0c1hUmmE
 _key: '!tables!zfNWMwks0c1hUmmE'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 3 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.yLWszNBcY6V93Ivx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Aqueous Orb
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.a4z9yazsd7ez1p0h]
     range:
       - 1
       - 4
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.LYSFOVNg2Uwnm2CS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Archon's Aura
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6ghblcoddfa4y9yt]
     range:
       - 5
       - 8
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.uJT1spJEn0ECvhrF'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Bestow Insight
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ftdyhjze9zqhk7oe]
     range:
       - 9
       - 12
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.IHexbKQ4CSlLMg52'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Blindness/Deafness
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.k7cf5gshkp8xxqux]
     range:
       - 13
       - 16
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.QWg0hnQEUnXwq3Bu'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Burst of Nettles
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.auvsi3fenss2hga9]
     range:
       - 17
       - 19
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.8jw27e8NqUMUzewK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Chain of Perdition
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.s72y6ioltjbpucz0]
     range:
       - 20
       - 22
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.DzwnznP4ADtvUmtj'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Contagion
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ppeb97nxg1rmdpme]
     range:
       - 23
       - 26
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.f6oNQ6g2rBJNIFVo'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Food and Water
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qn947hen3wrelxhz]
     range:
       - 27
       - 30
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.AMGgszibE5GBX4bQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Daybreak Arrow
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gm6k0elwjnuplfwd]
     range:
       - 31
       - 34
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.F0TwiO5FcyKe3yKt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Diminish Plants
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.pasrd8rsy38vmaw6]
     range:
       - 35
       - 36
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.PIkA2t5MQ5DHAKYW'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Discovery Torch
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lrwux951ppi6jkpi]
     range:
       - 37
       - 40
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.PnOgbj3soJe4DqV9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dominate Animal
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.io2yjhr42chvcfb4]
     range:
       - 41
       - 45
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.c96q5Vucq8ILwneo'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Guiding Star
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.a6a6s9jysswthu3r]
     range:
       - 46
       - 48
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.KcZL7XQWJbFLICVM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Helping Hand
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fp5r5razueuqj8z8]
     range:
       - 49
       - 51
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.a9IW5dfI1DAJ9nCI'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Meld Into Stone
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.dkv9v4verb82fmpx]
     range:
       - 52
       - 56
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.louAXQGrI7dL1irs'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Obscure Object
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.x5hunybxpzhd3gcm]
     range:
       - 57
       - 58
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.DYYTda1hwZmhH1cu'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Plant Growth
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.tvhm9lzgnjlcucsn]
     range:
       - 59
       - 61
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.fx6bOSnkXX2uNQVU'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Quench
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9b4iklatq5hn1z5m]
     range:
       - 62
       - 64
@@ -229,9 +228,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.0ddsUA9w93SEWNzr'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shifting Sands
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gfpijdqnckv9i34s]
     range:
       - 65
       - 67
@@ -241,9 +240,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.apjq6q8u0ETcYfUc'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Snare
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vhxezfop50r7z8zm]
     range:
       - 68
       - 72
@@ -253,9 +252,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.DwubPpRuEFPqv6RN'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Speak With Plants
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.rrsefzpm3nhztvld]
     range:
       - 73
       - 75
@@ -265,9 +264,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.eTDvFii3AAV2P37C'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spike Growth
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.tog7q2uezhexxp92]
     range:
       - 76
       - 80
@@ -277,9 +276,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.AmzyWCHLtIr59h5M'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Vision of Hell
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.php9fdazlc2sjmg9]
     range:
       - 81
       - 83
@@ -289,9 +288,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.bG3BQjX3ye4MkqDt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wind Wall
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xhd6734dulevnwef]
     range:
       - 84
       - 87
@@ -301,9 +300,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.46hzlZ70YP2YpLai'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wrathful Mantle
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1gz3zdpxu7uic5ky]
     range:
       - 88
       - 90
@@ -313,9 +312,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.kmPJeQ0zSjCxnMLW'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Continual Flame
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.b8vp8fgt1o6pq1qc]
     range:
       - 91
       - 93
@@ -325,9 +324,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.nBjADquPRaXYFBgm'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Nap Stack
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1ziz3r5a1gzd1jw2]
     range:
       - 94
       - 96
@@ -337,9 +336,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.CSGN2KoqzxzVLZIX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Glyph of Warding
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.53dyu81yaw4y0nz4]
     range:
       - 97
       - 98
@@ -349,9 +348,9 @@ results:
     _key: '!tables.results!zfNWMwks0c1hUmmE.Znxu4knbhceX5TAz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Healing
+    description: <p>Level 3 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qh9fkdjjk48h0tt6]
     range:
       - 99
       - 100

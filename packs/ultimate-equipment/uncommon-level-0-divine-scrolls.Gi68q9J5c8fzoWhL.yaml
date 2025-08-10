@@ -2,10 +2,9 @@ _id: Gi68q9J5c8fzoWhL
 _key: '!tables!Gi68q9J5c8fzoWhL'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
-formula: 1d201
-img: icons/svg/d20-grey.svg
+formula: 1d100
+img: icons/svg/d20-black.svg
 name: Uncommon Level 0 Divine Scrolls
 replacement: true
 results:
@@ -13,72 +12,72 @@ results:
     _key: '!tables.results!Gi68q9J5c8fzoWhL.pJr31kv7WWNVasIH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Detect Poison
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.kgynwswfuj9oo0es]
     range:
-      - 102
-      - 116
+      - 1
+      - 15
     type: text
     weight: 15
   - _id: CXtx8vqatHDn796X
     _key: '!tables.results!Gi68q9J5c8fzoWhL.CXtx8vqatHDn796X'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Flare
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.eg67vvykmv9c6j7h]
     range:
-      - 117
-      - 134
+      - 16
+      - 33
     type: text
     weight: 18
   - _id: X0JyeNqymTA9j4wy
     _key: '!tables.results!Gi68q9J5c8fzoWhL.X0JyeNqymTA9j4wy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Guidance
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.o8ds5jtvf0hf92dw]
     range:
-      - 135
-      - 151
+      - 34
+      - 50
     type: text
     weight: 17
   - _id: M06jK0Tg9tCoM6vx
     _key: '!tables.results!Gi68q9J5c8fzoWhL.M06jK0Tg9tCoM6vx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Resistance
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g8j278xcu2s1zlwy]
     range:
-      - 152
-      - 169
+      - 51
+      - 68
     type: text
     weight: 18
   - _id: zDPD2rsPhfELMYnS
     _key: '!tables.results!Gi68q9J5c8fzoWhL.zDPD2rsPhfELMYnS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spark
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.eg2gwmkpoaqljkzu]
     range:
-      - 170
-      - 186
+      - 69
+      - 85
     type: text
     weight: 17
   - _id: 6X0DOyNdhZnxV6tk
     _key: '!tables.results!Gi68q9J5c8fzoWhL.6X0DOyNdhZnxV6tk'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Virtue
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.22x4iooz3c3vqof9]
     range:
-      - 187
-      - 201
+      - 86
+      - 100
     type: text
     weight: 15
 sort: 0

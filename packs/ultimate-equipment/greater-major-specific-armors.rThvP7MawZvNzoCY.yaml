@@ -1,0 +1,198 @@
+_id: rThvP7MawZvNzoCY
+_key: '!tables!rThvP7MawZvNzoCY'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Major Specific Armors
+replacement: true
+results:
+  - _id: 0UXurWTdyCBviCK0
+    _key: '!tables.results!rThvP7MawZvNzoCY.0UXurWTdyCBviCK0'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Breastplate of Command
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: WdFtS0HCiLdXANeU
+    _key: '!tables.results!rThvP7MawZvNzoCY.WdFtS0HCiLdXANeU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Forsaken Banded Mail
+    range:
+      - 11
+      - 14
+    type: text
+    weight: 4
+  - _id: jgnUaA8mKmjpoOXZ
+    _key: '!tables.results!rThvP7MawZvNzoCY.jgnUaA8mKmjpoOXZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mithral Full Plate of Speed
+    range:
+      - 15
+      - 24
+    type: text
+    weight: 10
+  - _id: EwRY7tyVTg2sCEDa
+    _key: '!tables.results!rThvP7MawZvNzoCY.EwRY7tyVTg2sCEDa'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Warden of The Woods
+    range:
+      - 25
+      - 28
+    type: text
+    weight: 4
+  - _id: 4QCIPUfPbuwhfNPq
+    _key: '!tables.results!rThvP7MawZvNzoCY.4QCIPUfPbuwhfNPq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Scarab Breastplate
+    range:
+      - 29
+      - 32
+    type: text
+    weight: 4
+  - _id: cApkpwbCxTjGmljj
+    _key: '!tables.results!rThvP7MawZvNzoCY.cApkpwbCxTjGmljj'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ogre Giant-Hide Armor
+    range:
+      - 33
+      - 38
+    type: text
+    weight: 6
+  - _id: yNjGGoiDsCSX8hX6
+    _key: '!tables.results!rThvP7MawZvNzoCY.yNjGGoiDsCSX8hX6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Hamatula Hide
+    range:
+      - 39
+      - 42
+    type: text
+    weight: 4
+  - _id: wXM6ByLw7YlK8pK0
+    _key: '!tables.results!rThvP7MawZvNzoCY.wXM6ByLw7YlK8pK0'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Hill Giant-Hide Armor
+    range:
+      - 43
+      - 48
+    type: text
+    weight: 6
+  - _id: f2AqIhMQiLlZ6RNH
+    _key: '!tables.results!rThvP7MawZvNzoCY.f2AqIhMQiLlZ6RNH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Demon Armor
+    range:
+      - 49
+      - 52
+    type: text
+    weight: 4
+  - _id: gLmLqcAZc6nKAfhZ
+    _key: '!tables.results!rThvP7MawZvNzoCY.gLmLqcAZc6nKAfhZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Giant-Hide Armor
+    range:
+      - 53
+      - 58
+    type: text
+    weight: 6
+  - _id: rPDJci9cDbNnwUif
+    _key: '!tables.results!rThvP7MawZvNzoCY.rPDJci9cDbNnwUif'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Troll Giant-Hide Armor
+    range:
+      - 59
+      - 64
+    type: text
+    weight: 6
+  - _id: lEHlthCL6IDvcEyT
+    _key: '!tables.results!rThvP7MawZvNzoCY.lEHlthCL6IDvcEyT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mail of Malevolence
+    range:
+      - 65
+      - 70
+    type: text
+    weight: 6
+  - _id: a6mkI4dae7uhbZJJ
+    _key: '!tables.results!rThvP7MawZvNzoCY.a6mkI4dae7uhbZJJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Clout Giant-Hide Armor
+    range:
+      - 71
+      - 76
+    type: text
+    weight: 6
+  - _id: ntJGgo2fQ8X6LsVD
+    _key: '!tables.results!rThvP7MawZvNzoCY.ntJGgo2fQ8X6LsVD'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Storm Giant-Hide Armor
+    range:
+      - 77
+      - 82
+    type: text
+    weight: 6
+  - _id: pyUIXeSPA1VawrUA
+    _key: '!tables.results!rThvP7MawZvNzoCY.pyUIXeSPA1VawrUA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Daystar Half-Plate
+    range:
+      - 83
+      - 88
+    type: text
+    weight: 6
+  - _id: imthbDFeHjm8TDvZ
+    _key: '!tables.results!rThvP7MawZvNzoCY.imthbDFeHjm8TDvZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Invincible Armor
+    range:
+      - 89
+      - 96
+    type: text
+    weight: 8
+  - _id: nm9qKgN9ZNTFCvt4
+    _key: '!tables.results!rThvP7MawZvNzoCY.nm9qKgN9ZNTFCvt4'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Prismatic Plate
+    range:
+      - 97
+      - 100
+    type: text
+    weight: 4
+sort: 0

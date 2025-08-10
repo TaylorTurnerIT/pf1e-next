@@ -2,10 +2,9 @@ _id: XEeC6Vz3hlDl4Tn2
 _key: '!tables!XEeC6Vz3hlDl4Tn2'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: +2 Ranged Weapon Special Abilities
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.KhcaoengWWVNoOh9'
     _stats:
       coreVersion: '13.346'
-    description: Anarchic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Anarchic
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.F4l1910f9IdTFDnk'
     _stats:
       coreVersion: '13.346'
-    description: Anchoring
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Anchoring
     range:
       - 11
       - 13
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.gTPnN7i69ouJw3eI'
     _stats:
       coreVersion: '13.346'
-    description: Axiomatic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Axiomatic
     range:
       - 14
       - 23
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.ofNpm0SxvAb30HVo'
     _stats:
       coreVersion: '13.346'
-    description: Corrosive Burst
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Corrosive Burst
     range:
       - 24
       - 31
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.HL59LKVkfdyM44ky'
     _stats:
       coreVersion: '13.346'
-    description: Designating, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Designating, Lesser
     range:
       - 32
       - 34
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.jGaqEsCrobdwOyfH'
     _stats:
       coreVersion: '13.346'
-    description: Endless ammunition
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Endless ammunition
     range:
       - 35
       - 37
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.gR2PJ7NxB8oRAmtR'
     _stats:
       coreVersion: '13.346'
-    description: Flaming Burst
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Flaming Burst
     range:
       - 38
       - 48
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.P30p24z8r4eNLSzb'
     _stats:
       coreVersion: '13.346'
-    description: Holy
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Holy
     range:
       - 49
       - 58
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.Qqk6QFJSJSSXHEQz'
     _stats:
       coreVersion: '13.346'
-    description: Icy Burst
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Icy Burst
     range:
       - 59
       - 69
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.TzTOg0wJ3ouEnqcn'
     _stats:
       coreVersion: '13.346'
-    description: Igniting
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Igniting
     range:
       - 70
       - 73
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.Yo27sPwnS7rfhy4M'
     _stats:
       coreVersion: '13.346'
-    description: Phase Locking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Phase Locking
     range:
       - 74
       - 76
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.uLQ2E2fulsrtTM5p'
     _stats:
       coreVersion: '13.346'
-    description: Shocking Burst
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shocking Burst
     range:
       - 77
       - 86
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.tfglrUKpxGUCSL8t'
     _stats:
       coreVersion: '13.346'
-    description: Stalking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stalking
     range:
       - 87
       - 90
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!XEeC6Vz3hlDl4Tn2.choHWVNisRdCymf9'
     _stats:
       coreVersion: '13.346'
-    description: Unholy
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Unholy
     range:
       - 91
       - 100

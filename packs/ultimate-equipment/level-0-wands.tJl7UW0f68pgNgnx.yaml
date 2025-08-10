@@ -1,0 +1,35 @@
+_id: tJl7UW0f68pgNgnx
+_key: '!tables!tJl7UW0f68pgNgnx'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 0 Wands
+replacement: true
+results:
+  - _id: GRBRZ9Eh9cJWMHwX
+    _key: '!tables.results!tJl7UW0f68pgNgnx.GRBRZ9Eh9cJWMHwX'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TeMae6GRt7G53JVJ
+    img: icons/svg/d20-black.svg
+    name: Common Level 0 Wands
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: vyAyqK3wNtwWOwn1
+    _key: '!tables.results!tJl7UW0f68pgNgnx.vyAyqK3wNtwWOwn1'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.VKYvNo9t1wQ3pCEk
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 0 Wands
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

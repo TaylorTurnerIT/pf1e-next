@@ -1,0 +1,45 @@
+_id: VuR6gkyqVdWknPOX
+_key: '!tables!VuR6gkyqVdWknPOX'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Medium Specific Armors
+replacement: true
+results:
+  - _id: W40SDkGtwjmjYeYM
+    _key: '!tables.results!VuR6gkyqVdWknPOX.W40SDkGtwjmjYeYM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.aXXjidT6mFzdTsNT
+    img: icons/svg/d20-black.svg
+    name: Elven Chain
+    range:
+      - 1
+      - 33
+    type: document
+    weight: 33
+  - _id: 6LsPprgnGupxKt3M
+    _key: '!tables.results!VuR6gkyqVdWknPOX.6LsPprgnGupxKt3M'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Rhino Hide
+    range:
+      - 34
+      - 66
+    type: text
+    weight: 33
+  - _id: 49zVEqs9fQcNVF3u
+    _key: '!tables.results!VuR6gkyqVdWknPOX.49zVEqs9fQcNVF3u'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Morlock Hide
+    range:
+      - 67
+      - 100
+    type: text
+    weight: 34
+sort: 0

@@ -1,0 +1,89 @@
+_id: V2ldcZlI0YWWBbGY
+_key: '!tables!V2ldcZlI0YWWBbGY'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Major Specific Armors
+replacement: true
+results:
+  - _id: fYP2g5cl5RQyShtO
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.fYP2g5cl5RQyShtO'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.olBieN7p2yJWgDW4
+    img: icons/svg/d20-black.svg
+    name: Armor of Insults
+    range:
+      - 1
+      - 13
+    type: document
+    weight: 13
+  - _id: Iwuuafj9EB9gMjSJ
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.Iwuuafj9EB9gMjSJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dwarven Plate
+    range:
+      - 14
+      - 29
+    type: text
+    weight: 16
+  - _id: bVkMJN2yMRg2QbFq
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.bVkMJN2yMRg2QbFq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Banded Mail of Luck
+    range:
+      - 30
+      - 45
+    type: text
+    weight: 16
+  - _id: SMd9yOIlaq23Yetu
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.SMd9yOIlaq23Yetu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Catskin Leather
+    range:
+      - 46
+      - 58
+    type: text
+    weight: 13
+  - _id: 79kbBXIvGTra0hez
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.79kbBXIvGTra0hez'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Celestial Armor
+    range:
+      - 59
+      - 71
+    type: text
+    weight: 13
+  - _id: Lk5PksiAhbQlaw2x
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.Lk5PksiAhbQlaw2x'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Buccaneer's Breastplate
+    range:
+      - 72
+      - 84
+    type: text
+    weight: 13
+  - _id: n3oYgpKapO7FzuRL
+    _key: '!tables.results!V2ldcZlI0YWWBbGY.n3oYgpKapO7FzuRL'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Plate Armor of the Deep
+    range:
+      - 85
+      - 100
+    type: text
+    weight: 16
+sort: 0

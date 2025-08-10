@@ -2,10 +2,9 @@ _id: fgCE9DTIHLAmoHaP
 _key: '!tables!fgCE9DTIHLAmoHaP'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: +4 Shield Special Abilities
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!fgCE9DTIHLAmoHaP.uUbiNLPlcnxObVFy'
     _stats:
       coreVersion: '13.346'
-    description: Energy Resistance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Energy Resistance
     range:
       - 1
       - 50
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!fgCE9DTIHLAmoHaP.6zWGrT6Gx46ssGwe'
     _stats:
       coreVersion: '13.346'
-    description: Spell Resistance (17)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spell Resistance (17)
     range:
       - 51
       - 100

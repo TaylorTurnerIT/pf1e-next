@@ -2,10 +2,9 @@ _id: E4bXrk4chpUqf7Xe
 _key: '!tables!E4bXrk4chpUqf7Xe'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: +1 Shield Special Abilities
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.6QdtUKld1wVcTBL5'
     _stats:
       coreVersion: '13.346'
-    description: Poison-resistant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Poison-resistant
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.85vYIYg6Fn7k2cBP'
     _stats:
       coreVersion: '13.346'
-    description: Arrow Catching
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Arrow Catching
     range:
       - 11
       - 19
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.AilDRUhdSoDpnPwN'
     _stats:
       coreVersion: '13.346'
-    description: Bashing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bashing
     range:
       - 20
       - 28
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.0kw64gk9eKbMOOSZ'
     _stats:
       coreVersion: '13.346'
-    description: Blinding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blinding
     range:
       - 29
       - 37
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.OztKY6nRyPXbMOrL'
     _stats:
       coreVersion: '13.346'
-    description: Clangorous
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Clangorous
     range:
       - 38
       - 46
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.7rIWEXV4C3dprMPK'
     _stats:
       coreVersion: '13.346'
-    description: Defiant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Defiant
     range:
       - 47
       - 55
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.8oC4L9boRUUvkbdE'
     _stats:
       coreVersion: '13.346'
-    description: Light Fortification
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Light Fortification
     range:
       - 56
       - 64
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.sHMCuRbKuX0i9TLR'
     _stats:
       coreVersion: '13.346'
-    description: Grinding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Grinding
     range:
       - 65
       - 73
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.MnXVmbvh4t6xWMJJ'
     _stats:
       coreVersion: '13.346'
-    description: Impervious
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Impervious
     range:
       - 74
       - 82
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.ygG1bA4uyWraehel'
     _stats:
       coreVersion: '13.346'
-    description: Mirrored
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mirrored
     range:
       - 83
       - 91
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!E4bXrk4chpUqf7Xe.nbB44bXvUctiEn7p'
     _stats:
       coreVersion: '13.346'
-    description: Ramming
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ramming
     range:
       - 92
       - 100

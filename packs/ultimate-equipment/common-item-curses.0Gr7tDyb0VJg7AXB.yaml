@@ -1,0 +1,107 @@
+_id: 0Gr7tDyb0VJg7AXB
+_key: '!tables!0Gr7tDyb0VJg7AXB'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Common Item Curses
+replacement: true
+results:
+  - _id: QfKou3zQSIgJ8bQ9
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.QfKou3zQSIgJ8bQ9'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Delusion
+    range:
+      - 1
+      - 15
+    type: text
+    weight: 15
+  - _id: lIZRUTcPfzwHpb4K
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.lIZRUTcPfzwHpb4K'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Opposite effect or target
+    range:
+      - 16
+      - 35
+    type: text
+    weight: 20
+  - _id: bcg3maZNrC9N5LHR
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.bcg3maZNrC9N5LHR'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.uNK9aTGcjG4Zra2i
+    img: icons/svg/d20-black.svg
+    name: Cursed Intermittent Functioning
+    range:
+      - 36
+      - 45
+    type: document
+    weight: 10
+  - _id: tsk6QMOG8C9XPmN7
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.tsk6QMOG8C9XPmN7'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Requirement
+    range:
+      - 46
+      - 60
+    type: text
+    weight: 15
+  - _id: trB86Ke3SzDMHxQH
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.trB86Ke3SzDMHxQH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.LhSRGuQyKLUY9AGp
+    img: icons/svg/d20-black.svg
+    name: Cursed Item Drawbacks
+    range:
+      - 61
+      - 75
+    type: document
+    weight: 15
+  - _id: XO1cgQc2C2BLomTb
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.XO1cgQc2C2BLomTb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Completely Different Effect
+    range:
+      - 76
+      - 90
+    type: text
+    weight: 15
+  - _id: UGauZU6OZXdMYqw5
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.UGauZU6OZXdMYqw5'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Substitute
+    range:
+      - 91
+      - 100
+    type: text
+    weight: 10
+  - _id: wCnu8kEf3R5LtyYi
+    _key: '!tables.results!0Gr7tDyb0VJg7AXB.wCnu8kEf3R5LtyYi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.p4nCf0Vtyf8Pcz4r
+    img: icons/svg/d20-black.svg
+    name: Specific Cursed Items
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

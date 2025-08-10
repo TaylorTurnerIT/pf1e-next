@@ -2,10 +2,9 @@ _id: m03d1an1Uhp0zKut
 _key: '!tables!m03d1an1Uhp0zKut'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 9 Arcane Scrolls
 replacement: true
 results:
@@ -13,9 +12,11 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.WWurvGwVvR4aIMnN'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Demiplane, Greater
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.ngsn9j87t68uhysj]{Create Demiplane,
+      Greater}
     range:
       - 1
       - 6
@@ -25,9 +26,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.k3wVbJkuaywiK8xQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Crushing Hand
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1zyixa5b6aw7npub]
     range:
       - 7
       - 15
@@ -37,9 +38,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.h9cMeMFDo7npJL43'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Etherealness
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gw9bes9othfqm7mi]
     range:
       - 16
       - 23
@@ -49,9 +50,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.sk87O8IMJzXmpvvQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Fiery Body
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qk3oeq4awbc1smjw]
     range:
       - 24
       - 31
@@ -61,9 +62,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.le46kcb5KSlwLnai'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Foresight
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vl7yer8k1leyuxld]
     range:
       - 32
       - 38
@@ -73,9 +74,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.fxE3XGYEqQLV2Hme'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Heroic Invocation
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ueuz3ymuz8pxpzr6]
     range:
       - 39
       - 44
@@ -85,9 +86,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.eCkX9tF6V4Y1iF27'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Icy Prison, Mass
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ezpm33cvtlq8aswa]
     range:
       - 45
       - 50
@@ -97,9 +98,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.QrfNNeQC4K7hkpEg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ride the Lightning
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xnaypubwvslrof5d]
     range:
       - 51
       - 57
@@ -109,9 +110,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.DE8AjmBvo8Vo1zoO'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shades
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xxaycxbdsmalf5ov]
     range:
       - 58
       - 65
@@ -121,9 +122,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.8Pm7Kzxqn4xIXEK9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Soul Bind
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.dlo03ajt55yofj4q]
     range:
       - 66
       - 72
@@ -133,9 +134,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.Pz3xfZ1SXkOFgtvg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Tsunami
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ltda70etgwje43x6]
     range:
       - 73
       - 79
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.K1WUFrhPY9zWzQlb'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wail of the Banshee
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wplgawb6aznjx7se]
     range:
       - 80
       - 88
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.wZv1VzJNkHwcSdSx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Winds of Vengeance
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lun2gymejsmkjg4g]
     range:
       - 89
       - 95
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!m03d1an1Uhp0zKut.gk1SxgmbAfn1a0NN'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Refuge
+    description: <p>Level 9 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.080el1lfozrhf6c2]
     range:
       - 96
       - 100

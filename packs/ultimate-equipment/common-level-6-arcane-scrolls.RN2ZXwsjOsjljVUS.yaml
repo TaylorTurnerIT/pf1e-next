@@ -2,10 +2,9 @@ _id: RN2ZXwsjOsjljVUS
 _key: '!tables!RN2ZXwsjOsjljVUS'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 6 Arcane Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.cBLlbIuCeWnyb6YZ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Acid Fog
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ky8n4yzn6kc2cume]
     range:
       - 1
       - 3
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.ECUgF5msnztY50hl'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Antimagic Field
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.niqxt53lhxrjfaty]
     range:
       - 4
       - 7
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.QWDu5SGaSuY4ZIkL'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Bear's Endurance, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.irl69h8vnasfpak4]
     range:
       - 8
       - 10
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.A3YEvsMNdeLEWGiz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Beast Shape IV
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.br37848gchetel0q]
     range:
       - 11
       - 13
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.9s9S7VTfIRH5YFPy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Bull's Strength, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.8xjcrqg79ugxu5qu]
     range:
       - 14
       - 16
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.eVhcL4OqMwgcR7BZ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Cat's Grace, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xlch97n99ea0pog6]
     range:
       - 17
       - 19
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.Kq3323n4AsSpol66'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Chain Lightning
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6vfauefzzmwl4az7]
     range:
       - 20
       - 25
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.X7gPqKJpCfouMv6i'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Disintegrate
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.sxyiwj0z95piv96i]
     range:
       - 26
       - 31
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.mRkKzqNG7JWzQesK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dispel Magic, Greater
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.e5kw4dwf9qwty6tl]
     range:
       - 32
       - 37
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.mlmxBxiLjk3EPzyS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Eagle's Splendor, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wkmkd6wvqjj15vnd]
     range:
       - 38
       - 40
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.5zQTtWfoOMxUG32n'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Eyebite
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.z8xnkfpufuqapseq]
     range:
       - 41
       - 42
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.DGps6J1laxakilEz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Flesh To Stone
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.361rc74674l3zt9a]
     range:
       - 43
       - 47
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.UQSANWrFb4RuNrl6'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Form of the Dragon I
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.iqcjiyi9leldfzxt]
     range:
       - 48
       - 50
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.MeUjSGCmFZNg7Qfj'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Fox's Cunning, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.m2n9oyc9f0pkk6vn]
     range:
       - 51
       - 53
@@ -181,9 +180,11 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.6kgn9ouvLAfgX89y'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Globe of Invulnerability
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.w6ttezzz9rt4qnh7]{Globe of
+      Invulnerability}
     range:
       - 54
       - 56
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.uaSxfHVC6s68FOkX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Heroism, Greater
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.z0duc2v2n3ioynta]
     range:
       - 57
       - 59
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.Zix69rDXQwGspuyv'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mislead
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.446vcsetq4ny904e]
     range:
       - 60
       - 62
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.xI4PDp1dTbSb6d7t'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Owl's Wisdom, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.14chms7xurvi85x9]
     range:
       - 63
       - 65
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.QZl5wBLD7XzEkGOy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Planar Binding
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qf4bqjgeff1q4hjt]
     range:
       - 66
       - 67
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.JmIJZbWSSxBCMXEm'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shadow Walk
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.btoow6tyv39443gh]
     range:
       - 68
       - 70
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.Wt16BL2oCcXye8Gc'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Stone To Flesh
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.a1jn7g374wcrb9mz]
     range:
       - 71
       - 72
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.nSX3GW398DgHbkRV'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Suggestion, Mass
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.52v3fogun1n9jzum]
     range:
       - 73
       - 76
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.tshtYYv97Ivggftx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster VI
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mf6k8tg8xu0wedoz]
     range:
       - 77
       - 79
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.axhoypUXDQIhI1Jg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Transformation
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9pbl3ktd5oqejl19]
     range:
       - 80
       - 82
@@ -301,9 +302,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.1KGBP0lzn7GjIZlA'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Veil
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fxwycv6d7xwzua4t]
     range:
       - 83
       - 84
@@ -313,9 +314,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.DhGUT9fXgTUk9uqz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wall of Iron
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fnxgq54y02f6ri82]
     range:
       - 85
       - 87
@@ -325,9 +326,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.hB8DKI0x43z87vvQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Undead
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c1e7f0ct04k270wy]
     range:
       - 88
       - 89
@@ -337,9 +338,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.TMcNTkFMS5BlxxXw'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Legend Lore
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.b5mz8voksps5g4yq]
     range:
       - 90
       - 92
@@ -349,9 +350,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.Sbr6dnvIbvgL41Kh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of True Seeing
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jbqo4o2b2tmdz7wv]
     range:
       - 93
       - 96
@@ -361,9 +362,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.AxljJLFxV1RdxF8L'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Circle of Death
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3a162m66toj22fpa]
     range:
       - 97
       - 98
@@ -373,9 +374,9 @@ results:
     _key: '!tables.results!RN2ZXwsjOsjljVUS.5MZODg4kr1CrfKpj'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Fear
+    description: <p>Level 6 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.bvojk0ljz9brf9ig]
     range:
       - 99
       - 100

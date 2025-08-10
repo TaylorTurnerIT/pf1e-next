@@ -2,10 +2,9 @@ _id: H5O2yEua379XhU5t
 _key: '!tables!H5O2yEua379XhU5t'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Feet
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.aQxEpiHSPGEdKzo5'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Escape
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of Escape
     range:
       - 1
       - 8
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.Dv1nm9dA8s7OFwVE'
     _stats:
       coreVersion: '13.346'
-    description: Earth Root Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Earth Root Boots
     range:
       - 9
       - 14
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.dgUXjjkH7Dpgcrly'
     _stats:
       coreVersion: '13.346'
-    description: Nightmare Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Nightmare Boots
     range:
       - 15
       - 21
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.JTxLTgvAMWJ9L67H'
     _stats:
       coreVersion: '13.346'
-    description: Nightmare Horseshoes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Nightmare Horseshoes
     range:
       - 22
       - 26
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.M7SZi8v5KSu0FO6k'
     _stats:
       coreVersion: '13.346'
-    description: Caltrop Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Caltrop Boots
     range:
       - 27
       - 32
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.eocjOPCbh3n5uR6A'
     _stats:
       coreVersion: '13.346'
-    description: Tremor Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tremor Boots
     range:
       - 33
       - 39
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.e7xeyvqqOuZ3iAvZ'
     _stats:
       coreVersion: '13.346'
-    description: Boots of the Mastodon
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of the Mastodon
     range:
       - 40
       - 47
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.pM4ZpeZS2sx3vt9d'
     _stats:
       coreVersion: '13.346'
-    description: Shoes of the Lightning Leaper
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shoes of the Lightning Leaper
     range:
       - 48
       - 54
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.GSIJrZjSvjDyrTpc'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Speed
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of Speed
     range:
       - 55
       - 70
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.Ehv4q9cBnBXC7kgx'
     _stats:
       coreVersion: '13.346'
-    description: Verdant Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Verdant Boots
     range:
       - 71
       - 77
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.cvv8ONLtNFHh7yXj'
     _stats:
       coreVersion: '13.346'
-    description: Horseshoes of Crushing Blows +2
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horseshoes of Crushing Blows +2
     range:
       - 78
       - 84
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!H5O2yEua379XhU5t.OB8SvkQF6ZhA3Y1h'
     _stats:
       coreVersion: '13.346'
-    description: Winged Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Winged Boots
     range:
       - 85
       - 100

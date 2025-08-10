@@ -2,10 +2,9 @@ _id: 27S2TQrfJ7zdYmX4
 _key: '!tables!27S2TQrfJ7zdYmX4'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Ring
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.cDymXQIjsQMCFRaZ'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Energy Resistance (Sonic), Major
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Energy Resistance (Sonic), Major
     range:
       - 1
       - 9
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.9RhmfPonXndaRY3n'
     _stats:
       coreVersion: '13.346'
-    description: Ring of the Ecclesiarch
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of the Ecclesiarch
     range:
       - 10
       - 16
@@ -35,19 +34,20 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.G3n7lv0I4TexIheu'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Protection +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.C8PhETwQQHuDKUkm
+    img: icons/svg/d20-black.svg
+    name: Ring of Protection +4
     range:
       - 17
       - 33
-    type: text
+    type: document
     weight: 17
   - _id: HEJcoK0RxScVZ4su
     _key: '!tables.results!27S2TQrfJ7zdYmX4.HEJcoK0RxScVZ4su'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Return
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Return
     range:
       - 34
       - 39
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.0mobXb7PimkdkxLv'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Freedom of Movement
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Freedom of Movement
     range:
       - 40
       - 55
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.CqxIGvJ0wwUMc4Qc'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Wizardry II
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Wizardry II
     range:
       - 56
       - 70
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.l8WHMfx82kGe7SAf'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Inner Fortitude, Major
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Inner Fortitude, Major
     range:
       - 71
       - 75
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.9QdxYZsHXYkm5ARk'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Energy Resistance (Sonic), Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Energy Resistance (Sonic), Greater
     range:
       - 76
       - 92
@@ -101,11 +101,23 @@ results:
     _key: '!tables.results!27S2TQrfJ7zdYmX4.7aLBrrlghZbH1y1l'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Delayed Doom
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Delayed Doom
     range:
       - 93
       - 100
     type: text
     weight: 8
+  - _id: l140mEQNfQKyKMdV
+    _key: '!tables.results!27S2TQrfJ7zdYmX4.l140mEQNfQKyKMdV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

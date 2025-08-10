@@ -1,0 +1,342 @@
+_id: 2lRwNJn8KGLWurZd
+_key: '!tables!2lRwNJn8KGLWurZd'
+_stats:
+  coreVersion: '13.346'
+description: <p>AVERAGE VALUE 100 GP</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 2 Art Objects
+replacement: true
+results:
+  - _id: 1RxKHc5hTcSh9t8L
+    _key: '!tables.results!2lRwNJn8KGLWurZd.1RxKHc5hTcSh9t8L'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elaborate silver wind chimes (60 gp)
+    range:
+      - 1
+      - 2
+    type: text
+    weight: 2
+  - _id: u4kvuuEurRS9hJMt
+    _key: '!tables.results!2lRwNJn8KGLWurZd.u4kvuuEurRS9hJMt'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Engraved gold scarab (75 gp)
+    range:
+      - 3
+      - 8
+    type: text
+    weight: 6
+  - _id: bmIqhwKviTagXWwS
+    _key: '!tables.results!2lRwNJn8KGLWurZd.bmIqhwKviTagXWwS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Painted silk fan with electrum slats (75 gp)
+    range:
+      - 9
+      - 10
+    type: text
+    weight: 2
+  - _id: 4ALwMR3JMFBAbEtB
+    _key: '!tables.results!2lRwNJn8KGLWurZd.4ALwMR3JMFBAbEtB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Preserved beast head on a plaque (75 gp)
+    range:
+      - 11
+      - 12
+    type: text
+    weight: 2
+  - _id: DBvLWyjlsICWADWs
+    _key: '!tables.results!2lRwNJn8KGLWurZd.DBvLWyjlsICWADWs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Set of six silver dice (75 gp)
+    range:
+      - 13
+      - 17
+    type: text
+    weight: 5
+  - _id: WVIFe3DXhLeWcpvR
+    _key: '!tables.results!2lRwNJn8KGLWurZd.WVIFe3DXhLeWcpvR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver and glass decanter (75 gp)
+    range:
+      - 18
+      - 20
+    type: text
+    weight: 3
+  - _id: dayaEkyss4xdEmaT
+    _key: '!tables.results!2lRwNJn8KGLWurZd.dayaEkyss4xdEmaT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver bowl with lion engravings (75 gp)
+    range:
+      - 21
+      - 22
+    type: text
+    weight: 2
+  - _id: zWZLtJx9s3AVykgE
+    _key: '!tables.results!2lRwNJn8KGLWurZd.zWZLtJx9s3AVykgE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver mask (75 gp)
+    range:
+      - 23
+      - 26
+    type: text
+    weight: 4
+  - _id: ghUmWCpOy0zSVRYg
+    _key: '!tables.results!2lRwNJn8KGLWurZd.ghUmWCpOy0zSVRYg'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Carved jade idol (80 gp)
+    range:
+      - 27
+      - 30
+    type: text
+    weight: 4
+  - _id: U6NFHN5BQrxcYsKl
+    _key: '!tables.results!2lRwNJn8KGLWurZd.U6NFHN5BQrxcYsKl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Porcelain doll with furs and jewelry (80 gp)
+    range:
+      - 31
+      - 31
+    type: text
+    weight: 1
+  - _id: WzbzYrrbfh6E6hAB
+    _key: '!tables.results!2lRwNJn8KGLWurZd.WzbzYrrbfh6E6hAB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver brazier with religious markings (80 gp)
+    range:
+      - 32
+      - 35
+    type: text
+    weight: 4
+  - _id: y1qoZVWvKZ27rx7y
+    _key: '!tables.results!2lRwNJn8KGLWurZd.y1qoZVWvKZ27rx7y'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver flagon with religious markings (80 gp)
+    range:
+      - 36
+      - 38
+    type: text
+    weight: 3
+  - _id: YWWiqUGwIIyvJl9H
+    _key: '!tables.results!2lRwNJn8KGLWurZd.YWWiqUGwIIyvJl9H'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold censer with silver filigree (90 gp)
+    range:
+      - 39
+      - 41
+    type: text
+    weight: 3
+  - _id: HAJuIzSrJtvRxm8u
+    _key: '!tables.results!2lRwNJn8KGLWurZd.HAJuIzSrJtvRxm8u'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and silver chess set (100 gp)
+    range:
+      - 42
+      - 44
+    type: text
+    weight: 3
+  - _id: wALXNktb45qexSxX
+    _key: '!tables.results!2lRwNJn8KGLWurZd.wALXNktb45qexSxX'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold baby rattle (100 gp)
+    range:
+      - 45
+      - 45
+    type: text
+    weight: 1
+  - _id: f1DgbTuB5dv5GAzh
+    _key: '!tables.results!2lRwNJn8KGLWurZd.f1DgbTuB5dv5GAzh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold holy symbol (100 gp)
+    range:
+      - 46
+      - 53
+    type: text
+    weight: 8
+  - _id: UawjjoznfVrfzmPy
+    _key: '!tables.results!2lRwNJn8KGLWurZd.UawjjoznfVrfzmPy'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Masterwork lyre (100 gp)
+    range:
+      - 54
+      - 56
+    type: text
+    weight: 3
+  - _id: d6mOzoPYLYnYYDSN
+    _key: '!tables.results!2lRwNJn8KGLWurZd.d6mOzoPYLYnYYDSN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Painting of a princess (100 gp)
+    range:
+      - 57
+      - 58
+    type: text
+    weight: 2
+  - _id: G67SWJt03LtJEaJm
+    _key: '!tables.results!2lRwNJn8KGLWurZd.G67SWJt03LtJEaJm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver cup with royal crest (100 gp)
+    range:
+      - 59
+      - 61
+    type: text
+    weight: 3
+  - _id: mSgKjsAhkezn8Lcd
+    _key: '!tables.results!2lRwNJn8KGLWurZd.mSgKjsAhkezn8Lcd'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Decorated electrum plate (110 gp)
+    range:
+      - 62
+      - 65
+    type: text
+    weight: 4
+  - _id: 4vdmrmDqI8vfVJE4
+    _key: '!tables.results!2lRwNJn8KGLWurZd.4vdmrmDqI8vfVJE4'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold statue of a dragon (110 gp)
+    range:
+      - 66
+      - 69
+    type: text
+    weight: 4
+  - _id: zZ3kYPScAu5TOuA3
+    _key: '!tables.results!2lRwNJn8KGLWurZd.zZ3kYPScAu5TOuA3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold statue of a lion (110 gp)
+    range:
+      - 70
+      - 72
+    type: text
+    weight: 3
+  - _id: V0eT4WLUuEjg1P4h
+    _key: '!tables.results!2lRwNJn8KGLWurZd.V0eT4WLUuEjg1P4h'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ivory drinking horn with silver ends (110 gp)
+    range:
+      - 73
+      - 77
+    type: text
+    weight: 5
+  - _id: 3Rbleld8iaMt0TpY
+    _key: '!tables.results!2lRwNJn8KGLWurZd.3Rbleld8iaMt0TpY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and silver hand mirror (120 gp)
+    range:
+      - 78
+      - 81
+    type: text
+    weight: 4
+  - _id: WCAdk9gPoLQJOH9E
+    _key: '!tables.results!2lRwNJn8KGLWurZd.WCAdk9gPoLQJOH9E'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver cauldron with animal symbols (120 gp)
+    range:
+      - 82
+      - 85
+    type: text
+    weight: 4
+  - _id: Mz80bQW93Uw20WSE
+    _key: '!tables.results!2lRwNJn8KGLWurZd.Mz80bQW93Uw20WSE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver comb with gold handle (125 gp)
+    range:
+      - 86
+      - 88
+    type: text
+    weight: 3
+  - _id: pjlXyuZS5zPCHQi7
+    _key: '!tables.results!2lRwNJn8KGLWurZd.pjlXyuZS5zPCHQi7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver egg with dragon figurine (125 gp)
+    range:
+      - 89
+      - 90
+    type: text
+    weight: 2
+  - _id: KP3kUDO9CZY07Qhr
+    _key: '!tables.results!2lRwNJn8KGLWurZd.KP3kUDO9CZY07Qhr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver scepter with eagle symbols (125 gp)
+    range:
+      - 91
+      - 92
+    type: text
+    weight: 2
+  - _id: 1yuNce5v1e7Lw9KE
+    _key: '!tables.results!2lRwNJn8KGLWurZd.1yuNce5v1e7Lw9KE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Silver chalice with dragon carvings (150 gp)
+    range:
+      - 93
+      - 97
+    type: text
+    weight: 5
+  - _id: UHV7gfyQlpZJpRmx
+    _key: '!tables.results!2lRwNJn8KGLWurZd.UHV7gfyQlpZJpRmx'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold candelabra with holy symbol (200 gp)
+    range:
+      - 98
+      - 100
+    type: text
+    weight: 3
+sort: 0

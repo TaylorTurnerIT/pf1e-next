@@ -2,10 +2,9 @@ _id: Tr7BaN1xMliEd7I3
 _key: '!tables!Tr7BaN1xMliEd7I3'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Eye
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!Tr7BaN1xMliEd7I3.04memsujK5tntJkV'
     _stats:
       coreVersion: '13.346'
-    description: Darklands Goggles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Darklands Goggles
     range:
       - 1
       - 21
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!Tr7BaN1xMliEd7I3.ri488jrHUHJaYb3E'
     _stats:
       coreVersion: '13.346'
-    description: Sniper Goggles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sniper Goggles
     range:
       - 22
       - 40
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!Tr7BaN1xMliEd7I3.DEJz62sDStfX9SKJ'
     _stats:
       coreVersion: '13.346'
-    description: Rainbow Lenses
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rainbow Lenses
     range:
       - 41
       - 58
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!Tr7BaN1xMliEd7I3.D03Ms8G11ZbJj54V'
     _stats:
       coreVersion: '13.346'
-    description: Annihilation Spectacles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Annihilation Spectacles
     range:
       - 59
       - 77
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!Tr7BaN1xMliEd7I3.XV1d4is26bIZ8Oxk'
     _stats:
       coreVersion: '13.346'
-    description: Eyes of Doom
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Eyes of Doom
     range:
       - 78
       - 100

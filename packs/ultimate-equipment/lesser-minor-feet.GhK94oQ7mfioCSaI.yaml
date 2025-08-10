@@ -2,10 +2,9 @@ _id: GhK94oQ7mfioCSaI
 _key: '!tables!GhK94oQ7mfioCSaI'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Feet
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.FHJb96Syu15i3s99'
     _stats:
       coreVersion: '13.346'
-    description: Boots of the Cat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of the Cat
     range:
       - 1
       - 11
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.0BRM2mHtgUwBlcbJ'
     _stats:
       coreVersion: '13.346'
-    description: Daredevil Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Daredevil Boots
     range:
       - 12
       - 22
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.FDGk1hPpxV1pKFuZ'
     _stats:
       coreVersion: '13.346'
-    description: Boots of the Enduring March
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of the Enduring March
     range:
       - 23
       - 31
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.dXIcK3Sm1ufutpyd'
     _stats:
       coreVersion: '13.346'
-    description: Feather Step Slippers
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Feather Step Slippers
     range:
       - 32
       - 41
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.kiwQwsG2IhJ8dSOt'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Friendly Terrain
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of Friendly Terrain
     range:
       - 42
       - 50
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.GBPmaJXyjEQiiq5u'
     _stats:
       coreVersion: '13.346'
-    description: Boots of the Winterlands
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of the Winterlands
     range:
       - 51
       - 60
@@ -79,30 +78,32 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.FzyC9vkes0uhayK3'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Elvenkind
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.iuxYdlMGg614xHCF
+    img: icons/svg/d20-black.svg
+    name: Boots of Elvenkind
     range:
       - 61
       - 76
-    type: text
+    type: document
     weight: 16
   - _id: 4KyO0cgN2LsCmzFV
     _key: '!tables.results!GhK94oQ7mfioCSaI.4KyO0cgN2LsCmzFV'
     _stats:
       coreVersion: '13.346'
-    description: Acrobat Slippers
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.vXt6hhsmlxjGxnJ4
+    img: icons/svg/d20-black.svg
+    name: Acrobat Slippers
     range:
       - 77
       - 85
-    type: text
+    type: document
     weight: 9
   - _id: HW1WMykIZUMB1tWO
     _key: '!tables.results!GhK94oQ7mfioCSaI.HW1WMykIZUMB1tWO'
     _stats:
       coreVersion: '13.346'
-    description: Horseshoes of Speed
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horseshoes of Speed
     range:
       - 86
       - 92
@@ -112,8 +113,8 @@ results:
     _key: '!tables.results!GhK94oQ7mfioCSaI.jqRs3aeBYi2pzcYc'
     _stats:
       coreVersion: '13.346'
-    description: Boots of the Mire
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of the Mire
     range:
       - 93
       - 100

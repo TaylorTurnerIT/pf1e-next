@@ -2,10 +2,9 @@ _id: neIcvhnS81DfJ34d
 _key: '!tables!neIcvhnS81DfJ34d'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Specific Shields
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!neIcvhnS81DfJ34d.lv9UIvmreZsFf9Aw'
     _stats:
       coreVersion: '13.346'
-    description: Spined Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spined Shield
     range:
       - 1
       - 35
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!neIcvhnS81DfJ34d.EsSlgEhXdRVL706T'
     _stats:
       coreVersion: '13.346'
-    description: Dragonslayer's Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dragonslayer's Shield
     range:
       - 36
       - 50
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!neIcvhnS81DfJ34d.Ix8rQtxSirAZskhx'
     _stats:
       coreVersion: '13.346'
-    description: Collapsible Tower
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Collapsible Tower
     range:
       - 51
       - 65
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!neIcvhnS81DfJ34d.TEpWKqd4KlRtEVkO'
     _stats:
       coreVersion: '13.346'
-    description: Lion's Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lion's Shield
     range:
       - 66
       - 100

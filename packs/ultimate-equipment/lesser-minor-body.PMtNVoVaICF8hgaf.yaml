@@ -2,10 +2,9 @@ _id: PMtNVoVaICF8hgaf
 _key: '!tables!PMtNVoVaICF8hgaf'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d90
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Body
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.E0b9piOrJxYD1jtD'
     _stats:
       coreVersion: '13.346'
-    description: Robe of Infinite Twine
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Robe of Infinite Twine
     range:
       - 1
       - 20
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.IDJEIU7impMzofPC'
     _stats:
       coreVersion: '13.346'
-    description: Robe of Needles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Robe of Needles
     range:
       - 21
       - 25
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.Wq9NC7S0KJZLavD6'
     _stats:
       coreVersion: '13.346'
-    description: Robe of Bones
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Robe of Bones
     range:
       - 26
       - 50
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.nH7Wt2SORepuyqcd'
     _stats:
       coreVersion: '13.346'
-    description: Bodywrap of Mighty Strikes +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bodywrap of Mighty Strikes +1
     range:
       - 51
       - 60
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.usdMXbeCF6y7QeRc'
     _stats:
       coreVersion: '13.346'
-    description: Corset of the Vishkanya
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Corset of the Vishkanya
     range:
       - 61
       - 70
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!PMtNVoVaICF8hgaf.m9ZB1OdRCDiviInU'
     _stats:
       coreVersion: '13.346'
-    description: Druid's Vestment
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Druid's Vestment
     range:
       - 71
       - 90

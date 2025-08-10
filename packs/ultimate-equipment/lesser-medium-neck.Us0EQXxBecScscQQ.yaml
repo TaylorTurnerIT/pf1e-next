@@ -2,10 +2,9 @@ _id: Us0EQXxBecScscQQ
 _key: '!tables!Us0EQXxBecScscQQ'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Neck
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.l3hvHExBaajruJPi'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Natural Armor +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.5F06HJzeAlqTOot1
+    img: icons/svg/d20-black.svg
+    name: Amulet of Natural Armor +2
     range:
       - 1
       - 8
-    type: text
+    type: document
     weight: 8
   - _id: UdgspPlgReJdxvpT
     _key: '!tables.results!Us0EQXxBecScscQQ.UdgspPlgReJdxvpT'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Proof Against Petrification
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Proof Against Petrification
     range:
       - 9
       - 12
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.tjSdvyvZEfOhgCka'
     _stats:
       coreVersion: '13.346'
-    description: Everwake Amulet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Everwake Amulet
     range:
       - 13
       - 15
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.GMcF0SBol6a0MIn5'
     _stats:
       coreVersion: '13.346'
-    description: Gravewatch Pendant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gravewatch Pendant
     range:
       - 16
       - 18
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.ovU2KbltyHduuqoA'
     _stats:
       coreVersion: '13.346'
-    description: Hand of Glory
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hand of Glory
     range:
       - 19
       - 23
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.jFcH97ujanljUcaY'
     _stats:
       coreVersion: '13.346'
-    description: Torc of Lionheart Fury
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Torc of Lionheart Fury
     range:
       - 24
       - 26
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.S3FmZPJSscRY6ihe'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type VI)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type VI)
     range:
       - 27
       - 33
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.DUXRsRO5lb5ghYAQ'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type VII)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type VII)
     range:
       - 34
       - 40
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.pxWFq6RzBDfmetBY'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Hidden Strength
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Hidden Strength
     range:
       - 41
       - 43
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.FZiJWmGNb7sE4tIt'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Adaptation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Adaptation
     range:
       - 44
       - 47
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.WD92Vz5nipxsA8KW'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Spell Cunning
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Spell Cunning
     range:
       - 48
       - 51
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.BT7gRPXiL5rvzKkU'
     _stats:
       coreVersion: '13.346'
-    description: Collar of the True Companion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Collar of the True Companion
     range:
       - 52
       - 54
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.c9zRD4twv7EKkYQT'
     _stats:
       coreVersion: '13.346'
-    description: Frost Fist Amulet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Frost Fist Amulet
     range:
       - 55
       - 58
@@ -156,8 +156,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.AvM1hnVqyo5pn1Ba'
     _stats:
       coreVersion: '13.346'
-    description: Crystal of Healing Hands
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Crystal of Healing Hands
     range:
       - 59
       - 63
@@ -167,8 +167,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.eVyPGNQILhz4zTF2'
     _stats:
       coreVersion: '13.346'
-    description: Guardian Gorget
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Guardian Gorget
     range:
       - 64
       - 66
@@ -178,8 +178,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.c9ZzoGDUuumosVJ9'
     _stats:
       coreVersion: '13.346'
-    description: Medallion of Thoughts
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Medallion of Thoughts
     range:
       - 67
       - 73
@@ -189,8 +189,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.d2cnpdXsyE5EmT3h'
     _stats:
       coreVersion: '13.346'
-    description: Periapt of Protection From Curses
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Periapt of Protection From Curses
     range:
       - 74
       - 77
@@ -200,8 +200,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.C4L6D6s0Ecl7MRXt'
     _stats:
       coreVersion: '13.346'
-    description: Forge Fist Amulet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Forge Fist Amulet
     range:
       - 78
       - 81
@@ -211,8 +211,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.3wIKCUxmkEXToKTZ'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Bullet Protection +3
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Bullet Protection +3
     range:
       - 82
       - 85
@@ -222,8 +222,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.Yf2tCV6deW69pM77'
     _stats:
       coreVersion: '13.346'
-    description: Periapt of Wound Closure
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Periapt of Wound Closure
     range:
       - 86
       - 92
@@ -233,8 +233,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.kqMXORrp0T7sEZ8M'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Ki Serenity
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Ki Serenity
     range:
       - 93
       - 95
@@ -244,8 +244,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.9LZJTEjKMbqUMEAp'
     _stats:
       coreVersion: '13.346'
-    description: Brooch of Amber Sparks
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Brooch of Amber Sparks
     range:
       - 96
       - 98
@@ -255,8 +255,8 @@ results:
     _key: '!tables.results!Us0EQXxBecScscQQ.jjQjRvFD6Xep1CzK'
     _stats:
       coreVersion: '13.346'
-    description: Symbol of Sanguine Protection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Symbol of Sanguine Protection
     range:
       - 99
       - 100

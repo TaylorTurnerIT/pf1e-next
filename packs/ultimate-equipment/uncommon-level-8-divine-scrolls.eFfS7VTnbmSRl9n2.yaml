@@ -2,10 +2,9 @@ _id: eFfS7VTnbmSRl9n2
 _key: '!tables!eFfS7VTnbmSRl9n2'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 8 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.m7Lh8O6TjaAbEGOT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animal Shapes
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3ah9mmg0odateh8l]
     range:
       - 1
       - 7
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.501nKL2UarpnDRB8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Blood Mist
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1btrja5u0cz66cy8]
     range:
       - 8
       - 13
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.6ABrPAYaOOknCF37'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Control Plants
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.szzwom7utm3sm15z]
     range:
       - 14
       - 18
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.wht8OCoropA3aU1d'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Demiplane
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wniqskqkk0cubu9u]
     range:
       - 19
       - 24
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.Fi1eO0yTlrYrGb4O'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dimensional Lock
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ef75tkrzjuotgra2]
     range:
       - 25
       - 31
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.hUI9YKEhtngkHb9k'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Discern Location
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gw2sgj93dgarpem8]
     range:
       - 32
       - 37
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.3lxMF4LeS8UgnS7o'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Euphoric Tranquility
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xlzqpkl8fpm3sn4u]
     range:
       - 38
       - 42
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.l2wF4btQ8SAjOklo'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Frightful Aspect
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ukacuu0cvdjkqxwu]
     range:
       - 43
       - 49
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.xPSXK7gEfL2BDrj2'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Orb of the Void
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.003tu19dpyoaj0se]
     range:
       - 50
       - 56
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.TvHadlF1pUMwLeH2'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Repel Metal Or Stone
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.oeemcnfjod9zd7my]
     range:
       - 57
       - 61
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.uwKlBAXWGQZ4BRsM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Seamantle
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.o4rwtizvdj7216qd]
     range:
       - 62
       - 68
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.0urFDmrf6OGdhQRR'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Storm Bolts
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.f7gaaxcschrg2r0q]
     range:
       - 69
       - 75
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.O40r129YOG37n2zr'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Whirlwind
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.i9greyz3c0ap32vi]
     range:
       - 76
       - 83
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.0bO8D2ul38c5BhMB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Greater Undead
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.j209j280fyqccq61]
     range:
       - 84
       - 88
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.SzFLhSXBTEDWEKZE'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Death
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g0x2fnktg1553wv1]
     range:
       - 89
       - 95
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!eFfS7VTnbmSRl9n2.nlZiKmJDd7HSqxvM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Insanity
+    description: <p>Level 8 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.picot3viqlfo8arm]
     range:
       - 96
       - 100

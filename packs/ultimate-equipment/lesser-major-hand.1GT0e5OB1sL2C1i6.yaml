@@ -2,10 +2,9 @@ _id: 1GT0e5OB1sL2C1i6
 _key: '!tables!1GT0e5OB1sL2C1i6'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Hand
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!1GT0e5OB1sL2C1i6.ENjzSHOTpCHMSDP1'
     _stats:
       coreVersion: '13.346'
-    description: Gloves of the Commanding Conjurer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gloves of the Commanding Conjurer
     range:
       - 1
       - 40
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!1GT0e5OB1sL2C1i6.FDKBPv9WXoSpdvRQ'
     _stats:
       coreVersion: '13.346'
-    description: Gauntlet of Rust, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gauntlet of Rust, Greater
     range:
       - 41
       - 100

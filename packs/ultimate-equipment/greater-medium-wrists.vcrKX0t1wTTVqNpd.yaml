@@ -2,10 +2,9 @@ _id: vcrKX0t1wTTVqNpd
 _key: '!tables!vcrKX0t1wTTVqNpd'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Wrists
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.KV2gm4UiNQdoHkww'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of the Genie (Djinni)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vambraces of the Genie (Djinni)
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.yCDEZcixXwDN1pV5'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of the Genie (Marid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vambraces of the Genie (Marid)
     range:
       - 11
       - 20
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.eRyweIBZxAfu3zMX'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of the Genie (Shaitan)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vambraces of the Genie (Shaitan)
     range:
       - 21
       - 30
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.XVxo5I9vmmGyov7x'
     _stats:
       coreVersion: '13.346'
-    description: Bracelet of Friends
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracelet of Friends
     range:
       - 31
       - 50
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.1JDvQHWpjWAKfjCu'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Archery, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of Archery, Greater
     range:
       - 51
       - 70
@@ -68,19 +67,20 @@ results:
     _key: '!tables.results!vcrKX0t1wTTVqNpd.XVrPSjWwRHzHHXOQ'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +5
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.QbGa696lb19OFghX
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +5
     range:
       - 71
       - 90
-    type: text
+    type: document
     weight: 20
   - _id: EEnrS0wCw0pVM8wF
     _key: '!tables.results!vcrKX0t1wTTVqNpd.EEnrS0wCw0pVM8wF'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Sworn Vengeance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of Sworn Vengeance
     range:
       - 91
       - 100

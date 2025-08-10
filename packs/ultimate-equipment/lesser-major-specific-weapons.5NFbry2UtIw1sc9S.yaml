@@ -2,10 +2,9 @@ _id: 5NFbry2UtIw1sc9S
 _key: '!tables!5NFbry2UtIw1sc9S'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Specific Weapons
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.OsrSnellpt3Xr6u5'
     _stats:
       coreVersion: '13.346'
-    description: Nine Lives Stealer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Nine Lives Stealer
     range:
       - 1
       - 12
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.jlJqf9kFy3bURp45'
     _stats:
       coreVersion: '13.346'
-    description: Undercutting Axe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Undercutting Axe
     range:
       - 13
       - 26
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.BITZWQjfxSUmFHHs'
     _stats:
       coreVersion: '13.346'
-    description: Spirit Caller
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spirit Caller
     range:
       - 27
       - 40
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.7yFIPP4S4YwCPng7'
     _stats:
       coreVersion: '13.346'
-    description: Dwarfbond Hammer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dwarfbond Hammer
     range:
       - 41
       - 55
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.yGz6sdwNgMi0aWeU'
     _stats:
       coreVersion: '13.346'
-    description: Oathbow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Oathbow
     range:
       - 56
       - 70
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.ax7LoERhwQQL2tc0'
     _stats:
       coreVersion: '13.346'
-    description: Sword of Life Stealing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sword of Life Stealing
     range:
       - 71
       - 85
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!5NFbry2UtIw1sc9S.obJqgVfNqz5lk8wr'
     _stats:
       coreVersion: '13.346'
-    description: Cutthroat's Apprentice
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cutthroat's Apprentice
     range:
       - 86
       - 100

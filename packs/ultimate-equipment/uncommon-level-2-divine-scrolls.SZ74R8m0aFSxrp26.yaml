@@ -2,10 +2,9 @@ _id: SZ74R8m0aFSxrp26
 _key: '!tables!SZ74R8m0aFSxrp26'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 2 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.Q7R98xEtV9onOi09'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animal Aspect
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.w6bdfme0t8frk73p]
     range:
       - 1
       - 4
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.CqD9a7MlBSnBta6C'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animal Trance
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.05m8kfc2u9cg528g]
     range:
       - 5
       - 6
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.U6fsfP40Wg42Yyht'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animate Dead, Lesser
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jeprfz4gkuo8fiud]
     range:
       - 7
       - 10
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.iTOv0Ft6AoU95ZRF'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Arrow of Law
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5iztb4bo8ybh1wzo]
     range:
       - 11
       - 13
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.urzN4bQV2SljqALe'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Aspect of the Bear
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ufo5z8s3u6ff45t0]
     range:
       - 14
       - 17
@@ -73,9 +72,11 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.PmPoR5enXwtwRa9M'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Blessing of Courage and Life
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.272szq5d556toqgc]{Blessing of Courage and
+      Life}
     range:
       - 18
       - 20
@@ -85,9 +86,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.J6IJ4PiF1TZL8NvI'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Calm Emotions
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6orhthk4g27rncuu]
     range:
       - 21
       - 24
@@ -97,9 +98,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.XhHDTnkwG1ezFhsh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Death Knell
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.k0k8gvqyy3rd5gke]
     range:
       - 25
       - 27
@@ -109,9 +110,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.5tn0py4YqfC6BEX8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dread Bolt
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ldrlrig09xh9czu2]
     range:
       - 28
       - 30
@@ -121,9 +122,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.8phdmZKMsaIBYpNS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Effortless Armor
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5kaozniy9sjydygq]
     range:
       - 31
       - 34
@@ -133,9 +134,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.uXQij256cHVuT0Mv'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Enthrall
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.v3d3lnjj7ks0ztii]
     range:
       - 35
       - 37
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.is4EBhVCVi1NsHkK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Flaming Sphere
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lzos34s87qsc620l]
     range:
       - 38
       - 41
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.SPQBaOukrdNF8Psv'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Gentle Repose
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vdmsaodgnbo8wjfx]
     range:
       - 42
       - 43
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.CBJMkhn4eYHARzE1'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Grace
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.yvloisj9jz3sdf9b]
     range:
       - 44
       - 46
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.O6ypdPfSEuPpPLqK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Groundswell
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.u4tmbvuserzmb4at]
     range:
       - 47
       - 48
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.hz41x1HFOoSqqEHD'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Gust of Wind
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.cnuin981hdq7ryit]
     range:
       - 49
       - 51
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.qmhOUxLhp4iZTnpt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Instant Armor
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.50maksnxymh9jsj2]
     range:
       - 52
       - 53
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.q5rUMrKCVc18gitS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Instrument of Agony
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.429wzxjzm1chnsq7]
     range:
       - 54
       - 55
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.AKxBUVqlMfVe6nLs'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Make Whole
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.x23pz2agjub1eh89]
     range:
       - 56
       - 58
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.NPxwreckBftGgS5O'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Reduce Animal
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xpbgovfguxskvniy]
     range:
       - 59
       - 60
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.fxOuLMkwG3y6WYiB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Scent Trail
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.sxmqgt29h4ojebx6]
     range:
       - 61
       - 62
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.gZGPk2uLCPHcGNnT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shard of Chaos
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jojn72j6k6hs8vvp]
     range:
       - 63
       - 65
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.swpVY3e0xTkZkVth'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Share Language
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.etskn140auk6cjj2]
     range:
       - 66
       - 68
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.zQaa2H0JTZCUOVr2'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shatter
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.q63jn0kbrrb6t3ea]
     range:
       - 69
       - 70
@@ -301,9 +302,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.81GglwLU0YLPdUV1'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Soften Earth and Stone
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.i8yzlekyl29dm3zz]
     range:
       - 71
       - 73
@@ -313,9 +314,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.2yBRjIGG6E8nWymh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spear of Purity
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ccklt2ehmeacsojx]
     range:
       - 74
       - 76
@@ -325,9 +326,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.vuvV3Ej15aUP8R4K'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spider Climb
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3mfmhx8avu7h3iom]
     range:
       - 77
       - 79
@@ -337,9 +338,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.5cBH4M2YZ9ehH3x9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Status
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.4ya1fs9tyvsqnwqx]
     range:
       - 80
       - 82
@@ -349,9 +350,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.QBSYKwvRsRMfoXMk'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Tree Shape
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6ho3wsspkqkhypt0]
     range:
       - 83
       - 84
@@ -361,9 +362,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.BYF9XRb37BMpZvMi'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Undetectable Alignment
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vsr1e8ib0hfhbnxb]
     range:
       - 85
       - 85
@@ -373,9 +374,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.pCcFka8eDe5uY42O'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Warp Wood
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mt3gozaeg6qqy180]
     range:
       - 86
       - 88
@@ -385,9 +386,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.jlZw8uBXzecvsLyp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Weapon of Awe
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hlom4mgjkdy2dd5u]
     range:
       - 89
       - 91
@@ -397,9 +398,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.aXhQWMiKA3CDNww2'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wood Shape
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.10e3iwsr5jkq4q73]
     range:
       - 92
       - 93
@@ -409,9 +410,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.e0s9DL593CPJqvMk'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Consecrate
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.zpav8ywcqwkcuojw]
     range:
       - 94
       - 95
@@ -421,9 +422,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.iiGCUmaPenTxyRs9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Desecrate
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ffsr22oaciurke4e]
     range:
       - 96
       - 97
@@ -433,9 +434,9 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.ekhIMcTuaZoM2bVF'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Fire Trap
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vi5fko8sb8mxlk0i]
     range:
       - 98
       - 99
@@ -445,9 +446,11 @@ results:
     _key: '!tables.results!SZ74R8m0aFSxrp26.MDFLBrVaVMm2JsLp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Masterwork Transformation
+    description: <p>Level 2 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.g17ayjso7j8s8l2l]{Masterwork
+      Transformation}
     range:
       - 100
       - 100

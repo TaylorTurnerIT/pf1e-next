@@ -2,10 +2,9 @@ _id: Q5GC7sPGTSV48YVq
 _key: '!tables!Q5GC7sPGTSV48YVq'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Slotless
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.t7Z54aALxDZNWWM3'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Iridescent Spindle)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Iridescent Spindle)
     range:
       - 1
       - 3
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.qarOhH3dDYH6kFrB'
     _stats:
       coreVersion: '13.346'
-    description: Orb of Foul Abaddon
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Orb of Foul Abaddon
     range:
       - 4
       - 4
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.Qx5frG27UIcstlzo'
     _stats:
       coreVersion: '13.346'
-    description: Carpet of Flying (5 ft. By 5 ft.)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Carpet of Flying (5 ft. By 5 ft.)
     range:
       - 5
       - 8
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.BkxPiYLH3jw3VE5f'
     _stats:
       coreVersion: '13.346'
-    description: Horn of Antagonism
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horn of Antagonism
     range:
       - 9
       - 9
@@ -57,19 +56,20 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.b6bkns7SHA0iCL2u'
     _stats:
       coreVersion: '13.346'
-    description: Horn of Blasting
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.beYIvfQacE1DALTO
+    img: icons/svg/d20-black.svg
+    name: Horn of Blasting
     range:
       - 10
       - 13
-    type: text
+    type: document
     weight: 4
   - _id: NqCJSiBJeLfFHuWC
     _key: '!tables.results!Q5GC7sPGTSV48YVq.NqCJSiBJeLfFHuWC'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pale Lavender Ellipsoid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pale Lavender Ellipsoid)
     range:
       - 14
       - 17
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.aBm95Pa30zUQ5AXw'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pearly White Spindle)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pearly White Spindle)
     range:
       - 18
       - 21
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.MrSPB8p29DLGV8z7'
     _stats:
       coreVersion: '13.346'
-    description: Master's Perfect Golden Bell
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Master's Perfect Golden Bell
     range:
       - 22
       - 24
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.lqNkbmBsl9KmJlZm'
     _stats:
       coreVersion: '13.346'
-    description: Necromancer's Athame
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necromancer's Athame
     range:
       - 25
       - 27
@@ -112,19 +112,20 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.9fTum7uQBO9aa0i7'
     _stats:
       coreVersion: '13.346'
-    description: Portable Hole
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.gZg86Y4wboOKVU2L
+    img: icons/svg/d20-black.svg
+    name: Portable Hole
     range:
       - 28
       - 31
-    type: text
+    type: document
     weight: 4
   - _id: f7f7DZBG5V5jQH1O
     _key: '!tables.results!Q5GC7sPGTSV48YVq.f7f7DZBG5V5jQH1O'
     _stats:
       coreVersion: '13.346'
-    description: Stone of Good Luck
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stone of Good Luck
     range:
       - 32
       - 35
@@ -134,8 +135,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.MApJbId53WSPkhGg'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Ivory Goats)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Ivory Goats)
     range:
       - 36
       - 37
@@ -145,8 +146,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.pZqFPPaTi9u81f3w'
     _stats:
       coreVersion: '13.346'
-    description: Rope of Entanglement
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rope of Entanglement
     range:
       - 38
       - 40
@@ -156,8 +157,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.32VH9btb0uGXs2hJ'
     _stats:
       coreVersion: '13.346'
-    description: Golem Manual (Stone)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golem Manual (Stone)
     range:
       - 41
       - 42
@@ -167,8 +168,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.cVldt4U8yqTcxBOm'
     _stats:
       coreVersion: '13.346'
-    description: Orb of Golden Heaven
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Orb of Golden Heaven
     range:
       - 43
       - 43
@@ -178,8 +179,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.c7TMRex3cpeSkeYe'
     _stats:
       coreVersion: '13.346'
-    description: Mattock of the Titans
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mattock of the Titans
     range:
       - 44
       - 45
@@ -189,8 +190,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.rMfFFQNzfYFME9r3'
     _stats:
       coreVersion: '13.346'
-    description: Drinking Horn of Bottomless Valor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Drinking Horn of Bottomless Valor
     range:
       - 46
       - 48
@@ -200,8 +201,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.2Ctjm8PSJIp0iIlV'
     _stats:
       coreVersion: '13.346'
-    description: Boro Bead (5th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boro Bead (5th)
     range:
       - 49
       - 51
@@ -211,8 +212,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.NVIXifQzh3XWKcY5'
     _stats:
       coreVersion: '13.346'
-    description: Chaos Emerald
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Chaos Emerald
     range:
       - 52
       - 53
@@ -222,8 +223,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.l6ZH4d4iDyTlmjaS'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (5th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (5th)
     range:
       - 54
       - 57
@@ -233,8 +234,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.OQGPvef8CTTco3f5'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (5th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (5th)
     range:
       - 58
       - 64
@@ -244,8 +245,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.mrlrOHhT9aX9Ws5p'
     _stats:
       coreVersion: '13.346'
-    description: Preserving Flask (5th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Preserving Flask (5th)
     range:
       - 65
       - 67
@@ -255,8 +256,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.st6OWgrwLgHK8TIN'
     _stats:
       coreVersion: '13.346'
-    description: Maul of the Titans
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Maul of the Titans
     range:
       - 68
       - 69
@@ -266,8 +267,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.EbiDtGQhIXIJaUFw'
     _stats:
       coreVersion: '13.346'
-    description: Iron Bands of Binding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Iron Bands of Binding
     range:
       - 70
       - 73
@@ -277,8 +278,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.bFc0690pH4ijfCG2'
     _stats:
       coreVersion: '13.346'
-    description: Cube of Frost Resistance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cube of Frost Resistance
     range:
       - 74
       - 76
@@ -288,8 +289,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.hLT7oB8mf9WkPgcT'
     _stats:
       coreVersion: '13.346'
-    description: Manual of Bodily Health +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Manual of Bodily Health +1
     range:
       - 77
       - 80
@@ -299,8 +300,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.MBeBpEoWVWqOR4R2'
     _stats:
       coreVersion: '13.346'
-    description: Manual of Gainful Exercise +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Manual of Gainful Exercise +1
     range:
       - 81
       - 84
@@ -310,8 +311,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.gc19lprW4Oq9Q5R7'
     _stats:
       coreVersion: '13.346'
-    description: Manual of Quickness of Action +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Manual of Quickness of Action +1
     range:
       - 85
       - 88
@@ -321,8 +322,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.8Bt9kF4hi3f1UOVS'
     _stats:
       coreVersion: '13.346'
-    description: Tome of Clear Thought +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tome of Clear Thought +1
     range:
       - 89
       - 92
@@ -332,8 +333,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.BCjJrORqLDcxNMeN'
     _stats:
       coreVersion: '13.346'
-    description: Tome of Leadership and Influence +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tome of Leadership and Influence +1
     range:
       - 93
       - 96
@@ -343,8 +344,8 @@ results:
     _key: '!tables.results!Q5GC7sPGTSV48YVq.74BLLmTZmfkLgixI'
     _stats:
       coreVersion: '13.346'
-    description: Tome of Understanding +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tome of Understanding +1
     range:
       - 97
       - 100

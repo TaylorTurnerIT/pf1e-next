@@ -1,0 +1,232 @@
+_id: h9gg7PWdZFBI5Ye1
+_key: '!tables!h9gg7PWdZFBI5Ye1'
+_stats:
+  coreVersion: '13.346'
+description: <p>AVERAGE VALUE 500 GP</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 3 Art Objects
+replacement: true
+results:
+  - _id: bgKJb0aWxVUQTRUq
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.bgKJb0aWxVUQTRUq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gilded demon skull (300 gp)
+    range:
+      - 1
+      - 3
+    type: text
+    weight: 3
+  - _id: uYQ7GeCJ4ZPQDqjH
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.uYQ7GeCJ4ZPQDqjH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Marble idol (300 gp)
+    range:
+      - 4
+      - 13
+    type: text
+    weight: 10
+  - _id: q1Ikmv0kTMpWJ4So
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.q1Ikmv0kTMpWJ4So'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Masterwork darkwood lute (300 gp)
+    range:
+      - 14
+      - 19
+    type: text
+    weight: 6
+  - _id: BTGt7meNMAMYEsq2
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.BTGt7meNMAMYEsq2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Engraved mithral scarab (400 gp)
+    range:
+      - 20
+      - 24
+    type: text
+    weight: 5
+  - _id: 7nmWrGTapBmjPzrN
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.7nmWrGTapBmjPzrN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and ivory decanter (400 gp)
+    range:
+      - 25
+      - 28
+    type: text
+    weight: 4
+  - _id: bggfuW2Sk5B8HpLI
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.bggfuW2Sk5B8HpLI'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold bowl with dragon engravings (400 gp)
+    range:
+      - 29
+      - 32
+    type: text
+    weight: 4
+  - _id: bGF8TjlzDnsCshS3
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.bGF8TjlzDnsCshS3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold censer with platinum inlay (400 gp)
+    range:
+      - 33
+      - 35
+    type: text
+    weight: 3
+  - _id: KcRU60mI20jaLb1I
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.KcRU60mI20jaLb1I'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold mask (450 gp)
+    range:
+      - 36
+      - 41
+    type: text
+    weight: 6
+  - _id: MvzgTCxCJ0x9yjC3
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.MvzgTCxCJ0x9yjC3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and mithral baby rattle (500 gp)
+    range:
+      - 42
+      - 42
+    type: text
+    weight: 1
+  - _id: l9MAEGLVRG25HKwK
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.l9MAEGLVRG25HKwK'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold chess set (500 gp)
+    range:
+      - 43
+      - 48
+    type: text
+    weight: 6
+  - _id: wuw39PWi0lWhlmXD
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.wuw39PWi0lWhlmXD'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold flagon with religious markings (500 gp)
+    range:
+      - 49
+      - 51
+    type: text
+    weight: 3
+  - _id: X74AMPZDIikB3zg1
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.X74AMPZDIikB3zg1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold puzzle box (500 gp)
+    range:
+      - 52
+      - 56
+    type: text
+    weight: 5
+  - _id: yjP9szd9g5mMQzV9
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.yjP9szd9g5mMQzV9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum holy symbol (500 gp)
+    range:
+      - 57
+      - 65
+    type: text
+    weight: 9
+  - _id: dQOQNwKhMiNUi3xW
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.dQOQNwKhMiNUi3xW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold cup with royal crest (550 gp)
+    range:
+      - 66
+      - 69
+    type: text
+    weight: 4
+  - _id: M551TtDzaeUZ4jFp
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.M551TtDzaeUZ4jFp'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold chalice with griffon carvings (600 gp)
+    range:
+      - 70
+      - 77
+    type: text
+    weight: 8
+  - _id: MKmXXOJ3mM4rPPwk
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.MKmXXOJ3mM4rPPwk'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mithral scepter with gold inlay (600 gp)
+    range:
+      - 78
+      - 81
+    type: text
+    weight: 4
+  - _id: I7zSxdf9rc40TuZ3
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.I7zSxdf9rc40TuZ3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Decorated gold plate (700 gp)
+    range:
+      - 82
+      - 88
+    type: text
+    weight: 7
+  - _id: yer4oERX4coWazq7
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.yer4oERX4coWazq7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and platinum statuette of a deity (750 gp)
+    range:
+      - 89
+      - 93
+    type: text
+    weight: 5
+  - _id: CLic4CYPOxL4q0eM
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.CLic4CYPOxL4q0eM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold cauldron with alchemical symbols (750 gp)
+    range:
+      - 94
+      - 96
+    type: text
+    weight: 3
+  - _id: 6VnppixlVL3VBELS
+    _key: '!tables.results!h9gg7PWdZFBI5Ye1.6VnppixlVL3VBELS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Painting of a queen (750 gp)
+    range:
+      - 97
+      - 100
+    type: text
+    weight: 4
+sort: 0

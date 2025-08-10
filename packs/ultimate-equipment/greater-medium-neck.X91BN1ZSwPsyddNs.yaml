@@ -2,10 +2,9 @@ _id: X91BN1ZSwPsyddNs
 _key: '!tables!X91BN1ZSwPsyddNs'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Neck
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.8bofDRBNHgZKuMh5'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Natural Armor +3
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.dSU0Qz05SN6KRBEK
+    img: icons/svg/d20-black.svg
+    name: Amulet of Natural Armor +3
     range:
       - 1
       - 15
-    type: text
+    type: document
     weight: 15
   - _id: W6XRjTVQlYZFaz0z
     _key: '!tables.results!X91BN1ZSwPsyddNs.W6XRjTVQlYZFaz0z'
     _stats:
       coreVersion: '13.346'
-    description: Ampoule of False Blood
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ampoule of False Blood
     range:
       - 16
       - 24
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.eHZ7OMd73xLnM5M1'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Magecraft
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Magecraft
     range:
       - 25
       - 35
@@ -46,19 +46,20 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.jZuud5OHcBoI848y'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Mighty Fists +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.DimjKFI7EQ94npji
+    img: icons/svg/d20-black.svg
+    name: Amulet of Mighty Fists +2
     range:
       - 36
       - 50
-    type: text
+    type: document
     weight: 15
   - _id: rcT2Ovs17rEWdCy5
     _key: '!tables.results!X91BN1ZSwPsyddNs.rcT2Ovs17rEWdCy5'
     _stats:
       coreVersion: '13.346'
-    description: Dragonfoe Amulet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dragonfoe Amulet
     range:
       - 51
       - 62
@@ -68,8 +69,8 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.YpHiKCxIFwmpr02b'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Spell Mastery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Spell Mastery
     range:
       - 63
       - 67
@@ -79,8 +80,8 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.JwCJzTWL0yXbxsAZ'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Bullet Protection +4
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Bullet Protection +4
     range:
       - 68
       - 72
@@ -90,8 +91,8 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.pSCIZzt3m5Hyyl8w'
     _stats:
       coreVersion: '13.346'
-    description: Hand of Stone
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hand of Stone
     range:
       - 73
       - 85
@@ -101,8 +102,8 @@ results:
     _key: '!tables.results!X91BN1ZSwPsyddNs.euFZ8sTFFejGBvYv'
     _stats:
       coreVersion: '13.346'
-    description: Periapt of Proof Against Poison
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Periapt of Proof Against Poison
     range:
       - 86
       - 100

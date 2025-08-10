@@ -2,10 +2,9 @@ _id: 2TIxHeib5p4VgaZf
 _key: '!tables!2TIxHeib5p4VgaZf'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Ring
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.jusK7bIZZc58IhqY'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Forcefangs
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Forcefangs
     range:
       - 1
       - 2
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.ZM6XV1xsSVgh23Xp'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Mind Shielding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Mind Shielding
     range:
       - 3
       - 6
@@ -35,19 +34,20 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.EPydEd1YoCl7S8u8'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Protection +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.0AIz2Gk74uaiLQIh
+    img: icons/svg/d20-black.svg
+    name: Ring of Protection +2
     range:
       - 7
       - 11
-    type: text
+    type: document
     weight: 5
   - _id: 2Gj7CnfQkZI08t0e
     _key: '!tables.results!2TIxHeib5p4VgaZf.2Gj7CnfQkZI08t0e'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Strength Sapping
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Strength Sapping
     range:
       - 12
       - 13
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.xL3PlkTrxGTIgqFX'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Force Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Force Shield
     range:
       - 14
       - 17
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.PIP2yLq4wX6frymK'
     _stats:
       coreVersion: '13.346'
-    description: Ring of the Ram
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of the Ram
     range:
       - 18
       - 22
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.but30wcTtdoplWkt'
     _stats:
       coreVersion: '13.346'
-    description: Scholar's Ring
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Scholar's Ring
     range:
       - 23
       - 24
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.dE4F7IY567pIR8fJ'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Climbing, Improved
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Climbing, Improved
     range:
       - 25
       - 27
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.Jr6CiiDOwPBUPwGA'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Curing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Curing
     range:
       - 28
       - 29
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.R1SXaMc8nYmvHKRA'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Foe Focus
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Foe Focus
     range:
       - 30
       - 31
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.La28sc5cS2Dc2WLr'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Jumping, Improved
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Jumping, Improved
     range:
       - 32
       - 35
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.5Qzta97ACaQomkGU'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Ki Mastery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Ki Mastery
     range:
       - 36
       - 37
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.T3gHNTXSDL4vZdKR'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Revelation, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Revelation, Lesser
     range:
       - 38
       - 40
@@ -156,8 +156,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.zgJTpupDYu4QKwzP'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Swimming, Improved
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Swimming, Improved
     range:
       - 41
       - 43
@@ -167,8 +167,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.QuIYo0ilYekdDCen'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Animal Friendship
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Animal Friendship
     range:
       - 44
       - 46
@@ -178,8 +178,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.rP85vYJ1ypGqBIwr'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Transposition
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Transposition
     range:
       - 47
       - 48
@@ -189,8 +189,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.CMSRH8Fld0gZaYQk'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Tactical Precision
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Tactical Precision
     range:
       - 49
       - 50
@@ -200,8 +200,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.V4tyDhQGhlbJF74i'
     _stats:
       coreVersion: '13.346'
-    description: Ring of the Sophisticate
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of the Sophisticate
     range:
       - 51
       - 52
@@ -211,8 +211,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.y3JUBXHFopPLRpeI'
     _stats:
       coreVersion: '13.346'
-    description: Decoy Ring
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Decoy Ring
     range:
       - 53
       - 55
@@ -222,8 +222,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.AVTiAqha4l2DB039'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Craft Magic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Craft Magic
     range:
       - 56
       - 58
@@ -233,8 +233,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.EFvcGYoCZZ41PM2l'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Ectoplasmic Invigoration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Ectoplasmic Invigoration
     range:
       - 59
       - 61
@@ -244,8 +244,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.nj6NKNWeWe92M5h9'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Energy Resistance (Fire), Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Energy Resistance (Fire), Minor
     range:
       - 62
       - 64
@@ -255,8 +255,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.k755QBAgLbSWHVnD'
     _stats:
       coreVersion: '13.346'
-    description: Ring of the Troglodyte
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of the Troglodyte
     range:
       - 65
       - 67
@@ -266,8 +266,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.tKuEkXIHrTBz8XiY'
     _stats:
       coreVersion: '13.346'
-    description: Steelhand Circle
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Steelhand Circle
     range:
       - 68
       - 70
@@ -277,8 +277,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.XlNalp4CXr4qTkkm'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Chameleon Power
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Chameleon Power
     range:
       - 71
       - 76
@@ -288,8 +288,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.718X9x8j0nYOK7mH'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Knowledge III
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Knowledge III
     range:
       - 77
       - 79
@@ -299,8 +299,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.ikYfOjpnWp7terCc'
     _stats:
       coreVersion: '13.346'
-    description: Ring of the Sea Strider
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of the Sea Strider
     range:
       - 80
       - 82
@@ -310,8 +310,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.kZxu1LpquQ4Qix43'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Retribution
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Retribution
     range:
       - 83
       - 85
@@ -321,8 +321,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.9JO6cUCMjUpQ8etc'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Water Walking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Water Walking
     range:
       - 86
       - 89
@@ -332,8 +332,8 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.sx9srVq86D6RwS6I'
     _stats:
       coreVersion: '13.346'
-    description: Dungeon Ring, Jailer's
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dungeon Ring, Jailer's
     range:
       - 90
       - 95
@@ -343,11 +343,23 @@ results:
     _key: '!tables.results!2TIxHeib5p4VgaZf.jttezVBVxFhgE9Sh'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Revelation, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Revelation, Greater
     range:
       - 96
       - 100
     type: text
     weight: 5
+  - _id: XF541VUbBJvLM9b6
+    _key: '!tables.results!2TIxHeib5p4VgaZf.XF541VUbBJvLM9b6'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

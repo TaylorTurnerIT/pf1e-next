@@ -1,0 +1,44 @@
+_id: wG0peNoYIUCoRic5
+_key: '!tables!wG0peNoYIUCoRic5'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Minor Specific Armors
+replacement: true
+results:
+  - _id: JAWagT9Z0Rs8AjCu
+    _key: '!tables.results!wG0peNoYIUCoRic5.JAWagT9Z0Rs8AjCu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mistmail
+    range:
+      - 1
+      - 33
+    type: text
+    weight: 33
+  - _id: AYceJMuZLwE6WYDC
+    _key: '!tables.results!wG0peNoYIUCoRic5.AYceJMuZLwE6WYDC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Otyugh Hide
+    range:
+      - 34
+      - 66
+    type: text
+    weight: 33
+  - _id: vI6rVFx3jxvyMfqF
+    _key: '!tables.results!wG0peNoYIUCoRic5.vI6rVFx3jxvyMfqF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dragonhide Plate
+    range:
+      - 67
+      - 100
+    type: text
+    weight: 34
+sort: 0

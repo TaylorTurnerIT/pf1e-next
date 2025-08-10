@@ -2,10 +2,9 @@ _id: oi89OBTO8p4JGduA
 _key: '!tables!oi89OBTO8p4JGduA'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Ring
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.mXik3AjEp7SzmuOC'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Inner Fortitude, Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Inner Fortitude, Minor
     range:
       - 1
       - 4
@@ -24,19 +23,20 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.6cOZ5xTDzGbc1jpb'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Protection +3
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.w1SJ6hJYFwN8Pept
+    img: icons/svg/d20-black.svg
+    name: Ring of Protection +3
     range:
       - 5
       - 16
-    type: text
+    type: document
     weight: 12
   - _id: vhp4pKdCPSdd8aJn
     _key: '!tables.results!oi89OBTO8p4JGduA.vhp4pKdCPSdd8aJn'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Storing, Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Storing, Minor
     range:
       - 17
       - 26
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.9NNobViBFYwMMeYz'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Energy Shroud (Electricity), Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Energy Shroud (Electricity), Minor
     range:
       - 27
       - 30
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.Qt0HHzmMqYfMpONH'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Arcane Mastery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Arcane Mastery
     range:
       - 31
       - 35
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.KIwK73ysIOWrs9qk'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Invisibility
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Invisibility
     range:
       - 36
       - 46
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.4LeRu6QfVv1zocN6'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Wizardry I
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Wizardry I
     range:
       - 47
       - 54
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.gmK2oHCu5V3I9aRu'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Revelation, Superior
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Revelation, Superior
     range:
       - 55
       - 60
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.SarBdU9xzIwt55oG'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Knowledge IV
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Knowledge IV
     range:
       - 61
       - 68
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.PbNn3tMM3W83rSbX'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Evasion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Evasion
     range:
       - 69
       - 80
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.BipdwCqtsfhWZ3Xl'
     _stats:
       coreVersion: '13.346'
-    description: Ring of X-Ray Vision
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of X-Ray Vision
     range:
       - 81
       - 88
@@ -134,11 +134,23 @@ results:
     _key: '!tables.results!oi89OBTO8p4JGduA.lzRKWYZ42VGWDy7q'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Blinking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Blinking
     range:
       - 89
       - 100
     type: text
     weight: 12
+  - _id: giilRe46i1pkNOiw
+    _key: '!tables.results!oi89OBTO8p4JGduA.giilRe46i1pkNOiw'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

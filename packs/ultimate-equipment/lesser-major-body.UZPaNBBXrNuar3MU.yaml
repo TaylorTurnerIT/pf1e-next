@@ -2,10 +2,9 @@ _id: UZPaNBBXrNuar3MU
 _key: '!tables!UZPaNBBXrNuar3MU'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Body
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!UZPaNBBXrNuar3MU.NT6I2s3i3obhOioG'
     _stats:
       coreVersion: '13.346'
-    description: Gunman's Duster
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gunman's Duster
     range:
       - 1
       - 40
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!UZPaNBBXrNuar3MU.6D4vhsEDNBfEreIE'
     _stats:
       coreVersion: '13.346'
-    description: Bodywrap of Mighty Strikes +4
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bodywrap of Mighty Strikes +4
     range:
       - 41
       - 80
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!UZPaNBBXrNuar3MU.pFGgDeZ02uhT2pyZ'
     _stats:
       coreVersion: '13.346'
-    description: Smuggler's Collapsible Robe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Smuggler's Collapsible Robe
     range:
       - 81
       - 100

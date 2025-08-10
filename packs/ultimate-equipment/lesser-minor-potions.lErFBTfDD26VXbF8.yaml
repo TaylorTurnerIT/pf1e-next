@@ -1,0 +1,35 @@
+_id: lErFBTfDD26VXbF8
+_key: '!tables!lErFBTfDD26VXbF8'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Minor Potions
+replacement: true
+results:
+  - _id: kSnxKRi9EpAhGAEY
+    _key: '!tables.results!lErFBTfDD26VXbF8.kSnxKRi9EpAhGAEY'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.u3br0ZqMmgIH0nMU
+    img: icons/svg/d20-black.svg
+    name: Level 0 Potions and Oils
+    range:
+      - 1
+      - 40
+    type: document
+    weight: 40
+  - _id: TwXZkzlTt0cNPvft
+    _key: '!tables.results!lErFBTfDD26VXbF8.TwXZkzlTt0cNPvft'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BIPgCvhUPEVyrrz3
+    img: icons/svg/d20-black.svg
+    name: Level 1 Potions and Oils
+    range:
+      - 41
+      - 100
+    type: document
+    weight: 60
+sort: 0

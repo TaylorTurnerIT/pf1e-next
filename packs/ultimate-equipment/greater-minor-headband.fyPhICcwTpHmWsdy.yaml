@@ -2,10 +2,9 @@ _id: fyPhICcwTpHmWsdy
 _key: '!tables!fyPhICcwTpHmWsdy'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Headband
 replacement: true
 results:
@@ -13,41 +12,44 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.nwWpy0aY1MO56AOK'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Alluring Charisma +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.sv1iKPTOpaiZMOWk
+    img: icons/svg/d20-black.svg
+    name: Headband of Alluring Charisma +2
     range:
       - 1
       - 9
-    type: text
+    type: document
     weight: 9
   - _id: zxgVE7yNmm3zO0iy
     _key: '!tables.results!fyPhICcwTpHmWsdy.zxgVE7yNmm3zO0iy'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Inspired Wisdom +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.lIPJinb2J7sEB0Ng
+    img: icons/svg/d20-black.svg
+    name: Headband of Inspired Wisdom +2
     range:
       - 10
       - 18
-    type: text
+    type: document
     weight: 9
   - _id: kTrzQ7aN2LzBWqhF
     _key: '!tables.results!fyPhICcwTpHmWsdy.kTrzQ7aN2LzBWqhF'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Vast Intelligence +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.lrKImXw2wiv8DCD1
+    img: icons/svg/d20-black.svg
+    name: Headband of Vast Intelligence +2
     range:
       - 19
       - 27
-    type: text
+    type: document
     weight: 9
   - _id: iO1qaHd1Dfa5vPz7
     _key: '!tables.results!fyPhICcwTpHmWsdy.iO1qaHd1Dfa5vPz7'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Aerial Agility +2
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Aerial Agility +2
     range:
       - 28
       - 33
@@ -57,8 +59,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.GlQBUSlcCmVu0taX'
     _stats:
       coreVersion: '13.346'
-    description: Shifter's Headband +2
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shifter's Headband +2
     range:
       - 34
       - 39
@@ -68,8 +70,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.JInN1d0xkK9sVUy4'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Ponderous Recollection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Ponderous Recollection
     range:
       - 40
       - 45
@@ -79,8 +81,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.teYp52tJSmyp0vzF'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Ki Focus
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Ki Focus
     range:
       - 46
       - 51
@@ -90,8 +92,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.FXXhUodgMwbPJfd2'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Unshakeable Resolve
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Unshakeable Resolve
     range:
       - 52
       - 58
@@ -101,8 +103,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.nazgCYwrNABIWqny'
     _stats:
       coreVersion: '13.346'
-    description: Hollywreath Band
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hollywreath Band
     range:
       - 59
       - 66
@@ -112,8 +114,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.oiZeMRurhVz3LqDl'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Deathless Devotion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Deathless Devotion
     range:
       - 67
       - 74
@@ -123,8 +125,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.Rq1eBSXKOU1hZmqs'
     _stats:
       coreVersion: '13.346'
-    description: Phylactery of the Shepherd
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Phylactery of the Shepherd
     range:
       - 75
       - 82
@@ -134,8 +136,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.nEbV1tXkyxlR7Bo5'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Intuition
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Intuition
     range:
       - 83
       - 91
@@ -145,8 +147,8 @@ results:
     _key: '!tables.results!fyPhICcwTpHmWsdy.SP7RVDKwt9Hj98dx'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Fortune's Favor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Fortune's Favor
     range:
       - 92
       - 100

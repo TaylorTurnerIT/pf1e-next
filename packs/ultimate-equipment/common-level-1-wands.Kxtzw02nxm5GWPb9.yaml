@@ -2,10 +2,9 @@ _id: Kxtzw02nxm5GWPb9
 _key: '!tables!Kxtzw02nxm5GWPb9'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
-formula: 1d201
-img: icons/svg/d20-grey.svg
+formula: 1d100
+img: icons/svg/d20-black.svg
 name: Common Level 1 Wands
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.QU7gqjllyEtvtGm9'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Alarm
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.nee6cxpoekp3aklq]
     range:
       - 1
       - 2
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.7CLTzgWC6Bl7Ug3C'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Animate Rope
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.7k5ypftnzy9r7mzz]
     range:
       - 3
       - 3
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.3cVC2JqoyctGHTeT'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Bane
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.3etxlex8u32g0hrx]
     range:
       - 4
       - 5
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.donEOY07L5mDizML'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Bless
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.wa0zb2pncesmm9lz]
     range:
       - 6
       - 11
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.9aDOP9taxblxVwdW'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Burning Hands
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.lndeaqm2j2nvgm6p]
     range:
       - 12
       - 14
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.mvk56IS0NMNO7Kfd'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Cause Fear
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.9tww9fc9049h6iqc]
     range:
       - 15
       - 17
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.cDEd8oYvqJllo8WC'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Charm Person
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.tjog6bufg5b08lvq]
     range:
       - 18
       - 19
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.whqAMGVphk2XC3uO'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Color Spray
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.qcjskol4ac3eemhy]
     range:
       - 20
       - 21
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.aNnFqDfwIl953gYq'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Command
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.2p6fzj5t03oivndd]
     range:
       - 22
       - 23
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.fF5Ycu1hR7T0rMxU'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Comprehend Languages
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.jcs7ba5depdyitey]
     range:
       - 24
       - 24
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.YvwcSfIsStuszYRl'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Cure Light Wounds
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.xoc3vhg3btmfjauq]
     range:
       - 25
       - 31
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.lImFpxOO0K6e2AJ3'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Disguise Self
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.oj36nfak6jc2s5ky]
     range:
       - 32
       - 33
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.s2TybPoDVhyradxn'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Divine Favor
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.21bxbzdaawjrnvyo]
     range:
       - 34
       - 37
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.VK2pmp9SKlp42yfL'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Endure Elements
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.pau0ejk30fs1eebl]
     range:
       - 38
       - 38
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.BTDLVbHVeRjSM8dl'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Enlarge Person
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.jnlr9cuepka1l26e]
     range:
       - 39
       - 41
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.2sJA7SPHrTMGtidH'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Entangle
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.2nn2tshkn4p7k25l]
     range:
       - 42
       - 43
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.GpbrHdSAr1xB3QUG'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Expeditious Retreat
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.pysrx5kxfjvsjjsi]
     range:
       - 44
       - 45
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.tKeUcmyrBNdCe7lW'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Feather Fall
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.68m9du7zw2di7ew6]
     range:
       - 46
       - 46
@@ -229,9 +228,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.EuZ4m0d7RAyr0XxI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Grease
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ik9u3eel5vfwrtb5]
     range:
       - 47
       - 48
@@ -241,9 +240,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.i5VrrCO5xGmwYAAh'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Identify
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.llxrra87kbofmyhl]
     range:
       - 49
       - 50
@@ -253,9 +252,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.loH3YhyMyFI1QT7r'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Inflict Light Wounds
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.qooag8g9dxck4lik]
     range:
       - 51
       - 52
@@ -265,9 +264,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.hAnVPNKXO3N9WZAJ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Mage Armor
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ucc0a31d1y86oleh]
     range:
       - 53
       - 58
@@ -277,9 +276,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.ZJ9kIkw2p0gJ08yJ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Magic Fang
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.cfzk3vkv1c7ncaug]
     range:
       - 59
       - 60
@@ -289,9 +288,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.09e7YhOYREF79D1G'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Magic Missile
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.49yc9dpr4kvgki2s]
     range:
       - 61
       - 67
@@ -301,9 +300,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.NuMzrJjM2trhrdaC'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Magic Stone
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.fv9mgob508qv99zz]
     range:
       - 68
       - 68
@@ -313,9 +312,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.JR917DCMyHJUOzTS'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Magic Weapon
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.cvv6oimqks9n62vy]
     range:
       - 69
       - 70
@@ -325,9 +324,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.6Ts264kgOBZGlSip'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Obscuring Mist
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.tuh5vc2bojaws3ig]
     range:
       - 71
       - 71
@@ -337,9 +336,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.UvsIbRX0t2EdWhHk'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Produce Flame
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.1b6irvf27vdt5c1l]
     range:
       - 72
       - 73
@@ -349,9 +348,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.ZE1hL4HWY2rZs2iE'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Protection From Chaos
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.md6ltvqh9paadsm4]
     range:
       - 74
       - 74
@@ -361,9 +360,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.Ko9rj2kk5OpeeR4u'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Protection From Evil
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.skgjjub1hng29nwo]
     range:
       - 75
       - 75
@@ -373,9 +372,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.4CJtGw1HsLOfHeyN'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Protection From Good
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.71g6nmvy8qnodwyz]
     range:
       - 76
       - 76
@@ -385,9 +384,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.g0hBsjtAxCSYvqLz'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Protection From Law
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ekhygw5fzfe52n35]
     range:
       - 77
       - 77
@@ -397,9 +396,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.7hChOjo5LsQyaFR4'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Ray of Enfeeblement
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.mczdgwo3xl8c6e26]
     range:
       - 78
       - 79
@@ -409,9 +408,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.AGoTAwH3wGSFS6rB'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Remove Fear
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.eu4u4mr1naoiqohz]
     range:
       - 80
       - 81
@@ -421,9 +420,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.E9qV1upYdtIZYxOr'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Shield
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.sz7j540uypmqqvti]
     range:
       - 82
       - 84
@@ -433,9 +432,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.RBE5XtY9JllHOcja'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Shield of Faith
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.y2uhoqr4itdbw5g4]
     range:
       - 85
       - 86
@@ -445,9 +444,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.cPSt49vnYRTjNtVP'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Shillelagh
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.v05u8sl116ab2n9c]
     range:
       - 87
       - 87
@@ -457,9 +456,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.J8WCveJYbnzF4hNT'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Shocking Grasp
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.33pe0bge7b7aq3io]
     range:
       - 88
       - 89
@@ -469,9 +468,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.CsxpWqYH4Cf0m8Ig'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Silent Image
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.kq916lznxo0ig68v]
     range:
       - 90
       - 90
@@ -481,9 +480,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.pUhWqnp7RJ9UvEON'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Sleep
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.3plb67e51webutdz]
     range:
       - 91
       - 94
@@ -493,9 +492,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.MZkOWtmqysvELxjQ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Summon Monster I
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.kyo0kwhw2jhuztju]
     range:
       - 95
       - 95
@@ -505,9 +504,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.NXCuXdojNMVNSOZg'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Summon Nature's Ally I
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.0jwi6xovzukorxok]
     range:
       - 96
       - 96
@@ -517,9 +516,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.tibA9IhGofuRrMbR'
     _stats:
       coreVersion: '13.346'
-    description: Wand of True Strike
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.xco22162bwgxn7pj]
     range:
       - 97
       - 99
@@ -529,9 +528,9 @@ results:
     _key: '!tables.results!Kxtzw02nxm5GWPb9.oU0JJ6IvuxCRn5K8'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Unseen Servant
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.jhyb2ana8jrk2lut]
     range:
       - 100
       - 100

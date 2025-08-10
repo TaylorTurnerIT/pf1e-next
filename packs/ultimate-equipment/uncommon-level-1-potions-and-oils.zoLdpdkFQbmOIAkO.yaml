@@ -2,10 +2,9 @@ _id: zoLdpdkFQbmOIAkO
 _key: '!tables!zoLdpdkFQbmOIAkO'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d201
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 1 Potions and Oils
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.TrkmPxSHfbtu7ln6'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Animate Rope
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.7k5ypftnzy9r7mzz]
     range:
       - 102
       - 105
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.EhEavw81ZOQFSEUF'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Ant Haul
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ngcx59msygjom4h2]
     range:
       - 106
       - 112
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.axqExlqYm8wJ4Ly8'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Cloak of The Shade
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.vr35zocojcg7gei8]
     range:
       - 113
       - 117
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.CiZwvMZQQdharVHr'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Erase
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.qvpzcjm5lmtn389j]
     range:
       - 118
       - 121
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.G6baXzD7SZ58SBXk'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Feather Step
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.bf2lu50t56iswz18]
     range:
       - 122
       - 127
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.z0w10ZWhnekBbkl1'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Goodberry
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.k4whhwm1dsz2upkm]
     range:
       - 128
       - 131
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.HLqAdprrsEmjuioO'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Grease
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ik9u3eel5vfwrtb5]
     range:
       - 132
       - 135
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Kz1HKLyzkGjwLIop'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Hide From Animals
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.zkvylzsupqboef0z]
     range:
       - 136
       - 142
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.uzXs3pxWYA5nFKPp'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Hide From Undead
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.rekl0ikgnorz60jc]
     range:
       - 143
       - 150
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.CH1F4d9xKGn9hjnu'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Hold Portal
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.2ubwr3811rn9jvop]
     range:
       - 151
       - 154
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.rhPeiIzOIZguhXdT'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Invigorate
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.9d9rk0olitnscems]
     range:
       - 155
       - 159
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.YlAbqwGzUb2W0A1d'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Keen Senses
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.54x9nw6ni4rpphcn]
     range:
       - 160
       - 165
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Geb61Edg9niXXW5n'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Magic Stone
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.fv9mgob508qv99zz]
     range:
       - 166
       - 169
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.yW6351YH3YZNSKaF'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Remove Sickness
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.770nro22rs4fxz7y]
     range:
       - 170
       - 176
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.Nfb3bixw27tABuDk'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Sanctify Corpse
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.5o8uysrb153tnvci]
     range:
       - 177
       - 181
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.nx2CbapxBwDdFxEa'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Shillelagh
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.v05u8sl116ab2n9c]
     range:
       - 182
       - 185
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.s4gV1cfBkaOEBy7i'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Touch of The Sea
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ts50hpvkdgerfp1a]
     range:
       - 186
       - 193
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!zoLdpdkFQbmOIAkO.xSmkOkVNYE1LPZa9'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Vanish
+    description: <p>Level 1</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.c11olzqztodz5o5x]
     range:
       - 194
       - 201

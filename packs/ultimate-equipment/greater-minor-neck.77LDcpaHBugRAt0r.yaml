@@ -2,10 +2,9 @@ _id: 77LDcpaHBugRAt0r
 _key: '!tables!77LDcpaHBugRAt0r'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Neck
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.aVACnvZOB5hnF94y'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Elemental Strife
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Elemental Strife
     range:
       - 1
       - 8
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.orx8Ys9w91yfxpe8'
     _stats:
       coreVersion: '13.346'
-    description: Righteous Fist Amulet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Righteous Fist Amulet
     range:
       - 9
       - 15
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.TKo3hzqMVcorYlB1'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type III)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type III)
     range:
       - 16
       - 26
@@ -46,19 +45,20 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.IFwbxn5Gxuxud7cY'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Mighty Fists +1
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.z53icVRLBTR7A4Nq
+    img: icons/svg/d20-black.svg
+    name: Amulet of Mighty Fists +1
     range:
       - 27
       - 36
-    type: text
+    type: document
     weight: 10
   - _id: eTwgmVxWqmGIX766
     _key: '!tables.results!77LDcpaHBugRAt0r.eTwgmVxWqmGIX766'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type IV)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type IV)
     range:
       - 37
       - 47
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.ghAGgms0z6EV0X3w'
     _stats:
       coreVersion: '13.346'
-    description: Stormlure
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stormlure
     range:
       - 48
       - 55
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.lVu3lVWab4UClYaD'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type V)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type V)
     range:
       - 56
       - 66
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.Ok7RbTXbLitbqYrA'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Bullet Protection +2
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Bullet Protection +2
     range:
       - 67
       - 73
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.bezp8WRbG1j2awCA'
     _stats:
       coreVersion: '13.346'
-    description: Feychild Necklace
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Feychild Necklace
     range:
       - 74
       - 81
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.OhsMrEqqeaLTFu0M'
     _stats:
       coreVersion: '13.346'
-    description: Carcanet of Detention
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Carcanet of Detention
     range:
       - 82
       - 89
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!77LDcpaHBugRAt0r.NTF1UTg6RszwdSK7'
     _stats:
       coreVersion: '13.346'
-    description: Periapt of Health
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Periapt of Health
     range:
       - 90
       - 100

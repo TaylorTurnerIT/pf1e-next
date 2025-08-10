@@ -1,0 +1,47 @@
+_id: tpo8vnKdT8JKedti
+_key: '!tables!tpo8vnKdT8JKedti'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Medium Scrolls
+replacement: true
+results:
+  - _id: 8oQvWHqsXxJwZET1
+    _key: '!tables.results!tpo8vnKdT8JKedti.8oQvWHqsXxJwZET1'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.M2z9rRFkohu8YPWz
+    img: icons/svg/d20-black.svg
+    name: Level 3 Scrolls
+    range:
+      - 1
+      - 20
+    type: document
+    weight: 20
+  - _id: tEgo1Syiz0zYzfxP
+    _key: '!tables.results!tpo8vnKdT8JKedti.tEgo1Syiz0zYzfxP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2LCAkyWKSFjMPLkZ
+    img: icons/svg/d20-black.svg
+    name: Level 4 Scrolls
+    range:
+      - 21
+      - 60
+    type: document
+    weight: 40
+  - _id: 2glqmpb0I8WNM64m
+    _key: '!tables.results!tpo8vnKdT8JKedti.2glqmpb0I8WNM64m'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.YIezkCRDbuWcdujr
+    img: icons/svg/d20-black.svg
+    name: Level 5 Scrolls
+    range:
+      - 61
+      - 100
+    type: document
+    weight: 40
+sort: 0

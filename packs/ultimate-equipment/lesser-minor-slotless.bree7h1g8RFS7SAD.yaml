@@ -2,1283 +2,674 @@ _id: bree7h1g8RFS7SAD
 _key: '!tables!bree7h1g8RFS7SAD'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
-formula: 1d200
-img: icons/svg/d20-grey.svg
+formula: 1d100
+img: icons/svg/d20-black.svg
 name: Lesser Minor Slotless
 replacement: true
 results:
-  - _id: CbFrECti0DX2Bqog
-    _key: '!tables.results!bree7h1g8RFS7SAD.CbFrECti0DX2Bqog'
+  - _id: 28Ndr86YUvikAH8J
+    _key: '!tables.results!bree7h1g8RFS7SAD.28Ndr86YUvikAH8J'
     _stats:
       coreVersion: '13.346'
-    description: Feather Token (Anchor)
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Uu9dGadPfZRrsLuE
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Least Minor Slotless
     range:
       - 1
-      - 1
-    type: text
-    weight: 1
-  - _id: akoMMwAYkZh607Ni
-    _key: '!tables.results!bree7h1g8RFS7SAD.akoMMwAYkZh607Ni'
-    _stats:
-      coreVersion: '13.346'
-    description: Universal Solvent
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 2
-      - 2
-    type: text
-    weight: 1
-  - _id: PiNQirp9AvuPsG0H
-    _key: '!tables.results!bree7h1g8RFS7SAD.PiNQirp9AvuPsG0H'
-    _stats:
-      coreVersion: '13.346'
-    description: Ioun Torch
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
       - 3
-      - 4
-    type: text
-    weight: 2
-  - _id: LwrmtDYB81CJuxlc
-    _key: '!tables.results!bree7h1g8RFS7SAD.LwrmtDYB81CJuxlc'
-    _stats:
-      coreVersion: '13.346'
-    description: Stubborn Nail
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 5
-      - 5
-    type: text
-    weight: 1
-  - _id: 609A80uU06mV3cI9
-    _key: '!tables.results!bree7h1g8RFS7SAD.609A80uU06mV3cI9'
-    _stats:
-      coreVersion: '13.346'
-    description: War Paint of the Terrible Visage
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 6
-      - 6
-    type: text
-    weight: 1
-  - _id: pF3qIiXzz21Wyuju
-    _key: '!tables.results!bree7h1g8RFS7SAD.pF3qIiXzz21Wyuju'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Love
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 7
-      - 7
-    type: text
-    weight: 1
-  - _id: zPqlS8Sxxg4kyGlo
-    _key: '!tables.results!bree7h1g8RFS7SAD.zPqlS8Sxxg4kyGlo'
-    _stats:
-      coreVersion: '13.346'
-    description: Unguent of Timelessness
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 8
-      - 8
-    type: text
-    weight: 1
-  - _id: vusc0xzZ31gCfHh9
-    _key: '!tables.results!bree7h1g8RFS7SAD.vusc0xzZ31gCfHh9'
-    _stats:
-      coreVersion: '13.346'
-    description: Feather Token (Fan)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 9
-      - 9
-    type: text
-    weight: 1
-  - _id: DNLpjbV5zyY0ukN7
-    _key: '!tables.results!bree7h1g8RFS7SAD.DNLpjbV5zyY0ukN7'
-    _stats:
-      coreVersion: '13.346'
-    description: Formula Alembic
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 10
-      - 10
-    type: text
-    weight: 1
-  - _id: k2YuQHzXmfpvxl1S
-    _key: '!tables.results!bree7h1g8RFS7SAD.k2YuQHzXmfpvxl1S'
-    _stats:
-      coreVersion: '13.346'
-    description: Hybridization Funnel
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 11
-      - 11
-    type: text
-    weight: 1
-  - _id: BcnjFbgKvO1hBDsc
-    _key: '!tables.results!bree7h1g8RFS7SAD.BcnjFbgKvO1hBDsc'
-    _stats:
-      coreVersion: '13.346'
-    description: Soul Soap
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 12
-      - 12
-    type: text
-    weight: 1
-  - _id: HETtzoa0Qr0ojdAj
-    _key: '!tables.results!bree7h1g8RFS7SAD.HETtzoa0Qr0ojdAj'
-    _stats:
-      coreVersion: '13.346'
-    description: Dust of Tracelessness
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 13
-      - 13
-    type: text
-    weight: 1
-  - _id: EQtw3HhvFJiThWnR
-    _key: '!tables.results!bree7h1g8RFS7SAD.EQtw3HhvFJiThWnR'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Hiding
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 14
-      - 16
-    type: text
-    weight: 3
-  - _id: 48HSXxVZSbLz4ktZ
-    _key: '!tables.results!bree7h1g8RFS7SAD.48HSXxVZSbLz4ktZ'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Swimming
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 17
-      - 19
-    type: text
-    weight: 3
-  - _id: HlEuKgWHbVAxam05
-    _key: '!tables.results!bree7h1g8RFS7SAD.HlEuKgWHbVAxam05'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Tumbling
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 20
-      - 22
-    type: text
-    weight: 3
-  - _id: WI08iG3WAGjvLcL6
-    _key: '!tables.results!bree7h1g8RFS7SAD.WI08iG3WAGjvLcL6'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Vision
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 23
-      - 25
-    type: text
-    weight: 3
-  - _id: 4Shiq52B7Omm8FFE
-    _key: '!tables.results!bree7h1g8RFS7SAD.4Shiq52B7Omm8FFE'
-    _stats:
-      coreVersion: '13.346'
-    description: Nightdrops
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 26
-      - 27
-    type: text
-    weight: 2
-  - _id: 6RPsYChpPe7QMD9e
-    _key: '!tables.results!bree7h1g8RFS7SAD.6RPsYChpPe7QMD9e'
-    _stats:
-      coreVersion: '13.346'
-    description: Oil of Silence
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 28
-      - 28
-    type: text
-    weight: 1
-  - _id: AkneY6gcspi8c5qH
-    _key: '!tables.results!bree7h1g8RFS7SAD.AkneY6gcspi8c5qH'
-    _stats:
-      coreVersion: '13.346'
-    description: Silversheen
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 29
-      - 31
-    type: text
-    weight: 3
-  - _id: qTCjVyESm7gYm7pN
-    _key: '!tables.results!bree7h1g8RFS7SAD.qTCjVyESm7gYm7pN'
-    _stats:
-      coreVersion: '13.346'
-    description: Traveler's Any-Tool
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 32
-      - 32
-    type: text
-    weight: 1
-  - _id: uXKsSIHP4ZlvWst1
-    _key: '!tables.results!bree7h1g8RFS7SAD.uXKsSIHP4ZlvWst1'
-    _stats:
-      coreVersion: '13.346'
-    description: Bottle of Messages
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 33
-      - 34
-    type: text
-    weight: 2
-  - _id: KijaoYa8DMIqcA5C
-    _key: '!tables.results!bree7h1g8RFS7SAD.KijaoYa8DMIqcA5C'
-    _stats:
-      coreVersion: '13.346'
-    description: Feather Token (Bird)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 35
-      - 36
-    type: text
-    weight: 2
-  - _id: mgBK60liCIMAjST9
-    _key: '!tables.results!bree7h1g8RFS7SAD.mgBK60liCIMAjST9'
-    _stats:
-      coreVersion: '13.346'
-    description: Origami Swarm
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 37
-      - 37
-    type: text
-    weight: 1
-  - _id: 5sQlPqojV7BeJGW6
-    _key: '!tables.results!bree7h1g8RFS7SAD.5sQlPqojV7BeJGW6'
-    _stats:
-      coreVersion: '13.346'
-    description: Alluring Golden Apple
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 38
-      - 38
-    type: text
-    weight: 1
-  - _id: B6vEuxNvbKE8uAWq
-    _key: '!tables.results!bree7h1g8RFS7SAD.B6vEuxNvbKE8uAWq'
-    _stats:
-      coreVersion: '13.346'
-    description: Feather Token (Tree)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 39
-      - 39
-    type: text
-    weight: 1
-  - _id: dYZC2K1nWR7658o1
-    _key: '!tables.results!bree7h1g8RFS7SAD.dYZC2K1nWR7658o1'
-    _stats:
-      coreVersion: '13.346'
-    description: Key of Lock Jamming
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 40
-      - 40
-    type: text
-    weight: 1
-  - _id: pxjRR6Ax6xCdUDlq
-    _key: '!tables.results!bree7h1g8RFS7SAD.pxjRR6Ax6xCdUDlq'
-    _stats:
-      coreVersion: '13.346'
-    description: Feather Token (Swan Boat)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 41
-      - 42
-    type: text
-    weight: 2
-  - _id: gRZvSIz2RbRXxP2Q
-    _key: '!tables.results!bree7h1g8RFS7SAD.gRZvSIz2RbRXxP2Q'
-    _stats:
-      coreVersion: '13.346'
-    description: Animated Portrait
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 43
-      - 43
-    type: text
-    weight: 1
-  - _id: VPCx0j7op8eCV36f
-    _key: '!tables.results!bree7h1g8RFS7SAD.VPCx0j7op8eCV36f'
-    _stats:
-      coreVersion: '13.346'
-    description: Bottled Misfortune
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 44
-      - 44
-    type: text
-    weight: 1
-  - _id: Uel9wvIKEzx07JXx
-    _key: '!tables.results!bree7h1g8RFS7SAD.Uel9wvIKEzx07JXx'
-    _stats:
-      coreVersion: '13.346'
-    description: Elixir of Truth
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 45
-      - 46
-    type: text
-    weight: 2
-  - _id: Y3TYD8ocKlZvgND2
-    _key: '!tables.results!bree7h1g8RFS7SAD.Y3TYD8ocKlZvgND2'
-    _stats:
-      coreVersion: '13.346'
-    description: Feather Token (Whip)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 47
-      - 48
-    type: text
-    weight: 2
-  - _id: pxyBW1JOxD9oZgs5
-    _key: '!tables.results!bree7h1g8RFS7SAD.pxyBW1JOxD9oZgs5'
-    _stats:
-      coreVersion: '13.346'
-    description: Scabbard of Honing
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 49
-      - 51
-    type: text
-    weight: 3
-  - _id: XoWL6LObyE6vIjVD
-    _key: '!tables.results!bree7h1g8RFS7SAD.XoWL6LObyE6vIjVD'
-    _stats:
-      coreVersion: '13.346'
-    description: Seer's Tea
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 52
-      - 53
-    type: text
-    weight: 2
-  - _id: h22tsFk1C4KaJJUR
-    _key: '!tables.results!bree7h1g8RFS7SAD.h22tsFk1C4KaJJUR'
-    _stats:
-      coreVersion: '13.346'
-    description: Abjurant Salt
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 54
-      - 57
-    type: text
-    weight: 4
-  - _id: gJpaJtR1GuDv9D9S
-    _key: '!tables.results!bree7h1g8RFS7SAD.gJpaJtR1GuDv9D9S'
-    _stats:
-      coreVersion: '13.346'
-    description: Arrow Magnet
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 58
-      - 61
-    type: text
-    weight: 4
-  - _id: OetEJkmYWuteS0Ng
-    _key: '!tables.results!bree7h1g8RFS7SAD.OetEJkmYWuteS0Ng'
-    _stats:
-      coreVersion: '13.346'
-    description: Dust of Darkness
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 62
-      - 63
-    type: text
-    weight: 2
-  - _id: HY61ViNlBEJzupEO
-    _key: '!tables.results!bree7h1g8RFS7SAD.HY61ViNlBEJzupEO'
-    _stats:
-      coreVersion: '13.346'
-    description: Campfire Bead
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 64
-      - 69
-    type: text
-    weight: 6
-  - _id: ZabdAIy5jDfBliGZ
-    _key: '!tables.results!bree7h1g8RFS7SAD.ZabdAIy5jDfBliGZ'
-    _stats:
-      coreVersion: '13.346'
-    description: Archon's Torch
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 70
-      - 72
-    type: text
-    weight: 3
-  - _id: j5eTmjyHkZ5upEtq
-    _key: '!tables.results!bree7h1g8RFS7SAD.j5eTmjyHkZ5upEtq'
-    _stats:
-      coreVersion: '13.346'
-    description: Book of Extended Summoning (Lesser)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 73
-      - 75
-    type: text
-    weight: 3
-  - _id: cNjsZvvUfQJH1P1D
-    _key: '!tables.results!bree7h1g8RFS7SAD.cNjsZvvUfQJH1P1D'
-    _stats:
-      coreVersion: '13.346'
-    description: Iron Rope
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 76
-      - 79
-    type: text
-    weight: 4
-  - _id: tiLHCu8jM8LFi25j
-    _key: '!tables.results!bree7h1g8RFS7SAD.tiLHCu8jM8LFi25j'
-    _stats:
-      coreVersion: '13.346'
-    description: Snapleaf
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 80
-      - 83
-    type: text
-    weight: 4
-  - _id: scWyH6Qg47BTNvRQ
-    _key: '!tables.results!bree7h1g8RFS7SAD.scWyH6Qg47BTNvRQ'
-    _stats:
-      coreVersion: '13.346'
-    description: Bottled Yeti Fur
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 84
-      - 86
-    type: text
-    weight: 3
-  - _id: qxRIYBdsqkja2hPb
-    _key: '!tables.results!bree7h1g8RFS7SAD.qxRIYBdsqkja2hPb'
-    _stats:
-      coreVersion: '13.346'
-    description: Defoliant Polish
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 87
-      - 89
-    type: text
-    weight: 3
-  - _id: oZm5HoUrrFmjVb0L
-    _key: '!tables.results!bree7h1g8RFS7SAD.oZm5HoUrrFmjVb0L'
-    _stats:
-      coreVersion: '13.346'
-    description: Dust of Emulation
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 90
-      - 92
-    type: text
-    weight: 3
-  - _id: t8o5362GR5PnfmeY
-    _key: '!tables.results!bree7h1g8RFS7SAD.t8o5362GR5PnfmeY'
-    _stats:
-      coreVersion: '13.346'
-    description: Steadfast Gut-Stone
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 93
-      - 97
-    type: text
-    weight: 5
-  - _id: sM807iiND64v1UB3
-    _key: '!tables.results!bree7h1g8RFS7SAD.sM807iiND64v1UB3'
-    _stats:
-      coreVersion: '13.346'
-    description: Dust of Dryness
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 98
-      - 100
-    type: text
-    weight: 3
-  - _id: r5GLswOI8wYe3lU3
-    _key: '!tables.results!bree7h1g8RFS7SAD.r5GLswOI8wYe3lU3'
-    _stats:
-      coreVersion: '13.346'
-    description: Book of Extended Summoning (Lesser)
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 101
-      - 103
-    type: text
+    type: document
     weight: 3
   - _id: TmShyoLfJRpo67r6
     _key: '!tables.results!bree7h1g8RFS7SAD.TmShyoLfJRpo67r6'
     _stats:
       coreVersion: '13.346'
-    description: Anatomy Doll
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Anatomy Doll
     range:
-      - 104
-      - 104
+      - 4
+      - 4
     type: text
     weight: 1
   - _id: t6ahpQYNjUfCSYJC
     _key: '!tables.results!bree7h1g8RFS7SAD.t6ahpQYNjUfCSYJC'
     _stats:
       coreVersion: '13.346'
-    description: Bead of Newt Prevention
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bead of Newt Prevention
     range:
-      - 105
-      - 105
+      - 5
+      - 5
     type: text
     weight: 1
   - _id: GklYOcL9PLxQ8v8a
     _key: '!tables.results!bree7h1g8RFS7SAD.GklYOcL9PLxQ8v8a'
     _stats:
       coreVersion: '13.346'
-    description: Beast-Bond Brand
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Beast-Bond Brand
     range:
-      - 106
-      - 106
+      - 6
+      - 6
     type: text
     weight: 1
   - _id: K3NMr3ZfaaplyG3i
     _key: '!tables.results!bree7h1g8RFS7SAD.K3NMr3ZfaaplyG3i'
     _stats:
       coreVersion: '13.346'
-    description: Bookplate of Recall
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bookplate of Recall
     range:
-      - 107
-      - 107
+      - 7
+      - 7
     type: text
     weight: 1
   - _id: TCjPGKdczdjd4S2s
     _key: '!tables.results!bree7h1g8RFS7SAD.TCjPGKdczdjd4S2s'
     _stats:
       coreVersion: '13.346'
-    description: Boro Bead (1st)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Boro Bead (1st)
     range:
-      - 108
-      - 109
+      - 8
+      - 9
     type: text
     weight: 2
   - _id: laxEihRcsUJpWJol
     _key: '!tables.results!bree7h1g8RFS7SAD.laxEihRcsUJpWJol'
     _stats:
       coreVersion: '13.346'
-    description: Concealing Pocket
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Concealing Pocket
     range:
-      - 110
-      - 110
+      - 10
+      - 10
     type: text
     weight: 1
   - _id: 3998hdaKXGsdAq8B
     _key: '!tables.results!bree7h1g8RFS7SAD.3998hdaKXGsdAq8B'
     _stats:
       coreVersion: '13.346'
-    description: Dowsing Syrup
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dowsing Syrup
     range:
-      - 111
-      - 111
+      - 11
+      - 11
     type: text
     weight: 1
   - _id: kYSFSOwGP30rXGxk
     _key: '!tables.results!bree7h1g8RFS7SAD.kYSFSOwGP30rXGxk'
     _stats:
       coreVersion: '13.346'
-    description: Incense of Transcendence
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Incense of Transcendence
     range:
-      - 112
-      - 112
+      - 12
+      - 12
     type: text
     weight: 1
   - _id: pLAwHJcENS8SeRlJ
     _key: '!tables.results!bree7h1g8RFS7SAD.pLAwHJcENS8SeRlJ'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (1st)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Page of Spell Knowledge (1st)
     range:
-      - 113
-      - 114
+      - 13
+      - 14
     type: text
     weight: 2
   - _id: UadwLcH8j3kjuSIj
     _key: '!tables.results!bree7h1g8RFS7SAD.UadwLcH8j3kjuSIj'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (1st)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Pearl of Power (1st)
     range:
-      - 115
-      - 117
+      - 15
+      - 17
     type: text
     weight: 3
   - _id: RAZSGoZOWevGn3wj
     _key: '!tables.results!bree7h1g8RFS7SAD.RAZSGoZOWevGn3wj'
     _stats:
       coreVersion: '13.346'
-    description: Preserving Flask (1st)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Preserving Flask (1st)
     range:
-      - 118
-      - 118
+      - 18
+      - 18
     type: text
     weight: 1
   - _id: eIaBXhbKKFDlq1ZO
     _key: '!tables.results!bree7h1g8RFS7SAD.eIaBXhbKKFDlq1ZO'
     _stats:
       coreVersion: '13.346'
-    description: Pyxes of Redirected Focus
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Pyxes of Redirected Focus
     range:
-      - 119
-      - 120
+      - 19
+      - 20
     type: text
     weight: 2
   - _id: zQJismhefVPizQ5M
     _key: '!tables.results!bree7h1g8RFS7SAD.zQJismhefVPizQ5M'
     _stats:
       coreVersion: '13.346'
-    description: Salve of Slipperiness
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Salve of Slipperiness
     range:
-      - 121
-      - 122
+      - 21
+      - 22
     type: text
     weight: 2
   - _id: v7t22TDxqXFNhFdd
     _key: '!tables.results!bree7h1g8RFS7SAD.v7t22TDxqXFNhFdd'
     _stats:
       coreVersion: '13.346'
-    description: Wasp Nest of Swarming
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wasp Nest of Swarming
     range:
-      - 123
-      - 123
+      - 23
+      - 23
     type: text
     weight: 1
   - _id: WUT7cEgtZTS1RJzL
     _key: '!tables.results!bree7h1g8RFS7SAD.WUT7cEgtZTS1RJzL'
     _stats:
       coreVersion: '13.346'
-    description: Elixir of Fire Breath
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Elixir of Fire Breath
     range:
-      - 124
-      - 126
+      - 24
+      - 26
     type: text
     weight: 3
   - _id: A4plvE9IKHdiZJhi
     _key: '!tables.results!bree7h1g8RFS7SAD.A4plvE9IKHdiZJhi'
     _stats:
       coreVersion: '13.346'
-    description: Grave Salt
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Grave Salt
     range:
-      - 127
-      - 127
+      - 27
+      - 27
     type: text
     weight: 1
   - _id: a4k6cuNYbBUelvgO
     _key: '!tables.results!bree7h1g8RFS7SAD.a4k6cuNYbBUelvgO'
     _stats:
       coreVersion: '13.346'
-    description: Pipes of the Sewers
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Pipes of the Sewers
     range:
-      - 128
-      - 129
+      - 28
+      - 29
     type: text
     weight: 2
   - _id: qXJkCJMq6h2SNPFm
     _key: '!tables.results!bree7h1g8RFS7SAD.qXJkCJMq6h2SNPFm'
     _stats:
       coreVersion: '13.346'
-    description: Dust of Illusion
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dust of Illusion
     range:
-      - 130
-      - 131
+      - 30
+      - 31
     type: text
     weight: 2
   - _id: 1Zvlk8KMYf5q8ZJ0
     _key: '!tables.results!bree7h1g8RFS7SAD.1Zvlk8KMYf5q8ZJ0'
     _stats:
       coreVersion: '13.346'
-    description: Goblin Skull Bomb
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Goblin Skull Bomb
     range:
-      - 132
-      - 133
+      - 32
+      - 33
     type: text
     weight: 2
   - _id: VfYURgZu6GpCuZyU
     _key: '!tables.results!bree7h1g8RFS7SAD.VfYURgZu6GpCuZyU'
     _stats:
       coreVersion: '13.346'
-    description: Elixir of Dragon Breath
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Elixir of Dragon Breath
     range:
-      - 134
-      - 135
+      - 34
+      - 35
     type: text
     weight: 2
   - _id: RkG6UQ3RsTIOLOPT
     _key: '!tables.results!bree7h1g8RFS7SAD.RkG6UQ3RsTIOLOPT'
     _stats:
       coreVersion: '13.346'
-    description: Bookmark of Deception
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bookmark of Deception
     range:
-      - 136
-      - 136
+      - 36
+      - 36
     type: text
     weight: 1
   - _id: 4qgDwQDbJ5SB8hOk
     _key: '!tables.results!bree7h1g8RFS7SAD.4qgDwQDbJ5SB8hOk'
     _stats:
       coreVersion: '13.346'
-    description: Word Bottle
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Word Bottle
     range:
-      - 137
-      - 137
+      - 37
+      - 37
     type: text
     weight: 1
   - _id: jvRsAA02olc11qLY
     _key: '!tables.results!bree7h1g8RFS7SAD.jvRsAA02olc11qLY'
     _stats:
       coreVersion: '13.346'
-    description: Dust of Acid Consumption
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dust of Acid Consumption
     range:
-      - 138
-      - 138
+      - 38
+      - 38
     type: text
     weight: 1
   - _id: AEgZQQefuuZBNIzu
     _key: '!tables.results!bree7h1g8RFS7SAD.AEgZQQefuuZBNIzu'
     _stats:
       coreVersion: '13.346'
-    description: Dust of Appearance
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dust of Appearance
     range:
-      - 139
-      - 140
+      - 39
+      - 40
     type: text
     weight: 2
   - _id: jS7f1OafHKYoneIS
     _key: '!tables.results!bree7h1g8RFS7SAD.jS7f1OafHKYoneIS'
     _stats:
       coreVersion: '13.346'
-    description: Efficient Quiver
+    documentUuid: Compendium.pf1.items.Item.KjehdvYS9zI7rtDV
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Efficient Quiver
     range:
-      - 141
-      - 142
-    type: text
+      - 41
+      - 42
+    type: document
     weight: 2
   - _id: PUJKjqHPpHketUS9
     _key: '!tables.results!bree7h1g8RFS7SAD.PUJKjqHPpHketUS9'
     _stats:
       coreVersion: '13.346'
-    description: Pipes of Sounding
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Pipes of Sounding
     range:
-      - 143
-      - 143
+      - 43
+      - 43
     type: text
     weight: 1
   - _id: bfrnFlE1LEHRmyPv
     _key: '!tables.results!bree7h1g8RFS7SAD.bfrnFlE1LEHRmyPv'
     _stats:
       coreVersion: '13.346'
-    description: Scabbard of Vigor
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scabbard of Vigor
     range:
-      - 144
-      - 144
+      - 44
+      - 44
     type: text
     weight: 1
   - _id: FUG7Ph8IRGCDjOgn
     _key: '!tables.results!bree7h1g8RFS7SAD.FUG7Ph8IRGCDjOgn'
     _stats:
       coreVersion: '13.346'
-    description: Agile Alpenstock
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Agile Alpenstock
     range:
-      - 145
-      - 145
+      - 45
+      - 45
     type: text
     weight: 1
   - _id: qPoYtYdOecO2hiq5
     _key: '!tables.results!bree7h1g8RFS7SAD.qPoYtYdOecO2hiq5'
     _stats:
       coreVersion: '13.346'
-    description: Blood Reservoir of Physical Prowess
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Blood Reservoir of Physical Prowess
     range:
-      - 146
-      - 146
+      - 46
+      - 46
     type: text
     weight: 1
   - _id: jOD3yvQQIU4DZ6p2
     _key: '!tables.results!bree7h1g8RFS7SAD.jOD3yvQQIU4DZ6p2'
     _stats:
       coreVersion: '13.346'
-    description: Clamor Box
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Clamor Box
     range:
-      - 147
-      - 147
+      - 47
+      - 47
     type: text
     weight: 1
   - _id: VDbv1xlKvQrLSdkL
     _key: '!tables.results!bree7h1g8RFS7SAD.VDbv1xlKvQrLSdkL'
     _stats:
       coreVersion: '13.346'
-    description: Dry Load Powder Horn
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dry Load Powder Horn
     range:
-      - 148
-      - 148
+      - 48
+      - 48
     type: text
     weight: 1
   - _id: QrM5FthbozxjITuB
     _key: '!tables.results!bree7h1g8RFS7SAD.QrM5FthbozxjITuB'
     _stats:
       coreVersion: '13.346'
-    description: Goblin Fire Drum (Normal)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Goblin Fire Drum (Normal)
     range:
-      - 149
-      - 149
+      - 49
+      - 49
     type: text
     weight: 1
   - _id: tOoODxHzUxiF0GhO
     _key: '!tables.results!bree7h1g8RFS7SAD.tOoODxHzUxiF0GhO'
     _stats:
       coreVersion: '13.346'
-    description: Handy Haversack
+    documentUuid: Compendium.pf1.items.Item.PjbUBvxyqsugkbcf
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Handy Haversack
     range:
-      - 150
-      - 151
-    type: text
+      - 50
+      - 51
+    type: document
     weight: 2
   - _id: Qq60emZ1rLsSb2DG
     _key: '!tables.results!bree7h1g8RFS7SAD.Qq60emZ1rLsSb2DG'
     _stats:
       coreVersion: '13.346'
-    description: Horn of Fog
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Horn of Fog
     range:
-      - 152
-      - 153
+      - 52
+      - 53
     type: text
     weight: 2
   - _id: wNeCs9uIUCXulLsd
     _key: '!tables.results!bree7h1g8RFS7SAD.wNeCs9uIUCXulLsd'
     _stats:
       coreVersion: '13.346'
-    description: Iron Spike of Safe Passage
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Iron Spike of Safe Passage
     range:
-      - 154
-      - 154
+      - 54
+      - 54
     type: text
     weight: 1
   - _id: h8A3t2nNPoCnkzdB
     _key: '!tables.results!bree7h1g8RFS7SAD.h8A3t2nNPoCnkzdB'
     _stats:
       coreVersion: '13.346'
-    description: Knight's Pennon (Honor)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Knight's Pennon (Honor)
     range:
-      - 155
-      - 155
+      - 55
+      - 55
     type: text
     weight: 1
   - _id: ydk5QBAq0ToyMTDE
     _key: '!tables.results!bree7h1g8RFS7SAD.ydk5QBAq0ToyMTDE'
     _stats:
       coreVersion: '13.346'
-    description: Volatile Vaporizer (1st)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Volatile Vaporizer (1st)
     range:
-      - 156
-      - 159
+      - 56
+      - 59
     type: text
     weight: 4
   - _id: jqUbw4RMLXSv7R4A
     _key: '!tables.results!bree7h1g8RFS7SAD.jqUbw4RMLXSv7R4A'
     _stats:
       coreVersion: '13.346'
-    description: Elemental Gem
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Elemental Gem
     range:
-      - 160
-      - 162
+      - 60
+      - 62
     type: text
     weight: 3
   - _id: dG4f6T7wbgGb0Gn8
     _key: '!tables.results!bree7h1g8RFS7SAD.dG4f6T7wbgGb0Gn8'
     _stats:
       coreVersion: '13.346'
-    description: Flying Ointment
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Flying Ointment
     range:
-      - 163
-      - 164
+      - 63
+      - 64
     type: text
     weight: 2
   - _id: slJWf34gqskGdWwF
     _key: '!tables.results!bree7h1g8RFS7SAD.slJWf34gqskGdWwF'
     _stats:
       coreVersion: '13.346'
-    description: Sovereign Glue
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Sovereign Glue
     range:
-      - 165
-      - 165
+      - 65
+      - 65
     type: text
     weight: 1
   - _id: loI8wewSO1RMSNWy
     _key: '!tables.results!bree7h1g8RFS7SAD.loI8wewSO1RMSNWy'
     _stats:
       coreVersion: '13.346'
-    description: Apple of Eternal Sleep
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Apple of Eternal Sleep
     range:
-      - 166
-      - 166
+      - 66
+      - 66
     type: text
     weight: 1
   - _id: pZYoKp9yKFr2iG7S
     _key: '!tables.results!bree7h1g8RFS7SAD.pZYoKp9yKFr2iG7S'
     _stats:
       coreVersion: '13.346'
-    description: Bag of Holding (Type I)
+    documentUuid: Compendium.pf1.items.Item.K1PJo4dWwVcYbTp7
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bag of Holding (Type I)
     range:
-      - 167
-      - 168
-    type: text
+      - 67
+      - 68
+    type: document
     weight: 2
   - _id: KvNmNlVxWfIgi6jb
     _key: '!tables.results!bree7h1g8RFS7SAD.KvNmNlVxWfIgi6jb'
     _stats:
       coreVersion: '13.346'
-    description: Candle of Truth
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Candle of Truth
     range:
-      - 169
-      - 169
+      - 69
+      - 69
     type: text
     weight: 1
   - _id: HpAZaIBXjM2yMqlH
     _key: '!tables.results!bree7h1g8RFS7SAD.HpAZaIBXjM2yMqlH'
     _stats:
       coreVersion: '13.346'
-    description: Hexing Doll
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Hexing Doll
     range:
-      - 170
-      - 170
+      - 70
+      - 70
     type: text
     weight: 1
   - _id: FSfvNcP3ezeKQx0F
     _key: '!tables.results!bree7h1g8RFS7SAD.FSfvNcP3ezeKQx0F'
     _stats:
       coreVersion: '13.346'
-    description: Stone of Alarm
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Stone of Alarm
     range:
-      - 171
-      - 172
+      - 71
+      - 72
     type: text
     weight: 2
   - _id: F5cZymr72sD52fSq
     _key: '!tables.results!bree7h1g8RFS7SAD.F5cZymr72sD52fSq'
     _stats:
       coreVersion: '13.346'
-    description: Book of Extended Summoning (Standard)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Book of Extended Summoning (Standard)
     range:
-      - 173
-      - 173
+      - 73
+      - 73
     type: text
     weight: 1
   - _id: Frvsdgl06mgqyZfS
     _key: '!tables.results!bree7h1g8RFS7SAD.Frvsdgl06mgqyZfS'
     _stats:
       coreVersion: '13.346'
-    description: Bead of Force
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bead of Force
     range:
-      - 174
-      - 177
+      - 74
+      - 77
     type: text
     weight: 4
   - _id: 1y70PNwhCAmrFZOY
     _key: '!tables.results!bree7h1g8RFS7SAD.1y70PNwhCAmrFZOY'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of Brewing
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cauldron of Brewing
     range:
-      - 178
-      - 178
+      - 78
+      - 78
     type: text
     weight: 1
   - _id: G1tRasGyyxM9nL4B
     _key: '!tables.results!bree7h1g8RFS7SAD.G1tRasGyyxM9nL4B'
     _stats:
       coreVersion: '13.346'
-    description: Chime of Opening
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Chime of Opening
     range:
-      - 179
-      - 180
+      - 79
+      - 80
     type: text
     weight: 2
   - _id: 08mys9IgQp4J72oG
     _key: '!tables.results!bree7h1g8RFS7SAD.08mys9IgQp4J72oG'
     _stats:
       coreVersion: '13.346'
-    description: Philter of Love
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Philter of Love
     range:
-      - 181
-      - 181
+      - 81
+      - 81
     type: text
     weight: 1
   - _id: rztX14QF6DIBUbmR
     _key: '!tables.results!bree7h1g8RFS7SAD.rztX14QF6DIBUbmR'
     _stats:
       coreVersion: '13.346'
-    description: Rope of Climbing
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Rope of Climbing
     range:
-      - 182
-      - 186
+      - 82
+      - 86
     type: text
     weight: 5
   - _id: Dmp1aPLNGfL5jQOU
     _key: '!tables.results!bree7h1g8RFS7SAD.Dmp1aPLNGfL5jQOU'
     _stats:
       coreVersion: '13.346'
-    description: Volatile Vaporizer (2nd)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Volatile Vaporizer (2nd)
     range:
-      - 187
-      - 188
+      - 87
+      - 88
     type: text
     weight: 2
   - _id: mMXBTcuOkK6rbM92
     _key: '!tables.results!bree7h1g8RFS7SAD.mMXBTcuOkK6rbM92'
     _stats:
       coreVersion: '13.346'
-    description: Shroud of Disintegration
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Shroud of Disintegration
     range:
-      - 189
-      - 189
+      - 89
+      - 89
     type: text
     weight: 1
   - _id: NgJjnASGpgKd9GVy
     _key: '!tables.results!bree7h1g8RFS7SAD.NgJjnASGpgKd9GVy'
     _stats:
       coreVersion: '13.346'
-    description: Bag of Tricks (Gray)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bag of Tricks (Gray)
     range:
-      - 190
-      - 192
+      - 90
+      - 92
     type: text
     weight: 3
   - _id: qDKVXqFVAhPRMdLB
     _key: '!tables.results!bree7h1g8RFS7SAD.qDKVXqFVAhPRMdLB'
     _stats:
       coreVersion: '13.346'
-    description: Dust of Disappearance
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dust of Disappearance
     range:
-      - 193
-      - 195
+      - 93
+      - 95
     type: text
     weight: 3
   - _id: mAUhpDIkLJXNW3et
     _key: '!tables.results!bree7h1g8RFS7SAD.mAUhpDIkLJXNW3et'
     _stats:
       coreVersion: '13.346'
-    description: Dust of Weighty Burdens
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dust of Weighty Burdens
     range:
-      - 196
-      - 196
+      - 96
+      - 96
     type: text
     weight: 1
   - _id: WpRkhC9ZZ9ZMMln2
     _key: '!tables.results!bree7h1g8RFS7SAD.WpRkhC9ZZ9ZMMln2'
     _stats:
       coreVersion: '13.346'
-    description: Noble's Vigilant Pillbox
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Noble's Vigilant Pillbox
     range:
-      - 197
-      - 197
+      - 97
+      - 97
     type: text
     weight: 1
   - _id: nffLYSmOnO2dWmoz
     _key: '!tables.results!bree7h1g8RFS7SAD.nffLYSmOnO2dWmoz'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Silver Raven)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Figurine of Wondrous Power (Silver Raven)
     range:
-      - 198
-      - 199
+      - 98
+      - 99
     type: text
     weight: 2
   - _id: Y2BJlripHZJdfyxB
     _key: '!tables.results!bree7h1g8RFS7SAD.Y2BJlripHZJdfyxB'
     _stats:
       coreVersion: '13.346'
-    description: Volatile Vaporizer (3rd)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Volatile Vaporizer (3rd)
     range:
-      - 200
-      - 200
+      - 100
+      - 100
     type: text
     weight: 1
 sort: 0

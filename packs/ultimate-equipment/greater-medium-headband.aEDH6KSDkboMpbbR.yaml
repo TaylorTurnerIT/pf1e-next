@@ -2,10 +2,9 @@ _id: aEDH6KSDkboMpbbR
 _key: '!tables!aEDH6KSDkboMpbbR'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Headband
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!aEDH6KSDkboMpbbR.1wX9jok9OZRgn3j8'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Arcane Energy
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Arcane Energy
     range:
       - 1
       - 30
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!aEDH6KSDkboMpbbR.UNLkdMmjUkpY4w1W'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Counterspelling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Counterspelling
     range:
       - 31
       - 70
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!aEDH6KSDkboMpbbR.XqQa3LMQUZVGuOXd'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Knucklebones
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Knucklebones
     range:
       - 71
       - 100

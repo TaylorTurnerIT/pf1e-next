@@ -2,10 +2,9 @@ _id: pWas4Fgsqgm01OIK
 _key: '!tables!pWas4Fgsqgm01OIK'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Wrists
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.sNV4Pvb3ZdmLlPUk'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.KZXBvLHJCuiZKXBH
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +2
     range:
       - 1
       - 27
-    type: text
+    type: document
     weight: 27
   - _id: C134FqFfXNFi5Nel
     _key: '!tables.results!pWas4Fgsqgm01OIK.C134FqFfXNFi5Nel'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Falcon's Aim
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of Falcon's Aim
     range:
       - 28
       - 28
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.zkdafCTGBexPACh0'
     _stats:
       coreVersion: '13.346'
-    description: Inquisitor's Bastion Vambraces
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Inquisitor's Bastion Vambraces
     range:
       - 29
       - 38
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.2aO4djwFRXumP8Z7'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Archery, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of Archery, Lesser
     range:
       - 39
       - 65
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.RCIckO1r63IqKvNc'
     _stats:
       coreVersion: '13.346'
-    description: Spellguard Bracers
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spellguard Bracers
     range:
       - 66
       - 68
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.0MYbrkULLToUNMXB'
     _stats:
       coreVersion: '13.346'
-    description: Bonebreaker Gauntlets
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bonebreaker Gauntlets
     range:
       - 69
       - 71
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.F0yQ5elRAmV0gbeX'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of Defense
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vambraces of Defense
     range:
       - 72
       - 81
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.EABKsWsqCyqtqiX3'
     _stats:
       coreVersion: '13.346'
-    description: Verdant Vine
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Verdant Vine
     range:
       - 82
       - 98
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.Gwus3yyTF0AYxOAL'
     _stats:
       coreVersion: '13.346'
-    description: Longarm Bracers
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Longarm Bracers
     range:
       - 99
       - 99
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!pWas4Fgsqgm01OIK.IMqtvsJcoTNZJwPu'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of the Glib Entertainer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of the Glib Entertainer
     range:
       - 100
       - 100

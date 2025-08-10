@@ -2,10 +2,9 @@ _id: PsQiiIpx8B3PHcOf
 _key: '!tables!PsQiiIpx8B3PHcOf'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d203
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 3 Potions and Oils
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.muOUuFgBMQk1dmPb'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Cure Serious Wounds
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.norn02g8zdsspf2j]
     range:
       - 1
       - 6
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.SrZ5QTtmpGqVfWWB'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Dispel Magic
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.gmgwyjfpeuuc4t4o]
     range:
       - 7
       - 10
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.1a7bQFZUhyfYWM2C'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Displacement
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.r190q9zxmei82lmv]
     range:
       - 11
       - 14
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.6udpUlJ4a2TUKAgf'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Fly
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.7d6sv5ecvi7kho3m]
     range:
       - 15
       - 20
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.h05fzCQht7j3gv67'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Gaseous Form
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.mqdoexj35atgqafn]
     range:
       - 21
       - 25
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.H64qKzlO3cb4ShCt'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Good Hope
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.rgd5v3llwoptwcdb]
     range:
       - 26
       - 29
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.vxwDoA9THuQx78Iu'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Haste
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.s9amdo5398alb5p0]
     range:
       - 30
       - 35
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.rCNdz3jcZxYCkKdN'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Heroism
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.vqfrp8t0c1lw1jna]
     range:
       - 36
       - 40
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.z6FRrLFNbzNAUnjI'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Keen Edge
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.bbrkkjmgo5kof6gn]
     range:
       - 41
       - 44
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.RMgsfozmpN1vOAT9'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Magic Fang, Greater
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.bgtmki0xl4xl4y91]
     range:
       - 45
       - 48
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.G1su5noKWhlZTiaz'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Magic Vestment
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.73han2zqxg59u18g]
     range:
       - 49
       - 52
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.dHxzPsEHRrdUXCVv'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Neutralize Poison
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.6l904edkt8jv9jor]
     range:
       - 53
       - 57
@@ -157,9 +156,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.QdcFzrVuuQ61MLKd'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Energy, Acid
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      Energy}, Acid
     range:
       - 58
       - 60
@@ -169,9 +170,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.o0t5F1IQvtXWcdyg'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Energy, Cold
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      Energy}, Cold
     range:
       - 61
       - 63
@@ -181,9 +184,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.qmnPmhQMf19xrstm'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Energy, Electricity
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      Energy}, Electricity
     range:
       - 64
       - 66
@@ -193,9 +198,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.0uWC8CpgZrksN0Ys'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Energy, Fire
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      Energy}, Fire
     range:
       - 67
       - 69
@@ -205,9 +212,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.VwEwEhixRXxO275W'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Energy, Sonic
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.1vh2ewwvzvxunoxk]{Protection from
+      Energy}, Sonic
     range:
       - 70
       - 71
@@ -217,9 +226,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.5NPEDkDFZhA4bxCU'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Rage
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.8u1xa5javcxc6szk]
     range:
       - 72
       - 74
@@ -229,9 +238,11 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.7DaXpUjfcNjsIxb8'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Remove Blindness/Deafness
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.kundr7ekztiqml5t]{Remove
+      Blindness/Deafness}
     range:
       - 75
       - 77
@@ -241,9 +252,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.gK7iqd76uoaWz7u4'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Remove Curse
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.o87h8gjxevcbztgd]
     range:
       - 78
       - 81
@@ -253,9 +264,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.GOFdUuK0DQhBqs8G'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Remove Disease
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ocbjt6z7amc3yn8w]
     range:
       - 82
       - 86
@@ -265,9 +276,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.p7BlAscAV6kjFh0m'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Tongues
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.m1rmcpcaixcpz9ib]
     range:
       - 87
       - 91
@@ -277,9 +288,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.NVxBpWz6UPSZZHX7'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Water Breathing
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.7m5us8d4a9lwh1ap]
     range:
       - 92
       - 96
@@ -289,9 +300,9 @@ results:
     _key: '!tables.results!PsQiiIpx8B3PHcOf.DlcgMoqA4yMIIETw'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Water Walk
+    description: <p>Level 3</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.g2obld7y0lpyztes]
     range:
       - 97
       - 100

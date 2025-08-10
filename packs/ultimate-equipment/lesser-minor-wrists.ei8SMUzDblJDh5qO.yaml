@@ -2,10 +2,9 @@ _id: ei8SMUzDblJDh5qO
 _key: '!tables!ei8SMUzDblJDh5qO'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Wrists
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.g3GekFOZFUPZuJc4'
     _stats:
       coreVersion: '13.346'
-    description: Sleeves of Many Garments
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sleeves of Many Garments
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.WqGClBNmuxMWD9O0'
     _stats:
       coreVersion: '13.346'
-    description: Armbands of the Brawler
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Armbands of the Brawler
     range:
       - 11
       - 20
@@ -35,19 +34,20 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.A5pc6tVdJRPdmhfg'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +1
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.w7NKnt0TAYj17XSK
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +1
     range:
       - 21
       - 48
-    type: text
+    type: document
     weight: 28
   - _id: bQo0Jb5FLCSBZ8at
     _key: '!tables.results!ei8SMUzDblJDh5qO.bQo0Jb5FLCSBZ8at'
     _stats:
       coreVersion: '13.346'
-    description: Burglar's Bracers
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Burglar's Bracers
     range:
       - 49
       - 63
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.xA3ofHWcRy9Jywph'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Steadiness
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bracers of Steadiness
     range:
       - 64
       - 91
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.CVpXT4eD7e3U6uyk'
     _stats:
       coreVersion: '13.346'
-    description: Manacles of Cooperation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Manacles of Cooperation
     range:
       - 92
       - 96
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!ei8SMUzDblJDh5qO.7lrqNdcIj0MAcJlT'
     _stats:
       coreVersion: '13.346'
-    description: Shackles of Compliance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shackles of Compliance
     range:
       - 97
       - 100

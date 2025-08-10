@@ -1,0 +1,35 @@
+_id: 2aBNIMxi4E0oy4bI
+_key: '!tables!2aBNIMxi4E0oy4bI'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 3 Wands
+replacement: true
+results:
+  - _id: 5UII2ixmgBHwqr0y
+    _key: '!tables.results!2aBNIMxi4E0oy4bI.5UII2ixmgBHwqr0y'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dB3WvGIjmNmuI0kP
+    img: icons/svg/d20-black.svg
+    name: Common Level 3 Wands
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: Zpn8cayuaJYBBdGp
+    _key: '!tables.results!2aBNIMxi4E0oy4bI.Zpn8cayuaJYBBdGp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tQ3dzkGqsrzhzHKl
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Wands
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

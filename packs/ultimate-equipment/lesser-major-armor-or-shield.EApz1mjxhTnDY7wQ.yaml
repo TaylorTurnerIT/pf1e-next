@@ -1,0 +1,145 @@
+_id: EApz1mjxhTnDY7wQ
+_key: '!tables!EApz1mjxhTnDY7wQ'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Major Armor or Shield
+replacement: true
+results:
+  - _id: D5kNm2MHxXqgRg5G
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.D5kNm2MHxXqgRg5G'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+3'
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: HYITcbsZlD0K8GFP
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.HYITcbsZlD0K8GFP'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+4'
+    range:
+      - 11
+      - 22
+    type: text
+    weight: 12
+  - _id: X5IVCvcwy7uH1UzT
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.X5IVCvcwy7uH1UzT'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+3, with one +1 special ability:'
+    range:
+      - 57
+      - 68
+    type: text
+    weight: 12
+  - _id: 2quSN1SduTUhZJtg
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.2quSN1SduTUhZJtg'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+4, with one +1 special ability:'
+    range:
+      - 69
+      - 80
+    type: text
+    weight: 12
+  - _id: AS8mTJhA0AodIhsX
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.AS8mTJhA0AodIhsX'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]{+2
+      Armor Special
+      Abilities}</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]{+2
+      Shield Special Abilities}</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+2, with one +2 special ability:'
+    range:
+      - 45
+      - 56
+    type: text
+    weight: 12
+  - _id: 1DuehwZWhOdU6S13
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.1DuehwZWhOdU6S13'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]{+2
+      Armor Special
+      Abilities}</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]{+2
+      Shield Special Abilities}</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +2 special ability:'
+    range:
+      - 23
+      - 32
+    type: text
+    weight: 10
+  - _id: prp3LT2J4FKUuOGZ
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.prp3LT2J4FKUuOGZ'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.qYIEE5rBdKRQsnVt]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.z5z0iTlGLlsHonWE]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +3 special ability:'
+    range:
+      - 33
+      - 44
+    type: text
+    weight: 12
+  - _id: paxAfQjMZzfgjaZv
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.paxAfQjMZzfgjaZv'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.V2ldcZlI0YWWBbGY
+    img: icons/svg/d20-black.svg
+    name: Lesser Major Specific Armors
+    range:
+      - 81
+      - 90
+    type: document
+    weight: 10
+  - _id: PEj6cLVjcONZBDXn
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.PEj6cLVjcONZBDXn'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.P79FCi5Obad1ZVFw
+    img: icons/svg/d20-black.svg
+    name: Lesser Major Specific Shields
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+  - _id: 5j6umbO6xvYkZYQ8
+    _key: '!tables.results!EApz1mjxhTnDY7wQ.5j6umbO6xvYkZYQ8'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.i25Wu61kmajuCMk4
+    img: icons/svg/d20-black.svg
+    name: Armor or Shield
+    range:
+      - 1
+      - 80
+    type: document
+    weight: 80
+sort: 0

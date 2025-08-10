@@ -1,0 +1,1149 @@
+_id: WTAcq21qZgWhy0av
+_key: '!tables!WTAcq21qZgWhy0av'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Intelligent Item Personality Quirks
+replacement: true
+results:
+  - _id: cGijhmSWRKzBnwWf
+    _key: '!tables.results!WTAcq21qZgWhy0av.cGijhmSWRKzBnwWf'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Always agrees with people, but changes its mind quickly
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: qFX64Is8Wce5cNkY
+    _key: '!tables.results!WTAcq21qZgWhy0av.qFX64Is8Wce5cNkY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is very noisy about treasure
+    range:
+      - 2
+      - 2
+    type: text
+    weight: 1
+  - _id: gjGp4psSWZozFoWv
+    _key: '!tables.results!WTAcq21qZgWhy0av.gjGp4psSWZozFoWv'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Act mysteriously and answers questions poetically
+    range:
+      - 3
+      - 3
+    type: text
+    weight: 1
+  - _id: rcyhoGZqG1lB9huO
+    _key: '!tables.results!WTAcq21qZgWhy0av.rcyhoGZqG1lB9huO'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Doesn’t like new people
+    range:
+      - 4
+      - 4
+    type: text
+    weight: 1
+  - _id: XNGUWPMnKFxe96Cw
+    _key: '!tables.results!WTAcq21qZgWhy0av.XNGUWPMnKFxe96Cw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Makes token bets about minor things
+    range:
+      - 5
+      - 5
+    type: text
+    weight: 1
+  - _id: amKpscOOb0GGIMUN
+    _key: '!tables.results!WTAcq21qZgWhy0av.amKpscOOb0GGIMUN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Refers to itself in the third person
+    range:
+      - 6
+      - 6
+    type: text
+    weight: 1
+  - _id: sRcpcsY5XPKKnDnI
+    _key: '!tables.results!WTAcq21qZgWhy0av.sRcpcsY5XPKKnDnI'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bargains for the use of some of its powers
+    range:
+      - 7
+      - 7
+    type: text
+    weight: 1
+  - _id: DscAjOUiapdCI19x
+    _key: '!tables.results!WTAcq21qZgWhy0av.DscAjOUiapdCI19x'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly asks how things taste and smell
+    range:
+      - 8
+      - 8
+    type: text
+    weight: 1
+  - _id: UFLyhtNCryxeRHem
+    _key: '!tables.results!WTAcq21qZgWhy0av.UFLyhtNCryxeRHem'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Yells when it is excited
+    range:
+      - 9
+      - 9
+    type: text
+    weight: 1
+  - _id: ayoVw2Fsvk61Lizm
+    _key: '!tables.results!WTAcq21qZgWhy0av.ayoVw2Fsvk61Lizm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Know-it-all
+    range:
+      - 10
+      - 10
+    type: text
+    weight: 1
+  - _id: WYRI5SEQnlVaQWsU
+    _key: '!tables.results!WTAcq21qZgWhy0av.WYRI5SEQnlVaQWsU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is polite but obviously insincere
+    range:
+      - 11
+      - 11
+    type: text
+    weight: 1
+  - _id: lzC8qy0s7MqQxNrE
+    _key: '!tables.results!WTAcq21qZgWhy0av.lzC8qy0s7MqQxNrE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly apologizes as a verbal tic
+    range:
+      - 12
+      - 12
+    type: text
+    weight: 1
+  - _id: MUMu6bjzKDFUrGjo
+    _key: '!tables.results!WTAcq21qZgWhy0av.MUMu6bjzKDFUrGjo'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Makes a lot of threats it cannot back up
+    range:
+      - 13
+      - 13
+    type: text
+    weight: 1
+  - _id: AZwAHpB1ighMUiT6
+    _key: '!tables.results!WTAcq21qZgWhy0av.AZwAHpB1ighMUiT6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Very mellow; advises people to take a philosophical approach to both
+      success and failure
+    range:
+      - 14
+      - 14
+    type: text
+    weight: 1
+  - _id: XF0RvEsUWFwd9vYM
+    _key: '!tables.results!WTAcq21qZgWhy0av.XF0RvEsUWFwd9vYM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Says as little as possible
+    range:
+      - 15
+      - 15
+    type: text
+    weight: 1
+  - _id: N7QSQjDdI0j22WXh
+    _key: '!tables.results!WTAcq21qZgWhy0av.N7QSQjDdI0j22WXh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Snickers or laughs at the misfortunes of others
+    range:
+      - 16
+      - 16
+    type: text
+    weight: 1
+  - _id: VfzjrXIjyihWj4rV
+    _key: '!tables.results!WTAcq21qZgWhy0av.VfzjrXIjyihWj4rV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Calls people by the wrong name, though often consistently
+    range:
+      - 17
+      - 17
+    type: text
+    weight: 1
+  - _id: 0iIKp9b1lVgOovYr
+    _key: '!tables.results!WTAcq21qZgWhy0av.0iIKp9b1lVgOovYr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Prays a lot
+    range:
+      - 18
+      - 18
+    type: text
+    weight: 1
+  - _id: eX1lTmD922suneik
+    _key: '!tables.results!WTAcq21qZgWhy0av.eX1lTmD922suneik'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is quick to praise people even for little things
+    range:
+      - 19
+      - 19
+    type: text
+    weight: 1
+  - _id: 8Hsa6AeW9xSTsJ4l
+    _key: '!tables.results!WTAcq21qZgWhy0av.8Hsa6AeW9xSTsJ4l'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Often appears surprised and slightly offended when spoken to
+    range:
+      - 20
+      - 20
+    type: text
+    weight: 1
+  - _id: Ut8p5yoTIZcgJwiF
+    _key: '!tables.results!WTAcq21qZgWhy0av.Ut8p5yoTIZcgJwiF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Does not like to make decisions
+    range:
+      - 21
+      - 21
+    type: text
+    weight: 1
+  - _id: dGzLCulgU1IE2ok6
+    _key: '!tables.results!WTAcq21qZgWhy0av.dGzLCulgU1IE2ok6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Has a list of numbered rules or maxims covering different situations and
+      quotes them when appropriate
+    range:
+      - 22
+      - 22
+    type: text
+    weight: 1
+  - _id: psQ9oIGB2oumEmJU
+    _key: '!tables.results!WTAcq21qZgWhy0av.psQ9oIGB2oumEmJU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Tells people the "real" reason they are doing things
+    range:
+      - 23
+      - 23
+    type: text
+    weight: 1
+  - _id: daCYb1yN6Zu0jVpu
+    _key: '!tables.results!WTAcq21qZgWhy0av.daCYb1yN6Zu0jVpu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Asks for advice or opinions about very unlikely situations
+    range:
+      - 24
+      - 24
+    type: text
+    weight: 1
+  - _id: MXQeVXf69vGLusBl
+    _key: '!tables.results!WTAcq21qZgWhy0av.MXQeVXf69vGLusBl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Speaks with great formality; never uses contractions and employs bigger
+      words than necessary
+    range:
+      - 25
+      - 25
+    type: text
+    weight: 1
+  - _id: VsS0JUVUpJ2rOLQ4
+    _key: '!tables.results!WTAcq21qZgWhy0av.VsS0JUVUpJ2rOLQ4'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Easily distracted by minor events in the area
+    range:
+      - 26
+      - 26
+    type: text
+    weight: 1
+  - _id: 4rEXliqRhk4NlDYs
+    _key: '!tables.results!WTAcq21qZgWhy0av.4rEXliqRhk4NlDYs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Usually needs someone to explain a joke or metaphor
+    range:
+      - 27
+      - 27
+    type: text
+    weight: 1
+  - _id: oXf1L709bvYwraaf
+    _key: '!tables.results!WTAcq21qZgWhy0av.oXf1L709bvYwraaf'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Has a particular core belief, potentially a rather odd one, and
+      steadfastly looks at everything through the lens of that opinion
+    range:
+      - 28
+      - 28
+    type: text
+    weight: 1
+  - _id: zFlRtCuE57AIgFtl
+    _key: '!tables.results!WTAcq21qZgWhy0av.zFlRtCuE57AIgFtl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Likes to count things and has fun with numbers
+    range:
+      - 29
+      - 29
+    type: text
+    weight: 1
+  - _id: yQ6UcA3deExe4FOl
+    _key: '!tables.results!WTAcq21qZgWhy0av.yQ6UcA3deExe4FOl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Always tries to find compromise
+    range:
+      - 30
+      - 30
+    type: text
+    weight: 1
+  - _id: jYg6XJyM0SQeP6zp
+    _key: '!tables.results!WTAcq21qZgWhy0av.jYg6XJyM0SQeP6zp'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is always talking to itself
+    range:
+      - 31
+      - 31
+    type: text
+    weight: 1
+  - _id: Zd1rw0ClDa5y75Ok
+    _key: '!tables.results!WTAcq21qZgWhy0av.Zd1rw0ClDa5y75Ok'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Very bad liar
+    range:
+      - 32
+      - 32
+    type: text
+    weight: 1
+  - _id: 3Re097U5DOh1BvcU
+    _key: '!tables.results!WTAcq21qZgWhy0av.3Re097U5DOh1BvcU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Asks rude questions without realizing they cause offense
+    range:
+      - 33
+      - 33
+    type: text
+    weight: 1
+  - _id: SB6UfhsOMIehqMPu
+    _key: '!tables.results!WTAcq21qZgWhy0av.SB6UfhsOMIehqMPu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Grumbles and complains about its form and plight
+    range:
+      - 34
+      - 34
+    type: text
+    weight: 1
+  - _id: i1IanRHiwhIA37Lf
+    _key: '!tables.results!WTAcq21qZgWhy0av.i1IanRHiwhIA37Lf'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Very sensitive about criticism or conflict
+    range:
+      - 35
+      - 35
+    type: text
+    weight: 1
+  - _id: JNPyLZCMgMKbGP6X
+    _key: '!tables.results!WTAcq21qZgWhy0av.JNPyLZCMgMKbGP6X'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Absent-minded
+    range:
+      - 36
+      - 36
+    type: text
+    weight: 1
+  - _id: ZGrbCG4aNqAUoNRw
+    _key: '!tables.results!WTAcq21qZgWhy0av.ZGrbCG4aNqAUoNRw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Blames a particular type of creature for its troubles
+    range:
+      - 37
+      - 37
+    type: text
+    weight: 1
+  - _id: 2Sf2CbVKnQoy4Rib
+    _key: '!tables.results!WTAcq21qZgWhy0av.2Sf2CbVKnQoy4Rib'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Intellectual bully
+    range:
+      - 38
+      - 38
+    type: text
+    weight: 1
+  - _id: OmC1ooNrPnaKDakw
+    _key: '!tables.results!WTAcq21qZgWhy0av.OmC1ooNrPnaKDakw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Makes allusions to events from history or mythology without bothering to
+      explain them
+    range:
+      - 39
+      - 39
+    type: text
+    weight: 1
+  - _id: 53vZ1nrglcQxTVuM
+    _key: '!tables.results!WTAcq21qZgWhy0av.53vZ1nrglcQxTVuM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Hates a particular terrain type and complains loudly while within that
+      terrain
+    range:
+      - 40
+      - 40
+    type: text
+    weight: 1
+  - _id: V840eH4RwXdO5nVh
+    _key: '!tables.results!WTAcq21qZgWhy0av.V840eH4RwXdO5nVh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly ask questions about things that are outside its vision
+    range:
+      - 41
+      - 41
+    type: text
+    weight: 1
+  - _id: U4po13MX7cxY9vNo
+    _key: '!tables.results!WTAcq21qZgWhy0av.U4po13MX7cxY9vNo'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Makes a list of things for its wearer or wielder to accomplish each day
+    range:
+      - 42
+      - 42
+    type: text
+    weight: 1
+  - _id: I6dKV4ZHpdcjysG5
+    _key: '!tables.results!WTAcq21qZgWhy0av.I6dKV4ZHpdcjysG5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Cannot keep a secret
+    range:
+      - 43
+      - 43
+    type: text
+    weight: 1
+  - _id: WjvfidCxtcQPPVfB
+    _key: '!tables.results!WTAcq21qZgWhy0av.WjvfidCxtcQPPVfB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Seems slightly surprised when anyone else has a good idea or does
+      something productive
+    range:
+      - 44
+      - 44
+    type: text
+    weight: 1
+  - _id: pa70MdxWKRwmrQY0
+    _key: '!tables.results!WTAcq21qZgWhy0av.pa70MdxWKRwmrQY0'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Often whines
+    range:
+      - 45
+      - 45
+    type: text
+    weight: 1
+  - _id: RCmnVi2O7M3ah08w
+    _key: '!tables.results!WTAcq21qZgWhy0av.RCmnVi2O7M3ah08w'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Easily angered
+    range:
+      - 46
+      - 46
+    type: text
+    weight: 1
+  - _id: LABrso72XdHlkQl2
+    _key: '!tables.results!WTAcq21qZgWhy0av.LABrso72XdHlkQl2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly warns about the danger of disease
+    range:
+      - 47
+      - 47
+    type: text
+    weight: 1
+  - _id: tzrGpIkhlX4AwOBX
+    _key: '!tables.results!WTAcq21qZgWhy0av.tzrGpIkhlX4AwOBX'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Has a stock phrase
+    range:
+      - 48
+      - 48
+    type: text
+    weight: 1
+  - _id: COxp1AggelEIGuwy
+    _key: '!tables.results!WTAcq21qZgWhy0av.COxp1AggelEIGuwy'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Habitually mumbles a word that rhymes with the final word other people
+      speak before they pause
+    range:
+      - 49
+      - 49
+    type: text
+    weight: 1
+  - _id: AOEA3J3rKkaQXf7N
+    _key: '!tables.results!WTAcq21qZgWhy0av.AOEA3J3rKkaQXf7N'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Delighted by puns and other sorts of word games
+    range:
+      - 50
+      - 50
+    type: text
+    weight: 1
+  - _id: 4hJTbIRTlsQVKoQy
+    _key: '!tables.results!WTAcq21qZgWhy0av.4hJTbIRTlsQVKoQy'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Makes animal noises when feeling threatened or excited
+    range:
+      - 51
+      - 51
+    type: text
+    weight: 1
+  - _id: RGGvWqzoW9HrPDHh
+    _key: '!tables.results!WTAcq21qZgWhy0av.RGGvWqzoW9HrPDHh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      A lover or literature and poetry, it takes any opportunity to spout of a
+      line or two of prose or verse
+    range:
+      - 52
+      - 52
+    type: text
+    weight: 1
+  - _id: jnOsEvQHUsEEBh4t
+    _key: '!tables.results!WTAcq21qZgWhy0av.jnOsEvQHUsEEBh4t'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Very superstitious
+    range:
+      - 53
+      - 53
+    type: text
+    weight: 1
+  - _id: 5CGQBdmOJqNucknS
+    _key: '!tables.results!WTAcq21qZgWhy0av.5CGQBdmOJqNucknS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Spurs on its wielder or wearer to brave or foolhardy acts
+    range:
+      - 54
+      - 54
+    type: text
+    weight: 1
+  - _id: YHxDtlPHEC5SVcpe
+    _key: '!tables.results!WTAcq21qZgWhy0av.YHxDtlPHEC5SVcpe'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Never uses one word when 10 will do
+    range:
+      - 55
+      - 55
+    type: text
+    weight: 1
+  - _id: 4iz9t8JKE6ZHiTXt
+    _key: '!tables.results!WTAcq21qZgWhy0av.4iz9t8JKE6ZHiTXt'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly asks to be destroyed, but panics if taken seriously
+    range:
+      - 56
+      - 56
+    type: text
+    weight: 1
+  - _id: 3bKuPx6biJa7zVgJ
+    _key: '!tables.results!WTAcq21qZgWhy0av.3bKuPx6biJa7zVgJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Always has a reason why something will not work
+    range:
+      - 57
+      - 57
+    type: text
+    weight: 1
+  - _id: a7gFd5GON3991mwf
+    _key: '!tables.results!WTAcq21qZgWhy0av.a7gFd5GON3991mwf'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Claims to be in love with the bearer
+    range:
+      - 58
+      - 58
+    type: text
+    weight: 1
+  - _id: I5ixAbj9taguPT6x
+    _key: '!tables.results!WTAcq21qZgWhy0av.I5ixAbj9taguPT6x'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Tells boring stories about something mundane
+    range:
+      - 59
+      - 59
+    type: text
+    weight: 1
+  - _id: EeZSE5q8ULsrezmn
+    _key: '!tables.results!WTAcq21qZgWhy0av.EeZSE5q8ULsrezmn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly suggests ways to make activities more "fun" and "exciting"
+    range:
+      - 60
+      - 60
+    type: text
+    weight: 1
+  - _id: um6SUR98wbFlDPUZ
+    _key: '!tables.results!WTAcq21qZgWhy0av.um6SUR98wbFlDPUZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Collects words from languages it doesn’t know, and uses them in place of
+      words in the language it most commonly uses
+    range:
+      - 61
+      - 61
+    type: text
+    weight: 1
+  - _id: 0h4bhrFuo4ZIknbH
+    _key: '!tables.results!WTAcq21qZgWhy0av.0h4bhrFuo4ZIknbH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dotes on its wearer or wielder
+    range:
+      - 62
+      - 62
+    type: text
+    weight: 1
+  - _id: 4JLcFkcKDbk9mjEs
+    _key: '!tables.results!WTAcq21qZgWhy0av.4JLcFkcKDbk9mjEs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Often ignores its wearer or wielder
+    range:
+      - 63
+      - 63
+    type: text
+    weight: 1
+  - _id: rCh4vsrbYXDsxzwH
+    _key: '!tables.results!WTAcq21qZgWhy0av.rCh4vsrbYXDsxzwH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Loathes itself
+    range:
+      - 64
+      - 64
+    type: text
+    weight: 1
+  - _id: N8TWYRDFnMIhyvjs
+    _key: '!tables.results!WTAcq21qZgWhy0av.N8TWYRDFnMIhyvjs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Occasionally chants annoying little rhymes
+    range:
+      - 65
+      - 65
+    type: text
+    weight: 1
+  - _id: mnRgUS5x1ojQdWb5
+    _key: '!tables.results!WTAcq21qZgWhy0av.mnRgUS5x1ojQdWb5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Acts as if it is friends with, but obviously hates, its wearer or wielder
+    range:
+      - 66
+      - 66
+    type: text
+    weight: 1
+  - _id: xCUAvdyeHHTCU1mx
+    _key: '!tables.results!WTAcq21qZgWhy0av.xCUAvdyeHHTCU1mx'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Openly scornful of organized religion and believes all gods are selfish
+      liars
+    range:
+      - 67
+      - 67
+    type: text
+    weight: 1
+  - _id: ANXaMXEVfVJy4Cyb
+    _key: '!tables.results!WTAcq21qZgWhy0av.ANXaMXEVfVJy4Cyb'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gets angrier and more determined with each setback
+    range:
+      - 68
+      - 68
+    type: text
+    weight: 1
+  - _id: jyqQBEp0922WmWnK
+    _key: '!tables.results!WTAcq21qZgWhy0av.jyqQBEp0922WmWnK'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Thinks most objects are intelligent items
+    range:
+      - 69
+      - 69
+    type: text
+    weight: 1
+  - _id: wwmi8TB7vyFYZQhY
+    _key: '!tables.results!WTAcq21qZgWhy0av.wwmi8TB7vyFYZQhY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Lacks a moral compass when making plans and often proposes horrific
+      solutions to minor problems
+    range:
+      - 70
+      - 70
+    type: text
+    weight: 1
+  - _id: izUTGuBzONAeKnlw
+    _key: '!tables.results!WTAcq21qZgWhy0av.izUTGuBzONAeKnlw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Falls quiet for stretches where it will not talk to anyone for days
+    range:
+      - 71
+      - 71
+    type: text
+    weight: 1
+  - _id: RV1dheTfZjaWvsLl
+    _key: '!tables.results!WTAcq21qZgWhy0av.RV1dheTfZjaWvsLl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Believes it is losing its mind
+    range:
+      - 72
+      - 72
+    type: text
+    weight: 1
+  - _id: kdHqhCEoBXzBNgdy
+    _key: '!tables.results!WTAcq21qZgWhy0av.kdHqhCEoBXzBNgdy'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly name-drops a famous past bearer
+    range:
+      - 73
+      - 73
+    type: text
+    weight: 1
+  - _id: Ge3vPhu7LosP7RtE
+    _key: '!tables.results!WTAcq21qZgWhy0av.Ge3vPhu7LosP7RtE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Has terrible syntax and diction
+    range:
+      - 74
+      - 74
+    type: text
+    weight: 1
+  - _id: zKXmoRhKoGIf85O8
+    _key: '!tables.results!WTAcq21qZgWhy0av.zKXmoRhKoGIf85O8'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Never tires of learning new and interesting bits of information
+    range:
+      - 75
+      - 75
+    type: text
+    weight: 1
+  - _id: DOCgbtzMMNO4bwYl
+    _key: '!tables.results!WTAcq21qZgWhy0av.DOCgbtzMMNO4bwYl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Complains about smells that no one else notices
+    range:
+      - 76
+      - 76
+    type: text
+    weight: 1
+  - _id: 9A1smNOaiIlGiYYz
+    _key: '!tables.results!WTAcq21qZgWhy0av.9A1smNOaiIlGiYYz'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Wants to be dipped in ale, wine, or other forms of alcohol, and when it
+      is, acts drunk
+    range:
+      - 77
+      - 77
+    type: text
+    weight: 1
+  - _id: oETnoUjjOqhT6Ev4
+    _key: '!tables.results!WTAcq21qZgWhy0av.oETnoUjjOqhT6Ev4'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Loves to sing but is tone deaf
+    range:
+      - 78
+      - 78
+    type: text
+    weight: 1
+  - _id: DPLvwQthQHczuACf
+    _key: '!tables.results!WTAcq21qZgWhy0av.DPLvwQthQHczuACf'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Blames everyone else for its plight
+    range:
+      - 79
+      - 79
+    type: text
+    weight: 1
+  - _id: YOf2Wsenzx5t7apY
+    _key: '!tables.results!WTAcq21qZgWhy0av.YOf2Wsenzx5t7apY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is a seemingly endless font of gossip—though most details are fabricated
+    range:
+      - 80
+      - 80
+    type: text
+    weight: 1
+  - _id: kzqlH0jvdAehmONM
+    _key: '!tables.results!WTAcq21qZgWhy0av.kzqlH0jvdAehmONM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Treats all others as lesser forms of intelligence
+    range:
+      - 81
+      - 81
+    type: text
+    weight: 1
+  - _id: 3RRdLLwkGxhzudAQ
+    _key: '!tables.results!WTAcq21qZgWhy0av.3RRdLLwkGxhzudAQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Very cheerful; tries to raise downcast spirits with song, jokes, and
+      uplifting stories
+    range:
+      - 82
+      - 82
+    type: text
+    weight: 1
+  - _id: 33iT6WXCG5np7HZd
+    _key: '!tables.results!WTAcq21qZgWhy0av.33iT6WXCG5np7HZd'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Grows more and more relaxed the worse things get; conversely, on edge and
+      nervous when things seem to go well
+    range:
+      - 83
+      - 83
+    type: text
+    weight: 1
+  - _id: RD436OCPZcPbT9wv
+    _key: '!tables.results!WTAcq21qZgWhy0av.RD436OCPZcPbT9wv'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Constantly remembers details wrong
+    range:
+      - 84
+      - 84
+    type: text
+    weight: 1
+  - _id: TOaI0vAFaluFrdhz
+    _key: '!tables.results!WTAcq21qZgWhy0av.TOaI0vAFaluFrdhz'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Makes up stories
+    range:
+      - 85
+      - 85
+    type: text
+    weight: 1
+  - _id: 6A3AC7rjgzPYMBEu
+    _key: '!tables.results!WTAcq21qZgWhy0av.6A3AC7rjgzPYMBEu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Avoids speaking with creatures other than its wielder or wearer
+    range:
+      - 86
+      - 86
+    type: text
+    weight: 1
+  - _id: H5PII3xihLolSEK1
+    _key: '!tables.results!WTAcq21qZgWhy0av.H5PII3xihLolSEK1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Has a need for constant attention
+    range:
+      - 87
+      - 87
+    type: text
+    weight: 1
+  - _id: 9OH5rKDuwnF9QUqq
+    _key: '!tables.results!WTAcq21qZgWhy0av.9OH5rKDuwnF9QUqq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is a little unhinged when away from its wielder or wearer
+    range:
+      - 88
+      - 88
+    type: text
+    weight: 1
+  - _id: EEyMCvy3ATSXLRLm
+    _key: '!tables.results!WTAcq21qZgWhy0av.EEyMCvy3ATSXLRLm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Questions others about their background in order to determine if they are
+      "suitable"
+    range:
+      - 89
+      - 89
+    type: text
+    weight: 1
+  - _id: PjlKOiowNDRarjsr
+    _key: '!tables.results!WTAcq21qZgWhy0av.PjlKOiowNDRarjsr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Is often confused by the deeds of others and regularly asks about the
+      reason for certain actions
+    range:
+      - 90
+      - 90
+    type: text
+    weight: 1
+  - _id: K2TnLCFoOeVUPQBK
+    _key: '!tables.results!WTAcq21qZgWhy0av.K2TnLCFoOeVUPQBK'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Very jealous and possessive about its wielder or wearer
+    range:
+      - 91
+      - 91
+    type: text
+    weight: 1
+  - _id: iYiMWGMbRHFweeDl
+    _key: '!tables.results!WTAcq21qZgWhy0av.iYiMWGMbRHFweeDl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Continually mentions a heroic battle it participated in and how nothing
+      else compares
+    range:
+      - 92
+      - 92
+    type: text
+    weight: 1
+  - _id: CJIz9rdIx3WPKTAT
+    _key: '!tables.results!WTAcq21qZgWhy0av.CJIz9rdIx3WPKTAT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Diagnoses everyone with a mania, fixation, or curse, but is often wrong
+    range:
+      - 93
+      - 93
+    type: text
+    weight: 1
+  - _id: Flh705UZRbY7YE3F
+    _key: '!tables.results!WTAcq21qZgWhy0av.Flh705UZRbY7YE3F'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Explains simple things that don’t need explanations
+    range:
+      - 94
+      - 94
+    type: text
+    weight: 1
+  - _id: lJboWeD3GZwVX861
+    _key: '!tables.results!WTAcq21qZgWhy0av.lJboWeD3GZwVX861'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Wishes it was free from its item and seeks someone who can perform such a
+      task
+    range:
+      - 95
+      - 95
+    type: text
+    weight: 1
+  - _id: xlRqiHfbnEvj4Bdn
+    _key: '!tables.results!WTAcq21qZgWhy0av.xlRqiHfbnEvj4Bdn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Believe it is a trapped god
+    range:
+      - 96
+      - 96
+    type: text
+    weight: 1
+  - _id: 1sAYfgQhOGp3r3JW
+    _key: '!tables.results!WTAcq21qZgWhy0av.1sAYfgQhOGp3r3JW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Has an imaginary ethereal friend
+    range:
+      - 97
+      - 97
+    type: text
+    weight: 1
+  - _id: 4xIWiPeS6wnaQSZZ
+    _key: '!tables.results!WTAcq21qZgWhy0av.4xIWiPeS6wnaQSZZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Is afraid of the dark
+    range:
+      - 98
+      - 98
+    type: text
+    weight: 1
+  - _id: NkSvzTvLWtedmQ2J
+    _key: '!tables.results!WTAcq21qZgWhy0av.NkSvzTvLWtedmQ2J'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Admonishes people for using profanity
+    range:
+      - 99
+      - 99
+    type: text
+    weight: 1
+  - _id: 6ABstf5kcPaCkRbh
+    _key: '!tables.results!WTAcq21qZgWhy0av.6ABstf5kcPaCkRbh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Rarely talks but frequently emits a drone of insane giggles
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
+sort: 0

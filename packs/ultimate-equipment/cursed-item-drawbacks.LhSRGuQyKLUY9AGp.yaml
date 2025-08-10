@@ -1,0 +1,391 @@
+_id: LhSRGuQyKLUY9AGp
+_key: '!tables!LhSRGuQyKLUY9AGp'
+_stats:
+  coreVersion: '13.346'
+description: >-
+  <p>Items with drawbacks are usually still beneficial to the possessor, but
+  carry some negative aspect. Although sometimes drawbacks occur only when the
+  item is used (or held, in the case of some weapons), usually the drawback
+  remains with the character for as long as she has the item. Unless otherwise
+  indicated, drawbacks remain in effect as long as the item is possessed. The DC
+  to save against any of these effects is usually equal to 10 + the item’s
+  caster level.</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Cursed Item Drawbacks
+replacement: true
+results:
+  - _id: dFuuxGIO6jr5bEeC
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.dFuuxGIO6jr5bEeC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s hair grows 1 inch longer every hour.
+    range:
+      - 1
+      - 4
+    type: text
+    weight: 1
+  - _id: WUxUWvA7PCK4JzXg
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.WUxUWvA7PCK4JzXg'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character either shrinks 6 inches (01-50, on d%) or grows that much taller
+      (51-100). [[1d100]] Only happens once.
+    range:
+      - 5
+      - 9
+    type: text
+    weight: 1
+  - _id: W1XOBS94cS2eJIlS
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.W1XOBS94cS2eJIlS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Temperature around item is 10° f cooler than normal.
+    range:
+      - 10
+      - 13
+    type: text
+    weight: 1
+  - _id: hPIrcIfEjpGZEz5N
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.hPIrcIfEjpGZEz5N'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Temperature around item is 10° f warmer than normal.
+    range:
+      - 14
+      - 17
+    type: text
+    weight: 1
+  - _id: QDsjm3vGIvJM2Ecu
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.QDsjm3vGIvJM2Ecu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s hair color changes.
+    range:
+      - 18
+      - 21
+    type: text
+    weight: 1
+  - _id: o4bWLUclnlOeBtbL
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.o4bWLUclnlOeBtbL'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s skin color changes.
+    range:
+      - 22
+      - 25
+    type: text
+    weight: 1
+  - _id: u1l1MYjTps0Igyyr
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.u1l1MYjTps0Igyyr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character now bears some identifying mark (tattoo, weird glow, or the
+      like).
+    range:
+      - 26
+      - 29
+    type: text
+    weight: 1
+  - _id: KKlMtMMBjjo5DX8k
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.KKlMtMMBjjo5DX8k'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s gender changes.
+    range:
+      - 30
+      - 32
+    type: text
+    weight: 1
+  - _id: IP7TINWJy88d97VU
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.IP7TINWJy88d97VU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s race or kind changes.
+    range:
+      - 33
+      - 34
+    type: text
+    weight: 1
+  - _id: 8npKQ2b9Ph2gYy0f
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.8npKQ2b9Ph2gYy0f'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character is afflicted with a random disease that cannot be cured.
+    range:
+      - 35
+      - 35
+    type: text
+    weight: 1
+  - _id: Tf3vj9DRsCG52Zcn
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.Tf3vj9DRsCG52Zcn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Item continually emits a disturbing sound (moaning, weeping, screaming,
+      cursing, insults).
+    range:
+      - 36
+      - 39
+    type: text
+    weight: 1
+  - _id: rurdBfuO3WifkuSd
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.rurdBfuO3WifkuSd'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Item looks ridiculous (garishly colored, silly shape, glows bright pink).
+    range:
+      - 40
+      - 40
+    type: text
+    weight: 1
+  - _id: tm8I3T8cnv46OTdi
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.tm8I3T8cnv46OTdi'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character becomes selfishly possessive.
+    range:
+      - 41
+      - 45
+    type: text
+    weight: 1
+  - _id: 1rgUBIOSwgtpoLDB
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.1rgUBIOSwgtpoLDB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character becomes paranoid about losing the item and afraid of damage
+      occurring to it.
+    range:
+      - 46
+      - 49
+    type: text
+    weight: 1
+  - _id: 2rKYeQUc8Pp7qCjc
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.2rKYeQUc8Pp7qCjc'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character’s alignment changes.
+    range:
+      - 50
+      - 51
+    type: text
+    weight: 1
+  - _id: dpGYLDC00pQB7dky
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.dpGYLDC00pQB7dky'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must attack nearest creature (5% chance [01-05, on d%] [[1d100]]
+      each day).
+    range:
+      - 52
+      - 54
+    type: text
+    weight: 1
+  - _id: E8z5ep8Ewgs5SPOm
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.E8z5ep8Ewgs5SPOm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character is stunned for 1d4 rounds once item function is finished (or
+      randomly, 1/day).
+    range:
+      - 55
+      - 57
+    type: text
+    weight: 1
+  - _id: x6jtLsVYHoXXhjuH
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.x6jtLsVYHoXXhjuH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character’s vision is blurry (–2 penalty on attack rolls, saves, and skill
+      checks requiring vision).
+    range:
+      - 58
+      - 60
+    type: text
+    weight: 1
+  - _id: yNzbK8xKc2ZaCpYD
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.yNzbK8xKc2ZaCpYD'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character gains one negative level.
+    range:
+      - 61
+      - 64
+    type: text
+    weight: 1
+  - _id: 0sXeWS0ak8lgLxKs
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.0sXeWS0ak8lgLxKs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character gains two negative levels.
+    range:
+      - 65
+      - 65
+    type: text
+    weight: 1
+  - _id: PBhTnyuV8c4aaOsh
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.PBhTnyuV8c4aaOsh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must make a Will save each day or take 1 point of Intelligence
+      damage.
+    range:
+      - 66
+      - 70
+    type: text
+    weight: 1
+  - _id: SnDTVnPnFed5qEcX
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.SnDTVnPnFed5qEcX'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character must make a Will save each day or take 1 point of Wisdom damage.
+    range:
+      - 71
+      - 75
+    type: text
+    weight: 1
+  - _id: YZMSwWHUHL6mrXzl
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.YZMSwWHUHL6mrXzl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must make a Will save each day or take 1 point of Charisma
+      damage.
+    range:
+      - 76
+      - 80
+    type: text
+    weight: 1
+  - _id: z7pXdoiUP8NI9r5k
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.z7pXdoiUP8NI9r5k'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must make a Fortitude save each day or take 1 point of
+      Constitution damage.
+    range:
+      - 81
+      - 85
+    type: text
+    weight: 1
+  - _id: 3BNiuZ6v5Bt0jij5
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.3BNiuZ6v5Bt0jij5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must make a Fortitude save each day or take 1 point of Strength
+      damage.
+    range:
+      - 86
+      - 90
+    type: text
+    weight: 1
+  - _id: cULIkIkntjpQriWH
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.cULIkIkntjpQriWH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character must make a Fortitude save each day or take 1 point of Dexterity
+      damage.
+    range:
+      - 91
+      - 95
+    type: text
+    weight: 1
+  - _id: TZwXlel7GNent1Uo
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.TZwXlel7GNent1Uo'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: >-
+      Character is polymorphed into a specific creature (5% chance [01-05, on
+      d%] [[1d100]] each day).
+    range:
+      - 96
+      - 96
+    type: text
+    weight: 1
+  - _id: iwJhGjd3Z95QyeX6
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.iwJhGjd3Z95QyeX6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character cannot cast arcane spells.
+    range:
+      - 97
+      - 97
+    type: text
+    weight: 1
+  - _id: Sp0qifE0Xz0TJkuN
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.Sp0qifE0Xz0TJkuN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character cannot cast divine spells.
+    range:
+      - 98
+      - 98
+    type: text
+    weight: 1
+  - _id: Q5OsrfrLQ5L2pLSa
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.Q5OsrfrLQ5L2pLSa'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Character cannot cast any spells.
+    range:
+      - 99
+      - 99
+    type: text
+    weight: 1
+  - _id: tgVtMql0vMVPmroV
+    _key: '!tables.results!LhSRGuQyKLUY9AGp.tgVtMql0vMVPmroV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: >-
+      Either pick one of the above that’s appropriate or create a drawback
+      specifically for that item.
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
+sort: 0

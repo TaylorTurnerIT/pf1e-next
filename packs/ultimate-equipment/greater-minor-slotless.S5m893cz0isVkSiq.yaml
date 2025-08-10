@@ -1,0 +1,640 @@
+_id: S5m893cz0isVkSiq
+_key: '!tables!S5m893cz0isVkSiq'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d101
+img: icons/svg/d20-black.svg
+name: Greater Minor Slotless
+replacement: true
+results:
+  - _id: A0EolCr23lB2TLTm
+    _key: '!tables.results!S5m893cz0isVkSiq.A0EolCr23lB2TLTm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Boro Bead (2nd)
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: 6Rqs0uNgFOFzR71W
+    _key: '!tables.results!S5m893cz0isVkSiq.6Rqs0uNgFOFzR71W'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Cautionary Creance
+    range:
+      - 2
+      - 2
+    type: text
+    weight: 1
+  - _id: 2O2oc2BcWbVtGtMn
+    _key: '!tables.results!S5m893cz0isVkSiq.2O2oc2BcWbVtGtMn'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Escape Ladder
+    range:
+      - 3
+      - 3
+    type: text
+    weight: 1
+  - _id: IT8IVdeNU6fUHef3
+    _key: '!tables.results!S5m893cz0isVkSiq.IT8IVdeNU6fUHef3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Far-Reaching Sight
+    range:
+      - 4
+      - 4
+    type: text
+    weight: 1
+  - _id: YoVgaRXq9SRaJUpa
+    _key: '!tables.results!S5m893cz0isVkSiq.YoVgaRXq9SRaJUpa'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Clear Spindle)
+    range:
+      - 5
+      - 6
+    type: text
+    weight: 2
+  - _id: 0YZCQN0Ozy9J77Pm
+    _key: '!tables.results!S5m893cz0isVkSiq.0YZCQN0Ozy9J77Pm'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Marvelous Pigments
+    range:
+      - 7
+      - 7
+    type: text
+    weight: 1
+  - _id: ZJjZozM6KYzLJYAQ
+    _key: '!tables.results!S5m893cz0isVkSiq.ZJjZozM6KYzLJYAQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (2nd)
+    range:
+      - 8
+      - 15
+    type: text
+    weight: 8
+  - _id: Ms2dUiAYJReo37EU
+    _key: '!tables.results!S5m893cz0isVkSiq.Ms2dUiAYJReo37EU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (2nd)
+    range:
+      - 16
+      - 25
+    type: text
+    weight: 10
+  - _id: jHMKsiYKeVTvb3zJ
+    _key: '!tables.results!S5m893cz0isVkSiq.jHMKsiYKeVTvb3zJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Preserving Flask (2nd)
+    range:
+      - 26
+      - 26
+    type: text
+    weight: 1
+  - _id: fqK7MXuPWDEQN3AX
+    _key: '!tables.results!S5m893cz0isVkSiq.fqK7MXuPWDEQN3AX'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Restorative Ointment
+    range:
+      - 27
+      - 27
+    type: text
+    weight: 1
+  - _id: szrPbfePjwYgdfVG
+    _key: '!tables.results!S5m893cz0isVkSiq.szrPbfePjwYgdfVG'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Stone Salve
+    range:
+      - 28
+      - 30
+    type: text
+    weight: 3
+  - _id: WJzs860y9xANm0sW
+    _key: '!tables.results!S5m893cz0isVkSiq.WJzs860y9xANm0sW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Wind-Caller Compass
+    range:
+      - 31
+      - 31
+    type: text
+    weight: 1
+  - _id: B5q6dqgohpqAMWgZ
+    _key: '!tables.results!S5m893cz0isVkSiq.B5q6dqgohpqAMWgZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Goblin Fire Drum (Greater)
+    range:
+      - 32
+      - 32
+    type: text
+    weight: 1
+  - _id: 0cHIkEBL6WmmHjer
+    _key: '!tables.results!S5m893cz0isVkSiq.0cHIkEBL6WmmHjer'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Knight's Pennon (Battle)
+    range:
+      - 33
+      - 33
+    type: text
+    weight: 1
+  - _id: x12dKgx9vjmauP90
+    _key: '!tables.results!S5m893cz0isVkSiq.x12dKgx9vjmauP90'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Knight's Pennon (Parley)
+    range:
+      - 34
+      - 34
+    type: text
+    weight: 1
+  - _id: nDQbPZ9pCRzoPfb8
+    _key: '!tables.results!S5m893cz0isVkSiq.nDQbPZ9pCRzoPfb8'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Void Dust
+    range:
+      - 35
+      - 35
+    type: text
+    weight: 1
+  - _id: RuLmXIkRImQqVisF
+    _key: '!tables.results!S5m893cz0isVkSiq.RuLmXIkRImQqVisF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Incense of Meditation
+    range:
+      - 36
+      - 36
+    type: text
+    weight: 1
+  - _id: mKvrSjgVanPHRSrT
+    _key: '!tables.results!S5m893cz0isVkSiq.mKvrSjgVanPHRSrT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Admixture Vial
+    range:
+      - 37
+      - 37
+    type: text
+    weight: 1
+  - _id: yzxmzKU7LmsmdCvZ
+    _key: '!tables.results!S5m893cz0isVkSiq.yzxmzKU7LmsmdCvZ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.items.Item.TVl5RSEjnrMAnpbY
+    img: icons/svg/d20-black.svg
+    name: Bag of Holding (Type II)
+    range:
+      - 38
+      - 51
+    type: document
+    weight: 14
+  - _id: tekjOHH7YxkDSR0H
+    _key: '!tables.results!S5m893cz0isVkSiq.tekjOHH7YxkDSR0H'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bone Razor
+    range:
+      - 52
+      - 52
+    type: text
+    weight: 1
+  - _id: TjyczBWkknpLbRvs
+    _key: '!tables.results!S5m893cz0isVkSiq.TjyczBWkknpLbRvs'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Horn of the Huntmaster
+    range:
+      - 53
+      - 53
+    type: text
+    weight: 1
+  - _id: 5OJgusc9dGEx68KZ
+    _key: '!tables.results!S5m893cz0isVkSiq.5OJgusc9dGEx68KZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Insistent Doorknocker
+    range:
+      - 54
+      - 54
+    type: text
+    weight: 1
+  - _id: zNcp7F2B69mckzZF
+    _key: '!tables.results!S5m893cz0isVkSiq.zNcp7F2B69mckzZF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Dusty Rose Prism)
+    range:
+      - 55
+      - 56
+    type: text
+    weight: 2
+  - _id: OGofihgMdXOpDd6H
+    _key: '!tables.results!S5m893cz0isVkSiq.OGofihgMdXOpDd6H'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mallet of Building
+    range:
+      - 57
+      - 57
+    type: text
+    weight: 1
+  - _id: IDWZUqjVR4dK92X9
+    _key: '!tables.results!S5m893cz0isVkSiq.IDWZUqjVR4dK92X9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Polymorphic Pouch
+    range:
+      - 58
+      - 58
+    type: text
+    weight: 1
+  - _id: 2jEIhQ1rWF2n9JLA
+    _key: '!tables.results!S5m893cz0isVkSiq.2jEIhQ1rWF2n9JLA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Scabbard of Stanching
+    range:
+      - 59
+      - 59
+    type: text
+    weight: 1
+  - _id: kUbkzIIuTQgKdXXV
+    _key: '!tables.results!S5m893cz0isVkSiq.kUbkzIIuTQgKdXXV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: School of Eyes
+    range:
+      - 60
+      - 60
+    type: text
+    weight: 1
+  - _id: BZoVC89eDmRg14fF
+    _key: '!tables.results!S5m893cz0isVkSiq.BZoVC89eDmRg14fF'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Sheath of Bladestealth
+    range:
+      - 61
+      - 61
+    type: text
+    weight: 1
+  - _id: gsS7C6TjX9TFwyMH
+    _key: '!tables.results!S5m893cz0isVkSiq.gsS7C6TjX9TFwyMH'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Stone of Alliance
+    range:
+      - 62
+      - 62
+    type: text
+    weight: 1
+  - _id: v1RnsGjHjwgNGKUW
+    _key: '!tables.results!S5m893cz0isVkSiq.v1RnsGjHjwgNGKUW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Summoning Shackle
+    range:
+      - 63
+      - 63
+    type: text
+    weight: 1
+  - _id: K4MZaIh8TwF3S1hQ
+    _key: '!tables.results!S5m893cz0isVkSiq.K4MZaIh8TwF3S1hQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Eversmoking Bottle
+    range:
+      - 64
+      - 64
+    type: text
+    weight: 1
+  - _id: NNdqcPqYDF6682x1
+    _key: '!tables.results!S5m893cz0isVkSiq.NNdqcPqYDF6682x1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Sustaining Spoon
+    range:
+      - 65
+      - 65
+    type: text
+    weight: 1
+  - _id: PHjwaiorYDuNIZl7
+    _key: '!tables.results!S5m893cz0isVkSiq.PHjwaiorYDuNIZl7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Wind Fan
+    range:
+      - 66
+      - 66
+    type: text
+    weight: 1
+  - _id: f8PL5zFwuxFGX0pT
+    _key: '!tables.results!S5m893cz0isVkSiq.f8PL5zFwuxFGX0pT'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Grim Lantern
+    range:
+      - 67
+      - 67
+    type: text
+    weight: 1
+  - _id: DVcW4N8Ar964xQfy
+    _key: '!tables.results!S5m893cz0isVkSiq.DVcW4N8Ar964xQfy'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Coin of the Untrodden Road
+    range:
+      - 68
+      - 68
+    type: text
+    weight: 1
+  - _id: DvOuBgtqDhQqaPiB
+    _key: '!tables.results!S5m893cz0isVkSiq.DvOuBgtqDhQqaPiB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Horn of Battle Clarity
+    range:
+      - 69
+      - 69
+    type: text
+    weight: 1
+  - _id: VHMNF6iqjT2dEBSl
+    _key: '!tables.results!S5m893cz0isVkSiq.VHMNF6iqjT2dEBSl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Life Link Badge
+    range:
+      - 70
+      - 70
+    type: text
+    weight: 1
+  - _id: yor8sk5aJT4YJB51
+    _key: '!tables.results!S5m893cz0isVkSiq.yor8sk5aJT4YJB51'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Martyr's Tear
+    range:
+      - 71
+      - 71
+    type: text
+    weight: 1
+  - _id: jnVpTcJmRdJoIiOR
+    _key: '!tables.results!S5m893cz0isVkSiq.jnVpTcJmRdJoIiOR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Pipes of Haunting
+    range:
+      - 72
+      - 72
+    type: text
+    weight: 1
+  - _id: orFGlAylcoR3YaPu
+    _key: '!tables.results!S5m893cz0isVkSiq.orFGlAylcoR3YaPu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Rope of Knots
+    range:
+      - 73
+      - 73
+    type: text
+    weight: 1
+  - _id: xH55RmBChAne60d1
+    _key: '!tables.results!S5m893cz0isVkSiq.xH55RmBChAne60d1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Singing Bell of Striking
+    range:
+      - 74
+      - 74
+    type: text
+    weight: 1
+  - _id: B4iaBvFHomKgC5D5
+    _key: '!tables.results!S5m893cz0isVkSiq.B4iaBvFHomKgC5D5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Stone Familiar
+    range:
+      - 75
+      - 75
+    type: text
+    weight: 1
+  - _id: PIgebLAzcLka6ru5
+    _key: '!tables.results!S5m893cz0isVkSiq.PIgebLAzcLka6ru5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Book of Extended Summoning (Greater)
+    range:
+      - 76
+      - 76
+    type: text
+    weight: 1
+  - _id: wEP7ZiplHbIMfnd1
+    _key: '!tables.results!S5m893cz0isVkSiq.wEP7ZiplHbIMfnd1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dragonbone Divination Sticks
+    range:
+      - 77
+      - 77
+    type: text
+    weight: 1
+  - _id: 8hTP16P4Wt8ENvOY
+    _key: '!tables.results!S5m893cz0isVkSiq.8hTP16P4Wt8ENvOY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Horn of Goodness/Evil
+    range:
+      - 78
+      - 79
+    type: text
+    weight: 2
+  - _id: cdJDILtmCWAbjzeM
+    _key: '!tables.results!S5m893cz0isVkSiq.cdJDILtmCWAbjzeM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Naga-Scale Bindi
+    range:
+      - 80
+      - 80
+    type: text
+    weight: 1
+  - _id: HBqAHjqxKrrjKzLr
+    _key: '!tables.results!S5m893cz0isVkSiq.HBqAHjqxKrrjKzLr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bottle of Shadows
+    range:
+      - 81
+      - 81
+    type: text
+    weight: 1
+  - _id: PULU3cW9baNODFeh
+    _key: '!tables.results!S5m893cz0isVkSiq.PULU3cW9baNODFeh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Cape of Bravado
+    range:
+      - 82
+      - 82
+    type: text
+    weight: 1
+  - _id: mzvBnrjSzBFKRdoR
+    _key: '!tables.results!S5m893cz0isVkSiq.mzvBnrjSzBFKRdoR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Instant Bridge
+    range:
+      - 83
+      - 84
+    type: text
+    weight: 2
+  - _id: buSEzADC76xLE784
+    _key: '!tables.results!S5m893cz0isVkSiq.buSEzADC76xLE784'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mirror of Guarding Reflections
+    range:
+      - 85
+      - 85
+    type: text
+    weight: 1
+  - _id: RdeUA64ftyY6QboC
+    _key: '!tables.results!S5m893cz0isVkSiq.RdeUA64ftyY6QboC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Folding Boat
+    range:
+      - 86
+      - 86
+    type: text
+    weight: 1
+  - _id: u1ZqMH2wCNIQa8OM
+    _key: '!tables.results!S5m893cz0isVkSiq.u1ZqMH2wCNIQa8OM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bottle of Air
+    range:
+      - 87
+      - 88
+    type: text
+    weight: 2
+  - _id: fQbYktVamFrLTMNC
+    _key: '!tables.results!S5m893cz0isVkSiq.fQbYktVamFrLTMNC'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.items.Item.ID7M52CCxshLzAZ6
+    img: icons/svg/d20-black.svg
+    name: Bag of Holding (Type III)
+    range:
+      - 89
+      - 95
+    type: document
+    weight: 7
+  - _id: EFMN4MJmuh3u7P0S
+    _key: '!tables.results!S5m893cz0isVkSiq.EFMN4MJmuh3u7P0S'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Balm of Impish Grace
+    range:
+      - 96
+      - 96
+    type: text
+    weight: 1
+  - _id: 38e4NIhI25mIJpHd
+    _key: '!tables.results!S5m893cz0isVkSiq.38e4NIhI25mIJpHd'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Candle of Clean Air
+    range:
+      - 97
+      - 97
+    type: text
+    weight: 1
+  - _id: DdTpMzGZOvIyDvvU
+    _key: '!tables.results!S5m893cz0isVkSiq.DdTpMzGZOvIyDvvU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Harp of Charming
+    range:
+      - 98
+      - 98
+    type: text
+    weight: 1
+  - _id: iMlh3KFIXBbRgN0Z
+    _key: '!tables.results!S5m893cz0isVkSiq.iMlh3KFIXBbRgN0Z'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Manual of War
+    range:
+      - 99
+      - 101
+    type: text
+    weight: 3
+sort: 0

@@ -1,0 +1,136 @@
+_id: MeojVL0zujA6LKnp
+_key: '!tables!MeojVL0zujA6LKnp'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Medium Armor or Shield
+replacement: true
+results:
+  - _id: Qg8sYoZC4J1GCrAI
+    _key: '!tables.results!MeojVL0zujA6LKnp.Qg8sYoZC4J1GCrAI'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+1'
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: dMW83bJPUQAsgoxO
+    _key: '!tables.results!MeojVL0zujA6LKnp.dMW83bJPUQAsgoxO'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+2'
+    range:
+      - 11
+      - 20
+    type: text
+    weight: 10
+  - _id: QzgXxQ5KYfBDonJz
+    _key: '!tables.results!MeojVL0zujA6LKnp.QzgXxQ5KYfBDonJz'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+3'
+    range:
+      - 21
+      - 32
+    type: text
+    weight: 12
+  - _id: Pt1LR2VeFT5SEyu3
+    _key: '!tables.results!MeojVL0zujA6LKnp.Pt1LR2VeFT5SEyu3'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +1 special ability:'
+    range:
+      - 33
+      - 44
+    type: text
+    weight: 10
+  - _id: UU3LA7aIwqpAXBye
+    _key: '!tables.results!MeojVL0zujA6LKnp.UU3LA7aIwqpAXBye'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with two +2 special abilities:'
+    range:
+      - 45
+      - 56
+    type: text
+    weight: 10
+  - _id: kWKkENkfxXfot9UJ
+    _key: '!tables.results!MeojVL0zujA6LKnp.kWKkENkfxXfot9UJ'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+2, with one +1 special ability:'
+    range:
+      - 69
+      - 80
+    type: text
+    weight: 10
+  - _id: avZ6N6haRHq9Ke4v
+    _key: '!tables.results!MeojVL0zujA6LKnp.avZ6N6haRHq9Ke4v'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +2 special ability:'
+    range:
+      - 57
+      - 68
+    type: text
+    weight: 10
+  - _id: n7vJ5FrxINHFzki6
+    _key: '!tables.results!MeojVL0zujA6LKnp.n7vJ5FrxINHFzki6'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.VuR6gkyqVdWknPOX
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Specific Armors
+    range:
+      - 81
+      - 90
+    type: document
+    weight: 10
+  - _id: dzqbq4YEVCkTtOkG
+    _key: '!tables.results!MeojVL0zujA6LKnp.dzqbq4YEVCkTtOkG'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.neIcvhnS81DfJ34d
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Specific Shields
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+  - _id: rlcqahzOpjgV9Xzp
+    _key: '!tables.results!MeojVL0zujA6LKnp.rlcqahzOpjgV9Xzp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.i25Wu61kmajuCMk4
+    img: icons/svg/d20-black.svg
+    name: Armor or Shield
+    range:
+      - 1
+      - 80
+    type: document
+    weight: 80
+sort: 0

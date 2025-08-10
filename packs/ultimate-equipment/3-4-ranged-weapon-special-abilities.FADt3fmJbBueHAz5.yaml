@@ -1,0 +1,88 @@
+_id: FADt3fmJbBueHAz5
+_key: '!tables!FADt3fmJbBueHAz5'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: +3/+4 Ranged Weapon Special Abilities
+replacement: true
+results:
+  - _id: 0XFgrF4biQEW5lUh
+    _key: '!tables.results!FADt3fmJbBueHAz5.0XFgrF4biQEW5lUh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Lucky, Greater
+    range:
+      - 1
+      - 25
+    type: text
+    weight: 25
+  - _id: wtIHc80fQPZnHpkb
+    _key: '!tables.results!FADt3fmJbBueHAz5.wtIHc80fQPZnHpkb'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Reliable, Greater
+    range:
+      - 26
+      - 45
+    type: text
+    weight: 20
+  - _id: vGNZpzgOo9RMekt7
+    _key: '!tables.results!FADt3fmJbBueHAz5.vGNZpzgOo9RMekt7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Speed
+    range:
+      - 46
+      - 85
+    type: text
+    weight: 40
+  - _id: eUakzwLE976detk6
+    _key: '!tables.results!FADt3fmJbBueHAz5.eUakzwLE976detk6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Brilliant Energy
+    range:
+      - 86
+      - 94
+    type: text
+    weight: 9
+  - _id: uGc4IuK0Cv9JcvYJ
+    _key: '!tables.results!FADt3fmJbBueHAz5.uGc4IuK0Cv9JcvYJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Designating, Greater
+    range:
+      - 95
+      - 96
+    type: text
+    weight: 2
+  - _id: MsGDkT2diwaRsgcu
+    _key: '!tables.results!FADt3fmJbBueHAz5.MsGDkT2diwaRsgcu'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Nimble Shot
+    range:
+      - 97
+      - 98
+    type: text
+    weight: 2
+  - _id: cRbmExvAvH5yQuKW
+    _key: '!tables.results!FADt3fmJbBueHAz5.cRbmExvAvH5yQuKW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Second Chance
+    range:
+      - 99
+      - 100
+    type: text
+    weight: 2
+sort: 0

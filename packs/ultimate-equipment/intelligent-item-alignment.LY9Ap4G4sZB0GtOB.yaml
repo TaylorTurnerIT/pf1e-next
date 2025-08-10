@@ -1,0 +1,119 @@
+_id: LY9Ap4G4sZB0GtOB
+_key: '!tables!LY9Ap4G4sZB0GtOB'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Intelligent Item Alignment
+replacement: true
+results:
+  - _id: 6E58TkJRez5rw5VS
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.6E58TkJRez5rw5VS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Chaotic Good
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: Kv9lj994koPAsRe2
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.Kv9lj994koPAsRe2'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Chaotic Neutral
+    range:
+      - 11
+      - 20
+    type: text
+    weight: 10
+  - _id: ov8kxIgAq8tnIdFe
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.ov8kxIgAq8tnIdFe'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Chaotic Evil
+    range:
+      - 21
+      - 35
+    type: text
+    weight: 15
+  - _id: D8NBVeyzJpop9xJo
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.D8NBVeyzJpop9xJo'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Neutral Evil
+    range:
+      - 36
+      - 45
+    type: text
+    weight: 10
+  - _id: steearRtw8kCJXsc
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.steearRtw8kCJXsc'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Lawful Evil
+    range:
+      - 46
+      - 55
+    type: text
+    weight: 10
+  - _id: ePtwwT5YGDDjmIii
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.ePtwwT5YGDDjmIii'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Lawful Good
+    range:
+      - 56
+      - 70
+    type: text
+    weight: 15
+  - _id: lV9DCWa6hGwX2y1F
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.lV9DCWa6hGwX2y1F'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Lawful Neutral
+    range:
+      - 71
+      - 80
+    type: text
+    weight: 10
+  - _id: XO1tYs4MJa4SB2hk
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.XO1tYs4MJa4SB2hk'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Neutral Good
+    range:
+      - 81
+      - 90
+    type: text
+    weight: 10
+  - _id: X7iVM9hOBgnzutte
+    _key: '!tables.results!LY9Ap4G4sZB0GtOB.X7iVM9hOBgnzutte'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Neutral
+    range:
+      - 91
+      - 100
+    type: text
+    weight: 10
+sort: 0

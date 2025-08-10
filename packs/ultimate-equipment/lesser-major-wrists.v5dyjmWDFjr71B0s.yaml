@@ -2,10 +2,9 @@ _id: v5dyjmWDFjr71B0s
 _key: '!tables!v5dyjmWDFjr71B0s'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Wrists
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!v5dyjmWDFjr71B0s.elUneSHxGZDqleGt'
     _stats:
       coreVersion: '13.346'
-    description: Dimensional Shackles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dimensional Shackles
     range:
       - 1
       - 30
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!v5dyjmWDFjr71B0s.NCM5xKN2xYeN6Fqf'
     _stats:
       coreVersion: '13.346'
-    description: Gauntlets of Skill At Arms
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gauntlets of Skill At Arms
     range:
       - 31
       - 45
@@ -35,11 +34,12 @@ results:
     _key: '!tables.results!v5dyjmWDFjr71B0s.kffaWZND5GhDZ5IA'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.IjptxC4fEDAhYrZT
+    img: icons/svg/d20-black.svg
+    name: Bracers of Armor +6
     range:
       - 46
       - 100
-    type: text
+    type: document
     weight: 55
 sort: 0

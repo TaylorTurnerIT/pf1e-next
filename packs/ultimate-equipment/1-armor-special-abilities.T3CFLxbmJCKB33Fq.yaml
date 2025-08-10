@@ -1,0 +1,198 @@
+_id: T3CFLxbmJCKB33Fq
+_key: '!tables!T3CFLxbmJCKB33Fq'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: +1 Armor Special Abilities
+replacement: true
+results:
+  - _id: JYZOpwmA02XbWblw
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.JYZOpwmA02XbWblw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Benevolent
+    range:
+      - 1
+      - 6
+    type: text
+    weight: 6
+  - _id: DWrfaz8Q5soC8YTl
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.DWrfaz8Q5soC8YTl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Poison-resistant
+    range:
+      - 7
+      - 12
+    type: text
+    weight: 6
+  - _id: ELueKvud7RcKelBA
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.ELueKvud7RcKelBA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Balanced
+    range:
+      - 13
+      - 18
+    type: text
+    weight: 6
+  - _id: a9yAUxCwIIsQRTSi
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.a9yAUxCwIIsQRTSi'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bitter
+    range:
+      - 19
+      - 24
+    type: text
+    weight: 6
+  - _id: T4TrQsrSDlUBMcmJ
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.T4TrQsrSDlUBMcmJ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bolstering
+    range:
+      - 25
+      - 30
+    type: text
+    weight: 6
+  - _id: 3BIWLF6vbgVRbeXM
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.3BIWLF6vbgVRbeXM'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Brawling
+    range:
+      - 31
+      - 36
+    type: text
+    weight: 6
+  - _id: sV3dAGM3qaZxyTUV
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.sV3dAGM3qaZxyTUV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Champion
+    range:
+      - 37
+      - 42
+    type: text
+    weight: 6
+  - _id: uvik4VsAKIPLF3Z7
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.uvik4VsAKIPLF3Z7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dastard
+    range:
+      - 43
+      - 48
+    type: text
+    weight: 6
+  - _id: kuk6ya1DHmRAuGXB
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.kuk6ya1DHmRAuGXB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Deathless
+    range:
+      - 49
+      - 54
+    type: text
+    weight: 6
+  - _id: gVqCFvZgVowX6yKR
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.gVqCFvZgVowX6yKR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Defiant
+    range:
+      - 55
+      - 60
+    type: text
+    weight: 6
+  - _id: 0DdZnepdJHkKvoI7
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.0DdZnepdJHkKvoI7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Light Forification
+    range:
+      - 61
+      - 66
+    type: text
+    weight: 6
+  - _id: spKe3BROw7nIRpbO
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.spKe3BROw7nIRpbO'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Grinding
+    range:
+      - 67
+      - 71
+    type: text
+    weight: 5
+  - _id: D4Xjyrmg7KKXfgsU
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.D4Xjyrmg7KKXfgsU'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Impervious
+    range:
+      - 72
+      - 76
+    type: text
+    weight: 5
+  - _id: PQIf7Mcx7w9Z7sPA
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.PQIf7Mcx7w9Z7sPA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Mirrored
+    range:
+      - 77
+      - 82
+    type: text
+    weight: 6
+  - _id: YfBpdoYPr3TBzdGS
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.YfBpdoYPr3TBzdGS'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Spell storing
+    range:
+      - 83
+      - 88
+    type: text
+    weight: 6
+  - _id: 69n2RSjuu0QalfL2
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.69n2RSjuu0QalfL2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Stanching
+    range:
+      - 89
+      - 94
+    type: text
+    weight: 6
+  - _id: WwR5kaidaXZWB6q5
+    _key: '!tables.results!T3CFLxbmJCKB33Fq.WwR5kaidaXZWB6q5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Warding
+    range:
+      - 95
+      - 100
+    type: text
+    weight: 6
+sort: 0

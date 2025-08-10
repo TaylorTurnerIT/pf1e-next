@@ -2,10 +2,9 @@ _id: WSkon3mAFXTnBHHN
 _key: '!tables!WSkon3mAFXTnBHHN'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 1 Arcane Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.wW6PueMRYmGvqmN4'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Air Bubble
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5m7ci3da78ugjwkz]
     range:
       - 1
       - 2
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.RaPWd8IbjCDj2Vlp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Alarm
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.nee6cxpoekp3aklq]
     range:
       - 3
       - 6
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.3CrpuEYPfSisMoen'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animate Rope
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.7k5ypftnzy9r7mzz]
     range:
       - 7
       - 8
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.VFo4iiMsV1kdnqwm'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ant Haul
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ngcx59msygjom4h2]
     range:
       - 9
       - 12
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.1y4codEzDX8g2sEG'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Blend
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.yr2qm9a7k91k7xi8]
     range:
       - 13
       - 15
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.ZQAjqY5HT67lNQoi'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Break
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.miz7g08q96mwwwel]
     range:
       - 16
       - 18
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.kLiqHcn3rPQKPLCp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Color Spray
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qcjskol4ac3eemhy]
     range:
       - 19
       - 23
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.iAWumTQDV1Ev4kTh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Comprehend Languages
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jcs7ba5depdyitey]
     range:
       - 24
       - 26
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.1msXGDzJ8IkU7Qpy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Corrosive Touch
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.psrxebolpvm64xlg]
     range:
       - 27
       - 30
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.VUd9vOVfGK5ysgX0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Detect Secret Doors
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.moftgchcn1d0p2t0]
     range:
       - 31
       - 33
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.VGuHawymYdu46JtO'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Detect Undead
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.aa0w7tk852iqn3ni]
     range:
       - 34
       - 36
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.C4QysVyPdWrEijYp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Erase
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qvpzcjm5lmtn389j]
     range:
       - 37
       - 38
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.24ykJYzzOxQh3z8w'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Flare Burst
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.pz8ozn6a3ag5wolj]
     range:
       - 39
       - 40
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.DnOP19jUCmEUQXkw'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Floating Disk
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gdyto5az5aveibsb]
     range:
       - 41
       - 43
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.b0oMOy4F0fkbhtc6'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Hold Portal
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.2ubwr3811rn9jvop]
     range:
       - 44
       - 46
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.RqjHobKxD4KYbfbR'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Hydraulic Push
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ohy0ty2dawfaaqwd]
     range:
       - 47
       - 48
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.QGUFe51EIsjZsQMm'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Icicle Dagger
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wn45wjbebnbtdllt]
     range:
       - 49
       - 51
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.P9PjUFWybE1V3qbQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Illusion of Calm
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.nju9j6zlv9sbiznw]
     range:
       - 52
       - 54
@@ -229,9 +228,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.L6UWoOKV5bx364LD'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Jump
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ns2zo6qgd9co02uf]
     range:
       - 55
       - 58
@@ -241,9 +240,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.htdMObKSnZ2fHimj'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Magic Aura
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.l01ajd0m4xgwq3fd]
     range:
       - 59
       - 60
@@ -253,9 +252,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.AecIBQCn64MRApVL'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mirror Strike
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.97mcivnu2owb8119]
     range:
       - 61
       - 63
@@ -265,9 +264,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.S8PyconJy2FIz16L'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mount
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.bc1vmv1ezifvfer8]
     range:
       - 64
       - 66
@@ -277,9 +276,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.cwENrfeCsNPew8H9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ray of Sickening
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c3iz720zjv922b6j]
     range:
       - 67
       - 69
@@ -289,9 +288,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.M2Ci9hr9M3R5T2k4'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Reduce Person
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.2y9e1l6zso9tdg0a]
     range:
       - 70
       - 71
@@ -301,9 +300,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.KWn7bEBMzLEVN06Z'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shadow Weapon
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.34fcczk45r6w4fgb]
     range:
       - 72
       - 74
@@ -313,9 +312,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.hSPeLLvZKM2uLZlz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shock Shield
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.a6vrmpywwpg4dpwx]
     range:
       - 75
       - 77
@@ -325,9 +324,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.O3WoHniNNQxX2KbG'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Stone Fist
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.879sdozw7ca7ci9k]
     range:
       - 78
       - 80
@@ -337,9 +336,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.GhYfROnndIdwvPmQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Touch of the Sea
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ts50hpvkdgerfp1a]
     range:
       - 81
       - 84
@@ -349,9 +348,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.5VovABJshkWBVnwK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Unseen Servant
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jhyb2ana8jrk2lut]
     range:
       - 85
       - 88
@@ -361,9 +360,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.V06w1YXNoPWWKztc'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Urban Grace
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fbzut7nb7lvr83e4]
     range:
       - 89
       - 91
@@ -373,9 +372,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.fsW9cpfGT3PKtyqt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Vanish
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c11olzqztodz5o5x]
     range:
       - 92
       - 96
@@ -385,9 +384,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.9TqrRPa7CwjSUE55'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ventriloquism
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0onqjy8gfgop1xsi]
     range:
       - 97
       - 98
@@ -397,9 +396,9 @@ results:
     _key: '!tables.results!WSkon3mAFXTnBHHN.CtvB0aYesny10xQT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Voice Alteration
+    description: <p>Level 1 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.26g4tysnax570dxo]
     range:
       - 99
       - 100

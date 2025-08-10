@@ -1,0 +1,58 @@
+_id: bKerxjBSTif4QCuL
+_key: '!tables!bKerxjBSTif4QCuL'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Minor Armor or Shield
+replacement: true
+results:
+  - _id: SeQvzcGSlqFUQyPp
+    _key: '!tables.results!bKerxjBSTif4QCuL.SeQvzcGSlqFUQyPp'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+1'
+    range:
+      - 1
+      - 80
+    type: text
+    weight: 80
+  - _id: XIGNL6JX5WW5UFpA
+    _key: '!tables.results!bKerxjBSTif4QCuL.XIGNL6JX5WW5UFpA'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.IqxfKrOM2LT3gtby
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Specific Armors
+    range:
+      - 81
+      - 90
+    type: document
+    weight: 10
+  - _id: rMkkym3uu1S6mIxJ
+    _key: '!tables.results!bKerxjBSTif4QCuL.rMkkym3uu1S6mIxJ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.J5n0yVFYPHRSgi7O
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Specific Shields
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+  - _id: gtnbvFMHGcl4Slre
+    _key: '!tables.results!bKerxjBSTif4QCuL.gtnbvFMHGcl4Slre'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.i25Wu61kmajuCMk4
+    img: icons/svg/d20-black.svg
+    name: Armor or Shield
+    range:
+      - 1
+      - 80
+    type: document
+    weight: 80
+sort: 0

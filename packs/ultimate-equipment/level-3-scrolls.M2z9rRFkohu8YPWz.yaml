@@ -1,0 +1,59 @@
+_id: M2z9rRFkohu8YPWz
+_key: '!tables!M2z9rRFkohu8YPWz'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 3 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!M2z9rRFkohu8YPWz.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Fz77klJJdyTBTXbB
+    img: icons/svg/d20-black.svg
+    name: Common Level 3 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!M2z9rRFkohu8YPWz.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.A7az8TWRyRWLojVE
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!M2z9rRFkohu8YPWz.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.haj5Z1NTEPbRQWtH
+    img: icons/svg/d20-black.svg
+    name: Common Level 3 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!M2z9rRFkohu8YPWz.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zfNWMwks0c1hUmmE
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

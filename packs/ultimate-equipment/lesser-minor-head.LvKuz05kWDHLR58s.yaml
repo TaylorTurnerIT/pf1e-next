@@ -2,10 +2,9 @@ _id: LvKuz05kWDHLR58s
 _key: '!tables!LvKuz05kWDHLR58s'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Head
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.08ikRcMhvDNKMd3q'
     _stats:
       coreVersion: '13.346'
-    description: Mask of Stony Demeanor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mask of Stony Demeanor
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.uysOhykbknGJgGn8'
     _stats:
       coreVersion: '13.346'
-    description: Cap of Human Guise
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cap of Human Guise
     range:
       - 11
       - 22
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.5Vol9iRbYGco9qLa'
     _stats:
       coreVersion: '13.346'
-    description: Cap of Light
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cap of Light
     range:
       - 23
       - 36
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.R57M1YUJw2V336C6'
     _stats:
       coreVersion: '13.346'
-    description: Hat of Disguise
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hat of Disguise
     range:
       - 37
       - 56
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.yh0K95kp8MztkbSd'
     _stats:
       coreVersion: '13.346'
-    description: Buffering Cap
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Buffering Cap
     range:
       - 57
       - 71
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.BbeVbJ5TZeBlU4Lx'
     _stats:
       coreVersion: '13.346'
-    description: Miser's Mask
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Miser's Mask
     range:
       - 72
       - 85
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!LvKuz05kWDHLR58s.HxtysMaWghmoSOqW'
     _stats:
       coreVersion: '13.346'
-    description: Stalker's Mask
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stalker's Mask
     range:
       - 86
       - 100

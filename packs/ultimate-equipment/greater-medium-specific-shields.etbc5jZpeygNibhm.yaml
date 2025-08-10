@@ -2,10 +2,9 @@ _id: etbc5jZpeygNibhm
 _key: '!tables!etbc5jZpeygNibhm'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Specific Shields
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!etbc5jZpeygNibhm.PPWAQlGJxcHl33zZ'
     _stats:
       coreVersion: '13.346'
-    description: Greater Caster Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Greater Caster Shield
     range:
       - 1
       - 20
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!etbc5jZpeygNibhm.2tsFFPae8ecYDvU3'
     _stats:
       coreVersion: '13.346'
-    description: Celestial Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Celestial Shield
     range:
       - 21
       - 40
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!etbc5jZpeygNibhm.HgIpNczxYADQQcCl'
     _stats:
       coreVersion: '13.346'
-    description: Maelstrom Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Maelstrom Shield
     range:
       - 41
       - 60
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!etbc5jZpeygNibhm.DXQu4E2QOVwa3lZD'
     _stats:
       coreVersion: '13.346'
-    description: Volcanic Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Volcanic Shield
     range:
       - 61
       - 80
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!etbc5jZpeygNibhm.hLFjJewk0Hqrntm6'
     _stats:
       coreVersion: '13.346'
-    description: Tempest Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tempest Shield
     range:
       - 81
       - 100

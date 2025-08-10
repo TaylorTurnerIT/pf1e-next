@@ -2,10 +2,9 @@ _id: jqzvXvKFZd5NxAH0
 _key: '!tables!jqzvXvKFZd5NxAH0'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
-formula: 1d98
-img: icons/svg/d20-grey.svg
+formula: 1d100
+img: icons/svg/d20-black.svg
 name: Uncommon Level 5 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.EAVHo7kHUWuDRQAt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Air Walk, Communal
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9imc15es7vbtqdqz]
     range:
       - 1
       - 3
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.7gMP0qBAMWsLTrPH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Aspect of the Wolf
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.knjoprwzcm3jygwk]
     range:
       - 4
       - 8
@@ -37,9 +36,11 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.4i4YqT0GVCWCTrp9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Blessing of the Salamander
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.3evz2hiv9r97vtmm]{Blessing of the
+      Salamander}
     range:
       - 9
       - 11
@@ -49,9 +50,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.yat6T40TcUWnbtwU'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Cleanse
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.sbhij6pdo24wkm48]
     range:
       - 12
       - 15
@@ -61,9 +62,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.GUHtPmyBVgngkvSM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Commune With Nature
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.icjrw9y6pa1uatlz]
     range:
       - 16
       - 21
@@ -73,9 +74,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.u2Gf0HSxmXBlkZp6'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Contagion, Greater
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hv1vqeuh5eji28rz]
     range:
       - 22
       - 24
@@ -85,9 +86,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.ixCwKQboW2Hkshlx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Control Winds
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g9koefk7x9szoheo]
     range:
       - 25
       - 28
@@ -97,9 +98,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e1VLm0ifJhsKI17s'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dispel Chaos
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3lgy3s4h4087ojht]
     range:
       - 29
       - 31
@@ -109,9 +110,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.4874yVBp4LOmX6cE'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dispel Evil
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.sg3eq6xpsum65fgm]
     range:
       - 32
       - 34
@@ -121,9 +122,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.44OIApYp9VablCBf'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dispel Good
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xgv1e2ayf1e0br9j]
     range:
       - 35
       - 37
@@ -133,9 +134,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.I4OdN3aI7OfYfSuD'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dispel Law
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fhuoxhjgf9otqvzh]
     range:
       - 38
       - 40
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.BYkSVGhWqFq2NtV5'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Fickle Winds
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9s5oseou738k2qif]
     range:
       - 41
       - 43
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.uw0bqGqELDSl37KQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Forbid Action, Greater
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gn1u9cjc9phsczec]
     range:
       - 44
       - 46
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e5OyCcKyzErActK5'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Insect Plague
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jdp0mts5razk0qms]
     range:
       - 47
       - 52
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.pkD42Ro2Nx0wcrxz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Life Bubble
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.f6lqt3ju8m7r5la2]
     range:
       - 53
       - 55
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.c9emxyXbJsRL2ISZ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mark of Justice
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3jaumkutti1ytulq]
     range:
       - 56
       - 58
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.xiTXbbGHYO209yJk'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Pillar of Life
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.i22bvq17g4r3bp4j]
     range:
       - 59
       - 63
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.U81XwQa0XefMd9N1'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Serenity
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.z8hhy7qitegvb7a4]
     range:
       - 64
       - 66
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.e1Lb8XKPsl6KuKUM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Snake Staff
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1rhpxleafu8mi5yu]
     range:
       - 67
       - 72
@@ -241,9 +242,11 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.rNRc24Z8zgL7NhdQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spell Immunity, Communal
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.2uvvjrwevv639fk9]{Spell Immunity,
+      Communal}
     range:
       - 73
       - 76
@@ -253,9 +256,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.59iWwXZkThCuCqwJ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Transmute Mud To Rock
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fdg9goug5f6s1qtx]
     range:
       - 77
       - 79
@@ -265,9 +268,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.xL8sInEgbfFlplt1'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Transmute Rock To Mud
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.bdyr9oebse6haser]
     range:
       - 80
       - 82
@@ -277,9 +280,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.ZE3BpuMZBAqLloFv'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wind Blades
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ive4f1t2funreg5v]
     range:
       - 83
       - 86
@@ -289,9 +292,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.uaHzPANQb58zUj7X'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Stoneskin
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.knyako6zopc1chrv]
     range:
       - 87
       - 90
@@ -301,9 +304,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.csKfSqpl05dAYbXT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Hallow
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vxmp5prgw5fj4h6f]
     range:
       - 91
       - 92
@@ -313,9 +316,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.8lbIWqCzJsaCss86'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Pain
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.k6nfhf1wvik082wu]
     range:
       - 93
       - 94
@@ -325,9 +328,9 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.LrAA1jB60RL2fKGg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Sleep
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0khn0u6nd4fat6wb]
     range:
       - 95
       - 96
@@ -337,12 +340,63 @@ results:
     _key: '!tables.results!jqzvXvKFZd5NxAH0.1kL1K4rkYiyJ6HnJ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Unhallow
+    description: <p>Level 5 Divine</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.u01yelxlhrd85181]
     range:
       - 97
       - 98
     type: text
     weight: 2
+  - _id: jgE10xsSS6Gppq2g
+    _key: '!tables.results!jqzvXvKFZd5NxAH0.jgE10xsSS6Gppq2g'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 5 Divine</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Scroll of @Compendium[pf1.spells.vxmp5prgw5fj4h6f] plus
+    range:
+      - 99
+      - 99
+    type: text
+    weight: 1
+  - _id: thEuC6BxfoDzE5a9
+    _key: '!tables.results!jqzvXvKFZd5NxAH0.thEuC6BxfoDzE5a9'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 5 Divine</p>
+    img: icons/svg/d20-black.svg
+    name: '@RollTable[9DlQPPYcTzE9gjpm]'
+    range:
+      - 99
+      - 99
+    type: text
+    weight: 1
+  - _id: HRItnNCDXz4Pg5va
+    _key: '!tables.results!jqzvXvKFZd5NxAH0.HRItnNCDXz4Pg5va'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 5 Divine</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Scroll of @Compendium[pf1.spells.u01yelxlhrd85181] plus
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
+  - _id: Wq3s2FDHVJrG9lCz
+    _key: '!tables.results!jqzvXvKFZd5NxAH0.Wq3s2FDHVJrG9lCz'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 5 Divine</p>
+    img: icons/svg/d20-black.svg
+    name: '@RollTable[9DlQPPYcTzE9gjpm]'
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
 sort: 0

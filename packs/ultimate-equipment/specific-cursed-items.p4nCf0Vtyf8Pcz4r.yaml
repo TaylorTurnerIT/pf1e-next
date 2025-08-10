@@ -1,0 +1,635 @@
+_id: p4nCf0Vtyf8Pcz4r
+_key: '!tables!p4nCf0Vtyf8Pcz4r'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Specific Cursed Items
+replacement: true
+results:
+  - _id: IhF5qn8C42xzhuaV
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.IhF5qn8C42xzhuaV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '-2 Cursed Sword'
+    range:
+      - 1
+      - 2
+    type: text
+    weight: 2
+  - _id: 0yIRTuvCPmXk2KkK
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.0yIRTuvCPmXk2KkK'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Amulet of Inescapable Location
+    range:
+      - 3
+      - 4
+    type: text
+    weight: 2
+  - _id: yCu5FwD0G3Nod7tP
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.yCu5FwD0G3Nod7tP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Armor of Arrow Attraction
+    range:
+      - 5
+      - 6
+    type: text
+    weight: 2
+  - _id: dSiM9lPvBRHnh28e
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dSiM9lPvBRHnh28e'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Armor of Rage
+    range:
+      - 7
+      - 8
+    type: text
+    weight: 2
+  - _id: GKqwguK9TX8SnZUc
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.GKqwguK9TX8SnZUc'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Arrowbreak Bow
+    range:
+      - 9
+      - 10
+    type: text
+    weight: 2
+  - _id: T2ut7pCWypFdqHvE
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.T2ut7pCWypFdqHvE'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Bag Of Devouring
+    range:
+      - 11
+      - 12
+    type: text
+    weight: 2
+  - _id: QK8t7KpdylNoCmr9
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.QK8t7KpdylNoCmr9'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Belt Of Weakness
+    range:
+      - 13
+      - 14
+    type: text
+    weight: 2
+  - _id: lcZ2Ei11d3Nl7Dbq
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lcZ2Ei11d3Nl7Dbq'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Berserking Sword
+    range:
+      - 15
+      - 16
+    type: text
+    weight: 2
+  - _id: 63t289ldKduVmYyK
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.63t289ldKduVmYyK'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Biting Battleaxe
+    range:
+      - 17
+      - 18
+    type: text
+    weight: 2
+  - _id: y4RACom9OEKZCUXt
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.y4RACom9OEKZCUXt'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Boots of Dancing
+    range:
+      - 19
+      - 20
+    type: text
+    weight: 2
+  - _id: 9RM2QCgDLAA10ouH
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.9RM2QCgDLAA10ouH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Bracers of Defenselessness
+    range:
+      - 21
+      - 22
+    type: text
+    weight: 2
+  - _id: YbgTu5DXHLSizGxu
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.YbgTu5DXHLSizGxu'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Broom of Animated Attack
+    range:
+      - 23
+      - 24
+    type: text
+    weight: 2
+  - _id: GRYfSUbt4f8i7eml
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.GRYfSUbt4f8i7eml'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Cape of Anchoring
+    range:
+      - 25
+      - 26
+    type: text
+    weight: 2
+  - _id: jPv2SvjUGLWJakgi
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.jPv2SvjUGLWJakgi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Cursed Backbiter Spear
+    range:
+      - 27
+      - 28
+    type: text
+    weight: 2
+  - _id: JCNCnjDTL1W5elOT
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.JCNCnjDTL1W5elOT'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Crystal Hypnosis Ball
+    range:
+      - 29
+      - 30
+    type: text
+    weight: 2
+  - _id: wmIGjDDLHQUnQN3D
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.wmIGjDDLHQUnQN3D'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Deadly Returns Throwing Axe
+    range:
+      - 31
+      - 32
+    type: text
+    weight: 2
+  - _id: ckiOOmpmwsjjPBxJ
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ckiOOmpmwsjjPBxJ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Drums of Lethargy
+    range:
+      - 33
+      - 34
+    type: text
+    weight: 2
+  - _id: by7q15RWDUdhftZf
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.by7q15RWDUdhftZf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Dust of Sneezing and Choking
+    range:
+      - 35
+      - 36
+    type: text
+    weight: 2
+  - _id: NpjogfuyjMlbGPCp
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.NpjogfuyjMlbGPCp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Eyes of Blindness
+    range:
+      - 37
+      - 38
+    type: text
+    weight: 2
+  - _id: T13AH8QB6MblFx84
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.T13AH8QB6MblFx84'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Flask of Curses
+    range:
+      - 39
+      - 40
+    type: text
+    weight: 2
+  - _id: 6LS5kc5itEAp4C2k
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.6LS5kc5itEAp4C2k'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Gauntlets of Fumbling
+    range:
+      - 41
+      - 42
+    type: text
+    weight: 2
+  - _id: lQ4RCC8ATAnU0Ael
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lQ4RCC8ATAnU0Ael'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Headband of Stupidity
+    range:
+      - 43
+      - 43
+    type: text
+    weight: 1
+  - _id: EJUXxlPk5wh4CvKb
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.EJUXxlPk5wh4CvKb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Heavy Hammer
+    range:
+      - 44
+      - 45
+    type: text
+    weight: 2
+  - _id: sibiWApxiYSftMDP
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.sibiWApxiYSftMDP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Helm of Opposite Alignment
+    range:
+      - 46
+      - 47
+    type: text
+    weight: 2
+  - _id: bsblHzpPnYMfJTMt
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.bsblHzpPnYMfJTMt'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Incense of Obsession
+    range:
+      - 48
+      - 49
+    type: text
+    weight: 2
+  - _id: aC5a8qHgQ6mbR4i0
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.aC5a8qHgQ6mbR4i0'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Mace of Blood
+    range:
+      - 50
+      - 51
+    type: text
+    weight: 2
+  - _id: khVOWFqsVwCjx7j4
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.khVOWFqsVwCjx7j4'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Mask of Ugliness
+    range:
+      - 52
+      - 53
+    type: text
+    weight: 2
+  - _id: dhZREJcyZiX8jfMF
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dhZREJcyZiX8jfMF'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Medallion of Thought Projection
+    range:
+      - 54
+      - 55
+    type: text
+    weight: 2
+  - _id: lgkEFVjlti5RFwTS
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lgkEFVjlti5RFwTS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Nearfiring Bow
+    range:
+      - 56
+      - 57
+    type: text
+    weight: 2
+  - _id: 0ThXvy17pqbEQkzX
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.0ThXvy17pqbEQkzX'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Necklace of Strangulation
+    range:
+      - 58
+      - 58
+    type: text
+    weight: 1
+  - _id: uAhQnuSbo3NYBh2U
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.uAhQnuSbo3NYBh2U'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Net of Snaring
+    range:
+      - 59
+      - 60
+    type: text
+    weight: 2
+  - _id: ebFkDKZo9bYIu1PB
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ebFkDKZo9bYIu1PB'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Ornery Pistol
+    range:
+      - 61
+      - 62
+    type: text
+    weight: 2
+  - _id: V45bVWyTKtaYJzhB
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.V45bVWyTKtaYJzhB'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Pauldrons of the Jackass
+    range:
+      - 63
+      - 64
+    type: text
+    weight: 2
+  - _id: 3dYH7yNTS1SPjDUE
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.3dYH7yNTS1SPjDUE'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Periapt of Foul Rotting
+    range:
+      - 65
+      - 66
+    type: text
+    weight: 2
+  - _id: 5JuavDeqgyHomC8s
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.5JuavDeqgyHomC8s'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Petrifying Cloak
+    range:
+      - 67
+      - 68
+    type: text
+    weight: 2
+  - _id: yY6DFEEtcvztEf9X
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.yY6DFEEtcvztEf9X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Poisonous Cloak
+    range:
+      - 69
+      - 70
+    type: text
+    weight: 2
+  - _id: dCizVfooU6HHZoEP
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dCizVfooU6HHZoEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Potion of Poison
+    range:
+      - 71
+      - 72
+    type: text
+    weight: 2
+  - _id: QqNWpnUqiJGYPdsP
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.QqNWpnUqiJGYPdsP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Ring of Clumsiness
+    range:
+      - 73
+      - 74
+    type: text
+    weight: 2
+  - _id: 99OGTydj442cvR7Z
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.99OGTydj442cvR7Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Ring of Life Bleed}
+    range:
+      - 75
+      - 76
+    type: text
+    weight: 2
+  - _id: leAJKQLLSLqNAOz8
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.leAJKQLLSLqNAOz8'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Devouring
+    range:
+      - 77
+      - 78
+    type: text
+    weight: 2
+  - _id: 2tlpxrr5RVNlTLWr
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.2tlpxrr5RVNlTLWr'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Robe of Powerlessness
+    range:
+      - 79
+      - 80
+    type: text
+    weight: 2
+  - _id: LLiZoHr9K6k5svgT
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.LLiZoHr9K6k5svgT'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Robe of Vermin
+    range:
+      - 81
+      - 82
+    type: text
+    weight: 2
+  - _id: ejjRN0yRddkbGZER
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ejjRN0yRddkbGZER'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Rod of Foiled Magic
+    range:
+      - 83
+      - 84
+    type: text
+    weight: 2
+  - _id: piCJlTiU3IydnstS
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.piCJlTiU3IydnstS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Scarab of Death
+    range:
+      - 85
+      - 86
+    type: text
+    weight: 2
+  - _id: 05DRpsgB6YuY7TdC
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.05DRpsgB6YuY7TdC'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Scattershot Bracers
+    range:
+      - 87
+      - 88
+    type: text
+    weight: 2
+  - _id: zIlUQmnqfvJR29L2
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.zIlUQmnqfvJR29L2'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Staff of Occasional Wonder
+    range:
+      - 89
+      - 90
+    type: text
+    weight: 2
+  - _id: dHTrNud5UwBMc4xf
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dHTrNud5UwBMc4xf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Stone of Weight
+    range:
+      - 91
+      - 92
+    type: text
+    weight: 2
+  - _id: S2ZYmKcdqWU5wj1B
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.S2ZYmKcdqWU5wj1B'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Unguent of Aging
+    range:
+      - 93
+      - 94
+    type: text
+    weight: 2
+  - _id: 2CWfwV9Isppdu00h
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.2CWfwV9Isppdu00h'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Unlucky Figurine
+    range:
+      - 95
+      - 96
+    type: text
+    weight: 2
+  - _id: no5CMm4YMMVh26qu
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.no5CMm4YMMVh26qu'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Unstable Musket
+    range:
+      - 97
+      - 97
+    type: text
+    weight: 1
+  - _id: bKTR94VDBIo5hIvc
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.bKTR94VDBIo5hIvc'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Unwieldy Glaive
+    range:
+      - 98
+      - 98
+    type: text
+    weight: 1
+  - _id: XrjqwwI5YsFNf01O
+    _key: '!tables.results!p4nCf0Vtyf8Pcz4r.XrjqwwI5YsFNf01O'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: GM’S choice
+    range:
+      - 99
+      - 100
+    type: text
+    weight: 2
+sort: 0

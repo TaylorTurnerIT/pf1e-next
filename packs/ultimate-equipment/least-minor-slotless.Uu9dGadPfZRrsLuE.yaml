@@ -1,0 +1,519 @@
+_id: Uu9dGadPfZRrsLuE
+_key: '!tables!Uu9dGadPfZRrsLuE'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Least Minor Slotless
+replacement: true
+results:
+  - _id: CbFrECti0DX2Bqog
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.CbFrECti0DX2Bqog'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Anchor)
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: akoMMwAYkZh607Ni
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.akoMMwAYkZh607Ni'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Universal Solvent
+    range:
+      - 2
+      - 2
+    type: text
+    weight: 1
+  - _id: PiNQirp9AvuPsG0H
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.PiNQirp9AvuPsG0H'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.items.Item.If6OouoBlHtNlyPt
+    img: icons/svg/d20-black.svg
+    name: Ioun Torch
+    range:
+      - 3
+      - 4
+    type: document
+    weight: 2
+  - _id: LwrmtDYB81CJuxlc
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.LwrmtDYB81CJuxlc'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Stubborn Nail
+    range:
+      - 5
+      - 5
+    type: text
+    weight: 1
+  - _id: 609A80uU06mV3cI9
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.609A80uU06mV3cI9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: War Paint of the Terrible Visage
+    range:
+      - 6
+      - 6
+    type: text
+    weight: 1
+  - _id: pF3qIiXzz21Wyuju
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.pF3qIiXzz21Wyuju'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Love
+    range:
+      - 7
+      - 7
+    type: text
+    weight: 1
+  - _id: zPqlS8Sxxg4kyGlo
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.zPqlS8Sxxg4kyGlo'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Unguent of Timelessness
+    range:
+      - 8
+      - 8
+    type: text
+    weight: 1
+  - _id: vusc0xzZ31gCfHh9
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.vusc0xzZ31gCfHh9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Fan)
+    range:
+      - 9
+      - 9
+    type: text
+    weight: 1
+  - _id: DNLpjbV5zyY0ukN7
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.DNLpjbV5zyY0ukN7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Formula Alembic
+    range:
+      - 10
+      - 10
+    type: text
+    weight: 1
+  - _id: k2YuQHzXmfpvxl1S
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.k2YuQHzXmfpvxl1S'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Hybridization Funnel
+    range:
+      - 11
+      - 11
+    type: text
+    weight: 1
+  - _id: BcnjFbgKvO1hBDsc
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.BcnjFbgKvO1hBDsc'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Soul Soap
+    range:
+      - 12
+      - 12
+    type: text
+    weight: 1
+  - _id: HETtzoa0Qr0ojdAj
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.HETtzoa0Qr0ojdAj'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dust of Tracelessness
+    range:
+      - 13
+      - 13
+    type: text
+    weight: 1
+  - _id: EQtw3HhvFJiThWnR
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.EQtw3HhvFJiThWnR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Hiding
+    range:
+      - 14
+      - 16
+    type: text
+    weight: 3
+  - _id: 48HSXxVZSbLz4ktZ
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.48HSXxVZSbLz4ktZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Swimming
+    range:
+      - 17
+      - 19
+    type: text
+    weight: 3
+  - _id: HlEuKgWHbVAxam05
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.HlEuKgWHbVAxam05'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Tumbling
+    range:
+      - 20
+      - 22
+    type: text
+    weight: 3
+  - _id: WI08iG3WAGjvLcL6
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.WI08iG3WAGjvLcL6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Vision
+    range:
+      - 23
+      - 25
+    type: text
+    weight: 3
+  - _id: 4Shiq52B7Omm8FFE
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.4Shiq52B7Omm8FFE'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Nightdrops
+    range:
+      - 26
+      - 27
+    type: text
+    weight: 2
+  - _id: 6RPsYChpPe7QMD9e
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.6RPsYChpPe7QMD9e'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Oil of Silence
+    range:
+      - 28
+      - 28
+    type: text
+    weight: 1
+  - _id: AkneY6gcspi8c5qH
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.AkneY6gcspi8c5qH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.items.Item.pzoofblizyixlcoc
+    img: icons/svg/d20-black.svg
+    name: Silversheen
+    range:
+      - 29
+      - 31
+    type: document
+    weight: 3
+  - _id: qTCjVyESm7gYm7pN
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.qTCjVyESm7gYm7pN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Traveler's Any-Tool
+    range:
+      - 32
+      - 32
+    type: text
+    weight: 1
+  - _id: uXKsSIHP4ZlvWst1
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.uXKsSIHP4ZlvWst1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bottle of Messages
+    range:
+      - 33
+      - 34
+    type: text
+    weight: 2
+  - _id: KijaoYa8DMIqcA5C
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.KijaoYa8DMIqcA5C'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Bird)
+    range:
+      - 35
+      - 36
+    type: text
+    weight: 2
+  - _id: mgBK60liCIMAjST9
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.mgBK60liCIMAjST9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Origami Swarm
+    range:
+      - 37
+      - 37
+    type: text
+    weight: 1
+  - _id: 5sQlPqojV7BeJGW6
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.5sQlPqojV7BeJGW6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Alluring Golden Apple
+    range:
+      - 38
+      - 38
+    type: text
+    weight: 1
+  - _id: B6vEuxNvbKE8uAWq
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.B6vEuxNvbKE8uAWq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Tree)
+    range:
+      - 39
+      - 39
+    type: text
+    weight: 1
+  - _id: dYZC2K1nWR7658o1
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.dYZC2K1nWR7658o1'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Key of Lock Jamming
+    range:
+      - 40
+      - 40
+    type: text
+    weight: 1
+  - _id: pxjRR6Ax6xCdUDlq
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.pxjRR6Ax6xCdUDlq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Swan Boat)
+    range:
+      - 41
+      - 42
+    type: text
+    weight: 2
+  - _id: gRZvSIz2RbRXxP2Q
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.gRZvSIz2RbRXxP2Q'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Animated Portrait
+    range:
+      - 43
+      - 43
+    type: text
+    weight: 1
+  - _id: VPCx0j7op8eCV36f
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.VPCx0j7op8eCV36f'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bottled Misfortune
+    range:
+      - 44
+      - 44
+    type: text
+    weight: 1
+  - _id: Uel9wvIKEzx07JXx
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.Uel9wvIKEzx07JXx'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Elixir of Truth
+    range:
+      - 45
+      - 46
+    type: text
+    weight: 2
+  - _id: Y3TYD8ocKlZvgND2
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.Y3TYD8ocKlZvgND2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Feather Token (Whip)
+    range:
+      - 47
+      - 48
+    type: text
+    weight: 2
+  - _id: pxyBW1JOxD9oZgs5
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.pxyBW1JOxD9oZgs5'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Scabbard of Honing
+    range:
+      - 49
+      - 51
+    type: text
+    weight: 3
+  - _id: XoWL6LObyE6vIjVD
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.XoWL6LObyE6vIjVD'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Seer's Tea
+    range:
+      - 52
+      - 53
+    type: text
+    weight: 2
+  - _id: h22tsFk1C4KaJJUR
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.h22tsFk1C4KaJJUR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Abjurant Salt
+    range:
+      - 54
+      - 57
+    type: text
+    weight: 4
+  - _id: gJpaJtR1GuDv9D9S
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.gJpaJtR1GuDv9D9S'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Arrow Magnet
+    range:
+      - 58
+      - 61
+    type: text
+    weight: 4
+  - _id: OetEJkmYWuteS0Ng
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.OetEJkmYWuteS0Ng'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dust of Darkness
+    range:
+      - 62
+      - 63
+    type: text
+    weight: 2
+  - _id: HY61ViNlBEJzupEO
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.HY61ViNlBEJzupEO'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Campfire Bead
+    range:
+      - 64
+      - 69
+    type: text
+    weight: 6
+  - _id: ZabdAIy5jDfBliGZ
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.ZabdAIy5jDfBliGZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Archon's Torch
+    range:
+      - 70
+      - 72
+    type: text
+    weight: 3
+  - _id: j5eTmjyHkZ5upEtq
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.j5eTmjyHkZ5upEtq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Book of Extended Summoning (Lesser)
+    range:
+      - 73
+      - 75
+    type: text
+    weight: 3
+  - _id: cNjsZvvUfQJH1P1D
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.cNjsZvvUfQJH1P1D'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Iron Rope
+    range:
+      - 76
+      - 79
+    type: text
+    weight: 4
+  - _id: tiLHCu8jM8LFi25j
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.tiLHCu8jM8LFi25j'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Snapleaf
+    range:
+      - 80
+      - 83
+    type: text
+    weight: 4
+  - _id: scWyH6Qg47BTNvRQ
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.scWyH6Qg47BTNvRQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Bottled Yeti Fur
+    range:
+      - 84
+      - 86
+    type: text
+    weight: 3
+  - _id: qxRIYBdsqkja2hPb
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.qxRIYBdsqkja2hPb'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Defoliant Polish
+    range:
+      - 87
+      - 89
+    type: text
+    weight: 3
+  - _id: oZm5HoUrrFmjVb0L
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.oZm5HoUrrFmjVb0L'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dust of Emulation
+    range:
+      - 90
+      - 92
+    type: text
+    weight: 3
+  - _id: t8o5362GR5PnfmeY
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.t8o5362GR5PnfmeY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Steadfast Gut-Stone
+    range:
+      - 93
+      - 97
+    type: text
+    weight: 5
+  - _id: sM807iiND64v1UB3
+    _key: '!tables.results!Uu9dGadPfZRrsLuE.sM807iiND64v1UB3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Dust of Dryness
+    range:
+      - 98
+      - 100
+    type: text
+    weight: 3
+sort: 0

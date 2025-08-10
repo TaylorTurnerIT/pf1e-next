@@ -2,10 +2,9 @@ _id: x1iE81wAnyDfVCU3
 _key: '!tables!x1iE81wAnyDfVCU3'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Rods
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.qhykx9WotFtftCbE'
     _stats:
       coreVersion: '13.346'
-    description: Suzerain Scepter
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Suzerain Scepter
     range:
       - 1
       - 4
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.PXh4QXuZjKEGhrrC'
     _stats:
       coreVersion: '13.346'
-    description: Fiery Nimbus Rod
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Fiery Nimbus Rod
     range:
       - 5
       - 6
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.YfwfBzY9YHz6xPOX'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Enemy Detection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Enemy Detection
     range:
       - 7
       - 13
@@ -46,19 +45,20 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.oLzM4yDgmGMYNzuA'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Greater Extend Metamagic
-    name: ''
+    documentUuid: RollTable.h9UWUgzqrUn5XTMO
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods (+1 Spell Level)
     range:
       - 14
       - 27
-    type: text
+    type: document
     weight: 14
   - _id: yJtDrrWfSEvdEQkL
     _key: '!tables.results!x1iE81wAnyDfVCU3.yJtDrrWfSEvdEQkL'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Splendor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Splendor
     range:
       - 28
       - 36
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.Xj3JcmU04DW9ekZy'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Withering
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Withering
     range:
       - 37
       - 44
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.MLGgefrl2QPrFTbD'
     _stats:
       coreVersion: '13.346'
-    description: Earthbind Rod
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Earthbind Rod
     range:
       - 45
       - 50
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.n9TwXxsVobTiAjHD'
     _stats:
       coreVersion: '13.346'
-    description: Rod of the Aboleth
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of the Aboleth
     range:
       - 51
       - 56
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.zZa8EG0CuCvE7JXw'
     _stats:
       coreVersion: '13.346'
-    description: Liberator’S Rod
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Liberator’S Rod
     range:
       - 57
       - 63
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.XGQPsZ4m4A86qtL5'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Thanatopic Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Thanatopic Metamagic
     range:
       - 64
       - 70
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.ACHtjmFdZdZfva8q'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Thunder and Lightning
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Thunder and Lightning
     range:
       - 71
       - 79
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.sn9JJ5pP8XWkiwh0'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Lesser Quicken Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Lesser Quicken Metamagic
     range:
       - 80
       - 83
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.46qZBTQjIZv78IkD'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Negation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Negation
     range:
       - 84
       - 94
@@ -156,11 +156,35 @@ results:
     _key: '!tables.results!x1iE81wAnyDfVCU3.EIxivjJSTbXQ4EgW'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Steadfast Resolve
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Steadfast Resolve
     range:
       - 95
       - 100
     type: text
     weight: 6
+  - _id: qcrQRRy9afDuM1Sc
+    _key: '!tables.results!x1iE81wAnyDfVCU3.qcrQRRy9afDuM1Sc'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Greater
+    range:
+      - 14
+      - 27
+    type: text
+    weight: 14
+  - _id: 1MkGtYh4OEgVrfHe
+    _key: '!tables.results!x1iE81wAnyDfVCU3.1MkGtYh4OEgVrfHe'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

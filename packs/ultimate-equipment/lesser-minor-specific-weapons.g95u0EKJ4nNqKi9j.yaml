@@ -2,10 +2,9 @@ _id: g95u0EKJ4nNqKi9j
 _key: '!tables!g95u0EKJ4nNqKi9j'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Specific Weapons
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.EmyuNTXR5QOlw6Ke'
     _stats:
       coreVersion: '13.346'
-    description: Tracer Bullet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tracer Bullet
     range:
       - 1
       - 2
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.ak8GoD7RvkIyOaMI'
     _stats:
       coreVersion: '13.346'
-    description: Sleep Arrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sleep Arrow
     range:
       - 3
       - 8
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.AHcTwalNTGvYHnc6'
     _stats:
       coreVersion: '13.346'
-    description: Dustburst Bullet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dustburst Bullet
     range:
       - 9
       - 10
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.03SivOaHCHVDnvS0'
     _stats:
       coreVersion: '13.346'
-    description: Tangle Bolt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tangle Bolt
     range:
       - 11
       - 16
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.gsoDGr0qjD1jRXZh'
     _stats:
       coreVersion: '13.346'
-    description: Screaming Bolt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Screaming Bolt
     range:
       - 17
       - 22
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.rlaGL9YCR99hZLDP'
     _stats:
       coreVersion: '13.346'
-    description: Masterwork Silver Dagger
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Masterwork Silver Dagger
     range:
       - 23
       - 32
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.foLiCAFSaodOorwi'
     _stats:
       coreVersion: '13.346'
-    description: Alchemist's Bullet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Alchemist's Bullet
     range:
       - 33
       - 34
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.nDa0r1HATyrq1mDz'
     _stats:
       coreVersion: '13.346'
-    description: Cold Iron Masterwork Longsword
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cold Iron Masterwork Longsword
     range:
       - 35
       - 44
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.A6ol72pNZmjFhQiq'
     _stats:
       coreVersion: '13.346'
-    description: Hushing Arrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hushing Arrow
     range:
       - 45
       - 50
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.V8MNTY8icRDSiCwl'
     _stats:
       coreVersion: '13.346'
-    description: Hushing Arrow, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hushing Arrow, Greater
     range:
       - 51
       - 56
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.ZTcpY39WwQoQRIbu'
     _stats:
       coreVersion: '13.346'
-    description: Javelin of Lightning
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Javelin of Lightning
     range:
       - 57
       - 66
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.0DIfpmgw0fWVbK83'
     _stats:
       coreVersion: '13.346'
-    description: Searing Arrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Searing Arrow
     range:
       - 67
       - 74
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.7HOTSvO3Y6fYlnSd'
     _stats:
       coreVersion: '13.346'
-    description: Sizzling Arrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sizzling Arrow
     range:
       - 75
       - 82
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.gHlzyRLq4K1uggI3'
     _stats:
       coreVersion: '13.346'
-    description: Burrowing Bullet, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Burrowing Bullet, Lesser
     range:
       - 83
       - 84
@@ -167,8 +166,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.2jRLacOT49cwn7Ia'
     _stats:
       coreVersion: '13.346'
-    description: Dust Bolt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dust Bolt
     range:
       - 85
       - 92
@@ -178,8 +177,8 @@ results:
     _key: '!tables.results!g95u0EKJ4nNqKi9j.mj0PKFsACu7sZj0d'
     _stats:
       coreVersion: '13.346'
-    description: Halfling Slaying Arrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Halfling Slaying Arrow
     range:
       - 93
       - 100

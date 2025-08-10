@@ -1,0 +1,155 @@
+_id: bUfSPcyouRvw6mt3
+_key: '!tables!bUfSPcyouRvw6mt3'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Major Wondrous Item
+replacement: true
+results:
+  - _id: rk04qrWGejoPru0X
+    _key: '!tables.results!bUfSPcyouRvw6mt3.rk04qrWGejoPru0X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.4QbAuNnheK3S8yhF
+    img: icons/svg/d20-black.svg
+    name: Greater Major Belt
+    range:
+      - 1
+      - 6
+    type: document
+    weight: 6
+  - _id: EuSrOKZAZAso4mDL
+    _key: '!tables.results!bUfSPcyouRvw6mt3.EuSrOKZAZAso4mDL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.yrFfcKGukwSEz08k
+    img: icons/svg/d20-black.svg
+    name: Greater Major Body
+    range:
+      - 7
+      - 12
+    type: document
+    weight: 6
+  - _id: HSKINB6mFrnlHEVM
+    _key: '!tables.results!bUfSPcyouRvw6mt3.HSKINB6mFrnlHEVM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TcnIsPGLMyQvtoBp
+    img: icons/svg/d20-black.svg
+    name: Greater Major Chest
+    range:
+      - 13
+      - 17
+    type: document
+    weight: 5
+  - _id: DHn37Dlzx9wuyoFi
+    _key: '!tables.results!bUfSPcyouRvw6mt3.DHn37Dlzx9wuyoFi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MXcM0LRMBPbUSR6I
+    img: icons/svg/d20-black.svg
+    name: Greater Major Eye
+    range:
+      - 18
+      - 22
+    type: document
+    weight: 5
+  - _id: KiU7vtGBZ4gLTEMP
+    _key: '!tables.results!bUfSPcyouRvw6mt3.KiU7vtGBZ4gLTEMP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RJmlEE2UIfxmUcGQ
+    img: icons/svg/d20-black.svg
+    name: Greater Major Feet
+    range:
+      - 23
+      - 28
+    type: document
+    weight: 6
+  - _id: vKYin9I2uLWVYGKp
+    _key: '!tables.results!bUfSPcyouRvw6mt3.vKYin9I2uLWVYGKp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l7sgI97nrwqkrhVH
+    img: icons/svg/d20-black.svg
+    name: Greater Major Hand
+    range:
+      - 29
+      - 34
+    type: document
+    weight: 6
+  - _id: owHnYFCnk8fFqVrD
+    _key: '!tables.results!bUfSPcyouRvw6mt3.owHnYFCnk8fFqVrD'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zD0zVduye6VFx39b
+    img: icons/svg/d20-black.svg
+    name: Greater Major Head
+    range:
+      - 35
+      - 41
+    type: document
+    weight: 7
+  - _id: Mw8eIdf9vcaGgrHM
+    _key: '!tables.results!bUfSPcyouRvw6mt3.Mw8eIdf9vcaGgrHM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SMa8b1IuhvqsGPmw
+    img: icons/svg/d20-black.svg
+    name: Greater Major Headband
+    range:
+      - 42
+      - 47
+    type: document
+    weight: 6
+  - _id: Nckg9b2MHM8EQVJs
+    _key: '!tables.results!bUfSPcyouRvw6mt3.Nckg9b2MHM8EQVJs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.QyBbQw2NCn4qfaf9
+    img: icons/svg/d20-black.svg
+    name: Greater Major Neck
+    range:
+      - 48
+      - 54
+    type: document
+    weight: 7
+  - _id: hCwAxeiKIL4UGN0Z
+    _key: '!tables.results!bUfSPcyouRvw6mt3.hCwAxeiKIL4UGN0Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.DcS9DCq2sDXm5Qwl
+    img: icons/svg/d20-black.svg
+    name: Greater Major Shoulders
+    range:
+      - 55
+      - 61
+    type: document
+    weight: 7
+  - _id: BzWCm5cqQEXRwpts
+    _key: '!tables.results!bUfSPcyouRvw6mt3.BzWCm5cqQEXRwpts'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.jmi3gPkX113TTGb3
+    img: icons/svg/d20-black.svg
+    name: Greater Major Wrists
+    range:
+      - 62
+      - 67
+    type: document
+    weight: 6
+  - _id: MiBHH4J0x8yFVYqf
+    _key: '!tables.results!bUfSPcyouRvw6mt3.MiBHH4J0x8yFVYqf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.mFfZKiXHPwiDA31X
+    img: icons/svg/d20-black.svg
+    name: Greater Major Slotless
+    range:
+      - 68
+      - 100
+    type: document
+    weight: 33
+sort: 0

@@ -2,10 +2,9 @@ _id: kFORBvFtu79fYVvA
 _key: '!tables!kFORBvFtu79fYVvA'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Belt
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.IObMd3eaY3Dg9LVQ'
     _stats:
       coreVersion: '13.346'
-    description: Serpent Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Serpent Belt
     range:
       - 1
       - 4
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.ANS8ROeJ0cgy5CJ3'
     _stats:
       coreVersion: '13.346'
-    description: Monkey Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Monkey Belt
     range:
       - 5
       - 8
@@ -35,8 +34,11 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.XtZEmWcV8q1oAS42'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Might +2
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.PB4ABBOPG7l7gHe7]</p><p>@UUID[Compendium.pf1.items.Item.zoIfE9UeE65t9T4n]</p><p>@UUID[Compendium.pf1.items.Item.b24bvd97p3za8KiO]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Might +2
     range:
       - 9
       - 16
@@ -46,8 +48,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.H4vqAgkjTCXKuCN7'
     _stats:
       coreVersion: '13.346'
-    description: Belt of the Weasel
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of the Weasel
     range:
       - 17
       - 22
@@ -57,8 +59,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.SSrlqZRCdNhAiNIN'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Thunderous Charging
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Thunderous Charging
     range:
       - 23
       - 27
@@ -68,8 +70,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.nxBVUEzkGANUpDeL'
     _stats:
       coreVersion: '13.346'
-    description: Minotaur Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Minotaur Belt
     range:
       - 28
       - 32
@@ -79,8 +81,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.quJRy0KNz4GyrlwR'
     _stats:
       coreVersion: '13.346'
-    description: Plague Rat Belt, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Plague Rat Belt, Greater
     range:
       - 33
       - 36
@@ -90,8 +92,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.iTKpUuM1WSyEghI8'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Equilibrium
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Equilibrium
     range:
       - 37
       - 41
@@ -101,8 +103,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.8z4Wb2sCA3vVzV5d'
     _stats:
       coreVersion: '13.346'
-    description: Security Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Security Belt
     range:
       - 42
       - 46
@@ -112,8 +114,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.m3ztH7iE4D0Uss34'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Mighty Hurling, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Mighty Hurling, Lesser
     range:
       - 47
       - 51
@@ -123,8 +125,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.ouybTucaL7itHtqY'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Dwarvenkind
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Dwarvenkind
     range:
       - 52
       - 57
@@ -134,8 +136,8 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.S87YdC4OdjqIiAPl'
     _stats:
       coreVersion: '13.346'
-    description: Cord of Stubborn Resolve
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cord of Stubborn Resolve
     range:
       - 58
       - 61
@@ -145,44 +147,48 @@ results:
     _key: '!tables.results!kFORBvFtu79fYVvA.NU5O6pLV6YKzMe5N'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Giant Strength +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.ddolY7D1xWkCT3q9
+    img: icons/svg/d20-black.svg
+    name: Belt of Giant Strength +4
     range:
       - 62
       - 71
-    type: text
+    type: document
     weight: 10
   - _id: j7tT4ZxoYzRCokZw
     _key: '!tables.results!kFORBvFtu79fYVvA.j7tT4ZxoYzRCokZw'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Perfection +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.gTcqkPOYxuBehsPW
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Perfection +2
     range:
       - 72
       - 80
-    type: text
+    type: document
     weight: 9
   - _id: G3bzEq71zTzUxmw2
     _key: '!tables.results!kFORBvFtu79fYVvA.G3bzEq71zTzUxmw2'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Incredible Dexterity +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.6JNWUofyniDkjhjk
+    img: icons/svg/d20-black.svg
+    name: Belt of Incredible Dexterity +4
     range:
       - 81
       - 90
-    type: text
+    type: document
     weight: 10
   - _id: CfIxgRa7jkVXc6Su
     _key: '!tables.results!kFORBvFtu79fYVvA.CfIxgRa7jkVXc6Su'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Mighty Constitution +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.SSgdlwKyAPjYQ8ak
+    img: icons/svg/d20-black.svg
+    name: Belt of Mighty Constitution +4
     range:
       - 91
       - 100
-    type: text
+    type: document
     weight: 10
 sort: 0

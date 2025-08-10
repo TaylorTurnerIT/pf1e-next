@@ -2,10 +2,9 @@ _id: visy19CsXY2jpABp
 _key: '!tables!visy19CsXY2jpABp'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 2 Wands
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.Xhe5u0k7ro1S7zhc'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Align Weapon
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.zujht80bgjdk9cyb]
     range:
       - 1
       - 2
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.KP2iupGKWa3KX2Nf'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Animal Aspect
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.w6bdfme0t8frk73p]
     range:
       - 3
       - 5
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.V3woI2iqbzHfsQUc'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Animal Messenger
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.0324zq42g3fu4kko]
     range:
       - 6
       - 6
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.2o83vgn7qdWNkKCD'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Animal Trance
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.05m8kfc2u9cg528g]
     range:
       - 7
       - 7
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.00Ac2XrjLYH31n10'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Aspect of The Bear
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ufo5z8s3u6ff45t0]
     range:
       - 8
       - 10
@@ -73,9 +72,11 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.vTUNkqy00FXAarmZ'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Bestow Weapon Proficiency
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Wand of @Compendium[pf1.spells.mpe6ouqq5xymdxda]{Bestow Weapon
+      Proficiency}
     range:
       - 11
       - 13
@@ -85,9 +86,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.7TIXWeAvT2z3BNbc'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Blindness/Deafness
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.k7cf5gshkp8xxqux]
     range:
       - 14
       - 15
@@ -97,9 +98,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.Zue3Y3QFbSafIUd5'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Burning Gaze
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.1wnzvfrpl2gp829u]
     range:
       - 16
       - 18
@@ -109,9 +110,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.TaHtfMbHSsPJh4Lf'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Calm Emotions
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.6orhthk4g27rncuu]
     range:
       - 19
       - 21
@@ -121,9 +122,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.O5aDwl2pHtzNB5Lm'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Chill Metal
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.3p5s2rkpe7u7ifzn]
     range:
       - 22
       - 24
@@ -133,9 +134,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.ifzq1XwD0oNVGjbB'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Command Undead
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.h1ankl1l77kmnpke]
     range:
       - 25
       - 25
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.KlyZcUQnFbuDL8UI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Daze Monster
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.y69de8y5ddrhuue5]
     range:
       - 26
       - 27
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.EhUhaLzSoIg9TO9s'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Death Knell
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.k0k8gvqyy3rd5gke]
     range:
       - 28
       - 29
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.BJgxl7hKXVyel7rU'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Defensive Shock
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.22xn589bmr7ginow]
     range:
       - 30
       - 32
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.oR60hVtb81h8OLns'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Delay Pain
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.6zv90r375b5ha994]
     range:
       - 33
       - 33
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.pQ6XagQROvetJmW9'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Detect Thoughts
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.xllxylvvqr82o2d5]
     range:
       - 34
       - 35
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.E6czZbiufdDqUs39'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Disguise Other
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.80f89nrksbofs5vx]
     range:
       - 36
       - 39
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.4PV73gmFwXi9PMTT'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Effortless Armor
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.5kaozniy9sjydygq]
     range:
       - 40
       - 42
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.MCUE26VwXGR9Nq0t'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Elemental Touch
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.jgx8sur7w4k93mql]
     range:
       - 43
       - 46
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.NZD2BJsWuYoPSxRR'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Enthrall
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.v3d3lnjj7ks0ztii]
     range:
       - 47
       - 48
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.Ogj8xOBy1YgasQP4'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Gentle Repose
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.vdmsaodgnbo8wjfx]
     range:
       - 49
       - 50
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.WuzNck2klNmiqKEH'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Ghoul Touch
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.5u43heihlrtuc58y]
     range:
       - 51
       - 51
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.ge5R5QVn2IZqp2lI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Glide
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.d8yy4njnr25hacek]
     range:
       - 52
       - 53
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.NIBBJK9nmmU6zUqF'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Groundswell
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.u4tmbvuserzmb4at]
     range:
       - 54
       - 55
@@ -301,9 +302,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.apqGDpVEsEHedBXH'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Gust of Wind
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.cnuin981hdq7ryit]
     range:
       - 56
       - 56
@@ -313,9 +314,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.yISWOH2aJWkzNuF7'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Hold Animal
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.yyzf346hiq8ixt0u]
     range:
       - 57
       - 57
@@ -325,9 +326,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.B10FxjHSaR9ViwhI'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Hypnotic Pattern
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.zyfm6dq35i4hip4u]
     range:
       - 58
       - 59
@@ -337,9 +338,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.3WlJ05n1gSXEmrdF'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Locate Object
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.tcnirpnzjdaym1fd]
     range:
       - 60
       - 60
@@ -349,9 +350,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.0PZU4QLRtUMCkzfD'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Make Whole
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.x23pz2agjub1eh89]
     range:
       - 61
       - 61
@@ -361,9 +362,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.UOA1crbZUrsMGLFa'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Misdirection
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.8nrt26t37v7koqr8]
     range:
       - 62
       - 63
@@ -373,9 +374,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.nhEv0ButbOVVjdSU'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Oppressive Boredom
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.9ozs6mdxa4ltwtuw]
     range:
       - 64
       - 65
@@ -385,9 +386,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.3FBQprjOqcesO8Na'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Protection From Arrows
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.00wyen2uho8firph]
     range:
       - 66
       - 66
@@ -397,9 +398,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.jpZQE5ymFg30C6he'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Reduce Animal
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.xpbgovfguxskvniy]
     range:
       - 67
       - 67
@@ -409,9 +410,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.CynCK2xIH4H8H1rF'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Rope Trick
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.hrlql4cdfkppfblb]
     range:
       - 68
       - 69
@@ -421,9 +422,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.NtTxgB06HvOxjCul'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Scare
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.j71cjhkj0697faj3]
     range:
       - 70
       - 72
@@ -433,9 +434,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.IEcxjleAvXL0rfxy'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Share Language
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.etskn140auk6cjj2]
     range:
       - 73
       - 74
@@ -445,9 +446,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.LSaLI083ACfH930l'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Soften Earth and Stone
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.i8yzlekyl29dm3zz]
     range:
       - 75
       - 76
@@ -457,9 +458,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.yzpJuyXc5a3P8wBz'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Spectral Hand
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.oplskt3tgws8ujv8]
     range:
       - 77
       - 78
@@ -469,9 +470,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.Ru9EKQIGLGYnv1jf'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Status
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.4ya1fs9tyvsqnwqx]
     range:
       - 79
       - 80
@@ -481,9 +482,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.nHwNkbNxFA85RaIy'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Tongues
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.m1rmcpcaixcpz9ib]
     range:
       - 81
       - 82
@@ -493,9 +494,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.5djkzS0McLoVv0jw'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Touch of Idiocy
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.648x72rflah0ggyz]
     range:
       - 83
       - 84
@@ -505,9 +506,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.8napBOtLElOx6aVB'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Tree Shape
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.6ho3wsspkqkhypt0]
     range:
       - 85
       - 86
@@ -517,9 +518,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.bnhR4WwWkFuSZRvA'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Warp Wood
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.mt3gozaeg6qqy180]
     range:
       - 87
       - 88
@@ -529,9 +530,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.oa2JB78y2xcqwvTv'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Weapon of Awe
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.hlom4mgjkdy2dd5u]
     range:
       - 89
       - 91
@@ -541,9 +542,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.2I5XkXpp8LKMdvrr'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Wood Shape
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.10e3iwsr5jkq4q73]
     range:
       - 92
       - 93
@@ -553,9 +554,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.1mplxKMEnZD5j5P2'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Zone of Truth
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.snspotd2cno49ed5]
     range:
       - 94
       - 95
@@ -565,9 +566,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.om4YW7KJaeE3Lidw'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Arcane Lock
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.cqhabnit3b7l5ezm]
     range:
       - 96
       - 96
@@ -577,9 +578,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.NoiJhMWvSJiVPzjF'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Consecrate
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.zpav8ywcqwkcuojw]
     range:
       - 97
       - 97
@@ -589,9 +590,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.D7Cth0jYYVDoFzF2'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Desecrate
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.ffsr22oaciurke4e]
     range:
       - 98
       - 98
@@ -601,9 +602,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.kBk9uAeFc5PD3ji7'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Continual Flame
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.b8vp8fgt1o6pq1qc]
     range:
       - 99
       - 99
@@ -613,9 +614,9 @@ results:
     _key: '!tables.results!visy19CsXY2jpABp.MEA7KChIyWgGROS8'
     _stats:
       coreVersion: '13.346'
-    description: Wand of Phantom Trap
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wand of @Compendium[pf1.spells.np203icv5b3gr1s9]
     range:
       - 100
       - 100

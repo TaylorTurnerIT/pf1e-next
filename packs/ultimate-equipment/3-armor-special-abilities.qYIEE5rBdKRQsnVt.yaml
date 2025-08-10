@@ -1,0 +1,132 @@
+_id: qYIEE5rBdKRQsnVt
+_key: '!tables!qYIEE5rBdKRQsnVt'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: +3 Armor Special Abilities
+replacement: true
+results:
+  - _id: mQDe8QwRtcabxVVR
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.mQDe8QwRtcabxVVR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Adhesive
+    range:
+      - 1
+      - 8
+    type: text
+    weight: 8
+  - _id: IVbkBs9svPhh76ou
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.IVbkBs9svPhh76ou'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Hosteling
+    range:
+      - 9
+      - 17
+    type: text
+    weight: 9
+  - _id: dJxihx3rhORzJ7yl
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.dJxihx3rhORzJ7yl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Radiant
+    range:
+      - 18
+      - 26
+    type: text
+    weight: 9
+  - _id: lkVQ5sHMeLqqj1mD
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.lkVQ5sHMeLqqj1mD'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Delving
+    range:
+      - 27
+      - 36
+    type: text
+    weight: 10
+  - _id: JkJQqts5SOjZd9A9
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.JkJQqts5SOjZd9A9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Putrid
+    range:
+      - 37
+      - 45
+    type: text
+    weight: 9
+  - _id: BVwK3LrN5NVecbuO
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.BVwK3LrN5NVecbuO'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Moderate Fortification
+    range:
+      - 46
+      - 55
+    type: text
+    weight: 10
+  - _id: yncddxztIcCGyo6q
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.yncddxztIcCGyo6q'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Ghost touch
+    range:
+      - 56
+      - 65
+    type: text
+    weight: 10
+  - _id: erML8rBKnBEl3ozw
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.erML8rBKnBEl3ozw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Invulnerability
+    range:
+      - 66
+      - 74
+    type: text
+    weight: 9
+  - _id: kk9lnMqBmIh2bEkh
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.kk9lnMqBmIh2bEkh'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Spell Resistance (15)
+    range:
+      - 75
+      - 84
+    type: text
+    weight: 10
+  - _id: 6empTz6Fm1cOmDhV
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.6empTz6Fm1cOmDhV'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Titanic
+    range:
+      - 85
+      - 92
+    type: text
+    weight: 8
+  - _id: bpkd3i5z7yFsYZ50
+    _key: '!tables.results!qYIEE5rBdKRQsnVt.bpkd3i5z7yFsYZ50'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Wild
+    range:
+      - 93
+      - 100
+    type: text
+    weight: 8
+sort: 0

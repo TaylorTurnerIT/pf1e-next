@@ -1,0 +1,35 @@
+_id: lpQgkaqPh7C8xFDh
+_key: '!tables!lpQgkaqPh7C8xFDh'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 2 Wands
+replacement: true
+results:
+  - _id: 2D1kKeV8Vsvejhno
+    _key: '!tables.results!lpQgkaqPh7C8xFDh.2D1kKeV8Vsvejhno'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qeC9fgOka2MItT2A
+    img: icons/svg/d20-black.svg
+    name: Common Level 2 Wands
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: GkiKl8G20Su29mIV
+    _key: '!tables.results!lpQgkaqPh7C8xFDh.GkiKl8G20Su29mIV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.visy19CsXY2jpABp
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Wands
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

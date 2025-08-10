@@ -2,10 +2,9 @@ _id: hkvuo80YGMS2KhdN
 _key: '!tables!hkvuo80YGMS2KhdN'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Slotless
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.nEniELHnV1VKAZhh'
     _stats:
       coreVersion: '13.346'
-    description: Chalice of Poison Weeping
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Chalice of Poison Weeping
     range:
       - 1
       - 1
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.XesYmxfqVX9Fyozg'
     _stats:
       coreVersion: '13.346'
-    description: Exorcist's Aspergillum
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Exorcist's Aspergillum
     range:
       - 2
       - 2
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.Z3wn5iTYnUQGNTT6'
     _stats:
       coreVersion: '13.346'
-    description: Golem Manual (Flesh)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golem Manual (Flesh)
     range:
       - 3
       - 3
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.GAFETGbNT6YDx9RU'
     _stats:
       coreVersion: '13.346'
-    description: Harp of Shattering
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Harp of Shattering
     range:
       - 4
       - 4
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.kcT2vXnegtzJ0CfW'
     _stats:
       coreVersion: '13.346'
-    description: Insignia of Valor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Insignia of Valor
     range:
       - 5
       - 5
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.n9OYScS0tRWSM7iX'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Deep Red Sphere)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Deep Red Sphere)
     range:
       - 6
       - 6
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.X2qzk7R2McsW7sh8'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Incandescent Blue Sphere)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Incandescent Blue Sphere)
     range:
       - 7
       - 7
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.YhqjSssyXC9ScyzY'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pale Blue Rhomboid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pale Blue Rhomboid)
     range:
       - 8
       - 8
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.FEEZ1qh2f0NaVrZH'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pink and Green Sphere)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pink and Green Sphere)
     range:
       - 9
       - 9
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.HNPAojmypqb7Y8La'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pink Rhomboid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pink Rhomboid)
     range:
       - 10
       - 10
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.5a71PoXWgnt8zrrB'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Scarlet and Blue Sphere)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Scarlet and Blue Sphere)
     range:
       - 11
       - 11
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.IBnBKzcmsAhvZN14'
     _stats:
       coreVersion: '13.346'
-    description: Needles of Fleshgraving
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Needles of Fleshgraving
     range:
       - 12
       - 12
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.Vw87VuQ5bu2J89lg'
     _stats:
       coreVersion: '13.346'
-    description: Restless Lockpicks
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Restless Lockpicks
     range:
       - 13
       - 13
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.QECajAtD2hO3cAZf'
     _stats:
       coreVersion: '13.346'
-    description: Werewhistle
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Werewhistle
     range:
       - 14
       - 14
@@ -167,8 +166,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.NgVuaEJhOSUgsb1H'
     _stats:
       coreVersion: '13.346'
-    description: Deck of Illusions
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Deck of Illusions
     range:
       - 15
       - 16
@@ -178,8 +177,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.7F6aIJzbQdj7UiH5'
     _stats:
       coreVersion: '13.346'
-    description: Candle of Invocation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Candle of Invocation
     range:
       - 17
       - 17
@@ -189,8 +188,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.LQsrNZkExMQORjwx'
     _stats:
       coreVersion: '13.346'
-    description: Bag of Tricks (Rust)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bag of Tricks (Rust)
     range:
       - 18
       - 19
@@ -200,8 +199,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.1j43rJDpdnnkGEmC'
     _stats:
       coreVersion: '13.346'
-    description: Boro Bead (3rd)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boro Bead (3rd)
     range:
       - 20
       - 20
@@ -211,8 +210,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.eCtqeyExWVNr2o73'
     _stats:
       coreVersion: '13.346'
-    description: Decanter of Endless Water
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Decanter of Endless Water
     range:
       - 21
       - 21
@@ -222,8 +221,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.8LvHgx1jKSZoSR9Q'
     _stats:
       coreVersion: '13.346'
-    description: Loathsome Mirror
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Loathsome Mirror
     range:
       - 22
       - 22
@@ -233,8 +232,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.NDkiRn6oJyGCWJDy'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (3rd)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (3rd)
     range:
       - 23
       - 25
@@ -244,8 +243,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.kDNylgygWZGcHU9q'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (3rd)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (3rd)
     range:
       - 26
       - 31
@@ -255,8 +254,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.uNTccYlpaQKMnIuM'
     _stats:
       coreVersion: '13.346'
-    description: Preserving Flask (3rd)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Preserving Flask (3rd)
     range:
       - 32
       - 32
@@ -266,8 +265,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.i90bO99QnovwSEJH'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Serpentine Owl)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Serpentine Owl)
     range:
       - 33
       - 33
@@ -277,8 +276,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.z1es04bJtwaxjUZh'
     _stats:
       coreVersion: '13.346'
-    description: Strand of Prayer Beads (Lesser)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Strand of Prayer Beads (Lesser)
     range:
       - 34
       - 34
@@ -288,19 +287,20 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.tBp83HiZXdS6innc'
     _stats:
       coreVersion: '13.346'
-    description: Bag of Holding (Type IV)
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.At9EUYmQrLCwIDKg
+    img: icons/svg/d20-black.svg
+    name: Bag of Holding (Type IV)
     range:
       - 35
       - 38
-    type: text
+    type: document
     weight: 4
   - _id: HzJkwwEKLXKxHIP6
     _key: '!tables.results!hkvuo80YGMS2KhdN.HzJkwwEKLXKxHIP6'
     _stats:
       coreVersion: '13.346'
-    description: Boundary Chalk
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boundary Chalk
     range:
       - 39
       - 39
@@ -310,8 +310,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.mADg5nmjZ0txC74X'
     _stats:
       coreVersion: '13.346'
-    description: Chime of Resounding Silence
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Chime of Resounding Silence
     range:
       - 40
       - 40
@@ -321,8 +321,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.y91yg2E5Q7qF8EHQ'
     _stats:
       coreVersion: '13.346'
-    description: Construct Channel Brick
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Construct Channel Brick
     range:
       - 41
       - 41
@@ -332,8 +332,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.0IRlTfS3r9zpspMQ'
     _stats:
       coreVersion: '13.346'
-    description: Doomharp
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Doomharp
     range:
       - 42
       - 42
@@ -343,8 +343,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.prolYT3BhABeWJZ0'
     _stats:
       coreVersion: '13.346'
-    description: Drum of Advance and Retreat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Drum of Advance and Retreat
     range:
       - 43
       - 43
@@ -354,8 +354,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.CzYlPaNtOE18lGJe'
     _stats:
       coreVersion: '13.346'
-    description: Embalming Thread
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Embalming Thread
     range:
       - 44
       - 44
@@ -365,8 +365,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.nlTVAlqj43UkdmLO'
     _stats:
       coreVersion: '13.346'
-    description: Eye of the Void
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Eye of the Void
     range:
       - 45
       - 45
@@ -376,8 +376,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.tq37zam1x5Md1smp'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Bronze Griffon)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Bronze Griffon)
     range:
       - 46
       - 46
@@ -387,8 +387,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.qVmBQAEDBy7DJwZp'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Ebony Fly)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Ebony Fly)
     range:
       - 47
       - 47
@@ -398,8 +398,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.yrmy1sWOE3DIgRtj'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Slate Spider)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Slate Spider)
     range:
       - 48
       - 48
@@ -409,8 +409,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.2nUnRwMicTaRngGC'
     _stats:
       coreVersion: '13.346'
-    description: Hourglass of Last Chances
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hourglass of Last Chances
     range:
       - 49
       - 49
@@ -420,8 +420,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.Y7cqMYrjxsI2NpdN'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Dark Blue Rhomboid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Dark Blue Rhomboid)
     range:
       - 50
       - 51
@@ -431,8 +431,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.dn9LOaH0P2mcSwwN'
     _stats:
       coreVersion: '13.346'
-    description: Ki Mat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ki Mat
     range:
       - 52
       - 52
@@ -442,8 +442,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.gowfCJIPa8G0B9ZM'
     _stats:
       coreVersion: '13.346'
-    description: Lord's Banner (Swift.ess)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lord's Banner (Swift.ess)
     range:
       - 53
       - 53
@@ -453,8 +453,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.81vHt9ff551ZYesF'
     _stats:
       coreVersion: '13.346'
-    description: Malleable Symbol
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Malleable Symbol
     range:
       - 54
       - 54
@@ -464,8 +464,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.WaTGhVkTCArJXS6p'
     _stats:
       coreVersion: '13.346'
-    description: Migrus Locker
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Migrus Locker
     range:
       - 55
       - 55
@@ -475,8 +475,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.QnZ21bNbobYODV5P'
     _stats:
       coreVersion: '13.346'
-    description: Ornament of Healing Light
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ornament of Healing Light
     range:
       - 56
       - 56
@@ -486,8 +486,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.wyLHoAgu9usjZaD5'
     _stats:
       coreVersion: '13.346'
-    description: Prayer Wheel of Ethical Strength
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Prayer Wheel of Ethical Strength
     range:
       - 57
       - 57
@@ -497,8 +497,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.Q3n9uFwfKtYNd8D2'
     _stats:
       coreVersion: '13.346'
-    description: Stone Horse (Courser)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stone Horse (Courser)
     range:
       - 58
       - 58
@@ -508,8 +508,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.NF7tk1qSUJrW0YLC'
     _stats:
       coreVersion: '13.346'
-    description: Summon-Slave Crystal
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Summon-Slave Crystal
     range:
       - 59
       - 59
@@ -519,8 +519,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.XEMA47WzVA5Kee0i'
     _stats:
       coreVersion: '13.346'
-    description: Treasurer's Seal
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Treasurer's Seal
     range:
       - 60
       - 60
@@ -530,8 +530,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.j3HKvVpIWklREyg1'
     _stats:
       coreVersion: '13.346'
-    description: Black Soul Shard
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Black Soul Shard
     range:
       - 61
       - 61
@@ -541,8 +541,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.cm6DGW1tioOszGKN'
     _stats:
       coreVersion: '13.346'
-    description: Golem Manual (Clay)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golem Manual (Clay)
     range:
       - 62
       - 62
@@ -552,8 +552,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.L29uWRaLccq3yP1a'
     _stats:
       coreVersion: '13.346'
-    description: Horsemaster's Saddle
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horsemaster's Saddle
     range:
       - 63
       - 63
@@ -563,8 +563,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.rcCMSZ9S05rrN4nB'
     _stats:
       coreVersion: '13.346'
-    description: Pipes of Dissolution
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pipes of Dissolution
     range:
       - 64
       - 64
@@ -574,8 +574,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.nWZG0YMAaMmZJgiT'
     _stats:
       coreVersion: '13.346'
-    description: Pipes of Pain
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pipes of Pain
     range:
       - 65
       - 65
@@ -585,8 +585,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.keYctJRa1UTAjXwQ'
     _stats:
       coreVersion: '13.346'
-    description: Seeker's Sight
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Seeker's Sight
     range:
       - 66
       - 66
@@ -596,8 +596,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.ukliQ0EVZy1sfCmB'
     _stats:
       coreVersion: '13.346'
-    description: Blessed Book
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blessed Book
     range:
       - 67
       - 67
@@ -607,8 +607,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.66z36WLF8w40pfDl'
     _stats:
       coreVersion: '13.346'
-    description: Waters of Transfiguration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Waters of Transfiguration
     range:
       - 68
       - 68
@@ -618,8 +618,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.G05cVjPHkGuzAVKi'
     _stats:
       coreVersion: '13.346'
-    description: Gem of Brightness
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gem of Brightness
     range:
       - 69
       - 69
@@ -629,8 +629,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.h1MLW1aQpvDQHN9y'
     _stats:
       coreVersion: '13.346'
-    description: Harp of Contagion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Harp of Contagion
     range:
       - 70
       - 70
@@ -640,8 +640,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.vn2EQBVpQI4TeLVt'
     _stats:
       coreVersion: '13.346'
-    description: Lyre of Building
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lyre of Building
     range:
       - 71
       - 71
@@ -651,8 +651,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.LbVi7EI6Grl0J0eZ'
     _stats:
       coreVersion: '13.346'
-    description: Void Pennant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Void Pennant
     range:
       - 72
       - 72
@@ -662,8 +662,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.sPR53k6UYoFQbXhm'
     _stats:
       coreVersion: '13.346'
-    description: Stone Horse (Destrier)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stone Horse (Destrier)
     range:
       - 73
       - 73
@@ -673,8 +673,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.G165L2CMUU7Afw49'
     _stats:
       coreVersion: '13.346'
-    description: Book of the Loremaster
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Book of the Loremaster
     range:
       - 74
       - 74
@@ -684,8 +684,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.OOSKOW6UD0UMpiWZ'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of Plenty
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cauldron of Plenty
     range:
       - 75
       - 75
@@ -695,8 +695,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.YzQNW2JtTlzUJQwi'
     _stats:
       coreVersion: '13.346'
-    description: Horn of Judgment
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horn of Judgment
     range:
       - 76
       - 76
@@ -706,8 +706,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.WiFDlefBXzW7797s'
     _stats:
       coreVersion: '13.346'
-    description: Horn of the Tritons
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horn of the Tritons
     range:
       - 77
       - 77
@@ -717,8 +717,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.fiKXF2ct4f7wysc8'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of the Sirines
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of the Sirines
     range:
       - 78
       - 78
@@ -728,8 +728,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.FYgNXB3R9FaJVy6L'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Onyx Dog)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Onyx Dog)
     range:
       - 79
       - 79
@@ -739,8 +739,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.QutaMhgdT2bQIByi'
     _stats:
       coreVersion: '13.346'
-    description: Bag of Tricks (Tan)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bag of Tricks (Tan)
     range:
       - 80
       - 81
@@ -750,8 +750,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.2O5XtBnxFUd66Hr3'
     _stats:
       coreVersion: '13.346'
-    description: Boro Bead (4th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boro Bead (4th)
     range:
       - 82
       - 82
@@ -761,8 +761,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.gtaXScqygKKCoprK'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (4th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (4th)
     range:
       - 83
       - 83
@@ -772,8 +772,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.olQtYpshQeAyPvDL'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (4th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (4th)
     range:
       - 84
       - 87
@@ -783,8 +783,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.u6SFnV66ehCc93FE'
     _stats:
       coreVersion: '13.346'
-    description: Preserving Flask (4th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Preserving Flask (4th)
     range:
       - 88
       - 88
@@ -794,8 +794,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.FICQooH5zkFEADHB'
     _stats:
       coreVersion: '13.346'
-    description: Scabbard of Keen Edges
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Scabbard of Keen Edges
     range:
       - 89
       - 91
@@ -805,8 +805,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.wOXhk6DLjbCMGQoR'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Golden Lions)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Golden Lions)
     range:
       - 92
       - 93
@@ -816,8 +816,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.lDAwjXltXZNam9dU'
     _stats:
       coreVersion: '13.346'
-    description: Chime of Interruption
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Chime of Interruption
     range:
       - 94
       - 95
@@ -827,8 +827,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.cSsA1kmdBiBFK7qw'
     _stats:
       coreVersion: '13.346'
-    description: Broom of Flying
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Broom of Flying
     range:
       - 96
       - 99
@@ -838,8 +838,8 @@ results:
     _key: '!tables.results!hkvuo80YGMS2KhdN.s8vxD3aBYRRN1nNl'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Marble Elephant)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Marble Elephant)
     range:
       - 100
       - 100

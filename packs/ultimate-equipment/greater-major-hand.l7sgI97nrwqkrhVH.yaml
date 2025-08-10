@@ -2,10 +2,9 @@ _id: l7sgI97nrwqkrhVH
 _key: '!tables!l7sgI97nrwqkrhVH'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Hand
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!l7sgI97nrwqkrhVH.ckMJdxmU5tTLjPeJ'
     _stats:
       coreVersion: '13.346'
-    description: Talons of Leng
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Talons of Leng
     range:
       - 1
       - 60
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!l7sgI97nrwqkrhVH.PKLyhNrFE8IIQjO3'
     _stats:
       coreVersion: '13.346'
-    description: Gauntlets of the Weaponmaster
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gauntlets of the Weaponmaster
     range:
       - 61
       - 100

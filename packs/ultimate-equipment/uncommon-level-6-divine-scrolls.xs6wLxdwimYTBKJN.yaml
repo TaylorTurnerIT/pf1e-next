@@ -2,10 +2,9 @@ _id: xs6wLxdwimYTBKJN
 _key: '!tables!xs6wLxdwimYTBKJN'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 6 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.v8U8Whg9QvZhBEg0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animate Objects
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.k9iu3d82hlo7coct]
     range:
       - 1
       - 5
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.DijIIhfosLHm2yh0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Antilife Shell
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.76t09cafayrw13ux]
     range:
       - 6
       - 9
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.KNYS3vBjuusaMvb8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Banishment
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.trl849bibbe760xo]
     range:
       - 10
       - 15
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.oBLmwEmUg8OvgzTz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Cold Ice Strike
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.z20pbbpjqkxnltts]
     range:
       - 16
       - 19
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.n5dIIFWr9CirRHHM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dust Form
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.55pmjxfohtp20m0l]
     range:
       - 20
       - 23
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.s5gajyX8Jr8GcoeQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Geas/Quest
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.pfv5zv744x9dwg38]
     range:
       - 24
       - 29
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.q5ROkJwViCrrFQtr'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ironwood
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xmacjpo6tgm1xhnv]
     range:
       - 30
       - 33
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.mSxHeW9sXZxH1dgY'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Joyful Rapture
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.2ip53auf03bqxkl1]
     range:
       - 34
       - 37
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.uwiGnmuqOpjmCdr0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Move Earth
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ukuyfbufbglbzfco]
     range:
       - 38
       - 42
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.2304EU2sFWyDircn'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Plague Storm
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.7l7wofgz2iafjsdr]
     range:
       - 43
       - 46
@@ -133,9 +132,11 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.va8fOsQ3L1YUAbQs'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Planar Adaptation, Mass
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.kuaup99425ovuou0]{Planar Adaptation,
+      Mass}
     range:
       - 47
       - 51
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.ZAwxtDV3EDuLxK05'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Repel Wood
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ipc85wy0f0lmr0l4]
     range:
       - 52
       - 54
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.3ukemTgCkwHSPXyt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Sirocco
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.nk37t5em8q4v1djs]
     range:
       - 55
       - 59
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.16w0LOttQThcHvdK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spellstaff
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mxexufme4unc4l6c]
     range:
       - 60
       - 63
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.h70OoDvrtnqrCb8E'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Stone Tell
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wgm8mm1za909pwch]
     range:
       - 64
       - 67
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.kQe6aYwslx6qW1mH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Swarm Skin
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.25iy235izs71qlns]
     range:
       - 68
       - 70
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.KF25GUMWCjygwg2T'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Tar Pool
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hzkaqaa8n6ygwmub]
     range:
       - 71
       - 74
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.LpwNigGMA1Bbeyvn'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Transport Via Plants
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1i5uea24eq88q1kw]
     range:
       - 75
       - 77
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.ZIEbycAJeqUZXsCM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wind Walk
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1mkigzpu5hohovgw]
     range:
       - 78
       - 83
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.O7X1uLJtMIjmJOZ8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Undead
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c1e7f0ct04k270wy]
     range:
       - 84
       - 86
@@ -253,9 +254,11 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.g8OZHDg3FCaLG0Jf'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Glyph of Warding, Greater
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.pmf5luoblkdc4zfk]{Glyph of Warding,
+      Greater}
     range:
       - 87
       - 90
@@ -265,9 +268,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.lJw5D1tqPIsjngSY'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Undeath To Death
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lllhr9py6w44cxjm]
     range:
       - 91
       - 92
@@ -277,9 +280,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.eENJsxn2UnI29lJX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Fear
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.bvojk0ljz9brf9ig]
     range:
       - 93
       - 95
@@ -289,9 +292,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.YXlTOhix6MVT3hsR'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Forbiddance
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.odel1qsctfkp8rdm]
     range:
       - 96
       - 98
@@ -301,9 +304,9 @@ results:
     _key: '!tables.results!xs6wLxdwimYTBKJN.GN8tuUJz1tiqM6mh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Persuasion
+    description: <p>Level 6 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1m5rpvirt48brv71]
     range:
       - 99
       - 100

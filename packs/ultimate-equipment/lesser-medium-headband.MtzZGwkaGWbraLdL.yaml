@@ -2,10 +2,9 @@ _id: MtzZGwkaGWbraLdL
 _key: '!tables!MtzZGwkaGWbraLdL'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Headband
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.h86mVNPhQE4Gajjw'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Havoc
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Havoc
     range:
       - 1
       - 6
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.ZNui9nU30TOCZdxK'
     _stats:
       coreVersion: '13.346'
-    description: Serpent's Band
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Serpent's Band
     range:
       - 7
       - 12
@@ -35,8 +34,11 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.rMiwtVylSYxEUHLl'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Prowess +2
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.yXnu3THLQRFvG9Ow]</p><p>@UUID[Compendium.pf1.items.Item.WTGZpsYyhX57kXDe]</p><p>@UUID[Compendium.pf1.items.Item.zO3g8QVOWUP8NWCX]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Prowess +2
     range:
       - 13
       - 20
@@ -46,8 +48,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.hlqYpQIje2awuv2k'
     _stats:
       coreVersion: '13.346'
-    description: Hunter's Band
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hunter's Band
     range:
       - 21
       - 26
@@ -57,8 +59,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.bmdZgvcYjpxreEvS'
     _stats:
       coreVersion: '13.346'
-    description: Phylactery of Negative Channeling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Phylactery of Negative Channeling
     range:
       - 27
       - 34
@@ -68,8 +70,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.7o8cF07NghBqsHqW'
     _stats:
       coreVersion: '13.346'
-    description: Phylactery of Positive Channeling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Phylactery of Positive Channeling
     range:
       - 35
       - 42
@@ -79,8 +81,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.sZxf9aJC9FTRhWEA'
     _stats:
       coreVersion: '13.346'
-    description: Veiled Eye
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Veiled Eye
     range:
       - 43
       - 48
@@ -90,8 +92,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.9tWAszAH8ZhRjxSw'
     _stats:
       coreVersion: '13.346'
-    description: Band of the Stalwart Warrior
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Band of the Stalwart Warrior
     range:
       - 49
       - 54
@@ -101,8 +103,8 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.0DDshnhOap68KiLi'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Ninjitsu
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Ninjitsu
     range:
       - 55
       - 60
@@ -112,52 +114,56 @@ results:
     _key: '!tables.results!MtzZGwkaGWbraLdL.xGmHkC7qC49hPpPT'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Alluring Charisma +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.Xovy8oxmRxth4EVY
+    img: icons/svg/d20-black.svg
+    name: Headband of Alluring Charisma +4
     range:
       - 61
       - 68
-    type: text
+    type: document
     weight: 8
   - _id: pt3BgNsnNAkNz3pO
     _key: '!tables.results!MtzZGwkaGWbraLdL.pt3BgNsnNAkNz3pO'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Inspired Wisdom +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.d8dNMmffPaYxrxMM
+    img: icons/svg/d20-black.svg
+    name: Headband of Inspired Wisdom +4
     range:
       - 69
       - 76
-    type: text
+    type: document
     weight: 8
   - _id: 7zIGYWuxenNYqbuw
     _key: '!tables.results!MtzZGwkaGWbraLdL.7zIGYWuxenNYqbuw'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Superiority +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.crea6OdTB5SvkjjL
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Superiority +2
     range:
       - 77
       - 85
-    type: text
+    type: document
     weight: 9
   - _id: KGdm5Xf1HUPHPYqw
     _key: '!tables.results!MtzZGwkaGWbraLdL.KGdm5Xf1HUPHPYqw'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Vast Intelligence +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.FIMH8jUpVdQXyMBj
+    img: icons/svg/d20-black.svg
+    name: Headband of Vast Intelligence +4
     range:
       - 86
       - 93
-    type: text
+    type: document
     weight: 8
   - _id: GgD4LxG107PNikrP
     _key: '!tables.results!MtzZGwkaGWbraLdL.GgD4LxG107PNikrP'
     _stats:
       coreVersion: '13.346'
-    description: Shift.r's Headband +4
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shifter's Headband +4
     range:
       - 94
       - 100

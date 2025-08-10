@@ -1,0 +1,35 @@
+_id: tZZgNk9xum9pX7pX
+_key: '!tables!tZZgNk9xum9pX7pX'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 4 Wands
+replacement: true
+results:
+  - _id: ud4ZMXwcOvWdKKCd
+    _key: '!tables.results!tZZgNk9xum9pX7pX.ud4ZMXwcOvWdKKCd'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tZRMfjJerg5a9O5N
+    img: icons/svg/d20-black.svg
+    name: Common Level 4 Wands
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: XGIJKS9xTEf3fDDC
+    _key: '!tables.results!tZZgNk9xum9pX7pX.XGIJKS9xTEf3fDDC'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.AoVoLFKJpX4bPUqh
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 4 Wands
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

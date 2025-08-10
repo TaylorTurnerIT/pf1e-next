@@ -2,10 +2,9 @@ _id: IFLfKfodblA7qcb5
 _key: '!tables!IFLfKfodblA7qcb5'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Head
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.eXTNPAThAlZDzNJA'
     _stats:
       coreVersion: '13.346'
-    description: Cat's Eye Crown
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cat's Eye Crown
     range:
       - 1
       - 6
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.zoubtUWpFQL5g72z'
     _stats:
       coreVersion: '13.346'
-    description: Maw of the Wyrm
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Maw of the Wyrm
     range:
       - 7
       - 12
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.buDrCJ8VKCqpBSfP'
     _stats:
       coreVersion: '13.346'
-    description: Mitre of the Hierophant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mitre of the Hierophant
     range:
       - 13
       - 19
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.Sna4KC7D1jMNmNhS'
     _stats:
       coreVersion: '13.346'
-    description: Magician's Hat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Magician's Hat
     range:
       - 20
       - 27
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.at0dzEbtXSP6cwii'
     _stats:
       coreVersion: '13.346'
-    description: Circlet of Mindsight
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Circlet of Mindsight
     range:
       - 28
       - 34
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.3Vvluz1CUWxktdOY'
     _stats:
       coreVersion: '13.346'
-    description: Mask of the Skull
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mask of the Skull
     range:
       - 35
       - 42
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.A0zdhvNg1TJ9UHcQ'
     _stats:
       coreVersion: '13.346'
-    description: Howling Helm
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Howling Helm
     range:
       - 43
       - 50
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.SAM5TmsBu6ZezgCy'
     _stats:
       coreVersion: '13.346'
-    description: Crown of Blasting, Major
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Crown of Blasting, Major
     range:
       - 51
       - 62
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.Kc9puDWQn23nwQA8'
     _stats:
       coreVersion: '13.346'
-    description: Helm of Underwater Action
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Helm of Underwater Action
     range:
       - 63
       - 72
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.15vas8LsFxVo6Rxl'
     _stats:
       coreVersion: '13.346'
-    description: Crown of Conquest
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Crown of Conquest
     range:
       - 73
       - 79
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.Rul5NAPhDF1qgPJo'
     _stats:
       coreVersion: '13.346'
-    description: Batrachian Helm
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Batrachian Helm
     range:
       - 80
       - 85
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.4LFZTVYCXzk3d6oP'
     _stats:
       coreVersion: '13.346'
-    description: Helm of Telepathy
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Helm of Telepathy
     range:
       - 86
       - 94
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!IFLfKfodblA7qcb5.HllJSgHGuUjbNlOz'
     _stats:
       coreVersion: '13.346'
-    description: Plague Mask
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Plague Mask
     range:
       - 95
       - 100

@@ -2,10 +2,9 @@ _id: usiS9NTj4FXec3l7
 _key: '!tables!usiS9NTj4FXec3l7'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Staff
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.WkYtwutyzt1PgOVL'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Acid
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Acid
     range:
       - 1
       - 4
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.9GSnjmK9ByoSr88K'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Shrieking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Shrieking
     range:
       - 5
       - 8
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.iCt4PL1pHiCwkTgY'
     _stats:
       coreVersion: '13.346'
-    description: Chaotic Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Chaotic Staff
     range:
       - 9
       - 11
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.aWJJ5SCYOXQ99pCC'
     _stats:
       coreVersion: '13.346'
-    description: Holy Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Holy Staff
     range:
       - 12
       - 14
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.xP1ya8ExNLwb8RTj'
     _stats:
       coreVersion: '13.346'
-    description: Lawful Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lawful Staff
     range:
       - 15
       - 17
@@ -68,19 +67,20 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.2ZTp64U6i0mNM4eg'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Healing
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.75BtLXILwFjnYiej
+    img: icons/svg/d20-black.svg
+    name: Staff of Healing
     range:
       - 18
       - 21
-    type: text
+    type: document
     weight: 4
   - _id: WS6jmgE0muNWShVL
     _key: '!tables.results!usiS9NTj4FXec3l7.WS6jmgE0muNWShVL'
     _stats:
       coreVersion: '13.346'
-    description: Unholy Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Unholy Staff
     range:
       - 22
       - 24
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.gIzCF3OmbJeqJw8K'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Master
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Master
     range:
       - 25
       - 28
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.LF637xvlJunSGdFF'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Spiders
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Spiders
     range:
       - 29
       - 32
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.JWeTMQFpejKdbOlG'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Electricity
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Electricity
     range:
       - 33
       - 36
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.9y2lgr8GhJADNW4N'
     _stats:
       coreVersion: '13.346'
-    description: Heretic’S Bane
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Heretic’S Bane
     range:
       - 37
       - 39
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.bMvkUPcHCEk5wy27'
     _stats:
       coreVersion: '13.346'
-    description: Musical Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Musical Staff
     range:
       - 40
       - 42
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.scjkDrCYdeiotJMU'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Souls
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Souls
     range:
       - 43
       - 46
@@ -156,8 +156,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.KLvr4ifRPKErXjjg'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Toxins
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Toxins
     range:
       - 47
       - 50
@@ -167,8 +167,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.zBEL3PxmfqluUjRi'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Stealth
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Stealth
     range:
       - 51
       - 54
@@ -178,8 +178,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.ZyK1DNphxyzHELje'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Avenger
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Avenger
     range:
       - 55
       - 58
@@ -189,8 +189,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.SgLaYyClISq0WPBU'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Aspects
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Aspects
     range:
       - 59
       - 62
@@ -200,8 +200,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.TRaICbmK9poOuT9f'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Speaking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Speaking
     range:
       - 63
       - 66
@@ -211,8 +211,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.L6ENiM45FgfyOWp5'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Frost
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Frost
     range:
       - 67
       - 70
@@ -222,8 +222,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.dUY8SBa94nQsuByP'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Bolstering
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Bolstering
     range:
       - 71
       - 74
@@ -233,8 +233,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.QpUVFzlnuUIVNAJz'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Curses
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Curses
     range:
       - 75
       - 78
@@ -244,8 +244,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.fbtZ5RigZrGmQ3e6'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Dark Flame
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Dark Flame
     range:
       - 79
       - 85
@@ -255,8 +255,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.vBIykPsXMMrwIb2Y'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Cackling Wrath
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Cackling Wrath
     range:
       - 86
       - 89
@@ -266,8 +266,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.lwZHi7LBLhrXuooi'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Performance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Performance
     range:
       - 90
       - 93
@@ -277,8 +277,8 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.XEjKu16HAsa2wcZa'
     _stats:
       coreVersion: '13.346'
-    description: Animate Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Animate Staff
     range:
       - 94
       - 97
@@ -288,11 +288,23 @@ results:
     _key: '!tables.results!usiS9NTj4FXec3l7.C41NkTWzouuC6GPz'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Revelations
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Revelations
     range:
       - 98
       - 100
     type: text
     weight: 3
+  - _id: P1a7tKQdKqzpmQXQ
+    _key: '!tables.results!usiS9NTj4FXec3l7.P1a7tKQdKqzpmQXQ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l66PSVjGoriHal94
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Staff
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

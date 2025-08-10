@@ -1,0 +1,232 @@
+_id: eEpbFPSa9RL2sMuR
+_key: '!tables!eEpbFPSa9RL2sMuR'
+_stats:
+  coreVersion: '13.346'
+description: <p>AVERAGE VALUE 1,000 GP</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 4 Art Objects
+replacement: true
+results:
+  - _id: bEORFYsDw2hu0DjY
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.bEORFYsDw2hu0DjY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Engraved platinum scarab (700 gp)
+    range:
+      - 1
+      - 5
+    type: text
+    weight: 5
+  - _id: iHBYOjl5v5xL1aE3
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.iHBYOjl5v5xL1aE3'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gilded dragon skull (800 gp)
+    range:
+      - 6
+      - 11
+    type: text
+    weight: 6
+  - _id: O4mlIuUi20Mw8OUk
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.O4mlIuUi20Mw8OUk'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum bowl with arcane engravings (800 gp)
+    range:
+      - 12
+      - 18
+    type: text
+    weight: 7
+  - _id: jLc28D2gm844aF3y
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.jLc28D2gm844aF3y'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum censer with ornate markings (800 gp)
+    range:
+      - 19
+      - 22
+    type: text
+    weight: 4
+  - _id: lN769sN4pH2FYv8D
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.lN769sN4pH2FYv8D'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold decanter with grape vine patterns (850 gp)
+    range:
+      - 23
+      - 26
+    type: text
+    weight: 4
+  - _id: zRdHyOqpHf0AgEP2
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.zRdHyOqpHf0AgEP2'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum mask (900 gp)
+    range:
+      - 27
+      - 31
+    type: text
+    weight: 5
+  - _id: atsn9uR8iuSAJh9Q
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.atsn9uR8iuSAJh9Q'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and mithral chess set (1,000 gp)
+    range:
+      - 32
+      - 36
+    type: text
+    weight: 5
+  - _id: 8O6F5M1jzlTiUnqi
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.8O6F5M1jzlTiUnqi'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold and platinum orrery (1,000 gp)
+    range:
+      - 37
+      - 41
+    type: text
+    weight: 5
+  - _id: T3Suqt1bYNw9guWz
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.T3Suqt1bYNw9guWz'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold flute (1,000 gp)
+    range:
+      - 42
+      - 46
+    type: text
+    weight: 5
+  - _id: aokawEcng72tFYye
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.aokawEcng72tFYye'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum baby rattle (1,000 gp)
+    range:
+      - 47
+      - 47
+    type: text
+    weight: 1
+  - _id: 8twBmGSGMZNGFcBQ
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.8twBmGSGMZNGFcBQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum holy symbol of a famous priest (1,000 gp)
+    range:
+      - 48
+      - 50
+    type: text
+    weight: 3
+  - _id: XDZ5onSakcsxmpnY
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.XDZ5onSakcsxmpnY'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Decorated platinum plate (1,100 gp)
+    range:
+      - 51
+      - 59
+    type: text
+    weight: 9
+  - _id: ZczjzcVsBgvpn4YP
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.ZczjzcVsBgvpn4YP'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Gold idol with strange carvings (1,000 gp)
+    range:
+      - 60
+      - 64
+    type: text
+    weight: 5
+  - _id: uQMrTqeFGVphxUTg
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.uQMrTqeFGVphxUTg'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum cauldron with odd symbols (1,100 gp)
+    range:
+      - 65
+      - 68
+    type: text
+    weight: 4
+  - _id: lHffeZtC9lQGcW1Y
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.lHffeZtC9lQGcW1Y'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum flagon with religious markings (1,100 gp)
+    range:
+      - 69
+      - 71
+    type: text
+    weight: 3
+  - _id: SDWmjJJivaExA19E
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.SDWmjJJivaExA19E'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum cup with royal crest (1,200 gp)
+    range:
+      - 72
+      - 77
+    type: text
+    weight: 6
+  - _id: ExdFtmf2LCEf5dft
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.ExdFtmf2LCEf5dft'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum scepter with gold inlay (1,200 gp)
+    range:
+      - 78
+      - 81
+    type: text
+    weight: 4
+  - _id: cRT3OeyHht0n19UN
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.cRT3OeyHht0n19UN'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum chalice with angel carvings (1,250 gp)
+    range:
+      - 82
+      - 87
+    type: text
+    weight: 6
+  - _id: Kmj0CH0IGrWEeIKr
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.Kmj0CH0IGrWEeIKr'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Platinum statuette of a deity (1,300 gp)
+    range:
+      - 88
+      - 93
+    type: text
+    weight: 6
+  - _id: P8uukgbyrXsUvTLW
+    _key: '!tables.results!eEpbFPSa9RL2sMuR.P8uukgbyrXsUvTLW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Painting of a queen by a master (1,500 gp)
+    range:
+      - 94
+      - 100
+    type: text
+    weight: 7
+sort: 0

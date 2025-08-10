@@ -2,10 +2,9 @@ _id: ujaPWzYkma7gLn94
 _key: '!tables!ujaPWzYkma7gLn94'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Specific Weapons
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.fyk68GxBjj3i34ct'
     _stats:
       coreVersion: '13.346'
-    description: Dragoncatch Guisarme
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dragoncatch Guisarme
     range:
       - 1
       - 7
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.3AhLEARHKvvspiWI'
     _stats:
       coreVersion: '13.346'
-    description: Ten-Ring Sword
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ten-Ring Sword
     range:
       - 8
       - 15
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.fHZC43G9R7WhoKuU'
     _stats:
       coreVersion: '13.346'
-    description: Triton's Trident
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Triton's Trident
     range:
       - 16
       - 21
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.aRBkQhdFmjNAYyU6'
     _stats:
       coreVersion: '13.346'
-    description: Mace of Smiting, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mace of Smiting, Lesser
     range:
       - 22
       - 29
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.40FzleOcqfJTCQQn'
     _stats:
       coreVersion: '13.346'
-    description: Disarming Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Disarming Blade
     range:
       - 30
       - 37
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.7kfxAfUIGx0UldVe'
     _stats:
       coreVersion: '13.346'
-    description: Lash of the Howler
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lash of the Howler
     range:
       - 38
       - 42
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.l61I2FMJhssrOhzu'
     _stats:
       coreVersion: '13.346'
-    description: Shieldsplitter Lance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shieldsplitter Lance
     range:
       - 43
       - 47
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.tXdjpZ73qgnQpQUd'
     _stats:
       coreVersion: '13.346'
-    description: Trident of Fish Command
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Trident of Fish Command
     range:
       - 48
       - 53
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.SPz2sbYJ4tQWnNoz'
     _stats:
       coreVersion: '13.346'
-    description: Quarterstaff of Vaulting
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Quarterstaff of Vaulting
     range:
       - 54
       - 59
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.aXusnuEhiPh8WYe8'
     _stats:
       coreVersion: '13.346'
-    description: Firedrake Pistol
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Firedrake Pistol
     range:
       - 60
       - 65
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.rPoR4SOPXZxPiSAQ'
     _stats:
       coreVersion: '13.346'
-    description: Ricochet Hammer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ricochet Hammer
     range:
       - 66
       - 71
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.u4hfaaIpr5PkcMJ7'
     _stats:
       coreVersion: '13.346'
-    description: Flame Tongue
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Flame Tongue
     range:
       - 72
       - 77
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.2s5iAYDnT0E8PKRr'
     _stats:
       coreVersion: '13.346'
-    description: Sparkwake Starknife
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sparkwake Starknife
     range:
       - 78
       - 85
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.GymLeMtfwYmHd9k2'
     _stats:
       coreVersion: '13.346'
-    description: Luck Blade (0 Wishes)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Luck Blade (0 Wishes)
     range:
       - 86
       - 90
@@ -167,8 +166,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.6H0bjBKjTRpaqj4L'
     _stats:
       coreVersion: '13.346'
-    description: Sword of Subtlety
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sword of Subtlety
     range:
       - 91
       - 95
@@ -178,8 +177,8 @@ results:
     _key: '!tables.results!ujaPWzYkma7gLn94.zPRQoh3AAREAAP30'
     _stats:
       coreVersion: '13.346'
-    description: Sword of the Planes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sword of the Planes
     range:
       - 96
       - 100

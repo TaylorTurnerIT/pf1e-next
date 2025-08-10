@@ -2,10 +2,9 @@ _id: 6CFyqL4mL8vkuNNg
 _key: '!tables!6CFyqL4mL8vkuNNg'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Ring
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.f5tnM1ht7KrC7eqU'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Counterspells
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Counterspells
     range:
       - 1
       - 15
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.QCqWgITn6BWGtA9t'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Maniacal Devices
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Maniacal Devices
     range:
       - 16
       - 25
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.yLdPnTk9lwKK58FT'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Rat Fangs
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Rat Fangs
     range:
       - 26
       - 35
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.I05x9IuYYoVwKzVL'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Sacred Mistletoe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Sacred Mistletoe
     range:
       - 36
       - 52
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.XtOQEazqy3pX1Fw3'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Knowledge II
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Knowledge II
     range:
       - 53
       - 69
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.ASlWn6IAEONGZty6'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Swarming Stabs
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Swarming Stabs
     range:
       - 70
       - 86
@@ -79,11 +78,23 @@ results:
     _key: '!tables.results!6CFyqL4mL8vkuNNg.P54cxjvlkqSYUmDJ'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Grit Mastery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Grit Mastery
     range:
       - 87
       - 100
     type: text
     weight: 14
+  - _id: NeyG9hyqC24LfiXz
+    _key: '!tables.results!6CFyqL4mL8vkuNNg.NeyG9hyqC24LfiXz'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

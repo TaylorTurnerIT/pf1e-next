@@ -2,10 +2,9 @@ _id: SDIoSwYsGY1hR8eT
 _key: '!tables!SDIoSwYsGY1hR8eT'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Shoulders
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.bndophJnaXDWgCkW'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Resistance +3
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.2rDdqODASJmbq7WP
+    img: icons/svg/d20-black.svg
+    name: Cloak of Resistance +3
     range:
       - 1
       - 20
-    type: text
+    type: document
     weight: 20
   - _id: HtjXwewGs2dAUVd1
     _key: '!tables.results!SDIoSwYsGY1hR8eT.HtjXwewGs2dAUVd1'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of the Duskwalker
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of the Duskwalker
     range:
       - 21
       - 22
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.mfnEg9pI2vLyTgBt'
     _stats:
       coreVersion: '13.346'
-    description: Cocoon Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cocoon Cloak
     range:
       - 23
       - 25
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.naNCOXdOWpZ9thVB'
     _stats:
       coreVersion: '13.346'
-    description: Pauldrons of the Bull
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pauldrons of the Bull
     range:
       - 26
       - 27
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.uUrSNqgljwed6uIn'
     _stats:
       coreVersion: '13.346'
-    description: Stone Cloak, Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Stone Cloak, Minor
     range:
       - 28
       - 32
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.jFyE1hojjBetHLkg'
     _stats:
       coreVersion: '13.346'
-    description: Cape of the Mountebank
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cape of the Mountebank
     range:
       - 33
       - 40
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.TYwxwyXeLlteTtyZ'
     _stats:
       coreVersion: '13.346'
-    description: Pauldrons of the Watchful Lion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pauldrons of the Watchful Lion
     range:
       - 41
       - 45
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.Xk2rzguglRv83zvp'
     _stats:
       coreVersion: '13.346'
-    description: Lion Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lion Cloak
     range:
       - 46
       - 52
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.Fm5WO3cjWdR6PRDs'
     _stats:
       coreVersion: '13.346'
-    description: Mantle of Spores
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mantle of Spores
     range:
       - 53
       - 54
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.fFvnfCK797v7n5QQ'
     _stats:
       coreVersion: '13.346'
-    description: Cape of Effulgent Escape
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cape of Effulgent Escape
     range:
       - 55
       - 59
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.fwo54c9cp1JirB3f'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Arachnida
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of Arachnida
     range:
       - 60
       - 69
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.J7wSrD7lEvYiB4Wq'
     _stats:
       coreVersion: '13.346'
-    description: Gunfighter's Poncho
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gunfighter's Poncho
     range:
       - 70
       - 72
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.pWx2JrZZo33Z5y0a'
     _stats:
       coreVersion: '13.346'
-    description: Tentacle Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tentacle Cloak
     range:
       - 73
       - 74
@@ -156,8 +156,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.1JoQ7p3i0FTzOxox'
     _stats:
       coreVersion: '13.346'
-    description: Demonspike Pauldrons
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Demonspike Pauldrons
     range:
       - 75
       - 76
@@ -167,8 +167,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.3NhuGLjHqxWdhyCq'
     _stats:
       coreVersion: '13.346'
-    description: Comfort's Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Comfort's Cloak
     range:
       - 77
       - 78
@@ -178,19 +178,20 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.Ilca4JeYvSOs39Gp'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Resistance +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.sXdgwJBAyNAGaYZy
+    img: icons/svg/d20-black.svg
+    name: Cloak of Resistance +4
     range:
       - 79
       - 88
-    type: text
+    type: document
     weight: 10
   - _id: s9Th11ukYW6lf0Sq
     _key: '!tables.results!SDIoSwYsGY1hR8eT.s9Th11ukYW6lf0Sq'
     _stats:
       coreVersion: '13.346'
-    description: Shawl of the Crone
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shawl of the Crone
     range:
       - 89
       - 91
@@ -200,8 +201,8 @@ results:
     _key: '!tables.results!SDIoSwYsGY1hR8eT.zBULAkCGQp5XqqWl'
     _stats:
       coreVersion: '13.346'
-    description: Prestidigitator's Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Prestidigitator's Cloak
     range:
       - 92
       - 100

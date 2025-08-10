@@ -1,0 +1,155 @@
+_id: xssurR9LrnuMRZF9
+_key: '!tables!xssurR9LrnuMRZF9'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Medium Wondrous Item
+replacement: true
+results:
+  - _id: rk04qrWGejoPru0X
+    _key: '!tables.results!xssurR9LrnuMRZF9.rk04qrWGejoPru0X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.kFORBvFtu79fYVvA
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Belt
+    range:
+      - 1
+      - 6
+    type: document
+    weight: 6
+  - _id: EuSrOKZAZAso4mDL
+    _key: '!tables.results!xssurR9LrnuMRZF9.EuSrOKZAZAso4mDL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9JP48MynceBpC6qv
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Body
+    range:
+      - 7
+      - 12
+    type: document
+    weight: 6
+  - _id: HSKINB6mFrnlHEVM
+    _key: '!tables.results!xssurR9LrnuMRZF9.HSKINB6mFrnlHEVM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.kLZhycx2j6ObUuYG
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Chest
+    range:
+      - 13
+      - 17
+    type: document
+    weight: 5
+  - _id: DHn37Dlzx9wuyoFi
+    _key: '!tables.results!xssurR9LrnuMRZF9.DHn37Dlzx9wuyoFi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.nhnZInqU3SoiKGOp
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Eye
+    range:
+      - 18
+      - 22
+    type: document
+    weight: 5
+  - _id: KiU7vtGBZ4gLTEMP
+    _key: '!tables.results!xssurR9LrnuMRZF9.KiU7vtGBZ4gLTEMP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.H5O2yEua379XhU5t
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Feet
+    range:
+      - 23
+      - 28
+    type: document
+    weight: 6
+  - _id: vKYin9I2uLWVYGKp
+    _key: '!tables.results!xssurR9LrnuMRZF9.vKYin9I2uLWVYGKp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.xTJbKOirGKWjnx5q
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Hand
+    range:
+      - 29
+      - 34
+    type: document
+    weight: 6
+  - _id: owHnYFCnk8fFqVrD
+    _key: '!tables.results!xssurR9LrnuMRZF9.owHnYFCnk8fFqVrD'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ipxIniLVjR6V3baD
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Head
+    range:
+      - 35
+      - 41
+    type: document
+    weight: 7
+  - _id: Mw8eIdf9vcaGgrHM
+    _key: '!tables.results!xssurR9LrnuMRZF9.Mw8eIdf9vcaGgrHM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MtzZGwkaGWbraLdL
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Headband
+    range:
+      - 42
+      - 47
+    type: document
+    weight: 6
+  - _id: Nckg9b2MHM8EQVJs
+    _key: '!tables.results!xssurR9LrnuMRZF9.Nckg9b2MHM8EQVJs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Us0EQXxBecScscQQ
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Neck
+    range:
+      - 48
+      - 54
+    type: document
+    weight: 7
+  - _id: hCwAxeiKIL4UGN0Z
+    _key: '!tables.results!xssurR9LrnuMRZF9.hCwAxeiKIL4UGN0Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SDIoSwYsGY1hR8eT
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Shoulders
+    range:
+      - 55
+      - 61
+    type: document
+    weight: 7
+  - _id: BzWCm5cqQEXRwpts
+    _key: '!tables.results!xssurR9LrnuMRZF9.BzWCm5cqQEXRwpts'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ZCud0FVyAuzDhtny
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Wrists
+    range:
+      - 62
+      - 67
+    type: document
+    weight: 6
+  - _id: MiBHH4J0x8yFVYqf
+    _key: '!tables.results!xssurR9LrnuMRZF9.MiBHH4J0x8yFVYqf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.hkvuo80YGMS2KhdN
+    img: icons/svg/d20-black.svg
+    name: Lesser Medium Slotless
+    range:
+      - 68
+      - 100
+    type: document
+    weight: 33
+sort: 0

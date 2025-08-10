@@ -2,10 +2,9 @@ _id: O6XO8AWN9qww0v0M
 _key: '!tables!O6XO8AWN9qww0v0M'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Ring
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.DZb28UDGVtobV4XC'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Friend Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Friend Shield
     range:
       - 1
       - 6
@@ -24,30 +23,32 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.KwzsCw0NOyj6Tftp'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Protection +5
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.KgDc9RWXqD5kjKvV
+    img: icons/svg/d20-black.svg
+    name: Ring of Protection +5
     range:
       - 7
       - 18
-    type: text
+    type: document
     weight: 12
   - _id: hhdoX2Jwl0j1caDz
     _key: '!tables.results!O6XO8AWN9qww0v0M.hhdoX2Jwl0j1caDz'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Shooting Stars
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.JxHgV6hfdnV2PgAR
+    img: icons/svg/d20-black.svg
+    name: Ring of Shooting Stars
     range:
       - 19
       - 27
-    type: text
+    type: document
     weight: 9
   - _id: ZsvmcTwTnEpmoo1g
     _key: '!tables.results!O6XO8AWN9qww0v0M.ZsvmcTwTnEpmoo1g'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Storing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Storing
     range:
       - 28
       - 37
@@ -57,8 +58,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.PLiazCoqaUdyEU0y'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Continuation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Continuation
     range:
       - 38
       - 43
@@ -68,8 +69,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.Y4Id4fG3b69ToC2E'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Inner Fortitude, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Inner Fortitude, Greater
     range:
       - 44
       - 48
@@ -79,8 +80,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.YAArTccKSlPDJMOA'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Wizardry III
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Wizardry III
     range:
       - 49
       - 57
@@ -90,8 +91,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.zVVbqdruO0RDVbMH'
     _stats:
       coreVersion: '13.346'
-    description: Spiritualist Rings
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spiritualist Rings
     range:
       - 58
       - 63
@@ -101,8 +102,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.pXYXRawfdNuLTcCP'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Telekinesis
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Telekinesis
     range:
       - 64
       - 71
@@ -112,8 +113,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.X7Sw0Q96sxYaDgaQ'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Regeneration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Regeneration
     range:
       - 72
       - 76
@@ -123,8 +124,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.1CXZQ4vs2FV2xgOi'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Turning
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Turning
     range:
       - 77
       - 82
@@ -134,8 +135,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.UDj5xsJ6aLztMleX'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Wizardry IV
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Wizardry IV
     range:
       - 83
       - 86
@@ -145,8 +146,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.Sr5e9I7FUqYJ7G2C'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Three Wishes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Three Wishes
     range:
       - 87
       - 90
@@ -156,8 +157,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.H1sEpVTgwkMuTiA6'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Djinni Calling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Djinni Calling
     range:
       - 91
       - 93
@@ -167,8 +168,8 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.KBMY3KPGmQnnxLeq'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Elemental Command (Water)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Elemental Command (Water)
     range:
       - 94
       - 97
@@ -178,11 +179,23 @@ results:
     _key: '!tables.results!O6XO8AWN9qww0v0M.wVMiUhaEwRRR9eXt'
     _stats:
       coreVersion: '13.346'
-    description: Ring of Spell Storing, Major
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring of Spell Storing, Major
     range:
       - 98
       - 100
     type: text
     weight: 3
+  - _id: kHcdKhg0pAkKUaA1
+    _key: '!tables.results!O6XO8AWN9qww0v0M.kHcdKhg0pAkKUaA1'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

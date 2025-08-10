@@ -2,10 +2,9 @@ _id: wEGI07y5TyF2yGdS
 _key: '!tables!wEGI07y5TyF2yGdS'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Slotless
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.EfK0sWvIibJLZBHd'
     _stats:
       coreVersion: '13.346'
-    description: Figurine of Wondrous Power (Obsidian Steed)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Figurine of Wondrous Power (Obsidian Steed)
     range:
       - 1
       - 4
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.tZyLFlpLF7NPWT9C'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of the Dead
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cauldron of the Dead
     range:
       - 5
       - 7
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.GfuyJWbe88UE2OgZ'
     _stats:
       coreVersion: '13.346'
-    description: Drums of Panic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Drums of Panic
     range:
       - 8
       - 11
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.ymd4FvmKxhFvulM3'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Orange Prism)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Orange Prism)
     range:
       - 12
       - 15
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.37bQa5gUITdJHuNA'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Pale Green Prism)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Pale Green Prism)
     range:
       - 16
       - 19
@@ -68,19 +67,20 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.OxIUdxXUjwArwRyN'
     _stats:
       coreVersion: '13.346'
-    description: Lantern of Revealing
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.khmR334BidfHHSA3
+    img: icons/svg/d20-black.svg
+    name: Lantern of Revealing
     range:
       - 20
       - 23
-    type: text
+    type: document
     weight: 4
   - _id: PUgJbFwYCaQ7scsI
     _key: '!tables.results!wEGI07y5TyF2yGdS.PUgJbFwYCaQ7scsI'
     _stats:
       coreVersion: '13.346'
-    description: Racing Broom of Flying
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Racing Broom of Flying
     range:
       - 24
       - 27
@@ -90,8 +90,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.YJ3sHIxtbXEv9VeF'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of Resurrection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cauldron of Resurrection
     range:
       - 28
       - 31
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.pEPrkz4U4TjxZfx4'
     _stats:
       coreVersion: '13.346'
-    description: Carpet of Flying (5 ft. By 10 ft.)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Carpet of Flying (5 ft. By 10 ft.)
     range:
       - 32
       - 36
@@ -112,8 +112,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.X91mtzgHoKG7BoM2'
     _stats:
       coreVersion: '13.346'
-    description: Golem Manual (Iron)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golem Manual (Iron)
     range:
       - 37
       - 38
@@ -123,8 +123,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.S551pMGVzBSrEc2F'
     _stats:
       coreVersion: '13.346'
-    description: Boro Bead (6th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boro Bead (6th)
     range:
       - 39
       - 40
@@ -134,8 +134,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.z3Fl3R5I6H46xUI5'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Vibrant Purple Prism)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Vibrant Purple Prism)
     range:
       - 41
       - 44
@@ -145,8 +145,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.GESsMlA728YUytrR'
     _stats:
       coreVersion: '13.346'
-    description: Orb of Utter Chaos
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Orb of Utter Chaos
     range:
       - 45
       - 48
@@ -156,8 +156,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.2aRUyZO5wUYsevLY'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (6th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (6th)
     range:
       - 49
       - 50
@@ -167,8 +167,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.fI1MrrNiHwM8Or7V'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (6th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (6th)
     range:
       - 51
       - 58
@@ -178,8 +178,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.b32eEIBRFwhv1SNF'
     _stats:
       coreVersion: '13.346'
-    description: Preserving Flask (6th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Preserving Flask (6th)
     range:
       - 59
       - 60
@@ -189,8 +189,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.kULNBUbRs7RP3cMb'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of Flying
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cauldron of Flying
     range:
       - 61
       - 64
@@ -200,8 +200,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.vdvtgoFaQSZUUAUr'
     _stats:
       coreVersion: '13.346'
-    description: Enmity Fetish
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Enmity Fetish
     range:
       - 65
       - 66
@@ -211,8 +211,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.iy2LXDInBBr5y8DM'
     _stats:
       coreVersion: '13.346'
-    description: Ioun Stone (Lavender and Green Ellipsoid)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ioun Stone (Lavender and Green Ellipsoid)
     range:
       - 67
       - 69
@@ -222,8 +222,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.k3ojbZRvuh8risCy'
     _stats:
       coreVersion: '13.346'
-    description: Ring Gates
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ring Gates
     range:
       - 70
       - 73
@@ -233,8 +233,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.V327nYQPCLrQaXdq'
     _stats:
       coreVersion: '13.346'
-    description: Cauldron of Seeing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cauldron of Seeing
     range:
       - 74
       - 77
@@ -244,19 +244,20 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.BhYnvuj8P6zs9fKi'
     _stats:
       coreVersion: '13.346'
-    description: Crystal Ball
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.oQ7j3DzDCogrBn3T
+    img: icons/commodities/gems/pearl-glass-purple.webp
+    name: Crystal Ball (Normal)
     range:
       - 78
       - 81
-    type: text
+    type: document
     weight: 4
   - _id: 18zGudWz2QrNJz3j
     _key: '!tables.results!wEGI07y5TyF2yGdS.18zGudWz2QrNJz3j'
     _stats:
       coreVersion: '13.346'
-    description: Golem Manual (Stone Guardian)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golem Manual (Stone Guardian)
     range:
       - 82
       - 83
@@ -266,8 +267,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.d9BwoOGxMBZZbz0v'
     _stats:
       coreVersion: '13.346'
-    description: Drums of Haste
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Drums of Haste
     range:
       - 84
       - 87
@@ -277,8 +278,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.hBDfFfY6LTouiX5a'
     _stats:
       coreVersion: '13.346'
-    description: Strand of Prayer Beads (Standard)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Strand of Prayer Beads (Standard)
     range:
       - 88
       - 91
@@ -288,8 +289,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.PnePcbY7i4HtuQrr'
     _stats:
       coreVersion: '13.346'
-    description: Orb of Storms
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Orb of Storms
     range:
       - 92
       - 94
@@ -299,8 +300,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.DAcgSXoBWg3J1h4v'
     _stats:
       coreVersion: '13.346'
-    description: Page of Spell Knowledge (7th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Page of Spell Knowledge (7th)
     range:
       - 95
       - 96
@@ -310,8 +311,8 @@ results:
     _key: '!tables.results!wEGI07y5TyF2yGdS.r69Us53EmySqLZf5'
     _stats:
       coreVersion: '13.346'
-    description: Pearl of Power (7th)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pearl of Power (7th)
     range:
       - 97
       - 100

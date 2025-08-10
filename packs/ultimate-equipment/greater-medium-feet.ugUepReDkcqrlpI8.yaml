@@ -2,10 +2,9 @@ _id: ugUepReDkcqrlpI8
 _key: '!tables!ugUepReDkcqrlpI8'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Feet
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ugUepReDkcqrlpI8.0YTKDoExCTF7TuQO'
     _stats:
       coreVersion: '13.346'
-    description: Shoes of the Firewalker
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shoes of the Firewalker
     range:
       - 1
       - 38
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ugUepReDkcqrlpI8.kV9u9Zf6SEUq3AUN'
     _stats:
       coreVersion: '13.346'
-    description: Dryad Sandals
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dryad Sandals
     range:
       - 39
       - 72
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!ugUepReDkcqrlpI8.iMaljBZPEfotraRV'
     _stats:
       coreVersion: '13.346'
-    description: Horseshoes of the Mist
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horseshoes of the Mist
     range:
       - 73
       - 100

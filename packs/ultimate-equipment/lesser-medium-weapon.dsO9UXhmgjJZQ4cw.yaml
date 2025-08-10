@@ -2,10 +2,9 @@ _id: dsO9UXhmgjJZQ4cw
 _key: '!tables!dsO9UXhmgjJZQ4cw'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Weapon
 replacement: true
 results:
@@ -13,415 +12,95 @@ results:
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.wf5QNqy352SNEDh4'
     _stats:
       coreVersion: '13.346'
-    description: '+1'
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+1'
     range:
       - 1
-      - 7
+      - 10
     type: text
     weight: 10
-  - _id: 72WPTUjOrJxAxOYD
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.72WPTUjOrJxAxOYD'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RwcA3WdbaYSp3xze
-    img: icons/svg/d20-black.svg
-    name: Weapon Type
-    range:
-      - 1
-      - 50
-    type: document
-    weight: 20
   - _id: yyatqk9KhxBXlXyG
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.yyatqk9KhxBXlXyG'
     _stats:
       coreVersion: '13.346'
-    description: '+2'
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+2'
     range:
-      - 8
-      - 14
+      - 11
+      - 20
     type: text
     weight: 10
   - _id: WywfyHh8OCfbjM63
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.WywfyHh8OCfbjM63'
     _stats:
       coreVersion: '13.346'
-    description: '+3'
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+3'
     range:
-      - 15
       - 21
+      - 32
     type: text
     weight: 12
   - _id: 04TxqUPj2pBJ7upd
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.04TxqUPj2pBJ7upd'
     _stats:
       coreVersion: '13.346'
-    description: '+1, with one +1 special ability:'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+1, with one +1 special ability:'
     range:
-      - 22
-      - 28
+      - 33
+      - 44
     type: text
     weight: 12
-  - _id: sIxk6mV3Ug4rzHQN
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.sIxk6mV3Ug4rzHQN'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD
-    img: icons/svg/d20-black.svg
-    name: +1 Weapon Special Ability
-    range:
-      - 22
-      - 42
-    type: document
-    weight: 20
   - _id: o0lp1g56bARTMlT9
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.o0lp1g56bARTMlT9'
     _stats:
       coreVersion: '13.346'
-    description: '+1,  with two +1 special abilities:'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+1, with two +1 special abilities:'
     range:
-      - 29
-      - 35
+      - 45
+      - 56
     type: text
     weight: 12
-  - _id: zOOxHITA7tIrZbCW
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.zOOxHITA7tIrZbCW'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD
-    img: icons/svg/d20-black.svg
-    name: +1 Weapon Special Ability
-    range:
-      - 29
-      - 35
-    type: document
-    weight: 20
   - _id: lAC9H2EC8n8EGWhc
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.lAC9H2EC8n8EGWhc'
     _stats:
       coreVersion: '13.346'
-    description: '+2, with one +1 special ability:'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: '+2, with one +1 special ability:'
     range:
-      - 36
-      - 42
+      - 69
+      - 80
     type: text
     weight: 12
   - _id: K5Yd3vdxPNK2NOj7
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.K5Yd3vdxPNK2NOj7'
     _stats:
       coreVersion: '13.346'
-    description: '+1, with one +2 special ability:'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.SRngNw1UlfWrcahB]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.XEeC6Vz3hlDl4Tn2]</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 43
-      - 50
-    type: text
-    weight: 12
-  - _id: Jjg2VmEeFv93dlEB
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.Jjg2VmEeFv93dlEB'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SRngNw1UlfWrcahB
-    img: icons/svg/d20-black.svg
-    name: +2 Weapon Special Abilities
-    range:
-      - 43
-      - 50
-    type: document
-    weight: 20
-  - _id: n1gqPkXmDAN9UZgh
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.n1gqPkXmDAN9UZgh'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.QMDELLppsdz5zS7S
-    img: icons/svg/d20-black.svg
-    name: Ranged
-    range:
-      - 51
-      - 70
-    type: document
-    weight: 20
-  - _id: T2wjO791WNFRKQ13
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.T2wjO791WNFRKQ13'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 51
-      - 53
-    type: text
-    weight: 20
-  - _id: IzsJJyCp3ymLseP0
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.IzsJJyCp3ymLseP0'
-    _stats:
-      coreVersion: '13.346'
-    description: '+2'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 54
-      - 56
-    type: text
-    weight: 20
-  - _id: zDk0Ll4I32GPt50b
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.zDk0Ll4I32GPt50b'
-    _stats:
-      coreVersion: '13.346'
-    description: '+3'
-    img: icons/svg/d20-black.svg
-    name: ''
+    name: '+1, with one +2 special ability:'
     range:
       - 57
-      - 59
-    type: text
-    weight: 20
-  - _id: 2QFq06gw9i1pJp1i
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.2QFq06gw9i1pJp1i'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1, with one +1 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 60
-      - 62
-    type: text
-    weight: 20
-  - _id: 5L5pcuuqxl5YsEO1
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.5L5pcuuqxl5YsEO1'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b
-    img: icons/svg/d20-black.svg
-    name: +1 Ranged Weapon Special Abilities
-    range:
-      - 60
-      - 68
-    type: document
-    weight: 20
-  - _id: Di1bnuttXsLzZkAs
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.Di1bnuttXsLzZkAs'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1,  with two +1 special abilities:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 63
-      - 65
-    type: text
-    weight: 20
-  - _id: f89Ir3NMv8SaLMCj
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.f89Ir3NMv8SaLMCj'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b
-    img: icons/svg/d20-black.svg
-    name: +1 Ranged Weapon Special Abilities
-    range:
-      - 63
-      - 65
-    type: document
-    weight: 20
-  - _id: x5vTjGTOqLjDvaD7
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.x5vTjGTOqLjDvaD7'
-    _stats:
-      coreVersion: '13.346'
-    description: '+2, with one +1 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 66
       - 68
     type: text
-    weight: 20
-  - _id: bofzv4ITFhNud4U8
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.bofzv4ITFhNud4U8'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1, with one +2 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 69
-      - 70
-    type: text
-    weight: 20
-  - _id: UXgQ4o4wmqNFnHj6
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.UXgQ4o4wmqNFnHj6'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.XEeC6Vz3hlDl4Tn2
-    img: icons/svg/d20-black.svg
-    name: +2 Ranged Weapon Special Abilities
-    range:
-      - 69
-      - 70
-    type: document
-    weight: 20
-  - _id: aObbYZJNQ8mgPWJK
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.aObbYZJNQ8mgPWJK'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.HIi7oxxt0rIhvNA6
-    img: icons/svg/d20-black.svg
-    name: Ammunition
-    range:
-      - 71
-      - 80
-    type: document
-    weight: 20
-  - _id: sydAPkyDNbLbdkGS
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.sydAPkyDNbLbdkGS'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 71
-      - 72
-    type: text
-    weight: 20
-  - _id: qTIrqUtIpZybLUk0
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.qTIrqUtIpZybLUk0'
-    _stats:
-      coreVersion: '13.346'
-    description: '+2'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 73
-      - 74
-    type: text
-    weight: 20
-  - _id: su8GaosC9rAyMLBj
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.su8GaosC9rAyMLBj'
-    _stats:
-      coreVersion: '13.346'
-    description: '+3'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 75
-      - 76
-    type: text
-    weight: 20
-  - _id: BT1rQPtlW0mLy6n7
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.BT1rQPtlW0mLy6n7'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1, with one +1 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 77
-      - 77
-    type: text
-    weight: 20
-  - _id: ffG7KbLIQalStFo7
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.ffG7KbLIQalStFo7'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.y7aKImUJ8DQV1UaB
-    img: icons/svg/d20-black.svg
-    name: +1 Ammunition Special Abilities
-    range:
-      - 77
-      - 79
-    type: document
-    weight: 20
-  - _id: KX5hXAJufbmhKD3K
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.KX5hXAJufbmhKD3K'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1,  with two +1 special abilities:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 78
-      - 78
-    type: text
-    weight: 20
-  - _id: KwbQKmEjBl42pp85
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.KwbQKmEjBl42pp85'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.y7aKImUJ8DQV1UaB
-    img: icons/svg/d20-black.svg
-    name: +1 Ammunition Special Abilities
-    range:
-      - 78
-      - 78
-    type: document
-    weight: 20
-  - _id: JTCUaJIAAKuiPZQ4
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.JTCUaJIAAKuiPZQ4'
-    _stats:
-      coreVersion: '13.346'
-    description: '+2, with one +1 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 79
-      - 79
-    type: text
-    weight: 20
-  - _id: qtXNo5K93SbpeYkX
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.qtXNo5K93SbpeYkX'
-    _stats:
-      coreVersion: '13.346'
-    description: '+1, with one +2 special ability:'
-    img: icons/svg/d20-black.svg
-    name: ''
-    range:
-      - 80
-      - 80
-    type: text
-    weight: 20
-  - _id: mPvB15CLdesGFtOC
-    _key: '!tables.results!dsO9UXhmgjJZQ4cw.mPvB15CLdesGFtOC'
-    _stats:
-      coreVersion: '13.346'
-    description: ''
-    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.lkywV5vZLD28Vcf1
-    img: icons/svg/d20-black.svg
-    name: +2 Ammunition Special Abilities
-    range:
-      - 80
-      - 80
-    type: document
-    weight: 20
+    weight: 12
   - _id: FSfZLiRydik8Niga
     _key: '!tables.results!dsO9UXhmgjJZQ4cw.FSfZLiRydik8Niga'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ziuAUh4A25WCv9fd
     img: icons/svg/d20-black.svg
     name: Lesser Medium Specific Weapons
@@ -430,4 +109,16 @@ results:
       - 100
     type: document
     weight: 20
+  - _id: fU5tQDp2PEERrFBk
+    _key: '!tables.results!dsO9UXhmgjJZQ4cw.fU5tQDp2PEERrFBk'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dzHZplg5fjK40rzq
+    img: icons/svg/d20-black.svg
+    name: Weapon
+    range:
+      - 1
+      - 80
+    type: document
+    weight: 80
 sort: 0

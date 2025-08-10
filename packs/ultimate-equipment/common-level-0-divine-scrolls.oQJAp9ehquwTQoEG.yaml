@@ -2,10 +2,9 @@ _id: oQJAp9ehquwTQoEG
 _key: '!tables!oQJAp9ehquwTQoEG'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d201
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 0 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.UN7usqO3bo8PHRzK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Bleed
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.n390v9tbwxya1tz4]
     range:
       - 1
       - 11
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.pFVzUcgJaM9jflBU'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Water
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.snj78r5rw96btfjn]
     range:
       - 12
       - 21
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.SLhy8jsASX9my4Ic'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Detect Magic
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.uqh87jz757r2cb7r]
     range:
       - 22
       - 34
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.ClyOkqTIML88Iekg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Know Direction
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.yssjgukwe3dgjhf3]
     range:
       - 35
       - 44
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.f0viRHVgKrZjPguK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Light
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ip9onjfp6nf1vlv9]
     range:
       - 45
       - 55
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.VfYlDEcTEEpukYiY'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mending
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.24zg8a05hqum3e6j]
     range:
       - 56
       - 65
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.Htgtlh8XevXYuEZY'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Purify Food and Drink
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xi1uouy7qlpfaqlr]
     range:
       - 66
       - 75
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.32EPiqrwNWnFidfT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Read Magic
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.j0bc0iii8zp1jiwr]
     range:
       - 76
       - 88
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!oQJAp9ehquwTQoEG.Vkz10zh6FHxQkVMw'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Stabilize
+    description: <p>Level 0 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.fipqx43u5blpjsvo]
     range:
       - 89
       - 100

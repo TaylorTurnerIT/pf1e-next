@@ -1,0 +1,55 @@
+_id: Z0DNpUSpACio9cau
+_key: '!tables!Z0DNpUSpACio9cau'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: +3 Melee Weapon Special Abilities
+replacement: true
+results:
+  - _id: 9iEdD0WawbOmcAg7
+    _key: '!tables.results!Z0DNpUSpACio9cau.9iEdD0WawbOmcAg7'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Nullifying
+    range:
+      - 1
+      - 20
+    type: text
+    weight: 20
+  - _id: 30iRqpHxCCOWHuIo
+    _key: '!tables.results!Z0DNpUSpACio9cau.30iRqpHxCCOWHuIo'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Repositioning
+    range:
+      - 21
+      - 40
+    type: text
+    weight: 20
+  - _id: A0bYRYgZe5z6ZQXR
+    _key: '!tables.results!Z0DNpUSpACio9cau.A0bYRYgZe5z6ZQXR'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Speed
+    range:
+      - 41
+      - 80
+    type: text
+    weight: 40
+  - _id: cJn4IQ4se6P3KXq8
+    _key: '!tables.results!Z0DNpUSpACio9cau.cJn4IQ4se6P3KXq8'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Spellstealing
+    range:
+      - 81
+      - 100
+    type: text
+    weight: 20
+sort: 0

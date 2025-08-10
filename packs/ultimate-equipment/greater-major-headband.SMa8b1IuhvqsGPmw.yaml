@@ -2,10 +2,9 @@ _id: SMa8b1IuhvqsGPmw
 _key: '!tables!SMa8b1IuhvqsGPmw'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Headband
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!SMa8b1IuhvqsGPmw.IxPgKZ7LsrtnUL8B'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Resilience
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Resilience
     range:
       - 1
       - 20
@@ -24,19 +23,20 @@ results:
     _key: '!tables.results!SMa8b1IuhvqsGPmw.0d0jjP3OLQADiTDf'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Superiority +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.RTqAMP4th4qhWIQu
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Superiority +4
     range:
       - 21
       - 50
-    type: text
+    type: document
     weight: 30
   - _id: V0ljo5b7SPHrBlAr
     _key: '!tables.results!SMa8b1IuhvqsGPmw.V0ljo5b7SPHrBlAr'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Aerial Agility +6
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Aerial Agility +6
     range:
       - 51
       - 65
@@ -46,8 +46,11 @@ results:
     _key: '!tables.results!SMa8b1IuhvqsGPmw.wuKz7gYihVzJlohR'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Metal Prowess +6
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.GCU0bHWSSxVS7D6r]</p><p>@UUID[Compendium.pf1.items.Item.cCFOABvA0UIEoX5e]</p><p>@UUID[Compendium.pf1.items.Item.pIqlopSr1Ya1CGeN]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Headband of Metal Prowess +6
     range:
       - 66
       - 85
@@ -57,11 +60,12 @@ results:
     _key: '!tables.results!SMa8b1IuhvqsGPmw.1PzjwWFffAGcFYam'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Superiority +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.wYR4nVNl60tQjfHn
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Superiority +6
     range:
       - 86
       - 100
-    type: text
+    type: document
     weight: 15
 sort: 0

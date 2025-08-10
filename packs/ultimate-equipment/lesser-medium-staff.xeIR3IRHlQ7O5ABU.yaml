@@ -2,10 +2,9 @@ _id: xeIR3IRHlQ7O5ABU
 _key: '!tables!xeIR3IRHlQ7O5ABU'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Staff
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.gtBR1rNUUBALbR8d'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Blessed Relief
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Blessed Relief
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.DDVmnwRgkf3m7QsC'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Minor Arcana
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Minor Arcana
     range:
       - 11
       - 20
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.TXmmKVLFl4nciKLt'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Tricks
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Tricks
     range:
       - 21
       - 30
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.iZ2xjUeOhJRUPptP'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Scout
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Scout
     range:
       - 31
       - 44
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.O0WLtNeduIPxw6Ql'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Eidolons
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Eidolons
     range:
       - 45
       - 54
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.B13uYLDC5uuJ0KRn'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Accompaniment
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Accompaniment
     range:
       - 55
       - 67
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.zVhEY7ReSWTWgipR'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Understanding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Understanding
     range:
       - 68
       - 84
@@ -90,11 +89,23 @@ results:
     _key: '!tables.results!xeIR3IRHlQ7O5ABU.PWxKsrAMaFCNQH7H'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Charming
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Charming
     range:
       - 85
       - 100
     type: text
     weight: 16
+  - _id: 9QK81B9XVrE7WQmp
+    _key: '!tables.results!xeIR3IRHlQ7O5ABU.9QK81B9XVrE7WQmp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l66PSVjGoriHal94
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Staff
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

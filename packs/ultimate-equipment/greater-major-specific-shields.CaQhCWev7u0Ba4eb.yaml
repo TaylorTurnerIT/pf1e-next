@@ -2,10 +2,9 @@ _id: CaQhCWev7u0Ba4eb
 _key: '!tables!CaQhCWev7u0Ba4eb'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Specific Shields
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.VXCSKYJma9X11io4'
     _stats:
       coreVersion: '13.346'
-    description: Spell Ward Tower Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spell Ward Tower Shield
     range:
       - 1
       - 20
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.Rh5vOIqvHu1k6Bjn'
     _stats:
       coreVersion: '13.346'
-    description: Quick Block Buckler
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Quick Block Buckler
     range:
       - 21
       - 35
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.IJmtMTKWEhMZFt5T'
     _stats:
       coreVersion: '13.346'
-    description: Belligerent Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belligerent Shield
     range:
       - 36
       - 50
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.OlOgK1a5p0L3chJR'
     _stats:
       coreVersion: '13.346'
-    description: Force Tower
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Force Tower
     range:
       - 51
       - 65
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.RjpZXAJ4mSWrGhYY'
     _stats:
       coreVersion: '13.346'
-    description: Absorbing Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Absorbing Shield
     range:
       - 66
       - 85
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!CaQhCWev7u0Ba4eb.bZDF7zPbLk0OUvJq'
     _stats:
       coreVersion: '13.346'
-    description: Elysian Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Elysian Shield
     range:
       - 86
       - 100

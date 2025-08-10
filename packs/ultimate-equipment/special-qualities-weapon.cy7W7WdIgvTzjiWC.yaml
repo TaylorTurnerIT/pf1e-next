@@ -1,0 +1,47 @@
+_id: cy7W7WdIgvTzjiWC
+_key: '!tables!cy7W7WdIgvTzjiWC'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Special Qualities Weapon
+replacement: true
+results:
+  - _id: 1WgDgvBLnTD0Dm3k
+    _key: '!tables.results!cy7W7WdIgvTzjiWC.1WgDgvBLnTD0Dm3k'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item sheds light
+    range:
+      - 1
+      - 30
+    type: text
+    weight: 30
+  - _id: WIswRke3m1qtFXFu
+    _key: '!tables.results!cy7W7WdIgvTzjiWC.WIswRke3m1qtFXFu'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Something provides clue to function
+    range:
+      - 31
+      - 45
+    type: text
+    weight: 15
+  - _id: 0vNs08XDKdRtxcjH
+    _key: '!tables.results!cy7W7WdIgvTzjiWC.0vNs08XDKdRtxcjH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: No indication of special quality
+    range:
+      - 46
+      - 100
+    type: text
+    weight: 55
+sort: 0

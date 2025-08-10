@@ -2,10 +2,9 @@ _id: kLZhycx2j6ObUuYG
 _key: '!tables!kLZhycx2j6ObUuYG'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Chest
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.vH1oE6vYMsoSK9Tb'
     _stats:
       coreVersion: '13.346'
-    description: Shirt of Immolation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shirt of Immolation
     range:
       - 1
       - 13
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.UU1jgFgZyrGB0PQ8'
     _stats:
       coreVersion: '13.346'
-    description: Snakeskin Tunic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Snakeskin Tunic
     range:
       - 14
       - 28
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.F7VVDY3Gh0vd3VuI'
     _stats:
       coreVersion: '13.346'
-    description: Bane Baldric
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bane Baldric
     range:
       - 29
       - 40
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.4KXlaj0GBgCIYvcd'
     _stats:
       coreVersion: '13.346'
-    description: Unfettered Shirt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Unfettered Shirt
     range:
       - 41
       - 60
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.UKyzdHRDODiojxoU'
     _stats:
       coreVersion: '13.346'
-    description: Poisoner's Jacket, Lesser
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Poisoner's Jacket, Lesser
     range:
       - 61
       - 80
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!kLZhycx2j6ObUuYG.xEWqJKbaMC8LHiCA'
     _stats:
       coreVersion: '13.346'
-    description: Vest of the Cockroach
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vest of the Cockroach
     range:
       - 81
       - 100

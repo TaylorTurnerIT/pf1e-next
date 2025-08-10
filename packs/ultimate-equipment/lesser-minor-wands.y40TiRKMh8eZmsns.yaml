@@ -1,0 +1,35 @@
+_id: y40TiRKMh8eZmsns
+_key: '!tables!y40TiRKMh8eZmsns'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Minor Wands
+replacement: true
+results:
+  - _id: KlTJ3MbO5d9rMhHJ
+    _key: '!tables.results!y40TiRKMh8eZmsns.KlTJ3MbO5d9rMhHJ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tJl7UW0f68pgNgnx
+    img: icons/svg/d20-black.svg
+    name: Level 0 Wands
+    range:
+      - 1
+      - 40
+    type: document
+    weight: 40
+  - _id: ShyU9a7WP8OjBUcs
+    _key: '!tables.results!y40TiRKMh8eZmsns.ShyU9a7WP8OjBUcs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Z6qhFcSjWd6T5YFs
+    img: icons/svg/d20-black.svg
+    name: Level 1 Wands
+    range:
+      - 41
+      - 100
+    type: document
+    weight: 60
+sort: 0

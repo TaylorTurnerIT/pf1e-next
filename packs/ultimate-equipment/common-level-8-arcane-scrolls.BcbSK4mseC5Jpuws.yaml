@@ -2,10 +2,9 @@ _id: BcbSK4mseC5Jpuws
 _key: '!tables!BcbSK4mseC5Jpuws'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 8 Arcane Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.ZoIGdA478ZcjtOEy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Charm Monster, Mass
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.q2r6jrgsbwjgssdg]
     range:
       - 1
       - 5
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.QBNerxagIsfi0VmI'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Demand
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.21r9ptvsjo99o3yw]
     range:
       - 6
       - 9
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.W06GDc46ff2wILmf'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dimensional Lock
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ef75tkrzjuotgra2]
     range:
       - 10
       - 13
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.OUbfIfqYJ0Q9qLVb'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Form of the Dragon III
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6qpg42rj70oi4css]
     range:
       - 14
       - 18
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.4aBpVh9e27UFHAYC'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Horrid Wilting
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.e8zen5nzixnt7bde]
     range:
       - 19
       - 23
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.jLxLHVH7s3b68MwT'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Incendiary Cloud
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.iq0as5470o8q9y39]
     range:
       - 24
       - 28
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.vyEw2C87BuwMtPpq'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Irresistible Dance
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.oq3mqv5vovjkoa2p]
     range:
       - 29
       - 33
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.Sf8Ieniy1qbn15N0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Maze
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hi72gh3dlf7a1qyt]
     range:
       - 34
       - 40
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.2J9woTdcC3bMBgYD'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mind Blank
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.blvetbc929cfx4m8]
     range:
       - 41
       - 45
@@ -121,9 +120,11 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.BB1d39QIKXOlLKll'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Planar Binding, Greater
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.bbmd0fj17jsf5300]{Planar Binding,
+      Greater}
     range:
       - 46
       - 49
@@ -133,9 +134,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.dL5cInO3Ewh3tQvd'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Polar Ray
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.8jq1atxonnerix55]
     range:
       - 50
       - 55
@@ -145,9 +146,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.iQu72tfYqoSJ50k5'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Polymorph Any Object
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.2sa3881har33geo1]
     range:
       - 56
       - 59
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.kp8f5YijzbTHVgzB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Power Word Stun
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ol9newf4vrcx0kpf]
     range:
       - 60
       - 66
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.J9BUgxKs18oDyLcg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Prismatic Wall
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ijwcwnt3oatnfghq]
     range:
       - 67
       - 72
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.NNsiBp2TQu7CWUuc'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Scintillating Pattern
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.34jyuvdflia4goib]
     range:
       - 73
       - 76
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.VRNHhphJtWs3v6dk'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster VIII
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.j91n23p4tfjixp3s]
     range:
       - 77
       - 80
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.i6H9meqQWdDDlnkW'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Telekinetic Sphere
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.v8s6gfrhzzzhru7k]
     range:
       - 81
       - 85
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.wDCpAEyEiQYqqNfx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Protection From Spells
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0kppkhsencd6tzvh]
     range:
       - 86
       - 90
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.f4rx1kbOzjJOdQgN'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Symbol of Death
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g0x2fnktg1553wv1]
     range:
       - 91
       - 94
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.GojcUNM0OpCDlFHJ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Temporal Stasis
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qptzjtg2m9cqnuwh]
     range:
       - 95
       - 97
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!BcbSK4mseC5Jpuws.DHxKncr71EU0rx05'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Trap the Soul
+    description: <p>Level 8 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xmkvpl56appk20cl]
     range:
       - 98
       - 100

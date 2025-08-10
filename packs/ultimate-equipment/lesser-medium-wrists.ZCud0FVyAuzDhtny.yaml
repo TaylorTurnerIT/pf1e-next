@@ -2,10 +2,9 @@ _id: ZCud0FVyAuzDhtny
 _key: '!tables!ZCud0FVyAuzDhtny'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Wrists
 replacement: true
 results:
@@ -13,9 +12,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.Ae8Io2CMJ0Pc6ikv'
     _stats:
       coreVersion: '13.346'
-    description: Charm Bracelet
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Charm Bracelet
     range:
       - 1
       - 4
@@ -25,9 +23,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.MRiWbBPBTakJvpTp'
     _stats:
       coreVersion: '13.346'
-    description: Duelist's Vambraces
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Duelist's Vambraces
     range:
       - 5
       - 8
@@ -37,9 +34,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.tnIyg8W6XHiBDurS'
     _stats:
       coreVersion: '13.346'
-    description: Merciful Vambraces
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Merciful Vambraces
     range:
       - 9
       - 13
@@ -49,9 +45,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.BPl0ekW0i57E5iCR'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of the Tactician
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Vambraces of the Tactician
     range:
       - 14
       - 18
@@ -61,21 +56,20 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.mhnGFIvYyOHn9J5v'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +3
+    documentUuid: Compendium.pf1.items.Item.CcTP6ZVjrYpY27jr
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracers of Armor +3
     range:
       - 19
       - 43
-    type: text
+    type: document
     weight: 25
   - _id: hDMDT04QcK4VKjxe
     _key: '!tables.results!ZCud0FVyAuzDhtny.hDMDT04QcK4VKjxe'
     _stats:
       coreVersion: '13.346'
-    description: Seducer's Bane
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Seducer's Bane
     range:
       - 44
       - 53
@@ -85,9 +79,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.gWr1vqk5dctry3nw'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of the Avenging Knight
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracers of the Avenging Knight
     range:
       - 54
       - 58
@@ -97,9 +90,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.sNrEH3H3f8ofe3qP'
     _stats:
       coreVersion: '13.346'
-    description: Arrowmaster's Bracers
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Arrowmaster's Bracers
     range:
       - 59
       - 63
@@ -109,9 +101,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.Y1iQTjTCW5ZkQYkZ'
     _stats:
       coreVersion: '13.346'
-    description: Vambraces of the Genie (Efreeti)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Vambraces of the Genie (Efreeti)
     range:
       - 64
       - 73
@@ -121,9 +112,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.Ck5bydNGvGzukdqM'
     _stats:
       coreVersion: '13.346'
-    description: Bracelet of Bargaining
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracelet of Bargaining
     range:
       - 74
       - 78
@@ -133,9 +123,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.Fgd0JcrkLsaGPano'
     _stats:
       coreVersion: '13.346'
-    description: Bracelet of Mercy
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracelet of Mercy
     range:
       - 79
       - 82
@@ -145,9 +134,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.lCtbisJaY3T0dqk4'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of the Merciful Knight
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracers of the Merciful Knight
     range:
       - 83
       - 86
@@ -157,9 +145,8 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.Nylp4vb8FpYfDXNd'
     _stats:
       coreVersion: '13.346'
-    description: Bracelet of Second Chances
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracelet of Second Chances
     range:
       - 87
       - 90
@@ -169,21 +156,20 @@ results:
     _key: '!tables.results!ZCud0FVyAuzDhtny.MDo2X5AbGTJ5kDgh'
     _stats:
       coreVersion: '13.346'
-    description: Bracers of Armor +4
+    documentUuid: Compendium.pf1.items.Item.7r3OittOtOxLNlKS
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Bracers of Armor +4
     range:
       - 91
       - 99
-    type: text
+    type: document
     weight: 9
   - _id: gyKxzRBhysNlnu1h
     _key: '!tables.results!ZCud0FVyAuzDhtny.gyKxzRBhysNlnu1h'
     _stats:
       coreVersion: '13.346'
-    description: Shackles of Durance Vile
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Shackles of Durance Vile
     range:
       - 100
       - 100

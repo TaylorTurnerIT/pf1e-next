@@ -2,10 +2,9 @@ _id: BG4XznAfOTCnSRPR
 _key: '!tables!BG4XznAfOTCnSRPR'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 5 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.Ks5ficWX5Tetzy9y'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Animal Growth
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.29cfi65seiajh5qv]
     range:
       - 1
       - 2
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.4dim3bAFXsRsYaKF'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Atonement
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qr6qcx8zqum6jhc4]
     range:
       - 3
       - 4
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.nLPcfsWUUE4KfspP'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Baleful Polymorph
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.t8ei2mrmqg7252vw]
     range:
       - 5
       - 7
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.t9L3ZdrqsoeNinH3'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Break Enchantment
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.myg2b9ww43nnlbr2]
     range:
       - 8
       - 11
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.KX7xTgiwppIWiYfH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Breath of Life
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.qiiis9ekgy3syu7j]
     range:
       - 12
       - 16
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.1OMxbTMhtPUBQP70'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Call Lightning Storm
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.dwb03nzhbwb1b5nr]
     range:
       - 17
       - 21
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.a7d6Qv5zt365nkMy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Command, Greater
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.l1zl69j95ad7l9dn]
     range:
       - 22
       - 25
@@ -97,9 +96,11 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.e5146joV9PeAYVjy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Cure Light Wounds, Mass
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.ejk08uk2e3h5eg3a]{Cure Light Wounds,
+      Mass}
     range:
       - 26
       - 30
@@ -109,9 +110,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.7qdoDOgPUnoIWjU9'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Death Ward
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.e0rlki4hwu76l5ya]
     range:
       - 31
       - 34
@@ -121,9 +122,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.4hQkn38Fn5hLMJzp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Disrupting Weapon
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.wr96kbh0sqxecx63]
     range:
       - 35
       - 37
@@ -133,9 +134,11 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.mEny0avljEykJX2e'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Inflict Light Wounds, Mass
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.dhjhfv5hzthy0fgu]{Inflict Light Wounds,
+      Mass}
     range:
       - 38
       - 42
@@ -145,9 +148,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.CMrDXymEShEgSyJB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Plane Shift
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.q3st18udsalnyz5v]
     range:
       - 43
       - 47
@@ -157,9 +160,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.0g5v28CLcvMjrwGc'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Righteous Might
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6ax0ythzw8n4bta8]
     range:
       - 48
       - 53
@@ -169,9 +172,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.pKcjRrd8wVBbgEcg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Scrying
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g66w32kdup1f43bp]
     range:
       - 54
       - 57
@@ -181,9 +184,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.S8kCrxQInCW1EANN'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Slay Living
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.dg3mrasygkm83c3e]
     range:
       - 58
       - 62
@@ -193,9 +196,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.gIqQXM4RI8XhdXGX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spell Resistance
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.4k9bh8ny1il2oner]
     range:
       - 63
       - 67
@@ -205,9 +208,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.RTthkjHtRdjeluYp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster V
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hd7ukybisvv7j5r6]
     range:
       - 68
       - 70
@@ -217,9 +220,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.rop7Sozgx8FjSYwS'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Nature's Ally V
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lt5o1ui5tpyamcz4]
     range:
       - 71
       - 73
@@ -229,9 +232,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.C5NmN0zuN3pNhHwO'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Tree Stride
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6x6epf4g5wgzl1gh]
     range:
       - 74
       - 75
@@ -241,9 +244,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.00K7f69deEXQCnTb'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wall of Fire
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.92hth51cs9oi0nfe]
     range:
       - 76
       - 77
@@ -253,9 +256,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.IztRGJZhY26gphNt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wall of Stone
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.l83djt5019ujasjh]
     range:
       - 78
       - 80
@@ -265,9 +268,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.ZWUHNcYNwNwjy5h8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Wall of Thorns
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.nqfoy30smshc3c6w]
     range:
       - 81
       - 82
@@ -277,9 +280,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.aHpxF1d56tGHEGkP'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of True Seeing
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.jbqo4o2b2tmdz7wv]
     range:
       - 83
       - 87
@@ -289,9 +292,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.0EUmpPDjBfluwWTV'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Commune
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.p2kosvizylhy8vfa]
     range:
       - 88
       - 91
@@ -301,9 +304,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.BLdywl4uapBKiJdg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Awaken
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.h9qiwo9kx8d1hqrn]
     range:
       - 92
       - 94
@@ -313,9 +316,9 @@ results:
     _key: '!tables.results!BG4XznAfOTCnSRPR.4CY2FPGaFPlrarOL'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Raise Dead
+    description: <p>Level 5 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c5anior2ysy6s2xy]
     range:
       - 95
       - 100

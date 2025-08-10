@@ -2,10 +2,9 @@ _id: QyBbQw2NCn4qfaf9
 _key: '!tables!QyBbQw2NCn4qfaf9'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Neck
 replacement: true
 results:
@@ -13,30 +12,32 @@ results:
     _key: '!tables.results!QyBbQw2NCn4qfaf9.PNbS5yWJlgvUzTNe'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Natural Armor +5
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.9KkspSc1gaif4kzP
+    img: icons/svg/d20-black.svg
+    name: Amulet of Natural Armor +5
     range:
       - 1
       - 35
-    type: text
+    type: document
     weight: 35
   - _id: t00isUvFxRobO6zU
     _key: '!tables.results!QyBbQw2NCn4qfaf9.t00isUvFxRobO6zU'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Mighty Fists +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.UxSduRXsZrm0LuWV
+    img: icons/svg/d20-black.svg
+    name: Amulet of Mighty Fists +4
     range:
       - 36
       - 60
-    type: text
+    type: document
     weight: 25
   - _id: 5aCpD3vC1v1r0UsT
     _key: '!tables.results!QyBbQw2NCn4qfaf9.5aCpD3vC1v1r0UsT'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of the Planes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of the Planes
     range:
       - 61
       - 85
@@ -46,11 +47,12 @@ results:
     _key: '!tables.results!QyBbQw2NCn4qfaf9.4EwuZ2NMLNhdlLeu'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Mighty Fists +5
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.qyUIGgiy62wtP3rE
+    img: icons/svg/d20-black.svg
+    name: Amulet of Mighty Fists +5
     range:
       - 86
       - 100
-    type: text
+    type: document
     weight: 15
 sort: 0

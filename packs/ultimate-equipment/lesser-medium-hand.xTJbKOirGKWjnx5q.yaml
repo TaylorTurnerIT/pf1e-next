@@ -2,10 +2,9 @@ _id: xTJbKOirGKWjnx5q
 _key: '!tables!xTJbKOirGKWjnx5q'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Hand
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.suT8B7JLxbuf5eXr'
     _stats:
       coreVersion: '13.346'
-    description: Deliquescent Gloves
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Deliquescent Gloves
     range:
       - 1
       - 2
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.54qbfN3fn5q0G8yA'
     _stats:
       coreVersion: '13.346'
-    description: Form-Fixing Gauntlets
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Form-Fixing Gauntlets
     range:
       - 3
       - 5
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.8B5que9IwrccMZ8c'
     _stats:
       coreVersion: '13.346'
-    description: Iron Cobra Gauntlet
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Iron Cobra Gauntlet
     range:
       - 6
       - 8
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.h6DTcxv9JCdwnEmP'
     _stats:
       coreVersion: '13.346'
-    description: Shadow Falconer's Glove
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shadow Falconer's Glove
     range:
       - 9
       - 16
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.fUrVYT99WDdHATQu'
     _stats:
       coreVersion: '13.346'
-    description: Spellstrike Gloves
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spellstrike Gloves
     range:
       - 17
       - 20
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.a3Z7NhK4j5o9wut5'
     _stats:
       coreVersion: '13.346'
-    description: Glyphbane Gloves
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Glyphbane Gloves
     range:
       - 21
       - 28
@@ -79,19 +78,20 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.tQ9cBpc0kJdpsk9A'
     _stats:
       coreVersion: '13.346'
-    description: Glove of Storing
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.G75rkRiJQipV9R9S
+    img: icons/svg/d20-black.svg
+    name: Glove of Storing
     range:
       - 29
       - 40
-    type: text
+    type: document
     weight: 12
   - _id: JiBnL5TFgNxbTSYT
     _key: '!tables.results!xTJbKOirGKWjnx5q.JiBnL5TFgNxbTSYT'
     _stats:
       coreVersion: '13.346'
-    description: Gloves of Shaping
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gloves of Shaping
     range:
       - 41
       - 46
@@ -101,8 +101,8 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.IDntNeabn0ox1OnC'
     _stats:
       coreVersion: '13.346'
-    description: Pliant Gloves
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pliant Gloves
     range:
       - 47
       - 54
@@ -112,19 +112,20 @@ results:
     _key: '!tables.results!xTJbKOirGKWjnx5q.NneRpCGrwq4f1znB'
     _stats:
       coreVersion: '13.346'
-    description: Gauntlet of Rust
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.FpevsSvU0iGE07KG
+    img: icons/svg/d20-black.svg
+    name: Gauntlet of Rust
     range:
       - 55
       - 76
-    type: text
+    type: document
     weight: 22
   - _id: vxgzzcjiXxPH66X7
     _key: '!tables.results!xTJbKOirGKWjnx5q.vxgzzcjiXxPH66X7'
     _stats:
       coreVersion: '13.346'
-    description: Gloves of Dueling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gloves of Dueling
     range:
       - 77
       - 100

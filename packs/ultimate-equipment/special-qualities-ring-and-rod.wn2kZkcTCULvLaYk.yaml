@@ -1,0 +1,59 @@
+_id: wn2kZkcTCULvLaYk
+_key: '!tables!wn2kZkcTCULvLaYk'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Special Qualities Ring and Rod
+replacement: true
+results:
+  - _id: aH5TeEaRwqCd2Nhg
+    _key: '!tables.results!wn2kZkcTCULvLaYk.aH5TeEaRwqCd2Nhg'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item is intelligent
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: W1HMUnFYNRuABCHp
+    _key: '!tables.results!wn2kZkcTCULvLaYk.W1HMUnFYNRuABCHp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Something provides clue to function
+    range:
+      - 2
+      - 31
+    type: text
+    weight: 30
+  - _id: iRtxZ0WWq3Y9M3Ff
+    _key: '!tables.results!wn2kZkcTCULvLaYk.iRtxZ0WWq3Y9M3Ff'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: No indication of special quality
+    range:
+      - 32
+      - 100
+    type: text
+    weight: 69
+  - _id: kKn3WgK9lNFqKHTr
+    _key: '!tables.results!wn2kZkcTCULvLaYk.kKn3WgK9lNFqKHTr'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.5CwtOMKbi1izSjll
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Details
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+sort: 0

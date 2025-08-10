@@ -1,0 +1,35 @@
+_id: l66PSVjGoriHal94
+_key: '!tables!l66PSVjGoriHal94'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Special Qualities Staff
+replacement: true
+results:
+  - _id: c5QAPUrkZT9fqSpb
+    _key: '!tables.results!l66PSVjGoriHal94.c5QAPUrkZT9fqSpb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Something provides clue to function
+    range:
+      - 1
+      - 30
+    type: text
+    weight: 30
+  - _id: k8Cjf27SaRc5jcrC
+    _key: '!tables.results!l66PSVjGoriHal94.k8Cjf27SaRc5jcrC'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: No indication of special quality
+    range:
+      - 31
+      - 100
+    type: text
+    weight: 70
+sort: 0

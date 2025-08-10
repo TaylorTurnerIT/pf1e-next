@@ -2,10 +2,9 @@ _id: 4QbAuNnheK3S8yhF
 _key: '!tables!4QbAuNnheK3S8yhF'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Belt
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!4QbAuNnheK3S8yhF.Tef1qrD2RNxrDc0o'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Stoneskin
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Stoneskin
     range:
       - 1
       - 25
@@ -24,19 +23,28 @@ results:
     _key: '!tables.results!4QbAuNnheK3S8yhF.hp9dsxkZoqQ2WoyC'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Perfection +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.MvIylLVVvfr3kcW2
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Perfection +4
     range:
       - 26
       - 55
-    type: text
+    type: document
     weight: 30
   - _id: Bo2rGL3bTFCZKck3
     _key: '!tables.results!4QbAuNnheK3S8yhF.Bo2rGL3bTFCZKck3'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Might +6
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.BP3w8KlGr97WYNe8]{Belt of Physical
+      Might +6 (Str &amp;
+      Dex)}</p><p>@UUID[Compendium.pf1.items.Item.tDLXshPenKfKxuiW]{Belt of
+      Physical Might +6 (Dex &amp;
+      Con)}</p><p>@UUID[Compendium.pf1.items.Item.SW70FFT9LrxexEWR]{Belt of
+      Physical Might +6 (Str &amp; Con)}</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Might +6
     range:
       - 56
       - 75
@@ -46,8 +54,8 @@ results:
     _key: '!tables.results!4QbAuNnheK3S8yhF.c8DuQpEZAU7Bf7Fb'
     _stats:
       coreVersion: '13.346'
-    description: Shadowform Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shadowform Belt
     range:
       - 76
       - 90
@@ -57,11 +65,12 @@ results:
     _key: '!tables.results!4QbAuNnheK3S8yhF.SfmML2CkrBHcNAjc'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Perfection +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.ZeDy7NvpSS77XYpa
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Perfection +6
     range:
       - 91
       - 100
-    type: text
+    type: document
     weight: 10
 sort: 0

@@ -2,10 +2,9 @@ _id: iLOFGvcHV4qyMnA7
 _key: '!tables!iLOFGvcHV4qyMnA7'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Headband
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.d7MTDqma29TTeVLk'
     _stats:
       coreVersion: '13.346'
-    description: Soulbound Eye
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Soulbound Eye
     range:
       - 1
       - 9
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.Yh9ZLo6EXCoEbEmq'
     _stats:
       coreVersion: '13.346'
-    description: Winter Wolf Headband
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Winter Wolf Headband
     range:
       - 10
       - 19
@@ -35,41 +34,44 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.QAtrVgerf41ybhsK'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Alluring Charisma +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.3jgVeXbVIQdRutRM
+    img: icons/svg/d20-black.svg
+    name: Headband of Alluring Charisma +6
     range:
       - 20
       - 32
-    type: text
+    type: document
     weight: 13
   - _id: tnae87vg76rfn7Em
     _key: '!tables.results!iLOFGvcHV4qyMnA7.tnae87vg76rfn7Em'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Inspired Wisdom +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.mZMk47yWUob6w0j1
+    img: icons/svg/d20-black.svg
+    name: Headband of Inspired Wisdom +6
     range:
       - 33
       - 45
-    type: text
+    type: document
     weight: 13
   - _id: yp3LVmxGxsYMTTKq
     _key: '!tables.results!iLOFGvcHV4qyMnA7.yp3LVmxGxsYMTTKq'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Vast Intelligence +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.WWej7rMLpLLCHtJv
+    img: icons/svg/d20-black.svg
+    name: Headband of Vast Intelligence +6
     range:
       - 46
       - 58
-    type: text
+    type: document
     weight: 13
   - _id: hpIaB67AeHV8momZ
     _key: '!tables.results!iLOFGvcHV4qyMnA7.hpIaB67AeHV8momZ'
     _stats:
       coreVersion: '13.346'
-    description: Shift.r's Headband +6
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shifter's Headband +6
     range:
       - 59
       - 66
@@ -79,8 +81,11 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.iQ1Bt6l0ycwJkbH3'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Mental Prowess +4
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.oIIF8YbicaY18yuQ]</p><p>@UUID[Compendium.pf1.items.Item.zuMcKpV6nIKN5s6z]</p><p>@UUID[Compendium.pf1.items.Item.keBZA2Io5pYXhuP2]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Headband of Mental Prowess +4
     range:
       - 67
       - 81
@@ -90,8 +95,8 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.dhALljbfQSQ92419'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Seduction
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Seduction
     range:
       - 82
       - 90
@@ -101,8 +106,8 @@ results:
     _key: '!tables.results!iLOFGvcHV4qyMnA7.uWYMARzuOqtLmxh3'
     _stats:
       coreVersion: '13.346'
-    description: Headband of Aerial Agility +4
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Headband of Aerial Agility +4
     range:
       - 91
       - 100

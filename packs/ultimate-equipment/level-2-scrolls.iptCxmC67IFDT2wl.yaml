@@ -1,0 +1,59 @@
+_id: iptCxmC67IFDT2wl
+_key: '!tables!iptCxmC67IFDT2wl'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 2 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!iptCxmC67IFDT2wl.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.KQia4DeVhI6cRVx6
+    img: icons/svg/d20-black.svg
+    name: Common Level 2 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!iptCxmC67IFDT2wl.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.mnM454JYhYVCNRPw
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!iptCxmC67IFDT2wl.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.4K2GxrliYpHJs3tT
+    img: icons/svg/d20-black.svg
+    name: Common Level 2 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!iptCxmC67IFDT2wl.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SZ74R8m0aFSxrp26
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

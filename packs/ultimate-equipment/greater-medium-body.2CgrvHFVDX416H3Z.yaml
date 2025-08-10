@@ -2,10 +2,9 @@ _id: 2CgrvHFVDX416H3Z
 _key: '!tables!2CgrvHFVDX416H3Z'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Body
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!2CgrvHFVDX416H3Z.KdCgzB8N2XRKht3F'
     _stats:
       coreVersion: '13.346'
-    description: Xorn Robe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Xorn Robe
     range:
       - 1
       - 25
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!2CgrvHFVDX416H3Z.yzVK73c2M4G9ICbh'
     _stats:
       coreVersion: '13.346'
-    description: Corset of Dire Witchcraft
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Corset of Dire Witchcraft
     range:
       - 26
       - 52
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!2CgrvHFVDX416H3Z.FLo1ED9B8kxez2xe'
     _stats:
       coreVersion: '13.346'
-    description: Bodywrap of Mighty Strikes +3
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bodywrap of Mighty Strikes +3
     range:
       - 53
       - 76
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!2CgrvHFVDX416H3Z.1KRqLgef38XYSuDP'
     _stats:
       coreVersion: '13.346'
-    description: Robe of Scintillating Colors
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Robe of Scintillating Colors
     range:
       - 77
       - 100

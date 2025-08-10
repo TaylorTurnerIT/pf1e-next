@@ -2,10 +2,9 @@ _id: iQ2kbu9xznuXkbBk
 _key: '!tables!iQ2kbu9xznuXkbBk'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Chest
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.pitKj7MMPZRAGaMS'
     _stats:
       coreVersion: '13.346'
-    description: Sash of the War Champion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sash of the War Champion
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.IdFnO2uO6xIw91D7'
     _stats:
       coreVersion: '13.346'
-    description: Sipping Jacket
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sipping Jacket
     range:
       - 11
       - 20
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.4aCpFn73X1JwPCNH'
     _stats:
       coreVersion: '13.346'
-    description: Tunic of Careful Casting
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tunic of Careful Casting
     range:
       - 21
       - 31
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.voLJbqE9D2980SpD'
     _stats:
       coreVersion: '13.346'
-    description: Vest of Escape
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vest of Escape
     range:
       - 32
       - 42
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.hbGnauM278ci7DU9'
     _stats:
       coreVersion: '13.346'
-    description: Cackling Hag's Blouse
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cackling Hag's Blouse
     range:
       - 43
       - 52
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.Ao7Jg7Og7fNdXNdj'
     _stats:
       coreVersion: '13.346'
-    description: Deadshot Vest
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Deadshot Vest
     range:
       - 53
       - 62
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.ua4Xpn4quJb5xiAP'
     _stats:
       coreVersion: '13.346'
-    description: Prophet's Pectoral
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Prophet's Pectoral
     range:
       - 63
       - 70
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.qUoVtMaupH3ciAkZ'
     _stats:
       coreVersion: '13.346'
-    description: Tunic of Deadly Might
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Tunic of Deadly Might
     range:
       - 71
       - 79
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.78SiRotKMjredzq5'
     _stats:
       coreVersion: '13.346'
-    description: Vest of the Vengeful Tracker
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Vest of the Vengeful Tracker
     range:
       - 80
       - 90
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!iQ2kbu9xznuXkbBk.QhEyTzjfAuloAX4S'
     _stats:
       coreVersion: '13.346'
-    description: Resplendent Uniform Coat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Resplendent Uniform Coat
     range:
       - 91
       - 100

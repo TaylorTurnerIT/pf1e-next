@@ -2,10 +2,9 @@ _id: Ay1EA4QGpshwCAnI
 _key: '!tables!Ay1EA4QGpshwCAnI'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 7 Arcane Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.YiFp4FMUwb7PFOIx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Arcane Sight, Greater
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ln4jpuurxbrfxw5j]
     range:
       - 1
       - 4
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.4whdWCrQlybxoLxC'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Banishment
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.trl849bibbe760xo]
     range:
       - 5
       - 7
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.0GeV42v86i62IoTR'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Delayed Blast Fireball
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.cm3l4h4mld9j8lar]
     range:
       - 8
       - 13
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.YQPjmgH3nviWRdCu'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ethereal Jaunt
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.btccs4sjo2nog1a0]
     range:
       - 14
       - 17
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.z3RTQB6SJrURPQLp'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Finger of Death
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.7toeli7vcq5a7tv1]
     range:
       - 18
       - 22
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.FilvkTGFeAkSZu9N'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Form of the Dragon II
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5icj4nasrlgqojqm]
     range:
       - 23
       - 27
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.VH8UCNffO48X0kaP'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Hold Person, Mass
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.uddlhatt6uq4e5yf]
     range:
       - 28
       - 30
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.PzIxExlOht3jMslt'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Invisibility, Mass
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.j2y1uga5fwg8deqq]
     range:
       - 31
       - 35
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.pjKUpg22oCOELpyE'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Mage's Sword
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.96wkex2umgqrjwr4]
     range:
       - 36
       - 39
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.6uJpCUXKFzaLRSy0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Phase Door
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.nq4txj4d0dtzscu2]
     range:
       - 40
       - 42
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.5tBnIbB7Bto0HYz4'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Plane Shift
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.q3st18udsalnyz5v]
     range:
       - 43
       - 48
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.z3hMIe0xNDfgcRFl'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Polymorph, Greater
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.t44p3oeq43jwcgwg]
     range:
       - 49
       - 53
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.jNBOkpMa2tnkITnD'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Power Word Blind
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gado7zyg5knc83ir]
     range:
       - 54
       - 57
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.cFU8OqePWzBdAPwQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Prismatic Spray
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mb819hvwpk0zmw53]
     range:
       - 58
       - 62
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.KaPvZ8gYRZPBsvyP'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Reverse Gravity
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3bdfw5f15hwcxlth]
     range:
       - 63
       - 66
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.Evn2IPAbxCnNFbVZ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Scrying, Greater
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.glt6uk3n6g6l2p6l]
     range:
       - 67
       - 70
@@ -205,9 +204,11 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.h89aRMt4UpqeqItZ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shadow Conjuration, Greater
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.44nj6jzo81o9mng9]{Shadow Conjuration,
+      Greater}
     range:
       - 71
       - 73
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.l4WuFbHYZY4bc8dK'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spell Turning
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.uyn64zazmaydnk7o]
     range:
       - 74
       - 78
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.3jZbo40AAnWtBwI0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster VII
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.et3440o24hcgrfwl]
     range:
       - 79
       - 81
@@ -241,9 +242,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.Ll2ggIfasMe3D5fo'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Teleport, Greater
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5cdmojmydhwowzy1]
     range:
       - 82
       - 87
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.5MSlFUDBb2RECOSy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Waves of Exhaustion
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9f3hf9h3j8q8062b]
     range:
       - 88
       - 90
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.jT7pzHnrjXnMjIWW'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Project Image
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0w3hvcp3gb2bhtv5]
     range:
       - 91
       - 93
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.OPWdMR1COgpRcmGL'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Forcecage
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.5h7qpvgnqof7oku7]
     range:
       - 94
       - 97
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!Ay1EA4QGpshwCAnI.tHAeeuNhPKrxIJMo'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Limited Wish
+    description: <p>Level 7 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.s2p7a4biy7bl4ks2]
     range:
       - 98
       - 100

@@ -2,10 +2,9 @@ _id: RNrVll5rxHRbCQR3
 _key: '!tables!RNrVll5rxHRbCQR3'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 4 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.DC7YC013J23EaLRE'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Air Walk
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.e4v1uv8hexeu9sxj]
     range:
       - 1
       - 4
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.NQcNZU4AAiMIkqe4'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Chaos Hammer
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.3a8l9mkxhob2gbbr]
     range:
       - 5
       - 7
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.JMcdacHJw9VldbVH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Cure Critical Wounds
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.sa076xymi52eq3to]
     range:
       - 8
       - 15
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.oDcK18cv5FlMSxsQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Death Ward
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.e0rlki4hwu76l5ya]
     range:
       - 16
       - 19
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.jZvcCvpYM6VuFxCB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dimensional Anchor
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0vmz2klcfvkc3h0v]
     range:
       - 20
       - 22
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.X2yeEiMuBc9HKyjA'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Discern Lies
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.9vdjohbrj896e2ot]
     range:
       - 23
       - 25
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.ZujOs5K9oii34mhf'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dismissal
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.k3zn13pbr5tr9zac]
     range:
       - 26
       - 28
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.OdbWsxHnQNX17kt1'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Divine Power
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0yvwyclhkf76veo1]
     range:
       - 29
       - 33
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.Z34vaOOmY8BXNJtW'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Flame Strike
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gmugktarbieojt59]
     range:
       - 34
       - 39
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.9B5PjBGbd6ghuLCr'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Freedom of Movement
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lvzq2mwkqmozolpl]
     range:
       - 40
       - 43
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.WaOu5lwrm6txebZm'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Holy Smite
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.erndkoe44rgj0lob]
     range:
       - 44
       - 46
@@ -145,9 +144,11 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.Vb3ooBsjDGGavoYL'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Inflict Critical Wounds
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.647bhflomshdufmf]{Inflict Critical
+      Wounds}
     range:
       - 47
       - 51
@@ -157,9 +158,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.tdrTw1F5eQPTV62t'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Magic Weapon, Greater
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.zq7xi7l5vgpqu7rt]
     range:
       - 52
       - 56
@@ -169,9 +170,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.SHITINLluXN93neX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Neutralize Poison
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.6l904edkt8jv9jor]
     range:
       - 57
       - 61
@@ -181,9 +182,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.5DN99ECkktxX76fq'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Order's Wrath
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.8zeulunjetwrdgwj]
     range:
       - 62
       - 64
@@ -193,9 +194,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.7uc5WIQ74N4zlwu8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Poison
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vdh0yuzpjwhky6kr]
     range:
       - 65
       - 68
@@ -205,9 +206,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.xOViZH16SoGqG2OG'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spell Immunity
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ui70binwqvjsgaam]
     range:
       - 69
       - 73
@@ -217,9 +218,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.THUiz514Ziky0zgB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spike Stones
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.hfyycpn0wdimx1n9]
     range:
       - 74
       - 77
@@ -229,9 +230,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.yFYmpujd781r09e0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster IV
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.aqri3zf6mzgd4di6]
     range:
       - 78
       - 80
@@ -241,9 +242,11 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.U7O8lpDMKhzNas12'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Nature's Ally IV
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.choriern682hgptb]{Summon Nature's Ally
+      IV}
     range:
       - 81
       - 83
@@ -253,9 +256,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.rGkyZJmZGAJgclBG'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Tongues
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.m1rmcpcaixcpz9ib]
     range:
       - 84
       - 86
@@ -265,9 +268,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.3blWsEfqO2ABBhK3'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Unholy Blight
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.okui7mft5bquqfrg]
     range:
       - 87
       - 89
@@ -277,9 +280,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.tqkWBKiGyCFhCVtP'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Divination
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.pwueht12qqo0268e]
     range:
       - 90
       - 93
@@ -289,9 +292,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.ZzhYp4JPZs59c7dz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Planar Ally, Lesser
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.c3vws58yy0pk47gs]
     range:
       - 94
       - 96
@@ -301,9 +304,9 @@ results:
     _key: '!tables.results!RNrVll5rxHRbCQR3.uTNgMBbpVz1wLiJ4'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Restoration
+    description: <p>Level 4 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.anya5qwdjhdfyk8u]
     range:
       - 97
       - 100

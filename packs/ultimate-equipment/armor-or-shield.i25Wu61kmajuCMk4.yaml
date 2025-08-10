@@ -1,0 +1,291 @@
+_id: i25Wu61kmajuCMk4
+_key: '!tables!i25Wu61kmajuCMk4'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Armor or Shield
+replacement: true
+results:
+  - _id: yA1AY7auWm14HLaW
+    _key: '!tables.results!i25Wu61kmajuCMk4.yA1AY7auWm14HLaW'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.HpPFigQKr6C6Dej4
+    img: systems/pf1/icons/items/armor/banded-mail.PNG
+    name: Banded Mail
+    range:
+      - 1
+      - 4
+    type: document
+    weight: 4
+  - _id: 0d7SiXKTdc8OT8XL
+    _key: '!tables.results!i25Wu61kmajuCMk4.0d7SiXKTdc8OT8XL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.5TzaS38RPAx1oj9p
+    img: systems/pf1/icons/items/armor/breastplate.PNG
+    name: Breastplate
+    range:
+      - 5
+      - 11
+    type: document
+    weight: 7
+  - _id: vG7FGdb8Iy4dw6GY
+    _key: '!tables.results!i25Wu61kmajuCMk4.vG7FGdb8Iy4dw6GY'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.gsE0PAOmCwivue5A
+    img: systems/pf1/icons/items/armor/buckler.PNG
+    name: Buckler
+    range:
+      - 12
+      - 14
+    type: document
+    weight: 3
+  - _id: dx8nrWfZEtytxlrt
+    _key: '!tables.results!i25Wu61kmajuCMk4.dx8nrWfZEtytxlrt'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
+    img: systems/pf1/icons/items/armor/chain-shirt.png
+    name: Chain Shirt
+    range:
+      - 15
+      - 21
+    type: document
+    weight: 7
+  - _id: hmXgkRbfcP3Z1eiZ
+    _key: '!tables.results!i25Wu61kmajuCMk4.hmXgkRbfcP3Z1eiZ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.unY9jt1B8a5bbnzO
+    img: systems/pf1/icons/items/armor/chain-mail.png
+    name: Chainmail
+    range:
+      - 22
+      - 27
+    type: document
+    weight: 6
+  - _id: fDxnWxJUlRFRYg9c
+    _key: '!tables.results!i25Wu61kmajuCMk4.fDxnWxJUlRFRYg9c'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.h65qEp22nsyRoeRa
+    img: systems/pf1/icons/items/armor/fullplate.PNG
+    name: Full Plate
+    range:
+      - 28
+      - 34
+    type: document
+    weight: 7
+  - _id: zpSsVpsXhHkHr0cl
+    _key: '!tables.results!i25Wu61kmajuCMk4.zpSsVpsXhHkHr0cl'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.Y10QTnY9wVXg5VCm
+    img: systems/pf1/icons/items/armor/half-plate.png
+    name: Half-Plate
+    range:
+      - 35
+      - 39
+    type: document
+    weight: 5
+  - _id: smsdKZsnFoMrf626
+    _key: '!tables.results!i25Wu61kmajuCMk4.smsdKZsnFoMrf626'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.2fK608aSYU9QDmzw
+    img: systems/pf1/icons/items/armor/shield-heavy-metal.png
+    name: Heavy Steel Shield
+    range:
+      - 40
+      - 45
+    type: document
+    weight: 6
+  - _id: XTi5FEBBolZR8Gxh
+    _key: '!tables.results!i25Wu61kmajuCMk4.XTi5FEBBolZR8Gxh'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
+    img: systems/pf1/icons/items/armor/shield-heavy-wood.png
+    name: Heavy Wooden Shield
+    range:
+      - 46
+      - 51
+    type: document
+    weight: 6
+  - _id: L8gZ8gXACTcZK7E3
+    _key: '!tables.results!i25Wu61kmajuCMk4.L8gZ8gXACTcZK7E3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0
+    img: systems/pf1/icons/items/armor/hide-armor.PNG
+    name: Hide Armor
+    range:
+      - 52
+      - 55
+    type: document
+    weight: 4
+  - _id: gldsi5gQtRfHqJtk
+    _key: '!tables.results!i25Wu61kmajuCMk4.gldsi5gQtRfHqJtk'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
+    img: systems/pf1/icons/items/armor/leather.PNG
+    name: Leather Armor
+    range:
+      - 56
+      - 61
+    type: document
+    weight: 6
+  - _id: RLf7t0Ftivph7xlN
+    _key: '!tables.results!i25Wu61kmajuCMk4.RLf7t0Ftivph7xlN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.iRB7ACzHf14VIk4M
+    img: systems/pf1/icons/items/armor/shield-light-metal.png
+    name: Light Steel Shield
+    range:
+      - 62
+      - 65
+    type: document
+    weight: 4
+  - _id: FjTSM76xAjFiGYlz
+    _key: '!tables.results!i25Wu61kmajuCMk4.FjTSM76xAjFiGYlz'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
+    img: systems/pf1/icons/items/armor/shield-light-wood.png
+    name: Light Wooden Shield
+    range:
+      - 66
+      - 69
+    type: document
+    weight: 4
+  - _id: 4yYFF2pQ6hi6msls
+    _key: '!tables.results!i25Wu61kmajuCMk4.4yYFF2pQ6hi6msls'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.ziXQ1DlDMGTAUOe9
+    img: systems/pf1/icons/items/armor/padded.png
+    name: Padded Armor
+    range:
+      - 70
+      - 72
+    type: document
+    weight: 3
+  - _id: sValEQprYmJQhKZG
+    _key: '!tables.results!i25Wu61kmajuCMk4.sValEQprYmJQhKZG'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
+    img: systems/pf1/icons/items/armor/scale-mail.png
+    name: Scale Mail
+    range:
+      - 73
+      - 77
+    type: document
+    weight: 5
+  - _id: rQZnEZfMQOfFAH5P
+    _key: '!tables.results!i25Wu61kmajuCMk4.rQZnEZfMQOfFAH5P'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.CRtBIIyBtNCsxztO
+    img: systems/pf1/icons/items/armor/splint-mail.png
+    name: Splint Mail
+    range:
+      - 78
+      - 81
+    type: document
+    weight: 4
+  - _id: 8yfMVrcBCmqQoMG4
+    _key: '!tables.results!i25Wu61kmajuCMk4.8yfMVrcBCmqQoMG4'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
+    img: systems/pf1/icons/items/armor/studded-leather.PNG
+    name: Studded Leather Armor
+    range:
+      - 82
+      - 87
+    type: document
+    weight: 6
+  - _id: wo1J4wxbXysfabZV
+    _key: '!tables.results!i25Wu61kmajuCMk4.wo1J4wxbXysfabZV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.armors-and-shields.Item.3mQTIhwAaZgvJq12
+    img: systems/pf1/icons/items/armor/shield-tower.PNG
+    name: Tower Shield
+    range:
+      - 88
+      - 90
+    type: document
+    weight: 3
+  - _id: rxzq2Lxd9mVwZA9q
+    _key: '!tables.results!i25Wu61kmajuCMk4.rxzq2Lxd9mVwZA9q'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other light armor
+    range:
+      - 91
+      - 93
+    type: text
+    weight: 3
+  - _id: aknNG7fO5KMMFscD
+    _key: '!tables.results!i25Wu61kmajuCMk4.aknNG7fO5KMMFscD'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other medium armor
+    range:
+      - 94
+      - 95
+    type: text
+    weight: 2
+  - _id: hLNdktgnQ0tYDghb
+    _key: '!tables.results!i25Wu61kmajuCMk4.hLNdktgnQ0tYDghb'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other heavy armor
+    range:
+      - 96
+      - 98
+    type: text
+    weight: 3
+  - _id: s3TiAiRrbxdPZ3oc
+    _key: '!tables.results!i25Wu61kmajuCMk4.s3TiAiRrbxdPZ3oc'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other shield
+    range:
+      - 99
+      - 100
+    type: text
+    weight: 2
+  - _id: QkwuqewaKBvXiQHn
+    _key: '!tables.results!i25Wu61kmajuCMk4.QkwuqewaKBvXiQHn'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.U98fydVBEWj3CRFC
+    img: icons/svg/d20-black.svg
+    name: Special Materials
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
+sort: 0

@@ -2,10 +2,9 @@ _id: dIkcjn6YYc4Agi2S
 _key: '!tables!dIkcjn6YYc4Agi2S'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Shoulders
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.eFB3e10WlNOw65PG'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Resistance +2
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.PIbBQB3Ijy20VkcZ
+    img: icons/svg/d20-black.svg
+    name: Cloak of Resistance +2
     range:
       - 1
       - 26
-    type: text
+    type: document
     weight: 26
   - _id: qimlFfiX5MkKg3Rc
     _key: '!tables.results!dIkcjn6YYc4Agi2S.qimlFfiX5MkKg3Rc'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of the Scuttling Rat
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of the Scuttling Rat
     range:
       - 27
       - 38
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.tzbU7oj80ZYKOpe3'
     _stats:
       coreVersion: '13.346'
-    description: Seafoam Shawl
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Seafoam Shawl
     range:
       - 39
       - 39
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.C776gY8sEsmWwIfK'
     _stats:
       coreVersion: '13.346'
-    description: Treeform Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Treeform Cloak
     range:
       - 40
       - 52
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.nrsAnl9KuPStr7gy'
     _stats:
       coreVersion: '13.346'
-    description: Eagle Cape
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Eagle Cape
     range:
       - 53
       - 74
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.ndWYnpIvl8vgrWko'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of the Manta Ray
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of the Manta Ray
     range:
       - 75
       - 94
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!dIkcjn6YYc4Agi2S.ALYdSRvCSzIZKxTy'
     _stats:
       coreVersion: '13.346'
-    description: Hunter's Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hunter's Cloak
     range:
       - 95
       - 100

@@ -2,10 +2,9 @@ _id: J5n0yVFYPHRSgi7O
 _key: '!tables!J5n0yVFYPHRSgi7O'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Specific Shields
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!J5n0yVFYPHRSgi7O.0U1b2Iq9g7ADZdDy'
     _stats:
       coreVersion: '13.346'
-    description: Living Steel Heavy Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Living Steel Heavy Shield
     range:
       - 1
       - 20
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!J5n0yVFYPHRSgi7O.UsA12fFmLM0Ri9FS'
     _stats:
       coreVersion: '13.346'
-    description: Darkwood Buckler
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Darkwood Buckler
     range:
       - 21
       - 45
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!J5n0yVFYPHRSgi7O.KedVODKOUm4XvpjL'
     _stats:
       coreVersion: '13.346'
-    description: Darkwood Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Darkwood Shield
     range:
       - 46
       - 70
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!J5n0yVFYPHRSgi7O.FrWl9UwctriI6XNH'
     _stats:
       coreVersion: '13.346'
-    description: Mithral Heavy Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mithral Heavy Shield
     range:
       - 71
       - 100

@@ -2,10 +2,9 @@ _id: aU4dTbg3lw9JUEtJ
 _key: '!tables!aU4dTbg3lw9JUEtJ'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Specific Shields
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.NDXG59GKucFM7XET'
     _stats:
       coreVersion: '13.346'
-    description: Zombie Skin Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Zombie Skin Shield
     range:
       - 1
       - 30
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.GKoLMi7nFMzktxeH'
     _stats:
       coreVersion: '13.346'
-    description: Caster's Shield
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Caster's Shield
     range:
       - 31
       - 75
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!aU4dTbg3lw9JUEtJ.eAfFxRM1sWQSS1su'
     _stats:
       coreVersion: '13.346'
-    description: Burglar's Buckler
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Burglar's Buckler
     range:
       - 76
       - 100

@@ -1,0 +1,35 @@
+_id: EY9pw4d35Oemkmix
+_key: '!tables!EY9pw4d35Oemkmix'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 3 Potions and Oils
+replacement: true
+results:
+  - _id: PLSvWCyc8T6kiRUO
+    _key: '!tables.results!EY9pw4d35Oemkmix.PLSvWCyc8T6kiRUO'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.PsQiiIpx8B3PHcOf
+    img: icons/svg/d20-black.svg
+    name: Common Level 3 Potions and Oils
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: Z6njGzrMGbFN9Dfb
+    _key: '!tables.results!EY9pw4d35Oemkmix.Z6njGzrMGbFN9Dfb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.syOK3i5SVcAKvYuC
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 3 Potions and Oils
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

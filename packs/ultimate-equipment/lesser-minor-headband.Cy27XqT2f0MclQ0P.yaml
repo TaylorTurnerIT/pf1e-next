@@ -2,10 +2,9 @@ _id: Cy27XqT2f0MclQ0P
 _key: '!tables!Cy27XqT2f0MclQ0P'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Headband
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!Cy27XqT2f0MclQ0P.vKJa9WRdMUEz04CI'
     _stats:
       coreVersion: '13.346'
-    description: Phylactery of Faithfulness
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Phylactery of Faithfulness
     range:
       - 1
       - 60
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!Cy27XqT2f0MclQ0P.wzzU9goL1X3vRx6t'
     _stats:
       coreVersion: '13.346'
-    description: Dead Man's Headband
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dead Man's Headband
     range:
       - 61
       - 100

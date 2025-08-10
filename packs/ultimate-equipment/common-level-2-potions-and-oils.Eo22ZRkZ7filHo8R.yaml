@@ -2,10 +2,9 @@ _id: Eo22ZRkZ7filHo8R
 _key: '!tables!Eo22ZRkZ7filHo8R'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d201
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 2 Potions and Oils
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.P3l7fbaRfqDFahDO'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Aid
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ibk7jrc5rwubpia6]
     range:
       - 1
       - 4
@@ -25,9 +24,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.tRNOzPhXGHekBEp8'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Align Weapon
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.zujht80bgjdk9cyb]
     range:
       - 5
       - 7
@@ -37,9 +36,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.NWtxKkhJyAZ3LDAm'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Barkskin
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.la7kuehewu85ybnt]
     range:
       - 8
       - 11
@@ -49,9 +48,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.xlg0KpFaKtjKFBgq'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Bear's Endurance
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.usdv1eqvibmxun6x]
     range:
       - 12
       - 16
@@ -61,9 +60,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.N2atctm3kyN0GgaS'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Blur
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.18kryvj2dfuymk9d]
     range:
       - 17
       - 20
@@ -73,9 +72,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.yplzzt4gpMB0TgpZ'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Bull's Strength
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.05i5rxwim12hwktu]
     range:
       - 21
       - 25
@@ -85,9 +84,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.RQDhjGEYCmp1pCuQ'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Cat's Grace
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.ns8jbp0ilbvbvuif]
     range:
       - 26
       - 30
@@ -97,9 +96,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.xKUv8QohxoXHIVr6'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Cure Moderate Wounds
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.e67esdjp4nojtbr7]
     range:
       - 31
       - 37
@@ -109,9 +108,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.h50dBvGTqTV6cDCS'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Darkvision
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.mz9yr5yhr0f3oqtp]
     range:
       - 38
       - 41
@@ -121,9 +120,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.nuoTzaTFklriq60F'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Delay Poison
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.l7e01shgg8c44zfg]
     range:
       - 42
       - 44
@@ -133,9 +132,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.FZpV7SEWQdiN6sFT'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Eagle's Splendor
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.d4oubr5bdoo8w1ev]
     range:
       - 45
       - 49
@@ -145,9 +144,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.1IFZ5dqyZqylzTPo'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Fox's Cunning
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.743anqr1ahefv8zd]
     range:
       - 50
       - 54
@@ -157,9 +156,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.wTVesvtXpshI4Mdt'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Invisibility
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.oylikodnyku2zewu]
     range:
       - 55
       - 61
@@ -169,9 +168,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.YHCWPabbQpPkTXxu'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Levitate
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.plou8h168bfn5hq6]
     range:
       - 62
       - 66
@@ -181,9 +180,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.3c5M2HNAVuhadqej'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Owl's Wisdom
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.b9ggsagifzk4fwut]
     range:
       - 67
       - 71
@@ -193,9 +192,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.wxvEEhz5HDtFVIsw'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Protection From Arrows
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.00wyen2uho8firph]
     range:
       - 72
       - 73
@@ -205,9 +204,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.k3laxHFNCpnUhYYS'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Remove Paralysis
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.7xdn59ffjaqchhrz]
     range:
       - 74
       - 76
@@ -217,9 +216,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.en6DcEQCnO8I5smu'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Resist Energy, Acid
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag], Acid
     range:
       - 77
       - 80
@@ -229,9 +228,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.TWOUCwdYdnsublIx'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Resist Energy, Cold
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag], Cold
     range:
       - 81
       - 84
@@ -241,9 +240,11 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.0XlbyEtu2D4U8t3W'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Resist Energy, Electricity
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag],
+      Electricity
     range:
       - 85
       - 88
@@ -253,9 +254,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.EgQmDcnz3regDH1d'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Resist Energy, Fire
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag], Fire
     range:
       - 89
       - 92
@@ -265,9 +266,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.QeQbre4xUyIUXJqx'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Resist Energy, Sonic
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag], Sonic
     range:
       - 93
       - 94
@@ -277,9 +278,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.7VKmyIuqwSiD6b4D'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Spider Climb
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.3mfmhx8avu7h3iom]
     range:
       - 95
       - 98
@@ -289,9 +290,9 @@ results:
     _key: '!tables.results!Eo22ZRkZ7filHo8R.nWhGdHTofk73CFjD'
     _stats:
       coreVersion: '13.346'
-    description: Potion of Undetectable Alignment
+    description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Potion of @Compendium[pf1.spells.vsr1e8ib0hfhbnxb]
     range:
       - 99
       - 100

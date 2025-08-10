@@ -1,0 +1,155 @@
+_id: EbuSGniXaSqeC0vW
+_key: '!tables!EbuSGniXaSqeC0vW'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Minor Wondrous Item
+replacement: true
+results:
+  - _id: rk04qrWGejoPru0X
+    _key: '!tables.results!EbuSGniXaSqeC0vW.rk04qrWGejoPru0X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.WlZVGmbjLZltKLVO
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Belt
+    range:
+      - 1
+      - 6
+    type: document
+    weight: 6
+  - _id: EuSrOKZAZAso4mDL
+    _key: '!tables.results!EbuSGniXaSqeC0vW.EuSrOKZAZAso4mDL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9pe1bMXjQQRuxBp4
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Body
+    range:
+      - 7
+      - 12
+    type: document
+    weight: 6
+  - _id: HSKINB6mFrnlHEVM
+    _key: '!tables.results!EbuSGniXaSqeC0vW.HSKINB6mFrnlHEVM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.iQ2kbu9xznuXkbBk
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Chest
+    range:
+      - 13
+      - 17
+    type: document
+    weight: 5
+  - _id: DHn37Dlzx9wuyoFi
+    _key: '!tables.results!EbuSGniXaSqeC0vW.DHn37Dlzx9wuyoFi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ZV3fUhKDmAd0jnLt
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Eye
+    range:
+      - 18
+      - 22
+    type: document
+    weight: 5
+  - _id: KiU7vtGBZ4gLTEMP
+    _key: '!tables.results!EbuSGniXaSqeC0vW.KiU7vtGBZ4gLTEMP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.AxbS1s7S4L2yk8we
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Feet
+    range:
+      - 23
+      - 28
+    type: document
+    weight: 6
+  - _id: vKYin9I2uLWVYGKp
+    _key: '!tables.results!EbuSGniXaSqeC0vW.vKYin9I2uLWVYGKp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.KFxU1FjEQjFgGUTk
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Hand
+    range:
+      - 29
+      - 34
+    type: document
+    weight: 6
+  - _id: owHnYFCnk8fFqVrD
+    _key: '!tables.results!EbuSGniXaSqeC0vW.owHnYFCnk8fFqVrD'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.qZjNxM6hpunJYUAi
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Head
+    range:
+      - 35
+      - 41
+    type: document
+    weight: 7
+  - _id: Mw8eIdf9vcaGgrHM
+    _key: '!tables.results!EbuSGniXaSqeC0vW.Mw8eIdf9vcaGgrHM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.fyPhICcwTpHmWsdy
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Headband
+    range:
+      - 42
+      - 47
+    type: document
+    weight: 6
+  - _id: Nckg9b2MHM8EQVJs
+    _key: '!tables.results!EbuSGniXaSqeC0vW.Nckg9b2MHM8EQVJs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.77LDcpaHBugRAt0r
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Neck
+    range:
+      - 48
+      - 54
+    type: document
+    weight: 7
+  - _id: hCwAxeiKIL4UGN0Z
+    _key: '!tables.results!EbuSGniXaSqeC0vW.hCwAxeiKIL4UGN0Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.dIkcjn6YYc4Agi2S
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Shoulders
+    range:
+      - 55
+      - 61
+    type: document
+    weight: 7
+  - _id: BzWCm5cqQEXRwpts
+    _key: '!tables.results!EbuSGniXaSqeC0vW.BzWCm5cqQEXRwpts'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.pWas4Fgsqgm01OIK
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Wrists
+    range:
+      - 62
+      - 67
+    type: document
+    weight: 6
+  - _id: MiBHH4J0x8yFVYqf
+    _key: '!tables.results!EbuSGniXaSqeC0vW.MiBHH4J0x8yFVYqf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.S5m893cz0isVkSiq
+    img: icons/svg/d20-black.svg
+    name: Greater Minor Slotless
+    range:
+      - 68
+      - 100
+    type: document
+    weight: 33
+sort: 0

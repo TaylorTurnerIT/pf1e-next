@@ -1,0 +1,71 @@
+_id: 5CwtOMKbi1izSjll
+_key: '!tables!5CwtOMKbi1izSjll'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d1
+img: icons/svg/d20-black.svg
+name: Intelligent Item Details
+replacement: true
+results:
+  - _id: FM0S5b2cyR1f5jug
+    _key: '!tables.results!5CwtOMKbi1izSjll.FM0S5b2cyR1f5jug'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.LY9Ap4G4sZB0GtOB
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Alignment
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: SiNXKU3PI6NDgBBt
+    _key: '!tables.results!5CwtOMKbi1izSjll.SiNXKU3PI6NDgBBt'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.hdglyj7XBUrZQB9G
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Powers
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: lzaOd7IRy8Ohq2Sf
+    _key: '!tables.results!5CwtOMKbi1izSjll.lzaOd7IRy8Ohq2Sf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.JIDMWIRKM22HS3Vw
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Special Purpose Dedicated Powers
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: DeHGdzTfXlyJogdI
+    _key: '!tables.results!5CwtOMKbi1izSjll.DeHGdzTfXlyJogdI'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.BuoIJU99TpnZf73J
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Purpose
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: wX9KGWV14RlJObU9
+    _key: '!tables.results!5CwtOMKbi1izSjll.wX9KGWV14RlJObU9'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.WTAcq21qZgWhy0av
+    img: icons/svg/d20-black.svg
+    name: Intelligent Item Personality Quirks
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+sort: 0

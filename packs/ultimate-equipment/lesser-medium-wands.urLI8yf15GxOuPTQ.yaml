@@ -1,0 +1,35 @@
+_id: urLI8yf15GxOuPTQ
+_key: '!tables!urLI8yf15GxOuPTQ'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Medium Wands
+replacement: true
+results:
+  - _id: G1CddViZJvMnjU5J
+    _key: '!tables.results!urLI8yf15GxOuPTQ.G1CddViZJvMnjU5J'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.lpQgkaqPh7C8xFDh
+    img: icons/svg/d20-black.svg
+    name: Level 2 Wands
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: G9sS0u98AZGbUGmI
+    _key: '!tables.results!urLI8yf15GxOuPTQ.G9sS0u98AZGbUGmI'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2aBNIMxi4E0oy4bI
+    img: icons/svg/d20-black.svg
+    name: Level 3 Wands
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

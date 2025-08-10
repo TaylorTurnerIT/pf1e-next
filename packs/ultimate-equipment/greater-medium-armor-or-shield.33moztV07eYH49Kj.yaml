@@ -1,0 +1,139 @@
+_id: 33moztV07eYH49Kj
+_key: '!tables!33moztV07eYH49Kj'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Medium Armor or Shield
+replacement: true
+results:
+  - _id: DOSNacW9fPv67vjA
+    _key: '!tables.results!33moztV07eYH49Kj.DOSNacW9fPv67vjA'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+2'
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: RiDh23OrhfiWBhAe
+    _key: '!tables.results!33moztV07eYH49Kj.RiDh23OrhfiWBhAe'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: '+3'
+    range:
+      - 11
+      - 22
+    type: text
+    weight: 12
+  - _id: 8jceON1yuBTdJPFZ
+    _key: '!tables.results!33moztV07eYH49Kj.8jceON1yuBTdJPFZ'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +1 special ability:'
+    range:
+      - 23
+      - 32
+    type: text
+    weight: 10
+  - _id: BNH84rUZWl43CPuF
+    _key: '!tables.results!33moztV07eYH49Kj.BNH84rUZWl43CPuF'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+2, with one +1 special ability:'
+    range:
+      - 45
+      - 56
+    type: text
+    weight: 12
+  - _id: TOgqlSeX3mB3Bics
+    _key: '!tables.results!33moztV07eYH49Kj.TOgqlSeX3mB3Bics'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+3, with one +1 special ability:'
+    range:
+      - 69
+      - 80
+    type: text
+    weight: 12
+  - _id: CyPqPTxhFJpB15ww
+    _key: '!tables.results!33moztV07eYH49Kj.CyPqPTxhFJpB15ww'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+1, with one +2 special ability:'
+    range:
+      - 33
+      - 44
+    type: text
+    weight: 12
+  - _id: bmONR7vainzr71DV
+    _key: '!tables.results!33moztV07eYH49Kj.bmONR7vainzr71DV'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '+2, with one +2 special ability:'
+    range:
+      - 57
+      - 68
+    type: text
+    weight: 12
+  - _id: F4QHmgJhyQQwjJGW
+    _key: '!tables.results!33moztV07eYH49Kj.F4QHmgJhyQQwjJGW'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.E7lid1lSYmiX8SMR
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Specific Armors
+    range:
+      - 81
+      - 90
+    type: document
+    weight: 10
+  - _id: BsDDoxkq6FUQISXt
+    _key: '!tables.results!33moztV07eYH49Kj.BsDDoxkq6FUQISXt'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.etbc5jZpeygNibhm
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Specific Shields
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+  - _id: 2OWlHzFvE0txx65X
+    _key: '!tables.results!33moztV07eYH49Kj.2OWlHzFvE0txx65X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.i25Wu61kmajuCMk4
+    img: icons/svg/d20-black.svg
+    name: Armor or Shield
+    range:
+      - 1
+      - 80
+    type: document
+    weight: 80
+sort: 0

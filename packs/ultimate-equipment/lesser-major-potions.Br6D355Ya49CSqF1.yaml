@@ -1,0 +1,35 @@
+_id: Br6D355Ya49CSqF1
+_key: '!tables!Br6D355Ya49CSqF1'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Major Potions
+replacement: true
+results:
+  - _id: kSnxKRi9EpAhGAEY
+    _key: '!tables.results!Br6D355Ya49CSqF1.kSnxKRi9EpAhGAEY'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.HxhENPNRvgW6CIUu
+    img: icons/svg/d20-black.svg
+    name: Level 2 Potions and Oils
+    range:
+      - 1
+      - 35
+    type: document
+    weight: 35
+  - _id: TwXZkzlTt0cNPvft
+    _key: '!tables.results!Br6D355Ya49CSqF1.TwXZkzlTt0cNPvft'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.EY9pw4d35Oemkmix
+    img: icons/svg/d20-black.svg
+    name: Level 3 Potions and Oils
+    range:
+      - 36
+      - 100
+    type: document
+    weight: 65
+sort: 0

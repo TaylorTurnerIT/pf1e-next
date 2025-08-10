@@ -2,10 +2,9 @@ _id: oTf08HGIdHbf3gQP
 _key: '!tables!oTf08HGIdHbf3gQP'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: +2 Shield Special Abilities
 replacement: true
 results:
@@ -13,9 +12,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.PsCQ76gWCxQSWkJV'
     _stats:
       coreVersion: '13.346'
-    description: Rallying
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Rallying
     range:
       - 1
       - 15
@@ -25,9 +23,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.0tYR3xQFIv1ZWkyD'
     _stats:
       coreVersion: '13.346'
-    description: Wyrmsbreath
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Wyrmsbreath
     range:
       - 16
       - 30
@@ -37,9 +34,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.uoZtkvneTH3U9CaX'
     _stats:
       coreVersion: '13.346'
-    description: Animated
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Animated
     range:
       - 31
       - 50
@@ -49,9 +45,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.yJanXVVKMKj5evsL'
     _stats:
       coreVersion: '13.346'
-    description: Arrow Deflection
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Arrow Deflection
     range:
       - 51
       - 67
@@ -61,9 +56,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.ivPdI02SWjpyMKL3'
     _stats:
       coreVersion: '13.346'
-    description: Merging
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Merging
     range:
       - 68
       - 82
@@ -73,9 +67,8 @@ results:
     _key: '!tables.results!oTf08HGIdHbf3gQP.yXbJbUwns5YGgx1B'
     _stats:
       coreVersion: '13.346'
-    description: Spell Resistance (13)
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Spell Resistance (13)
     range:
       - 83
       - 100

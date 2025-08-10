@@ -2,10 +2,9 @@ _id: ziuAUh4A25WCv9fd
 _key: '!tables!ziuAUh4A25WCv9fd'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Specific Weapons
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.dXuG2AMv6NCQUFEh'
     _stats:
       coreVersion: '13.346'
-    description: Bloodletting Kukri
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bloodletting Kukri
     range:
       - 1
       - 3
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.b54FHDxP2DyZQSYp'
     _stats:
       coreVersion: '13.346'
-    description: Boulderhead Mace
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boulderhead Mace
     range:
       - 4
       - 9
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.aeEV4qDmrVyhijGi'
     _stats:
       coreVersion: '13.346'
-    description: Beaststrike Club
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Beaststrike Club
     range:
       - 10
       - 14
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.AsSmCBqciuWhqaWg'
     _stats:
       coreVersion: '13.346'
-    description: Fighter's Fork
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Fighter's Fork
     range:
       - 15
       - 20
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.FBWK8EWEdwSuBcV1'
     _stats:
       coreVersion: '13.346'
-    description: Everflowing Aspergillum
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Everflowing Aspergillum
     range:
       - 21
       - 23
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.gPR0Sgc1ignhMuyN'
     _stats:
       coreVersion: '13.346'
-    description: Hurricane Quarterstaff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hurricane Quarterstaff
     range:
       - 24
       - 28
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.Eqmu6nZYKEGLePNk'
     _stats:
       coreVersion: '13.346'
-    description: Dagger of Venom
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dagger of Venom
     range:
       - 29
       - 34
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.yLZ6eEv1xtUoCPca'
     _stats:
       coreVersion: '13.346'
-    description: Gloom Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gloom Blade
     range:
       - 35
       - 39
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.o8c3r9WkmhU80AB2'
     _stats:
       coreVersion: '13.346'
-    description: Frostbite Sling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Frostbite Sling
     range:
       - 40
       - 44
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.MIpLnD0CbbuIEw2H'
     _stats:
       coreVersion: '13.346'
-    description: Trident of Stability
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Trident of Stability
     range:
       - 45
       - 49
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.FW0xo9mqR3PXAS5m'
     _stats:
       coreVersion: '13.346'
-    description: Trident of Warning
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Trident of Warning
     range:
       - 50
       - 54
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.HmTxsqTiUWxuMd8D'
     _stats:
       coreVersion: '13.346'
-    description: Assassin's Dagger
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Assassin's Dagger
     range:
       - 55
       - 60
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.dGJmOsWO4fC291fc'
     _stats:
       coreVersion: '13.346'
-    description: Dagger of Doubling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dagger of Doubling
     range:
       - 61
       - 66
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.1W7hqcMVxr9Vxx2u'
     _stats:
       coreVersion: '13.346'
-    description: Earthenflail
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Earthenflail
     range:
       - 67
       - 71
@@ -167,8 +166,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.XbXVzgIoyNdHH24s'
     _stats:
       coreVersion: '13.346'
-    description: Swift Obsidian Greataxe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Swift Obsidian Greataxe
     range:
       - 72
       - 79
@@ -178,8 +177,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.M0mKXYQfB8BOCC7f'
     _stats:
       coreVersion: '13.346'
-    description: Polarity Hammer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Polarity Hammer
     range:
       - 80
       - 85
@@ -189,8 +188,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.nBuz3MH4QPFcY66k'
     _stats:
       coreVersion: '13.346'
-    description: Blade of Binding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blade of Binding
     range:
       - 86
       - 93
@@ -200,8 +199,8 @@ results:
     _key: '!tables.results!ziuAUh4A25WCv9fd.AJ2cS2dKC8jqMy67'
     _stats:
       coreVersion: '13.346'
-    description: Shifter's Sorrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Shifter's Sorrow
     range:
       - 94
       - 100

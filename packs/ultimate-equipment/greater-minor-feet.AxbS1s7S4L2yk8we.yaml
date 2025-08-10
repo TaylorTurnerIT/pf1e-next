@@ -2,10 +2,9 @@ _id: AxbS1s7S4L2yk8we
 _key: '!tables!AxbS1s7S4L2yk8we'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Minor Feet
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.9A3yu0gWZZIqujwC'
     _stats:
       coreVersion: '13.346'
-    description: Burglar Boots, Minor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Burglar Boots, Minor
     range:
       - 1
       - 7
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.NHtpi8nrbmxgFBVj'
     _stats:
       coreVersion: '13.346'
-    description: Horseshoes of Crushing Blows +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horseshoes of Crushing Blows +1
     range:
       - 8
       - 13
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.0u2scM0qsvm6rJF3'
     _stats:
       coreVersion: '13.346'
-    description: Sandals of Quick Reaction
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sandals of Quick Reaction
     range:
       - 14
       - 19
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.2p9GDyEUYEjiwIAR'
     _stats:
       coreVersion: '13.346'
-    description: Slippers of Cloudwalking
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Slippers of Cloudwalking
     range:
       - 20
       - 26
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.GLmwQlTqWIlBH3H0'
     _stats:
       coreVersion: '13.346'
-    description: Slippers of Spider Climbing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Slippers of Spider Climbing
     range:
       - 27
       - 40
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.MqTGPxT8hCZXxQXS'
     _stats:
       coreVersion: '13.346'
-    description: Sandals of the Lightest Step
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sandals of the Lightest Step
     range:
       - 41
       - 46
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.C9sWGfWKpaye80Mk'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Striding and Springing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of Striding and Springing
     range:
       - 47
       - 60
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.pJg1pkBP6e7Kr4Oj'
     _stats:
       coreVersion: '13.346'
-    description: Horseshoes of a Zephyr
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Horseshoes of a Zephyr
     range:
       - 61
       - 68
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.YLirM6bwQahKRkA2'
     _stats:
       coreVersion: '13.346'
-    description: Haunted Shoes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Haunted Shoes
     range:
       - 69
       - 75
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.FRTZ7CPCSwfw16bv'
     _stats:
       coreVersion: '13.346'
-    description: Jaunt Boots
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Jaunt Boots
     range:
       - 76
       - 82
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!AxbS1s7S4L2yk8we.QRhnVh2K9qBag92v'
     _stats:
       coreVersion: '13.346'
-    description: Boots of Levitation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Boots of Levitation
     range:
       - 83
       - 100

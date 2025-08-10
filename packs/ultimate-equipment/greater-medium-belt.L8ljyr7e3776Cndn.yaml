@@ -2,10 +2,9 @@ _id: L8ljyr7e3776Cndn
 _key: '!tables!L8ljyr7e3776Cndn'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Belt
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.bpUBKFy3HpmNvkM2'
     _stats:
       coreVersion: '13.346'
-    description: Monkey Belt, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Monkey Belt, Greater
     range:
       - 1
       - 12
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.kzpBWPkRiwOt9kMH'
     _stats:
       coreVersion: '13.346'
-    description: Anaconda's Coils
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Anaconda's Coils
     range:
       - 13
       - 26
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.REnkuSJFaNY45FpP'
     _stats:
       coreVersion: '13.346'
-    description: Serpent Belt, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Serpent Belt, Greater
     range:
       - 27
       - 38
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.XCowrORw5sMn6dwS'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Fallen Heroes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Fallen Heroes
     range:
       - 39
       - 53
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.14zBNfyVmgSuo4yJ'
     _stats:
       coreVersion: '13.346'
-    description: Gorgon Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Gorgon Belt
     range:
       - 54
       - 67
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.xhq3Fkv2nl3AIK4W'
     _stats:
       coreVersion: '13.346'
-    description: Elemental Earth Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Elemental Earth Belt
     range:
       - 68
       - 84
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!L8ljyr7e3776Cndn.xSeITHGfDKvs6cd9'
     _stats:
       coreVersion: '13.346'
-    description: Sash of Flowing Water
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sash of Flowing Water
     range:
       - 85
       - 100

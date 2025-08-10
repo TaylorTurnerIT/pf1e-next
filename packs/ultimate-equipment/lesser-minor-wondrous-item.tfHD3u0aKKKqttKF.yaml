@@ -1,0 +1,155 @@
+_id: tfHD3u0aKKKqttKF
+_key: '!tables!tfHD3u0aKKKqttKF'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Minor Wondrous Item
+replacement: true
+results:
+  - _id: rk04qrWGejoPru0X
+    _key: '!tables.results!tfHD3u0aKKKqttKF.rk04qrWGejoPru0X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.OykbRGmw7MFG7rz5
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Belt
+    range:
+      - 1
+      - 6
+    type: document
+    weight: 6
+  - _id: EuSrOKZAZAso4mDL
+    _key: '!tables.results!tfHD3u0aKKKqttKF.EuSrOKZAZAso4mDL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.PMtNVoVaICF8hgaf
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Body
+    range:
+      - 7
+      - 12
+    type: document
+    weight: 6
+  - _id: HSKINB6mFrnlHEVM
+    _key: '!tables.results!tfHD3u0aKKKqttKF.HSKINB6mFrnlHEVM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.y4QypsUdTk0Htxrm
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Chest
+    range:
+      - 13
+      - 17
+    type: document
+    weight: 5
+  - _id: DHn37Dlzx9wuyoFi
+    _key: '!tables.results!tfHD3u0aKKKqttKF.DHn37Dlzx9wuyoFi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RdtqAAJ7ixYDJye6
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Eye
+    range:
+      - 18
+      - 22
+    type: document
+    weight: 5
+  - _id: KiU7vtGBZ4gLTEMP
+    _key: '!tables.results!tfHD3u0aKKKqttKF.KiU7vtGBZ4gLTEMP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.GhK94oQ7mfioCSaI
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Feet
+    range:
+      - 23
+      - 28
+    type: document
+    weight: 6
+  - _id: vKYin9I2uLWVYGKp
+    _key: '!tables.results!tfHD3u0aKKKqttKF.vKYin9I2uLWVYGKp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.VsbyBT2yivoR6Y3b
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Hand
+    range:
+      - 29
+      - 34
+    type: document
+    weight: 6
+  - _id: owHnYFCnk8fFqVrD
+    _key: '!tables.results!tfHD3u0aKKKqttKF.owHnYFCnk8fFqVrD'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.LvKuz05kWDHLR58s
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Head
+    range:
+      - 35
+      - 41
+    type: document
+    weight: 7
+  - _id: Mw8eIdf9vcaGgrHM
+    _key: '!tables.results!tfHD3u0aKKKqttKF.Mw8eIdf9vcaGgrHM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Cy27XqT2f0MclQ0P
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Headband
+    range:
+      - 42
+      - 47
+    type: document
+    weight: 6
+  - _id: Nckg9b2MHM8EQVJs
+    _key: '!tables.results!tfHD3u0aKKKqttKF.Nckg9b2MHM8EQVJs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.F7Ktrb2HmQonmhhC
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Neck
+    range:
+      - 48
+      - 54
+    type: document
+    weight: 7
+  - _id: hCwAxeiKIL4UGN0Z
+    _key: '!tables.results!tfHD3u0aKKKqttKF.hCwAxeiKIL4UGN0Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.MrpqT5oFVRYyf9F0
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Shoulders
+    range:
+      - 55
+      - 61
+    type: document
+    weight: 7
+  - _id: BzWCm5cqQEXRwpts
+    _key: '!tables.results!tfHD3u0aKKKqttKF.BzWCm5cqQEXRwpts'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ei8SMUzDblJDh5qO
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Wrists
+    range:
+      - 62
+      - 67
+    type: document
+    weight: 6
+  - _id: MiBHH4J0x8yFVYqf
+    _key: '!tables.results!tfHD3u0aKKKqttKF.MiBHH4J0x8yFVYqf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.bree7h1g8RFS7SAD
+    img: icons/svg/d20-black.svg
+    name: Lesser Minor Slotless
+    range:
+      - 68
+      - 100
+    type: document
+    weight: 33
+sort: 0

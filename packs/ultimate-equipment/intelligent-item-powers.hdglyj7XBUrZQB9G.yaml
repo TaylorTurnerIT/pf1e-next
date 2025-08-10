@@ -1,0 +1,206 @@
+_id: hdglyj7XBUrZQB9G
+_key: '!tables!hdglyj7XBUrZQB9G'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Intelligent Item Powers
+replacement: true
+results:
+  - _id: zUbSzQMccKbIybbH
+    _key: '!tables.results!hdglyj7XBUrZQB9G.zUbSzQMccKbIybbH'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+1,000 gp</span>, Ego +1</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 0-level spell at will
+    range:
+      - 1
+      - 10
+    type: text
+    weight: 10
+  - _id: 3tcoJ39t943fSG5N
+    _key: '!tables.results!hdglyj7XBUrZQB9G.3tcoJ39t943fSG5N'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+1,200 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 1st-level spell 3/day
+    range:
+      - 11
+      - 20
+    type: text
+    weight: 10
+  - _id: 5w6ifnsSWVdsfIYi
+    _key: '!tables.results!hdglyj7XBUrZQB9G.5w6ifnsSWVdsfIYi'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+2,000 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can use magic aura on itself at will
+    range:
+      - 21
+      - 25
+    type: text
+    weight: 5
+  - _id: e5cDXMvaRgf6WaLj
+    _key: '!tables.results!hdglyj7XBUrZQB9G.e5cDXMvaRgf6WaLj'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+2,400 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 2nd-level spell 1/day
+    range:
+      - 26
+      - 35
+    type: text
+    weight: 10
+  - _id: 38tEGJTX9UKYJINj
+    _key: '!tables.results!hdglyj7XBUrZQB9G.38tEGJTX9UKYJINj'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+2,500 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item has 5 ranks in one skill
+    range:
+      - 36
+      - 45
+    type: text
+    weight: 10
+  - _id: K6pWciWeSWqumtpa
+    _key: '!tables.results!hdglyj7XBUrZQB9G.K6pWciWeSWqumtpa'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+5,000 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can sprout limbs and move with a speed of 10 feet
+    range:
+      - 46
+      - 50
+    type: text
+    weight: 5
+  - _id: fGInRRbwE2ayNeJh
+    _key: '!tables.results!hdglyj7XBUrZQB9G.fGInRRbwE2ayNeJh'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+6,000 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 3rd-level spell 1/day
+    range:
+      - 51
+      - 55
+    type: text
+    weight: 5
+  - _id: TaYEKF8NlIgzE98r
+    _key: '!tables.results!hdglyj7XBUrZQB9G.TaYEKF8NlIgzE98r'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+7,200 gp, Ego +1</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 2nd-level spell 3/day
+    range:
+      - 56
+      - 60
+    type: text
+    weight: 5
+  - _id: i1c7mWQv0kvxt4r1
+    _key: '!tables.results!hdglyj7XBUrZQB9G.i1c7mWQv0kvxt4r1'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+10,000 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item has 10 ranks in one skill
+    range:
+      - 61
+      - 70
+    type: text
+    weight: 10
+  - _id: aaioaLH2JKw3b6gO
+    _key: '!tables.results!hdglyj7XBUrZQB9G.aaioaLH2JKw3b6gO'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+10,000 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can change shape into one other form of the same size
+    range:
+      - 71
+      - 75
+    type: text
+    weight: 5
+  - _id: tKz8pvjTWw3MZBTc
+    _key: '!tables.results!hdglyj7XBUrZQB9G.tKz8pvjTWw3MZBTc'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+10,000 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can fly, as the spell, at a speed of 30 feet
+    range:
+      - 76
+      - 80
+    type: text
+    weight: 5
+  - _id: 6R6kJxcQh36qN1Y3
+    _key: '!tables.results!hdglyj7XBUrZQB9G.6R6kJxcQh36qN1Y3'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+11,200 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 4th-level spell 1/day
+    range:
+      - 81
+      - 85
+    type: text
+    weight: 5
+  - _id: Fxa2EUUpDBH98Qs4
+    _key: '!tables.results!hdglyj7XBUrZQB9G.Fxa2EUUpDBH98Qs4'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+15,000 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can teleport itself 1/day
+    range:
+      - 86
+      - 90
+    type: text
+    weight: 5
+  - _id: UlPjDGW8xWnZZvsh
+    _key: '!tables.results!hdglyj7XBUrZQB9G.UlPjDGW8xWnZZvsh'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+18,000 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 3rd-level spell 3/day
+    range:
+      - 91
+      - 95
+    type: text
+    weight: 5
+  - _id: 9BePqhoEHEAEioCl
+    _key: '!tables.results!hdglyj7XBUrZQB9G.9BePqhoEHEAEioCl'
+    _stats:
+      coreVersion: '13.346'
+    description: <p><span class="fontstyle0">+33,600 gp, Ego +2</span></p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Item can cast a 4th-level spell 3/day
+    range:
+      - 96
+      - 100
+    type: text
+    weight: 5
+sort: 0

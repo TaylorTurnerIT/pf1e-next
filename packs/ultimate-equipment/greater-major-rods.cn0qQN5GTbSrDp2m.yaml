@@ -2,10 +2,9 @@ _id: cn0qQN5GTbSrDp2m
 _key: '!tables!cn0qQN5GTbSrDp2m'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Rods
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.NNudXNppQvdpz7oV'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Absorption
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Absorption
     range:
       - 1
       - 8
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.4Id8Xe5c5wMSTLQH'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Flailing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Flailing
     range:
       - 9
       - 11
@@ -35,19 +34,20 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.OrmsTgknIDS3O9WZ'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Dazing Metamagic
-    name: ''
+    documentUuid: RollTable.6toJg54Uh7LP6KAH
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods +3 Level
     range:
       - 12
       - 26
-    type: text
+    type: document
     weight: 15
   - _id: 93rQ1Dl38xKzuP1g
     _key: '!tables.results!cn0qQN5GTbSrDp2m.93rQ1Dl38xKzuP1g'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Rulership
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Rulership
     range:
       - 27
       - 28
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.KBFcRmcDSymULbFo'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Security
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Security
     range:
       - 29
       - 30
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.nH9ce6qMRp3A0cGG'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Shadows
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Shadows
     range:
       - 31
       - 32
@@ -79,8 +79,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.AtognnQNQJ0rrOO4'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Mind Mastery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Mind Mastery
     range:
       - 33
       - 34
@@ -90,30 +90,32 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.HbFwvnDwDHuTY2j0'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Lordly Might
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.elBIjWbFLf2Du790
+    img: icons/svg/d20-black.svg
+    name: Rod of Lordly Might
     range:
       - 35
       - 37
-    type: text
+    type: document
     weight: 3
   - _id: jnAgJ5GleFDITsPb
     _key: '!tables.results!cn0qQN5GTbSrDp2m.jnAgJ5GleFDITsPb'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Greater Thanatopic Metamagic
-    name: ''
+    documentUuid: RollTable.fVtebKXOC6OlBcKl
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods +2 Level
     range:
       - 38
       - 57
-    type: text
+    type: document
     weight: 20
   - _id: 3kPwOT1FxdRJUE2d
     _key: '!tables.results!cn0qQN5GTbSrDp2m.3kPwOT1FxdRJUE2d'
     _stats:
       coreVersion: '13.346'
-    description: Scepter of Heaven
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Scepter of Heaven
     range:
       - 58
       - 58
@@ -123,8 +125,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.v0oW25r3uylYD8NX'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Quicken Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Quicken Metamagic
     range:
       - 59
       - 68
@@ -134,8 +136,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.9fkgJbGyIA7MVliC'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Dwarven Might
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Dwarven Might
     range:
       - 69
       - 70
@@ -145,8 +147,8 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.9LEPdIaEtFziQ3Qu'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Alertness
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Alertness
     range:
       - 71
       - 75
@@ -156,22 +158,71 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.dAv39xoBEWlyepMq'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Greater Dazing Metamagic
-    name: ''
+    documentUuid: RollTable.6toJg54Uh7LP6KAH
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods (+3 Spell Level)
     range:
       - 76
       - 95
-    type: text
+    type: document
     weight: 20
   - _id: FzquZcBHU1l2tLEH
     _key: '!tables.results!cn0qQN5GTbSrDp2m.FzquZcBHU1l2tLEH'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Greater Quicken Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Greater Quicken Metamagic
     range:
       - 96
       - 100
     type: text
     weight: 5
+  - _id: uudN8kl73G8OCCBx
+    _key: '!tables.results!cn0qQN5GTbSrDp2m.uudN8kl73G8OCCBx'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Normal
+    range:
+      - 12
+      - 26
+    type: text
+    weight: 15
+  - _id: wa3fuypvOr6NBDxo
+    _key: '!tables.results!cn0qQN5GTbSrDp2m.wa3fuypvOr6NBDxo'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Greater
+    range:
+      - 38
+      - 57
+    type: text
+    weight: 20
+  - _id: mB7bKfDExUrzqTlN
+    _key: '!tables.results!cn0qQN5GTbSrDp2m.mB7bKfDExUrzqTlN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Greater
+    range:
+      - 76
+      - 95
+    type: text
+    weight: 20
+  - _id: GlGEm8FiKARejJbg
+    _key: '!tables.results!cn0qQN5GTbSrDp2m.GlGEm8FiKARejJbg'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

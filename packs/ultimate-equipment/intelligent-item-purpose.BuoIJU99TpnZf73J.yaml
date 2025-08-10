@@ -1,0 +1,158 @@
+_id: BuoIJU99TpnZf73J
+_key: '!tables!BuoIJU99TpnZf73J'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Intelligent Item Purpose
+replacement: true
+results:
+  - _id: gPROoe5bnADG5QU3
+    _key: '!tables.results!BuoIJU99TpnZf73J.gPROoe5bnADG5QU3'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay diametrically opposed alignment
+    range:
+      - 1
+      - 20
+    type: text
+    weight: 20
+  - _id: 8LLXTb5XDj3ek6dn
+    _key: '!tables.results!BuoIJU99TpnZf73J.8LLXTb5XDj3ek6dn'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: >-
+      Defeat/slay arcane spellcasters (including spellcasting monsters and those
+      that use spell-like abilities)
+    range:
+      - 21
+      - 30
+    type: text
+    weight: 10
+  - _id: 9kAxJPEkRXx4fTYg
+    _key: '!tables.results!BuoIJU99TpnZf73J.9kAxJPEkRXx4fTYg'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay divine spellcasters (including divine entities and servitors)
+    range:
+      - 31
+      - 40
+    type: text
+    weight: 10
+  - _id: k92XfddnmKW55rhC
+    _key: '!tables.results!BuoIJU99TpnZf73J.k92XfddnmKW55rhC'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay nonspellcasters
+    range:
+      - 41
+      - 50
+    type: text
+    weight: 10
+  - _id: vrRwcFzZqoTpLg20
+    _key: '!tables.results!BuoIJU99TpnZf73J.vrRwcFzZqoTpLg20'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: >-
+      Defeat/slay a particular creature type (see the bane special ability for
+      choices)
+    range:
+      - 51
+      - 55
+    type: text
+    weight: 5
+  - _id: Rsaba7T2jvjGbh57
+    _key: '!tables.results!BuoIJU99TpnZf73J.Rsaba7T2jvjGbh57'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay a particular race or kind of creature
+    range:
+      - 56
+      - 60
+    type: text
+    weight: 5
+  - _id: YBFa4vHbQHuODKyZ
+    _key: '!tables.results!BuoIJU99TpnZf73J.YBFa4vHbQHuODKyZ'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defend a particular race or kind of creature
+    range:
+      - 61
+      - 70
+    type: text
+    weight: 10
+  - _id: UzYELsTQ23fBKwGp
+    _key: '!tables.results!BuoIJU99TpnZf73J.UzYELsTQ23fBKwGp'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay the servants of a specific deity
+    range:
+      - 71
+      - 80
+    type: text
+    weight: 10
+  - _id: EaXmY3YIYkoHb425
+    _key: '!tables.results!BuoIJU99TpnZf73J.EaXmY3YIYkoHb425'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defend the servants and interests of a specific deity
+    range:
+      - 81
+      - 90
+    type: text
+    weight: 10
+  - _id: voLcRFjLiKltpMl6
+    _key: '!tables.results!BuoIJU99TpnZf73J.voLcRFjLiKltpMl6'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Defeat/slay all (other than the item and the wielder)
+    range:
+      - 91
+      - 95
+    type: text
+    weight: 5
+  - _id: pVVzoTi6HWGB5h4b
+    _key: '!tables.results!BuoIJU99TpnZf73J.pVVzoTi6HWGB5h4b'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Ego +2</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Choose one
+    range:
+      - 96
+      - 100
+    type: text
+    weight: 5
+sort: 0

@@ -2,10 +2,9 @@ _id: RdxNHFjg9vhXma5p
 _key: '!tables!RdxNHFjg9vhXma5p'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Belt
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!RdxNHFjg9vhXma5p.pCk4HihSRkYtmx3R'
     _stats:
       coreVersion: '13.346'
-    description: Merform Belt
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Merform Belt
     range:
       - 1
       - 12
@@ -24,41 +23,52 @@ results:
     _key: '!tables.results!RdxNHFjg9vhXma5p.RMwaBkyIAqTOCHVF'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Giant Strength +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.fgf3caghH3ca4edJ
+    img: icons/svg/d20-black.svg
+    name: Belt of Giant Strength +6
     range:
       - 13
       - 30
-    type: text
+    type: document
     weight: 18
   - _id: lPbsHJI3wx5yuv0g
     _key: '!tables.results!RdxNHFjg9vhXma5p.lPbsHJI3wx5yuv0g'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Incredible Dexterity +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.zn5a55rPoW9DSJOc
+    img: icons/svg/d20-black.svg
+    name: Belt of Incredible Dexterity +6
     range:
       - 31
       - 48
-    type: text
+    type: document
     weight: 18
   - _id: gyDEEmBfnzNdXRiE
     _key: '!tables.results!RdxNHFjg9vhXma5p.gyDEEmBfnzNdXRiE'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Mighty Constitution +6
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.T42Wv6W7rnwfobSt
+    img: icons/svg/d20-black.svg
+    name: Belt of Mighty Constitution +6
     range:
       - 49
       - 66
-    type: text
+    type: document
     weight: 18
   - _id: 4K1uEA2HjMIczZMY
     _key: '!tables.results!RdxNHFjg9vhXma5p.4K1uEA2HjMIczZMY'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Physical Might +4
-    name: ''
+    description: >-
+      <p>@UUID[Compendium.pf1.items.Item.1hPPkMMfEuJha8YB]{Belt of Physical
+      Might +4 (Str &amp;
+      Dex)}</p><p>@UUID[Compendium.pf1.items.Item.rHC8HqwEHd87itWE]{Belt of
+      Physical Might +4 (Dex &amp;
+      Con)}</p><p>@UUID[Compendium.pf1.items.Item.bOySfOOLWNtGZFDb]{Belt of
+      Physical Might +4 (Str &amp; Con)}</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Belt of Physical Might +4
     range:
       - 67
       - 88
@@ -68,8 +78,8 @@ results:
     _key: '!tables.results!RdxNHFjg9vhXma5p.NmDOJxpmGYVl4DNW'
     _stats:
       coreVersion: '13.346'
-    description: Belt of Mighty Hurling, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Belt of Mighty Hurling, Greater
     range:
       - 89
       - 100

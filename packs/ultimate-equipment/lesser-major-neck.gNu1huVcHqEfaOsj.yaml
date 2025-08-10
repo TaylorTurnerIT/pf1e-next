@@ -2,10 +2,9 @@ _id: gNu1huVcHqEfaOsj
 _key: '!tables!gNu1huVcHqEfaOsj'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Neck
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!gNu1huVcHqEfaOsj.7JLPnWOMq3v7kZhm'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Natural Armor +4
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.RCfZR9SG7jgJXfRl
+    img: icons/svg/d20-black.svg
+    name: Amulet of Natural Armor +4
     range:
       - 1
       - 18
-    type: text
+    type: document
     weight: 18
   - _id: BTeLvD7V8Ax4Na9u
     _key: '!tables.results!gNu1huVcHqEfaOsj.BTeLvD7V8Ax4Na9u'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Proof Against Detection and Location
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Proof Against Detection and Location
     range:
       - 19
       - 35
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!gNu1huVcHqEfaOsj.WEHTVVN85DK8ZQ9V'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Bullet Protection +5
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Bullet Protection +5
     range:
       - 36
       - 49
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!gNu1huVcHqEfaOsj.c8Ks0SeGBQpnNynb'
     _stats:
       coreVersion: '13.346'
-    description: Scarab of Protection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Scarab of Protection
     range:
       - 50
       - 67
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!gNu1huVcHqEfaOsj.KxoZ8IcGQZqKPOrH'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Netted Stars
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Netted Stars
     range:
       - 68
       - 82
@@ -68,11 +68,12 @@ results:
     _key: '!tables.results!gNu1huVcHqEfaOsj.FPMsfoFeWNncWlgE'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Mighty Fists +3
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.CI3CpcXYVz080fLG
+    img: icons/svg/d20-black.svg
+    name: Amulet of Mighty Fists +3
     range:
       - 83
       - 100
-    type: text
+    type: document
     weight: 18
 sort: 0

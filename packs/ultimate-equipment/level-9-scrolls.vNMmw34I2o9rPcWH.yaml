@@ -1,0 +1,59 @@
+_id: vNMmw34I2o9rPcWH
+_key: '!tables!vNMmw34I2o9rPcWH'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 9 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!vNMmw34I2o9rPcWH.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.h3hFNWWe5joG5W2N
+    img: icons/svg/d20-black.svg
+    name: Common Level 9 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!vNMmw34I2o9rPcWH.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.m03d1an1Uhp0zKut
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 9 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!vNMmw34I2o9rPcWH.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.D8W4UZx3cuuZGhqB
+    img: icons/svg/d20-black.svg
+    name: Common Level 9 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!vNMmw34I2o9rPcWH.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.d0uZrVr8nAkYn0Ph
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 9 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

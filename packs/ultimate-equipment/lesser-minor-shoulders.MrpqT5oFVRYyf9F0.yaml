@@ -2,10 +2,9 @@ _id: MrpqT5oFVRYyf9F0
 _key: '!tables!MrpqT5oFVRYyf9F0'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Shoulders
 replacement: true
 results:
@@ -13,9 +12,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.Vxu6yoaHdFCkuCU7'
     _stats:
       coreVersion: '13.346'
-    description: Catching Cape
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Catching Cape
     range:
       - 1
       - 6
@@ -25,9 +23,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.ZORRWRLt3brOQm2b'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Human Guise
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of Human Guise
     range:
       - 7
       - 10
@@ -37,21 +34,20 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.AKgUXkUsikpyYjV5'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Resistance +1
+    documentUuid: Compendium.pf1.items.Item.MrxwYWWezbJTZLog
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of Resistance +1
     range:
       - 11
       - 30
-    type: text
+    type: document
     weight: 20
   - _id: PT5necSLlfRHehp0
     _key: '!tables.results!MrpqT5oFVRYyf9F0.PT5necSLlfRHehp0'
     _stats:
       coreVersion: '13.346'
-    description: Muleback Cords
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Muleback Cords
     range:
       - 31
       - 36
@@ -61,9 +57,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.ABFwKF11yy18mmxH'
     _stats:
       coreVersion: '13.346'
-    description: Shawl of Life-Keeping
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Shawl of Life-Keeping
     range:
       - 37
       - 38
@@ -73,9 +68,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.1LvTurDbM1xKVMas'
     _stats:
       coreVersion: '13.346'
-    description: Shield Cloak
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Shield Cloak
     range:
       - 39
       - 44
@@ -85,9 +79,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.2HVFjNYfRzkBMJQl'
     _stats:
       coreVersion: '13.346'
-    description: Quickchange Cloak
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Quickchange Cloak
     range:
       - 45
       - 50
@@ -97,9 +90,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.2V0oGmhAvzxHOspW'
     _stats:
       coreVersion: '13.346'
-    description: Cowardly Crouching Cloak
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cowardly Crouching Cloak
     range:
       - 51
       - 56
@@ -109,21 +101,20 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.LdOecEHQmJYTb4gH'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Elvenkind
+    documentUuid: Compendium.pf1.items.Item.HSF0j88RR9JeTaJi
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of Elvenkind
     range:
       - 57
       - 74
-    type: text
+    type: document
     weight: 18
   - _id: f6aO90tdvRgfR5I4
     _key: '!tables.results!MrpqT5oFVRYyf9F0.f6aO90tdvRgfR5I4'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of the Hedge Wizard
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of the Hedge Wizard
     range:
       - 75
       - 80
@@ -133,9 +124,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.27n2PxvVlTtbcJ4C'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Fiery Vanishing
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of Fiery Vanishing
     range:
       - 81
       - 85
@@ -145,9 +135,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.31iOMGoZ2QkBCZbD'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Fangs
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cloak of Fangs
     range:
       - 86
       - 94
@@ -157,9 +146,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.Z3Ekp227WMGmZERv'
     _stats:
       coreVersion: '13.346'
-    description: Pauldrons of the Serpent
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Pauldrons of the Serpent
     range:
       - 95
       - 97
@@ -169,9 +157,8 @@ results:
     _key: '!tables.results!MrpqT5oFVRYyf9F0.NKHHyCXnmcoCEmum'
     _stats:
       coreVersion: '13.346'
-    description: Stonemist Cloak
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Stonemist Cloak
     range:
       - 98
       - 100

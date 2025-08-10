@@ -1,0 +1,82 @@
+_id: uNK9aTGcjG4Zra2i
+_key: '!tables!uNK9aTGcjG4Zra2i'
+_stats:
+  coreVersion: '13.346'
+description: >-
+  <p>The three varieties of intermittent functioning items all function
+  perfectly as intended - at least some of the time. The three varieties are
+  unreliable, dependent, and uncontrolled items.</p>
+displayRoll: true
+formula: 1d3
+img: icons/svg/d20-black.svg
+name: Cursed Intermittent Functioning
+replacement: true
+results:
+  - _id: ABPJ50ZrFleT2RT3
+    _key: '!tables.results!uNK9aTGcjG4Zra2i.ABPJ50ZrFleT2RT3'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>Each time the item is activated, there is a 5% chance (01–05 on d%)
+      [[1d100]] that it does not function.</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Unreliable
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: F3H6YlvEHYp80y0y
+    _key: '!tables.results!uNK9aTGcjG4Zra2i.F3H6YlvEHYp80y0y'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 'Dependent on:'
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: FyJmfhvG7uwg7JfU
+    _key: '!tables.results!uNK9aTGcjG4Zra2i.FyJmfhvG7uwg7JfU'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.vFm0iYrZryNMz2BY
+    img: icons/svg/d20-black.svg
+    name: Cursed Dependent Situations
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: qk1yJaSzbqkLMq0q
+    _key: '!tables.results!uNK9aTGcjG4Zra2i.qk1yJaSzbqkLMq0q'
+    _stats:
+      coreVersion: '13.346'
+    description: >-
+      <p>An uncontrolled item occasionally activates at random times. Roll d%
+      every day. On a result of 01–05, the item activates at some random point
+      during that day. [[1d100]]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Uncontrolled
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: uI5TzDAj2ErvyFJp
+    _key: '!tables.results!uNK9aTGcjG4Zra2i.uI5TzDAj2ErvyFJp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 'Choose One:'
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+sort: 0

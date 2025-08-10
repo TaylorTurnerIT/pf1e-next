@@ -2,10 +2,9 @@ _id: IgCCQBQKWsqRHdzc
 _key: '!tables!IgCCQBQKWsqRHdzc'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Medium Staff
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.DOZjCLwzcJOQq3KC'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Fire
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Fire
     range:
       - 1
       - 11
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.v8uGix966YrW2Iuo'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Courage
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Courage
     range:
       - 12
       - 21
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.7Zz68sZUugDtLXmK'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Belittling
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Belittling
     range:
       - 22
       - 29
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.0YmhAXLmYl5lGvOL'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Feast and Famine
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Feast and Famine
     range:
       - 30
       - 38
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.RVDe0o2PkGiMrAyq'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Rigor
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Rigor
     range:
       - 39
       - 49
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.7Rq85nwBy0dmdh5a'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Swarming Insects
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Swarming Insects
     range:
       - 50
       - 60
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.B1RUl1sxKer5yIFu'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Authority
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Authority
     range:
       - 61
       - 68
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.VJfvrW6zsUMEkJwY'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Radiance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Radiance
     range:
       - 69
       - 81
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.iVkhO2kCzh3fLSXW'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Size Alteration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Size Alteration
     range:
       - 82
       - 92
@@ -112,11 +111,23 @@ results:
     _key: '!tables.results!IgCCQBQKWsqRHdzc.rlaiOdlFe7komC4u'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Journeys
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Journeys
     range:
       - 93
       - 100
     type: text
     weight: 8
+  - _id: CvNnaOcXWKioXoQ3
+    _key: '!tables.results!IgCCQBQKWsqRHdzc.CvNnaOcXWKioXoQ3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l66PSVjGoriHal94
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Staff
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

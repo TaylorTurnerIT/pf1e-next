@@ -2,10 +2,9 @@ _id: DcS9DCq2sDXm5Qwl
 _key: '!tables!DcS9DCq2sDXm5Qwl'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Shoulders
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.aBdF7VWUlcZ88ata'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Displacement, Major
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of Displacement, Major
     range:
       - 1
       - 15
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.PVZ59SyDN771Y87v'
     _stats:
       coreVersion: '13.346'
-    description: Wings of Flying
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Wings of Flying
     range:
       - 16
       - 35
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.NKFd1AN3vktR62fr'
     _stats:
       coreVersion: '13.346'
-    description: Cloak of Etherealness
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Cloak of Etherealness
     range:
       - 36
       - 55
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.vLnMbKrrIpdlbe0d'
     _stats:
       coreVersion: '13.346'
-    description: Wings of the Gargoyle
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Wings of the Gargoyle
     range:
       - 56
       - 80
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!DcS9DCq2sDXm5Qwl.8LGoiUqOlt61u1ZB'
     _stats:
       coreVersion: '13.346'
-    description: Wyvern Cloak
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Wyvern Cloak
     range:
       - 81
       - 100

@@ -1,0 +1,651 @@
+_id: dzHZplg5fjK40rzq
+_key: '!tables!dzHZplg5fjK40rzq'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Weapon
+replacement: true
+results:
+  - _id: jORx9cmVNFFjEo9u
+    _key: '!tables.results!dzHZplg5fjK40rzq.jORx9cmVNFFjEo9u'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.KtgSPHGqIRTwhwZM
+    img: systems/pf1/icons/items/weapons/sword-bastard.PNG
+    name: Bastard Sword
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: v32u1nS40WLhdTZc
+    _key: '!tables.results!dzHZplg5fjK40rzq.v32u1nS40WLhdTZc'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.JIljkqPWhmvAPYbI
+    img: systems/pf1/icons/items/weapons/battleaxe.PNG
+    name: Battle Axe
+    range:
+      - 2
+      - 5
+    type: document
+    weight: 4
+  - _id: sp60KA4Ol5iRqmu0
+    _key: '!tables.results!dzHZplg5fjK40rzq.sp60KA4Ol5iRqmu0'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.kBfgnl7ccM6QLCcH
+    img: icons/weapons/thrown/bolas-stone.webp
+    name: Bolas
+    range:
+      - 6
+      - 6
+    type: document
+    weight: 1
+  - _id: 5ijj2Rg5wvPPeJUA
+    _key: '!tables.results!dzHZplg5fjK40rzq.5ijj2Rg5wvPPeJUA'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.vu3N4zCRDTUJ5FW4
+    img: systems/pf1/icons/items/weapons/club.PNG
+    name: Club
+    range:
+      - 7
+      - 8
+    type: document
+    weight: 2
+  - _id: FnY2G7JElJBS24eZ
+    _key: '!tables.results!dzHZplg5fjK40rzq.FnY2G7JElJBS24eZ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.msTiRxZVnecbPCA8
+    img: systems/pf1/icons/items/weapons/longbow.PNG
+    name: Composite Longbow
+    range:
+      - 9
+      - 10
+    type: document
+    weight: 2
+  - _id: IQ3lnoRVtXDPqV5g
+    _key: '!tables.results!dzHZplg5fjK40rzq.IQ3lnoRVtXDPqV5g'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.GGS4thGbUH5eKndT
+    img: systems/pf1/icons/items/weapons/shortbow.PNG
+    name: Composite Shortbow
+    range:
+      - 11
+      - 12
+    type: document
+    weight: 2
+  - _id: eshxP6DBfSZRVMrF
+    _key: '!tables.results!dzHZplg5fjK40rzq.eshxP6DBfSZRVMrF'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
+    img: systems/pf1/icons/items/weapons/dagger.PNG
+    name: Dagger
+    range:
+      - 13
+      - 16
+    type: document
+    weight: 4
+  - _id: 5nteScCKOKwAIGd3
+    _key: '!tables.results!dzHZplg5fjK40rzq.5nteScCKOKwAIGd3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.mCwwHo32SU7kjGyu
+    img: systems/pf1/icons/items/weapons/dart.png
+    name: Dart
+    range:
+      - 17
+      - 17
+    type: document
+    weight: 1
+  - _id: YGdKR4XkoEDe9L8U
+    _key: '!tables.results!dzHZplg5fjK40rzq.YGdKR4XkoEDe9L8U'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.NVmHsonsX3jF4ZUi
+    img: systems/pf1/icons/items/weapons/waraxe-dwarven.PNG
+    name: Dwarven Waraxe
+    range:
+      - 18
+      - 18
+    type: document
+    weight: 1
+  - _id: EaO3aWi3RqNSPOuN
+    _key: '!tables.results!dzHZplg5fjK40rzq.EaO3aWi3RqNSPOuN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.v8Ee5Iagp62xsUQZ
+    img: systems/pf1/icons/items/weapons/falchion.PNG
+    name: Falchion
+    range:
+      - 19
+      - 19
+    type: document
+    weight: 1
+  - _id: o40Cxf7NOJWrB02l
+    _key: '!tables.results!dzHZplg5fjK40rzq.o40Cxf7NOJWrB02l'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.IdkQOHJcRMq1Rm1r
+    img: systems/pf1/icons/items/weapons/gauntlet.png
+    name: Gauntlet
+    range:
+      - 20
+      - 20
+    type: document
+    weight: 1
+  - _id: mAztwLMYBj6U0GnQ
+    _key: '!tables.results!dzHZplg5fjK40rzq.mAztwLMYBj6U0GnQ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.wKIv4yCj8L3ADceU
+    img: systems/pf1/icons/items/weapons/glaive.png
+    name: Glaive
+    range:
+      - 21
+      - 21
+    type: document
+    weight: 1
+  - _id: c5P9KCawDVKR8aGn
+    _key: '!tables.results!dzHZplg5fjK40rzq.c5P9KCawDVKR8aGn'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Wx22UaMqWgCrYi7r
+    img: systems/pf1/icons/items/weapons/greataxe.png
+    name: Greataxe
+    range:
+      - 22
+      - 24
+    type: document
+    weight: 3
+  - _id: aqLZcZpZ09uwuUN4
+    _key: '!tables.results!dzHZplg5fjK40rzq.aqLZcZpZ09uwuUN4'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.vA4IZffRD0XvqXnh
+    img: icons/weapons/clubs/club-simple-barbed-grey.webp
+    name: Greatclub
+    range:
+      - 25
+      - 25
+    type: document
+    weight: 1
+  - _id: y5UZiDlGE5LoW1fa
+    _key: '!tables.results!dzHZplg5fjK40rzq.y5UZiDlGE5LoW1fa'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.oyUApQSVsAqzyjdz
+    img: systems/pf1/icons/items/weapons/greatsword.PNG
+    name: Greatsword
+    range:
+      - 26
+      - 28
+    type: document
+    weight: 3
+  - _id: kJSKlFLkpPjIgaRn
+    _key: '!tables.results!dzHZplg5fjK40rzq.kJSKlFLkpPjIgaRn'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.zLdHrDEnRQGbZJrv
+    img: systems/pf1/icons/items/weapons/halberd.PNG
+    name: Halberd
+    range:
+      - 29
+      - 29
+    type: document
+    weight: 1
+  - _id: 3mFTVs1b9aXfImro
+    _key: '!tables.results!dzHZplg5fjK40rzq.3mFTVs1b9aXfImro'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
+    img: systems/pf1/icons/items/weapons/handaxe.png
+    name: Handaxe
+    range:
+      - 30
+      - 30
+    type: document
+    weight: 1
+  - _id: JKfpdv2FKFb6RgVG
+    _key: '!tables.results!dzHZplg5fjK40rzq.JKfpdv2FKFb6RgVG'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
+    img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
+    name: Heavy Crossbow
+    range:
+      - 31
+      - 33
+    type: document
+    weight: 3
+  - _id: Hc16aKgi3UqX4Khg
+    _key: '!tables.results!dzHZplg5fjK40rzq.Hc16aKgi3UqX4Khg'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.IfotwHH89d60H3pR
+    img: systems/pf1/icons/items/weapons/flail-heavy.png
+    name: Heavy Flail
+    range:
+      - 34
+      - 34
+    type: document
+    weight: 1
+  - _id: WUoJ7GbRtgz5BsLP
+    _key: '!tables.results!dzHZplg5fjK40rzq.WUoJ7GbRtgz5BsLP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.AbmnL8ilLH6r95Oa
+    img: systems/pf1/icons/items/weapons/mace-heavy.PNG
+    name: Heavy Mace
+    range:
+      - 35
+      - 35
+    type: document
+    weight: 1
+  - _id: bdyTIFbfedPnEt5e
+    _key: '!tables.results!dzHZplg5fjK40rzq.bdyTIFbfedPnEt5e'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.wuW25pHWYQGW81jL
+    img: systems/pf1/icons/items/weapons/lance.PNG
+    name: Lance
+    range:
+      - 36
+      - 37
+    type: document
+    weight: 2
+  - _id: mN8x2k6TONYqHhOR
+    _key: '!tables.results!dzHZplg5fjK40rzq.mN8x2k6TONYqHhOR'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
+    img: systems/pf1/icons/items/weapons/crossbow-light.PNG
+    name: Light Crossbow
+    range:
+      - 38
+      - 40
+    type: document
+    weight: 3
+  - _id: F5WoE0rEa8lylaZZ
+    _key: '!tables.results!dzHZplg5fjK40rzq.F5WoE0rEa8lylaZZ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.BcY8IkVwo2hXC6ND
+    img: systems/pf1/icons/items/weapons/flail-light.PNG
+    name: Light Flail
+    range:
+      - 41
+      - 41
+    type: document
+    weight: 1
+  - _id: eHZTQ359sp6hqRpB
+    _key: '!tables.results!dzHZplg5fjK40rzq.eHZTQ359sp6hqRpB'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Dwk80eD0rB93lPnN
+    img: systems/pf1/icons/items/weapons/hammer-light.PNG
+    name: Light Hammer
+    range:
+      - 42
+      - 42
+    type: document
+    weight: 1
+  - _id: EN1ykuv8tZRDBnCT
+    _key: '!tables.results!dzHZplg5fjK40rzq.EN1ykuv8tZRDBnCT'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Yeli1JRCgnmVyhWT
+    img: systems/pf1/icons/items/weapons/mace-light.png
+    name: Light Mace
+    range:
+      - 43
+      - 44
+    type: document
+    weight: 2
+  - _id: T3Qq7xqVVRCHw4KS
+    _key: '!tables.results!dzHZplg5fjK40rzq.T3Qq7xqVVRCHw4KS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.dSvOrS64ClyN9isO
+    img: systems/pf1/icons/items/weapons/pick-light.PNG
+    name: Light Pick
+    range:
+      - 45
+      - 45
+    type: document
+    weight: 1
+  - _id: vpD7ee1BUvUwycBS
+    _key: '!tables.results!dzHZplg5fjK40rzq.vpD7ee1BUvUwycBS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.PqJih70EG2A1XNGf
+    img: systems/pf1/icons/items/weapons/longbow.PNG
+    name: Longbow
+    range:
+      - 46
+      - 49
+    type: document
+    weight: 4
+  - _id: uKkBeiUp6Ga6ZdsJ
+    _key: '!tables.results!dzHZplg5fjK40rzq.uKkBeiUp6Ga6ZdsJ'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.awNlvqmRM1TZRVR9
+    img: systems/pf1/icons/items/weapons/longspear.PNG
+    name: Longspear
+    range:
+      - 50
+      - 51
+    type: document
+    weight: 2
+  - _id: ORub7ypiuDlCxpPH
+    _key: '!tables.results!dzHZplg5fjK40rzq.ORub7ypiuDlCxpPH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.zWRlna42PMJVX6un
+    img: systems/pf1/icons/items/weapons/longsword.png
+    name: Longsword
+    range:
+      - 52
+      - 58
+    type: document
+    weight: 7
+  - _id: KSvH1t3hXt77x3sH
+    _key: '!tables.results!dzHZplg5fjK40rzq.KSvH1t3hXt77x3sH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.FADCspPM6J4xZ2Fi
+    img: systems/pf1/icons/items/weapons/morningstar.PNG
+    name: Morningstar
+    range:
+      - 59
+      - 60
+    type: document
+    weight: 2
+  - _id: SA2BwAPLUUvN3TBy
+    _key: '!tables.results!dzHZplg5fjK40rzq.SA2BwAPLUUvN3TBy'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Kn9rGMb1KReqJhc1
+    img: systems/pf1/icons/items/weapons/nunchaku.png
+    name: Nunchaku
+    range:
+      - 61
+      - 61
+    type: document
+    weight: 1
+  - _id: jmTfKXgDkc0d5j4T
+    _key: '!tables.results!dzHZplg5fjK40rzq.jmTfKXgDkc0d5j4T'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.6eAg4BT0RM8tfyUN
+    img: systems/pf1/icons/items/weapons/quarterstaff.png
+    name: Quarterstaff
+    range:
+      - 62
+      - 63
+    type: document
+    weight: 2
+  - _id: QNoFjbiQmMRyzw9p
+    _key: '!tables.results!dzHZplg5fjK40rzq.QNoFjbiQmMRyzw9p'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
+    img: systems/pf1/icons/items/weapons/rapier.PNG
+    name: Rapier
+    range:
+      - 64
+      - 65
+    type: document
+    weight: 2
+  - _id: CmCr2TO3b86rKTem
+    _key: '!tables.results!dzHZplg5fjK40rzq.CmCr2TO3b86rKTem'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.2aof2pUTrlWL3F5d
+    img: systems/pf1/icons/items/weapons/sai.png
+    name: Sai
+    range:
+      - 66
+      - 66
+    type: document
+    weight: 1
+  - _id: 7StTYxs5YgV3pnnv
+    _key: '!tables.results!dzHZplg5fjK40rzq.7StTYxs5YgV3pnnv'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.mkwz0g7RwRwWkFkN
+    img: systems/pf1/icons/items/weapons/sap.png
+    name: Sap
+    range:
+      - 67
+      - 67
+    type: document
+    weight: 1
+  - _id: 6dYGNFj6Ug7ZMdxN
+    _key: '!tables.results!dzHZplg5fjK40rzq.6dYGNFj6Ug7ZMdxN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
+    img: systems/pf1/icons/items/weapons/scimitar.PNG
+    name: Scimitar
+    range:
+      - 68
+      - 68
+    type: document
+    weight: 1
+  - _id: onjJeGqaO3YmcS5Q
+    _key: '!tables.results!dzHZplg5fjK40rzq.onjJeGqaO3YmcS5Q'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.dgmR0QtZF8vePzcz
+    img: systems/pf1/icons/items/weapons/scythe.PNG
+    name: Scythe
+    range:
+      - 69
+      - 69
+    type: document
+    weight: 1
+  - _id: aUSLRBsmdVm1TySH
+    _key: '!tables.results!dzHZplg5fjK40rzq.aUSLRBsmdVm1TySH'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.Ata6ajiY9wuAnBLB
+    img: systems/pf1/icons/items/weapons/shortbow.PNG
+    name: Shortbow
+    range:
+      - 70
+      - 73
+    type: document
+    weight: 4
+  - _id: cNSDo0LfVHKvVcJV
+    _key: '!tables.results!dzHZplg5fjK40rzq.cNSDo0LfVHKvVcJV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
+    img: systems/pf1/icons/items/weapons/shortspear.PNG
+    name: Shortspear
+    range:
+      - 74
+      - 75
+    type: document
+    weight: 2
+  - _id: FXlsXY05KCZbeOio
+    _key: '!tables.results!dzHZplg5fjK40rzq.FXlsXY05KCZbeOio'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.05rD6YP5sVSrKY28
+    img: systems/pf1/icons/items/weapons/sword-short.PNG
+    name: Shortsword
+    range:
+      - 76
+      - 80
+    type: document
+    weight: 5
+  - _id: hscI6239LIqWGBaa
+    _key: '!tables.results!dzHZplg5fjK40rzq.hscI6239LIqWGBaa'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.42M7kFLkyccrj1uf
+    img: systems/pf1/icons/items/weapons/shuriken.png
+    name: Shuriken
+    range:
+      - 81
+      - 81
+    type: document
+    weight: 1
+  - _id: f9szWBhmiEbwk38R
+    _key: '!tables.results!dzHZplg5fjK40rzq.f9szWBhmiEbwk38R'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.oAb9EXEzaLRGfYxL
+    img: systems/pf1/icons/items/weapons/sickle.png
+    name: Sickle
+    range:
+      - 82
+      - 82
+    type: document
+    weight: 1
+  - _id: OzSI83RIa7IoRaYV
+    _key: '!tables.results!dzHZplg5fjK40rzq.OzSI83RIa7IoRaYV'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.cJV7OBm9KiF2WWiu
+    img: systems/pf1/icons/items/weapons/sling.png
+    name: Sling
+    range:
+      - 83
+      - 84
+    type: document
+    weight: 2
+  - _id: CI07LFiZ43GjLPcg
+    _key: '!tables.results!dzHZplg5fjK40rzq.CI07LFiZ43GjLPcg'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.s0LFk8Jk5CsgOj7V
+    img: systems/pf1/icons/items/weapons/spear.png
+    name: Spear
+    range:
+      - 85
+      - 87
+    type: document
+    weight: 3
+  - _id: 9bkVIg2kUGPvcyPf
+    _key: '!tables.results!dzHZplg5fjK40rzq.9bkVIg2kUGPvcyPf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.2mw29eyL5mzZgKqR
+    img: systems/pf1/icons/items/weapons/trident.PNG
+    name: Trident
+    range:
+      - 88
+      - 88
+    type: document
+    weight: 1
+  - _id: dp2WcqXLM9LThv6N
+    _key: '!tables.results!dzHZplg5fjK40rzq.dp2WcqXLM9LThv6N'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.pCFqtR5WrJmeZnDF
+    img: systems/pf1/icons/items/weapons/warhammer.png
+    name: Warhammer
+    range:
+      - 89
+      - 91
+    type: document
+    weight: 3
+  - _id: sucR6jHcq0NG48FN
+    _key: '!tables.results!dzHZplg5fjK40rzq.sucR6jHcq0NG48FN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.OPTlPwKg2NyQAjhe
+    img: systems/pf1/icons/items/weapons/whip.png
+    name: Whip
+    range:
+      - 92
+      - 92
+    type: document
+    weight: 1
+  - _id: ZKnShse0Zf4zoAGA
+    _key: '!tables.results!dzHZplg5fjK40rzq.ZKnShse0Zf4zoAGA'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other light melee weapon
+    range:
+      - 93
+      - 94
+    type: text
+    weight: 2
+  - _id: nECka4xkCco3p0NK
+    _key: '!tables.results!dzHZplg5fjK40rzq.nECka4xkCco3p0NK'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other one-handed melee weapon
+    range:
+      - 95
+      - 96
+    type: text
+    weight: 2
+  - _id: OhaHNxn8XUSRZLWc
+    _key: '!tables.results!dzHZplg5fjK40rzq.OhaHNxn8XUSRZLWc'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other two-handed melee weapon
+    range:
+      - 97
+      - 98
+    type: text
+    weight: 2
+  - _id: XZaF6R1pwrDB24aE
+    _key: '!tables.results!dzHZplg5fjK40rzq.XZaF6R1pwrDB24aE'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>GM's choice</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Other ranged weapon
+    range:
+      - 99
+      - 100
+    type: text
+    weight: 2
+  - _id: 0WaiGcDCTD5nFmdS
+    _key: '!tables.results!dzHZplg5fjK40rzq.0WaiGcDCTD5nFmdS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.U98fydVBEWj3CRFC
+    img: icons/svg/d20-black.svg
+    name: Special Materials
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
+  - _id: bGcFqKm5V9n6AJqj
+    _key: '!tables.results!dzHZplg5fjK40rzq.bGcFqKm5V9n6AJqj'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.cy7W7WdIgvTzjiWC
+    img: icons/svg/d20-black.svg
+    name: Special Qualities
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
+sort: 0

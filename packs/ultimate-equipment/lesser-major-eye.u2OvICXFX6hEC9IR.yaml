@@ -2,10 +2,9 @@ _id: u2OvICXFX6hEC9IR
 _key: '!tables!u2OvICXFX6hEC9IR'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Eye
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!u2OvICXFX6hEC9IR.Fu7k5QlbOHl2544n'
     _stats:
       coreVersion: '13.346'
-    description: Eyes of Eyebite
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Eyes of Eyebite
     range:
       - 1
       - 60
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!u2OvICXFX6hEC9IR.dBCAM2mUBfCiA9UD'
     _stats:
       coreVersion: '13.346'
-    description: Sniper Goggles, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sniper Goggles, Greater
     range:
       - 61
       - 100

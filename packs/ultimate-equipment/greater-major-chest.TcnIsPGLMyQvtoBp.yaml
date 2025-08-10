@@ -2,10 +2,9 @@ _id: TcnIsPGLMyQvtoBp
 _key: '!tables!TcnIsPGLMyQvtoBp'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Chest
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!TcnIsPGLMyQvtoBp.gVIObwxCm6XxG9AL'
     _stats:
       coreVersion: '13.346'
-    description: Merciful Baldric
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Merciful Baldric
     range:
       - 1
       - 35
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!TcnIsPGLMyQvtoBp.WsRHBLxfgbMZz0uz'
     _stats:
       coreVersion: '13.346'
-    description: Mantle of Faith
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mantle of Faith
     range:
       - 36
       - 70
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!TcnIsPGLMyQvtoBp.CwWPDD35LSB4lLsS'
     _stats:
       coreVersion: '13.346'
-    description: Mantle of Spell Resistance
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mantle of Spell Resistance
     range:
       - 71
       - 100

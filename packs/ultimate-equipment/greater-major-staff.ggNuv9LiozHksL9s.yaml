@@ -2,10 +2,9 @@ _id: ggNuv9LiozHksL9s
 _key: '!tables!ggNuv9LiozHksL9s'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Staff
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.ttPxbKNOptGYM3r0'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Illumination
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Illumination
     range:
       - 1
       - 4
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.QHFb83Nip40iDfo0'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Obstacles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Obstacles
     range:
       - 5
       - 7
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.DMSySUwb4651lHNR'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Heaven and Earth
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Heaven and Earth
     range:
       - 8
       - 10
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.7tSBOH3A29D25yoR'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Travel
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Travel
     range:
       - 11
       - 13
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.xqyhLhZHxQVDrnvh'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Hoarding
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Hoarding
     range:
       - 14
       - 16
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.yYeTDeF8PuxxfG1M'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Traps
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Traps
     range:
       - 17
       - 19
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.F6Vnw3BaYbhANFR8'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Many Rays
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Many Rays
     range:
       - 20
       - 22
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.DGzHeZymwAdZPxn4'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Mithral Might
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Mithral Might
     range:
       - 23
       - 25
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.DJq0k7Xj6e1pRtwQ'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Defense
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Defense
     range:
       - 26
       - 29
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.VUHnz9Hwjs9fD9AR'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Planes
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Planes
     range:
       - 30
       - 32
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.I2PDjqJnFBeYIVtB'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Hungry Shadows
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Hungry Shadows
     range:
       - 33
       - 35
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.yR6RTiIg2kmxtond'
     _stats:
       coreVersion: '13.346'
-    description: Dragon Staff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dragon Staff
     range:
       - 36
       - 38
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.9C9o4B9S7KHcyCEW'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Slumber
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Slumber
     range:
       - 39
       - 41
@@ -156,8 +155,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.fWvJmbX57RnOvXvB'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Abjuration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Abjuration
     range:
       - 42
       - 46
@@ -167,8 +166,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.ICFmFvWepqJqCBcR'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Conjuration
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Conjuration
     range:
       - 47
       - 51
@@ -178,8 +177,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.OK6iKiFHw5ZfchZm'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Divination
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Divination
     range:
       - 52
       - 56
@@ -189,8 +188,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.dpyENIpJonqDJuuK'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Enchantment
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Enchantment
     range:
       - 57
       - 61
@@ -200,8 +199,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.Q47Sjmmqi0x36p0B'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Evocation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Evocation
     range:
       - 62
       - 66
@@ -211,8 +210,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.U6P9d7pGNduJrggd'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Illusion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Illusion
     range:
       - 67
       - 71
@@ -222,8 +221,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.ApaDWe2MCITlQqG7'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Necromancy
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Necromancy
     range:
       - 72
       - 76
@@ -233,8 +232,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.IbGz9vjN0ViNocxn'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Transmutation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Transmutation
     range:
       - 77
       - 81
@@ -244,8 +243,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.DHFzQRJCluHd3UN9'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Weather
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Weather
     range:
       - 82
       - 83
@@ -255,8 +254,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.AJWzY8f0kM6lOLqJ'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Earth and Stone
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Earth and Stone
     range:
       - 84
       - 86
@@ -266,8 +265,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.iC9JjIbsboGOU9qk'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Vision
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Vision
     range:
       - 87
       - 88
@@ -277,8 +276,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.2vJQwaZKaPTMXxjs'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Woodlands
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Woodlands
     range:
       - 89
       - 91
@@ -288,8 +287,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.k1Lgh7mvoTNb99l5'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Life
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Life
     range:
       - 92
       - 94
@@ -299,8 +298,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.85FettX9XljMvCVK'
     _stats:
       coreVersion: '13.346'
-    description: Staff of One Hundred Hands
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of One Hundred Hands
     range:
       - 95
       - 95
@@ -310,8 +309,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.2UciKndxLgUSCvT1'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Passage
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Passage
     range:
       - 96
       - 98
@@ -321,8 +320,8 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.iaGgCD7xAyFCWRmW'
     _stats:
       coreVersion: '13.346'
-    description: Staff of the Hierophant
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of the Hierophant
     range:
       - 99
       - 99
@@ -332,11 +331,23 @@ results:
     _key: '!tables.results!ggNuv9LiozHksL9s.533yZEkKZ34fUhF8'
     _stats:
       coreVersion: '13.346'
-    description: Staff of Power
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Staff of Power
     range:
       - 100
       - 100
     type: text
     weight: 1
+  - _id: eatDuloHtFjBniLN
+    _key: '!tables.results!ggNuv9LiozHksL9s.eatDuloHtFjBniLN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.l66PSVjGoriHal94
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Staff
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

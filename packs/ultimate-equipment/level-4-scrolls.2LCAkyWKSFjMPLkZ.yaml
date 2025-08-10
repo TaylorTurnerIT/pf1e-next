@@ -1,0 +1,59 @@
+_id: 2LCAkyWKSFjMPLkZ
+_key: '!tables!2LCAkyWKSFjMPLkZ'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 4 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!2LCAkyWKSFjMPLkZ.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Y7s37fkkSu5iUBcw
+    img: icons/svg/d20-black.svg
+    name: Common Level 4 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!2LCAkyWKSFjMPLkZ.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.DuDxURHlWK4ZXxxx
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 4 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!2LCAkyWKSFjMPLkZ.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RNrVll5rxHRbCQR3
+    img: icons/svg/d20-black.svg
+    name: Common Level 4 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!2LCAkyWKSFjMPLkZ.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.hOcoVeSKaGKtL6JQ
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 4 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

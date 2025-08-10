@@ -1,0 +1,59 @@
+_id: XfAWwh3wqlkk6JUj
+_key: '!tables!XfAWwh3wqlkk6JUj'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Major Scrolls
+replacement: true
+results:
+  - _id: 8oQvWHqsXxJwZET1
+    _key: '!tables.results!XfAWwh3wqlkk6JUj.8oQvWHqsXxJwZET1'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.uCjaXgRTo7vEdCaX
+    img: icons/svg/d20-black.svg
+    name: Level 6 Scrolls
+    range:
+      - 1
+      - 5
+    type: document
+    weight: 5
+  - _id: tEgo1Syiz0zYzfxP
+    _key: '!tables.results!XfAWwh3wqlkk6JUj.tEgo1Syiz0zYzfxP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.LUCRrxmlO45b61z1
+    img: icons/svg/d20-black.svg
+    name: Level 7 Scrolls
+    range:
+      - 6
+      - 35
+    type: document
+    weight: 30
+  - _id: 2glqmpb0I8WNM64m
+    _key: '!tables.results!XfAWwh3wqlkk6JUj.2glqmpb0I8WNM64m'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.LlNwLoKdMr0fM5hQ
+    img: icons/svg/d20-black.svg
+    name: Level 8 Scrolls
+    range:
+      - 36
+      - 70
+    type: document
+    weight: 35
+  - _id: eMi3SF66fO5NeErC
+    _key: '!tables.results!XfAWwh3wqlkk6JUj.eMi3SF66fO5NeErC'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.vNMmw34I2o9rPcWH
+    img: icons/svg/d20-black.svg
+    name: Level 9 Scrolls
+    range:
+      - 71
+      - 100
+    type: document
+    weight: 30
+sort: 0

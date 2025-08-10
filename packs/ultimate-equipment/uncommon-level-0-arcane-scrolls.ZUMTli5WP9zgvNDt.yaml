@@ -2,10 +2,9 @@ _id: ZUMTli5WP9zgvNDt
 _key: '!tables!ZUMTli5WP9zgvNDt'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
-formula: 1d201
-img: icons/svg/d20-grey.svg
+formula: 1d100
+img: icons/svg/d20-black.svg
 name: Uncommon Level 0 Arcane Scrolls
 replacement: true
 results:
@@ -13,144 +12,144 @@ results:
     _key: '!tables.results!ZUMTli5WP9zgvNDt.uUZMCjwk0wcUjG8u'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Arcane Mark
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.n8k4pdmjjg8xuv7l]
     range:
-      - 102
-      - 108
+      - 1
+      - 7
     type: text
     weight: 7
   - _id: nnZXucFBPkI7GGKC
     _key: '!tables.results!ZUMTli5WP9zgvNDt.nnZXucFBPkI7GGKC'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Bleed
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.n390v9tbwxya1tz4]
     range:
-      - 109
-      - 118
+      - 8
+      - 17
     type: text
     weight: 10
   - _id: Pe5tXxxikYE2IozE
     _key: '!tables.results!ZUMTli5WP9zgvNDt.Pe5tXxxikYE2IozE'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Dancing Lights
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.zymaptg3vmnvfvxl]
     range:
-      - 119
-      - 126
+      - 18
+      - 25
     type: text
     weight: 8
   - _id: YN7hNXliYsW7Rhuy
     _key: '!tables.results!ZUMTli5WP9zgvNDt.YN7hNXliYsW7Rhuy'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Detect Poison
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.kgynwswfuj9oo0es]
     range:
-      - 127
-      - 136
+      - 26
+      - 35
     type: text
     weight: 10
   - _id: RiEyA7lbdrDNpLug
     _key: '!tables.results!ZUMTli5WP9zgvNDt.RiEyA7lbdrDNpLug'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Disrupt Undead
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.oyu8efso7sio8arn]
     range:
-      - 137
-      - 143
+      - 36
+      - 42
     type: text
     weight: 7
   - _id: CQQZelLmSp4tegkf
     _key: '!tables.results!ZUMTli5WP9zgvNDt.CQQZelLmSp4tegkf'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Ghost Sound
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mtxqp85izkb20djq]
     range:
-      - 144
-      - 152
+      - 43
+      - 51
     type: text
     weight: 9
   - _id: CF0X89CUnronFiOg
     _key: '!tables.results!ZUMTli5WP9zgvNDt.CF0X89CUnronFiOg'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Message
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.msaqovkgfxi6q8s8]
     range:
-      - 153
-      - 162
+      - 52
+      - 61
     type: text
     weight: 10
   - _id: 6WlYWyq6um79iZok
     _key: '!tables.results!ZUMTli5WP9zgvNDt.6WlYWyq6um79iZok'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Open/Close
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ug7ycubjoxgp7ppc]
     range:
-      - 163
-      - 169
+      - 62
+      - 68
     type: text
     weight: 7
   - _id: bd3CQv4ipATjOv7s
     _key: '!tables.results!ZUMTli5WP9zgvNDt.bd3CQv4ipATjOv7s'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Resistance
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.g8j278xcu2s1zlwy]
     range:
-      - 170
-      - 176
+      - 69
+      - 75
     type: text
     weight: 7
   - _id: eW6WpAz45pKEhbIu
     _key: '!tables.results!ZUMTli5WP9zgvNDt.eW6WpAz45pKEhbIu'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Sift
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.zms7u0g03ogxrvi3]
     range:
-      - 177
-      - 184
+      - 76
+      - 83
     type: text
     weight: 8
   - _id: kY2gm4pefrfuWRD0
     _key: '!tables.results!ZUMTli5WP9zgvNDt.kY2gm4pefrfuWRD0'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spark
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.eg2gwmkpoaqljkzu]
     range:
-      - 185
-      - 193
+      - 84
+      - 92
     type: text
     weight: 9
   - _id: wdA4bLscJwbNSRwh
     _key: '!tables.results!ZUMTli5WP9zgvNDt.wdA4bLscJwbNSRwh'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Unwitting Ally
+    description: <p>Level 0 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ozcg2uihudylm27s]
     range:
-      - 194
-      - 201
+      - 93
+      - 100
     type: text
     weight: 8
 sort: 0

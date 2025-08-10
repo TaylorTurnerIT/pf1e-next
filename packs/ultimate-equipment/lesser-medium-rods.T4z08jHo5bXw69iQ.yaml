@@ -2,10 +2,9 @@ _id: T4z08jHo5bXw69iQ
 _key: '!tables!T4z08jHo5bXw69iQ'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Rods
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.mHu7GOq8asFMrt9s'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Lesser Merciful Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Lesser Merciful Metamagic
     range:
       - 1
       - 1
@@ -24,19 +23,20 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.yqffuZ9KMlCH9PdM'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Lesser Extend Metamagic
-    name: ''
+    documentUuid: RollTable.h9UWUgzqrUn5XTMO
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods (+1 Spell Level)
     range:
       - 2
       - 34
-    type: text
+    type: document
     weight: 33
   - _id: rJilRWErjJYOqwXa
     _key: '!tables.results!T4z08jHo5bXw69iQ.rJilRWErjJYOqwXa'
     _stats:
       coreVersion: '13.346'
-    description: Immovable Rod
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Immovable Rod
     range:
       - 35
       - 49
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.Bk7ddWqINEtVwLk1'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Thunderous Force
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Thunderous Force
     range:
       - 50
       - 59
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.XtoDrr6CAn2Q5jEc'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Merciful Metamagic
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Merciful Metamagic
     range:
       - 60
       - 60
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.DrBH4EZ6MT2ox7aV'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Ice
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Ice
     range:
       - 61
       - 61
@@ -79,19 +79,20 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.UkRRC6Wl3XQTSTJz'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Lesser Thanatopic Metamagic
-    name: ''
+    documentUuid: RollTable.fVtebKXOC6OlBcKl
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods (+2 Spell Level)
     range:
       - 62
       - 71
-    type: text
+    type: document
     weight: 10
   - _id: rnN6u9gOO0q2OnLG
     _key: '!tables.results!T4z08jHo5bXw69iQ.rnN6u9gOO0q2OnLG'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Metal and Mineral Detection
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Metal and Mineral Detection
     range:
       - 72
       - 81
@@ -101,22 +102,71 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.ZWqeCzAwbXmDR8du'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Extend Metamagic
-    name: ''
+    documentUuid: RollTable.h9UWUgzqrUn5XTMO
+    img: icons/svg/d20-black.svg
+    name: Metamagic Rods (+1 Spell Level)
     range:
       - 82
       - 86
-    type: text
+    type: document
     weight: 5
   - _id: gOY7Pwbs2ZO7QYfM
     _key: '!tables.results!T4z08jHo5bXw69iQ.gOY7Pwbs2ZO7QYfM'
     _stats:
       coreVersion: '13.346'
-    description: Rod of Cancellation
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rod of Cancellation
     range:
       - 87
       - 100
     type: text
     weight: 14
+  - _id: yJjXgqeAeZjD3g61
+    _key: '!tables.results!T4z08jHo5bXw69iQ.yJjXgqeAeZjD3g61'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Minor
+    range:
+      - 2
+      - 34
+    type: text
+    weight: 33
+  - _id: dP7dJfacO2f6LTFw
+    _key: '!tables.results!T4z08jHo5bXw69iQ.dP7dJfacO2f6LTFw'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Minor
+    range:
+      - 62
+      - 71
+    type: text
+    weight: 10
+  - _id: x2ivfOqploTlglmA
+    _key: '!tables.results!T4z08jHo5bXw69iQ.x2ivfOqploTlglmA'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Normal
+    range:
+      - 82
+      - 86
+    type: text
+    weight: 5
+  - _id: T5we9yz1omuONgSN
+    _key: '!tables.results!T4z08jHo5bXw69iQ.T5we9yz1omuONgSN'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.wn2kZkcTCULvLaYk
+    img: icons/svg/d20-black.svg
+    name: Special Qualities Ring and Rod
+    range:
+      - 1
+      - 100
+    type: document
+    weight: 100
 sort: 0

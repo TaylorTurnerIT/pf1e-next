@@ -1,0 +1,59 @@
+_id: eTHzYlNr5vyHVy8y
+_key: '!tables!eTHzYlNr5vyHVy8y'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Minor Scrolls
+replacement: true
+results:
+  - _id: 8oQvWHqsXxJwZET1
+    _key: '!tables.results!eTHzYlNr5vyHVy8y.8oQvWHqsXxJwZET1'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.da0GKuUrivXrK899
+    img: icons/svg/d20-black.svg
+    name: Level 0 Scrolls
+    range:
+      - 1
+      - 5
+    type: document
+    weight: 5
+  - _id: tEgo1Syiz0zYzfxP
+    _key: '!tables.results!eTHzYlNr5vyHVy8y.tEgo1Syiz0zYzfxP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.soSk9lHOGWl7OeBe
+    img: icons/svg/d20-black.svg
+    name: Level 1 Scrolls
+    range:
+      - 6
+      - 35
+    type: document
+    weight: 30
+  - _id: 2glqmpb0I8WNM64m
+    _key: '!tables.results!eTHzYlNr5vyHVy8y.2glqmpb0I8WNM64m'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.iptCxmC67IFDT2wl
+    img: icons/svg/d20-black.svg
+    name: Level 2 Scrolls
+    range:
+      - 36
+      - 90
+    type: document
+    weight: 55
+  - _id: n7JrhRkJsWCZdaiK
+    _key: '!tables.results!eTHzYlNr5vyHVy8y.n7JrhRkJsWCZdaiK'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.M2z9rRFkohu8YPWz
+    img: icons/svg/d20-black.svg
+    name: Level 3 Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

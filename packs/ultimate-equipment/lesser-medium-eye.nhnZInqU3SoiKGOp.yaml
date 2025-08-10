@@ -2,10 +2,9 @@ _id: nhnZInqU3SoiKGOp
 _key: '!tables!nhnZInqU3SoiKGOp'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Medium Eye
 replacement: true
 results:
@@ -13,19 +12,20 @@ results:
     _key: '!tables.results!nhnZInqU3SoiKGOp.y5PD7kb7tySYbLHN'
     _stats:
       coreVersion: '13.346'
-    description: Goggles of Elvenkind
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.EIeLm4PP9hnCG0TU
+    img: icons/svg/d20-black.svg
+    name: Goggles of Elvenkind
     range:
       - 1
       - 16
-    type: text
+    type: document
     weight: 16
   - _id: pOI4jHIq54rux99F
     _key: '!tables.results!nhnZInqU3SoiKGOp.pOI4jHIq54rux99F'
     _stats:
       coreVersion: '13.346'
-    description: Goggles of Brilliant Light
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Goggles of Brilliant Light
     range:
       - 17
       - 31
@@ -35,8 +35,8 @@ results:
     _key: '!tables.results!nhnZInqU3SoiKGOp.ZTGFJ0UrYiDBY9zT'
     _stats:
       coreVersion: '13.346'
-    description: Blind Man's Fold
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blind Man's Fold
     range:
       - 32
       - 48
@@ -46,8 +46,8 @@ results:
     _key: '!tables.results!nhnZInqU3SoiKGOp.yW7z5eZrSFLCiLCU'
     _stats:
       coreVersion: '13.346'
-    description: Goggles of Night
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Goggles of Night
     range:
       - 49
       - 67
@@ -57,8 +57,8 @@ results:
     _key: '!tables.results!nhnZInqU3SoiKGOp.5Bab39lQxJAqjvCa'
     _stats:
       coreVersion: '13.346'
-    description: Lenses of Figment Piercing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Lenses of Figment Piercing
     range:
       - 68
       - 82
@@ -68,8 +68,8 @@ results:
     _key: '!tables.results!nhnZInqU3SoiKGOp.tRW6qvdvIApIqgIY'
     _stats:
       coreVersion: '13.346'
-    description: Arachnid Goggles
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Arachnid Goggles
     range:
       - 83
       - 100

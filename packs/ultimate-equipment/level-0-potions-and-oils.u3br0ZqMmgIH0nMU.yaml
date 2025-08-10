@@ -1,0 +1,95 @@
+_id: u3br0ZqMmgIH0nMU
+_key: '!tables!u3br0ZqMmgIH0nMU'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 0 Potions and Oils
+replacement: true
+results:
+  - _id: wjl3hFfyOwaDk4bC
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.wjl3hFfyOwaDk4bC'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.n8k4pdmjjg8xuv7l]
+    range:
+      - 1
+      - 14
+    type: text
+    weight: 14
+  - _id: HjlLFgOYNRVUaHjV
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.HjlLFgOYNRVUaHjV'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.o8ds5jtvf0hf92dw]
+    range:
+      - 15
+      - 28
+    type: text
+    weight: 14
+  - _id: y0mT9Sap2UwmXfU8
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.y0mT9Sap2UwmXfU8'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.ip9onjfp6nf1vlv9]
+    range:
+      - 29
+      - 44
+    type: text
+    weight: 16
+  - _id: mEp7TzPbcA9NTobw
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.mEp7TzPbcA9NTobw'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.xi1uouy7qlpfaqlr]
+    range:
+      - 45
+      - 58
+    type: text
+    weight: 14
+  - _id: T1rFhD6w8xkTj4Vk
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.T1rFhD6w8xkTj4Vk'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.g8j278xcu2s1zlwy]
+    range:
+      - 59
+      - 72
+    type: text
+    weight: 14
+  - _id: 0DndmMK4xhkrc2Pq
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.0DndmMK4xhkrc2Pq'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.fipqx43u5blpjsvo]
+    range:
+      - 73
+      - 86
+    type: text
+    weight: 14
+  - _id: 3hTb6OT471duGzuj
+    _key: '!tables.results!u3br0ZqMmgIH0nMU.3hTb6OT471duGzuj'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>Level 0</p>
+    img: icons/svg/d20-black.svg
+    name: Potion of @Compendium[pf1.spells.22x4iooz3c3vqof9]
+    range:
+      - 87
+      - 100
+    type: text
+    weight: 14
+sort: 0

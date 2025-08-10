@@ -1,0 +1,35 @@
+_id: BfCMU5E9FppXmdFB
+_key: '!tables!BfCMU5E9FppXmdFB'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Major Wands
+replacement: true
+results:
+  - _id: EviU9Vjle47zm6Nx
+    _key: '!tables.results!BfCMU5E9FppXmdFB.EviU9Vjle47zm6Nx'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2aBNIMxi4E0oy4bI
+    img: icons/svg/d20-black.svg
+    name: Level 3 Wands
+    range:
+      - 1
+      - 30
+    type: document
+    weight: 30
+  - _id: QEJYtCRNCA08pSkG
+    _key: '!tables.results!BfCMU5E9FppXmdFB.QEJYtCRNCA08pSkG'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.tZZgNk9xum9pX7pX
+    img: icons/svg/d20-black.svg
+    name: Level 4 Wands
+    range:
+      - 31
+      - 100
+    type: document
+    weight: 70
+sort: 0

@@ -1,0 +1,232 @@
+_id: vFm0iYrZryNMz2BY
+_key: '!tables!vFm0iYrZryNMz2BY'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Cursed Dependent Situations
+replacement: true
+results:
+  - _id: J4YWVwQP1AMCkIm9
+    _key: '!tables.results!vFm0iYrZryNMz2BY.J4YWVwQP1AMCkIm9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Temperature below freezing
+    range:
+      - 1
+      - 3
+    type: text
+    weight: 1
+  - _id: TNgsOdnwsaHKuFhQ
+    _key: '!tables.results!vFm0iYrZryNMz2BY.TNgsOdnwsaHKuFhQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Temperature above freezing
+    range:
+      - 4
+      - 5
+    type: text
+    weight: 1
+  - _id: 3FWyX01BMkcN5gjl
+    _key: '!tables.results!vFm0iYrZryNMz2BY.3FWyX01BMkcN5gjl'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: During the day
+    range:
+      - 6
+      - 10
+    type: text
+    weight: 1
+  - _id: aZLe1PzpNpDaE2yq
+    _key: '!tables.results!vFm0iYrZryNMz2BY.aZLe1PzpNpDaE2yq'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: During the night
+    range:
+      - 11
+      - 15
+    type: text
+    weight: 1
+  - _id: XPmipa8E1EzoYabI
+    _key: '!tables.results!vFm0iYrZryNMz2BY.XPmipa8E1EzoYabI'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: In direct sunlight
+    range:
+      - 16
+      - 20
+    type: text
+    weight: 1
+  - _id: WhzskAXHM87PyFDi
+    _key: '!tables.results!vFm0iYrZryNMz2BY.WhzskAXHM87PyFDi'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Out of direct sunlight
+    range:
+      - 21
+      - 25
+    type: text
+    weight: 1
+  - _id: jbemoAoiHie9FtLC
+    _key: '!tables.results!vFm0iYrZryNMz2BY.jbemoAoiHie9FtLC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Underwater
+    range:
+      - 26
+      - 34
+    type: text
+    weight: 1
+  - _id: hGMesBSjEqUMONaW
+    _key: '!tables.results!vFm0iYrZryNMz2BY.hGMesBSjEqUMONaW'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Out of water
+    range:
+      - 35
+      - 37
+    type: text
+    weight: 1
+  - _id: o7iy5Nm4jENKtyk2
+    _key: '!tables.results!vFm0iYrZryNMz2BY.o7iy5Nm4jENKtyk2'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Underground
+    range:
+      - 38
+      - 45
+    type: text
+    weight: 1
+  - _id: c8la8EOByYT1eGtQ
+    _key: '!tables.results!vFm0iYrZryNMz2BY.c8la8EOByYT1eGtQ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Aboveground
+    range:
+      - 46
+      - 55
+    type: text
+    weight: 1
+  - _id: ovdyb8TlGTPvJw1T
+    _key: '!tables.results!vFm0iYrZryNMz2BY.ovdyb8TlGTPvJw1T'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Within 10 feet of a random creature type
+    range:
+      - 56
+      - 60
+    type: text
+    weight: 1
+  - _id: pomGbemGKcqlGGM8
+    _key: '!tables.results!vFm0iYrZryNMz2BY.pomGbemGKcqlGGM8'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Within 10 feet of a random race or kind of creature
+    range:
+      - 61
+      - 64
+    type: text
+    weight: 1
+  - _id: jaPZHLRYHNqqsjHC
+    _key: '!tables.results!vFm0iYrZryNMz2BY.jaPZHLRYHNqqsjHC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Within 10 feet of an arcane spellcaster
+    range:
+      - 65
+      - 72
+    type: text
+    weight: 1
+  - _id: OTHvHVMLIVP6kraZ
+    _key: '!tables.results!vFm0iYrZryNMz2BY.OTHvHVMLIVP6kraZ'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: Within 10 feet of a divine spellcaster
+    range:
+      - 73
+      - 80
+    type: text
+    weight: 1
+  - _id: oewYvz0kk1WUBVAg
+    _key: '!tables.results!vFm0iYrZryNMz2BY.oewYvz0kk1WUBVAg'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: In the hands of a nonspellcaster
+    range:
+      - 81
+      - 85
+    type: text
+    weight: 1
+  - _id: RkB6TeM8HqaJjZsw
+    _key: '!tables.results!vFm0iYrZryNMz2BY.RkB6TeM8HqaJjZsw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: In the hands of a spellcaster
+    range:
+      - 86
+      - 90
+    type: text
+    weight: 1
+  - _id: iTnLzAOKe5H0Hcbe
+    _key: '!tables.results!vFm0iYrZryNMz2BY.iTnLzAOKe5H0Hcbe'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: In the hands of a creature of a particular alignment
+    range:
+      - 91
+      - 95
+    type: text
+    weight: 1
+  - _id: uXeVy5abE13Clncx
+    _key: '!tables.results!vFm0iYrZryNMz2BY.uXeVy5abE13Clncx'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: In the hands of a creature of a particular gender
+    range:
+      - 96
+      - 96
+    type: text
+    weight: 1
+  - _id: TdsQdx0Z5aKnAic6
+    _key: '!tables.results!vFm0iYrZryNMz2BY.TdsQdx0Z5aKnAic6'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: On holy days or during particular astrological events
+    range:
+      - 97
+      - 99
+    type: text
+    weight: 1
+  - _id: VZ6bh4YqhAJBDE0D
+    _key: '!tables.results!vFm0iYrZryNMz2BY.VZ6bh4YqhAJBDE0D'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/svg/d20-black.svg
+    name: More than 100 miles from a particular site
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
+sort: 0

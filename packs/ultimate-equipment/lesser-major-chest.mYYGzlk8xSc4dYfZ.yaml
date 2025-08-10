@@ -2,10 +2,9 @@ _id: mYYGzlk8xSc4dYfZ
 _key: '!tables!mYYGzlk8xSc4dYfZ'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Major Chest
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!mYYGzlk8xSc4dYfZ.jQJDkjhOFodsCSFj'
     _stats:
       coreVersion: '13.346'
-    description: Mantle of Immortality
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mantle of Immortality
     range:
       - 1
       - 60
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!mYYGzlk8xSc4dYfZ.MvDF8e1bSGf5JvuS'
     _stats:
       coreVersion: '13.346'
-    description: Poisoner's Jacket, Greater
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Poisoner's Jacket, Greater
     range:
       - 61
       - 100

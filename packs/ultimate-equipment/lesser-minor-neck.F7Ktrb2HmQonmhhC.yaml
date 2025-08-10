@@ -2,10 +2,9 @@ _id: F7Ktrb2HmQonmhhC
 _key: '!tables!F7Ktrb2HmQonmhhC'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Lesser Minor Neck
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.EnZcixoGpvY2qbuK'
     _stats:
       coreVersion: '13.346'
-    description: Hand of the Mage
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hand of the Mage
     range:
       - 1
       - 10
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.IjKm1LCTtiwgnuhe'
     _stats:
       coreVersion: '13.346'
-    description: Aegis of Recovery
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Aegis of Recovery
     range:
       - 11
       - 18
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.01Pr1dsqdvHJc2zk'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Bullet Protection +1
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Amulet of Bullet Protection +1
     range:
       - 19
       - 25
@@ -46,19 +45,20 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.K4VfFUbqhlu87miQ'
     _stats:
       coreVersion: '13.346'
-    description: Brooch of Shielding
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.bOmmY1LP9t4kLZT0
+    img: icons/svg/d20-black.svg
+    name: Brooch of Shielding
     range:
       - 26
       - 37
-    type: text
+    type: document
     weight: 12
   - _id: f4JBrMipEN1QdGrf
     _key: '!tables.results!F7Ktrb2HmQonmhhC.f4JBrMipEN1QdGrf'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type I)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type I)
     range:
       - 38
       - 49
@@ -68,19 +68,20 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.I0q4S4Q0kwvpAJMy'
     _stats:
       coreVersion: '13.346'
-    description: Amulet of Natural Armor +1
-    name: ''
+    documentUuid: Compendium.pf1.items.Item.9Uxwqax0pLPyT2j7
+    img: icons/svg/d20-black.svg
+    name: Amulet of Natural Armor +1
     range:
       - 50
       - 63
-    type: text
+    type: document
     weight: 14
   - _id: s7U3mQZjjmwWpXmx
     _key: '!tables.results!F7Ktrb2HmQonmhhC.s7U3mQZjjmwWpXmx'
     _stats:
       coreVersion: '13.346'
-    description: Golembane Scarab
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Golembane Scarab
     range:
       - 64
       - 72
@@ -90,8 +91,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.FLMVLzxzvaNbvOah'
     _stats:
       coreVersion: '13.346'
-    description: Necklace of Fireballs (Type II)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Necklace of Fireballs (Type II)
     range:
       - 73
       - 82
@@ -101,8 +102,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.dAvM3gqhGQifKDC9'
     _stats:
       coreVersion: '13.346'
-    description: Swarmbane Clasp
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Swarmbane Clasp
     range:
       - 83
       - 89
@@ -112,8 +113,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.RCQf4cKukvgIkYwd'
     _stats:
       coreVersion: '13.346'
-    description: Mind Sentinel Medallion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mind Sentinel Medallion
     range:
       - 90
       - 95
@@ -123,8 +124,8 @@ results:
     _key: '!tables.results!F7Ktrb2HmQonmhhC.EZ672MljktPaD8Lf'
     _stats:
       coreVersion: '13.346'
-    description: Mummer's Ruff
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mummer's Ruff
     range:
       - 96
       - 100

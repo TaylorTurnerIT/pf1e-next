@@ -2,10 +2,9 @@ _id: d0uZrVr8nAkYn0Ph
 _key: '!tables!d0uZrVr8nAkYn0Ph'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Uncommon Level 9 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,10 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.xdvz83K7mz54LP8m'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Antipathy
+    description: <p>Level 9 Divine</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.1mi4y3g4n8adtfl3]
     range:
       - 1
       - 8
@@ -25,9 +25,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.khz9bYHEdYHkyqxQ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Clashing Rocks
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.o8jhvddxgunzx94i]
     range:
       - 9
       - 15
@@ -37,9 +37,11 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.dHFXNg6QYwdWmOXH'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Create Demiplane, Greater
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.ngsn9j87t68uhysj]{Create Demiplane,
+      Greater}
     range:
       - 16
       - 22
@@ -49,9 +51,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.fejuQOroaRHtlYZY'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Foresight
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.vl7yer8k1leyuxld]
     range:
       - 23
       - 31
@@ -61,9 +63,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.oTlcPxW9hoEofPys'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Overwhelming Presence
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.xuuzj9lr2xbwaim4]
     range:
       - 32
       - 39
@@ -73,9 +75,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.pYQOv3olFYwwewG2'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Polar Midnight
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.0mt9mso6wdhfafpo]
     range:
       - 40
       - 47
@@ -85,9 +87,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.MYZuNhH9ufitYV3C'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Soul Bind
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.dlo03ajt55yofj4q]
     range:
       - 48
       - 56
@@ -97,9 +99,11 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.APxgZ2tM5x7AYp1F'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Spell Immunity, Greater Communal
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.hejjqa03shce03i2]{Spell Immunity, Greater
+      Communal}
     range:
       - 57
       - 64
@@ -109,9 +113,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.hSudNrtfw2qC9j99'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Froghemoth
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gn4x11n5zqtw8u06]
     range:
       - 65
       - 71
@@ -121,9 +125,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.cFMNwiwigMT1AqqX'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Winds of Vengeance
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lun2gymejsmkjg4g]
     range:
       - 72
       - 80
@@ -133,9 +137,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.yhz62CRXYnOzqDzd'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of World Wave
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.refg1teqkrdtxllg]
     range:
       - 81
       - 87
@@ -145,9 +149,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.FkVePxXLDWJBTEbx'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Astral Projection
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.lnahlmp5mih2ongh]
     range:
       - 88
       - 94
@@ -157,9 +161,9 @@ results:
     _key: '!tables.results!d0uZrVr8nAkYn0Ph.z7KtgD7I3MH6UD15'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Sympathy
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.7wcosqq4v4x0bvep]
     range:
       - 95
       - 100

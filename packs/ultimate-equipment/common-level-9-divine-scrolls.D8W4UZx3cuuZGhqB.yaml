@@ -2,10 +2,9 @@ _id: D8W4UZx3cuuZGhqB
 _key: '!tables!D8W4UZx3cuuZGhqB'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Common Level 9 Divine Scrolls
 replacement: true
 results:
@@ -13,9 +12,10 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YgYqAOWnklLfVy5x'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Elemental Swarm
+    description: <p>Level 9 Divine</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.pfy97qyneoa391ek]
     range:
       - 1
       - 7
@@ -25,9 +25,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.Kq8vTkxKFSjz2mdB'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Energy Drain
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.khfprkujokr9uigq]
     range:
       - 8
       - 15
@@ -37,9 +37,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YazJXUBkagGwW40N'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Etherealness
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.gw9bes9othfqm7mi]
     range:
       - 16
       - 22
@@ -49,9 +49,10 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.T5ELOmjSSUx2Wrcq'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Gate
+    description: <p>Level 9 Divine</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.ursm11405zobemi3]
     range:
       - 23
       - 30
@@ -61,9 +62,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.YIXfSKCAGNsywWm8'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Heal, Mass
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.klcvk9ct1l7mhjwp]
     range:
       - 31
       - 40
@@ -73,9 +74,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.4licamsQe6vbk5uM'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Implosion
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.8aba4z8vx3rn5l28]
     range:
       - 41
       - 48
@@ -85,9 +86,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.TEEpn8rRNsUB6U0h'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Miracle
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.suel7sgnztenv551]
     range:
       - 49
       - 58
@@ -97,9 +98,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.psCAEuBi5fE3quJz'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shambler
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.bp4s030vn5iwwf58]
     range:
       - 59
       - 65
@@ -109,9 +110,10 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.KxQ0PIAqSKxcJqJ7'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Shapechange
+    description: <p>Level 9 Divine</p>
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.n3lp01euzcdmtbw5]
     range:
       - 66
       - 73
@@ -121,9 +123,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.6naiUSffbKp8nG9v'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Storm of Vengeance
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.n4e35m6qu9nmkhgm]
     range:
       - 74
       - 81
@@ -133,9 +135,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.ac7qyBJsbSSZHiEJ'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Monster IX
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mi52crelhwuy6bmp]
     range:
       - 82
       - 87
@@ -145,9 +147,11 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.0CjHfLOLo8NZBx8w'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of Summon Nature's Ally IX
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: >-
+      Scroll of @Compendium[pf1.spells.x6y3kyvxf8s31jhy]{Summon Nature's Ally
+      IX}
     range:
       - 88
       - 93
@@ -157,9 +161,9 @@ results:
     _key: '!tables.results!D8W4UZx3cuuZGhqB.JIIjxZJ0sgZwzUxb'
     _stats:
       coreVersion: '13.346'
-    description: Scroll of True Resurrection
+    description: <p>Level 9 Divine</p>
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Scroll of @Compendium[pf1.spells.mxqi375ya2rka7cp]
     range:
       - 94
       - 100

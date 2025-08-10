@@ -1,0 +1,100 @@
+_id: sMHnXJj2iZW7ozJS
+_key: '!tables!sMHnXJj2iZW7ozJS'
+_stats:
+  coreVersion: '13.346'
+description: <p>LEAST SEMI-PRECIOUS STONES (CRAFT DC 25)</p>
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Grade 6 Gemstones
+replacement: true
+results:
+  - _id: iW3BO9dek8UtWHVw
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.iW3BO9dek8UtWHVw'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Diamond, large worth [[((2d4*500)+2500)]] gp
+    range:
+      - 1
+      - 12
+    type: text
+    weight: 12
+  - _id: 9Pz0LwM4UgSeWg4A
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.9Pz0LwM4UgSeWg4A'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Diamond, large worth [[((2d4*500)+2500)/2]] gp
+    range:
+      - 13
+      - 25
+    type: text
+    weight: 13
+  - _id: tsPgzVQV1bdc1u2e
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.tsPgzVQV1bdc1u2e'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Emerald, brilliant green worth [[((2d4*500)+2500)]] gp
+    range:
+      - 26
+      - 38
+    type: text
+    weight: 13
+  - _id: jsxtOuNqEwl25e9e
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.jsxtOuNqEwl25e9e'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Emerald, brilliant green worth [[((2d4*500)+2500)/2]] gp
+    range:
+      - 39
+      - 50
+    type: text
+    weight: 12
+  - _id: 6nVZabAUpA7GhyrC
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.6nVZabAUpA7GhyrC'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Ruby, large worth [[((2d4*500)+2500)]] gp
+    range:
+      - 51
+      - 62
+    type: text
+    weight: 12
+  - _id: UVR6iqRCNPRagWN9
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.UVR6iqRCNPRagWN9'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Ruby, large worth [[((2d4*500)+2500)/2]] gp
+    range:
+      - 63
+      - 75
+    type: text
+    weight: 13
+  - _id: E9rG5fxfNmfEUMfB
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.E9rG5fxfNmfEUMfB'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-faceted-radiant-red.webp
+    name: Sapphire, star worth [[((2d4*500)+2500)]] gp
+    range:
+      - 76
+      - 88
+    type: text
+    weight: 13
+  - _id: opkth9WbHTTk3xfj
+    _key: '!tables.results!sMHnXJj2iZW7ozJS.opkth9WbHTTk3xfj'
+    _stats:
+      coreVersion: '13.346'
+    img: icons/commodities/gems/gem-rough-cushion-red.webp
+    name: Unworked Sapphire, star worth [[((2d4*500)+2500)/2]] gp
+    range:
+      - 89
+      - 100
+    type: text
+    weight: 12
+sort: 0

@@ -1,0 +1,35 @@
+_id: HxhENPNRvgW6CIUu
+_key: '!tables!HxhENPNRvgW6CIUu'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 2 Potions and Oils
+replacement: true
+results:
+  - _id: PLSvWCyc8T6kiRUO
+    _key: '!tables.results!HxhENPNRvgW6CIUu.PLSvWCyc8T6kiRUO'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Eo22ZRkZ7filHo8R
+    img: icons/svg/d20-black.svg
+    name: Common Level 2 Potions and Oils
+    range:
+      - 1
+      - 75
+    type: document
+    weight: 75
+  - _id: Z6njGzrMGbFN9Dfb
+    _key: '!tables.results!HxhENPNRvgW6CIUu.Z6njGzrMGbFN9Dfb'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Ko7Qy2TzaofOunkI
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 2 Potions and Oils
+    range:
+      - 76
+      - 100
+    type: document
+    weight: 25
+sort: 0

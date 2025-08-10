@@ -1,0 +1,59 @@
+_id: uCjaXgRTo7vEdCaX
+_key: '!tables!uCjaXgRTo7vEdCaX'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Level 6 Scrolls
+replacement: true
+results:
+  - _id: hVTTw8RcVXH0d2zS
+    _key: '!tables.results!uCjaXgRTo7vEdCaX.hVTTw8RcVXH0d2zS'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.RN2ZXwsjOsjljVUS
+    img: icons/svg/d20-black.svg
+    name: Common Level 6 Arcane Scrolls
+    range:
+      - 1
+      - 45
+    type: document
+    weight: 45
+  - _id: bRWjaNY5TVu6YZ7V
+    _key: '!tables.results!uCjaXgRTo7vEdCaX.bRWjaNY5TVu6YZ7V'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9ruauYSQzc8nZHNG
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 6 Arcane Scrolls
+    range:
+      - 46
+      - 60
+    type: document
+    weight: 15
+  - _id: 80C9ER6qNMkT7nEP
+    _key: '!tables.results!uCjaXgRTo7vEdCaX.80C9ER6qNMkT7nEP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.zsWLHWfWBY4Shqpg
+    img: icons/svg/d20-black.svg
+    name: Common Level 6 Divine Scrolls
+    range:
+      - 61
+      - 90
+    type: document
+    weight: 30
+  - _id: 3yP3DOM4kGuLnIB3
+    _key: '!tables.results!uCjaXgRTo7vEdCaX.3yP3DOM4kGuLnIB3'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.xs6wLxdwimYTBKJN
+    img: icons/svg/d20-black.svg
+    name: Uncommon Level 6 Divine Scrolls
+    range:
+      - 91
+      - 100
+    type: document
+    weight: 10
+sort: 0

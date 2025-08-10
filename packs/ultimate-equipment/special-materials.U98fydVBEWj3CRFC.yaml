@@ -1,0 +1,35 @@
+_id: U98fydVBEWj3CRFC
+_key: '!tables!U98fydVBEWj3CRFC'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Special Materials
+replacement: true
+results:
+  - _id: UbbKbqz4PojIJ6i7
+    _key: '!tables.results!U98fydVBEWj3CRFC.UbbKbqz4PojIJ6i7'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Standard Material
+    range:
+      - 1
+      - 95
+    type: text
+    weight: 95
+  - _id: X5Axo5wn7h43j9Qe
+    _key: '!tables.results!U98fydVBEWj3CRFC.X5Axo5wn7h43j9Qe'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Made of a special material
+    range:
+      - 96
+      - 100
+    type: text
+    weight: 5
+sort: 0

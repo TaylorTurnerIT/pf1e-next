@@ -1,0 +1,155 @@
+_id: krctfZ5TitLy0n1K
+_key: '!tables!krctfZ5TitLy0n1K'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Greater Medium Wondrous Item
+replacement: true
+results:
+  - _id: rk04qrWGejoPru0X
+    _key: '!tables.results!krctfZ5TitLy0n1K.rk04qrWGejoPru0X'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.L8ljyr7e3776Cndn
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Belt
+    range:
+      - 1
+      - 6
+    type: document
+    weight: 6
+  - _id: EuSrOKZAZAso4mDL
+    _key: '!tables.results!krctfZ5TitLy0n1K.EuSrOKZAZAso4mDL'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.2CgrvHFVDX416H3Z
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Body
+    range:
+      - 7
+      - 12
+    type: document
+    weight: 6
+  - _id: HSKINB6mFrnlHEVM
+    _key: '!tables.results!krctfZ5TitLy0n1K.HSKINB6mFrnlHEVM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.YIIbCw05vQw7rBpu
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Chest
+    range:
+      - 13
+      - 17
+    type: document
+    weight: 5
+  - _id: DHn37Dlzx9wuyoFi
+    _key: '!tables.results!krctfZ5TitLy0n1K.DHn37Dlzx9wuyoFi'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Tr7BaN1xMliEd7I3
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Eye
+    range:
+      - 18
+      - 22
+    type: document
+    weight: 5
+  - _id: KiU7vtGBZ4gLTEMP
+    _key: '!tables.results!krctfZ5TitLy0n1K.KiU7vtGBZ4gLTEMP'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ugUepReDkcqrlpI8
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Feet
+    range:
+      - 23
+      - 28
+    type: document
+    weight: 6
+  - _id: vKYin9I2uLWVYGKp
+    _key: '!tables.results!krctfZ5TitLy0n1K.vKYin9I2uLWVYGKp'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.ARrMW8q5hUBEeovQ
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Hand
+    range:
+      - 29
+      - 34
+    type: document
+    weight: 6
+  - _id: owHnYFCnk8fFqVrD
+    _key: '!tables.results!krctfZ5TitLy0n1K.owHnYFCnk8fFqVrD'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.IFLfKfodblA7qcb5
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Head
+    range:
+      - 35
+      - 41
+    type: document
+    weight: 7
+  - _id: Mw8eIdf9vcaGgrHM
+    _key: '!tables.results!krctfZ5TitLy0n1K.Mw8eIdf9vcaGgrHM'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.aEDH6KSDkboMpbbR
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Headband
+    range:
+      - 42
+      - 47
+    type: document
+    weight: 6
+  - _id: Nckg9b2MHM8EQVJs
+    _key: '!tables.results!krctfZ5TitLy0n1K.Nckg9b2MHM8EQVJs'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.X91BN1ZSwPsyddNs
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Neck
+    range:
+      - 48
+      - 54
+    type: document
+    weight: 7
+  - _id: hCwAxeiKIL4UGN0Z
+    _key: '!tables.results!krctfZ5TitLy0n1K.hCwAxeiKIL4UGN0Z'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.SR7qzLBqsXrygABO
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Shoulders
+    range:
+      - 55
+      - 61
+    type: document
+    weight: 7
+  - _id: BzWCm5cqQEXRwpts
+    _key: '!tables.results!krctfZ5TitLy0n1K.BzWCm5cqQEXRwpts'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.vcrKX0t1wTTVqNpd
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Wrists
+    range:
+      - 62
+      - 67
+    type: document
+    weight: 6
+  - _id: MiBHH4J0x8yFVYqf
+    _key: '!tables.results!krctfZ5TitLy0n1K.MiBHH4J0x8yFVYqf'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: Compendium.pf1.ultimate-equipment.RollTable.Q5GC7sPGTSV48YVq
+    img: icons/svg/d20-black.svg
+    name: Greater Medium Slotless
+    range:
+      - 68
+      - 100
+    type: document
+    weight: 33
+sort: 0

@@ -2,10 +2,9 @@ _id: y7aKImUJ8DQV1UaB
 _key: '!tables!y7aKImUJ8DQV1UaB'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: +1 Ammunition Special Abilities
 replacement: true
 results:
@@ -13,9 +12,9 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.E0DyBspzzqMYjBUx'
     _stats:
       coreVersion: '13.346'
-    description: Dry Load
+    documentUuid: null
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Dry Load
     range:
       - 1
       - 5
@@ -25,8 +24,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.P5OHzMPbp5bbu6Fn'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.ultimate-equipment.RollTable.9KbFFApRPfwhlQjF
+    img: icons/svg/d20-black.svg
     name: Bane Subtypes
     range:
       - 6
@@ -37,9 +36,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.7f1Y6ytBCDXfOoTq'
     _stats:
       coreVersion: '13.346'
-    description: Conductive
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Conductive
     range:
       - 17
       - 17
@@ -49,9 +47,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.vLOG4PF8XO1RihHs'
     _stats:
       coreVersion: '13.346'
-    description: Corrosive
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Corrosive
     range:
       - 18
       - 28
@@ -61,9 +58,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.SpcKFZ0zZXkszscn'
     _stats:
       coreVersion: '13.346'
-    description: Cruel
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cruel
     range:
       - 29
       - 29
@@ -73,9 +69,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.8RajJa04aYC7INVl'
     _stats:
       coreVersion: '13.346'
-    description: Cunning
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Cunning
     range:
       - 30
       - 30
@@ -85,9 +80,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.9nPhP7OiN0HBpNXr'
     _stats:
       coreVersion: '13.346'
-    description: Flaming
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Flaming
     range:
       - 31
       - 43
@@ -97,9 +91,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.jAAuqDnjsXhgTK7Q'
     _stats:
       coreVersion: '13.346'
-    description: Frost
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Frost
     range:
       - 44
       - 56
@@ -109,9 +102,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.p3GvImW8d3fpl0K7'
     _stats:
       coreVersion: '13.346'
-    description: Ghost Touch
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Ghost Touch
     range:
       - 57
       - 64
@@ -121,9 +113,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.IrAyiphmcTnfMNgX'
     _stats:
       coreVersion: '13.346'
-    description: Limning
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Limning
     range:
       - 65
       - 65
@@ -133,9 +124,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.SsFsOv7DwHv8hwBf'
     _stats:
       coreVersion: '13.346'
-    description: Merciful
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Merciful
     range:
       - 66
       - 67
@@ -145,9 +135,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.TNf1r11yTpjL0IRU'
     _stats:
       coreVersion: '13.346'
-    description: Planar
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Planar
     range:
       - 68
       - 68
@@ -157,9 +146,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.dDJ1fuS7MytJywd5'
     _stats:
       coreVersion: '13.346'
-    description: Seeking
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Seeking
     range:
       - 69
       - 73
@@ -169,9 +157,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.FgQw8Znck0G0zqcO'
     _stats:
       coreVersion: '13.346'
-    description: Shock
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Shock
     range:
       - 74
       - 86
@@ -181,9 +168,8 @@ results:
     _key: '!tables.results!y7aKImUJ8DQV1UaB.eUGyKsw3H0WMPChe'
     _stats:
       coreVersion: '13.346'
-    description: Thundering
     img: icons/svg/d20-black.svg
-    name: ''
+    name: Thundering
     range:
       - 87
       - 100

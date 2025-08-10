@@ -1,0 +1,36 @@
+_id: IqxfKrOM2LT3gtby
+_key: '!tables!IqxfKrOM2LT3gtby'
+_stats:
+  coreVersion: '13.346'
+displayRoll: true
+formula: 1d100
+img: icons/svg/d20-black.svg
+name: Lesser Minor Specific Armors
+replacement: true
+results:
+  - _id: TQp5OecQHGOf7k9q
+    _key: '!tables.results!IqxfKrOM2LT3gtby.TQp5OecQHGOf7k9q'
+    _stats:
+      coreVersion: '13.346'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Mithral Shirt
+    range:
+      - 1
+      - 50
+    type: text
+    weight: 50
+  - _id: K5YarZ6HZV8Pt9jS
+    _key: '!tables.results!IqxfKrOM2LT3gtby.K5YarZ6HZV8Pt9jS'
+    _stats:
+      coreVersion: '13.346'
+    description: <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.U98fydVBEWj3CRFC]</p>
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Masterwork armor or nonmagical armor made with special material
+    range:
+      - 51
+      - 100
+    type: text
+    weight: 50
+sort: 0

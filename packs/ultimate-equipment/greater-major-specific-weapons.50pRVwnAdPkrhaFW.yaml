@@ -2,10 +2,9 @@ _id: 50pRVwnAdPkrhaFW
 _key: '!tables!50pRVwnAdPkrhaFW'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 formula: 1d100
-img: icons/svg/d20-grey.svg
+img: icons/svg/d20-black.svg
 name: Greater Major Specific Weapons
 replacement: true
 results:
@@ -13,8 +12,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.9X693Bv3XkiO8FJl'
     _stats:
       coreVersion: '13.346'
-    description: Ghoul's Lament
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Ghoul's Lament
     range:
       - 1
       - 2
@@ -24,8 +23,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.wLqeKTIZw18diHBk'
     _stats:
       coreVersion: '13.346'
-    description: Mace of Terror
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mace of Terror
     range:
       - 3
       - 5
@@ -35,8 +34,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.HBbnibFFcsCVTzm0'
     _stats:
       coreVersion: '13.346'
-    description: Hellscourge
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Hellscourge
     range:
       - 6
       - 7
@@ -46,8 +45,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.4JbLhwkyAVHe5izY'
     _stats:
       coreVersion: '13.346'
-    description: Dragon's Doom
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dragon's Doom
     range:
       - 8
       - 9
@@ -57,8 +56,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.HC1I13H3d7eAErdN'
     _stats:
       coreVersion: '13.346'
-    description: Life-Drinker
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Life-Drinker
     range:
       - 10
       - 13
@@ -68,8 +67,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.JNRm78LEr1XHX8HO'
     _stats:
       coreVersion: '13.346'
-    description: Valor's Minion
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Valor's Minion
     range:
       - 14
       - 16
@@ -79,8 +78,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.o55hWhxVUxBLWsn0'
     _stats:
       coreVersion: '13.346'
-    description: Summoner's Sorrow
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Summoner's Sorrow
     range:
       - 17
       - 18
@@ -90,8 +89,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.KYGJ4YtYA5nqanqI'
     _stats:
       coreVersion: '13.346'
-    description: Sylvan Scimitar
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sylvan Scimitar
     range:
       - 19
       - 21
@@ -101,8 +100,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.Hg39YOvcUio9EPqo'
     _stats:
       coreVersion: '13.346'
-    description: Spirit Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spirit Blade
     range:
       - 22
       - 23
@@ -112,8 +111,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.58wSyIc9vW3PmEZO'
     _stats:
       coreVersion: '13.346'
-    description: Heartswood Spear
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Heartswood Spear
     range:
       - 24
       - 26
@@ -123,8 +122,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.tMiHkC2qiHLFCQAW'
     _stats:
       coreVersion: '13.346'
-    description: Rapier of Puncturing
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Rapier of Puncturing
     range:
       - 27
       - 29
@@ -134,8 +133,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.FMOqXmpduYmLShYc'
     _stats:
       coreVersion: '13.346'
-    description: Sun Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Sun Blade
     range:
       - 30
       - 32
@@ -145,8 +144,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.97Z2uRHwgF6IrMHm'
     _stats:
       coreVersion: '13.346'
-    description: Blade of the Rising Sun
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blade of the Rising Sun
     range:
       - 33
       - 37
@@ -156,19 +155,20 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.d314LpuebwRjPl5e'
     _stats:
       coreVersion: '13.346'
-    description: Frost Brand
-    name: ''
+    documentUuid: Compendium.pf1.weapons-and-ammo.Item.TXd09UXUUNBWPk4Q
+    img: icons/svg/d20-black.svg
+    name: Frost Brand
     range:
       - 38
       - 40
-    type: text
+    type: document
     weight: 3
   - _id: 4u6yondZfroYRSHq
     _key: '!tables.results!50pRVwnAdPkrhaFW.4u6yondZfroYRSHq'
     _stats:
       coreVersion: '13.346'
-    description: Dwarven Thrower
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Dwarven Thrower
     range:
       - 41
       - 45
@@ -178,8 +178,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.nQ2GV4w7SYW5KtnB'
     _stats:
       coreVersion: '13.346'
-    description: Bloodthirst Dagger
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bloodthirst Dagger
     range:
       - 46
       - 50
@@ -189,8 +189,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.oX3R8VTASTeSevsy'
     _stats:
       coreVersion: '13.346'
-    description: Warbringer
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Warbringer
     range:
       - 51
       - 53
@@ -200,8 +200,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.MR3XA2GiD14VCTdP'
     _stats:
       coreVersion: '13.346'
-    description: Luck Blade (1 Wish)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Luck Blade (1 Wish)
     range:
       - 54
       - 57
@@ -211,8 +211,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.lsEbuKO7gjofyVJa'
     _stats:
       coreVersion: '13.346'
-    description: Guarding Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Guarding Blade
     range:
       - 58
       - 61
@@ -222,8 +222,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.w16sp259MtzwT50X'
     _stats:
       coreVersion: '13.346'
-    description: Pistol of the Infinite Sky
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Pistol of the Infinite Sky
     range:
       - 62
       - 64
@@ -233,8 +233,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.vhiWJ6H8NF0ybiJK'
     _stats:
       coreVersion: '13.346'
-    description: Mace of Smiting
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Mace of Smiting
     range:
       - 65
       - 69
@@ -244,8 +244,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.VWAPtPkSb8h30R3L'
     _stats:
       coreVersion: '13.346'
-    description: Blade of the Sword-Saint
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Blade of the Sword-Saint
     range:
       - 70
       - 73
@@ -255,8 +255,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.3yxh1xLAgNBrYE8j'
     _stats:
       coreVersion: '13.346'
-    description: Scimitar of the Spellthief
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Scimitar of the Spellthief
     range:
       - 74
       - 76
@@ -266,8 +266,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.JiK9Emol4g0fMIVV'
     _stats:
       coreVersion: '13.346'
-    description: Spider's Fang
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Spider's Fang
     range:
       - 77
       - 79
@@ -277,8 +277,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.cy1ab6nfbtcJZlv1'
     _stats:
       coreVersion: '13.346'
-    description: Demonsorrow Curve Blade
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Demonsorrow Curve Blade
     range:
       - 80
       - 82
@@ -288,8 +288,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.TFCrhYC3oJcttkxf'
     _stats:
       coreVersion: '13.346'
-    description: Void Scythe
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Void Scythe
     range:
       - 83
       - 85
@@ -299,8 +299,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.mWj2HT49ToDBwxFh'
     _stats:
       coreVersion: '13.346'
-    description: Luck Blade (2 Wishes)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Luck Blade (2 Wishes)
     range:
       - 86
       - 89
@@ -310,8 +310,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.xVCDxaSuzuf7gJbF'
     _stats:
       coreVersion: '13.346'
-    description: Holy Avenger
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Holy Avenger
     range:
       - 90
       - 92
@@ -321,8 +321,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.OioGFtUE9u98jqU7'
     _stats:
       coreVersion: '13.346'
-    description: Bastard's Sting
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Bastard's Sting
     range:
       - 93
       - 96
@@ -332,8 +332,8 @@ results:
     _key: '!tables.results!50pRVwnAdPkrhaFW.P6Hkp6v7y1WfrKJa'
     _stats:
       coreVersion: '13.346'
-    description: Luck Blade (3 Wishes)
-    name: ''
+    img: icons/svg/d20-black.svg
+    name: Luck Blade (3 Wishes)
     range:
       - 97
       - 100
