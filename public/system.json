@@ -312,15 +312,18 @@
     "recommends": [
       {
         "id": "pf-content",
-        "type": "module"
+        "type": "module",
+        "reason": "Enormous amount of extra content: feats, traits, equipment, and so forth."
       },
       {
         "id": "pf1-statblock-converter",
-        "type": "module"
+        "type": "module",
+        "reason": "Allows converting statblocks, including Statblock Library content, into usable actors."
       },
       {
         "id": "statblock-library",
-        "type": "module"
+        "type": "module",
+        "reason": "A library of all official statblocks, for use with SBC."
       }
     ]
   },
