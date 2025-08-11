@@ -49,13 +49,15 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     // Additional type-specific data
     switch (type) {
-      case "cone":
-        templateData.angle = this.pfStyle
+      case "cone": {
+        const pfStyle = game.settings.get("pf1", "measureStyle") !== false;
+        templateData.angle = pfStyle
           ? game.canvas.grid.isHexagonal
             ? 60
             : CONFIG.MeasuredTemplate.defaults.angle
           : CONFIG.MeasuredTemplate.defaults.originalAngle;
         break;
+      }
       case "rect":
         templateData.distance = Math.sqrt(Math.pow(distance, 2) + Math.pow(distance, 2));
         templateData.direction = 45;
