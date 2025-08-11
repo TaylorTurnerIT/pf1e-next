@@ -26,6 +26,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
     },
     actions: {
       copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
+      selectTarget: this._onChangeTarget,
+      openHelp: this._onOpenHelp,
     },
     sheetConfig: false,
   };
@@ -186,12 +188,25 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
   /* -------------------------------------------- */
 
   /**
-   * @internal
-   * @param {Event} event
+   * Open Documentation
+   *
+   * @this {ChangeEditor}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _onChangeTargetControl(event) {
-    event.preventDefault();
+  static async _onOpenHelp(event, target) {
+    return pf1.applications.helpBrowser.openUrl(target.dataset.url);
+  }
 
+  /**
+   * Open Target Selector
+   *
+   * @internal
+   * @this {ChangeEditor}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} button
+   */
+  static async _onChangeTarget(event, button) {
     if (!this.isEditable) return;
 
     // Prepare categories and changes to display
@@ -241,21 +256,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
       target: result,
       type,
     });
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Show the help browser
-   *
-   * @internal
-   * @param {Event} event
-   */
-  _openHelpBrowser(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
-
-    pf1.applications.helpBrowser.openUrl(a.dataset.url);
   }
 
   /* -------------------------------------------- */
@@ -332,14 +332,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(NoAutocomplete(Docu
    */
   _onRender(context, options) {
     super._onRender(context, options);
-
-    // Modify changes
-    this.element
-      .querySelector(".target .change-target")
-      .addEventListener("click", this._onChangeTargetControl.bind(this));
-
-    // Open help browser
-    this.element.querySelector("a.help-browser[data-url]").addEventListener("click", this._openHelpBrowser.bind(this));
 
     // Add warning about formulas
     this.element.querySelectorAll("input.formula").forEach(async (el) => this._validateFormula(el));

@@ -26,7 +26,7 @@
   <div class="form-group target">
     <label>{{localize "PF1.Target"}}</label>
     <div class="form-fields">
-      <span class="value button change-target{{#unless isValid}} invalid{{/unless}}">
+      <span class="value button change-target{{#unless isValid}} invalid{{/unless}}" data-action="selectTarget">
         {{#if isValid}}
           {{label}}
         {{else}}
@@ -99,7 +99,7 @@
 
   {{! Help }}
   <p class="instructions">
-    <a class='help-browser' data-url="Help/Items/Changes">
+    <a class='help-browser' data-url="Help/Items/Changes" data-action="openHelp">
       <i class="fa-regular fa-question-circle fa-fw" inert></i>
       {{localize "PF1.Application.ChangeEditor.Help.Link"}}
     </a>
