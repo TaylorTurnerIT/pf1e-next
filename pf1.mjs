@@ -97,6 +97,7 @@ Hooks.once("init", function () {
 
   // Extend chat log
   CONFIG.ui.chat = pf1.chat.ChatLogPF1;
+  CONFIG.ChatMessage.popoutClass = pf1.chat.ChatPopoutPF1;
 
   // Canvas
   CONFIG.Canvas.layers.templates.layerClass = _canvas.TemplateLayerPF;

@@ -1,0 +1,352 @@
+/**
+ * Chat Message actions for chat log and chat popouts
+ */
+export class Actions {
+  /**
+   * `data-action` ID mapping to actual functions
+   */
+  static map = {
+    focusToken: this.onFocusToken,
+    // Rolls
+    save: this.onRollSave,
+    concentration: this.onRollConcentration,
+    casterLevel: this.onRollCasterLevel,
+    "caster-level-check": this.onRollCasterLevel,
+    // Attacks
+    applyDamage: this.onApplyDamage,
+    recoverAmmo: this.onRecoverAmmo,
+    forceRecoverAmmo: this.onRecoverAmmo,
+    // Info
+    showDefenses: this.onDisplayDefenses,
+    toggleDescription: this.onToggleDescription,
+    journal: this.onOpenJournal,
+    "open-compendium-entry": this.onOpenJournal, // @deprecated
+  };
+
+  /**
+   * @internal
+   * @param {HTMLElement} elem
+   * @returns {ChatMessage|undefined}
+   */
+  static _getMessage(elem) {
+    const cmId = elem.closest(".chat-message[data-message-id]")?.dataset.messageId;
+    return game.messages.get(cmId);
+  }
+
+  /**
+   * @internal
+   * @param {ChatMessage} cm
+   * @returns {Item}
+   * @throws {Error}
+   */
+  static _getLinkedItem(cm) {
+    const item = cm.itemSource;
+    if (!item) throw new Error("Associated item not found");
+    return item;
+  }
+
+  /**
+   * Get Actor from UUID
+   *
+   * @internal
+   * @param {string} uuid
+   * @returns {Actor|undefined}
+   */
+  static _getActor(uuid) {
+    let doc = fromUuidSync(uuid);
+    if (doc instanceof TokenDocument) doc = doc.actor;
+    return doc;
+  }
+
+  /**
+   * Get Placeable from UUID
+   *
+   * @internal
+   * @param {string} uuid
+   * @returns {Token|undefined}
+   */
+  static _getPlaceable(uuid) {
+    return fromUuidSync(uuid)?.object;
+  }
+
+  /**
+   * Focus Token
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static onFocusToken(event, target) {
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+
+    const token = Actions._getPlaceable(uuid);
+
+    if (!token?.actor?.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)) return;
+
+    const toggle = event.shiftKey;
+
+    if (!toggle || (!token.controlled && toggle)) pf1.utils.chat.panToToken(token);
+
+    // Control the token, too, if owned
+    if (token.actor.isOwner) {
+      if (token.controlled) {
+        if (toggle) token.release();
+      } else {
+        token.control({ releaseOthers: !toggle });
+      }
+    }
+  }
+
+  /**
+   * Display Defenses
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async onDisplayDefenses(event, target) {
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+
+    const actor = Actions._getActor(uuid);
+
+    try {
+      await actor.displayDefenseCard({ rollMode: "selfroll" });
+    } catch (err) {
+      ui.notifications.error("PF1.Error.NoDefenseCard", { localize: true, console: false });
+      throw new Error("Could not display defense card", { cause: err });
+    }
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async onRollSave(event, target) {
+    const cm = Actions._getMessage(target);
+
+    const saveId = target.dataset.save || target.dataset.savingThrow;
+    const dc = cm.system.save?.dc ?? (target.dataset.dc ? parseInt(target.dataset.dc) : undefined);
+
+    // Targeted save
+    const uuid = target.closest("[data-uuid]")?.dataset.uuid;
+    if (uuid) {
+      const actor = Actions._getActor(uuid);
+
+      // Roll specific actor
+      return actor.rollSavingThrow(saveId, { event, dc, reference: cm.uuid });
+    }
+
+    // Roll relevant actors
+    const as = target.dataset.as;
+
+    /** @type {ActorPF[]} */
+    let actors;
+    // Defense cards want only speaker
+    if (as === "speaker") actors = [ChatMessage.getSpeakerActor(cm.speaker)];
+    // Otherwise use controlled or configured actor
+    else {
+      actors = canvas.tokens.controlled.map((t) => t.actor);
+      if (actors.length == 0 && game.user.character) actors = [game.user.character];
+    }
+    actors = actors.filter((a) => !!a);
+
+    if (!actors.length) return void ui.notifications.warn("PF1.Warning.NoActorSelected", { localize: true });
+
+    let noSound = false,
+      errored = false;
+    for (const actor of actors) {
+      actor?.rollSavingThrow(saveId, { event, noSound, dc, reference: cm.uuid }).catch((err) => {
+        if (!errored) {
+          ui.notifications.error("PF1.Error.NoSave", { localize: true, console: false });
+          errored = true;
+        }
+        throw new Error("Failed to roll saving throw", { cause: err });
+      });
+      // TODO: Update card targets if they exist
+      noSound = true;
+    }
+  }
+
+  /**
+   * Toggle Item&Action Description
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async onToggleDescription(event, target) {
+    const cm = Actions._getMessage(target);
+
+    /** @type {HTMLElement} */
+    const content = target.closest(".message-content");
+    const desc = content.querySelector(".card-content");
+    cm._collapsedDescription = desc.classList.toggle("hidden");
+
+    // Update chat popout size
+    const popout = content.closest(".chat-popout");
+    ui.windows[popout?.dataset.appid]?.setPosition();
+  }
+
+  /**
+   * Toggle Item&Action Description
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async onApplyDamage(event, target) {
+    const cm = Actions._getMessage(target);
+
+    let asNonlethal;
+    if (cm.system.config?.nonlethal) asNonlethal = true;
+
+    const value = parseInt(target.dataset.value);
+    if (isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });
+
+    const attackIndex = parseInt(target.closest("[data-index]")?.dataset.index);
+    const attackType = target.dataset.type;
+
+    const attack = cm.systemRolls?.attacks?.[attackIndex];
+    const isCritical = attackType === "critical";
+
+    const instances = [];
+    const addInstances = (damageRolls) => {
+      if (!damageRolls) return;
+      for (const dmg of damageRolls) {
+        const d = new pf1.models.action.DamagePartModel(dmg.damageType.toObject());
+        d.value = dmg.total;
+        instances.push(d);
+      }
+    };
+
+    if (attack) {
+      addInstances(attack.damage);
+      if (isCritical) addInstances(attack.critDamage);
+    }
+
+    const item = cm.itemSource;
+    const action = cm.actionSource;
+
+    /** @type {ApplyDamageOptions} */
+    const applyDamageOptions = {
+      asNonlethal,
+      event,
+      element: target,
+      message: cm,
+      item,
+      action,
+      attackIndex,
+      reference: cm.uuid,
+      isCritical,
+      critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,
+      instances,
+      interactive: true,
+    };
+
+    await pf1.documents.actor.ActorPF.applyDamage(value, applyDamageOptions);
+    target.disabled = false;
+  }
+
+  /**
+   * Open Journal
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static onOpenJournal(event, target) {
+    // .dataset.compendiumEntry is deprecated
+    const uuid = target.dataset.uuid || target.dataset.compendiumEntry;
+    // .dataset.type is defined sometimes, but we only use journals
+    pf1.utils.openJournal(uuid);
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+
+  static async onRollConcentration(event, target) {
+    const cm = Actions._getMessage(target);
+
+    const item = Actions._getLinkedItem(cm);
+
+    // TODO: Apply bonuses on card if any
+    return item.actor.rollConcentration(item.system.spellbook, {
+      item,
+      reference: cm.uuid,
+      dc: item.getConcentrationDC("defensive"),
+    });
+  }
+
+  /**
+   * Roll Caster Level Check
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async onRollCasterLevel(event, target) {
+    const cm = Actions._getMessage(target);
+
+    const item = Actions._getLinkedItem(cm);
+
+    // TODO: Apply bonuses on card (e.g. CL increase in dialog, conditional modifiers, etc.)
+    return item.actor.rollCL(item.system.spellbook, { item, reference: cm.uuid });
+  }
+
+  /**
+   * Recover Ammo
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static onRecoverAmmo(event, target) {
+    const cm = Actions._getMessage(target);
+
+    const item = Actions._getLinkedItem(cm);
+    if (!item?.isOwner) return;
+
+    // Check for recovery state
+    const attackIndex = target.closest(".chat-attack").dataset.index;
+    if (!attackIndex) throw new Error("Attack index not found");
+
+    // Find ammo item
+    const ammoId = target.dataset.ammoId || target.closest(".ammo")?.dataset.ammoId;
+    const ammoItem = item.actor.items.get(ammoId);
+    if (!ammoItem) return void ui.notifications.error("PF1.Error.ItemNotFound", { format: { id: ammoId } });
+    if (ammoItem.system.abundant) return; // Abundant is unrecoverable
+
+    const ammoQuantity = target.dataset.ammoQuantity || target.closest(".ammo")?.dataset.ammoQuantity || 1;
+    if (ammoQuantity == 0) return; // Zero ammo used
+
+    const recoveryData = cm.getFlag("pf1", "ammoRecovery");
+    const ammoRecovery = recoveryData?.[attackIndex]?.[ammoId];
+    // Backwards compatibility (PF1 v10) with old messages
+    if (ammoRecovery?.failed === true) return;
+    // Recovered is the number recovered, the rest failed
+    if (ammoRecovery?.recovered !== undefined) return;
+
+    let chance = 100; // Force recover
+    if (target.dataset.action === "recoverAmmo") {
+      chance = ammoItem.system.recoverChance ?? 50;
+    }
+
+    // (Try to) recover ammo
+    let recovered = 0;
+    if (chance > 0) {
+      for (let i = 0; i < ammoQuantity; i++) {
+        const rngResult = Math.random() * 100;
+        if (rngResult <= chance) {
+          recovered += 1; // BUG: Ignores ammo usage per attack
+        }
+      }
+    }
+
+    const promises = [];
+
+    // Update ammo if any were recovered
+    if (recovered > 0) promises.push(ammoItem.addCharges(recovered));
+
+    // Update chat card
+    promises.push(cm.setFlag("pf1", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
+
+    Promise.all(promises).then((_) => {
+      ui.notifications.info("PF1.RecoveredAmmo", { format: { count: recovered } });
+    });
+  }
+}
