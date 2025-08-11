@@ -135,6 +135,8 @@ export default [
       "no-continue": "off",
       "no-console": "off",
 
+      "getter-return": "off",
+
       "prefer-const": [
         "error",
         {
