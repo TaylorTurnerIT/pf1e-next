@@ -7,6 +7,12 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * @since PF1 v11
  */
 export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
+  static DEFAULT_OPTIONS = {
+    actions: {
+      useItem: { handler: this._onUseItem, buttons: [0, 2] },
+    },
+  };
+
   /**
    * @override
    * @returns {Record<string, object>}
@@ -100,6 +106,7 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
    */
   addQuickActionListeners(html) {
     const showReach = game.settings.get("pf1", "performance").reachLimit >= 10;
+    if (!showReach) return;
 
     const token = this.object;
     /** @type {Actor} */
@@ -107,34 +114,44 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
     if (!actor) return;
 
     for (const el of html.querySelectorAll(".token-quick-action")) {
-      el.addEventListener("click", (event) => {
-        event.preventDefault();
-        const itemId = event.target.dataset.itemId;
-        const item = actor.items.get(itemId);
-        if (!event.ctrlKey) {
-          item.use({ ev: event, token: token.document, skipDialog: getSkipActionPrompt() });
-        } else {
-          item.displayCard({ token: token.document });
-        }
-      });
-
-      el.addEventListener("contextmenu", (event) => {
-        event.preventDefault();
-        const itemId = event.target.dataset.itemId;
-        const item = actor.items.get(itemId);
-        item.sheet.render(true, { focus: true });
-      });
-
       // Reach highlight on mouse hover
-      if (showReach) {
-        const itemId = el.dataset.itemId;
-        const item = actor.items.get(itemId);
-        const action = item.defaultAction;
-        if (action) {
-          el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
-          el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
-        }
+
+      const item = actor.items.get(el.dataset.itemId);
+      const action = item.defaultAction;
+
+      if (action) {
+        el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
+        el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
       }
+    }
+  }
+
+  /**
+   * @this {TokenHUDPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onUseItem(event, target) {
+    const token = this.object;
+    /** @type {Actor} */
+    const actor = this.actor;
+    if (!actor) return;
+
+    const isLeftCLick = event.button == 0;
+
+    if (isLeftCLick) {
+      const item = actor.items.get(target.dataset.itemId);
+
+      if (!event.ctrlKey) {
+        return item.use({ ev: event, token: token.document, skipDialog: getSkipActionPrompt() });
+      } else {
+        return item.displayCard({ token: token.document });
+      }
+    }
+    // Right-click
+    else {
+      const item = actor.items.get(target.dataset.itemId);
+      return item.sheet.render(true, { focus: true });
     }
   }
 
