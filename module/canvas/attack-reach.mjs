@@ -435,7 +435,7 @@ class SquareGridHighlight extends RangeHighlight {
         closest = Infinity;
 
       for (const s of tokenSquares) {
-        const dist = Math.sqrt((s[0] - a) ** 2 + (s[1] - b) ** 2);
+        const dist = Math.hypot(s[0] - a, s[1] - b);
         if (dist < closest) {
           nearest = s;
           closest = dist;
