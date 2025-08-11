@@ -4,22 +4,22 @@
     <div class="target" data-uuid="{{uuid}}">
       {{!-- Saving Throws --}}
       <div class="saving-throws" data-gm-sensitive-uuid="{{uuid}}">
-        <div class="fort click" data-save="fort" data-tooltip="PF1.SavingThrowFort">
+        <div class="fort" data-action="save" data-save="fort" data-tooltip="PF1.SavingThrowFort">
           <i class="icon-pf icon-heart-plus"></i>
           <span class="value"></span>
         </div>
-        <div class="ref click" data-save="ref" data-tooltip="PF1.SavingThrowRef">
+        <div class="ref" data-action="save" data-save="ref" data-tooltip="PF1.SavingThrowRef">
           <i class="icon-pf icon-divert"></i>
           <span class="value"></span>
         </div>
-        <div class="will click" data-save="will" data-tooltip="PF1.SavingThrowWill">
+        <div class="will" data-action="save" data-save="will" data-tooltip="PF1.SavingThrowWill">
           <i class="icon-pf icon-brain"></i>
           <span class="value"></span>
         </div>
       </div>
 
       {{!-- Portrait --}}
-      <img class="target-image" src="{{img}}">
+      <img class="target-image" data-action="focusToken" src="{{img}}">
 
       {{!-- AC --}}
       {{#if @root.action.isCombatManeuver}}
@@ -34,7 +34,7 @@
         </div>
       </div>
       {{else}}
-      <div class="ac" data-gm-sensitive-uuid="{{uuid}}">
+      <div class="ac" data-action="showDefenses" data-gm-sensitive-uuid="{{uuid}}">
         <div class="normal" data-tooltip="PF1.ACNormal">
           <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.ac.normal.total}}</span>

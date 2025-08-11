@@ -95,6 +95,9 @@ Hooks.once("init", function () {
   // Record Configuration Values
   CONFIG.PF1 = pf1.config;
 
+  // Extend chat log
+  CONFIG.ui.chat = pf1.chat.ChatLogPF1;
+
   // Canvas
   CONFIG.Canvas.layers.templates.layerClass = _canvas.TemplateLayerPF;
 

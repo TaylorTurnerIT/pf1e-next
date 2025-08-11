@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Chat action handlers in `pf1.chat` have been moved to `ChatLog` extension.",
+  "type": "API",
+  "issue": "4391"
+}
