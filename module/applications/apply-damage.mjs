@@ -373,8 +373,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /** @override */
-  _onClose() {
-    super._onClose();
+  _onClose(options) {
+    super._onClose(options);
 
     this.resolve?.(null);
   }

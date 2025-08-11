@@ -5,6 +5,9 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
  * and Actor's Damage Reduction and Energy Resistances.
  */
 export class DamageResistanceSelector extends AbstractListSelector {
+  /** @type {AbortController} */
+  #controller;
+
   static DEFAULT_OPTIONS = {
     classes: ["damage-resistance-selector"],
     window: {
@@ -198,6 +201,9 @@ export class DamageResistanceSelector extends AbstractListSelector {
   _onRender(context, options) {
     super._onRender(context, options);
 
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
     const html = this.element.querySelector(".window-content");
 
     const editable = this.isEditable;
@@ -212,9 +218,19 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     html.querySelectorAll(".resistance-list").forEach((/** @type {HTMLElement} */ input) => {
-      input.addEventListener("input", this._onCustomInput.bind(this), { passive: true });
-      input.addEventListener("keydown", this._onActiveResistanceInput.bind(this));
+      input.addEventListener("input", this._onCustomInput.bind(this), {
+        passive: true,
+        signal: this.#controller.signal,
+      });
+      input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
     });
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+    this.#controller = null;
   }
 
   /**

@@ -100,6 +100,7 @@ export class Widget_ItemPicker {
 
   cancel() {
     this.#controller.abort();
+    this.#controller = null;
     this.element.remove();
   }
 }

@@ -232,6 +232,8 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     // Remove event listeners
     this.#controller.abort();
+    this.#controller = null;
+
     // PIXI containers do not support AbortController
     canvas.stage.off("pointermove", this.#events.move);
     canvas.stage.off("click", this.#events.confirm);

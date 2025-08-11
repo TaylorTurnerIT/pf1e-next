@@ -4,6 +4,9 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * An application for displaying system documentation.
  */
 export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
+  /** @type {AbortController} */
+  #controller;
+
   static DEFAULT_OPTIONS = {
     id: "pf1-help-browser",
     classes: ["pf1-v2", "help-browser"],
@@ -220,21 +223,39 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
 
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
     // Remove href attributes to avoid actual browser page changes
     const links = this.element.querySelectorAll("a[href]");
     for (const l of links) {
       const href = l.getAttribute("href");
+      // Handle normal URLs
       if (!href.startsWith("Help")) {
-        l.addEventListener("contextmenu", (event) => {
-          event.stopImmediatePropagation();
-        });
+        // Prevent Foundry from disabling normal context menu
+        l.addEventListener(
+          "contextmenu",
+          (event) => {
+            event.stopImmediatePropagation();
+          },
+          { signal: this.#controller.signal }
+        );
         continue;
       }
+
       l.removeAttribute("href");
       // Store target in dataset
       l.dataset.url = href;
       l.dataset.action = "nav";
     }
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller.abort();
+    this.#controller = null;
   }
 
   /* -------------------------------------------- */

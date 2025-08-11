@@ -589,8 +589,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     });
   }
 
-  _onClose() {
-    super._onClose();
+  _onClose(options) {
+    super._onClose(options);
 
     this.#controller?.abort();
     this.#controller = null;

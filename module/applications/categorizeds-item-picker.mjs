@@ -170,6 +170,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     this.#resolve(null);
 
     this.#controller.abort();
+    this.#controller = null;
   }
 
   events = {

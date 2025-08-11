@@ -804,11 +804,18 @@ async function addTokenConfigSettings(app, html) {
 
   visionTab.insertAdjacentHTML("beforeEnd", visionContent);
 
+  const ac = new AbortController();
+  app.addEventListener("close", () => ac.abort(), { once: true, signal: ac.signal });
+
   // Add listener for custom vision rules checkbox
   // Soft toggle to work nicer with Foundry's preview behaviour
-  visionTab.querySelector(`input[name="flags.pf1.customVisionRules"]`).addEventListener("change", async (event) => {
-    toggleCustomVision(event.target.checked);
-  });
+  visionTab.querySelector(`input[name="flags.pf1.customVisionRules"]`).addEventListener(
+    "change",
+    async (event) => {
+      toggleCustomVision(event.target.checked);
+    },
+    { signal: ac.signal }
+  );
 
   // Resize windows
   app.setPosition();

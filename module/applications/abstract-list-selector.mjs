@@ -31,10 +31,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     dragDrop: [{ dragSelector: "[data-drag]", dropSelector: "[data-drop]" }],
   };
 
-  constructor(options = {}) {
-    super(options);
-    this.dragDropHighlightTimeout = null;
-  }
+  dragDropHighlightTimeout = null;
+
+  #controller = new AbortController();
 
   /* -------------------------------------------- */
 
@@ -45,6 +44,14 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
    */
   get dragDropType() {
     return "pf1Entry-" + this.options.name;
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller.abort();
+    this.#controller = null;
   }
 
   /* -------------------------------------------- */
@@ -78,7 +85,10 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     event.dataTransfer.setDragImage(row, 0, 0);
 
     pf1._temp.dragDropData = dragData;
-    event.target.addEventListener("dragend", () => delete pf1._temp.dragDropData);
+    event.target.addEventListener("dragend", () => delete pf1._temp.dragDropData, {
+      once: true,
+      signal: this.#controller.signal,
+    });
   }
 
   /* -------------------------------------------- */

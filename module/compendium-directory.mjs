@@ -33,6 +33,9 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
   element.classList.add("pf1", "action-buttons");
   html.append(element);
 
+  const ac = new AbortController();
+  app.addEventListener("render", () => ac.abort(), { once: true, signal: ac.signal }); // Kill old listeners on render
+
   for (const [category, info] of Object.entries(buttons)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -41,7 +44,7 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
     button.innerText = game.i18n.localize(info.label);
     if (info.wide) button.classList.add("colspan-2");
     element.append(button);
-    button.addEventListener("click", compendiumButtonClick);
+    button.addEventListener("click", compendiumButtonClick, { signal: ac.signal });
   }
 });
 
