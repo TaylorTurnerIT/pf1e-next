@@ -39,12 +39,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     const templateData = {
       t: type,
       distance: distance || game.system.grid.distance,
-      direction: 0,
-      x: 0,
-      y: 0,
       flags,
-      fillColor: data.color ? data.color : game.user.color,
-      texture: data.texture ? data.texture : null,
+      fillColor: data.color ?? game.user.color,
+      texture: data.texture ?? null,
     };
 
     // Additional type-specific data
@@ -59,7 +56,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
         break;
       }
       case "rect":
-        templateData.distance = Math.sqrt(Math.pow(distance, 2) + Math.pow(distance, 2));
+        templateData.distance = distance * Math.SQRT2;
         templateData.direction = 45;
         break;
       case "ray":
