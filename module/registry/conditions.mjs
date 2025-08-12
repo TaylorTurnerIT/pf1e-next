@@ -140,7 +140,7 @@ export class Conditions extends Registry {
       aliases: ["bleeding"],
       name: "PF1.Condition.bleed",
       texture: "systems/pf1/icons/conditions/bleed.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
       showInAction: false,
       showInDefense: false,
       hud: {
@@ -152,7 +152,7 @@ export class Conditions extends Registry {
       aliases: ["blinded", "blinding"],
       name: "PF1.Condition.blind",
       texture: "icons/svg/blind.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.A9KUpd2bsdZZsQqj",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.A9KUpd2bsdZZsQqj",
       mechanics: {
         changes: [
           {
@@ -174,7 +174,7 @@ export class Conditions extends Registry {
       aliases: ["burn", "burned"],
       name: "PF1.Condition.burning",
       texture: "systems/pf1/icons/conditions/burning.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
       showInAction: false,
       showInDefense: false,
     },
@@ -183,7 +183,7 @@ export class Conditions extends Registry {
       aliases: ["confuse", "confusing"],
       name: "PF1.Condition.confused",
       texture: "systems/pf1/icons/conditions/confused.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.J2yma0xciBKRUh9t",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.J2yma0xciBKRUh9t",
       showInDefense: false,
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -194,7 +194,7 @@ export class Conditions extends Registry {
       aliases: ["cower"],
       name: "PF1.Condition.cowering",
       texture: "systems/pf1/icons/conditions/cowering.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eNW5geiJqrnAjjNu",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eNW5geiJqrnAjjNu",
       mechanics: {
         changes: [
           {
@@ -215,7 +215,7 @@ export class Conditions extends Registry {
       aliases: ["daze", "dazing"],
       name: "PF1.Condition.dazed",
       texture: "systems/pf1/icons/conditions/dazed.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.2A6Gk60pLDKR2zT0",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.2A6Gk60pLDKR2zT0",
       showInAction: false,
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -226,7 +226,7 @@ export class Conditions extends Registry {
       aliases: ["dazzle", "dazzling"],
       name: "PF1.Condition.dazzled",
       texture: "systems/pf1/icons/conditions/dazzled.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.xHUnCadQ2qYsfvV0",
       mechanics: {
         changes: [
           {
@@ -247,7 +247,7 @@ export class Conditions extends Registry {
       _id: "dead",
       name: "PF1.Condition.dead",
       texture: "icons/svg/skull.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.YvycF7bsU1hPm4pX",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.YvycF7bsU1hPm4pX",
       track: "dying",
       showInBuffsTab: false,
     },
@@ -256,7 +256,7 @@ export class Conditions extends Registry {
       aliases: ["deafen", "deafened", "deafening"],
       name: "PF1.Condition.deaf",
       texture: "icons/svg/deaf.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.3uIamlB0L1UZUwoF",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.3uIamlB0L1UZUwoF",
       mechanics: {
         changes: [
           {
@@ -280,7 +280,7 @@ export class Conditions extends Registry {
       statuses: ["staggered"],
       name: "PF1.Condition.disabled",
       texture: "systems/pf1/icons/conditions/disabled.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.dtHHibCiKZzdjyvp",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.dtHHibCiKZzdjyvp",
       track: "dying",
       // TODO: Add card tag whenever any "strenuous" activity performed
       showInDefense: false,
@@ -289,7 +289,7 @@ export class Conditions extends Registry {
       _id: "dying",
       name: "PF1.Condition.dying",
       texture: "systems/pf1/icons/conditions/dying.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.zG6xEGMIerpbnND0",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.zG6xEGMIerpbnND0",
       mechanics: {
         changes: [
           {
@@ -310,7 +310,7 @@ export class Conditions extends Registry {
       aliases: ["entangle", "entangling"],
       name: "PF1.Condition.entangled",
       texture: "icons/svg/net.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.oxmugd8SoxVjvRRl",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.oxmugd8SoxVjvRRl",
       mechanics: {
         changes: [
           {
@@ -332,7 +332,7 @@ export class Conditions extends Registry {
       aliases: ["exhaust", "exhausting"],
       name: "PF1.Condition.exhausted",
       texture: "systems/pf1/icons/conditions/exhausted.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ITxxh53qgl74wWcE",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ITxxh53qgl74wWcE",
       mechanics: {
         changes: [
           {
@@ -358,7 +358,7 @@ export class Conditions extends Registry {
       aliases: ["fatigue", "fatiguing"],
       name: "PF1.Condition.fatigued",
       texture: "icons/svg/unconscious.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.AVaxTNildXRzYnQm",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.AVaxTNildXRzYnQm",
       mechanics: {
         changes: [
           {
@@ -384,7 +384,7 @@ export class Conditions extends Registry {
       aliases: ["flatfooted"],
       name: "PF1.Condition.flatFooted",
       texture: "systems/pf1/icons/conditions/flat-footed.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eSvkrrl3US7RJTai",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eSvkrrl3US7RJTai",
       mechanics: {
         flags: ["loseDexToAC"],
       },
@@ -398,7 +398,7 @@ export class Conditions extends Registry {
       aliases: ["frighten", "frightening"],
       name: "PF1.Condition.frightened",
       texture: "systems/pf1/icons/conditions/frightened.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.uqpJ7ZMnWF5qjOTl",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.uqpJ7ZMnWF5qjOTl",
       mechanics: {
         changes: [
           {
@@ -435,7 +435,7 @@ export class Conditions extends Registry {
       aliases: ["grapple", "grappling"],
       name: "PF1.Condition.grappled",
       texture: "systems/pf1/icons/conditions/grappled.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.i4gHNAVajJWs4cFI",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.i4gHNAVajJWs4cFI",
       mechanics: {
         changes: [
           {
@@ -466,7 +466,7 @@ export class Conditions extends Registry {
       _id: "helpless",
       name: "PF1.Condition.helpless",
       texture: "systems/pf1/icons/conditions/helpless.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.6dtCytJsNkO8Hwq4",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.6dtCytJsNkO8Hwq4",
       mechanics: {
         changes: [
           {
@@ -485,7 +485,7 @@ export class Conditions extends Registry {
       _id: "incorporeal",
       name: "PF1.Condition.incorporeal",
       texture: "systems/pf1/icons/conditions/incorporeal.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.acqGBiMxTbXZ47zU",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.acqGBiMxTbXZ47zU",
       mechanics: {
         changes: [
           {
@@ -510,7 +510,7 @@ export class Conditions extends Registry {
       _id: "invisible",
       name: "PF1.Condition.invisible",
       texture: "icons/svg/invisible.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.Wr2ZWUZcyVWQ4GtX",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.Wr2ZWUZcyVWQ4GtX",
       // TODO: Display in attack card for potential contextual +2 that was missed
       showInDefense: false,
     },
@@ -519,7 +519,7 @@ export class Conditions extends Registry {
       aliases: ["nausea", "nauseating"],
       name: "PF1.Condition.nauseated",
       texture: "systems/pf1/icons/conditions/nauseated.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ySiyyK1BMAyKPY4I",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ySiyyK1BMAyKPY4I",
       // TODO: Display on any more strenuous action than move action
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -530,7 +530,7 @@ export class Conditions extends Registry {
       aliases: ["panic", "panicking"],
       name: "PF1.Condition.panicked",
       texture: "icons/svg/terror.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.nGTsTfpWcJTTU3rk",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.nGTsTfpWcJTTU3rk",
       mechanics: {
         changes: [
           {
@@ -567,7 +567,7 @@ export class Conditions extends Registry {
       statuses: ["helpless"], // Secondary statuses
       name: "PF1.Condition.paralyzed",
       texture: "systems/pf1/icons/conditions/paralyzed.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.24p2Koq4FFCLDKnj",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.24p2Koq4FFCLDKnj",
       mechanics: {
         changes: [
           {
@@ -592,7 +592,7 @@ export class Conditions extends Registry {
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.petrified",
       texture: "systems/pf1/icons/conditions/petrified.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ayGQWwbrhAc99pkH",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ayGQWwbrhAc99pkH",
       mechanics: {
         changes: [
           {
@@ -610,7 +610,7 @@ export class Conditions extends Registry {
       aliases: ["pin", "pinning"],
       name: "PF1.Condition.pinned",
       texture: "systems/pf1/icons/conditions/pinned.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.poCq8gXdDi5leaMT",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.poCq8gXdDi5leaMT",
       mechanics: {
         changes: [
           {
@@ -644,7 +644,7 @@ export class Conditions extends Registry {
       _id: "prone",
       name: "PF1.Condition.prone",
       texture: "icons/svg/falling.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.VbagnIPQS523dwxa",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.VbagnIPQS523dwxa",
       mechanics: {
         changes: [
           {
@@ -663,7 +663,7 @@ export class Conditions extends Registry {
       aliases: ["shaking"],
       name: "PF1.Condition.shaken",
       texture: "systems/pf1/icons/conditions/shaken.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.XxLUswkCuXnXmA5T",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.XxLUswkCuXnXmA5T",
       mechanics: {
         changes: [
           {
@@ -700,7 +700,7 @@ export class Conditions extends Registry {
       aliases: ["sick", "sickening"],
       name: "PF1.Condition.sickened",
       texture: "systems/pf1/icons/conditions/sickened.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.7LwCMwrX3tchvrjW",
       mechanics: {
         changes: [
           {
@@ -762,7 +762,7 @@ export class Conditions extends Registry {
       aliases: ["squeeze"],
       name: "PF1.Condition.squeezing",
       texture: "systems/pf1/icons/conditions/squeezing.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.jzeZ0Uf31CAMZra9",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.jzeZ0Uf31CAMZra9",
       mechanics: {
         changes: [
           {
@@ -786,7 +786,7 @@ export class Conditions extends Registry {
       aliases: ["stabilize", "stabilized"],
       name: "PF1.Condition.stable",
       texture: "systems/pf1/icons/conditions/stable.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.krgVb43Vd62dqpYr",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.krgVb43Vd62dqpYr",
       mechanics: {
         changes: [
           {
@@ -808,7 +808,7 @@ export class Conditions extends Registry {
       aliases: ["stagger", "staggering"],
       name: "PF1.Condition.staggered",
       texture: "systems/pf1/icons/conditions/staggered.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.TTp8q9Vb2PNAujWu",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.TTp8q9Vb2PNAujWu",
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
@@ -818,7 +818,7 @@ export class Conditions extends Registry {
       aliases: ["stun", "stunning"],
       name: "PF1.Condition.stunned",
       texture: "icons/svg/stoned.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh",
       mechanics: {
         changes: [
           {
@@ -839,7 +839,7 @@ export class Conditions extends Registry {
       name: "PF1.Condition.unconscious",
       statuses: ["helpless"], // Secondary statuses
       texture: "systems/pf1/icons/conditions/unconscious.svg",
-      journal: "Compendium.pf1.pf1e-rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.kHwbZ38VHCa1wkUF",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.kHwbZ38VHCa1wkUF",
       mechanics: {
         // TODO: Cause helpless secondary condition instead
         changes: [
