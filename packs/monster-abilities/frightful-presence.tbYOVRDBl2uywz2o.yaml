@@ -53,7 +53,6 @@ system:
       effect.</p><p><em>Format</em>: frightful presence (60 ft., DC
       21)</p><p><em>Location</em>: Aura.</p>
   showInCombat: true
-  showInQuickbar: true
   sources:
     - id: PZO1137
       pages: '293'

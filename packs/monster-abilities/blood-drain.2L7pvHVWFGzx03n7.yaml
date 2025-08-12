@@ -11,6 +11,7 @@ system:
       <p>The creature drains blood at the end of its turn if it grapples a foe,
       dealing Constitution damage.</p><p><em>Format</em>: blood drain ([[/r
       1d2]] Con)</p><p><em>Location</em>: Special Attacks.</p>
+  showInCombat: true
   sources:
     - id: PZO1137
       pages: '291'

@@ -50,7 +50,6 @@ system:
       Special Attacks; if the breath does more than just deal damage, it also
       appears under Special Abilities with its own entry.</p>
   showInCombat: true
-  showInQuickbar: true
   sources:
     - id: PZO1112
       pages: '298'

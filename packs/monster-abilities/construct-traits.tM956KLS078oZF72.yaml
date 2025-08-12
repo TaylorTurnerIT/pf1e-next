@@ -18,6 +18,9 @@ system:
     - poison
     - sleep
     - stun
+    - >-
+      Fortitude saves (unless the effect also works on
+      objects or is harmless)
   description:
     value: >-
       <p>Constructs are immune to death effects, disease, mind-affecting effects

@@ -38,7 +38,6 @@ system:
       engulf (DC 12, 1d6 acid and paralysis)</p><p><em>Location</em>: Special
       Attacks.</p>
   showInCombat: true
-  showInQuickbar: true
   sources:
     - id: PZO1133
       pages: '293'

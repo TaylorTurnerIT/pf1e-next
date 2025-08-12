@@ -27,7 +27,6 @@ system:
       tripped in return.</p><p><em>Format:</em> trip
       (bite)</p><p><em>Location:</em> individual attacks.</p>
   showInCombat: true
-  showInQuickbar: true
   sources:
     - id: PZO1112
       pages: '305'
