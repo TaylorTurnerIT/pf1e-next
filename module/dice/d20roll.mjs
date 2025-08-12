@@ -388,20 +388,22 @@ export class D20RollPF extends RollPF {
       buttons: [
         {
           action: "normal",
-          default: true,
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Normal"),
           callback: (event, button, app) => this._onDialogSubmit(app, button, null),
+          type: "submit",
         },
         {
           action: "take10",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
           callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TEN),
+          type: "button",
         },
         {
           action: "take20",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
           callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TWENTY),
+          type: "button",
         },
       ],
       render: (event, html) => {
