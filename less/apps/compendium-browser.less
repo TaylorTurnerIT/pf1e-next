@@ -77,14 +77,40 @@ form.application.pf1-v2.compendium-browser {
 
           h3 {
             text-align: center;
-            margin: 4px 0;
+            margin: 0.25rem 0.3rem;
             border: unset;
             cursor: pointer;
+            display: grid;
+            grid-template-columns: 2.5rem auto 2.5rem;
+            align-items: center;
+            line-height: var(--font-size-18);
 
-            > a:hover {
+            > a {
+              white-space: nowrap;
+
+              &:hover {
+                color: var(--color-text-primary);
+                text-shadow: 0 0 10px red;
+                cursor: pointer;
+              }
+            }
+
+            i.collapse-indicator {
+              transition: transform 0.2s ease-in-out;
+              font-size: var(--font-size-11);
+              text-align: left;
               color: var(--color-text-primary);
-              text-shadow: 0 0 10px red;
-              cursor: pointer;
+              text-shadow: none;
+            }
+          }
+
+          &.collapsed {
+            .filter-content {
+              display: none;
+            }
+
+            h3 i.collapse-indicator {
+              transform: scaleY(-1);
             }
           }
 
@@ -101,10 +127,6 @@ form.application.pf1-v2.compendium-browser {
           }
 
           .filter-content {
-            &.collapsed {
-              display: none;
-            }
-
             .hidden {
               display: none;
             }
@@ -181,10 +203,6 @@ form.application.pf1-v2.compendium-browser {
           }
 
           .filter-count {
-            position: absolute;
-            right: 0;
-            margin: 0 0.3em;
-
             text-decoration: none;
           }
         }

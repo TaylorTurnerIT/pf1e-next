@@ -774,13 +774,23 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     if (event.target.dataset.action) return; // Ignore action buttons
 
     const { filterId } = event.target.closest(".filter").dataset;
-    const filterContents = event.target.closest(".filter").querySelector(".filter-content");
+    const filter = event.target.closest(".filter");
+    const filterContents = filter.querySelector(".filter-content");
+
     if (this.expandedFilters.has(filterId)) {
-      this.expandedFilters.delete(filterId);
-      filterContents.classList.add("collapsed");
+      pf1.utils.dom.slideUp(filterContents, {
+        callback: () => {
+          this.expandedFilters.delete(filterId);
+          filter.classList.add("collapsed");
+        },
+      });
     } else {
-      this.expandedFilters.add(filterId);
-      filterContents.classList.remove("collapsed");
+      pf1.utils.dom.slideDown(filterContents, {
+        callback: () => {
+          this.expandedFilters.add(filterId);
+          filter.classList.remove("collapsed");
+        },
+      });
     }
   }
 

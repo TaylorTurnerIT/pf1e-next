@@ -8,14 +8,15 @@
 
     <div class="filter-container scrollable">
       {{#each filters}}
-        <div class="filter" data-filter-id="{{id}}">
+        <div class="filter {{collapsed}}" data-filter-id="{{id}}">
           <h3>
+            <i class="fa-solid fa-chevron-down collapse-indicator" inert></i>
             {{label}}
             {{#if active}}
             <a class="filter-count" data-action="clearFilter" data-tooltip="PF1.CompendiumBrowser.ActiveFilters" data-tooltip-direction="UP"><i class="fa-solid fa-filter" inert></i>×{{activeCount}}</a>
             {{/if}}
           </h3>
-          <div class="filter-content flexcol {{collapsed}}">
+          <div class="filter-content flexcol">
             {{> (lookup . "template") filter=this}}
           </div>
         </div>
