@@ -39,7 +39,7 @@ export class PF1ActorSheetTour extends PF1Tour {
 
   /** @override */
   async start() {
-    ui.sidebar.changeTab("compendium");
+    ui.sidebar.changeTab("compendium", "primary");
 
     await super.start();
   }
