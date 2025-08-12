@@ -376,15 +376,26 @@ export class D20RollPF extends RollPF {
       action: options.action,
     };
 
+    if (options.compendium?.entry) {
+      templateData.compendium = { uuid: options.compendium.entry };
+    }
+
     let title = options.title || game.i18n.localize("PF1.Roll");
     // Display DC, if allowed
     if (hasDC && editDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
+
+    function openJournal(event, target) {
+      pf1.utils.openJournal(target.dataset.uuid);
+    }
 
     const dialogData = {
       window: { title, icon: "fa-solid fa-dice-d20" },
       position: { width: 420 },
       classes: ["pf1-v2", "roll-prompt"],
       content: await foundry.applications.handlebars.renderTemplate(template, templateData),
+      actions: {
+        journal: openJournal,
+      },
       buttons: [
         {
           action: "normal",
@@ -694,7 +705,17 @@ export async function d20Roll(options = {}) {
   const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc, subject }, { speaker });
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const dialogResult = await roll.promptDialog({ title, rollMode, bonus, subject, speaker, dc, actions, action });
+    const dialogResult = await roll.promptDialog({
+      title,
+      rollMode,
+      bonus,
+      subject,
+      speaker,
+      dc,
+      actions,
+      action,
+      compendium,
+    });
     if (dialogResult === null) return;
 
     // Move roll mode selection from roll data

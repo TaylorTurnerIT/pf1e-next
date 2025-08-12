@@ -45,4 +45,13 @@
       </select>
     </div>
   </div>
+
+  {{#with compendium}}
+  <div class="info">
+    <a data-uuid="{{uuid}}" class="journal-entry" data-action="journal">
+      <i class="fa-solid fa-book" inert></i>
+      {{localize "PF1.CompendiumEntry"}}
+    </a>
+  </div>
+  {{/with}}
 </form>
