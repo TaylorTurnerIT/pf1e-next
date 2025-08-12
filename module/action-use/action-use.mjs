@@ -716,13 +716,15 @@ export class ActionUse {
   async addAttacks() {
     const rollData = this.shared.rollData;
 
+    const attackCountOffset = this.shared.skipAttacks ?? 0;
+
     for (let a = 0; a < this.shared.attacks.length; a++) {
       const atk = this.shared.attacks[a];
 
       // Combine conditional modifiers for attack and damage
       const conditionalParts = this._getConditionalParts(atk, { index: a });
 
-      rollData.attackCount = a;
+      rollData.attackCount = a + attackCountOffset;
 
       // Create attack object
       const attack = new ChatAttack(this.shared.action, {
@@ -1619,6 +1621,7 @@ export class ActionUse {
       this.shared.chatTemplate,
       this.shared.templateData
     );
+
     this.shared.chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // TODO: Enrich only on render
