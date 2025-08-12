@@ -330,6 +330,28 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * The action associated with this roll if any.
+   *
+   * @type {pf1.registry.SubAction | undefined}
+   *
+   * @returns {pf1.registry.SubAction | void}
+   */
+  get action() {
+    if (!this.options.subject) return;
+
+    const subjectToRegistryKey = /** @type {const} */ {
+      skill: "skillsActions",
+    };
+
+    for (const key in subjectToRegistryKey) {
+      if (key in this.options.subject) {
+        return pf1.registry[subjectToRegistryKey[key]]?.get(this.options.action);
+      }
+    }
+    return;
+  }
+
+  /**
    * Render a {@link Dialog} for the user to enter additional bonuses, set a static roll result, or take 10/20.
    *
    * @param {D20RollDialogOptions} [options] - Additional options determining what options to show in the dialog
@@ -350,6 +372,8 @@ export class D20RollPF extends RollPF {
       bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 v12
       dc: options.dc,
       editDC,
+      actions: options.actions?.length > 0 ? options.actions : undefined,
+      action: options.action,
     };
 
     let title = options.title || game.i18n.localize("PF1.Roll");
@@ -380,6 +404,24 @@ export class D20RollPF extends RollPF {
           callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TWENTY),
         },
       ],
+      render: (event, html) => {
+        // If the selected action has a base DC, set it as the placeholder for the DC input
+        if (!(html instanceof HTMLElement)) html = html.element;
+        const dcEl = html.querySelector("input[name='dc']");
+        if (!dcEl) return;
+        const actionEl = html.querySelector("select[name='action']");
+        if (!actionEl) return;
+        // If action was given, set the DC to the action's base DC
+        if (options.action) {
+          const action = options.actions?.find((action) => action.id === options.action);
+          dcEl.placeholder = action?.baseDC ?? game.i18n.localize("PF1.NonApplicable");
+        }
+        // We listen to every change so we can adjust the DC placeholder
+        actionEl.addEventListener("change", (_event) => {
+          const action = options.actions?.find((action) => action.id === actionEl.value);
+          dcEl.placeholder = action?.baseDC ?? game.i18n.localize("PF1.NonApplicable");
+        });
+      },
       close: () => null,
       subject: options.subject,
       speaker: options.speaker,
@@ -420,6 +462,7 @@ export class D20RollPF extends RollPF {
     const formData = this._getFormData(form);
 
     if (formData.bonus) this.options.bonus = formData.bonus;
+    if (formData.action) this.options.action = formData.action;
 
     if (formData.d20) {
       const baseDice = this.constructor.parse(formData.d20, this.data);
@@ -449,6 +492,7 @@ export class D20RollPF extends RollPF {
     }
 
     if (Number.isFinite(formData.dc)) this.options.dc = formData.dc;
+    this.options.dc ??= this.action?.baseDC;
 
     this._formula = this.constructor.getFormula(this.terms);
 
@@ -506,6 +550,7 @@ export class D20RollPF extends RollPF {
         else return "";
       },
       journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
+      action: this.action,
     };
 
     return foundry.applications.handlebars.renderTemplate(template, templateData);
@@ -636,16 +681,18 @@ export async function d20Roll(options = {}) {
     messageData = undefined,
     dc,
     reference,
+    actions,
+    action,
   } = options;
 
   let rollMode = options.rollMode;
 
   const formula = [dice, ...parts].join(" + ");
 
-  const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc }, { speaker });
+  const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc, subject }, { speaker });
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const dialogResult = await roll.promptDialog({ title, rollMode, bonus, subject, speaker, dc });
+    const dialogResult = await roll.promptDialog({ title, rollMode, bonus, subject, speaker, dc, actions, action });
     if (dialogResult === null) return;
 
     // Move roll mode selection from roll data

@@ -66,6 +66,11 @@ interface SkillInfo extends SkillData {
    * Info for that parent skill, if this is a sub-skill
    */
   parentSkill?: SkillInfo;
+
+  /**
+   * Actions associated to this skill.
+   */
+  actions?: pf1.registry.SkillAction[];
 }
 
 /**

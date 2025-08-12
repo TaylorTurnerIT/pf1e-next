@@ -1,4 +1,4 @@
-interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
+interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20RollChatOptions, "subject"> {
   /**
    * The number on the d20 that is considered a critical success.
    *
@@ -38,11 +38,15 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions {
    * Record DC for this roll.
    */
   dc?: number;
+  /**
+   * The selected sub-action depending on the context.
+   */
+  action?: string;
 }
 
 interface D20RollOptions extends D20RollConstructorOptions, Pick<D20RollChatOptions, "rollMode"> {}
 
-interface D20RollDialogOptions extends Pick<D20RollConstructorOptions, "bonus"> {
+interface D20RollDialogOptions extends Pick<D20RollConstructorOptions, "bonus" | "action"> {
   /**
    * The title of the dialog window.
    *
@@ -69,6 +73,10 @@ interface D20RollDialogOptions extends Pick<D20RollConstructorOptions, "bonus"> 
    * Speaker data
    */
   speaker?: foundry.data.ChatMessageData["_source"]["speaker"];
+  /**
+   * The sub-actions to show in the dialog (dependant on the context)
+   */
+  actions?: pf1.registry.SubAction[];
 }
 
 interface D20RollContext {
@@ -122,7 +130,7 @@ interface D20RollChatOptions {
 }
 
 interface D20ActorRollOptions
-  extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll">,
+  extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "actions" | "action">,
     Pick<D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "chatTemplateData" | "subject" | "speaker"> {
   /**
    * Data object the roll is evaluated against.

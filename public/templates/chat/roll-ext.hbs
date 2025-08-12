@@ -12,6 +12,11 @@
   {{else if method.icon}}
   {{{method.icon}}}
   {{/if}}
+
+  {{#if action}}
+    <br>
+    <small>{{localize action.name}}</small>
+  {{/if}}
 </span>
 
 <div class="dice-roll" data-action="expandRoll">

@@ -52,3 +52,12 @@ type SaveId = keyof typeof pf1.config.savingThrows;
  * Combat Maneuvers available
  */
 type CombatManeuver = keyof typeof pf1.config.combatManeuvers;
+/**
+ * Ability activation types
+ */
+type AbilityActivationTypes = keyof typeof pf1.config.abilityActivationTypes;
+
+/**
+ * Ability activation types when using Unchained rules
+ */
+type AbilityActivationTypesUnchained = keyof typeof pf1.config.abilityActivationTypes_unchained;

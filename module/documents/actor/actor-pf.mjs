@@ -2843,6 +2843,8 @@ export class ActorPF extends ActorBasePF {
       skill.fullName = skill.name;
     }
 
+    skill.actions = pf1.registry.skillsActions.getSkill(skillId);
+
     return skill;
   }
 
@@ -2941,6 +2943,7 @@ export class ActorPF extends ActorBasePF {
       if (skillId === "clm") metadata.speed.climb = speeds.climb?.total ?? 0;
     }
 
+    /** @type {Partial<D20ActorRollOptions>} */
     const rollOptions = {
       ...options,
       parts,
@@ -2949,6 +2952,7 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties: props },
       compendium: { entry: pf1.config.skillCompendiumEntries[skillId] ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
+      actions: skl.actions,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       messageData: {
         system: {

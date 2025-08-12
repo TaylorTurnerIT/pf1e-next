@@ -68,6 +68,9 @@ const templatePaths = /** @type {const} */ ([
 
   "systems/pf1/templates/internal/content-source-view.hbs",
 
+  // Apps partials
+  "systems/pf1/templates/apps/parts/actions.hbs",
+
   // Apps
   "systems/pf1/templates/apps/attack-roll-dialog.hbs",
   "systems/pf1/templates/apps/vision-sharing.hbs",

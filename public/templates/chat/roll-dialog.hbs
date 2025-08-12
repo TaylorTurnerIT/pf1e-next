@@ -17,6 +17,10 @@
     </div>
   </div>
 
+  {{#if actions}}
+  {{> "systems/pf1/templates/apps/parts/actions.hbs"}}
+  {{/if}}
+
   <div class="form-group">
     <label>{{localize "PF1.DifficultyClass"}}</label>
     <div class="form-fields">

@@ -832,6 +832,441 @@
 
     "AddSkill": "Add Skill",
 
+    "SkillActions": {
+      "acr": {
+        "roughTerrain": {
+          "Label": "Move on rough terrain"
+        },
+        "catchFall": {
+          "Label": "Avoid falling/being knocked prone"
+        },
+        "passThreatened": {
+          "Label": "Move through a threatened square"
+        },
+        "passThrough": {
+          "Label": "Move through an enemy's space"
+        },
+        "longJump": {
+          "Label": "Long jump"
+        },
+        "highJump": {
+          "Label": "High jump"
+        },
+        "deliberateFall": {
+          "Label": "Deliberate fall"
+        }
+      },
+      "apr": {
+        "itemValue": {
+          "Label": "Determine item value"
+        },
+        "mostValuable": {
+          "Label": "Determine most valuable object"
+        }
+      },
+      "blf": {
+        "fool": {
+          "Label": "Fool someone"
+        },
+        "feint": {
+          "Label": "Feint"
+        },
+        "simpleMessage": {
+          "Label": "Pass secret message (simple)"
+        },
+        "complexMessage": {
+          "Label": "Pass secret message (complex)"
+        }
+      },
+      "clm": {
+        "fabricateHolds": {
+          "Label": "Make handholds and footholds"
+        },
+        "catchFall": {
+          "Label": "Catch"
+        },
+        "catchOther": {
+          "Label": "Catch falling character"
+        }
+      },
+      "dip": {
+        "changeAttitude": {
+          "Label": "Change initial attitude"
+        },
+        "makeRequest": {
+          "Label": "Make request"
+        },
+        "gatherKnowledge": {
+          "Label": "Gather knowledge"
+        }
+      },
+      "dev": {
+        "rig": {
+          "Label": "Rig"
+        }
+      },
+      "dis": {
+        "create": {
+          "Label": "Create disguise"
+        }
+      },
+      "esc": {
+        "ropes": {
+          "Label": "Ropes"
+        },
+        "tightSpace": {
+          "Label": "Get through a tight space"
+        },
+        "grappler": {
+          "Label": "Escape a grapple/pin"
+        }
+      },
+      "fly": {
+        "slow": {
+          "Label": "Move less than half speed and remain flying"
+        },
+        "hover": {
+          "Label": "Hover"
+        },
+        "turn45": {
+          "Label": "Turn greater than 45º"
+        },
+        "turn180": {
+          "Label": "Turn 180º"
+        },
+        "fly45": {
+          "Label": "Fly up at greater than 45º angle"
+        },
+        "attacked": {
+          "Label": "Attacked while flying"
+        },
+        "collision": {
+          "Label": "Collision while flying"
+        },
+        "softFall": {
+          "Label": "Avoid falling damage"
+        }
+      },
+      "han": {
+        "command": {
+          "Label": "Command"
+        },
+        "push": {
+          "Label": "Push"
+        },
+        "teachTrick": {
+          "Label": "Teach a trick"
+        },
+        "train": {
+          "Label": "Train for a general purpose"
+        },
+        "rearWild": {
+          "Label": "Rear a wild animal"
+        }
+      },
+      "hea": {
+        "firstAid": {
+          "Label": "First aid"
+        },
+        "longTerm": {
+          "Label": "Long-term care"
+        },
+        "spikes": {
+          "Label": "Treat wounds from caltrops or spikes"
+        },
+        "deadly": {
+          "Label": "Treat deadly wounds"
+        },
+        "poison": {
+          "Label": "Treat poison"
+        },
+        "disease": {
+          "Label": "Treat disease"
+        }
+      },
+      "int": {
+        "force": {
+          "Label": "Force to act friendly"
+        },
+        "demoralize": {
+          "Label": "Demoralize"
+        }
+      },
+      "knowledge": {
+        "answerEasy": {
+          "Label": "Answer an easy question"
+        },
+        "answerBasic": {
+          "Label": "Answer a basic question"
+        },
+        "answerTough": {
+          "Label": "Answer a tough question"
+        },
+        "identifyMonster": {
+          "Label": "Identify a monster"
+        },
+        "library": {
+          "Label": "Use a library"
+        }
+      },
+      "kar": {
+        "identifyAura": {
+          "Label": "Identify an aura"
+        },
+        "identifySpell": {
+          "Label": "Identify an ongoing spell effect"
+        },
+        "material": {
+          "Label": "Identify materials manufactured by magic"
+        },
+        "identifyTargeted": {
+          "Label": "Identify a spell that just targeted you"
+        },
+        "spellMaterial": {
+          "Label": "Identify spells cast using material component"
+        }
+      },
+      "kdu": {
+        "hazard": {
+          "Label": "Identify underground hazard"
+        },
+        "material": {
+          "Label": "Identify mineral, stone, or metal"
+        },
+        "slope": {
+          "Label": "Determine slope"
+        },
+        "depth": {
+          "Label": "Determine depth"
+        }
+      },
+      "ken": {
+        "hazard": {
+          "Label": "Identify dangerous construction"
+        },
+        "style": {
+          "Label": "Determine a structure's style or age"
+        },
+        "weakness": {
+          "Label": "Determine a structure's weakness"
+        }
+      },
+      "kge": {
+        "ethnicity": {
+          "Label": "Identify a creature's ethnicity or accent"
+        },
+        "region": {
+          "Label": "Recognize regional terrain features"
+        },
+        "nearest": {
+          "Label": "Know location of nearest community or noteworthy site"
+        }
+      },
+      "khi": {
+        "date": {
+          "Label": "Determine approximate date of a specific event"
+        }
+      },
+      "klo": {
+        "localKnowledge": {
+          "Label": "Know local laws, rulers, and popular locations"
+        },
+        "commonRumor": {
+          "Label": "Know a common rumor or local tradition"
+        },
+        "secret": {
+          "Label": "Know hidden organizations, rulers, and locations"
+        }
+      },
+      "kna": {
+        "hazard": {
+          "Label": "Identify natural hazard"
+        }
+      },
+      "kno": {
+        "rulers": {
+          "Label": "Know current rulers and their symbols"
+        },
+        "etiquette": {
+          "Label": "Know proper etiquette"
+        },
+        "succession": {
+          "Label": "Know line of succession"
+        }
+      },
+      "kpl": {
+        "identifyCurrent": {
+          "Label": "Recognize current plane"
+        },
+        "creatureOrigin": {
+          "Label": "Identify a creature's planar origin"
+        }
+      },
+      "lin": {
+        "decipher": {
+          "Label": "Decipher a message"
+        },
+        "createForgery": {
+          "Label": "Create a forgery"
+        },
+        "detectForgery": {
+          "Label": "Detect a forgery"
+        }
+      },
+      "per": {
+        "search": {
+          "Label": "Search"
+        },
+        "tastePotion": {
+          "Label": "Identify the powers of a potion through taste"
+        }
+      },
+      "prf": {
+        "earnIncome": {
+          "Label": "Earn income"
+        }
+      },
+      "pro": {
+        "earnIncome": {
+          "Label": "Earn income"
+        },
+        "answerBasic": {
+          "Label": "Answer a basic question"
+        },
+        "answerComplex": {
+          "Label": "Answer a complex question"
+        }
+      },
+      "rid": {
+        "kneeGuiding": {
+          "Label": "Guide with knees"
+        },
+        "staySaddle": {
+          "Label": "Stay in saddle"
+        },
+        "attack": {
+          "Label": "Fight with a combat-trained mount"
+        },
+        "cover": {
+          "Label": "Cover"
+        },
+        "softFall": {
+          "Label": "Soft fall"
+        },
+        "leap": {
+          "Label": "Leap"
+        },
+        "spurMount": {
+          "Label": "Spur mount"
+        },
+        "battleControl": {
+          "Label": "Control mount in battle"
+        },
+        "fastMount": {
+          "Label": "Fast mount or dismount"
+        }
+      },
+      "sen": {
+        "hunch": {
+          "Label": "Hunch"
+        },
+        "senseEnchantment": {
+          "Label": "Sense enchantment"
+        },
+        "discernMessage": {
+          "Label": "Discern secret message"
+        }
+      },
+      "slt": {
+        "palmObject": {
+          "Label": "Palm a coin-sized object"
+        },
+        "hideObject": {
+          "Label": "Hide a small object on your body"
+        },
+        "steal": {
+          "Label": "Lift a small object from a person"
+        },
+        "entertain": {
+          "Label": "Entertain an audience"
+        }
+      },
+      "spl": {
+        "identifySpell": {
+          "Label": "Identify a spell being cast"
+        },
+        "learnSpell": {
+          "Label": "Learn a spell"
+        },
+        "prepareBorrowed": {
+          "Label": "Prepare a spell from a borrowed spellbook"
+        },
+        "identifyProperties": {
+          "Label": "Identify the properties of magic item"
+        },
+        "decipherScroll": {
+          "Label": "Decipher a scroll"
+        },
+        "craft": {
+          "Label": "Craft a magic item"
+        }
+      },
+      "ste": {
+        "sniping": {
+          "Label": "Sniping"
+        },
+        "diversion": {
+          "Label": "Create a diversion to hide"
+        }
+      },
+      "sur": {
+        "subsist": {
+          "Label": "Get along in the wild"
+        },
+        "resistWeather": {
+          "Label": "Gain bonus on Fortitude saves against severe weather"
+        },
+        "wayfind": {
+          "Label": "Keep from getting lost"
+        },
+        "avoidHazard": {
+          "Label": "Avoid natural hazards"
+        },
+        "predictWeather": {
+          "Label": "Predict the weather"
+        },
+        "track": {
+          "Label": "Follow tracks"
+        }
+      },
+      "umd": {
+        "activateBlindly": {
+          "Label": "Activate blindly"
+        },
+        "decipherSpell": {
+          "Label": "Decipher a written spell"
+        },
+        "useScroll": {
+          "Label": "Use a scroll"
+        },
+        "useTrigger": {
+          "Label": "Use spell trigger item"
+        },
+        "emulateClass": {
+          "Label": "Emulate a class feature"
+        },
+        "emulateAbility": {
+          "Label": "Emulate an ability score"
+        },
+        "emulateRace": {
+          "Label": "Emulate a race"
+        },
+        "emulateAlignment": {
+          "Label": "Emulate an alignment"
+        }
+      }
+    },
+
     "Time": {
       "Format": "{value} {unit}",
       "Period": {
@@ -2240,6 +2675,10 @@
     "AttackRollBonus": "Attack Roll Bonus",
     "SecondaryAttackModifier": "Secondary Attack Modifier",
     "Rolls": {
+      "Action": {
+        "Label": "Action",
+        "Plain": "Plain"
+      },
       "Check": {
         "Label": "Check",
         "Override": "Check Override",
