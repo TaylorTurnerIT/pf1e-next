@@ -2496,6 +2496,7 @@
     "Tiebreaker": "Tiebreaker",
     "MaxDexShort": "Max Dex",
     "Type": "Type",
+    "ActorType": "Actor Type",
     "Subtype": "Subtype",
     "ChargePlural": "Charges",
     "ConditionPlural": "Conditions",
