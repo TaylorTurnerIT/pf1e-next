@@ -1780,7 +1780,7 @@ export class ActionUse {
     }
 
     // Limit attacks to 1 if not full rounding
-    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(shared.skipAttacks, 1);
+    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(shared.skipAttacks, shared.skipAttacks + 1);
     else if (shared.skipAttacks > 0) {
       shared.attacks = shared.attacks.slice(shared.skipAttacks);
 
