@@ -340,7 +340,7 @@ export class D20RollPF extends RollPF {
     if (!this.options.subject) return;
 
     const subjectToRegistryKey = /** @type {const} */ {
-      skill: "skillsActions",
+      skill: "skillActions",
     };
 
     for (const key in subjectToRegistryKey) {

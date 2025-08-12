@@ -2843,7 +2843,7 @@ export class ActorPF extends ActorBasePF {
       skill.fullName = skill.name;
     }
 
-    skill.actions = pf1.registry.skillsActions.getSkill(skillId);
+    skill.actions = pf1.registry.skillActions.getSkill(skillId);
 
     return skill;
   }

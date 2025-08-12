@@ -823,4 +823,4 @@ export class SkillActions extends Registry {
 /**
  * @type {SkillActions}
  */
-export let skillsActions;
+export let skillActions;

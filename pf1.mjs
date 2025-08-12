@@ -298,7 +298,7 @@ Hooks.once("init", function () {
     ["scriptCalls", registry.ScriptCalls],
     ["conditions", registry.Conditions],
     ["sources", registry.Sources],
-    ["skillsActions", registry.SkillActions],
+    ["skillActions", registry.SkillActions],
   ]);
 
   for (const [registryName, registryClass] of registries) {
