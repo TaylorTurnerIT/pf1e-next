@@ -140,6 +140,15 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
   }
 
   /** @override */
+  static getDetectionFilter() {
+    return (this._detectionFilter ??= pf1.canvas.filters.MaskOutlineFilter.create({
+      outlineColor: [1, 0.8, 0.6, 1],
+      fillColor: [0.12, 0.1, 0.09],
+      wave: this.ID === "feelTremor",
+    }));
+  }
+
+  /** @override */
   _canDetect(visionSource, target) {
     const rv = super._canDetect(visionSource, target);
 

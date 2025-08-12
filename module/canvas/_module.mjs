@@ -6,3 +6,4 @@ export { TokenPF } from "./token.mjs";
 export * as detectionModes from "./detection-modes.mjs";
 export * as visionModes from "./vision-modes.mjs";
 export { TokenHUDPF } from "./token-hud.mjs";
+export * as filters from "./filters.mjs";
