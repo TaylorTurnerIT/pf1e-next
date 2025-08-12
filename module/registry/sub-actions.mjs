@@ -275,7 +275,7 @@ export class SkillActions extends Registry {
       },
     },
     {
-      _id: "dis.createDisguise",
+      _id: "dis.create",
       activation: {
         type: "special",
         unchained: {
