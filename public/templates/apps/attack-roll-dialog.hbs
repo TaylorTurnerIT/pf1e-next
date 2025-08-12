@@ -14,6 +14,15 @@
       <input class="attribute" type="text" name="attack-bonus" value="{{attributes.attack-bonus}}" placeholder="{{localize "PF1.Rolls.BonusHint"}}" autofocus>
     </div>
   </div>
+  <div class="form-group">
+    <label>{{localize "PF1.StartingAttack"}}</label>
+    <div class="form-fields">
+      <i class="ra ra-daggers ra-fw" inert></i>
+      <select name="skipAttacks" data-dtype="Number">
+        {{selectOptions attackChoices selected=attributes.skipAttacks}}
+      </select>
+    </div>
+  </div>
   {{/if}}
   {{#if hasDamage}}
   <div class="form-group">
@@ -154,7 +163,7 @@
       {{/if}}
     </div>
     {{#each attacks as |atk idx|}}
-    <div class="attack" data-index="{{idx}}">
+    <div class="attack {{#if (lt idx @root.attributes.skipAttacks)}}disabled{{/if}}" data-index="{{idx}}">
       <label class="name" data-tooltip="PF1.Name">{{atk.label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat atk.attackBonusTotal sign=true}}</label>
       {{#if @root.usesAmmo}}

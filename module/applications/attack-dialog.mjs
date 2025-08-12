@@ -66,6 +66,7 @@ export class AttackDialog extends Application {
       "damage-ability-multiplier": damageMult,
       "measure-template-count": shared.templateCount,
       held: useOptions.held || this.rollData.action?.held || this.rollData.item?.held || "1h",
+      skipAttacks: 0,
     };
 
     this.conditionals = {};
@@ -197,6 +198,7 @@ export class AttackDialog extends Application {
       conditionals: this.conditionals,
       usesAmmo: !!this.action.ammo.type,
       ammo: this.ammoUsage,
+      attackChoices: Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label])),
     };
 
     context.isPureRanged = context.isRanged && !context.isThrown;
@@ -251,12 +253,17 @@ export class AttackDialog extends Application {
   }
 
   _hideExtraAttacks(event) {
-    const elems = this.element.find(".attacks .attack").filter((index, elem) => parseInt(elem.dataset.index) > 0);
+    const elems = this.element
+      .find(".attacks .attack")
+      .filter((index, elem) => parseInt(elem.dataset.index) !== parseInt(this.attributes.skipAttacks));
     elems.addClass("disabled");
   }
 
   _showExtraAttacks(event) {
-    this.element.find(".attacks .attack").removeClass("disabled");
+    this.element
+      .find(".attacks .attack")
+      .filter((index, elem) => parseInt(elem.dataset.index) >= parseInt(this.attributes.skipAttacks))
+      .removeClass("disabled");
   }
 
   /**

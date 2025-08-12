@@ -200,6 +200,7 @@ export class ActionUse {
     formData["flanking"] ??= useOptions.flanking;
     formData["highGround"] ??= useOptions.highGround;
     formData["charge"] ??= useOptions.charge;
+    formData["skipAttacks"] ??= useOptions.skipAttacks;
 
     formData.fullAttack ??= true;
 
@@ -214,6 +215,7 @@ export class ActionUse {
     }
 
     if (formData.rollMode) this.shared.rollMode = formData.rollMode;
+    if (formData.skipAttacks) this.shared.skipAttacks = formData.skipAttacks;
 
     // Point-Blank Shot
     if (formData["point-blank-shot"]) {
@@ -1778,7 +1780,16 @@ export class ActionUse {
     }
 
     // Limit attacks to 1 if not full rounding
-    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(0, 1);
+    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(shared.skipAttacks, 1);
+    else if (shared.skipAttacks > 0) {
+      shared.attacks = shared.attacks.slice(shared.skipAttacks);
+
+      // Remove the manyshot label if we've skipped the first attack
+      if (shared.manyShot && !shared.attacks.find((atk) => atk.type === "manyshot")) {
+        shared.manyShot = false;
+      }
+    }
+
     // Handle conditionals
     await this.handleConditionals();
 
