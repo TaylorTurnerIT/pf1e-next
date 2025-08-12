@@ -64,9 +64,18 @@ export class TextFilter extends baseFilter.BaseFilter {
         choice.value = this._parseInput(value, choice);
         choice.active = Boolean(value?.length);
       }
+
+      this._normalizeChoices(key);
       this.compendiumBrowser.render();
     });
   }
+
+  /**
+   * Normalize the choice values after a choice has been changed
+   *
+   * @param {string} _changedChoice - The key of the changed choice.
+   */
+  _normalizeChoices(_changedChoice) {}
 
   /**
    * Parse the input before it is stored in the choice value.

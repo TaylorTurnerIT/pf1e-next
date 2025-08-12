@@ -38,4 +38,25 @@ export class NumberRangeFilter extends TextFilter {
     if (value < min || value > max) return false;
     return true;
   }
+
+  /** @inheritdoc */
+  _normalizeChoices(changedChoice) {
+    const min = this.choices.get("min");
+    const max = this.choices.get("max");
+
+    const minValue = min.value ?? 0;
+    const maxValue = max.value ?? Number.POSITIVE_INFINITY;
+
+    if (minValue > maxValue) {
+      switch (changedChoice) {
+        case "min":
+          max.value = minValue;
+          break;
+
+        case "max":
+          min.value = maxValue;
+          break;
+      }
+    }
+  }
 }

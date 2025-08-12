@@ -1,0 +1,5 @@
+{
+  "message": "Compendium browser no longer allows for invalid number filter ranges",
+  "type": "Bug Fixes",
+  "issue": "4052"
+}
