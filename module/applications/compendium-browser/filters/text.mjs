@@ -62,7 +62,7 @@ export class TextFilter extends baseFilter.BaseFilter {
       const choice = this.choices.get(key);
       if (choice) {
         choice.value = this._parseInput(value, choice);
-        choice.active = Boolean(value);
+        choice.active = Boolean(value?.length);
       }
       this.compendiumBrowser.render();
     });

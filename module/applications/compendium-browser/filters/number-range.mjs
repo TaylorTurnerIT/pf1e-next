@@ -13,13 +13,20 @@ export class NumberRangeFilter extends TextFilter {
   /** @inheritdoc */
   _parseInput(textInput, choice) {
     let parsedInput = super._parseInput(textInput, choice);
-    if (choice.key === "min") {
-      parsedInput = Number(parsedInput) || null;
-    } else if (choice.key === "max") {
-      parsedInput = Number(parsedInput) || null;
-    } else {
-      throw new Error("Invalid choice key for NumberRangeFilter");
+
+    switch (choice.key) {
+      case "min":
+        parsedInput = Number(parsedInput) || null;
+        break;
+
+      case "max":
+        parsedInput = Number(parsedInput);
+        break;
+
+      default:
+        throw new Error("Invalid choice key for NumberRangeFilter");
     }
+
     return parsedInput;
   }
 

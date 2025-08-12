@@ -1,0 +1,5 @@
+{
+  "message": "Compendium browser number input didn't allow a maximum input of 0",
+  "type": "Bug Fixes",
+  "issue": "4384"
+}
