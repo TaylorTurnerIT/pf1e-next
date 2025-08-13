@@ -1128,12 +1128,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     return updateData;
   }
 
-  // Migrate data to system
-  if (itemData.system == null && itemData.data != null) {
-    itemData = foundry.utils.deepClone(itemData);
-    itemData.system = foundry.utils.mergeObject(itemData.system, itemData.data, { inplace: false });
-    delete itemData.data;
-  }
+  itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
 
   _migrateItemFlags(itemData, updateData);
   _migrateItemArrayTypes(itemData, updateData);
@@ -1178,8 +1173,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemDefaultAmmo(itemData, updateData);
   _migrateItemDurability(itemData, updateData);
   _migrateItemHeld(itemData, updateData);
-  _migrateItemUnusedData(itemData, updateData);
   _migrateItemClassSkills(itemData, updateData);
+  _migrateItemUnusedData(itemData, updateData);
 
   // Migrate action data
   const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
@@ -1210,7 +1205,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
           delete sitem.data;
         }
 
-        const subItem = new Item.implementation(sitem, { strict: false });
+        // Apply Foundry's own migrations in case this is outdated
+        const subItem = await Item.fromImport(sitem, { strict: false });
 
         const itemUpdateData = await migrateItemData(subItem.toObject(), actor, { _depth: _depth + 1 });
         subItem.updateSource(itemUpdateData);
@@ -1227,18 +1223,27 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   // Migrate container items
   const migrateContainerItems = async (items) => {
     if (!items) return;
+
     for (const [itemId, itemData] of Object.entries(items)) {
       try {
-        // Basic validation
-        const subItem = new Item.implementation(itemData, { strict: false });
+        const hadData = Object.hasOwn(itemData, "data");
+
+        // Apply Foundry's migration and basic validation
+        const subItem = await Item.fromImport(itemData, { strict: false });
 
         // Migrate
         const subUpdate = await migrateItemData(subItem.toObject(), actor, { item: subItem, _depth: _depth + 1 });
 
-        if (!foundry.utils.isEmpty(subUpdate)) {
-          const diff = subItem.updateSource(subUpdate);
+        // Had .data instead of .system
+        if (hadData) {
           updateData["system.items"] ??= {};
-          updateData["system.items"][itemId] = diff;
+          subItem.updateSource(subUpdate);
+          updateData["system.items"][`==${itemId}`] = subItem.toObject();
+        }
+        // Normal update
+        else if (!foundry.utils.isEmpty(subUpdate)) {
+          updateData["system.items"] ??= {};
+          updateData["system.items"][itemId] = subUpdate;
         }
       } catch (err) {
         console.error("PF1 | Migration | Error", err, item);

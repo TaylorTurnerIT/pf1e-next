@@ -1,0 +1,5 @@
+{
+  "message": "Container contents migration improved to avoid potential data loss from lacking normal document migration.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
