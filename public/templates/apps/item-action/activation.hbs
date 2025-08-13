@@ -15,22 +15,6 @@
 </div>
 
 <hr>
-{{#if isSpell}}
-<div class="form-group">
-  <label>{{localize "PF1.Effect"}}</label>
-  <div class="form-fields">
-    <input type="text" name="effect" value="{{data.effect}}" placeholder="{{localize "PF1.SpellEffectExample"}}">
-  </div>
-</div>
-{{/if}}
-
-{{!-- Ability Target --}}
-<div class="form-group input-select">
-  <label>{{localize "PF1.Target"}}</label>
-  <div class="form-fields">
-    <input type="text" name="target.value" value="{{action.target.value}}" placeholder="{{localize "PF1.NonApplicable"}}">
-  </div>
-</div>
 
 {{!-- Ability Range --}}
 <div class="form-group input-select">
@@ -67,6 +51,14 @@
 </div>
 {{/if}}
 
+{{!-- Ability Target --}}
+<div class="form-group input-select">
+  <label>{{localize "PF1.Target"}}</label>
+  <div class="form-fields">
+    <input type="text" name="target.value" value="{{action.target.value}}" placeholder="{{localize "PF1.NonApplicable"}}">
+  </div>
+</div>
+
 {{!-- Area --}}
 <div class="form-group input-select">
   <label>{{localize "PF1.Area"}}</label>
@@ -74,6 +66,15 @@
     <input type="text" name="area" value="{{data.area}}" placeholder="{{localize "PF1.NonApplicable"}}">
   </div>
 </div>
+
+{{#if isSpell}}
+<div class="form-group">
+  <label>{{localize "PF1.Effect"}}</label>
+  <div class="form-fields">
+    <input type="text" name="effect" value="{{data.effect}}" placeholder="{{localize "PF1.SpellEffectExample"}}">
+  </div>
+</div>
+{{/if}}
 
 {{!-- Effect Duration --}}
 <div class="form-group input-select duration">
