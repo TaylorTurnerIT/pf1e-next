@@ -4,13 +4,19 @@
       background: var(--pf1-bg-dark-0);
     }
 
+    > .editor-content {
+      padding: 0 0.5rem; // Fix Foundry styling
+    }
+
     // Fix prosemirror toggle button being weird
     > .toggle {
       border: 1px solid var(--color-border-light-tertiary);
       border-radius: 4px;
 
+      width: 2rem;
+
       // Fix Foundry's toggle button being transparent and overlapping with text and becoming potentially unreadable
-      background: #dcb;
+      background: #d1cac2;
     }
   }
 }
