@@ -42,8 +42,11 @@ system:
       <p>Alternatively, a paladin can use this healing power to deal damage to
       undead creatures, dealing 1d6 points of damage for every two levels the
       paladin possesses. Using lay on hands in this way requires a successful
-      melee touch attack and doesn’t provoke an <em>attack of opportunity</em>.
+      melee touch attack and doesn't provoke an <em>attack of opportunity</em>.
       Undead do not receive a <em>saving throw</em> against this damage.</p>
+  sources:
+    - id: PZO1110
+      pages: '61'
   subType: classFeat
   tag: layOnHands
   uses:

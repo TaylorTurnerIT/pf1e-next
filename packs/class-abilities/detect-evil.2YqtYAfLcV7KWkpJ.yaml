@@ -25,5 +25,8 @@ system:
       strength of its aura as if having studied it for 3 rounds. While focusing
       on one individual or object, the paladin does not detect evil in any other
       object or individual within range.</p>
+  sources:
+    - id: PZO1110
+      pages: '60'
   subType: classFeat
 type: feat

@@ -2,7 +2,7 @@ _id: Vx8af8Biu7abYsDm
 _key: '!items!Vx8af8Biu7abYsDm'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/skills/melee/weapons-crossed-swords-yellow.webp
 name: Fighter (Rebuild)
 system:
   changes:
@@ -10,30 +10,48 @@ system:
       formula: '4'
       target: str
       type: untyped
+    - _id: uRLHxvRl
+      formula: min(10, 1 + floor(@attributes.hd.total / 4))
+      target: bonusFeats
+      type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:
+    instructions: >-
+      <p>If added, change the Armor Training (and Weapon Training) to us
+      creature <strong>HD</strong> in the formula instead of <strong>Class
+      Level</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>A fighter creature gains bonus
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong> No</p><p>A
+      fighter creature gains bonus
       combat feats, and both armor and weapon training. A fighter creature's CR
-      increases by 2 if the creature has 10 or more HD.<p><b>Quick Rules:</b> +2
-      on all rolls based on Str; gains a bonus combat feat and an additional
-      bonus combat feat for every 4 HD (to a maximum of 10 feats; a fighter
-      creature is considered a fighter with a level equal to its HD for the
-      purpose of qualifying for combat feats). If the creature has 3 or more HD,
-      it gains armor training† (the bonus increases and penalty decreases for
-      every 4 HD the creature possesses thereafter, to the class feature's
-      normal maximums). If the creature has 5 or more HD, it gains weapon
-      training† (the creature gains only one weapon group, and its bonuses
-      increase by 1 every 4 HD thereafter, to a maximum of +4).<p><b>Rebuild
-      Rules:</b> Special Attacks If the creature has 5 or more HD, it gains
-      weapon training† (the creature gains only one weapon group, and its
-      bonuses increase by 1 every 4 HD thereafter, to a maximum of +4); Special
-      Abilities If the creature has 3 or more HD, it gains armor training† (the
-      bonus increases and penalty decreases for every 4 HD it possesses
-      thereafter, to the class feature's normal maximums); Ability Scores +4
-      Strength; Feats The creature gains a bonus combat feat and an additional
-      combat feat for every 4 HD (to a maximum of 10 feats from this
-      ability).</p>
+      increases by 2 if the creature has 10 or more HD.</p><p><strong>Quick
+      Rules:</strong> +2 on all rolls based on Str; gains a bonus combat feat
+      and an additional bonus combat feat for every 4 HD (to a maximum of 10
+      feats; a fighter creature is considered a fighter with a level equal to
+      its HD for the purpose of qualifying for combat feats). If the creature
+      has 3 or more HD, it gains
+      @UUID[Compendium.pf1.class-abilities.Item.5JFfSqLMCpbRmERa] (the bonus
+      increases and penalty decreases for every 4 HD the creature possesses
+      thereafter, to the class feature's normal maximums). If the creature has 5
+      or more HD, it gains
+      @UUID[Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF] (the creature
+      gains only one weapon group, and its bonuses increase by 1 every 4 HD
+      thereafter, to a maximum of +4).</p><p><strong>Rebuild Rules:</strong>
+      <strong>Special Attacks</strong> If the creature has 5 or more HD, it
+      gains @UUID[Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF] (the
+      creature gains only one weapon group, and its bonuses increase by 1 every
+      4 HD thereafter, to a maximum of +4); <strong>Special Abilities</strong>
+      If the creature has 3 or more HD, it gains
+      @UUID[Compendium.pf1.class-abilities.Item.5JFfSqLMCpbRmERa] (the bonus
+      increases and penalty decreases for every 4 HD it possesses thereafter, to
+      the class feature's normal maximums); <strong>Ability Scores</strong> +4
+      Strength; <strong>Feats</strong> The creature gains a bonus combat feat
+      and an additional combat feat for every 4 HD (to a maximum of 10 feats
+      from this ability).</p>
+  sources:
+    - id: PZO1130
+      pages: '247'
   subType: template
 type: feat

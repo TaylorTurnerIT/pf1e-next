@@ -2,7 +2,7 @@ _id: 3K1uexLg6lGMugaI
 _key: '!items!3K1uexLg6lGMugaI'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: Druid (Rebuild)
 system:
   changes:
@@ -14,298 +14,49 @@ system:
     1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),
     1)
   description:
+    instructions: >-
+      <p>Change the given Wild Shape formula to be based on creature <strong>HD
+      - 3</strong> instead of <strong>Class Level</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>Drawn to the raw might and power of
-      nature, a druid creature gains the ability to change shape and cast druid
-      spells. A druid creature's CR increases by 2 if the creature has 7 or more
-      HD, and it increases by 3 if the creature has 13 or more HD.<p><b>Quick
-      Rules:</b> +2 on all rolls based on Wis; can use wild shape† if it has 7
-      or more HD (using its HD – 3 as its druid level to determine the effect of
-      the wild shape); can cast a small number of druid spells (see the Cleric,
-      Druid, and Wizard Spell Slots table above) using its HD as its CL;
-      woodland stride†.<p><b>Rebuild Rules:</b> Special Attacks wild shape† (if
-      it has 7 or more HD, using its HD – 3 as its druid level to determine the
-      effect of the wild shape); Druid Spells can cast a small number of druid
-      spells (see the Cleric, Druid, and Wizard Spell Slots table above) using
-      its HD as its CL; Ability Scores +4 Wisdom; SQ woodland
-      stride†.<p><b>Animal Companion:</b> These rules assume the druid creature
-      doesn't have an animal companion. If you want to add one, select a
-      creature from the list of a summon nature's ally spell. The spell must
-      have a level no higher than 1/2 the creature's CR. Treat the companion as
-      an additional creature in the encounter, awarding XP for defeating it as
-      if it was not an animal companion.</p>
-
-      <p><b>Cleric, Druid, and Wizard Spells Slots</b></p>
-
-      <hr />
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>HD</b></td>
-
-      <td><b>0</b></td>
-
-      <td><b>1</b></td>
-
-      <td><b>2</b></td>
-
-      <td><b>3</b></td>
-
-      <td><b>4</b></td>
-
-      <td><b>5</b></td>
-
-      <td><b>6</b></td>
-
-      <td><b>7</b></td>
-
-      <td><b>8</b></td>
-
-      <td><b>9</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1-3</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>4-6</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>7-9</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>10-12</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>13-15</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>16-18</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>19-21</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>22-24</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      <td>—</td>
-
-      </tr>
-
-      <tr>
-
-      <td>25+</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>†</td>
-
-      <td>2</td>
-
-      <td>2</td>
-
-      <td>1</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong> No</p><p>Drawn to the raw might and power of nature, a
+      druid creature gains the
+      ability to change shape and cast druid spells. A druid creature's CR
+      increases by 2 if the creature has 7 or more HD, and it increases by 3 if
+      the creature has 13 or more HD.</p><p><strong>Quick Rules:</strong> +2 on
+      all rolls based on Wis; can use
+      @UUID[Compendium.pf1.class-abilities.Item.sJdBOE9lwz5XAkUi] if it has 7 or
+      more HD (using its HD – 3 as its druid level to determine the effect of
+      the wild shape); can cast a small number of
+      @UUID[Compendium.pf1.class-abilities.Item.YGxrR8krrZAviojA] (see the
+      Cleric, Druid, and Wizard Spell Slots table) using its HD as its CL;
+      @UUID[Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT].</p><p><strong>Rebuild
+      Rules:</strong> <strong>Special Attacks</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.sJdBOE9lwz5XAkUi] (if it has 7
+      or more HD, using its HD – 3 as its druid level to determine the effect of
+      the wild shape); <strong>Druid Spells</strong> can cast a small number of
+      @UUID[Compendium.pf1.class-abilities.Item.YGxrR8krrZAviojA] (see the
+      Cleric, Druid, and Wizard Spell Slots table above) using its HD as its CL;
+      <strong>Ability Scores</strong> +4 Wisdom; <strong>SQ</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT].</p><p><strong>Animal
+      Companion:</strong> These rules assume the druid creature doesn't have an
+      @UUID[Compendium.pf1.class-abilities.Item.1jMb1iCiNjS5yfwe]. If you want
+      to add one, select a creature from the list of a
+      @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok]{summon nature's ally}
+      spell. The spell must have a level no higher than 1/2 the creature's CR.
+      Treat the companion as an additional creature in the encounter, awarding
+      XP for defeating it as if it was not an animal
+      companion.</p><p><strong>Cleric, Druid, and Wizard Spells
+      Slots</strong></p><hr
+      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>0</strong></p></td><td><p><strong>1</strong></p></td><td><p><strong>2</strong></p></td><td><p><strong>3</strong></p></td><td><p><strong>4</strong></p></td><td><p><strong>5</strong></p></td><td><p><strong>6</strong></p></td><td><p><strong>7</strong></p></td><td><p><strong>8</strong></p></td><td><p><strong>9</strong></p></td></tr><tr><td><p>1-3</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>4-6</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>7-9</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>10-12</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>13-15</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>16-18</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>19-21</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>22-24</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td></tr><tr><td><p>25+</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>†</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td></tr></tbody></table>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.sJdBOE9lwz5XAkUi
+      - uuid: Compendium.pf1.class-abilities.Item.YGxrR8krrZAviojA
+      - uuid: Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT
+  sources:
+    - id: PZO1130
+      pages: '247'
   subType: template
 type: feat

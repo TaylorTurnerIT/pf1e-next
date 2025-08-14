@@ -1,0 +1,74 @@
+_id: smuVQX108OShSniw
+_key: '!items!smuVQX108OShSniw'
+_stats:
+  coreVersion: '13.346'
+img: icons/weapons/bows/shortbow-recurve-blue.webp
+name: Ranger (Rebuild, Dex)
+system:
+  acquired: true
+  changes:
+    - _id: sjH1jV8b
+      formula: '4'
+      target: dex
+      type: untyped
+  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  description:
+    instructions: >-
+      <p>Change the gained Combat Style Feat formula to be based on the creature
+      <strong>HD</strong> instead of <strong>Class Level</strong>.</p>
+    value: >-
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong> No</p><p>A
+      ranger creature gains a
+      favored enemy. It also gains a basic combat style, tracking, and some
+      defensive abilities. A ranger creature's CR increases by 2 if the creature
+      has 10 or more HD.</p><p><strong>Quick Rules:</strong> Choose either Str
+      or Dex. The creature gains +2 on all rolls based on the chosen ability
+      score (and +2 to AC if Dex is chosen). The creature gains either
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli] or
+      @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs] as a bonus feat (if the
+      creature has 10 or more HD, choose two more bonus feats from the lists in
+      @UUID[Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV]{combat style}
+      class feature—from
+      @UUID[Compendium.pf1.class-abilities.Item.KKGYpoGUDT4wkglu] if the
+      creature took @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli], or from
+      @UUID[Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8] if the
+      creature took @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs]). The
+      creature also gains
+      @UUID[Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd] (choosing only
+      one favored enemy; the favored enemy bonus increases by 2 at 5 HD and
+      every 5 HD thereafter, to a maximum of +10 at 20 HD). Lastly, the creature
+      gains @UUID[Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX] (and
+      @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak] if the
+      creature has 10 or more HD).</p><p><strong>Rebuild Rules: Defensive
+      Abilities</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak] (if the
+      creature has 10 or more HD); <strong>Special Attacks</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd] (choosing only
+      one favored enemy; the favored enemy bonus increases by 2 at 5 HD and
+      every 5 HD thereafter, to a maximum of +10 at 20 HD); <strong>Special
+      Qualities</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX];
+      <strong>Ability Scores</strong> +4 Strength or Dexterity;
+      <strong>Feats</strong> either
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli] or
+      @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs] as a bonus feat (if the
+      creature has 10 or more HD, choose two more bonus feats from the lists in
+      the @UUID[Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV]{combat
+      style} ranger class feature—either from
+      @UUID[Compendium.pf1.class-abilities.Item.KKGYpoGUDT4wkglu] if the
+      creature took @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli], or from
+      @UUID[Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8] if the
+      creature took @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs]).</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
+      - uuid: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
+      - uuid: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
+  simple: true
+  sources:
+    - id: PZO1130
+      pages: '248'
+  subType: template
+type: feat

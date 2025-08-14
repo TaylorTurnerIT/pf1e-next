@@ -2,9 +2,10 @@ _id: Zf0dy41vkqU4fcl7
 _key: '!items!Zf0dy41vkqU4fcl7'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp
 name: Paladin (Rebuild)
 system:
+  acquired: true
   changes:
     - _id: 3sbsg5ej
       formula: '4'
@@ -16,24 +17,52 @@ system:
       type: untyped
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to lawful
+      good.</p><p>Change the gained Smite Evil, Lay on Hands, Detect Evil and
+      Divine Grace formulas to be base on creature <strong>HD</strong> instead
+      of <strong>Class Level</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>Paladin creatures can battle evil
-      using smite evil and heal using lay on hands, and they possesses some
-      defensive abilities as well. A paladin creature's CR increases by 3 if the
-      creature has 10 or more HD. A paladin creature must be lawful
-      good.<p><b>Quick Rules:</b> +2 on all rolls based on Str and Cha; can
-      smite evil† once per day (treating its HD as its paladin level for the
-      purposes of damage); can use lay on hands† once per day (healing 1d6 hit
-      points for every 2 HD it possesses instead of using its paladin level);
-      gains detect evil† and divine grace† (if the creature has 10 or more HD,
-      it also gains aura of resolve†).<p><b>Rebuild Rules:</b> Defensive
-      Abilities divine grace† (if the creature has 10 or more HD, it also gains
-      aura of resolve†); Special Attacks smite evil† ability once per day
-      (treating its HD as its paladin level for the purposes of damage); Special
-      Qualities detect evil† as the paladin class feature, lay on hands† once
-      per day (healing 1d6 hit points for every 2 HD the creature possesses
-      instead of using its paladin level); Ability Scores +4 Strength and
-      Charisma.</p>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong>
+      No</p><p>paladin creatures can
+      battle evil using smite evil and heal using lay on hands, and they
+      possesses some defensive abilities as well. A paladin creature's CR
+      increases by 3 if the creature has 10 or more HD. A paladin creature must
+      be lawful good.</p><p><strong>Quick Rules:</strong> +2 on all rolls based
+      on Str and Cha; can
+      @UUID[Compendium.pf1.class-abilities.Item.2TsDfK0SKC8IGVx4] once per day
+      (treating its HD as its paladin level for the purposes of damage); can use
+      @UUID[Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP] once per day
+      (healing 1d6 hit points for every 2 HD it possesses instead of using its
+      paladin level); gains
+      @UUID[Compendium.pf1.class-abilities.Item.2YqtYAfLcV7KWkpJ] and
+      @UUID[Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO] (if the
+      creature has 10 or more HD, it also gains
+      @UUID[Compendium.pf1.class-abilities.Item.jiBCmy0kP1Uwaz0D]).</p><p><strong>Rebuild
+      Rules:</strong> <strong>Defensive Abilities</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO] (if the
+      creature has 10 or more HD, it also gains
+      @UUID[Compendium.pf1.class-abilities.Item.jiBCmy0kP1Uwaz0D]);
+      <strong>Special Attacks</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.2TsDfK0SKC8IGVx4] ability once
+      per day (treating its HD as its paladin level for the purposes of damage);
+      <strong>Special Qualities</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.2YqtYAfLcV7KWkpJ] as the paladin
+      class feature, @UUID[Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP]
+      once per day (healing 1d6 hit points for every 2 HD the creature possesses
+      instead of using its paladin level); <strong>Ability Scores</strong> +4
+      Strength and Charisma.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.2TsDfK0SKC8IGVx4
+      - uuid: Compendium.pf1.class-abilities.Item.WhE4j0Jc82npdMCP
+      - uuid: Compendium.pf1.class-abilities.Item.2YqtYAfLcV7KWkpJ
+      - uuid: Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO
+  simple: true
+  sources:
+    - id: PZO1130
+      pages: '248'
   subType: template
 type: feat

@@ -2,9 +2,10 @@ _id: QYHoLcZmc7ad1A1z
 _key: '!items!QYHoLcZmc7ad1A1z'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/weapons/axes/axe-double-engraved-black.webp
 name: Barbarian (Quick)
 system:
+  acquired: true
   changes:
     - _id: jom5kuh0
       formula: '2'
@@ -24,21 +25,50 @@ system:
       type: untyped
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:
+    instructions: >-
+      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      chaotic.</p><p>If the creature has more than <strong>10 HD</strong>
+      replace the given Rage and Uncanny Dodge by Greater Rage and Improved
+      Uncanny Dodge.</p><p>If the creature has more than <strong>10 HD</strong>
+      change the given <strong>DR</strong> to be 3/-.</p><p>Change the given
+      Rage or Greater Rage formula to be based on creature <strong>HD</strong>
+      instead of <strong>Class Level</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>A barbarian creature can fly into a
-      rage, granting it numerous bonuses in combat. It also gains additional hit
-      points and a few valuable defensive abilities. A barbarian creature's CR
-      increases by 3 if the creature has 10 or more HD. A barbarian creature
-      must be chaotic.<p><b>Quick Rules:</b> +2 on all rolls based on Str; can
-      rage† for a number of rounds per day equal to 4 + its HD + its Con
-      modifier (this functions as greater rage† if the creature has 10 or more
-      HD); gains DR 1/— and uncanny dodge† (DR 3/— and improved uncanny dodge†
-      if the creature has 10 or more HD).<p><b>Rebuild Rules:</b> Defensive
-      Abilities uncanny dodge† (improved uncanny dodge† if the creature has 10
-      or more HD; DR 1/— (3/— if the creature has 10 or more HD); Special
-      Attacks rage† (can be used a number of rounds per day equal to 4 + its HD
-      + its Con modifier, functions as the greater rage† class feature if the
-      creature has 10 or more HD); Ability Scores +4 Strength.</p>
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong> No</p><p>A
+      barbarian creature can fly into
+      a rage, granting it numerous bonuses in combat. It also gains additional
+      hit points and a few valuable defensive abilities. A barbarian creature's
+      CR increases by 3 if the creature has 10 or more HD. A barbarian creature
+      must be chaotic.</p><p><strong>Quick Rules:</strong> +2 on all rolls based
+      on Str; can @UUID[Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV]
+      for a number of rounds per day equal to 4 + its HD + its Con modifier
+      (this functions as
+      @UUID[Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX] if the
+      creature has 10 or more HD); gains DR 1/— and
+      @UUID[Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8] (DR 3/— and
+      @UUID[Compendium.pf1.class-abilities.Item.ZfnHhhTFQVo0Lj4P] if the
+      creature has 10 or more HD).</p><p><strong>Rebuild Rules:</strong>
+      <strong>Defensive Abilities</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8]
+      (@UUID[Compendium.pf1.class-abilities.Item.ZfnHhhTFQVo0Lj4P] if the
+      creature has 10 or more HD; DR 1/— (3/— if the creature has 10 or more
+      HD); <strong>Special Attacks</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV] (can be used a
+      number of rounds per day equal to 4 + its HD + its Con modifier, functions
+      as the @UUID[Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX] class
+      feature if the creature has 10 or more HD); <strong>Ability
+      Scores</strong> +4 Strength.</p>
+  dr:
+    - amount: 1
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV
+      - uuid: Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8
+  simple: true
+  sources:
+    - id: PZO1130
+      pages: '246'
   subType: template
 type: feat

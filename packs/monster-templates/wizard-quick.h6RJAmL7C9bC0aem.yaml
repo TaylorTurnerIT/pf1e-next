@@ -1,0 +1,65 @@
+_id: h6RJAmL7C9bC0aem
+_key: '!items!h6RJAmL7C9bC0aem'
+_stats:
+  coreVersion: '13.346'
+img: icons/magic/light/beam-rays-magenta-large.webp
+name: Wizard (Quick)
+system:
+  acquired: true
+  changes:
+    - _id: ueQXiWO0
+      formula: '2'
+      target: intChecks
+      type: untyped
+    - _id: GQzmHPet
+      formula: '2'
+      target: intSkills
+      type: untyped
+  crOffset: >-
+    1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),
+    1)
+  description:
+    instructions: >-
+      <p>Add new <strong>Spellbook</strong> with the needed configuration as
+      well as <strong>Known Spells</strong>.</p>
+    value: >-
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br
+      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
+      Summons</strong> No</p><p>A
+      wizard creature is skilled in
+      the ways of arcane magic, and its spellcasting ability is unmatched.
+      Beyond casting damaging spells, a wizard creature can call upon mighty
+      forces to serve the will of the creature and its allies. Select a wizard
+      creature's arcane school when the template is added. A wizard creature's
+      CR increases by 2 if the creature has 7 or more HD, and it increases by 3
+      if the creature has 13 or more HD.</p><p><strong>Quick Rules:</strong> +2
+      on all rolls based on Int; gains the
+      @UUID[Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV] abilities of
+      its chosen school (using its HD – 2 as its wizard level to determine the
+      effect and DC [minimum 1]); can cast a small number of
+      @UUID[Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ] (see the
+      Cleric, Druid, and Wizard Spell Slots table on @Source[PZO1130;pages=251])
+      using its HD as its CL; can designate one item as its
+      @UUID[Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa] and use that
+      item to cast any one spell it knows once per day.</p><p><strong>Rebuild
+      Rules:</strong> <strong>Special Attacks</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa],
+      @UUID[Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV] abilities
+      (using its HD – 2 as its wizard level to determine the effect and DC
+      [minimum 1]); <strong>Wizard Spells</strong> can cast a small number of
+      @UUID[Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ] (see the
+      Cleric, Druid, and Wizard Spell Slots table on @Source[PZO1130;pages=251])
+      using its HD as its CL; <strong>Ability Scores</strong> +4
+      Intelligence.</p><h2>Cleric, Druid, and Wizard Spells Slots</h2><hr
+      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>0</strong></p></td><td><p><strong>1</strong></p></td><td><p><strong>2</strong></p></td><td><p><strong>3</strong></p></td><td><p><strong>4</strong></p></td><td><p><strong>5</strong></p></td><td><p><strong>6</strong></p></td><td><p><strong>7</strong></p></td><td><p><strong>8</strong></p></td><td><p><strong>9</strong></p></td></tr><tr><td><p>1-3</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>4-6</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>7-9</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>10-12</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>13-15</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>16-18</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>19-21</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>22-24</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td></tr><tr><td><p>25+</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td></tr></tbody></table>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
+      - uuid: Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ
+      - uuid: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
+  simple: true
+  sources:
+    - id: PZO1130
+      pages: '249'
+  subType: template
+type: feat
