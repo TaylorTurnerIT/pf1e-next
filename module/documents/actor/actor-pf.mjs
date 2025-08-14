@@ -313,7 +313,6 @@ export class ActorPF extends ActorBasePF {
       const { rounds, startRound } = ae.duration;
 
       // Calculate remaining duration.
-      // AE.duration.remaining is updated by Foundry only in combat and is unreliable.
       let remaining = Infinity;
       // Convert rounds to seconds
       if (Number.isFinite(seconds) && seconds >= 0) {
@@ -340,8 +339,9 @@ export class ActorPF extends ActorBasePF {
           // Anything not on initiative expires if they have negative time remaining
           return remaining < 0;
         // End on turn start, but we're not there yet
+        default:
         case "turnStart":
-          if (remaining === 0 && !["turnStart", "turnEnd"].includes(event)) return false;
+          if (remaining === 0 && !["turnStart", "turnEnd", "time"].includes(event)) return false;
           break;
         // End on turn end, but we're not quite there yet
         case "turnEnd":

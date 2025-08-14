@@ -889,10 +889,11 @@ function expireFromTokens() {
     if (!t.actor) continue;
 
     // Skip tokens in combat to avoid too early expiration
+    // TODO: Expire effects if the duration has explicitly run out.
     if (t.combatant?.combat?.started) continue;
 
     try {
-      t.actor.expireActiveEffects();
+      t.actor.expireActiveEffects({ event: "time" });
     } catch (err) {
       console.error(`PF1 | Failed to expire active effects from token: ${t.name} [${t.document?.uuid}]\n`, err);
     }
