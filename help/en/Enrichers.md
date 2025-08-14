@@ -24,13 +24,21 @@ These enrichers provide buttons you may press.
 
 ### `@Ability`
 
+Roll ability check.
+
+> Format: `@Ability[ability key]`
+
+#### Examples
+
 | Input           | Explanation                         |
 | :-------------- | :---------------------------------- |
 | `@Ability[str]` | Roll strength with any valid actor. |
 
 ### `@Action`
 
-Trigger action from same item as the card is for.
+Use action from same item as the card is for.
+
+> Format: `@Action[action name;options]`
 
 Meant as a shorthand for `@Use` when you don't need to refer to different items.
 
@@ -43,6 +51,8 @@ Meant as a shorthand for `@Use` when you don't need to refer to different items.
 ### `@Apply`
 
 Apply defined buff (by UUID or name) to actors. The buff is set to active state automatically.
+
+> Format: `@Apply[name or uuid]`
 
 If the item is found, displays the item name as default label.
 
@@ -65,6 +75,8 @@ If name is defined instead of UUID, item is searched from items directory and co
 
 Toggle existing buff by defined name on selected actors.
 
+> Format: `@Toggle[name;options]`
+
 #### Examples
 
 | Input                                     | Explanation                                                                       |
@@ -81,6 +93,8 @@ Toggle existing buff by defined name on selected actors.
 ### `@Browse`
 
 Open specified compendium browser.
+
+> Format: `@Browse[browser id;options]`
 
 Currently only supports raw IDs as they appear in `pf1.applications.compendiums`.
 
@@ -100,7 +114,9 @@ Unlike other enrichers, custom label replaces the text entirely.
 
 ### `@Condition`
 
-Add, remove, toggle or link conditions.
+Add, remove or toggle conditions. Or link their compendium entry.
+
+> Format: `@Condition[condition id;options]`
 
 If toggle or removal is not defined, the condition is added.
 
@@ -119,15 +135,17 @@ Label replaces the entire text unlike with most enrichers.
 
 #### Special Options
 
-- `toggle` - Toggle condition.
-- `remove` - Remove condition.
-- `disable` - Alias for remove.
-- `info` - Link compendium entry as defined in
+- `toggle` – Toggle condition.
+- `remove` – Remove condition.
+- `disable` – Alias for remove.
+- `info` – Link compendium entry as defined in the condition registry.
 - `duration` - Simple duration (e.g. 15s) or duration formula. Formula result is always treated as rounds.
 
 ### `@Damage`
 
-Damages selected tokens by defined amount.
+Damage selected tokens by defined amount.
+
+> Format: `@Damage[formula;options]`
 
 The key is damage formula instead.
 
@@ -156,6 +174,8 @@ The key is damage formula instead.
 
 Draws an entry from the given Roll Table.
 
+> Format: `@Draw[table name or uuid]`
+
 #### Examples
 
 | Input                                                          | Explanation                                                                 |
@@ -166,7 +186,9 @@ Draws an entry from the given Roll Table.
 
 ### `@Heal`
 
-Heals selected tokens by defined amount.
+Heal selected tokens by defined amount.
+
+> Format: `@Heal[formula;options]`
 
 The key is heal formula instead.
 
@@ -194,6 +216,10 @@ The key is heal formula instead.
 
 ### `@Save`
 
+Roll saving throw.
+
+> Format: `@Save[save key;options]`
+
 #### Examples
 
 | Input                       | Explanation                                                               |
@@ -207,7 +233,9 @@ The key is heal formula instead.
 
 ### `@Skill`
 
-Skill roll button.
+Roll skill or link skill information.
+
+> Format: `@Skill[skill key;options]`
 
 #### Examples
 
@@ -230,7 +258,9 @@ Skill roll button.
 
 ### `@Use`
 
-Item use button.
+Use an item, either generally or activating specific action on them.
+
+> Format: `@Use[item name;options]`
 
 #### Examples
 
@@ -239,6 +269,7 @@ Item use button.
 | `@Use[Hero Points]`                                | Use hero points item's default action as any valid actor.                                               |
 | `@Use[Fireball#cast;type=spell;speaker]{Cast}`     | Use Fireball spell's cast action as card's speaker.                                                     |
 | `@Use[Fireball#tag:cast;type=spell;speaker]{Cast}` | Use Fireball spell's cast action with card's speaker, using action tag instead of name to match action. |
+| `@Use[Fireball#id:abcdef]`                         | Use Fireball's action with specific ID                                                                  |
 
 #### Special Options
 
@@ -257,7 +288,7 @@ These enhance provided information.
 
 Informational distance conversion and display.
 
-Format: `@Distance[value;options]`
+> Format: `@Distance[value;options]`
 
 Value parameter can either be a formula, or a number with `ft`, `m`, `mi`, `km`, `in` or `cm` unit.
 
@@ -292,7 +323,7 @@ Examples outputs are with imperial unit system enabled.
 
 Source book display.
 
-Format: `@Source[ID;options]`
+> Format: `@Source[book id or abbreviation;options]`
 
 #### Examples
 
@@ -312,7 +343,7 @@ Format: `@Source[ID;options]`
 
 Informational weight conversion and display.
 
-Format: `@Weight[value;options]`
+> Format: `@Weight[value;options]`
 
 Value parameter can either be a formula, or a number with or without `lbs` or `kg` unit attached.
 
