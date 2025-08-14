@@ -2518,7 +2518,7 @@ system:
     biography:
       value: <p>The street magician uses his talents to make money.</p>
     cr:
-      user: 6
+      offset: 6
     notes:
       value: >-
         <p><strong>Source</strong> <em>NPC Codex pg.

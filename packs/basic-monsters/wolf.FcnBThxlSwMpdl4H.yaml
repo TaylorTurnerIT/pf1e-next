@@ -336,7 +336,7 @@ system:
         2-1/2 to 3 feet tall at the shoulder and weighs between 45 and 150
         pounds, with females being slightly smaller.</p>
     cr:
-      user: 6
+      offset: 6
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 278</em></p>
   skills:

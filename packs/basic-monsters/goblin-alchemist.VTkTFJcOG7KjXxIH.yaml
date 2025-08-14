@@ -1789,7 +1789,7 @@ system:
   details:
     alignment: ce
     cr:
-      user: 5
+      offset: 5
     notes:
       value: >-
         <p>This NPC is homebrew as an example of an NPC with PC Class

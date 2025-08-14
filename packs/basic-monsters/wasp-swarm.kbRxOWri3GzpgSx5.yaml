@@ -341,7 +341,7 @@ system:
         base: 5
   details:
     cr:
-      user: 8
+      offset: 8
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 275</em></p>
   traits:

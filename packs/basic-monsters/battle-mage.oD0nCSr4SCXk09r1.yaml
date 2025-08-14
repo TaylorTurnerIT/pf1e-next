@@ -2383,7 +2383,7 @@ system:
         <p>These mercenary wizards are able to fill many roles, and demand a
         high fee for their versatility.</p>
     cr:
-      user: 7
+      offset: 7
     notes:
       value: >-
         <p><strong>Source</strong> <em>NPC Codex pg.

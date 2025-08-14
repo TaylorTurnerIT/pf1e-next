@@ -485,7 +485,7 @@ system:
         even come to see itself as the rightful heir to its master’s legacy, or
         even the reincarnated spirit of the master himself.</p>
     cr:
-      user: 6
+      offset: 6
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 176</em></p>
   skills:

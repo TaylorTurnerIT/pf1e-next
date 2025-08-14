@@ -330,7 +330,7 @@ system:
         plague zombies.</p>
     bonusFeatFormula: '1'
     cr:
-      user: 5
+      offset: 5
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 288</em></p>
   traits:

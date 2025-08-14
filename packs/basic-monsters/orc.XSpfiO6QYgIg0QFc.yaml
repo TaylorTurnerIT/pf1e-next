@@ -584,7 +584,7 @@ system:
         the smarter progeny make excellent strategists and leaders for their
         tribes.</p>
     cr:
-      user: 4
+      offset: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 222</em></p>
   skills:
