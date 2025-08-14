@@ -105,8 +105,6 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
         labels.slot = pf1.config.equipmentSlots.armor.armor;
       } else if (this.subType === "shield") {
         labels.slot = pf1.config.equipmentSlots.shield.shield;
-      } else if (this.subType === "clothing") {
-        labels.slot = pf1.config.equipmentSlots.clothing.clothing;
       } else {
         labels.slot = pf1.config.equipmentSlots.wondrous[itemData.slot];
       }
@@ -198,7 +196,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @type {boolean}
    */
   get hasSlots() {
-    return ["wondrous", "other"].includes(this.subType);
+    return ["wondrous", "clothing", "other"].includes(this.subType);
   }
 
   /**
