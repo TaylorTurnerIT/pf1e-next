@@ -99,3 +99,50 @@ Do NOT use merge commits, they're difficult to work with merge requests.
 
 - Ensure `npm ci` has been run.
   - `husky` is important part here, providing pre-commit handling, formatting and all that.
+
+## Tips
+
+Some helpful tips that don't directly relate to the system but can be incredibly useful.
+
+### VS Code
+
+Settings JSON, use the following or something similar:
+
+```json
+"terminal.integrated.env.windows": {
+  "NODE_ENV": "development"
+}
+```
+
+#### Extensions
+
+The following extensions can smooth out development experience.
+
+- EditorConfig for VS Code
+- `i18n Ally`
+
+  Use the following settings or something similar:
+
+  ```yaml
+  languageIds:
+    - javascript
+    - typescript
+    - handlebars
+    - html
+
+  usageMatchRegex:
+    - "game\\.i18n\\.localize\\(['\"`]({key})['\"`]"
+    - "game\\.i18n\\.format\\(['\"`]({key})['\"`]"
+    - "\\{\\{~?\\s*localize\\s+['\"]({key})['\"]"
+    - "\\(localize\\s+['\"]({key})['\"]"
+    - "\\.dataset\\.tooltip\\s+=\\s+['\"]({key})['\"]"
+    - "\\s+data-tooltip=['\"]({key})['\"]"
+    - ' blank=[''"`]({key})[''"`]'
+    - ' label=[''"`]({key})[''"`]'
+    - "ui\\.notifications\\.\\w+\\(['\"`]({key})['\"`]"
+
+  localePaths:
+    - "lang"
+
+  monopoly: true
+  ```
