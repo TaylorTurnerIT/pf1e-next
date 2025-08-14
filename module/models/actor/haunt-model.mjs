@@ -145,8 +145,8 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate CR info (only needed if base is higher than user, as base will no longer be used)
-    if (source.details?.cr?.base && !source.details?.cr?.user) {
-      source.details.cr.user = pf1.utils.CR.getStep(source.details.cr.base || 0);
+    if (source.details?.cr?.base && !source.details?.cr?.offset) {
+      source.details.cr.offset = pf1.utils.CR.getStep(source.details.cr.base || 0);
     }
   }
 }

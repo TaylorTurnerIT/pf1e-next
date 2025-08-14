@@ -85,7 +85,7 @@ export class ActorHauntPF extends ActorPF {
    * @override
    */
   prepareDerivedData() {
-    this.system.details.cr.total = this.system.details.cr.base;
+    this.system.details.cr.total = this.system.details.cr.offset;
     this.system.attributes.init.total = this.system.attributes.init.value;
 
     for (const item of this.items) {
@@ -221,7 +221,7 @@ export class ActorHauntPF extends ActorPF {
     }
 
     // Calculate CR offset
-    const cr = Math.max(this.system.details.cr.user + crChange, 0);
+    const cr = Math.max(this.system.details.cr.offset + crChange, 0);
 
     // Reset CR
     // If the CR is undefined, then any step above 6 is a whole number

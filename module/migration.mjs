@@ -2814,10 +2814,10 @@ function _migrateActorCR(ent, updateData) {
 
   const crBase = foundry.utils.getProperty(ent.system, "details.cr.base");
   if (crBase !== undefined) {
-    if (!foundry.utils.hasProperty(ent.system, "details.cr.user")) {
+    if (!foundry.utils.hasProperty(ent.system, "details.cr.offset")) {
       const baseStep = pf1.config.crSteps.findIndex((step) => step === crBase % 1) || 0;
 
-      updateData["system.details.cr.user"] = baseStep + pf1.utils.CR.getStep(Math.floor(crBase));
+      updateData["system.details.cr.offset"] = baseStep + pf1.utils.CR.getStep(Math.floor(crBase));
     }
     updateData["system.details.cr.-=base"] = null; // Remove base CR
   }

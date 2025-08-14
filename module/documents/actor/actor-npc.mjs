@@ -87,7 +87,7 @@ export class ActorNPCPF extends BaseCharacterPF {
    * @returns {number} - CR
    */
   getCR() {
-    const base = this.system.details?.cr?.user ?? 0;
+    const base = this.system.details?.cr?.offset ?? 0;
 
     // Gather CR from templates
     const templates = this.itemTypes.feat.filter((item) => item.subType === "template" && item.isActive);

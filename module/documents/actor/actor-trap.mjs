@@ -57,7 +57,7 @@ export class ActorTrapPF extends ActorPF {
 
   _prepareCR() {
     // Reset CR
-    this.system.cr.total = pf1.utils.CR.fromStep(this.system.cr.user);
+    this.system.cr.total = pf1.utils.CR.fromStep(this.system.cr.offset);
 
     // Reset experience value
     const newXP = pf1.utils.CR.getXP(this.system.cr.total);

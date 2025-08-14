@@ -79,8 +79,8 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
   static migrateData(source) {
     // Migrate CR info (only needed if base is higher than user, as base will no longer be used)
-    if (source.cr?.base && !source.cr?.user) {
-      source.cr.user = pf1.utils.CR.getStep(source.cr.base || 0);
+    if (source.cr?.base && !source.cr?.offset) {
+      source.cr.offset = pf1.utils.CR.getStep(source.cr.base || 0);
     }
 
     if (!source.details) return;
