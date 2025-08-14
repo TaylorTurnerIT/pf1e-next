@@ -308,9 +308,11 @@ export class ActorPF extends ActorBasePF {
     worldTime += timeOffset;
 
     // Effects that have timed out
-    const expiredEffects = this._effectsWithDuration.filter((ae) => {
-      const { seconds, startTime } = ae.duration;
-      const { rounds, startRound } = ae.duration;
+    const expiredEffects = this.allApplicableEffects().filter((ae) => {
+      if (!ae.active) return false;
+      if (!ae._hasDuration) return false;
+
+      const { seconds, startTime, rounds, startRound } = ae.duration;
 
       // Calculate remaining duration.
       let remaining = Infinity;

@@ -136,20 +136,6 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Temporary solution until Foundry disconnects visibility of AE controlling if it's temporary.
-   *
-   * @internal
-   * @returns {ActiveEffectPF[]}
-   */
-  get _effectsWithDuration() {
-    const effects = [];
-    for (const effect of this.allApplicableEffects()) {
-      if (effect.active && effect._hasDuration) effects.push(effect);
-    }
-    return effects;
-  }
-
-  /**
    * Override to support toggling buffs and operating the system's condition tracks
    *
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
