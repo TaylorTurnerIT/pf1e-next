@@ -2,21 +2,27 @@ _id: yvciawsufviwltoq
 _key: '!items!yvciawsufviwltoq'
 _stats:
   coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/amulet-round-gold-blue.webp
 name: Jewelry
 system:
   description:
     value: >-
-      <p>The cost of jewelry varies wildly by its quality. Many cultures
-      consciously use jewelry as a form of portable wealth, most notably in
-      belts and bangles made from coins. A commoner's ornaments may only be
-      worth a few copper pieces, a tradesman's a few silver pieces, and a
-      merchant's a few gold pieces, while nobles rarely wear jewelry worth less
-      than 100 gp.</p>
+      <p><strong>Price</strong> Varies; <strong>Weight</strong> Varies</p><p>The
+      cost of jewelry varies wildly by its quality. Many cultures consciously
+      use jewelry as a form of portable wealth, most notably in belts and
+      bangles made from coins. A commoner's ornaments may only be worth a few
+      copper pieces, a tradesman's a few silver pieces, and a merchant's a few
+      gold pieces, while nobles rarely wear jewelry worth less than 100 gp.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
-type: loot
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
+type: equipment

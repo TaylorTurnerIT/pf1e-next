@@ -2,13 +2,12 @@ _id: lpayawzoidoyszqg
 _key: '!items!lpayawzoidoyszqg'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Cloak, Patchwork
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/back/cloak-layered-red-orange.webp
+name: Patchwork Cloak
 system:
   description:
     value: >-
-      <p><b>Price</b> 5 gp; <b>Weight</b> 1/2 lb.</p>
-
       <p>These cloaks are popular among traveling <em>bards</em>, and each
       patchwork cloak is unique. The patches represent where the traveler has
       been, and often the performer uses them to recall specific stories from
@@ -18,7 +17,10 @@ system:
   hp:
     base: 10
   price: 5
-  subType: gear
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
   weight:
     value: 0.5
-type: loot
+type: equipment

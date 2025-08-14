@@ -1,0 +1,31 @@
+_id: jdabbapyvsjyakhd
+_key: '!items!jdabbapyvsjyakhd'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/commodities/cloth/cloth-green-folded.webp
+name: Inside pocket
+system:
+  contextNotes:
+    - target: skill.slt
+      text: +[[2]] circumstance to conceal an item in the pocket.
+  description:
+    value: >-
+      <p>This is an extra pocket sewn on the inside of a piece of clothing. You
+      gain a +2 <em>circumstance bonus</em> on <em>Sleight of Hand</em> checks
+      to conceal an item in an inside pocket. Detecting the compartment requires
+      a successful DC 15 <em>Perception</em> check at minimum (DC 20 if empty),
+      even if you aren't trained in <em>Sleight of Hand</em>.</p><p>The inside
+      pocket is 1 inch deep. Different styles open from the top or from the
+      side, and some have button flaps to secure the contents.</p>
+  equipmentSubtype: ''
+  equipped: false
+  hp:
+    base: 10
+  price: 4
+  slot: clothing
+  sources:
+    - id: PZO1140
+      pages: '243'
+  subType: clothing
+type: equipment

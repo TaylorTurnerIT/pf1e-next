@@ -19,10 +19,17 @@ system:
       overlapping, heavy leather clothing includes a pair of fire-resistant
       boots. The outfit grants <em>fire resistance</em> 1, but exposure to fire
       damage ruins the outfit after 20 rounds.</p>
+  eres:
+    - amount: 1
+      types:
+        - fire
   hp:
     base: 10
   price: 50
   slot: clothing
+  sources:
+    - id: PZO1140
+      pages: '243'
   subType: clothing
   weight:
     value: 10

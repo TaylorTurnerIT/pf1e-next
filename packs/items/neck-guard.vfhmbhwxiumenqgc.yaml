@@ -2,9 +2,13 @@ _id: vfhmbhwxiumenqgc
 _key: '!items!vfhmbhwxiumenqgc'
 _stats:
   coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/collar-steel.webp
 name: Neck Guard
 system:
+  contextNotes:
+    - target: ac
+      text: +[[1]] stacking armor bonus against vampires.
   description:
     value: >-
       <p>Made from hardened leather reinforced with a band of metal, this collar
@@ -20,7 +24,8 @@ system:
   price: 10
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '99'
+  subType: clothing
   weight:
     value: 0.25
-type: loot
+type: equipment

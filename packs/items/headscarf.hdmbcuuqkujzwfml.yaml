@@ -2,7 +2,8 @@ _id: hdmbcuuqkujzwfml
 _key: '!items!hdmbcuuqkujzwfml'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/items/inventory/dice.jpg
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/head/hood-ringed-leather-red.webp
 name: Headscarf
 system:
   description:
@@ -12,12 +13,14 @@ system:
       scarves designed to be wrapped around the head are common accessories
       throughout Golarion. Headscarves of bright colors or ornate embroidery can
       fetch a substantially higher price.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 0.1
+  slot: clothing
   sources:
     - id: PZO9481
       pages: '20'
-  subType: gear
-type: loot
+  subType: clothing
+type: equipment

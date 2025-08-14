@@ -2,13 +2,20 @@ _id: swpcdhkuepvxknsb
 _key: '!items!swpcdhkuepvxknsb'
 _stats:
   coreVersion: '13.346'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Skates, Ice
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/feet/boots-plate-grey.webp
+name: Ice skates
 system:
+  actions:
+    - _id: FQUZRap3BZMgalZg
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Don / remove
   description:
     value: >-
-      <p><b>Price</b> 1 gp; <b>Weight</b> 2 lbs.</p>
-
       <p>Each of these calf-high boots bears a vertical blade on the bottom,
       allowing you to travel swiftly on ice. Wearing ice skates allows you to
       move on ice at normal speed with a successful DC 5 <em>Acrobatics</em>
@@ -16,11 +23,16 @@ system:
       half speed on all other terrain. Donning or removing an ice skate is a
       <em>full-round action</em>. Skating with only one is possible, but the DC
       of the <em>Acrobatics</em> check rises to 15.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 1
-  subType: gear
+  slot: feet
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: other
   weight:
     value: 2
-type: loot
+type: equipment

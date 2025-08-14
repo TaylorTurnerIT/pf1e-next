@@ -12,6 +12,9 @@ system:
         value: leather
       normal:
         value: leather
+  contextNotes:
+    - target: skill.slt
+      text: +[[2]] to hide small items on your body.
   description:
     value: >-
       <p>Outfitted with concealed pockets, this clothing gives you a +2 bonus on
@@ -22,6 +25,9 @@ system:
   slot: clothing
   sources:
     - id: PZO9410
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
   subType: clothing
   weight:
     value: 3

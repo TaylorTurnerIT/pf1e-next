@@ -1,0 +1,38 @@
+_id: pByaFdX4Ih1Yty0t
+_key: '!items!pByaFdX4Ih1Yty0t'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/head/mask-carved-wood-white.webp
+name: Litchina
+system:
+  changes:
+    - _id: HrjqwRsc
+      formula: '1'
+      target: skill.int
+      type: competence
+  description:
+    value: >-
+      <p>Though Taramai is long dead, and that first Keleshite invasion now
+      little more than scattered stone foundations crumbling amid the grass, his
+      legacy remains a point of great cultural pride among the Kara, with
+      several leaders since having claimed to be his reincarnation. Taramai also
+      pioneered the now-standard Kara practice of wearing the litchina-a metal
+      face mask sculpted to match a given warrior's face, so that the enemy can
+      never read any fear or pain in a Kara's expression. Each warrior must earn
+      his or her litchina in battle, and most Kara would sooner fight naked than
+      go without theirs.</p><p>To be worn properly, a litchina must be attached
+      to a helm or headpiece of some sort (usually via small hooks). While worn
+      in this manner, it grants the wearer a +1 competence bonus to Intimidate.
+      A magically enhanced litchina can count as occupying either the head,
+      headband, or eyes slot (determined at the time of item creation). A
+      standard litchina costs 100 gp and weighs 2 pounds.</p>
+  price: 100
+  slot: clothing
+  sources:
+    - id: PZO9285
+      pages: '63'
+  subType: clothing
+  weight:
+    value: 2
+type: equipment

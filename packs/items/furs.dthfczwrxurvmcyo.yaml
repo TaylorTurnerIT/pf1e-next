@@ -2,22 +2,35 @@ _id: dthfczwrxurvmcyo
 _key: '!items!dthfczwrxurvmcyo'
 _stats:
   coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/shoulder/shoulderpad-fur-white.webp
 name: Furs
 system:
+  contextNotes:
+    - target: fort
+      text: +[[2]] to resist cold weather. Does not stack with survival skill bonus.
   description:
     value: >-
       <p>The most basic of cold-weather gear, animal furs serve to keep their
       wearers warm. Wearing enough fur to cover the body provides a +2 bonus on
       <em>Fortitude</em> saves to resist cold weather. This does not stack with
       any bonuses gained from the <em>Survival</em> skill.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 12
+  slot: clothing
   sources:
     - id: PZO1115
-  subType: gear
+      pages: '185'
+    - id: PZO9410
+      pages: '19'
+    - id: PZO9051
+      pages: '67'
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
   weight:
     value: 5
-type: loot
+type: equipment

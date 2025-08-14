@@ -14,7 +14,9 @@ system:
         value: leather
   contextNotes:
     - target: fort
-      text: +[[2]] vs Hot Weather effects
+      text: >-
+        +[[2]] to resist warm or hot weather. Does not stack with survival skill
+        bonus.
   description:
     value: >-
       <p>Covering your body from head to foot in light, airy cloth keeps you

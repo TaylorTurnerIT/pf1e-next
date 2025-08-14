@@ -2,6 +2,7 @@ _id: vsexfdomjmloyffd
 _key: '!items!vsexfdomjmloyffd'
 _stats:
   coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-blue.webp
 name: Gambeson
 system:
@@ -12,14 +13,16 @@ system:
       fitted with leather loops to more easily <em>attach</em> armor is called
       an arming doublet. Although sufficient to protect you against casual
       scrapes, it is not as thick as padded armor.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 1
+  slot: clothing
   sources:
     - id: PZO9481
       pages: '20'
-  subType: gear
+  subType: clothing
   weight:
     value: 4
-type: loot
+type: equipment

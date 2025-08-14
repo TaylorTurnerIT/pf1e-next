@@ -1,0 +1,45 @@
+_id: NzKJgBI0XYLwBKUq
+_key: '!items!NzKJgBI0XYLwBKUq'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/hand/glove-cuffed-studded-red.webp
+name: Heated gloves
+system:
+  actions:
+    - _id: aaFL1pChEtGd5HYu
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: hour
+        value: '4'
+      name: Activate
+    - _id: TZooy4Oq5Q11fFMX
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      name: Replace heat packet
+  description:
+    value: >-
+      <p>These thick, fur-lined gloves have several internal pockets containing
+      segmented packets of alchemical reagents that produce heat for 4 hours
+      when broken and mixed. The wearer can massage the gloves to activate these
+      heat packets as a full-round action. While the heat packets last, the
+      wearer ignores the Strength and Dexterity penalties from the fatigued
+      condition when performing Climb, Disable Device, and Sleight of Hand
+      checks. Replacement heat packets cost 1 gp, and the heat packets in the
+      gloves can be replaced with 1 minute of uninterrupted work.</p>
+  equipmentSubtype: ''
+  price: 2
+  slot: hands
+  sources:
+    - id: PZO9489
+      pages: '13'
+  subType: other
+  weight:
+    value: 1
+type: equipment

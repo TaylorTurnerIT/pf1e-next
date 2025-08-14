@@ -2,25 +2,32 @@ _id: hhyaxojxvpcfdtnr
 _key: '!items!hhyaxojxvpcfdtnr'
 _stats:
   coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hat-belted-simple-brown.webp
 name: Hat
 system:
   description:
     value: >-
-      <p>Hats of various styles appear in all cultures. Ranging from the turban
-      to the headscarf to the tricorn to the furred cap, a hat can be a simple
-      covering for the head or a sign of rank and status. Particular hats are
-      sometimes mandatory for social or religious sects. Pirates often wear
-      bandanas or tricorn hats, while captains prefer bicornes and may wear them
-      either "fore-and-aft" (with the points in front of and behind them) or
-      "athwart" (sideways.)</p>
+      <p><strong>Price</strong> 1 sp–50 gp; <strong>Weight</strong> 1/2 lb.–2
+      lbs.</p><p>Hats of various styles appear in all cultures. Ranging from the
+      turban to the tricorne to the furred cap, a hat can be a simple covering
+      for the head. Particular hats are sometimes mandatory for social or
+      religious sects. A utilitarian hat such as a tricorne typically costs 2
+      sp.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 0.1
+  slot: head
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+    - id: PZO9422
+      pages: '21'
+  subType: other
   weight:
     value: 0.5
-type: loot
+type: equipment

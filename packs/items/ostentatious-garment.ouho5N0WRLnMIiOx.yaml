@@ -1,0 +1,22 @@
+_id: ouho5N0WRLnMIiOx
+_key: '!items!ouho5N0WRLnMIiOx'
+_stats:
+  coreVersion: '13.346'
+img: icons/equipment/chest/coat-collared-red-gold.webp
+name: Ostentatious garment
+system:
+  description:
+    value: >-
+      <p>This term covers items not listed elsewhere, such as elaborate wigs,
+      silk-lined cloaks, and ruffled blouses. While such garments usually offers
+      no benefit beyond fashion, a silksworn occultist must wear several such
+      garments of suitable quality to access her magic.</p>
+  price: 10
+  slot: clothing
+  sources:
+    - id: PZO9476
+      pages: '28'
+  subType: clothing
+  weight:
+    value: 1
+type: equipment

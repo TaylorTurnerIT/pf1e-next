@@ -1,0 +1,33 @@
+_id: SrzYJxuK9paHpYkU
+_key: '!items!SrzYJxuK9paHpYkU'
+_stats:
+  coreVersion: '13.346'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/hand/glove-ring-leather-green.webp
+name: Gecko gloves
+system:
+  changes:
+    - _id: DAVgOjqc
+      formula: '1'
+      target: skill.clm
+      type: circumstance
+  contextNotes:
+    - target: skill.clm
+      text: can climb with one hand with -[[5]]
+  description:
+    value: >-
+      <p>The palms and fingers of these leather gloves are covered in small
+      hairlike bristles, resembling those found on the feet of geckos, that aid
+      you when climbing. Gecko gloves grant you a +1 circumstance bonus on Climb
+      checks. They also enable you to climb with only one hand; doing so imposes
+      a -5 penalty on your Climb checks.</p>
+  equipmentSubtype: ''
+  price: 300
+  slot: hands
+  sources:
+    - id: PZO9453
+      pages: '25'
+  subType: other
+  weight:
+    value: 1
+type: equipment
