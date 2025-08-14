@@ -1782,9 +1782,12 @@ export class ActionUse {
       }
     }
 
+    shared.skipAttacks ||= 0; // TODO: Move this to shared object initialization
+
     // Limit attacks to 1 if not full rounding
-    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(shared.skipAttacks, shared.skipAttacks + 1);
-    else if (shared.skipAttacks > 0) {
+    if (!shared.fullAttack) {
+      shared.attacks = shared.attacks.slice(shared.skipAttacks, shared.skipAttacks + 1);
+    } else if (shared.skipAttacks > 0) {
       shared.attacks = shared.attacks.slice(shared.skipAttacks);
 
       // Remove the manyshot label if we've skipped the first attack
