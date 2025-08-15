@@ -190,14 +190,15 @@ export class TokenDocumentPF extends TokenDocument {
     const _detectionMode = foundry.canvas.perception.DetectionMode;
     const BASIC_MODE_ID = _detectionMode.BASIC_MODE_ID;
 
+    const senses = this.actor?.system?.traits?.senses ?? {};
+
     // Basic detection
     const basicMode = { id: BASIC_MODE_ID, enabled: true, range: baseRange };
     this.detectionModes.push(basicMode);
     // Light perception
-    const lightPerception = { id: "lightPerception", enabled: true, range: Infinity };
+    const vision = senses.lv?.total ?? Infinity;
+    const lightPerception = { id: "lightPerception", enabled: true, range: vision };
     this.detectionModes.push(lightPerception);
-
-    const senses = this.actor?.system?.traits?.senses ?? {};
 
     const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
 

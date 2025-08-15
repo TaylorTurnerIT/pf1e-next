@@ -43,6 +43,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    */
   static get convertKeys() {
     return {
+      lv: "distance",
       dv: "distance",
       ts: "distance",
       bse: "distance",

@@ -3101,7 +3101,7 @@ function _migrateActorSenses(ent, updateData, token) {
     updateData["system.traits.senses.tr"] = { value: oldSenses.tr ? 120 : 0 };
   }
 
-  for (const id of ["dv", "ts", "ls", "bs", "bse", "sc", "tr"]) {
+  for (const id of ["lv", "dv", "ts", "ls", "bs", "bse", "sc", "tr"]) {
     const sense = oldSenses?.[id];
     if (foundry.utils.getType(sense) !== "Object") {
       updateData[`system.traits.senses.${id}`] = { value: sense || 0 };

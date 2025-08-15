@@ -604,6 +604,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "dc":
       result.push(`system.attributes.spells.school.all.dc`);
       break;
+    case "senselv":
+      result.push("system.traits.senses.lv.total");
+      break;
     case "sensedv":
       result.push("system.traits.senses.dv.total");
       break;

@@ -738,6 +738,7 @@
       "siege": "Siege"
     },
 
+    "NaturalVision": "Natural Vision",
     "Sense": {
       "blindsense": "Blindsense",
       "blindsight": "Blindsight",
@@ -748,7 +749,8 @@
       "lowlight": "Low-light",
       "seeInvis": "See Invisibility",
       "seeInDark": "See in darkness",
-      "scent": "Scent"
+      "scent": "Scent",
+      "vision": "Vision"
     },
 
     "BuffTarACGeneric": "Generic AC",

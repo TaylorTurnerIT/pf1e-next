@@ -2040,6 +2040,7 @@ export const casterProgression = /** @type {const} */ ({
  * Character senses options
  */
 export const senses = /** @type {const} */ ({
+  lv: "PF1.Sense.vision",
   bs: "PF1.Sense.blindsight",
   bse: "PF1.Sense.blindsense",
   dv: "PF1.Sense.darkvision",
@@ -3032,13 +3033,14 @@ export const buffTargets = /** @type {const} */ ({
   cl: { label: "PF1.CasterLevel", category: "spell", sort: 230_000, untyped: true },
   dc: { label: "PF1.SpellDC", category: "spell", sort: 240_000, untyped: true },
   // Senses
-  sensedv: { label: "PF1.Sense.darkvision", category: "senses", sort: 250_000, types: { ...baseTypeFilters() } },
-  sensets: { label: "PF1.Sense.tremorsense", category: "senses", sort: 250_100, types: { ...baseTypeFilters() } },
-  sensebse: { label: "PF1.Sense.blindsense", category: "senses", sort: 250_200, types: { ...baseTypeFilters() } },
-  sensebs: { label: "PF1.Sense.blindsight", category: "senses", sort: 250_300, types: { ...baseTypeFilters() } },
-  sensels: { label: "PF1.Sense.lifesense", category: "senses", sort: 250_400, types: { ...baseTypeFilters() } },
-  sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250_500, types: { ...baseTypeFilters() } },
-  sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250_600, types: { ...baseTypeFilters() } },
+  senselv: { label: "PF1.Sense.vision", category: "senses", sort: 250_000, types: { ...baseTypeFilters() } },
+  sensedv: { label: "PF1.Sense.darkvision", category: "senses", sort: 250_100, types: { ...baseTypeFilters() } },
+  sensets: { label: "PF1.Sense.tremorsense", category: "senses", sort: 250_200, types: { ...baseTypeFilters() } },
+  sensebse: { label: "PF1.Sense.blindsense", category: "senses", sort: 250_300, types: { ...baseTypeFilters() } },
+  sensebs: { label: "PF1.Sense.blindsight", category: "senses", sort: 250_400, types: { ...baseTypeFilters() } },
+  sensels: { label: "PF1.Sense.lifesense", category: "senses", sort: 250_500, types: { ...baseTypeFilters() } },
+  sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250_600, types: { ...baseTypeFilters() } },
+  sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250_700, types: { ...baseTypeFilters() } },
 });
 
 /**

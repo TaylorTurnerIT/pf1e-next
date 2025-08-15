@@ -1,0 +1,5 @@
+{
+  "message": "Added ability to limit basic light-based vision range for characters",
+  "type": "Changelog",
+  "issue": "4345"
+}

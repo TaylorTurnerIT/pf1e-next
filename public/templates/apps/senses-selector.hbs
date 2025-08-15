@@ -5,6 +5,15 @@
     {{localize "PF1.CustomVisionRules.Warning"}}
   </p>
   {{/if}}
+
+  {{!-- Basic Vision --}}
+  <div class="form-group">
+    <label for="senses-lv-{{actor.id}}">{{localize "PF1.Sense.vision"}} <span class="units">({{gridUnits}})</span></label>
+    <div class="form-fields">
+      <input id="senses-lv-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.lv.value" value="{{senses.lv.value}}" placeholder="{{localize "PF1.NaturalVision"}}">
+    </div>
+  </div>
+
   {{!-- Low Light vision --}}
   <div class="form-group">
     <label for="senses-ll-enabled-{{actor.id}}">{{localize "TOKEN.VisionLowLight"}}</label>
