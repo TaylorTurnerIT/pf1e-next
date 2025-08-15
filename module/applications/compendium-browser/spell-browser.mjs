@@ -21,6 +21,15 @@ export class SpellBrowser extends CompendiumBrowser {
     commonFilters.TagFilter,
   ];
 
+  static sortOrders = {
+    ...super.sortOrders,
+    sl: {
+      property: "system.level",
+      label: "PF1.SpellLevel",
+      numeric: true,
+    },
+  };
+
   /** @override */
   static _mapEntry(entry, pack) {
     const result = super._mapEntry(entry, pack);

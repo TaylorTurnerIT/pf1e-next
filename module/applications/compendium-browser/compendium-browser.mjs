@@ -40,6 +40,18 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   static filterClasses = [];
 
   /**
+   * The columns used for sorting entries in the browser.
+   *
+   * @type {{ [key: string]: string }} Name to path map
+   */
+  static sortOrders = {
+    name: {
+      property: "name",
+      label: "PF1.Name",
+    },
+  };
+
+  /**
    * The template used to render individual entries in the browser.
    *
    * @type {string}
@@ -60,6 +72,16 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @type {Collection<BaseFilter>}
    */
   filters = new foundry.utils.Collection();
+
+  /**
+   * The current sort order and direction for the entries in the browser.
+   *
+   * @type {{ order: string, direction: "asc" | "desc" }}
+   */
+  sort = {
+    order: "name",
+    direction: "asc",
+  };
 
   /**
    * The types of entries this browser handles, as per a document's `type` property.
@@ -149,6 +171,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       reloadPacks: this._onReloadPacks,
       resetFilters: this._onClearAllFilters,
       clearFilter: this._onClearFilter,
+      changeSortDirection: this._onChangeSortDirection,
     },
   };
 
@@ -405,6 +428,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.entries?.clear();
     await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
     const unorderedEntries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
+
     pf1.utils
       .naturalSort(unorderedEntries.flat(), "name")
       .forEach((entry) => this.entries.set(`${entry.__uuid}`, entry));
@@ -464,6 +488,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
           else return collator.compare(a.obj.name, b.obj.name);
         })
         .map((match) => match.obj);
+    } else {
+      pf1.utils.naturalSort(entries, this.constructor.sortOrders[this.sort.order].property, {
+        ascending: this.sort.direction === "asc",
+        numeric: this.constructor.sortOrders[this.sort.order].numeric,
+      });
     }
 
     return entries;
@@ -485,6 +514,20 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         ...filter.getData(),
         collapsed: this.expandedFilters.has(filter.id) ? "" : "collapsed",
       }));
+
+    context.sortOptions = Object.fromEntries(
+      Object.entries(this.constructor.sortOrders).map(([key, value]) => [key, value.label])
+    );
+
+    // Pass sort order/direction and assemble direction icon
+    const sortSymbols = this.constructor.sortOrders[this.sort.order].numeric ? ["1", "9"] : ["a", "z"];
+    context.sort = {
+      ...this.sort,
+      direction: this._query ? "relevance" : this.sort.direction,
+      icon: this._query
+        ? `fa-arrow-down-wide-short`
+        : `fa-arrow-down-${this.sort.direction === "asc" ? `${sortSymbols[0]}-${sortSymbols[1]}` : `${sortSymbols[1]}-${sortSymbols[0]}`}`,
+    };
 
     if (this.#setup) {
       // Browser is set up, so we can render the entries
@@ -589,6 +632,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     });
   }
 
+  /* -------------------------------------------- */
+
   _onClose(options) {
     super._onClose(options);
 
@@ -596,6 +641,44 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.#controller = null;
   }
 
+  /* -------------------------------------------- */
+
+  /**
+   * Form Change Event
+   *
+   * @param {ApplicationFormConfiguration} _formConfig - The configuration of the form being changed
+   * @param {Event} event - The triggering event
+   * @override
+   * @protected
+   * @this {CompendiumBrowser}
+   * @returns {Promise<void>}
+   */
+  async _onChangeForm(_formConfig, event) {
+    if (event.target.name === "sortOrder") {
+      const select = event.target;
+      const value = select.value;
+      if (value in this.constructor.sortOrders) {
+        this.sort.order = value;
+        this.render();
+      } else {
+        console.warn(`Invalid sort order "${value}" selected for compendium browser.`);
+      }
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Flip the current sort direction.
+   *
+   * @protected
+   * @param {Event} event The triggering event
+   * @this {CompendiumBrowser}
+   */
+  static _onChangeSortDirection(event) {
+    this.sort.direction = this.sort.direction === "asc" ? "desc" : "asc";
+    this.render();
+  }
   /**
    * Clear singular filter
    *

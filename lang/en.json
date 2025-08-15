@@ -1361,6 +1361,12 @@
         "world": "World Content",
         "system": "System Content",
         "module": "Module Content: {moduleName}"
+      },
+      "SearchRelevance": "Search Relevance",
+      "SortDirection": {
+        "asc": "Ascending",
+        "desc": "Descending",
+        "relevance": "Relevance"
       }
     },
     "CompendiumBrowserTitle": "Compendium Browser: {type}",

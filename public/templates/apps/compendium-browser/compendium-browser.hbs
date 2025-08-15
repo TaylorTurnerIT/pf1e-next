@@ -7,6 +7,20 @@
     </div>
 
     <div class="filter-container scrollable">
+      <div class="sort">
+        <select name="sortOrder" {{#if query}}disabled{{/if}}>
+          {{#if query}}
+          <option value="" selected>{{localize "PF1.CompendiumBrowser.SearchRelevance"}}</option>
+          {{else}}
+          {{selectOptions sortOptions selected=sort.order localize=true}}
+          {{/if}}
+        </select>
+        <button type="button" data-action="changeSortDirection" class="sort-direction" {{#if query}}disabled{{/if}}
+          data-tooltip="PF1.CompendiumBrowser.SortDirection.{{sort.direction}}" data-tooltip-direction="UP">
+          <i inert class="fa-solid {{sort.icon}}"></i>
+        </button>
+      </div>
+
       {{#each filters}}
         <div class="filter {{collapsed}}" data-filter-id="{{id}}">
           <h3>

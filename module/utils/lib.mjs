@@ -459,14 +459,19 @@ export const convertWeightBack = (value) => {
  * @param {object} [sortOptions] - Options affecting the sorting of elements
  * @param {boolean} sortOptions.numeric - Whether numeric collation should be used, such that "1" < "2" < "10".
  * @param {boolean} sortOptions.ignorePunctuation - Whether punctuation should be ignored.
+ * @param {boolean} [sortOptions.ascending=true] - Whether the sort should be ascending (true) or descending (false).
  * @returns {T[]} The sorted array
  */
-export const naturalSort = (arr, propertyKey = "", { numeric = true, ignorePunctuation = false } = {}) => {
+export const naturalSort = (
+  arr,
+  propertyKey = "",
+  { numeric = true, ignorePunctuation = false, ascending = true } = {}
+) => {
   const collator = new Intl.Collator(game.settings.get("core", "language"), { numeric, ignorePunctuation });
   return arr.sort((a, b) => {
     const propA = propertyKey ? (propertyKey in a ? a[propertyKey] : foundry.utils.getProperty(a, propertyKey)) : a;
     const propB = propertyKey ? (propertyKey in b ? b[propertyKey] : foundry.utils.getProperty(b, propertyKey)) : b;
-    return collator.compare(propA, propB);
+    return collator.compare(propA, propB) * (ascending ? 1 : -1);
   });
 };
 

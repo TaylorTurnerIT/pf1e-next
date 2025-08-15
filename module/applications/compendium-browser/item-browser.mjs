@@ -22,6 +22,20 @@ export class ItemBrowser extends CompendiumBrowser {
     commonFilters.TagFilter,
   ];
 
+  static sortOrders = {
+    ...super.sortOrders,
+    price: {
+      property: "system.price",
+      label: "PF1.Price",
+      numeric: true,
+    },
+    cl: {
+      property: "system.cl",
+      label: "PF1.CasterLevel",
+      numeric: true,
+    },
+  };
+
   /** @override */
   static _mapEntry(entry, pack) {
     const result = super._mapEntry(entry, pack);
