@@ -3089,6 +3089,9 @@
       "Errors": {
         "DuplicateID": "Source entry with same ID already exists."
       },
+      "Warnings": {
+        "UnorderedPages": "Pages are out of order."
+      },
       "Info": {
         "Title": "Title",
         "TitleHint": "Title of the source material, usually book name.",

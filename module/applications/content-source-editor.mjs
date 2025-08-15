@@ -2,6 +2,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 
 export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
+    tag: "form",
     classes: ["pf1-v2", "content-source-editor", "standard-form"],
     dragDrop: [{ dragSelector: "nav.tabs .source", dropSelector: null }],
     position: {
@@ -32,6 +33,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     },
   };
 
+  tabGroups = { source: "source-0" };
+
   get title() {
     const label = game.i18n.format("PF1.ContentSource.Title", { name: this.document.name });
     const actor = this.document.actor;
@@ -48,8 +51,6 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
     return frame;
   }
-
-  tabGroups = { source: "source-0" };
 
   /**
    * @internal
@@ -101,31 +102,29 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     return context;
   }
 
-  _getHeaderButtons() {
-    // HACK: Do not display import button
-    return super._getHeaderButtons().filter((b) => b.class !== "import");
-  }
-
   /**
+   * @this {ContentSourceEditor}
    * @param {Event} event
    * @param {HTMLElement} target
-   * @this {ContentSourceEditor}
    */
   static async _onAddSource(event, target) {
     const el = target;
     if (el.classList.contains("disabled")) return;
 
     this.element.disabled = true;
+
     const sources = this.document.toObject().system.sources ?? [];
+
+    // Change tab for the new source for the next render
+    this.tabGroups.source = `source-${sources.length}`;
+
     await this.document.update({ "system.sources": [...sources, {}] });
-    // Activate the newly created source tab
-    this.activateTab(`source-${sources.length}`);
   }
 
   /**
+   * @this {ContentSourceEditor}
    * @param {Event} event
    * @param {HTMLElement} target
-   * @this {ContentSourceEditor}
    */
   static async _onDeleteSource(event, target) {
     const el = target;
@@ -177,7 +176,100 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
         drop: this._onDrop.bind(this),
       },
     }).bind(this.element);
+
+    this._validateInputs();
   }
+
+  async _validateInputs() {
+    /** @type {HTMLElement} */
+    const html = this.element.querySelector("section.content");
+
+    const sources = this.document.system.sources ?? [];
+
+    for (const sourceEl of html.querySelectorAll(".source[data-index]")) {
+      const sourceIdx = Number(sourceEl.dataset.index);
+      const source = sources[sourceIdx];
+      if (!source) continue;
+
+      for (const inputEl of sourceEl.querySelectorAll("input[data-validate]")) {
+        if (inputEl.disabled) continue;
+
+        const value = inputEl.value;
+
+        let valid = !!value,
+          indeterminate = !value,
+          message;
+
+        switch (inputEl.dataset.validate) {
+          case "title":
+            // Nothing to do here
+            break;
+          case "pages": {
+            if (value) {
+              const parts = value.replace(/\s+/g, "").split(",");
+              valid = parts.every((p) => /^\d+(-\d+)?$/.test(p));
+              if (!valid) console.warn(`Source pages are in unexpected format: ${value}`, parts);
+              else {
+                const numbers = parts.map((n) => parseInt(n));
+                // Test if it's all incremental
+                indeterminate = !numbers.every((v, i, a) => i == 0 || v > a[i - 1]);
+                if (indeterminate) {
+                  console.warn("Source pages are not in order!", parts);
+                  message = "PF1.ContentSource.Warnings.UnorderedPages";
+                }
+              }
+
+              inputEl.value = parts.join(", "); // Reformat
+            } else {
+              indeterminate = true;
+            }
+            break;
+          }
+          case "id": {
+            if (value) {
+              const source = pf1.registry.sources.get(value);
+              if (source) valid = true;
+              else console.warn(`Source ID "${value}" was not found from source registry.`);
+            } else {
+              indeterminate = true;
+            }
+            break;
+          }
+          case "date": {
+            const stamp = Date.parse(value);
+            valid = Number.isFinite(stamp);
+            if (valid) {
+              // Ensure the date result also reproduces the input
+              const date = new Date(stamp);
+              const day = `${date.getDate()}`.padStart(2, "0");
+              const month = `${date.getMonth() + 1}`.padStart(2, "0");
+              const year = date.getFullYear();
+              const dateStr = `${year}-${month}-${day}`;
+              if (value !== dateStr) {
+                valid = false;
+                console.warn(`Invalid date: "${value}"; expected to match "${dateStr}"`);
+              }
+            }
+            break;
+          }
+        }
+
+        const css = indeterminate
+          ? this.constructor.INDETERMINATE_CSS
+          : valid
+            ? this.constructor.VALID_CSS
+            : this.constructor.INVALID_CSS;
+
+        const validator = inputEl.nextElementSibling;
+        validator.classList.add(...css.split(" "));
+        if (message) validator.dataset.tooltip = message;
+      }
+    }
+  }
+
+  static VALID_CSS = "fa-solid fa-square-check valid";
+  static INDETERMINATE_CSS = "fa-solid fa-square-minus indeterminate";
+  static INVALID_CSS = "fa-solid fa-square-xmark invalid";
 
   /**
    * @internal

@@ -3,7 +3,7 @@ form.application.pf1-v2.sheet.content-source-editor {
   min-height: 380px;
 
   .window-content {
-    > div {
+    > section {
       display: flex;
       flex-flow: column nowrap;
       gap: 0.5rem; // TODO: Match gap elsewhere
@@ -111,6 +111,36 @@ form.application.pf1-v2.sheet.content-source-editor {
         border: 1px solid var(--pf1-source-border-inactive);
 
         box-shadow: unset; // Remove Foundry styling
+      }
+    }
+
+    .validation {
+      flex: 0 1.25rem;
+      text-align: center;
+      font-size: var(--font-size-16);
+
+      .theme-light & {
+        --valid-color: darkgreen;
+        --invalid-color: darkred;
+        --indeterminate-color: brown;
+      }
+
+      .theme-dark & {
+        --valid-color: mediumseagreen;
+        --invalid-color: crimson;
+        --indeterminate-color: darkorange;
+      }
+
+      &.valid {
+        color: var(--valid-color);
+      }
+
+      &.invalid {
+        color: var(--invalid-color);
+      }
+
+      &.indeterminate {
+        color: var(--indeterminate-color);
       }
     }
 
