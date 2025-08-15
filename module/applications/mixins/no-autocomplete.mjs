@@ -1,10 +1,7 @@
 /**
  * No Autocomplete mixin
  *
- * Ref: https://github.com/foundryvtt/foundryvtt/issues/12008
- *
- * @todo
- * - Review continued need for this with Foundry v13
+ * DocumentSheetV2 and its descendants have this built-in, anything else needs this mixin.
  *
  * @param {*} Base
  */

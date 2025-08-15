@@ -1,5 +1,3 @@
-import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
-
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -7,7 +5,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  *
  * @param {ActorPF} actor     The Actor instance for which to configure resting
  */
-export class ActorRestDialog extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
+export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {

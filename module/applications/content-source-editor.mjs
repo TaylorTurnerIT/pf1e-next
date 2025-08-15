@@ -1,7 +1,6 @@
-import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-export class ContentSourceEditor extends HandlebarsApplicationMixin(NoAutocomplete(DocumentSheetV2)) {
+export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "content-source-editor", "standard-form"],
     dragDrop: [{ dragSelector: "nav.tabs .source", dropSelector: null }],
