@@ -366,36 +366,36 @@ export const weaponProficiencies = /** @type {const} */ ({
  * This describes the ways that an ability can be activated.
  */
 export const abilityActivationTypes = /** @type {const} */ ({
-  nonaction: "PF1.Activation.nonaction.Single",
-  passive: "PF1.Activation.passive.Single",
-  free: "PF1.Activation.free.Single",
-  swift: "PF1.Activation.swift.Single",
-  immediate: "PF1.Activation.immediate.Single",
-  move: "PF1.Activation.move.Single",
-  standard: "PF1.Activation.standard.Single",
-  full: "PF1.Activation.fullRound.Single",
-  attack: "PF1.Activation.attack.Single",
-  aoo: "PF1.Activation.aoo.Single",
-  round: "PF1.Activation.round.Single",
-  minute: "PF1.Activation.minute.Single",
-  hour: "PF1.Activation.hour.Single",
-  special: "PF1.Activation.special.Single",
+  nonaction: "PF1.Activation.Types.nonaction.Single",
+  passive: "PF1.Activation.Types.passive.Single",
+  free: "PF1.Activation.Types.free.Single",
+  swift: "PF1.Activation.Types.swift.Single",
+  immediate: "PF1.Activation.Types.immediate.Single",
+  move: "PF1.Activation.Types.move.Single",
+  standard: "PF1.Activation.Types.standard.Single",
+  full: "PF1.Activation.Types.fullRound.Single",
+  attack: "PF1.Activation.Types.attack.Single",
+  aoo: "PF1.Activation.Types.aoo.Single",
+  round: "PF1.Activation.Types.round.Single",
+  minute: "PF1.Activation.Types.minute.Single",
+  hour: "PF1.Activation.Types.hour.Single",
+  special: "PF1.Activation.Types.special.Single",
 });
 
 /**
  * This describes plurals for activation types.
  */
 export const abilityActivationTypesPlurals = /** @type {const} */ ({
-  free: "PF1.Activation.free.Plural",
-  swift: "PF1.Activation.swift.Plural",
-  immediate: "PF1.Activation.immediate.Plural",
-  move: "PF1.Activation.move.Plural",
-  standard: "PF1.Activation.standard.Plural",
-  full: "PF1.Activation.fullRound.Plural",
-  attack: "PF1.Activation.attack.Plural",
-  round: "PF1.Activation.round.Plural",
-  minute: "PF1.Activation.minute.Plural",
-  hour: "PF1.Activation.hour.Plural",
+  free: "PF1.Activation.Types.free.Plural",
+  swift: "PF1.Activation.Types.swift.Plural",
+  immediate: "PF1.Activation.Types.immediate.Plural",
+  move: "PF1.Activation.Types.move.Plural",
+  standard: "PF1.Activation.Types.standard.Plural",
+  full: "PF1.Activation.Types.fullRound.Plural",
+  attack: "PF1.Activation.Types.attack.Plural",
+  round: "PF1.Activation.Types.round.Plural",
+  minute: "PF1.Activation.Types.minute.Plural",
+  hour: "PF1.Activation.Types.hour.Plural",
 });
 
 /**
@@ -403,16 +403,16 @@ export const abilityActivationTypesPlurals = /** @type {const} */ ({
  * Unchained rules.
  */
 export const abilityActivationTypes_unchained = /** @type {const} */ ({
-  nonaction: "PF1.Activation.nonaction.Single",
-  passive: "PF1.Activation.passive.Single",
-  free: "PF1.Activation.free.Single",
-  reaction: "PF1.Activation.reaction.Single",
-  action: "PF1.Activation.action.Single",
-  attack: "PF1.Activation.attack.Single",
-  aoo: "PF1.Activation.aoo.Single",
-  minute: "PF1.Activation.minute.Single",
-  hour: "PF1.Activation.hour.Single",
-  special: "PF1.Activation.special.Single",
+  nonaction: "PF1.Activation.Types.nonaction.Single",
+  passive: "PF1.Activation.Types.passive.Single",
+  free: "PF1.Activation.Types.free.Single",
+  reaction: "PF1.Activation.Types.reaction.Single",
+  action: "PF1.Activation.Types.action.Single",
+  attack: "PF1.Activation.Types.attack.Single",
+  aoo: "PF1.Activation.Types.aoo.Single",
+  minute: "PF1.Activation.Types.minute.Single",
+  hour: "PF1.Activation.Types.hour.Single",
+  special: "PF1.Activation.Types.special.Single",
 });
 
 /**
@@ -420,13 +420,13 @@ export const abilityActivationTypes_unchained = /** @type {const} */ ({
  * using Unchained rules.
  */
 export const abilityActivationTypesPlurals_unchained = /** @type {const} */ ({
-  passive: "PF1.Activation.passive.Plural",
-  free: "PF1.Activation.free.Plural",
-  reaction: "PF1.Activation.reaction.Plural",
-  action: "PF1.Activation.action.Plural",
-  minute: "PF1.Activation.minute.Plural",
-  hour: "PF1.Activation.hour.Plural",
-  special: "PF1.Activation.special.Plural",
+  passive: "PF1.Activation.Types.passive.Plural",
+  free: "PF1.Activation.Types.free.Plural",
+  reaction: "PF1.Activation.Types.reaction.Plural",
+  action: "PF1.Activation.Types.action.Plural",
+  minute: "PF1.Activation.Types.minute.Plural",
+  hour: "PF1.Activation.Types.hour.Plural",
+  special: "PF1.Activation.Types.special.Plural",
 });
 
 /**

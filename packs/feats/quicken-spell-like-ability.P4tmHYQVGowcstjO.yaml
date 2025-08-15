@@ -15,7 +15,7 @@ system:
   description:
     instructions: >-
       <p>Duplicate the normal action in the spell-like ability and adjust
-      activation cost accordingly.</p>
+      activation time accordingly.</p>
     value: >-
       <p><em>This creature can use one of its spell-like abilities with next to
       no effort.</em></p><p><strong>Prerequisites</strong>: Spell-like ability

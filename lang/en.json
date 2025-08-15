@@ -1496,68 +1496,71 @@
     },
 
     "Activation": {
-      "passive": {
-        "Single": "Passive",
-        "Plural": "Passive"
-      },
-      "free": {
-        "Single": "Free",
-        "Plural": "Free Actions"
-      },
-      "swift": {
-        "Single": "Swift",
-        "Plural": "Swift Actions"
-      },
-      "immediate": {
-        "Single": "Immediate",
-        "Plural": "Immediate Actions"
-      },
-      "move": {
-        "Single": "Move",
-        "Plural": "Move Actions"
-      },
-      "standard": {
-        "Single": "Standard",
-        "Plural": "Standard Actions"
-      },
-      "fullRound": {
-        "Single": "Full-round",
-        "Plural": "Full-round Actions"
-      },
-      "attack": {
-        "Single": "Attack",
-        "Plural": "Attack Actions"
-      },
-      "round": {
-        "Single": "Round",
-        "Plural": "Rounds"
-      },
-      "minute": {
-        "Single": "Minute",
-        "Plural": "Minutes"
-      },
-      "hour": {
-        "Single": "Hour",
-        "Plural": "Hours"
-      },
-      "special": {
-        "Single": "Special",
-        "Plural": "Special"
-      },
-      "nonaction": {
-        "Single": "Nonaction"
-      },
-      "aoo": {
-        "Single": "Attack of Opportunity",
-        "Plural": "Attacks of Opportunity"
-      },
-      "reaction": {
-        "Single": "Reaction",
-        "Plural": "Reactions"
-      },
-      "action": {
-        "Single": "Action",
-        "Plural": "Actions"
+      "Label": "Activation",
+      "Types": {
+        "passive": {
+          "Single": "Passive",
+          "Plural": "Passive"
+        },
+        "free": {
+          "Single": "Free",
+          "Plural": "Free Actions"
+        },
+        "swift": {
+          "Single": "Swift",
+          "Plural": "Swift Actions"
+        },
+        "immediate": {
+          "Single": "Immediate",
+          "Plural": "Immediate Actions"
+        },
+        "move": {
+          "Single": "Move",
+          "Plural": "Move Actions"
+        },
+        "standard": {
+          "Single": "Standard",
+          "Plural": "Standard Actions"
+        },
+        "fullRound": {
+          "Single": "Full-round",
+          "Plural": "Full-round Actions"
+        },
+        "attack": {
+          "Single": "Attack",
+          "Plural": "Attack Actions"
+        },
+        "round": {
+          "Single": "Round",
+          "Plural": "Rounds"
+        },
+        "minute": {
+          "Single": "Minute",
+          "Plural": "Minutes"
+        },
+        "hour": {
+          "Single": "Hour",
+          "Plural": "Hours"
+        },
+        "special": {
+          "Single": "Special",
+          "Plural": "Special"
+        },
+        "nonaction": {
+          "Single": "Nonaction"
+        },
+        "aoo": {
+          "Single": "Attack of Opportunity",
+          "Plural": "Attacks of Opportunity"
+        },
+        "reaction": {
+          "Single": "Reaction",
+          "Plural": "Reactions"
+        },
+        "action": {
+          "Single": "Action",
+          "Plural": "Actions"
+        }
       }
     },
 
@@ -2739,6 +2742,7 @@
     "HealBonus": "Heal Bonus",
     "HealBonusHint": "e.g. 1d6 + 6[Incredible Healer]",
     "ActivationCost": "Activation Cost",
+    "ActivationTime": "Activation Time",
     "Duration": "Duration",
     "ConcentationDuration": "concentration, up to {duration}",
     "ForDuration": "{subject} for {duration}",

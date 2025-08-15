@@ -33,6 +33,7 @@ People and credits are listed in no particular order.
 - [Shaken](https://game-icons.net/1x1/lorc/suspicious.html)
 - [Staggered](https://game-icons.net/1x1/lorc/two-shadows.html)
 - [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
+- [Hourglass](https://game-icons.net/1x1/lorc/empty-hourglass.html)
 
 #### Cathelineau's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
