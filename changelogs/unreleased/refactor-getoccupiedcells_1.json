@@ -1,0 +1,5 @@
+{
+  "message": "`TokenPF#getOccupiedCells()` now supports hex grid.",
+  "type": "API",
+  "issue": ""
+}

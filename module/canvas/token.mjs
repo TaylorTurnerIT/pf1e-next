@@ -165,33 +165,27 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   /**
    * Return coordinates of cells the token occupies.
    *
-   * Bug: Does not work with hex grid.
-   * Bug: Does not account for rotation.
+   * Result is modified result of `TokenDocument#getOccupiedGridSpaceOffsets()`.
    *
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.center=false] - Return cell centers instead of origins
    * @returns {Point[]} - Occupied cell coordinates.
    */
   getOccupiedCells({ center = false } = {}) {
-    const doc = this.document;
     const gridSizePx = this.scene.grid.size ?? 1;
-    const { x, y, width, height } = doc;
 
     // Offset for returning cell center
+    // Does this work on hex?
     const offset = center ? gridSizePx / 2 : 0;
 
-    const squares = [];
+    const positions = this.document.getOccupiedGridSpaceOffsets();
 
-    const wr = width - 1,
-      hr = height - 1;
-
-    for (let x0 = 0; x0 <= wr; x0++) {
-      for (let y0 = 0; y0 <= hr; y0++) {
-        squares.push({ x: x + x0 * gridSizePx + offset, y: y + y0 * gridSizePx + offset });
-      }
+    for (const pos of positions) {
+      pos.x = pos.j * gridSizePx + offset;
+      pos.y = pos.i * gridSizePx + offset;
     }
 
-    return squares;
+    return positions;
   }
 
   /**
