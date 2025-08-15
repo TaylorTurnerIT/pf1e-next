@@ -34,6 +34,7 @@ People and credits are listed in no particular order.
 - [Staggered](https://game-icons.net/1x1/lorc/two-shadows.html)
 - [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
 - [Hourglass](https://game-icons.net/1x1/lorc/empty-hourglass.html)
+- [Range](https://game-icons.net/1x1/lorc/arrow-dunk.html)
 
 #### Cathelineau's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
