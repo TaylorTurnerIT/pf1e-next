@@ -627,25 +627,16 @@ export async function migrateCompendium(
 
   // Server-side migration; only useful for development
   if (server) {
-    if (wasLocked) await pack.configure({ locked: false });
+    if (pack.locked) await pack.configure({ locked: false });
+
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration starting...`);
 
-    // HACK: Call pack.migrate() via socket to omit core Foundry noise
-    // Replace with plain pack.migrate() when https://github.com/foundryvtt/foundryvtt/issues/8004 is implemented
-    try {
-      progressBar.update({
-        message: "PF1.Migration.Compendium.Server",
-        format: { pack: pack.collection, count: pack.index.size },
-      });
-      await foundry.helpers.SocketInterface.dispatch("manageCompendium", {
-        type: pack.collection,
-        action: "migrate",
-        data: pack.collection,
-        options: { broadcast: false },
-      });
-    } catch (err) {
-      console.error(`Error migrating compendium ${pack.collection}\n`, err);
-    }
+    progressBar.update({
+      message: "PF1.Migration.Compendium.Server",
+      format: { pack: pack.collection, count: pack.index.size },
+    });
+
+    await pack.migrate({ notify: false });
 
     await updateProgressBar(workPadding);
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
