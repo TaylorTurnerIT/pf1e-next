@@ -241,54 +241,6 @@ export const sortArrayByName = (inputArr) => {
 };
 
 /**
- * Variant of CONFIG.ux.TextEditor._createInlineRoll for creating unrolled inline rolls.
- *
- * Synchronized with Foundry VTT v12.331
- *
- * {@inheritDoc CONFIG.ux.TextEditor._createInlineRoll}
- *
- * @internal
- * @experimental
- * @param {string[]} match - RegExp match
- * @param {object} rollData - Roll data
- * @param {object} _options - Parser options
- */
-export function createInlineFormula(match, rollData, _options) {
-  let [command, formula, closing, label] = match.slice(1, 5);
-
-  if (command) return CONFIG.ux.TextEditor._createInlineRoll(match, rollData);
-
-  // Handle the possibility of the roll formula ending with a closing bracket
-  if (closing.length === 3) formula += "]";
-
-  const rollCls = Roll.defaultImplementation;
-
-  // Extract components of the matched command
-  const resolvedFormula = rollCls.replaceFormulaData(formula.trim() || "0", rollData || {});
-
-  let pLabel;
-  if (!label) {
-    /** @type {pf1.dice.RollPF} */
-    const roll = new rollCls(resolvedFormula);
-    if (roll.isDeterministic) {
-      roll.evaluateSync();
-      pLabel = `${roll.total}`;
-    } else {
-      pLabel = pf1.utils.formula.simplify(resolvedFormula);
-    }
-  }
-
-  // Construct the roll element
-  const a = document.createElement("a");
-  a.classList.add("inline-preroll", "inline-formula");
-  a.dataset.formula = resolvedFormula;
-  a.dataset.tooltip = formula;
-  a.innerHTML = `<i class="fa-solid fa-dice-d20"></i>${label || pLabel || resolvedFormula}`;
-
-  return a;
-}
-
-/**
  * Recursively transforms an ES module to a regular, writable object.
  *
  * @internal

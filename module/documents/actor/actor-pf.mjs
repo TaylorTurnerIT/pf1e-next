@@ -4459,7 +4459,9 @@ export class ActorPF extends ActorBasePF {
         enriched.push(
           ...note
             .split(/[\n\r]+/)
-            .map((subnote) => pf1.utils.enrichHTMLUnrolled(subnote, { rollData, rolls: roll, relativeTo: this }))
+            .map((subnote) =>
+              CONFIG.ux.TextEditor.enrichHTML(subnote, { rollData, rolls: true, relativeTo: this, evaluate: !roll })
+            )
         );
       }
 

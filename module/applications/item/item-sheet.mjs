@@ -902,21 +902,22 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       secrets: context.owner,
       rollData,
       relativeTo: this.actor,
+      evaluate: false,
     };
 
     const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
-    const pIdentDesc = description ? pf1.utils.enrichHTMLUnrolled(description, enrichOptions) : Promise.resolve();
+    const pIdentDesc = description ? CONFIG.ux.TextEditor.enrichHTML(description, enrichOptions) : Promise.resolve();
     pIdentDesc.then((html) => (context.descriptionHTML.identified = html || noDesc));
     const unidentDesc = system.description?.unidentified;
-    const pUnidentDesc = unidentDesc ? pf1.utils.enrichHTMLUnrolled(unidentDesc, enrichOptions) : Promise.resolve();
+    const pUnidentDesc = unidentDesc ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions) : Promise.resolve();
     pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
     const pTopDesc = topDescription
       ? CONFIG.ux.TextEditor.enrichHTML(topDescription, enrichOptions)
       : Promise.resolve();
     pTopDesc.then((html) => (context.topDescription = html));
     const instrDesc = system.description?.instructions;
-    const pInstrDesc = instrDesc ? pf1.utils.enrichHTMLUnrolled(instrDesc, enrichOptions) : Promise.resolve();
+    const pInstrDesc = instrDesc ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions) : Promise.resolve();
     pInstrDesc.then((html) => (context.descriptionHTML.instructions = html));
 
     // Add script calls
@@ -2277,7 +2278,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
         templateData
       );
-      content = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
+      content = await CONFIG.ux.TextEditor.enrichHTML(content, {
+        rollData,
+        secrets: this.item.isOwner,
+        evaluate: false,
+      });
 
       const div = $(content);
       div.hide();

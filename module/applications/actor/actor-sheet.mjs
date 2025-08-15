@@ -223,12 +223,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       secrets: isOwner,
       rollData: context.rollData,
       relativeTo: this.actor,
+      evaluate: false,
     };
     const bio = context.system.details?.biography?.value;
-    const pBio = bio ? pf1.utils.enrichHTMLUnrolled(bio, enrichHTMLOptions) : Promise.resolve();
+    const pBio = bio ? CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions) : Promise.resolve();
     pBio.then((html) => (context.biographyHTML = html));
     const notes = context.system.details?.notes?.value;
-    const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
+    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));
     await Promise.all([pBio, pNotes]);
 
@@ -3147,7 +3148,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         templateData
       );
       let div = document.createElement("div");
-      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.actor.isOwner });
+      div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
+        rollData,
+        secrets: this.actor.isOwner,
+        evaluate: false,
+      });
       div = div.firstElementChild; // The template has only one root element
 
       if (!instant) $(div).hide();

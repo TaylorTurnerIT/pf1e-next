@@ -395,7 +395,11 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       );
 
       let div = document.createElement("div");
-      div.innerHTML = await pf1.utils.enrichHTMLUnrolled(content, { rollData, secrets: this.item.isOwner });
+      div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
+        rollData,
+        secrets: this.item.isOwner,
+        evaluate: false,
+      });
       div = div.firstElementChild; // The template has only one root element
 
       if (animation) $(div).hide();

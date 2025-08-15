@@ -1,38 +1,3 @@
-// Document link attribute stuffing
-{
-  // TODO: Extend CONFIG.ux.TextEditor instead
-  const origFunc = CONFIG.ux.TextEditor._createContentLink;
-  CONFIG.ux.TextEditor._createContentLink = async function (match, { relativeTo } = {}) {
-    const name = match[4];
-    const a = await origFunc.call(this, match, { relativeTo });
-    if (name?.indexOf("::") > -1) {
-      const args = name.split("::"),
-        label = args.pop();
-      if (args.length) {
-        args.forEach((o) => {
-          let [key, value] = o.split(/(?<!\\):/);
-          if (!(key && value)) {
-            value = key;
-            key = "extra";
-          }
-          switch (key) {
-            case "icon":
-              a.firstChild.className = "fa-solid fa-" + value;
-              break;
-            case "class":
-              a.classList.add(...value.split(" "));
-              break;
-            default:
-              a.setAttribute("data-" + key, value);
-          }
-        });
-        a.lastChild.textContent = label;
-      }
-    }
-    return a;
-  };
-}
-
 // Patch the `fromData` method used by Foundry to allow rolls from builds with a renamed roll class
 // to still be created from JSON for tooltips etc.
 // Introduced in v0.81.1 for Foundry v9.269

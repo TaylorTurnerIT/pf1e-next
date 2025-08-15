@@ -638,116 +638,22 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 };
 
 /**
- * enrichHTML but with inline rolls not rolled
- *
- * Exists because core devs refused to have it in Foundry itself: https://github.com/foundryvtt/foundryvtt/issues/10557
- *
- * {@inheritDoc CONFIG.ux.TextEditor.enrichHTML}
- *
- * @experimental - This may be removed without warning.
- * @param {string} content HTML content in string format to be enriched.
- * @param {options} [options] Additional options passed to enrichHTML
- * @param {object} [options.rollData] Roll data object
- * @param {boolean} [options.secrets] Display secrets
- * @param {boolean} [options.rolls=false] Roll inline rolls. If false, the roll formula is shown instead as if /r had been used.
- * @param {boolean} [options.documents] Parse content links
- * @returns {string} - Enriched HTML string
- * Synchronized with Foundry VTT v13.339
+ * @deprecated
+ * @see {@link pf1.ux.TextEditorPF1}
+ * @param {*} content
+ * @param {*} options
+ * @returns
  */
-export async function enrichHTMLUnrolled(
-  content,
-  { secrets, documents, links, embeds, rolls = false, rollData, relativeTo } = {}
-) {
-  let pcontent = await CONFIG.ux.TextEditor.enrichHTML(content, {
-    secrets,
-    documents,
-    links,
-    embeds,
-    rolls,
-    rollData,
-    relativeTo,
-  });
-
-  if (rolls !== true) {
-    const html = document.createElement("div");
-    html.innerHTML = pcontent;
-    const text = TextEditor_getTextNodes(html);
-
-    rollData = rollData instanceof Function ? rollData() : rollData || {};
-    const rgx = /\[\[(\/[a-zA-Z]+\s)?(.*?)(]{2,3})(?:{([^}]+)})?/gi;
-    await TextEditor_replaceTextContent(text, rgx, (match) => pf1.utils.internal.createInlineFormula(match, rollData));
-
-    pcontent = html.innerHTML;
-  }
-
-  return pcontent;
-}
-
-/**
- * Re-implementation of TextEditor##getTextNodes() since v13 made it fully private.
- *
- * Needed by {@link enrichHTMLUnrolled}
- *
- * @param {HTMLElement} parent
- * Synced with v13.339
- */
-function TextEditor_getTextNodes(parent) {
-  const text = [];
-  const walk = document.createTreeWalker(parent, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) text.push(walk.currentNode);
-  return text;
-}
-
-/**
- * Re-implementation of TextEditor##replaceTextContent() since v13 made it fully private.
- *
- * Needed by {@link enrichHTMLUnrolled}
- *
- * @param text
- * @param rgx
- * @param func
- * @param options
- * Synced with v13.339
- */
-async function TextEditor_replaceTextContent(text, rgx, func, options = {}) {
-  let replaced = false;
-  for (const t of text) {
-    const matches = t.textContent.matchAll(rgx);
-    for (const match of Array.from(matches).reverse()) {
-      let result;
-      try {
-        result = await func(match);
-      } catch (err) {
-        Hooks.onError("TextEditor.enrichHTML", err, { log: "error" });
-      }
-      if (result) {
-        TextEditor_replaceTextNode(t, match, result, options);
-        replaced = true;
-      }
+export async function enrichHTMLUnrolled(content, options = {}) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.utils.enrichHTMLUnrolled() is deprecated in favor of regular TextEditor with evaluate:false set in options.",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
     }
-  }
-  return replaced;
-}
-
-/**
- * Re-implementation of TextEditor##replaceTextNode() since v13 made it fully private.
- *
- * Needed by {@link TextEditor_replaceTextContent}
- *
- * @param text
- * @param match
- * @param replacement
- * @param options
- * @param options.replaceParent
- * Synced with v13.339
- */
-function TextEditor_replaceTextNode(text, match, replacement, { replaceParent = false } = {}) {
-  let target = text;
-  if (match.index > 0) target = text.splitText(match.index);
-  if (match[0].length < target.length) target.splitText(match[0].length);
-  const parent = target.parentElement;
-  if (parent.parentElement && parent.childNodes.length < 2 && replaceParent) parent.replaceWith(replacement);
-  else target.replaceWith(replacement);
+  );
+  options.evaluate = false;
+  return CONFIG.ux.TextEditor.enrichHTML(content, options);
 }
 
 /**

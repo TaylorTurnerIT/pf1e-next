@@ -32,11 +32,12 @@ import * as actionUse from "./module/action-use/_module.mjs";
 import * as chat from "./module/chat/_module.mjs";
 import * as _canvas from "./module/canvas/_module.mjs";
 import * as dice from "./module/dice/_module.mjs";
+import * as calendar from "./module/calendar.mjs";
 import * as components from "./module/components/_module.mjs";
+import * as ux from "./module/ux/_module.mjs";
 import * as utils from "./module/utils/_module.mjs";
 import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
-import * as calendar from "./module/calendar.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -53,6 +54,7 @@ export {
   registry,
   tours,
   utils,
+  ux,
   chat,
 };
 
@@ -69,6 +71,7 @@ globalThis.pf1 = moduleToObject({
   migrations,
   registry,
   utils,
+  ux,
   chat,
   // Initialize skip confirm prompt value
   skipConfirmPrompt: false,
@@ -98,6 +101,9 @@ Hooks.once("init", function () {
   // Extend chat log
   CONFIG.ui.chat = pf1.chat.ChatLogPF1;
   CONFIG.ChatMessage.popoutClass = pf1.chat.ChatPopoutPF1;
+
+  // Text Editor
+  CONFIG.ux.TextEditor = pf1.ux.TextEditorPF1;
 
   // Canvas
   CONFIG.Canvas.layers.templates.layerClass = _canvas.TemplateLayerPF;

@@ -80,15 +80,16 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       secrets: isOwner,
       rollData: context.rollData,
       relativeTo: this.actor,
+      evaluate: false,
     };
 
     const noDesc = "<p>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
     const desc = context.system.details?.description;
-    const pDesc = desc ? pf1.utils.enrichHTMLUnrolled(desc, enrichHTMLOptions) : Promise.resolve();
+    const pDesc = desc ? CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions) : Promise.resolve();
     pDesc.then((html) => (context.descriptionHTML = html || noDesc));
     const notes = context.system.details?.notes;
-    const pNotes = notes ? pf1.utils.enrichHTMLUnrolled(notes, enrichHTMLOptions) : Promise.resolve();
+    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
     pNotes.then((html) => (context.notesHTML = html));
     await Promise.all([pDesc, pNotes]);
 
@@ -157,7 +158,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     };
 
     const getNotes = async (context, all = true) =>
-      (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);
+      (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData })).map((n) => n.text);
 
     let header, subHeader;
     const details = [];

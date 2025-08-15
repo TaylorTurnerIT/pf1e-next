@@ -163,10 +163,11 @@ export class ItemActionSheet extends FormApplication {
     // Add description
     const description = action.description;
     context.descriptionHTML = description
-      ? await pf1.utils.enrichHTMLUnrolled(description, {
+      ? await CONFIG.ux.TextEditor.enrichHTML(description, {
           secrets: context.owner,
           rollData: context.rollData,
           relativeTo: this.actor,
+          evaluate: false,
         })
       : noDesc;
 

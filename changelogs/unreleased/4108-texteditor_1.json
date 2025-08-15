@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.utils.enrichHTMLUnrolled()` is deprecated in favor of regular TextEditor usage with `evaluate:false` option passed.",
+  "type": "API",
+  "issue": "4108"
+}
