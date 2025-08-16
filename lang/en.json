@@ -3087,6 +3087,8 @@
       "Autofill": "Autofilled from source registry.",
       "DateFormat": "YYYY-MM-DD",
       "Errors": {
+        "InvalidFormat": "Invalid format",
+        "InvalidSource": "Source ID not found from registry.",
         "DuplicateID": "Source entry with same ID already exists."
       },
       "Warnings": {

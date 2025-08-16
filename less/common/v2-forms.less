@@ -52,6 +52,7 @@
       input[type="date"],
       input[type="time"],
       input[type="search"],
+      input[type="url"],
       select,
       textarea) {
       background: var(--pf1-v2-background-input);
@@ -70,6 +71,10 @@
         box-shadow: unset;
         border-color: var(--pf1-v2-border-primary);
         outline: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);
+      }
+
+      &:invalid {
+        outline: 2px dashed crimson;
       }
 
       &:is(:disabled) {

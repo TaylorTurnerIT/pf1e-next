@@ -152,6 +152,13 @@ form.application.pf1-v2.sheet.content-source-editor {
     .tab {
       gap: 1px; // Undo standard form's massive gap
     }
+
+    // Foundry doesn't style URL inputs, so we try to match default style here
+    input[type="url"] {
+      height: var(--input-height);
+      line-height: var(--input-height);
+      padding: 0 0.5rem;
+    }
   }
 }
 

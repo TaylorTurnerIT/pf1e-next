@@ -208,8 +208,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
             if (value) {
               const parts = value.replace(/\s+/g, "").split(",");
               valid = parts.every((p) => /^\d+(-\d+)?$/.test(p));
-              if (!valid) console.warn(`Source pages are in unexpected format: ${value}`, parts);
-              else {
+              if (!valid) {
+                console.warn(`Source pages are in unexpected format: ${value}`, parts);
+                message = "PF1.ContentSource.Errors.InvalidFormat";
+              } else {
                 const numbers = parts.map((n) => parseInt(n));
                 // Test if it's all incremental
                 indeterminate = !numbers.every((v, i, a) => i == 0 || v > a[i - 1]);
@@ -229,7 +231,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
             if (value) {
               const source = pf1.registry.sources.get(value);
               if (source) valid = true;
-              else console.warn(`Source ID "${value}" was not found from source registry.`);
+              else {
+                console.warn(`Source ID "${value}" was not found from source registry.`);
+                message = "PF1.ContentSource.Errors.InvalidSource";
+              }
             } else {
               indeterminate = true;
             }
@@ -250,8 +255,16 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
                 console.warn(`Invalid date: "${value}"; expected to match "${dateStr}"`);
               }
             }
+
+            if (!valid) {
+              message = "PF1.ContentSource.Errors.InvalidFormat";
+            }
             break;
           }
+          case "url":
+            valid = inputEl.checkValidity();
+            indeterminate = false;
+            break;
         }
 
         const css = indeterminate
@@ -262,9 +275,14 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
         const validator = inputEl.nextElementSibling;
         validator.classList.add(...css.split(" "));
-        if (message) validator.dataset.tooltip = message;
+        if (message) {
+          validator.dataset.tooltip = message;
+          inputEl.setCustomValidity(message);
+        }
       }
     }
+
+    this.element.reportValidity();
   }
 
   static VALID_CSS = "fa-solid fa-square-check valid";

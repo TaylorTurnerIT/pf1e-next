@@ -33,7 +33,7 @@
         <label>{{localize "PF1.ContentSource.Info.Title"}}</label>
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
           <input name="system.sources.{{@key}}.title" data-validate="title" type="text"
-            {{#if registry}}
+            {{#if registry.name}}
             value="{{registry.name}}" disabled
             {{else}}
             value="{{title}}" placeholder="{{localize "PF1.ContentSource.Info.TitleHint"}}"
@@ -75,19 +75,31 @@
       </div>
       <div class="form-group" class="source-release">
         <label>{{localize "PF1.ContentSource.Info.Release"}}</label>
-        <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
-          <input type="text" data-validate="date" placeholder="{{localize "PF1.ContentSource.DateFormat"}}" data-tooltip="PF1.ContentSource.DateFormat"
+        <div class="form-fields" {{#if registry.date}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <input type="text" name="system.sources.{{@key}}.release" data-validate="date" placeholder="{{localize "PF1.ContentSource.DateFormat"}}" data-tooltip="PF1.ContentSource.DateFormat"
             {{#if registry.date}}
             value="{{registry.date}}" disabled
             {{else}}
-            name="system.sources.{{@key}}.release" value="{{release}}"
+            value="{{release}}"
+            {{/if}}>
+          <i class="validation"></i>
+        </div>
+      </div>
+      <div class="form-group" class="source-url">
+        <label>{{localize "URL"}}</label>
+        <div class="form-fields" {{#if registry.url}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <input type="url" name="system.sources.{{@key}}.url" data-validate="url"
+            {{#if registry}}
+            value="{{registry.url}}" disabled
+            {{else}}
+            value="{{url}}" placeholder="http://www.example.com"
             {{/if}}>
           <i class="validation"></i>
         </div>
       </div>
       <div class="form-group" class="source-publisher">
         <label>{{localize "PF1.ContentSource.Info.Publisher"}}</label>
-        <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+        <div class="form-fields" {{#if registry.publisher}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
           <input name="system.sources.{{@key}}.publisher" type="text"
             {{#if registry}}
             value="{{registry.publisher}}" disabled
