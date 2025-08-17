@@ -333,7 +333,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
     const matches = query
       ? fuzzysort
-          .go(query, this._searchIndex, { keys, threshold: -10000 })
+          .go(query, this._searchIndex, { keys, threshold: 0.5 })
           .sort((a, b) => {
             // Sort by score first, then alphabetically by name
             if (a.score !== b.score) return b.score - a.score;

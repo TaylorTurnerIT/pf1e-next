@@ -481,7 +481,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         ignorePunctuation: true,
       });
       entries = fuzzysort
-        .go(this._query.normalize("NFKD"), entries, { key: "__name", threshold: -10000 })
+        .go(this._query.normalize("NFKD"), entries, { key: "__name", threshold: 0.5 })
         .sort((a, b) => {
           // Sort by score first, then alphabetically by name
           if (a.score !== b.score) return b.score - a.score;

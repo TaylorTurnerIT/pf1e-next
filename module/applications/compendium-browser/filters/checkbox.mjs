@@ -280,7 +280,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     const matchingChoices = fuzzysort
       .go(this._choiceQuery, this.choices.contents, {
         key: "label",
-        threshold: -10000,
+        threshold: 0.5,
       })
       .map((result) => `${result.obj.key}`);
     const choiceSet = new Set(matchingChoices);

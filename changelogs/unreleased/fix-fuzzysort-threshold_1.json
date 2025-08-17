@@ -1,0 +1,5 @@
+{
+  "message": "Corrected `fuzzysort` search threshold, improving search result relevancy in compendium browser and few other places.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
