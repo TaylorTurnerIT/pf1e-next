@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.migrations.migrateSceneTokens()` and `pf1.migrations.migrateSceneActors()` have been deprecated in favor of `pf1.migrations.migrateScene()`",
+  "type": "API",
+  "issue": ""
+}

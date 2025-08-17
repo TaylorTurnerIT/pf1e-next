@@ -3027,6 +3027,9 @@
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",
       "InProgress": "PF1 System Migration is in progress. Please wait for it to finish.",
       "End": "PF1 System Migration to version {version} completed!",
+      "Scene": {
+        "Tokens": "Migrating scene: <b>{scene}</b> [{count} tokens]"
+      },
       "Compendium": {
         "Progress": "Migrating compendium: <b>{pack}</b> [{count} document(s)]",
         "Server": "Calling server-side migration: <b>{pack}</b> [{count} document(s)]",

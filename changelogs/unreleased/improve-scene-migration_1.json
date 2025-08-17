@@ -1,0 +1,5 @@
+{
+  "message": "Scene and compendium migrations now have separate progress bars to better communicate progress.",
+  "type": "Changelog",
+  "issue": ""
+}

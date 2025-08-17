@@ -397,8 +397,13 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
 
   for (const scene of game.scenes) {
     tracker.startEntry(scene);
-    await migrateScene(scene, { fast, state, tracker });
-    tracker.finishEntry(scene);
+    try {
+      const done = await migrateScene(scene, { fast, state, tracker });
+      if (done) tracker.finishEntry(scene);
+      else tracker.ignoreEntry(scene);
+    } catch (err) {
+      tracker.recordError(scene, err);
+    }
   }
 
   tracker.finish();
@@ -585,6 +590,11 @@ export async function migrateCompendium(
     if (!pack) throw new Error(`Compendium "${pack}" not found.`);
   }
 
+  if (pack.index.size === 0) {
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Empty; Ignoring.`);
+    return false;
+  }
+
   if (pack.locked && !unlock) {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Locked; Ignoring.`);
     return false;
@@ -622,7 +632,9 @@ export async function migrateCompendium(
     progress += n;
     progressBar.update({ pct: progress / totalWork });
 
-    await pf1.utils.yieldRender(); // Wait for progress bar to update; Small delay for UX
+    // Wait for progress bar to update; Small delay for UX
+    // TODO: Throttle subsequent yields
+    await pf1.utils.yieldRender();
   };
 
   // Server-side migration; only useful for development
@@ -1308,13 +1320,83 @@ export function migrateItemActionData(actionData, updateData, { itemData, item =
  * @param {MigrationState} [options.state=null]
  * @param {MigrationCategory} [options.tracker=null]
  * @param {boolean} [options.fast] - Skip already migrated
- * @returns {Promise<void>}
+ * @returns {Promise<boolean>} - Promise that resolves to true or false, depending if migration was performed.
  */
 export async function migrateScene(scene, { fast = true, state, tracker } = {}) {
   console.log(`PF1 | Migration | Scene: ${scene.name} | Starting...`);
+
+  const tokens = scene.tokens.filter((t) => t.isOwner);
+  console.debug(`PF1 | Migration | Scene: ${scene.name} | Tokens:`, tokens.length);
+
+  const actors = tokens.filter((t) => !t.isLinked && t.actor).map((t) => t.actor);
+
+  let progress = 0;
+  const progressTotal = tokens.length + actors.length + 1;
+
+  if (tokens.length === 0) {
+    console.log(`PF1 | Migration | Scene: ${scene.name} | Skipped!`);
+    return false;
+  }
+
+  const progressBar = ui.notifications.info("PF1.Migration.Scene.Tokens", {
+    progress: true,
+    console: false,
+    format: {
+      scene: scene.name,
+      count: tokens.length,
+    },
+  });
+
+  const t0 = performance.now();
+
+  const addProgress = async () => {
+    progressBar.update({ pct: progress++ / progressTotal });
+    const t1 = performance.now();
+    // Wait for progress bar to update; Small delay for UX; but do so only if we've spent at least 500ms on this task
+    if (t1 - t0 > 500) {
+      await pf1.utils.yieldRender();
+      // TODO: Throttle followup yields to once every ~200ms
+    }
+  };
+
   try {
-    await migrateSceneTokens(scene, { fast, state, tracker });
-    await migrateSceneActors(scene, { fast, state, tracker });
+    // Tokens
+    for (const token of tokens) {
+      await addProgress();
+
+      if (fast && isMigrated(token)) continue;
+
+      try {
+        await migrateToken(token);
+      } catch (err) {
+        tracker?.recordError(token, err);
+        console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.id} | Error`, token, err);
+      }
+    }
+
+    progressBar.update({ pct: progress++ / progressTotal });
+
+    // Unlinked actors
+    for (const actor of actors) {
+      await addProgress();
+
+      if (fast && isMigrated(actor)) continue;
+
+      try {
+        const updateData = await migrateActorData(actor.toObject(), actor, { actor });
+        if (!foundry.utils.isEmpty(updateData)) {
+          if (!(updateData.items?.length > 0)) delete updateData.items;
+          if (!(updateData.effects?.length > 0)) delete updateData.effects;
+          if (!foundry.utils.isEmpty(updateData)) await actor.update(updateData, contextMarker());
+        }
+      } catch (err) {
+        tracker?.recordError(actor, err);
+        console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${actor.id} | Error`, actor, err);
+      }
+    }
+
+    progressBar.update({ pct: 1 });
+    await pf1.utils.yieldRender();
 
     // Mark last migrated version
     if (game.user.isGM) await scene.setFlag("pf1", "migration", game.system.version);
@@ -1323,11 +1405,14 @@ export async function migrateScene(scene, { fast = true, state, tracker } = {}) 
     console.error(`PF1 | Migration | Scene: ${scene.name} | Error`, err);
   }
   console.log(`PF1 | Migration | Scene: ${scene.name} | Complete!`);
+
+  return true;
 }
 
 /**
  * Migrate tokens in a single scene.
  *
+ * @deprecated
  * @param {Scene} scene - The Scene to Update
  * @param {object} [options] - Additional options
  * @param {boolean} [options.fast=true] - Ignore already migrated documents.
@@ -1335,6 +1420,14 @@ export async function migrateScene(scene, { fast = true, state, tracker } = {}) 
  * @param {MigrationCategory} [options.tracker=null]
  */
 export async function migrateSceneTokens(scene, { fast = true, state = null, tracker = null } = {}) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.migrations.migrateSceneTokens() is deprecated in favor of pf1.migrations.migrateScene()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+
   for (const token of scene.tokens) {
     if (!token.isOwner) continue;
 
@@ -1352,6 +1445,7 @@ export async function migrateSceneTokens(scene, { fast = true, state = null, tra
 /**
  * Migrate unlinked actors on a single scene.
  *
+ * @deprecated
  * @param {Scene} scene - Scene to migrate actors in.
  * @param {object} [options] - Additional options
  * @param {boolean} [options.fast=true] - Ignore already migrated documents.
@@ -1360,6 +1454,14 @@ export async function migrateSceneTokens(scene, { fast = true, state = null, tra
  * @returns {Promise<void>}
  */
 export async function migrateSceneActors(scene, { fast = true, state = null, tracker = null } = {}) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.migrations.migrateSceneActors() is deprecated in favor of pf1.migrations.migrateScene()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+
   for (const token of scene.tokens) {
     if (token.isLinked) continue;
     const actor = token.actor;
