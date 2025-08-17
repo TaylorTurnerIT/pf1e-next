@@ -1,7 +1,7 @@
 _id: KPauZdmqDDxXj6OU
 _key: '!items!KPauZdmqDDxXj6OU'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Dire Prophecy
 system:
@@ -14,12 +14,12 @@ system:
         unchained:
           cost: 2
           type: action
-      description: >-
-        <p>Apply @UUID[Compendium.pf1.commonbuffs.B1lq0g41olpQMfzK]{Dire
-        Prophecy} to target.</p>
       duration:
         units: perm
       name: Use
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.commonbuffs.B1lq0g41olpQMfzK]'
       range:
         units: ft
         value: '30'

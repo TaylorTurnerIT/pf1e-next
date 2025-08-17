@@ -1,7 +1,7 @@
 _id: nokru6mxk9p3r513
 _key: '!items!nokru6mxk9p3r513'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-glow-angry-red.webp
 name: See Invisibility
@@ -61,6 +61,9 @@ system:
     subDomain:
       Revelation: 2
   level: 2
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.U7fqIfaTpWEcpamb
   materials:
     value: talc and powdered silver
   school: div

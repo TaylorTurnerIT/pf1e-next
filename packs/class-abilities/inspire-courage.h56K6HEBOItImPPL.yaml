@@ -1,7 +1,7 @@
 _id: h56K6HEBOItImPPL
 _key: '!items!h56K6HEBOItImPPL'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/red_01.jpg
 name: Inspire Courage
 system:
@@ -21,6 +21,9 @@ system:
       to a maximum of +4 at 17th level. Inspire courage is a mind-affecting
       ability. inspire courage can use audible or visual components. The bard
       must choose which component to use when starting his performance.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.3p34GJemfcLdKckV
   sources:
     - id: PZO1110
       pages: '37'

@@ -1,7 +1,7 @@
 _id: zrTVb83VhkFnEv6G
 _key: '!items!zrTVb83VhkFnEv6G'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/potions/unique-7.jpg
 name: Mutagen
 system:
@@ -61,6 +61,11 @@ system:
       different mutagen, the effects of the "stolen" mutagen immediately cease.)
       The effects of a mutagen do not stack. Whenever an alchemist drinks a
       mutagen, the effects of any previous mutagen immediately end.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.L6gBfTUHFJMiY9Uj
+      - uuid: Compendium.pf1.buffs.Item.bleCnwZmMAOu4nE4
+      - uuid: Compendium.pf1.buffs.Item.a3P821aUxxJbSpVV
   sources:
     - id: PZO1115
       pages: '28'

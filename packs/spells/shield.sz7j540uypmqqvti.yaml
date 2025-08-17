@@ -1,7 +1,7 @@
 _id: sz7j540uypmqqvti
 _key: '!items!sz7j540uypmqqvti'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Shield
@@ -50,6 +50,9 @@ system:
       wizard: 1
     subDomain:
       Defense: 1
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.olTpyao476hOEzzm
   school: abj
   sources:
     - id: PZO1110

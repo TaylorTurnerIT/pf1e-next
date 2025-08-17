@@ -1,7 +1,7 @@
 _id: isntpKkbAc8v2SuT
 _key: '!items!isntpKkbAc8v2SuT'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/skills/melee/strike-axe-blood-red.webp
 name: Reckless Stance (UC)
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Use
+      name: Activate
       uses:
         autoDeductChargesCost: '0'
     - _id: yD0wOZYHHKi7VAJN
@@ -42,6 +42,9 @@ system:
       immediately ends. The stance can be intentionally ended at the beginning
       of the barbarian’s turn as a free action; otherwise, it lasts until the
       rage ends.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.KLUCuieSvkTD4qem
   sources:
     - id: PZO1131
       pages: '12'

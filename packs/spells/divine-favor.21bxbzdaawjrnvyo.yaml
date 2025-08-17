@@ -1,7 +1,7 @@
 _id: 21bxbzdaawjrnvyo
 _key: '!items!21bxbzdaawjrnvyo'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/skills/weapon_42.jpg
 name: Divine Favor
@@ -42,6 +42,9 @@ system:
       Nobility: 1
     subDomain:
       Archon: 1
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.3czZB6whbQo9WhxR
   school: evo
   sources:
     - id: PZO1110

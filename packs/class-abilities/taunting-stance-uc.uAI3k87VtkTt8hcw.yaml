@@ -1,7 +1,7 @@
 _id: uAI3k87VtkTt8hcw
 _key: '!items!uAI3k87VtkTt8hcw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/skills/melee/maneuver-greatsword-yellow.webp
 name: Taunting Stance (UC)
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Use
+      name: Activate
       uses:
         autoDeductChargesCost: '0'
     - _id: ZtlKCvNG6EDmvyWV
@@ -44,6 +44,9 @@ system:
       rage ends.</p>
 
       <p>A barbarian must be at least 12th level to select this rage power.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.43eVSSa6rSTl7ieD
   sources:
     - id: PZO1131
       pages: '12'

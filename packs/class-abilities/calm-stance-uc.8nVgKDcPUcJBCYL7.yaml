@@ -1,7 +1,7 @@
 _id: 8nVgKDcPUcJBCYL7
 _key: '!items!8nVgKDcPUcJBCYL7'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Calm Stance (UC)
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Use
+      name: Activate
       uses:
         autoDeductChargesCost: '0'
     - _id: abbWaXuA8QqBZLtX
@@ -43,6 +43,9 @@ system:
       immediately ends. The stance can be intentionally ended at the beginning
       of the barbarian’s turn as a free action; otherwise, it lasts until the
       rage ends.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.o0U6E2WvMBTectrc
   sources:
     - id: PZO1131
       pages: '9'

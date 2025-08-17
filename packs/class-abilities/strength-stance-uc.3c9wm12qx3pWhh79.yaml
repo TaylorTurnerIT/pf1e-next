@@ -1,7 +1,7 @@
 _id: 3c9wm12qx3pWhh79
 _key: '!items!3c9wm12qx3pWhh79'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Strength Stance (UC)
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Use
+      name: Activate
       uses:
         autoDeductChargesCost: '0'
     - _id: aHgGB1ZF2DX02qrk

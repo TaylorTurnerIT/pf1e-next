@@ -1,7 +1,7 @@
 _id: EKF5SHvuXhOjf2K6
 _key: '!items!EKF5SHvuXhOjf2K6'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/weapons/axes/axe-battle-elemental-lava.webp
 name: Elemental Stance (UC)
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Use
+      name: Activate
       uses:
         autoDeductChargesCost: '0'
     - _id: HDbfaOoeL6REkJ7R
@@ -50,6 +50,9 @@ system:
       rage ends.</p>
 
       <p>A barbarian must be at least 4th level to select this rage power.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.v9JaHLaVkP9O36TS
   sources:
     - id: PZO1131
       pages: '10'
