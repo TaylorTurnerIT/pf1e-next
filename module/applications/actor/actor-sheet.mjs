@@ -549,7 +549,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       else if (item.system.implanted === false) result.disabled = false;
     }
 
-    result.typeLabel = subType ? game.i18n.localize(`PF1.Subtypes.Item.${type}.${subType}.Single`) : undefined;
+    const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
+    result.typeLabel = game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined;
 
     if (item.type === "class") {
       if (["mythic", "racial"].includes(item.subType)) {

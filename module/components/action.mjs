@@ -1970,7 +1970,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       formulaicAttack: 0,
     };
 
-    const flavor = game.i18n.localize(exAtkCfg.flavor || "");
+    const flavor = exAtkCfg.flavor ? game.i18n.localize(exAtkCfg.flavor) : "";
     let formula = `(${exAtkCfg.bonus || "0"} + ${bonusToAll || "0"})` + (flavor ? `[${flavor}]` : "");
     formula = replaceSpecificRollData(formula, _rollData);
     formula = pf1.utils.formula.simplify(formula); // Reduce (0 + 0) to 0 or other similar cases
