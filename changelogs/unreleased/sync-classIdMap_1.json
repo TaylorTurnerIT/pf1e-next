@@ -1,0 +1,5 @@
+{
+  "message": "`pf1.utils.packs.getClassIDMap()` is deprecated in favor of `pf1.utils.packs.classIdMap`",
+  "type": "API",
+  "issue": ""
+}

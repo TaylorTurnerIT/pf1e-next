@@ -358,9 +358,7 @@ Hooks.once("init", function () {
  * Prepare pack related data.
  */
 function preparePacks() {
-  // Pre-load class ID map for better UX
-  console.debug("PF1 | Pre-caching class ID map");
-  pf1.utils.packs.getClassIDMap();
+  pf1.utils.packs.generateClassIdMap();
 }
 
 // Load Quench test in development environment

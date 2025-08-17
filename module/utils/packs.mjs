@@ -1,10 +1,46 @@
 /**
- * Fetch mapping of class identifier to class name.
+ * Class ID to label mapping.
  *
- * @returns {Record<string,string>}
+ * This is generated on world load by {@link pf1.utils.packs.generateClassIdMap()}
+ *
+ * If early access is desired, call the generator function instead.
+ *
+ * @type {Record<string,string>}
+ */
+export let classIdMap;
+
+/**
+ * @deprecated
  */
 export async function getClassIDMap() {
-  if (this.classIDMap) return this.classIDMap;
+  foundry.utils.logCompatibilityWarning(
+    "pf1.utils.packs.getClassIDMap() is deprecated in favor of pf1.utils.packs.classIdMap and pf1.utils.packs.generateClassIdMap()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+
+  return pf1.utils.packs.generateClassIdMap();
+}
+
+/**
+ * Fetch mapping of class identifier to class name.
+ *
+ * Pre-loads and caches class ID map for better UX
+ *
+ * The result is cached in {@link pf1.utils.packs.classIdMap}
+ *
+ * @returns {Promise<Record<string,string>>}
+ */
+export async function generateClassIdMap() {
+  if (classIdMap) return pf1.utils.packs.classIdMap;
+  if (this.promise) return this.promise;
+
+  const { promise, resolve } = Promise.withResolvers();
+  this.promise = promise;
+
+  console.debug("PF1 | Pre-caching class ID map");
 
   const packTypePriority = {
     world: 4_000,
@@ -41,6 +77,7 @@ export async function getClassIDMap() {
     }
   }
 
-  this.classIDMap = classes;
+  pf1.utils.packs.classIdMap = classes;
+  resolve(classes);
   return classes;
 }

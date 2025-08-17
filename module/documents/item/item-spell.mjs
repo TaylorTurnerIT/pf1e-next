@@ -862,7 +862,7 @@ export class ItemSpellPF extends ItemPF {
     // Set information about when the spell is learned
     result.learnedAt = {};
     if (system.learnedAt) {
-      const classNames = await pf1.utils.packs.getClassIDMap();
+      const classNames = pf1.utils.packs.classIdMap;
       for (const category of ["class", "domain", "subDomain", "elementalSchool", "bloodline"]) {
         result.learnedAt[category] = pf1.utils.i18n.join(
           Object.entries(system.learnedAt[category]).map(
