@@ -51,6 +51,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
       sc: "distance",
       tr: "distance",
       ls: "distance",
+      ths: "distance",
     };
   }
 

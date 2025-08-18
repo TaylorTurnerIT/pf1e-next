@@ -628,6 +628,9 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "sensesc":
       result.push("system.traits.senses.sc.total");
       break;
+    case "senseths":
+      result.push("system.traits.senses.ths.total");
+      break;
   }
 
   // Complex targets

@@ -105,6 +105,14 @@
     </div>
   </div>
 
+  {{!-- Thoughtsense --}}
+  <div class="form-group">
+    <label for="senses-thoughtsense-{{actor.id}}">{{localize "PF1.Sense.thoughtsense"}} <span class="units">({{gridUnits}})</span></label>
+    <div class="form-fields">
+      <input id="senses-thoughtsense-{{actor.id}}" type="number" min="0" step="{{#if isMetric}}1.5{{else}}5{{/if}}" name="system.traits.senses.ths.value" value="{{senses.ths.value}}" placeholder="0">
+    </div>
+  </div>
+
   {{!-- Custom --}}
   <div class="form-group">
     <label for="senses-custom-{{actor.id}}">{{localize "PF1.Custom"}}</label>

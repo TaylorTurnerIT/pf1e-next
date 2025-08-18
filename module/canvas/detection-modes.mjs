@@ -160,3 +160,48 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
     return rv;
   }
 }
+
+/**
+ * Thoughtsense
+ *
+ * Registered at `CONFIG.Canvas.detectionModes.thoughtsense`
+ */
+export class DetectionModeThoughtSensePF extends foundry.canvas.perception.DetectionMode {
+  static ID = "thoughtsense";
+  static LABEL = "PF1.Sense.thoughtsense";
+  static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
+  static PRIORITY = 200_300;
+
+  /** @override */
+  static getDetectionFilter() {
+    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
+      outlineColor: [0.3, 0, 0.8, 1],
+      knockout: true,
+      wave: this.ID === "thoughtsense",
+    }));
+  }
+
+  /** @override */
+  _canDetect(visionSource, target) {
+    const rv = super._canDetect(visionSource, target);
+
+    if (rv) {
+      const actor = target.actor;
+      if (!actor) return false;
+
+      const int = actor?.system?.abilities?.int;
+      if (int?.total < 1) {
+        return false;
+      }
+
+      if (
+        actor.statuses.has(CONFIG.specialStatusEffects.DEAD) ||
+        actor.statuses.has(CONFIG.specialStatusEffects.UNCONSCIOUS)
+      ) {
+        return false;
+      }
+    }
+
+    return rv;
+  }
+}

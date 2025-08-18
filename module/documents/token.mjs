@@ -253,6 +253,11 @@ export class TokenDocumentPF extends TokenDocument {
       this.detectionModes.push({ id: "blindSight", enabled: true, range: convertDistance(senses.bs?.total) });
     }
 
+    // Thought sense
+    if (senses.ths?.total) {
+      this.detectionModes.push({ id: "thoughtsense", enabled: true, range: convertDistance(senses.ths?.total) });
+    }
+
     // Sort detection modes
     this.detectionModes.sort(this.constructor._sortDetectionModes);
 

@@ -49,7 +49,7 @@ export const step = 5;
 /**
  * Keys for senses that have distance limitations.
  */
-export const rangedSenses = new Set(["lv", "dv", "ts", "ls", "bse", "bs", "sc", "tr"]);
+export const rangedSenses = new Set(["lv", "dv", "ts", "ls", "bse", "bs", "sc", "tr", "ths"]);
 
 export const distanceConversions = {
   exact: {

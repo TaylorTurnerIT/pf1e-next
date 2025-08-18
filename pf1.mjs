@@ -317,8 +317,10 @@ Hooks.once("init", function () {
 
   //Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
-  // Add swim as special condition
+  // Add special condition constants for senses
   CONFIG.specialStatusEffects.SWIM = "swim";
+  CONFIG.specialStatusEffects.UNCONSCIOUS = "unconscious";
+  CONFIG.specialStatusEffects.DEAD = "dead";
 
   // Register controls
   documents.controls.registerSystemControls();

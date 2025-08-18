@@ -701,6 +701,9 @@
             "sc": {
               "value": 0
             },
+            "ths": {
+              "value": 0
+            },
             "custom": ""
           },
           "hardness": 0,

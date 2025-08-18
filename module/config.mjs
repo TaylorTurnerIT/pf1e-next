@@ -2051,6 +2051,7 @@ export const senses = /** @type {const} */ ({
   si: "PF1.Sense.seeInvis",
   sid: "PF1.Sense.seeInDark",
   sc: "PF1.Sense.scent",
+  ths: "PF1.Sense.thoughtsense",
 });
 
 /* -------------------------------------------- */
