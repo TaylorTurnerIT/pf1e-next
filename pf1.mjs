@@ -149,6 +149,10 @@ Hooks.once("init", function () {
 
   CONFIG.Item.dataModels.class = models.item.ClassModel;
 
+  // Set document default types
+  CONFIG.Actor.defaultType = "character";
+  CONFIG.Item.defaultType = "feat";
+
   // Active Effects
   CONFIG.ActiveEffect.documentClass = documents.ActiveEffectPF;
   CONFIG.ActiveEffect.dataModels.base = models.ae.AEBaseModel;

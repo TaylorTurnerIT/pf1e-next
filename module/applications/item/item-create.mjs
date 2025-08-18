@@ -6,35 +6,49 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Derivate of Foundry's Item.createDialog() functionality.
  */
 export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
-  /** @type {object} - Creation data */
-  object;
+  /**
+   * Data supplied to dialog for creation
+   *
+   * @type {object}
+   */
+  initialData;
+
+  /**
+   * Data to create actual item from
+   *
+   * @type {object}
+   */
+  createData = {};
+
+  #promise;
+
+  get promise() {
+    return this.#promise;
+  }
+
+  #resolve;
 
   /**
    * @param {object} [options] - Optional configuration
    * @param {object} [options.creationData] - Initial item data
    * @param {object} [options.createOptions] - Context data to create
-   * @param {Function} [options.resolve] - Resolve callback
    * @param {object} [options.options] - FormApplication options
    * @param {Array<string>} options.types - Array of types to limit the choices to.
    */
-  constructor({ creationData = {}, resolve, ...options } = {}) {
+  constructor({ creationData = {}, ...options } = {}) {
     options.createOptions ??= {};
-
-    // Merge invalid `data` to creationData
-    if (options.data) {
-      console.warn(`data is invalid parameter for ItemCreateDialog`);
-      foundry.utils.mergeObject(creationData, options.data);
-      delete options.data;
-    }
 
     if (options.types) options.types = new Set(options.types);
 
     super(options);
 
-    this.resolve = resolve;
-    this.object = creationData;
+    const { promise, resolve } = Promise.withResolvers();
+    this.#promise = promise;
+    this.#resolve = resolve;
 
-    this._updateCreationData(creationData);
+    this.initialData = foundry.utils.deepClone(creationData);
+
+    this._updateCreationData(this.initialData);
   }
 
   /** @override */
@@ -42,14 +56,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     return game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") });
   }
 
-  getDefaultName(form = true) {
-    const formData =
-      form && this.form
-        ? foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(this.form).object)
-        : this.createData;
-
-    const type = formData.type;
-    const subType = formData.system?.subType;
+  getDefaultName() {
+    const type = this.createData.type;
+    const subType = this.createData.system?.subType;
 
     const { parent, pack } = this.options.createOptions;
 
@@ -75,13 +84,6 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
       template: "templates/generic/form-footer.hbs",
     },
   };
-
-  get initialData() {
-    return this.object;
-  }
-
-  /** @type {object} */
-  createData = {};
 
   /**
    *
@@ -136,7 +138,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   _prepareFormContext(context, options) {
     const lang = game.i18n.lang;
 
-    const { parent, pack } = this.options.createOptions ?? {};
+    const { parent, pack } = this.options.createOptions;
 
     let collection;
     if (!parent) {
@@ -245,11 +247,12 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   _updateCreationData(data = {}) {
     // Fill in default type if missing
-    data.type ||= CONFIG.Item.defaultType || game.documentTypes.Item[1];
+    data.type ||= CONFIG.Item.defaultType;
     // If type does not match restrictions, assume first type is correct
     if (this.options.types && !this.options.types.has(data.type)) data.type = this.options.types.first();
 
     this.createData = foundry.utils.mergeObject(this.initialData, data, { inplace: false });
+
     this.createData.system ??= {};
 
     // Clean up data
@@ -263,6 +266,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /**
    * @override
+   * @this {ItemCreateDialog}
    * @param {SubmitEvent} event
    * @param {HTMLFormElement} form
    * @param {FormDataExtended} formData
@@ -273,13 +277,13 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
     if (!createData.folder) delete createData.folder;
     if (!createData.name?.trim()) {
-      const { pack, parent } = this.options.createOptions ?? {};
+      const { pack, parent } = this.options.createOptions;
       createData.name = this.defaultName({ type: createData.type, parent, pack });
     }
 
     const promise = Item.implementation.create(createData, { renderSheet: true, ...this.options.createOptions });
 
-    this.resolve?.(promise);
+    this.#resolve(promise);
 
     this.close();
   }
@@ -287,7 +291,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   /** @override */
   _onClose(options) {
     super._onClose(options);
-    this.resolve?.(null);
+
+    this.#resolve(null);
   }
 
   /**
@@ -301,10 +306,20 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @param {object} renderOptions - Options to render call
    * @returns {Promise<Item|null>} Created item or null.
    */
-  static waitPrompt(options = {}, renderOptions = {}) {
-    return new Promise((resolve) => {
-      options.resolve = resolve;
-      new this(options).render({ ...renderOptions, force: true });
-    });
+  static wait(options = {}, renderOptions = {}) {
+    const app = new this(options);
+    app.render({ ...renderOptions, force: true });
+    return app.promise;
+  }
+
+  static waitPrompt(...args) {
+    foundry.utils.logCompatibilityWarning(
+      "pf1.applications.item.CreateDialog.waitPrompt() is deprecated in favor of pf1.applications.item.CreateDialog.wait()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.wait(...args);
   }
 }

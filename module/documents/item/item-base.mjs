@@ -25,21 +25,26 @@ export class ItemBasePF extends Item {
    * Item create dialog.
    *
    * @override
-   * @param {object} data Initial form data
-   * @param {object} [context] Additional options.
-   * @param {Actor|null} [context.parent=null] Parent parameter passed to Item.create() options
-   * @param {string|null} [context.pack=null] Pack ID parameter passed to Item.create() options
-   * @param {Array<string>} [context.types] Item types to limit creation choices to.
-   * @param {object} [context.options] Dialog context options.
+   * @param {object} data - Initial item data
+   * @param {object} [context] - Additional options.
+   * @param {Actor|null} [context.parent=null] - Parent parameter passed to Item.create() options
+   * @param {string|null} [context.pack=null] - Pack ID parameter passed to Item.create() options
+   * @param {Array<string>} [context.types] - Item types to limit creation choices to.
+   * @param {object} [context.options] - Dialog context options.
    * @returns {Promise<Item|null>}
    *
-   * Synchronized with Foundry VTT v12.331
+   * Synchronized with Foundry VTT v13.347
    */
   static async createDialog(
     data = {},
     createOptions = {},
-    { folders, types, template, context, renderOptions, ...dialogOptions } = {}
+    { folders, types, template, context, ...dialogOptions } = {}
   ) {
+    // We don't support template option, so anyone using it will return to Foundry default handling
+    if (template) {
+      return super.createDialog(data, createOptions, { folders, types, template, context, ...dialogOptions });
+    }
+
     // Copy of Foundry's deprecation code
     const applicationOptions = {
       top: "position",
@@ -56,14 +61,12 @@ export class ItemBasePF extends Item {
 
     for (const [k, v] of Object.entries(createOptions)) {
       if (k in applicationOptions) {
-        if (game.release.generation >= 13) {
-          foundry.utils.logCompatibilityWarning(
-            "The ClientDocument.createDialog signature has changed. " +
-              "It now accepts database operation options in its second parameter, " +
-              "and options for DialogV2.prompt in its third parameter.",
-            { since: 13, until: 15, once: true }
-          );
-        }
+        foundry.utils.logCompatibilityWarning(
+          "The ClientDocument.createDialog signature has changed. " +
+            "It now accepts database operation options in its second parameter, " +
+            "and options for DialogV2.prompt in its third parameter.",
+          { since: 13, until: 15, once: true }
+        );
         const dialogOption = applicationOptions[k];
         if (dialogOption) foundry.utils.setProperty(dialogOptions, `${dialogOption}.${k}`, v);
         else dialogOptions[k] = v;
@@ -71,20 +74,15 @@ export class ItemBasePF extends Item {
       }
     }
 
-    // Build new options
-    template ??= "systems/pf1/templates/widgets/item-create.hbs"; // Not actually used yet
-
-    dialogOptions = {
-      creationData: data,
+    const options = {
       folders,
-      context, // Not used yet
       types,
-      template,
-      ...dialogOptions,
+      context, // Not used yet
+      creationData: data,
       createOptions,
     };
 
-    return pf1.applications.item.CreateDialog.waitPrompt(dialogOptions, renderOptions);
+    return pf1.applications.item.CreateDialog.wait(options, dialogOptions);
   }
 
   /**
