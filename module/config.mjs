@@ -3042,6 +3042,7 @@ export const buffTargets = /** @type {const} */ ({
   sensels: { label: "PF1.Sense.lifesense", category: "senses", sort: 250_500, types: { ...baseTypeFilters() } },
   sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250_600, types: { ...baseTypeFilters() } },
   sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250_700, types: { ...baseTypeFilters() } },
+  senseths: { label: "PF1.Sense.thoughtsense", category: "senses", sort: 250_800, types: { ...baseTypeFilters() } },
 });
 
 /**

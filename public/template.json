@@ -690,6 +690,9 @@
                 "bright": 2
               }
             },
+            "lv": {
+              "value": null
+            },
             "ls": {
               "value": 0
             },
