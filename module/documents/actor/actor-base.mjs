@@ -24,23 +24,18 @@ export class ActorBasePF extends Actor {
     return result;
   }
 
-  /**
-   * @override
-   */
-  reset() {
+  /** @override */
+  _initialize(options) {
     // Reset item types cache
     this._itemTypes = null;
+
     // Reset roll data cache if it exists.
     this._rollData = null;
 
     this._initialized = false; // For preventing items initializing certain data too early
 
-    super.reset();
-  }
-
-  /** @override */
-  _initialize(options) {
     super._initialize(options);
+
     this._initialized = true;
   }
 
