@@ -18,7 +18,7 @@
 
     <div class="breadcrumbs">
       {{#each breadcrumbs}}
-       <a data-action="nav" class="crumb" {{#unless @last}}data-url="{{path}}"{{/unless}} data-index="{{@index}}">{{name}}</a>
+       <a class="crumb" {{#unless @last}}data-action="nav" data-url="{{path}}"{{/unless}} data-index="{{@index}}">{{name}}</a>
       {{#unless @last}}<span class="separator">/</span>{{/unless}}
       {{/each}}
     </div>

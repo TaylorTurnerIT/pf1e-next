@@ -48,6 +48,17 @@
     .gray {
       color: var(--pf1-v2-text-muted);
     }
+
+    a {
+      &:not([data-action]) {
+        text-decoration: none;
+        cursor: initial;
+
+        &:hover {
+          text-shadow: none;
+        }
+      }
+    }
   }
 
   .content {
