@@ -196,4 +196,16 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   get isSquare() {
     return this.document.width === this.document.height;
   }
+
+  /**
+   * @override
+   */
+  _onApplyStatusEffect(statusId, active) {
+    super._onApplyStatusEffect(statusId, active);
+    switch (statusId) {
+      case CONFIG.specialStatusEffects.SWIM:
+        canvas.perception.update({ refreshVision: true });
+        break;
+    }
+  }
 }

@@ -1,0 +1,5 @@
+{
+  "message": "Toggling swimming did not update tremorsense detection for actors",
+  "type": "Bug Fixes",
+  "issue": "4379"
+}
