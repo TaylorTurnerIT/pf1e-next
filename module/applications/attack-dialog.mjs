@@ -50,6 +50,7 @@ export class AttackDialog extends Application {
       flanking: useOptions.flanking ?? false,
       highGround: useOptions.highGround ?? false,
       charge: useOptions.charge ?? false,
+      touch: useOptions.touch ?? action.touch,
     };
 
     let damageMult = this.damageMult;
@@ -201,6 +202,9 @@ export class AttackDialog extends Application {
       attackChoices: Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label])),
     };
 
+    context.touchToggle =
+      item.system.subType === "firearm" ||
+      (context.isRanged && !context.isSpell && !context.isNaturalAttack && !context.isThrown);
     context.isPureRanged = context.isRanged && !context.isThrown;
 
     // Configure held related data

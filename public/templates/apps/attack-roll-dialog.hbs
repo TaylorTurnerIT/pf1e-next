@@ -56,6 +56,11 @@
     <label class="checkbox">
       <input type="checkbox" name="haste-attack" {{checked flags.haste-attack}}> {{localize "PF1.Haste"}}
     </label>
+    {{#if touchToggle}}
+    <label class="checkbox">
+      <input type="checkbox" name="touch" {{checked flags.touch}}> {{localize "PF1.TouchAttackShort"}}
+    </label>
+    {{/if}}
     {{#if isMeleeWeaponAttackAction}}
     <label class="checkbox">
       <input type="checkbox" name="power-attack" {{checked flags.power-attack}}> {{localize "PF1.PowerAttack"}}

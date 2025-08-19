@@ -1,0 +1,5 @@
+{
+  "message": "Actions can now override their touch attack status in the attack dialog",
+  "type": "Changelog",
+  "issue": "2850"
+}

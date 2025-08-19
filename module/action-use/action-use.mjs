@@ -263,6 +263,10 @@ export class ActionUse {
     const held = formData["held"] || rollData.action.held || rollData.item.held || "1h";
     rollData.action.held = held;
 
+    // Set touch
+    const touch = formData["touch"] ?? this.action.touch;
+    this.shared.touch = touch;
+
     // Damage multiplier
     const abilityDamageMultOverride = formData["damage-ability-multiplier"];
     if (abilityDamageMultOverride != null) {
@@ -1403,7 +1407,7 @@ export class ActionUse {
     // Splash
     if (this.action.splash) properties.push(game.i18n.localize("PF1.Splash"));
 
-    if (this.action.touch) properties.push(game.i18n.localize("PF1.TouchAttackShort"));
+    if (this.shared.touch) properties.push(game.i18n.localize("PF1.TouchAttackShort"));
 
     // Add info for material
     let materialKey = null;
