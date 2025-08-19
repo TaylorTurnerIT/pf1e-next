@@ -81,7 +81,7 @@
             <div class="info-box hp-current">
               <h5>{{localize "PF1.Current"}}</h5>
               <span class="value">
-                <span class="text-box direct wheel-change allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">{{system.attributes.hp.value}}</span>
+                <span class="text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">{{system.attributes.hp.value}}</span>
               </span>
             </div>
             <div class="info-box hp-max">
@@ -99,19 +99,19 @@
           <div class="info-box-joined">
             <div class="info-box crew-current">
               <h5>{{localize "PF1.Current"}}</h5>
-              <span class="value text-box direct wheel-change allow-relative">
+              <span class="value text-box direct allow-relative">
                 {{formInput fields.crew.fields.value value=system.crew.value}}
               </span>
             </div>
             <div class="info-box crew-max">
               <h5>{{localize "PF1.Vehicles.Full"}}</h5>
-              <span class="value text-box direct wheel-change allow-relative">
+              <span class="value text-box direct allow-relative">
                 {{formInput fields.crew.fields.max value=system.crew.max placeholder="1"}}
               </span>
             </div>
             <div class="info-box passengers">
               <h5>{{localize "PF1.Vehicles.Passengers"}}</h5>
-              <span class="value text-box direct wheel-change allow-relative">
+              <span class="value text-box direct allow-relative">
                 {{formInput fields.crew.fields.passengers value=system.crew.passengers placeholder="0"}}
               </span>
             </div>
@@ -218,7 +218,7 @@
           {{!-- Acceleration --}}
           <div class="info-box acceleration" data-tooltip-extended="acceleration">
             <h5>{{localize "PF1.Vehicles.Acceleration"}}</h5>
-            <span class="value text-box direct wheel-change speed" data-for="system.details.acceleration" data-dtype="Number"
+            <span class="value text-box direct speed" data-for="system.details.acceleration" data-dtype="Number"
               data-type="distance"
               data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">
@@ -228,7 +228,7 @@
           {{!-- Current Speed --}}
           <div class="info-box speed-current" data-tooltip-extended="currentSpeed">
             <h5>{{localize "PF1.Vehicles.CurrentSpeed"}}</h5>
-            <span class="value text-box direct wheel-change speed" data-for="system.details.currentSpeed" data-dtype="Number" step="{{system.details.acceleration}}"
+            <span class="value text-box direct speed" data-for="system.details.currentSpeed" data-dtype="Number" step="{{system.details.acceleration}}"
               data-type="distance"
               data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">
@@ -238,7 +238,7 @@
           {{!-- Max Speed --}}
           <div class="info-box speed-maximum" data-tooltip-extended="maxSpeed">
             <h5>{{localize "PF1.Vehicles.MaximumSpeed"}}</h5>
-            <span class="value text-box direct wheel-change speed" data-for="system.details.maxSpeed" data-dtype="Number"
+            <span class="value text-box direct speed" data-for="system.details.maxSpeed" data-dtype="Number"
               data-type="distance"
               data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">

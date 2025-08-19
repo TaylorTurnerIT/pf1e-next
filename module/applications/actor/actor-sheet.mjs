@@ -1046,12 +1046,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
     });
 
-    // Click to change text input
-    html.find('*[data-action="input-text"]').click((event) => this._onInputText(event));
-    html
-      .find('*[data-action="input-text"].wheel-change')
-      .on("wheel", (event) => this._onInputText(event.originalEvent));
-
     // Select the whole text on click
     html.find(".select-on-click").click(this._selectOnClick.bind(this));
 
@@ -1073,11 +1067,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Saving Throw
     html.find(".saving-throw .rollable").click(this._onRollSavingThrow.bind(this));
-
-    // Adjust skill rank
-    html.find("span.text-box.skill-rank").on("click", (event) => {
-      this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
-    });
 
     // Add arbitrary skill
     html.find(".skills .skill.arbitrary .skill-create").click((ev) => this._onArbitrarySkillCreate(ev));
@@ -3165,68 +3154,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       this._expandedItems.add(expandedId);
     }
     elem.classList.toggle("expanded");
-  }
-
-  /**
-   * Makes a readonly text input editable, and focus it.
-   *
-   * @private
-   * @param {Event} event
-   */
-  _onInputText(event) {
-    event.preventDefault();
-    const elem = event.target;
-
-    if (!elem || elem?.disabled) return;
-
-    elem.readOnly = false;
-    const value = foundry.utils.getProperty(this.actor, elem.name);
-
-    const origValue = elem.value;
-    elem.value = value;
-
-    let changed = false;
-
-    const wheelEvent = event instanceof WheelEvent;
-    if (wheelEvent) {
-      this._mouseWheelAdd(event, elem);
-    } else {
-      elem.select();
-    }
-
-    const ac = new AbortController();
-
-    const handler = (event) => {
-      // Clear selection if any
-      const s = document.getSelection();
-      if (s.anchorNode === elem || s.anchorNode === elem.parentElement) s.removeAllRanges();
-
-      ac.abort();
-
-      changed ||= `${value}` !== elem.value;
-
-      if (changed) {
-        this._onSubmit(event);
-      } else {
-        elem.readOnly = true;
-        elem.value = origValue;
-      }
-    };
-    const keyHandler = (event) => {
-      if (event.key === "Enter") {
-        changed = true;
-        handler(event);
-      }
-    };
-
-    if (wheelEvent) {
-      elem.addEventListener("pointerout", handler, { passive: true, signal: ac.signal });
-      changed = true;
-    } else {
-      elem.addEventListener("focusout", handler, { passive: true, signal: ac.signal });
-      elem.addEventListener("keydown", keyHandler, { passive: true, signal: ac.signal });
-    }
-    elem.addEventListener("click", handler, { passive: true, signal: ac.signal });
   }
 
   /* -------------------------------------------- */

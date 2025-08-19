@@ -38,7 +38,7 @@
           {{!-- Caster Level --}}
           <li data-tooltip-extended="cl">
             <label>{{localize "PF1.CasterLevel"}}</label>
-            <span class="value text-box direct wheel-change" name="system.details.cl" data-dtype="Number">
+            <span class="value text-box direct" name="system.details.cl" data-dtype="Number">
               {{system.details.cl}}
             </span>
           </li>
@@ -93,13 +93,13 @@
           <h3>{{localize "PF1.HitPoints"}}</h3>
           <div class="info-box current">
             <h5>{{localize "PF1.Current"}}</h5>
-            <span class="value text-box direct wheel-change allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">
+            <span class="value text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">
               {{system.attributes.hp.value}}
             </span>
           </div>
           <div class="info-box maximum">
             <h5>{{localize "PF1.Maximum"}}</h5>
-            <span class="value text-box direct wheel-change allow-relative hp-max-input" name="system.attributes.hp.base" data-dtype="Number">
+            <span class="value text-box direct allow-relative hp-max-input" name="system.attributes.hp.base" data-dtype="Number">
               {{system.attributes.hp.max}}
             </span>
           </div>
@@ -112,7 +112,7 @@
           {{!-- Area Size --}}
           <div class="info-box size">
             <h5>{{localize "PF1.Size"}} <span class="units">({{units}})</span></h5>
-            <span class="value text-box direct wheel-change speed" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
+            <span class="value text-box direct speed" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
               {{convertDistance system.details.area.size}}
             </span>
           </div>
@@ -151,7 +151,7 @@
           </div>
           <div class="info-box notice-dc">
             <h5>{{localize "PF1.DC"}}</h5>
-            <span class="value text-box direct wheel-change">
+            <span class="value text-box direct">
               {{formInput fields.details.fields.notice.fields.dc value=system.details.notice.dc}}
             </span>
           </div>
