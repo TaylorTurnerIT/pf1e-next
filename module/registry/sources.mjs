@@ -4066,20 +4066,6 @@ export class Sources extends Registry {
       publisher: "Dynamite Entertainment",
     },
     {
-      _id: "PZOPSS0310E",
-      name: "Pathfinder Society Scenario #3–10: The Immortal Conundrum",
-      date: "2011-11-01",
-      pages: 24,
-      type: "pfs",
-    },
-    {
-      _id: "PZOPSS0000E",
-      name: "Pathfinder Society Roleplaying Guild Guide",
-      date: "2019-08-09",
-      pages: 44,
-      type: "pfs",
-    },
-    {
       _id: "ZOGWK0001",
       name: "Thornkeep",
       date: "2013-01",
