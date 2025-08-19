@@ -10,26 +10,40 @@
     {{#if range}}
     <div class="range detail"><label>{{localize "PF1.Range"}}</label> <span class="value">{{range}}</span> {{#if unit}}<span class="unit">{{unit}}</span>{{/if}}</div>
     {{/if}}
-    {{#if type}}
-    <div class="type detail"><label>{{localize "PF1.Type"}}</label> <span class="value">{{type}}</span></div>
+    {{#if damageTypes}}
+    <div class="type detail"><label>{{localize "PF1.Type"}}</label> <span class="value">{{damageTypes}}</span></div>
     {{/if}}
   </div>
 
   {{#if ammo.enabled}}
   <div class="ammo">
     {{#if ammo.misfire}}
-    <div class="misfire detail"><label>{{localize "PF1.Misfire"}}</label> <span class="value">{{ammo.misfire}}</span></div>
+    <div class="misfire detail">
+      <label>{{localize "PF1.Misfire"}}</label>
+      <span class="value">{{ammo.misfire}}</span>
+      {{#if ammo.radius}}
+      <span class="explode">
+        (<span class="radius">{{ammo.radius}}</span> <span class="unit">{{ammo.radiusUnit}}</span>)
+      </span>
+      {{/if}}
+    </div>
     {{/if}}
     {{#if ammo.capacity}}
-    <div class="capacity detail"><label>{{localize "PF1.Capacity"}}</label> <span class="value">{{ammo.capacity}}</span></div>
+    <div class="capacity detail">
+      <label>{{localize "PF1.Capacity"}}</label>
+      <span class="value">{{ammo.capacity}}</span>
+    </div>
     {{/if}}
   </div>
   {{/if}}
 
-  {{#if ../labels.weaponGroups}}
   <div class="extended">
-    <div class="detail weapon-groups"><label>{{localize "PF1.WeaponGroups"}}</label> <span class="value">{{../labels.weaponGroups}}</span></div>
+    {{#if @root.labels.weaponGroups}}
+    <div class="detail weapon-groups"><label>{{localize "PF1.WeaponGroups"}}</label> <span class="value">{{@root.labels.weaponGroups}}</span></div>
+    {{/if}}
+    {{#if @root.labels.weaponSpecials.length}}
+    <div class="detail specials"><label>{{localize "PF1.SpecialPlural"}}</label> <span class="value">{{@root.labels.weaponSpecials}}</span></div>
+    {{/if}}
   </div>
-  {{/if}}
 </header>
 {{/with}}

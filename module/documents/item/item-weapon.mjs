@@ -58,17 +58,6 @@ export class ItemWeaponPF extends ItemPhysicalPF {
     return headerContent + separator + bodyContent;
   }
 
-  async getDescriptionData(options = {}) {
-    const context = await super.getDescriptionData(options);
-
-    const groups = this.system.weaponGroups?.names;
-    if (groups?.length) {
-      context.labels.weaponGroups = pf1.utils.i18n.join(groups);
-    }
-
-    return context;
-  }
-
   /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
@@ -92,6 +81,22 @@ export class ItemWeaponPF extends ItemPhysicalPF {
         .filter(([_, enabled]) => enabled)
         .map(([id]) => pf1.config.weaponProperties[id] || id),
     ];
+
+    // Add weapon groups
+    if (this.system.weaponGroups?.base?.length) {
+      const groups = this.system.weaponGroups.names;
+      labels.weaponGroups = pf1.utils.i18n.join(groups);
+    }
+
+    // Add weapon properties as specials
+    if (this.system.properties) {
+      const specials = [];
+      for (const [key, enabled] of Object.entries(this.system.properties)) {
+        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      }
+
+      labels.weaponSpecials = pf1.utils.i18n.join(specials);
+    }
 
     return labels;
   }

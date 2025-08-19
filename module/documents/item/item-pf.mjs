@@ -691,7 +691,6 @@ export class ItemPF extends ItemBasePF {
     const context = {};
 
     const action = this.actions.get(options.actionId) ?? this.defaultAction;
-    context.action = action;
     options.rollData ??= action?.getRollData() ?? this.getRollData();
 
     context.rollData = options.rollData;
@@ -702,50 +701,61 @@ export class ItemPF extends ItemBasePF {
     // Attack data, for attacks and weapons primarily
     if (!action) return context;
 
-    if (action?.hasAttack) {
-      context.action = {};
-      if (action.hasDamage) {
-        const firstDamage = action.damage?.parts?.[0]?.formula;
-        // Spoof sizeRoll() to work based on weapon size instead of actor size
-        const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
-        const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
-        context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
-          ...options.rollData,
-          size: sizeIndex,
-        });
-        const critMult = action?.ability?.critMult || 1;
-        if (critMult > 1) {
-          const critRange = action.critRange || 20;
-          if (critRange === 20) context.action.critical = `×${critMult}`;
-          else context.action.critical = `${critRange}-20/×${critMult}`;
-        }
-        context.action.size = Object.values(pf1.config.actorSizes)[sizeIndex] || pf1.config.actorSizes.med;
+    context.action = {
+      hasAttack: action.hasAttack,
+      hasRange: action.hasRange,
+      hasDamage: action.hasDamage,
+    };
 
-        const types = fullInfo
-          ? action.damage?.parts?.map((part) => part.parsed.all.map((t) => t.name || t)).flat()
-          : (action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? []);
-
-        context.action.type = types.join(", ");
+    if (action.hasDamage) {
+      const firstDamage = action.damage?.parts?.[0]?.formula;
+      // Spoof sizeRoll() to work based on weapon size instead of actor size
+      const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
+      const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
+      context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
+        ...options.rollData,
+        size: sizeIndex,
+      });
+      const critMult = action?.ability?.critMult || 1;
+      if (critMult > 1) {
+        const critRange = action.critRange || 20;
+        if (critRange === 20) context.action.critical = `×${critMult}`;
+        else context.action.critical = `${critRange}-20/×${critMult}`;
       }
+      context.action.size = Object.values(pf1.config.actorSizes)[sizeIndex] || pf1.config.actorSizes.med;
 
-      // Range
+      const damageTypes = fullInfo
+        ? action.damage?.parts?.map((part) => part.parsed.all.map((t) => t.name || t)).flat()
+        : (action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? []);
+
+      context.action.damageTypes = pf1.utils.i18n.join(damageTypes);
+    }
+
+    // Range
+    if (action.hasRange) {
       if (["melee", "reach"].includes(action.range?.units)) context.action.range = "–";
       else if (["ft"].includes(action.range?.units)) {
         context.action.range = action.range;
         context.action.unit =
           pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
       }
-
-      if (action.ammo.type && action.ammo.cost) {
-        const misfire = action.misfire;
-        const capacity = this.system.ammo?.capacity ?? 0;
-        context.action.ammo = {
-          misfire: misfire > 1 ? `1–${misfire}` : misfire > 0 ? misfire : null,
-          capacity: capacity > 0 ? capacity : "–",
-          enabled: misfire > 0 || capacity > 0,
-        };
-      }
     }
+
+    if (action.ammo.type && action.ammo.cost) {
+      const ammo = this.system.ammo ?? {};
+      const misfire = ammo.misfire || 0;
+      const capacity = ammo.capacity || 0;
+      context.action.ammo = {
+        misfire: misfire > 1 ? `1–${misfire}` : misfire > 0 ? misfire : null,
+        capacity: capacity > 0 ? capacity : "–",
+        enabled: misfire > 0 || capacity > 0,
+        radius: pf1.utils.convertDistance(ammo.explode || 0)[0],
+        radiusUnit:
+          pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+      };
+    }
+
+    console.log(context);
 
     return context;
   }

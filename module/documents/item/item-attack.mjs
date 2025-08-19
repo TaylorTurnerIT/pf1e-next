@@ -186,6 +186,22 @@ export class ItemAttackPF extends ItemPF {
       ];
     }
 
+    // Add weapon groups
+    if (this.system.weaponGroups?.base?.length) {
+      const groups = this.system.weaponGroups.names;
+      labels.weaponGroups = pf1.utils.i18n.join(groups);
+    }
+
+    // Add weapon properties as specials
+    if (this.system.properties) {
+      const specials = [];
+      for (const [key, enabled] of Object.entries(this.system.properties)) {
+        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      }
+
+      labels.weaponSpecials = pf1.utils.i18n.join(specials);
+    }
+
     return labels;
   }
 }

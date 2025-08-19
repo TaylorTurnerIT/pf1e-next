@@ -2435,6 +2435,7 @@
     "Resizing": "Resizing",
     "NonHumanoid": "Non-Humanoid",
     "Special": "Special",
+    "SpecialPlural": "Specials",
     "Movement": {
       "Label": "Movement",
       "Speed": "Speed",
