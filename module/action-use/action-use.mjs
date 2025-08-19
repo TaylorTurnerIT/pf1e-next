@@ -1153,7 +1153,6 @@ export class ActionUse {
       this.shared.chatData.sound = CONFIG.sounds.dice;
 
     // Get extra text
-    const properties = [];
     const extraText = await this.enrichNotes(this.shared.templateData.footnotes, "PF1.Footnotes", "footnotes");
 
     // Enrich effect notes
@@ -1165,17 +1164,23 @@ export class ActionUse {
       rollData: this.shared.rollData,
     });
 
+    // Non-spells should not display header
+    if (this.item.type !== "spell") {
+      delete itemChatData.headerDescription;
+    }
+
+    const properties = itemChatData.properties;
+
     const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
 
     // Get properties
     // TODO: Object format
-    const commonProperties = [...itemChatData.properties, ...this.addGenericPropertyLabels()];
-    if (commonProperties.length) {
-      properties.push({
-        header: game.i18n.localize("PF1.InfoShort"),
-        css: "common-notes",
-        value: formatTextNotes(commonProperties),
-      });
+
+    const commonProps = properties.find((i) => i.id === "common").value;
+
+    const genericProperties = this.addGenericPropertyLabels();
+    if (genericProperties.length) {
+      commonProps.push(...formatTextNotes(genericProperties));
     }
 
     // Get combat properties
@@ -1238,7 +1243,9 @@ export class ActionUse {
       name,
       description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
       actionDescription: itemChatData.actionDescription,
-      properties,
+      headerDescription: itemChatData.headerDescription,
+      footerDescription: itemChatData.footerDescription,
+      properties: properties.filter((p) => p.value.length),
       item: this.item.toObject(),
       actor,
       token,

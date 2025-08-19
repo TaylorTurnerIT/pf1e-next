@@ -655,13 +655,14 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.header] - Include header if such exists.
    * @param {boolean} [options.body] - Include main description body if such exists.
    * @param {boolean} [options.identified] - Enforce identified description retrieval
+   * @param options.actionId
    * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
    * @returns {Promise<string>} - Full description.
    */
-
   async getDescription({
     chatcard = false,
     data = {},
+    actionId,
     rollData,
     header = true,
     body = true,
@@ -678,18 +679,23 @@ export class ItemPF extends ItemBasePF {
   /**
    * Description Data
    *
+   * Required to be async due to spell associated class map building.
+   *
    * @param {object} options - Additional options
    * @param {object} [options.rollData] - Roll data instance
    * @param {boolean} [options.isolated] - Include extra data to reflect it not being so easily available in context.
+   * @param {string} [options.actionId] - ID of an action. Default action is used if undefined.
    * @returns {Promise<object>} - Description context data
    */
-  async getDescriptionData({ rollData, isolated = false } = {}) {
+  async getDescriptionData(options = {}) {
     const context = {};
 
-    const action = this.defaultAction;
-    rollData ??= action?.getRollData() ?? this.getRollData();
-    context.rollData = rollData;
-    context.labels = action?.getLabels({ rollData, isolated }) ?? this.getLabels({ rollData, isolated });
+    const action = this.actions.get(options.actionId) ?? this.defaultAction;
+    context.action = action;
+    options.rollData ??= action?.getRollData() ?? this.getRollData();
+
+    context.rollData = options.rollData;
+    context.labels = this.getLabels(options);
 
     const fullInfo = game.user.isGM ? true : (this.system.identified ?? true);
 
@@ -704,7 +710,7 @@ export class ItemPF extends ItemBasePF {
         const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
         const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
         context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
-          ...rollData,
+          ...options.rollData,
           size: sizeIndex,
         });
         const critMult = action?.ability?.critMult || 1;
@@ -740,6 +746,7 @@ export class ItemPF extends ItemBasePF {
         };
       }
     }
+
     return context;
   }
 
@@ -1464,12 +1471,12 @@ export class ItemPF extends ItemBasePF {
   /**
    * Display the chat card for an Item as a message in chat
    *
-   * @param {object} [altChatData={}] - Optional data that will be merged into the chat data object.
+   * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
    * @param {TokenDocument} [options.token] Relevant token if any.
    * @returns {Promise<ChatMessage | void>} Chat message instance if one was created.
    */
-  async displayCard(altChatData = {}, { token } = {}) {
+  async displayCard(messageData = {}, { token } = {}) {
     const actor = this.actor;
     if (actor && !actor.isOwner) {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
@@ -1477,26 +1484,15 @@ export class ItemPF extends ItemBasePF {
 
     // Basic template rendering data
     token ??= actor?.token;
-    const rollData = this.defaultAction?.getRollData() ?? this.getRollData();
-    const itemChatData = await this.getChatData({ rollData });
-    const identified = Boolean(rollData.item?.identified ?? true);
 
-    const templateData = {
-      actor: this.actor,
-      token,
-      tokenId: token?.uuid,
-      item: this.toObject(),
-      labels: this.getLabels({ rollData }),
-      hasAttack: this.hasAttack,
-      hasMultiAttack: this.hasMultiAttack,
-      hasAction: this.hasAction,
-      isVersatile: this.isVersatile,
-      isSpell: this.type === "spell",
-      name: this.getName(true),
-      description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
-      rollData,
-      properties: [],
-    };
+    const action = this.defaultAction;
+    const rollData = action?.getRollData() ?? this.getRollData();
+
+    // HBS context for content
+    const templateData = await this.getChatData({ chatcard: true, rollData, extended: true, interactive: true });
+
+    templateData.item = this;
+    templateData.actor = this.actor;
 
     const enrichOptions = {
       rollData,
@@ -1504,29 +1500,28 @@ export class ItemPF extends ItemBasePF {
       relativeTo: this.actor,
     };
 
+    const identified = this.isIdentified;
+
     // If the item was unidentified, store data for GM info box containing identified info
-    const system = {};
-    system.item = {
-      identified,
-      id: this.id,
+    const system = {
+      item: {
+        identified,
+        id: this.id,
+      },
     };
 
     if (identified === false) {
-      system.item.name = this._source.name;
-      // TODO: Remove storage of description?
+      const name = this._source.name;
+      templateData.name = name;
+      system.item.name = name;
+      // TODO: Remove storage of description? Use @Embed instead
       // It should not be relevant after the item is deleted and the description can be fetched from the item.
       system.item.description = await CONFIG.ux.TextEditor.enrichHTML(
-        itemChatData.identifiedDescription,
+        templateData.identifiedDescription,
         enrichOptions
       );
-    }
-
-    if (itemChatData.properties) {
-      templateData.properties.push({
-        header: game.i18n.localize("PF1.InfoShort"),
-        value: itemChatData.properties,
-        css: "info-properties",
-      });
+    } else {
+      templateData.name = this.name;
     }
 
     // Add combat info
@@ -1535,19 +1530,17 @@ export class ItemPF extends ItemBasePF {
 
       const combatProps = [];
       // Add round info
-      combatProps.push(game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }));
+      combatProps.push({ text: game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }) });
 
-      if (combatProps.length > 0) {
-        templateData.properties.push({
-          header: game.i18n.localize("PF1.CombatInfo_Header"),
-          value: combatProps,
-          css: "combat-properties",
-        });
-      }
+      templateData.properties.push({
+        header: game.i18n.localize("PF1.CombatInfo_Header"),
+        value: combatProps,
+        css: "combat-properties",
+      });
     }
 
     // Basic chat message data
-    const chatData = foundry.utils.mergeObject(
+    const msgData = foundry.utils.mergeObject(
       {
         type: "item",
         system,
@@ -1559,21 +1552,42 @@ export class ItemPF extends ItemBasePF {
           },
         },
       },
-      altChatData
+      messageData
     );
 
-    const template = `systems/pf1/templates/chat/items/item-card.hbs`;
-    if (Hooks.call("pf1DisplayCard", this, { template, templateData, chatData }) === false) return;
+    const hookData = {
+      template: `systems/pf1/templates/chat/items/item-card.hbs`,
+      templateData,
+      msgData,
+      get chatData() {
+        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return this.msgData;
+      },
+      set chatData(v) {
+        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        this.msgData = v;
+      },
+    };
+
+    const resume = Hooks.call("pf1DisplayCard", this, hookData);
+    const template = hookData.template;
+    if (resume === false) return;
 
     // Create the chat message
     const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
-    chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
+    msgData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // Apply roll mode
-    chatData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(chatData, chatData.rollMode);
+    msgData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(msgData, msgData.rollMode);
 
-    return ChatMessage.implementation.create(chatData);
+    return ChatMessage.implementation.create(msgData);
   }
 
   /* -------------------------------------------- */
@@ -1591,11 +1605,35 @@ export class ItemPF extends ItemBasePF {
    *                                      defaults to {@link ItemPF.defaultAction}
    * @param {object} [options.rollData] - Defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
    * @param {boolean} [options.interactive=false]
+   * @param options.body
+   * @param options.header
+   * @param options.footer
    * @returns {Promise<ChatData>} The chat data for this item (+action)
    */
-  async getChatData({ chatcard = false, actionId = null, rollData, extended = false, interactive = false } = {}) {
+  async getChatData({
+    chatcard = false,
+    actionId = null,
+    rollData,
+    extended = false,
+    interactive = false,
+    body = true,
+    header = true,
+    footer = true,
+  } = {}) {
+    const generalProps = [];
+
     /** @type {ChatData} */
-    const data = {};
+    const context = {
+      properties: [
+        {
+          id: "common",
+          header: game.i18n.localize("PF1.InfoShort"),
+          value: generalProps,
+          css: "common-notes",
+        },
+      ],
+    };
+
     const action = actionId ? this.actions.get(actionId) : this.defaultAction;
 
     rollData ??= action ? action.getRollData() : this.getRollData();
@@ -1603,48 +1641,78 @@ export class ItemPF extends ItemBasePF {
 
     const labels = this.getLabels({ actionId, rollData });
 
-    // Rich text descriptions
-    data.identifiedDescription = await this.getDescription({
+    const descriptionOptions = {
       chatcard,
       rollData,
+      header: false,
+      footer: false,
+      body: false,
       isolated: extended,
       identified: true,
-    });
-    data.unidentifiedDescription = this.system.description.unidentified;
+    };
 
-    data.isIdentified = this.system.identified ?? true;
-    data.showIdentified = !this.showUnidentifiedData;
-    data.description = data.showIdentified ? data.identifiedDescription : data.unidentifiedDescription;
-    data.actionDescription = actionData.description;
+    // Rich text descriptions
+    if (body) {
+      context.identifiedDescription = await this.getDescription({
+        ...descriptionOptions,
+        rollData,
+        body: true,
+        header: false,
+        footer: false,
+      });
+      context.unidentifiedDescription = this.system.description.unidentified;
+    }
+
+    if (header) {
+      context.headerDescription = await this.getDescription({
+        ...descriptionOptions,
+        rollData,
+        header: true,
+        body: false,
+      });
+    }
+    if (footer) {
+      context.footerDescription = await this.getDescription({
+        ...descriptionOptions,
+        rollData,
+        footer: true,
+        body: false,
+      });
+    }
+
+    context.isIdentified = this.system.identified ?? true;
+    context.showIdentified = !this.showUnidentifiedData;
+    context.description = context.showIdentified ? context.identifiedDescription : context.unidentifiedDescription;
+    context.actionDescription = actionData.description;
 
     // General equipment properties
-    const props = [];
 
     if (chatcard !== true) {
-      if (labels.subType && labels.childTypeDistinct !== true) props.push(labels.subType);
-      if (labels.childType) props.push(labels.childType);
+      if (labels.subType && labels.childTypeDistinct !== true) generalProps.push({ text: labels.subType });
+      if (labels.childType) generalProps.push({ text: labels.childType });
     }
 
     if (!this.showUnidentifiedData) {
-      if (labels.activation) props.push(labels.activation);
+      if (labels.activation) generalProps.push({ text: labels.activation });
 
       // Range
       if (action?.hasRange && !["spec", "seeText", "unlimited", "personal"].includes(actionData.range?.units)) {
         const range = action.getRange({ type: "max", rollData }),
           units = actionData.range.units === "mi" ? "mi" : "ft";
 
-        const distanceValues = pf1.utils.convertDistance(range, units);
-        // TODO: Display range increment and max range instead of just the latter when max increment is higher than 1
-        const rangeLabel =
-          range > 0 ? game.i18n.format("PF1.MaxRangeNote", { distance: range, units: distanceValues[1] }) : null;
-        if (rangeLabel) props.push(rangeLabel);
+        if (range > 0) {
+          const distanceValues = pf1.utils.convertDistance(range, units);
+          // TODO: Display range increment and max range instead of just the latter when max increment is higher than 1
+          const rangeLabel = game.i18n.format("PF1.MaxRangeNote", { distance: range, units: distanceValues[1] });
+          generalProps.push({ text: rangeLabel });
+        }
       }
 
       // Add Difficulty Class (DC) label
       if (labels.save) {
-        props.push(labels.save);
+        generalProps.push({ text: labels.save });
         const saveDesc = actionData.save?.description;
-        if (saveDesc) props.push(saveDesc);
+        if (saveDesc) generalProps.push({ text: saveDesc });
       }
 
       // Duration
@@ -1659,43 +1727,15 @@ export class ItemPF extends ItemBasePF {
           const value = roll.total;
           duration = [value, pf1.config.timePeriods[actionData.duration.units]].filterJoin(" ");
         }
-        if (duration) props.push(duration);
+        if (duration) generalProps.push({ text: duration });
       }
 
       // Enhancement Bonus
       const enhBonus = actionData.enh?.value ?? rollData.item.enh ?? 0;
       if (enhBonus > 0) {
-        props.push(game.i18n.format("PF1.EnhancementInline", { bonus: enhBonus }));
+        generalProps.push({ text: game.i18n.format("PF1.EnhancementInline", { bonus: enhBonus }) });
       }
     }
-
-    // Get per item type chat data
-    this.getTypeChatData(data, labels, props, rollData, { actionId, chatcard });
-
-    const harmless = actionData.save?.harmless;
-    if (harmless) props.push(game.i18n.localize("PF1.Harmless"));
-
-    if (this.isBroken) props.push(game.i18n.localize("PF1.Broken"));
-
-    data.properties = props;
-
-    return data;
-  }
-
-  /**
-   * Per item type chat data.
-   *
-   * @param {ChatData} data - A partial of a chat data object that can be modified to add per item type data.
-   * @param {Record<string, *>} labels - The labels for this item.
-   * @param {string[]} props - Additional property strings
-   * @param {object} rollData - A rollData object to be used for checks
-   * @param {object} [options] - Additional options
-   * @param {string} [options.actionId=null] - Action this pertains to, if any.
-   * @param {boolean} [options.chatcard=false] - Is this for a chat card?
-   */
-  // eslint-disable-next-line no-unused-vars
-  getTypeChatData(data, labels, props, rollData, { actionId = null, chatcard = false } = {}) {
-    // Charges as used by most item types, except spells
 
     const usesPer = this.system.uses?.per;
     if (usesPer && !this.showUnidentifiedData) {
@@ -1703,22 +1743,29 @@ export class ItemPF extends ItemBasePF {
 
       // No charges for single-use physical items, but quantity instead
       if (isSingleUse && this.isPhysical) {
-        props.push(`${game.i18n.localize("PF1.Quantity")}: ${this.system.quantity}`);
+        generalProps.push({ text: `${game.i18n.localize("PF1.Quantity")}: ${this.system.quantity}` });
       } else if (this.isCharged) {
         const charges = this.charges;
         if (Number.isFinite(charges)) {
           const max = this.maxCharges;
           // Finite max charges
           if (Number.isFinite(max) && !isSingleUse) {
-            props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}`);
+            generalProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}` });
           }
           // Infinite max charges
           else {
-            props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${charges}`);
+            generalProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${charges}` });
           }
         }
       }
     }
+
+    const harmless = actionData.save?.harmless;
+    if (harmless) generalProps.push({ text: game.i18n.localize("PF1.Harmless") });
+
+    if (this.isBroken) generalProps.push({ text: game.i18n.localize("PF1.Broken") });
+
+    return context;
   }
 
   /* -------------------------------------------- */

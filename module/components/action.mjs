@@ -1124,11 +1124,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * regardless of whether it is the first action or not.
    *
    * @see {@link ItemPF#getChatData}
-   * @param {object} [chatDataOptions] - Options passed to {@link ItemPF#getChatData} affecting the chat data
+   * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
    * @returns {Promise<import("../documents/item/item-pf.mjs").ChatData>} Chat data for this action's parent and this action
    */
-  async getChatData(chatDataOptions = {}) {
-    return this.item.getChatData({ ...chatDataOptions, actionId: this.id });
+  async getChatData(options = {}) {
+    return this.item.getChatData({ ...options, actionId: this.id });
   }
 
   /**
@@ -1173,6 +1173,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         }
       }
     }
+
+    if (!labels.activation) labels.isPassive = true;
 
     // Duration
     // Set duration label
@@ -1258,6 +1260,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       /** @type {number} */
       const totalDC = rollData.dc + (rollData.dcBonus ?? 0);
       labels.save = game.i18n.format("PF1.DCThreshold", { threshold: totalDC });
+      labels.saveDC = totalDC;
+      labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type];
     }
 
     // Range
@@ -1328,11 +1332,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     // Targets
-    const targets = this.target?.value;
-    if (targets) labels.targets = targets;
+    labels.targets = this.target?.value;
 
     // Set area label
-    if (this?.area) labels.area = this.area;
+    labels.area = this.area;
 
     // Action type
     labels.actionType = pf1.config.itemActionTypes[this.actionType];

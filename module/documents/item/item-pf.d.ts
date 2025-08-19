@@ -231,12 +231,46 @@ interface ChatData {
   unidentifiedDescription: string;
 
   /**
+   * Additional header
+   */
+  headerDescription: string;
+
+  /**
+   * Additional footer
+   */
+  footerDescription: string;
+
+  /**
    * The enriched description of a specific action
    */
   actionDescription?: string;
 
   /**
-   * Additional properties/labels for the item and the action
+   * Additional label groups for the item and the action
    */
-  properties: string[];
+  properties: LabelGroup[];
+}
+
+interface LabelGroup {
+  /**
+   * Unique identifier for the group.
+   */
+  id?: string;
+  /**
+   * Header text
+   */
+  header: string;
+  /**
+   * CSS selector
+   */
+  css: string;
+  /**
+   * Labels
+   */
+  value: LabelObject[];
+}
+
+interface LabelObject {
+  label: string;
+  source?: string;
 }

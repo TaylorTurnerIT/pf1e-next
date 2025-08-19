@@ -93,7 +93,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         },
         {
           navSelector: "nav.tabs[data-group='description']",
-          contentSelector: "section.description-body",
+          contentSelector: ".description-container",
           initial: "identified",
           group: "description",
         },
@@ -643,8 +643,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       if (context.isCybertech) context.slots = pf1.config.implantSlots.cybertech;
     }
 
-    let topDescription;
-
     // Prepare spell specific stuff
     if (context.isSpell) {
       let spellbook = null;
@@ -669,11 +667,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           .filter(([_, { inUse }]) => inUse)
           .map(([key, { label }]) => [key, label])
           .sort(([_0, n0], [_1, n1]) => n0.localeCompare(n1, lang))
-      );
-
-      topDescription = renderCachedTemplate(
-        "systems/pf1/templates/items/headers/spell-header.hbs",
-        await item.getDescriptionData({ rollData, isolated })
       );
 
       // Reverse mapping of pf1.config.divineFocus for readability
@@ -889,15 +882,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
-    // Add descriptions
-    const description = context.showIdentified
-      ? await this.item.getDescription({ rollData, header: false, isolated })
-      : null;
-
     context.descriptionHTML = {
       identified: null,
       unidentified: null,
+      footer: null,
+      header: null,
     };
+
     const enrichOptions = {
       secrets: context.owner,
       rollData,
@@ -907,18 +898,31 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
-    const pIdentDesc = description ? CONFIG.ux.TextEditor.enrichHTML(description, enrichOptions) : Promise.resolve();
-    pIdentDesc.then((html) => (context.descriptionHTML.identified = html || noDesc));
+    // Main descriptions
+    const description = context.showIdentified
+      ? await this.item.getDescription({ rollData, header: false, footer: false, body: true, isolated })
+      : null;
+    const pIdentDesc = description ? CONFIG.ux.TextEditor.enrichHTML(description, enrichOptions) : null;
+    pIdentDesc?.then((html) => (context.descriptionHTML.identified = html || noDesc));
     const unidentDesc = system.description?.unidentified;
-    const pUnidentDesc = unidentDesc ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions) : Promise.resolve();
-    pUnidentDesc.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
-    const pTopDesc = topDescription
-      ? CONFIG.ux.TextEditor.enrichHTML(topDescription, enrichOptions)
-      : Promise.resolve();
-    pTopDesc.then((html) => (context.topDescription = html));
+    const pUnidentDesc = unidentDesc ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions) : null;
+    pUnidentDesc?.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
+    // Instructions
     const instrDesc = system.description?.instructions;
-    const pInstrDesc = instrDesc ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions) : Promise.resolve();
-    pInstrDesc.then((html) => (context.descriptionHTML.instructions = html));
+    const pInstrDesc = instrDesc ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions) : null;
+    pInstrDesc?.then((html) => (context.descriptionHTML.instructions = html));
+
+    // Header
+    const phDesc = this.item.getDescription({ rollData, header: true, body: false, footer: false });
+    phDesc.then((desc) =>
+      CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions).then((html) => (context.descriptionHTML.header = html))
+    );
+
+    // Footer
+    const pfDesc = this.item.getDescription({ rollData, header: false, body: false, footer: true });
+    pfDesc.then((d) =>
+      CONFIG.ux.TextEditor.enrichHTML(d, enrichOptions).then((html) => (context.descriptionHTML.footer = html))
+    );
 
     // Add script calls
     const pScripts = this._prepareScriptCalls(context);
@@ -926,7 +930,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Add links
     const pLinks = await this._prepareLinks(context);
 
-    await Promise.all([pIdentDesc, pUnidentDesc, pTopDesc, pInstrDesc, pScripts, pLinks]);
+    await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc, pScripts, pLinks]);
 
     if (this.constructor.EDIT_TRACKING?.length)
       context._editorState = pf1.applications.utils.restoreEditState(this, context);

@@ -1,6 +1,8 @@
-<div class="item-summary {{#if isIdentified}}identified{{else}}unidentified{{/if}}">
+<section class="item-summary {{#if isIdentified}}identified{{else}}unidentified{{/if}}">
+  {{#if headerDescription}}{{{headerDescription}}}{{/if}}
+
   {{#if (and (not identifiedDescription) (not unidentifiedDescription))}}
-  <p class="info">{{localize "PF1.NoDescription"}}</p>
+  <p class="info placeholder">{{localize "PF1.NoDescription"}}</p>
   {{/if}}
 
   {{#if unidentifiedDescription}}
@@ -23,9 +25,9 @@
   {{/if}}
   {{/if}}
 
-  <div class="item-properties tag-list">
+  {{#if footerDescription}}{{{footerDescription}}}{{/if}}
+
   {{#each properties}}
-    <span class="tag">{{{this}}}</span>
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" css=css cssExtra="general-notes" header=header notes=value}}
   {{/each}}
-  </div>
-</div>
+</section>

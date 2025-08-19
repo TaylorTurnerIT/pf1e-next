@@ -1,5 +1,18 @@
 .pf1.item.sheet form {
   .tab.description {
+    .description-body {
+      display: flex;
+      flex-flow: column nowrap;
+
+      flex: 1;
+
+      overflow: hidden auto;
+    }
+
+    > h2 {
+      margin: 0; // Fix for Foundry styling
+    }
+
     fieldset.instructions {
       border-color: beige;
       border-radius: 0.5em;
@@ -51,6 +64,27 @@
         align-self: flex-start;
         padding: 0.3em;
       }
+    }
+  }
+}
+
+.pf1.sheet:is(.actor, .item) form {
+  .tab.description {
+    nav {
+      flex: 0;
+    }
+
+    header.statistics {
+      padding: 0 5px; // Match general tab styling
+    }
+
+    .description-container {
+      flex: 1;
+      height: 100%;
+    }
+
+    h3 {
+      margin: 0;
     }
   }
 }

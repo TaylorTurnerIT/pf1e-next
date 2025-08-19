@@ -1,4 +1,5 @@
 import { ItemPF } from "./item-pf.mjs";
+import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
  * Feature item
@@ -69,17 +70,66 @@ export class ItemFeatPF extends ItemPF {
   }
 
   /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    const headerContent = header
+      ? renderCachedTemplate("systems/pf1/templates/items/headers/effect-header.hbs", {
+          ...data,
+          ...(await this.getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) bodyContent = this.system.description.value;
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /**
+   * @inheritdoc
+   */
+  async getDescriptionData(options = {}) {
+    const defaultAction = this.defaultAction;
+
+    options.rollData ??= defaultAction?.getRollData() ?? this.getRollData();
+    const context = await super.getDescriptionData(options);
+    context.labels = this.getLabels(options);
+    context.system = this.system;
+
+    return context;
+  }
+
+  /** @inheritDoc */
   _addTypeRollData(result) {
     // Add fake CL based on associated class level or HD
     result.cl = result.class?.level || result.attributes?.hd?.total;
   }
 
   /** @inheritDoc */
-  getTypeChatData(data, labels, props, rollData) {
-    super.getTypeChatData(data, labels, props, rollData);
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
     // Add ability type label
-    if (labels.abilityType) {
-      props.push(labels.abilityType);
+    if (result.labels.abilityType) {
+      commonProps.push({ text: result.labels.abilityType });
     }
+
+    return result;
   }
 }

@@ -4,15 +4,18 @@
 </header>
 
 <div class="card-content">
-  <section class="item-description">
-    {{{description}}}
-  </section>
+  {{#if headerDescription}}
+  {{{headerDescription}}}
+  {{/if}}
+
+  <section class="item-description">{{{description}}}</section>
+
   {{#if (and identified actionDescription)}}
-    <hr>
-    <section class="action-description">
-      <h3 class="action-name">{{action.name}}</h3>
-      {{{actionDescription}}}
-    </section>
+  <hr>
+  <section class="action-description">
+    <h3 class="action-name">{{action.name}}</h3>
+    {{{actionDescription}}}
+  </section>
   {{/if}}
 </div>
 

@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `chatData` in `pf1DisplayCard` hook is deprecated in favor of `msgData`",
+  "type": "API",
+  "issue": ""
+}

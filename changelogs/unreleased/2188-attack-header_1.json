@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Item descriptions now have common automatically generated header and footer where applicable, for now covering classes, attacks, weapons, armor, equipment, and features.",
+  "type": "Changelog",
+  "issue": "3037"
+}

@@ -1,4 +1,5 @@
 import { ItemPF } from "./item-pf.mjs";
+import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
  * Attack item
@@ -138,10 +139,30 @@ export class ItemAttackPF extends ItemPF {
     return attackItem;
   }
 
-  /**
-   * @override
-   * @inheritDoc
-   */
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    const headerContent = header
+      ? renderCachedTemplate("systems/pf1/templates/items/headers/attack-header.hbs", {
+          ...data,
+          ...(await this.getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    const bodyContent = body ? this.system.description.value : "";
+
+    return headerContent + bodyContent;
+  }
+
+  /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
 

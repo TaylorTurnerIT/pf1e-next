@@ -415,7 +415,7 @@ declare global {
            */
           templateData: Record<string, unknown>;
           /** The data passed to {@link ChatMessage.create} (excluding `content` from the rendered template) */
-          chatData: Record<string, unknown>;
+          msgData: Record<string, unknown>;
         }
       ) => boolean;
 

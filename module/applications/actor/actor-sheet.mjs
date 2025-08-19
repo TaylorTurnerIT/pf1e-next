@@ -3141,8 +3141,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       if (instant) summary.remove();
       else $(summary).slideUp(200, () => summary.remove());
     } else {
-      const chatData = await item.getChatData({ chatcard: false, rollData });
-      const templateData = chatData;
+      const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
+
+      // Clear empty prop lists
+      templateData.properties = templateData.properties.filter((p) => p.value);
 
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",

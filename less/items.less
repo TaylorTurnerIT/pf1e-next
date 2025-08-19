@@ -238,7 +238,12 @@
         overflow: hidden;
 
         &.unidentified-description {
-          max-height: min-content;
+          max-height: 8rem; // To not overflow identified props
+
+          // Extend with active editor
+          &:has(.prosemirror) {
+            max-height: fit-content;
+          }
         }
 
         &.identified-description {
@@ -271,6 +276,10 @@
           font-size: 70%;
         }
       }
+    }
+
+    footer {
+      flex: 0;
     }
 
     .tab[data-tab="advanced"] {

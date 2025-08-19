@@ -82,8 +82,12 @@
 
     {{!-- Description Tab --}}
     <div class="tab description" data-group="primary" data-tab="description">
+      {{{descriptionHTML.header}}}
+
       {{editor descriptionHTML.identified target="system.description.value" button=_editorState.system.description.value engine="prosemirror" editable=@root.editable}}
       <!--prose-mirror name="system.description.value" value="{{system.description.value}}" {{#if _editorState.system.description.value}}toggled{{/if}}>{{{descriptionHTML.identified}}}</prose-mirror-->
+
+      {{{descriptionHTML.footer}}}
     </div>
 
     {{!-- Details Tab --}}

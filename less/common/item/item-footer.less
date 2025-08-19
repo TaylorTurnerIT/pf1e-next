@@ -1,0 +1,41 @@
+.chat-message .message-content .pf1 .card-content,
+// Actor sheet quick summaries and item sheet description
+.pf1.sheet:is(.actor, .item) form :is(.tab.description, .item-summary) {
+  > footer.details {
+    // Force reasonable header sizes
+    h4 {
+      font-size: var(--font-size-14);
+      font-weight: bold;
+      margin: 0;
+    }
+
+    p {
+      margin: 0.3rem 0;
+    }
+
+    ul.class-skills {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      > h2 {
+        margin: 0;
+      }
+
+      > li {
+        display: inline;
+        white-space: nowrap;
+
+        &:not(:last-of-type) {
+          &::after {
+            content: ", ";
+          }
+        }
+      }
+    }
+
+    label {
+      font-weight: bold;
+    }
+  }
+}

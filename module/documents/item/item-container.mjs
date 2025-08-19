@@ -415,23 +415,28 @@ export class ItemContainerPF extends ItemPhysicalPF {
   }
 
   /** @inheritDoc */
-  async getChatData({ chatcard, rollData } = {}) {
-    const context = await super.getChatData({ chatcard, rollData });
-    // Get contents value
+  async getChatData(options = {}) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
+    // Contents value
     const cpValue =
       this.getValue({ sellValue: 1, recursive: true, inLowestDenomination: true }) -
       this.getValue({ sellValue: 1, recursive: false, inLowestDenomination: true });
     const totalValue = pf1.utils.currency.split(cpValue, { pad: true });
     const value =
       game.i18n.localize("PF1.Containers.Contents.Value") + ": " + game.i18n.format("PF1.SplitValue", totalValue);
-    context.properties.push(value);
+    commonProps.push({ text: value });
+
+    // Contained currency
     const currency = { ...this.system.currency };
     currency.gp ||= 0;
     currency.gp += currency.pp * 10;
     const coins = game.i18n.localize("PF1.Currency.Label") + ": " + game.i18n.format("PF1.SplitValue", currency);
-    context.properties.push(coins);
+    commonProps.push({ text: coins });
 
-    return context;
+    return result;
   }
 
   /**

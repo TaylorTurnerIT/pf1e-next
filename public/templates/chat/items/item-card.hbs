@@ -1,4 +1,4 @@
-<div class="pf1 chat-card item-card" data-actor-id="{{actor.id}}" data-item-id="{{item.id}}" {{#if tokenId}}data-token-id="{{tokenId}}"{{/if}}>
+<div class="pf1 chat-card item-card">
   <header class="card-header type-color type-{{item.type}} flexrow" data-action="toggleDescription">
     <img src="{{item.img}}" width="36" height="36">
     <div class="item-name">
@@ -7,34 +7,22 @@
   </header>
 
   <div class="card-content">
-    <section class="item-description">
+    {{#if headerDescription}}
+    {{{headerDescription}}}
+    {{/if}}
+
+    <section class="description">
       {{{description}}}
     </section>
+
+    {{#if footerDescription}}
+    {{{footerDescription}}}
+    {{/if}}
   </div>
 
   <footer class="card-footer">
-    {{#if isSpell}}
-    {{#if spellFailure}}
-    <div class="spell-failure">
-      <h3>{{localize "PF1.ArcaneSpellFailure"}}</h3>
-      <div class="dice-roll">
-        <div class="dice-result">
-          <h4 class="dice-total spell-failure {{#unless spellFailureSuccess}}failure{{/unless}}">{{spellFailure}}</h4>
-        </div>
-      </div>
-    </div>
-    {{/if}}
-    {{/if}}
-
     {{#each properties}}
-    <div class="flexcol property-group gm-sensitive general-notes {{css}}">
-      <label>{{header}}</label>
-      <div class="flexrow tag-list">
-        {{#each value}}
-          <span class="tag">{{{this}}}</span>
-        {{/each}}
-      </div>
-    </div>
+    {{> "systems/pf1/templates/chat/parts/item-notes.hbs" css=css cssExtra="general-notes" header=header notes=value}}
     {{/each}}
   </footer>
 </div>

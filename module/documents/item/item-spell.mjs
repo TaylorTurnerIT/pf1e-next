@@ -177,19 +177,25 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  getTypeChatData(data, labels, props, rollData) {
-    if (rollData.item.sr) {
-      props.push(game.i18n.localize("PF1.SpellResistance"));
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
+    if (this.system.sr) {
+      commonProps.push({ text: game.i18n.localize("PF1.SpellResistance") });
     }
 
     // Add charges
     if (this.isCharged && !this.system.atWill) {
       if (this.useSpellPoints()) {
-        props.push(`${game.i18n.localize("PF1.SpellPoints")}: ${this.charges}/${this.maxCharges}`);
+        commonProps.push({ text: `${game.i18n.localize("PF1.SpellPoints")}: ${this.charges}/${this.maxCharges}` });
       } else {
-        props.push(`${game.i18n.localize("PF1.ChargePlural")}: ${this.charges}/${this.maxCharges}`);
+        commonProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${this.charges}/${this.maxCharges}` });
       }
     }
+
+    return result;
   }
 
   /**
@@ -815,7 +821,15 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  async getDescription({ chatcard = false, data = {}, rollData, header = true, body = true, isolated = false } = {}) {
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
     let bodyContent = "";
     if (body) {
       const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
@@ -826,7 +840,7 @@ export class ItemSpellPF extends ItemPF {
     if (header) {
       headerContent = renderCachedTemplate("systems/pf1/templates/items/headers/spell-header.hbs", {
         ...data,
-        ...(await this.getDescriptionData({ rollData, isolated })),
+        ...(await this.getDescriptionData({ rollData, actionId, isolated })),
         chatcard: chatcard === true,
       });
     }
@@ -841,18 +855,18 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  async getDescriptionData({ rollData, isolated = false } = {}) {
-    const result = await super.getDescriptionData({ rollData, isolated });
+  async getDescriptionData(options = {}) {
+    const result = await super.getDescriptionData(options);
 
     const system = this.system;
     result.system = system;
 
-    const defaultAction = this.defaultAction;
-    const action = defaultAction ?? {};
+    /** @type {ItemAction} */
+    const action = this.actions.get(options.actionId) ?? this.defaultAction;
 
-    rollData ??= defaultAction?.getRollData() ?? this.getRollData();
+    options.rollData ||= result.rollData;
 
-    const labels = this.getLabels({ rollData, isolated });
+    const labels = this.getLabels(options);
     result.labels = labels;
 
     labels.school = pf1.config.spellSchools[system.school];
@@ -876,11 +890,11 @@ export class ItemSpellPF extends ItemPF {
     labels.components = pf1.utils.i18n.join(this.getSpellComponents());
 
     // Set effect label
-    const effect = action.effect;
+    const effect = action?.effect;
     if (effect) labels.effect = effect;
 
     // Set DC and SR
-    {
+    if (action) {
       const savingThrowDescription = action.save?.description;
       labels.savingThrow = savingThrowDescription || game.i18n.localize("PF1.None");
 
@@ -890,7 +904,7 @@ export class ItemSpellPF extends ItemPF {
       if (action.range?.units !== "personal") result.useDCandSR = true;
     }
 
-    const harmless = action.save?.harmless ?? false;
+    const harmless = action?.save?.harmless ?? false;
     if (harmless) labels.harmless = game.i18n.localize("PF1.Yes").toLowerCase();
 
     return result;

@@ -1,4 +1,5 @@
 import { ItemPhysicalPF } from "./item-physical.mjs";
+import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
  * Weapon item
@@ -25,6 +26,48 @@ export class ItemWeaponPF extends ItemPhysicalPF {
         changed.system.weaponSubtype = keys[0];
       }
     }
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    const headerContent = header
+      ? renderCachedTemplate("systems/pf1/templates/items/headers/attack-header.hbs", {
+          ...data,
+          ...(await this.getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) bodyContent = this.system.description.value;
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  async getDescriptionData(options = {}) {
+    const context = await super.getDescriptionData(options);
+
+    if (options.isolated) {
+      if (this.system.weaponGroups?.total?.size) {
+        context.weaponGroups = Array.from(this.system.weaponGroups.total).join(", ");
+      }
+    }
+
+    return context;
   }
 
   /** @inheritDoc */
@@ -55,12 +98,17 @@ export class ItemWeaponPF extends ItemPhysicalPF {
   }
 
   /** @inheritDoc */
-  getTypeChatData(data, labels, props, rollData, { actionId = null, chatcard = false } = {}) {
-    super.getTypeChatData(data, labels, props, rollData, { actionId, chatcard });
+  async getChatData(options) {
+    const result = await super.getChatData(options);
 
-    if (this.showUnidentifiedData) return;
+    if (this.showUnidentifiedData) {
+      if (result.labels.weaponSubtype) {
+        const commonProps = result.properties.find((i) => i.id === "common").value;
+        commonProps.push({ text: result.labels.weaponSubtype });
+      }
+    }
 
-    if (labels.weaponSubtype) props.push(labels.weaponSubtype);
+    return result;
   }
 
   /** @inheritDoc */
