@@ -1,7 +1,8 @@
 _id: ouho5N0WRLnMIiOx
 _key: '!items!ouho5N0WRLnMIiOx'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/coat-collared-red-gold.webp
 name: Ostentatious garment
 system:
@@ -12,7 +13,6 @@ system:
       no benefit beyond fashion, a silksworn occultist must wear several such
       garments of suitable quality to access her magic.</p>
   price: 10
-  slot: clothing
   sources:
     - id: PZO9476
       pages: '28'

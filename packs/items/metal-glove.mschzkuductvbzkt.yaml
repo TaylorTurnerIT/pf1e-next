@@ -1,7 +1,7 @@
 _id: mschzkuductvbzkt
 _key: '!items!mschzkuductvbzkt'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-reticulated-steel.webp
 name: Metal Glove
@@ -23,6 +23,7 @@ system:
       15 <em>hit points</em>, and can withstand 2,000 pounds of pressure before
       crumpling. It does not protect the wearer from injury to other parts of
       her body.</p>
+  equipmentSubtype: ''
   equipped: false
   hardness: 10
   hp:
@@ -32,7 +33,7 @@ system:
   sources:
     - id: PZO9430
       pages: '24'
-  subType: other
+  subType: clothing
   weight:
     value: 10
 type: equipment

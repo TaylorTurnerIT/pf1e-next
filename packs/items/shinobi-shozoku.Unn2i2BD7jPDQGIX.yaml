@@ -1,7 +1,8 @@
 _id: Unn2i2BD7jPDQGIX
 _key: '!items!Unn2i2BD7jPDQGIX'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-blue.webp
 name: Shinobi shozoku
 system:
@@ -13,7 +14,6 @@ system:
       bonus, as does additional heavy clothing or equipment worn under the
       shinobi shozoku (at the GM's discretion).</p>
   price: 50
-  slot: clothing
   sources:
     - id: PZO9481
       pages: '28'

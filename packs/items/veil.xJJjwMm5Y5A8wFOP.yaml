@@ -1,10 +1,21 @@
 _id: xJJjwMm5Y5A8wFOP
 _key: '!items!xJJjwMm5Y5A8wFOP'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-ringed-leather-red.webp
 name: Veil
 system:
+  changes:
+    - _id: 3UdzLzOS
+      formula: '2'
+      target: skill.blf
+      type: circumstance
+  contextNotes:
+    - target: allSavingThrows
+      text: 50% chance to avoid gaze attacks
+    - target: attack
+      text: 20% miss chance as other creatures count as concealed
   description:
     value: >-
       <p>Whether made of sheer gauze or thicker material, a veil is useful for
@@ -13,7 +24,6 @@ system:
       creatures as having concealment. The wearer has a 50% chance to avoid gaze
       attacks, as if averting his eyes.</p>
   price: 40
-  slot: clothing
   sources:
     - id: PZO9476
       pages: '28'

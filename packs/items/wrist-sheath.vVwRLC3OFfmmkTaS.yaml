@@ -1,17 +1,11 @@
 _id: vVwRLC3OFfmmkTaS
 _key: '!items!vVwRLC3OFfmmkTaS'
 _stats:
-  coreVersion: '13.346'
-folder: ZIrQIpjQl1RX8wqH
+  coreVersion: '13.347'
+folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Wrist sheath
 system:
-  armor:
-    material:
-      base:
-        value: leather
-      normal:
-        value: leather
   carried: false
   contextNotes:
     - target: skill.slt
@@ -33,10 +27,12 @@ system:
   hp:
     base: 10
   price: 1
-  slot: clothing
   sources:
     - id: PZO9410
-  subType: clothing
+      pages: '19'
+    - id: PZO1123
+      pages: '58'
+  subType: adventuring
   weight:
     value: 1
-type: equipment
+type: loot

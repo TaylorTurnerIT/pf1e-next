@@ -1,10 +1,24 @@
 _id: Pg5aON2QSqZB9aYj
 _key: '!items!Pg5aON2QSqZB9aYj'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/materials/bowl-powder-blue.webp
 name: Sunblock kohl
 system:
+  actions:
+    - _id: ne4sTFSCDGl5D9Nx
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: hour
+        value: '8'
+      name: Use
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.Uc5GpPwgJcxwfnVa]'
   description:
     value: >-
       <p>Made from ground antimony, this sooty cosmetic is used to line the
@@ -12,9 +26,12 @@ system:
       light-based effects that would dazzle or blind him for 8 hours. A
       container of kohl holds 10 applications.</p>
   price: 10
-  slot: clothing
   sources:
     - id: PZO1138
       pages: '15'
   subType: clothing
+  uses:
+    maxFormula: '10'
+    per: charges
+    value: 10
 type: equipment

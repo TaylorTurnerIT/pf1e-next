@@ -1,0 +1,27 @@
+_id: Uc5GpPwgJcxwfnVa
+_key: '!items!Uc5GpPwgJcxwfnVa'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: icons/commodities/materials/bowl-powder-blue.webp
+name: Sunblock kohl
+system:
+  contextNotes:
+    - target: allSavingThrows
+      text: >-
+        +[[2]] circumstance against light-based effects that would dazzle or
+        blind.
+  description:
+    value: >-
+      <p>Grants +[[2]] circumstance bonus on saves against light-based effects that
+      would dazzle or blind as per
+      @UUID[Compendium.pf1.items.Item.Pg5aON2QSqZB9aYj]</p>
+  duration:
+    end: turnStart
+    units: hour
+    value: '8'
+  sources:
+    - id: PZO1138
+      pages: '15'
+  subType: item
+type: buff

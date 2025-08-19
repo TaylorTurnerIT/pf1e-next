@@ -1,24 +1,28 @@
 _id: qmhomyimzbukoafn
 _key: '!items!qmhomyimzbukoafn'
 _stats:
-  coreVersion: '13.346'
-img: systems/pf1/icons/items/inventory/dice.jpg
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/back/mantle-collared-blue.webp
 name: Soldier's Uniform
 system:
   description:
     value: >-
-      <p><b>Price</b> 1 gp; <b>Weight</b> 5 lbs.</p>
-
       <p>The exact details of this item varies from country to country, but
       typically includes sturdy boots, leather breeches or a kilt, a belt, a
       shirt, gloves, a cloak or jacket, and a hat. The belt includes several
       loops or rings for tying pouches, a <em>waterskin</em>, a scabbard, and
       similar things a traveling soldier requires.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 1
-  subType: gear
+  slot: clothing
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
   weight:
     value: 5
-type: loot
+type: equipment

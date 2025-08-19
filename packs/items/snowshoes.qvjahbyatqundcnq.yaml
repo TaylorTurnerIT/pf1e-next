@@ -1,7 +1,7 @@
 _id: qvjahbyatqundcnq
 _key: '!items!qvjahbyatqundcnq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-leather-simple-furred.webp
 name: Snowshoes
@@ -25,7 +25,7 @@ system:
   sources:
     - id: PZO1123
       pages: '89'
-  subType: other
+  subType: clothing
   weight:
     value: 4
 type: equipment

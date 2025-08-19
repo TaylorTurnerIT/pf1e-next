@@ -1,10 +1,18 @@
 _id: hABokrX7PUNKzKmW
 _key: '!items!hABokrX7PUNKzKmW'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/mask-carved-bird-grey-pink.webp
-name: Mask, Signifier
+name: Signifier Mask
 system:
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[8]] circumstance on saving throws against vision-based effects.
+    - target: skill.per
+      text: '-[[4]] penalty on vision-based checks.'
+    - target: attack
+      text: Enemies count as concealed (20% miss chance)
   description:
     value: >-
       <p>The menacing, eyeless masks of the Hellknight signifers were first
@@ -23,12 +31,14 @@ system:
       magically enhanced, becoming variants of items that take up the head item
       slot. Additionally, when a character takes levels in the Hellknight
       signifer prestige class, this mask grants the benefits and capabilities of
-      the signifer mask class feature (see page 93).</p>
+      the signifer mask class feature.</p>
   price: 75
-  slot: clothing
+  slot: head
   sources:
     - id: PZO1138
       pages: '97'
+    - id: PZO9293
+      pages: '63'
   subType: clothing
   weight:
     value: 2

@@ -1,27 +1,32 @@
 _id: dlkhbrdsrxcnrwby
 _key: '!items!dlkhbrdsrxcnrwby'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/crown-feather-brown.webp
 name: Wig
 system:
   description:
     value: >-
-      <p>False hair comes in many forms, from the severe coif of a judge to the
-      towering confection adorning a noble to the simple curls worn by a
+      <p><strong>Price</strong> 5 gp–500 gp; <strong>Weight</strong> 1/2 lb.–4
+      lbs.</p><p>False hair comes in many forms, from the severe coif of a judge
+      to the towering confection adorning a noble to the simple curls worn by a
       housewife whose hair is thinning. Wigs can be found for sale in any major
       city and can be special-ordered in most towns. As they are usually made of
       hair, the available colors are likely limited by the locally predominant
       hair color, but others can be obtained by applying dye.</p>
-
-      <h3>Bodywear</h3>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 5
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
   weight:
     value: 0.5
-type: loot
+type: equipment

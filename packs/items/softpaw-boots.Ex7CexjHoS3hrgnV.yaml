@@ -1,7 +1,8 @@
 _id: Ex7CexjHoS3hrgnV
 _key: '!items!Ex7CexjHoS3hrgnV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/wrappings-simple-grey.webp
 name: Softpaw boots
 system:
@@ -22,12 +23,14 @@ system:
       gains a +1 circumstance bonus on Stealth checks. Furthermore, the DC to
       notice or follow the tracks of a catfolk wearing softpaw boots increases
       by +2.</p>
+  equipmentSubtype: ''
   hp:
     base: 10
   price: 50
+  slot: feet
   sources:
     - id: PZO1121
-  subType: gear
+  subType: clothing
   weight:
     value: 4
-type: loot
+type: equipment

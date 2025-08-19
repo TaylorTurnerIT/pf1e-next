@@ -1,7 +1,8 @@
 _id: U374uPT5XifXuK9V
 _key: '!items!U374uPT5XifXuK9V'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/coat-leather-blue.webp
 name: Wet suit
 system:
@@ -11,7 +12,6 @@ system:
       exploring the deeps, with waterproof pockets to help keep important items
       dry.</p>
   price: 8
-  slot: clothing
   sources:
     - id: PZO92102
       pages: '57'

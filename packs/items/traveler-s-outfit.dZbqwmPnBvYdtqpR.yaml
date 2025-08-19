@@ -1,7 +1,7 @@
 _id: dZbqwmPnBvYdtqpR
 _key: '!items!dZbqwmPnBvYdtqpR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
 name: Traveler's outfit
@@ -20,7 +20,6 @@ system:
   hp:
     base: 10
   price: 1
-  slot: clothing
   sources:
     - id: PZO1110
       pages: 159, 162

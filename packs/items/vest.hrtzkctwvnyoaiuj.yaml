@@ -1,22 +1,27 @@
 _id: hrtzkctwvnyoaiuj
 _key: '!items!hrtzkctwvnyoaiuj'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/vest-leather-brown.webp
 name: Vest
 system:
   description:
     value: >-
-      <p>Much like hats, vests appear in almost all cultures. Though the basic
-      design remains the same, they vary wildly in cut, color, and function. The
-      difference between court vests and dancing vests is quite striking.</p>
+      <p><strong>Price</strong> 1 sp-50 gp;</p><p>Much like hats, vests appear
+      in almost all cultures. Though the basic design remains the same, they
+      vary wildly in cut, color, and function. The difference between court
+      vests and dancing vests is quite striking.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 0.1
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+  subType: clothing
   weight:
     value: 0.5
-type: loot
+type: equipment

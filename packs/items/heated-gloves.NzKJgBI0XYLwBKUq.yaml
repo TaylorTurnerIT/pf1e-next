@@ -1,7 +1,7 @@
 _id: NzKJgBI0XYLwBKUq
 _key: '!items!NzKJgBI0XYLwBKUq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-cuffed-studded-red.webp
 name: Heated gloves
@@ -39,7 +39,7 @@ system:
   sources:
     - id: PZO9489
       pages: '13'
-  subType: other
+  subType: clothing
   weight:
     value: 1
 type: equipment

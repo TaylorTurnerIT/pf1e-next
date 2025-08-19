@@ -1,7 +1,8 @@
 _id: htjyhlgplwagqfqg
 _key: '!items!htjyhlgplwagqfqg'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-cloth-pink-red.webp
 name: Scarf, Reinforced
 system:
@@ -13,13 +14,25 @@ system:
       climb short distances or bind an enemy. A reinforced scarf has
       <em>hardness</em> 10 and 4 <em>hit points</em>. It can be burst with a DC
       24 <em>Strength</em> check.</p>
+  equipmentSubtype: ''
   equipped: false
+  hardness: 10
   hp:
-    base: 10
+    base: 4
   price: 10
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+    - id: PZO9425
+      pages: '15'
+    - id: PZO9000-2S
+      pages: '12'
+    - id: PZO9000-S
+      pages: '11'
+  subType: clothing
   weight:
     value: 1
-type: loot
+type: equipment

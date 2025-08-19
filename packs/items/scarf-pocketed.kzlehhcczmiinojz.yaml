@@ -1,10 +1,14 @@
 _id: kzlehhcczmiinojz
 _key: '!items!kzlehhcczmiinojz'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-cloth-pink-red.webp
 name: Scarf, Pocketed
 system:
+  contextNotes:
+    - target: skill.slt
+      text: +[[4]] to hide objects on your body
   description:
     value: >-
       <p>An elaborate design disguises several small pockets on one side of this
@@ -12,13 +16,24 @@ system:
       made to hide objects on your body. This bonus does not stack with the
       bonus wearing heavy clothing provides but does stack with bonuses for
       attempting to hide small objects.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
-    base: 10
+    base: 4
   price: 8
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+    - id: PZO9425
+      pages: '15'
+    - id: PZO9000-2S
+      pages: '12'
+    - id: PZO9000-S
+      pages: '11'
+  subType: clothing
   weight:
     value: 0.5
-type: loot
+type: equipment

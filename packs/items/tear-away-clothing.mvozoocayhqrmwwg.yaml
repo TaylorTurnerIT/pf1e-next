@@ -1,10 +1,21 @@
 _id: mvozoocayhqrmwwg
 _key: '!items!mvozoocayhqrmwwg'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/cloth/cloth-patterned-pink.webp
 name: Tear-Away Clothing
 system:
+  actions:
+    - _id: iUaRdryyVlyKr0qI
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Remove
   description:
     value: >-
       <p>Sneaks and thieves throughout Golarion know the value of a good
@@ -14,11 +25,16 @@ system:
       worn underneath. The seams and catches on this clothing are designed to
       break easily, making it a simple matter (a <em>standard action</em>) to
       remove these items and walk away with none the wiser.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
     base: 10
   price: 5
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
-type: loot
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
+type: equipment

@@ -1,10 +1,21 @@
 _id: NSCUPBTATyMUTWei
 _key: '!items!NSCUPBTATyMUTWei'
 _stats:
-  coreVersion: '13.346'
-img: icons/equipment/chest/robe-layered-purple.webp
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/chest/robe-layered-teal.webp
 name: Silk kimono
 system:
+  changes:
+    - _id: NJFAWGwP
+      formula: '2'
+      target: skill.dip
+      type: circumstance
+  contextNotes:
+    - target: skill.dis
+      text: >-
+        +[[2]] circumstance to appear as a geisha, noble, or other high standing
+        member of Minkai society
   description:
     value: >-
       <p>This exquisite silken garment is vitally important formal wear for
@@ -16,7 +27,6 @@ system:
       to appear as a geisha, noble, or other high standing member of Minkai
       society.</p>
   price: 200
-  slot: clothing
   sources:
     - id: PZO9481
       pages: '28'

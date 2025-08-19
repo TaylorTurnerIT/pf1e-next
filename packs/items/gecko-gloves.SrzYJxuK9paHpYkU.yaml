@@ -1,7 +1,7 @@
 _id: SrzYJxuK9paHpYkU
 _key: '!items!SrzYJxuK9paHpYkU'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-ring-leather-green.webp
 name: Gecko gloves
@@ -27,7 +27,7 @@ system:
   sources:
     - id: PZO9453
       pages: '25'
-  subType: other
+  subType: clothing
   weight:
     value: 1
 type: equipment

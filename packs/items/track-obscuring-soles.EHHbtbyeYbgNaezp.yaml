@@ -1,10 +1,20 @@
 _id: EHHbtbyeYbgNaezp
 _key: '!items!EHHbtbyeYbgNaezp'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/shoes-simple-leaf-green.webp
 name: Track-obscuring soles
 system:
+  changes:
+    - _id: njwLpAgE
+      formula: '-2'
+      target: skill.acr
+      type: untyped
+    - _id: qs3Sh8RF
+      formula: '-2'
+      target: skill.ste
+      type: untyped
   description:
     value: >-
       <p>These boot attachments consist of wide wooden frames, leather straps,
@@ -13,7 +23,6 @@ system:
       footprints. The DC to track you increases by 2, but you also take a -2
       penalty on Acrobatics and Stealth checks.</p>
   price: 8
-  slot: clothing
   sources:
     - id: PZO9456
       pages: '9'

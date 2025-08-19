@@ -1,11 +1,18 @@
 _id: 4VplzVPY1PNZ4p7Y
 _key: '!items!4VplzVPY1PNZ4p7Y'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/shirt-simple-white.webp
 name: Straitjacket, common
 system:
+  actions:
+    - _id: 5eKB02Uk1P1VQBoB
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      name: Binding
   description:
     value: >-
       <p>Fashioned of durable canvas and leather straps, this instrument of
@@ -15,11 +22,10 @@ system:
       doing so lowers the DC to escape the restraints by 5. A creature wearing a
       straitjacket gains the grappled condition, except it is able to move.
       Escaping from the straitjacket requires a successful DC 28 Escape Artist
-      check (DC 30 for a masterwork straitjacket.)</p>
+      check.</p>
   hp:
     base: 10
   price: 5
-  slot: clothing
   sources:
     - id: PZO1132
       pages: '250'

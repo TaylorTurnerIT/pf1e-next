@@ -1,0 +1,29 @@
+_id: scfwjoikobftzgbn
+_key: '!items!scfwjoikobftzgbn'
+_stats:
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
+img: icons/equipment/back/cloak-collared-orange.webp
+name: Reversible cloak
+system:
+  description:
+    value: >-
+      <p><strong>Price</strong> 2 sp-100 gp;</p><p>This cloak has an outer layer
+      of fabric and an inner layer of a different color. They are worn for the
+      sake of fashion, in theater performances, or to aid a quick appearance
+      change as part of a disguise. The price varies depending on the cloak's
+      quality, with the low end being a simple linen cloak and the high end
+      being made of silk or decorated with fur trim.</p>
+  equipmentSubtype: ''
+  equipped: false
+  hp:
+    base: 10
+  price: 0.2
+  slot: clothing
+  sources:
+    - id: PZO1123
+      pages: '89'
+  subType: clothing
+  weight:
+    value: 1
+type: equipment

@@ -1,21 +1,30 @@
 _id: whvooybofnzhegoa
 _key: '!items!whvooybofnzhegoa'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/cloak-collared-blue-iron.webp
 name: Scarf
 system:
   description:
     value: >-
-      <p>Scarves of colorful cloth or transparent silk, often embroidered with
-      elaborate scenes, are favorite accessories.</p>
+      <p><strong>Price</strong> 1 sp–5 gp;</p><p>Scarves of colorful cloth or
+      transparent silk, often embroidered with elaborate scenes, are favorite
+      accessories.</p>
+  equipmentSubtype: ''
   equipped: false
   hp:
-    base: 10
+    base: 4
   price: 0.1
+  slot: clothing
   sources:
     - id: PZO9410
-  subType: gear
+      pages: '19'
+    - id: PZO1123
+      pages: '89'
+    - id: PZO9425
+      pages: '15'
+  subType: clothing
   weight:
     value: 0.5
-type: loot
+type: equipment

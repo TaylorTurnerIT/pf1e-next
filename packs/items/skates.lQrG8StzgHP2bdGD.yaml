@@ -1,10 +1,29 @@
 _id: lQrG8StzgHP2bdGD
 _key: '!items!lQrG8StzgHP2bdGD'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/shoes-rounded-pink.webp
 name: Skates
 system:
+  actions:
+    - _id: sp3ZE7hBRzNUiJFb
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      name: Don / remove
+  contextNotes:
+    - target: cmb.bullRush
+      text: '-[[4]] on rough ice'
+    - target: cmb.drag
+      text: '-[[4]] on rough ice'
+    - target: cmb.trip
+      text: '-[[4]] on rough ice'
+    - target: cmd
+      text: '-[[4]] on rough ice against bull rush, drag or trip maneuver'
+    - target: landSpeed
+      text: full speed on level icy surfaces
   description:
     value: >-
       <p>These honed metal blades are worn on boots to enable swift passage over
@@ -16,7 +35,7 @@ system:
       checks to bull rush, drag, or trip, and to CMD against these maneuvers.
       Donning or removing skates takes 1 minute.</p>
   price: 10
-  slot: clothing
+  slot: feet
   sources:
     - id: PZO9051
       pages: '67'

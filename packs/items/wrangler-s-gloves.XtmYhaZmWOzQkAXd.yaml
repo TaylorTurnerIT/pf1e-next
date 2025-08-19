@@ -1,10 +1,24 @@
 _id: XtmYhaZmWOzQkAXd
 _key: '!items!XtmYhaZmWOzQkAXd'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-tooled-leather-brown.webp
 name: Wrangler's gloves
 system:
+  changes:
+    - _id: VxQ69EK3
+      formula: '-2'
+      target: skill.dev
+      type: untyped
+  contextNotes:
+    - target: cmb.grapple
+      text: DR 2/magic against attacks of opportunity provoked
+    - target: ref
+      text: >-
+        +[[1]] circumstance against defensive abilities that deal damage when
+        you strike a creature with a nonreach weapon, unarmed strike, or natural
+        attack
   description:
     value: >-
       <p>Fine plates of articulated steel reinforce these elbow-length leather
@@ -19,7 +33,7 @@ system:
       precision-based skill checks that involve your hands (such as using
       Disable Device to pick a lock)</p>
   price: 20
-  slot: clothing
+  slot: hands
   sources:
     - id: PZO9478
       pages: '27'
