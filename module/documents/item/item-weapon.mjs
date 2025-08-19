@@ -61,10 +61,9 @@ export class ItemWeaponPF extends ItemPhysicalPF {
   async getDescriptionData(options = {}) {
     const context = await super.getDescriptionData(options);
 
-    if (options.isolated) {
-      if (this.system.weaponGroups?.total?.size) {
-        context.weaponGroups = Array.from(this.system.weaponGroups.total).join(", ");
-      }
+    const groups = this.system.weaponGroups?.names;
+    if (groups?.length) {
+      context.labels.weaponGroups = pf1.utils.i18n.join(groups);
     }
 
     return context;
