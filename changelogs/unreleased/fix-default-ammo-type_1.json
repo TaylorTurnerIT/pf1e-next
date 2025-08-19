@@ -1,0 +1,5 @@
+{
+  "message": "Creating new actions from scratch incorrectly defaulted ammo type to _None_ rather than _Inherit_.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

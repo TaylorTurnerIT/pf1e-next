@@ -168,7 +168,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       touch: new fields.BooleanField({ initial: false }),
       alwaysUsable: new fields.BooleanField({ initial: false }),
       ammo: new fields.SchemaField({
-        type: new fields.StringField({ initial: "" }), // pf1.config.ammoTypes
+        type: new fields.StringField({ initial: undefined }), // pf1.config.ammoTypes
         cost: new fields.NumberField({ integer: true, min: 0, initial: undefined }),
         misfire: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
       }),
@@ -2250,7 +2250,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     if (data.conditionals?.length === 0) delete data.conditionals;
 
-    if (data.ammo?.type === "") delete data.ammo.type;
+    if (!data.ammo?.type) delete data.ammo.type;
     if (data.ammo?.misfire === null) delete data.ammo.misfire;
     if (data.ammo?.cost === null || data.ammo?.cost === undefined) delete data.ammo?.cost;
     if (foundry.utils.isEmpty(data.ammo)) delete data.ammo;

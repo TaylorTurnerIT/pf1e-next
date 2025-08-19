@@ -755,8 +755,6 @@ export class ItemPF extends ItemBasePF {
       };
     }
 
-    console.log(context);
-
     return context;
   }
 

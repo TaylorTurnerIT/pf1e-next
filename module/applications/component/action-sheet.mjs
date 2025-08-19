@@ -104,6 +104,11 @@ export class ItemActionSheet extends FormApplication {
       },
     };
 
+    // HACK: Fix ammo type pre-selection when undefined: selectOptions does not like undefined
+    if (context.data.ammo?.type === undefined) {
+      foundry.utils.setProperty(context.data, "ammo.type", "");
+    }
+
     // Action Details
     context.hasAttack = action.hasAttack;
     context.actionType = action.actionType;
