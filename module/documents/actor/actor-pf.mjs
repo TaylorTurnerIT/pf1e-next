@@ -4680,10 +4680,12 @@ export class ActorPF extends ActorBasePF {
    * @returns {object} - Roll data object
    */
   getRollData(options = { refresh: false, cache: true }) {
-    // Return cached data, if applicable
-    const skipRefresh = !options.refresh && this._rollData && options.cache;
+    const cache = this._rollData?.deref();
 
-    const result = { ...(skipRefresh ? this._rollData : foundry.utils.deepClone(this.system)) };
+    // Return cached data, if applicable
+    const skipRefresh = !options.refresh && cache && options.cache;
+
+    const result = { ...(skipRefresh ? cache : foundry.utils.deepClone(this.system)) };
 
     pf1.utils.rollData.addStatic(result);
 
@@ -4792,7 +4794,7 @@ export class ActorPF extends ActorBasePF {
     result.alignment = pf1.utils.parseAlignment(this.system.details?.alignment || "tn");
 
     if (options.cache) {
-      this._rollData = result;
+      this._rollData = new WeakRef(result);
     }
 
     // Call hook

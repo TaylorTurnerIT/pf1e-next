@@ -195,7 +195,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const rollData = this.actor.getRollData();
     context.rollData = rollData;
-    context.system = foundry.utils.deepClone(this.actor.system);
+    context.system = pf1.utils.deepClone(this.actor.system);
     context.source = this.actor._source.system;
 
     context.inCharacterGeneration = this.inCharacterGeneration;
@@ -453,7 +453,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const type = item.type;
     const subType = item.subType;
 
-    const result = foundry.utils.deepClone(item.system);
+    const result = pf1.utils.deepClone(item.system);
     result.document = item;
     result.type = type;
     result.id = item.id;

@@ -142,10 +142,14 @@ export class ActorHauntPF extends ActorPF {
   }
 
   getRollData(options = { refresh: false, cache: true }) {
-    // Return cached data, if applicable
-    const skipRefresh = !options.refresh && this._rollData && options.cache;
+    const cache = this._rollData?.deref();
 
-    const result = { ...(skipRefresh ? this._rollData : pf1.utils.deepClone(this.system)) };
+    // Return cached data, if applicable
+    const skipRefresh = !options.refresh && cache && options.cache;
+
+    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this.system)) };
+
+    pf1.utils.rollData.addStatic(result);
 
     // Clear certain fields if not refreshing
     if (skipRefresh) {
@@ -196,7 +200,7 @@ export class ActorHauntPF extends ActorPF {
     // Call hook
     if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
-    this._rollData = result;
+    this._rollData = new WeakRef(result);
     return result;
   }
 
