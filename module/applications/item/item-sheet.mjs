@@ -898,39 +898,60 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
-    // Main descriptions
-    const description = context.showIdentified
-      ? await this.item.getDescription({ rollData, header: false, footer: false, body: true, isolated })
+    // Fetch the main description parts
+
+    // Identified props
+    const pIdentDesc = context.showIdentified
+      ? this.item.getDescription({ rollData, header: false, footer: false, body: true, isolated })
       : null;
-    const pIdentDesc = description ? CONFIG.ux.TextEditor.enrichHTML(description, enrichOptions) : null;
-    pIdentDesc?.then((html) => (context.descriptionHTML.identified = html || noDesc));
-    const unidentDesc = system.description?.unidentified;
-    const pUnidentDesc = unidentDesc ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions) : null;
-    pUnidentDesc?.then((html) => (context.descriptionHTML.unidentified = html || noDesc));
-    // Instructions
-    const instrDesc = system.description?.instructions;
-    const pInstrDesc = instrDesc ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions) : null;
-    pInstrDesc?.then((html) => (context.descriptionHTML.instructions = html));
+    // Header
+    const phDescP = this.item.getDescription({ rollData, header: true, body: false, footer: false });
+    // Footer
+    const pfDescP = this.item.getDescription({ rollData, header: false, body: false, footer: true });
+
+    await Promise.all([pIdentDesc, phDescP, pfDescP]);
+
+    // Enrich descriptions
 
     // Header
-    const phDesc = this.item.getDescription({ rollData, header: true, body: false, footer: false });
-    phDesc.then((desc) =>
-      CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions).then((html) => (context.descriptionHTML.header = html))
-    );
+    const hDesc = await phDescP;
+    if (hDesc) {
+      context.descriptionHTML.header = await CONFIG.ux.TextEditor.enrichHTML(hDesc, enrichOptions);
+    }
 
     // Footer
-    const pfDesc = this.item.getDescription({ rollData, header: false, body: false, footer: true });
-    pfDesc.then((d) =>
-      CONFIG.ux.TextEditor.enrichHTML(d, enrichOptions).then((html) => (context.descriptionHTML.footer = html))
-    );
+    const fDesc = await pfDescP;
+    if (fDesc) {
+      context.descriptionHTML.footer = await CONFIG.ux.TextEditor.enrichHTML(fDesc, enrichOptions);
+    }
+
+    // Instructions
+    const instrDesc = system.description?.instructions;
+    if (instrDesc) {
+      context.descriptionHTML.instructions = await CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions);
+    }
+
+    // Identified props
+    const identDesc = await pIdentDesc;
+    if (identDesc) {
+      context.descriptionHTML.identified = await CONFIG.ux.TextEditor.enrichHTML(identDesc, enrichOptions);
+    }
+    context.descriptionHTML.identified ||= noDesc;
+
+    // Superficial desc
+    const basicDesc = system.description?.unidentified;
+    if (basicDesc) {
+      context.descriptionHTML.unidentified = await CONFIG.ux.TextEditor.enrichHTML(basicDesc, enrichOptions);
+    }
+    context.descriptionHTML.unidentified ||= noDesc;
 
     // Add script calls
     const pScripts = this._prepareScriptCalls(context);
 
     // Add links
-    const pLinks = await this._prepareLinks(context);
+    const pLinks = this._prepareLinks(context);
 
-    await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc, pScripts, pLinks]);
+    await Promise.all([pScripts, pLinks]);
 
     if (this.constructor.EDIT_TRACKING?.length)
       context._editorState = pf1.applications.utils.restoreEditState(this, context);
