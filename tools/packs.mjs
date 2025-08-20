@@ -605,6 +605,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       for (const result of entry.results) {
         sanitizePackEntry(result, "TableResult", { childDocument: true, parent: entry });
       }
+      if (!entry.description) delete entry.description;
       break;
     }
     case "TableResult": {
@@ -612,6 +613,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.documentCollection) delete entry.documentCollection;
       if (!entry.img) delete entry.img;
       if (!entry.documentId) delete entry.documentId;
+      if (!entry.description) delete entry.description;
       break;
     }
   }
