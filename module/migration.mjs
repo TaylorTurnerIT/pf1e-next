@@ -1178,6 +1178,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemHeld(itemData, updateData);
   _migrateItemClassSkills(itemData, updateData);
   _migrateItemUnusedData(itemData, updateData);
+  _migrateItemDRandER(itemData, updateData);
 
   // Migrate action data
   const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
@@ -3291,11 +3292,14 @@ function _migrateActorDRandER(ent, updateData) {
     newDR = transformStringRes(oldDR);
   } else if (oldDR && !Array.isArray(oldDR)) {
     let customDR = transformStringRes(oldDR.custom);
-    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.amount !== 0);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length !== 0);
 
     const valueDR = transformArrayRes(oldDR.value);
 
     newDR = [...valueDR, ...customDR];
+  } else if (oldDR) {
+    /** @todo This is temporary. Remove after PF1 vNEXT+1 */
+    newDR = transformArrayRes(oldDR);
   }
 
   let newER;
@@ -3303,24 +3307,26 @@ function _migrateActorDRandER(ent, updateData) {
     newER = transformStringRes(oldER);
   } else if (oldER && !Array.isArray(oldER)) {
     let customER = transformStringRes(oldER.custom);
-    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.amount !== 0);
+    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula.length !== 0);
 
     const valueER = transformArrayRes(oldER.value);
 
     newER = [...valueER, ...customER];
+  } else if (oldER) {
+    newER = transformArrayRes(oldER);
   }
 
   // Common finalization and cleanup
   if (newDR) {
     updateData["system.traits.dr"] = cleanTypes(newDR)
       // Scrap DR with zero amount
-      .filter((e) => e.amount);
+      .filter((e) => e.formula);
   }
 
   if (newER) {
     updateData["system.traits.eres"] = cleanTypes(newER)
       // Scrap ER that doesn't do anything or has no types
-      .filter((e) => e.amount && e.types[0]);
+      .filter((e) => e.formula && e.types[0]);
   }
 }
 
@@ -3742,6 +3748,102 @@ function _migrateItemClassSkills(itemData, updateData) {
     updateData["system.classSkills"] = newSkills;
   } else {
     updateData["system.-=classSkills"] = null;
+  }
+}
+
+/**
+ * @param {*} ent
+ * @param {*} updateData
+ * @todo Remove before PF1 vNEXT release
+ * @todo This is temporary. Remove after PF1 vNEXT+1
+ */
+function _migrateItemDRandER(ent, updateData) {
+  const oldDR = ent.system.dr;
+  const oldER = ent.system.eres;
+
+  // Transform string format trait
+  const transformStringRes = (res) => {
+    if (!res) return [];
+    if (Array.isArray(res)) return res;
+
+    return res
+      .split(pf1.config.re.traitSeparator)
+      .filter((t) => t?.trim().length)
+      .map((entry) => {
+        const re = /(?<value>\d+)/.exec(entry);
+        const amount = parseInt(re?.groups.value || "0");
+        const type = entry.replace(/\d+\s*\/?/, "").trim();
+
+        return {
+          types: [type],
+          formula: `${amount}`,
+        };
+      });
+  };
+
+  const transformArrayRes = (res) => {
+    if (!res) return [];
+    return res.reduce((arr, e) => {
+      const isAND = e.operator === false;
+      if (isAND && e.types?.length > 1) {
+        arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
+      } else {
+        delete e.operator; // Not used anymore
+        e.formula = `${e.amount}`; // Ensure formula is set
+        delete e.amount; // Remove amount, not used anymore
+        arr.push(e);
+      }
+      return arr;
+    }, []);
+  };
+
+  // Clear empty types
+  const cleanTypes = (res) => {
+    for (const r of res) {
+      r.types = r.types.filter((t) => !!t);
+    }
+    return res;
+  };
+
+  let newDR;
+  if (typeof oldDR === "string") {
+    newDR = transformStringRes(oldDR);
+  } else if (oldDR && !Array.isArray(oldDR)) {
+    let customDR = transformStringRes(oldDR.custom);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.amount !== 0);
+
+    const valueDR = transformArrayRes(oldDR.value);
+
+    newDR = [...valueDR, ...customDR];
+  } else if (oldDR) {
+    newDR = transformArrayRes(oldDR);
+  }
+
+  let newER;
+  if (typeof oldER === "string") {
+    newER = transformStringRes(oldER);
+  } else if (oldER && !Array.isArray(oldER)) {
+    let customER = transformStringRes(oldER.custom);
+    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.amount !== 0);
+
+    const valueER = transformArrayRes(oldER.value);
+
+    newER = [...valueER, ...customER];
+  } else if (oldER) {
+    newER = transformArrayRes(oldER);
+  }
+
+  // Common finalization and cleanup
+  if (newDR) {
+    updateData["system.dr"] = cleanTypes(newDR)
+      // Scrap DR with zero amount
+      .filter((e) => e.formula);
+  }
+
+  if (newER) {
+    updateData["system.eres"] = cleanTypes(newER)
+      // Scrap ER that doesn't do anything or has no types
+      .filter((e) => e.formula && e.types[0]);
   }
 }
 

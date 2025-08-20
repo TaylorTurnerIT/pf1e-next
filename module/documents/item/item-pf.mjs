@@ -973,10 +973,11 @@ export class ItemPF extends ItemBasePF {
 
       const rollData = this.getRollData();
       traits[traitKey] = traits[traitKey].map((/** @type {ParsedResistanceEntry} */ e) => {
+        if (!e.formula?.length) return 0;
         const roll = RollPF.safeRollSync(
           e.formula,
           rollData,
-          { formula: e.formula, item: this },
+          { formula: e.formula, item: this, entry: e },
           { suppressError: !this.isOwner }
         );
         e.amount = roll.total;

@@ -1332,10 +1332,11 @@ export class BaseCharacterPF extends ActorPF {
 
       /** @type {Array<ParsedResistanceEntry>} */
       const entries = trait.map((e) => {
+        if (!e.formula?.length) return 0;
         const roll = RollPF.safeRollSync(
           e.formula,
           rollData,
-          { formula: e.formula, item: this },
+          { formula: e.formula, actor: this, entry: e },
           { suppressError: !this.isOwner }
         );
         e.amount = roll.total;
