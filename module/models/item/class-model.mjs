@@ -207,8 +207,8 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
     // Casting
     if (data.casting) {
       if (!data.casting?.type) delete data.casting;
-      if (data.casting.domain === null) delete data.casting.domain;
-      if (data.casting.offset === null) delete data.casting.offset;
+      if (data.casting?.domain === null) delete data.casting.domain;
+      if (data.casting?.offset === null) delete data.casting.offset;
 
       if (foundry.utils.isEmpty(data.casting)) delete data.casting;
     }
