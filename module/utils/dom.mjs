@@ -85,7 +85,7 @@ export function slideUp(root, options = {}) {
     element.offsetHeight;
     prepElementForSlide(element, options.animate ? options.duration : 0);
 
-    const callbackFunc = options.animate ? window.setTimeout : (cb, _duration) => cb();
+    const callbackFunc = options.animate ? setTimeout : (cb, _duration) => cb();
     callbackFunc(() => {
       element.style.display = "none";
       cleanUpElementAfterSlide(element);
@@ -137,7 +137,7 @@ export function slideDown(root, options = {}) {
     element.classList.add("animating");
 
     element.style.removeProperty("display");
-    let display = window.getComputedStyle(element).display;
+    let display = getComputedStyle(element).display;
     if (display === "none") display = "block";
     element.style.display = display;
     const height = element.offsetHeight;
@@ -146,7 +146,7 @@ export function slideDown(root, options = {}) {
     element.offsetHeight;
     element.style.height = height + "px";
 
-    const callbackFunc = options.animate ? window.setTimeout : (cb, _duration) => cb();
+    const callbackFunc = options.animate ? setTimeout : (cb, _duration) => cb();
     callbackFunc(() => {
       cleanUpElementAfterSlide(element);
       element.style.removeProperty("display");

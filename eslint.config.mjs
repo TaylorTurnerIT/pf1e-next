@@ -152,6 +152,8 @@ export default [
         },
       ],
 
+      "no-restricted-globals": ["error", "event", "window"],
+
       "newline-per-chained-call": "off",
       "no-plusplus": "off",
 

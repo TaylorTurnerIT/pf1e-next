@@ -62,7 +62,7 @@ export class Widget_ItemPicker {
 
     this.element = rootElem;
 
-    window.setTimeout(() => {
+    setTimeout(() => {
       this.activateListeners(rootElem);
     }, 10);
   }

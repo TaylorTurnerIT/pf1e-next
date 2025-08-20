@@ -4313,7 +4313,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Create the owned item
     this._alterDropItemData(itemData, sourceItem);
-    const rv = await this._onDropItemCreate(itemData);
+    const rv = await this._onDropItemCreate(event, itemData);
 
     // Remove from container if item was successfully created
     if (data.containerId && rv?.length && sourceActor === this.actor) {
@@ -4396,7 +4396,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     item.constructor._adjustNewItem?.(item, data, true);
   }
 
-  async _onDropItemCreate(itemData) {
+  /**
+   * @param {Event} event
+   * @param {object} itemData
+   * @returns
+   */
+  async _onDropItemCreate(event, itemData) {
     const itemDatas = itemData instanceof Array ? itemData : [itemData];
 
     const creationData = [];

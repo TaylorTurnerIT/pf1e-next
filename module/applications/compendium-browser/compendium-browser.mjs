@@ -159,7 +159,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     id: "pf1-compendium-browser-{id}",
     position: {
       width: 800,
-      height: window.innerHeight - 60,
+      height: globalThis.innerHeight - 60,
       top: 30,
       left: 40,
     },
@@ -806,7 +806,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       capture: true,
       signal: this.#controller.signal,
     });
-    window.addEventListener("pointerup", this._boundResetDragHide, {
+    globalThis.addEventListener("pointerup", this._boundResetDragHide, {
       passive: true,
       capture: true,
       signal: this.#controller.signal,

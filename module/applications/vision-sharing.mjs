@@ -11,8 +11,8 @@ function addVisionSharingContextMenu(html, entries) {
       game.actors.get(actorId).visionSharingSheet.render(true, {
         position: {
           // Positioning copied from Foundry's ownership dialog
-          top: Math.min(li.offsetTop, window.innerHeight - 370),
-          left: window.innerWidth - 720,
+          top: Math.min(li.offsetTop, globalThis.innerHeight - 370),
+          left: globalThis.innerWidth - 720,
         },
       });
     },

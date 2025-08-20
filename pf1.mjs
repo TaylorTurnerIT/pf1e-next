@@ -709,7 +709,7 @@ Hooks.on("renderItemDirectory", (app, html) => {
 
 Hooks.on("dropActorSheetData", (act, sheet, data) => {
   if (data.type === "Currency") {
-    sheet._onDropCurrency(event, data);
+    sheet._onDropCurrency(undefined, data);
     return false;
   }
 });
@@ -937,4 +937,4 @@ Hooks.on("canvasReady", async (canvas) => {
 });
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
-window.addEventListener("focus", () => (pf1.skipConfirmPrompt = false), { passive: true });
+globalThis.addEventListener("focus", () => (pf1.skipConfirmPrompt = false), { passive: true });

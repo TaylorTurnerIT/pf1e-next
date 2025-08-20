@@ -4,19 +4,22 @@
   "author": {
     "name": "Tijmen Bok"
   },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.32.0",
     "@ethaks/fvtt-quench": "^0.10.0",
-    "@foundryvtt/foundryvtt-cli": "^1.1.0",
+    "@foundryvtt/foundryvtt-cli": "^2.0.0",
     "@guanghechen/rollup-plugin-copy": "^6.0.8",
-    "@league-of-foundry-developers/foundry-vtt-types": "^13.345.1",
+    "@league-of-foundry-developers/foundry-vtt-types": "^13.346.0-beta.20250812191140",
     "@types/bun": "^1.2.19",
     "@types/js-yaml": "^4.0.9",
     "@types/showdown": "^2.0.6",
     "@types/yargs": "^17.0.33",
     "changelogify": "^1.3.0",
-    "eslint": "^9.32.0",
+    "eslint": "^9.33.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^52.0.1",
     "globals": "^16.3.0",
@@ -31,7 +34,7 @@
     "terser": "^5.43.1",
     "tsconfig-paths": "^4.2.0",
     "typedoc": "^0.28.7",
-    "typedoc-plugin-missing-exports": "^4.0.0",
+    "typedoc-plugin-missing-exports": "^4.1.0",
     "vite": "^7.0.6",
     "vite-tsconfig-paths": "^5.1.4",
     "yargs": "^18.0.0"
