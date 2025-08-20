@@ -25,7 +25,6 @@
         <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
       </div>
       {{editor descriptionHTML target="description" button=_editorState.description engine="prosemirror" editable=@root.editable}}
-      <!--prose-mirror name="description" value="{{data.description}}" {{#if _editorState.description}}toggled{{/if}}>{{{descriptionHTML}}}</prose-mirror-->
     </div>
 
     {{!-- Action Activation --}}
