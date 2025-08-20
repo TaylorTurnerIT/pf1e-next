@@ -3264,14 +3264,15 @@ function _migrateActorDRandER(ent, updateData) {
   };
 
   const transformArrayRes = (res) => {
-    if (!res) return [];
+    if (!res?.length) return [];
+
     return res.reduce((arr, e) => {
       const isAND = e.operator === false;
       if (isAND && e.types?.length > 1) {
         arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
       } else {
         delete e.operator; // Not used anymore
-        e.formula = `${e.amount}`; // Ensure formula is set
+        e.formula ??= `${e.amount}`; // Ensure formula is set
         delete e.amount; // Remove amount, not used anymore
         arr.push(e);
       }
@@ -3288,32 +3289,41 @@ function _migrateActorDRandER(ent, updateData) {
   };
 
   let newDR;
-  if (typeof oldDR === "string") {
+  if (oldDR === undefined) {
+    // NOP
+  } else if (typeof oldDR === "string") {
     newDR = transformStringRes(oldDR);
-  } else if (oldDR && !Array.isArray(oldDR)) {
+  } else if (!Array.isArray(oldDR)) {
     let customDR = transformStringRes(oldDR.custom);
-    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length !== 0);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula?.length);
 
     const valueDR = transformArrayRes(oldDR.value);
 
     newDR = [...valueDR, ...customDR];
-  } else if (oldDR) {
-    /** @todo This is temporary. Remove after PF1 vNEXT+1 */
-    newDR = transformArrayRes(oldDR);
+  } else {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
+      newDR = transformArrayRes(oldDR);
+    }
   }
 
   let newER;
-  if (typeof oldER === "string") {
+  if (oldER === undefined) {
+    // NOP
+  } else if (typeof oldER === "string") {
     newER = transformStringRes(oldER);
-  } else if (oldER && !Array.isArray(oldER)) {
+  } else if (!Array.isArray(oldER)) {
     let customER = transformStringRes(oldER.custom);
     customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula.length !== 0);
 
     const valueER = transformArrayRes(oldER.value);
 
     newER = [...valueER, ...customER];
-  } else if (oldER) {
-    newER = transformArrayRes(oldER);
+  } else {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
+      newER = transformArrayRes(oldER);
+    }
   }
 
   // Common finalization and cleanup
@@ -3754,8 +3764,7 @@ function _migrateItemClassSkills(itemData, updateData) {
 /**
  * @param {*} ent
  * @param {*} updateData
- * @todo Remove before PF1 vNEXT release
- * @todo This is temporary. Remove after PF1 vNEXT+1
+ * @todo This is temporary. Remove before PF1 vNEXT
  */
 function _migrateItemDRandER(ent, updateData) {
   const oldDR = ent.system.dr;
@@ -3782,14 +3791,15 @@ function _migrateItemDRandER(ent, updateData) {
   };
 
   const transformArrayRes = (res) => {
-    if (!res) return [];
+    if (!res?.length) return [];
+
     return res.reduce((arr, e) => {
       const isAND = e.operator === false;
       if (isAND && e.types?.length > 1) {
         arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
       } else {
         delete e.operator; // Not used anymore
-        e.formula = `${e.amount}`; // Ensure formula is set
+        e.formula ??= `${e.amount}`; // Ensure formula is set
         delete e.amount; // Remove amount, not used anymore
         arr.push(e);
       }
@@ -3804,33 +3814,42 @@ function _migrateItemDRandER(ent, updateData) {
     }
     return res;
   };
-
   let newDR;
-  if (typeof oldDR === "string") {
+  if (oldDR === undefined) {
+    // NOP
+  } else if (typeof oldDR === "string") {
     newDR = transformStringRes(oldDR);
-  } else if (oldDR && !Array.isArray(oldDR)) {
+  } else if (!Array.isArray(oldDR)) {
     let customDR = transformStringRes(oldDR.custom);
-    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.amount !== 0);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length !== 0);
 
     const valueDR = transformArrayRes(oldDR.value);
 
     newDR = [...valueDR, ...customDR];
-  } else if (oldDR) {
-    newDR = transformArrayRes(oldDR);
+  } else {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
+      newDR = transformArrayRes(oldDR);
+    }
   }
 
   let newER;
-  if (typeof oldER === "string") {
+  if (oldER === undefined) {
+    // NOP
+  } else if (typeof oldER === "string") {
     newER = transformStringRes(oldER);
-  } else if (oldER && !Array.isArray(oldER)) {
+  } else if (!Array.isArray(oldER)) {
     let customER = transformStringRes(oldER.custom);
-    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.amount !== 0);
+    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula?.length);
 
     const valueER = transformArrayRes(oldER.value);
 
     newER = [...valueER, ...customER];
-  } else if (oldER) {
-    newER = transformArrayRes(oldER);
+  } else {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
+      newER = transformArrayRes(oldER);
+    }
   }
 
   // Common finalization and cleanup
