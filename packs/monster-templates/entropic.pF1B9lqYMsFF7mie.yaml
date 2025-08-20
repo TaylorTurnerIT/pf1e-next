@@ -1,7 +1,7 @@
 _id: pF1B9lqYMsFF7mie
 _key: '!items!pF1B9lqYMsFF7mie'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Entropic
 system:
@@ -36,10 +36,10 @@ system:
       Dice</strong></p></td><td><p><strong>Resist Acid and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/lawful</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/lawful</p></td></tr></tbody></table>
   eres:
-    - amount: 5
+    - formula: '5'
       types:
         - acid
-    - amount: 5
+    - formula: '5'
       types:
         - fire
   links:

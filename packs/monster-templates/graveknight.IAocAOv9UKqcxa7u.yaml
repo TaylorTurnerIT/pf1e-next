@@ -1,7 +1,7 @@
 _id: IAocAOv9UKqcxa7u
 _key: '!items!IAocAOv9UKqcxa7u'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Graveknight
 system:
@@ -118,7 +118,7 @@ system:
     - cold
     - electric
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - magic
   links:

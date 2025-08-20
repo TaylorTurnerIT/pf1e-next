@@ -1,7 +1,7 @@
 _id: honQfTrmEEvFQ3hp
 _key: '!items!honQfTrmEEvFQ3hp'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich
 system:
@@ -111,10 +111,10 @@ system:
     - cold
     - electric
   dr:
-    - amount: 15
+    - formula: '15'
       types:
         - bludgeoning
-    - amount: 15
+    - formula: '15'
       types:
         - magic
   links:

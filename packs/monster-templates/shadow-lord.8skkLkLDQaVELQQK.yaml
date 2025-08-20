@@ -1,7 +1,7 @@
 _id: 8skkLkLDQaVELQQK
 _key: '!items!8skkLkLDQaVELQQK'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Lord
 system:
@@ -72,14 +72,14 @@ system:
       +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8 racial bonus
       on all Stealth checks.</p>
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - magic
   eres:
-    - amount: 15
+    - formula: '15'
       types:
         - cold
-    - amount: 15
+    - formula: '15'
       types:
         - electric
   links:

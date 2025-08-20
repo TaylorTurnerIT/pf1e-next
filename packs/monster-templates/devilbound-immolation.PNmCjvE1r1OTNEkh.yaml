@@ -1,7 +1,7 @@
 _id: PNmCjvE1r1OTNEkh
 _key: '!items!PNmCjvE1r1OTNEkh'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Immolation)
 system:
@@ -85,7 +85,7 @@ system:
       pit fiend</p></td><td colspan="6"><p>+2 to any three different ability
       scores</p></td></tr></tbody></table>
   eres:
-    - amount: 30
+    - formula: '30'
       types:
         - fire
   links:

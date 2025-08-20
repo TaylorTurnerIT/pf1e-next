@@ -1,7 +1,7 @@
 _id: GSHBFW0jtaRf5Kjv
 _key: '!items!GSHBFW0jtaRf5Kjv'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummy Lord
 system:
@@ -131,7 +131,7 @@ system:
     - cold
     - electric
   dr:
-    - amount: 10
+    - formula: '10'
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq

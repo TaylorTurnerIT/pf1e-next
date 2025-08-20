@@ -1,7 +1,7 @@
 _id: AqTrfwmoBJUsVnNq
 _key: '!items!AqTrfwmoBJUsVnNq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Juju Zombie
 system:
@@ -85,14 +85,14 @@ system:
     - cold
     - electric
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - magic
-    - amount: 5
+    - formula: '5'
       types:
         - slashing
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - fire
   links:

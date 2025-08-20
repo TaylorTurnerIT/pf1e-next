@@ -1,7 +1,7 @@
 _id: STjPrfTnTtkpYRI1
 _key: '!items!STjPrfTnTtkpYRI1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Alter Ego
 system:
@@ -79,8 +79,7 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.vUgD8OJ9fAMalD3d
       inline=true]</p></li></ul>
   dr:
-    - amount: 5
-      operator: true
+    - formula: '5'
       types:
         - adamantine
   links:

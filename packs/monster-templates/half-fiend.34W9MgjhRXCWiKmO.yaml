@@ -1,7 +1,7 @@
 _id: 34W9MgjhRXCWiKmO
 _key: '!items!34W9MgjhRXCWiKmO'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Fiend
 system:
@@ -97,20 +97,20 @@ system:
       skill points per racial HD equal to 6 + Int mod. Racial class skills are
       unchanged, and class level skill ranks are unaffected.</p>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - magic
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - acid
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
-    - amount: 10
+    - formula: '10'
       types:
         - fire
   inherited: true

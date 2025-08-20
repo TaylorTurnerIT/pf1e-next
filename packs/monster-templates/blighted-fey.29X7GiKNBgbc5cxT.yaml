@@ -1,7 +1,7 @@
 _id: 29X7GiKNBgbc5cxT
 _key: '!items!29X7GiKNBgbc5cxT'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Blighted Fey
 system:
@@ -92,17 +92,17 @@ system:
       feat.</p><p><strong>Skills:</strong> A blighted fey gains a +2 racial
       bonus on Knowledge (nature), Perception, and Stealth checks.</p>
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - coldIron
-    - amount: 10
+    - formula: '10'
       types:
         - good
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
   links:

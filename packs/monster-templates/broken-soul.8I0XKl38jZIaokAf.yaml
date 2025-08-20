@@ -1,7 +1,7 @@
 _id: 8I0XKl38jZIaokAf
 _key: '!items!8I0XKl38jZIaokAf'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Broken Soul
 system:
@@ -122,21 +122,21 @@ system:
       Concentration checks because of its constant
       pain.</p><p><strong>Organization:</strong> Solitary.</p>
   dr:
-    - amount: 5
+    - formula: '5'
   eres:
-    - amount: 5
+    - formula: '5'
       types:
         - acid
-    - amount: 5
+    - formula: '5'
       types:
         - cold
-    - amount: 5
+    - formula: '5'
       types:
         - electric
-    - amount: 5
+    - formula: '5'
       types:
         - fire
-    - amount: 5
+    - formula: '5'
       types:
         - sonic
   links:

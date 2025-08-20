@@ -1,7 +1,7 @@
 _id: FFZV078TgqxA5GvX
 _key: '!items!FFZV078TgqxA5GvX'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampire
 system:
@@ -143,17 +143,17 @@ system:
       @UUID[Compendium.pf1.feats.Item.0bZf3SDkvVOe2ujH], and
       @UUID[Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq] as bonus feats.</p>
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - magic
-    - amount: 10
+    - formula: '10'
       types:
         - alchemicalSilver
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
   links:

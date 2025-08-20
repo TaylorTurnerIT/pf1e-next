@@ -1,7 +1,7 @@
 _id: 055IbpMbY3yfbwPb
 _key: '!items!055IbpMbY3yfbwPb'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Exoskeleton
 system:
@@ -115,7 +115,7 @@ system:
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.tMpw0Jcn5d3jmmWc
       inline=true]</p></li></ul>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - bludgeoning
   links:

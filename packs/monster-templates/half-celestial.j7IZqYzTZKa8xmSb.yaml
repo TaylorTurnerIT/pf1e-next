@@ -1,7 +1,7 @@
 _id: j7IZqYzTZKa8xmSb
 _key: '!items!j7IZqYzTZKa8xmSb'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Celestial
 system:
@@ -105,17 +105,17 @@ system:
       modifier. Racial class skills are unchanged from the base creature's.
       Skill ranks from class levels are unaffected.</p>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - magic
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - acid
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
   inherited: true

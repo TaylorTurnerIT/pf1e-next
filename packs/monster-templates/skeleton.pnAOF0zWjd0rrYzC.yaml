@@ -1,7 +1,7 @@
 _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeleton
 system:
@@ -118,7 +118,7 @@ system:
   di:
     - cold
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - bludgeoning
   links:

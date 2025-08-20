@@ -1,7 +1,7 @@
 _id: 0EQrL4heBcvh7TUk
 _key: '!items!0EQrL4heBcvh7TUk'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Animal Lord
 system:
@@ -152,7 +152,7 @@ system:
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.uh1AGvs2abnp9ANR
       inline=true]</p></li></ul>
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - alchemicalSilver
   inherited: true

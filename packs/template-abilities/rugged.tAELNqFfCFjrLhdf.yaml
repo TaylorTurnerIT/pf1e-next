@@ -1,7 +1,7 @@
 _id: tAELNqFfCFjrLhdf
 _key: '!items!tAELNqFfCFjrLhdf'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 0y2cgobZNfa9N8ms
 img: icons/skills/wounds/injury-stitched-flesh-red.webp
 name: Rugged
@@ -10,7 +10,7 @@ system:
   description:
     value: <p>The mutant has DR 5/—.</p>
   dr:
-    - amount: 5
+    - formula: '5'
   sources:
     - id: PZO1133
       pages: '181'

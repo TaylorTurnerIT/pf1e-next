@@ -1,7 +1,7 @@
 _id: kCnCPAaNfB0HPheV
 _key: '!items!kCnCPAaNfB0HPheV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vahana
 system:
@@ -91,20 +91,20 @@ system:
       base creature as follows: Str +4, Dex +4, Con +4, Int +10, Wis +2, Cha
       +2.</p>
   dr:
-    - amount: 10
+    - formula: '10'
       types:
         - magic
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - acid
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
-    - amount: 10
+    - formula: '10'
       types:
         - fire
   links:

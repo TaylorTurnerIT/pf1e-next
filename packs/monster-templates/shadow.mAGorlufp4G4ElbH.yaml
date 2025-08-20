@@ -1,7 +1,7 @@
 _id: mAGorlufp4G4ElbH
 _key: '!items!mAGorlufp4G4ElbH'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow
 system:
@@ -35,10 +35,10 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.RJiH37Y3Ckb2O9yx
       inline=true]</p></li></ul>
   eres:
-    - amount: 5
+    - formula: '5'
       types:
         - cold
-    - amount: 5
+    - formula: '5'
       types:
         - electric
   inherited: true

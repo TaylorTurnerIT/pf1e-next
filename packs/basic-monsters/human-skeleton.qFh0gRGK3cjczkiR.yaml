@@ -1,7 +1,7 @@
 _id: qFh0gRGK3cjczkiR
 _key: '!actors!qFh0gRGK3cjczkiR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/red_28.jpg
 items:
   - _id: wPinYpTszEQlBdwQ
@@ -467,7 +467,7 @@ system:
       - cold
       - nonlethal
     dr:
-      - amount: 5
+      - formula: '5'
         types:
           - bludgeoning
     senses:

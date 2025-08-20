@@ -1,7 +1,7 @@
 _id: aTUEmCxUcbdAqgRO
 _key: '!items!aTUEmCxUcbdAqgRO'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Creature
 system:
@@ -142,14 +142,14 @@ system:
       skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
       well as any languages spoken by the base creature.</p>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - coldIron
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - electric
   inherited: true

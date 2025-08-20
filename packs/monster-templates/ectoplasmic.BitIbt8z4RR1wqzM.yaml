@@ -1,7 +1,7 @@
 _id: BitIbt8z4RR1wqzM
 _key: '!items!BitIbt8z4RR1wqzM'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ectoplasmic
 system:
@@ -144,7 +144,7 @@ system:
       ability:</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.hHILPC00xJsM9jhm
       inline=true]</p></li></ul>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - slashing
   links:

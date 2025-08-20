@@ -1,7 +1,7 @@
 _id: 3N4wtjtVH8MFA5aI
 _key: '!items!3N4wtjtVH8MFA5aI'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Penanggalen
 system:
@@ -143,14 +143,14 @@ system:
       quality.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZMuovlXYwwZkXpzt
       inline=true]</p></li></ul>
   dr:
-    - amount: 5
+    - formula: '5'
       types:
         - slashing
   eres:
-    - amount: 10
+    - formula: '10'
       types:
         - cold
-    - amount: 10
+    - formula: '10'
       types:
         - fire
   links:

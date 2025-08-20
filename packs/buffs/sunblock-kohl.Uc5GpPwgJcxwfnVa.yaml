@@ -13,8 +13,8 @@ system:
         blind.
   description:
     value: >-
-      <p>Grants +[[2]] circumstance bonus on saves against light-based effects that
-      would dazzle or blind as per
+      <p>Grants +[[2]] circumstance bonus on saves against light-based effects
+      that would dazzle or blind as per
       @UUID[Compendium.pf1.items.Item.Pg5aON2QSqZB9aYj]</p>
   duration:
     end: turnStart

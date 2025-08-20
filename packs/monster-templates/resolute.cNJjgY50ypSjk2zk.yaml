@@ -1,7 +1,7 @@
 _id: cNJjgY50ypSjk2zk
 _key: '!items!cNJjgY50ypSjk2zk'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Resolute
 system:
@@ -31,13 +31,13 @@ system:
       Dice</strong></p></td><td><p><strong>Resist Acid, Cold, and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/chaotic</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/chaotic</p></td></tr></tbody></table>
   eres:
-    - amount: 5
+    - formula: '5'
       types:
         - acid
-    - amount: 5
+    - formula: '5'
       types:
         - cold
-    - amount: 5
+    - formula: '5'
       types:
         - fire
   links:
