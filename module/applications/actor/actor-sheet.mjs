@@ -1,14 +1,7 @@
-import { ActorTraitSelector } from "@app/trait-selector.mjs";
-import { DamageResistanceSelector } from "@app/damage-resistance-selector.mjs";
-import { ActorRestDialog } from "./actor-rest.mjs";
-import { PointBuyCalculator } from "@app/point-buy-calculator.mjs";
-import { Widget_ItemPicker } from "@app/item-picker.mjs";
 import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
-
-/** @import {AbilityScoreData} from "@documents/actor/actor.d.ts" */
 
 /**
  * Extend the basic ActorSheet class to do all the PF things!
@@ -16,6 +9,8 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  */
 export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _warnedAppV1 = true; // TODO: We know
+
+  #controller;
 
   /**
    * Track the set of item filters which are applied
@@ -75,12 +70,58 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   _activeEdits = {};
 
+  #ACTIONS;
+
   /**
    * Which fields to track edits for
    *
    * @internal
    */
   static EDIT_TRACKING = ["system.details.biography.value", "system.details.notes.value"];
+
+  constructor(...args) {
+    super(...args);
+
+    this._initializeActions();
+  }
+
+  /**
+   * @internal
+   * @todo Remove with AppV2 conversion
+   */
+  _initializeActions() {
+    const actions = {};
+
+    for (const cls of this.constructor.inheritanceChain()) {
+      if (!Object.hasOwn(cls, "ACTIONS")) continue;
+
+      for (const [key, value] of Object.entries(cls.ACTIONS)) {
+        if (!value) throw new Error(`Action missing handler: ${key}`);
+        actions[key] = value;
+      }
+    }
+
+    this.#ACTIONS = actions;
+  }
+
+  /**
+   * @todo Remove with AppV2 conversion
+   */
+  static BASE_APPLICATION = this;
+
+  /**
+   * Copy of AppV2 function
+   *
+   * @todo Remove with AppV2 conversion
+   */
+  static *inheritanceChain() {
+    let cls = this;
+    while (cls) {
+      yield cls;
+      if (cls === this.BASE_APPLICATION) return;
+      cls = Reflect.getPrototypeOf(cls);
+    }
+  }
 
   /** @override */
   static get defaultOptions() {
@@ -131,6 +172,86 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
   }
 
+  /**
+   * Temporary action mapping until AppV2 conversion.
+   *
+   * @internal
+   * @experimental
+   */
+  static ACTIONS = {
+    __proto__: null, // Evict JS prototype inheritance
+
+    // Sheet
+    toggleFilter: this._onToggleFilter,
+    toggleItemSummary: this._onItemSummary,
+
+    // Actor
+    rollSave: this._onRollSavingThrow,
+    rollInit: this._onRollInitiative,
+    rollAbility: this._onRollAbilityTest,
+    rollBAB: this._onRollBAB,
+    useGenericAttack: this._onUseGenericAttack,
+
+    selectAlignment: this._onSelectAlignment,
+
+    defensesCard: this._onDefensesCard,
+
+    // Classes
+    levelUp: this._onLevelUp,
+
+    // Items
+    useItem: this._onUseItem,
+    editItem: this._onEditItem,
+    createItem: this._onCreateItem,
+    deleteItem: this._onDeleteItem,
+    giveItem: this._onGiveItem,
+    splitItem: this._onSplitItemStack,
+    dupeItem: this._onDuplicateItem,
+
+    adjustQuantity: this._onAdjustItemQuantity,
+
+    equipItem: this._onEquipItem,
+    carryItem: this._onCarryItem,
+
+    displayItemCard: this._onItemCard,
+
+    toggleIdentified: this._onToggleIdentified,
+
+    // Currency
+    convertCurrency: this._onConvertCurrency,
+
+    // Skills
+    rollSkill: this._onRollSkill,
+
+    createSkill: this._onCreateSkill,
+    createSubSkill: this._onCreateSubSkill,
+    editSkill: this._onEditSkill,
+    deleteSkill: this._onDeleteSkill,
+
+    toggleLock: this._onToggleSkillLock,
+
+    // Conditions
+    toggleCondition: this._onToggleCondition,
+    editCondition: this._onEditCondition,
+
+    // Magic
+    rollCasterLevel: this._onRollCasterLevel,
+    rollConcentration: this._onRollConcentration,
+    togglePrepared: this._onTogglePrepared,
+    spellConfig: this._onToggleSpellConfig,
+
+    // Traits
+    editSenses: this._onSensesSelector,
+    editTraits: this._onTraitSelector,
+    editResistances: this._onResistanceSelector,
+
+    // Tools
+    rest: this._onRest,
+    pointBuy: this._onPointBuyCalculator,
+    journal: this._onOpenJournal,
+    browse: this._onCompendiumBrowser,
+  };
+
   get currentPrimaryTab() {
     return this._tabs.find((t) => t.group === "primary")?.active || null;
   }
@@ -145,6 +266,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   async close(options) {
     for (const sf of Object.values(this.#searchFilters)) sf.unbind();
     this.#searchFilters = {};
+
+    this.#controller?.abort();
 
     return super.close(options);
   }
@@ -979,16 +1102,41 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Activate event listeners using the prepared sheet HTML
    *
-   * @param {JQuery} html The prepared HTML object ready to be rendered into the DOM
+   * @param {JQuery<HTMLElement>} jq The prepared HTML object ready to be rendered into the DOM
    */
-  activateListeners(html) {
-    super.activateListeners(html);
+  activateListeners(jq) {
+    super.activateListeners(jq);
+
+    this.#resetPending();
+
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
+    const editable = this.isEditable;
 
     const system = this.actor.system;
-    const source = this.actor._source.system;
 
-    const dom = html[0];
-    const qdrIn = dom.querySelector(".tab.attributes .quadruped input");
+    const html = jq[0];
+
+    // Generic listeners
+    html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("contextmenu", this.#onContext.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
+
+    html.addEventListener("pointerenter", this._onPointerEnter.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+    html.addEventListener("pointerleave", this._onPointerLeave.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+
+    // TODO: Make this trinary generic
+    const qdrIn = html.querySelector(".tab.attributes .quadruped input");
     if (qdrIn) {
       const qdr = system.attributes?.quadruped ?? false;
       const rqdr = this.actor.race?.system.quadruped ?? false;
@@ -996,12 +1144,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Activate Item Filters
-    const filterLists = html.find(".filter-list");
-    filterLists.each(this._initializeFilterItemList.bind(this));
-    filterLists.on("click", ".filter-rule", this._onToggleFilter.bind(this));
+    const filterLists = html.querySelectorAll(".filter-list");
+    for (const el of filterLists) {
+      this._initializeFilterItemList(el);
+    }
 
     // Search boxes
-    for (const searchInput of html[0].querySelectorAll("input[type='search']")) {
+    for (const searchInput of html.querySelectorAll("input[type='search']")) {
       const tab = searchInput.closest(".tab");
       const tabId = tab.dataset.tab;
       if (!this.#searchFilters[tabId]) {
@@ -1015,281 +1164,390 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       this.#searchFilters[tabId].bind(tab);
     }
 
-    // Item summaries
-    html.find(".item .item-name").click((event) => this._onItemSummary(event));
+    // Disable span inputs
+    if (!editable) {
+      for (const el of html.querySelectorAll("span.text-box")) {
+        el.classList.add("readonly");
+      }
+    }
+  }
 
-    // Allow opening items even if the sheet isn't editable.
+  /**
+   * Click handler
+   *
+   * @param {PointerEvent} event
+   */
+  #onClick(event) {
+    const button = event.target.closest("[data-action]");
 
-    // General items
-    html.find(".item-edit").on("click", this._onItemEdit.bind(this));
-    // General items (right click)
-    html.find(".item .item-name").contextmenu(this._onItemEdit.bind(this));
-    // Quick items (right click)
-    html.find(".quick-actions li").contextmenu(this._onItemEdit.bind(this));
-    // Race item special right-click handler
-    html.find(".race.item").contextmenu(this._onItemEdit.bind(this));
+    if (this.element[0].contains(button)) {
+      this._onClickAction(event, button);
+    } else {
+      this._onClick(event, event.target);
+    }
+  }
 
-    // Spellbook config toggle
-    html.find("a.hide-show").click(this._hideShowElement.bind(this));
-
-    // Open skill compendium entry
-    html.find("a.compendium-entry").click(this._onOpenCompendiumEntry.bind(this));
-
-    // Open compendium browser
-    html.find('a[data-action="browse"]').click(this._onOpenCompendiumBrowser.bind(this));
-
-    html
-      // "pointerenter" would be better, but Foundry tooltip behaves unpredictably with it.
-      .on("pointerover", "[data-tooltip-extended]", this._activateExtendedTooltip.bind(this))
-      .on("pointerleave", "[data-tooltip-extended]", () => game.tooltip.deactivate());
-
-    // Everything below here is only needed if the sheet is editable
-    if (!this.isEditable) {
-      html.find("span.text-box").addClass("readonly");
-      return;
+  /**
+   * Handle action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Action element
+   * @returns {boolean} - true if handler was found, false otherwise.
+   * @throws {Error}
+   */
+  _onClickAction(event, target) {
+    const fn = this.#ACTIONS[target.dataset.action];
+    if (!fn) {
+      throw new Error(`Action not found: ${target.dataset.action}`);
     }
 
-    // Add general text box (span) handler
-    html.find("span.text-box.direct").on("click", (event) => {
-      this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
-    });
+    fn.call(this, event, target);
+    return true;
+  }
 
-    // Select the whole text on click
-    html.find(".select-on-click").click(this._selectOnClick.bind(this));
+  /**
+   * Non-action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Click target
+   * @returns {boolean} - True if the click was handled, false otherwise
+   */
+  _onClick(event, target) {
+    switch (target.tagName) {
+      // <input> handler
+      case "INPUT": {
+        // Select the whole text on click
+        if (target.classList.contains("select-on-click")) {
+          target.select();
+          return true;
+        }
+        return false;
+      }
+      // <span> handler
+      case "SPAN": {
+        // Originally matched span.text-box.value, simplified here
+        if ((target.dataset.for || target.hasAttribute("name")) && target.classList.contains("text-box")) {
+          // TODO: Remove callback use?
+          this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
+          return true;
+        }
+      }
+    }
 
-    /* -------------------------------------------- */
-    /*  Abilities, Skills, Defenses and Traits
-    /* -------------------------------------------- */
+    return false;
+  }
 
-    // Ability Checks
-    html.find(".ability-name").click(this._onRollAbilityTest.bind(this));
+  /**
+   * Context handler
+   *
+   * @param {PointerEvent} event
+   */
+  #onContext(event) {
+    const target = event.target.closest("[data-context-action]");
 
-    // BAB Check
-    html.find(".attribute.bab .rollable").click(this._onRollBAB.bind(this));
+    if (this.element[0].contains(target)) {
+      if (target.classList.contains("disabled")) return;
+      this._onContextAction(event, target);
+    } else {
+      this._onContext(event, event.target);
+    }
+  }
 
-    // Generic attack weapon and CMB checks
-    html.find(".attribute.attack .rollable").click(this._onRollAttack.bind(this));
+  /**
+   * Handle right-click actions
+   *
+   * @protected
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {boolean} - True if click was handled, false otherwise.
+   */
+  _onContextAction(event, target) {
+    const fn = this.#ACTIONS[target.dataset.contextAction];
+    if (!fn) return false;
 
-    // Initiative Check
-    html.find(".attribute.initiative .rollable").click(this._onRollInitiative.bind(this));
+    fn.call(this, event, target);
 
-    // Saving Throw
-    html.find(".saving-throw .rollable").click(this._onRollSavingThrow.bind(this));
+    return true;
+  }
 
-    // Add arbitrary skill
-    html.find(".skills .skill.arbitrary .skill-create").click((ev) => this._onArbitrarySkillCreate(ev));
+  /**
+   * Non-action context clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Click target
+   * @returns {boolean} - True if this click was handled, false otherwise
+   */
+  _onContext(event, target) {
+    return false;
+  }
 
-    // Add custom skill
-    html.find(".skills .controls > .skill-create").click((ev) => this._onSkillCreate(ev));
+  /**
+   * Handle change events
+   *
+   * @param {Event} event
+   */
+  #onChange(event) {
+    const target = event.target;
 
-    // Edit skill
-    html.find(".skills .skill > .controls > .skill-edit").on("click", (ev) => this._onSkillEdit(ev));
-    // Delete custom skill
-    html.find(".skills .skill > .controls > .skill-delete").click((ev) => this._onSkillDelete(ev));
+    if (!target.name) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
 
-    // Item Action control
-    html.find(".item-actions a.item-action").click(this._itemActivationControl.bind(this));
+      this._onChange(event, target);
+    }
+  }
 
-    // Roll Skill Checks
-    html.find(".tab.skills .skill > .action.roll").click(this._onRollSkillCheck.bind(this));
+  /** @override */
+  _onChangeInput(event) {
+    if (!event.target.name) return; // Prevent submission on nameless inputs
+    super._onChangeInput(event);
+  }
 
-    // Trait Selector
-    html.find(".trait-selector").click(this._onTraitSelector.bind(this));
+  /**
+   * Nameless Change Event
+   *
+   * Handler for any change event that did not target an element with name.
+   *
+   * @abstract
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @returns {boolean} - True if the change was handled, false otherwise.
+   */
+  async _onChange(event, target) {
+    const updateTarget = target.dataset.for;
+    if (!updateTarget) return;
 
-    // Resistance Selector
-    html.find(".resistance-selector").click(this._onResistanceSelector.bind(this));
+    const [scope, id, subject] = updateTarget.split(".");
 
-    // Display defenses
-    html.find(".generic-defenses .rollable").click((ev) => {
-      ev.preventDefault();
-      this.actor.displayDefenseCard({ token: this.token });
-    });
+    if (scope === "item") {
+      const item = this.actor.items.get(id);
 
-    // Rest
-    html.find(".rest").click(this._onRest.bind(this));
-
-    // Point Buy Calculator
-    html.find("button.pointbuy-calculator").click(this._onPointBuyCalculator.bind(this));
-
-    // Alignment
-    html.find(".control.alignment").click(this._onControlAlignment.bind(this));
-
-    // Edit senses
-    html.find(".senses-selector").on("click", this._onSensesSelector.bind(this));
-
-    /* -------------------------------------------- */
-    /*  Inventory
-    /* -------------------------------------------- */
-
-    // Owned Item management
-    html.find(".item-create").on("click", (ev) => this._onItemCreate(ev));
-    html.find(".item-delete").on("click", this._onItemDelete.bind(this));
-    html.find(".item-give").on("click", this._onItemGive.bind(this));
-    html.find(".item-split:not(.disabled)").on("click", this._onItemSplit.bind(this));
-
-    // Item Rolling
-    html.find(".item .item-image").on("click", (event) => this._onItemCard(event));
-
-    // Quick add item quantity
-    html.find("a.item-control.item-quantity-add").click((ev) => {
-      this._quickChangeItemQuantity(ev, 1);
-    });
-    // Quick subtract item quantity
-    html.find("a.item-control.item-quantity-subtract").click((ev) => {
-      this._quickChangeItemQuantity(ev, -1);
-    });
-
-    // Quick (un)equip item
-    html.find(".item:not(.empty) a.item-control.item-equip").click((ev) => {
-      this._quickEquipItem(ev);
-    });
-
-    // Quick carry item
-    html.find(".item:not(.empty) a.item-control.item-carry").click((ev) => {
-      this._quickCarryItem(ev);
-    });
-
-    // Quick (un)identify item
-    html.find("a.item-control.item-identify").click((ev) => {
-      this._quickIdentifyItem(ev);
-    });
-
-    // Quick toggle item property
-    html.find("a.item-control.item-toggle-prepared").click(this._itemPreparedToggle.bind(this));
-
-    // Duplicate item
-    html.find("a.item-control.item-duplicate").click(this._duplicateItem.bind(this));
-
-    // Quick Action
-    html.find(".quick-actions li").click(this._quickAction.bind(this));
-
-    // Convert currency
-    html.find("a.convert-currency").click(this._convertCurrency.bind(this));
-
-    // Set item charges
-    html
-      .find(".item-detail.item-uses span.text-box.value")
-      .on("wheel", this._setItemUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setItemUses.bind(this));
-      });
-
-    // Dynamic tooltips
-
-    // Weight details tooltip
-    // TODO: Move to extended tooltip handling?
-    html[0].querySelectorAll(".item-list .item[data-item-id] .item-detail.item-weight").forEach((el) => {
-      el.addEventListener(
-        "pointerenter",
-        (ev) => {
-          const el0 = ev.currentTarget;
-          const item = this.actor.items.get(el0.closest("[data-item-id]").dataset.itemId);
-          const weight = item?.system.weight?.converted;
-
-          if (weight && weight.total > 0) {
-            const contents = [];
-            const quantity = item.system.quantity || 0;
-            contents.push(game.i18n.format("PF1.StackDetails.Base", { value: weight.value }));
-            if (quantity > 1)
-              contents.push(
-                game.i18n.format("PF1.StackDetails.Stack", {
-                  value: pf1.utils.limitPrecision(weight.value * quantity, 2, "floor"),
-                })
-              );
-            if (weight.contents > 0) {
-              contents.push(game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }));
-              contents.push(game.i18n.format("PF1.StackDetails.Total", { value: weight.total }));
+      switch (subject) {
+        case "active": {
+          //console.debug(`PF1 | Updating item "${item.id}" active state from`, item.activeState, "to", target.checked);
+          if (target.type === "checkbox") {
+            target.disabled = true;
+            try {
+              await item.setActive(target.checked);
+            } finally {
+              // In case update failed, reset state
+              target.disabled = false;
+              target.checked = item.activeState;
             }
-
-            const template = document.createElement("template");
-            template.innerHTML = contents.join("<br>");
-
-            game.tooltip.activate(el0, {
-              html: template.content,
-              direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
-              cssClass: "pf1",
-            });
+            return true;
           }
-        },
-        { passive: true }
+          return false;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  /** Pending events */
+  #PENDING = {
+    leave: {},
+  };
+
+  #resetPending() {
+    this.#PENDING.leave = {};
+  }
+
+  /**
+   * Wheel Handler
+   *
+   * @param {WheelEvent} event
+   */
+  #onWheel(event) {
+    if (!event.ctrlKey) return; // Require control to be held
+
+    const target = event.target;
+    if (!target.classList.contains("wheel-adjust")) return;
+
+    const { for: subject, wheelStep, min, max } = target.dataset;
+    if (!wheelStep || !subject) return;
+
+    const isInput = target.tagName === "INPUT";
+    const value = isInput ? parseFloat(target.value) : parseFloat(target.innerText);
+    if (Number.isNaN(value)) return;
+
+    const increase = -Math.sign(event.deltaY);
+    const amount = parseFloat(target.dataset.wheelStep) || 1;
+
+    const minValue = min?.length ? parseInt(min) : -Infinity;
+    const maxValue = max?.length ? parseInt(max) : Infinity;
+    const newValue = Math.clamp(value + amount * increase, minValue, maxValue);
+
+    if (isInput) {
+      target.value = newValue;
+    } else {
+      target.innerText = `${newValue}`;
+    }
+
+    if (!this.#PENDING.leave[subject]) {
+      this.#PENDING.leave[subject] = true;
+
+      target.addEventListener("pointerleave", () => this._onFinishWheelUpdate(target), {
+        passive: true,
+        once: true,
+        signal: this.#controller.signal,
+      });
+    }
+  }
+
+  static WHEEL_UPDATE_SCOPES = ["item"];
+
+  /**
+   * Finalize Wheel Update
+   *
+   * @protected
+   * @param {HTMLElement} target
+   * @returns {object|undefined} - object with wheel element info, undefined if this is not valid element
+   */
+  async _onFinishWheelUpdate(target) {
+    const updateTarget = target.dataset.for;
+    delete this.#PENDING.leave[updateTarget];
+
+    const isInput = target.tagName === "INPUT";
+
+    const value = parseInt(isInput ? target.value : target.innerText);
+    if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
+
+    // Direct update?
+    if (target.name) {
+      console.debug("PF1 | Applying direct update for", target.name, "to", value);
+      return this.actor.update({ [target.name]: value });
+    }
+
+    // Indirect update
+    const [scope, id, subject] = updateTarget.split(".");
+
+    if (!this.constructor.WHEEL_UPDATE_SCOPES.includes(scope))
+      throw new Error(`Unsupported wheel update scope: ${scope}`);
+
+    if (scope === "item") {
+      /** @type {ItemPF} */
+      const item = this.actor.items.get(id);
+      if (!item) throw new Error(`Item "${id}" not found!`);
+
+      switch (subject) {
+        case "uses":
+          //console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system.uses?.value || 0, "to", value);
+          item.addCharges(value - item.charges);
+          return;
+        case "level":
+          //console.debug(`PF1 | Updating item "${item.id}" level from`, item.system.level || 0, "to", value);
+          item.update({ "system.level": value });
+          return;
+        case "casts":
+          //console.debug(`PF1 | Updating item "${item.id}" casts from`, item.system.preparation?.value || 0, "to", value);
+          item.update({ "system.preparation.value": value });
+          return;
+        case "prepared":
+          //console.debug(`PF1 | Updating item "${item.id}" preparation from`, item.system.preparation?.max || 0, "to", value);
+          item.update({ "system.preparation.max": value });
+          return;
+        default:
+          throw new Error(`Unhandled! ${target.dataset.for}`);
+      }
+    }
+
+    // Return info, in case this was unhandled, to inheritors
+    return { scope, id, subject, value };
+  }
+
+  /**
+   * Pointer Enter event handler delegate
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
+  _onPointerEnter(event) {
+    const target = event.target;
+
+    if (target.dataset.tooltipExtended) {
+      this._onActivateExtendedTooltip(event, target);
+    } else if (target.dataset.hover) {
+      this._onActivateSimpleTooltip(event, target);
+    }
+  }
+
+  /**
+   * Pointer Leave event handler delegate
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
+  _onPointerLeave(event) {
+    const target = event.target;
+
+    if (target.dataset.tooltipExtended || target.dataset.hover) {
+      game.tooltip.deactivate();
+      return;
+    }
+  }
+
+  /**
+   * Dynamic Tooltips
+   *
+   * @experimental
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  _onActivateSimpleTooltip(event, target) {
+    // Dynamic tooltips
+    switch (target.dataset.hover) {
+      case "weight":
+        this._onWeightTooltip(event, target);
+        return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Weight Tooltips
+   *
+   * @experimental
+   * @todo Convert into extended tooltip?
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  async _onWeightTooltip(event, target) {
+    const itemId = target.closest("[data-item-id]").dataset.itemId;
+    /** @type {ItemPF} */
+    const item = this.actor.items.get(itemId);
+
+    if (!item.isPhysical) return;
+
+    const weight = item?.system.weight?.converted;
+
+    const contents = [];
+    const quantity = item.system.quantity || 0;
+    contents.push(game.i18n.format("PF1.StackDetails.Base", { value: weight.value }));
+    if (quantity > 1)
+      contents.push(
+        game.i18n.format("PF1.StackDetails.Stack", {
+          value: pf1.utils.limitPrecision(weight.value * quantity, 2, "floor"),
+        })
       );
-      el.addEventListener("pointerleave", () => game.tooltip.deactivate(), { passive: true });
+    if (weight.contents > 0) {
+      contents.push(game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }));
+      contents.push(game.i18n.format("PF1.StackDetails.Total", { value: weight.total }));
+    }
+
+    const template = document.createElement("template");
+    template.innerHTML = contents.join("<br>");
+
+    game.tooltip.activate(target, {
+      html: template.content,
+      direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
+      cssClass: "pf1",
     });
-
-    /* -------------------------------------------- */
-    /*  Classes
-    /* -------------------------------------------- */
-
-    // Level Up
-    html.find(".level-up").click(this._onLevelUp.bind(this));
-
-    /* -------------------------------------------- */
-    /*  Spells
-    /* -------------------------------------------- */
-
-    // Set specific spell's (max) uses
-    html
-      .find(".item-list .spell-uses span.text-box[data-type='amount']")
-      .on("wheel", this._setSpellUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setSpellUses.bind(this));
-      });
-    html
-      .find(".item-list .spell-uses span.text-box[data-type='max']")
-      .on("wheel", this._setMaxSpellUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setMaxSpellUses.bind(this));
-      });
-
-    // Set spell level uses for spontaneous spellbooks
-    html
-      .find(".spell-uses .spell-slots.spontaneous span.text-box")
-      .on("wheel", this._adjustActorPropertyBySpan.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
-      });
-    // Set base amount of spell uses for a given spell level
-    html.find(".spell-uses .spell-max span.text-box").on("click", (event) => {
-      this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
-    });
-
-    // Set spell point amount
-    html
-      .find(".spell-points-current .value span.text-box")
-      .on("wheel", this._adjustActorPropertyBySpan.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._adjustActorPropertyBySpan.bind(this));
-      });
-
-    html.find(".spellcasting-concentration.rollable").click(this._onRollConcentration.bind(this));
-
-    html.find(".spellcasting-cl.rollable").click(this._onRollCL.bind(this));
-
-    /* -------------------------------------------- */
-    /*  Buffs
-    /* -------------------------------------------- */
-
-    html
-      .find(".item-detail.item-active input[type='checkbox']")
-      .off("change")
-      .on("change", this._setItemActive.bind(this));
-
-    html
-      .find(".item-detail.item-level span.text-box")
-      .on("wheel", this._setBuffLevel.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setBuffLevel.bind(this));
-      });
-
-    // Toggle condition
-    html.find(".condition .checkbox").click(this._onToggleCondition.bind(this));
-    html.find(".condition .checkbox").on("contextmenu", this._onEditCondition.bind(this));
-
-    /* -------------------------------------------- */
-    /*  Skills
-    /* -------------------------------------------- */
-
-    html.find(".skill-lock-button").on("click", this._onToggleSkillLock.bind(this));
   }
 
   /**
@@ -1298,11 +1556,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Async to reduce UX impact.
    *
    * @private
+   * @param target
    * @param {Event} event
    */
-  async _activateExtendedTooltip(event) {
-    const el = event.currentTarget;
-    const id = el.dataset.tooltipExtended;
+  async _onActivateExtendedTooltip(event, target) {
+    const id = target.dataset.tooltipExtended;
     if (!id) return;
 
     const context = { actor: this.actor, bonusTypes: pf1.config.bonusTypes, config: pf1.config };
@@ -1313,10 +1571,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (
       !(
         context.header ||
-        context?.paths?.length > 0 ||
-        context?.sources?.length > 0 ||
-        context?.details?.length > 0 ||
-        context?.notes?.length > 0
+        context.paths?.length > 0 ||
+        context.sources?.length > 0 ||
+        context.details?.length > 0 ||
+        context.notes?.length > 0
       )
     )
       return;
@@ -1333,10 +1591,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     Hooks.callAll("renderPF1ExtendedTooltip", this, id, template);
 
-    game.tooltip.activate(el, {
+    game.tooltip.activate(target, {
       html: template.content,
       cssClass: "pf1 extended",
-      direction: el.dataset.tooltipDirection || undefined,
+      direction: target.dataset.tooltipDirection || undefined,
     });
   }
 
@@ -2475,111 +2733,212 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /* -------------------------------------------- */
 
   /**
+   * Handle <span> input
+   *
    * @protected
-   * @param {Event} event - Triggering event
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target
    * @param {Function} callback - Submission handler
-   * @param {number} displayValue - An alternate value to fill in the input field
+   * @returns {*}
    */
-  _onSpanTextInput(event, callback, displayValue = null) {
-    const el = event.target;
-    const parent = el.parentElement;
+  _onSpanTextInput(event, target, callback) {
+    if (!this.isEditable) return false;
 
-    const isNumber = el.dataset.dtype === "Number" || el.type === "number";
+    const parent = target.parentElement;
+
+    const isNumber = target.dataset.dtype === "Number" || target.type === "number";
+    const allowNull = target.classList.contains("allow-null");
+
+    const name = target.getAttribute("name"); // span has no .name attribute even if name="" is used
+    const isDirect = !!name;
 
     // Replace span element with an input (text) element
     const newEl = document.createElement("INPUT");
     newEl.type = "text";
+
     // Copy data props
-    for (const [key, value] of Object.entries(el.dataset)) {
+    for (const [key, value] of Object.entries(target.dataset)) {
       newEl.dataset[key] = value;
+    }
+
+    if (target.classList.contains("wheel-adjust")) {
+      newEl.classList.add("wheel-adjust");
     }
 
     if (isNumber) newEl.size = 12; // HTML defaults to 20
 
-    const noCap = el.classList.contains("no-value-cap");
-    const name = el.getAttribute("name"); // span has no .name attribute even if name="" is used
+    const noCap = target.classList.contains("no-value-cap");
 
     let prevValue = 0,
       maxValue;
 
     if (name) {
-      newEl.setAttribute("name", name);
-      prevValue = displayValue || foundry.utils.getProperty(this.actor, name) || 0;
+      const userValue = target.dataset.userValue !== undefined ? parseFloat(target.dataset.userValue) : undefined;
+
+      newEl.name = name;
+      prevValue = userValue ?? foundry.utils.getProperty(this.actor, name);
+      if (!allowNull) prevValue ??= 0;
+
       if (name.endsWith(".value") && !noCap && isNumber) {
         const maxName = name.replace(/\.value$/, ".max");
         maxValue = foundry.utils.getProperty(this.actor, maxName);
       }
     } else {
-      if (!el.classList.contains("placeholder")) {
-        prevValue = isNumber ? parseFloat(el.innerText || "0") : el.innerText || "";
+      if (!target.classList.contains("placeholder")) {
+        if (isDirect) prevValue = foundry.utils.getProperty(this.actor, name);
+        if (isNumber) prevValue = parseFloat(target.innerText || "0");
+        else prevValue = target.innerText || "";
       }
     }
 
-    // Add constraints if they exist
-    if (el.dataset.min) newEl.min = el.dataset.min;
-    if (el.dataset.step) newEl.step = el.dataset.step;
-    if (el.dataset.max) newEl.max = el.dataset.max;
-
+    let initial;
     // Set value of new input element
-    newEl.value = `${prevValue || 0}`;
+    if (allowNull && prevValue === null) {
+      initial = "";
+      newEl.value = "";
+    } else {
+      initial = `${prevValue || 0}`;
+      newEl.value = initial;
+    }
 
     // Toggle classes
     const forbiddenClasses = ["placeholder", "direct", "allow-relative"];
-    for (const cls of el.classList) {
+    for (const cls of target.classList) {
       if (!forbiddenClasses.includes(cls)) newEl.classList.add(cls);
     }
 
-    const allowRelative = el.classList.contains("allow-relative"),
-      clearValue = isNumber ? parseFloat(el.dataset.clearValue || "0") : "";
+    const allowRelative = target.classList.contains("allow-relative"),
+      clearValue = isNumber ? parseFloat(target.dataset.clearValue || "0") : "";
 
     // Replace span with input element
-    parent.replaceChild(newEl, el);
+    parent.replaceChild(newEl, target);
 
-    let changed;
-    newEl.addEventListener(
-      "change",
-      (event) => {
-        event.preventDefault();
-        event.stopPropagation(); // Prevent Foundry acting on this
-        changed = true;
+    let changed = false;
 
-        let newValue;
-        if (allowRelative) {
-          newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
-          newEl.value = newValue;
-        } else {
-          newValue = parseFloat(newEl.value || "0");
+    function resetSpanInput() {
+      // console.debug("PF1 | Cancelling <span> edit, resetting element.");
+      parent.replaceChild(target, newEl);
+      // Cleanup
+      newEl.removeEventListener("change", changeHandler);
+      newEl.removeEventListener("focusout", focusOutHandler);
+      newEl.remove();
+    }
+
+    function submitValue(event) {
+      let newValue;
+      if (allowNull && newEl.value.length === 0) newValue = null;
+      else if (allowRelative) {
+        newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
+        newEl.value = newValue;
+      } else {
+        newValue = parseFloat(newEl.value || "0");
+      }
+
+      // Reset if nothing changed
+      if (newEl.value === initial) {
+        resetSpanInput();
+      }
+      // Pass it to callback
+      else {
+        newEl.disabled = true;
+        try {
+          callback(event, newEl, newValue);
+        } catch (err) {
+          console.error("Error handling user input\n", err, "\n", target);
+          resetSpanInput();
         }
+      }
+    }
 
-        // Reset if nothing changed
-        if (newValue === prevValue) {
-          parent.replaceChild(el, newEl);
-        }
-        // Pass it to callback
-        else {
-          newEl.readOnly = true;
-          callback(event, el);
-        }
-      },
-      { once: true }
-    );
+    function changeHandler(event) {
+      event.preventDefault();
+      changed = true;
+      submitValue(event);
+    }
 
-    newEl.addEventListener(
-      "focusout",
-      (event) => {
-        if (changed) return;
+    function focusOutHandler(event) {
+      if (changed) return;
+      changed = true;
+      submitValue(event);
+    }
 
-        const newValue = parseFloat(newEl.value || "0");
-        if (newValue === prevValue) {
-          parent.replaceChild(el, newEl);
-        }
-      },
-      { passive: true, once: true }
-    );
+    newEl.addEventListener("change", changeHandler, { once: true, signal: this.#controller.signal });
+    newEl.addEventListener("focusout", focusOutHandler, { passive: true, once: true, signal: this.#controller.signal });
 
     // Select text inside new element
     newEl.focus();
     newEl.select();
+  }
+
+  /**
+   * Submit <span> input value
+   *
+   * @internal
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @param {*} [newValue]
+   * @returns {Promise<void>}
+   * @throws {Error}
+   */
+  _commitSpanTextInputValue(event, target, newValue) {
+    const isInput = target.tagName === "INPUT";
+
+    let value,
+      str = target.value;
+    if (newValue !== undefined) {
+      value = newValue;
+    } else {
+      if (isInput) value = target.value;
+      else value = target.innerText;
+      str = value;
+
+      if (target.type === "number" || target.dataset.dtype === "Number") {
+        value = parseFloat(value);
+      }
+    }
+
+    // Direct update
+    if (target.name) {
+      value = this._preCommitSpanTextValue(target.name, value, str);
+      return this.actor.update({ [target.name]: value });
+    }
+
+    // Indirect update
+    const [scope, id, subject] = target.dataset.for.split(".");
+    if (scope !== "item") throw new Error(`Unsupported update scope: ${scope}`);
+
+    /** @type {ItemPF} */
+    const item = this.actor.items.get(id);
+
+    // Shortcut for charges
+    if (subject === "uses") {
+      return item.addCharges(value - item.charges);
+    }
+
+    // Handle other indirections
+    const paths = {
+      level: "system.level",
+      casts: "system.preparation.value",
+      prepared: "system.preparation.max",
+    };
+
+    const name = paths[subject];
+    if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
+
+    return item.update({ [name]: value });
+  }
+
+  /**
+   * Alter span text value before committing.
+   *
+   * @protected
+   * @param {string} name - Update path
+   * @param {number} value - Numeric value
+   * @param {string} str - Original string from input
+   * @returns {*}
+   */
+  _preCommitSpanTextValue(name, value, str) {
+    return value;
   }
 
   /**
@@ -2652,10 +3011,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Initialize Item list filters by activating the set of filters which are currently applied
    *
    * @private
-   * @param _i
    * @param {HTMLElement} ul
    */
-  _initializeFilterItemList(_i, ul) {
+  _initializeFilterItemList(ul) {
     const filters = ul.querySelectorAll(".filter-rule");
     for (const li of filters) {
       const set = (this._filters.sections[li.dataset.category] ??= new Set());
@@ -2667,277 +3025,135 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /*  Event Listeners and Handlers                */
   /* -------------------------------------------- */
 
-  async _onRest(event) {
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onRest(event, target) {
     event.preventDefault();
 
     const skipDialog = pf1.documents.settings.getSkipActionPrompt();
     if (skipDialog) {
-      const button = event.currentTarget;
-      button.disabled = true;
+      target.disabled = true;
       try {
         await this.actor.performRest({ verbose: true });
       } finally {
-        button.disabled = false;
+        target.disabled = false;
       }
     } else {
-      const app = Object.values(this.actor.apps).find((app) => app instanceof ActorRestDialog);
-      if (app) {
-        app.render(true);
-        app.bringToFront();
-      } else new ActorRestDialog({ document: this.actor }).render({ force: true });
+      let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.actor.ActorRestDialog);
+      app ??= new pf1.applications.actor.ActorRestDialog({ document: this.actor });
+      app.render({ force: true, focus: true });
     }
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Handle rolling of an item from the Actor sheet, obtaining the Item instance and dispatching to it's roll method
+   * Handle displaying an item card.
    *
-   * @param event
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onItemCard(event) {
+  static _onItemCard(event, target) {
     event.preventDefault();
     event.stopPropagation();
 
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+
     const item = this.actor.items.get(itemId);
 
-    if (item == null) return;
     return item.displayCard(undefined, { token: this.token });
   }
 
-  _mouseWheelAdd(event, el) {
-    const isInput = el.tagName === "INPUT";
-    const { originalEvent } = event;
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onToggleSpellConfig(event, target) {
+    event.preventDefault();
 
-    if (originalEvent && originalEvent instanceof WheelEvent && originalEvent.ctrlKey) {
-      event.preventDefault();
-      const value = (isInput ? parseFloat(el.value) : parseFloat(el.innerText)) || 0;
-      if (Number.isNaN(value)) return;
+    /** @type {HTMLElement} */
+    const configEl = target.closest(".tab").querySelector(`.${target.dataset.for}`);
 
-      const increase = -Math.sign(originalEvent.deltaY);
-      const amount = parseFloat(el.dataset.wheelStep) || 1;
+    const toggleCss = "collapsed";
 
-      if (isInput) {
-        el.value = value + amount * increase;
-      } else {
-        el.innerText = (value + amount * increase).toString();
-      }
-    }
-  }
+    if (configEl.classList.contains(toggleCss)) {
+      this._hiddenElems[target.dataset.for] = false;
 
-  _setItemUses(event) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-
-    this._mouseWheelAdd(event, el);
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", this._commitItemUsesBound, { passive: true, once: true });
+      pf1.utils.dom.slideDown(configEl, { removeClass: toggleCss });
     } else {
-      this._commitItemUses(event);
+      this._hiddenElems[target.dataset.for] = true;
+
+      pf1.utils.dom.slideUp(configEl, { addClass: toggleCss });
     }
   }
 
   /**
-   * Commit changes from {@link _setItemUses}
-   *
-   * @internal
-   * @param {Event} event
-   * @returns {Promise}
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _commitItemUses(event) {
-    const el = event.currentTarget;
-    /** @type {string} */
-    const itemId = el.closest(".item").dataset.itemId;
-    /** @type {ItemPF} */
-    const item = this.actor.items.get(itemId);
-
-    const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-
-    return item.addCharges(value - item.charges);
-  }
-  _commitItemUsesBound = this._commitItemUses.bind(this); // To avoid multiple anonymous function registrations
-
-  _setSpellUses(event) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
-    const item = this.actor.items.get(itemId);
-
-    this._mouseWheelAdd(event, el);
-
-    const prevValue = item.system.preparation?.value ?? 0;
-    const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-
-    this.setItemUpdate(item.id, "system.preparation.value", value);
-    if (prevValue < value) {
-      const maxValue = item.system.preparation.max ?? 0;
-      this.setItemUpdate(item.id, "system.preparation.max", Math.max(maxValue, value));
-    }
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
-    } else this._updateItems();
-  }
-
-  _setMaxSpellUses(event) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-    const itemId = el.closest(".item").dataset.itemId;
-    const item = this.actor.items.get(itemId);
-
-    this._mouseWheelAdd(event, el);
-
-    const prevValue = item.system.preparation?.max ?? 0;
-    const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-    this.setItemUpdate(item.id, "system.preparation.max", Math.max(0, value));
-    if (prevValue > value) {
-      const curValue = item.system.preparation.value ?? 0;
-      this.setItemUpdate(item.id, "system.preparation.value", Math.min(curValue, value));
-    }
-    if (value < 0) {
-      el.tagName === "INPUT" ? (el.value = 0) : (el.innerText = 0);
-    }
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
-    } else this._updateItems();
-  }
-
-  async _adjustActorPropertyBySpan(event, oldEl) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-    this._mouseWheelAdd(event, el);
-
-    // Get base value
-    const rawValue = el.tagName === "INPUT" ? el.value : el.innerText;
-    let value = el.dataset.dtype === "String" ? rawValue : Number(rawValue);
-
-    // Adjust value if needed
-    const name = el.getAttribute("name"); // .name is not available on non-inputs
-    if (name?.match(/^system\.abilities\.([a-zA-Z0-9]+)\.value$/)) {
-      if (Number.isNaN(parseInt(value))) value = null;
-      else value = parseInt(value);
-    }
-
-    // Add constraints if any
-    if (el.min) value = Math.max(Number(el.min), value);
-    if (el.max) value = Math.min(Number(el.max), value);
-    if (el.step) value = value.toNearest(Number(el.step));
-
-    let updateData;
-    if (name) {
-      if (value === foundry.utils.getProperty(this.actor, name)) {
-        // Restore input
-        if (oldEl) el.parentElement.replaceChild(oldEl, el);
-        return;
-      }
-      updateData = { [name]: value };
-    }
-    // Values that depend on transformations
-    else if (el.dataset.for) {
-      // TODO: Use el.dataset.type to apply transformations here and check for changed values with those
-      updateData = { [el.dataset.for]: value };
-    }
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      // When is this ever used?
-      el.addEventListener("pointerleave", async (event) => this._updateObject(event, this._getSubmitData(updateData)), {
-        once: true,
-      });
-    } else {
-      const rv = await this._updateObject(event, this._getSubmitData(updateData));
-      // No update, restore old element
-      if (!rv && oldEl) el.parentElement.replaceChild(oldEl, el);
-    }
-  }
-
-  _setBuffLevel(event) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-    const itemId = el.closest(".item").dataset.itemId;
-    const item = this.actor.items.get(itemId);
-
-    this._mouseWheelAdd(event, el);
-    const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-
-    this.setItemUpdate(item.id, "system.level", value);
-
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
-    } else this._updateItems();
-  }
-
-  _hideShowElement(event) {
+  static _onToggleCondition(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const target = this.element.find(`.${a.dataset.for}`);
 
-    if (target.hasClass("hidden")) {
-      $(a).find("i").removeClass("fa-arrow-circle-down").addClass("fa-arrow-circle-up");
-      target.removeClass("hidden");
-      target.hide();
-      target.slideDown(200);
-
-      this._hiddenElems[a.dataset.for] = false;
-    } else {
-      $(a).find("i").removeClass("fa-arrow-circle-up").addClass("fa-arrow-circle-down");
-      target.slideUp(200, () => target.addClass("hidden"));
-
-      this._hiddenElems[a.dataset.for] = true;
-    }
-  }
-
-  _onToggleCondition(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
-    const conditionId = a.dataset.conditionId;
+    const conditionId = target.dataset.conditionId;
 
     const immunities = this.actor.getConditionImmunities();
 
-    if (immunities.has(conditionId)) {
-      if (!this.actor.statuses.has(conditionId)) {
-        return void ui.notifications.warn(
-          game.i18n.format("PF1.Warning.ImmuneToCondition", {
-            name: this.actor.name,
-            condition: pf1.registry.conditions.get(conditionId)?.name || conditionId,
-          })
-        );
-      }
+    if (immunities.has(conditionId) && !this.actor.statuses.has(conditionId)) {
+      return void ui.notifications.warn(
+        game.i18n.format("PF1.Warning.ImmuneToCondition", {
+          name: this.actor.name,
+          condition: pf1.registry.conditions.get(conditionId)?.name || conditionId,
+        })
+      );
     }
 
     this.actor.toggleCondition(conditionId);
   }
 
-  async _onEditCondition(event) {
+  /**
+   * Edit Condition
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onEditCondition(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const conditionId = a.dataset.conditionId;
-    const cond = pf1.registry.conditions.get(conditionId);
-    if (!cond) throw new Error(`Invalid condition ID: ${conditionId}`);
+
+    const conditionId = target.dataset.conditionId;
+    const condition = pf1.registry.conditions.get(conditionId);
+    if (!condition) throw new Error(`Invalid condition ID: ${conditionId}`);
 
     const immunities = this.actor.getConditionImmunities();
 
+    const hasCondition = this.actor.statuses.has(conditionId);
+
     if (immunities.has(conditionId)) {
-      if (!this.actor.statuses.has(conditionId)) {
-        return void ui.notifications.warn(
-          game.i18n.format("PF1.Warning.ImmuneToCondition", {
+      if (!hasCondition) {
+        return void ui.notifications.warn("PF1.Warning.ImmuneToCondition", {
+          format: {
             name: this.actor.name,
-            condition: pf1.registry.conditions.get(conditionId)?.name || conditionId,
-          })
-        );
+            condition: condition.name,
+          },
+        });
       }
     }
 
     let ae;
 
-    if (this.actor.statuses.has(conditionId)) {
+    if (hasCondition) {
       const relevantAEs = [];
       for (const ae of this.actor.allApplicableEffects()) {
         if (!ae.active) continue;
@@ -2952,10 +3168,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       ae = relevantAEs[0];
     }
 
-    const { bottom, left } = a.getBoundingClientRect();
+    const { bottom, left } = target.getBoundingClientRect();
 
     const rounds = await pf1.utils.dialog.getNumber({
-      title: cond.name + " – " + game.i18n.localize("PF1.Duration"),
+      title: condition.name + " – " + game.i18n.localize("PF1.Duration"),
       initial: Math.floor((ae?.duration?.seconds ?? 0) / CONFIG.time.roundTime),
       hint: game.i18n.localize("PF1.Time.Period.round.Label"),
       min: 0,
@@ -2978,13 +3194,16 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Toggle skill lock.
    *
-   * @param {MouseEvent} event
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onToggleSkillLock(event) {
+  static _onToggleSkillLock(event, target) {
     event.preventDefault();
+
     this._skillsLocked = !this._skillsLocked;
 
-    const target = event.currentTarget;
     target.classList.toggle("unlocked", !this._skillsLocked);
 
     const tab = target.closest(".tab");
@@ -3003,17 +3222,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Handle opening a compendium browser
    *
    * @private
-   * @param {Event} event   The originating click event
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} target
    */
-  _onOpenCompendiumBrowser(event) {
+  static _onCompendiumBrowser(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
-    const [cat0, cat1] = a.dataset.source?.split(".") ?? [];
+    const [cat0, cat1] = target.dataset.source?.split(".") ?? [];
 
     const cfg = pf1.config.sheetSections[cat0]?.[cat1]?.browse ?? {
-      category: a.dataset.category || cat0,
-      type: a.dataset.type,
+      category: target.dataset.category || cat0,
+      type: target.dataset.type,
     };
 
     const browser = pf1.applications.compendiums[cfg.category];
@@ -3031,7 +3251,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Inline filter customization
-    const custom = a.dataset.filters;
+    const custom = target.dataset.filters;
     if (custom) {
       const parts = custom.split(";");
       for (const part of parts) {
@@ -3041,9 +3261,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Special handling for level
-    if (cfg.level && a.dataset.level) {
-      filters.level = a.dataset.level;
-      const bookId = a.closest("[data-group][data-tab]")?.dataset.tab;
+    if (cfg.level && target.dataset.level) {
+      filters.level = target.dataset.level;
+      const bookId = target.closest("[data-group][data-tab]")?.dataset.tab;
       if (bookId) {
         const clsId = this.actor.system.attributes?.spells?.spellbooks?.[bookId]?.class;
         if (clsId && clsId !== "_hd") {
@@ -3059,66 +3279,86 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Handle opening a skill's compendium entry
    *
-   * @param {Event} event   The originating click event
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} target
    */
-  async _onOpenCompendiumEntry(event) {
-    const uuid = event.currentTarget.dataset.compendiumEntry;
-
-    pf1.utils.openJournal(uuid);
+  static async _onOpenJournal(event, target) {
+    pf1.utils.openJournal(target.dataset.compendiumEntry);
   }
 
-  _onRollConcentration(event) {
+  /**
+   * Roll Concentration
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onRollConcentration(event, target) {
     event.preventDefault();
 
-    const spellbookKey = $(event.currentTarget).closest(".spellbook-group").data("tab");
-    this.actor.rollConcentration(spellbookKey, { token: this.token });
+    const bookId = target.closest("[data-tab]").dataset.tab;
+
+    this.actor.rollConcentration(bookId, { token: this.token });
   }
 
-  _onRollCL(event) {
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onRollCasterLevel(event, target) {
     event.preventDefault();
 
-    const spellbookKey = $(event.currentTarget).closest(".spellbook-group").data("tab");
-    this.actor.rollCL(spellbookKey, { token: this.token });
+    const bookId = target.closest("[data-tab]").dataset.tab;
+
+    this.actor.rollCL(bookId, { token: this.token });
   }
 
-  _setItemActive(event) {
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onLevelUp(event, target) {
     event.preventDefault();
-    const el = event.currentTarget;
-    const state = el.checked;
-    const itemId = el.closest(".item").dataset.itemId;
 
-    this.actor.items.get(itemId).setActive(state);
-  }
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
 
-  _onLevelUp(event) {
-    event.preventDefault();
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    return pf1.applications.LevelUpForm.increaseLevel(this.actor, item, { token: this.token });
+    pf1.applications.LevelUpForm.increaseLevel(this.actor, item, { token: this.token });
   }
 
   /* -------------------------------------------- */
 
   /**
-   * @param {JQuery.ClickEvent<HTMLElement>} event - The click event on the item
+   * Toggle Item Summary on click
+   *
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event - The click event on the item
+   * @param {HTMLElement} target
    */
-  _onItemSummary(event) {
+  static _onItemSummary(event, target) {
     event.preventDefault();
-    const li = event.target.closest(".item[data-item-id]");
-    this.openItemSummary(li);
+
+    const li = target.closest(".item[data-item-id]");
+    this._toggleItemSummary(li);
   }
 
   /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
    * @protected
-   * @param {JQuery<HTMLElement>} elem - The element to open. Likely will have the `item` class in CSS.
-   * @param {boolean} [instant=false] - Whether to instantly show the expansion (true), or animate it (false)
+   * @param {HTMLElement} elem - The element to open. Likely will have the `item` class in CSS.
+   * @param {boolean} [animation=true] - Whether to animate expansion and collapse or not.
    */
-  async openItemSummary(elem, { instant = false, rollData } = {}) {
+  async _toggleItemSummary(elem, { animation = true, rollData } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
     const item = this.actor.items.get(itemId);
@@ -3130,14 +3370,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    // Toggle summary
-    if (elem.classList.contains("expanded")) {
+    const collapse = elem.classList.contains("expanded");
+
+    // Close summary
+    if (collapse) {
       this._expandedItems.delete(expandedId);
+
       const summary = elem.querySelector(".item-summary");
       summary.inert = true;
-      if (instant) summary.remove();
-      else $(summary).slideUp(200, () => summary.remove());
-    } else {
+
+      pf1.utils.dom.slideUp(summary, { remove: true, animate: animation });
+    }
+    // Open summary
+    else {
       const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
 
       // Clear empty prop lists
@@ -3147,56 +3392,43 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
         templateData
       );
-      let div = document.createElement("div");
+      const div = document.createElement("div");
       div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
         rollData,
         secrets: this.actor.isOwner,
         evaluate: false,
       });
-      div = div.firstElementChild; // The template has only one root element
 
-      if (!instant) $(div).hide();
+      div.classList.add("item-summary-container"); // Required for pf1.utils.dom.slideDown to behave nicely
+      // Following is better behaviour but it causes the slide animation to fail.
+      // TODO: Make the slide animation not be so picky
+      //div = div.firstElementChild; // The template has only one root element
+      div.style.display = "none";
+
       elem.append(div);
-      if (!instant) $(div).slideDown(200);
+
+      pf1.utils.dom.slideDown(div, { animate: animation });
 
       this._expandedItems.add(expandedId);
     }
-    elem.classList.toggle("expanded");
+    elem.classList.toggle("expanded", !collapse);
   }
 
   /* -------------------------------------------- */
 
-  async _onArbitrarySkillCreate(event) {
+  /**
+   * Create primary skill
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateSkill(event, target) {
     event.preventDefault();
-    const skillId = $(event.currentTarget).parents(".skill").attr("data-skill");
-    const mainSkillData = this.actor.system.skills[skillId];
-    const skillData = {
-      name: game.i18n.format("DOCUMENT.New", { type: game.i18n.localize("PF1.Skill") }),
-      ability: mainSkillData.ability,
-      rank: 0,
-      rt: mainSkillData.rt,
-      cs: mainSkillData.cs,
-      acp: mainSkillData.acp,
-    };
 
-    // Get tag
-    let count = 1;
-    let tag = `${skillId}${count}`;
-    while (mainSkillData.subSkills[tag] != null) {
-      count++;
-      tag = `${skillId}${count}`;
-    }
+    const isBackground = target.closest(".skills-list").dataset.background === "true";
 
-    const updateData = {};
-    updateData[`system.skills.${skillId}.subSkills.${tag}`] = skillData;
-    await this.actor.update(updateData);
-
-    return this._editSkill(skillId, tag);
-  }
-
-  async _onSkillCreate(event) {
-    event.preventDefault();
-    const isBackground = $(event.currentTarget).parents(".skills-list").attr("data-background") === "true";
     const skillData = {
       name: game.i18n.format("DOCUMENT.New", { type: game.i18n.localize("PF1.Skill") }),
       ability: "int",
@@ -3226,6 +3458,45 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * Create sub-skill
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onCreateSubSkill(event, target) {
+    event.preventDefault();
+
+    const skillId = target.closest(".skill").dataset.skill;
+    const mainSkillData = this.actor.system.skills[skillId];
+
+    const skillData = {
+      name: game.i18n.format("DOCUMENT.New", { type: game.i18n.localize("PF1.Skill") }),
+      ability: mainSkillData.ability,
+      rank: 0,
+      rt: mainSkillData.rt,
+      cs: mainSkillData.cs,
+      acp: mainSkillData.acp,
+    };
+
+    // Get tag
+    let count = 1;
+    let tag = `${skillId}${count}`;
+    while (mainSkillData.subSkills[tag] != null) {
+      count++;
+      tag = `${skillId}${count}`;
+    }
+
+    const updateData = {};
+    updateData[`system.skills.${skillId}.subSkills.${tag}`] = skillData;
+    await this.actor.update(updateData);
+
+    return this._editSkill(skillId, tag);
+  }
+
+  /**
    * Opens a dialog to edit a skill.
    *
    * @param {string} skillId - The id of the skill in question.
@@ -3240,20 +3511,39 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     });
   }
 
-  _onSkillEdit(event) {
+  /**
+   * Edit Skill
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event
+   * @param {HTMLElement} target
+   */
+  static _onEditSkill(event, target) {
     event.preventDefault();
-    const el = event.target.closest(".skill");
-    const mainSkillId = el.dataset.skill;
-    const subSkillId = el.dataset.subSkill;
+
+    const el = target.closest(".skill[data-skill]");
+
+    const { skill: mainSkillId, subSkill: subSkillId } = el.dataset;
 
     return this._editSkill(mainSkillId, subSkillId);
   }
 
-  async _onSkillDelete(event) {
+  /**
+   * Delete Skill
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteSkill(event, target) {
     event.preventDefault();
-    const el = event.target.closest(".skill");
-    const mainSkillId = el.dataset.skill;
-    const subSkillId = el.dataset.subSkill;
+
+    const el = target.closest(".skill[data-skill]");
+
+    const { skill: mainSkillId, subSkill: subSkillId } = el.dataset;
+
     const skillId = subSkillId ? `${mainSkillId}.${subSkillId}` : mainSkillId;
 
     const info = this.actor.getSkillInfo(skillId);
@@ -3268,6 +3558,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
 
     let confirm = true;
+
     if (!getSkipActionPrompt()) {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: { title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }), icon: "fa-solid fa-trash" },
@@ -3275,117 +3566,211 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         modal: true, // Prevent other interactions until this dialog is resolved,
       });
     }
+
     if (confirm) deleteSkill();
   }
 
-  async _onPointBuyCalculator(event) {
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event
+   * @param {HTMLElement} target
+   */
+  static async _onPointBuyCalculator(event, target) {
     event.preventDefault();
 
-    const app = Object.values(this.actor.apps).find((app) => app instanceof PointBuyCalculator);
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else new PointBuyCalculator({ document: this.actor }).render({ force: true });
+    let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.PointBuyCalculator);
+    app ??= new pf1.applications.PointBuyCalculator({ document: this.actor });
+    app.render({ force: true, focus: true });
   }
 
-  async _onSensesSelector(event) {
+  /**
+   * Open Senses Selector
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSensesSelector(event, target) {
     event.preventDefault();
 
-    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.SensesSelector);
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else {
-      new pf1.applications.SensesSelector({ document: this.actor }).render({ force: true });
-    }
+    let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.SensesSelector);
+    app ??= new pf1.applications.SensesSelector({ document: this.actor });
+    app.render({ force: true, focus: true });
   }
 
-  async _onControlAlignment(event) {
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSelectAlignment(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
     const items = Object.entries(pf1.config.alignmentsShort).map(([value, label]) => ({ value, label }));
-    const w = new Widget_ItemPicker(
+    const w = new pf1.applications.Widget_ItemPicker(
       (alignment) => {
         this.actor.update({ "system.details.alignment": alignment });
       },
       { items, columns: 3 }
     );
-    w.render($(a));
+
+    w.render(target);
   }
 
   /**
-   * Activate an item from item control button.
+   * Display Defenses
    *
-   * @param {MouseEvent} event Click event
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _itemActivationControl(event) {
+  static _onDefensesCard(event, target) {
+    this.actor.displayDefenseCard({ token: this.token, event });
+  }
+
+  /**
+   * Activate Item
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event - Click event
+   * @param {HTMLElement} target - Clicked element
+   */
+  static _onUseItem(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const itemId = a.closest(".item[data-item-id]").dataset.itemId;
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    /** @type {ItemPF} */
     const item = this.actor.items.get(itemId);
 
     item.use({ ev: event, token: this.token });
   }
 
-  async _quickChangeItemQuantity(event, add = 1) {
+  /**
+   * Adjust Item Quantity
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onAdjustItemQuantity(event, target) {
     event.preventDefault();
+
+    let add = parseInt(target.dataset.quantity) || 0;
+    if (add == 0) throw new Error("Missing quantity for item quantity adjust!");
+
     if (event.shiftKey) add *= 5;
     if (event.ctrlKey) add *= 10;
 
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
+
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
 
     const curQuantity = item.system.quantity || 0;
     let newQuantity = Math.max(0, curQuantity + add);
 
     if (item.type === "container") newQuantity = Math.min(newQuantity, 1);
+    if (curQuantity === newQuantity) return;
 
     item.update({ "system.quantity": newQuantity });
   }
 
-  async _quickEquipItem(event) {
+  /**
+   * Toggle Equipped
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEquipItem(event, target) {
     event.preventDefault();
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    item.setActive(!item.activeState);
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
+
+    const isEquipped = item.system.equipped ?? false;
+    if (!isEquipped && item.system.quantity <= 0) return void console.debug("PF1 | Can't equip zero quantity item.");
+
+    item.setActive(!isEquipped);
   }
 
-  async _quickCarryItem(event) {
+  /**
+   * Toggle Carried
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCarryItem(event, target) {
     event.preventDefault();
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    if (item.isPhysical) {
-      item.update({ "system.carried": !item.system.carried });
-    }
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
+
+    const isCarried = item.system.carried;
+    if (!isCarried && item.system.quantity <= 0) return void console.debug("PF1 | Can't carry zero quantity item.");
+
+    item.update({ "system.carried": !isCarried });
   }
 
-  async _quickIdentifyItem(event) {
+  /**
+   * Toggle Identified
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onToggleIdentified(event, target) {
     event.preventDefault();
 
     if (!game.user.isGM) {
-      return void ui.notifications.error(game.i18n.localize("PF1.Error.CantIdentify"));
+      return void ui.notifications.error("PF1.Error.CantIdentify", { localize: true });
     }
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    if (item.isPhysical) {
-      item.update({ "system.identified": !item.system.identified });
-    }
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
+
+    item.update({ "system.identified": !item.system.identified });
   }
 
-  async _itemPreparedToggle(event) {
+  /**
+   * Toggle Prepared for Spell
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onTogglePrepared(event, target) {
     event.preventDefault();
-    const el = event.currentTarget;
 
-    const itemId = el.closest(".item").dataset.itemId;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
-    const property = el.dataset.name;
+
+    if (item.type !== "spell") throw new Error(`Item "${itemId}" is not a spell!`);
 
     const updateData = { system: {} };
-    foundry.utils.setProperty(updateData.system, property, foundry.utils.getProperty(item.system, property) ? 0 : 1);
+
+    const path = "preparation.value";
+    const oldPrepared = foundry.utils.getProperty(item.system, path) ?? 0;
+    foundry.utils.setProperty(updateData.system, path, oldPrepared ? 0 : 1);
+
     item.update(updateData);
   }
 
@@ -3444,11 +3829,20 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
   }
 
-  async _duplicateItem(event) {
+  /**
+   * Duplicate Item
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDuplicateItem(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const itemId = a.closest(".item[data-item-id]").dataset.itemId;
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
+
     const itemData = item.toObject();
 
     this._prepareDuplicateItem(itemData, { original: item });
@@ -3456,40 +3850,39 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     await Item.implementation.create(itemData, { parent: this.actor, renderSheet: true });
   }
 
-  _quickAction(event) {
+  /**
+   * Convert Currency
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onConvertCurrency(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const itemId = a.dataset.itemId;
-    const item = this.actor.items.get(itemId);
-    if (!item) return;
 
-    return item.use({ token: this.token });
-  }
-
-  _convertCurrency(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
-    const currencyType = a.dataset.type;
-    const category = a.dataset.category;
+    const { type: currencyType, category } = target.dataset;
 
     this.actor.convertCurrency(category, currencyType);
   }
 
   /**
+   * Create Item
    * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
    *
    * @private
-   * @param {Event} event
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onItemCreate(event) {
+  static _onCreateItem(event, target) {
     event.preventDefault();
-    const el = event.currentTarget;
 
-    const [categoryId, sectionId] = el.dataset.create?.split(".") ?? [];
+    const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
 
-    const type = createData.type || el.dataset.type;
+    const type = createData.type || target.dataset.type;
     const subType = createData.system?.subType;
 
     createData.name = Item.implementation.defaultName({ type, subType, parent: this.actor });
@@ -3500,8 +3893,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       case "spell": {
         newItem.updateSource({
           system: {
-            level: parseInt(el.dataset.level),
-            spellbook: el.dataset.book,
+            level: parseInt(target.dataset.level),
+            spellbook: target.dataset.book,
           },
         });
         break;
@@ -3543,94 +3936,109 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /* -------------------------------------------- */
 
   /**
+   * Edit Item
    * Handle editing an existing Owned Item for the Actor
    *
-   * @param {Event} event   The originating click event
    * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event - The originating click event
+   * @param {HTMLElement} target - Clicked element
    */
-  _onItemEdit(event) {
+  static _onEditItem(event, target) {
     event.preventDefault();
-    const li = event.currentTarget.closest(".item");
-    const item = this.actor.items.get(li.dataset.itemId);
+
+    const itemId = target.closest("[data-item-id]").dataset.itemId;
+
+    const item = this.actor.items.get(itemId);
 
     item.sheet.render(true, { focus: true });
   }
 
   /**
+   * Delete Item
    * Handle deleting an existing Owned Item for the Actor
    *
    * @private
-   * @param {Event} event   The originating click event
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} target
    * @returns {Promise<*>} - Promise for when the interaction completes
    */
-  async _onItemDelete(event) {
+  static async _onDeleteItem(event, target) {
     event.preventDefault();
 
-    const button = event.currentTarget;
-    if (button.disabled) return;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    const item = this.actor.items.get(itemId);
 
-    const li = event.currentTarget.closest(".item");
-    const item = this.actor.items.get(li.dataset.itemId);
+    target.disabled = true;
+    try {
+      if (getSkipActionPrompt()) return item.delete();
 
-    button.disabled = true;
-
-    if (getSkipActionPrompt()) return item.delete();
-
-    // Find linked items that would be deleted with this
-    const linked = new Set();
-    /**
-     * @param {ItemPF} item
-     */
-    const findAllLinks = (item) => {
-      linked.add(item);
-      const links = item.getLinkedItemsSync("children");
-      for (const i of links) {
-        if (linked.has(i)) continue;
-        findAllLinks(i);
+      // Find linked items that would be deleted with this
+      const linked = new Set();
+      /**
+       * @param {ItemPF} item
+       */
+      const findAllLinks = (item) => {
+        linked.add(item);
+        const links = item.getLinkedItemsSync("children");
+        for (const i of links) {
+          if (linked.has(i)) continue;
+          findAllLinks(i);
+        }
+      };
+      findAllLinks(item);
+      // Find class associations
+      if (item.type === "class") {
+        const associations = item.getFlag("pf1", "links.classAssociations") ?? {};
+        for (const itemId of Object.keys(associations)) {
+          const item = this.actor.items.get(itemId);
+          if (item) linked.add(item);
+        }
       }
-    };
-    findAllLinks(item);
-    // Find class associations
-    if (item.type === "class") {
-      const associations = item.getFlag("pf1", "links.classAssociations") ?? {};
-      for (const itemId of Object.keys(associations)) {
-        const item = this.actor.items.get(itemId);
-        if (item) linked.add(item);
-      }
+      linked.delete(item); // Don't notify about self
+
+      const templateData = {
+        entries: [...linked].map((i) => ({
+          name: i.name,
+          uuid: i.uuid,
+          type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
+        })),
+        header: game.i18n.localize("PF1.DeleteItemConfirmation"),
+        notice: game.i18n.localize("PF1.DeleteChildLinks"),
+      };
+
+      const msg = await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/internal/consequence-list.hbs",
+        templateData
+      );
+
+      const confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }), icon: "fa-solid fa-trash" },
+        classes: ["pf1-v2", "delete-item"],
+        content: msg,
+        modal: true, // Require dialog to be resolved
+      });
+
+      if (confirm) item.delete();
+    } finally {
+      target.disabled = false;
     }
-    linked.delete(item); // Don't notify about self
-
-    const templateData = {
-      entries: [...linked].map((i) => ({
-        name: i.name,
-        uuid: i.uuid,
-        type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
-      })),
-      header: game.i18n.localize("PF1.DeleteItemConfirmation"),
-      notice: game.i18n.localize("PF1.DeleteChildLinks"),
-    };
-
-    const msg = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/internal/consequence-list.hbs",
-      templateData
-    );
-
-    const confirm = await foundry.applications.api.DialogV2.confirm({
-      window: { title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }), icon: "fa-solid fa-trash" },
-      classes: ["pf1-v2", "delete-item"],
-      content: msg,
-      modal: true, // Require dialog to be resolved
-    });
-
-    if (confirm) item.delete();
-
-    button.disabled = false;
   }
 
-  async _onItemGive(event) {
+  /**
+   * Give Item
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onGiveItem(event, target) {
     event.preventDefault();
 
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+
     const item = this.actor.items.get(itemId);
 
     const targets = game.actors.filter(
@@ -3638,38 +4046,48 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     );
     if (targets.length === 0) ui.notifications.warn("PF1.Error.NoGiftTargets", { localize: true });
 
-    const target = await pf1.utils.dialog.getActor({
+    const recipient = await pf1.utils.dialog.getActor({
       window: {
         title: game.i18n.localize("PF1.GiveItemToActor"),
       },
       actors: targets,
     });
 
-    if (!target) return; // No actor chosen
+    if (!recipient) return; // No actor chosen
 
-    if (target.isOwner) {
+    if (recipient.isOwner) {
       const itemData = item.toObject();
       delete itemData.system?.links?.children;
-      const newItem = await Item.implementation.create(itemData, { parent: target });
+      const newItem = await Item.implementation.create(itemData, { parent: recipient });
       // Delete only if item was successfully created
       if (newItem) await item.delete();
     } else {
       game.socket.emit("system.pf1", {
         eventType: "giveItem",
-        targetActor: target.uuid,
+        targetActor: recipient.uuid,
         item: item.uuid,
       });
       // Deleting will be performed on the gm side as well to prevent race conditions
     }
   }
 
-  async _onItemSplit(event) {
+  /**
+   * Split Item Stack
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSplitItemStack(event, target) {
     event.preventDefault();
 
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    const quantity = item.system.quantity;
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
+
+    const quantity = item.system.quantity || 0;
     if (quantity < 2) throw new Error("Can't split stack with less than 2 items");
 
     const options = {
@@ -3678,7 +4096,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
 
     // Position the dialog near click location
-    const clickEl = event.target.getBoundingClientRect();
+    const clickEl = target.getBoundingClientRect();
     const renderOpts = {
       position: {
         width: 320,
@@ -3702,45 +4120,49 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * Roll Ability Check
    * Handle rolling an Ability check, either a test or a saving throw
    *
-   * @protected
-   * @param {Event} event   The originating click event
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} target
    */
-  _onRollAbilityTest(event) {
+  static _onRollAbilityTest(event, target) {
     event.preventDefault();
 
     /** @type {AbilityId} */
-    const ability = event.currentTarget.closest(".ability").dataset.ability;
+    const ability = target.closest(".ability[data-ability]").dataset.ability;
     this.actor.rollAbilityTest(ability, { token: this.token });
   }
 
   /**
    * Roll basic BAB check
    *
-   * @protected
-   * @param {Event} event
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onRollBAB(event) {
+  static _onRollBAB(event, target) {
     event.preventDefault();
 
-    this.actor.rollBAB({ token: this.token });
+    this.actor.rollBAB({ token: this.token, event });
   }
 
   /**
    * Roll generic attack
    *
-   * @protected
+   * @private
+   * @this {ActorSheetPF}
+   * @param target
    * @param {Event} event
    */
-  _onRollAttack(event) {
+  static _onUseGenericAttack(event, target) {
     event.preventDefault();
-    /** @type {HTMLElement} */
-    let el = event.target;
-    if (!el.classList.contains("rollable")) el = el.closest(".rollable");
 
-    const maneuver = el.dataset.type !== "weapon";
-    const ranged = el.dataset.ranged === "true";
+    const maneuver = target.dataset.type !== "weapon";
+    const ranged = target.dataset.ranged === "true";
 
     this.actor.rollAttack({ maneuver, ranged, token: this.token });
   }
@@ -3748,30 +4170,36 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Roll initiative
    *
-   * @protected
-   * @param {Event} event
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onRollInitiative(event) {
+  static _onRollInitiative(event, target) {
     event.preventDefault();
 
     this.actor.rollInitiative({
       createCombatants: true,
       rerollInitiative: game.user.isGM,
       token: this.token,
+      event,
     });
   }
 
   /**
    * Roll saving throw
    *
-   * @protected
+   * @private
+   * @this {ActorSheetPF}
+   * @param target
    * @param {Event} event
    */
-  _onRollSavingThrow(event) {
+  static _onRollSavingThrow(event, target) {
     event.preventDefault();
 
     /** @type {SaveId} */
-    const saveId = event.currentTarget.closest(".saving-throw").dataset.savingthrow;
+    const saveId = target.dataset.save;
+
     this.actor.rollSavingThrow(saveId, { token: this.token });
   }
 
@@ -4058,19 +4486,22 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * Roll Skill
    * Handle rolling a Skill check
    *
-   * @param {Event} event   The originating click event
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event - The originating click event
+   * @param {HTMLElement} target - Target element
    */
-  _onRollSkillCheck(event) {
+  static _onRollSkill(event, target) {
     event.preventDefault();
-    const el = event.target;
-    const skill = el.dataset.skill;
-    const subSkill = el.dataset.subSkill;
+
+    const skill = target.dataset.skill;
+    const subSkill = target.dataset.subSkill;
     const skillId = subSkill ? `${skill}.${subSkill}` : skill;
 
-    this.actor.rollSkill(skillId, { token: this.token });
+    this.actor.rollSkill(skillId, { token: this.token, event });
   }
 
   /* -------------------------------------------- */
@@ -4078,14 +4509,16 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Handle toggling of filters to display a different set of owned items
    *
-   * @param {Event} event     The click event which triggered the toggle
+   * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event - The click event which triggered the toggle
+   * @param {HTMLElement} target - Clicked element
    * @private
    */
-  _onToggleFilter(event) {
+  static _onToggleFilter(event, target) {
     event.preventDefault();
 
-    const li = event.currentTarget;
-    const { category, filter } = li.dataset;
+    const { category, filter } = target.dataset;
     const set = (this._filters.sections[category] ??= new Set());
 
     const tabLikeFilters = game.settings.get("pf1", "invertSectionFilterShiftBehaviour")
@@ -4129,77 +4562,76 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /* -------------------------------------------- */
 
   /**
+   * Open Trait Selector
    * Handle spawning the ActorTraitSelector application which allows a checkbox of multiple trait options
    *
-   * @param {Event} event   The click event which originated the selection
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event - The click event which originated the selection
+   * @param {HTMLElement} target
    */
-  _onTraitSelector(event) {
+  static _onTraitSelector(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const label = a.parentElement.querySelector("label");
+
+    // TODO: Better label handling
+    const label = target.parentElement.querySelector("label");
 
     const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
     let choices;
-    if (a.dataset.options in pf1.registry) {
-      let entries = pf1.registry[a.dataset.options];
-      if (a.dataset.resist) entries = entries.filter((e) => e.resist);
+    if (target.dataset.options in pf1.registry) {
+      let entries = pf1.registry[target.dataset.options];
+      if (target.dataset.resist) entries = entries.filter((e) => e.resist);
       choices = entries.map((e) => [e.id, e.name]);
       sortTuple(choices);
       choices = Object.fromEntries(choices);
     } else {
-      choices = pf1.config[a.dataset.options];
+      choices = pf1.config[target.dataset.options];
     }
 
-    const path = a.dataset.for;
+    const path = target.dataset.for;
 
     const options = {
       name: path,
       title: label.innerText,
-      subject: a.dataset.options,
-      hasCustom: a.dataset.hasCustom !== "false",
+      subject: target.dataset.options,
+      hasCustom: target.dataset.hasCustom !== "false",
       choices,
     };
 
-    const app = Object.values(this.actor.apps).find(
-      (app) => app instanceof ActorTraitSelector && app.options.name === options.name
+    let app = Object.values(this.actor.apps).find(
+      (app) => app instanceof pf1.applications.ActorTraitSelector && app.options.name === options.name
     );
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else new ActorTraitSelector({ ...options, document: this.actor }).render({ force: true });
+    app ??= new pf1.applications.ActorTraitSelector({ ...options, document: this.actor });
+    app.render({ force: true, focus: true });
   }
 
   /**
+   * Open Resistance Selector
    * Handle spawning the ActorResistanceSelector application which allows a number entry of multiple trait options
    *
-   * @param {Event} event   The click event which originated the selection
    * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The click event which originated the selection
+   * @param {HTMLElement} target
    */
-  _onResistanceSelector(event) {
+  static _onResistanceSelector(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
     const options = {
-      name: a.dataset.for,
-      title: a.innerText,
-      fields: a.dataset.fields,
-      width: a.dataset.options === "dr" ? 575 : 450,
-      isDR: a.dataset.options === "dr",
+      name: target.dataset.for,
+      title: target.innerText,
+      fields: target.dataset.fields,
+      width: target.dataset.options === "dr" ? 575 : 450,
+      isDR: target.dataset.options === "dr",
     };
 
-    const app = Object.values(this.actor.apps).find(
-      (app) => app instanceof DamageResistanceSelector && app.options.name === options.name
+    let app = Object.values(this.actor.apps).find(
+      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name
     );
-
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else {
-      new DamageResistanceSelector({ document: this.actor, ...options }).render(true);
-    }
+    app ??= new pf1.applications.DamageResistanceSelector({ document: this.actor, ...options });
+    app.render({ force: true, focus: true });
   }
 
   setItemUpdate(id, key, value) {
@@ -4236,7 +4668,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
       }
 
-      if (elem) this.openItemSummary(elem, { instant: true });
+      if (elem) this._toggleItemSummary(elem, { instant: true });
       // Delete IDs belonging to items no longer found in the actor
       else this._expandedItems.delete(expandedId);
     }
@@ -4570,12 +5002,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     } else {
       super._onDragStart(event);
     }
-  }
-
-  _selectOnClick(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-    el.select();
   }
 
   calculateTotalItemValue({ inLowestDenomination = false, recursive = false } = {}) {

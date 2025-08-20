@@ -16,7 +16,7 @@
             "PF1.DamageAlignment.Inherit"
           {{/if}}
         {{/if}}>
-        <input type="checkbox" class="alignmentCheckbox{{#if ../../isAction}} actionCheckbox{{/if}}"
+        <input type="checkbox" class="alignment-checkbox"
           data-type="{{@key}}" name="{{../../reference}}.{{@key}}" {{checked (eq (lookup ../values @key) true)}}>
         {{this}}
       </label>

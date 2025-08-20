@@ -16,7 +16,7 @@
         <li data-tooltip-text="@item.level : {{#if system.level}}{{system.level}}{{else}}0{{/if}}">
           <label>
             {{localize "PF1.Level"}}:
-            <input class="value level blended" type="text" name="system.level" data-dtype="Number" value="{{system.level}}" placeholder="0">
+            <input class="value level blended" type="number" name="system.level" value="{{system.level}}" step="1" placeholder="0">
           </label>
         </li>
         <li>

@@ -67,7 +67,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
           nullable: false,
         }),
         cr: new fields.SchemaField({
-          user: new fields.NumberField({
+          offset: new fields.NumberField({
             initial: 0,
             min: 0,
             nullable: false,
@@ -145,7 +145,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     }
 
     // Migrate CR info (only needed if base is higher than user, as base will no longer be used)
-    if (source.details?.cr?.base && !source.details?.cr?.offset) {
+    if (source.details?.cr?.base !== undefined && source.details?.cr?.offset === undefined) {
       source.details.cr.offset = pf1.utils.CR.getStep(source.details.cr.base || 0);
     }
   }

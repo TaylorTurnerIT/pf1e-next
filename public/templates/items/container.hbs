@@ -28,7 +28,7 @@
 
       <label class="flat">
         <span>{{localize "PF1.WeightReduction.Flat"}}</span>
-        <input data-action="input-text" type="text" class="select-on-click relative"
+        <input data-action="protectedInput" type="text" class="select-on-click relative"
           value="{{system.weight.converted.reduction}}"
           data-input-value="{{system.weight.converted.reduction}}"
           name="system.weight.reduction.value" placeholder="0" readonly>
@@ -124,7 +124,7 @@
               <label>{{this}}</label>
               <input type="text" class="select-on-click" name="system.currency.{{@key}}"
                 value="{{#if (lookup @root.system.currency @key)}}{{lookup @root.system.currency @key}}{{/if}}" placeholder="0">
-              <a class="convert-currency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency">
+              <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency">
                 <i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
             </li>
             {{/each}}

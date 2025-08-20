@@ -54,7 +54,7 @@ function cleanUpElementAfterSlide(element) {
  *
  * @param {Node|Node[]|NodeList} root - The element(s) to be slid up
  * @param {object} options - A list of options.
- * @param {boolean} [options.delete] - Delete the element at the end of the animation
+ * @param {boolean} [options.remove] - Remove the element at the end of the animation
  * @param {Function} [options.callback] - A callback to execute at the end of the animation
  * @param {number} [options.duration] - Duration in milliseconds for the animation to last. Calculated based on element
  *                                      height if not explicitly provided.
@@ -67,7 +67,7 @@ export function slideUp(root, options = {}) {
 
   options = Object.assign(
     {
-      delete: false,
+      remove: false,
       callback: null,
       duration: 200,
       addClass: null,
@@ -77,12 +77,12 @@ export function slideUp(root, options = {}) {
     options
   );
 
-  elements.forEach((element) => {
+  for (const element of elements) {
     if (element.classList.contains("animating")) return;
     element.classList.add("animating");
 
     element.style.height = element.offsetHeight + "px";
-    element.offsetHeight;
+    element.offsetHeight; // Magic; Forces reflow, needed for animation to happen.
     prepElementForSlide(element, options.animate ? options.duration : 0);
 
     const callbackFunc = options.animate ? setTimeout : (cb, _duration) => cb();
@@ -91,19 +91,19 @@ export function slideUp(root, options = {}) {
       cleanUpElementAfterSlide(element);
       options.callback?.();
 
-      if (options.delete) {
-        element.remove();
-      }
+      if (options.remove) element.remove();
+
       if (options.addClass) {
         element.classList.add(options.addClass);
       }
+
       if (options.removeClass) {
         element.classList.remove(options.removeClass);
       }
 
       element.classList.remove("animating");
     }, options.duration);
-  });
+  }
 }
 
 /**
@@ -132,7 +132,7 @@ export function slideDown(root, options = {}) {
     options
   );
 
-  elements.forEach((element) => {
+  for (const element of elements) {
     if (element.classList.contains("animating")) return;
     element.classList.add("animating");
 
@@ -140,10 +140,10 @@ export function slideDown(root, options = {}) {
     let display = getComputedStyle(element).display;
     if (display === "none") display = "block";
     element.style.display = display;
-    const height = element.offsetHeight;
 
+    const height = element.offsetHeight;
     prepElementForSlide(element, options.animate ? options.duration : 0);
-    element.offsetHeight;
+    element.offsetHeight; // Magic; Forces reflow, needed for animation to happen.
     element.style.height = height + "px";
 
     const callbackFunc = options.animate ? setTimeout : (cb, _duration) => cb();
@@ -161,5 +161,5 @@ export function slideDown(root, options = {}) {
 
       element.classList.remove("animating");
     }, options.duration);
-  });
+  }
 }

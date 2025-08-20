@@ -1,69 +1,79 @@
+/**
+ * @typedef Widget_ItemPicker_Item
+ * @type {object}
+ * @property {string} value
+ * @property {string} label
+ */
+
 export class Widget_ItemPicker {
   #controller = new AbortController();
 
+  #element;
+
+  /**
+   * The callback to fire if an item is clicked.
+   */
+  #callback;
+
+  /**
+   * The items in this widget.
+   *
+   * @type {Widget_ItemPicker_Item[]}
+   */
+  #items;
+
+  /**
+   * The maximum amount of columns shown.
+   *
+   * @type {number}
+   */
+  #columns;
+
   constructor(callback, { items, columns = 3 } = {}) {
-    /**
-     * @property
-     * The HTML element that represents this widget.
-     */
-    this.element = null;
-
-    /**
-     * @property
-     * The callback to fire if an item is clicked.
-     */
-    this.callback = callback;
-
-    /**
-     * @typedef Widget_ItemPicker_Item
-     * @type {object}
-     * @property {string} value
-     * @property {string} label
-     */
-    /**
-     * @property
-     * @type Widget_ItemPicker_Item[]
-     * The items in this widget.
-     */
-    this._items = items;
-
-    /**
-     * @property
-     * @type {number}
-     * The maximum amount of columns shown.
-     */
-    this.columns = columns;
+    this.#callback = callback;
+    this.#items = items;
+    this.#columns = columns;
   }
 
+  /**
+   * @param {HTMLElement} parentElem
+   */
   render(parentElem) {
     // Generate widget
-    const rootElem = $($.parseHTML('<div class="widget item-picker"></div>'));
+    const rootEl = document.createElement("div");
+    rootEl.classList.add("widget", "item-picker");
+
     // Add rows
-    let rowElem;
-    for (let a = 0; a < this._items.length; a++) {
-      const item = this._items[a];
-      if (a % this.columns === 0) {
-        rowElem = $($.parseHTML('<div class="row"></div>'));
-        rootElem.append(rowElem);
+    let rowEl;
+    for (let a = 0; a < this.#items.length; a++) {
+      const item = this.#items[a];
+      if (a % this.#columns === 0) {
+        rowEl = document.createElement("div");
+        rowEl.classList.add("row");
+        rootEl.append(rowEl);
       }
 
-      const itemElem = $($.parseHTML(`<div class="item" value="${item.value}">${item.label}</div>`));
-      const widthRate = Math.floor(10000 / this.columns) / 100;
-      itemElem.css("flex", `0 0 calc(${widthRate}% - 4px)`);
-      rowElem.append(itemElem);
+      const itemEl = document.createElement("div");
+      itemEl.classList.add("item");
+      itemEl.dataset.value = item.value;
+      itemEl.innerHTML = item.label;
+
+      const widthRate = Math.floor(10_000 / this.#columns) / 100;
+      itemEl.style.cssText += `flex: 0 0 calc(${widthRate}% - 4px);`;
+
+      rowEl.append(itemEl);
     }
 
     // Replace parent element
-    if (!(parentElem instanceof jQuery)) parentElem = $(parentElem);
-    rootElem.css("position", "absolute");
-    rootElem.css("left", `${parentElem[0].offsetLeft}px`);
-    rootElem.css("position", `${parentElem[0].offsetBottom}px`);
-    parentElem.parent().append(rootElem);
+    rootEl.style.position = "absolute";
+    rootEl.style.left = `${parentElem.offsetLeft}px`;
+    rootEl.style.top = `${parentElem.offsetBottom}px`;
+    parentElem.parentElement.append(rootEl);
 
-    this.element = rootElem;
+    this.#element = rootEl;
 
     setTimeout(() => {
-      this.activateListeners(rootElem);
+      this.activateListeners(rootEl);
     }, 10);
   }
 
@@ -72,8 +82,7 @@ export class Widget_ItemPicker {
     html.find(".item").click(this._onClickItem.bind(this));
 
     // Cancel widget
-    this._cancelCallback = this._onCancel.bind(this);
-    document.addEventListener("click", this._cancelCallback, { signal: this.#controller.signal });
+    document.addEventListener("click", this._onCancel.bind(this), { signal: this.#controller.signal });
   }
 
   _onCancel(event) {
@@ -82,9 +91,9 @@ export class Widget_ItemPicker {
     // Don't cancel if this widget was clicked
     const target = event.target;
     let node = target;
-    if (node === this.element[0]) return;
+    if (node === this.#element) return;
     while (node.parentNode) {
-      if (node === this.element[0]) return;
+      if (node === this.#element) return;
       node = node.parentNode;
     }
 
@@ -93,14 +102,15 @@ export class Widget_ItemPicker {
 
   _onClickItem(event) {
     event.preventDefault();
-    const a = event.currentTarget;
 
-    this.callback($(a).attr("value"));
+    const a = event.target;
+
+    this.#callback(a.dataset.value);
   }
 
   cancel() {
     this.#controller.abort();
     this.#controller = null;
-    this.element.remove();
+    this.#element.remove();
   }
 }

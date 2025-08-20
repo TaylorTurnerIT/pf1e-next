@@ -33,6 +33,8 @@ export { SensesSelector } from "./senses-selector.mjs";
 export { SkillEditor } from "./skill-editor.mjs";
 export { ContentSourceEditor } from "./content-source-editor.mjs";
 export { ActorTraitSelector } from "./trait-selector.mjs";
+export { FlagSelector } from "./flag-selector.mjs";
+export { SpeedEditor } from "./speed-editor.mjs";
 export { VisionSharingSheet } from "./vision-sharing.mjs";
 export { ExperienceDistributor } from "./experience-distributor.mjs";
 export { ChangeEditor } from "./change-editor.mjs";

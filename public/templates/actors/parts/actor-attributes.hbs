@@ -17,12 +17,12 @@
       <tr class="ability" data-ability="{{@key}}">
         {{! Label }}
         <th class="label" data-tooltip-extended="abilityScore.{{@key}}">
-          <a class="ability-name rollable">{{label}}</a>
+          <a class="ability-name rollable" data-action="rollAbility">{{label}}</a>
         </th>
 
         {{! Total }}
         <td class="total">
-          <span class="text-box direct" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
+          <span class="text-box direct allow-null" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
         </td>
 
         {{! Modifier }}
@@ -59,7 +59,7 @@
   {{!-- Point Buy Calculator (Temporary) --}}
   {{#if @root.inCharacterGeneration}}
   <div class="form-group temporary">
-    <button type="button" class="pointbuy-calculator">
+    <button type="button" class="pointbuy-calculator" data-action="pointBuy">
       <i class="fa-solid fa-calculator fa-fw" inert></i>
       {{localize "PF1.Application.PointBuy.Title"}}
     </button>

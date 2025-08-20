@@ -17,7 +17,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       closeOnSubmit: true,
     },
     actions: {
-      helpBrowser: this._openHelpBrowser,
+      help: this._openHelpBrowser,
       openMacro: this._onOpenMacro,
     },
     classes: ["pf1-v2", "script-editor", "standard-form"],

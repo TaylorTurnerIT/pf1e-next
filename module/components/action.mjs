@@ -451,7 +451,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Creates an action.
    *
-   * @param {object[]} data - Data to initialize the action(s) with.
+   * @param {object|object[]} data - Data to initialize the action(s) with.
    * @param {object} context - An object containing update context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent
@@ -460,14 +460,19 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   static async create(data, context = {}) {
     const { parent, ...updateContext } = context;
 
+    if (!Array.isArray(data)) data = [data];
+
     if (!(parent instanceof Item)) throw new Error("No parent declared");
 
     // Prepare new data
     data = data.map((dataObj) => new this(dataObj).toObject());
 
+    // TODO: Ensure the new actions have unique IDs
+
     // Update parent
     const actions = parent.toObject().system.actions || [];
     actions.push(...data);
+
     await parent.update({ "system.actions": actions }, updateContext);
 
     // Return resulting actions
@@ -1108,9 +1113,19 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     updateData = foundry.utils.expandObject(updateData);
 
     delete updateData._id; // Prevent ID drift
-    this.updateSource(updateData);
+
+    const tempAction = new ItemAction(this.toObject());
+
+    //const diff = tempAction.updateSource(updateData, { dry: true });
+    // TODO: Cancel update if diff is empty to avoid unnecessary array replacement
+
+    // Create update data
+    tempAction.updateSource(updateData);
+    const newData = tempAction.toObject();
 
     const updates = this.item.actions.map((a) => a.toObject());
+    const idx = updates.findIndex((a) => a._id === this.id);
+    updates.splice(idx, 1, newData);
 
     await this.item.update({ "system.actions": updates }, context);
   }

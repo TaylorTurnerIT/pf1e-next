@@ -1,6 +1,8 @@
 import { ActorSheetPF } from "./actor-sheet.mjs";
 
 /**
+ * NPC Sheet
+ *
  * An Actor sheet for NPC type characters in the game system.
  * Extends the base ActorSheetPF class.
  *
@@ -37,65 +39,34 @@ export class ActorSheetPFNPC extends ActorSheetPF {
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
    */
   async getData() {
-    const data = await super.getData();
+    const context = await super.getData();
 
     // Challenge Rating
-    data.labels.cr = pf1.utils.CR.fromNumber(this.actor.system.details?.cr?.total ?? 0);
+    context.labels.cr = pf1.utils.CR.fromNumber(this.actor.system.details?.cr?.total ?? 0);
 
-    data.levelUp = true;
+    // User edited values
+    context.userValues = {
+      cr: pf1.utils.CR.fromStep(this.actor.system.details?.cr?.offset ?? 0),
+    };
 
-    return data;
-  }
+    context.levelUp = true;
 
-  /* -------------------------------------------- */
-  /*  Object Updates                              */
-  /* -------------------------------------------- */
-
-  /* -------------------------------------------- */
-  /*  Event Listeners and Handlers                */
-  /* -------------------------------------------- */
-
-  /**
-   * Activate event listeners using the prepared sheet HTML
-   *
-   * @param html {HTML}   The prepared HTML object ready to be rendered into the DOM
-   */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    // Adjust CR
-    html.find("span.text-box.cr-input").on("click", (event) => {
-      // Fetch the actual CR for the display instead of the CR offset
-      /** @type {HTMLElement} */
-      const el = event.currentTarget;
-      const cr = foundry.utils.getProperty(this.actor, el.getAttribute("name"));
-
-      this._onSpanTextInput(event, this._adjustCR.bind(this), pf1.utils.CR.fromStep(cr));
-    });
+    return context;
   }
 
   /* -------------------------------------------- */
 
-  async _adjustCR(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-
-    const cr = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
-    const value = pf1.utils.CR.getStep(cr);
-    const name = el.getAttribute("name");
-    let updateData;
-    if (name) {
-      updateData = { [name]: value };
+  /** @inheritDoc */
+  _preCommitSpanTextValue(name, value, str) {
+    switch (name) {
+      case "system.details.cr.offset": {
+        // Convert user input into CR steps
+        const cr = pf1.utils.CR.fromString(str);
+        const step = pf1.utils.CR.getStep(cr);
+        return step;
+      }
     }
 
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", async (ev) => this._updateObject(event, this._getSubmitData(updateData)), {
-        //passive: true, // Causes Foundry to error
-        once: true,
-      });
-    } else {
-      this._updateObject(event, this._getSubmitData(updateData));
-    }
+    return super._preCommitSpanTextValue(name, value, str);
   }
 }

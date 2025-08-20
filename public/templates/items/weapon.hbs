@@ -80,7 +80,7 @@
 
       {{#if (and owner owned)}}
       <div class="form-group">
-        <button type="button" name="create-attack" {{disabled (not @root.editable)}}>{{localize "PF1.CreateAttack"}}</button>
+        <button type="button" class="create-attack" data-action="createLinkedAttack" {{disabled (not @root.editable)}}>{{localize "PF1.CreateAttack"}}</button>
       </div>
       {{/if}}
 

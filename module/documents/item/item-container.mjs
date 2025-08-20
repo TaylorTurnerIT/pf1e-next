@@ -375,9 +375,11 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * Converts currencies to the given currency type
    *
    * @param {CoinType} type - Converts as much currency as possible to this type.
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.interactive] - Was this from user interaction?
    * @returns {Promise<this>} The updated item
    */
-  convertCurrency(type = "pp") {
+  convertCurrency(type = "pp", options = {}) {
     const cp = this.getTotalCurrency({ inLowestDenomination: true });
 
     const currency = pf1.utils.currency.convert(cp, type, { pad: true });

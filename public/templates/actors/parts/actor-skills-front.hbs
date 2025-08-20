@@ -7,7 +7,7 @@
       <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
     </div>
     {{! Skill Lock Toggle }}
-    <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-tooltip="PF1.ToggleSkillLock"></a>
+    <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-action="toggleLock" data-tooltip="PF1.ToggleSkillLock"></a>
   </div>
 
   {{! Skill Ranks }}

@@ -51,7 +51,7 @@
   <div class="form-group">
     <label>{{localize "DOCUMENT.JournalEntry"}}</label>
     {{#if journal}}
-    <div class="compendium-entry flexrow" data-compendium-entry="{{journal.uuid}}" data-document-type="{{journal.documentType}}">
+    <div class="compendium-entry flexrow" data-action="journal" data-compendium-entry="{{journal.uuid}}" data-document-type="{{journal.documentType}}">
       <a class="compendium-page">
         <span>{{journal.name}}</span>
         <i class="fa-solid fa-book compendium-icon" inert></i>

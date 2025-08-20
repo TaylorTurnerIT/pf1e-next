@@ -90,12 +90,22 @@ export class CR {
    * @returns {number} - Transformed number
    */
   static fromString(value) {
-    if (value === "0") return 0;
-    if (value === "1/8") return 0.125;
-    if (value === "1/6") return 0.1625;
-    if (value === "1/4") return 0.25;
-    if (value === "1/3") return 0.3375;
-    if (value === "1/2") return 0.5;
+    switch (value) {
+      case "0":
+        return 0;
+      case "1/8":
+        return 0.125;
+      case "1/6":
+        return 0.1625;
+      case "1/4":
+        return 0.25;
+      case "1/3":
+      case "⅓":
+        return 0.3375;
+      case "1/2":
+      case "½":
+        return 0.5;
+    }
     return Math.max(0, parseFloat(value));
   }
 

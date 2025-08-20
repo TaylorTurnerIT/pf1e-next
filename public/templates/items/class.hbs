@@ -269,7 +269,7 @@
 
       {{#unless hasSpellbook}}
       <div class="form-group create-spellbook">
-        <button name="create-spellbook" type="button" {{disabled (not @root.editable)}}>
+        <button class="create-spellbook" data-action="createSpellbook" type="button" {{disabled (not @root.editable)}}>
           <i class="fa-solid fa-book" inert></i>
           {{localize "PF1.CreateSpellbook"}}
         </button>

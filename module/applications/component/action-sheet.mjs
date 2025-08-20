@@ -1,6 +1,16 @@
 export class ItemActionSheet extends FormApplication {
   static _warnedAppV1 = true; // TODO: We know
 
+  /** @type {Record<string,AbortController}} */
+  #controllers = {
+    content: null,
+    frame: null,
+  };
+
+  get abortSignal() {
+    return this.#controllers.content?.signal;
+  }
+
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -30,6 +40,40 @@ export class ItemActionSheet extends FormApplication {
       ],
     };
   }
+
+  constructor(...options) {
+    super(...options);
+
+    // TODO: Remove after AppV2 conversion
+    this.#ACTIONS = { ...this.constructor.ACTIONS };
+  }
+
+  #ACTIONS;
+  static ACTIONS = {
+    selectImage: this._onSelectImage,
+
+    // Manual Attacks
+    addAttack: this._onAttackControl,
+    removeAttack: this._onRemoveAttack,
+
+    // Damage
+    addDamagePart: this._onAddDamagePart,
+    removeDamagePart: this._onRemoveDamagePart,
+    selectDamageType: this._onSelectDamageType,
+
+    // Notes
+    addCardNote: this._onCreateCardNote,
+    deleteCardNote: this._onDeleteCardNote,
+
+    // Conditionals
+    addConditional: this._onCreateConditional,
+    removeConditional: this._onDeleteConditional,
+    addConditionalModifier: this._onCreateConditionalModifier,
+    removeConditionalModifier: this._onDeleteConditionalModifier,
+
+    // Traits
+    editMaterial: this._onMaterialSelector,
+  };
 
   get title() {
     return `${this.item.name}: ${this.action.name}`;
@@ -68,6 +112,8 @@ export class ItemActionSheet extends FormApplication {
   static EDIT_TRACKING = ["description"];
 
   render(...args) {
+    this.#controllers.frame ??= new AbortController();
+
     super.render(...args);
 
     if (this.appId !== undefined) {
@@ -335,57 +381,106 @@ export class ItemActionSheet extends FormApplication {
 
   /**
    * @override
-   * @param {JQuery<HTMLElement>} html
+   * @param {JQuery<HTMLElement>} jq
    */
-  activateListeners(html) {
-    super.activateListeners(html);
+  activateListeners(jq) {
+    super.activateListeners(jq);
 
-    if (!this.isEditable) return;
+    this.#controllers.content?.abort();
+    this.#controllers.content = new AbortController();
 
-    pf1.applications.utils.trackStaleEditors(this, html[0]);
+    const editable = this.isEditable;
 
-    // Modify action image
-    html.find("img[data-edit]").click((ev) => this._onEditImage(ev));
+    const html = jq[0];
 
-    // Add drop handler to textareas
-    html.find("textarea, .card-notes input[type='text']").on("drop", this._onTextAreaDrop.bind(this));
+    // Generic click listener
+    html.addEventListener("click", this.#onClick.bind(this), { signal: this.abortSignal });
 
-    // Modify attack formula
-    html.find(".attack-control").click(this._onAttackControl.bind(this));
-
-    // Modify damage formula
-    html.find(".damage-control").click(this._onDamageControl.bind(this));
-    html.find(".damage-type-visual").on("click", this._onClickDamageType.bind(this));
-
-    // Note control
-    html.find(".card-notes .controls a").click(this._onNoteEntryControl.bind(this));
-
-    // Modify conditionals
-    html.find(".conditional-control").click(this._onConditionalControl.bind(this));
-
-    // Handle Alignment tristate checkboxes
-    html.find(".alignmentCheckbox").on("change", (event) => {
-      this._onAlignmentChecked(event);
-    });
-
-    html.find(".alignmentCheckbox.actionCheckbox").each((index, item) => {
-      const type = item.dataset.type;
-      if (!(this.alignments[type] || this.alignments[type] === false)) {
-        item.indeterminate = true;
+    for (const alignCheckbox of html.querySelectorAll("input[type='checkbox'].alignment")) {
+      if (editable) {
+        alignCheckbox.addEventListener("change", (event) => this._onAlignmentChecked(event), {
+          signal: this.abortSignal,
+        });
       }
-    });
 
-    // Handle Material Selector
-    html.find(".material-selector").on("click", this._onMaterialSelector.bind(this));
+      const type = alignCheckbox.dataset.type;
+      if (!(this.alignments[type] || this.alignments[type] === false)) {
+        alignCheckbox.indeterminate = true;
+      }
+    }
+
+    if (editable) {
+      pf1.applications.utils.trackStaleEditors(this, html);
+    }
   }
 
-  _onMaterialSelector(event) {
+  /**
+   * Click handler
+   *
+   * @param {PointerEvent} event
+   */
+  #onClick(event) {
+    const target = event.target.closest("[data-action]");
+
+    if (this.element[0].contains(target)) {
+      this._onClickAction(event, target);
+    } else {
+      this._onClick(event, event.target);
+    }
+  }
+
+  /**
+   * Handle action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Action element
+   * @returns {boolean} - true if handler was found, false otherwise.
+   */
+  _onClickAction(event, target) {
+    const fn = this.#ACTIONS[target.dataset.action];
+    if (!fn) return false;
+
+    fn.call(this, event, target);
+    return true;
+  }
+
+  /**
+   * Non-action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Click target
+   * @returns {boolean} - True if this click was handled, false otherwise
+   */
+  _onClick(event, target) {
+    // <input> handle
+
+    if (target.tagName === "INPUT") {
+      // Select the whole text on click
+      if (target.classList.contains("select-on-click")) {
+        target.select();
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  /**
+   * Open Material Selector
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onMaterialSelector(event, target) {
     event.preventDefault();
 
-    const a = event.currentTarget;
     const material = this.action.toObject().material;
     const options = {
-      name: a.dataset.for,
+      name: target.dataset.for,
       normalMaterial: material?.normal,
       addonMaterials: new Set(material?.addon || []),
       document: this.action,
@@ -394,9 +489,7 @@ export class ItemActionSheet extends FormApplication {
     let app = Object.values(this.item.apps).find(
       (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.action
     );
-
     app ??= new pf1.applications.MaterialSelector(options);
-
     app.render({ force: true, focus: true });
   }
 
@@ -439,6 +532,11 @@ export class ItemActionSheet extends FormApplication {
     const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
     const { type } = dropData;
 
+    // Droped into a text box or textarea
+    if (event.target.matches("textarea,input[type='text']")) {
+      return this._onTextDrop(event, dropData);
+    }
+
     const action = this.action;
     switch (type) {
       // Handle conditionals
@@ -473,111 +571,216 @@ export class ItemActionSheet extends FormApplication {
     }
   }
 
-  async _onNoteEntryControl(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
-    const key = a.dataset.name;
+  /**
+   * Handle dropping content-linkable data to `<textarea>` or text `<input>`
+   *
+   * @internal
+   * @param {DragEvent} event
+   * @param {object} dropData
+   */
+  async _onTextDrop(event, dropData) {
+    if (!dropData) return;
 
-    switch (a.dataset.action) {
-      // Add
-      case "add": {
-        const notes = foundry.utils.getProperty(this.action.toObject(), key) ?? [];
-        notes.push("");
-        const updateData = { [key]: notes };
-        return this._updateObject(event, this._getSubmitData(updateData));
-      }
-      // Delete
-      case "delete": {
-        const index = Number(a.dataset.index);
-        const notes = foundry.utils.getProperty(this.action.toObject(), key) ?? [];
-        notes.splice(index, 1);
-        const updateData = { [key]: notes };
-        return this._updateObject(event, this._getSubmitData(updateData));
-      }
-    }
+    const elem = event.currentTarget;
+    if (elem.disabled || elem.readOnly) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const link = await CONFIG.ux.TextEditor.getContentLink(dropData, { relativeTo: this.actor });
+    if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
+
+    // Insert link
+    // TODO: Replace painted text if any
+    elem.value = !elem.value ? link : elem.value + "\n" + link;
+
+    return this._onSubmit(event); // Save
   }
 
-  async _onConditionalControl(event) {
+  /**
+   * Create Card Note
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onCreateCardNote(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
+
+    const { name } = target.dataset;
+
+    const notes = foundry.utils.getProperty(this.action.toObject(), name) ?? [];
+    notes.push("");
+    const updateData = { [name]: notes };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * Delete Card Note
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onDeleteCardNote(event, target) {
+    event.preventDefault();
+
+    const { name } = target.dataset;
+
+    const index = Number(target.dataset.index);
+    const notes = foundry.utils.getProperty(this.action.toObject(), name) ?? [];
+    notes.splice(index, 1);
+    const updateData = { [name]: notes };
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * Add Conditional
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onCreateConditional(event, target) {
+    event.preventDefault();
 
     await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
 
-    // Add new conditional
-    if (a.classList.contains("add-conditional")) {
-      return pf1.components.ItemConditional.create([{}], { parent: this.action });
-    }
-    // Remove a conditional
-    else if (a.classList.contains("delete-conditional")) {
-      const li = a.closest(".conditional");
-      const conditional = this.action.conditionals.get(li.dataset.conditional);
-      return conditional.delete();
-    }
-    // Add a new conditional modifier
-    else if (a.classList.contains("add-conditional-modifier")) {
-      const li = a.closest(".conditional");
-      const conditional = this.action.conditionals.get(li.dataset.conditional);
-      return pf1.components.ItemConditionalModifier.create([{}], { parent: conditional });
-    }
-    // Remove a conditional modifier
-    else if (a.classList.contains("delete-conditional-modifier")) {
-      const li = a.closest(".conditional-modifier");
-      const conditional = this.action.conditionals.get(li.dataset.conditional);
-      const modifier = conditional.modifiers.get(li.dataset.modifier);
-      return modifier.delete();
-    }
+    return pf1.components.ItemConditional.create([{}], { parent: this.action });
+  }
+
+  /**
+   * Add Conditional
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onDeleteConditional(event, target) {
+    event.preventDefault();
+
+    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
+
+    const conditionalId = target.closest("[data-conditional]").dataset.conditional;
+    /** @type {pf1.components.ItemConditional} */
+    const conditional = this.action.conditionals.get(conditionalId);
+
+    return conditional.delete();
+  }
+
+  /**
+   * Add Conditional
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onCreateConditionalModifier(event, target) {
+    event.preventDefault();
+
+    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
+
+    const conditionalId = target.closest("[data-conditional]").dataset.conditional;
+    /** @type {pf1.components.ItemConditional} */
+    const conditional = this.action.conditionals.get(conditionalId);
+
+    return pf1.components.ItemConditionalModifier.create([{}], { parent: conditional });
+  }
+
+  /**
+   * Add Conditional
+   *
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onDeleteConditionalModifier(event, target) {
+    event.preventDefault();
+
+    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
+
+    const li = target.closest(".conditional-modifier");
+    const conditional = this.action.conditionals.get(li.dataset.conditional);
+    const modifier = conditional.modifiers.get(li.dataset.modifier);
+    return modifier.delete();
   }
 
   /**
    * Add or remove a damage part from the damage formula
    *
-   * @param {Event} event     The original click event
-   * @returns {Promise}
    * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event     The original click event
+   * @param {HTMLElement} target
+   * @returns {Promise}
    */
-  async _onDamageControl(event) {
+  static async _onAddDamagePart(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const list = a.closest(".damage");
-    const path = list.dataset.key || "damage.parts";
-    const k2 = path.split(".").slice(0, -1).join(".");
-    const k3 = path.split(".").slice(-1).join(".");
+    const list = target.closest(".damage[data-key]");
+    const { key: path } = list.dataset;
 
-    // Add new damage component
-    if (a.classList.contains("add-damage")) {
-      // Add data
-      const damage = foundry.utils.getProperty(this.action.toObject(), k2);
-      const damageParts = foundry.utils.getProperty(damage, k3) ?? [];
-      damageParts.push({});
-      const updateData = { [path]: damageParts };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
-    // Remove a damage component
-    else if (a.classList.contains("delete-damage")) {
-      const li = a.closest(".damage-part");
-      const damage = foundry.utils.getProperty(this.action.toObject(), k2);
-      const damageParts = foundry.utils.getProperty(damage, k3) ?? [];
-      if (damageParts.length) {
-        damageParts.splice(Number(li.dataset.damagePart), 1);
-        const updateData = { [path]: damageParts };
-        return this._updateObject(event, this._getSubmitData(updateData));
-      }
-    }
+    const damageParts = foundry.utils.getProperty(this.action.toObject(), path) ?? [];
+    damageParts.push({});
+    const updateData = { [path]: damageParts };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   /**
-   * @internal
-   * @param {Event} event
+   * Add or remove a damage part from the damage formula
+   *
+   * @private
+   * @param {PointerEvent} event     The original click event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
-  async _onClickDamageType(event) {
+  static async _onRemoveDamagePart(event, target) {
     event.preventDefault();
-    const elem = event.currentTarget;
+    const partEl = target.closest(".damage[data-key]");
+    const { key: path } = partEl.dataset;
+
+    const damageParts = foundry.utils.getProperty(this.action.toObject(), path) ?? [];
+
+    if (!damageParts.length) throw new Error("No parts found to delete!");
+
+    damageParts.splice(Number(target.dataset.damagePart), 1);
+    const updateData = { [path]: damageParts };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * @private
+   * @this {ItemActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onSelectDamageType(event, target) {
+    event.preventDefault();
 
     // Check for normal damage part
-    const damageIndex = Number(elem.closest(".damage-part")?.dataset.damagePart);
-    const damagePart = elem.closest(".damage")?.dataset.key;
+    const actionDamagePartEl = target.closest(".damage-part[data-damage-part]");
+    if (actionDamagePartEl) {
+      const damageIndex = Number(actionDamagePartEl.dataset.damagePart);
+      const damagePart = target.closest(".damage[data-key]").dataset.key;
+      const parts = foundry.utils.getProperty(this.action, damagePart);
+      if (damageIndex >= parts.length || damageIndex < 0) throw new Error(`Invalid damage part index: ${damageIndex}`);
+      if (!damagePart) throw new Error("Missing damage part data path!");
 
-    if (damageIndex >= 0 && damagePart) {
       const app = new pf1.applications.DamageTypeSelector(
         this.action,
         `${damagePart}.${damageIndex}.types`,
@@ -593,81 +796,88 @@ export class ItemActionSheet extends FormApplication {
       return app.render(true);
     }
 
-    // Check for conditional
-    const conditionalEl = elem.closest(".conditional");
-    const modifierEl = elem.closest(".conditional-modifier");
+    // Check for conditional damage
+    const modfifierEl = target.closest("[data-modifier]");
+    if (modfifierEl) {
+      const { conditional: conditionalId, modifier: modifierId } = modfifierEl.dataset;
 
-    /** @type {ItemConditional} */
-    const conditional = this.action.conditionals.get(conditionalEl?.dataset.conditional);
+      /** @type {ItemConditional} */
+      const conditional = this.action.conditionals.get(conditionalId);
 
-    /** @type {ItemConditionalModifier} */
-    const modifier = conditional?.modifiers.get(modifierEl?.dataset.modifier);
+      /** @type {ItemConditionalModifier} */
+      const modifier = conditional?.modifiers.get(modifierId);
+      if (!modifier) return void console.warn("Conditional modifier not found!");
 
-    if (!modifier) return void console.warn("Conditional modifier not found!");
+      const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
+        updateCallback: (update) => {
+          modifier.update({ damageType: update });
+        },
+      });
+      return app.render(true);
+    }
 
-    const app = new pf1.applications.DamageTypeSelector(modifier, "damageType", modifier.damageType, {
-      updateCallback: (update) => {
-        modifier.update({ damageType: update });
-      },
-    });
-    return app.render(true);
+    throw new Error("Could not find damage part data");
   }
 
-  async _onAttackControl(event) {
+  /**
+   * Add Extra Attack
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onAttackControl(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
     const manualExtraAttacks = this.action.toObject().extraAttacks?.manual ?? [];
 
-    // Add new attack component
-    if (a.classList.contains("add-attack")) {
-      manualExtraAttacks.push({ formula: "", name: "" });
-      const updateData = { extraAttacks: { manual: manualExtraAttacks } };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
-    // Remove an attack component
-    else if (a.classList.contains("delete-attack")) {
-      const li = a.closest(".attack-part");
-      manualExtraAttacks.splice(Number(li.dataset.attackPart), 1);
-      const updateData = { extraAttacks: { manual: manualExtraAttacks } };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
+    manualExtraAttacks.push({ formula: "", name: "" });
+    const updateData = { extraAttacks: { manual: manualExtraAttacks } };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * Remove Extra Attack
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onRemoveAttack(event, target) {
+    event.preventDefault();
+
+    const partIdx = parseInt(target.closest(".attack-part[data-attack-part]")?.dataset.attackPart);
+    if (!(partIdx >= 0 && Number.isFinite(partIdx))) throw new Error(`Invalid attack index: ${partIdx}`);
+
+    const manualExtraAttacks = this.action.toObject().extraAttacks?.manual ?? [];
+
+    manualExtraAttacks.splice(partIdx, 1);
+    const updateData = { extraAttacks: { manual: manualExtraAttacks } };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   /**
    * Clone of item/actor sheet image editor callback.
    *
-   * @protected
+   * @private
+   * @param target
    * @param {Event} event
    */
-  _onEditImage(event) {
-    const attr = event.currentTarget.dataset.edit;
-    const current = foundry.utils.getProperty(this.action, attr);
+  static _onSelectImage(event, target) {
+    const path = target.dataset.edit;
+
+    const currentImage = foundry.utils.getProperty(this.action, path);
+
     const fp = new foundry.applications.apps.FilePicker.implementation({
       type: "image",
-      current,
-      callback: (path) => this.action.update({ img: path }),
+      current: currentImage,
+      callback: (newPath) => this.action.update({ [path]: newPath }),
       top: this.position.top + 40,
       left: this.position.left + 10,
     });
     fp.browse();
-  }
-
-  async _onTextAreaDrop(event) {
-    event.preventDefault();
-
-    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
-    if (!eventData) return;
-
-    const elem = event.currentTarget;
-    const link = await CONFIG.ux.TextEditor.getContentLink(eventData, { relativeTo: this.actor });
-
-    // Insert link
-    if (link) {
-      elem.value = !elem.value ? link : elem.value + "\n" + link;
-
-      return this._onSubmit(event); // Save
-    }
   }
 
   async _onAlignmentChecked(event) {
@@ -759,6 +969,11 @@ export class ItemActionSheet extends FormApplication {
     delete this.item.apps[this.appId];
     delete this.action.apps[this.appId];
 
+    this.#controllers.content?.abort();
+    this.#controllers.content = null;
+    this.#controllers.frame?.abort();
+    this.#controllers.frame = null;
+
     // TODO: Add timer to free the sheet from the action?
     // WeakRef usage already in place in action datamodel may be sufficient
 
@@ -771,12 +986,16 @@ export class ItemActionSheet extends FormApplication {
    * Copy of DocumentSheet._createDocumentIdLink
    *
    * @internal
-   * @param {jQuery} html
+   * @param {jQuery<HTMLElement>} jq
    * Synced with Foundry v12.331
    */
-  _createDocumentIdLink(html) {
+  _createDocumentIdLink(jq) {
     if (!this.object.id) return;
-    const title = html.find(".window-title");
+
+    /** @type {HTMLElement} */
+    const html = jq[0];
+
+    const title = html.querySelector(".window-title");
     const label = game.i18n.localize(this.object.constructor.metadata.label);
     const idLink = document.createElement("a");
     idLink.classList.add("document-id-link");
@@ -784,18 +1003,29 @@ export class ItemActionSheet extends FormApplication {
     idLink.dataset.tooltip = `SHEETS.CopyUuid`;
     idLink.dataset.tooltipDirection = "UP";
     idLink.innerHTML = '<i class="fa-solid fa-passport"></i>';
-    idLink.addEventListener("click", (event) => {
-      event.preventDefault();
-      game.clipboard.copyPlainText(this.object.uuid);
-      ui.notifications.info(
-        game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: this.object.uuid })
-      );
-    });
-    idLink.addEventListener("contextmenu", (event) => {
-      event.preventDefault();
-      game.clipboard.copyPlainText(this.object.id);
-      ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "id", id: this.object.id } });
-    });
+
+    idLink.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        game.clipboard.copyPlainText(this.object.uuid);
+        ui.notifications.info(
+          game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: this.object.uuid })
+        );
+      },
+      { signal: this.#controllers.frame.signal }
+    );
+
+    idLink.addEventListener(
+      "contextmenu",
+      (event) => {
+        event.preventDefault();
+        game.clipboard.copyPlainText(this.object.id);
+        ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "id", id: this.object.id } });
+      },
+      { signal: this.#controllers.frame.signal }
+    );
+
     title.append(idLink);
   }
 
@@ -806,7 +1036,9 @@ export class ItemActionSheet extends FormApplication {
    */
   async _renderOuter() {
     const html = await super._renderOuter();
+
     this._createDocumentIdLink(html);
+
     return html;
   }
 

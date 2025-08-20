@@ -24,6 +24,16 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     };
   }
 
+  static ACTIONS = {
+    selectDriver: this._onSelectDriver,
+    editDriver: this._onEditDriver,
+    removeDriver: this._onRemoveDriver,
+
+    rollDriverSkill: this._onRollDriverSkill,
+
+    rollSave: this._onRollSave,
+  };
+
   /* -------------------------------------------- */
   /*  Rendering                                   */
   /* -------------------------------------------- */
@@ -323,46 +333,22 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     context.notes = notes ?? [];
   }
 
-  /* -------------------------------------------- */
-  /*  Event Listeners and Handlers                */
-  /* -------------------------------------------- */
+  // --- ACTIONS ---
 
   /**
-   * Activate event listeners using the prepared sheet HTML
+   * Select Driver
    *
-   * @param {JQuery} jq The prepared HTML object ready to be rendered into the DOM
+   * @private
+   * @this {ActorSheetPFVehicle}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  static async _onSelectDriver(event, target) {
+    target.disable = true;
 
-    const html = jq[0];
-
-    // Saving Throw
-    html
-      .querySelector(".defenses .rollable[data-dtype='saving-throws']")
-      .addEventListener("click", this._onRollSavingThrow.bind(this));
-
-    // Display defenses
-    html.querySelector(".defenses .rollable[data-dtype='defenses']").addEventListener("click", (ev) => {
-      ev.preventDefault();
-      this.actor.displayDefenseCard({ token: this.token });
-    });
-
-    // Roll Driver skill
-    html.querySelector(".driver-skill .rollable[data-dtype='driverSkill']").addEventListener("click", (ev) => {
-      ev.preventDefault();
-      const driver = fromUuidSync(this.actor.system.driver.uuid);
-      const skill = this.actor.system.driver.skill;
-      if (skill) {
-        driver.rollSkill(skill, { token: this.token });
-      } else {
-        driver.rollAbilityTest("wis", { token: this.token });
-      }
-    });
-
-    // Hook onto the Driver Select to assign a driver.
-    html.querySelector(".select-driver")?.addEventListener("click", async (_ev) => {
-      const targetActor = await pf1.utils.dialog.getActor({
+    try {
+      const newDriver = await pf1.utils.dialog.getActor({
+        //document: true,
         actors: game.actors.filter(
           (a) =>
             ["character", "npc"].includes(a.type) &&
@@ -370,20 +356,101 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         ),
       });
 
-      if (!targetActor) return;
+      if (!newDriver) return;
 
-      await this.actor.update({ "system.driver.uuid": targetActor.uuid });
-    });
-
-    // Driver controls
-    html.querySelector(".driver-info .edit")?.addEventListener("click", async (_ev) => {
-      fromUuidSync(this.actor.system.driver.uuid).sheet.render(true);
-    });
-
-    html.querySelector(".driver-info .delete")?.addEventListener("click", async (_ev) => {
-      await this.actor.update({ "system.driver.uuid": "" });
-    });
+      await this.actor.update({ "system.driver.uuid": newDriver.uuid });
+    } finally {
+      target.disable = false;
+    }
   }
+
+  /**
+   * Edit Driver
+   *
+   * @private
+   * @this {ActorSheetPFVehicle}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditDriver(event, target) {
+    const actor = await fromUuid(target.dataset.actorUuid);
+    actor.sheet.render(true);
+  }
+
+  /**
+   * Remove Driver
+   *
+   * @private
+   * @this {ActorSheetPFVehicle}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onRemoveDriver(event, target) {
+    // TODO: Confirm?
+    this.actor.update({ "system.driver.uuid": "" });
+  }
+
+  /**
+   * Roll Saving Throw
+   *
+   * @private
+   * @this {ActorSheetPFVehicle}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onRollSave(event, target) {
+    target.disabled = true;
+    try {
+      /** @type {SaveId} */
+      const saveId = await foundry.applications.api.DialogV2.wait({
+        window: { title: game.i18n.localize("PF1.Dialog.VehicleSave.Title") },
+        content: `<p>${game.i18n.localize("PF1.Dialog.VehicleSave.Message")}</p>`,
+        buttons: [
+          {
+            label: game.i18n.localize("PF1.SavingThrowFort"),
+            action: "fort",
+          },
+          {
+            label: game.i18n.localize("PF1.SavingThrowRef"),
+            action: "ref",
+          },
+        ],
+      });
+
+      if (!saveId) return;
+
+      this.actor.rollSavingThrow(saveId, { token: this.token });
+    } finally {
+      target.disabled = true;
+    }
+  }
+
+  /**
+   * Roll Driving Skill
+   *
+   * @private
+   * @this {ActorSheetPFVehicle}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onRollDriverSkill(event, target) {
+    event.preventDefault();
+
+    /** @type {ActorPF} */
+    const driver = fromUuidSync(this.actor.system.driver.uuid);
+
+    if (!driver) throw new Error("No driver!");
+
+    const skill = this.actor.system.driver.skill;
+
+    if (skill) {
+      driver.rollSkill(skill, { token: this.token, event });
+    } else {
+      driver.rollAbilityTest("wis", { token: this.token, event });
+    }
+  }
+
+  // --- Context Data Preparation ---
 
   /**
    * Organize and classify Owned Items - We just need attacks
@@ -489,34 +556,6 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       skills: skills,
       skillBonus: mod,
     };
-  }
-
-  /**
-   * Roll saving throw
-   *
-   * @protected
-   * @param {Event} event - The originating click event
-   */
-  async _onRollSavingThrow(event) {
-    event.preventDefault();
-
-    /** @type {SaveId} */
-    const saveId = await foundry.applications.api.DialogV2.wait({
-      window: { title: game.i18n.localize("PF1.Dialog.VehicleSave.Title") },
-      content: `<p>${game.i18n.localize("PF1.Dialog.VehicleSave.Message")}</p>`,
-      buttons: [
-        {
-          label: game.i18n.localize("PF1.SavingThrowFort"),
-          action: "fort",
-        },
-        {
-          label: game.i18n.localize("PF1.SavingThrowRef"),
-          action: "ref",
-        },
-      ],
-    });
-
-    this.actor.rollSavingThrow(saveId, { token: this.token });
   }
 
   /** @inheritDoc */

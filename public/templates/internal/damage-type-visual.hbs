@@ -1,4 +1,4 @@
-<div class="damage-type-visual{{#unless damage.types.size}} empty{{/unless}}"{{#if name}} data-name="{{name}}"{{/if}}>
+<div class="damage-type-visual{{#unless damage.types.size}} empty{{/unless}}"{{#if name}} data-name="{{name}}"{{/if}}{{#if edit}} data-action="selectDamageType"{{/if}}>
 {{#if damage.types.size}}
   {{! Standard Damage }}
   {{#each damage.standard}}

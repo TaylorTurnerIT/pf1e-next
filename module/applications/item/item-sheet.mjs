@@ -1,9 +1,3 @@
-import { ActorTraitSelector } from "@app/trait-selector.mjs";
-import { SpeedEditor } from "@app/speed-editor.mjs";
-import { getSkipActionPrompt } from "@documents/settings.mjs";
-import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
-import { FlagSelector } from "@app/flag-selector.mjs";
-
 // Calculate decimal places for correct treatment of custom currencies
 const decimalPlaces = (n) => {
   let d = 0;
@@ -19,29 +13,9 @@ const decimalPlaces = (n) => {
 export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   static _warnedAppV1 = true; // TODO: We know
 
-  constructor(...args) {
-    super(...args);
-
-    // Add item type to selectors
-    this.options.classes.push(`type-${this.item.type}`);
-
-    /**
-     * Track action updates from the item sheet.
-     *
-     * @property
-     * @private
-     * @type {object[]}
-     */
-    this._actionUpdates = [];
-
-    // Activate more reasonable default links sub-tab per item type.
-    // Related core issue: https://github.com/foundryvtt/foundryvtt/issues/9748
-    const links = this._tabs.find((t) => t.group === "links");
-    if (this.item.type === "class") {
-      links.active = "classAssociations";
-    } else if (["feat", "consumable", "attack", "equipment"].includes(this.item.type)) {
-      links.active = "charges";
-    }
+  #controller;
+  get abortSignal() {
+    return this.#controller.signal;
   }
 
   /**
@@ -56,6 +30,69 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @internal
    */
   static EDIT_TRACKING = ["system.description.value", "system.description.unidentified"];
+
+  /**
+   * Action handlers
+   *
+   * @type {Record<string,Function>}
+   */
+  #ACTIONS;
+
+  constructor(...args) {
+    super(...args);
+
+    // Add item type to selectors
+    this.options.classes.push(`type-${this.item.type}`);
+
+    // Activate more reasonable default links sub-tab per item type.
+    // Related core issue: https://github.com/foundryvtt/foundryvtt/issues/9748
+    const links = this._tabs.find((t) => t.group === "links");
+    if (this.item.type === "class") {
+      links.active = "classAssociations";
+    } else if (["feat", "consumable", "attack", "equipment"].includes(this.item.type)) {
+      links.active = "charges";
+    }
+
+    this._initializeActions();
+  }
+
+  /**
+   * @internal
+   * @todo Remove with AppV2 conversion
+   */
+  _initializeActions() {
+    const actions = {};
+
+    for (const cls of this.constructor.inheritanceChain()) {
+      if (!Object.hasOwn(cls, "ACTIONS")) continue;
+
+      for (const [key, value] of Object.entries(cls.ACTIONS)) {
+        if (!value) throw new Error(`Action missing handler: ${key}`);
+        actions[key] = value;
+      }
+    }
+
+    this.#ACTIONS = actions;
+  }
+
+  /**
+   * @todo Remove with AppV2 conversion
+   */
+  static BASE_APPLICATION = this;
+
+  /**
+   * Copy of AppV2 function
+   *
+   * @todo Remove with AppV2 conversion
+   */
+  static *inheritanceChain() {
+    let cls = this;
+    while (cls) {
+      yield cls;
+      if (cls === this.BASE_APPLICATION) return;
+      cls = Reflect.getPrototypeOf(cls);
+    }
+  }
 
   /* -------------------------------------------- */
 
@@ -100,6 +137,69 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       ],
     });
   }
+
+  /**
+   * Temporary action mapping until AppV2 conversion.
+   *
+   * @internal
+   * @experimental
+   */
+  static ACTIONS = {
+    // Sheet
+    protectedInput: this._onProtectedInputText,
+    selectItem: this._onItemSelector,
+
+    // Item
+    editSources: this._onEditSources,
+    editInstructions: this._onOpenTextEditor,
+
+    // Actions
+    createAction: this._onCreateAction,
+    editAction: this._onEditAction,
+    dupeAction: this._onDuplicateAction,
+    deleteAction: this._onDeleteAction,
+    toggleActionSummary: this._onActionSummary,
+
+    // Changes
+    createChange: this._onCreateChange,
+    editChange: this._onEditChange,
+    dupeChange: this._onDuplicateChange,
+    deleteChange: this._onDeleteChange,
+
+    // Script Calls
+    createScriptCall: this._onCreateScriptCall,
+    editScriptCall: this._onEditScriptCall,
+    deleteScriptCall: this._onDeleteScriptCall,
+
+    // Context Notes
+    createContextNote: this._onCreateContextNote,
+    deleteContextNote: this._onDeleteContextNote,
+    selectContextNoteTarget: this._onSelectContextNoteTarget,
+
+    // Effect & Footnotes
+    addCardNote: this._onCreateCardNote,
+    deleteCardNote: this._onDeleteCardNote,
+
+    // Links
+    deleteLink: this._onDeleteLink,
+
+    // Traits
+    editTraits: this._onTraitSelector,
+    editEntries: this._onEntrySelector,
+    editFlags: this._onFlagSelector,
+    editResistances: this._onResistanceSelector,
+    editSpeeds: this._onEditSpeeds,
+    editMaterial: this._onMaterialSelector,
+
+    // Utility & Tools
+    browse: this._onCompendiumBrowser,
+    help: this._onHelpBrowser,
+    openDocument: this._onOpenDocument,
+
+    // Buttons
+    createLinkedAttack: this._onCreateLinkedAttack,
+    createSpellbook: this._onCreateSpellbook,
+  };
 
   /* -------------------------------------------- */
 
@@ -1390,6 +1490,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
   }
 
+  /** @override */
+  async close(...args) {
+    this.#controller?.abort();
+    this.#controller = null;
+
+    return super.close(...args);
+  }
+
   /**
    * Activate listeners for interactive item sheet events
    *
@@ -1398,9 +1506,22 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   activateListeners(jq) {
     super.activateListeners(jq);
 
-    const hasActor = !!this.actor;
+    this.#resetPending();
+
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
+    const editable = this.isEditable;
 
     const html = jq[0];
+
+    // Generic click listener
+    html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("contextmenu", this.#onContext.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
+    html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
+
+    const hasActor = !!this.actor;
 
     if (this.item.isPhysical) {
       for (const el of html.querySelectorAll(".details-tooltip")) {
@@ -1419,40 +1540,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
               cssClass: "pf1",
             });
           },
-          { passive: true }
+          { passive: true, signal: this.#controller.signal }
         );
-        el.addEventListener("pointerleave", (ev) => game.tooltip.deactivate(), { passive: true });
+        el.addEventListener("pointerleave", (ev) => game.tooltip.deactivate(), {
+          passive: true,
+          signal: this.#controller.signal,
+        });
       }
     }
-
-    // Action interactions
-    jq.find(".actions .item-list .item .item-name")
-      // Edit action
-      .on("contextmenu", this._onActionEdit.bind(this))
-      // Action summaries
-      .on("click", this._onActionSummary.bind(this));
-
-    // Action control
-    jq.find(".actions .action-controls a").on("click", this._onActionControl.bind(this));
-
-    // Instructions control
-    jq.find(".tab.description .instructions .controls a.html-editor").on("click", this._onOpenTextEditor.bind(this));
-
-    // Open help browser
-    jq.find("a.help-browser[data-url]").click(this._openHelpBrowser.bind(this));
-
-    // Open entry/trait editor/viewer
-    jq.find(".entry-selector").on("click", this._onEntrySelector.bind(this));
-    jq.find(".trait-selector").on("click", this._onTraitSelector.bind(this));
-    jq.find(".flag-selector").on("click", this._onFlagSelector.bind(this));
-
-    // Resistance Selector
-    jq.find(".resistance-selector").click(this._onResistanceSelector.bind(this));
-
-    // Content source editor
-    jq.find(".content-source .control a.edit").click(() =>
-      pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isEditable })
-    );
 
     // Mark proficiency in indeterminate state if not forced but actor has it.
     if (
@@ -1477,149 +1572,340 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
     }
 
-    // Add warning about formulas
-    jq.find("input.formula").each(async (_, el) => this._validateFormula(el));
-
-    // Linked item clicks
-    jq.find(".tab[data-tab='links'] .links-item .item-name .source-item").on("click", this._openLinkedItem.bind(this));
-
-    jq.find('a[data-action="browse"]').click(this._onOpenCompendiumBrowser.bind(this));
-
-    // Modify note changes
-    jq.find(".context-note-control").click(this._onNoteControl.bind(this));
-    jq.find(".context-note .context-note-target").click(this._onNoteTargetControl.bind(this));
-
-    // Create new change
-    jq.find(".tab.changes .controls a.add-change").click(this._onCreateChange.bind(this));
-
-    // Effect notes and footnotes
-    jq.find(".card-notes .controls a").click(this._onCardNoteControl.bind(this));
-
-    // Link control
-    jq.find(".link-control").click(this._onLinkControl.bind(this));
-
     /* -------------------------------------------- */
     /*  Script Calls
     /* -------------------------------------------- */
 
-    jq.find(".script-calls .item-list .item").on("contextmenu", this._onScriptCallEdit.bind(this));
-    jq.find(".script-calls .item-control").on("click", this._onScriptCallControl.bind(this));
-
     // Everything below here is only needed if the sheet is editable
-    if (!this.isEditable) {
-      jq.find("span.text-box").addClass("readonly");
+    if (!editable) {
+      for (const el of html.querySelectorAll("span.text-box")) {
+        el.classList.add("readonly");
+      }
       return;
     }
-
-    // Add drop handler to textareas and text inputs
-    jq.find("textarea, input[type='text']").on("drop", this._onTextAreaDrop.bind(this));
 
     // Changes
     html.querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
       // Sticky tooltip controls
       el.querySelector(".controls a.menu").addEventListener("pointerenter", this._onOpenChangeMenu.bind(this), {
         passive: true,
+        signal: this.#controller.signal,
       });
-      // Right click open change editor
-      el.addEventListener("contextmenu", this._onEditChange.bind(this));
     });
 
-    // Create attack
-    if (["weapon"].includes(this.item.type)) {
-      jq.find("button[name='create-attack']").click(this._createAttack.bind(this));
-    }
-
-    // Create spellbook
-    if (this.item.type === "class") {
-      jq.find("button[name='create-spellbook']").click(this._createSpellbook.bind(this));
-    }
-
-    // Open the Material Editor
-    jq.find(".material-selector")?.on("click", this._onMaterialSelector.bind(this));
-
-    // Listen to field entries
-    jq.find(".item-selector").click(this._onItemSelector.bind(this));
-
-    // Click to change text input
-    jq.find('*[data-action="input-text"]').click((event) => this._onInputText(event));
-
-    // Select the whole text on click
-    jq.find(".select-on-click").click(this._selectOnClick.bind(this));
-
-    jq.find(".speed-editor").click(this._onSpeedEdit.bind(this));
-
-    /* -------------------------------------------- */
-    /*  Actions
-    /* -------------------------------------------- */
-
-    // Modify action charges
-    jq.find(".action-parts .item-uses span.text-box.value")
-      .on("wheel", this._setActionUses.bind(this))
-      .on("click", (event) => {
-        this._onSpanTextInput(event, this._setActionUses.bind(this));
-      });
-
-    // Open charge source with right click
-    jq.find(".item-link[data-item-id]").on("contextmenu", (event) => {
-      event.preventDefault();
-      const itemId = event.currentTarget.dataset.itemId;
-      const item = this.actor.items.get(itemId);
-      item?.sheet.render(true, { focus: true });
-    });
-
-    /* -------------------------------------------- */
-    /*  Script Calls
-    /* -------------------------------------------- */
-
-    html.querySelector(".script-calls .item-create")?.addEventListener("click", this._onScriptCallCreate.bind(this));
+    this._onPostRender(html);
   }
 
-  _onMaterialSelector(event) {
-    event.preventDefault();
+  /**
+   * Post-Render handling
+   *
+   * Sheet handling that is not needed for rendering
+   *
+   * @internal
+   * @param {HTMLElement} html
+   */
+  async _onPostRender(html) {
+    // Add warning about formulas
+    for (const el of html.querySelectorAll("input.formula")) {
+      this._validateFormula(el);
+    }
+  }
 
-    const a = event.currentTarget;
-    const options = {
-      name: a.dataset.for,
-      document: this.item,
-    };
+  /**
+   * Click handler
+   *
+   * @param {PointerEvent} event
+   */
+  #onClick(event) {
+    const target = event.target.closest("[data-action]");
+
+    if (this.element[0].contains(target)) {
+      this._onClickAction(event, target);
+    } else {
+      this._onClick(event, event.target);
+    }
+  }
+
+  /**
+   * Handle action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Action element
+   * @returns {boolean} - true if handler was found, false otherwise.
+   */
+  _onClickAction(event, target) {
+    const fn = this.#ACTIONS[target.dataset.action];
+    if (!fn) return false;
+
+    fn.call(this, event, target);
+    return true;
+  }
+
+  /**
+   * Non-action button clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Click target
+   * @returns {boolean} - True if this click was handled, false otherwise
+   */
+  _onClick(event, target) {
+    switch (target.tagName) {
+      // <input> handler
+      case "INPUT": {
+        // Select the whole text on click
+        if (target.classList.contains("select-on-click")) {
+          target.select();
+          return true;
+        }
+        return false;
+      }
+      // <span> handler
+      case "SPAN": {
+        // Originally matched span.text-box.value, simplified here
+        if (target.dataset.for && target.classList.contains("text-box")) {
+          this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
+          return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  /**
+   * Context handler
+   *
+   * @param {PointerEvent} event
+   */
+  #onContext(event) {
+    const target = event.target.closest("[data-context-action]");
+
+    if (this.element[0].contains(target)) {
+      if (target.classList.contains("disabled")) return;
+      this._onContextAction(event, target);
+    } else {
+      this._onContext(event, event.target);
+    }
+  }
+
+  /**
+   * Handle right-click actions
+   *
+   * @protected
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {boolean} - True if click was handled, false otherwise.
+   */
+  _onContextAction(event, target) {
+    const fn = this.#ACTIONS[target.dataset.contextAction];
+    if (!fn) return false;
+
+    fn.call(this, event, target);
+
+    return true;
+  }
+
+  /**
+   * Non-action context clicks
+   *
+   * @protected
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} target - Click target
+   * @returns {boolean} - True if this click was handled, false otherwise
+   */
+  _onContext(event, target) {
+    return false;
+  }
+
+  /**
+   * Handle change events
+   *
+   * @param {Event} event
+   */
+  #onChange(event) {
+    const target = event.target;
+
+    if (!target.name) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+
+      this._onChange(event, target);
+    }
+  }
+
+  /**
+   * Nameless Change Event
+   *
+   * Handler for any change event that did not target an element with name.
+   *
+   * @abstract
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @returns {boolean} - True if the change was handled, false otherwise.
+   */
+  async _onChange(event, target) {
+    return false;
+  }
+
+  /** Pending events */
+  #PENDING = {
+    leave: {},
+  };
+
+  #resetPending() {
+    this.#PENDING.leave = {};
+  }
+
+  /**
+   * Wheel Handler
+   *
+   * @param {WheelEvent} event
+   */
+  #onWheel(event) {
+    if (!event.ctrlKey) return; // Require control to be held
+
+    const target = event.target;
+    if (!target.classList.contains("wheel-adjust")) return;
+
+    const { for: subject, wheelStep, min, max } = target.dataset;
+    if (!wheelStep || !subject) return;
+
+    const isInput = target.tagName === "INPUT";
+    const value = isInput ? parseFloat(target.value) : parseFloat(target.innerText);
+    if (Number.isNaN(value)) return;
+
+    const increase = -Math.sign(event.deltaY);
+    const amount = parseFloat(target.dataset.wheelStep) || 1;
+
+    const minValue = min?.length ? parseInt(min) : -Infinity;
+    const maxValue = max?.length ? parseInt(max) : Infinity;
+    const newValue = Math.clamp(value + amount * increase, minValue, maxValue);
+
+    if (isInput) {
+      target.value = newValue;
+    } else {
+      target.innerText = `${newValue}`;
+    }
+
+    if (!this.#PENDING.leave[subject]) {
+      this.#PENDING.leave[subject] = true;
+
+      target.addEventListener("pointerleave", () => this._onFinishWheelUpdate(target), {
+        passive: true,
+        once: true,
+        signal: this.#controller.signal,
+      });
+    }
+  }
+
+  static WHEEL_UPDATE_SCOPES = ["action"];
+
+  /**
+   * Finalize Wheel Update
+   *
+   * @protected
+   * @param {HTMLElement} target
+   * @returns {object|undefined} - object with wheel element info, undefined if this is not valid element
+   */
+  _onFinishWheelUpdate(target) {
+    const updateTarget = target.dataset.for;
+    delete this.#PENDING.leave[updateTarget];
+
+    const isInput = target.tagName === "INPUT";
+
+    const value = parseInt(isInput ? target.value : target.innerText);
+    if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
+
+    const [scope, id, subject] = updateTarget.split(".");
+
+    if (!this.constructor.WHEEL_UPDATE_SCOPES.includes(scope))
+      throw new Error(`Unsupported wheel update scope: ${scope}`);
+
+    if (scope === "action") {
+      const action = this.item.actions.get(id);
+      if (!action) throw new Error(`Action "${id}" not found!`);
+
+      switch (subject) {
+        case "uses":
+          //console.debug(`PF1 | Updating action "${action.id}" uses from`, action.uses?.self?.value || 0, "to", value);
+          action.update({ "uses.self.value": value });
+          return;
+      }
+    }
+
+    // Return info, in case this was unhandled, to inheritors
+    return { scope, id, subject, value };
+  }
+
+  /**
+   * Open Material Selector
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onMaterialSelector(event, target) {
+    event.preventDefault();
 
     //const isEquipment = this.item.type === "equipment";
     const itemData = this.item.toObject();
     const material = foundry.utils.getProperty(itemData, options.name);
     //const material = isEquipment ? itemData.armor?.material : itemData.material;
-    options.baseMaterial = material?.base;
-    options.normalMaterial = material?.normal;
-    options.addonMaterials = new Set(material?.addon);
+    const options = {
+      name: target.dataset.for,
+      baseMaterial: material?.base,
+      normalMaterial: material?.normal,
+      addonMaterials: new Set(material?.addon),
+      document: this.item,
+    };
 
     let app = Object.values(this.item.apps).find(
       (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.item
     );
-
     app ??= new pf1.applications.MaterialSelector(options);
-
     app.render({ force: true, focus: true });
   }
 
-  _onSpanTextInput(event, callback = null) {
-    const el = event.currentTarget;
-    const parent = el.parentElement;
+  /**
+   * Edit <span> input
+   *
+   * @internal
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @param {Function} callback
+   */
+  _onSpanTextInput(event, target, callback) {
+    const parent = target.parentElement;
 
     // Replace span element with an input (text) element
     const newEl = document.createElement(`INPUT`);
     newEl.type = "text";
-    if (el.dataset?.dtype) newEl.dataset.dtype = el.dataset.dtype;
+
+    // Copy data props
+    for (const [key, value] of Object.entries(target.dataset)) {
+      newEl.dataset[key] = value;
+    }
+
+    // Copy wheeling information
+    if (target.classList.contains("wheel-adjust")) {
+      newEl.classList.add("wheel-adjust");
+    }
 
     // Set value of new input element
-    let prevValue = el.innerText;
-    if (el.classList.contains("placeholder")) prevValue = "";
+    let prevValue = target.innerText;
+    if (target.classList.contains("placeholder")) prevValue = "";
 
-    const noCap = el.classList.contains("no-value-cap");
+    const noCap = target.classList.contains("no-value-cap");
 
-    const name = el.getAttribute("name");
+    const name = target.getAttribute("name");
     let maxValue;
     if (name) {
-      newEl.setAttribute("name", name);
-      prevValue = foundry.utils.getProperty(this.item, name) ?? "";
+      newEl.name = name;
+      prevValue = foundry.utils.getProperty(this.item, name) || "";
       if (typeof prevValue !== "string") prevValue = prevValue.toString();
 
       if (name.endsWith(".value") && !noCap) {
@@ -1631,16 +1917,26 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Toggle classes
     const forbiddenClasses = ["placeholder", "direct", "allow-relative"];
-    for (const cls of el.classList) {
+    for (const cls of target.classList) {
       if (!forbiddenClasses.includes(cls)) newEl.classList.add(cls);
     }
 
     // Replace span with input element
-    const allowRelative = el.classList.contains("allow-relative"),
-      clearValue = parseFloat(el.dataset.clearValue || "0");
-    parent.replaceChild(newEl, el);
+    const allowRelative = target.classList.contains("allow-relative"),
+      clearValue = parseFloat(target.dataset.clearValue || "0");
+    parent.replaceChild(newEl, target);
     let changed = false;
-    newEl.addEventListener("keypress", (event) => {
+
+    function resetSpanInput() {
+      // console.debug("PF1 | Cancelling <span> edit, resetting element.");
+      parent.replaceChild(target, newEl);
+      // Cleanup
+      newEl.removeEventListener("keypress", keyPressHandler);
+      newEl.removeEventListener("focusout", focusOutHandler);
+      newEl.remove();
+    }
+
+    function keyPressHandler(event) {
       if (event.key !== "Enter") return;
       changed = true;
       if (allowRelative) {
@@ -1654,112 +1950,101 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
 
       if (newEl.value.toString() === prevValue.toString()) {
-        this.render();
+        resetSpanInput();
       } else if (typeof callback === "function") {
-        callback(event);
+        callback(event, newEl);
       }
-    });
-    newEl.addEventListener("focusout", (event) => {
-      if (!changed) {
-        changed = true;
-        if (allowRelative && parseFloat(prevValue) !== parseFloat(newEl.value)) {
-          const number = pf1.utils.internal.adjustNumberByStringCommand(
-            parseFloat(prevValue),
-            newEl.value,
-            maxValue,
-            clearValue
-          );
-          newEl.value = number;
-        }
+    }
 
-        if (newEl.value.toString() === prevValue.toString()) {
-          this.render();
-        } else if (typeof callback === "function") {
-          callback(event);
-        }
+    function focusOutHandler(event) {
+      if (changed) return;
+      changed = true;
+
+      if (allowRelative && parseFloat(prevValue) !== parseFloat(newEl.value)) {
+        const number = pf1.utils.internal.adjustNumberByStringCommand(
+          parseFloat(prevValue),
+          newEl.value,
+          maxValue,
+          clearValue
+        );
+        newEl.value = number;
       }
-    });
+
+      if (newEl.value === prevValue) {
+        resetSpanInput();
+      } else {
+        callback(event, newEl);
+      }
+    }
+
+    newEl.addEventListener("keypress", keyPressHandler, { signal: this.#controller.signal });
+    newEl.addEventListener("focusout", focusOutHandler, { once: true, signal: this.#controller.signal });
 
     // Select text inside new element
     newEl.focus();
     newEl.select();
   }
 
-  _mouseWheelAdd(event, el) {
-    const isInput = el.tagName === "INPUT";
-    const { originalEvent } = event;
+  /**
+   * Submit <span> input value
+   *
+   * @internal
+   * @param {Event} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   * @throws {Error}
+   */
+  _commitSpanTextInputValue(event, target) {
+    const [scope, id, subject] = target.dataset.for.split(".");
+    if (scope !== "action") throw new Error(`Unsupported update scope: ${scope}`);
 
-    if (originalEvent && originalEvent instanceof WheelEvent && originalEvent.ctrlKey) {
-      event.preventDefault();
-      const value = (isInput ? parseFloat(el.value) : parseFloat(el.innerText)) || 0;
-      if (Number.isNaN(value)) return;
+    /** @type {pf1.components.ItemAction} */
+    const action = this.item.actions.get(id);
 
-      const increase = -Math.sign(originalEvent.deltaY);
-      const amount = parseFloat(el.dataset.wheelStep) || 1;
+    const isInput = target.tagName === "INPUT";
+    let value;
+    if (isInput) value = target.value;
+    else value = target.innerText;
+    value = parseFloat(value);
 
-      if (isInput) {
-        el.value = value + amount * increase;
-      } else {
-        el.innerText = (value + amount * increase).toString();
-      }
-    }
-  }
+    const paths = {
+      uses: "uses.self.value",
+    };
 
-  _setActionUses(event) {
-    if (!(event.originalEvent instanceof MouseEvent)) event.preventDefault();
-    const el = event.currentTarget;
-    const actionId = el.closest(".item[data-action-id]").dataset.actionId;
-    const action = this.item.actions.get(actionId);
+    const name = paths[subject];
+    if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
 
-    this._mouseWheelAdd(event, el);
-
-    const value = el.tagName === "INPUT" ? Number(el.value) : Number(el.innerText);
-    this.setActionUpdate(action.id, "uses.self.value", value);
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateActions(), { passive: true, once: true });
-    } else this._updateActions();
-  }
-
-  setActionUpdate(id, key, value) {
-    let obj = this._actionUpdates.find((o) => o._id === id);
-    if (!obj) {
-      obj = { _id: id };
-      this._actionUpdates.push(obj);
-    }
-
-    obj[key] = value;
-  }
-
-  async _updateActions() {
-    const updates = this._actionUpdates;
-    this._actionUpdates = [];
-
-    // Memorize variables in document
-    for (const d of updates) {
-      const action = this.item.actions.get(d._id);
-      if (!action) {
-        console.error("Item update for non-existing item:", d._id, d);
-        continue;
-      }
-      await action.update(d);
-    }
+    return action.update({ [name]: value });
   }
 
   /* -------------------------------------------- */
 
-  _onOpenCompendiumBrowser(event) {
+  /**
+   * Open Compendium Browser
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onCompendiumBrowser(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const category = a.dataset.category;
 
+    const category = target.dataset.category;
+
+    // TODO: Apply filters
     pf1.applications.compendiums[category].render({ force: true, focus: true });
   }
 
-  async _onScriptCallCreate(event) {
-    await this._onSubmit(event, { preventRender: true });
-
+  /**
+   * Create Script Call
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateScriptCall(event) {
     // Find valid category
     const category = pf1.registry.scriptCalls.contents.find((category) => category.itemTypes.includes(this.item.type));
     if (!category) throw new Error("No valid script call categories found!");
@@ -1780,76 +2065,94 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     newScripts?.forEach((script) => script.edit());
   }
 
-  async _onScriptCallControl(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
+  /**
+   * Delete Script Call
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteScriptCall(event, target) {
+    const scriptId = target.closest("[data-script-id]").dataset.scriptId;
     /** @type {pf1.components.ItemScriptCall} */
-    const script = this.item.scriptCalls ? this.item.scriptCalls.get(a.closest(".item")?.dataset.itemId) : null;
+    const script = this.item.scriptCalls.get(scriptId);
 
-    // Delete item
-    if (script && a.classList.contains("item-delete")) {
-      const confirmed = event.shiftKey
-        ? true
-        : await foundry.applications.api.DialogV2.confirm({
-            window: { title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }) },
-            classes: ["pf1-v2", "delete-script-call"],
-            content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
-            modal: true, // Require dialog to be resolved
-          });
+    if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
 
-      if (confirmed) script.delete();
-    }
-    // Edit item
-    else if (script && a.classList.contains("item-edit")) {
-      script.edit();
-    }
-    // Toggle hidden
-    else if (script && a.classList.contains("item-hide")) {
-      await this._onSubmit(event, { preventRender: true });
-      script.update({ hidden: !script.hidden });
-    }
-  }
+    const confirmed = event.shiftKey
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }) },
+          classes: ["pf1-v2", "delete-script-call"],
+          content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
 
-  _onScriptCallEdit(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-
-    /** @type {pf1.components.ItemScriptCall} */
-    const script = this.item.scriptCalls?.get(el.dataset.itemId);
-    script?.edit({ editable: this.isEditable });
+    if (confirmed) script.delete();
   }
 
   /**
-   * Handle dropping content-linkable data to `<textarea>` or text `<input>`
+   * Edit Script Call
    *
-   * @internal
-   * @param {DragEvent} event
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _onTextAreaDrop(event) {
-    const eventData = CONFIG.ux.TextEditor.getDragEventData(event.originalEvent);
-    if (!eventData) return;
+  static _onEditScriptCall(event, target) {
+    const scriptId = target.closest("[data-script-id]").dataset.scriptId;
+    /** @type {pf1.components.ItemScriptCall} */
+    const script = this.item.scriptCalls.get(scriptId);
 
-    const elem = event.currentTarget;
-    if (elem.disabled || elem.readOnly) return;
+    if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
 
-    event.preventDefault();
-    event.stopPropagation();
-
-    const link = await CONFIG.ux.TextEditor.getContentLink(eventData, { relativeTo: this.actor });
-    if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
-
-    // Insert link
-    // TODO: Replace painted text if any
-    elem.value = !elem.value ? link : elem.value + "\n" + link;
-
-    return this._onSubmit(event); // Save
+    script.edit({ editable: this.isEditable });
   }
 
-  _openHelpBrowser(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
+  /**
+   * Hide Script Call
+   * or unhide
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onHideScriptCall(event, target) {
+    const scriptId = target.closest("[data-script-id]").dataset.scriptId;
+    /** @type {pf1.components.ItemScriptCall} */
+    const script = this.item.scriptCalls.get(scriptId);
 
-    pf1.applications.helpBrowser.openUrl(a.dataset.url);
+    if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
+
+    script.update({ hidden: !script.hidden });
+  }
+
+  /**
+   * Open Help Browser
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onHelpBrowser(event, target) {
+    event.preventDefault();
+
+    pf1.applications.helpBrowser.openUrl(target.dataset.url);
+  }
+
+  /**
+   * Edit Sources
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onEditSources(event, target) {
+    pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isEditable });
   }
 
   /**
@@ -1862,6 +2165,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
+   * Override of drag start event handler
+   *
    * @internal
    * @override
    * @param {DragEvent} event
@@ -1914,7 +2219,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
-   * @internal
+   * @override
    * @param {DragEvent} event
    */
   async _onDrop(event) {
@@ -1925,6 +2230,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
     const { type, uuid } = dropData;
+
+    // Droped into a text box or textarea
+    if (event.target.matches("textarea,input[type='text']")) {
+      return this._onTextDrop(event, dropData);
+    }
+
     if (!type) return; // Weird drop, just bail out on it
 
     /** @type {ItemPF} */
@@ -2069,6 +2380,48 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
   }
 
+  /**
+   * On drop of unrecognized data
+   *
+   * @protected
+   * @param {DragEvent} event
+   * @param {object} data
+   */
+  _onDropGeneric(event, data) {}
+
+  /**
+   * Handle dropping content-linkable data to `<textarea>` or text `<input>`
+   *
+   * @internal
+   * @param {DragEvent} event
+   * @param {object} dropData
+   */
+  async _onTextDrop(event, dropData) {
+    if (!dropData) return;
+
+    const elem = event.currentTarget;
+    if (elem.disabled || elem.readOnly) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const link = await CONFIG.ux.TextEditor.getContentLink(dropData, { relativeTo: this.actor });
+    if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
+
+    // Insert link
+    // TODO: Replace painted text if any
+    elem.value = !elem.value ? link : elem.value + "\n" + link;
+
+    return this._onSubmit(event); // Save
+  }
+
+  /**
+   * Handle drop into links
+   *
+   * @internal
+   * @param {DragEvent} event
+   * @param {object} data
+   */
   async _onLinksDrop(event, data) {
     const elem = event.target;
     const category = elem.closest("[data-tab]").dataset.tab;
@@ -2142,40 +2495,41 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Handle spawning the ActorTraitSelector application which allows a checkbox of multiple trait options
    *
-   * @param {Event} event   The click event which originated the selection
    * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event   The click event which originated the selection
+   * @param {HTMLElement} target
    */
-  _onTraitSelector(event) {
+  static _onTraitSelector(event, target) {
     event.preventDefault();
 
     if (!this.isEditable) return;
 
-    const a = event.currentTarget;
     const options = {
-      name: a.dataset.for,
-      title: game.i18n.localize(a.dataset.title),
-      subject: a.dataset.options,
-      hasCustom: a.dataset.hasCustom !== "false",
+      name: target.dataset.for,
+      title: game.i18n.localize(target.dataset.title),
+      subject: target.dataset.options,
+      hasCustom: target.dataset.hasCustom !== "false",
     };
 
     const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
     let choices;
-    if (a.dataset.options in pf1.registry) {
-      let entries = pf1.registry[a.dataset.options];
-      if (a.dataset.resist) entries = entries.filter((e) => e.resist);
+    if (target.dataset.options in pf1.registry) {
+      let entries = pf1.registry[target.dataset.options];
+      if (target.dataset.resist) entries = entries.filter((e) => e.resist);
       choices = entries.map((e) => [e.id, e.name]);
       sortTuple(choices);
       options.choices = Object.fromEntries(choices);
-    } else if (a.dataset.options in pf1.config) {
-      options.choices = pf1.config[a.dataset.options];
-    } else if (a.dataset.options === "subschool") {
-      const school = a.dataset.school;
+    } else if (target.dataset.options in pf1.config) {
+      options.choices = pf1.config[target.dataset.options];
+    } else if (target.dataset.options === "subschool") {
+      const school = target.dataset.school;
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
       const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
       options.choices = choices;
-    } else if (a.dataset.options === "classSkills") {
+    } else if (target.dataset.options === "classSkills") {
       if (this.item.actor) {
         options.choices = Object.fromEntries(
           this.item.actor.allSkills
@@ -2187,28 +2541,30 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
     }
 
-    new ActorTraitSelector({
-      ...options,
-      document: this.item,
-    }).render(true);
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.ActorTraitSelector && o.options.name === options.name
+    );
+    app ??= new pf1.applications.ActorTraitSelector({ ...options, document: this.item });
+    app.render({ force: true, focus: true });
   }
 
   /**
    * Handle spawning the ActorResistanceSelector application which allows a number entry of multiple trait options
    *
-   * @param {Event} event   The click event which originated the selection
    * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event   The click event which originated the selection
+   * @param {HTMLElement} target
    */
-  _onResistanceSelector(event) {
+  static _onResistanceSelector(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
     const options = {
-      name: a.dataset.for,
-      title: a.innerText,
-      fields: a.dataset.fields,
-      width: a.dataset.options === "dr" ? 575 : 450,
-      isDR: a.dataset.options === "dr",
+      name: target.dataset.for,
+      title: target.innerText,
+      fields: target.dataset.fields,
+      width: target.dataset.options === "dr" ? 575 : 450,
+      isDR: target.dataset.options === "dr",
     };
 
     const app = Object.values(this.item.apps).find(
@@ -2226,47 +2582,57 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Handle spawning the FlagSelector application which allows a checkbox of multiple trait options
    *
-   * @param {Event} event   The click event which originated the selection
    * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event   The click event which originated the selection
+   * @param {HTMLElement} target
    */
-  _onFlagSelector(event) {
+  static _onFlagSelector(event, target) {
     event.preventDefault();
 
     if (!this.isEditable) return;
 
-    const a = event.currentTarget;
     const options = {
-      name: a.dataset.for,
-      title: game.i18n.localize(a.dataset.title),
-      subject: a.dataset.options,
-      choices: pf1.config[a.dataset.options],
+      name: target.dataset.for,
+      title: game.i18n.localize(target.dataset.title),
+      subject: target.dataset.options,
+      choices: pf1.config[target.dataset.options],
     };
 
-    new FlagSelector({
-      ...options,
-      document: this.item,
-    }).render(true);
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.FlagSelector && o.options.name === options.name
+    );
+    app ??= new pf1.applications.FlagSelector({ ...options, document: this.item });
+    app.render({ force: true, focus: true });
   }
 
-  _onSpeedEdit(event) {
+  /**
+   * Edit Movement Speeds
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onEditSpeeds(event, target) {
     event.preventDefault();
 
-    const app = Object.values(ui.windows).find((o) => {
-      return o instanceof SpeedEditor && o.document === this.item;
-    });
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else new SpeedEditor({ document: this.item }).render({ force: true });
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.SpeedEditor && o.document === this.item
+    );
+    app ??= new pf1.applications.SpeedEditor({ document: this.item });
+    app.render({ force: true, focus: true });
   }
 
   /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
-   * @protected
-   * @param {JQuery.ClickEvent<HTMLElement>} event - The click event on the item
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event - The click event on the item
+   * @param {HTMLElementEventMap} target
    */
-  async _onActionSummary(event) {
+  static async _onActionSummary(event, target) {
     event.preventDefault();
 
     const li = event.target.closest(".item[data-action-id]");
@@ -2306,101 +2672,146 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
-   * Open linked item sheet.
+   * Open linked Document sheet.
    *
-   * @param {Event} event
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _openLinkedItem(event) {
+  static async _onOpenDocument(event, target) {
     event.preventDefault();
-    const el = event.target.closest(".links-item[data-uuid],.links-item[data-item-id]");
-    const { uuid } = el.dataset;
+    const el = target.closest("[data-uuid],[data-item-id]");
+    const { uuid, itemId } = el.dataset;
 
-    const item = await fromUuid(uuid, { relative: this.actor });
-    item.sheet.render(true, { focus: true });
+    let doc;
+    if (itemId) doc = this.actor.items.get(itemId);
+    else doc = await fromUuid(uuid, { relative: this.actor });
+
+    doc.sheet.render(true, { focus: true }); // TODO: Handle AppV1 and AppV2 separately
   }
 
-  async _onActionControl(event) {
+  /**
+   * Get Unique Action Name
+   *
+   * @internal
+   * @param {string} base
+   */
+  _getUniqueActionName(base) {
+    base = base.replace(/\s*\(\d+\)$/, ""); // Strip existing number
+
+    let name = base;
+    const names = new Set(this.item.actions?.map((act) => act.name) ?? []);
+    if (names.size === 0) return base;
+
+    let iter = 1;
+    // Find unique name
+    while (names.has(name)) name = `${base} (${iter++})`;
+
+    return name;
+  }
+
+  /**
+   * Create Action
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateAction(event, target) {
     event.preventDefault();
-    event.stopPropagation();
 
-    const a = event.currentTarget;
+    await this._onSubmit(event, { preventRender: true });
 
-    const getUniqueActionName = (baseName) => {
-      baseName = baseName.replace(/\s*\(\d+\)$/, ""); // Strip existing number
-      let name = baseName;
-      const names = new Set(this.item.actions?.map((act) => act.name) ?? []);
-      let iter = 1;
-      // Find unique name
-      while (names.has(name)) name = `${baseName} (${iter++})`;
-      return name;
+    const baseName = ["weapon", "attack"].includes(this.item.type)
+      ? game.i18n.localize("PF1.Attack")
+      : game.i18n.localize("PF1.Use");
+
+    const newActionData = {
+      name: this._getUniqueActionName(baseName),
     };
 
-    // Edit action
-    if (a.classList.contains("edit-action")) {
-      return this._onActionEdit(event);
-    }
-    // Add action
-    else if (a.classList.contains("add-action")) {
-      await this._onSubmit(event, { preventRender: true });
-
-      const baseName = ["weapon", "attack"].includes(this.item.type)
-        ? game.i18n.localize("PF1.Attack")
-        : game.i18n.localize("PF1.Use");
-
-      const newActionData = {
-        name: getUniqueActionName(baseName),
-      };
-
-      const newActions = await pf1.components.ItemAction.create([newActionData], { parent: this.item });
-      newActions.forEach((action) => action.sheet.render(true));
-      return;
-    }
-    // Remove action
-    else if (a.classList.contains("delete-action")) {
-      const li = a.closest(".item[data-action-id]");
-      const action = this.item.actions.get(li.dataset.actionId);
-
-      const confirmed = event.shiftKey
-        ? true
-        : await foundry.applications.api.DialogV2.confirm({
-            window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },
-            classes: ["pf1-v2", "delete-action"],
-            content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
-            modal: true, // Require dialog to be resolved
-          });
-
-      if (confirmed === true) {
-        await this._onSubmit(event, { preventRender: true });
-        action.delete();
-      }
-    }
-    // Duplicate action
-    else if (a.classList.contains("duplicate-action")) {
-      const li = a.closest(".item[data-action-id]");
-      const actions = this.item.toObject().system.actions ?? [];
-      const action = foundry.utils.deepClone(actions.find((act) => act._id === li.dataset.actionId) ?? {});
-      action.name = getUniqueActionName(action.name);
-      action._id = foundry.utils.randomID(16);
-      actions.push(action);
-      const updateData = { "system.actions": actions };
-      await this._updateObject(event, this._getSubmitData(updateData));
-      this.item.actions.get(action._id)?.sheet.render(true);
-    }
+    const newActions = await pf1.components.ItemAction.create(newActionData, { parent: this.item });
+    newActions.forEach((action) => action.sheet.render(true));
   }
 
-  async _onActionEdit(event) {
+  /**
+   * Edit Action
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditAction(event, target) {
     event.preventDefault();
-    event.stopPropagation();
 
-    const li = event.target.closest(".item[data-action-id]");
+    const li = target.closest(".item[data-action-id]");
+    if (!this.element[0].contains(li)) return;
+
     this.item.actions.get(li.dataset.actionId).sheet.render(true);
   }
 
   /**
-   * @internal
-   * @param {Event} event
+   * Duplicate Action
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _onOpenTextEditor(event) {
+  static async _onDuplicateAction(event, target) {
+    const actionId = target.closest(".item[data-action-id]")?.dataset.actionId;
+
+    const action = this.item.actions.get(actionId).toObject();
+    action.name = this._getUniqueActionName(action.name);
+    delete action._id;
+
+    await this._onSubmit(event, { preventRender: true });
+
+    const [change] = await pf1.components.ItemAction.create(action, { parent: this.item });
+
+    change.sheet.render(true);
+  }
+
+  /**
+   * Delete Action
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteAction(event, target) {
+    const actionId = target.closest(".item[data-action-id]").dataset.actionId;
+    const action = this.item.actions.get(actionId);
+
+    const confirmed = event.shiftKey
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },
+          classes: ["pf1-v2", "delete-action"],
+          content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed === true) {
+      await this._onSubmit(event, { preventRender: true });
+
+      action.delete();
+    }
+  }
+
+  /**
+   * Open Text Editor
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onOpenTextEditor(event, target) {
     event.preventDefault();
 
     if (!this.isEditable) throw new Error("Document is not editable!");
@@ -2414,6 +2825,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     app.render(true);
   }
 
+  /**
+   * Open static tooltip for a Change
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
   async _onOpenChangeMenu(event) {
     const el = event.target;
 
@@ -2426,9 +2843,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       { changeId }
     );
 
-    content.querySelector(".duplicate").addEventListener("click", (ev) => this._onDuplicateChange(ev, el));
-    content.querySelector(".delete").addEventListener("click", (ev) => this._onDeleteChange(ev, el));
-    content.querySelector(".edit").addEventListener("click", (ev) => this._onEditChange(ev, el, true));
+    content.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
 
     if (!document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) {
       await game.tooltip.activate(el, {
@@ -2441,79 +2856,141 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
+   * Edit Change
+   *
    * @internal
-   * @param {Event} event - Click event
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event - Click event
+   * @param {HTMLElement} target
    * @param {boolean} [tooltip] - Is this event from locked tooltip?
+   * @returns {void}
    */
-  _onEditChange(event, tooltip = false) {
+  static _onEditChange(event, target) {
     event.preventDefault();
     const el = event.target;
     const changeId = el.closest("[data-change-id]").dataset.changeId;
     const change = this.item.changes.get(changeId);
-    if (change) {
-      if (tooltip) game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
-      return void pf1.applications.ChangeEditor.wait({ change, document: this.item });
-    }
+    if (!change) throw new Error(`Could not find change "${changeId}"`);
+
+    const tooltip = document.getElementById("tooltip");
+    const isTooltip = tooltip.contains(target);
+
+    if (isTooltip) game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
+    return void pf1.applications.ChangeEditor.wait({ change, document: this.item });
   }
 
-  _onDuplicateChange(event) {
+  /**
+   * Duplicate Change
+   *
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static _onDuplicateChange(event, target) {
     event.preventDefault();
-    const el = event.target;
-    const changeId = el.dataset.changeId;
-    if (!changeId) return;
+
+    const { changeId } = target.dataset;
+
     const changes = this.item.toObject().system.changes ?? [];
     const old = changes.find((c) => c._id === changeId);
-    if (old) {
-      game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
-      delete old._id;
-      return pf1.components.ItemChange.create([old], { parent: this.item });
-    }
+    delete old._id;
+
+    const tooltip = target.closest(".locked-tooltip");
+    game.tooltip.dismissLockedTooltip(tooltip);
+
+    return pf1.components.ItemChange.create([old], { parent: this.item });
   }
 
-  _onDeleteChange(event) {
+  /**
+   * Delete Change
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onDeleteChange(event, target) {
     event.preventDefault();
-    const el = event.target;
-    const changeId = el.dataset.changeId;
-    game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
+
+    const changeId = target.dataset.changeId;
+
+    const tooltip = target.closest(".locked-tooltip");
+    game.tooltip.dismissLockedTooltip(tooltip);
+
     this.item.changes.get(changeId)?.delete();
   }
 
-  async _onCreateChange(event) {
+  /**
+   * Create Change
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateChange(event, target) {
     event.preventDefault();
 
     const [change] = await pf1.components.ItemChange.create([{ modifier: "untyped" }], { parent: this.item });
+
     if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
   }
 
-  async _onNoteControl(event) {
+  /**
+   *  Create Context Note
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onCreateContextNote(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
-    // Add new note
-    if (a.classList.contains("add-note")) {
-      const contextNotes = this.item.toObject().system.contextNotes || [];
-      contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
-      const updateData = { "system.contextNotes": contextNotes };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
-    // Remove a note
-    if (a.classList.contains("delete-note")) {
-      const li = a.closest(".context-note");
-      const contextNotes = this.item.toObject().system.contextNotes || [];
-      contextNotes.splice(Number(li.dataset.note), 1);
-      const updateData = { "system.contextNotes": contextNotes };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
+    const contextNotes = this.item.toObject().system.contextNotes || [];
+    contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
+    const updateData = { "system.contextNotes": contextNotes };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
   }
 
-  async _onNoteTargetControl(event) {
+  /**
+   * Delete Context Note
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static _onDeleteContextNote(event, target) {
+    const li = target.closest(".context-note[data-note]");
+    const noteIndex = Number(li.dataset.note);
+
+    const contextNotes = this.item.toObject().system.contextNotes || [];
+    contextNotes.splice(noteIndex, 1);
+    const updateData = { "system.contextNotes": contextNotes };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * Select Context Note Target
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSelectContextNoteTarget(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
     if (!this.isEditable) return;
 
     // Prepare categories and changes to display
-    const li = a.closest(".context-note");
+    const li = target.closest(".context-note[data-note]");
     const noteIndex = Number(li.dataset.note);
     const note = this.item.system.contextNotes[noteIndex];
     const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
@@ -2546,69 +3023,85 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     this.item.update(updateData);
   }
 
-  async _onLinkControl(event) {
+  /**
+   * Delete Link
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onDeleteLink(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
-    // Delete link
-    if (a.classList.contains("delete-link")) {
-      const { type, uuid, index } = a.dataset;
-      const links = this.item.toObject().system.links?.[type] ?? [];
+    const { type, uuid, index } = target.dataset;
+    const links = this.item.toObject().system.links?.[type] ?? [];
 
-      const deleted = links.splice(Number(index), 1);
+    const deleted = links.splice(Number(index), 1);
 
-      // Sanity check: Should happen only if update sneaks in between render and click
-      if (deleted.uuid && deleted.uuid !== uuid) throw new Error("Link deletion UUID mismatch");
+    // Sanity check: Should happen only if update sneaks in between render and click
+    if (deleted.uuid && deleted.uuid !== uuid) throw new Error("Link deletion UUID mismatch");
 
-      // Call hook for deleting a link
-      Hooks.callAll("pf1DeleteItemLink", this.item, deleted, type);
+    // Call hook for deleting a link
+    Hooks.callAll("pf1DeleteItemLink", this.item, deleted, type);
 
-      const updateData = { "system.links": { [type]: links } };
-      return this._updateObject(event, this._getSubmitData(updateData));
-    }
+    const updateData = { "system.links": { [type]: links } };
+    return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   /**
    * Makes a readonly text input editable, and focus it.
    *
-   * @param {Event} event
+   * The readonly state prevents it being submitted with rest of the form and causing data drift as it displays derives data.
+   *
    * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onInputText(event) {
+  static _onProtectedInputText(event, target) {
     event.preventDefault();
 
-    /** @type {HTMLElement} */
-    const elem = event.target;
-
-    elem.readOnly = false;
+    target.readOnly = false;
 
     // Get and set real value
-    const { inputValue } = elem.dataset;
-    let origValue = inputValue ?? foundry.utils.getProperty(this.item, elem.name);
-    const displayValue = elem.value;
-    elem.value = origValue;
-    elem.select();
+    const { inputValue } = target.dataset;
+    let origValue = inputValue ?? foundry.utils.getProperty(this.item, target.name);
+    const displayValue = target.value;
+    target.value = origValue;
+    target.select();
 
     // Restore old display on unfocus if nothing was changed
-    elem.addEventListener(
+    target.addEventListener(
       "blur",
       () => {
         if (typeof origValue === "number") origValue = origValue.toString();
-        if (origValue === elem.value) {
-          elem.readOnly = true;
-          elem.value = displayValue;
+        if (origValue === target.value) {
+          target.readOnly = true;
+          target.value = displayValue;
         }
 
         // Clear selection
         const s = document.getSelection();
-        if (s.anchorNode === elem || s.anchorNode === elem.parentElement) s.removeAllRanges();
+        if (s.anchorNode === target || s.anchorNode === target.parentElement) s.removeAllRanges();
       },
-      { once: true, passive: true }
+      { once: true, passive: true, signal: this.#controller?.signal }
     );
   }
 
-  async _createAttack(event) {
+  /**
+   * Create Linked Attack
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateLinkedAttack(event, target) {
     if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+
+    if (this.item.type !== "weapon") throw new Error("Only weapons can be created linked attacks from!");
 
     await this._onSubmit(event, { preventRender: true });
 
@@ -2623,65 +3116,85 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const newAttack = await Item.implementation.create(attackItem, { parent: this.actor });
     if (!newAttack) throw new Error("Failed to create attack from weapon");
 
-    // Disable quick use of weapon
+    // Disable quick use of original weapon
     await item.update({ "system.showInQuickbar": false });
 
     // Create link
     await item.createItemLink("children", newAttack, undefined, { interactive: true });
 
     // Notify user
-    ui.notifications.info("PF1.NotificationCreatedAttack", { format: { item: item.name } });
+    ui.notifications.success("PF1.NotificationCreatedAttack", { format: { item: item.name } });
   }
 
-  async _createSpellbook(event) {
+  /**
+   * Create Spellbook
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateSpellbook(event, target) {
     event.preventDefault();
-    if (this.item.actor == null) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+
+    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+
+    if (this.item.type !== "class") throw new Error("Only classes can create linked spellbooks!");
+
     await this._onSubmit(event, { preventRender: true });
 
     await this.item.actor.createSpellbook({ ...this.item.system.casting, class: this.item.system.tag });
 
-    // HACK: The above does not re-render the item sheet for some reason
+    // HACK: The above does not re-render this item sheet for some reason
     this.render();
   }
 
-  _onEntrySelector(event) {
+  /**
+   * Open Enry Selector
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onEntrySelector(event, target) {
     event.preventDefault();
 
     //if (!this.isEditable) return; // Learned at data can't be seen otherwise
 
-    const a = event.currentTarget;
     const options = {
-      name: a.dataset.for,
-      title: a.dataset.title,
-      flag: a.dataset.flag === "true",
-      boolean: a.dataset.boolean === "true",
-      flat: a.dataset.flat === "true",
-      fields: a.dataset.fields,
-      dtypes: a.dataset.dtypes,
+      name: target.dataset.for,
+      title: target.dataset.title,
+      flag: target.dataset.flag === "true",
+      boolean: target.dataset.boolean === "true",
+      flat: target.dataset.flat === "true",
+      fields: target.dataset.fields,
+      dtypes: target.dataset.dtypes,
     };
 
-    const app = Object.values(foundry.applications.instances).find((o) => {
-      return o instanceof pf1.applications.EntrySelector && o.name === options.name && o.document.id === this.id;
-    });
-
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    } else {
-      new pf1.applications.EntrySelector({
-        ...options,
-        document: this.item,
-      }).render({ force: true });
-    }
+    let app = Object.values(foundry.applications.instances).find(
+      (o) => o instanceof pf1.applications.EntrySelector && o.name === options.name && o.document.id === this.id
+    );
+    app ??= new pf1.applications.EntrySelector({ ...options, document: this.item });
+    app.render({ force: true, focus: true });
   }
 
-  async _onItemSelector(event) {
+  /**
+   * Select Item
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onItemSelector(event, target) {
     event.preventDefault();
+
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
     // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
-    const { type, subType, kind, empty, selected, label, name } = event.currentTarget.dataset;
+    const { type, subType, kind, empty, selected, label, name } = target.dataset;
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
@@ -2714,30 +3227,43 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Control effect notes and footnotes
    *
-   * @internal
-   * @param {Event} event
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
-  async _onCardNoteControl(event) {
+  static async _onCreateCardNote(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
-    const name = a.dataset.name;
-    const action = a.dataset.action;
+
+    const { name, action } = target.dataset;
 
     const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
+    notes.push("");
+    const updateData = { [name]: notes };
 
-    switch (action) {
-      case "add": {
-        notes.push("");
-        const updateData = { [name]: notes };
-        return this._updateObject(event, this._getSubmitData(updateData));
-      }
-      case "delete": {
-        notes.splice(Number(a.dataset.index), 1);
-        const updateData = { [name]: notes };
-        return this._updateObject(event, this._getSubmitData(updateData));
-      }
-    }
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
+  /**
+   * Control effect notes and footnotes
+   *
+   * @internal
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onDeleteCardNote(event, target) {
+    event.preventDefault();
+
+    const { name, action } = target.dataset;
+
+    const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
+    notes.splice(Number(target.dataset.index), 1);
+    const updateData = { [name]: notes };
+
+    return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   _selectOnClick(event) {

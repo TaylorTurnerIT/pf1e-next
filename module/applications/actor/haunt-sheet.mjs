@@ -75,6 +75,11 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       alignment: context.config.alignments[context.system.details.alignment],
     };
 
+    // User edited values
+    context.userValues = {
+      cr: pf1.utils.CR.fromStep(this.actor.system.details?.cr?.offset ?? 0),
+    };
+
     const auraStrength = context.rollData.auraStrength;
     if (auraStrength) {
       context.labels.auraStrength = pf1.config.auraStrengths[auraStrength];

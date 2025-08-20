@@ -26,6 +26,10 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     };
   }
 
+  static ACTIONS = {
+    rollPerception: this._onRollPerception,
+  };
+
   /* -------------------------------------------- */
   /*  Rendering                                   */
   /* -------------------------------------------- */
@@ -82,6 +86,11 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       cr: pf1.utils.CR.fromNumber(context.system.cr.total),
     };
 
+    // User edited values
+    context.userValues = {
+      cr: pf1.utils.CR.fromStep(this.actor.system.cr?.offset ?? 0),
+    };
+
     // Trigger info
     if (["proximity", "visual", "timed"].includes(context.system.trigger.type)) {
       context.hasTriggerRange = true;
@@ -121,6 +130,20 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
+  }
+
+  /** @inheritDoc */
+  _preCommitSpanTextValue(name, value, str) {
+    switch (name) {
+      case "system.cr.offset": {
+        // Convert user input into CR steps
+        const cr = pf1.utils.CR.fromString(str);
+        const step = pf1.utils.CR.getStep(cr);
+        return step;
+      }
+    }
+
+    return super._preCommitSpanTextValue(name, value, str);
   }
 
   /**
@@ -171,70 +194,16 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     context.notes = notes ?? [];
   }
 
-  /* -------------------------------------------- */
-  /*  Event Listeners and Handlers                */
-  /* -------------------------------------------- */
-
   /**
-   * Activate event listeners using the prepared sheet HTML
+   * Roll Perception
    *
-   * @param {JQuery<HTMLElement>} jq   The prepared HTML object ready to be rendered into the DOM
+   * @private
+   * @this {ActorSheetPFTrap}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
-
-    /** @type {Document} */
-    const html = jq[0];
-
-    // Adjust CR
-    html.querySelector("span.cr-input")?.addEventListener("click", (event) => {
-      // Fetch the actual CR for the display instead of the CR offset
-      /** @type {HTMLElement} */
-      const el = event.currentTarget;
-      const cr = foundry.utils.getProperty(this.actor, el.getAttribute("name"));
-
-      this._onSpanTextInput(event, this._adjustCR.bind(this), pf1.utils.CR.fromStep(cr));
-    });
-
-    html.querySelector(".trigger .rollable[data-dtype='per']")?.addEventListener("click", (ev) => {
-      ev.preventDefault();
-
-      this.actor.rollPerception({ token: this.token });
-    });
-
-    html.querySelectorAll("input[name='system.trigger.value'], input[name='system.reset.value']").forEach((el) => {
-      el.addEventListener("click", (ev) => {
-        ev.target.select();
-      });
-    });
-  }
-
-  /**
-   * Adjust the CR of the trap
-   *
-   * @param {Event} event   The originating click event
-   */
-  async _adjustCR(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-
-    const cr = pf1.utils.CR.fromString(el.tagName === "INPUT" ? el.value : el.innerText);
-    const value = pf1.utils.CR.getStep(cr);
-    const name = el.getAttribute("name");
-    let updateData;
-    if (name) {
-      updateData = { [name]: value };
-    }
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", async (ev) => this._updateObject(event, this._getSubmitData(updateData)), {
-        //passive: true, // Causes Foundry to error
-        once: true,
-      });
-    } else {
-      this._updateObject(event, this._getSubmitData(updateData));
-    }
+  static _onRollPerception(event, target) {
+    this.actor.rollPerception({ token: this.token });
   }
 
   /**

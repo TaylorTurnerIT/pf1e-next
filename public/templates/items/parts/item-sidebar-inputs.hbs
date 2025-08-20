@@ -2,7 +2,7 @@
   {{#if isBoolean}}
     <input type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
   {{else}}
-    <input data-action="input-text" name="{{name}}"
+    <input data-action="protectedInput" name="{{name}}"
       class="select-on-click{{#if tooltip}} details-tooltip{{/if}}{{#if isRelative}} relative{{/if}}"
       {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
       {{#with constraints}}

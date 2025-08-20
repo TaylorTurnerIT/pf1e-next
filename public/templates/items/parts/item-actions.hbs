@@ -1,23 +1,23 @@
 {{!-- Inline Action --}}
 {{#*inline "listAction"}}
 <li class="action-part item flexrow" data-action-id="{{id}}">
-  <div class="item-name">
-    <div class="item-image no-hover" style='background-image: url("{{img}}")'></div>
+  <div class="item-image no-hover" style='background-image: url("{{img}}")'></div>
+  <div class="item-name" data-action="toggleActionSummary" data-context-action="editAction">
     <h4>{{name}}</h4>
   </div>
 
   <div class="item-detail item-uses flexrow">
     {{#if isSelfCharged}}
-      <span class="text-box value" data-wheel-step="1" data-dtype="Number">{{uses.self.value}}</span>
+      <span class="text-box value wheel-adjust" data-wheel-step="1" data-min="0" data-max="{{uses.self.max}}" data-for="action.{{id}}.uses" data-dtype="Number">{{uses.self.value}}</span>
       <span class="sep"> / </span>
       <span class="max">{{uses.self.max}}</span>
     {{/if}}
   </div>
 
   <div class="action-controls item-controls">
-    <a class="edit-action" data-tooltip="PF1.EditAction"><i class="fa-solid fa-edit" inert></i></a>
-    <a class="duplicate-action" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy" inert></i></a>
-    <a class="delete-action" data-tooltip="PF1.DeleteAction"><i class="fa-solid fa-trash" inert></i></a>
+    <a class="edit-action" data-action="editAction" data-tooltip="PF1.EditAction"><i class="fa-solid fa-edit" inert></i></a>
+    <a class="duplicate-action" data-action="dupeAction" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy" inert></i></a>
+    <a class="delete-action" data-action="deleteAction" data-tooltip="PF1.DeleteAction"><i class="fa-solid fa-trash" inert></i></a>
   </div>
 </li>
 {{/inline}}
@@ -27,6 +27,7 @@
   <ol class="item-list action-parts">
     {{!-- Header --}}
     <li class="item-list-header flexrow">
+      <span class="item-image no-hover"></span>
       <div class="item-name">
         <h3>{{localize "PF1.ActionPlural"}}</h3>
       </div>
@@ -34,7 +35,7 @@
       <div class="item-detail item-uses"><i class="icon-pf icon-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
 
       <div class="action-controls item-controls">
-        <a class="action-control add-action" data-tooltip="PF1.Add">
+        <a class="action-control add-action" data-action="createAction" data-tooltip="PF1.Add">
           <i class="fa-solid fa-plus" inert></i>
         </a>
       </div>
@@ -72,7 +73,7 @@
 {{#if inheritCharges}}
 <div class="form-group uses-source">
   <label>{{localize "PF1.ChargeSource"}}</label>
-  <div class="form-fields item-link" data-item-id="{{inheritCharges.id}}">
+  <div class="form-fields item-link" data-context-action="openDocument" data-item-id="{{inheritCharges.id}}">
     <img class="image" src="{{inheritCharges.img}}" width="24" height="24">
     <label class="item-name">{{inheritCharges.name}}</label>
   </div>

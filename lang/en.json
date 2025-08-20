@@ -415,6 +415,9 @@
     "Currency": {
       "Label": "Currency",
       "Weightless": "Weightless Currency",
+      "Convert": {
+        "NoChange": "Conversion resulted in no change in currencies."
+      },
       "Abbr": {
         "pp": "PP",
         "gp": "GP",
@@ -2273,11 +2276,15 @@
       "Title": "Script Calls",
       "Label": "Script Call",
       "NewName": "New Script Call",
-      "Create": "Create embedded script call",
       "Category": "Category",
       "SelectCategory": "Select Category",
       "MacroOrigin": "Origin macro",
       "MacroHint": "You're editing linked macro. Only above values alter the item specific info. Editing code below edits the original macro.",
+      "Control": {
+        "Create": "Create script call",
+        "Delete": "Delete script call",
+        "Edit": "Edit script call"
+      },
       "Errors": {
         "NoMacroEdit": "You lack the permissions to edit the linked macro code, or it is in locked compendium.",
         "InvalidCategory": "Invalid Category",

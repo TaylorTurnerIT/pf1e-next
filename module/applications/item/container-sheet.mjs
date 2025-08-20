@@ -5,23 +5,24 @@ import { CurrencyTransfer } from "../currency-transfer.mjs";
 export class ItemSheetPF_Container extends ItemSheetPF {
   #searchFilter;
 
+  /**
+   * IDs of expanded items.
+   *
+   * @internal
+   * @private
+   * @type {Set<string>}
+   */
+  _expandedItems = new Set();
+
+  /**
+   * Track item updates from the actor sheet.
+   *
+   * @type {object[]}
+   */
+  _itemUpdates = [];
+
   constructor(...args) {
     super(...args);
-
-    /**
-     * IDs of expanded items.
-     *
-     * @private
-     * @type {string[]}
-     */
-    this._expandedItems = [];
-
-    /**
-     * Track item updates from the actor sheet.
-     *
-     * @type {object[]}
-     */
-    this._itemUpdates = [];
 
     /**
      * Override item sheet initial tab.
@@ -44,6 +45,30 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       ],
     });
   }
+
+  static ACTIONS = {
+    __proto__: null, // Evict JS prototype inheritance
+
+    // Sheet
+    toggleItemSummary: this._onItemSummary,
+
+    // Item
+    useItem: this._onUseItem,
+    createItem: this._onCreateItem,
+    editItem: this._onEditItem,
+    dupeItem: this._onDuplicateItem,
+    deleteItem: this._onDeleteItem,
+    takeItem: this._onTakeItem,
+
+    adjustQuantity: this._onAdjustItemQuantity,
+
+    displayItemCard: this._onItemCard,
+
+    toggleIdentified: this._onToggleIdentified,
+
+    // Currency
+    convertCurrency: this._onConvertCurrency,
+  };
 
   /**
    * Return a dynamic reference to the HTML template path used to render this Item Sheet
@@ -236,7 +261,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       // Only display summaries of items that are still present
       if (this.document.items.has(itemId)) {
         const elem = html.find(`.item-list>.item[data-item-id="${itemId}"]`)[0];
-        if (elem) this._openItemSummary(elem, { animation: false });
+        if (elem) this._toggleItemSummary(elem, { animation: false });
       } else {
         // Delete itemIds belonging to items no longer found in the actor
         this._expandedItems.findSplice((o) => o === itemId);
@@ -260,67 +285,70 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
       this.#searchFilter.bind(searchInput.closest(".tab"));
     }
-
-    /* -------------------------------------------- */
-    /*  Inventory
-    /* -------------------------------------------- */
-
-    // Owned Item management
-    html.find(`.tab[data-tab="contents"] .item-create`).click((ev) => this._onItemCreate(ev));
-    html.find(`.tab[data-tab="contents"] .item-edit`).click(this._onItemEdit.bind(this));
-    html.find(`.tab[data-tab="contents"] .item-delete`).click(this._onItemDelete.bind(this));
-    html.find(`.tab[data-tab="contents"] .item-take`).click(this._onItemTake.bind(this));
-
-    html
-      .find(".item .item-name")
-      // Quick edit item
-      .contextmenu(this._onItemEdit.bind(this))
-      // Open item summary
-      .click(this._onItemSummary.bind(this));
-
-    // Quick (un)identify item
-    html.find("a.item-control.item-identify").click((ev) => {
-      this._quickIdentifyItem(ev);
-    });
-
-    // Duplicate item
-    html.find("a.item-control.item-duplicate").click(this._duplicateItem.bind(this));
-
-    // Quick add item quantity
-    html.find("a.item-control.item-quantity-add").click((ev) => {
-      this._quickChangeItemQuantity(ev, 1);
-    });
-    // Quick subtract item quantity
-    html.find("a.item-control.item-quantity-subtract").click((ev) => {
-      this._quickChangeItemQuantity(ev, -1);
-    });
-
-    // Quick Item Action control
-    html.find(".item-actions a").click((ev) => this._quickItemActionControl(ev));
-
-    // Set item uses
-    html
-      .find(".item-detail.item-uses input[type='text']:not(:disabled)")
-      .off("change")
-      .change(this._setItemUses.bind(this))
-      .on("wheel", this._setItemUses.bind(this));
-
-    // Convert currency
-    html.find("a.convert-currency").click(this._convertCurrency.bind(this));
-
-    // Item Rolling
-    html.find(".item .item-image").on("click", (event) => this._onItemCard(event));
   }
 
-  _onItemCreate(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
+  static WHEEL_UPDATE_SCOPES = ["item"];
 
-    const [categoryId, sectionId] = el.dataset.create?.split(".") ?? [];
+  /** @inheritDoc */
+  _onFinishWheelUpdate(target) {
+    const unhandled = super._onFinishWheelUpdate(target);
+    if (!unhandled) return;
+
+    const { scope, id, subject, value } = unhandled;
+
+    if (scope === "item") {
+      const item = this.item.items.get(id);
+      if (!item) throw new Error(`Item "${id}" not found!`);
+
+      switch (subject) {
+        case "uses":
+          //console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system?.uses?.value || 0, "to", value);
+          item.update({ "system.uses.value": value });
+          return;
+      }
+    }
+
+    return unhandled;
+  }
+
+  /** @inheritDoc */
+  _onChange(event, target) {
+    const updateTarget = target.dataset.for;
+    const [scope, id, subject] = updateTarget.split(".");
+
+    if (scope === "item") {
+      const item = this.item.items.get(id);
+
+      switch (subject) {
+        case "uses": {
+          const value = parseInt(target.value);
+          console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system.uses?.value || 0, "to", value);
+          //item.update({ "system.uses.value": value });
+          return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  /**
+   * Create Item
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static _onCreateItem(event, target) {
+    event.preventDefault();
+
+    const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
 
-    const type = createData.type || el.dataset.type;
+    const type = createData.type || target.dataset.type;
     const subType = createData.system?.subType;
 
     createData.name = Item.implementation.defaultName({ type, subType });
@@ -349,75 +377,124 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     return this.item.createContainerContent(newItem.toObject(), { renderSheet: true });
   }
 
-  _onItemEdit(event) {
+  /**
+   * Edit Item
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onEditItem(event, target) {
     event.preventDefault();
-    const li = event.currentTarget.closest(".item");
-    const item = this.item.items.get(li.dataset.itemId);
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    /** @type {ItemPF} */
+    const item = this.item.items.get(itemId);
 
     item.sheet.render(true, { focus: true, editable: this.isEditable });
   }
 
-  _onItemSummary(event) {
+  /**
+   * Expand Item Summary
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onItemSummary(event, target) {
     event.preventDefault();
-    const li = event.target.closest(".item[data-item-id]");
-    this._openItemSummary(li);
+
+    const li = target.closest(".item[data-item-id]");
+
+    this._toggleItemSummary(li);
   }
 
   /**
+   * Toggle Item Summary
+   *
    * @internal
    * @param {HTMLElement} elem
    * @param {object} [options] - Additional options
    * @param {boolean} [options.animation=true]
    * @param {object} [options.rollData]
    */
-  async _openItemSummary(elem, { animation = true, rollData } = {}) {
+  async _toggleItemSummary(elem, { animation = true, rollData } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
-    const item = this.document.items.get(itemId);
+    /** @type {ItemPF} */
+    const item = this.item.items.get(itemId);
+
+    const listEl = elem.closest(".item-list[data-list]");
+    const list = listEl?.dataset.list;
+    const tab = listEl?.closest(".tab[data-tab]").dataset.tab;
+    const expandedId = `${tab}.${list}.${itemId}`;
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    // Toggle summary
-    this._expandedItems = this._expandedItems.filter((o) => o !== itemId);
-    if (elem.classList.contains("expanded")) {
+    const collapse = elem.classList.contains("expanded");
+
+    // Close summary
+    if (collapse) {
+      this._expandedItems.delete(expandedId);
+
       const summary = elem.querySelector(".item-summary");
-      if (!animation) summary.remove();
-      else $(summary).slideUp(200, () => summary.remove());
-    } else {
-      const templateData = await item.getChatData({ chatcard: false, rollData });
+      summary.inert = true;
+
+      pf1.utils.dom.slideUp(summary, { remove: true, animate: animation });
+    }
+    // Open summary
+    else {
+      const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
+
+      // Clear empty prop lists
+      templateData.properties = templateData.properties.filter((p) => p.value);
+
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
         templateData
       );
-
-      let div = document.createElement("div");
+      const div = document.createElement("div");
       div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
         rollData,
         secrets: this.item.isOwner,
         evaluate: false,
       });
-      div = div.firstElementChild; // The template has only one root element
 
-      if (animation) $(div).hide();
+      div.classList.add("item-summary-container"); // Required for pf1.utils.dom.slideDown to behave nicely
+      // Following is better behaviour but it causes the slide animation to fail.
+      // TODO: Make the slide animation not be so picky
+      //div = div.firstElementChild; // The template has only one root element
+      div.style.display = "none";
+
       elem.append(div);
-      if (animation) $(div).slideDown(200);
 
-      this._expandedItems.push(itemId);
+      pf1.utils.dom.slideDown(div, { animate: animation });
+
+      this._expandedItems.add(expandedId);
     }
-    elem.classList.toggle("expanded");
+    elem.classList.toggle("expanded", !collapse);
   }
 
-  async _onItemDelete(event) {
+  /**
+   * Delete Item
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteItem(event, target) {
     event.preventDefault();
 
-    const button = event.currentTarget;
-    if (button.disabled) return;
+    if (target.disabled) return;
 
     const li = event.currentTarget.closest(".item");
     if (getSkipActionPrompt()) {
       this.item.deleteContainerContent(li.dataset.itemId);
     } else {
-      button.disabled = true;
+      target.disabled = true;
 
       const item = this.document.items.get(li.dataset.itemId);
 
@@ -430,24 +507,39 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
       if (confirm) this.item.deleteContainerContent(li.dataset.itemId);
 
-      button.disabled = false;
+      target.disabled = false;
     }
   }
 
-  async _onItemTake(event) {
+  /**
+   * Take Item
+   *
+   * Moves item from container to actor inventory.
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElementEventMap} target
+   */
+  static async _onTakeItem(event, target) {
     event.preventDefault();
 
-    const li = event.currentTarget.closest(".item");
-    const item = this.item.items.get(li.dataset.itemId);
+    if (!this.actor) throw new Error("Can not take items from containers that are not owned by an actor.");
 
-    if (this.actor) {
-      const newItem = await Item.implementation.create(item.toObject(), { parent: this.actor });
-      if (newItem) {
-        await this.item.deleteContainerContent(item._id);
-      }
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    const item = this.item.items.get(itemId);
+
+    const newItem = await Item.implementation.create(item.toObject(), { parent: this.actor });
+
+    if (newItem) {
+      await this.item.deleteContainerContent(item._id, { pf1: { moved: newItem.uuid } });
     }
   }
 
+  /**
+   * @override
+   * @param {DragEvent} event
+   */
   _onDragStart(event) {
     // Create drag data for an owned item
     const elem = event.currentTarget;
@@ -480,6 +572,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
   }
 
+  /**
+   * @override
+   * @param {DragEvent} event
+   */
   _onDrop(event) {
     event.preventDefault();
     event.stopPropagation();
@@ -506,6 +602,12 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
   }
 
+  /**
+   * @internal
+   * @param {DragEvent} event
+   * @param {object} data
+   * @returns {void}
+   */
   async _onDropCurrency(event, data) {
     const sourceActor = await fromUuid(data.actorUuid || "");
 
@@ -519,6 +621,11 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     ).render(true);
   }
 
+  /**
+   * @internal
+   * @param {DragEvent} event
+   * @param {object} data
+   */
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
@@ -570,26 +677,48 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
   }
 
-  async _quickIdentifyItem(event) {
+  /**
+   * Toggle Identified for contained item
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onToggleIdentified(event, target) {
     event.preventDefault();
+
     if (!game.user.isGM) {
       return void ui.notifications.error(game.i18n.localize("PF1.Error.CantIdentify"));
     }
-    const itemId = $(event.currentTarget).parents(".item").attr("data-item-id");
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.item.items.get(itemId);
 
-    const isIdentified = item.system.identified;
-    if (isIdentified !== undefined) {
-      return item.update({ "system.identified": !isIdentified });
-    }
+    if (!item.isPhysical) throw new Error("Non-physical items can not be identified.");
+
+    const isIdentified = item.system.identified ?? false;
+
+    return item.update({ "system.identified": !isIdentified });
   }
 
-  async _duplicateItem(event) {
+  /**
+   * Duplicate Item
+   *
+   * @todo Achieve parity with actor sheet
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDuplicateItem(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
 
-    const itemId = $(a).parents(".item").attr("data-item-id");
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    /** @type {ItemPF} */
     const item = this.item.items.get(itemId);
+
     const itemData = item.toObject();
 
     delete itemData.system?.links?.children;
@@ -608,30 +737,51 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     return this.item.createContainerContent(itemData);
   }
 
-  async _quickChangeItemQuantity(event, add = 1) {
+  /**
+   * Adjust Item Quantity
+   *
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onAdjustItemQuantity(event, target) {
     event.preventDefault();
+
+    let add = parseInt(target.dataset.quantity) || 0;
+    if (add == 0) throw new Error("Missing quantity for item quantity adjust!");
+
     if (event.shiftKey) add *= 5;
     if (event.ctrlKey) add *= 10;
 
-    const itemId = $(event.currentTarget).parents(".item").attr("data-item-id");
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.item.items.get(itemId);
+    if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
 
     const curQuantity = item.system.quantity || 0;
     let newQuantity = Math.max(0, curQuantity + add);
-    if (item.type === "container" && newQuantity > 1) newQuantity = 1;
+
+    if (item.type === "container") newQuantity = Math.min(newQuantity, 1);
+    if (curQuantity === newQuantity) return;
+
     return item.update({ "system.quantity": newQuantity });
   }
 
   /**
-   * Handles click events to trigger the use of an item.
+   * Use Item
    *
-   * @protected
-   * @param {MouseEvent} event - The originating click event
+   * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event - The originating click event
+   * @param {HTMLElement} target
    */
-  _quickItemActionControl(event) {
+  static _onUseItem(event, target) {
     event.preventDefault();
-    const itemId = $(event.currentTarget).closest(".item").attr("data-item-id");
+
+    const itemId = target.closest(".item[data-item-id]").attr("data-item-id");
+    /** @type {ItemPF} */
     const item = this.item.items.get(itemId);
+
     item.use({ ev: event });
   }
 
@@ -640,8 +790,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const el = event.currentTarget;
     const itemId = el.closest(".item").dataset.itemId;
     const item = this.item.items.get(itemId);
-
-    this._mouseWheelAdd(event.originalEvent, el);
 
     const value = Number(el.value);
     this.setItemUpdate(item._id, "system.uses.value", value);
@@ -679,28 +827,26 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     obj[key] = value;
   }
 
-  _mouseWheelAdd(event, el) {
-    if (event && event instanceof WheelEvent) {
-      const value = parseFloat(el.value);
-      if (Number.isNaN(value)) return;
+  /**
+   * Convert Currency
+   *
+   * @internal
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onConvertCurrency(event, target) {
+    event.preventDefault();
 
-      const increase = -Math.sign(event.deltaY);
-      const amount = parseFloat(el.dataset.wheelStep) || 1;
-      el.value = value + amount * increase;
+    const currencyType = target.dataset.type;
+
+    const result = await this.item.convertCurrency(currencyType, { interactive: true });
+    if (!result) {
+      ui.notifications.warn("PF1.Currency.Convert.NoChange", { localize: true });
     }
   }
 
-  _convertCurrency(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
-    const currencyType = a.dataset.type;
-
-    this.item.convertCurrency(currencyType);
-  }
-
-  /**
-   * @override
-   */
+  /** @override */
   _onSortItem(event, itemData) {
     const items = this.document.items;
 
@@ -743,18 +889,21 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   }
 
   /**
-   * Handle rolling of an item from the Actor sheet, obtaining the Item instance and dispatching to it's roll method
+   * Handle displaying an item card.
    *
-   * @param event
    * @private
+   * @this {ItemSheetPF_Container}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onItemCard(event) {
+  static _onItemCard(event, target) {
     event.preventDefault();
-    const itemId = event.currentTarget.closest(".item").dataset.itemId;
+    event.stopPropagation();
+
+    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.item.items.get(itemId);
 
-    if (item == null) return;
-    return item.displayCard();
+    return item.displayCard(undefined, { token: this.actor?.token });
   }
 
   /**

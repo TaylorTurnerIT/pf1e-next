@@ -18,7 +18,7 @@
       {{#unless isCharacter}}
       <div class="info-box challenge-rating">
         <h5>{{localize "PF1.ChallengeRatingShort"}}</h5>
-        <span name="system.details.cr.offset" data-dtype="Number" readonly class="value text-box cr-input">{{labels.cr}}</span>
+        <span name="system.details.cr.offset" data-dtype="Number" readonly class="value text-box cr-input complex-input" data-user-value="{{@root.userValues.cr}}">{{labels.cr}}</span>
       </div>
       {{/unless}}
     </div>

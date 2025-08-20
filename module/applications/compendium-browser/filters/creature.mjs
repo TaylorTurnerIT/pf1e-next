@@ -2,7 +2,7 @@ import { CheckboxFilter } from "./checkbox.mjs";
 
 export class CreatureCRFilter extends CheckboxFilter {
   static label = "PF1.ChallengeRatingShort";
-  static indexField = "system.details.cr.base";
+  static indexField = "system.details.cr.offset";
   static types = ["character", "npc"];
 
   /** @override */

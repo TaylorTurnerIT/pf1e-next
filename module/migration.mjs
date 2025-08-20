@@ -2896,13 +2896,13 @@ function _migrateActorCR(ent, updateData) {
   // Migrate base CR
   const cr = foundry.utils.getProperty(ent.system, "details.cr");
   if (typeof cr === "number") {
-    updateData["system.details.cr.base"] = cr;
+    updateData["system.details.cr.offset"] = pf1.utils.CR.getStep(cr);
   } else if (cr == null) {
-    updateData["system.details.cr.base"] = 1;
+    updateData["system.details.cr.offset"] = pf1.utils.CR.getStep(1);
   }
 
   // Remove derived data if present
-  if (foundry.utils.getProperty(ent.system, "details.cr.total") !== undefined) {
+  if (foundry.utils.hasProperty(ent.system, "details.cr.total")) {
     updateData["system.details.cr.-=total"] = null;
   }
 

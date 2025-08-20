@@ -17,7 +17,7 @@
   {{#each items}}
     <tr class="item" data-item-id="{{id}}">
       <td class="nocenter"{{#if unidentifiedName}} data-tooltip aria-label="{{unidentifiedName}}"{{/if}} data-tooltip-direction="UP">
-        <div class="item-name">
+        <div class="item-name" data-context-action="editItem">
           <img src="{{img}}" class="image" width="24" height="24">
           <span class="name">{{name}}</span>
           {{#if (gt quantity 1)}}<span class="quantity"> (x{{quantity}})</span>{{/if}}
@@ -28,7 +28,7 @@
       {{#if @root.isGM}}
       <td class="identify-dc">{{identifyDC}}</td>
       <td class="controls">
-        <a class="item-control item-identify" data-tooltip="{{#if identified}}PF1.Unidentify{{else}}PF1.Identify{{/if}}">
+        <a class="item-control item-identify" data-action="toggleIdentified" data-tooltip="{{#if identified}}PF1.Unidentify{{else}}PF1.Identify{{/if}}">
           {{#if identified}}
           <i class="fa-solid fa-check" inert></i>
           {{else}}

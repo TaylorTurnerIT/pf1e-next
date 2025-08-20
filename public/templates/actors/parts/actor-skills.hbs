@@ -2,21 +2,22 @@
 <li class="skill{{#if arbitrary}} arbitrary{{/if}}{{#if subSkillId}} sub-skill{{/if}}{{#if untrained}} untrained{{/if}}{{#if compendiumEntry}} compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
   <div class="skill-name" data-tooltip-extended="skill.{{key}}">
     {{#if arbitrary}}
-    <a class="control skill-create" data-tooltip="PF1.AddSkill">
-      <i class="fa-solid fa-plus" inert></i>
+    <a class="control skill-create" data-action="createSubSkill" data-tooltip="PF1.AddSkill">
+      <i class="fa-solid fa-plus fa-fw" inert></i>
     </a>
     {{/if}}
     <h4>{{#if custom}}{{name}}{{else}}{{label}}{{/if}}</h4>
     <div class="controls">
       {{#if compendiumEntry}}
-      <a class="compendium-entry" data-compendium-entry="{{compendiumEntry}}" data-document-type="JournalEntry">
+      <a class="compendium-entry" data-action="journal" data-compendium-entry="{{compendiumEntry}}" data-document-type="JournalEntry">
         <i class="fa-solid fa-book compendium-icon" inert></i>
       </a>
       {{/if}}
     </div>
   </div>
-  <a class="action roll" data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
-    <i class="fa-solid fa-dice-d20" inert></i>
+
+  <a class="action roll" data-action="rollSkill" data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
+    <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
   </a>
 
   <span class="text-box skill-mod readonly" data-tooltip="PF1.SkillModTooltip">{{numberFormat mod decimals=0 sign=true}}</span>
@@ -41,9 +42,9 @@
     </select>
   </div>
   <div class="controls custom lockable{{#if @root.skillsLocked}} hide-contents{{/if}}">
-    <a class="control skill-edit" data-tooltip="PF1.EditSkill"><i class="fa-solid fa-edit" inert></i></a>
+    <a class="control skill-edit" data-action="editSkill" data-tooltip="PF1.EditSkill"><i class="fa-solid fa-edit" inert></i></a>
     {{#if custom}}
-    <a class="control skill-delete" data-tooltip="PF1.DeleteSkill"><i class="fa-solid fa-trash" inert></i></a>
+    <a class="control skill-delete" data-action="deleteSkill" data-tooltip="PF1.DeleteSkill"><i class="fa-solid fa-trash" inert></i></a>
     {{/if}}
   </div>
   {{/unless}}
@@ -62,7 +63,7 @@
   {{! Add new custom skill}}
   <div class="controls skills">
     {{#if owner}}
-    <a class="control skill-create">
+    <a class="control skill-create" data-action="createSkill">
       <i class="fa-solid fa-plus fa-fw" inert></i>
       {{localize 'PF1.AddSkill'}}
     </a>

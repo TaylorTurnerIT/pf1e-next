@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ _Actor_, _Item_ and _Action_ sheets were heavily refactored to prepare them for later AppV2 conversion, large number of methods have changed their names, parameters and general functionality.",
+  "type": "API",
+  "issue": ""
+}
