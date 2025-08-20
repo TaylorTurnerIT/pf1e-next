@@ -98,7 +98,6 @@ export default [
         JournalEntryPage: "readonly",
         pf1: "readonly",
         DocumentSheetConfig: "readonly",
-        SearchFilter: "readonly",
         showdown: "readonly",
         Tour: "readonly",
         ProseMirror: "readonly",

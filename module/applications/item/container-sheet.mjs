@@ -3,6 +3,8 @@ import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { CurrencyTransfer } from "../currency-transfer.mjs";
 
 export class ItemSheetPF_Container extends ItemSheetPF {
+  #searchFilter;
+
   constructor(...args) {
     super(...args);
 
@@ -13,22 +15,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
      * @type {string[]}
      */
     this._expandedItems = [];
-
-    /**
-     * Track the set of item filters which are applied
-     *
-     * @type {Set}
-     */
-    this._filters = {
-      search: { container: "" },
-    };
-
-    /** Item search */
-    this.searchCompositioning = false; // for IME
-    this.searchRefresh = true; // Lock out same term search unless sheet also refreshes
-    this.searchDelay = 250; // arbitrary ?ms for arbitrarily decent reactivity; MMke this configurable?
-    this.searchDelayEvent = null; // setTimeout id
-    this.effectiveSearch = ""; // prevent searching the same thing
 
     /**
      * Track item updates from the actor sheet.
@@ -70,6 +56,14 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /* -------------------------------------------- */
 
+  /** @override */
+  async close(options) {
+    this.#searchFilter?.unbind();
+    this.#searchFilter = null;
+
+    return super.close(options);
+  }
+
   /**
    * Prepare item sheet data
    * Start with the base item data and extending with additional properties for rendering.
@@ -83,7 +77,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     };
 
     // Add filters
-    context.filters = this._filters;
+    context.filter = this.#searchFilter?.query;
 
     // Show whether the item has currency
     context.hasCurrency = Object.values(this.item.system.currency).some((o) => o > 0);
@@ -255,6 +249,18 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   activateListeners(html) {
     super.activateListeners(html);
 
+    // Search box
+    if (!this.#searchFilter) {
+      const searchInput = html[0].querySelector("input[type='search']");
+      this.#searchFilter ??= new foundry.applications.ux.SearchFilter({
+        callback: this.#onSearchFilter.bind(this),
+        contentSelector: ".item-groups-list",
+        inputSelector: "input[type='search']",
+      });
+
+      this.#searchFilter.bind(searchInput.closest(".tab"));
+    }
+
     /* -------------------------------------------- */
     /*  Inventory
     /* -------------------------------------------- */
@@ -304,16 +310,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
     // Item Rolling
     html.find(".item .item-image").on("click", (event) => this._onItemCard(event));
-
-    // Search box
-    const sb = html.find(".search-input");
-    sb.on("keyup change", this._searchFilterChange.bind(this));
-    sb.on("compositionstart compositionend", this._searchFilterCompositioning.bind(this)); // for IME
-    this.searchRefresh = true;
-    // Filter following refresh
-    sb.each(function () {
-      if (this.value.length > 0) $(this).change();
-    });
   }
 
   _onItemCreate(event) {
@@ -761,55 +757,24 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     return item.displayCard();
   }
 
-  /** Item Search */
+  /**
+   * Search filter handler
+   *
+   * @param {KeyboardEvent} event
+   * @param {string} query
+   * @param {RegExp} rgx
+   * @param {HTMLElement} content
+   */
+  #onSearchFilter(event, query, rgx, content) {
+    for (const el of content.querySelectorAll(".item-list .item")) {
+      if (query.length === 0) {
+        el.classList.remove("hidden");
+      }
 
-  _searchFilterCommit(event) {
-    const container = this.item;
-    const search = this._filters.search.container.toLowerCase();
+      const item = this.item.items.get(el.dataset.itemId);
+      if (!item) continue;
 
-    // TODO: Do not refresh if same search term, unless the sheet has updated.
-    if (this.effectiveSearch === search && !this.searchRefresh) return;
-
-    this.effectiveSearch = search;
-    this.searchRefresh = false;
-
-    const matchSearch = (name) => name.toLowerCase().includes(search); // MKAhvi: Bad method for i18n support.
-
-    $(event.target)
-      .closest(".tab")
-      .find(".item-list .item")
-      .each(function () {
-        const jq = $(this);
-        if (search?.length > 0) {
-          const item = container.items.get(this.dataset.itemId);
-          if (matchSearch(item.name)) jq.show();
-          else jq.hide();
-        } else jq.show();
-      });
-  }
-
-  // IME related
-  _searchFilterCompositioning(event) {
-    this.searchCompositioning = event.type === "compositionstart";
-  }
-
-  _searchFilterChange(event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    // Accept input only while not compositioning
-
-    const search = event.target.value;
-    const changed = this._filters.search.container !== search;
-
-    if (this.searchCompositioning || changed) clearTimeout(this.searchDelayEvent); // reset
-    if (this.searchCompositioning) return;
-
-    this._filters.search.container = search;
-
-    if (event.type === "keyup") {
-      // Delay search
-      if (changed) this.searchDelayEvent = setTimeout(() => this._searchFilterCommit(event), this.searchDelay);
-    } else this._searchFilterCommit(event);
+      el.classList.toggle("hidden", !rgx.test(item.name));
+    }
   }
 }

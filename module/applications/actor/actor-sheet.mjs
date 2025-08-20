@@ -26,15 +26,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   _filters = {
     sections: {},
-    search: {},
   };
 
-  /** Item search */
-  searchCompositioning = false; // for IME
-  searchRefresh = true; // Lock out same term search unless sheet also refreshes
-  searchDelay = 250; // arbitrary ?ms for arbitrarily decent reactivity; MMke this configurable?
-  searchDelayEvent = null; // setTimeout id
-  effectiveSearch = {}; // prevent searching the same thing
+  /**
+   * Search filters
+   */
+  #searchFilters = {};
 
   /**
    * Track item updates from the actor sheet.
@@ -143,6 +140,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  async close(options) {
+    for (const sf of Object.values(this.#searchFilters)) sf.unbind();
+    this.#searchFilters = {};
+
+    return super.close(options);
+  }
 
   /**
    * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
@@ -996,15 +1001,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     filterLists.on("click", ".filter-rule", this._onToggleFilter.bind(this));
 
     // Search boxes
-    {
-      const sb = html.find(".search-input");
-      sb.on("change input", this._searchFilterChange.bind(this));
-      sb.on("compositionstart compositionend", this._searchFilterCompositioning.bind(this)); // for IME
-      this.searchRefresh = true;
-      // Filter tabs on followup refreshes
-      sb.each(function () {
-        if (this.value.length > 0) $(this).change();
-      });
+    for (const searchInput of html[0].querySelectorAll("input[type='search']")) {
+      const tab = searchInput.closest(".tab");
+      const tabId = tab.dataset.tab;
+      if (!this.#searchFilters[tabId]) {
+        this.#searchFilters[tabId] = new foundry.applications.ux.SearchFilter({
+          callback: this.#onSearchFilter.bind(this),
+          contentSelector: ".item-groups-list",
+          inputSelector: "input[type='search']",
+        });
+      }
+
+      this.#searchFilters[tabId].bind(tab);
     }
 
     // Item summaries
@@ -4097,57 +4105,24 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     this.render();
   }
 
-  _searchFilterCommit(event) {
-    const actor = this.actor;
-    const search = this._filters.search[event.target.dataset.category].toLowerCase();
-    const category = event.target.dataset.category;
+  /**
+   * Search filter handler
+   *
+   * @param {KeyboardEvent} event
+   * @param {string} query
+   * @param {RegExp} rgx
+   * @param {HTMLElement} content
+   */
+  #onSearchFilter(event, query, rgx, content) {
+    for (const el of content.querySelectorAll(".item-list .item")) {
+      if (query.length === 0) {
+        el.classList.remove("hidden");
+      }
 
-    // TODO: Do not refresh if same search term, unless the sheet has updated.
-    if (this.effectiveSearch[category] === search && !this.searchRefresh) return;
-    this.effectiveSearch[category] = search;
-    this.searchRefresh = false;
+      const item = this.actor.items.get(el.dataset.itemId);
+      if (!item) continue;
 
-    const matchSearch = (name) => name.toLowerCase().includes(search); // MKAhvi: Bad method for i18n support.
-
-    $(event.target)
-      .closest(".tab")
-      .find(".item-list .item")
-      .each(function () {
-        const jq = $(this);
-        if (search?.length > 0) {
-          const item = actor.items.get(this.dataset.itemId);
-          if (matchSearch(item.name)) jq.show();
-          else jq.hide();
-        } else jq.show();
-      });
-  }
-
-  // IME related
-  _searchFilterCompositioning(event) {
-    this.searchCompositioning = event.type === "compositionstart";
-  }
-
-  _searchFilterChange(event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    // Accept input only while not compositioning
-
-    const search = event.target.value;
-    const category = event.target.dataset.category;
-    const changed = this._filters.search[category] !== search;
-
-    if (this.searchCompositioning || changed) clearTimeout(this.searchDelayEvent); // reset
-    if (this.searchCompositioning) return;
-
-    //if (unchanged) return; // nothing changed
-    this._filters.search[category] = search;
-
-    if (event.type === "input") {
-      // Delay search
-      if (changed) this.searchDelayEvent = setTimeout(() => this._searchFilterCommit(event), this.searchDelay);
-    } else {
-      this._searchFilterCommit(event);
+      el.classList.toggle("hidden", !rgx.test(item.name));
     }
   }
 
@@ -4596,12 +4571,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     event.preventDefault();
     const el = event.currentTarget;
     el.select();
-  }
-
-  _updateObject(event, formData) {
-    this.searchRefresh = true;
-
-    return super._updateObject(event, formData);
   }
 
   calculateTotalItemValue({ inLowestDenomination = false, recursive = false } = {}) {
