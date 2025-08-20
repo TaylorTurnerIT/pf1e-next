@@ -3283,7 +3283,10 @@ function _migrateActorDRandER(ent, updateData) {
   // Clear empty types
   const cleanTypes = (res) => {
     for (const r of res) {
-      r.types = r.types.filter((t) => !!t);
+      if (r.types?.length) {
+        r.types = r.types?.filter((t) => !!t);
+        if (r.types.length === 0) delete r.types;
+      }
     }
     return res;
   };
@@ -3810,7 +3813,10 @@ function _migrateItemDRandER(ent, updateData) {
   // Clear empty types
   const cleanTypes = (res) => {
     for (const r of res) {
-      r.types = r.types.filter((t) => !!t);
+      if (r.types?.length) {
+        r.types = r.types?.filter((t) => !!t);
+        if (r.types.length === 0) delete r.types;
+      }
     }
     return res;
   };
