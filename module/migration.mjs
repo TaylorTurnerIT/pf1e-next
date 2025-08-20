@@ -3257,7 +3257,7 @@ function _migrateActorDRandER(ent, updateData) {
 
         return {
           types: [type],
-          amount,
+          formula: `${amount}`,
         };
       });
   };
@@ -3267,9 +3267,11 @@ function _migrateActorDRandER(ent, updateData) {
     return res.reduce((arr, e) => {
       const isAND = e.operator === false;
       if (isAND && e.types?.length > 1) {
-        arr.push({ amount: e.amount, types: [e.types[0]] }, { amount: e.amount, types: [e.types[1]] });
+        arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
       } else {
         delete e.operator; // Not used anymore
+        e.formula = `${e.amount}`; // Ensure formula is set
+        delete e.amount; // Remove amount, not used anymore
         arr.push(e);
       }
       return arr;

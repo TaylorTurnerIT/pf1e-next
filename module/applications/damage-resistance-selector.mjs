@@ -172,6 +172,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }`;
   }
 
+  get dtypes() {
+    return []; // No dtypes are needed for this application
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -386,25 +390,17 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const index = parseInt(tr.dataset.index);
     const index2 = target.dataset.index;
     const value = target.value;
-    let updateValue = null;
-
-    // Sanity-check our updated value
-    if (target.dataset.dtype === "Number") {
-      let val = parseFloat(value);
-      if (isNaN(val)) val = 0;
-      updateValue = Math.floor(val);
-    } else updateValue = value;
 
     // Process the value into the types array or assign to an entry property
     switch (index2) {
       case "er": // If this is the ER Selector
-        this.entries[index].types = [updateValue];
+        this.entries[index].types = [value];
         break;
       case "dr": // If this is the DR Selector
-        this.entries[index].types.push(updateValue);
+        this.entries[index].types.push(value);
         break;
       default:
-        this.entries[index][index2] = updateValue;
+        this.entries[index][index2] = value;
         break;
     }
 

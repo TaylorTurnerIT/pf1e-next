@@ -1,0 +1,5 @@
+{
+  "message": "DR and ER entries now support formulas to calculate their values",
+  "type": "Changelog",
+  "issue": "4347"
+}

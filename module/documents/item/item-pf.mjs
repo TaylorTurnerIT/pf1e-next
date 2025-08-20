@@ -859,6 +859,9 @@ export class ItemPF extends ItemBasePF {
     // Update maximum uses
     this._updateMaxUses();
 
+    // Prepare DR/ER entries
+    this._updateProtectionsAndWeaknesses();
+
     // Prepare actions only when item preparation is deemed finalized
     if (final) this._prepareActions();
   }
@@ -871,7 +874,6 @@ export class ItemPF extends ItemBasePF {
 
     this._prepareIdentifier();
     this._prepareTraits();
-    this._prepareProtectionsAndWeaknesses();
 
     if (this.inContainer) this.adjustContained();
 
@@ -954,18 +956,32 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
+   * Updates protections and weaknesses with processed formulas.
+   *
+   * Called in {@link _prepareDependentData()}
+   *
+   * @protected
    * @internal
    */
-  _prepareProtectionsAndWeaknesses() {
-    const traits = this.toObject().system;
+  _updateProtectionsAndWeaknesses() {
+    const traits = this.system;
 
     const traitsList = ["dr", "eres"];
 
     for (const traitKey of traitsList) {
       if (!traits[traitKey]) continue;
 
-      traits[traitKey] = traits[traitKey].map((e) => {
-        return pf1.utils.internal.parseResistanceEntry(e, traitKey);
+      const rollData = this.getRollData();
+      traits[traitKey] = traits[traitKey].map((/** @type {ParsedResistanceEntry} */ e) => {
+        const roll = RollPF.safeRollSync(
+          e.formula,
+          rollData,
+          { formula: e.formula, item: this },
+          { suppressError: !this.isOwner }
+        );
+        e.amount = roll.total;
+
+        return e;
       });
     }
   }

@@ -1312,20 +1312,17 @@ export class BaseCharacterPF extends ActorPF {
     }
   }
 
-  /**
-   * Finalize preparing damage reduction and energy resistances.
-   *
-   * @inheritDoc
-   * @protected
-   */
+  /** @inheritDoc */
   _finalizeProtectionsAndWeaknesses() {
-    const traits = this.toObject().system.traits;
+    const traits = this.system.traits;
 
     const traitsList = ["dr", "eres"];
 
     const validItems = this.items.filter((i) => i.isActive);
 
+    const rollData = this.getRollData();
     for (const traitKey of traitsList) {
+      /** @type {Array<ParsedResistanceEntry>} */
       const trait = traits[traitKey];
       if (!trait) {
         console.error(this.name, "actor trait", traitKey, "is missing");
@@ -1334,7 +1331,17 @@ export class BaseCharacterPF extends ActorPF {
       if (trait.value) continue;
 
       /** @type {Array<ParsedResistanceEntry>} */
-      const entries = trait.map((e) => pf1.utils.internal.parseResistanceEntry(e, traitKey));
+      const entries = trait.map((e) => {
+        const roll = RollPF.safeRollSync(
+          e.formula,
+          rollData,
+          { formula: e.formula, item: this },
+          { suppressError: !this.isOwner }
+        );
+        e.amount = roll.total;
+
+        return e;
+      });
       const sourceInfo = [];
 
       /**
@@ -1344,7 +1351,11 @@ export class BaseCharacterPF extends ActorPF {
        * @returns {ParsedResistanceEntry | undefined} - Returns the existing entry if found, otherwise undefined
        */
       const existsInGroup = (entry) => {
-        return entries.find((e) => e.types.some((t) => entry.types.some((et) => et.id === t.id)));
+        return entries.find(
+          (e) =>
+            e.types.length === entry.types.length &&
+            (e.types.length === 0 || e.types.every((t) => entry.types.some((et) => et === t)))
+        );
       };
 
       /**
@@ -1360,34 +1371,32 @@ export class BaseCharacterPF extends ActorPF {
         // Remove from our processed and original entries, which should be in sync.
         const existingIndex = entries.indexOf(existingEntry);
         entries.splice(existingIndex, 1);
-        trait.splice(existingIndex, 1);
       };
 
       /**
        * Processes a resistance entry and updates the processed and raw arrays.
        *
-       * @param {string} entry                            - Resistance entry to process
+       * @param {ParsedResistanceEntry} entry             - Resistance entry to process
        * @param {object} sInfo                            - Source information object
        */
       const processEntry = (entry, sInfo) => {
         /** @type {ParsedResistanceEntry} */
-        const parsedEntry = pf1.utils.internal.parseResistanceEntry(entry, traitKey);
-
-        /** @type {ParsedResistanceEntry} */
-        const existingEntry = existsInGroup(parsedEntry);
+        const existingEntry = existsInGroup(entry);
 
         // If we have an existing entry and it's weaker, we need to remove it before we add our new one
-        if (!existingEntry || parsedEntry.amount > existingEntry.amount) {
+        if (!existingEntry || entry.amount > existingEntry.amount) {
           if (existingEntry) {
             handleExistingEntry(existingEntry);
           }
 
           // Add our new entry
-          entries.push(parsedEntry);
-          trait.push(entry);
+          entries.push(entry);
+
+          // Generate a label for source-tracking
+          const label = pf1.utils.internal.formatResistanceEntry(entry, traitKey);
 
           // Add localized source info if item's info does not have this resistance/reduction already
-          if (!sInfo.value.includes(parsedEntry.label)) sInfo.value.push(parsedEntry.label);
+          if (!sInfo.value.includes(label)) sInfo.value.push(label);
         }
       };
 
@@ -1395,7 +1404,7 @@ export class BaseCharacterPF extends ActorPF {
       for (const item of validItems) {
         const itemTrait = item.system[traitKey];
         // Check only items able to grant protections or weaknesses
-        if (!itemTrait) continue;
+        if (!itemTrait || !itemTrait.length) continue;
 
         // Get existing sourceInfo for item with this name, create sourceInfo if none is found
         // Remember whether sourceInfo can be modified or has to be pushed at the end
@@ -1423,7 +1432,7 @@ export class BaseCharacterPF extends ActorPF {
       }
 
       // Assign processed entries to the trait
-      this.system.traits[traitKey] = trait;
+      this.system.traits[traitKey] = entries;
       getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive = sourceInfo.filter((o) => o.value.length);
     }
   }

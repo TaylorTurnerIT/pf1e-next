@@ -377,12 +377,20 @@ export function getTemplateTypes() {
 export function parseResistances(res, resistanceType) {
   if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
 
+  const getTypeName = (typeId) =>
+    pf1.registry.damageTypes.get(typeId)?.name ??
+    pf1.registry.materials.get(typeId)?.name ??
+    pf1.config.damageResistances[typeId] ??
+    typeId;
+
   const result = {};
   if (Array.isArray(res)) {
     res.forEach((entry, counter) => {
-      const res = parseResistanceEntry(entry, resistanceType);
-      if (res.custom) result[`custom${counter + 1}`] = res.label;
-      else result[`${counter + 1}`] = res.label;
+      const res = "amount" in entry ? entry : { formula: entry.formula, types: entry.types?.filter((t) => t) ?? [] };
+      result[`${counter + 1}`] = formatResistanceEntry(
+        { amount: res.amount, types: res.types.map((t) => getTypeName(t)) },
+        resistanceType
+      );
     });
   }
 
@@ -390,66 +398,21 @@ export function parseResistances(res, resistanceType) {
 }
 
 /**
- * Parse resistance entry
+ * Format a resistance entry for display.
  *
- * Primarily called from {@link parseResistances}
- *
- * @internal
- * @experimental
- * @param {object|string} entry         - Resistance entry to parse. Can be a string or an object.
- * @param {"dr"|"er"} [resistanceType]  - Type of resistance to parse. Either "dr" for damage reduction or "er" for energy resistance. Defaults to "dr".
- * @returns {ParsedResistanceEntry}     - Parsed resistance entry.
+ * @param {object} entry          - The amount of resistance or reduction.
+ * @param {number} entry.amount   - The amount of resistance or reduction.
+ * @param {string[]} entry.types  - The types of damage or energy resistance.
+ * @param {string} resistanceType - The type of resistance (e.g., "dr" or "er").
+ * @returns {string}              - Formatted resistance entry string.
  */
-export function parseResistanceEntry(entry, resistanceType = "dr") {
+export function formatResistanceEntry(entry, resistanceType = "dr") {
   const dash = "–"; // en dash
+  let label = dash;
 
-  const format = (amount, types = null) => {
-    const label = types?.length ? pf1.utils.i18n.join(types, "d", false) : dash;
-
-    return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
-  };
-
-  const getType = (typeId) =>
-    pf1.registry.damageTypes.get(typeId) ??
-    pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
-
-  const isDR = resistanceType == "dr";
-  const isER = !isDR;
-
-  // Parse custom entry
-  if (typeof entry === "string") {
-    const re = /(?<value>\d+)/.exec(entry);
-    const amount = parseInt(re?.groups.value || "0");
-    const type = entry.replace(/\d+\s*\/?/, "").trim();
-
-    return {
-      types: [{ name: type }],
-      amount,
-      label: format(amount, [type]),
-      isDR,
-      isER,
-      custom: true,
-    };
+  if (entry.types?.length) {
+    label = pf1.utils.i18n.join(entry.types, "d", false);
   }
-  // Parse normal entry
-  else {
-    const types = entry.types?.map((t) => getType(t)) ?? [];
-    const typeNames = types.map((t) => t?.shortName || t?.name);
 
-    const entryData = {
-      amount: entry.amount,
-      label: format(entry.amount, typeNames),
-      isDR,
-      isER,
-      custom: !types?.some((t) => t.id),
-      types:
-        entry.types?.map((t, ix) => ({
-          id: t,
-          name: typeNames[ix],
-          data: types[ix],
-        })) ?? [],
-    };
-
-    return entryData;
-  }
+  return resistanceType === "dr" ? `${entry.amount}/${label}` : `${label} ${entry.amount}`;
 }

@@ -1,0 +1,5 @@
+{
+  "message": "⚠️  DR and ER's `amount` value is now derived from the entry's `formula` field.",
+  "type": "API",
+  "issue": "4347"
+}

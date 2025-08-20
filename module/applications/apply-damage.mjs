@@ -448,9 +448,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Attacker having DR/magic with naturals penetrates the same
     let hasDRMagic = false;
     if (actor && isNatural) {
-      const resistances = [];
-      const drEntries = actor.system.traits?.dr?.value ?? [];
-      for (const entry of drEntries) resistances.push(pf1.utils.internal.parseResistanceEntry(entry, "dr"));
+      const resistances = actor.system.traits?.dr ?? [];
       hasDRMagic = resistances.some((r) => !!r.types.find((t) => t.id === "magic"));
     }
 
@@ -606,22 +604,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    *
-   * @param {ActorPF} actor
-   * @param {"dr"|"eres"} resistanceType
-   * @returns {object[]} - Array of results from {@link pf1.utils.internal.parseResistanceEntry()}
+   * @param {ActorPF} actor               - The actor to retrieve resistances for
+   * @param {"dr"|"eres"} resistanceType  - The type of resistance to retrieve
+   * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
   getResistances(actor, resistanceType = "dr") {
     const res = actor.system.traits?.[resistanceType];
     if (!res) return [];
 
-    const resistances = [];
-
-    if (res.length) {
-      for (const entry of res) {
-        const re = pf1.utils.internal.parseResistanceEntry(entry, resistanceType);
-        resistances.push(re);
-      }
-    }
+    const resistances = pf1.utils.deepClone(actor.system.traits?.[resistanceType] ?? []);
 
     const allDamageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
 
@@ -634,15 +625,38 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     for (const type of commonTypes) allDamageTypes.add(type);
 
+    // Get type information
+    const getType = (typeId) =>
+      pf1.registry.damageTypes.get(typeId) ??
+      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
+
     // Add in data used by this dialog
-    const enrichResistance = (res) => {
+    const enrichResistance = (/** @type {ParsedResistanceEntry} */ res) => {
+      res.types =
+        res.types
+          ?.map((t) => {
+            const type = getType(t);
+            return {
+              id: t,
+              name: type.shortName || type.name,
+              data: type,
+            };
+          })
+          ?.filter((t) => t?.id) ?? [];
+
       res.value = res.amount;
       res.active = false; // Toggled
-      res.types = res.types.filter((t) => t?.id);
       res.typeIds = new Set(res.types.map((t) => t.id));
       res.visible = true; // Shown
+      res.isDR = resistanceType === "dr";
+      res.isER = !res.isDR;
+      res.custom = !res.types?.some((t) => t.id);
       //res.enabled = true; // UNUSED; Available for toggling
       res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
+      res.label = pf1.utils.internal.formatResistanceEntry(
+        { amount: res.amount, types: res.types.map((t) => t.name) },
+        resistanceType
+      );
 
       for (const type of res.typeIds) this.resistanceIds.add(type);
 

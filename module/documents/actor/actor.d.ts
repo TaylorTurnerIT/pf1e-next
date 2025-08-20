@@ -160,12 +160,24 @@ interface SourceInfo {
 }
 
 interface ParsedResistanceEntry {
-  types: [{ id: string; name: string; data?: object }];
+  types: Array<string>;
   amount: number;
+  formula: string;
+}
+
+interface EnrichedResistanceEntry {
+  types: Array<{ id: string; name: string; data?: object }>;
+  amount: number;
+  formula: string;
   label: string;
   isDR: boolean;
   isER: boolean;
   custom: boolean;
+  hasGeneric: boolean;
+  visible: boolean;
+  active: boolean;
+  typeIds: Array<string>;
+  value: number;
 }
 
 interface TargetedApplyDamageOptions {

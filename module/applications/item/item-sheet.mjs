@@ -2197,7 +2197,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       name: a.dataset.for,
       title: a.innerText,
       fields: a.dataset.fields,
-      dtypes: "Number;String;Boolean;String",
       width: a.dataset.options === "dr" ? 575 : 450,
       isDR: a.dataset.options === "dr",
     };

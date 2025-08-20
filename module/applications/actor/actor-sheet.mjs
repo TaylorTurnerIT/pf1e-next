@@ -4211,7 +4211,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       name: a.dataset.for,
       title: a.innerText,
       fields: a.dataset.fields,
-      dtypes: a.dataset.dtypes,
       width: a.dataset.options === "dr" ? 575 : 450,
       isDR: a.dataset.options === "dr",
     };

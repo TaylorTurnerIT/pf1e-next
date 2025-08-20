@@ -525,7 +525,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * Finalize preparing protections and weaknesses.
    *
-   * Called in prepareDerivedData()
+   * Called in {@link prepareDerivedData()}
    *
    * @protected
    * @abstract
@@ -1388,7 +1388,6 @@ export class ActorPF extends ActorBasePF {
 
     this.system.traits ??= {};
     this._finalizeTraits();
-    this._finalizeProtectionsAndWeaknesses();
 
     // Add incorporeal status if they have incorporeal creature type
     if (this.system.traits?.creatureSubtypes?.standard?.has("incorporeal")) {
@@ -1442,6 +1441,8 @@ export class ActorPF extends ActorBasePF {
       // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
       this.updateItemResources(item, { warnOnDuplicate: false });
     }
+
+    this._finalizeProtectionsAndWeaknesses();
   }
 
   /**
@@ -3878,14 +3879,37 @@ export class ActorPF extends ActorBasePF {
     foundry.utils.logCompatibilityWarning(
       "ActorPF#parseResistances() is deprecated in favor of pf1.utils.internal.parseResistances()",
       {
-        since: "PF1 v12",
-        until: "PF1 vNEXT",
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
       }
     );
 
     /** @type {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} */
     const res = this.system.traits?.[resistanceType];
     return pf1.utils.internal.parseResistances(res, resistanceType);
+  }
+
+  /**
+   * Parse resistance entry
+   *
+   * Primarily called from {@link parseResistances}
+   *
+   * @internal
+   * @deprecated
+   * @param {object|string} entry
+   * @param {"dr"|"er"} [resistanceType]
+   * @returns {ParsedResistanceEntry}
+   */
+  _parseResistanceEntry(entry, resistanceType = "dr") {
+    foundry.utils.logCompatibilityWarning(
+      "ActorPF#_parseResistanceEntry() is deprecated in favor of pf1.utils.internal.parseResistances()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return {};
   }
 
   /**

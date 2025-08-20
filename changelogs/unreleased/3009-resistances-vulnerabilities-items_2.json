@@ -1,5 +1,5 @@
 {
-  "message": "⚠️ `ActorPF#parseResistances()` and `ActorPF#_parseResistanceEntry()` have been moved into `pf1.utils.internal`.",
+  "message": "⚠️ `ActorPF#parseResistances()` have been moved into `pf1.utils.internal`.",
   "type": "API",
   "issue": "3009"
 }

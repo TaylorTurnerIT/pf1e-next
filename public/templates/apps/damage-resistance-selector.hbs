@@ -29,8 +29,8 @@
         </td>
         {{/if}}
         <td>
-          <input type="number" class="textarea" data-index="amount" value={{amount}}
-            data-dtype={{@root.dtypes.[0]}} name="{{index}}-amount">
+          <input type="text" class="formula" data-index="formula" value="{{formula}}"
+            name="{{@index}}-formula">
         </td>
         <td>
         {{#if @root.isDR}}
