@@ -133,7 +133,7 @@ interface SharedActionData {
   /**
    * Targeted tokens
    */
-  targets?: Token[];
+  targets: Set<Token>;
 
   /**
    * Usage options

@@ -245,7 +245,6 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     if (!this.shape) {
       this._applyRenderFlags({ refreshShape: true });
       // HACK: Wait for next tick, the template won't be finalized by Foundry until then.
-      // Likely breaks with Foundry v12 with newer PIXI version
       await new Promise((resolve) => canvas.app.ticker.addOnce(() => resolve()), undefined, PIXI.UPDATE_PRIORITY.LOW);
     }
 

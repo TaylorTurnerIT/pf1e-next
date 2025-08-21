@@ -1660,7 +1660,6 @@ export class ActionUse {
    */
   async getTargets() {
     // Get targets from template, and if no template is present, from explicitly targeted tokens list
-    /** @type {MeasuredTemplatePF|null} */
 
     let targets = new Set();
 
@@ -1668,7 +1667,9 @@ export class ActionUse {
       await Promise.all(
         this.shared.templates?.map(async (template) => {
           const tokens = await template.object.getTokensWithin();
-          tokens.forEach((token) => targets.add(token));
+          for (const token of tokens) {
+            targets.add(token);
+          }
         })
       );
     }
