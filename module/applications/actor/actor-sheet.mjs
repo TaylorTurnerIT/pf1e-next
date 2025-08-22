@@ -4634,16 +4634,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     app.render({ force: true, focus: true });
   }
 
-  setItemUpdate(id, key, value) {
-    let obj = this._itemUpdates.find((o) => o._id === id);
-    if (!obj) {
-      obj = { _id: id };
-      this._itemUpdates.push(obj);
-    }
-
-    obj[key] = value;
-  }
-
   /** @override */
   _render(force, options = {}) {
     pf1.applications.utils.saveEditState(this, options);
@@ -4674,33 +4664,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     return jq;
-  }
-
-  async _onSubmit(event, { updateData = null, preventClose = false, preventRender = false } = {}) {
-    event.preventDefault();
-
-    if (this._itemUpdates?.length) preventRender = true;
-
-    await super._onSubmit(event, { updateData, preventClose, preventRender });
-
-    // Update items
-    await this._updateItems();
-  }
-
-  async _updateItems() {
-    const updates = this._itemUpdates;
-    this._itemUpdates = [];
-
-    // Memorize variables in document
-    for (const d of updates) {
-      const item = this.actor.items.get(d._id);
-      if (!item) {
-        console.error("Item update for non-existing item:", d._id, d);
-        continue;
-      }
-      delete d._id;
-      await item.update(d);
-    }
   }
 
   async _onDropCurrency(event, data) {

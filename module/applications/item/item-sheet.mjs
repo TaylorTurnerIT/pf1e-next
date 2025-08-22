@@ -170,6 +170,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     createScriptCall: this._onCreateScriptCall,
     editScriptCall: this._onEditScriptCall,
     deleteScriptCall: this._onDeleteScriptCall,
+    hideScriptCall: this._onHideScriptCall,
 
     // Context Notes
     createContextNote: this._onCreateContextNote,
@@ -3264,12 +3265,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const updateData = { [name]: notes };
 
     return this._updateObject(event, this._getSubmitData(updateData));
-  }
-
-  _selectOnClick(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-    el.select();
   }
 }
 

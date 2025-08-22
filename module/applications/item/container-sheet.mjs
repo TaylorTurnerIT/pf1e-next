@@ -14,13 +14,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    */
   _expandedItems = new Set();
 
-  /**
-   * Track item updates from the actor sheet.
-   *
-   * @type {object[]}
-   */
-  _itemUpdates = [];
-
   constructor(...args) {
     super(...args);
 
@@ -787,48 +780,6 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const item = this.item.items.get(itemId);
 
     item.use({ ev: event });
-  }
-
-  async _setItemUses(event) {
-    event.preventDefault();
-    const el = event.currentTarget;
-    const itemId = el.closest(".item").dataset.itemId;
-    const item = this.item.items.get(itemId);
-
-    const value = Number(el.value);
-    this.setItemUpdate(item._id, "system.uses.value", value);
-
-    // Update on lose focus
-    if (event.originalEvent instanceof MouseEvent) {
-      el.addEventListener("pointerleave", () => this._updateItems(), { passive: true, once: true });
-    } else this._updateItems();
-  }
-
-  async _updateItems() {
-    const promises = [];
-
-    const updates = this._itemUpdates;
-    this._itemUpdates = [];
-
-    for (const data of updates) {
-      const item = this.item.items.get(data._id);
-      if (!item) continue;
-
-      delete data._id;
-      if (item.testUserPermission(game.user, "OWNER")) promises.push(item.update(data));
-    }
-
-    return Promise.all(promises);
-  }
-
-  setItemUpdate(id, key, value) {
-    let obj = this._itemUpdates.find((o) => o._id === id);
-    if (!obj) {
-      obj = { _id: id };
-      this._itemUpdates.push(obj);
-    }
-
-    obj[key] = value;
   }
 
   /**
