@@ -96,6 +96,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   async getData() {
     const context = await super.getData();
 
+    // Limit quantity input to 1
+    const quantitySidebar = context.descriptionAttributes.find((sd) => sd.id === "data-quantity");
+    quantitySidebar.constraints.max = 1;
+
     context.units = {
       weight:
         pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,

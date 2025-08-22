@@ -44,6 +44,10 @@ export class ItemContainerPF extends ItemPhysicalPF {
         await this._containedItemUpdate(itemId, itemData, items, context);
       }
     }
+
+    if (changed.system.quantity !== undefined) {
+      changed.system.quantity = Math.clamp(changed.system.quantity, 0, 1);
+    }
   }
 
   /**
