@@ -832,7 +832,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (siblings.length == 0) return;
 
     // Perform the sort
-    const sortUpdates = SortingHelpers.performIntegerSort(source, { target, siblings });
+    const sortUpdates = foundry.utils.SortingHelpers.performIntegerSort(source, { target, siblings });
     const updateData = sortUpdates.map((u) => {
       const update = u.update;
       update._id = u.target._id;

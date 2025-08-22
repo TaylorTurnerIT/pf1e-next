@@ -409,8 +409,9 @@ export function registerSystemSettings() {
     default: true,
     type: Boolean,
     onChange: () => {
-      Object.values(ui.windows)
-        .filter((app) => app instanceof TokenConfig)
+      foundry.applications.instances
+        .values()
+        .filter((app) => app instanceof foundry.applications.sheets.TokenConfig)
         .forEach((app) => app.render());
 
       // Initialize lighting is required for LLV to take effect

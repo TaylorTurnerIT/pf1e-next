@@ -105,7 +105,9 @@ export class PF1Tour extends foundry.nue.Tour {
     const compApps = this.apps
       .values()
       .filter(
-        (app) => app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser || app instanceof Compendium
+        (app) =>
+          app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser ||
+          app instanceof foundry.applications.sidebar.apps.Compendium
       );
 
     for (const app of compApps) {
