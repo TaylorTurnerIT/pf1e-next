@@ -10,6 +10,7 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@root/*": ["./module/*"],
       "@actor/*": ["./module/documents/actor/*"],
       "@item/*": ["./module/documents/item/*"],
       "@component/*": ["./module/components/*"],

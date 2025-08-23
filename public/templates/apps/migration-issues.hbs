@@ -1,44 +1,45 @@
-{{#if errors}}
-<h3>{{localize "PF1.Migration.Dialog.Errors"}}</h3>
-<ul class="issue-list errors">
-  <li class="header">
-    <h3 class="center">{{localize "PF1.Migration.Issues.UUID"}}</h3>
-    <h3>{{localize "PF1.Name"}}</h3>
-    <h3>{{localize "PF1.Migration.Issues.Message"}}</h3>
-  </li>
-  {{#each errors}}
-  <li class="issue error">
-    <span class="id">
-      <a data-uuid="{{entry.uuid}}" data-tooltip-text="{{entry.uuid}}">
-        <i class="fa-solid fa-passport" inert></i>
-      </a>
-    </span>
-    <span class="name">{{entry.name}}</span>
-    <span class="message">{{error.message}}</span>
-  </li>
-  {{/each}}
-</ul>
-{{/if}}
-{{#if invalid}}
-<h3>{{localize "PF1.Migration.Dialog.InvalidDocuments"}}</h3>
-<ul class="issue-list invalid-documents">
-  <li class="header">
-    <h3 class="center">{{localize "PF1.Migration.Issues.ID"}}</h3>
-    <h3>{{localize "PF1.Type"}}</h3>
-    <h3>{{localize "PF1.Name"}}</h3>
-  </li>
-  {{#each invalid}}
-  <li class="issue document">
-    <span class="id">
-      <a data-id="{{entry.id}}" data-tooltip-text="{{entry.id}}">
-        <i class="fa-solid fa-passport" inert></i>
-      </a>
-    </span>
-    <span class="type">{{entry.type}}</span>
-    <span class="name">{{entry.name}}</span>
-  </li>
-  {{/each}}
-</ul>
-{{/if}}
+<section>
+  {{#if errors}}
+  <h3>{{localize "PF1.Migration.Dialog.Errors"}}</h3>
+  <ul class="issue-list errors">
+    <li class="header">
+      <h4 class="center">{{localize "PF1.Migration.Issues.UUID"}}</h4>
+      <h4>{{localize "PF1.Name"}}</h4>
+      <h4>{{localize "PF1.Migration.Issues.Message"}}</h4>
+    </li>
+    {{#each errors}}
+    <li class="issue error">
+      <span class="id">
+        <a data-uuid="{{entry.uuid}}" data-tooltip-text="{{entry.uuid}}" data-action="copyUuid">
+          <i class="fa-solid fa-passport" inert></i>
+        </a>
+      </span>
+      <span class="name">{{entry.name}}</span>
+      <span class="message">{{error.message}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
 
-<hr>
+  {{#if invalid}}
+  <h3>{{localize "PF1.Migration.Dialog.InvalidDocuments"}}</h3>
+  <ul class="issue-list invalid-documents">
+    <li class="header">
+      <h4 class="center">{{localize "PF1.Migration.Issues.ID"}}</h4>
+      <h4>{{localize "PF1.Type"}}</h4>
+      <h4>{{localize "PF1.Name"}}</h4>
+    </li>
+    {{#each invalid}}
+    <li class="issue document">
+      <span class="id">
+        <a data-id="{{entry.id}}" data-tooltip-text="{{entry.id}}" data-action="copyUuid">
+          <i class="fa-solid fa-passport" inert></i>
+        </a>
+      </span>
+      <span class="type">{{entry.type}}</span>
+      <span class="name">{{entry.name}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>
