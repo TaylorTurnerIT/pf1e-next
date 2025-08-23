@@ -6,6 +6,7 @@ declare module "./class-model.mjs" {
     subType: string;
     description: {
       value: string;
+      instructions: string;
     };
     level: number;
     hd: number;

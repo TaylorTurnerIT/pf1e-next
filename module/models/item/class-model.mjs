@@ -30,6 +30,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       description: new fields.SchemaField(
         {
           value: new fields.HTMLField({ ...optionalString }),
+          instructions: new fields.HTMLField({ ...optionalString }),
         },
         { ...optionalObject }
       ),
