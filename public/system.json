@@ -26,7 +26,12 @@
     }
   ],
   "esmodules": ["pf1.js"],
-  "styles": ["pf1.css"],
+  "styles": [
+    {
+      "src": "pf1.css",
+      "layer": null
+    }
+  ],
   "packFolders": [
     {
       "name": "Actors",
