@@ -1387,7 +1387,15 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
   /* -------------------------------------------- */
 
-  _onHoverTooltip(event) {
+  /**
+   * Get Sidebar Tooltip Content
+   *
+   * @internal
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {string}
+   */
+  _getSidebarTooltipContent(event, target) {
     const type = event.target.dataset.tooltipType;
     const content = [];
     switch (type) {
@@ -1522,33 +1530,18 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
     html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
 
+    html.addEventListener("pointerenter", this._onPointerEnter.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+    html.addEventListener("pointerleave", this._onPointerLeave.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+
     const hasActor = !!this.actor;
-
-    if (this.item.isPhysical) {
-      for (const el of html.querySelectorAll(".details-tooltip")) {
-        el.addEventListener(
-          "pointermove",
-          (ev) => {
-            const content = this._onHoverTooltip(ev);
-            if (!content) return;
-
-            const template = document.createElement("template");
-            template.innerHTML = content;
-
-            game.tooltip.activate(el, {
-              html: template.content,
-              direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.RIGHT,
-              cssClass: "pf1",
-            });
-          },
-          { passive: true, signal: this.#controller.signal }
-        );
-        el.addEventListener("pointerleave", (ev) => game.tooltip.deactivate(), {
-          passive: true,
-          signal: this.#controller.signal,
-        });
-      }
-    }
 
     // Mark proficiency in indeterminate state if not forced but actor has it.
     if (
@@ -1557,7 +1550,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       ["weapon", "equipment", "attack"].includes(this.item.type)
     ) {
       if (this.item.isProficient) {
-        const proficiency = jq.find("input[name='system.proficient']")[0];
+        const proficiency = html.querySelector("input[name='system.proficient']");
         if (proficiency) proficiency.indeterminate = true;
       }
     }
@@ -1565,7 +1558,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Mark broken in indeterminate state if it's automatically designated broken but not explicitly
     if (this.item.isPhysical) {
       if (this.item.isBroken && this.item.system.broken !== true) {
-        const broken = jq.find("input[name='system.broken']")[0];
+        const broken = html.querySelector("input[name='system.broken']");
         if (broken) {
           broken.indeterminate = true;
           broken.dataset.tooltip = "PF1.AutoBroken";
@@ -1584,15 +1577,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
       return;
     }
-
-    // Changes
-    html.querySelectorAll(".tab.changes .changes .change[data-change-id]").forEach((el) => {
-      // Sticky tooltip controls
-      el.querySelector(".controls a.menu").addEventListener("pointerenter", this._onOpenChangeMenu.bind(this), {
-        passive: true,
-        signal: this.#controller.signal,
-      });
-    });
 
     this._onPostRender(html);
   }
@@ -1840,6 +1824,43 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Return info, in case this was unhandled, to inheritors
     return { scope, id, subject, value };
   }
+
+  /**
+   * Pointer Enter event handler delegate
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
+  _onPointerEnter(event) {
+    const target = event.target;
+
+    // Sidebar tooltip
+    if (target.matches(".details-tooltip")) {
+      this._onDisplaySidebarTooltip(event, target);
+    }
+    // Open Change Menu
+    else if (target.matches(".change[data-change-id] a.menu")) {
+      this._onOpenChangeMenu(event, target);
+    }
+  }
+
+  /**
+   * Pointer Leave event handler delegate
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
+  _onPointerLeave(event) {
+    const target = event.target;
+
+    if (target.matches(".details-tooltip")) {
+      game.tooltip.deactivate();
+    } else if (target.matches(".change[data-change-id] a.menu")) {
+      game.tooltip.deactivate();
+    }
+  }
+
+  // --- ACTIONS ---
 
   /**
    * Open Material Selector
@@ -2824,6 +2845,27 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     });
 
     app.render(true);
+  }
+
+  /**
+   * Open sidebar tooltip
+   *
+   * @internal
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  async _onDisplaySidebarTooltip(event, target) {
+    const content = this._getSidebarTooltipContent(event, target);
+    if (!content) return;
+
+    const template = document.createElement("template");
+    template.innerHTML = content;
+
+    game.tooltip.activate(target, {
+      html: template.content,
+      direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.RIGHT,
+      cssClass: "pf1",
+    });
   }
 
   /**
