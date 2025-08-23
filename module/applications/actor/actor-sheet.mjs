@@ -1185,7 +1185,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       this._onClickAction(event, target);
     }
     // Otherwise check if the click happened in the app
-    else if (this.element[0].contains(target)) {
+    else {
       this._onClick(event, event.target);
     }
   }
