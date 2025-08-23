@@ -1604,9 +1604,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   #onClick(event) {
     const target = event.target.closest("[data-action]");
 
-    if (this.element[0].contains(target)) {
+    // Action element
+    if (target) {
       this._onClickAction(event, target);
-    } else {
+    }
+    // Otherwise check if the click happened in the app
+    else if (this.element[0].contains(target)) {
       this._onClick(event, event.target);
     }
   }
