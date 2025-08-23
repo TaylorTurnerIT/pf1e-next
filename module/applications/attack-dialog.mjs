@@ -534,7 +534,7 @@ export class AttackDialog extends Application {
   }
 }
 
-/** @typedef {import("../action-use/action-use.mjs").AttackAmmo} AttackAmmo */
+/** @import { AttackAmmo } from "../action-use/action-use.mjs" */
 
 /**
  * @typedef {object} AttackAmmoUsageData

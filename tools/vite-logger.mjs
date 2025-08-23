@@ -1,21 +1,27 @@
 import pc from "picocolors";
 
 /**
- * A utility class wrapping a {@link import("vite").Logger} instance to provide uniform log formatting
+ * @import { Logger } from "vite"
+ */
+
+/**
+ * A utility class wrapping a {@link Logger} instance to provide uniform log formatting
  */
 export class ViteLoggerPF {
+  /**
+   * The logger used by this instance to log messages
+   *
+   * @type {Logger}
+   */
+  logger;
+
   /** Common prefix for all log messages */
   static prefixBase = pc.bold("[PF1]");
 
   /**
-   * @param {import("vite").Logger} [logger] - The logger to be used
+   * @param {Logger} [logger] - The logger to be used
    */
   constructor(logger) {
-    /**
-     * The logger used by this instance to log messages
-     *
-     * @type {import("vite").Logger}
-     */
     this.logger = logger;
   }
 
@@ -39,7 +45,7 @@ export class ViteLoggerPF {
   }
 
   /**
-   * Logs an info message to a {@link import("vite").Logger}
+   * Logs an info message to a {@link Logger}
    *
    * @param {string} message - message to be logged
    * @returns {void}
@@ -49,7 +55,7 @@ export class ViteLoggerPF {
   }
 
   /**
-   * Logs a warning message to a {@link import("vite").Logger}
+   * Logs a warning message to a {@link Logger}
    *
    * @param {string} message - message to be logged
    * @returns {void}
@@ -59,7 +65,7 @@ export class ViteLoggerPF {
   }
 
   /**
-   * Logs an error message to a {@link import("vite").Logger}
+   * Logs an error message to a {@link Logger}
    *
    * @param {string} message - message to be logged
    * @returns {void}

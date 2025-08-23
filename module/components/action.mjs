@@ -1140,7 +1140,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * @see {@link ItemPF#getChatData}
    * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
-   * @returns {Promise<import("../documents/item/item-pf.mjs").ChatData>} Chat data for this action's parent and this action
+   * @returns {Promise<ChatData>} Chat data for this action's parent and this action
    */
   async getChatData(options = {}) {
     return this.item.getChatData({ ...options, actionId: this.id });

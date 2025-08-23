@@ -1,6 +1,10 @@
 import * as baseFilter from "./base.mjs";
 
 /**
+ * @import { FilterChoice } from "./base.mjs"
+ */
+
+/**
  * @typedef {object} InputObject
  * @property {string} key - The key to retrieve choices.
  * @property {string} [label] - The label to display (can be localized).
@@ -81,7 +85,7 @@ export class TextFilter extends baseFilter.BaseFilter {
    * Parse the input before it is stored in the choice value.
    *
    * @param {string} textInput - The text input to parse.
-   * @param {import("./base.mjs").FilterChoice} choice - The choice object for custom handle by choice.
+   * @param {FilterChoice} choice - The choice object for custom handle by choice.
    * @returns {string} - The parsed value if any transformation, otherwise the original string.
    */
   _parseInput(textInput, choice) {

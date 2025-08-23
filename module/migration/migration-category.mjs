@@ -1,8 +1,12 @@
 /**
+ * @import { MigrationState } from "./migration-state.mjs"
+ */
+
+/**
  * Migration category tracker for {@link MigrationState}
  */
 export class MigrationCategory {
-  /** @type {import("./migration-state.mjs").MigrationState} */
+  /** @type {MigrationState} */
   state;
 
   id;
