@@ -1,0 +1,48 @@
+.pf1 .currency-transfer {
+  .form-group:nth-child(5) {
+    background-color: rgba(170, 170, 170, 0.3);
+    border-top: 1px dashed #aaa;
+  }
+
+  .form-group > label {
+    flex: 0 0 150px;
+  }
+
+  .form-fields {
+    input,
+    span {
+      flex: 2;
+
+      font-weight: bold;
+
+      &.text-box {
+        line-height: 22px;
+        border: 1px dotted #777;
+        color: #333;
+      }
+
+      &:not(.text-box) {
+        color: black;
+        border: initial;
+        border-bottom: 2px groove #eeede0;
+      }
+    }
+
+    button > i:only-child {
+      margin: 0;
+    }
+  }
+
+  .form-group.currency-total .form-fields {
+    label:nth-child(1) {
+      text-align: right;
+    }
+    label:nth-child(2) {
+      flex: initial;
+    }
+    label:nth-child(3) {
+      text-align: left;
+      flex: 1;
+    }
+  }
+}
