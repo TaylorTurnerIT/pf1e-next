@@ -6,6 +6,10 @@
 
 // Imports for side effects
 import "./less/pf1.less";
+if (import.meta.env.DEV) {
+  import("./less/dev-mode.less");
+  import("./module/dev-mode.mjs");
+}
 import "./module/hmr.mjs";
 import "./module/patch-core.mjs";
 import "module/compendium-directory.mjs";
