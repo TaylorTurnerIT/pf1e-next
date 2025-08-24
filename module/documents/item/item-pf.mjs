@@ -1645,6 +1645,13 @@ export class ItemPF extends ItemBasePF {
     header = true,
     footer = true,
   } = {}) {
+    const action = actionId ? this.actions.get(actionId) : this.defaultAction;
+
+    rollData ??= action ? action.getRollData() : this.getRollData();
+    const actionData = rollData.action ?? action ?? {};
+
+    const labels = this.getLabels({ actionId, rollData });
+
     const generalProps = [];
 
     /** @type {ChatData} */
@@ -1657,14 +1664,11 @@ export class ItemPF extends ItemBasePF {
           css: "common-notes",
         },
       ],
+      action,
+      item: this,
+      rollData,
+      labels,
     };
-
-    const action = actionId ? this.actions.get(actionId) : this.defaultAction;
-
-    rollData ??= action ? action.getRollData() : this.getRollData();
-    const actionData = rollData.action ?? action ?? {};
-
-    const labels = this.getLabels({ actionId, rollData });
 
     const descriptionOptions = {
       chatcard,
