@@ -44,6 +44,23 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   };
 
   /**
+   * Copy of DocumentSheet isEditable
+   *
+   * @type {boolean}
+   */
+  get isEditable() {
+    /** @type {ItemPF} */
+    let item = this.document;
+    if (!(item instanceof Item)) item = item.item;
+    let editable = item.isOwner;
+    if (item.pack) {
+      const pack = game.packs.get(item.pack);
+      if (pack.locked) editable = false;
+    }
+    return editable;
+  }
+
+  /**
    * @override
    * @param {object} options - The options for the application.
    * @returns {object} - The initialized options.
@@ -63,6 +80,14 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /* -------------------------------------------- */
+
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+
+    // Don't render footer if it's not available
+    const editable = this.isEditable;
+    if (!editable) options.parts.findSplice((p) => p === "footer");
+  }
 
   /**
    * @inheritDoc
@@ -131,7 +156,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * The Document instance associated with the application
    *
-   * @type {ClientDocument}
+   * @type {foundry.abstract.Document}
    */
   get document() {
     return this.options.document;
