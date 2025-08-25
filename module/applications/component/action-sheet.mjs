@@ -45,10 +45,10 @@ export class ItemActionSheet extends FormApplication {
     super(...options);
 
     // TODO: Remove after AppV2 conversion
-    this.#ACTIONS = { ...this.constructor.ACTIONS };
+    this.ACTIONS = { ...this.constructor.ACTIONS };
   }
 
-  #ACTIONS;
+  ACTIONS;
   static ACTIONS = {
     selectImage: this._onSelectImage,
 
@@ -438,7 +438,7 @@ export class ItemActionSheet extends FormApplication {
    * @returns {boolean} - true if handler was found, false otherwise.
    */
   _onClickAction(event, target) {
-    const fn = this.#ACTIONS[target.dataset.action];
+    const fn = this.ACTIONS[target.dataset.action];
     if (!fn) return false;
 
     fn.call(this, event, target);
