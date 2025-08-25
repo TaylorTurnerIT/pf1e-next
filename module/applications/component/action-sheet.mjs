@@ -11,6 +11,8 @@ export class ItemActionSheet extends FormApplication {
     return this.#controllers.content?.signal;
   }
 
+  #alignments;
+
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -294,8 +296,8 @@ export class ItemActionSheet extends FormApplication {
     }
 
     // Add alignments
-    context.alignmentTypes = this._prepareAlignments(this.action.alignments);
-    this.alignments = context.alignmentTypes?.values; // Use a deep clone we've already made to track our progress.
+    context.alignments = this._prepareAlignments();
+    this.#alignments = context.alignments;
 
     // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
@@ -353,17 +355,22 @@ export class ItemActionSheet extends FormApplication {
     return context;
   }
 
-  _prepareAlignments(alignments = {}) {
-    const alignmentChoices = {};
+  _prepareAlignments() {
+    const alignments = this.action.alignments ?? {};
 
-    Object.keys(pf1.config.damageResistances).forEach((dType) => {
-      if (!["magic", "epic"].includes(dType)) alignmentChoices[dType] = pf1.config.damageResistances[dType];
+    const choices = {};
+
+    Object.keys(pf1.config.damageResistances).forEach((type) => {
+      if (!["magic", "epic"].includes(type)) {
+        choices[type] = {
+          id: type,
+          label: pf1.config.damageResistances[type],
+          value: alignments[type],
+        };
+      }
     });
 
-    return {
-      choices: alignmentChoices,
-      values: alignments,
-    };
+    return choices;
   }
 
   /**
@@ -398,13 +405,14 @@ export class ItemActionSheet extends FormApplication {
 
     for (const alignCheckbox of html.querySelectorAll("input[type='checkbox'].alignment")) {
       if (editable) {
-        alignCheckbox.addEventListener("change", (event) => this._onAlignmentChecked(event), {
+        alignCheckbox.addEventListener("change", (event) => this._onAlignmentChange(event), {
           signal: this.abortSignal,
         });
       }
 
       const type = alignCheckbox.dataset.type;
-      if (!(this.alignments[type] || this.alignments[type] === false)) {
+      const value = this.#alignments[type]?.value;
+      if (typeof value !== "boolean") {
         alignCheckbox.indeterminate = true;
       }
     }
@@ -880,20 +888,26 @@ export class ItemActionSheet extends FormApplication {
     fp.browse();
   }
 
-  async _onAlignmentChecked(event) {
+  /**
+   *
+   * @param {PointerEvent} event
+   */
+  async _onAlignmentChange(event) {
     const el = event.target;
-    const previousValue = this.alignments[el.dataset.type];
+    const previous = this.#alignments[el.dataset.type];
+    const previousValue = previous.value;
 
     // Move from one phase to the next in our tristate checkbox
-    el.checked = previousValue === false;
-    el.indeterminate = previousValue === true;
+    // Cycle: indeterminate -> true -> false -> indeterminate
+    el.indeterminate = previousValue === false;
+    el.checked = previousValue === null;
 
     if (el.checked) {
-      this.alignments[el.dataset.type] = true;
+      previous.value = true;
     } else if (el.indeterminate) {
-      this.alignments[el.dataset.type] = null;
+      previous.value = null;
     } else {
-      this.alignments[el.dataset.type] = false;
+      previous.value = false;
     }
   }
 
@@ -954,8 +968,8 @@ export class ItemActionSheet extends FormApplication {
 
     if (formData.alignments) {
       // Adjust Alignment Types (this is necessary to handle null values for inheritance)
-      for (const [key, value] of Object.entries(this.alignments)) {
-        formData.alignments[key] = value;
+      for (const [key, alignment] of Object.entries(this.#alignments)) {
+        formData.alignments[key] = alignment.value;
       }
     }
 

@@ -650,7 +650,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Prepare attack-specific stuff
     if (isAttack) {
-      context.alignmentTypes = this._prepareAlignments(system.alignments);
+      context.alignments = this._prepareAlignments();
     }
 
     const material = isEquipment ? this.item.system.armor?.material : this.item.system.material;
@@ -706,7 +706,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     if (isWeapon) {
-      context.alignmentTypes = this._prepareAlignments(system.alignments);
+      context.alignments = this._prepareAlignments();
     }
 
     // Prepare equipment specific stuff
@@ -791,7 +791,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         }
       }
 
-      context.alignmentTypes = this._prepareAlignments(system.alignments);
+      context.alignments = this._prepareAlignments();
     }
 
     if (this.item.type === "buff") {
@@ -1080,17 +1080,22 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     });
   }
 
-  _prepareAlignments(alignments) {
-    const alignmentChoices = {};
+  _prepareAlignments() {
+    const alignments = this.item.system.alignments ?? {};
 
-    Object.keys(pf1.config.damageResistances).forEach((dType) => {
-      if (!["magic", "epic"].includes(dType)) alignmentChoices[dType] = pf1.config.damageResistances[dType];
+    const choices = {};
+
+    Object.keys(pf1.config.damageResistances).forEach((type) => {
+      if (!["magic", "epic"].includes(type)) {
+        choices[type] = {
+          id: type,
+          label: pf1.config.damageResistances[type],
+          value: alignments[type] ?? false,
+        };
+      }
     });
 
-    return {
-      choices: alignmentChoices,
-      values: foundry.utils.deepClone(alignments),
-    };
+    return choices;
   }
 
   async _prepareLinks(context) {
