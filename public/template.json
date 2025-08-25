@@ -1,6 +1,6 @@
 {
   "Actor": {
-    "types": ["character", "npc", "vehicle", "haunt", "trap"],
+    "types": ["character", "npc"],
     "htmlFields": ["details.notes.value", "details.biography.value"],
     "templates": {
       "notes": {
@@ -770,7 +770,13 @@
       "implant",
       "container"
     ],
-    "htmlFields": ["description.value", "description.unidentified"],
+    "htmlFields": [
+      "description.value",
+      "description.unidentified",
+      "description.instructions",
+      "actions.*.description",
+      "contextNotes.*.text"
+    ],
     "templates": {
       "changes": {
         "changes": [],

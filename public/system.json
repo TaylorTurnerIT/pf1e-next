@@ -292,8 +292,21 @@
   "primaryTokenAttribute": "attributes.hp",
   "secondaryTokenAttribute": null,
   "documentTypes": {
+    "Actor": {
+      "vehicle": {
+        "htmlFields": ["details.description", "details.notes"]
+      },
+      "haunt": {
+        "htmlFields": ["details.destruction", "details.effect", "details.notes"]
+      },
+      "trap": {
+        "htmlFields": ["notes", "effect"]
+      }
+    },
     "Item": {
-      "class": {}
+      "class": {
+        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+      }
     },
     "ActiveEffect": {
       "buff": {}
