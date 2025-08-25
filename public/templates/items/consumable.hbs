@@ -53,17 +53,21 @@
       {{#unless showUnidentifiedData}}
       <div class="form-group">
         <label>{{localize "PF1.Type"}}</label>
-        <select name="system.subType">
-          {{selectOptions config.consumableTypes selected=system.subType}}
-        </select>
+        <div class="form-fields">
+          <select name="system.subType">
+            {{selectOptions config.consumableTypes selected=system.subType}}
+          </select>
+        </div>
       </div>
 
       {{#if hasSpellType}}
       <div class="form-group">
         <label>{{localize "PF1.Spellcasting.Type.Label"}}</label>
-        <select name="system.spellType">
-          {{selectOptions @root.config.spellcasting.spells selected=system.spellType blank="PF1.NonApplicable" localize=true}}
-        </select>
+        <div class="form-fields">
+          <select name="system.spellType">
+            {{selectOptions @root.config.spellcasting.spells selected=system.spellType blank="PF1.NonApplicable" localize=true}}
+          </select>
+        </div>
       </div>
       {{/if}}
       {{/unless}}

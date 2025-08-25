@@ -24,30 +24,36 @@
 
 <div class="form-group damage-immunity {{di.cssClass}}" data-tooltip-extended="damageImmunity">
   <label>{{localize "PF1.DamImm"}}</label>
-  <ul class="traits-list tag-list">
-  {{#each di.selected}}
-    <li class="tag damage-immunity-{{@key}}">{{this}}</li>
-  {{/each}}
-  </ul>
+  <div class="form-fields">
+    <ul class="traits-list tag-list">
+    {{#each di.selected}}
+      <li class="tag damage-immunity-{{@key}}">{{this}}</li>
+    {{/each}}
+    </ul>
+  </div>
   <a class="trait-selector" data-action="editTraits" data-title="PF1.DamImm" data-for="system.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
 </div>
 
 <div class="form-group damage-vulnerability {{dv.cssClass}}" data-tooltip-extended="damageVulnerability">
   <label>{{localize "PF1.DamVuln"}}</label>
-  <ul class="traits-list tag-list">
-  {{#each dv.selected}}
-    <li class="tag damage-vulnerability-{{@key}}">{{this}}</li>
-  {{/each}}
-  </ul>
+  <div class="form-fields">
+    <ul class="traits-list tag-list">
+    {{#each dv.selected}}
+      <li class="tag damage-vulnerability-{{@key}}">{{this}}</li>
+    {{/each}}
+    </ul>
+  </div>
   <a class="trait-selector" data-action="editTraits" data-title="PF1.DamVuln" data-for="system.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
 </div>
 
 <div class="form-group condition-immunity {{ci.cssClass}}" data-tooltip-extended="conditionImmunity">
   <label>{{localize "PF1.ConImm"}}</label>
-  <ul class="traits-list tag-list">
-  {{#each ci.selected}}
-    <li class="tag condition-immunity-{{@key}}">{{this}}</li>
-  {{/each}}
-  </ul>
+  <div class="form-fields">
+    <ul class="traits-list tag-list">
+    {{#each ci.selected}}
+      <li class="tag condition-immunity-{{@key}}">{{this}}</li>
+    {{/each}}
+    </ul>
+  </div>
   <a class="trait-selector" data-action="editTraits" data-title="PF1.ConImm" data-for="system.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
 </div>

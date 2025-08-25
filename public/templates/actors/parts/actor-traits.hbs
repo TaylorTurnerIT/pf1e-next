@@ -36,133 +36,165 @@
 </div>
 
 <div class="traits flexcol">
-  <div class="form-group senses" data-tooltip-extended="senses">
+  <div class="trait senses" data-tooltip-extended="senses">
     <label>{{localize "PF1.Senses"}}</label>
-    <ul class="traits-list tag-list">
-      {{#each labels.senses}}
-      <li class="tag tag-id-{{cssId}}">{{label}}</li>
-      {{/each}}
-    </ul>
-    <a class="senses-selector" data-action="editSenses"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="trait-fields">
+      <ul class="traits-list tag-list">
+        {{#each labels.senses}}
+        <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{/each}}
+      </ul>
+      <a class="senses-selector" data-action="editSenses"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
-  <div class="form-group aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
+  <div class="trait aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
     <label>{{localize "PF1.Aura.Plural"}}</label>
-    <input type="text" name="system.traits.aura.custom" value="{{system.traits.aura.custom}}" placeholder="{{localize "PF1.None"}}">
+    <div class="trait-fields">
+      <input type="text" name="system.traits.aura.custom" value="{{system.traits.aura.custom}}" placeholder="{{localize "PF1.None"}}">
+    </div>
   </div>
 
-  <div class="form-group regeneration {{#unless system.traits.regen}}inactive{{/unless}}" data-tooltip-extended="regen">
+  <div class="trait regeneration {{#unless system.traits.regen}}inactive{{/unless}}" data-tooltip-extended="regen">
     <label>{{localize "PF1.Regeneration"}}</label>
-    <input type="text" name="system.traits.regen" value="{{system.traits.regen}}" placeholder="{{localize "PF1.None"}}">
+    <div class="trait-fields">
+      <input type="text" name="system.traits.regen" value="{{system.traits.regen}}" placeholder="{{localize "PF1.None"}}">
+    </div>
   </div>
 
-  <div class="form-group fast-healing {{#unless system.traits.fastHealing}}inactive{{/unless}}" data-tooltip-extended="fastHeal">
+  <div class="trait fast-healing {{#unless system.traits.fastHealing}}inactive{{/unless}}" data-tooltip-extended="fastHeal">
     <label>{{localize "PF1.FastHealing"}}</label>
-    <input type="text" name="system.traits.fastHealing" value="{{system.traits.fastHealing}}" placeholder="{{localize "PF1.None"}}">
+    <div class="trait-fields">
+      <input type="text" name="system.traits.fastHealing" value="{{system.traits.fastHealing}}" placeholder="{{localize "PF1.None"}}">
+    </div>
   </div>
 
-  <div class="form-group energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
+  <div class="trait energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
     <label>{{localize "PF1.EnRes"}}</label>
-    <ul class="traits-list tooltip tag-list">
-    {{#each traits.eres}}
-      <li class="tag tag-id-{{@key}}">{{this}}</li>
-    {{/each}}
-    </ul>
-    <a class="resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-options="eres" data-fields="DamageAmount;Resisted"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-  </div>
-
-  <div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
-    <label>{{localize "PF1.DamRed"}}</label>
-    <ul class="traits-list tooltip tag-list">
-      {{#each traits.dr}}
+    <div class="trait-fields">
+      <ul class="traits-list tooltip tag-list">
+      {{#each traits.eres}}
         <li class="tag tag-id-{{@key}}">{{this}}</li>
       {{/each}}
-    </ul>
-    <a class="resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-options="dr" data-fields="DamageAmount;Bypassed"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </ul>
+      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-options="eres" data-fields="DamageAmount;Resisted"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
-  <div class="form-group damage-immunity {{system.traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
+  <div class="trait damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
+    <label>{{localize "PF1.DamRed"}}</label>
+    <div class="trait-fields">
+      <ul class="traits-list tooltip tag-list">
+        {{#each traits.dr}}
+          <li class="tag tag-id-{{@key}}">{{this}}</li>
+        {{/each}}
+      </ul>
+      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-options="dr" data-fields="DamageAmount;Bypassed"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
+  </div>
+
+  <div class="trait damage-immunity {{system.traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
     <label>{{localize "PF1.DamImm"}}</label>
-    <ul class="traits-list tag-list">
-    {{#each system.traits.di.selected}}
-      <li class="tag tag-id-{{cssId}}">{{label}}</li>
-    {{/each}}
-    </ul>
-    <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="trait-fields">
+      <ul class="traits-list tag-list">
+      {{#each system.traits.di.selected}}
+        <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
-  <div class="form-group hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
+  <div class="trait hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
     <label>{{localize "PF1.Hardness"}}</label>
-    <input type="number" name="system.traits.hardness" value="{{system.traits.hardness}}" placeholder="{{localize "PF1.None"}}" min="0" step="1">
+    <div class="trait-fields">
+      <input type="number" name="system.traits.hardness" value="{{system.traits.hardness}}" placeholder="{{localize "PF1.None"}}" min="0" step="1">
+    </div>
   </div>
 
-  <div class="form-group damage-vulnerability {{system.traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
+  <div class="trait damage-vulnerability {{system.traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
     <label>{{localize "PF1.DamVuln"}}</label>
-    <ul class="traits-list tag-list">
-    {{#each system.traits.dv.selected}}
-      <li class="tag tag-id-{{cssId}}">{{label}}</li>
-    {{/each}}
-    </ul>
-    <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="trait-fields">
+      <ul class="traits-list tag-list">
+      {{#each system.traits.dv.selected}}
+        <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
-  <div class="form-group condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
+  <div class="trait condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
     <label>{{localize "PF1.ConRes"}}</label>
-    <input type="text" name="system.traits.cres" value="{{system.traits.cres}}" placeholder="{{localize "PF1.None"}}">
+    <div class="trait-fields">
+      <input type="text" name="system.traits.cres" value="{{system.traits.cres}}" placeholder="{{localize "PF1.None"}}">
+    </div>
   </div>
 
-  <div class="form-group condition-immunity {{system.traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
+  <div class="trait condition-immunity {{system.traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
     <label>{{localize "PF1.ConImm"}}</label>
-    <ul class="traits-list tag-list">
-    {{#each system.traits.ci.selected}}
-      <li class="tag tag-id-{{cssId}}">{{label}}</li>
-    {{/each}}
-    </ul>
-    <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="trait-fields">
+      <ul class="traits-list tag-list">
+      {{#each system.traits.ci.selected}}
+        <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
-  <div class="form-group language {{system.traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
+  <div class="trait language {{system.traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
     <label>{{localize "PF1.Languages"}}</label>
-    <ul class="traits-list tag-list">
-    {{#each system.traits.languages.selected}}
-      <li class="tag tag-id-{{cssId}}">{{label}}</li>
-    {{/each}}
-    </ul>
-    <a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="trait-fields">
+      <ul class="traits-list tag-list">
+      {{#each system.traits.languages.selected}}
+        <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
   </div>
 
   {{#if hasProficiencies}}
-    <div class="form-group weapon-proficiency {{system.traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
+    <div class="trait weapon-proficiency {{system.traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
       <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
-      <ul class="traits-list tag-list">
-      {{#each system.traits.weaponProf.selected}}
-        <li class="tag tag-id-{{cssId}}">{{label}}</li>
-      {{/each}}
-      </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <div class="trait-fields">
+        <ul class="traits-list tag-list">
+        {{#each system.traits.weaponProf.selected}}
+          <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{/each}}
+        </ul>
+        <a class="trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
     </div>
 
-    <div class="form-group armor-proficiency {{system.traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
+    <div class="trait armor-proficiency {{system.traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
       <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
-      <ul class="traits-list tag-list">
-      {{#each system.traits.armorProf.selected}}
-        <li class="tag tag-id-{{cssId}}">{{label}}</li>
-      {{/each}}
-      </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <div class="trait-fields">
+        <ul class="traits-list tag-list">
+        {{#each system.traits.armorProf.selected}}
+          <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{/each}}
+        </ul>
+        <a class="trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
     </div>
   {{/if}}
 
-  <div class="form-group quadruped" data-tooltip-extended="quadruped">
+  <div class="trait quadruped" data-tooltip-extended="quadruped">
     <label>{{localize "PF1.Quadruped"}}</label>
-    <label class="checkbox">
-      <input type="checkbox" name="system.attributes.quadruped" {{checked system.attributes.quadruped}}>
-    </label>
+    <div class="trait-fields">
+      <label class="checkbox">
+        <input type="checkbox" name="system.attributes.quadruped" {{checked system.attributes.quadruped}}>
+      </label>
+    </div>
   </div>
 
-  <div class="form-group negative-levels" data-tooltip-extended="negativeLevels">
+  <div class="trait negative-levels" data-tooltip-extended="negativeLevels">
     <label>{{localize "PF1.NegativeLevels"}}</label>
-    <input class="select-on-click" type="text" name="system.attributes.energyDrain"
-      value="{{system.attributes.energyDrain}}" placeholder="0" data-dtype="Number">
+    <div class="trait-fields">
+      <input class="select-on-click" type="text" name="system.attributes.energyDrain"
+        value="{{system.attributes.energyDrain}}" placeholder="0" data-dtype="Number">
+    </div>
   </div>
 </div>

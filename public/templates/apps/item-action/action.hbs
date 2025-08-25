@@ -245,7 +245,7 @@
   <h4 class="damage-header">
     {{localize "PF1.BaseFormula"}}
   </h4>
-  <ol class="damage-parts form-group tooltip">
+  <ol class="damage-parts tooltip">
     {{#each action.damage.parts}}
     <li class="damage-part flexrow" data-damage-part="{{@key}}">
       <input class="damage-formula formula" type="text" name="damage.parts.{{@key}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">

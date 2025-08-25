@@ -403,6 +403,28 @@
         justify-content: end;
       }
 
+      .trait {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 0.5rem;
+
+        align-items: center;
+
+        line-height: 1.5;
+      }
+
+      .trait-fields {
+        flex: 1;
+        gap: 0.3rem;
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: end;
+
+        > :is(ul, input) {
+          flex: 1;
+        }
+      }
+
       .traits-list {
         list-style: none;
         margin: 0;
@@ -412,13 +434,8 @@
         align-items: center;
       }
 
-      select {
-        flex: 0 0 180px;
-      }
-
       label {
         flex: 0 0 150px;
-        line-height: 20px;
         font-weight: bold;
         margin: 0;
         text-align: right;

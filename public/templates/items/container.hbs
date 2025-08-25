@@ -114,22 +114,20 @@
     <div class="tab contents" data-group="primary" data-tab="contents">
 
       <header>
-        <div class="form-group">
-          {{~> "systems/pf1/templates/internal/item-search.hbs" category="container"}}
+        <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
+          <h3>{{localize "PF1.Currency.Label"}}</h3>
+          {{#each config.currencies}}
+          <li class="denomination {{@key}}" data-denomination="{{@key}}">
+            <label>{{this}}</label>
+            <input type="text" class="select-on-click" name="system.currency.{{@key}}"
+              value="{{#if (lookup @root.system.currency @key)}}{{lookup @root.system.currency @key}}{{/if}}" placeholder="0">
+            <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency">
+              <i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
+          </li>
+          {{/each}}
+        </ol>
 
-          <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
-            <h3>{{localize "PF1.Currency.Label"}}</h3>
-            {{#each config.currencies}}
-            <li class="denomination {{@key}}" data-denomination="{{@key}}">
-              <label>{{this}}</label>
-              <input type="text" class="select-on-click" name="system.currency.{{@key}}"
-                value="{{#if (lookup @root.system.currency @key)}}{{lookup @root.system.currency @key}}{{/if}}" placeholder="0">
-              <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency">
-                <i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
-            </li>
-            {{/each}}
-          </ol>
-        </div>
+        {{~> "systems/pf1/templates/internal/item-search.hbs" category="container"}}
       </header>
 
       {{> "systems/pf1/templates/items/parts/item-contents.hbs" sections=inventory}}

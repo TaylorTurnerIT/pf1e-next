@@ -22,7 +22,9 @@
     <div class="tab description" data-group="primary" data-tab="description">
       <div class="form-group">
         <label>{{localize "PF1.Tag"}}</label>
-        <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
+        <div class="form-fields">
+          <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
+        </div>
       </div>
       {{editor descriptionHTML target="description" button=_editorState.description engine="prosemirror" editable=@root.editable}}
     </div>

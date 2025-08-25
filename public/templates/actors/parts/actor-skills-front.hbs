@@ -4,7 +4,9 @@
     {{! Arbitrary Bonus SKill Ranks}}
     <div class="flexrow skill-rank-formula">
       <label>{{localize "PF1.SkillBonusRankFormula"}}</label>
-      <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
+      <div class="form-fields">
+        <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
+      </div>
     </div>
     {{! Skill Lock Toggle }}
     <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-action="toggleLock" data-tooltip="PF1.ToggleSkillLock"></a>

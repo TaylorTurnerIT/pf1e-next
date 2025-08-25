@@ -141,9 +141,14 @@
       {{!-- Feat class associations --}}
       {{#if isClassFeature}}
       <div class="form-group">
-        <div class="data-selector">
+        <label>{{localize "PF1.ClassPlural"}}</label>
+        <div class="form-fields">
+          <ul class="tag-list">
+          {{#each system.associations.classes}}
+          <li class="tag">{{this}}</li>
+          {{/each}}
+          </ul>
           <a class="entry-selector" data-action="editEntries" data-for="system.associations.classes" data-fields="PF1.ClassPlural" data-flat="true" data-dtypes="String" data-title="PF1.LinkTypeClassAssociations"><i class="fa-solid fa-edit" inert></i></a>
-          <label>{{localize "PF1.ClassPlural"}}</label>
         </div>
       </div>
       {{/if}}
