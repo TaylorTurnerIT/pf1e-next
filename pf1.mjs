@@ -87,6 +87,10 @@ globalThis.pf1 = moduleToObject({
 Hooks.once("init", function () {
   console.log(`PF1 | Initializing Pathfinder 1 System`);
 
+  if (import.meta.env.DEV) {
+    pf1.devMode = true;
+  }
+
   migrations.registerRedirects();
 
   // Temp store
