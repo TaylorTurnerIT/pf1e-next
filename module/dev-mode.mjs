@@ -17,9 +17,11 @@ Hooks.on("renderApplication", (app, html) => {
 
   const actions = app.ACTIONS;
 
+  const actionSpecialCases = new Set(["tab"]);
+
   // Highlight data-action usage without associated action
   for (const actionEl of html.querySelectorAll("[data-action]")) {
-    if (!actions[actionEl.dataset.action]) {
+    if (!actions[actionEl.dataset.action] && !actionSpecialCases.has(actionEl.dataset.action)) {
       actionEl.classList.add("pf1-dev", "invalid-action");
     }
   }
