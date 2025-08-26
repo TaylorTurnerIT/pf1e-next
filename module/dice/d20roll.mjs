@@ -597,6 +597,32 @@ export class D20RollPF extends RollPF {
       messageData
     );
 
+    // Notes
+    // Transform old property format to something appropriate for chat message data
+    const notes = options.notes ?? {};
+    for (const prop of options.properties ?? []) {
+      if (!prop.id) continue;
+      if (prop.value?.length > 0) {
+        const categoryId = prop.id || "misc";
+        if (!prop.id) {
+          console.warn("PF1 | Chat Message | Shunting undefined note group to misc:", prop);
+        }
+        if (!pf1.config.chatNotes[categoryId]) {
+          console.warn("PF1 | Chat Message | Unrecognized note group ID:", categoryId);
+        }
+        notes[categoryId] ??= [];
+        notes[categoryId].push(
+          ...prop.value.map((n) => {
+            const note = { ...n };
+            if (!note.source) delete note.source;
+            return note;
+          })
+        );
+      }
+    }
+
+    if (!foundry.utils.isEmpty(notes)) messageData.system.notes = notes;
+
     // Record compendium entry in roll so roll render has access to it
     // Can be simplified if core implements https://github.com/foundryvtt/foundryvtt/issues/12569
     if (options.compendium?.entry) this.options.journal ??= options.compendium?.entry;
@@ -696,6 +722,7 @@ export async function d20Roll(options = {}) {
     reference,
     actions,
     action,
+    properties,
   } = options;
 
   let rollMode = options.rollMode;
@@ -732,7 +759,10 @@ export async function d20Roll(options = {}) {
   if (Hooks.call("pf1PreD20Roll", roll, options) === false) return;
 
   return roll.toMessage(
-    { ...messageData, speaker },
-    { create: chatMessage, noSound, chatTemplateData, compendium, subject, dc, reference, rollMode }
+    {
+      ...messageData,
+      speaker,
+    },
+    { create: chatMessage, noSound, chatTemplateData, properties, compendium, subject, dc, reference, rollMode }
   );
 }

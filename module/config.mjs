@@ -4085,6 +4085,18 @@ export const attackReach = /** @type {const} */ ({
  */
 export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.5]);
 
+/**
+ * Common note sections
+ *
+ * @experimental
+ */
+export const chatNotes = {
+  generic: { label: "PF1.Notes", sort: 1_000 },
+  conditions: { label: "PF1.ConRes", sort: 2_000 },
+  immunities: { label: "PF1.ImmunityPlural", sort: 3_000 },
+  misc: { label: "PF1.MiscShort", sort: 4_000 },
+};
+
 // Prepare sheet sections with data available later
 // ... allowing module modification also.
 Hooks.once("setup", () => {

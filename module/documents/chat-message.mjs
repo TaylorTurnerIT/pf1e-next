@@ -152,7 +152,14 @@ export class ChatMessagePF extends ChatMessage {
    * Synced with v13.339
    */
   async renderHTML(options) {
+    // Load required templates
+    if (this.system.properties?.length) {
+      await foundry.utils.loadTemplates(["systems/pf1/templates/chat/parts/message-footer.hbs"]);
+    }
+
     const html = await super.renderHTML(options);
+
+    // BUG: The following happens too late (after renderChatMessage hook)
     switch (this.type) {
       case "check":
         html.classList.add("basic-check", "pf1");
@@ -237,12 +244,46 @@ export class ChatMessagePF extends ChatMessage {
 
 /**
  * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
+ *
+ * Replace this with proper functionality once Foundry supports it.
+ * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602
  */
 Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
-  switch (this.type) {
-    case "check":
+  switch (msg.type) {
+    case "check": {
       html.classList.add("basic-check", "pf1");
+
+      if (!foundry.utils.isEmpty(msg.system.notes)) {
+        const noteGroups = [];
+
+        for (const [key, notes] of Object.entries(msg.system.notes)) {
+          if (!notes.length) continue;
+
+          const noteConfig = pf1.config.chatNotes[key];
+
+          noteGroups.push({
+            id: key,
+            header: noteConfig?.label || key,
+            sort: noteConfig?.sort || 10_000,
+            notes,
+          });
+        }
+
+        noteGroups.sort((a, b) => a.sort - b.sort);
+
+        const template = document.createElement("template");
+        template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
+          "systems/pf1/templates/chat/parts/message-footer.hbs",
+          {
+            message: msg,
+            noteGroups,
+          }
+        );
+
+        html.querySelector(".message-content").append(template.content);
+      }
       break;
+    }
     case "item":
       html.classList.add("item-card", "pf1");
       break;
@@ -250,7 +291,7 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
       html.classList.add("action-card", "pf1");
       break;
     default:
-      if (this.isRoll) html.classList.add("basic-roll", "pf1");
+      if (msg.isRoll) html.classList.add("basic-roll", "pf1");
       break;
   }
 });

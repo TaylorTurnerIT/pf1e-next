@@ -464,7 +464,7 @@ export class ActorVehiclePF extends ActorPF {
     }
 
     // Roll saving throw
-    const props = [
+    const properties = [
       {
         header: game.i18n.localize("PF1.ConRes"),
         value: [
@@ -475,7 +475,7 @@ export class ActorVehiclePF extends ActorPF {
       },
     ];
 
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
     const label = pf1.config.savingThrows[savingThrowId];
 
     const token = options.token ?? this.token;
@@ -486,7 +486,8 @@ export class ActorVehiclePF extends ActorPF {
       rollData,
       flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
       subject: { save: savingThrowId },
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
     };
 

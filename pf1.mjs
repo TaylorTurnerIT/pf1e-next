@@ -550,6 +550,7 @@ Hooks.once("i18nInit", function () {
     "contextNoteTargets",
     "contextNoteCategories",
     "ageCategories",
+    "chatNotes",
     "vehicleMaterials",
   ];
   for (const l of localizeLabels) {

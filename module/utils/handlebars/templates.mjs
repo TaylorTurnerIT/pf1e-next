@@ -109,6 +109,7 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/chat/parts/attack-roll-targets.hbs",
 
   "systems/pf1/templates/chat/parts/item-notes.hbs",
+  "systems/pf1/templates/chat/parts/message-footer.hbs",
 
   // Item description headers
   "systems/pf1/templates/items/headers/spell-header.hbs",

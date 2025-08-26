@@ -8,17 +8,38 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
       subject: new fields.ObjectField(), // Message subject data
       reference: new fields.StringField({ ...nonEmpty }), // UUID reference to whatever prompted this message
       combat: new fields.StringField(), // Combat ID
+      notes: new fields.TypedObjectField(
+        new fields.ArrayField(
+          new fields.SchemaField({
+            text: new fields.StringField({ required: false, blank: false }),
+            source: new fields.StringField({ required: false, blank: false }),
+          })
+        )
+      ),
       config: new fields.ObjectField(), // Details about the message use scenario
     };
   }
 
-  static pruneData(data) {
-    for (const [key, sv] of Object.entries(data.subject ?? {})) {
-      if (typeof sv === "object") delete data.subject[key];
+  static pruneData(source) {
+    for (const [key, sv] of Object.entries(source.subject ?? {})) {
+      if (typeof sv === "object") delete source.subject[key];
     }
-    if (foundry.utils.isEmpty(data.subject)) delete data.subject;
-    if (!data.reference) delete data.reference;
-    if (!data.combat) delete data.combat;
-    if (foundry.utils.isEmpty(data.config)) delete data.config;
+    if (foundry.utils.isEmpty(source.subject)) delete source.subject;
+    if (!source.reference) delete source.reference;
+    if (!source.combat) delete source.combat;
+    if (foundry.utils.isEmpty(source.config)) delete source.config;
+
+    if (source.notes) {
+      for (const [key, notes] of Object.entries(source.notes)) {
+        if (notes?.length) {
+          source.notes[key] = notes.filter((p) => {
+            if (!p.source) delete p.source;
+            return p.text?.length > 0;
+          });
+        } else {
+          delete source.notes[key];
+        }
+      }
+    }
   }
 }

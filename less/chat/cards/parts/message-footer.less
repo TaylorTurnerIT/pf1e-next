@@ -1,0 +1,19 @@
+.chat-message.pf1 {
+  &.basic-check {
+    > .message-content {
+      > footer {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 2px;
+
+        margin-top: 3px; // HACK: Footer shouldn't dictate how much space the main part gets
+
+        h6 {
+          font-size: var(--font-size-14);
+          background-color: rgba(0, 0, 0, 0.05);
+          margin-bottom: 1px;
+        }
+      }
+    }
+  }
+}

@@ -2932,8 +2932,8 @@ export class ActorPF extends ActorBasePF {
     const conds = this._getContextConditions(`skill.${skillId}`);
     for (const cond of conds) notes.push({ text: cond.name });
 
-    const props = [];
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    const properties = [];
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -2952,7 +2952,8 @@ export class ActorPF extends ActorBasePF {
       parts,
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: skl.fullName }),
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       compendium: { entry: pf1.config.skillCompendiumEntries[skillId] ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
       actions: skl.actions,
@@ -3104,8 +3105,8 @@ export class ActorPF extends ActorBasePF {
     const wT = this.getWoundThresholdData();
     if (wT.valid) notes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
 
-    const props = [];
-    if (notes.length) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    const properties = [];
+    if (notes.length) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -3115,7 +3116,8 @@ export class ActorPF extends ActorBasePF {
       rollData,
       subject: { core: "cl", spellbook: bookId },
       flavor: game.i18n.localize("PF1.CasterLevelCheck"),
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollCl", this, rollOptions, bookId) === false) return;
@@ -3160,8 +3162,8 @@ export class ActorPF extends ActorBasePF {
     if (wT.valid) notes.push({ text: game.i18n.localize(pf1.config.woundThresholdConditions[wT.level]) });
     // TODO: Make the penalty show separate of the CL.total.
 
-    const props = [];
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    const properties = [];
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -3171,7 +3173,8 @@ export class ActorPF extends ActorBasePF {
       rollData,
       subject: { core: "concentration", spellbook: bookId },
       flavor: game.i18n.localize("PF1.ConcentrationCheck"),
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
@@ -3222,12 +3225,13 @@ export class ActorPF extends ActorBasePF {
       headers.push({
         header: game.i18n.localize("PF1.ConRes"),
         value: system.traits.cres.split(reSplit).map((text) => ({ text })),
+        id: "conditions",
       });
     }
     // Immunities
     if (system.traits.di.total.size || system.traits.ci.total.size) {
       const value = [...system.traits.di.names, ...system.traits.ci.names].map((text) => ({ text }));
-      headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value });
+      headers.push({ header: game.i18n.localize("PF1.ImmunityPlural"), value, id: "immunities" });
     }
     // Spell Resistance
     if (system.attributes.sr.total > 0) {
@@ -3235,7 +3239,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     if (misc.length > 0) {
-      headers.push({ header: game.i18n.localize("PF1.MiscShort"), value: misc });
+      headers.push({ header: game.i18n.localize("PF1.MiscShort"), value: misc, id: "misc" });
     }
 
     return headers;
@@ -3392,11 +3396,11 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Get relevant conditions if any
-    const conds = this._getContextConditions(`savingThrow.${savingThrowId}`);
-    for (const cond of conds) notes.push({ text: cond.name });
+    const conditions = this._getContextConditions(`savingThrow.${savingThrowId}`);
+    for (const cond of conditions) notes.push({ text: cond.name });
 
-    const props = this.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    const properties = this.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
     const label = pf1.config.savingThrows[savingThrowId];
 
     const token = options.token ?? this.token;
@@ -3407,7 +3411,8 @@ export class ActorPF extends ActorBasePF {
       rollData,
       flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
       subject: { save: savingThrowId },
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
@@ -3494,8 +3499,8 @@ export class ActorPF extends ActorBasePF {
       parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
-    const props = [];
-    if (notes.length > 0) props.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    const properties = [];
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -3505,7 +3510,8 @@ export class ActorPF extends ActorBasePF {
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: label }),
       subject: { ability: abilityId },
-      chatTemplateData: { properties: props },
+      chatTemplateData: { properties },
+      properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 

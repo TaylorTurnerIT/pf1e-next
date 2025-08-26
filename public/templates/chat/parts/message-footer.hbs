@@ -1,0 +1,14 @@
+{{#if noteGroups.length}}
+<footer>
+  {{#each noteGroups}}
+  <div class="flexcol property-group gm-sensitive notes-{{id}} {{css}} {{cssExtra}}">
+    <h6>{{header}}</h6>
+    <div class="flexrow tag-list">
+      {{#each notes}}
+      <span class="tag"{{#if source}} data-tooltip aria-label="{{localize "PF1.SourceNote" source=source}}"{{/if}}>{{{text}}}</span>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+</footer>
+{{/if}}
