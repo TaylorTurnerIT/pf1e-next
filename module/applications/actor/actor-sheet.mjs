@@ -141,7 +141,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         { dragSelector: ".item[data-item-id]" },
         { dragSelector: ".currency .denomination" },
         { dragSelector: "li.skill[data-skill]" },
-        { dragSelector: ".saving-throw[data-savingthrow]" },
+        { dragSelector: ".saving-throw[data-save]" },
         { dragSelector: ".attribute[data-attribute]" },
         { dragSelector: ".attribute[data-attack]" },
         { dragSelector: "li.generic-defenses[data-drag]" },
@@ -4959,8 +4959,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       this._onDragMiscStart(event, elem.dataset.attribute);
     } else if (elem.dataset?.drag) {
       this._onDragMiscStart(event, elem.dataset.drag);
-    } else if (elem.dataset?.savingthrow) {
-      this._onDragSaveStart(event, elem.dataset.savingthrow);
+    } else if (elem.dataset?.save) {
+      this._onDragSaveStart(event, elem.dataset.save);
     } else if (elem.dataset?.ability) {
       this._onDragMiscStart(event, "abilityScore", elem.dataset.ability);
     } else if (elem.dataset?.attack) {
