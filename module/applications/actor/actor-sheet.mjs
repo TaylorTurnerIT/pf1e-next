@@ -143,7 +143,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         { dragSelector: "li.skill[data-skill]" },
         { dragSelector: ".saving-throw[data-save]" },
         { dragSelector: ".attribute[data-attribute]" },
-        { dragSelector: ".attribute[data-attack]" },
+        { dragSelector: ".attribute.attack[data-attribute]" },
         { dragSelector: "li.generic-defenses[data-drag]" },
         { dragSelector: ".ability-scores .ability[data-ability]" },
         { dragSelector: ".spellcasting-concentration[data-drag]" },
@@ -2966,9 +2966,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * @param {DragEvent} event - Drag start event
    * @param {"bab"|"cmb"|"defenses"|"concentration"|"cl"|"initiative"|"abilityScore"|"attack"} type
-   * @param {string} [subType] Type specific subtype
+   * @param {string} [subType] - Type specific subtype
+   * @param {object} [dataset] - Whole dataset
    */
-  _onDragMiscStart(event, type, subType) {
+  _onDragMiscStart(event, type, subType, dataset) {
     const result = {
       type,
       uuid: this.actor.uuid,
@@ -2991,7 +2992,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         result.ability = subType;
         break;
       case "attack":
-        result.attack = subType;
+        result.attack = dataset.type;
+        result.ranged = dataset.ranged === "true";
         break;
       default:
         throw new Error(`Unrecognized drag source: ${type}`);
@@ -4941,6 +4943,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   _onDragStart(event) {
     const elem = event.target;
+
     if (elem.classList.contains("denomination")) {
       const isAlt = elem.classList.contains("alt-currency");
       const denomination = elem.dataset.denomination;
@@ -4956,15 +4959,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     } else if (elem.dataset?.skill) {
       this._onDragSkillStart(event);
     } else if (elem.dataset?.attribute) {
-      this._onDragMiscStart(event, elem.dataset.attribute);
+      this._onDragMiscStart(event, elem.dataset.attribute, undefined, elem.dataset);
     } else if (elem.dataset?.drag) {
       this._onDragMiscStart(event, elem.dataset.drag);
     } else if (elem.dataset?.save) {
       this._onDragSaveStart(event, elem.dataset.save);
     } else if (elem.dataset?.ability) {
       this._onDragMiscStart(event, "abilityScore", elem.dataset.ability);
-    } else if (elem.dataset?.attack) {
-      this._onDragMiscStart(event, "attack", elem.dataset.attack);
     } else {
       super._onDragStart(event);
     }
