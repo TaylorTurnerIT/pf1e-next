@@ -1,7 +1,7 @@
 _id: KR6Hhz4S7ZIegQCx
 _key: '!items!KR6Hhz4S7ZIegQCx'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/spells/haste-sky-3.jpg
 name: Ascension
 system:
@@ -9,6 +9,8 @@ system:
   associations:
     classes:
       - Sorcerer
+  ci:
+    - petrify
   contextNotes:
     - target: allSavingThrows
       text: +[[4]] racial bonus on saves against poison.
@@ -21,6 +23,16 @@ system:
       ability</li><li>The ability to speak with any creature that has a language
       (as per the @UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues}
       spell).</li></ul>
+  di:
+    - acid
+    - cold
+  eres:
+    - formula: '10'
+      types:
+        - fire
+    - formula: '10'
+      types:
+        - electric
   sources:
     - id: PZO1110
       pages: '74'

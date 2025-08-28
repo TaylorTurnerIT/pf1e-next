@@ -1,7 +1,7 @@
 _id: UeYdiNoaF0gG08Y5
 _key: '!items!UeYdiNoaF0gG08Y5'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/element-fire.jpg
 name: Resistance
 system:
@@ -10,11 +10,14 @@ system:
     classes:
       - Wizard
   description:
+    instructions: <p>Set energy type in changes for energy resistance and immunity.</p>
     value: >-
       <p>You gain resistance 5 to an energy type of your choice, chosen when you
       prepare spells. This resistance can be changed each day. At 11th level,
       this resistance increases to 10. At 20th level, this resistance changes to
       immunity to the chosen energy type.</p>
+  eres:
+    - formula: 5 * (ceil(@class.unlevel / 11))
   sources:
     - id: PZO1110
       pages: 79-80

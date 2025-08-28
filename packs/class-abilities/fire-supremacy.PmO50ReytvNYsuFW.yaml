@@ -1,7 +1,7 @@
 _id: PmO50ReytvNYsuFW
 _key: '!items!PmO50ReytvNYsuFW'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/defensive/shield-barrier-flaming-pentagon-red.webp
 name: Fire Supremacy
 system:
@@ -30,6 +30,10 @@ system:
       Anyone striking you with a melee weapon or unarmed strike takes an amount
       of fire damage equal to 1/2 your wizard level (minimum 1). Weapons with
       reach avoid this damage.</p>
+  eres:
+    - formula: 5 * (ceil(@class.unlevel / 10))
+      types:
+        - fire
   sources:
     - id: PZO1115
       pages: '142'

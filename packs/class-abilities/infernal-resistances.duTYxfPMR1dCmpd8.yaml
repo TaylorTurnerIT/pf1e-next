@@ -1,7 +1,7 @@
 _id: duTYxfPMR1dCmpd8
 _key: '!items!duTYxfPMR1dCmpd8'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/blood_10.jpg
 name: Infernal Resistances
 system:
@@ -11,13 +11,17 @@ system:
       - Sorcerer
   contextNotes:
     - target: allSavingThrows
-      text: +[[2 + if(gte(@class.level, 9), 2)]] vs Poisons.
+      text: +[[2 + if(gte(@class.unlevel, 9), 2)]] vs Poisons.
   description:
     value: >-
       <p>At 3rd level, you gain resist fire 5 and a +2 bonus on <em>saving
       throws</em> made against poison. At 9th level, your resistance to fire
       increases to 10 and your bonus on poison <em>saving throws</em> increases
       to +4.</p>
+  eres:
+    - formula: 5 * if(gte(@class.unlevel, 9), 2)
+      types:
+        - fire
   sources:
     - id: PZO1110
       pages: '77'

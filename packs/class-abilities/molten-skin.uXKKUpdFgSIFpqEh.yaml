@@ -1,7 +1,7 @@
 _id: uXKKUpdFgSIFpqEh
 _key: '!items!uXKKUpdFgSIFpqEh'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Molten Skin
 system:
@@ -13,6 +13,10 @@ system:
     value: >-
       <p>You gain resist fire 5. This resistance increases to 10 at 5th level
       and 20 at 11th level. At 17th level, you gain immunity to fire.</p>
+  eres:
+    - formula: 5 * (1 + gte(@class.unlevel, 5) + if(gte(@class.unlevel, 11), 2))
+      types:
+        - fire
   sources:
     - id: PZO1115
       pages: '47'

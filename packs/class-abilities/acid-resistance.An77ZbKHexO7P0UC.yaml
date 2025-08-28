@@ -1,8 +1,8 @@
 _id: An77ZbKHexO7P0UC
 _key: '!items!An77ZbKHexO7P0UC'
 _stats:
-  coreVersion: '13.346'
-img: systems/pf1/icons/spells/protect-magenta-2.jpg
+  coreVersion: '13.347'
+img: icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp
 name: Acid Resistance
 system:
   abilityType: ex
@@ -12,9 +12,14 @@ system:
       - Druid
       - Inquisitor
   description:
+    instructions: <p>Add acid immunity manually at level 20.</p>
     value: >-
       <p>At 6th level, you gain resist acid 10. This resistance increases to 20
       at 12th level. At 20th level, you gain immunity to acid.</p>
+  eres:
+    - formula: 10 * (min(2, floor(@class.unlevel / 6)))
+      types:
+        - acid
   sources:
     - id: PZO1110
       pages: '43'
