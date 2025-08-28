@@ -151,13 +151,28 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
   /** @override */
   _canDetect(visionSource, target) {
     const rv = super._canDetect(visionSource, target);
+    if (!rv) return false;
 
-    if (rv) {
-      // Do not detect swimming
-      if (target.document.hasStatusEffect(CONFIG.specialStatusEffects.SWIM)) return false;
+    const source = visionSource?.object;
+
+    // Tremorsense only works while touching the ground
+    if (
+      source.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY) ||
+      source.document.hasStatusEffect(CONFIG.specialStatusEffects.HOVER)
+    ) {
+      return false;
     }
 
-    return rv;
+    // If only one party is swimming, tremorsense does not work
+    const targetSwimming = target.document.hasStatusEffect(CONFIG.specialStatusEffects.SWIM);
+    const sourceSwimming = source?.document.hasStatusEffect(CONFIG.specialStatusEffects.SWIM);
+    if (sourceSwimming !== targetSwimming) return false;
+
+    // Only aquatic creatures can use tremorsense in water
+    const sourceIsAquatic = source?.actor?.system.traits?.creatureSubtypes?.standard?.has("aquatic") ?? false;
+    if (targetSwimming && !sourceIsAquatic) return false;
+
+    return true;
   }
 }
 

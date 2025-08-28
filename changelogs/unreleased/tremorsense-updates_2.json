@@ -1,0 +1,5 @@
+{
+  "message": "Tremorsense now works against swimming creatures when actor has aquatic subtype",
+  "type": "Bug Fixes",
+  "issue": "4365"
+}

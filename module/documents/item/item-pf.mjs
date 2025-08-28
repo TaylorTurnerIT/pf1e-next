@@ -1280,6 +1280,9 @@ export class ItemPF extends ItemBasePF {
       return true;
     }
 
+    // Aquatic subtype grants tremorsense against swimming targets
+    if (this.system.creatureSubtypes?.standard?.has("aquatic")) return true;
+
     return this.system.changes?.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") ?? false;
   }
 
@@ -1294,7 +1297,8 @@ export class ItemPF extends ItemBasePF {
     if (
       changes.system?.changeFlags?.lowLightVision !== undefined ||
       changes.system?.changeFlags?.seeInvisibility !== undefined ||
-      changes.system?.changeFlags?.seeInDarkness !== undefined
+      changes.system?.changeFlags?.seeInDarkness !== undefined ||
+      changes.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
     ) {
       return true;
     }
