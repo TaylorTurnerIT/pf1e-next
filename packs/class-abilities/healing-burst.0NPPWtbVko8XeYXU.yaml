@@ -21,8 +21,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow]
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
             types:
               - untyped
       duration:
@@ -51,8 +51,8 @@ system:
       damage:
         parts:
           - formula: >-
-              floor(((ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level
-              Bonus] + (min(@resources.burn.value, floor(@class.level / 3)) *
+              floor(((ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
               2)[Elemental Overflow]) / 2)
       duration:
         units: inst
@@ -77,8 +77,8 @@ system:
       damage:
         parts:
           - formula: >-
-              floor(((ceil(@class.level / 2))d6 + (min(@resources.burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow] +
+              floor(((ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow] +
               (floor(@abilities.con.mod / 4))[1/4 CON Mod]) / 2)
             types:
               - untyped

@@ -18,8 +18,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow]
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
             types:
               - negative
       duration:
@@ -44,8 +44,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.burn.value, floor(@class.level / 3)) *
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level Bonus]
+              + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
               2)[Elemental Overflow]
             types:
               - negative
@@ -71,8 +71,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow]
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
             types:
               - negative
       duration:
@@ -99,8 +99,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (ceil(@class.level / 2))[Level Bonus]
-              + (min(@resources.burn.value, floor(@class.level / 3)) *
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level Bonus]
+              + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
               2)[Elemental Overflow]
             types:
               - negative

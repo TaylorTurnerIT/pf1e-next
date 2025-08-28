@@ -21,7 +21,7 @@ system:
               - untyped
       duration:
         units: round
-        value: max(1, floor(@class.level / 2))
+        value: max(1, floor(@class.unlevel / 2))
       name: Use
       range:
         units: touch

@@ -29,7 +29,7 @@ system:
         units: ft
         value: '60'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
       target:

@@ -349,7 +349,7 @@ items:
           attackBonus: 1[Throw Anything]
           damage:
             nonCritParts:
-              - formula: (ceil(@class.level / 2) - 1)d6
+              - formula: (ceil(@class.unlevel / 2) - 1)d6
                 types:
                   - fire
             parts:
@@ -364,12 +364,12 @@ items:
           name: Throw
           notes:
             effect:
-              - '[[ceil(@class.level / 2) + @abilities.int.mod]] Splash Damage'
+              - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
           range:
             units: ft
             value: '20'
           save:
-            dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+            dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
             description: Reflex halves splash damage
             type: ref
           splash: true
@@ -491,7 +491,7 @@ items:
           range:
             units: personal
           save:
-            dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+            dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
             description: Fortitude negates
             type: fort
         - _id: JnknM7auKkzZHGHh

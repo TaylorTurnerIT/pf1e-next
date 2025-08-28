@@ -23,7 +23,7 @@ system:
       range:
         units: seeText
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
       target:

@@ -21,7 +21,7 @@ system:
         units: ft
         value: '30'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
       target:
@@ -36,7 +36,7 @@ system:
           - formula: 4d6 + @class.unlevel
       name: Third Round
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude partial
         type: fort
   associations:

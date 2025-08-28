@@ -24,7 +24,7 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
       damage:
         parts:
@@ -49,7 +49,7 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
       damage:
         parts:

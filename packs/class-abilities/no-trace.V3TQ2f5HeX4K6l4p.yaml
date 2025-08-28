@@ -11,9 +11,9 @@ system:
       - Ninja
   contextNotes:
     - target: skill.dis
-      text: No Trace +[[floor(@class.level / 3)]]
+      text: No Trace +[[floor(@class.unlevel / 3)]]
     - target: skill.ste
-      text: No Trace +[[floor(@class.level / 3)]]
+      text: No Trace +[[floor(@class.unlevel / 3)]]
   description:
     value: >-
       <p>At 3rd level, a ninja learns to cover her tracks, remain hidden, and

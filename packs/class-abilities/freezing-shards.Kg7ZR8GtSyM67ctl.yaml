@@ -20,7 +20,7 @@ system:
           - formula: 1d4
             types:
               - piercing
-          - formula: 1d6 + floor(@class.level / 2)
+          - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - cold
       duration:
@@ -35,7 +35,7 @@ system:
             Affected area is difficult terrain (except for the caster) for one
             round.
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex negates piercing and halfs cold
         type: ref
   associations:

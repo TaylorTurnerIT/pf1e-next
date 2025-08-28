@@ -1,5 +1,5 @@
 {
-  "message": "Replaced class level dependant damage/heal scaling with unlevel.",
+  "message": "Replaced scaling class level dependant variables with level unaffected by negative levels.",
   "type": "Compendium",
   "issue": "4338"
 }

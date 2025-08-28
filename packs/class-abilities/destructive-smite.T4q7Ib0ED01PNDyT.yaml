@@ -19,7 +19,7 @@ system:
       notes:
         effect:
           - >-
-            Make a single melee attack with +[[max(1, floor(@class.level / 2))]]
+            Make a single melee attack with +[[max(1, floor(@class.unlevel / 2))]]
             moral bonus.
       range:
         units: seeText
@@ -37,7 +37,7 @@ system:
       before making the attack. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p><hr /><p><strong>Usage:</strong>
       Add conditional modifer to your attacks with following
-      formula:</p><p><code>max(1, floor(@class.level / 2))</code></p>
+      formula:</p><p><code>max(1, floor(@class.unlevel / 2))</code></p>
   sources:
     - id: PZO1110
       pages: '43'

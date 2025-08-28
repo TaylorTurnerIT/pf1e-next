@@ -15,7 +15,7 @@ system:
           type: action
       name: Use
       save:
-        dc: 15 + floor(@class.level / 2)
+        dc: 15 + floor(@class.unlevel / 2)
         description: Will succeeds
         type: will
   associations:

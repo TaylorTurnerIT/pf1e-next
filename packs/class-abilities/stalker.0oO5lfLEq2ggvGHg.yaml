@@ -11,11 +11,11 @@ system:
       - Slayer
   contextNotes:
     - target: skill.dis
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: skill.int
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: skill.ste
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
   description:
     value: >-
       <p>At 7th level, a slayer gains his studied target bonus on Disguise,

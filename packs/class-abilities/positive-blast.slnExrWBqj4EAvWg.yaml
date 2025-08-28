@@ -20,13 +20,13 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2))d6 + (min(@resources.burn.value,
-              floor(@class.level / 3)) * 2)[Elemental Overflow]
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
             types:
               - positive
       duration:

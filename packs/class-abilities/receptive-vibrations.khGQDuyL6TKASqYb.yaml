@@ -11,7 +11,7 @@ system:
       - Wizard
   contextNotes:
     - target: skill.per
-      text: +[[floor(@class.level / 2)]] bonus to avoid being surprised.
+      text: +[[floor(@class.unlevel / 2)]] bonus to avoid being surprised.
   description:
     value: >-
       <p>At 8th level, you are constantly surrounded by ephemeral and invisible

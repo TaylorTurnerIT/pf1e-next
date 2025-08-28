@@ -20,20 +20,20 @@ system:
           cost: 2
           type: action
       attackBonus: >-
-        (min(@resources.burn.value, floor(@class.level / 3)))[Elemental
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
       damage:
         parts:
           - formula: >-
-              (ceil(@class.level / 2) - @attackCount)d6 +
-              (min(@resources.burn.value, floor(@class.level / 3)) *
+              (ceil(@class.unlevel / 2) - @attackCount)d6 +
+              (min(@resources.burn.value, floor(@class.unlevel / 3)) *
               2)[Elemental Overflow]
             types:
               - electric
       extraAttacks:
         formula:
           bonus: '0'
-          count: ceil(@class.level / 2) - 2
+          count: ceil(@class.unlevel / 2) - 2
         type: custom
       name: Use
       notes:

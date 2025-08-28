@@ -15,7 +15,7 @@ system:
           type: action
       duration:
         units: round
-        value: 1 + min(2, floor(@class.level / 8))
+        value: 1 + min(2, floor(@class.unlevel / 8))
       name: Use
       range:
         units: ft

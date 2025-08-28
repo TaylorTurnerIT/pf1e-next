@@ -15,7 +15,7 @@ system:
           type: action
       description: >-
         <p>+[[1 + floor((@class.level-8) / 4)]] deflection bonus to AC and
-        resistance [[5 + (floor(@class.level / 14) * 5)]] against all elements
+        resistance [[5 + (floor(@class.unlevel / 14) * 5)]] against all elements
         (acid, cold, electricity, fire, and sonic)</p>
       duration:
         units: round

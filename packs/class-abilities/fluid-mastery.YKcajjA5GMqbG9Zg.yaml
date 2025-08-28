@@ -23,7 +23,7 @@ system:
         units: inst
       name: Use
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.wis.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex halves and negates pushback
         type: ref
       target:

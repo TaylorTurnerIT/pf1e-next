@@ -35,12 +35,12 @@ system:
       name: Throw
       notes:
         effect:
-          - '[[ceil(@class.level / 2) + @abilities.int.mod]] Splash Damage'
+          - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
       range:
         units: ft
         value: '20'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
       splash: true
@@ -65,7 +65,7 @@ system:
         type: circle
       name: Incendiary Cloud
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
       uses:

@@ -23,7 +23,7 @@ system:
         type: cone
       name: Cone
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Relfex half
         type: ref
     - _id: HuYnkkcNojTDvqdJ
@@ -42,7 +42,7 @@ system:
         type: ray
       name: Line
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Relfex half
         type: ref
   associations:

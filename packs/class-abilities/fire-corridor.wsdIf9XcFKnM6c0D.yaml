@@ -18,7 +18,7 @@ system:
         units: hour
         value: '1'
       measureTemplate:
-        size: 10 + (5 * floor(@class.level / 3))
+        size: 10 + (5 * floor(@class.unlevel / 3))
         type: ray
       name: Use
   associations:

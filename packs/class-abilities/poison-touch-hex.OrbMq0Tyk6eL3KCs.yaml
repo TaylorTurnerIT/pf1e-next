@@ -30,7 +30,7 @@ system:
           type: passive
       name: Witch Toxin
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fort cures
         type: fort
   associations:

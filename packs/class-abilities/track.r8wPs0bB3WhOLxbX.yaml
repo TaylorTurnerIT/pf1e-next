@@ -15,7 +15,7 @@ system:
       - Slayer
   contextNotes:
     - target: skill.sur
-      text: +[[max(1, floor(@class.level / 2))]] to follow tracks
+      text: +[[max(1, floor(@class.unlevel / 2))]] to follow tracks
   description:
     value: >-
       <p>The character adds half his level (minimum 1) to <em>Survival skill

@@ -38,5 +38,5 @@ system:
   uses:
     maxFormula: 3 + @class.unlevel
     per: day
-    rechargeFormula: 3 + floor(@class.level / 2)
+    rechargeFormula: 3 + floor(@class.unlevel / 2)
 type: feat

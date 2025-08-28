@@ -20,7 +20,7 @@ system:
       range:
         units: touch
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.con.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
     - _id: zXgOgXsGA5TYugjg
@@ -35,7 +35,7 @@ system:
       range:
         units: touch
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.con.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
   associations:

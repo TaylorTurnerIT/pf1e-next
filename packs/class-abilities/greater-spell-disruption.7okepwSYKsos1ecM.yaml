@@ -21,7 +21,7 @@ system:
       range:
         units: touch
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
       target:

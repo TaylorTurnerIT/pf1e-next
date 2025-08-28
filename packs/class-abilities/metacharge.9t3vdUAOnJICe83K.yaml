@@ -11,7 +11,7 @@ system:
       - Wizard
   changes:
     - _id: d3PXkJ4n
-      formula: min(floor(@class.level / 3), 1)
+      formula: min(floor(@class.unlevel / 3), 1)
       target: bonusFeats
       type: untyped
   contextNotes:

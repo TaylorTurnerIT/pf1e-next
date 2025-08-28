@@ -219,7 +219,7 @@ items:
               type: action
           damage:
             parts:
-              - formula: (ceil(@class.level / 2))d6
+              - formula: (ceil(@class.unlevel / 2))d6
                 types:
                   - positive
           duration:
@@ -242,7 +242,7 @@ items:
               type: action
           damage:
             parts:
-              - formula: (ceil(@class.level / 2))d6
+              - formula: (ceil(@class.unlevel / 2))d6
                 types:
                   - positive
           duration:
@@ -256,7 +256,7 @@ items:
             units: ft
             value: '30'
           save:
-            dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+            dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
             description: Will halves damage
             type: will
           target:
@@ -270,7 +270,7 @@ items:
               type: action
           damage:
             parts:
-              - formula: (ceil(@class.level / 2))d6
+              - formula: (ceil(@class.unlevel / 2))d6
                 types:
                   - negative
           duration:
@@ -294,7 +294,7 @@ items:
               type: action
           damage:
             parts:
-              - formula: (ceil(@class.level / 2))d6
+              - formula: (ceil(@class.unlevel / 2))d6
                 types:
                   - negative
           duration:
@@ -308,7 +308,7 @@ items:
             units: ft
             value: '30'
           save:
-            dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+            dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
             description: Will halves damage
             type: will
           target:
@@ -1114,7 +1114,7 @@ items:
               type: action
           damage:
             parts:
-              - formula: 1d4 + floor(@class.level / 2)
+              - formula: 1d4 + floor(@class.unlevel / 2)
                 types:
                   - untyped
           duration:

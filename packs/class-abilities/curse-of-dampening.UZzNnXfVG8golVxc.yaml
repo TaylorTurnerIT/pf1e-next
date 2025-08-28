@@ -16,13 +16,13 @@ system:
           type: action
       duration:
         units: round
-        value: max(1, floor(@class.level / 2))
+        value: max(1, floor(@class.unlevel / 2))
       name: Use
       range:
         units: ft
         value: '30'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
       target:

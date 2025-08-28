@@ -17,7 +17,7 @@ system:
         units: perm
       name: Use
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude reduces condition to [[1d4]] rounds of dazzled
         type: fort
   associations:

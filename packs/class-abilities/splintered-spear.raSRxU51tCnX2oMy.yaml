@@ -18,13 +18,13 @@ system:
         unchained:
           cost: 2
           type: action
-      attackBonus: floor(@class.level / 6)[Enhancement]
+      attackBonus: floor(@class.unlevel / 6)[Enhancement]
       damage:
         parts:
           - formula: sizeRoll(1, 6, @size) + floor(@class.unlevel / 6)[Enhancement]
             types:
               - piercing
-          - formula: 1 + floor(@class.level / 6)
+          - formula: 1 + floor(@class.unlevel / 6)
             types:
               - Bleed
       duration:

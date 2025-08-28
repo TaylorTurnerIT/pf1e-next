@@ -24,7 +24,7 @@ system:
               - fire
       duration:
         units: round
-        value: ceil(@class.level / 2)
+        value: ceil(@class.unlevel / 2)
       img: systems/pf1/icons/items/inventory/bomb.jpg
       measureTemplate:
         size: '5'
@@ -37,7 +37,7 @@ system:
         units: ft
         value: '20'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
       splash: true
@@ -66,7 +66,7 @@ system:
         effect:
           - '[[1 + @abilities.int.mod]] Splash Damage'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
       splash: true

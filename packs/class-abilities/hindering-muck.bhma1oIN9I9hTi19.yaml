@@ -26,7 +26,7 @@ system:
         effect:
           - Affected creature is entangled.
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex negates
         type: ref
   associations:

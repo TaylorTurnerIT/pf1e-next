@@ -30,7 +30,7 @@ system:
             Creatures that fail their saving throw catch fire and take 1d6
             points of fire damage on the following round.
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex no ignition
         type: ref
   associations:

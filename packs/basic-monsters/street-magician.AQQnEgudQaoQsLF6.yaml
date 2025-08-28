@@ -1432,15 +1432,15 @@ items:
           - Wizard
       changes:
         - _id: gYjlVP78
-          formula: 2 + floor(@class.level / 5)
+          formula: 2 + floor(@class.unlevel / 5)
           target: skill.blf
           type: untyped
         - _id: InHWKEox
-          formula: 2 + floor(@class.level / 5)
+          formula: 2 + floor(@class.unlevel / 5)
           target: skill.dip
           type: untyped
         - _id: kp3uhbnG
-          formula: 2 + floor(@class.level / 5)
+          formula: 2 + floor(@class.unlevel / 5)
           target: skill.int
           type: untyped
       class: wizard

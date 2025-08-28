@@ -16,7 +16,7 @@ system:
           type: action
       duration:
         units: round
-        value: 1 + (floor(@class.level / 6))
+        value: 1 + (floor(@class.unlevel / 6))
       img: icons/commodities/stone/paver-tile-orange.webp
       name: Use
       notes:

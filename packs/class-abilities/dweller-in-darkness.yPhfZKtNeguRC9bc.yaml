@@ -26,7 +26,7 @@ system:
         footer:
           - Damage roll in case save is succesfull.
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will disbelief, then Fortitude partial; see text
         type: will
       target:

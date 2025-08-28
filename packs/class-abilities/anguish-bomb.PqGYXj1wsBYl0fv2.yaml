@@ -23,7 +23,7 @@ system:
             - _id: 8dPOnJ0PXQ4dFyaj
               damageType:
                 - nonlethal
-              formula: floor(@class.level / 2)
+              formula: floor(@class.unlevel / 2)
               subTarget: allDamage
               target: damage
           name: Damaged (24 hours)
@@ -47,7 +47,7 @@ system:
         units: ft
         value: '20'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage in splash area
         type: will
       splash: true

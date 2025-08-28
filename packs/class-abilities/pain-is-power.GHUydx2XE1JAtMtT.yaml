@@ -14,7 +14,7 @@ system:
           type: free
       duration:
         units: round
-        value: floor(@class.level / 2)
+        value: floor(@class.unlevel / 2)
       name: Use
       range:
         units: personal

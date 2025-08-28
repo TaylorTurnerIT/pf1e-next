@@ -15,7 +15,7 @@ system:
           type: nonaction
       name: Use
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates slow
         type: fort
   associations:

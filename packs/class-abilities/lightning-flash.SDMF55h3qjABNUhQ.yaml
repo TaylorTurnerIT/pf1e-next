@@ -28,7 +28,7 @@ system:
         effect:
           - Target is dazzled for [[1d4]] rounds.
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half and not dazzled
         type: ref
       target:

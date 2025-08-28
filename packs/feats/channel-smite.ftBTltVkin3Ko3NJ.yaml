@@ -13,7 +13,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - positive
       duration:
@@ -22,7 +22,7 @@ system:
       range:
         units: melee
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves
         type: will
       target:
@@ -34,7 +34,7 @@ system:
           type: action
       damage:
         parts:
-          - formula: (ceil(@class.level / 2))d6
+          - formula: (ceil(@class.unlevel / 2))d6
             types:
               - negative
       duration:
@@ -44,7 +44,7 @@ system:
       range:
         units: melee
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves
         type: will
       target:

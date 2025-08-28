@@ -22,7 +22,7 @@ system:
         units: ft
         value: '100'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates; see text
         type: will
       target:

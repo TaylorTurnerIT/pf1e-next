@@ -16,12 +16,12 @@ system:
         unchained:
           cost: 2
           type: action
-      attackBonus: min(@resources.burn.value, floor(@class.level / 3))
+      attackBonus: min(@resources.burn.value, floor(@class.unlevel / 3))
       damage:
         parts:
           - formula: >-
-              (2 * ceil(@class.level / 2))d6 + 2 * (ceil(@class.level / 2)) +
-              min(@resources.burn.value, floor(@class.level / 3)) * 2
+              (2 * ceil(@class.unlevel / 2))d6 + 2 * (ceil(@class.unlevel / 2)) +
+              min(@resources.burn.value, floor(@class.unlevel / 3)) * 2
             types:
               - untyped
       duration:

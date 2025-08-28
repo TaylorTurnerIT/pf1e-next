@@ -16,12 +16,12 @@ system:
           type: action
       duration:
         units: round
-        value: floor(@class.level / 2)
+        value: floor(@class.unlevel / 2)
       name: Use
       range:
         units: touch
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.cha.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
       target:

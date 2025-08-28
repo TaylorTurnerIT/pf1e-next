@@ -18,13 +18,13 @@ system:
       - Slayer
   contextNotes:
     - target: skill.blf
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: skill.knowledge
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: skill.per
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: skill.sur
-      text: +[[floor(@class.level / 5) + 1]] against studied target
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     - target: meleeWeapon
       text: >-
         +[[floor(@class.unlevel / 5) + 1]] to attack and damage against studied

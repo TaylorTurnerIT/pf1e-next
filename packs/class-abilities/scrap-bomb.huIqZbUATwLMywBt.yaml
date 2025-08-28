@@ -36,13 +36,13 @@ system:
       name: Throw
       notes:
         effect:
-          - '[[ceil(@class.level / 2) + @abilities.int.mod]] Splash Damage'
-          - '[[ceil(@class.level / 2) - 1]] Bleeding Damage on direct target'
+          - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
+          - '[[ceil(@class.unlevel / 2) - 1]] Bleeding Damage on direct target'
       range:
         units: ft
         value: '20'
       save:
-        dc: 10 + floor(@class.level / 2) + @abilities.int.mod
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage and negates bleeding
         type: ref
       splash: true

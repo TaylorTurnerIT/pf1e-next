@@ -25,7 +25,7 @@ system:
           - >-
             Creature takes [[@abilities.int.mod]] cold damage at the beginning
             of its turn. The creature can try to free itself with a DC [[10 +
-            floor(@class.level / 2) + @abilities.int.mod]] strength check as a
+            floor(@class.unlevel / 2) + @abilities.int.mod]] strength check as a
             standard action.
       range:
         units: touch
