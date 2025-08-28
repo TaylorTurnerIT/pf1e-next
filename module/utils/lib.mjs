@@ -566,6 +566,9 @@ export const convertWeightBack = (value) => {
  * Sort an array in-place using a language-aware comparison function that can sort by a property key.
  * If no property key is provided, the array is sorted directly.
  *
+ * @remarks
+ * - Should favor using {@link pf1.utils.i18n.sortCollator} over this.
+ *
  * @template T
  * @param {T[]} arr The array to sort
  * @param {string} [propertyKey=""] The property key to sort by, if any; can be a dot-separated path
