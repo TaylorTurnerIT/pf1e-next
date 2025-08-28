@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.utils.parseAlignment()` deprecated in favor of `pf1.utils.Alignment.parse()`.",
+  "type": "API",
+  "issue": ""
+}

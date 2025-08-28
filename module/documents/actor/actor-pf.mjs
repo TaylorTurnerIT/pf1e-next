@@ -4821,7 +4821,7 @@ export class ActorPF extends ActorBasePF {
     });
 
     // @since PF1 v10
-    result.alignment = pf1.utils.parseAlignment(this.system.details?.alignment || "tn");
+    result.alignment = pf1.utils.Alignment.parse(this.system.details?.alignment);
 
     if (options.cache) {
       this._rollData = new WeakRef(result);

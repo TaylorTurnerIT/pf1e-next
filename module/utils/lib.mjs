@@ -159,6 +159,109 @@ export class CR {
 }
 
 /**
+ * Alignment helper functions.
+ */
+export class Alignment {
+  /**
+   * @param {typeof keyof pf1.config.alignments} [alignment] - The alignment string to parse
+   */
+  constructor(alignment) {
+    this.alignment = alignment ? alignment.toLowerCase().padStart(2, "t") : "tn";
+  }
+
+  /**
+   * Returns the alignment string.
+   *
+   * @returns {typeof keyof pf1.config.alignments} - The alignment string, e.g. "lg", "n", "ce"
+   */
+  toString() {
+    return this.alignment;
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get good() {
+    return this.alignment.includes("g");
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get evil() {
+    return this.alignment.includes("e");
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get chaotic() {
+    return this.alignment.includes("c");
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get lawful() {
+    return this.alignment.includes("l");
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get neutral() {
+    return this.alignment.includes("n");
+  }
+
+  /**
+   * @type {boolean}
+   */
+  get trueNeutral() {
+    return this.alignment === "tn";
+  }
+
+  /**
+   * Returns the number of steps between two different alignments
+   *
+   * @param {string|Alignment} alignment - The alignment to compare it to
+   * @returns {number} - The number of steps between the two alignments
+   */
+  stepsTo(alignment) {
+    alignment = Alignment.parse(alignment);
+
+    let steps = 0;
+    if (this.good !== alignment.good) steps++;
+    if (this.lawful !== alignment.lawful) steps++;
+    if (this.evil !== alignment.evil) steps++;
+    if (this.chaotic !== alignment.chaotic) steps++;
+
+    return steps;
+  }
+
+  /**
+   * Returns the number of steps between two different alignments.
+   *
+   * @param {Alignment|string} alignment1 - The base alignment
+   * @param {Alignment|string} alignment2 - The alignment to compare it to
+   * @returns {number} - The number of steps between the two alignments
+   */
+  static stepsBetween(alignment1, alignment2) {
+    return Alignment.parse(alignment1).stepsTo(Alignment.parse(alignment2));
+  }
+
+  /**
+   * Turn an arbitrary input into an alignment object, if possible.
+   *
+   * @param {string|Alignment} align - Alignment string or instance.
+   * @returns {Alignment} - An alignment instance
+   */
+  static parse(align) {
+    if (align instanceof Alignment) return align;
+    return new Alignment(align);
+  }
+}
+
+/**
  * Converts feet to what the world is using as a measurement unit.
  *
  * @example
@@ -933,17 +1036,20 @@ export function* getActors({
  *
  * Each alignment is either 0 or 1, except for neutral which can reach 2 for true neutral.
  *
+ * @deprecated
  * @param {string} align - Alignment string.
  * @returns {{lawful:number, evil:number, chaotic:number, good:number, neutral:number}}
  * @since PF1 v10
  */
 export function parseAlignment(align) {
-  const lawful = align.includes("l") ? 1 : 0;
-  const evil = align.includes("e") ? 1 : 0;
-  const chaotic = align.includes("c") ? 1 : 0;
-  const good = align.includes("g") ? 1 : 0;
-  const neutral = align == "tn" ? 2 : align.includes("n") ? 1 : 0;
-  return { lawful, evil, chaotic, good, neutral };
+  foundry.utils.logCompatibilityWarning(
+    "You are accessing pf1.utils.parseAlignment, which is now namespaced under pf1.utils.Alignment.parse",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    }
+  );
+  return pf1.utils.Alignment.parse(align);
 }
 
 /**

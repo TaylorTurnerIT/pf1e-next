@@ -141,6 +141,17 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
 }
 
 /**
+ * Returns the number of steps between two different alignments.
+ *
+ * @param {typeof keyof pf1.config.alignments} alignment1 - The base alignment
+ * @param {typeof keyof pf1.config.alignments} alignment2 - The alignment to compare it to
+ * @returns {number} - The number of steps between the two alignments
+ */
+export function alignmentSteps(alignment1, alignment2) {
+  return pf1.utils.Alignment.stepsBetween(alignment1, alignment2);
+}
+
+/**
  * `sizeReach()` roll function handler.
  *
  * Return reach information for defined size and stature.
@@ -260,6 +271,7 @@ function lookup(condition, fallback, ...results) {
 export const functions = {
   sizeRoll: sizeRollFn,
   sizeReach,
+  alignmentSteps,
   lookup,
   ifelse,
   if: _if,

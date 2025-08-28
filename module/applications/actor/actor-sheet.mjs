@@ -1633,6 +1633,20 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const { id, detail } = re?.groups ?? {};
 
     switch (id) {
+      case "alignment": {
+        /** @type {Alignment} alignment */
+        const alignment = lazy.rollData.alignment;
+        paths.push(
+          { path: "@alignment.alignment", value: alignment.alignment },
+          { path: "@alignment.good", value: alignment.good },
+          { path: "@alignment.evil", value: alignment.evil },
+          { path: "@alignment.lawful", value: alignment.lawful },
+          { path: "@alignment.chaotic", value: alignment.chaotic },
+          { path: "@alignment.neutral", value: alignment.neutral },
+          { path: "@alignment.trueNeutral", value: alignment.trueNeutral }
+        );
+        break;
+      }
       case "level": {
         const hd = lazy.rollData.attributes?.hd?.total ?? NaN;
         if (hd > 0) {

@@ -169,6 +169,9 @@ export class ActorHauntPF extends ActorPF {
       };
     }
 
+    // Alignment
+    result.alignment = pf1.utils.Alignment.parse(this.system.details?.alignment);
+
     // Caster Level
     result.cl = result.details.cl;
 

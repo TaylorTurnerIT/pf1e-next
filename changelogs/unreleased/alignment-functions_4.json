@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ @alignment.neutral no longer returns 2 for true neutral alignment, use @alignment.trueNeutral instead.",
+  "type": "Changelog",
+  "issue": ""
+}

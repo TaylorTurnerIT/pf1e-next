@@ -1,0 +1,5 @@
+{
+  "message": "Added new `pf1.utils.Alignment` class to deal with alignment-related functionality.",
+  "type": "API",
+  "issue": ""
+}

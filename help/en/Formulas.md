@@ -180,6 +180,22 @@ Generates a number equal to the reach of a creature of a certain size and statur
 
 **Example:** `sizeReach(6, true, "long")` – Returns the reach a huge, long actor would have with a reach weapon.
 
+### `alignmentSteps`
+
+Return the number of steps between two alignments.
+
+**Format:** `alignmentSteps(alignment1, alignment2)`
+
+| Parameter  | Optional | Allowed Values                                       |
+| :--------- | :------- | :--------------------------------------------------- |
+| alignment1 | No       | `lg`, `ln`, `le`, `ng`, `tn`, `ne`, `cg`, `cn`, `ce` |
+| alignment2 | No       | `lg`, `ln`, `le`, `ng`, `tn`, `ne`, `cg`, `cn`, `ce` |
+
+**Example:** `alignmentSteps(lg, ce)` - Returns 4.
+**Example:** `alignmentSteps(ln, tn)` - Returns 1.
+**Example:** `alignmentSteps(lg, lg)` - Returns 0.
+**Example:** `alignmentSteps(@alignment, lg)` - Returns the number of steps between the characters alignment and lawful good.
+
 ### `ifelse`
 
 If-Else logic, serving similar purpose to what ternary syntax did before, providing a method to have conditional numbers in the formulas.
