@@ -735,7 +735,7 @@ export class ItemPF extends ItemBasePF {
     if (action.hasRange) {
       if (["melee", "reach"].includes(action.range?.units)) context.action.range = "–";
       else if (["ft"].includes(action.range?.units)) {
-        context.action.range = action.range;
+        context.action.range = action.getRange({ single: true });
         context.action.unit =
           pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
       }
