@@ -51,12 +51,7 @@ system:
       martial skills are put to the test.</p><p><strong>Alignment</strong>: A
       warpriest’s alignment must be within one step of his deity’s, along either
       the law/chaos axis or the good/evil axis.</p><p><strong>Parent
-      Classes</strong>: <em>Cleric</em> and <em>fighter</em>.</p><h2>Class
-      Skills</h2><p>The warpriest’s class skills are Climb (Str), Craft (Int),
-      Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Intimidate (Cha),
-      Knowledge (engineering) (Int), Knowledge (religion) (Int), Profession
-      (Wis), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), Survival (Wis),
-      and Swim (Str).</p>
+      Classes</strong>: <em>Cleric</em> and <em>fighter</em>.</p>
   hd: 8
   level: 1
   links:

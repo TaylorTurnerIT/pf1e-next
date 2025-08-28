@@ -66,13 +66,7 @@ system:
       stage when knowledge and cunning are needed. No slouches in battle, they
       know how to make surprise attacks and use inspiration to bring those
       attacks home.</p><p><strong>Parent Classes</strong>: <em>Alchemist</em>
-      and <em>rogue</em>.</p><h2>Class Skills</h2><p>The investigator’s class
-      skills are Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str),
-      Craft (Int), Diplomacy (Cha), Disable Device (Dex), Disguise (Cha), Escape
-      Artist (Dex), Heal (Wis), Intimidate (Cha), Knowledge (all) (Int),
-      Linguistics (Int), Perception (Wis), Perform (Cha), Profession (Wis),
-      Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Stealth
-      (Dex), and Use Magic Device (Cha).</p>
+      and <em>rogue</em>.</p>
   hd: 8
   level: 1
   links:

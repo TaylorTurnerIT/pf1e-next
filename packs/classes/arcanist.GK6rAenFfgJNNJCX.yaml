@@ -48,10 +48,7 @@ system:
       of such magic for their own uses. Many arcanists are seen as reckless,
       more concerned with the potency of magic than the ramifications of
       unleashing such power.</p><p><strong>Parent Classes</strong>:
-      <em>Sorcerer</em> and <em>wizard</em>.</p><h2>Class Skills</h2><p>The
-      arcanist’s class skills are Appraise (Int), Craft (Int), Fly (Dex),
-      Knowledge (all) (Int), Linguistics (Int), Profession (Wis), Spellcraft
-      (Int), and Use Magic Device (Cha).</p>
+      <em>Sorcerer</em> and <em>wizard</em>.</p>
   hd: 6
   hp: 6
   level: 1

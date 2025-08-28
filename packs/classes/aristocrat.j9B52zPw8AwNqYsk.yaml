@@ -41,13 +41,7 @@ system:
     - sur
     - swm
   description:
-    value: >-
-      <h2>Class Skills</h2><p>The aristocrat’s class skills (and the key ability
-      for each skill) are Appraise (Int), Bluff (Cha), Craft (Int), Diplomacy
-      (Cha), Disguise (Cha), Handle Animal (Cha), Intimidate (Cha), Knowledge
-      (all skills taken individually) (Int), Linguistics (Int), Perception
-      (Wis), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis),
-      Swim (Str), and Survival (Wis).</p>
+    value: ''
   hd: 8
   level: 1
   savingThrows:

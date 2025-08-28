@@ -30,11 +30,7 @@ system:
       <p><strong>Role</strong>: Fighters excel at combat—defeating their
       enemies, controlling the flow of battle, and surviving such sorties
       themselves. While their specific weapons and methods grant them a wide
-      variety of tactics, few can match fighters for sheer battle
-      prowess.</p><h2>Class Skills</h2><p>The fighter’s class skills are Climb
-      (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Knowledge
-      (dungeoneering) (Int), Knowledge (engineering) (Int), Profession (Wis),
-      Ride (Dex), Survival (Wis), and Swim (Str).</p>
+      variety of tactics, few can match fighters for sheer battle prowess.</p>
   hd: 10
   hp: 10
   level: 1

@@ -1,10 +1,11 @@
 _id: 6GjOjO6r3R06fLwE
 _key: '!items!6GjOjO6r3R06fLwE'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Bard
 system:
+  alignment: ''
   armorProf:
     - lgt
     - shl
@@ -13,6 +14,7 @@ system:
     ability: cha
     cantrips: true
     domain: 0
+    offset: null
     progression: med
     spells: arcane
     type: spontaneous
@@ -47,6 +49,7 @@ system:
     - spl
     - ste
     - umd
+  customHD: ''
   description:
     value: >-
       <p>Untold wonders and secrets exist for those skillful enough to discover
@@ -65,12 +68,15 @@ system:
       to ever-greater daring. While accomplished with both weapons and magic,
       the true strength of bards lies outside melee, where they can support
       their companions and undermine their foes without fear of interruptions to
-      their performances.</p><h2>Class Skills</h2><p>The bard’s class skills are
-      Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int),
-      Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha),
-      Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform (Cha),
-      Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft
-      (Int), Stealth (Dex), and Use Magic Device (Cha).</p>
+      their performances.</p>
+  fc:
+    alt:
+      notes: ''
+      value: null
+    hp:
+      value: null
+    skill:
+      value: null
   hd: 8
   level: 1
   links:

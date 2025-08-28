@@ -44,11 +44,7 @@ system:
       of their spirits to aid their allies and destroy their foes. While they
       aren’t the healers that clerics are, they can still fill that role when
       needed.</p><p><strong>Parent Classes</strong>: <em>Oracle</em> and
-      <em>witch</em>.</p><h2>Class Skills</h2><p>The shaman’s class skills are
-      Craft (Int), Diplomacy (Cha), Fly (Dex), <em>Handle Animal</em> (Cha),
-      Heal (Wis), Knowledge (nature) (Int), Knowledge (planes) (Int), Knowledge
-      (religion) (Int), Profession (Wis), Ride (Dex), Spellcraft (Int), and
-      Survival (Wis).</p>
+      <em>witch</em>.</p>
   hd: 8
   level: 1
   links:

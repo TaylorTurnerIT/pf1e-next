@@ -40,11 +40,7 @@ system:
       to recalculate a number of statistics. Additionally, many rage powers now
       function whenever the barbarian is raging, as opposed to just once per
       rage. Finally, the overall utility of many of the rage powers has been
-      adjusted to make them more useful and interesting.</p><h2>Class
-      Skills</h2><p>The barbarian’s class skills are Acrobatics (Dex), Climb
-      (Str), Craft (Int), <em>Handle Animal</em> (Cha), Intimidate (Cha),
-      Knowledge (nature) (Int), Perception (Wis), Ride (Dex), Survival (Wis),
-      and Swim (Str).</p>
+      adjusted to make them more useful and interesting.</p>
   hd: 12
   hp: 12
   level: 1

@@ -32,11 +32,7 @@ system:
     - spl
     - sur
   description:
-    value: >-
-      <h2>Class Skills</h2><p>The adept’s class skills (and the key ability for
-      each skill) are Craft (Int), Handle Animal (Cha), Heal (Wis), Knowledge
-      (all skills taken individually) (Int), Profession (Wis), Spellcraft (Int),
-      and Survival (Wis).</p>
+    value: ''
   hd: 6
   hp: 6
   level: 1

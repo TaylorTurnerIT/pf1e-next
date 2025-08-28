@@ -17,10 +17,7 @@ system:
     - rid
     - swm
   description:
-    value: >-
-      <h2>Class Skills</h2><p>The commoner’s class skills (and the key ability
-      for each skill) are Climb (Str), Craft (Int), <em>Handle Animal</em>
-      (Cha), Perception (Wis), Profession (Wis), Ride (Dex), and Swim (Str).</p>
+    value: ''
   hd: 6
   hp: 6
   level: 1

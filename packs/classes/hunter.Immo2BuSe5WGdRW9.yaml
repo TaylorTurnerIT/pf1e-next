@@ -48,11 +48,7 @@ system:
       companions. As a team, the hunter and her companion can react to danger
       with incredible speed, making them excellent scouts, explorers, and
       saboteurs.</p><p><strong>Parent Classes</strong>: <em>Druid</em> and
-      <em>ranger</em>.</p><h2>Class Skills</h2><p>The hunter’s class skills are
-      Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate
-      (Cha), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int),
-      Knowledge (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex),
-      Spellcraft (Int), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
+      <em>ranger</em>.</p>
   hd: 8
   level: 1
   links:

@@ -53,10 +53,7 @@ system:
       evolutions are now tied to one or more subtypes and base forms, to make
       eidolons that better match the expected appearances and abilities of such
       creatures. Finally, the summoner spell list has been greatly revised,
-      removing a number of imbalances.</p><h2>Class Skills</h2><p>The summoner’s
-      class skills are Craft (Int), Fly (Dex), Handle Animal (Cha), Knowledge
-      (all) (Int), Linguistics (Int), Profession (Wis), Ride (Dex), Spellcraft
-      (Int), and Use Magic Device (Cha).</p>
+      removing a number of imbalances.</p>
   hd: 8
   level: 1
   links:

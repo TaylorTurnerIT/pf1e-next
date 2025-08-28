@@ -50,12 +50,7 @@ system:
       people.</p><p><strong>Role</strong>: Ranger are deft skirmishers, either
       in melee or at range, capable of skillfully dancing in and out of battle.
       Their abilities allow them to deal significant harm to specific types of
-      foes, but their skills are valuable against all manner of
-      enemies.</p><h2>Class Skills</h2><p>The ranger’s class skills are Climb
-      (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Intimidate (Cha),
-      Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge
-      (nature) (Int), Perception (Wis), Profession (Wis), Ride (Dex), Spellcraft
-      (Int), Stealth (Dex), Survival (Wis), and Swim (Str).</p>
+      foes, but their skills are valuable against all manner of enemies.</p>
   hd: 10
   hp: 10
   level: 1

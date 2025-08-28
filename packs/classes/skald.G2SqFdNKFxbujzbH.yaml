@@ -1,10 +1,11 @@
 _id: G2SqFdNKFxbujzbH
 _key: '!items!G2SqFdNKFxbujzbH'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/drum.jpg
 name: Skald
 system:
+  alignment: ''
   armorProf:
     - lgt
     - med
@@ -14,6 +15,7 @@ system:
     ability: cha
     cantrips: true
     domain: 0
+    offset: null
     progression: med
     spells: arcane
     type: spontaneous
@@ -48,7 +50,11 @@ system:
     - spl
     - swm
     - umd
+  customHD: ''
   description:
+    instructions: >-
+      <p>Add Perform (oratory, percussion, sing, string, and wind) skills to
+      class skills.</p>
     value: >-
       <p>Skalds are poets, historians, and keepers of lore who use their gifts
       for oration and song to inspire allies into a frenzied rage. They balance
@@ -61,13 +67,15 @@ system:
       and often presses forward to fight enemies in melee. Outside of combat,
       he’s useful as a healer and scholar, less versatile but more durable than
       a bard.</p><p><strong>Parent Classes</strong>: <em>Barbarian</em> and
-      <em>bard</em>.</p><h2>Class Skills</h2><p>The skald’s class skills are
-      Acrobatics (Dex), Appraise (Int), Bluff (Cha), Climb (Str), Craft (Int),
-      Diplomacy (Cha), Escape Artist (Dex), Handle Animal (Cha), Intimidate
-      (Cha), Knowledge (all) (Int), Linguistics (Int), Perception (Wis), Perform
-      (oratory, percussion, sing, string, wind) (Cha), Profession (Wis), Ride
-      (Dex), Sense Motive (Wis), Spellcraft (Int), Swim (Str), and Use Magic
-      Device (Cha).</p>
+      <em>bard</em>.</p>
+  fc:
+    alt:
+      notes: ''
+      value: null
+    hp:
+      value: null
+    skill:
+      value: null
   hd: 8
   level: 1
   links:

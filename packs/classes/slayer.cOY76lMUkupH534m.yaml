@@ -41,12 +41,7 @@ system:
       talents of rangers and rogues, a slayer’s abilities are all about getting
       into combat, dealing with a target, and then getting back out
       again.</p><p><strong>Parent Classes</strong>: <em>Ranger</em> and
-      <em>rogue</em>.</p><h2>Class Skills</h2><p>The slayer’s class skills are
-      Acrobatics (Dex), Bluff (Cha), Climb (Str), Craft (Int), Disguise (Cha),
-      Heal (Wis), Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge
-      (geography) (Int), Knowledge (local) (Int), Perception (Wis), Profession
-      (Wis), Ride (Dex), Sense Motive (Wis), Stealth (Dex), Survival (Wis), and
-      Swim (Str).</p>
+      <em>rogue</em>.</p>
   hd: 10
   hp: 10
   level: 1

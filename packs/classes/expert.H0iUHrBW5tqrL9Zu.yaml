@@ -11,9 +11,7 @@ system:
   classSkills:
     - lor
   description:
-    value: >-
-      <h2>Class Skills</h2><p>The expert can choose any 10 skills to be class
-      skills.</p>
+    value: ''
   hd: 8
   level: 1
   savingThrows:

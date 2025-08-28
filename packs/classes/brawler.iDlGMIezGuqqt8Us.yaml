@@ -35,11 +35,7 @@ system:
       suited for creating flanking situations or dealing with lightly armored
       enemies, as well as quickly adapting to a rapidly changing
       battlefield.</p><p><strong>Parent Classes</strong>: <em>Fighter</em> and
-      <em>monk</em>.</p><h2>Class Skills</h2><p>The brawler’s class skills are
-      Acrobatics (Dex), Climb (Str), Craft (Int), <em>Escape Artist</em> (Dex),
-      Handle Animal (Cha), Intimidate (Cha), Knowledge (dungeoneering) (Int),
-      Knowledge (local) (Int), Perception (Wis), Profession (Wis), Ride (Dex),
-      Sense Motive (Wis), and Swim (Str).</p>
+      <em>monk</em>.</p>
   hd: 10
   hp: 10
   level: 1
