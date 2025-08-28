@@ -45,15 +45,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const damages = {};
 
     // Loop through the registry to filter not-applicable damage sources
-    for (const dType of Object.values(damageOBJ)) {
+    for (const dType of damageOBJ) {
       // If we are looking for DR, we want to exclude types that are energy or not untyped
       if ((dType.category === "energy" || dType.category === "misc") && this.isDR) {
-        return;
+        continue;
       }
 
       // If we are looking for ERES, we want to exclude types that are physical or untyped
       if ((dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) && !this.isDR) {
-        return;
+        continue;
       }
 
       damages[dType.id] = dType.name;
@@ -240,6 +240,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
         passive: true,
         signal: this.#controller.signal,
       });
+
       input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
       input.addEventListener("pointerleave", this._processTypeInput.bind(this), { signal: this.#controller.signal });
     });
