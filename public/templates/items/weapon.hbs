@@ -79,7 +79,7 @@
       {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
 
       {{#if (and owner owned)}}
-      <div class="form-group">
+      <div class="utility-buttons">
         <button type="button" class="create-attack" data-action="createLinkedAttack" {{disabled (not @root.editable)}}>{{localize "PF1.CreateAttack"}}</button>
       </div>
       {{/if}}
