@@ -245,10 +245,10 @@
   <h4 class="damage-header">
     {{localize "PF1.BaseFormula"}}
   </h4>
-  <ol class="damage-parts tooltip">
+  <ol class="damage-parts">
     {{#each action.damage.parts}}
-    <li class="damage-part flexrow" data-damage-part="{{@key}}">
-      <input class="damage-formula formula" type="text" name="damage.parts.{{@key}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
+    <li class="damage-part flexrow" data-index="{{@index}}">
+      <input class="damage-formula formula" type="text" name="damage.parts.{{@index}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.parts." @key ".types") edit=true}}
       <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
     </li>
@@ -270,10 +270,10 @@
   <h4 class="damage-header">
     {{localize "PF1.OnCritBonusFormula"}}
   </h4>
-  <ol class="damage-parts form-group tooltip">
+  <ol class="damage-parts">
     {{#each action.damage.critParts}}
-    <li class="damage-part flexrow" data-damage-part="{{i}}">
-      <input class="damage-formula formula" type="text" name="damage.critParts.{{@key}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
+    <li class="damage-part flexrow" data-index="{{@index}}">
+      <input class="damage-formula formula" type="text" name="damage.critParts.{{@index}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.critParts." @key ".types") edit=true}}
       <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
     </li>
@@ -295,10 +295,10 @@
   <h4 class="damage-header">
     {{localize "PF1.NonMultBonusFormula"}}
   </h4>
-  <ol class="damage-parts form-group">
+  <ol class="damage-parts">
     {{#each action.damage.nonCritParts}}
-    <li class="damage-part flexrow" data-damage-part="{{@key}}">
-      <input class="damage-formula formula" type="text" name="damage.nonCritParts.{{@key}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
+    <li class="damage-part flexrow" data-index="{{@index}}">
+      <input class="damage-formula formula" type="text" name="damage.nonCritParts.{{@index}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
       {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.nonCritParts." @key ".types") edit=true}}
       <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
     </li>

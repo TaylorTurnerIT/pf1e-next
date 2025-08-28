@@ -757,14 +757,21 @@ export class ItemActionSheet extends FormApplication {
    */
   static async _onRemoveDamagePart(event, target) {
     event.preventDefault();
-    const partEl = target.closest(".damage[data-key]");
-    const { key: path } = partEl.dataset;
+
+    // Damage section (e.g. nonCritParts)
+    const damageEl = target.closest(".damage[data-key]");
+    const { key: path } = damageEl.dataset;
+
+    // Damage part
+    const partEl = target.closest(".damage-part[data-index]");
+    const index = parseInt(partEl.dataset.index);
+    if (!(Number.isFinite(index) && index >= 0 && index < damageParts.length))
+      throw new Error(`Damage part index out of range: ${index}`);
 
     const damageParts = foundry.utils.getProperty(this.action.toObject(), path) ?? [];
-
     if (!damageParts.length) throw new Error("No parts found to delete!");
 
-    damageParts.splice(Number(target.dataset.damagePart), 1);
+    damageParts.splice(index, 1);
     const updateData = { [path]: damageParts };
 
     return this._updateObject(event, this._getSubmitData(updateData));
