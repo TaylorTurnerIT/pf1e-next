@@ -170,7 +170,7 @@ export class Registry extends foundry.utils.Collection {
   getLabels({ sort = true } = {}) {
     const entries = this.map((registryObject) => [registryObject.id, registryObject.name]);
     if (sort) {
-      const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+      const collator = pf1.utils.i18n.sortCollator;
       entries.sort(([_0, a], [_1, b]) => collator.compare(a, b));
     }
     return Object.fromEntries(entries);

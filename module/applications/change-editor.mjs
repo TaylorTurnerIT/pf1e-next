@@ -210,12 +210,13 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     // Prepare categories and changes to display
     const categories = pf1.utils.internal.getBuffTargetDictionary("buffs", { actor: this.item.actor, item: this.item });
 
+    const collator = pf1.utils.i18n.sortCollator;
+
     // Sort specific categories
     const sortable = new Set(["skill"]);
-    const lang = game.settings.get("core", "language");
     for (const category of categories) {
       if (!sortable.has(category.key)) continue;
-      category.items.sort((a, b) => a.label.localeCompare(b.label, lang));
+      category.items.sort((a, b) => collator.compare(a.label, b.label));
     }
 
     let part1 = this.change?.target?.split(".")[0];

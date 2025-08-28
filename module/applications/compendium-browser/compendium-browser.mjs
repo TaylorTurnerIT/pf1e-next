@@ -426,12 +426,19 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   async setup() {
     this.#setup = false;
     this.entries?.clear();
-    await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
-    const unorderedEntries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
 
-    pf1.utils
-      .naturalSort(unorderedEntries.flat(), "name")
-      .forEach((entry) => this.entries.set(`${entry.__uuid}`, entry));
+    await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
+
+    const entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
+
+    // Sort. Does this accomplish anything actually?
+    const collator = pf1.utils.i18n.sortCollator;
+    entries.sort((a, b) => collator.compare(a.name, b.name));
+
+    for (const entry of entries) {
+      this.entries.set(`${entry.__uuid}`, entry);
+    }
+
     await Promise.all(this.filters.map((filter) => filter.setup()));
     this.#setup = true;
   }
@@ -476,10 +483,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       entries = entries.filter((entry) => activeFilters.every((filter) => filter.applyFilter(entry)));
 
     if (this._query) {
-      const collator = new Intl.Collator(game.settings.get("core", "language"), {
-        numeric: true,
-        ignorePunctuation: true,
-      });
+      const collator = pf1.utils.i18n.sortCollator;
+
       entries = fuzzysort
         .go(this._query.normalize("NFKD"), entries, { key: "__name", threshold: 0.5 })
         .sort((a, b) => {

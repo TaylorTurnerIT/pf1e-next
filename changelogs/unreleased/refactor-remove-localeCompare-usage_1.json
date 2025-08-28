@@ -1,0 +1,5 @@
+{
+  "message": "Implemented collator use to improve array handling for better performance.",
+  "type": "Changelog",
+  "issue": ""
+}

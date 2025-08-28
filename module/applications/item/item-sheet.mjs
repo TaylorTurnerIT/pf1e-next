@@ -234,7 +234,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * Start with the base item data and extending with additional properties for rendering.
    */
   async getData() {
-    const lang = game.settings.get("core", "language");
+    const collator = pf1.utils.i18n.sortCollator;
 
     /** @type {ItemPF} */
     const item = this.item,
@@ -645,7 +645,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (system.classSkills) {
       context.classSkills = Array.from(system.classSkills)
         .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s] || s)
-        .sort((a, b) => a.localeCompare(b));
+        .sort((a, b) => collator.compare(a, b));
     }
 
     // Prepare attack-specific stuff
@@ -767,7 +767,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         Object.entries(context.spellbooks)
           .filter(([_, { inUse }]) => inUse)
           .map(([key, { label }]) => [key, label])
-          .sort(([_0, n0], [_1, n1]) => n0.localeCompare(n1, lang))
+          .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1))
       );
 
       // Reverse mapping of pf1.config.divineFocus for readability
@@ -926,7 +926,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.conditions.push(...context.causedConditions);
     }
 
-    context.conditions = new Set(context.conditions.sort((a, b) => a.localeCompare(b)));
+    context.conditions = new Set(context.conditions.sort((a, b) => collator.compare(a, b)));
 
     // Add distance units
     context.distanceUnits = foundry.utils.deepClone(pf1.config.distanceUnits);
@@ -2542,7 +2542,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       hasCustom: target.dataset.hasCustom !== "false",
     };
 
-    const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+    const collator = pf1.utils.i18n.sortCollator;
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
     let choices;
@@ -3051,10 +3051,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Sort specific categories
     const sortable = new Set(["skill"]);
-    const lang = game.settings.get("core", "language");
+    const collator = pf1.utils.i18n.sortCollator;
     for (const category of categories) {
       if (!sortable.has(category.key)) continue;
-      category.items.sort((a, b) => a.label.localeCompare(b.label, lang));
+      category.items.sort((a, b) => collator.compare(a.label, b.label));
     }
 
     const part1 = note?.target?.split(".")[0];

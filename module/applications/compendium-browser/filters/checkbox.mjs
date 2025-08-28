@@ -93,7 +93,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     }
 
     if (this.autoSort) {
-      const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+      const collator = pf1.utils.i18n.sortCollator;
       const sorted = [...choices.entries()].sort(([_0, a], [_1, b]) => collator.compare(a.label, b.label));
       return new foundry.utils.Collection(sorted);
     }
@@ -169,12 +169,12 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
       return key;
     };
 
+    const collator = pf1.utils.i18n.sortCollator;
+
     this.choices = new foundry.utils.Collection(
-      pf1.utils
-        .naturalSort(
-          [...observedValues].map((key) => ({ key, label: localize(key) })),
-          "label"
-        )
+      [...observedValues]
+        .map((key) => ({ key, label: localize(key) }))
+        .sort((a, b) => collator.compare(a.label, b.label))
         .map((choice) => [`${choice.key}`, choice])
     );
   }

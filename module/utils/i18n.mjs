@@ -19,3 +19,28 @@ export function join(strings, type = "u", short = true) {
 }
 
 export const numberFormat = new Intl.NumberFormat(undefined).format;
+
+/**
+ * Commonly used collator for sorting
+ *
+ * @type {Intl.Collator}
+ */
+export let sortCollator;
+/**
+ * Commonly used collator for searching
+ *
+ * @type {Intl.Collator}
+ */
+export let searchCollator;
+
+Hooks.once("i18nInit", () => {
+  // Set above collators
+  // game.i18n.lang is NOT available on init where we need it
+
+  pf1.utils.i18n.sortCollator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+  pf1.utils.i18n.searchCollator = new Intl.Collator(game.i18n.lang, {
+    numeric: true,
+    ignorePunctuation: true,
+    sensitivity: "base",
+  });
+});

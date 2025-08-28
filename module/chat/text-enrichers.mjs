@@ -478,10 +478,12 @@ export function onUse(event, target) {
 
   const actors = getRelevantActors(target);
 
+  const collator = pf1.utils.i18n.searchCollator;
+
   for (const actor of actors) {
     const item = actor.items.find((item) => {
       if (type && item.type !== type) return false;
-      return item.name.localeCompare(itemName, undefined, { usage: "search" }) == 0;
+      return collator.compare(item.name, itemName) == 0;
     });
 
     if (!item) {
@@ -499,7 +501,7 @@ export function onUse(event, target) {
       itemAction = item.actions.find((act) => {
         if (actionId) return act.id === actionId;
         if (actionTag) return act.tag === actionTag;
-        return act.name.localeCompare(actionName, undefined, { usage: "search" }) == 0;
+        return collator.compare(act.name, actionName) == 0;
       });
 
       if (!itemAction) {
@@ -541,10 +543,12 @@ export function onAction(event, target) {
   const { actionTag, actionId } = re?.groups ?? {};
   const actionName = !actionTag && !actionId ? actionIdent : null;
 
+  const collator = pf1.utils.i18n.searchCollator;
+
   const action = item.actions.find((act) => {
     if (actionId) return act.id === actionId;
     if (actionTag) return act.tag === actionTag;
-    return act.name.localeCompare(actionName, undefined, { usage: "search" }) == 0;
+    return collator.compare(act.name, actionName) == 0;
   });
 
   if (!action) {

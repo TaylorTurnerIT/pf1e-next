@@ -37,7 +37,9 @@ export class ItemSelector extends AbstractDocumentSelector {
       ? this.options.items.filter(this.options.filterFunc)
       : [...this.options.items];
 
-    itemList.sort((a, b) => a.name.localeCompare(b.name));
+    const collator = pf1.utils.i18n.sortCollator;
+
+    itemList.sort((a, b) => collator.compare(a.name, b.name));
 
     itemList = itemList.map((item) => {
       return {

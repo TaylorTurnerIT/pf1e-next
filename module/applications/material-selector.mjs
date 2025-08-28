@@ -304,7 +304,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     const addonList = [];
     const basicList = {};
 
-    for (const material of pf1.utils.naturalSort([...pf1.registry.materials], "name")) {
+    const collator = pf1.utils.i18n.sortCollator;
+    const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
+
+    for (const material of materials) {
       if (this.hasBase && material.basic) {
         // Filter basic materials
         basicList[material.id] = material.name;

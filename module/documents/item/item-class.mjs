@@ -276,6 +276,8 @@ export class ItemClassPF extends ItemPF {
     if (context.isMythic) context.health = system.hd;
     else context.hitDie = game.i18n.format("PF1.DieSize", { size: system.hd });
 
+    const collator = pf1.utils.i18n.sortCollator;
+
     // Class skills
     context.classSkills = [...system.classSkills]
       .map((key) => {
@@ -285,7 +287,7 @@ export class ItemClassPF extends ItemPF {
           key,
         };
       })
-      .sort((a, b) => a.name.localeCompare(b.name, lang));
+      .sort((a, b) => collator.compare(a.name, b.name));
 
     // Wealth
     if (system.wealth) {

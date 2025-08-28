@@ -384,6 +384,8 @@ if (import.meta.env.DEV) {
 
 // Pre-translation passes
 Hooks.once("i18nInit", function () {
+  const collator = pf1.utils.i18n.sortCollator;
+
   // Localize pf1.config objects once up-front
   const toLocalize = [
     "abilities",
@@ -479,8 +481,6 @@ Hooks.once("i18nInit", function () {
     "spellSchools",
     "languages",
   ]);
-
-  const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
 
   /**
    * Helper function to recursively localize object entries

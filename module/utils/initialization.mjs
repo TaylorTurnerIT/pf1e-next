@@ -30,7 +30,10 @@ export function getConditions() {
 
   if (game.settings.get("pf1", "coreEffects")) sys.push(...core);
 
-  sys.sort((a, b) => a.name.localeCompare(b.name));
+  // Can't sort localizations here.
+  // TODO: Move this sorting to token HUD
+  const collator = new Intl.Collator("en", { numeric: true, ignorePunctuation: false });
+  sys.sort((a, b) => collator.compare(a.id, b.id));
 
   const deadCond = sys.findSplice((c) => c.id === "dead");
   sys = [deadCond, ...sys];

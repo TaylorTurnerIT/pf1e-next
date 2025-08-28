@@ -35,33 +35,38 @@ export class DamageResistanceSelector extends AbstractListSelector {
     // Prepare data and convert it into format compatible with the editor
     this.isDR = options.isDR === true;
 
+    const collator = pf1.utils.i18n.sortCollator;
+
     /** Processing Damage sources */
-    const damageOBJ = pf1.utils.naturalSort([...pf1.registry.damageTypes], "name").filter((dType) => !dType.isModifier);
+    const damageOBJ = [...pf1.registry.damageTypes]
+      .filter((dType) => !dType.isModifier)
+      .sort((a, b) => collator.compare(a.name, b.name));
+
     const damages = {};
 
     // Loop through the registry to filter not-applicable damage sources
-    Object.values(damageOBJ)
-      .sort()
-      .forEach((dType) => {
-        // If we are looking for DR, we want to exclude types that are energy or not untyped
-        if ((dType.category === "energy" || dType.category === "misc") && this.isDR) {
-          return;
-        }
+    for (const dType of Object.values(damageOBJ)) {
+      // If we are looking for DR, we want to exclude types that are energy or not untyped
+      if ((dType.category === "energy" || dType.category === "misc") && this.isDR) {
+        return;
+      }
 
-        // If we are looking for ERES, we want to exclude types that are physical or untyped
-        if ((dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) && !this.isDR) {
-          return;
-        }
+      // If we are looking for ERES, we want to exclude types that are physical or untyped
+      if ((dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) && !this.isDR) {
+        return;
+      }
 
-        damages[dType.id] = dType.name;
-      });
+      damages[dType.id] = dType.name;
+    }
 
     if (this.isDR) {
-      Object.keys(pf1.config.damageResistances).forEach((dType) => {
+      for (const dType of Object.keys(pf1.config.damageResistances)) {
         damages[dType] = pf1.config.damageResistances[dType];
-      });
+      }
 
-      pf1.utils.naturalSort([...pf1.registry.materials], "name").forEach((material) => {
+      const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
+
+      for (const material of materials) {
         if (
           material.dr &&
           !material.treatedAs &&
@@ -72,7 +77,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
         ) {
           damages[material.id] = material.shortName || material.name;
         }
-      });
+      }
     }
 
     /**

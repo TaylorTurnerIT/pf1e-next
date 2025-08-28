@@ -37,7 +37,8 @@ export class ActorSelector extends AbstractDocumentSelector {
 
     actorList = actorList.filter((actor) => actor.testUserPermission(game.user, this.options.ownership));
 
-    actorList.sort((a, b) => a.name.localeCompare(b.name));
+    const collator = pf1.utils.i18n.sortCollator;
+    actorList.sort((a, b) => collator.compare(a.name, b.name));
 
     const inSceneIds = game.scenes.viewed?.tokens.map((t) => t.actor?.id).filter((id) => !!id) ?? [];
 

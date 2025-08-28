@@ -580,7 +580,7 @@ export const naturalSort = (
   propertyKey = "",
   { numeric = true, ignorePunctuation = false, ascending = true } = {}
 ) => {
-  const collator = new Intl.Collator(game.settings.get("core", "language"), { numeric, ignorePunctuation });
+  const collator = new Intl.Collator(game.i18n.lang, { numeric, ignorePunctuation });
   return arr.sort((a, b) => {
     const propA = propertyKey ? (propertyKey in a ? a[propertyKey] : foundry.utils.getProperty(a, propertyKey)) : a;
     const propB = propertyKey ? (propertyKey in b ? b[propertyKey] : foundry.utils.getProperty(b, propertyKey)) : b;
@@ -702,14 +702,19 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 
   searchTerm = searchTerm.toLocaleLowerCase();
 
+  const collator = pf1.utils.i18n.searchCollator;
+
   for (const pack of packs) {
-    if (!pack.fuzzyIndex) pack.fuzzyIndex = pf1.utils.internal.sortArrayByName([...pack.index]);
+    if (!pack.fuzzyIndex) {
+      const index = foundry.utils.deepClone(pack.index);
+      const collator = pf1.utils.i18n.sortCollator;
+      index.sort((a, b) => collator.compare(a.name, b.name));
+      pack.fuzzyIndex = index;
+    }
     let filteredIndex = pack.fuzzyIndex;
     if (docType) filteredIndex = filteredIndex.filter((e) => e.type === docType);
 
-    const found = binarySearch(filteredIndex, searchTerm, (sp, it) =>
-      sp.localeCompare(it.name, undefined, { ignorePunctuation: true })
-    );
+    const found = binarySearch(filteredIndex, searchTerm, (sp, it) => collator.compare(sp, it.name));
     if (found > -1) {
       const entry = pack.index.get(filteredIndex[found]._id);
       return { pack, index: entry };
@@ -737,9 +742,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 
     // Skip first mutation since it is already searched for manually before computing mutations
     for (let mut = 1; mut < searchMutations.length; mut++) {
-      const found = binarySearch(filteredIndex, searchMutations[mut], (sp, it) =>
-        sp.localeCompare(it.name, undefined, { ignorePunctuation: true })
-      );
+      const found = binarySearch(filteredIndex, searchMutations[mut], (sp, it) => collator.compare(sp, it.name));
       if (found > -1) {
         const entry = pack.index.get(filteredIndex[found]._id);
         if (entry) return { pack, index: entry };

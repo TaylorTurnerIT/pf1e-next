@@ -157,8 +157,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     let subtypes = this.getSubtypes(createData.type);
     if (!subtypes && createData.system?.subType !== undefined) delete createData.system.subType;
     if (subtypes) {
+      const collator = pf1.utils.i18n.sortCollator;
       subtypes = Object.fromEntries(
-        Object.entries(subtypes).sort(([_key0, label0], [_key1, label1]) => label0.localeCompare(label1, lang))
+        Object.entries(subtypes).sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1))
       );
 
       if (!subtypes[this.createData.system.subType]) {
@@ -168,9 +169,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
       this.createData.system.subType = undefined;
     }
 
+    const collator = pf1.utils.i18n.sortCollator;
     const types = Object.fromEntries(
       Object.entries(CONFIG.Item.typeLabels).sort(([_key0, label0], [_key1, label1]) =>
-        label0.localeCompare(label1, lang)
+        collator.compare(label0, label1)
       )
     );
     delete types.base; // base is Foundry's unusable default

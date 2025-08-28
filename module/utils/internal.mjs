@@ -217,28 +217,12 @@ export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
     }, {})
   );
 
-  pf1.utils.naturalSort(categories, "label");
+  const collator = pf1.utils.i18n.sortCollator;
+  categories.sort((a, b) => collator.compare(a.label, b.label));
 
   // Return result
   return categories;
 }
-
-/**
- * A locale-safe insertion sort of an Array of Objects, not in place. Ignores punctuation and capitalization.
- * `name` properties in objects will be lowercased.
- *
- * @internal
- * @template T
- * @param {Array.<T & {name: string}>} inputArr - Array to be sorted. Each element must have a name property set
- * @returns {T[]} - New sorted Array
- */
-export const sortArrayByName = (inputArr) => {
-  inputArr = foundry.utils.deepClone(inputArr);
-  for (const elem of inputArr) {
-    elem.name = elem.name.toLocaleLowerCase();
-  }
-  return pf1.utils.naturalSort(inputArr, "name", { numeric: true, ignorePunctuation: true });
-};
 
 /**
  * Recursively transforms an ES module to a regular, writable object.

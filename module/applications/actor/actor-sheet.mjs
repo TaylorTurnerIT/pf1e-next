@@ -545,24 +545,24 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         racial["incorporeal"] = game.i18n.localize("PF1.Race");
     }
 
-    context.conditions = pf1.utils.naturalSort(
-      pf1.registry.conditions
-        .filter((cond) => cond.showInBuffsTab)
-        .map((cond) => ({
-          id: cond.id,
-          img: cond.texture,
-          immune: condImmunities.has(cond.id),
-          active: conditions[cond.id] ?? false,
-          items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
-          get inherited() {
-            return this.items.size > 0;
-          },
-          racial: racial[cond.id],
-          label: cond.name,
-          compendium: cond.journal,
-        })),
-      "label"
-    );
+    const collator = pf1.utils.i18n.sortCollator;
+
+    context.conditions = pf1.registry.conditions
+      .filter((cond) => cond.showInBuffsTab)
+      .map((cond) => ({
+        id: cond.id,
+        img: cond.texture,
+        immune: condImmunities.has(cond.id),
+        active: conditions[cond.id] ?? false,
+        items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
+        get inherited() {
+          return this.items.size > 0;
+        },
+        racial: racial[cond.id],
+        label: cond.name,
+        compendium: cond.journal,
+      }))
+      .sort((a, b) => collator.compare(a.label, b.label));
 
     context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
@@ -957,11 +957,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       background: { skills: {} },
     };
 
-    // sort skills by label
+    const collator = pf1.utils.i18n.sortCollator;
+
+    // Sort skills by label
     const keys = Object.keys(skills).sort(function (a, b) {
       if (skills[a].custom && !skills[b].custom) return 1;
       if (!skills[a].custom && skills[b].custom) return -1;
-      return ("" + skills[a].label).localeCompare(skills[b].label);
+      return collator.compare(skills[a].label, skills[b].label);
     });
 
     keys.forEach((a) => {
@@ -4308,10 +4310,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Class selection list, only used by spellbooks
     if (hasSpellbooks) {
-      const lang = game.settings.get("core", "language");
+      const collator = pf1.utils.i18n.sortCollator;
       const allClasses = this.actor.itemTypes.class
         .map((cls) => [cls.system.tag, cls.name])
-        .sort(([_0, a], [_1, b]) => a.localeCompare(b, lang));
+        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
       allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
       context.classList = Object.fromEntries(allClasses);
     }
@@ -4595,7 +4597,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // TODO: Better label handling
     const label = target.parentElement.querySelector("label");
 
-    const collator = new Intl.Collator(game.i18n.lang, { numeric: true, ignorePunctuation: false });
+    const collator = pf1.utils.i18n.sortCollator;
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
     let choices;

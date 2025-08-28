@@ -59,10 +59,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    *
    * @internal
    */
-  _collator = new Intl.Collator(game.i18n.lang, {
-    numeric: true,
-    ignorePunctuation: true,
-  });
+  _collator = pf1.utils.i18n.sortCollator;
 
   constructor(options) {
     // Ensure uniqueness to target for trait selector
