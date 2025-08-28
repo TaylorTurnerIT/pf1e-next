@@ -1134,7 +1134,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     const updates = this.item.actions.map((a) => a.toObject());
     const idx = updates.findIndex((a) => a._id === this.id);
-    updates.splice(idx, 1, newData);
+    updates.splice(idx, 1, newData); // Replace old data
 
     await this.item.update({ "system.actions": updates }, context);
   }

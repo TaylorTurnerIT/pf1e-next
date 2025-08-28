@@ -1087,6 +1087,7 @@ export class ItemPF extends ItemBasePF {
     const prior = this.actions;
     const collection = new Collection();
     for (const actionData of actions) {
+      /** @type {pf1.components.ItemAction} */
       let action = null;
       if (prior && prior.has(actionData._id)) {
         action = prior.get(actionData._id);
@@ -1125,6 +1126,7 @@ export class ItemPF extends ItemBasePF {
 
     for (const s of scriptCalls) {
       const sid = s._id;
+      /** @type {pf1.components.ItemScriptCall} */
       let script = null;
       if (prior && prior.has(sid)) {
         script = prior.get(sid);

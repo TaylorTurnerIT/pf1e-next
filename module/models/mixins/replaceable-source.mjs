@@ -21,16 +21,14 @@ export const ReplaceableSourceMixin = (Base) =>
 
       this.constructor.migrateData(source);
 
-      // Clear values not present in new data
-      // Does not do deep comparisons
+      // Modify update data to ensure old data is replaced in full.
       for (const [key, schema] of Object.entries(this.schema.fields)) {
         if (schema.readonly) continue;
+        // Trust recursive:false
         if (key in source) continue;
-        if (key in this._source) {
-          source[key] = undefined; // Delete syntax does not work here
-        }
+        // Reset otherwise missing data
+        if (key in this._source) source[key] = undefined; // Delete syntax does not work here
       }
-
-      return this.updateSource(source); // recursive:false,diff:false does not work here
+      return this.updateSource(source, { recursive: false });
     }
   };
