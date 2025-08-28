@@ -1,0 +1,34 @@
+_id: GS2jJQtdIw0TlCaD
+_key: '!items!GS2jJQtdIw0TlCaD'
+_stats:
+  coreVersion: '13.347'
+folder: pGyzJLKaPKlH2k5X
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+name: Deflection Aura
+system:
+  changes:
+    - _id: gZgYBwPd
+      formula: '2'
+      target: ac
+      type: deflection
+    - _id: ijNukA1y
+      formula: '2'
+      target: cmd
+      type: deflection
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants +[[2]] deflection bonus to AC and combat maneuver defense as per
+      @UUID[Compendium.pf1.class-abilities.Item.yDG7xVuH7oqWS4Mt].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '89'
+  subType: feat
+  tags:
+    - Domain Power
+type: buff

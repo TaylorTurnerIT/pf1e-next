@@ -1,0 +1,37 @@
+_id: VUSZRkECd6Qd1jGf
+_key: '!items!VUSZRkECd6Qd1jGf'
+_stats:
+  coreVersion: '13.347'
+folder: pGyzJLKaPKlH2k5X
+img: icons/commodities/stone/paver-tile-orange.webp
+name: Sheltering Walls
+system:
+  changes:
+    - _id: Ms9Qk1tt
+      formula: '2'
+      target: ac
+      type: untyped
+    - _id: ZLkltw3H
+      formula: '1'
+      target: ref
+      type: untyped
+  contextNotes:
+    - target: ac
+      text: +[[1]] when benefiting from cover
+    - target: ref
+      text: +[[1]] when benefiting from cover
+  description:
+    value: >-
+      <p>Grants +[[2]] to AC and +[[1]] to Reflex as under the effect of Cover
+      as per @UUID[Compendium.pf1.class-abilities.Item.jlGCqPjmgNH3lUXS].</p>
+  duration:
+    end: initiative
+    units: round
+    value: 1 + (floor(@item.level / 6))
+  sources:
+    - id: PZO9460
+      pages: '18'
+  subType: feat
+  tags:
+    - Domain Power
+type: buff

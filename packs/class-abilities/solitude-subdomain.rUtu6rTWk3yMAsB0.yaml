@@ -1,7 +1,7 @@
 _id: rUtu6rTWk3yMAsB0
 _key: '!items!rUtu6rTWk3yMAsB0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/ice_13.jpg
 name: Solitude Subdomain
 system:
@@ -9,21 +9,28 @@ system:
     classes:
       - Cleric
       - Inquisitor
+  changes:
+    - _id: GZkLw0KQ
+      formula: 1 + floor(@class.unlevel / 5)
+      target: allSavingThrows
+      type: resist
   description:
     value: >-
-      <p><b>Replacement Domain Spells</b>: </p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]{Silence}</li>
-
-      <li>4th—@UUID[Compendium.pf1.spells.viq93vkjaungdbul]{Detect Scrying}</li>
-
-      <li>5th—@UUID[Compendium.pf1.spells.82vi1xife3nlu8a0]{Mirage Arcana}</li>
-
-      <li>9th—@UUID[Compendium.pf1.spells.ngsn9j87t68uhysj]{Create Demiplane,
-      Greater}</li>
-
-      </ul>
+      <p><strong>Granted Powers</strong>: Your faith is your greatest source of
+      protection, and you can use that faith to defend others. In addition, you
+      receive a +1 resistance bonus on saving throws. This bonus increases by 1
+      for every 5 levels you possess.</p><p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz]{Protection}</p><h3>Domain
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.zx0lJIxpj8ZCDh97
+      inline=true]{Taboo
+      (Su)}</p><p>@Embed[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
+      inline=true]{Aura of Protection (Su)}</p><h3>Domain
+      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]</li><li>2nd—@UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]</li><li>4th—@UUID[Compendium.pf1.spells.viq93vkjaungdbul]</li><li>5th—@UUID[Compendium.pf1.spells.82vi1xife3nlu8a0]</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</li><li>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]</li><li>9th—@UUID[Compendium.pf1.spells.ngsn9j87t68uhysj]</li></ul>
+  sources:
+    - id: PZO9443
+      pages: '17'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Solitude Subdomain
 type: feat

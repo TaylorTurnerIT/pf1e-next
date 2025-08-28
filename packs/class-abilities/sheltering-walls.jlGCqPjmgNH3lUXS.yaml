@@ -1,13 +1,14 @@
 _id: jlGCqPjmgNH3lUXS
 _key: '!items!jlGCqPjmgNH3lUXS'
 _stats:
-  coreVersion: '13.346'
-img: systems/pf1/icons/skills/ice_09.jpg
+  coreVersion: '13.347'
+img: icons/commodities/stone/paver-tile-orange.webp
 name: Sheltering Walls
 system:
   abilityType: sp
   actions:
     - _id: vhxx11ok5sk0k65s
+      actionType: mwak
       activation:
         type: standard
         unchained:
@@ -16,14 +17,21 @@ system:
       duration:
         units: round
         value: 1 + (floor(@class.level / 6))
+      img: icons/commodities/stone/paver-tile-orange.webp
       name: Use
+      notes:
+        effect:
+          - >-
+            @Apply[Compendium.pf1.buffs.Item.VUSZRkECd6Qd1jGf;level=@class.unlevel]
       range:
         units: touch
       target:
         value: ally touched
+      touch: true
   associations:
     classes:
       - Cleric
+      - Inquisitor
   description:
     value: >-
       <p>As a standard action, you can touch an ally to summon a floating
@@ -33,12 +41,17 @@ system:
       provoking attacks of opportunity. If the ally benefits from any other form
       of cover against an attack, the bonuses to AC and on Reflex saving throws
       increase by 1. You can use this power a number of times per day equal to 3
-      + your Wisdom modifier.</p>
-
-      <p>This pwoer replaces the Resistant Touch power of the Protection
-      Domain.</p>
+      + your Wisdom modifier.</p><p>This power replaces the
+      @UUID[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI] power of the
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p>
+  sources:
+    - id: PZO9460
+      pages: '18'
   subType: classFeat
   tag: shelteringWalls
+  tags:
+    - Domain Power
+    - Fortifications Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -1,9 +1,9 @@
 _id: zx0lJIxpj8ZCDh97
 _key: '!items!zx0lJIxpj8ZCDh97'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/affliction_23.jpg
-name: Taboo
+name: Taboo (Domain Power)
 system:
   abilityType: su
   actions:
@@ -16,6 +16,10 @@ system:
         units: minute
         value: '1'
       name: Use
+      notes:
+        effect:
+          - >-
+            @Apply[Compendium.pf1.buffs.Item.Bw3S5PgpZWRrUqRD;level=@class.unlevel]
       range:
         units: touch
       target:
@@ -23,7 +27,11 @@ system:
   associations:
     classes:
       - Cleric
+      - Inquisitor
   description:
+    instructions: >-
+      <p>Deactivate the <em>Solitude Subdomain</em> class feature while the
+      debuff is active.</p>
     value: >-
       <p>When a creature touches you or strikes you with a melee attack, you can
       activate this power as an immediate action. That creature takes a –1
@@ -31,12 +39,18 @@ system:
       every 5 levels you possess. When you use this ability, you lose your
       resistance bonus granted by the Protection domain for 1 minute. You can
       use this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p>
-
-      <p>This power replaces the Resistant Touch power of the Protection
-      Domain.</p>
+      modifier.</p><p>This power replaces the
+      @UUID[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI]{Resistant
+      Touch} power of the
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p>
+  sources:
+    - id: PZO9443
+      pages: '17'
   subType: classFeat
   tag: taboo
+  tags:
+    - Domain Power
+    - Solitude Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -1,21 +1,27 @@
 _id: yDG7xVuH7oqWS4Mt
 _key: '!items!yDG7xVuH7oqWS4Mt'
 _stats:
-  coreVersion: '13.346'
-img: systems/pf1/icons/skills/red_16.jpg
+  coreVersion: '13.347'
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Deflection Aura
 system:
   abilityType: su
   actions:
     - _id: ifkxen2416u3hzsa
       activation:
-        type: swift
+        type: standard
         unchained:
+          cost: 2
           type: action
       duration:
         units: round
-        value: '1'
+        value: '@class.level'
+      img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
       name: Use
+      notes:
+        effect:
+          - >-
+            @Apply[Compendium.pf1.buffs.Item.GS2jJQtdIw0TlCaD;level=@class.unlevel]
       range:
         units: ft
         value: '20'
@@ -24,17 +30,26 @@ system:
   associations:
     classes:
       - Cleric
+      - Inquisitor
   description:
     value: >-
       <p>Once each day, you can emit a 20-foot aura for a number of rounds equal
       to your cleric level. Allies within the aura gain a +2 deflection bonus to
-      AC and combat maneuver defense.</p>
-
-      <p>This power replaces the Resistant Touch power of the Protection
-      Domain.</p>
+      AC and combat maneuver defense.</p><p>This power replaces the
+      @UUID[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI] power of the
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.GS2jJQtdIw0TlCaD
+  sources:
+    - id: PZO1115
+      pages: '89'
   subType: classFeat
-  tag: deflectionAura
+  tags:
+    - Domain Power
+    - Defense Subdomain
   uses:
-    maxFormula: '@class.unlevel'
+    maxFormula: '1'
     per: day
+    value: 0
 type: feat

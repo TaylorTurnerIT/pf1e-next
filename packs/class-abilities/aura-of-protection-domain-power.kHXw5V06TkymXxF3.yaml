@@ -1,7 +1,7 @@
 _id: kHXw5V06TkymXxF3
 _key: '!items!kHXw5V06TkymXxF3'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/ice_13.jpg
 name: Aura of Protection (Domain Power)
 system:
@@ -15,12 +15,16 @@ system:
           type: action
       description: >-
         <p>+[[1 + floor((@class.level-8) / 4)]] deflection bonus to AC and
-        resistance [[5 + floor(@class.level / 14)]] against all elements (acid,
-        cold, electricity, fire, and sonic)</p>
+        resistance [[5 + (floor(@class.level / 14) * 5)]] against all elements
+        (acid, cold, electricity, fire, and sonic)</p>
       duration:
         units: round
         value: '1'
       name: Use
+      notes:
+        effect:
+          - >-
+            @Apply[Compendium.pf1.buffs.Item.7ReQuzKvSVUtwuC9;level=@class.unlevel]
       range:
         units: ft
         value: '30'
@@ -39,6 +43,9 @@ system:
       increases by +1 for every four cleric levels you possess beyond 8th. At
       14th level, the resistance against all elements increases to 10. These
       rounds do not need to be consecutive.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.7ReQuzKvSVUtwuC9
   sources:
     - id: PZO1110
       pages: '46'
@@ -47,6 +54,9 @@ system:
   tags:
     - Domain Power
     - Protection Domain
+    - Defense Subdomain
+    - Fortifications Subdomain
+    - Solitude Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

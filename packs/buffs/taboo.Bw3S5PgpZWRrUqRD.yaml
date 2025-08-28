@@ -1,0 +1,30 @@
+_id: Bw3S5PgpZWRrUqRD
+_key: '!items!Bw3S5PgpZWRrUqRD'
+_stats:
+  coreVersion: '13.347'
+folder: pGyzJLKaPKlH2k5X
+img: systems/pf1/icons/skills/affliction_23.jpg
+name: Taboo
+system:
+  changes:
+    - _id: iZHaOJ8E
+      formula: '-(1 + floor(@item.level / 5))'
+      target: allSavingThrows
+      type: untyped
+  description:
+    value: >-
+      <p>Applies -[[(1 + floor(@item.unlevel / 5))]] penalty to saving throws as
+      per @UUID[Compendium.pf1.class-abilities.Item.zx0lJIxpj8ZCDh97]{Taboo
+      (Domain Power)}</p>
+  duration:
+    end: turnStart
+    units: minute
+    value: '1'
+  level: 1
+  sources:
+    - id: PZO9443
+      pages: '17'
+  subType: feat
+  tags:
+    - Domain Power
+type: buff

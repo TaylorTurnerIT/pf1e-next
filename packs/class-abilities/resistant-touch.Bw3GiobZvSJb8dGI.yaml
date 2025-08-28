@@ -1,32 +1,42 @@
 _id: Bw3GiobZvSJb8dGI
 _key: '!items!Bw3GiobZvSJb8dGI'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/shadow_21.jpg
 name: Resistant Touch
 system:
   abilityType: sp
   actions:
     - _id: e4x7tfc4vbdkz0g2
+      ability:
+        attack: _default
+      actionType: mwak
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      description: <p>+[[1 + floor(@class.level / 5)]] resistance bonus to ally touched</p>
       duration:
         units: minute
         value: '1'
       name: Use
+      notes:
+        effect:
+          - >-
+            @Apply[Compendium.pf1.buffs.Item.4gSZu1v9lw3vAD56;level=@class.unlevel]
       range:
         units: touch
       target:
         value: ally touched
+      touch: true
   associations:
     classes:
       - Cleric
       - Inquisitor
   description:
+    instructions: >-
+      <p>Deactivate your choosen domain while you grant your resistance bonus to
+      someone else.</p>
     value: >-
       <p>As a standard action, you can touch an ally to grant him your
       resistance bonus for 1 minute. When you use this ability, you lose your
@@ -41,6 +51,7 @@ system:
   tags:
     - Domain Power
     - Protection Domain
+    - Purity Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day
