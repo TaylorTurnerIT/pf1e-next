@@ -429,7 +429,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
 
-    const entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
+    let entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
+    entries = entries.flat();
 
     // Sort. Does this accomplish anything actually?
     const collator = pf1.utils.i18n.sortCollator;
