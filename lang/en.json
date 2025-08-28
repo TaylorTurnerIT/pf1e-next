@@ -3239,7 +3239,8 @@
         "Resisted": "Against",
         "NoResistanceEntries": "No resistance entries.",
         "ResistancePlaceholder": "Enter resistance entry",
-        "ResistanceHint": "Individual damage types that bypass this reduction"
+        "ResistanceHint": "Individual damage types that bypass this reduction",
+        "ResistanceCustom": "Custom type"
       },
       "ChangeEditor": {
         "Label": "Change Editor",

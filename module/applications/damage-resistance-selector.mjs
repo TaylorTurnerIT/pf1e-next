@@ -94,7 +94,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
      */
     this.originalEntries = resistances;
     this.entries = resistances.map((e) => {
-      e.names = e.types.map((t) => damages[t] || t);
+      e.names = e.types.map((t) => ({ label: damages[t] || t, custom: !damages[t] }));
       return e;
     });
   }
@@ -129,6 +129,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (partId === "form") {
       rv.damages = this.damages;
       rv.isDR = this.isDR;
+
+      if (!this.isDR) {
+        rv.entries = this.entries.map((e) => {
+          e.type = e.types[0];
+          e.name = e.names?.[0];
+
+          return e;
+        });
+      }
     }
 
     return rv;
@@ -188,7 +197,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    */
   _getNewEntry(event) {
     return {
-      amount: 0,
+      formula: "",
       types: [],
     };
   }
@@ -227,6 +236,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
         signal: this.#controller.signal,
       });
       input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
+      input.addEventListener("pointerleave", this._processTypeInput.bind(this), { signal: this.#controller.signal });
     });
   }
 
@@ -238,7 +248,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
   }
 
   /**
-   * The event handler for custom field input.
+   * The event handler for custom data.
    *
    * @internal
    * @param {Event} event         The originating input event
@@ -268,7 +278,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     // If we didn't change anything, don't do anything
     if (!isUpdated) return;
     this.entries[index].types = Array.from(new Set(this.entries[index].types));
-    this.entries[index].names = this.entries[index].types.map((t) => this.damages[t] || t);
+    this.entries[index].names = this.entries[index].types.map((t) => ({
+      label: this.damages[t] || t,
+      custom: !this.damages[t],
+    }));
 
     // ER has a different presentation, so we only re-render the DR entries.
     if (!this.isDR) return;
@@ -279,13 +292,17 @@ export class DamageResistanceSelector extends AbstractListSelector {
   _processTypeInput(event) {
     const target = event.target;
     const value = target.value.trim();
+    if (!value) return;
     const index = parseInt(target.closest("tr.resistance").dataset.index);
 
     if (this.isDR) this.entries[index].types.push(value);
     else this.entries[index].types = [value];
 
     this.entries[index].types = Array.from(new Set(this.entries[index].types.filter((t) => t)));
-    this.entries[index].names = this.entries[index].types.map((t) => this.damages[t] || t);
+    this.entries[index].names = this.entries[index].types.map((t) => ({
+      label: this.damages[t] || t,
+      custom: !this.damages[t],
+    }));
 
     this.render();
     if (this.isDR) target.value = ""; // Clear the input after adding
@@ -367,8 +384,19 @@ export class DamageResistanceSelector extends AbstractListSelector {
    */
   async _onChangeForm(formConfig, event) {
     const target = event.target;
+    const value = target.value.trim();
 
-    if (!target.matches("input.resistance-list")) {
+    if (!target.matches("input.resistance-list") || this.damages[value]) {
+      this._onResistanceChange(event);
+    } else if (value) {
+      // Attempt to find the damage type id using the input as a value (like "Cold" vs "cold")
+      const ivalue = value.toLowerCase().trim();
+      for (const [id, label] of Object.entries(this.damages)) {
+        if (value === label.toLowerCase()) {
+          target.value = id;
+          break;
+        }
+      }
       this._onResistanceChange(event);
     }
 
@@ -405,7 +433,12 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     this.entries[index].types = Array.from(new Set(this.entries[index].types.filter((t) => t)));
-    this.entries[index].names = this.entries[index].types.map((t) => this.damages[t] || t);
+    this.entries[index].names = this.entries[index].types.map((t) => ({
+      label: this.damages[t] || t,
+      custom: !this.damages[t],
+    }));
+
+    this.render();
   }
 
   /* -------------------------------------------- */
@@ -421,8 +454,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const updateData = {};
 
     const valueEntries = this.entries.map((value) => {
-      delete value.names; // Remove names as they are not needed in the update data
-      return value;
+      return { formula: value.formula, types: value.types };
     });
 
     updateData[this.attribute] = valueEntries;

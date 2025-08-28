@@ -57,5 +57,32 @@
 
   .resistance-list {
     width: 100%;
+    line-height: inherit;
+  }
+
+  .resistance-input-container {
+    position: relative;
+
+    i {
+      position: absolute;
+      top: 0.7rem;
+      right: 1.8rem;
+      opacity: 0.5;
+      color: var(--pf1-v2-text);
+    }
+
+    &:hover i,
+    &:focus i {
+      opacity: 1;
+    }
+  }
+
+  .resistance-hint {
+    font-family: var(--pf1-v2-font-h);
+    font-size: var(--font-size-12);
+    font-weight: bold;
+    color: var(--pf1-v2-text-muted);
+    display: block;
+    text-align: center;
   }
 }

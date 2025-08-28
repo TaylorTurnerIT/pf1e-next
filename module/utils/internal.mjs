@@ -377,9 +377,10 @@ export function getTemplateTypes() {
 export function parseResistances(res, resistanceType) {
   if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
 
-  const getTypeName = (typeId) =>
-    pf1.registry.damageTypes.get(typeId)?.name ??
-    pf1.registry.materials.get(typeId)?.name ??
+  // Get type or label
+  const getType = (typeId) =>
+    pf1.registry.damageTypes.get(typeId) ??
+    pf1.registry.materials.get(typeId) ??
     pf1.config.damageResistances[typeId] ??
     typeId;
 
@@ -388,7 +389,13 @@ export function parseResistances(res, resistanceType) {
     res.forEach((entry, counter) => {
       const res = "amount" in entry ? entry : { formula: entry.formula, types: entry.types?.filter((t) => t) ?? [] };
       result[`${counter + 1}`] = formatResistanceEntry(
-        { amount: res.amount, types: res.types.map((t) => getTypeName(t)) },
+        {
+          amount: res.amount,
+          types: res.types.map((t) => {
+            const type = getType(t);
+            return type.shortName ?? type.name ?? type;
+          }),
+        },
         resistanceType
       );
     });

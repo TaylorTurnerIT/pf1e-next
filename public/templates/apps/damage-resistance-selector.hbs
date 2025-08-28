@@ -38,7 +38,10 @@
             {{#each names}}
               <li class="resistance-tag" data-index="{{@index}}">
                 <a data-action="deleteTag">
-                  <span>{{this}}</span>
+                  <span>{{label}}</span>
+                  {{#if custom}}
+                    <i class="fa-solid fa-asterisk" inert></i>
+                  {{/if}}
                   <i class="fa-solid fa-delete-left" inert></i>
                 </a>
               </li>
@@ -48,7 +51,12 @@
           </ul>
           <input type="text" list="resistance-options" class="resistance-list" data-index="dr" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
         {{else}}
-          <input type="text" list="resistance-options" class="resistance-list" value="{{types.[0]}}" data-index="er" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+        <div class="resistance-input-container">
+          <input type="text" list="resistance-options" class="resistance-list" value="{{type}}" data-index="er" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+          {{#if name.custom}}
+            <i class="fa-solid fa-asterisk"></i>
+          {{/if}}
+        </div>
         {{/if}}
         </td>
         <td class="entry-control">
@@ -63,4 +71,5 @@
   {{#if editable}}
   <div class="add-entry"><a data-action="addEntry"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEntry"}}</a></div>
   {{/if}}
+  <label class="resistance-hint"><i class="fa-solid fa-asterisk"></i> {{localize "PF1.Application.DamageResistanceSelector.ResistanceCustom"}}</label>
 </section>
