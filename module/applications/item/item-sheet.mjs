@@ -1881,12 +1881,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   static _onMaterialSelector(event, target) {
     event.preventDefault();
 
-    //const isEquipment = this.item.type === "equipment";
+    const name = target.dataset.for;
+
     const itemData = this.item.toObject();
-    const material = foundry.utils.getProperty(itemData, options.name);
-    //const material = isEquipment ? itemData.armor?.material : itemData.material;
+    const material = foundry.utils.getProperty(itemData, name);
+
     const options = {
-      name: target.dataset.for,
+      name,
       baseMaterial: material?.base,
       normalMaterial: material?.normal,
       addonMaterials: new Set(material?.addon),
