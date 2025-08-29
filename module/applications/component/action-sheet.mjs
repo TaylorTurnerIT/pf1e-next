@@ -762,14 +762,14 @@ export class ItemActionSheet extends FormApplication {
     const damageEl = target.closest(".damage[data-key]");
     const { key: path } = damageEl.dataset;
 
+    const damageParts = foundry.utils.getProperty(this.action.toObject(), path) ?? [];
+    if (!damageParts.length) throw new Error("No parts found to delete!");
+
     // Damage part
     const partEl = target.closest(".damage-part[data-index]");
     const index = parseInt(partEl.dataset.index);
     if (!(Number.isFinite(index) && index >= 0 && index < damageParts.length))
       throw new Error(`Damage part index out of range: ${index}`);
-
-    const damageParts = foundry.utils.getProperty(this.action.toObject(), path) ?? [];
-    if (!damageParts.length) throw new Error("No parts found to delete!");
 
     damageParts.splice(index, 1);
     const updateData = { [path]: damageParts };
@@ -788,12 +788,13 @@ export class ItemActionSheet extends FormApplication {
     event.preventDefault();
 
     // Check for normal damage part
-    const actionDamagePartEl = target.closest(".damage-part[data-damage-part]");
+    const actionDamagePartEl = target.closest(".damage-part[data-index]");
     if (actionDamagePartEl) {
-      const damageIndex = Number(actionDamagePartEl.dataset.damagePart);
+      const damageIndex = Number(actionDamagePartEl.dataset.index);
       const damagePart = target.closest(".damage[data-key]").dataset.key;
       const parts = foundry.utils.getProperty(this.action, damagePart);
-      if (damageIndex >= parts.length || damageIndex < 0) throw new Error(`Invalid damage part index: ${damageIndex}`);
+      if (!Number.isFinite(damageIndex) || damageIndex >= parts.length || damageIndex < 0)
+        throw new Error(`Invalid damage part index: ${damageIndex}`);
       if (!damagePart) throw new Error("Missing damage part data path!");
 
       const app = new pf1.applications.DamageTypeSelector(
