@@ -1,19 +1,19 @@
 {{!-- Conditionals --}}
-<ol class="conditionals form-group">
+<ol class="conditionals">
   {{#each conditionals}}
   <li class="conditional" data-conditional="{{_id}}">
     {{! Label }}
-    <div class="flexrow" data-conditional="{{_id}}">
+    <div class="flexrow conditional-header" data-conditional="{{_id}}">
       <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="conditionals.{{@key}}.default" {{checked default}}>
       <input class="conditional-name" type="text" name="conditionals.{{@key}}.name" value="{{name}}"
         placeholder="{{localize "PF1.Name"}}" required>
 
       {{! Delete Conditional}}
-      <a class="delete-conditional conditional-control delete-conditional" data-action="removeConditional"><i class="fa-solid fa-trash" inert></i></a>
+      <a class="delete-conditional conditional-control delete-conditional" data-action="removeConditional"><i class="fa-solid fa-trash fa-fw" inert></i></a>
     </div>
 
     {{! Modifiers }}
-    <ol class="conditionals form-group">
+    <ol class="modifiers">
       {{#each modifiers}}
       <li class="conditional-modifier flexrow" data-conditional="{{../_id}}" data-modifier="{{_id}}">
         <input class="conditional-formula formula" type="text" name="conditionals.{{@../key}}.modifiers.{{@key}}.formula" value="{{formula}}"
@@ -62,13 +62,13 @@
         {{/unless}}
 
         {{! Delete Modifier }}
-        <a class="conditional-control delete-conditional-modifier" data-action="removeConditionalModifier"><i class="fa-solid fa-trash" inert></i></a>
+        <a class="conditional-control delete-conditional-modifier" data-action="removeConditionalModifier"><i class="fa-solid fa-trash fa-fw" inert></i></a>
       </li>
       {{/each}}
 
       {{! Add Effect }}
       {{#if @root.hasConditionalTargets}}
-      <li class="flexrow"><a class="conditional-control add-conditional-modifier" data-action="addConditionalModifier"><i class="fa-solid fa-plus" inert></i> {{localize "PF1.AddEffect"}}</a></li>
+      <li class="flexrow"><a class="conditional-control add-conditional-modifier" data-action="addConditionalModifier"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEffect"}}</a></li>
       {{else}}
       <li class="info"><i class="fa-solid fa-circle-info" inert></i> {{localize "PF1.Warning.NoConditionalTargetOptions"}}</li>
       {{/if}}
@@ -77,5 +77,5 @@
   {{/each}}
 
   {{! Add Conditional }}
-  <li class="conditional flexrow"><a class="conditional-control add-conditional" data-action="addConditional"><i class="fa-solid fa-plus" inert></i> {{localize "PF1.AddConditional"}}</a></li>
+  <li class="conditional flexrow"><a class="conditional-control add-conditional" data-action="addConditional"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddConditional"}}</a></li>
 </ol>
