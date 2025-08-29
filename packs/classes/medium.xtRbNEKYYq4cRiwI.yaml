@@ -1,10 +1,11 @@
 _id: xtRbNEKYYq4cRiwI
 _key: '!items!xtRbNEKYYq4cRiwI'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/blue_37.jpg
 name: Medium
 system:
+  alignment: ''
   armorProf:
     - lgt
     - med
@@ -13,6 +14,7 @@ system:
     ability: cha
     cantrips: true
     domain: 0
+    offset: null
     progression: low
     spells: psychic
     type: spontaneous
@@ -35,6 +37,7 @@ system:
     - sen
     - spl
     - umd
+  customHD: ''
   description:
     value: >-
       <p>Mediums channel spirits into themselves, using their own bodies as
@@ -56,9 +59,9 @@ system:
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.qbSK19Ledw51GIJO
       - level: 2
-        uuid: Compendium.pf1.class-abilities.Item.0aMIOpu0ZbBvQpao
+        uuid: Compendium.pf1.class-abilities.Item.wNCdfdUHynq6gigh
       - level: 2
-        uuid: Compendium.pf1.class-abilities.Item.zx0lJIxpj8ZCDh97
+        uuid: Compendium.pf1.class-abilities.Item.0aMIOpu0ZbBvQpao
       - level: 3
         uuid: Compendium.pf1.class-abilities.Item.ik9VVXE4jfndGa7f
       - level: 5

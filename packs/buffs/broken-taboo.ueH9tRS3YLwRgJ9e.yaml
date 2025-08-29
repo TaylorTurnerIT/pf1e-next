@@ -1,0 +1,36 @@
+_id: ueH9tRS3YLwRgJ9e
+_key: '!items!ueH9tRS3YLwRgJ9e'
+_stats:
+  coreVersion: '13.347'
+folder: 8SCL6FyTrBfYtua6
+img: icons/magic/unholy/strike-body-life-soul-purple.webp
+name: Broken Taboo
+system:
+  changes:
+    - _id: jgeuDhEj
+      formula: '-2'
+      target: attack
+      type: untyped
+    - _id: 5H96suyQ
+      formula: '-2'
+      target: damage
+      type: untyped
+    - _id: dBzXqnMX
+      formula: '-2'
+      target: allChecks
+      type: untyped
+    - _id: AKFVQdbJ
+      formula: '-2'
+      target: skills
+      type: untyped
+  description:
+    value: >-
+      <p>Applies [[-2]] penalty on attack rolls, damage rolls, ability checks,
+      skill checks, and saving throws as per
+      @UUID[Compendium.pf1.class-abilities.Item.wNCdfdUHynq6gigh]{Taboo} class
+      feature.</p>
+  sources:
+    - id: PZO1132
+      pages: '30'
+  subType: feat
+type: buff
