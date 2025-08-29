@@ -1,0 +1,30 @@
+_id: p8gZ2WaceSCWT4LK
+_key: '!items!p8gZ2WaceSCWT4LK'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp
+name: Resist Energy (Electricity)
+system:
+  description:
+    instructions: >-
+      <p>Set item level to caster level and adjust duration if used for communal
+      version of the spell.</p>
+    value: >-
+      <p>Grants [[10 * (1 + clamp(ceil((@item.level - 3) / 4), 0, 2))]]
+      resistance against electricity as per
+      @UUID[Compendium.pf1.spells.Item.tkjnm3lw7ni82tag]{Resist Energy}</p>
+  duration:
+    end: initiative
+    units: minute
+    value: 10 * @item.level
+  eres:
+    - formula: 10 * (1 + clamp(ceil((@item.level - 3) / 4), 0, 2))
+      types:
+        - electric
+  level: 3
+  sources:
+    - id: PZO1110
+      pages: '334'
+  subType: spell
+type: buff
