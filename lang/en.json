@@ -3179,9 +3179,9 @@
           "PerShift": "Hours per Shift",
           "None": "No watches",
           "Length": "Watch Length",
-          "NoneHint": "No-one is keeping watch.",
+          "NoneHint": "No-one keeps watch.",
           "Solo": "Solo",
-          "SoloHint": "Singular person stands watch.",
+          "SoloHint": "Singular person stands watch at a time.",
           "Duo": "Duo",
           "DuoHint": "Two people stand watch simultaneously.<br>Requires at least 4 people."
         }

@@ -6,17 +6,31 @@ const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
  * Party Rest Configuration Dialog
  */
 export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @type {AbortController} */
+  #controller;
+
+  #resolve;
+  #promise;
+  get promise() {
+    return this.#promise;
+  }
+
   constructor(config, options) {
     super(options);
+
+    const { resolve, promise } = Promise.withResolvers();
+    this.#resolve = resolve;
+    this.#promise = promise;
 
     config.hours ??= null;
     this.restConfig = config;
 
-    this.constructor._prepareActors(config);
+    this.constructor._initializeActors(config);
 
     this.constructor._calculateHours(config, config.hours === null);
   }
 
+  /** @override */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -26,7 +40,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     },
     classes: ["pf1-v2", "party-rest", "standard-form"],
     window: {
-      title: "PF1.Application.XPDistributor.Title",
+      icon: "fa-solid fa-bed",
+      title: "PF1.Application.PartyRest.Title",
       minimizable: false,
       resizable: true,
     },
@@ -40,6 +55,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     },
   };
 
+  /** @type {override} */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/party-rest.hbs",
@@ -49,31 +65,58 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     },
   };
 
-  static _prepareActors(config) {
-    const { longTermCare, restoreHealth, restoreUses, restOptions } = config;
+  /**
+   * Prepare actors
+   *
+   * @param {object} config
+   */
+  static _initializeActors(config) {
+    // Initialize rest data for actors
+    // Use map to ensure no actor is listed twice
+    const actors = new Map(
+      config.actors
+        .map((a) => this._initializeActor(a, config))
+        .filter((a) => !!a)
+        .map((a) => [a.uuid, a])
+    );
 
-    config.actors = config.actors
-      .map((a) => {
-        if (["haunt", "vehicle", "trap"].includes(a.type)) return null;
-
-        const conscious = this._isConscious(a);
-        return {
-          name: a.token?.name || a.name,
-          img: a.token?.img || a.prototypeToken?.texture?.src || a.img,
-          uuid: a.uuid,
-          conscious,
-          watch: conscious,
-          options: {
-            ...restOptions,
-            longTermCare,
-            restoreHealth,
-            restoreUses,
-          },
-        };
-      })
-      .filter((a) => !!a);
+    config.actors = [...actors.values()];
   }
 
+  /**
+   * Prepare actor data
+   *
+   * @param {Actor} actor
+   * @param {object} config
+   * @returns {object|null}
+   */
+  static _initializeActor(actor, config) {
+    if (["haunt", "vehicle", "trap"].includes(actor.type)) return null;
+
+    const { longTermCare, restoreHealth, restoreUses, restOptions } = config;
+
+    const conscious = this._isConscious(actor);
+    return {
+      name: actor.token?.name || actor.name,
+      img: actor.token?.img || actor.prototypeToken?.texture?.src || actor.img,
+      uuid: actor.uuid,
+      conscious,
+      watch: conscious,
+      options: {
+        ...restOptions,
+        longTermCare,
+        restoreHealth,
+        restoreUses,
+      },
+    };
+  }
+
+  /**
+   * Check if actor is conscious.
+   *
+   * @param {Actor} actor
+   * @returns {boolean}
+   */
   static _isConscious(actor) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
@@ -93,6 +136,12 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     }
   }
 
+  /**
+   * Calculate watch time
+   *
+   * @param {object} config
+   * @param {boolean} updateTime
+   */
   static _calculateHours(config, updateTime = true) {
     const nowatch = config.watches === "none";
     const duo = config.watches === "duo";
@@ -124,10 +173,6 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     if (!config.duo && duo) config.watches = "solo";
   }
 
-  get title() {
-    return game.i18n.localize("PF1.Application.PartyRest.Title");
-  }
-
   /** @override */
   _prepareContext() {
     const config = this.restConfig;
@@ -146,6 +191,55 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     };
   }
 
+  /** @override */
+  _onRender() {
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
+    /** @type {HTMLElement} */
+    const content = this.element.querySelector(".window-content");
+    content.addEventListener("drop", this._onDrop.bind(this), { signal: this.#controller.signal }, { passive: true });
+  }
+
+  /**
+   * DragEvent drop handler
+   *
+   * @param {DragEvent} event - Drag event
+   * @throws {Error} - On invalid drop data
+   */
+  async _onDrop(event) {
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+
+    const { type, uuid } = data;
+    if (type !== "Actor") throw new Error(`Received invalid drop data type: ${type}`);
+
+    const actor = await fromUuid(uuid);
+    this._addActor(actor);
+  }
+
+  /**
+   * Add Actor
+   *
+   * @internal
+   * @param {Actor} actor
+   * @throws {Error} - If either unsupported actor or duplicate actor is given.
+   */
+  async _addActor(actor) {
+    const config = this.restConfig;
+
+    const uuid = actor.uuid;
+    if (config.actors.some((a) => a.uuid === uuid)) throw new Error("Duplicate actor added!");
+
+    const info = this.constructor._initializeActor(actor, config);
+    if (!info) throw new Error(`Received invalid actor: ${actor.name} [${actor.uuid}]`);
+
+    config.actors.push(info);
+
+    this.constructor._calculateHours(config);
+
+    this.render({ parts: ["form"] });
+  }
+
   /**
    * Toggle rest category for all participants.
    *
@@ -158,14 +252,15 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     const toggle = el.dataset.toggle;
     const isWatch = toggle === "watch";
     const state = config.actors.some((a) => (isWatch ? !a.watch : !a.options[toggle]));
-    config.actors.forEach((a) => {
+
+    for (const a of config.actors) {
       if (isWatch) a.watch = state;
       else a.options[toggle] = state;
-    });
+    }
 
     if (isWatch) this.constructor._calculateHours(config);
 
-    this.render();
+    this.render({ parts: ["form"] });
   }
 
   /**
@@ -200,7 +295,9 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     } else {
       config.cancelled = true;
     }
-    this.resolve(config);
+
+    this.#resolve(config);
+
     this.close();
   }
 
@@ -246,15 +343,17 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
 
     this.constructor._calculateHours(config, event.target.name !== "hours");
 
-    if (event.pf1NoRender !== true) this.render();
+    if (event.pf1NoRender !== true) this.render({ parts: ["form"] });
   }
 
-  /**
-   * @override
-   */
-  close(...args) {
-    super.close(...args);
-    this.resolve(null);
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+    this.#controller = null;
+
+    this.#resolve(null);
   }
 
   /**
@@ -277,7 +376,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   } = {}) {
     const config = { actors, hours, restoreUses, restoreHealth, longTermCare, restOptions, watches };
 
-    this._prepareActors(config);
+    this._initializeActors(config);
 
     this._calculateHours(config, hours === undefined);
 
@@ -286,12 +385,16 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     return config;
   }
 
+  /**
+   * Open Dialog
+   *
+   * @param {object} options - App options
+   * @returns {Promise<object|null>} - Used configuration for rest or null if cancelled.
+   */
   static async open(options) {
-    return new Promise((resolve) => {
-      const rd = new PartyRestConfig(options);
-      rd.resolve = resolve;
-      rd.render(true, { focus: true });
-    });
+    const rd = new PartyRestConfig(options);
+    rd.render(true);
+    return rd.promise;
   }
 }
 

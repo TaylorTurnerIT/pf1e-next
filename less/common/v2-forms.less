@@ -1,7 +1,6 @@
 .application.pf1-v2 {
   .window-content {
     input[type="checkbox"] {
-
       // TODO: replace --pf1-v2-checkbox-background with --checkbox-background-color
       &::before {
         color: var(--pf1-v2-checkbox-background);
@@ -46,7 +45,8 @@
       }
     }
 
-    :is(input[type="text"],
+    :is(
+      input[type="text"],
       input[type="number"],
       input[type="password"],
       input[type="date"],
@@ -54,7 +54,8 @@
       input[type="search"],
       input[type="url"],
       select,
-      textarea) {
+      textarea
+    ) {
       background: var(--pf1-v2-background-input);
       border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
       border-radius: var(--pf1-v2-border-radius);
@@ -84,14 +85,16 @@
       }
     }
 
-      // <select> is always read-only (in chrome?), so the following is separate from above
-    :is(input[type="text"],
+    // <select> is always read-only (in chrome?), so the following is separate from above
+    :is(
+      input[type="text"],
       input[type="number"],
       input[type="password"],
       input[type="date"],
       input[type="time"],
       input[type="search"],
-      textarea) {
+      textarea
+    ) {
       &:is(:read-only) {
         background: var(--pf1-v2-background-fade-15);
         border-color: transparent;
@@ -113,7 +116,7 @@
       --range-thumb-background-color: var(--pf1-v2-background-primary);
       --range-thumb-border-color: transparent;
 
-      +.range-value {
+      + .range-value {
         border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-muted);
       }
     }
@@ -136,7 +139,9 @@
       border-radius: var(--pf1-v2-border-radius);
       cursor: pointer;
       padding: 0 0.5rem;
-      transition: background-color 0.5s, border-color 0.5s;
+      transition:
+        background-color 0.5s,
+        border-color 0.5s;
 
       &:is(:active, :focus) {
         border-color: var(--pf1-v2-border-primary);
@@ -161,11 +166,10 @@
     .entry-control button.icon-button {
       padding: 0.5rem;
 
-      >i {
+      > i {
         margin-right: unset;
       }
     }
-
 
     .radio {
       display: flex;
@@ -180,13 +184,14 @@
       input {
         display: none;
 
-        &:checked+label {
+        &:checked + label {
           background-color: var(--pf1-v2-checkbox-background);
           color: var(--pf1-v2-checkbox-color);
         }
 
-        &:disabled+label {
+        &:disabled + label {
           color: var(--pf1-v2-text-muted);
+          cursor: initial;
         }
       }
 
