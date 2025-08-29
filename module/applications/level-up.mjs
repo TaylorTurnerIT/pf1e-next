@@ -375,6 +375,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
+   * Increase level of a class
+   *
+   * @public
    * @param {Actor} actor - Owning actor
    * @param {Item} item - Class item
    * @param {object} [options={}] - Additional options
@@ -391,6 +394,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
+   * Add class to actor
+   *
    * @param {Actor} actor - Owning actor
    * @param {object} itemData - Class item data
    * @param {object} [options={}] - Additional options
@@ -584,6 +589,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Sync visible data to internal handling.
    *
+   * @private
+   * @this {LevelUpForm}
    * @param {Event} event
    * @param {HTMLFormElement} form
    * @param {FormDataExtended} formData
@@ -596,7 +603,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     foundry.utils.mergeObject(this.levelUp, formData);
 
     if (mhp !== this.levelUp.health.manual) {
-      this._prepareHealthData();
+      this._setHealth();
     }
   }
 
@@ -787,7 +794,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @protected
+   * Open Item Sheet
+   *
+   * @private
+   * @this {LevelUpForm}
    * @param {PointerEvent} event
    * @param {HTMLElement} button
    */
@@ -799,6 +809,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
+   * Adjust Ability Score
+   *
+   * @private
    * @this {LevelUpForm}
    * @param {PointerEvent} event
    * @param {HTMLElement} button
@@ -992,7 +1005,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Commit level-up
    *
-   * @internal
+   * @private
+   * @this {LevelUpForm}
    * @param {Event} event
    */
   static async _onCommit(event) {
@@ -1116,6 +1130,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.close();
   }
 
+  /**
+   * Skip wizard
+   *
+   * @private
+   * @this {LevelUpForm}
+   * @param {PointerEvent} event
+   */
   static async _onSkip(event) {
     event.preventDefault();
 

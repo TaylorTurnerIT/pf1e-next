@@ -55,11 +55,18 @@ form.application.pf1-v2.level-up {
       background-color: var(--header-background);
     }
 
-    h3 {
+    :is(h3, h4) {
       font-family: inherit;
+      font-variant: small-caps;
+    }
+
+    h3 {
       font-size: var(--font-size-16);
-      font-variant: normal;
       margin: 0 0 3px;
+    }
+
+    h4 {
+      font-size: var(--font-size-15);
     }
 
     ul.choices {
@@ -105,6 +112,10 @@ form.application.pf1-v2.level-up {
             }
 
             input {
+              flex: 2;
+            }
+
+            > .form-fields {
               flex: 2;
             }
           }

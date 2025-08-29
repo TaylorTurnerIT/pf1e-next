@@ -38,7 +38,7 @@
   </div>
 
   <div class="health">
-    <h3>{{localize "PF1.LevelUp.Health.Label"}}</h3>
+    <h4>{{localize "PF1.LevelUp.Health.Label"}}</h4>
     {{#unless isMythic}}
     <label>{{localize "PF1.HitDie"}}:</label>
     <span class="value hit-die">{{localize "PF1.DieSize" size=health.hitDie}}</span>
@@ -64,7 +64,7 @@
   </div>
 
   <div class="features{{#unless associations.length}} inactive{{/unless}}">
-    <h3>{{localize "PF1.NewClassFeaturePlural"}}</h3>
+    <h4>{{localize "PF1.NewClassFeaturePlural"}}</h4>
     <ul class="item-list">
       {{#if associations.length}}
       {{#each associations}}
