@@ -25,7 +25,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     actions: {
       copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
       selectTarget: this._onChangeTarget,
-      openHelp: this._onOpenHelp,
+      help: this._onOpenHelp,
     },
     sheetConfig: false,
   };
