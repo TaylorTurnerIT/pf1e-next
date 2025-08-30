@@ -11,8 +11,6 @@ export class ItemActionSheet extends FormApplication {
     return this.#controllers.content?.signal;
   }
 
-  #alignments;
-
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -297,7 +295,6 @@ export class ItemActionSheet extends FormApplication {
 
     // Add alignments
     context.alignments = this._prepareAlignments();
-    this.#alignments = context.alignments;
 
     // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
@@ -400,20 +397,6 @@ export class ItemActionSheet extends FormApplication {
 
     // Generic click listener
     html.addEventListener("click", this.#onClick.bind(this), { signal: this.abortSignal });
-
-    for (const alignCheckbox of html.querySelectorAll("input[type='checkbox'].alignment")) {
-      if (editable) {
-        alignCheckbox.addEventListener("change", (event) => this._onAlignmentChange(event), {
-          signal: this.abortSignal,
-        });
-      }
-
-      const type = alignCheckbox.dataset.type;
-      const value = this.#alignments[type]?.value;
-      if (typeof value !== "boolean") {
-        alignCheckbox.indeterminate = true;
-      }
-    }
 
     if (editable) {
       pf1.applications.utils.trackStaleEditors(this, html);
@@ -894,29 +877,6 @@ export class ItemActionSheet extends FormApplication {
     fp.browse();
   }
 
-  /**
-   *
-   * @param {PointerEvent} event
-   */
-  async _onAlignmentChange(event) {
-    const el = event.target;
-    const previous = this.#alignments[el.dataset.type];
-    const previousValue = previous.value;
-
-    // Move from one phase to the next in our tristate checkbox
-    // Cycle: indeterminate -> true -> false -> indeterminate
-    el.indeterminate = previousValue === false;
-    el.checked = previousValue === null;
-
-    if (el.checked) {
-      previous.value = true;
-    } else if (el.indeterminate) {
-      previous.value = null;
-    } else {
-      previous.value = false;
-    }
-  }
-
   async _updateObject(event, formData) {
     const oldData = this.action.toObject(true, false);
 
@@ -970,13 +930,6 @@ export class ItemActionSheet extends FormApplication {
       material.addon = Object.entries(material.addon)
         .filter(([_, chosen]) => chosen)
         .map(([key]) => key);
-    }
-
-    if (formData.alignments) {
-      // Adjust Alignment Types (this is necessary to handle null values for inheritance)
-      for (const [key, alignment] of Object.entries(this.#alignments)) {
-        formData.alignments[key] = alignment.value;
-      }
     }
 
     // Do not add image if it's same as parent item

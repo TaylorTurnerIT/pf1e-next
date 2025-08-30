@@ -15,8 +15,8 @@
             "PF1.DamageAlignment.Inherit"
           {{/if}}
         {{/if}}>
-        <input type="checkbox" class="alignment"
-          data-type="{{@key}}" name="{{../reference}}.{{@key}}" {{checked (eq value true)}}>
+        <input is="pf1-tristate" class="alignment"
+          data-type="{{@key}}" name="{{../reference}}.{{@key}}" value="{{value}}">
         {{label}}
       </label>
     {{/each}}
