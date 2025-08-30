@@ -730,8 +730,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       // Whether the current equipment type has multiple slots
       context.hasMultipleSlots = item.hasSlots;
 
-      context.hasSubCategory = ["armor", "shield"].includes(subType);
-      context.isArmorOrShield = ["armor", "shield"].includes(item.subType);
+      context.hasSubCategory = item.system.isArmor;
+      context.isArmorOrShield = item.system.isArmor;
 
       // Can be held in different ways
       context.variableHands = ["wondrous", "other"].includes(item.subType);

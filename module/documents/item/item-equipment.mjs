@@ -126,8 +126,8 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
 
     const showIdentified = !this.showUnidentifiedData;
 
-    const isArmor = ["armor", "shield"].includes(this.subType);
-    const isOrdinary = isArmor || ["clothing"].includes(this.subType);
+    const isArmor = this.system.isArmor;
+    const isOrdinary = isArmor || this.subType === "clothing";
 
     const subtypeLabels = pf1.config.equipmentTypes[eType];
     labels.subType = subtypeLabels._label;
@@ -161,7 +161,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     const mdex = itemData.armor?.dex ?? null;
     if (Number.isFinite(mdex)) labels.mdex = true;
 
-    if (this.hasSlots || ["armor", "shield"].includes(this.subType)) {
+    if (this.hasSlots || this.system.isArmor) {
       if (this.subType === "armor") {
         labels.slot = pf1.config.equipmentSlots.armor.armor;
       } else if (this.subType === "shield") {
@@ -189,6 +189,12 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
         return this.system.slot === "slotless";
     }
     return true;
+  }
+
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.system.isArmor = ["armor", "shield"].includes(this.subType);
   }
 
   /** @override */
@@ -269,7 +275,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     if (weapon) return this.isProficient;
 
     const subType = this.subType;
-    if (!["armor", "shield"].includes(subType)) throw new Error(`"${subType}" does not support proficiency`);
+    if (!this.system.isArmor) throw new Error(`"${subType}" does not support proficiency`);
 
     const actor = this.actor;
     if (!actor) return true; // No actor, so always proficient
@@ -289,7 +295,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    */
   get baseArmorProficiency() {
     const subType = this.subType;
-    if (!["armor", "shield"].includes(subType)) throw new Error(`"${subType}" does not support proficiency`);
+    if (!this.system.isArmor) throw new Error(`"${subType}" does not support proficiency`);
 
     // Item type to proficiency maps
     const proficiencyMaps = {
@@ -317,7 +323,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @since PF1 v10
    */
   getWeightMultiplier() {
-    if (!["armor", "shield"].includes(this.subType)) return 1;
+    if (!this.system.isArmor) return 1;
 
     return this._getArmorWeightMultiplier();
   }
@@ -330,7 +336,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @since PF1 vNEXT
    */
   getCostMultiplier() {
-    if (!["armor", "shield"].includes(this.subType)) return 1;
+    if (!this.system.isArmor) return 1;
 
     return this._getArmorCostMultiplier();
   }
@@ -347,7 +353,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @inheritDoc
    */
   get effectiveCl() {
-    if (!["armor", "shield"].includes(this.subType)) return super.effectiveCl;
+    if (!this.system.isArmor) return super.effectiveCl;
 
     return this.system.cl ?? (this.system.armor?.enh || 0) * 3;
   }
@@ -356,7 +362,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @inheritDoc
    */
   get defaultSchool() {
-    if (["armor", "shield"].includes(this.subType)) return "abj";
+    if (this.system.isArmor) return "abj";
     return "trs";
   }
 }

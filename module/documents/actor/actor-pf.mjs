@@ -655,7 +655,7 @@ export class ActorPF extends ActorBasePF {
    */
   hasArmorProficiency(item) {
     // Check for item type
-    if (item.type !== "equipment" || !["armor", "shield"].includes(item.system.subType)) return true;
+    if (item.type !== "equipment" || !item.system.isArmor) return true;
 
     /** @type {TraitData} */
     const aprof = this.system.traits?.armorProf;
@@ -1765,7 +1765,7 @@ export class ActorPF extends ActorBasePF {
       if (!item.system.equipped) continue;
 
       let eqType = item.system.subType;
-      const isShieldOrArmor = ["armor", "shield"].includes(eqType);
+      const isShieldOrArmor = item.system.isArmor;
       // Cast anything else to armor
       if (!isShieldOrArmor) eqType = "armor";
 
