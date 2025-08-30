@@ -457,7 +457,7 @@ export class ItemPhysicalPF extends ItemPF {
     }
 
     // Modify sell value
-    if (!(this.type === "loot" && ["tradeGoods", "treasure"].includes(this.subType))) result *= sellValue;
+    if (!(this.type === "loot" && pf1.config.fullValueGoods.has(this.subType))) result *= sellValue;
 
     return result;
   }

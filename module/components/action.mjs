@@ -454,7 +454,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {boolean}
    */
   get isCombatManeuver() {
-    return ["mcman", "rcman"].includes(this.actionType);
+    return pf1.config.maneuverActionTypes.has(this.actionType);
   }
 
   /**
@@ -564,7 +564,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {boolean}
    */
   get hasAttack() {
-    return ["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"].includes(this.actionType);
+    return pf1.config.attackActionTypes.has(this.actionType);
   }
 
   /**
@@ -712,7 +712,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     let rangeType = type === "min" ? this.range.minUnits : baseRange;
 
     // Special case of ignoring min range for invalid range types
-    if (type === "min" && !["reach", "ft", "mi", "seeText"].includes(baseRange)) return 0;
+    if (type === "min" && !pf1.const.minRangeType.has(baseRange)) return 0;
 
     if (!rangeType) {
       if (type !== "min") return null;
@@ -724,8 +724,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     rollData ??= this.getRollData();
     const singleIncrementRange = pf1.utils.calculateRange(range, rangeType, rollData)[0];
 
-    if (["single", "min"].includes(type)) return singleIncrementRange;
-    return singleIncrementRange * this.range.maxIncrements;
+    if (type === "max") singleIncrementRange * this.range.maxIncrements;
+
+    return singleIncrementRange;
   }
 
   /**
@@ -906,7 +907,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {boolean}
    */
   get isRanged() {
-    return ["rwak", "twak", "rsak", "rcman"].includes(this.actionType);
+    return pf1.config.rangedActionTypes.has(this.actionType);
   }
 
   /**
@@ -918,7 +919,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {boolean}
    */
   get isSpell() {
-    return ["rsak", "msak", "spellsave"].includes(this.actionType);
+    return pf1.config.spellActionTypes.has(this.actionType);
   }
 
   /**
@@ -2197,7 +2198,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       delete data.ability?.damageMult;
       delete data.ability?.max;
     }
-    if (["other", "save", "spellSave", "healing"].includes(data.actionType || "other")) {
+    if (["other", "save", "spellSave", "heal"].includes(data.actionType || "other")) {
       delete data.ability?.attack;
       delete data.ability?.critMult;
       delete data.ability?.critRange;

@@ -96,7 +96,7 @@ export class TokenDocumentPF extends TokenDocument {
 
       const hpPart = path[1];
       // Needed by combat tracker and token resources for consistent availability of bars
-      if (path.length === 2 && ["hp", "wounds", "vigor"].includes(hpPart)) {
+      if (path.length === 2 && pf1.const.healthKeys.has(hpPart)) {
         attr.value.push(
           ["attributes", hpPart, "value"],
           ["attributes", hpPart, "max"],

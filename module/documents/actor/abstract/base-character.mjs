@@ -608,7 +608,7 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add ACP penalty
-    if (["str", "dex"].includes(abl)) {
+    if (pf1.config.acpAbilityScores.has(abl)) {
       changes.push(
         new pf1.components.ItemChange({
           formula: "-@attributes.acp.attackPenalty",
@@ -899,8 +899,8 @@ export class BaseCharacterPF extends ActorPF {
 
     // Add age modifiers to attributes
     const ageCategories = Object.values(pf1.config.ageCategories);
-    for (const key of ["str", "dex", "con", "int", "wis", "cha"]) {
-      const ageCategoryIdentifier = ["str", "dex", "con"].includes(key) ? "physical" : "mental";
+    for (const key of Object.keys(pf1.config.abilities)) {
+      const ageCategoryIdentifier = pf1.config.physicalAbilityScores.has(key) ? "physical" : "mental";
       const lookupStatement =
         `lookup(@ageCategory.${ageCategoryIdentifier} + 1, 0, ` +
         ageCategories.map((c) => c.modifiers[key]).join(", ") +
@@ -1127,6 +1127,16 @@ export class BaseCharacterPF extends ActorPF {
     computeHealth(npcClasses, actorHealthConfig.classes.npc, state);
   }
 
+  static BASE_10_VALUES = new Set(
+    /** @type {const} */ ([
+      "system.attributes.ac.normal.total",
+      "system.attributes.ac.touch.total",
+      "system.attributes.ac.flatFooted.total",
+      "system.attributes.cmd.total",
+      "system.attributes.cmd.flatFootedTotal",
+    ])
+  );
+
   /** @inheritDoc */
   getSourceDetails(path) {
     const sources = super.getSourceDetails(path);
@@ -1134,15 +1144,7 @@ export class BaseCharacterPF extends ActorPF {
     const baseLabel = game.i18n.localize("PF1.Base");
 
     // Add base values to certain bonuses
-    if (
-      [
-        "system.attributes.ac.normal.total",
-        "system.attributes.ac.touch.total",
-        "system.attributes.ac.flatFooted.total",
-        "system.attributes.cmd.total",
-        "system.attributes.cmd.flatFootedTotal",
-      ].includes(path)
-    ) {
+    if (this.constructor.BASE_10_VALUES.has(path)) {
       sources.push({ name: baseLabel, value: 10, enabled: true });
     }
 

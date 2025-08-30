@@ -78,3 +78,33 @@ export const distanceConversions = {
     },
   },
 };
+
+/**
+ * Item types that can share charges
+ */
+export const chargeSharingItems = new Set(/** @type {const} */ (["feat", "consumable", "attack", "equipment"]));
+
+/**
+ * Consumable item subtypes that can have a spell type
+ */
+export const spellLikeConsumables = new Set(/** @type {const} */ (["potion", "scroll", "wand", "staff"]));
+
+/**
+ * Range types that support minimum range
+ */
+export const minRangeType = new Set(/** @type {const} */ (["reach", "ft", "mi", "seeText"]));
+
+/**
+ * Range types that do not have definite range
+ */
+export const indefiniteRanges = new Set(/** @type {const} */ (["spec", "seeText", "unlimited", "personal"]));
+
+/**
+ * Durations without any time period (besides itself).
+ */
+export const indefiniteDurations = new Set(/** @type {const} */ (["inst", "perm"]));
+
+/**
+ * Data keys identifying health.
+ */
+export const healthKeys = new Set(/** @type {const} */ (["hp", "wounds", "vigor"]));

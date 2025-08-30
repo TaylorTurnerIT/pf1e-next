@@ -91,8 +91,8 @@ export class ActorCharacterPF extends BaseCharacterPF {
     const track = config.track;
 
     // Preset experience tracks
-    if (["fast", "medium", "slow"].includes(track)) {
-      const levels = pf1.config.CHARACTER_EXP_LEVELS[track];
+    const levels = pf1.config.CHARACTER_EXP_LEVELS[track];
+    if (levels?.length) {
       // Normal levels
       if (level < levels.length) return levels[level];
       // Otherwise return last possible

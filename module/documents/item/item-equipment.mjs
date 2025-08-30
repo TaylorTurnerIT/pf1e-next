@@ -257,7 +257,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @type {boolean}
    */
   get hasSlots() {
-    return ["wondrous", "clothing", "other"].includes(this.subType);
+    return pf1.config.slottedEquipmentTypes.has(this.subType);
   }
 
   /**

@@ -442,7 +442,7 @@ export class ActorPF extends ActorBasePF {
       (cur, o) => {
         o.reset(); // HACK: Out of order preparation for later.
         cur.hd += o.hitDice;
-        if (!["mythic", "racial"].includes(o.subType)) {
+        if (!pf1.config.xpUnboundClasses.has(o.subType)) {
           cur.level += o.system.level ?? 0;
         }
         cur.mythic += o.mythicTier;
@@ -626,7 +626,7 @@ export class ActorPF extends ActorBasePF {
     if (!skills) return;
 
     const skillSet = new Set();
-    const csSources = this.items.filter((item) => ["class", "race", "feat"].includes(item.type));
+    const csSources = this.items.filter((item) => item.system.classSkills);
     for (const csItem of csSources) {
       if (!csItem.system.classSkills?.size) continue;
       for (const cs of csItem.system.classSkills) {
@@ -2939,11 +2939,11 @@ export class ActorPF extends ActorBasePF {
 
     // Add metadata about the skill
     const metadata = { rank: skl.rank ?? 0 };
-    if (["acr", "swm", "clm"].includes(skillId)) {
+    if (pf1.config.movementSkills.has(skillId)) {
       const speeds = this.system.attributes?.speed ?? {};
       metadata.speed = { base: speeds.land?.total ?? 0 };
-      if (skillId === "swm") metadata.speed.swim = speeds.swim?.total ?? 0;
-      if (skillId === "clm") metadata.speed.climb = speeds.climb?.total ?? 0;
+      const movement = pf1.config.movementSkillMap[skillId];
+      if (movement) metadata.speed[movement] = speeds[movement]?.total ?? 0;
     }
 
     /** @type {Partial<D20ActorRollOptions>} */

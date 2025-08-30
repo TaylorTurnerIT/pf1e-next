@@ -77,7 +77,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     // @since PF1 v10
     if (source.type === "penalty") {
       // Convert the special ability score case to specific target
-      if (["str", "dex", "con", "int", "wis", "cha"].includes(source.target)) {
+      if (source.target in pf1.config.abilities) {
         source.target = `${source.target}Pen`;
       }
       source.type = "untyped";
@@ -483,7 +483,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
    * @type {boolean}
    */
   get isAC() {
-    return ["ac", "aac", "sac", "nac", "tac", "ffac"].includes(this.target);
+    return pf1.config.acBuffTargets.has(this.target);
   }
 
   /**

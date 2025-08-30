@@ -61,13 +61,10 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
         context.levelUp = true;
 
         // Max level check
-        const xpTrack = xpSettings.track;
-        if (["fast", "medium", "slow"].includes(xpTrack)) {
-          const level = this.actor.system.details.level.value;
-          const levels = pf1.config.CHARACTER_EXP_LEVELS[xpTrack];
-          if (level >= levels.length) {
-            context.levelUp = false;
-          }
+        const levels = pf1.config.CHARACTER_EXP_LEVELS[xpSettings.track];
+        const level = this.actor.system.details.level.value;
+        if (levels?.length && level >= levels.length) {
+          context.levelUp = false;
         }
       }
     } else {

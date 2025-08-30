@@ -68,7 +68,7 @@ export async function generateClassIdMap() {
 
   for (const { pack } of packs) {
     for (const entry of pack.index) {
-      if (entry.system?.subType && !["base", "npc"].includes(entry.system?.subType)) continue;
+      if (entry.system?.subType && !["base", "npc"].includes(entry.system?.subType || "base")) continue;
 
       const tag = entry.system?.tag;
       if (!tag) continue;

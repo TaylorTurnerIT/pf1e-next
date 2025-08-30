@@ -82,6 +82,11 @@ class RangeHighlight {
   grid;
 
   /**
+   * Supported `action.range.units` types
+   */
+  static SUPPORTED_RANGE_TYPES = new Set(/** @type {const} */ (["melee", "touch", "reach", "ft", "close", "medium"]));
+
+  /**
    * @param {Token} token - The token to calculate the attack reach for
    * @param {pf1.components.ItemAction} action - The action to calculate the reach for
    * @param {object} [rollData] - Roll data instance
@@ -199,7 +204,7 @@ class GridlessHighlight extends RangeHighlight {
 
     // Determine whether reach
     const rangeKey = this._range.units;
-    if (!["melee", "touch", "reach", "ft", "close", "medium"].includes(rangeKey)) return;
+    if (!this.constructor.SUPPORTED_RANGE_TYPES.has(rangeKey)) return;
 
     // Determine minimum range
     const minRange = this._range.min;
@@ -324,7 +329,7 @@ class SquareGridHighlight extends RangeHighlight {
 
     // Determine whether reach
     const rangeKey = this._range.units;
-    if (!["melee", "touch", "reach", "ft", "close", "medium"].includes(rangeKey)) return;
+    if (!this.constructor.SUPPORTED_RANGE_TYPES.has(rangeKey)) return;
     const isFeet = rangeKey === "ft";
 
     // Determine minimum range

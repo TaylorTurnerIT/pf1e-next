@@ -1735,7 +1735,7 @@ export class ItemPF extends ItemBasePF {
       if (labels.activation) generalProps.push({ text: labels.activation });
 
       // Range
-      if (action?.hasRange && !["spec", "seeText", "unlimited", "personal"].includes(actionData.range?.units)) {
+      if (action?.hasRange && !pf1.const.indefiniteRanges.has(actionData.range?.units)) {
         const range = action.getRange({ type: "max", rollData }),
           units = actionData.range.units === "mi" ? "mi" : "ft";
 
@@ -1759,7 +1759,7 @@ export class ItemPF extends ItemBasePF {
         let duration;
         if (actionData.duration.units === "spec") {
           duration = actionData.duration.value;
-        } else if (!["inst", "perm"].includes(actionData.duration.units)) {
+        } else if (!pf1.const.indefiniteDurations.has(actionData.duration.units)) {
           const roll = await RollPF.safeRoll(actionData.duration.value || "0", rollData, undefined, undefined, {
             allowInteractive: interactive,
           });

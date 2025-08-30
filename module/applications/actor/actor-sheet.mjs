@@ -681,9 +681,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     result.typeLabel = game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined;
 
     if (item.type === "class") {
-      if (["mythic", "racial"].includes(item.subType)) {
-        result.xpUnbound = true;
-      }
+      result.xpUnbound = pf1.config.xpUnboundClasses.has(item.subType);
     }
 
     return result;

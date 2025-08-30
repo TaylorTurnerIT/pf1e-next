@@ -18,6 +18,11 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
 
   /**
+   * Supported template types
+   */
+  static SUPPORTED_TYPES = new Set(/** @type {const} */ (["cone", "circle", "rect", "ray"]));
+
+  /**
    * A factory method to create an AbilityTemplate instance using provided data
    *
    * @param {object} data - Data used to create the template
@@ -33,7 +38,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   static fromData(data, { action } = {}) {
     const { type, distance, flags } = data;
     if (!type || !distance || !canvas.scene) return null;
-    if (!["cone", "circle", "rect", "ray"].includes(type)) return null;
+    if (!this.SUPPORTED_TYPES.has(type)) return null;
 
     // Prepare template data
     const templateData = {

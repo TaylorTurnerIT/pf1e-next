@@ -821,7 +821,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     if (item.type === "consumable") {
-      context.hasSpellType = ["potion", "scroll", "wand", "staff"].includes(item.subType);
+      context.hasSpellType = pf1.const.spellLikeConsumables.has(item.subType);
     }
 
     // Prepare ammunition
@@ -873,6 +873,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Prepare stuff for changes
     if (item.changes?.size) {
+      const customTargets = new Set(["skill", "cl", "sl", "concn"]);
+
       const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
       let showPriority = false;
       context.changes =
@@ -884,7 +886,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             isValid: !!target,
             label: target?.label ?? ch.target,
             isDeferred: ch.isDeferred,
-            isCustom: ["skill", "cl", "sl", "concn"].includes(ch.target?.split(".")?.[0]),
+            isCustom: customTargets.has(ch.target?.split(".")?.[0]),
             isSimple: ch.isSimple,
             cssClass: ch.cssClass,
             isAdd: ch.operator === "add",
@@ -1085,15 +1087,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const choices = {};
 
-    Object.keys(pf1.config.damageResistances).forEach((type) => {
-      if (!["magic", "epic"].includes(type)) {
-        choices[type] = {
-          id: type,
-          label: pf1.config.damageResistances[type],
-          value: alignments[type] ?? false,
-        };
-      }
-    });
+    for (const type of Object.keys(pf1.config.damageResistances)) {
+      choices[type] = {
+        id: type,
+        label: pf1.config.damageResistances[type],
+        value: alignments[type] ?? false,
+      };
+    }
 
     return choices;
   }
@@ -1104,7 +1104,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     };
 
     // Add charges link type
-    if (["feat", "consumable", "attack", "equipment"].includes(this.item.type)) {
+    if (pf1.const.chargeSharingItems.has(this.item.type)) {
       context.links.list.push({
         id: "charges",
         label: game.i18n.localize("PF1.LinkTypeCharges"),

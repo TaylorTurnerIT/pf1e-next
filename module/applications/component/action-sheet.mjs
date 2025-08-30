@@ -360,15 +360,13 @@ export class ItemActionSheet extends FormApplication {
 
     const choices = {};
 
-    Object.keys(pf1.config.damageResistances).forEach((type) => {
-      if (!["magic", "epic"].includes(type)) {
-        choices[type] = {
-          id: type,
-          label: pf1.config.damageResistances[type],
-          value: alignments[type],
-        };
-      }
-    });
+    for (const type of Object.keys(pf1.config.damageResistances)) {
+      choices[type] = {
+        id: type,
+        label: pf1.config.damageResistances[type],
+        value: alignments[type],
+      };
+    }
 
     return choices;
   }

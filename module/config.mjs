@@ -45,6 +45,16 @@ export const abilitiesShort = /** @type {const} */ ({
 });
 
 /**
+ * Physical ability scores
+ */
+export const physicalAbilityScores = new Set(/** @type {const} */ (["str", "dex", "con"]));
+
+/**
+ * Mental ability scores
+ */
+export const mentalAbilityScores = new Set(/** @type {const} */ (["int", "wis", "cha"]));
+
+/**
  * The point cost to increase an ability score using Point Buy
  */
 export const abilityCost = /** @type {const} */ ({
@@ -1124,6 +1134,28 @@ export const itemActionTypes = /** @type {const} */ ({
 });
 
 /**
+ * Maneuver action types
+ */
+export const maneuverActionTypes = new Set(/** @type {const} */ (["mcman", "rcman"]));
+
+/**
+ * Action types that include attack roll.
+ */
+export const attackActionTypes = new Set(
+  /** @type {const} */ (["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"])
+);
+
+/**
+ * Action types that inherently identify the action as a spell or spell-like.
+ */
+export const spellActionTypes = new Set(/** @type {const} */ (["rsak", "msak", "spellsave"]));
+
+/**
+ * Actions that are inherently ranged.
+ */
+export const rangedActionTypes = new Set(/** @type {const} */ (["rwak", "twak", "rsak", "rcman"]));
+
+/**
  * Types of combat maneuvers
  */
 export const combatManeuvers = /** @type {const} */ ({
@@ -1222,6 +1254,8 @@ export const equipmentSlots = /** @type {const} */ ({
   },
 });
 
+export const slottedEquipmentTypes = new Set(/** @type {const} */ (["wondrous", "clothing", "other"]));
+
 export const implantTypes = /** @type {const} */ ({
   cybertech: "PF1.Subtypes.Item.implant.cybertech.Single",
 });
@@ -1269,6 +1303,11 @@ export const lootTypes = /** @type {const} */ ({
 export const unequippableLoot = new Set(
   /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment", "ammo"])
 );
+
+/**
+ * Loot subtypes that are always full value.
+ */
+export const fullValueGoods = new Set(/** @type {const} */ (["tradeGoods", "treasure"]));
 
 /**
  * The subtypes for ammo type loot items
@@ -2135,6 +2174,20 @@ export const skillCompendiumEntries = /** @type {const} */ ({
   sur: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV",
   swm: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q",
   umd: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E",
+});
+
+/**
+ * Skills relating to movement
+ */
+export const movementSkills = new Set(/** @type {const} */ (["acr", "swm", "clm", "fly"]));
+
+/**
+ * Skill to movement mode mapping.
+ */
+export const movementSkillMap = /** @type {const} */ ({
+  swm: "swim",
+  clm: "climb",
+  fly: "fly",
 });
 
 /**
@@ -3029,6 +3082,16 @@ export const buffTargets = /** @type {const} */ ({
 });
 
 /**
+ * Buff targets that alter AC
+ */
+export const acBuffTargets = new Set(/** @type {const} */ (["ac", "aac", "sac", "nac", "tac", "ffac"]));
+
+/**
+ * Ability scores affected by ACP.
+ */
+export const acpAbilityScores = new Set(/** @type {const} */ (["str", "dex"]));
+
+/**
  * Change target categories
  *
  * Categories grouping related {@link BuffTarget change targets} in the selector UI.
@@ -3467,6 +3530,13 @@ export const CR_EXP_LEVELS = /** @type {const} */ ([
   6_553_600,
   9_830_400,
 ]);
+
+/**
+ * Class types that do not use XP to level.
+ *
+ * These also do not contribute to the total class levels.
+ */
+export const xpUnboundClasses = new Set(/** @type {const} */ (["racial", "mythic"]));
 
 export const temporaryRollDataFields = /** @type {const} */ ({
   actor: [
