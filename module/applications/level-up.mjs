@@ -753,7 +753,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         if (perLevel > 0) advSkillRanks += Math.max(1, perLevel + intMod) * hd;
 
         // Background skills
-        if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.includes(cls.subType)) {
+        if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
           const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
           if (bgranks > 0) bgSkillRanks += bgranks;
         }
@@ -790,7 +790,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @todo Add better logic for determining this <26-01-22, Furyspark>
    */
   isFavouredClass() {
-    return pf1.config.favoredClassTypes.includes(this.item.subType);
+    return pf1.config.favoredClassTypes.has(this.item.subType);
   }
 
   /**

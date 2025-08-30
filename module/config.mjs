@@ -263,7 +263,7 @@ export const classFractionalSavingThrowFormulas = /** @type {const} */ ({
  * @todo
  * - Move this to item metadata.
  */
-export const classAssociations = /** @type {const} */ (["feat", "attack"]);
+export const classAssociations = new Set(/** @type {const} */ (["feat", "attack"]));
 
 /**
  * The choices available for favoured class bonuses
@@ -1266,16 +1266,9 @@ export const lootTypes = /** @type {const} */ ({
 /**
  * Loot subtypes that should not be equippable.
  */
-export const unequippableLoot = /** @type {const} */ ([
-  "food",
-  "herb",
-  "reagent",
-  "treasure",
-  "tradeGoods",
-  "vehicle",
-  "entertainment",
-  "ammo",
-]);
+export const unequippableLoot = new Set(
+  /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment", "ammo"])
+);
 
 /**
  * The subtypes for ammo type loot items
@@ -1501,7 +1494,9 @@ export const bonusTypes = /** @type {const} */ ({
 /**
  * An array of stacking bonus types by their keys for {@link bonusTypes}
  */
-export const stackingBonusTypes = /** @type {const} */ (["untyped", "untypedPerm", "dodge", "racial", "circumstance"]);
+export const stackingBonusTypes = new Set(
+  /** @type {const} */ (["untyped", "untypedPerm", "dodge", "racial", "circumstance"])
+);
 
 /* -------------------------------------------- */
 
@@ -2145,31 +2140,19 @@ export const skillCompendiumEntries = /** @type {const} */ ({
 /**
  * An array of {@link skills} that can have arbitrary subskills
  */
-export const arbitrarySkills = /** @type {const} */ (["art", "crf", "lor", "prf", "pro"]);
+export const arbitrarySkills = new Set(/** @type {const} */ (["art", "crf", "lor", "prf", "pro"]));
 
 /**
  * An array of {@link skills} that are considered background skills.
  */
-export const backgroundSkills = /** @type {const} */ ([
-  "apr",
-  "art",
-  "crf",
-  "han",
-  "ken",
-  "kge",
-  "khi",
-  "kno",
-  "lin",
-  "lor",
-  "prf",
-  "pro",
-  "slt",
-]);
+export const backgroundSkills = new Set(
+  /** @type {const} */ (["apr", "art", "crf", "han", "ken", "kge", "khi", "kno", "lin", "lor", "prf", "pro", "slt"])
+);
 
 /**
  * Array of skills that are only shown with background skills optional rule enabled.
  */
-export const backgroundOnlySkills = /** @type {const} */ (["lor", "art"]);
+export const backgroundOnlySkills = new Set(/** @type {const} */ (["lor", "art"]));
 
 /**
  * Number of background skills per level gained from valid classes.
@@ -2181,7 +2164,7 @@ export const backgroundSkillsPerLevel = 2;
 /**
  * Valid class types to grant background skills.
  */
-export const backgroundSkillClasses = /** @type {const} */ (["base", "prestige"]);
+export const backgroundSkillClasses = new Set(/** @type {const} */ (["base", "prestige"]));
 
 /**
  * Valid class types to grant favored class bonuses.
@@ -2192,7 +2175,7 @@ export const backgroundSkillClasses = /** @type {const} */ (["base", "prestige"]
  * - Only mythic paths and racial HD are omitted.
  * @see https://www.aonprd.com/Rules.aspx?ID=344
  */
-export const favoredClassTypes = /** @type {const} */ (["base", "prestige", "npc"]);
+export const favoredClassTypes = new Set(/** @type {const} */ (["base", "prestige", "npc"]));
 
 /**
  * Bonus modifier granted to class skills.
@@ -3791,7 +3774,7 @@ export const sheetSections = /** @type {const} */ ({
       interface: {
         create: true,
         actions: true,
-        equip: () => !pf1.config.unequippableLoot.includes("gear"),
+        equip: () => !pf1.config.unequippableLoot.has("gear"),
       },
       browse: { category: "items", type: "loot" },
       create: { type: "loot", system: { subType: "gear" } },
@@ -3803,7 +3786,7 @@ export const sheetSections = /** @type {const} */ ({
       interface: {
         create: true,
         actions: false,
-        equip: () => !pf1.config.unequippableLoot.includes("ammo"),
+        equip: () => !pf1.config.unequippableLoot.has("ammo"),
       },
       browse: { category: "items", type: "loot", lootType: ["ammo"] },
       create: { type: "loot", system: { subType: "ammo" } },
@@ -3828,7 +3811,7 @@ export const sheetSections = /** @type {const} */ ({
         create: true,
         actions: false,
         value: true,
-        equip: () => !pf1.config.unequippableLoot.includes("tradeGoods"),
+        equip: () => !pf1.config.unequippableLoot.has("tradeGoods"),
       },
       browse: { category: "items", type: "loot", lootType: ["tradeGoods"] },
       create: { type: "loot", system: { subType: "tradeGoods" } },

@@ -443,7 +443,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
             // Skip positive dodge modifiers if lose dex to AC is in effect
             if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
 
-            if (pf1.config.stackingBonusTypes.includes(this.type)) {
+            if (pf1.config.stackingBonusTypes.has(this.type)) {
               // Add stacking bonus
               foundry.utils.setProperty(actor, t, base + value);
               override[this.type] = (prior ?? 0) + value;
@@ -505,7 +505,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
     switch (this.operator) {
       case "add":
-        if (pf1.config.stackingBonusTypes.includes(this.type)) {
+        if (pf1.config.stackingBonusTypes.has(this.type)) {
           // Always add stacking entries
           const sourceInfoGroup = value >= 0 ? "positive" : "negative";
           for (const si of sourceInfoTargets) {

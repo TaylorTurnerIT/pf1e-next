@@ -266,7 +266,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       editable: this.isEditable,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
-      canClassLink: pf1.config.classAssociations.includes(item.type) && !!rollData.classes,
+      canClassLink: pf1.config.classAssociations.has(item.type) && !!rollData.classes,
       inContainer: item.inContainer ?? false,
       // Include raw tag data (from source to not get autofilled tag)
       tag: this.item._source.system.tag,
@@ -573,7 +573,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         });
       } else {
         // Certain loot types don't have equipped
-        if (item.type === "loot" && pf1.config.unequippableLoot.includes(this.item.subType)) disableEquipping = true;
+        if (item.type === "loot" && pf1.config.unequippableLoot.has(this.item.subType)) disableEquipping = true;
 
         context.descriptionAttributes.push({
           isBoolean: true,
@@ -809,7 +809,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         s.label = pf1.config.favouredClassBonuses[a];
       }
 
-      context.isBaselikeClass = pf1.config.favoredClassTypes.includes(system.subType);
+      context.isBaselikeClass = pf1.config.favoredClassTypes.has(system.subType);
       context.isRacialHD = system.subType === "racial";
       context.isNPCClass = system.subType === "npc";
       context.isPCClass = !context.isNPCClass && !context.isRacialHD;

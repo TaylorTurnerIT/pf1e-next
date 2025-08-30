@@ -1010,7 +1010,7 @@ export class BaseCharacterPF extends ActorPF {
      * @param {ItemPF} source - Source item
      */
     function pushHealth(value, source) {
-      const fcb = pf1.config.favoredClassTypes.includes(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
+      const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
 
       changes.push(
         new pf1.components.ItemChange({

@@ -426,7 +426,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       skill.path = skillId;
       skill.skillId = skillId;
       skill.label = pf1.config.skills[skillId] || skill.name;
-      skill.arbitrary = pf1.config.arbitrarySkills.includes(skillId);
+      skill.arbitrary = pf1.config.arbitrarySkills.has(skillId);
       skill.compendiumEntry = pf1.config.skillCompendiumEntries[skillId] || skill.journal || null;
       skill.untrained = skill.rt === true && !(skill.rank > 0);
 
@@ -969,7 +969,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     keys.forEach((a) => {
       const skl = skills[a];
       // Include all but Lore and Artistry in all
-      if (!pf1.config.backgroundOnlySkills.includes(a)) sets.all.skills[a] = skl;
+      if (!pf1.config.backgroundOnlySkills.has(a)) sets.all.skills[a] = skl;
       if (skl.background) sets.background.skills[a] = skl;
       else sets.adventure.skills[a] = skl;
     });
@@ -1016,7 +1016,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       .filter((cls) => cls.system.subType !== "mythic")
       .forEach((cls) => {
         // Favoured Class Bonus
-        if (pf1.config.favoredClassTypes.includes(cls.subType)) {
+        if (pf1.config.favoredClassTypes.has(cls.subType)) {
           skillRanks.allowed += cls.system.fc?.skill?.value || 0;
         }
 
@@ -1032,7 +1032,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         skillRanks.allowed += Math.max(1, perLevel + intMod) * hd;
 
         // Background skills
-        if (context.useBGSkills && pf1.config.backgroundSkillClasses.includes(cls.subType)) {
+        if (context.useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
           const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
           if (bgranks > 0) skillRanks.bgAllowed += bgranks;
         }
@@ -2449,7 +2449,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           .forEach((cls) => {
             // Favoured Class Bonus
             // Apply FCB regardless if mindless if user applied such
-            if (pf1.config.favoredClassTypes.includes(cls.subType)) {
+            if (pf1.config.favoredClassTypes.has(cls.subType)) {
               const fcSkills = cls.system.fc?.skill?.value || 0;
               if (fcSkills > 0 && !isBG) {
                 skillSources.push({
@@ -2467,7 +2467,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             if (hd === 0) return;
 
             // Background skills
-            if (useBGSkills && pf1.config.backgroundSkillClasses.includes(cls.subType)) {
+            if (useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
               const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
               bgAllowed += bgranks;
               if (bgranks > 0 && isBG) {

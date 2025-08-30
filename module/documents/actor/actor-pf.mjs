@@ -1549,7 +1549,7 @@ export class ActorPF extends ActorBasePF {
 
     // Mark background skills
     for (const skillId of Object.keys(actorData.skills)) {
-      if (pf1.config.backgroundSkills.includes(skillId)) {
+      if (pf1.config.backgroundSkills.has(skillId)) {
         const skill = actorData.skills[skillId];
         skill.background = true;
         for (const subSkillId of Object.keys(skill.subSkills ?? {})) skill.subSkills[subSkillId].background = true;
@@ -2011,7 +2011,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Sort and disable entries
-    const stacking = new Set(pf1.config.stackingBonusTypes);
+    const stacking = pf1.config.stackingBonusTypes;
     for (const [type, entries] of Object.entries(typeBonuses)) {
       if (stacking.has(type)) continue;
 

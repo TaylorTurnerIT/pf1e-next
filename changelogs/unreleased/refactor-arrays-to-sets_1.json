@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ All arrays that didn't depend on index order in `pf1.config` were transforemed into _sets_.",
+  "type": "API",
+  "issue": ""
+}

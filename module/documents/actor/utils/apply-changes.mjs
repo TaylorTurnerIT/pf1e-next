@@ -776,7 +776,7 @@ export function getHighestChanges(changes, options = { ignoreTarget: false }) {
   let type, h;
   const filterFunc = (c) => {
     if (h.highestID === c._id) return true;
-    if (pf1.config.stackingBonusTypes.indexOf(type) === -1 && h.ids.includes(c._id)) return false;
+    if (!pf1.config.stackingBonusTypes.has(type) && h.ids.includes(c._id)) return false;
     return true;
   };
 

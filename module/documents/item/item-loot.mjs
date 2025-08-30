@@ -52,7 +52,7 @@ export class ItemLootPF extends ItemPhysicalPF {
     const hp = this.system.hp?.value || 0;
     if (hp <= 0) return false; // Destroyed
     if (this.system.quantity <= 0) return false;
-    if (pf1.config.unequippableLoot.includes(this.subType)) return true;
+    if (pf1.config.unequippableLoot.has(this.subType)) return true;
     return this.system.equipped ?? false;
   }
 
