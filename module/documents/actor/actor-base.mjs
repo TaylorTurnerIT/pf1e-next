@@ -45,9 +45,6 @@ export class ActorBasePF extends Actor {
 
   /** @override */
   _initialize(options) {
-    // Reset item types cache
-    this._itemTypes = null;
-
     // Reset roll data cache if it exists.
     this._rollData = null;
 
@@ -339,31 +336,20 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Cached result of .itemTypes
-   *
-   * @internal
-   * @type {ItemTypesMap}
-   */
-  _itemTypes;
-
-  /**
    * Cached override
    *
    * @override
    * @type {ItemTypesMap}
    */
   get itemTypes() {
-    // Return cache
-    if (this._itemTypes) return this._itemTypes;
+    // Let Foundry generate or retrieve its own cache
+    const typeMap = super.itemTypes;
 
-    // Generate new copy (or fetch Foundry cached copy in v13+)
-    this._itemTypes = super.itemTypes;
-
-    // HACK: Avoids errors in v13 due to Foundry having its own cache
-    if (this._itemTypes.base.getName) return this._itemTypes;
+    // Do not redefine functions if already there
+    if ("getName" in typeMap.base) return typeMap;
 
     // Enrich the arrays with getName() and getId()
-    for (const items of Object.values(this._itemTypes)) {
+    for (const items of Object.values(typeMap)) {
       Object.defineProperties(items, {
         getName: {
           value: function (name) {
@@ -378,7 +364,7 @@ export class ActorBasePF extends Actor {
       });
     }
 
-    return this._itemTypes;
+    return typeMap;
   }
 
   /**
