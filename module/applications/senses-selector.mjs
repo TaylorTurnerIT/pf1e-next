@@ -15,7 +15,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     },
     classes: ["pf1-v2", "senses-selector", "standard-form"],
     window: {
-      icon: "fa-icon fa-eye",
+      icon: "fa-solid fa-eye",
       minimizable: false,
       resizable: false,
     },
