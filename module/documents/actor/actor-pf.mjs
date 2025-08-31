@@ -3922,42 +3922,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @returns {ItemPF[]} All items on this actor, including those in containers.
-   */
-  get allItems() {
-    return [...this.containerItems, ...this.items];
-  }
-
-  /**
-   * All items this actor is holding in containers.
-   *
-   * @internal
-   * @type {ItemPF[]}
-   */
-  get containerItems() {
-    /** @type {Array<ItemPF>} */
-    const items = [];
-
-    /**
-     * @param {pf1.documents.item.ItemContainerPF} container - Item doc
-     */
-    function getContainerContents(container) {
-      if (container.type !== "container") return;
-
-      for (const item of container.items) {
-        items.push(item);
-        getContainerContents(item);
-      }
-    }
-
-    for (const container of this.itemTypes.container) {
-      getContainerContents(container);
-    }
-
-    return items;
-  }
-
-  /**
    * Generates an array with all the active context-sensitive notes for the given context on this actor.
    *
    * @param {string} context - The context to draw from.
