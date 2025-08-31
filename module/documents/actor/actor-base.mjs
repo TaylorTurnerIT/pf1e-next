@@ -151,6 +151,17 @@ export class ActorBasePF extends Actor {
   }
 
   /**
+   * Called just before the first change is applied, and after every change is applied.
+   * Sets additional variables (such as spellbook range)
+   *
+   * @internal
+   * @abstract
+   */
+  refreshDerivedData() {
+    this.system.refreshDerivedData?.();
+  }
+
+  /**
    * Add actor type specific changes.
    *
    * @internal
@@ -160,6 +171,69 @@ export class ActorBasePF extends Actor {
    */
   // eslint-disable-next-line no-unused-vars
   _prepareTypeChanges(changes) {}
+
+  /**
+   * Retrieve valid skill change targets for this actor.
+   *
+   * @abstract
+   * @returns {Array<string>} - Skill target array
+   */
+  get _skillTargets() {
+    return this.system._skillTargets ?? [];
+  }
+
+  /**
+   * Prepare boolean and dictionary flags.
+   *
+   * @protected
+   */
+  _prepareItemFlags() {
+    const items = this.allItems;
+    const bFlags = {};
+    const dFlags = {};
+
+    for (const item of items) {
+      if (!item.system.flags) continue;
+
+      const isActive = item.isActive;
+
+      // Process boolean flags
+      if (isActive) {
+        const flags = item.system.flags.boolean || {};
+        for (const flag of Object.keys(flags)) {
+          bFlags[flag] ??= { sources: [] };
+          bFlags[flag].sources.push(item);
+        }
+      }
+
+      // Process dictionary flags
+      const tag = item.system.tag;
+      if (!tag) continue;
+
+      const dEntries = Object.entries(item.system.flags.dictionary || {});
+      if (dEntries.length) {
+        dFlags[tag] ||= {};
+
+        for (const [key, value] of dEntries) {
+          if (dFlags[tag][key] !== undefined && this.isOwner) {
+            const msg = game.i18n.format("PF1.Warning.DuplicateDFlag", {
+              actor: this.uuid,
+              item: item.name,
+              key,
+              tag,
+            });
+            console.warn(msg, item);
+            ui.notifications?.warn(msg, { console: false });
+          }
+
+          dFlags[tag][key] = isActive ? value : 0;
+        }
+      }
+    }
+
+    this.itemFlags.boolean = bFlags;
+    this.itemFlags.dictionary = dFlags;
+  }
 
   /**
    * Retrieve source details regarding a change target.
@@ -575,6 +649,11 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
     });
+  }
+
+  /** @override */
+  getRollData(options) {
+    return this.system.getRollData?.(options) ?? this.system;
   }
 
   /**

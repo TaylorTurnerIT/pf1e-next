@@ -519,6 +519,10 @@ export class ItemBasePF extends Item {
     throw new Error(`Item type ${this.type} does not support ItemBasePF#setActive`);
   }
 
+  getRollData(options) {
+    return this.system.getRollData?.(options) ?? this.system;
+  }
+
   /**
    * Is this item usable at base level, disregarding per-action details.
    *

@@ -91,6 +91,7 @@ export class ActorPF extends ActorBasePF {
    */
   get _skillTargets() {
     const skills = [];
+
     for (const [sklKey, skl] of Object.entries(this.system.skills)) {
       if (skl == null) continue;
       // Add main skill
@@ -101,6 +102,7 @@ export class ActorPF extends ActorBasePF {
         skills.push(`skill.${sklKey}.${subSklKey}`);
       }
     }
+
     return skills;
   }
 
@@ -119,55 +121,6 @@ export class ActorPF extends ActorBasePF {
       }
     }
     return spellTargets;
-  }
-
-  /**
-   * Prepare boolean and dictionary flags.
-   *
-   * @internal
-   */
-  _prepareItemFlags() {
-    const items = this.allItems;
-    const bFlags = {};
-    const dFlags = {};
-
-    for (const item of items) {
-      // Process boolean flags
-      if (item.isActive) {
-        const flags = item.system.flags?.boolean || {};
-        for (const flag of Object.keys(flags)) {
-          bFlags[flag] ??= { sources: [] };
-          bFlags[flag].sources.push(item);
-        }
-      }
-
-      // Process dictionary flags
-      const tag = item.system.tag;
-      if (tag) {
-        const dEntries = Object.entries(item.system.flags?.dictionary || {});
-        if (dEntries.length) {
-          dFlags[tag] ||= {};
-
-          for (const [key, value] of dEntries) {
-            if (dFlags[tag][key] !== undefined && this.isOwner) {
-              const msg = game.i18n.format("PF1.Warning.DuplicateDFlag", {
-                actor: this.uuid,
-                item: item.name,
-                key,
-                tag,
-              });
-              console.warn(msg, item);
-              ui.notifications?.warn(msg, { console: false });
-            }
-
-            dFlags[tag][key] = item.isActive ? value : 0;
-          }
-        }
-      }
-    }
-
-    this.itemFlags.boolean = bFlags;
-    this.itemFlags.dictionary = dFlags;
   }
 
   /**
@@ -1106,12 +1059,7 @@ export class ActorPF extends ActorBasePF {
     }
   }
 
-  /**
-   * Called just before the first change is applied, and after every change is applied.
-   * Sets additional variables (such as spellbook range)
-   *
-   * @internal
-   */
+  /** @inheritDoc */
   refreshDerivedData() {
     // Reset maximum dexterity bonus
     this.system.attributes.maxDexBonus = null;

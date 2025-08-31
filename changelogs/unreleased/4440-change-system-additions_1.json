@@ -1,0 +1,5 @@
+{
+  "message": "Actor and Item documents now call `system.getRollData()` if it exists before falling back to Foundry default behaviour.",
+  "type": "API",
+  "issue": ""
+}
