@@ -935,8 +935,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (this.item.subType === "natural") contexts.push("ndamage");
 
     const changes = this.item.getContextChanges(contexts);
-    if (changes.length == 0) return [];
-    return getHighestChanges(changes, { ignoreTarget: true });
+    if (changes.length == 0) return changes;
+    return getHighestChanges(changes);
   }
 
   /**
@@ -1014,7 +1014,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       });
     }
 
-    return getHighestChanges(allChanges, { ignoreTarget: true });
+    if (allChanges.length === 0) return allChanges;
+    return getHighestChanges(allChanges);
   }
 
   /**
@@ -1535,8 +1536,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       changes.filter((c) => {
         c.applyChange(this.actor);
         return c.operator !== "set";
-      }),
-      { ignoreTarget: true }
+      })
     );
 
     for (const c of hightest) {
@@ -1690,18 +1690,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     Hooks.call("pf1PreDamageRoll", this, rollData, parts, changes);
 
     // Get damage bonus
-    getHighestChanges(
+    for (const c of getHighestChanges(
       changes.filter((c) => {
         c.applyChange(this.actor);
         return c.operator !== "set";
-      }),
-      { ignoreTarget: true }
-    ).forEach((c) => {
+      })
+    )) {
       let value = c.value;
       // Put in parenthesis if there's a chance it is more complex
       if (/[\s+-?:]/.test(value)) value = `(${value})`;
       parts[0].extra.push(`${value}[${pf1.utils.formula.safeFlair(c.flavor)}]`);
-    });
+    }
 
     // Determine ability score modifier
     /** @type {string} */

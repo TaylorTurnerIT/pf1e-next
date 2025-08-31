@@ -2588,7 +2588,7 @@ export class ActorPF extends ActorBasePF {
     const validChanges = this.changes.filter((/** @type {ItemChange} */ c) =>
       c.getTargets(this).includes(`system.skills.${skillDataPathPart}.mod`)
     );
-    const changes = getHighestChanges(validChanges, { ignoreTarget: true });
+    const changes = getHighestChanges(validChanges);
 
     // Add changes
     for (const c of changes) {
@@ -3042,22 +3042,18 @@ export class ActorPF extends ActorBasePF {
     if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
 
     // Add changes
-    let changeBonus = [];
     const changes = this.changes.filter((c) => ["allSavingThrows", savingThrowId].includes(c.target));
-    {
-      // Get damage bonus
-      changeBonus = getHighestChanges(
-        changes.filter((c) => c.operator !== "set"),
-        { ignoreTarget: true }
-      ).reduce((cur, c) => {
-        if (c.value)
-          cur.push({
-            value: c.value,
-            source: c.flavor,
-          });
-        return cur;
-      }, []);
-    }
+
+    // Get damage bonus
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set")).reduce((cur, c) => {
+      if (c.value)
+        cur.push({
+          value: c.value,
+          source: c.flavor,
+        });
+      return cur;
+    }, []);
+
     for (const c of changeBonus) {
       parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
     }
@@ -3140,12 +3136,11 @@ export class ActorPF extends ActorBasePF {
     const dataPathCheck = `system.abilities.${abilityId}.checkMod`;
 
     const changes = getHighestChanges(
-      this.changes.filter((/** @type {ItemChange} */ c) => {
+      this.changes.filter((c) => {
         const cf = c.getTargets(this);
 
         return cf.includes(dataPathCheck);
-      }),
-      { ignoreTarget: true }
+      })
     );
 
     // Add changes
@@ -4708,8 +4703,7 @@ export class ActorPF extends ActorBasePF {
       this.changes.filter((c) => {
         if (c.target !== "bonusFeats") return false;
         return c.operator !== "set";
-      }),
-      { ignoreTarget: true }
+      })
     ).reduce((cur, c) => cur + c.value, 0);
     result.max += result.changes;
 

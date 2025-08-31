@@ -2598,7 +2598,7 @@ export class ItemPF extends ItemBasePF {
 
     const changeSources = action.attackSources;
 
-    const effectiveChanges = getHighestChanges(changeSources, { ignoreTarget: true });
+    const effectiveChanges = getHighestChanges(changeSources);
     for (const ic of effectiveChanges) {
       let value = ic.value;
       // BAB override

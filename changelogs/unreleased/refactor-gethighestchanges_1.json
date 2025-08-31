@@ -1,0 +1,5 @@
+{
+  "message": "`getHighestChanges()` second parameter has been removed.",
+  "type": "API",
+  "issue": ""
+}

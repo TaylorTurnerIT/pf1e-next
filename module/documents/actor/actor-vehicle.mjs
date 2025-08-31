@@ -442,22 +442,18 @@ export class ActorVehiclePF extends ActorPF {
     if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
 
     // Add changes
-    let changeBonus = [];
     const changes = this.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
-    {
-      // Get damage bonus
-      changeBonus = getHighestChanges(
-        changes.filter((c) => c.operator !== "set"),
-        { ignoreTarget: true }
-      ).reduce((cur, c) => {
-        if (c.value)
-          cur.push({
-            value: c.value,
-            source: c.flavor,
-          });
-        return cur;
-      }, []);
-    }
+
+    // Get damage bonus
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set")).reduce((cur, c) => {
+      if (c.value)
+        cur.push({
+          value: c.value,
+          source: c.flavor,
+        });
+      return cur;
+    }, []);
+
     for (const c of changeBonus) {
       const label = pf1.utils.formula.safeFlair(c.source);
       parts.push(`${c.value}[${label}]`);
