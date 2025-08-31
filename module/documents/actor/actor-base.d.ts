@@ -9,7 +9,9 @@ declare module "./actor-base.mjs" {
   }
 
   interface ActorBasePF {
-    statuses: Set<string>;
-    items: Collection<ItemPF>;
+    /**
+     * All changes from carried items and virtual ones.
+     */
+    changes: Collection<ItemChange>;
   }
 }

@@ -1,0 +1,5 @@
+{
+  "message": "Change system initialization moved to base actor to allow module added actors to benefit from it.",
+  "type": "API",
+  "issue": "4440"
+}
