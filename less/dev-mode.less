@@ -8,6 +8,12 @@
   .form-group:not(:has(.form-fields)):not(.stacked) {
     outline: 3px dashed red;
   }
+
+  a:is([data-action="editResistances"], [data-action="editTraits"], [data-action="selectItem"]) {
+    &:not([data-title]) {
+      outline: 3px dashed red;
+    }
+  }
 }
 
 .pf1-dev {

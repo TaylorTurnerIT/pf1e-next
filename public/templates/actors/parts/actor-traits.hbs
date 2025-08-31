@@ -77,7 +77,7 @@
         <li class="tag tag-id-{{@key}}">{{this}}</li>
       {{/each}}
       </ul>
-      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-options="eres" data-fields="DamageAmount;Resisted"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-title="PF1.EnRes" data-options="eres" data-fields="DamageAmount;Resisted"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -89,7 +89,7 @@
           <li class="tag tag-id-{{@key}}">{{this}}</li>
         {{/each}}
       </ul>
-      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-options="dr" data-fields="DamageAmount;Bypassed"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-title="PF1.DamRed" data-options="dr" data-fields="DamageAmount;Bypassed"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -101,7 +101,7 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-title="PF1.DamImm" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -120,7 +120,7 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-title="PF1.DamVuln" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -139,7 +139,7 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-title="PF1.ConImm" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -151,7 +151,7 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-title="PF1.Languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 
@@ -164,7 +164,7 @@
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
-        <a class="trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.LabelPlural" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
       </div>
     </div>
 
@@ -176,7 +176,7 @@
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
-        <a class="trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.LabelPlural" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
       </div>
     </div>
   {{/if}}

@@ -2592,7 +2592,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const options = {
       name: target.dataset.for,
-      title: target.innerText,
+      title: game.i18n.localize(target.dataset.title),
       fields: target.dataset.fields,
       width: target.dataset.options === "dr" ? 575 : 450,
       isDR: target.dataset.options === "dr",
@@ -3246,7 +3246,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
-    const { type, subType, kind, empty, selected, label, name } = target.dataset;
+    const { type, subType, kind, empty, selected, title, name } = target.dataset;
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
@@ -3259,7 +3259,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const options = {
       window: {
-        title: `${game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(label) })} - ${
+        title: `${game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) })} - ${
           this.actor.name
         }`,
       },

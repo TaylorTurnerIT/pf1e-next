@@ -4592,9 +4592,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onTraitSelector(event, target) {
     event.preventDefault();
 
-    // TODO: Better label handling
-    const label = target.parentElement.querySelector("label");
-
     const collator = pf1.utils.i18n.sortCollator;
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
@@ -4613,7 +4610,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const options = {
       name: path,
-      title: label.innerText,
+      title: game.i18n.localize(target.dataset.title),
       subject: target.dataset.options,
       hasCustom: target.dataset.hasCustom !== "false",
       choices,
@@ -4640,7 +4637,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const options = {
       name: target.dataset.for,
-      title: target.innerText,
+      title: game.i18n.localize(target.dataset.title),
       fields: target.dataset.fields,
       width: target.dataset.options === "dr" ? 575 : 450,
       isDR: target.dataset.options === "dr",
