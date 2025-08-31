@@ -12,6 +12,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: `trait-selector-{id}`,
     form: {
       handler: ActorTraitSelector._updateDocument,
       submitOnClose: false,
@@ -62,9 +63,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   _collator = pf1.utils.i18n.sortCollator;
 
   constructor(options) {
-    // Ensure uniqueness to target for trait selector
-    options.id ??= `trait-selector-${options.document.uuid.replaceAll(".", "-")}-${options.subject}`;
-
     super(options);
 
     // Enrich dialog identity
@@ -94,6 +92,15 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       });
     }
     this._searchIndex = searchIndex;
+  }
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    // Ensure uniqueness to target for trait selector
+    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${options.subject}`;
+
+    return options;
   }
 
   /* -------------------------------------------- */
@@ -223,16 +230,30 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       });
     }
 
-    // Mark choices gained form other sources as indeterminate
-    const attrib = foundry.utils.getProperty(this.options.document, this.attribute);
-    if (attrib?.total) {
-      const keys = new Set(attrib.base ?? []);
-      for (const key of attrib.total) {
-        if (!keys.has(key)) {
-          /** @type {HTMLInputElement} */
-          const el = html.querySelector(`input[name="choices.${key}"]`);
-          if (!el) continue; // Probably custom choice
-          if (!el.checked) el.indeterminate = true;
+    // Mark choices gained from other sources as indeterminate
+    const attrib = foundry.utils.getProperty(this.document, this.attribute);
+
+    // Find choices present on actor if this is item sheet
+    const actor = this.document.actor;
+    let actorAttrib;
+    if (actor) {
+      const actorPath = this.attribute.replace(/^system\./, "system.traits.");
+      actorAttrib = foundry.utils.getProperty(this.document.actor, actorPath)?.total;
+    }
+
+    const allAttribs = new Set().union(attrib?.total ?? new Set()).union(actorAttrib ?? new Set());
+
+    if (allAttribs.size) {
+      const keys = new Set(attrib?.base);
+      for (const key of allAttribs) {
+        if (keys.has(key)) continue;
+
+        /** @type {HTMLInputElement} */
+        const el = html.querySelector(`input[name="choices.${key}"]`);
+        if (!el) continue; // Probably custom choice
+        if (!el.checked) {
+          el.indeterminate = true;
+          el.parentElement.dataset.tooltip = "PF1.OtherSource";
         }
       }
     }

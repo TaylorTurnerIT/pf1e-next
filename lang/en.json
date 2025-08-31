@@ -2824,6 +2824,7 @@
     "ConsumableType": "Consumable Type",
     "CreatureType": "Creature Type",
     "InheritAs": "Inherit ({inherited})",
+    "OtherSource": "Gained from another source.",
     "Standard": "Standard",
     "Manual": "Manual",
     "Override": "Override",
