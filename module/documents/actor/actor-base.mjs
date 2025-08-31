@@ -83,10 +83,8 @@ export class ActorBasePF extends Actor {
    * @override
    */
   applyActiveEffects() {
-    // Apply active effects. Required for status effects in v11 and onward, such as blind and invisible.
+    // Apply active effects. Required for conditions in v11 and onward, such as blind and invisible.
     super.applyActiveEffects();
-
-    this.prepareConditions();
 
     this._prepareItemFlags();
     this._prepareChanges();

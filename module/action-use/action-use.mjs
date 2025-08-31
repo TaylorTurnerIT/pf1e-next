@@ -1386,9 +1386,8 @@ export class ActionUse {
     }
 
     // Add conditions
-    const conditions = Object.entries(this.actor.system.conditions ?? {})
-      .filter(([_, enabled]) => enabled)
-      .map(([id]) => pf1.registry.conditions.get(id))
+    const conditions = [...this.actor.statuses]
+      .map((id) => pf1.registry.conditions.get(id))
       .filter((c) => c?.showInAction)
       .map((c) => c.name);
 

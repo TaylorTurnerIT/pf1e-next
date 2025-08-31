@@ -287,22 +287,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Prepare actor.system.conditions for use.
-   *
-   * @protected
-   */
-  prepareConditions() {
-    this.system.conditions = {};
-    const conditions = this.system.conditions;
-
-    // Populate conditions
-    // @deprecated - This should be only done in getRollData()
-    for (const condition of pf1.registry.conditions.keys()) {
-      conditions[condition] = this.statuses.has(condition);
-    }
-  }
-
-  /**
    * Prepare natural reach for melee range and for reach weapons.
    *
    * @protected
@@ -1107,7 +1091,6 @@ export class ActorPF extends ActorBasePF {
     // Add incorporeal status if they have incorporeal creature type
     if (this.system.traits?.creatureSubtypes?.standard?.has("incorporeal")) {
       this.statuses.add("incorporeal");
-      this.system.conditions.incorporeal = true;
     }
 
     this.system.attributes ??= {};
@@ -1971,7 +1954,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Never allow updates to the new conditions location
-    if (changed.system.conditions !== undefined) {
+    if ("conditions" in changed.system) {
       delete changed.system.conditions;
     }
 
@@ -3198,9 +3181,8 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Conditions
-    const conditions = Object.entries(this.system.conditions ?? {})
-      .filter(([_, enabled]) => enabled)
-      .map(([id]) => pf1.registry.conditions.get(id))
+    const conditions = [...this.statuses]
+      .map((id) => pf1.registry.conditions.get(id))
       .filter((c) => c?.showInDefense)
       .map((c) => ({ text: c.name }));
 
@@ -4320,8 +4302,13 @@ export class ActorPF extends ActorBasePF {
       };
     }
 
-    // Add denied Dex to AC
-    result.conditions ??= Object.create(null);
+    // Initialize conditions
+    result.conditions = Object.create(null);
+    for (const condId of this.statuses) {
+      result.conditions[condId] = true;
+    }
+
+    // Add denied Dex to AC as condition
     result.conditions.loseDexToAC = this.changeFlags?.loseDexToAC ?? false;
 
     // Return cached data, if applicable

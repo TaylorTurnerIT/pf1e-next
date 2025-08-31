@@ -929,9 +929,8 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add conditions
-    for (const [con, v] of Object.entries(system.conditions)) {
-      if (!v) continue;
-      const condition = pf1.registry.conditions.get(con);
+    for (const condId of this.statuses) {
+      const condition = pf1.registry.conditions.get(condId);
       const mechanics = condition?.mechanics;
       if (!mechanics) continue;
 

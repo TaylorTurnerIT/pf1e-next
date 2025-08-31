@@ -533,8 +533,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       });
     }
 
-    // Conditions
-    const conditions = this.actor.system.conditions;
     // Get conditions that are inherited from items
     const inheritedEffects = this.actor.appliedEffects.filter((ae) => ae.parent instanceof Item && ae.statuses.size);
     const condImmunities = this.actor.getConditionImmunities();
@@ -553,7 +551,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         id: cond.id,
         img: cond.texture,
         immune: condImmunities.has(cond.id),
-        active: conditions[cond.id] ?? false,
+        active: this.actor.statuses.has(cond.id),
         items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
         get inherited() {
           return this.items.size > 0;
