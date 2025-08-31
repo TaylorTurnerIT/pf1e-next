@@ -748,9 +748,8 @@ export function setSourceInfoByName(obj, key, name, value, positive = true, id) 
  */
 export function getHighestChanges(changes) {
   const highest = Object.create(null);
-  this.bonusTypes ??= Object.keys(pf1.config.bonusTypes);
 
-  for (const k of this.bonusTypes) {
+  for (const k of Object.keys(pf1.config.bonusTypes)) {
     highest[k] = {
       __proto__: null,
       value: 0,
