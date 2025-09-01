@@ -211,7 +211,6 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
         // Footer buttons
         context.buttons = [
           {
-            action: "create",
             type: "submit",
             icon: "fa-solid fa-check",
             label: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") }),
