@@ -899,7 +899,7 @@ export class ItemSpellPF extends ItemPF {
       labels.savingThrow = savingThrowDescription || game.i18n.localize("PF1.None");
 
       const sr = system.sr;
-      labels.sr = (sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLowerCase();
+      labels.sr = (sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
 
       if (action.range?.units !== "personal") result.useDCandSR = true;
     }

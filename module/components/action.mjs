@@ -1288,6 +1288,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       labels.save = game.i18n.format("PF1.DCThreshold", { threshold: totalDC });
       labels.saveDC = totalDC;
       labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type];
+    } else {
+      labels.saveType = game.i18n.localize("PF1.No").toLocaleLowerCase();
     }
 
     // Range
