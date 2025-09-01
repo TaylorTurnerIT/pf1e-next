@@ -613,6 +613,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.documentCollection) delete entry.documentCollection;
       if (!entry.img) delete entry.img;
       if (!entry.documentId) delete entry.documentId;
+      if (!entry.documentUuid) delete entry.documentUuid;
       if (!entry.description) delete entry.description;
       break;
     }
