@@ -3159,14 +3159,12 @@ export class ActorPF extends ActorBasePF {
     // Add misc data
 
     // Damage Reduction
-    const drNotes = Object.values(pf1.utils.internal.parseResistances(this.system.traits?.dr, "dr")).map((text) => ({
+    const drNotes = pf1.utils.internal.parseResistances(this.system.traits?.dr, "dr").map((text) => ({
       text,
     }));
 
     // Energy Resistance
-    const erNotes = Object.values(pf1.utils.internal.parseResistances(this.system.traits?.eres, "eres")).map(
-      (text) => ({ text })
-    );
+    const erNotes = pf1.utils.internal.parseResistances(this.system.traits?.eres, "eres").map((text) => ({ text }));
 
     // Damage Immunity
     // BUG: All incorrectly clumped with ER
@@ -3489,9 +3487,16 @@ export class ActorPF extends ActorBasePF {
       }
     );
 
-    /** @type {{custom:string, value: {amount:number,operator:string,types:string[]}[]}} */
     const res = this.system.traits?.[resistanceType];
-    return pf1.utils.internal.parseResistances(res, resistanceType);
+    const parsed = pf1.utils.internal.parseResistances(res, resistanceType);
+
+    const result = {};
+    let counter = 0;
+    for (const entry of parsed) {
+      result[`${++counter}`] = entry;
+    }
+
+    return result;
   }
 
   /**
@@ -3514,7 +3519,8 @@ export class ActorPF extends ActorBasePF {
       }
     );
 
-    return {};
+    const [result] = pf1.utils.internal.parseResistances([entry], resistanceType);
+    return result;
   }
 
   /**

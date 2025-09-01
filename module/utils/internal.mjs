@@ -348,44 +348,57 @@ export function getTemplateTypes() {
   else return CONFIG.MeasuredTemplate.types;
 }
 
+// Get type or label
+const getResistanceType = (typeId) =>
+  pf1.registry.damageTypes.get(typeId) ??
+  pf1.registry.materials.get(typeId) ??
+  pf1.config.damageResistances[typeId] ??
+  typeId;
+
 /**
  * Helper function for actor and item energy resistance and damage reduction feedback.
  *
  * @todo
  * - Provide more data with the return value
- * @protected
- * @param {{amount:number,types:string[]}[]} res - Resistance or reduction data from actor or item
+ *
+ * @remarks
+ * - Calls {@link parseAndFormatResistanceEntry} internally.
+ *
+ * @internal
+ * @param {Array<{amount:number,types:string[]}>} res - Resistance or reduction data
  * @param {"dr"|"eres"} resistanceType Value to check resistances for.
- * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
+ * @returns {string[]} - Parsed entries
  */
 export function parseResistances(res, resistanceType) {
-  if (!res) return {}; // Either actor is malformed, or it's a type that doesn't have this info
+  if (!res?.length) return []; // No resistance data
 
-  // Get type or label
-  const getType = (typeId) =>
-    pf1.registry.damageTypes.get(typeId) ??
-    pf1.registry.materials.get(typeId) ??
-    pf1.config.damageResistances[typeId] ??
-    typeId;
+  return res.map((entry) => parseAndFormatResistanceEntry(entry, resistanceType));
+}
 
-  const result = {};
-  if (Array.isArray(res)) {
-    res.forEach((entry, counter) => {
-      const res = "amount" in entry ? entry : { formula: entry.formula, types: entry.types?.filter((t) => t) ?? [] };
-      result[`${counter + 1}`] = formatResistanceEntry(
-        {
-          amount: res.amount,
-          types: res.types.map((t) => {
-            const type = getType(t);
-            return type.shortName ?? type.name ?? type;
-          }),
-        },
-        resistanceType
-      );
-    });
-  }
-
-  return result;
+/**
+ * Parse DR/ER entry
+ *
+ * Wrapper around {@link formatResistanceEntry} that prepares te data for formatting.
+ *
+ * @todo
+ * - Provide more data with the return value
+ *
+ * @internal
+ * @param {{amount:number,types:string[]}} entry - Resistance or reduction data
+ * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+ * @returns {string} - Parsed and formatted entry
+ */
+export function parseAndFormatResistanceEntry(entry, resistanceType) {
+  return formatResistanceEntry(
+    {
+      amount: entry.amount,
+      types: entry.types?.map((t) => {
+        const typeInfo = getResistanceType(t);
+        return typeInfo.shortName || typeInfo.name || typeInfo;
+      }),
+    },
+    resistanceType
+  );
 }
 
 /**

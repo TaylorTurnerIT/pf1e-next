@@ -1399,7 +1399,8 @@ export class BaseCharacterPF extends ActorPF {
           entries.push(entry);
 
           // Generate a label for source-tracking
-          const label = pf1.utils.internal.formatResistanceEntry(entry, traitKey);
+          // TODO: move label transformation to display
+          const label = pf1.utils.internal.parseAndFormatResistanceEntry(entry, traitKey);
 
           // Add localized source info if item's info does not have this resistance/reduction already
           if (!sInfo.value.includes(label)) sInfo.value.push(label);
