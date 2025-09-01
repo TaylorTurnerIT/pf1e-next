@@ -156,9 +156,19 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
 
-    this.updateSource(updateData);
+    // Check if anything changed
+    const diff = this._getDiff(updateData, { dryRun: true });
+    if (foundry.utils.isEmpty(diff)) return;
 
+    // Create update
+    const newData = new ItemConditional(this.toObject());
+    newData.updateSource(diff);
+
+    // Replace data in array
     const conditionals = this.parent.conditionals.map((t) => t.toObject());
+    conditionals.findSplice((c) => c._id === this.id, newData.toObject());
+
+    // Commit update
     await this.parent.update({ conditionals });
   }
 
@@ -169,6 +179,39 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     const conditionals = this.parent.conditionals.map((t) => t.toObject());
     conditionals.findSplice((c) => c._id === this.id);
     return this.parent.update({ conditionals });
+  }
+
+  /**
+   * Gets deeply tested diff
+   *
+   * Used by {@link ItemAction#update()} to determine if actual update is necessary.
+   *
+   * @internal
+   * @param {object} data
+   * @returns {object}
+   */
+  _getDiff(data) {
+    const diff = this.updateSource(data, { dryRun: true });
+    if (diff.modifiers) {
+      let changed = false;
+      for (const m of diff.modifiers) {
+        const mod = this.modifiers.get(m._id);
+        if (!mod) {
+          changed = true;
+          break;
+        }
+
+        const mdiff = mod.updateSource(m, { dryRun: true });
+        if (!foundry.utils.isEmpty(mdiff)) {
+          changed = true;
+          break;
+        }
+      }
+
+      if (!changed) delete diff.modifiers;
+    }
+
+    return diff;
   }
 
   /**
@@ -330,9 +373,17 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
 
-    this.updateSource(updateData);
+    const diff = this._getDiff(updateData);
+    if (foundry.utils.isEmpty(diff)) return;
 
+    const newData = new ItemConditionalModifier(this.toObject());
+    newData.updateSource(diff);
+
+    // Replace data
     const modifiers = this.parent.modifiers.map((m) => m.toObject());
+    modifiers.findSplice((m) => m._id === this.id, newData.toObject());
+
+    // Commit update
     return this.parent.update({ modifiers });
   }
 
@@ -348,6 +399,26 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
 
     modifiers.splice(idx, 1);
     return this.parent.update({ modifiers });
+  }
+
+  /**
+   * Gets deeply tested diff
+   *
+   * Used by {@link ItemAction#update()} indirectly to determine if update is actually necessary.
+   *
+   * @internal
+   * @param {object} data
+   * @returns {boolean} - False if no real modification happened
+   */
+  _getDiff(data) {
+    const diff = this.updateSource(data, { dryRun: true });
+
+    if (diff.damageType && diff.damageType.length === this.damageType?.length) {
+      const ddiff = foundry.utils.diffObject(diff.damageType, this.damageType);
+      if (foundry.utils.isEmpty(ddiff)) delete diff.damageType;
+    }
+
+    return diff;
   }
 
   /**

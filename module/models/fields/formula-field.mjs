@@ -9,6 +9,11 @@ export class FormulaField extends foundry.data.fields.StringField {
     super(options, context);
   }
 
+  /** @override */
+  static get _defaults() {
+    return Object.assign(super._defaults, { required: false, blank: false, initial: undefined });
+  }
+
   /**
    * @override
    * @param {object} config

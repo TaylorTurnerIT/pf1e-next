@@ -69,6 +69,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   static defineSchema() {
     const fields = foundry.data.fields;
     const blankToNull = { nullable: true, blank: false };
+    const optionalString = { required: false, blank: false, initial: undefined };
+
     return {
       ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
       img: new fields.FilePathField({ categories: ["IMAGE"] }),
@@ -83,14 +85,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         }),
       }),
       duration: new fields.SchemaField({
-        value: new fields.StringField(),
-        units: new fields.StringField(),
+        value: new fields.StringField({ ...optionalString }),
+        units: new fields.StringField({ ...optionalString }),
         dismiss: new fields.BooleanField({ initial: false }),
         concentration: new fields.BooleanField({ initial: false }),
       }),
       // Refactor into just .target string?
       target: new fields.SchemaField({
-        value: new fields.StringField(),
+        value: new fields.StringField({ ...optionalString }),
       }),
       range: new fields.SchemaField({
         value: new fields.StringField({ ...blankToNull }),
@@ -100,24 +102,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         minUnits: new fields.StringField({ ...blankToNull }),
       }),
       uses: new fields.SchemaField({
-        autoDeductChargesCost: new fields.StringField(), // TODO: rename to cost
+        autoDeductChargesCost: new fields.StringField({ ...optionalString }), // TODO: rename to cost
         perAttack: new fields.BooleanField({ initial: false }),
         self: new fields.SchemaField({
           value: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: 0 }),
           maxFormula: new FormulaField(),
-          per: new fields.StringField(),
+          per: new fields.StringField({ ...optionalString }),
         }),
         spellPointCost: new FormulaField(),
       }),
       measureTemplate: new fields.SchemaField({
-        type: new fields.StringField(),
+        type: new fields.StringField({ ...optionalString }),
         size: new FormulaField(),
         count: new FormulaField(),
         color: new fields.ColorField(),
         texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       }),
       bab: new FormulaField(),
-      attackName: new fields.StringField(),
+      attackName: new fields.StringField({ ...optionalString }),
       actionType: new fields.StringField({ initial: "other" }), // pf1.config.itemActionTypes
       maneuverType: new fields.StringField({
         label: "PF1.CombatManeuver",
@@ -132,17 +134,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         nonCritParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
       }),
       extraAttacks: new fields.SchemaField({
-        type: new fields.StringField(), // pf1.config.extraAttacks
+        type: new fields.StringField({ ...optionalString }), // pf1.config.extraAttacks
         manual: new fields.ArrayField(new fields.EmbeddedDataField(ExtraAttackModel)),
         formula: new fields.SchemaField({
           count: new FormulaField(),
           bonus: new FormulaField(),
-          label: new fields.StringField(),
+          label: new fields.StringField({ ...optionalString }),
         }),
       }),
       ability: new fields.SchemaField({
-        attack: new fields.StringField(), // ability key
-        damage: new fields.StringField(), // ability key
+        attack: new fields.StringField({ ...optionalString }), // ability key
+        damage: new fields.StringField({ ...optionalString }), // ability key
         max: new fields.NumberField({ integer: true, nullable: true }),
         damageMult: new fields.NumberField({ initial: null }),
         critRange: new fields.NumberField({ initial: 20, nullable: true, min: 0, integer: true }), // null => 0
@@ -150,7 +152,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }),
       save: new fields.SchemaField({
         dc: new FormulaField(),
-        type: new fields.StringField(), // pf1.config.savingThrows
+        type: new fields.StringField({ ...optionalString }), // pf1.config.savingThrows
         description: new fields.StringField(),
         harmless: new fields.BooleanField({ initial: false }),
       }),
@@ -171,7 +173,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           damageMult: new fields.NumberField({ initial: 0.5, positive: true }),
         }),
       }),
-      held: new fields.StringField({ choices: () => pf1.config.weaponHoldTypes, initial: undefined, blank: true }),
+      held: new fields.StringField({ ...optionalString }),
       nonlethal: new fields.BooleanField({ initial: false }),
       splash: new fields.BooleanField({ initial: false }),
       touch: new fields.BooleanField({ initial: false }),
@@ -182,7 +184,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         misfire: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
       }),
       effect: new fields.StringField(),
-      area: new fields.StringField(),
+      area: new fields.StringField({ ...optionalString }),
       conditionals: new fields.ArrayField(new fields.ObjectField()), // TODO
       enh: new fields.SchemaField({
         value: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
@@ -1125,18 +1127,39 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     delete updateData._id; // Prevent ID drift
 
-    const tempAction = new ItemAction(this.toObject());
+    const diff = this.updateSource(updateData, { dryRun: true });
 
-    //const diff = tempAction.updateSource(updateData, { dry: true });
-    // TODO: Cancel update if diff is empty to avoid unnecessary array replacement
+    // Check if conditionals actually changed
+    if (diff.conditionals) {
+      let changed = false;
+      for (const c of diff.conditionals) {
+        const cond = this.conditionals.get(c._id);
+        if (!cond) {
+          changed = true;
+          break;
+        }
+
+        const cdiff = cond._getDiff(c);
+        if (!foundry.utils.isEmpty(cdiff)) {
+          changed = true;
+          break;
+        }
+      }
+
+      if (!changed) {
+        delete diff.conditionals;
+      }
+    }
+
+    // Cancel update if nothing changed
+    if (foundry.utils.isEmpty(diff)) return;
 
     // Create update data
-    tempAction.updateSource(updateData);
-    const newData = tempAction.toObject();
+    const newData = new ItemAction(this.toObject());
+    newData.updateSource(diff);
 
     const updates = this.item.actions.map((a) => a.toObject());
-    const idx = updates.findIndex((a) => a._id === this.id);
-    updates.splice(idx, 1, newData); // Replace old data
+    updates.findSplice((a) => a._id === this.id, newData.toObject()); // Replace old data
 
     await this.item.update({ "system.actions": updates }, context);
   }

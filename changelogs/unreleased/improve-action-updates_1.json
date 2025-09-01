@@ -1,0 +1,5 @@
+{
+  "message": "Action update handling has been improved, reducing number of empty forced updates they get.",
+  "type": "Changelog",
+  "issue": ""
+}
