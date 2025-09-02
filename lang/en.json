@@ -1370,6 +1370,7 @@
         "system": "System Content",
         "module": "Module Content: {moduleName}"
       },
+      "IncludeWorld": "Include World Content",
       "SearchRelevance": "Search Relevance",
       "SortDirection": {
         "asc": "Ascending",

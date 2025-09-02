@@ -84,6 +84,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   };
 
   /**
+   * Include world content
+   */
+  worldContent = true;
+
+  /**
    * The types of entries this browser handles, as per a document's `type` property.
    *
    * @type {Set<string>}
@@ -270,27 +275,33 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @returns {IndexEntry} The mapped entry
    */
   static _mapEntry(entry, pack) {
-    // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
-    const result = foundry.utils.deepClone(entry);
-    // Add default `system` data for the entry's type, as pruned compendium data omits default values
-    result.system = foundry.utils.mergeObject(game.model[this.documentName][entry.type], result.system, {
-      inplace: false,
-    });
+    const isDocument = entry instanceof foundry.abstract.Document;
 
-    // Apply datamodel if it exists to get default values when missing
-    const modelCls = CONFIG[this.documentName].dataModels[entry.type];
-    if (modelCls) result.system = new modelCls(foundry.utils.deepClone(result.system));
+    // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
+    const result = isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
+
+    if (!isDocument) {
+      // Add default `system` data for the entry's type, as pruned compendium data omits default values
+      result.system = foundry.utils.mergeObject(game.model[this.documentName][entry.type], result.system, {
+        inplace: false,
+      });
+
+      // Apply datamodel if it exists to get default values when missing
+      const modelCls = CONFIG[this.documentName].dataModels[entry.type];
+      if (modelCls) result.system = new modelCls(foundry.utils.deepClone(result.system));
+    }
 
     // Add `pack` related fields to allow filtering by pack and label display
     result.__pack = pack.collection;
     result.__packLabel = pack.metadata.label;
     result.__packType = pack.metadata.packageType;
     result.__packTypeLabel = game.i18n.format(`PF1.CompendiumBrowser.PackType.${result.__packType}`, {
-      moduleName: game.modules.get(pack.metadata.packageName)?.title || "",
+      moduleName: result.__packType === "module" ? game.modules.get(pack.metadata.packageName)?.title : null,
     });
     result.__packTypeIcon = foundry.packages.PACKAGE_TYPES[result.__packType]?.icon || "";
 
-    result.__uuid = pack.getUuid(entry._id);
+    result.uuid ||= entry.uuid;
+
     // Prepare `__name` field for fuzzy search optimisation
     result.__name = fuzzysort.prepare(entry.name.normalize("NFKD"));
 
@@ -422,7 +433,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     if (!pack.visible) return false;
 
     // Avoid unnecessarily adding packs that don't contain any relevant entries
-    if (pack.index.contents.filter((entry) => this.handledTypes.has(entry.type)).length === 0) return false;
+    if (pack.index.filter((entry) => this.handledTypes.has(entry.type)).length === 0) return false;
 
     // Don't skip the compendium
     return true;
@@ -443,12 +454,16 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     let entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
     entries = entries.flat();
 
+    for (const entry of this.generateWorldIndex()) {
+      entries.push(entry);
+    }
+
     // Sort. Does this accomplish anything actually?
     const collator = pf1.utils.i18n.sortCollator;
     entries.sort((a, b) => collator.compare(a.name, b.name));
 
     for (const entry of entries) {
-      this.entries.set(`${entry.__uuid}`, entry);
+      this.entries.set(entry.uuid, entry);
     }
 
     await Promise.all(this.filters.map((filter) => filter.setup()));
@@ -458,13 +473,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Load a compendium's index to prepare it for browsing.
    *
+   * @protected
    * @param {CompendiumCollection} pack - The compendium to load
    * @returns {Promise<IndexEntry[]>} The loaded index entries
    */
   async loadPackIndex(pack) {
-    if (pack.indexed === false) await CompendiumBrowser.getIndexes(pack.collection);
-    const index = pack.index;
-    return index
+    return pack.index
       .filter((entry) => this.handledTypes.has(entry.type))
       .map((entry) => {
         try {
@@ -483,6 +497,86 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
+   * Create pseudo-index of world documents
+   *
+   * @protected
+   * @yields {object}
+   */
+  *generateWorldIndex() {
+    const collectionId = getDocumentClass(this.constructor.documentName).collectionName;
+    const collection = game[collectionId];
+
+    const isActor = collection.documentName === "Actor";
+    const isItem = !isActor;
+
+    // Fake pack data
+    const pack = {
+      collection: "world",
+      metadata: {
+        label: collection.name,
+        packageType: "world",
+      },
+    };
+
+    for (const entry of collection) {
+      if (!this.handledTypes.has(entry.type)) continue;
+      if (!entry.visible) continue;
+      if (entry.hasPlayerOwner) continue; // Ignore player owned content
+      if (!entry.testUserPermission(game.user, "LIMITED")) continue;
+
+      // TODO: Make items not visible to players distinguish themselves in the UI for GM.
+
+      try {
+        const result = this.constructor._mapEntry(entry, pack);
+        if (isItem) {
+          this._obfuscateItem(result, entry);
+        }
+        yield result;
+      } catch (err) {
+        Hooks.onError(`CompendiumBrowser#_mapEntry`, err, {
+          msg: `${this.constructor.name} failed to map entry ${entry.name} [${entry.id}] from ${collectionId}`,
+          log: "error",
+          entry,
+          pack: "world",
+        });
+        continue;
+      }
+    }
+  }
+
+  /**
+   * Obfuscate Physical Item information if unidentified
+   *
+   * @protected
+   * @param {*} result
+   * @param {*} item
+   */
+  _obfuscateItem(result, item) {
+    if (!item.isPhysical) return;
+    if (item.system.identified) return;
+    if (game.user.isGM) return;
+
+    result.name = item.name;
+    result.__name = fuzzysort.prepare(result.name.normalize("NFKD"));
+
+    result.system.price = result.system.unidentified?.price ?? 0;
+
+    switch (result.system.subType) {
+      case "drug":
+        result.system.subType = "pharmaceutical";
+        break;
+      case "poison":
+        result.system.subType = "potion";
+        break;
+      case "wondrous":
+        result.system.subType = "other";
+        break;
+    }
+
+    delete result.system.cl;
+  }
+
+  /**
    * Get the current set of entries allowed by the filters.
    *
    * @returns {IndexEntry[]} The filtered entries
@@ -493,6 +587,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     const activeFilters = this.filters.filter((filter) => filter.active);
     if (activeFilters.length)
       entries = entries.filter((entry) => activeFilters.every((filter) => filter.applyFilter(entry)));
+
+    if (!this.worldContent) {
+      entries = entries.filter((entry) => entry.__packType !== "world");
+    }
 
     if (this._query) {
       const collator = pf1.utils.i18n.sortCollator;
@@ -523,6 +621,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this._activateFilterQueue();
 
     context.id = this.id;
+
+    context.worldContent = this.worldContent;
 
     context.query = this._query ?? "";
     context.filters = this.filters
@@ -692,15 +792,22 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @returns {Promise<void>}
    */
   async _onChangeForm(_formConfig, event) {
-    if (event.target.name === "sortOrder") {
-      const select = event.target;
-      const value = select.value;
-      if (value in this.constructor.sortOrders) {
-        this.sort.order = value;
-        this.render();
-      } else {
-        console.warn(`Invalid sort order "${value}" selected for compendium browser.`);
+    switch (event.target.name) {
+      case "sortOrder": {
+        const select = event.target;
+        const value = select.value;
+        if (value in this.constructor.sortOrders) {
+          this.sort.order = value;
+          this.render();
+        } else {
+          console.warn(`Invalid sort order "${value}" selected for compendium browser.`);
+        }
+        break;
       }
+      case "world":
+        this.worldContent = event.target.checked;
+        this.render();
+        break;
     }
   }
 
@@ -758,10 +865,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   async _onClickEntry(event) {
     const li = event.target.closest(".directory-item");
     if (!li) return;
+
     const { uuid } = li.dataset;
     const document = await fromUuid(uuid);
-    const collection = game.packs.get(document.pack);
-    return document.sheet.render(true, { editable: game.user.isGM && !collection.locked, focus: true });
+    return document.sheet.render(true, { focus: true });
   }
 
   /**
@@ -967,5 +1074,5 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
  * @property {string} img - The entry's image
  * @property {string} __pack - The {@link CompendiumCollection} this entry is from
  * @property {string} __packLabel - The label of the {@link CompendiumCollection} this entry is from
- * @property {string} __uuid - The UUID of this entry
+ * @property {string} uuid - The UUID of this entry
  */

@@ -21,6 +21,13 @@
         </button>
       </div>
 
+      <div class="world-content">
+        <label class="checkbox">
+          <input type="checkbox" name="world" {{checked worldContent}}>
+          {{localize "PF1.CompendiumBrowser.IncludeWorld"}}
+        </label>
+      </div>
+
       {{#each filters}}
         <div class="filter {{collapsed}}" data-filter-id="{{id}}">
           <h3>

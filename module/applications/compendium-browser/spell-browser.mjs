@@ -46,7 +46,9 @@ export class SpellBrowser extends CompendiumBrowser {
       const entries = pf1.config[configPath];
       const inverted = foundry.utils.invertObject(entries);
 
-      const values = (entry.system[systemPath] ?? [])
+      const prop = foundry.utils.getProperty(result.system, systemPath) ?? [];
+
+      const values = prop
         .flatMap((c) =>
           c?.split(splitExp).map((type) => {
             /** @type {string} */
@@ -69,12 +71,12 @@ export class SpellBrowser extends CompendiumBrowser {
     prepareTrait("subschool", "spellSubschools");
 
     /** @type {Record<string, Record<string, number>>} */
-    const learnedAtData = entry.system.learnedAt ?? {};
+    const learnedAtData = result.system.learnedAt ?? {};
     const learnedAtLevels = Object.values(learnedAtData)
 
       .map((learnedAtSource) => Object.values(learnedAtSource))
       .flat();
-    if (typeof entry.system.level === "number") learnedAtLevels.push(entry.system.level);
+    if (typeof result.system.level === "number") learnedAtLevels.push(result.system.level);
     // NOTE: This results in `level` being a number[] instead of a number like in the source data.
     result.system.level = [...new Set(learnedAtLevels)];
 
