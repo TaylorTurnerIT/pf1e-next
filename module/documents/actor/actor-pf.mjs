@@ -1858,7 +1858,9 @@ export class ActorPF extends ActorBasePF {
    */
   async getTokenDocument(data = {}, options = {}) {
     const sizeValue = this.system.traits?.size?.value;
-    if (!this.prototypeToken.flags?.pf1?.staticSize && Number.isFinite(sizeValue)) {
+    const staticSize = this.prototypeToken.flags?.pf1?.staticSize ?? false;
+
+    if (!staticSize && Number.isFinite(sizeValue)) {
       const maxSizeIndex = Object.values(pf1.config.sizeChart).length - 1;
       const sizeIndex = Math.clamp(sizeValue, 0, maxSizeIndex);
       const size = Object.values(pf1.config.tokenSizes)[sizeIndex];

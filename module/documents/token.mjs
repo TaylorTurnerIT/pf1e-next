@@ -5,19 +5,6 @@ export class TokenDocumentPF extends TokenDocument {
   /**
    * @internal
    * @override
-   * @param {object} data - Creation data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    this._preCreateSetSize();
-  }
-
-  /**
-   * @internal
-   * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -38,30 +25,6 @@ export class TokenDocumentPF extends TokenDocument {
         }
       }
     }
-  }
-
-  /**
-   * Handle actor size during token creation.
-   *
-   * TODO: This has overlapping functionality with Actor.getTokenDocument() that needs to be unified
-   */
-  _preCreateSetSize() {
-    if (!this.actor) return;
-
-    // Apply token size
-    if (this.getFlag("pf1", "staticSize")) return;
-    const sizeKey = this.actor.system.traits?.size?.base;
-    const sizeConf = pf1.config.tokenSizes[sizeKey];
-    if (!sizeConf) return;
-
-    this.updateSource({
-      width: sizeConf.w,
-      height: sizeConf.h,
-      texture: {
-        scaleX: sizeConf.scale * this.actor.prototypeToken.texture.scaleX,
-        scaleY: sizeConf.scale * this.actor.prototypeToken.texture.scaleY,
-      },
-    });
   }
 
   /**
