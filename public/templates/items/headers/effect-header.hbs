@@ -1,10 +1,10 @@
 <header class="statistics effect">
+  {{#if labels.hasEffect}}
   {{#if labels.activation}}
   <div class="activation">
     {{#if labels.activation}}<div class="activation detail"><label>{{localize "PF1.ActionUsage"}}</label> <span>{{{labels.activation}}}</span></div>{{/if}}
   </div>
   {{/if}}
-  {{#if labels.hasEffect}}
   <div class="effects">
     {{#if labels.range}}<label>{{localize "PF1.Range"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
     {{#if labels.area}}<label>{{localize "PF1.Area"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
@@ -17,7 +17,7 @@
       <div class="detail"><label>{{localize "PF1.SpellResistance"}}</label> <span class="value">{{{labels.sr}}}</span></div>
       {{~#if label.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
     </div>
-  {{/if}}
+    {{/if}}
   </div>
   {{/if}}
 </header>
