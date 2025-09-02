@@ -1,0 +1,5 @@
+{
+  "message": "Added `@armor.metal` and `@shield.metal` to declare worn armor or shield is made out of some kind of metal.",
+  "type": "Changelog",
+  "issue": "4134"
+}

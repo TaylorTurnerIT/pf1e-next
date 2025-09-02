@@ -4168,12 +4168,14 @@ export class ActorPF extends ActorBasePF {
   _prepareArmorData({ id, type } = {}, armorData) {
     armorData.type = type ?? null;
 
-    const itemData = this.items.get(id)?.system;
-    if (!itemData) return;
+    const item = this.items.get(id);
+    if (!item) return;
 
-    armorData.ac = itemData.armor.value ?? 0;
-    armorData.enh = itemData.armor.enh ?? 0;
+    armorData.ac = item.system.armor.value ?? 0;
+    armorData.enh = item.system.armor.enh ?? 0;
     armorData.total = armorData.ac + armorData.enh;
+    armorData.metal = item.baseMaterial === "steel";
+
     if (!Number.isFinite(armorData.total)) armorData.total = 0;
   }
 
@@ -4263,8 +4265,8 @@ export class ActorPF extends ActorBasePF {
     };
 
     // Add more info for formulas
-    result.armor = { type: 0, total: 0, ac: 0, enh: 0 };
-    result.shield = { type: 0, total: 0, ac: 0, enh: 0 };
+    result.armor = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
+    result.shield = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
 
     // Determine equipped armor type
     const eqData = this.equipment;
