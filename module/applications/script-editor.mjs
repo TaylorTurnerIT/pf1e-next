@@ -10,8 +10,14 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.#promise;
   }
 
+  /** @type {pf1.components.ItemScriptCall} */
+  get scriptCall() {
+    return this.options.scriptCall;
+  }
+
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: "script-editor-{id}",
     form: {
       handler: this._onSubmit,
       closeOnSubmit: true,
@@ -42,15 +48,22 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     },
   };
 
-  constructor({ scriptCall, ...options }) {
+  constructor(options) {
     super(options);
-
-    this.scriptCall = scriptCall;
 
     const { promise, resolve } = Promise.withResolvers();
 
     this.#promise = promise;
     this.#resolve = resolve;
+  }
+
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = options.scriptCall.parent.uuid.replaceAll(".", "-") + "-" + options.scriptCall.id;
+
+    return options;
   }
 
   /* -------------------------------------------- */
@@ -90,15 +103,6 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (this.item) parts.push(this.item.name);
     parts.push(game.i18n.localize("PF1.ScriptCalls.Label"));
     return parts.join(" – ");
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * @inheritDoc
-   */
-  get id() {
-    return `script-call-${this.item.uuid.replaceAll(".", "-")}-id-${this.scriptCall.id}`;
   }
 
   /* -------------------------------------------- */

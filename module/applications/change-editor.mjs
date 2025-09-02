@@ -8,6 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: "change-editor-{id}",
     form: {
       handler: this._onSubmit,
       submitOnChange: true,
@@ -56,7 +57,9 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
-    options.uniqueId = this.getID(options); // HACK: Document Sheet ignores the id getter
+
+    options.uniqueId = options.change.uuid.replaceAll(".", "-");
+
     return options;
   }
 
@@ -89,28 +92,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     title += ": " + this.item.name;
     if (this.actor) title += " – " + this.actor.name;
     return title;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * @override
-   * @type {string}
-   */
-  get id() {
-    return this.getID();
-  }
-
-  /**
-   * HACK: To deal with AppV2 and DocumentSheetV2 behaviour
-   *
-   * @internal
-   * @param {object} options
-   * @returns {string}
-   */
-  getID(options) {
-    options ??= this.options;
-    return "change-editor-" + options.change.uuid.replaceAll(".", "-");
   }
 
   /* -------------------------------------------- */
