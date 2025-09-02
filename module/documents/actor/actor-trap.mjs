@@ -2,28 +2,12 @@ import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorTrapPF extends ActorPF {
-  prepareBaseData() {
-    this.changeFlags = {};
-    /** @type {Record<string, SourceInfo>} */
-    this.sourceInfo = {};
-    this.system.resources ??= {};
-
-    // Everything below this is needed for getRollData and ActorPF, but useless for the actor
-    // Necessary shim for action data prep.
-    this.system.abilities = {};
-
-    this.system.attributes = {
-      attack: { general: 0, shared: 0 },
-      bab: { total: 0 },
-      woundThresholds: {},
-    };
-
-    this.system.skills ??= {};
+  /** @override */
+  _getInherentTotalsKeys() {
+    return {};
   }
 
-  /**
-   * @override
-   */
+  /** @override */
   prepareDerivedData() {
     for (const item of this.items) {
       item._prepareDependentData(false);
@@ -54,6 +38,11 @@ export class ActorTrapPF extends ActorPF {
    * @override
    */
   refreshDerivedData() {}
+
+  /** @inheritDoc */
+  get _skillTargets() {
+    return [];
+  }
 
   _prepareCR() {
     // Reset CR

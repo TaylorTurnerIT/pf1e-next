@@ -3,6 +3,11 @@ import { getSourceInfo, getHighestChanges, applyChanges } from "./utils/apply-ch
 
 export class ActorVehiclePF extends ActorPF {
   prepareBaseData() {
+    super.prepareBaseData();
+
+    this.system.attributes ??= Object.create(null);
+    this.system.attributes.cmb ??= Object.create(null);
+
     this._resetInherentTotals();
 
     // Prepare size data
@@ -14,10 +19,6 @@ export class ActorVehiclePF extends ActorPF {
       value: sizeValue,
     };
 
-    /** @type {Record<string, SourceInfo>} */
-    this.sourceInfo = {};
-    this.changeFlags = {};
-    this.system.resources ??= {};
     const sizeMod = pf1.config.sizeMods[this.system.traits.size.base];
     const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.system.traits.size.value] ?? 0;
 
@@ -142,12 +143,13 @@ export class ActorVehiclePF extends ActorPF {
 
     // Everything below this is needed for getRollData and ActorPF, but useless for the actor
     this.system.attributes.attack ??= { general: 0, shared: 0 };
-    this.system.attributes.woundThresholds ??= {};
-    this.system.skills ??= {};
-    this.system.attributes.speed ??= {};
-    this.system.attributes.cmb ??= {};
 
     this._prepareDriverData();
+  }
+
+  /** @inheritDoc */
+  get _skillTargets() {
+    return [];
   }
 
   /** @inheritDoc */

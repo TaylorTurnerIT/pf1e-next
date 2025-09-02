@@ -38,6 +38,9 @@ export class ActorNPCPF extends BaseCharacterPF {
    */
   prepareBaseData() {
     super.prepareBaseData();
+
+    this.changeFlags ??= {};
+
     this.system.details.cr.total = this.getCR();
   }
 

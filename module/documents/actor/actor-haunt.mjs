@@ -3,73 +3,18 @@ import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorHauntPF extends ActorPF {
   prepareBaseData() {
-    this._resetInherentTotals();
+    super.prepareBaseData();
 
-    this.changeFlags = {};
-    /** @type {Record<string, SourceInfo>} */
-    this.sourceInfo = {};
-
-    // Needed for getRollData and ActorPF, but useless for the actor
-    this.system.abilities = {
-      str: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      dex: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      con: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      int: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      wis: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-      cha: {
-        value: 10,
-        damage: 0,
-        drain: 0,
-        userPenalty: 0,
-        mod: 0,
-        total: 10,
-      },
-    };
-
+    this.system.attributes ??= Object.create(null);
     this.system.attributes.attack ??= { general: 0, shared: 0 };
-
-    this.system.skills ??= {};
-
-    // Init resources structure
-    this.system.resources ??= {};
 
     // Handle Health
     this.system.attributes.hp.max = this.system.attributes.hp.base;
+  }
+
+  /** @inheritDoc */
+  get _skillTargets() {
+    return [];
   }
 
   _getInherentTotalsKeys() {

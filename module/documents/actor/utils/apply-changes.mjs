@@ -343,6 +343,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.attributes.savingThrows.save.total");
       break;
     case "skills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         result.push(`system.skills.${a}.mod`);
@@ -355,6 +356,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "unskills":
+      if (!("skills" in system)) return [];
       // Untrained skills
       for (const [skillId, skill] of Object.entries(system.skills)) {
         if (skill == null) continue;
@@ -367,6 +369,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "skill.knowledge": {
+      if (!("skills" in system)) return [];
       result.push("system.skills.kar.mod");
       result.push("system.skills.kdu.mod");
       result.push("system.skills.ken.mod");
@@ -385,6 +388,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.traits.reach.total.reach");
       break;
     case "strSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "str") result.push(`system.skills.${a}.mod`);
@@ -397,6 +401,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "dexSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "dex") result.push(`system.skills.${a}.mod`);
@@ -409,6 +414,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "conSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "con") result.push(`system.skills.${a}.mod`);
@@ -421,6 +427,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "intSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "int") result.push(`system.skills.${a}.mod`);
@@ -433,6 +440,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "wisSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "wis") result.push(`system.skills.${a}.mod`);
@@ -445,6 +453,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     case "chaSkills":
+      if (!("skills" in system)) return [];
       for (const [a, skl] of Object.entries(system.skills)) {
         if (skl == null) continue;
         if (skl.ability === "cha") result.push(`system.skills.${a}.mod`);
@@ -667,6 +676,8 @@ export function getChangeFlat(actor, target, modifierType, value) {
       break;
     }
     case "skill": {
+      if (!("skills" in system)) return [];
+
       // Format: skill.mainID[.subskillID]
       let sklKey = parts.shift();
 

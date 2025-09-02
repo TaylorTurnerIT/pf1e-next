@@ -7,23 +7,6 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class ActorBasePF extends Actor {
   /**
-   * Change flags
-   *
-   * @type {Record<string,boolean>}
-   */
-  changeFlags;
-
-  /**
-   * Overrides applied by {@link pf1.components.ItemChange changes}
-   *
-   * @type {Record<keyof typeof pf1.config.buffTargets,Record<"add"|"set",number>>}
-   */
-  changeOverrides;
-
-  /** @type {Record<string, {negative:SourceInfo[], positive:SourceInfo[]}>} */
-  sourceInfo;
-
-  /**
    * Add default artwork.
    *
    * @see {@link pf1.config.defaultIcons.actors}
@@ -614,11 +597,10 @@ export class ActorBasePF extends Actor {
   }
 
   prepareBaseData() {
-    super.prepareBaseData();
-
     // Reset previous information
     this.changes.clear();
 
+    /**
     Object.defineProperties(this, {
       sourceInfo: {
         value: Object.create(null),
@@ -633,6 +615,9 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
     });
+     */
+    this.sourceInfo ??= Object.create(null);
+    this.changeFlags ??= Object.create(null);
   }
 
   /** @override */

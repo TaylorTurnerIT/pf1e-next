@@ -103,6 +103,16 @@ export default [
     },
 
     rules: {
+      // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "ClassDeclaration[id.name='/^(ActorBasePF|ActorPF|ActorNPCPF|ActorCharacterPF|BaseCharacterPF)$/'] PropertyDefinition[static=false]",
+          message: "Do not define class fields. Unlinked actors break.",
+        },
+      ],
+
       "no-useless-call": "error",
       "no-underscore-dangle": "off",
       "import/extensions": "off",

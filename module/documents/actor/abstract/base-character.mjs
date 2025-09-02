@@ -249,6 +249,19 @@ export class BaseCharacterPF extends ActorPF {
 
     const system = this.system;
 
+    this.system.details ??= {};
+    this.system.details.level ??= {};
+
+    // Reset equipment info
+    this.equipment = {
+      shield: { type: pf1.config.shieldTypes.none, id: undefined },
+      armor: { type: pf1.config.armorTypes.none, id: undefined },
+    };
+
+    // Reset class info
+    /** @type {Record<string, ClassInfo>} */
+    this.classes = {};
+
     system.traits ??= {};
 
     // Prepare size data
@@ -269,6 +282,42 @@ export class BaseCharacterPF extends ActorPF {
       mental: ageValue,
     };
 
+    // Update total level and mythic tier
+    const classes = this.itemTypes.class;
+    /** @type {{hd:number,mythic:number,level:number}} */
+    const levels = classes.reduce(
+      (cur, o) => {
+        o.reset(); // HACK: Out of order preparation for later.
+        cur.hd += o.hitDice;
+        if (!pf1.config.xpUnboundClasses.has(o.subType)) {
+          cur.level += o.system.level ?? 0;
+        }
+        cur.mythic += o.mythicTier;
+        return cur;
+      },
+      { hd: 0, mythic: 0, level: 0 }
+    );
+
+    this.system.details.level.value = levels.level;
+    this.system.details.mythicTier = levels.mythic;
+
+    // Refresh ability scores
+    for (const ability of Object.values(this.system.abilities)) {
+      const value = ability.value;
+      if (value === null) {
+        ability.total = null;
+        ability.base = null;
+        ability.undrained = null;
+      } else {
+        ability.undrained = value;
+        ability.total = value;
+        ability.penalty = (ability.penalty || 0) - Math.abs(ability.userPenalty || 0);
+        ability.base = ability.total;
+      }
+    }
+
+    this.refreshAbilityModifiers();
+
     // Prepare skills
     const skills = system.skills;
     for (const skill of Object.values(skills)) {
@@ -284,9 +333,55 @@ export class BaseCharacterPF extends ActorPF {
       }
     }
 
+    // Reset BAB
+    {
+      const k = "system.attributes.bab.total";
+      const v = Math.floor(
+        classes.reduce((cur, cls) => {
+          // HACK: Depends on earlier out of order preparation
+          const bab = cls.system.babBase;
+          if (bab !== 0) {
+            getSourceInfo(this.sourceInfo, k).positive.push(
+              new pf1.components.SourceInfo({
+                name: cls.name,
+                value: pf1.utils.fractionalToString(bab),
+              })
+            );
+          }
+          return cur + bab;
+        }, 0)
+      );
+      this.system.attributes.bab.total = Math.floor(v);
+
+      // Add .value for NPC lite sheet
+      if (this.system.attributes.bab.value) this.system.attributes.bab.total += this.system.attributes.bab.value ?? 0;
+    }
+
     // Set quadruped state
     if (this.system.attributes) {
       this.system.attributes.quadruped ??= this.race?.system.quadruped ?? false;
+    }
+
+    this._prepareClassSkills();
+
+    // Reset HD
+    foundry.utils.setProperty(this.system, "attributes.hd.total", levels.hd);
+  }
+
+  /** @inheritDoc */
+  _prepareSenses() {
+    for (const [senseId, sense] of Object.entries(this.system.traits.senses)) {
+      if (typeof sense !== "object") continue;
+
+      switch (senseId) {
+        case "ll":
+        case "si":
+        case "sid":
+          break;
+        default:
+          sense.total = sense.value;
+          break;
+      }
     }
   }
 
