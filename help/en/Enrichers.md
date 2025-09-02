@@ -73,7 +73,7 @@ If name is defined instead of UUID, item is searched from items directory and co
 
 ### `@Toggle`
 
-Toggle existing buff by defined name on selected actors.
+Toggle existing buff or other item by defined name on selected actors.
 
 > Format: `@Toggle[name;options]`
 
@@ -106,11 +106,11 @@ Unlike other enrichers, custom label replaces the text entirely.
 
 #### Examples
 
-| Input                                             | Explanation                                                                                                                    |
-| :------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
-| `@Browse[feats]`                                  | Open feats browser.                                                                                                            |
-| `@Browse[items;tag=Mundane]`                      | Open items browser for mundane items.                                                                                          |
-| `@Browse[feats;tag=Sneak Attack;tag=Ninja Trick]` | Open feats browser for sneak attack talents that are also ninja tricks. Plus is used here since comma is present in some tags. |
+| Input                                             | Explanation                                                             |
+| :------------------------------------------------ | :---------------------------------------------------------------------- |
+| `@Browse[feats]`                                  | Open feats browser.                                                     |
+| `@Browse[items;tag=Mundane]`                      | Open items browser for mundane items.                                   |
+| `@Browse[feats;tag=Sneak Attack;tag=Ninja Trick]` | Open feats browser for sneak attack talents that are also ninja tricks. |
 
 ### `@Condition`
 
