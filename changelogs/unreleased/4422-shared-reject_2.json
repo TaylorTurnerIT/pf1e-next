@@ -1,0 +1,5 @@
+{
+  "message": "Script calls that cancel execution now also block subsequent script calls from executing.",
+  "type": "Changelog",
+  "issue": "4422"
+}

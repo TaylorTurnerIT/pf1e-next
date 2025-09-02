@@ -11,8 +11,9 @@ export class ScriptCallCategory extends RegistryEntry {
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      info: new fields.StringField({ required: true, blank: false, initial: "" }, { localize: true }),
       itemTypes: new fields.SetField(new fields.StringField({ blank: false })),
+      info: new fields.StringField({ required: true, blank: false }, { localize: true }),
+      cancelable: new fields.BooleanField({ initial: false }), // shared.reject work with this
     };
   }
 }
@@ -38,6 +39,7 @@ export class ScriptCalls extends Registry {
       itemTypes: ["attack", "buff", "feat", "loot", "equipment", "implant", "consumable", "spell", "weapon"],
       name: "PF1.ScriptCalls.Use.Name",
       info: "PF1.ScriptCalls.Use.Info",
+      cancelable: true,
     },
     // Post-Use
     {

@@ -1146,6 +1146,9 @@ export class ItemPF extends ItemBasePF {
    * @returns {Promise<object>} The shared object between calls which may have been given data.
    */
   async executeScriptCalls(category, extraParams = {}, shared = {}) {
+    const categoryInfo = pf1.registry.scriptCalls.get(category);
+    if (!categoryInfo) throw new Error(`Invalid script call category attempted execution: "${category}"`);
+
     /** @type {pf1.components.ItemScriptCall[]} */
     const scripts = (this.scriptCalls?.filter((o) => o.category === category) ?? []).sort(
       (a, b) => b.priority - a.priority
@@ -1156,6 +1159,12 @@ export class ItemPF extends ItemBasePF {
     try {
       for (const s of scripts) {
         await s.execute(shared, extraParams);
+        if (categoryInfo.cancelable && shared.reject) {
+          console.debug(
+            `PF1 | Script call "${category}" execution for "${this.name} (${shared.action?.name})" canceled by script: "${s.name}"`
+          );
+          break;
+        }
       }
     } catch (error) {
       console.error(`Script call execution failed\n`, error, this);
