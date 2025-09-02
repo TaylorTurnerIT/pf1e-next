@@ -1,0 +1,5 @@
+{
+  "message": "Inventory item controls gave incorrect visual feedback on their availability.",
+  "type": "Bug Fixes",
+  "issue": "4420"
+}

@@ -756,6 +756,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
 
     const curQuantity = item.system.quantity || 0;
+    if (curQuantity <= 0 && add < 0) return;
+
     let newQuantity = Math.max(0, curQuantity + add);
 
     if (item.type === "container") newQuantity = Math.min(newQuantity, 1);
