@@ -1838,52 +1838,9 @@ export class ActorPF extends ActorBasePF {
       }
     }
 
-    if (changed.system.attributes?.quadruped !== undefined) {
-      const quad = changed.system.attributes.quadruped;
-      const quadRace = this.race?.system.quadruped ?? false;
-      // Null if setting quadruped to same as race (no override)
-      if (quad === quadRace) changed.system.attributes.quadruped = null;
-    }
-
-    // Make certain variables absolute
-    const abilities = changed.system.abilities;
-    if (abilities) {
-      const absoluteKeys = ["userPenalty", "damage", "drain"];
-      const keys = Object.keys(abilities);
-      for (const abl of keys) {
-        const ablData = abilities[abl];
-        if (!ablData) continue; // e.g. if null from being deleted for homebrew
-        for (const absKey of absoluteKeys) {
-          if (ablData[absKey] !== undefined) {
-            ablData[absKey] = Math.abs(ablData[absKey]);
-          }
-        }
-      }
-    }
-
-    const energyDrain = changed.system.attributes?.energyDrain;
-    if (energyDrain !== undefined) {
-      changed.system.attributes.energyDrain = Math.abs(energyDrain);
-    }
-
     // Never allow updates to the new conditions location
     if ("conditions" in changed.system) {
       delete changed.system.conditions;
-    }
-
-    // Adjust spellbook data
-    const books = changed.system.attributes?.spells?.spellbooks;
-    if (books) {
-      const cbooks = this.system.attributes?.spells?.spellbooks;
-      for (const [bookId, bookData] of Object.entries(books)) {
-        const prepMode = bookData.spellPreparationMode;
-        if (prepMode !== cbooks[bookId].spellPreparationMode) {
-          const prog = bookData.casterType || cbooks[bookId].casterType;
-          const progs = pf1.config.casterProgression.castsPerDay[prepMode] ?? {};
-          // Reset invalid progression to first choice
-          if (!progs[prog]) bookData.casterType = Object.keys(progs)[0];
-        }
-      }
     }
 
     this._detectHealthChange(changed, context);
@@ -2034,76 +1991,6 @@ export class ActorPF extends ActorBasePF {
   /**
    * @internal
    * @override
-   * @param {Item|Actor} parent - Parent document
-   * @param {"items"|"effects"} collection - Collection name
-   * @param {Item[]|ActiveEffect[]} documents - Created documents
-   * @param {object[]} result - Creation data for the documents
-   * @param {object} context - Create context options
-   * @param {string} userId - Triggering user's ID
-   */
-  _onCreateDescendantDocuments(parent, collection, documents, result, context, userId) {
-    super._onCreateDescendantDocuments(...arguments);
-
-    if (userId !== game.user.id) return;
-
-    if (collection === "items") {
-      // Apply race size to actor
-      const race = documents.find((d) => d.type === "race");
-      if (race?.system.size) {
-        if (this.system.traits.size?.base !== race.system.size) this.update({ "system.traits.size": race.system.size });
-      }
-    }
-
-    if (collection === "effects") {
-      if (context.pf1?.updateConditionTracks !== false) {
-        this._handleConditionTracks(documents, context);
-      }
-    }
-  }
-
-  /**
-   * Handle condition track toggling post active effect creation if there's still some issues.
-   *
-   * @internal
-   * @param {ActiveEffect[]} documents - Updated active effect documents
-   * @returns {Promise<object>} - Result from {@link ActorPF.setConditions}
-   */
-  async _handleConditionTracks(documents) {
-    // Record of previously update conditions that didn't get notified about
-    const previousConditions = {};
-
-    const conditions = {};
-    const tracks = pf1.registry.conditions.trackedConditions();
-    for (const ae of documents) {
-      for (const statusId of ae.statuses ?? []) {
-        // Skip non-conditions
-        if (!pf1.registry.conditions.has(statusId)) continue;
-
-        // Mark this condition for notification
-        previousConditions[statusId] = true;
-
-        // Process condition tracks
-        for (const conditionGroup of tracks) {
-          if (!conditionGroup.includes(statusId)) continue;
-          // Disable other conditions in the track
-          for (const disableConditionId of conditionGroup) {
-            if (disableConditionId === statusId) continue;
-            conditions[disableConditionId] = false;
-          }
-        }
-      }
-    }
-
-    this._conditionToggleNotify(previousConditions);
-
-    if (!foundry.utils.isEmpty(conditions)) {
-      return this.setConditions(conditions);
-    }
-  }
-
-  /**
-   * @internal
-   * @override
    * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
    * @param {Item|ActiveEffect[]} documents - Document array
@@ -2113,22 +2000,6 @@ export class ActorPF extends ActorBasePF {
    */
   _onDeleteDescendantDocuments(parent, collection, documents, ids, context, userId) {
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, context, userId);
-
-    if (collection === "effects") {
-      const updatedConditions = {};
-      for (const ae of documents) {
-        for (const statusId of ae.statuses ?? []) {
-          // Toggle off only if it's valid ID and there isn't any other AEs that have same condition still
-          if (pf1.registry.conditions.has(statusId) && !this.statuses.has(statusId)) {
-            updatedConditions[statusId] = false;
-          }
-        }
-      }
-
-      if (context?.pf1?.updateConditionTracks !== false) {
-        this._conditionToggleNotify(updatedConditions);
-      }
-    }
 
     // Following process is done only on triggering user
     if (game.user.id !== userId) return;
@@ -2183,18 +2054,6 @@ export class ActorPF extends ActorBasePF {
 
     if (updates.length) {
       return this.updateEmbeddedDocuments("Item", updates);
-    }
-  }
-
-  /**
-   * @todo - The condition notification needs to be smarter.
-   *
-   * @internal
-   * @param {Record<string,boolean>} conditions - Condition toggle state
-   */
-  _conditionToggleNotify(conditions = {}) {
-    for (const [conditionId, state] of Object.entries(conditions)) {
-      Hooks.callAll("pf1ToggleActorCondition", this, conditionId, state);
     }
   }
 
@@ -3176,193 +3035,6 @@ export class ActorPF extends ActorBasePF {
     ChatMessage.implementation.applyRollMode(chatData, rollMode);
 
     return ChatMessage.implementation.create(chatData);
-  }
-
-  /**
-   * Easy way to toggle a condition.
-   *
-   * @example
-   * Toggle Dazzled
-   * ```js
-   * await actor.toggleCondition("dazzled");
-   * ```
-   * Toggle Blinded, set duration for 3 rounds if it's being enabled.
-   * ```js
-   * await actor.toggleCondition("blinded", { duration: { seconds: 18 } });
-   * ```
-   *
-   * @param {boolean} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
-   * @param {object} [aeData] - Extra data to add to the AE if it's being enabled
-   * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
-   */
-  async toggleCondition(conditionId, aeData) {
-    let active = !this.statuses.has(conditionId);
-    if (active && aeData) active = aeData;
-    return this.setCondition(conditionId, active);
-  }
-
-  /**
-   * Easy way to set a condition.
-   *
-   * @example
-   * Enable Dazzled
-   * ```js
-   * await actor.setCondition("dazzled", true);
-   * ```
-   * Enable Sleep for 10 rounds
-   * ```js
-   * await actor.setCondition("sleep", { duration: { seconds: 60 } });
-   * ```
-   *
-   * @param {string} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
-   * @param {object|boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
-   * @param {object} [context] Update context
-   * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
-   */
-  async setCondition(conditionId, enabled, context) {
-    if (typeof enabled !== "boolean" && foundry.utils.getType(enabled) !== "Object")
-      throw new TypeError("Actor.setCondition() enabled state must be a boolean or plain object");
-    return this.setConditions({ [conditionId]: enabled }, context);
-  }
-
-  /**
-   * Set state of multiple conditions.
-   * Also handles condition tracks to minimize number of updates.
-   *
-   * @example
-   * Enable Blinded and Shaken conditions but disable Sleeping
-   * ```js
-   * await actor.setConditions({ blind: true, sleep: false, shaken:true });
-   * ```
-   *
-   * @param {object} conditions Condition ID to boolean (or update data) mapping of new condition states. See {@link setCondition()}
-   * @param {object} [context] Update context
-   * @returns {Record<string,boolean>} Condition ID to boolean mapping of actual updates.
-   */
-  async setConditions(conditions = {}, context = {}) {
-    conditions = foundry.utils.deepClone(conditions);
-
-    // Handle Condition tracks
-    const tracks = pf1.registry.conditions.trackedConditions();
-    for (const conditionGroup of tracks) {
-      const newTrackState = conditionGroup.find((c) => conditions[c] === true);
-      if (!newTrackState) continue;
-      const disableTrackEntries = conditionGroup.filter((c) => c !== newTrackState);
-      for (const key of disableTrackEntries) {
-        conditions[key] = false;
-      }
-    }
-
-    // Create update data
-    const toDelete = [],
-      toCreate = [];
-
-    const immunities = this.getConditionImmunities();
-
-    for (const [conditionId, value] of Object.entries(conditions)) {
-      const condition = pf1.registry.conditions.get(conditionId);
-      if (!condition) {
-        console.error("Unrecognized condition:", conditionId);
-        delete conditions[conditionId];
-        continue;
-      }
-
-      if (value === true && immunities.has(conditionId)) {
-        console.warn("Actor is immune to condition:", conditionId, this);
-        delete conditions[conditionId];
-        continue;
-      }
-
-      // BUG: Only finds conditions directly on actor, not on items
-      const oldAe = this.statuses.has(conditionId) ? this.effects.find((ae) => ae.statuses.has(conditionId)) : null;
-
-      // Create
-      if (value) {
-        if (!oldAe) {
-          const aeData = {
-            flags: {
-              pf1: {
-                autoDelete: true,
-              },
-            },
-            statuses: [conditionId],
-            name: condition.name,
-            img: condition.texture,
-          };
-
-          if (condition.statuses?.size) {
-            aeData.statuses.push(...condition.statuses);
-          }
-
-          // Special boolean for easy overlay
-          if (value?.overlay) {
-            delete value.overlay;
-            foundry.utils.setProperty(aeData.flags, "core.overlay", true);
-          }
-
-          if (typeof value !== "boolean") {
-            foundry.utils.mergeObject(aeData, value);
-          }
-
-          toCreate.push(aeData);
-        } else {
-          delete conditions[conditionId];
-        }
-      }
-      // Delete
-      else {
-        if (oldAe) {
-          toDelete.push(oldAe.id);
-        } else {
-          delete conditions[conditionId];
-        }
-      }
-    }
-
-    // Perform updates
-    // Inform update handlers they don't need to do work
-    context.pf1 ??= {};
-    context.pf1.updateConditionTracks = false;
-
-    if (toDelete.length) {
-      const deleteContext = foundry.utils.deepClone(context);
-      // Prevent double render
-      if (context.trender && toCreate.length) deleteContext.render = false;
-      // Without await the deletions may not happen at all, presumably due to race condition, if AEs are also created.
-      await this.deleteEmbeddedDocuments("ActiveEffect", toDelete, context);
-    }
-    if (toCreate.length) {
-      const createContext = foundry.utils.deepClone(context);
-      await this.createEmbeddedDocuments("ActiveEffect", toCreate, createContext);
-    }
-
-    this._conditionToggleNotify(conditions);
-
-    return conditions;
-  }
-
-  /**
-   * Easy way to determine whether this actor has a condition.
-   *
-   * @example
-   * Test if user is grappled
-   * ```js
-   * actor.hasCondition("grappled");
-   * ```
-   *
-   * @deprecated This is identical to `actor.statuses.has("conditionId")`
-   * @param {string} conditionId - A direct condition key, as per pf1.registry.conditions, such as `shaken` or `dazed`.
-   * @returns {boolean} Condition state
-   */
-  hasCondition(conditionId) {
-    foundry.utils.logCompatibilityWarning(
-      "ActorPF.hasCondition() is deprecated in favor of actor.statuses.has(conditionId)",
-      {
-        since: "PF1 v11",
-        until: "PF1 v13",
-      }
-    );
-    return this.statuses.has(conditionId);
   }
 
   /**

@@ -10,6 +10,88 @@ import { RollPF } from "@dice/roll.mjs";
  * @abstract
  */
 export class BaseCharacterPF extends ActorPF {
+  /**
+   * @internal
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+    if (!changed.system) return; // No system updates.
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    const oldData = this.system;
+
+    if (changed.system.attributes?.quadruped !== undefined) {
+      const quad = changed.system.attributes.quadruped;
+      const quadRace = this.race?.system.quadruped ?? false;
+      // Null if setting quadruped to same as race (no override)
+      if (quad === quadRace) changed.system.attributes.quadruped = null;
+    }
+
+    // Make certain variables absolute
+    const abilities = changed.system.abilities;
+    if (abilities) {
+      const absoluteKeys = ["userPenalty", "damage", "drain"];
+      const keys = Object.keys(abilities);
+      for (const abl of keys) {
+        const ablData = abilities[abl];
+        if (!ablData) continue; // e.g. if null from being deleted for homebrew
+        for (const absKey of absoluteKeys) {
+          if (ablData[absKey] !== undefined) {
+            ablData[absKey] = Math.abs(ablData[absKey]);
+          }
+        }
+      }
+    }
+
+    const energyDrain = changed.system.attributes?.energyDrain;
+    if (energyDrain !== undefined) {
+      changed.system.attributes.energyDrain = Math.abs(energyDrain);
+    }
+
+    // Adjust spellbook data
+    const books = changed.system.attributes?.spells?.spellbooks;
+    if (books) {
+      const cbooks = this.system.attributes?.spells?.spellbooks;
+      for (const [bookId, bookData] of Object.entries(books)) {
+        const prepMode = bookData.spellPreparationMode;
+        if (prepMode !== cbooks[bookId].spellPreparationMode) {
+          const prog = bookData.casterType || cbooks[bookId].casterType;
+          const progs = pf1.config.casterProgression.castsPerDay[prepMode] ?? {};
+          // Reset invalid progression to first choice
+          if (!progs[prog]) bookData.casterType = Object.keys(progs)[0];
+        }
+      }
+    }
+  }
+
+  /**
+   * @internal
+   * @override
+   * @param {Item|Actor} parent - Parent document
+   * @param {"items"|"effects"} collection - Collection name
+   * @param {Item[]|ActiveEffect[]} documents - Created documents
+   * @param {object[]} result - Creation data for the documents
+   * @param {object} context - Create context options
+   * @param {string} userId - Triggering user's ID
+   */
+  _onCreateDescendantDocuments(parent, collection, documents, result, context, userId) {
+    super._onCreateDescendantDocuments(...arguments);
+
+    if (userId !== game.user.id) return;
+
+    if (collection === "items") {
+      // Apply race size to actor
+      const race = documents.find((d) => d.type === "race");
+      if (race?.system.size) {
+        if (this.system.traits.size?.base !== race.system.size) this.update({ "system.traits.size": race.system.size });
+      }
+    }
+  }
+
   /** @inheritDoc */
   _detectHealthChange(changed, context) {
     super._detectHealthChange(changed, context);

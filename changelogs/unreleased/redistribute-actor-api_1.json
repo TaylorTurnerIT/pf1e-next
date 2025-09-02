@@ -1,0 +1,5 @@
+{
+  "message": "Condition functions, condition track handling, and effect handling moved to `ActorBasePF` to make it all available to module defined actors.",
+  "type": "API",
+  "issue": "4277"
+}
