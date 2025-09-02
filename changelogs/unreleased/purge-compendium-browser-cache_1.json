@@ -1,0 +1,5 @@
+{
+  "message": "Compendium browsers now purge their internal cache sometime after being.",
+  "type": "Changelog",
+  "issue": "4244"
+}

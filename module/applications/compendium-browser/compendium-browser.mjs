@@ -137,6 +137,17 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    */
   #setup = false;
 
+  #purgeTimer;
+
+  /**
+   * Delay after closing until internal cache is purged
+   *
+   * Default to 30 seconds.
+   *
+   * Low delay since most of the heavy processing is actually fetching the indexes which has already happened.
+   */
+  static PURGE_DELAY = 30_000;
+
   constructor(options = {}) {
     super(options);
 
@@ -589,6 +600,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 
+  async _preRender(context, options) {
+    clearTimeout(this.#purgeTimer);
+    this.#purgeTimer = null;
+
+    return super._preRender(context, options);
+  }
+
   /**
    * @override
    * @param {HTMLElement} html
@@ -645,6 +663,20 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this.#controller?.abort();
     this.#controller = null;
+
+    clearTimeout(this.#purgeTimer);
+    this.#purgeTimer = setTimeout(this.#purgeCache.bind(this), this.constructor.PURGE_DELAY);
+  }
+
+  /**
+   * Purge internal cache, allowing it to be GCd.
+   */
+  #purgeCache() {
+    console.debug(`PF1 | Purging compendium browser cache for ${game.i18n.localize(this.constructor.typeName)}`);
+
+    this.entries.clear();
+    this._entries = null;
+    this.#setup = false;
   }
 
   /* -------------------------------------------- */
