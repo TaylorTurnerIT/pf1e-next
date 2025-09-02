@@ -222,6 +222,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       width: 460,
       height: "auto",
     },
+    form: {
+      handler: this._onFormChange,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
     actions: {
       apply: this._onApply,
     },
@@ -331,15 +336,21 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @override
-   * @param {object} options
-   * @param {Event} event
+   * Form change handler
+   *
+   * @this {ApplyDamage}
+   * @param {Event} event - Triggering event
+   * @param {HTMLFormElement} form - Form
+   * @param {foundry.applications.ux.FormDataExtended} formData - Form data
    */
-  _onChangeForm(options, event) {
-    const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(this.element).object);
+  static _onFormChange(event, form, formData) {
+    const target = event.target;
 
-    const name = event.target.name;
+    formData = foundry.utils.expandObject(formData.object);
+
+    const name = target.name;
     const parts = name.split(".");
+
     if (parts[0] === "targets") {
       const idx = parts[1];
       const data = formData.targets[idx];
@@ -361,7 +372,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         break;
     }
 
-    for (const target of this.targets) this._refreshTarget(target.uuid);
+    this._refreshTargets();
 
     // Merge options
     foundry.utils.mergeObject(this.damageOptions, formData.options);
@@ -870,6 +881,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       for (let i = 0; i < target.di.length; i++) di[i] ??= { active: false };
       Object.values(di).forEach((rdata, idx) => foundry.utils.mergeObject(target.di[idx], rdata));
     }
+  }
+
+  /**
+   * Refresh All Targets
+   *
+   * @internal
+   */
+  _refreshTargets() {
+    for (const target of this.targets) this._refreshTarget(target.uuid);
   }
 
   /**
