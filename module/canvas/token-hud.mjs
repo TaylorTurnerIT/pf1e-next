@@ -42,12 +42,14 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
     const auxConditions = new Set();
     for (const statusId of statuses) {
       const condition = pf1.registry.conditions.get(statusId);
+      if (!condition) continue; // Unrecognized
       for (const auxStatusId of condition.statuses) auxConditions.add(auxStatusId);
     }
 
     // Mark auxiliary conditions
     for (const statusId of statuses) {
       const effect = core[statusId];
+      if (!effect) continue;
       if (effect.isActive) continue;
 
       // Auxiliary condition
