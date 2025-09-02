@@ -1,15 +1,14 @@
 <section class="segment fcb">
-  <h2>{{localize "PF1.LevelUp.FC.Label"}}</h2>
+  <h2>{{localize "PF1.FavouredClass.Label.one"}}</h2>
 
   <ul class="choices">
     <li class="choice">
       <label>
         <input type="radio" name="fcb.choice" value="none" {{checked (eq fcb.choice "none")}}>
         <h3>
-
-          {{localize "PF1.LevelUp.FC.None.Label"}}
+          {{localize "PF1.None"}}
         </h3>
-        <p>{{localize "PF1.LevelUp.FC.None.Desc"}}</p>
+        <p>{{localize "PF1.LevelUp.FC.none"}}</p>
       </label>
     </li>
 
@@ -19,10 +18,10 @@
         <input type="radio" name="fcb.choice" value="hp" {{disabled fcb.unavailable}} {{checked (eq fcb.choice "hp")}}>
         <h3>
           <img class="choice-icon" src="{{icons.fcb.hp}}">
-          {{localize "PF1.LevelUp.FC.HP.Label"}}
+          {{localize "PF1.FavouredClass.hp.one"}}
           <span class="value">{{fcb.hp}}</span>
         </h3>
-        <p>{{localize "PF1.LevelUp.FC.HP.Desc"}}</p>
+        <p>{{localize "PF1.LevelUp.FC.hp"}}</p>
       </label>
     </li>
 
@@ -31,10 +30,10 @@
         <input type="radio" name="fcb.choice" value="skill" {{disabled fcb.unavailable}} {{checked (eq fcb.choice "skill")}}>
         <h3>
           <img class="choice-icon" src="{{icons.fcb.skill}}">
-          {{localize "PF1.LevelUp.FC.Skill.Label"}}
+          {{localize "PF1.FavouredClass.skill.one"}}
           <span class="value">{{fcb.skill}}</span>
         </h3>
-        <p>{{localize "PF1.LevelUp.FC.Skill.Desc"}}</p>
+        <p>{{localize "PF1.LevelUp.FC.skill"}}</p>
       </label>
     </li>
 
@@ -43,11 +42,11 @@
         <input type="radio" name="fcb.choice" value="alt" {{disabled fcb.unavailable}} {{checked (eq fcb.choice "alt")}}>
         <h3>
           <img class="choice-icon" src="{{icons.fcb.alt}}">
-          {{localize "PF1.LevelUp.FC.Alt.Label"}}
+          {{localize "PF1.FavouredClass.alt.one"}}
           <span class="value">{{fcb.alt}}</span>
         </h3>
 
-        <p>{{localize "PF1.LevelUp.FC.Alt.Desc"}}</p>
+        <p>{{localize "PF1.LevelUp.FC.alt"}}</p>
 
         {{#if item.system.fc.alt.notes}}
         <p class="notes">

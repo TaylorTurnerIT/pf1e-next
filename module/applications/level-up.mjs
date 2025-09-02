@@ -476,13 +476,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     fcb.skill = context.item.system.fc?.skill?.value || 0;
     fcb.alt = context.item.system.fc?.alt?.value || 0;
 
-    context.labels.fcb = {
-      skill: "PF1.LevelUp.FC.Skill.Label",
-      hp: "PF1.LevelUp.FC.HP.Label",
-      none: "PF1.LevelUp.FC.None.Label",
-      alt: "PF1.LevelUp.FC.Alt.Label",
-    };
-
     return context;
   }
 
@@ -1053,8 +1046,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const value = itemData.fc[key]?.value ?? 0;
       foundry.utils.setProperty(updateData, `fc.${key}.value`, value + 1);
 
-      const fcKey = { hp: "HP", skill: "Skill", alt: "Alt" }[key];
-      cardData.fc = { type: key, label: `PF1.FavouredClassBonus.${fcKey}` };
+      cardData.fc = { type: key, label: `PF1.FavouredClass.${key}.one` };
     }
 
     if (cfg.fcb.choice === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {

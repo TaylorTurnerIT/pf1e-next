@@ -134,23 +134,10 @@
         }
       },
       "FC": {
-        "Label": "Favoured Class Bonus",
-        "HP": {
-          "Label": "Hit Point",
-          "Desc": "You gain a single hit point."
-        },
-        "Skill": {
-          "Label": "Skill Point",
-          "Desc": "You gain a single skill rank to freely spend."
-        },
-        "Alt": {
-          "Label": "Alternate",
-          "Desc": "You gain something specific for your class and race combination."
-        },
-        "None": {
-          "Label": "None",
-          "Desc": "You gain nothing either because this class can not have FCB or you have not chosen a bonus."
-        }
+        "hp": "You gain a single hit point.",
+        "skill": "You gain a single skill rank to freely spend.",
+        "alt": "You gain something specific for your class and race combination.",
+        "none": "You gain nothing either because this class can not have FCB or you have not chosen a bonus."
       },
       "AbilityScore": {
         "Label": "Ability Score",
@@ -173,9 +160,6 @@
           "Manual": "Manual: {add}",
           "Auto": "Automatic: {add}",
           "Static": "Static: {add}"
-        },
-        "FC": {
-          "Header": "Favoured Class Bonus"
         },
         "AbilityScore": {
           "Header": "Ability Score Increase",
@@ -1629,18 +1613,22 @@
     },
 
     "FavouredClass": {
-      "Bonuses": {
-        "Label": "Favoured Class Bonuses",
-        "hp": "Hit Points",
-        "skill": "Skills",
-        "alt": "Alt"
+      "Label": {
+        "one": "Favoured Class Bonus",
+        "many": "Favoured Class Bonuses"
+      },
+      "hp": {
+        "one": "Hit Point",
+        "many": "Hit Points"
+      },
+      "skill": {
+        "one": "Skill",
+        "many": "Skills"
+      },
+      "alt": {
+        "one": "Alternate",
+        "many": "Alternate"
       }
-    },
-
-    "FavouredClassBonus": {
-      "HP": "Hit Point",
-      "Skill": "Skill",
-      "Alt": "Alt"
     },
 
     "Proficiency": {

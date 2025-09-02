@@ -279,9 +279,9 @@ export const classAssociations = new Set(/** @type {const} */ (["feat", "attack"
  * The choices available for favoured class bonuses
  */
 export const favouredClassBonuses = /** @type {const} */ ({
-  hp: "PF1.FavouredClass.Bonuses.hp",
-  skill: "PF1.FavouredClass.Bonuses.skill",
-  alt: "PF1.FavouredClass.Bonuses.alt",
+  hp: "PF1.FavouredClass.hp.many",
+  skill: "PF1.FavouredClass.skill.many",
+  alt: "PF1.FavouredClass.alt.many",
 });
 
 /**

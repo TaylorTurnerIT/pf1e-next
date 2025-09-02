@@ -805,6 +805,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       for (const [a, s] of Object.entries(system.savingThrows)) {
         s.label = pf1.config.savingThrows[a];
       }
+
       for (const [a, s] of Object.entries(system.fc)) {
         s.label = pf1.config.favouredClassBonuses[a];
       }
