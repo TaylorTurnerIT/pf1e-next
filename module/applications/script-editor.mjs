@@ -68,7 +68,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @returns {ScriptCallCategory[]} - A list of valid categories for this script
    */
   get validCategories() {
-    return pf1.registry.scriptCalls.filter((cat) => cat.itemTypes.includes(this.item.type));
+    return pf1.registry.scriptCalls.filter((cat) => cat.itemTypes.has(this.item.type));
   }
 
   /* -------------------------------------------- */

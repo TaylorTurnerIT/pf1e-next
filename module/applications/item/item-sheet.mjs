@@ -1185,10 +1185,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   async _prepareScriptCalls(context) {
     context.scriptCalls = null;
 
-    const categories = pf1.registry.scriptCalls.filter((category) => {
-      if (!category.itemTypes.includes(this.item.type)) return false;
-      return !(category.hidden === true && !game.user.isGM);
-    });
+    const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.has(this.item.type));
     // Don't show the Script Calls section if there are no categories for this item type
     if (!categories.length) return;
 
@@ -2077,7 +2074,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    */
   static async _onCreateScriptCall(event) {
     // Find valid category
-    const category = pf1.registry.scriptCalls.contents.find((category) => category.itemTypes.includes(this.item.type));
+    const category = pf1.registry.scriptCalls.find((category) => category.itemTypes.has(this.item.type));
     if (!category) throw new Error("No valid script call categories found!");
 
     // Find semi-unique name
@@ -2350,7 +2347,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
       case "Macro": {
         if (!uuid) return;
-        const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.includes(this.item.type));
+        const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.has(this.item.type));
         if (categories.length === 0) {
           ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
           return;

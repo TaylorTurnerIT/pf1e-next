@@ -11,8 +11,8 @@ export class ScriptCallCategory extends RegistryEntry {
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      itemTypes: new fields.ArrayField(new fields.StringField({})),
       info: new fields.StringField({ required: true, blank: false, initial: "" }, { localize: true }),
+      itemTypes: new fields.SetField(new fields.StringField({ blank: false })),
     };
   }
 }
