@@ -13,11 +13,10 @@ system:
       type: enh
   description:
     value: >-
-      <h3>Description</h3><p>Cyberfiber muscles are powerful synthetic muscles
-      that augment but do not replace existing muscle mass in a creature. Once
-      installed, cyberfiber muscles grant an enhancement bonus to Strength. This
-      enhancement bonus alters price, implantation value, install DCs, and Craft
-      DCs as listed
+      <p>Cyberfiber muscles are powerful synthetic muscles that augment but do
+      not replace existing muscle mass in a creature. Once installed, cyberfiber
+      muscles grant an enhancement bonus to Strength. This enhancement bonus
+      alters price, implantation value, install DCs, and Craft DCs as listed
       below.</p><table><tbody><tr><td><p><strong>Cyberfiber</strong></p></td><td><p><strong>Enhancement</strong></p></td><td><p><strong>Implantation</strong></p></td><td><p><strong>Install</strong></p></td></tr><tr><td><p>Mark
       I</p></td><td><p>+2 Str</p></td><td><p>2</p></td><td><p>DC
       24</p></td></tr><tr><td><p>Mark II</p></td><td><p>+4

@@ -14,11 +14,11 @@ system:
         higher result.
   description:
     value: >-
-      <h3>Description</h3><p>A nanite matrix is installed in the kidneys and
-      liver to help purge the body of toxins. A biofilter provides a +4
-      competence bonus on saving throws against disease and poison. In addition,
-      when the user attempts such a saving throw, she rolls twice and takes the
-      higher result.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
+      <p>A nanite matrix is installed in the kidneys and liver to help purge the
+      body of toxins. A biofilter provides a +4 competence bonus on saving
+      throws against disease and poison. In addition, when the user attempts
+      such a saving throw, she rolls twice and takes the higher
+      result.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
       <strong>Cost</strong> 8,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
       Cybertech}, cybernetics lab</p>
