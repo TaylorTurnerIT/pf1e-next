@@ -223,16 +223,16 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
    * Determine tokens residing within the template bounds, based on either grid highlight logic or token center.
    *
    * @public
-   * @returns {Promise<Token[]>} Tokens sufficiently within the template.
+   * @returns {Token[]} Tokens sufficiently within the template.
    */
-  async getTokensWithin() {
-    const shape = this.document.t,
+  getTokensWithin() {
+    const type = this.document.t,
       dimensions = this.scene.dimensions,
       gridSizePx = dimensions.size,
       gridSizeUnits = dimensions.distance;
 
     const getCenter = () => {
-      if (shape !== "rect") return this.center;
+      if (type !== "rect") return this.center;
       // Hack: Fix for Foundry bug where .center for rectangle template returns top-left corner instead.
       return {
         x: this.x + this.width / 2,
@@ -241,12 +241,8 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     };
 
     // Ensure shape and related data exists (e.g. this.ray) for getHighlightedSquares to work correctly.
-    // this.width, this.height, etc. are wrong without this
-    if (!this.shape) {
-      this._applyRenderFlags({ refreshShape: true });
-      // HACK: Wait for next tick, the template won't be finalized by Foundry until then.
-      await new Promise((resolve) => canvas.app.ticker.addOnce(() => resolve()), undefined, PIXI.UPDATE_PRIORITY.LOW);
-    }
+    this._refreshShape();
+    this._refreshTemplate();
 
     const tCenter = getCenter();
 
@@ -254,6 +250,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
 
     // Max distance from template center, +1 cell for proper detection, and +1 pixel for uneven grids and rounding protection
     const maxDistance = Math.max(this.height, this.width) + gridSizePx + 1;
+
     // Get tokens within max potential distance from the template
     const relevantTokens = new Set(
       canvas.tokens.placeables.filter(
@@ -284,7 +281,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     };
 
     // Rectangle has same handling everywhere
-    if (shape === "rect") {
+    if (type === "rect") {
       const rect = {
         x: this.x,
         y: this.y,
@@ -302,10 +299,10 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
       }
     }
     // Special handling for gridless
-    else if (canvas.grid.type === CONST.GRID_TYPES.GRIDLESS && ["circle", "cone"].includes(shape)) {
+    else if (canvas.grid.type === CONST.GRID_TYPES.GRIDLESS && ["circle", "cone"].includes(type)) {
       // Pre-calc cone data
       let minAngle, maxAngle;
-      if (shape === "cone") {
+      if (type === "cone") {
         minAngle = Math.normalizeDegrees(direction - angle / 2);
         maxAngle = Math.normalizeDegrees(direction + angle / 2);
       }
@@ -314,7 +311,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
       for (const t of relevantTokens) {
         const cells = isLargeToken(t) ? t.getOccupiedCells({ center: true }) : [t.center];
 
-        switch (shape) {
+        switch (type) {
           case "circle": {
             if (cells.some((c) => withinCircle(c))) results.add(t);
             break;

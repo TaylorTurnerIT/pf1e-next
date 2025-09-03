@@ -118,6 +118,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     const { resolve, reject, promise } = Promise.withResolvers();
 
+    // Kill targeting to not confuse template info and previous targeting
+    canvas.tokens.setTargets([]);
+
     // Prepare events
     this.#events.resolve = resolve;
     this.#events.reject = reject;
@@ -150,6 +153,16 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     });
 
     this.refresh();
+
+    this._previewTargets();
+  }
+
+  _previewTargets() {
+    const targets = this.getTokensWithin().filter(
+      (t) => t.visible && t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET
+    );
+
+    game.user._onUpdateTokenTargets(targets.map((t) => t.id));
   }
 
   /**
@@ -233,6 +246,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   _onFinish(event) {
     // Call Foundry's preview cleanup
     this.layer._onDragLeftCancel(event);
+
+    // Clear simulated targets
+    game.user._onUpdateTokenTargets([]);
 
     // Remove event listeners
     this.#controller.abort();

@@ -1663,14 +1663,12 @@ export class ActionUse {
     let targets = new Set();
 
     if (this.shared.templates.length) {
-      await Promise.all(
-        this.shared.templates?.map(async (template) => {
-          const tokens = await template.object.getTokensWithin();
-          for (const token of tokens) {
-            targets.add(token);
-          }
-        })
-      );
+      for (const template of this.shared.templates) {
+        const tokens = template.object.getTokensWithin();
+        for (const token of tokens) {
+          targets.add(token);
+        }
+      }
     }
     // If no targets were found, use the current user targets
     else {
