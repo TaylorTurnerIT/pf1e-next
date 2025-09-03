@@ -1,0 +1,5 @@
+{
+  "message": "Splitting an item stack now enforces the new stack is placed closely after the original item.",
+  "type": "Changelog",
+  "issue": ""
+}

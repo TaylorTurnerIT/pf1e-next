@@ -4133,6 +4133,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const itemData = item.toObject();
     itemData.system.quantity = split;
+    itemData.sort = item.sort + 100;
 
     this._prepareDuplicateItem(itemData, { rename: false, original: item });
 

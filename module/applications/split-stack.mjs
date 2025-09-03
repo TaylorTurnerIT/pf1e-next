@@ -10,6 +10,15 @@
  * ```
  */
 export class SplitStack extends foundry.applications.api.DialogV2 {
+  _controller;
+
+  _onClose(options) {
+    super._onClose(options);
+
+    this._controller?.abort();
+    this._controller = null;
+  }
+
   /**
    * Wait for user interaction to finish.
    *
@@ -58,10 +67,13 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
         },
       ],
       render: (event, app) => {
+        app._controller = new AbortController();
+
         const html = app.element.querySelector(".dialog-content");
         const slider = html.querySelector("input.slider");
         const oldStack = html.querySelector("input.left");
         const newStack = html.querySelector("input.split");
+
         slider.addEventListener(
           "input",
           (ev) => {
@@ -71,6 +83,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           },
           { passive: true }
         );
+
         newStack.addEventListener(
           "input",
           (ev) => {
@@ -85,20 +98,31 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
             slider.value = newValue;
             oldStack.value = total - newValue;
           },
-          { passive: true }
-        );
-        oldStack.addEventListener("input", (ev) => {
-          let newValue = total - ev.target.valueAsNumber;
-          if (newValue > total) {
-            oldStack.value = max;
-            newValue = 1;
-          } else if (newValue < 1) {
-            oldStack.value = 1;
-            newValue = max;
+          {
+            passive: true,
+            signal: app._controller.signal,
           }
-          newStack.value = newValue;
-          slider.value = newValue;
-        });
+        );
+
+        oldStack.addEventListener(
+          "input",
+          (ev) => {
+            let newValue = total - ev.target.valueAsNumber;
+            if (newValue > total) {
+              oldStack.value = max;
+              newValue = 1;
+            } else if (newValue < 1) {
+              oldStack.value = 1;
+              newValue = max;
+            }
+            newStack.value = newValue;
+            slider.value = newValue;
+          },
+          {
+            passive: true,
+            signal: app._controller.signal,
+          }
+        );
       },
       close: () => null,
     };
