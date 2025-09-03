@@ -10,6 +10,17 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @property {string[]} attributes.custom - Custom choices
  */
 export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @type {AbortController} */
+  #controller;
+
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  /** @type {Map<string, object>} */
+  #searchIndex;
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: `trait-selector-{id}`,
@@ -29,6 +40,9 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       width: 320,
     },
     sheetConfig: false,
+    actions: {
+      deleteCustom: this._onDeleteCustom,
+    },
   };
 
   static PARTS = {
@@ -41,12 +55,12 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     },
   };
 
-  /**
-   * Current search filter
-   *
-   * @internal
-   */
-  _searchFilter = "";
+  /** @type {foundry.applications.ux.SearchFilter} */
+  #searchFilter = new foundry.applications.ux.SearchFilter({
+    callback: this.#onSearchFilter.bind(this),
+    contentSelector: ".trait-list",
+    inputSelector: "input[type='search']",
+  });
 
   /**
    * Include language agnostic ID in search.
@@ -83,15 +97,18 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
       }
     }
 
-    const searchIndex = [];
+    const searchIndex = new Map();
+
     for (const [id, label] of Object.entries(this.options.choices)) {
-      searchIndex.push({
-        id,
-        _id: fuzzysort.prepare(id.normalize("NFKD")),
-        _name: fuzzysort.prepare(label.normalize("NFKD")),
+      searchIndex.set(id, {
+        id: id,
+        __id: fuzzysort.prepare(id.normalize("NFKD")),
+        name: label,
+        __name: fuzzysort.prepare(label.normalize("NFKD")),
       });
     }
-    this._searchIndex = searchIndex;
+
+    this.#searchIndex = searchIndex;
   }
 
   _initializeApplicationOptions(options) {
@@ -131,7 +148,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
           choices,
           hideSearch: Object.keys(choices).length < pf1.config.traitSelector.minChoicesForSearch,
           custom: Array.from(new Set(custom)),
-          search: this._searchFilter,
+          search: this.#searchFilter.query,
           hasCustom: this.options.hasCustom,
         };
       }
@@ -201,36 +218,39 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const html = this.element.querySelector(".window-content");
+    this.#controller?.abort();
+    this.#controller = new AbortController();
 
-    // Search handling
-    const search = html.querySelector("input[type='search']");
-    if (search) {
-      search.addEventListener("input", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
-      search.addEventListener("change", (ev) => this._onSearch(ev.currentTarget.value), { passive: true });
-      this._onSearch(this._searchFilter);
-    }
+    const html = this.element.querySelector(".window-content");
 
     const editable = this.isEditable;
 
-    // Disable form if not editable
-    if (!editable) {
-      for (const el of html.querySelectorAll(":is(input,button)")) {
-        el.disabled = true;
-      }
-    }
+    this.#searchFilter.bind(this.element);
 
     // Custom tag handling
+    // TODO: Consider transitioning to multi-select
     const customInput = html.querySelector("input[name='custom']");
     if (customInput && editable) {
-      customInput.addEventListener("input", this._onCustomInput.bind(this), { passive: true });
-      customInput.addEventListener("keydown", this._onActiveCustomInput.bind(this));
-      this.element.querySelectorAll(".custom-tags .custom-tag > a[data-action='delete']").forEach((el) => {
-        el.addEventListener("click", this._deleteCustomTag.bind(this), { passive: true });
+      customInput.addEventListener("input", this._onCustomInput.bind(this), {
+        passive: true,
+        signal: this.#controller.signal,
+      });
+      customInput.addEventListener("keydown", this._onActiveCustomInput.bind(this), {
+        signal: this.#controller.signal,
       });
     }
 
-    // Mark choices gained from other sources as indeterminate
+    this._markExternallySourcedChoices();
+  }
+
+  /**
+   * Mark Choices from other sources
+   *
+   * @internal
+   */
+  _markExternallySourcedChoices() {
+    const html = this.element.querySelector(".window-content");
+
     const attrib = foundry.utils.getProperty(this.document, this.attribute);
 
     // Find choices present on actor if this is item sheet
@@ -243,20 +263,30 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
     const allAttribs = new Set().union(attrib?.total ?? new Set()).union(actorAttrib ?? new Set());
 
-    if (allAttribs.size) {
-      const keys = new Set(attrib?.base);
-      for (const key of allAttribs) {
-        if (keys.has(key)) continue;
+    if (!allAttribs.size) return;
 
-        /** @type {HTMLInputElement} */
-        const el = html.querySelector(`input[name="choices.${key}"]`);
-        if (!el) continue; // Probably custom choice
-        if (!el.checked) {
-          el.indeterminate = true;
-          el.parentElement.dataset.tooltip = "PF1.OtherSource";
-        }
+    const keys = new Set(attrib?.base);
+    for (const key of allAttribs) {
+      if (keys.has(key)) continue;
+
+      /** @type {HTMLInputElement} */
+      const el = html.querySelector(`input[name="choices.${key}"]`);
+      if (!el) continue; // Probably custom choice
+      if (!el.checked) {
+        el.indeterminate = true;
+        el.parentElement.dataset.tooltip = "PF1.OtherSource";
       }
     }
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+    this.#controller = null;
+
+    this.#resolvers.resolve(null);
   }
 
   /* -------------------------------------------- */
@@ -320,16 +350,17 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   /* -------------------------------------------- */
 
   /**
-   * The event handler for deleting a custom tag.
+   * Delete Custom Entry
    *
-   * @internal
-   * @param {Event} event         The originating click event
-   * @returns {void}
+   * @private
+   * @param {PointerEvent} event         The originating click event
+   * @param {HTMLElement} target
    */
-  _deleteCustomTag(event) {
-    const elem = event.currentTarget;
-    const tag = elem.dataset.customTag;
+  static _onDeleteCustom(event, target) {
+    const tag = target.dataset.customTag;
+
     this.attributes.custom.delete(tag);
+
     this.render();
   }
 
@@ -339,30 +370,72 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * Run a search on the provided list of options.
    *
    * @internal
+   * @param {KeyboardEvent} event
    * @param {string} query        The search string
-   * @returns {void}
+   * @param {RegExp} rgx
+   * @param {HTMLElement} content
    */
-  _onSearch(query) {
-    query = query?.normalize("NFKD");
-    this._searchFilter = query;
+  #onSearchFilter(event, query, rgx, content) {
+    const keys = ["__name"];
+    if (this.constructor.SEARCH_INCLUDE_ID) keys.push("__id");
 
-    const keys = ["_name"];
-    if (this.constructor.SEARCH_INCLUDE_ID) keys.push("_id");
+    const emptyQuery = !query?.length;
 
-    const matches = query
-      ? fuzzysort
-          .go(query, this._searchIndex, { keys, threshold: 0.5 })
-          .sort((a, b) => {
-            // Sort by score first, then alphabetically by name
-            if (a.score !== b.score) return b.score - a.score;
-            else return this._collator.compare(a.obj.name, b.obj.name);
-          })
-          .map((r) => r.obj.id)
-      : null;
+    for (const elem of content.querySelectorAll("li[data-choice]")) {
+      const entry = this.#searchIndex.get(elem.dataset.choice);
 
-    const els = this.element.querySelectorAll(".trait-list li");
-    for (const el of els) {
-      el.classList.toggle("search-mismatch", query && !matches.includes(el.dataset.choice));
+      /** @type {HTMLElement} */
+      const nameEl = elem.querySelector(".name");
+      if (emptyQuery) {
+        elem.classList.remove("search-mismatch");
+        this._resetEntry(entry, nameEl);
+        continue;
+      }
+
+      const match = this._onSearchEntry(query, entry, nameEl);
+
+      elem.classList.toggle("search-mismatch", !match);
+    }
+  }
+
+  /**
+   * Test Single Search Entry for a Match
+   *
+   * @private
+   * @param {string} query - Search query
+   * @param {object} entry - Search entry to test against
+   * @param {HTMLElement} nameEl - Name element
+   * @returns {boolean} - True if matched, false otherwise
+   */
+  _onSearchEntry(query, entry, nameEl) {
+    // Test name
+    const nameResult = fuzzysort.single(query, entry.name);
+    let idResult;
+    if (nameResult) {
+      nameEl.innerHTML = nameResult.highlight("<b>", "</b>"); // Highlight result
+      entry._dirty = true;
+      return true;
+    }
+    // Test against ID if no name matched
+    else if (this.constructor.SEARCH_INCLUDE_ID) {
+      this._resetEntry(entry, nameEl);
+
+      idResult = fuzzysort.single(query, entry.id);
+      return !!idResult;
+    }
+
+    return false;
+  }
+
+  /**
+   * @private
+   * @param {object} entry - Search entry
+   * @param {HTMLElement} elem - Name element
+   */
+  _resetEntry(entry, elem) {
+    if (entry._dirty) {
+      elem.textContent = entry._name;
+      entry._dirty = false;
     }
   }
 
@@ -382,8 +455,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
     let { choices, custom, search } = foundry.utils.expandObject(formData);
     choices ??= {};
-
-    this._searchFilter = search;
 
     choices = Object.entries(choices)
       .filter(([_, v]) => v)
@@ -410,11 +481,16 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   static async _updateDocument(event, form, formData) {
     // Unregister this app from doc to avoid re-renders
     delete this.document.apps[this.appId];
+
     const { standard, custom } = this.attributes;
     const updateData = {
       [this.attribute]: [...standard.union(custom)],
     };
+
     this.document.update(updateData);
+
+    this.#resolvers.resolve(true);
+
     this.close({ force: true });
   }
 }
