@@ -1,0 +1,31 @@
+_id: 0KISG8qU22ncv72d
+_key: '!items!0KISG8qU22ncv72d'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/creatures/invertebrates/spider-pink-purple.webp
+name: Spider Climb
+system:
+  changes:
+    - _id: tACjE7pQ
+      formula: '20'
+      operator: set
+      target: climbSpeed
+      type: racial
+  description:
+    instructions: >-
+      <p>Set item level to caster level and adjust duration if used for communal
+      version.</p>
+    value: >-
+      <p>Grants 20 feet climb speed as per
+      @UUID[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 3
+  sources:
+    - id: PZO1110
+      pages: '347'
+  subType: spell
+type: buff

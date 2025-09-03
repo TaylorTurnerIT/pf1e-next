@@ -1,7 +1,7 @@
 _id: dwckcumyhqlapvnh
 _key: '!items!dwckcumyhqlapvnh'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: BzkdxtDgGZ96mdwR
 img: icons/skills/trades/academics-astronomy-navigation-blue.webp
 name: Astrolabe
@@ -16,17 +16,16 @@ system:
         units: inst
       name: Determine date and time
   description:
-    value: >-
+    unidentified: >-
       <p>This device consists of a flat disc upon which two other discs are
       mounted. The mounted discs can rotate on a central axis, allowing them to
       spin and move as days pass. The bottom disc represents the latitude of the
-      user; an <em>astrolabe</em> is useless if the user is outside the preset
-      latitude. The upper disc represents the sky, and is filled with
-      astronomical features. Anyone can be shown how to use an
-      <em>astrolabe</em> at night to determine the date and time (which takes 1
-      minute). When using an <em>astrolabe</em>, you can make a Survival check
-      using your <em>Intelligence</em> modifier instead of your Wisdom modifier
-      to avoid becoming lost.</p>
+      user; an astrolabe is useless if the user is outside the preset latitude.
+      The upper disc represents the sky, and is filled with astronomical
+      features. Anyone can be shown how to use an astrolabe at night to
+      determine the date and time (which takes 1 minute). When using an
+      astrolabe, you can make a Survival check using your Intelligence modifier
+      instead of your Wisdom modifier to avoid becoming lost.</p>
   equipped: false
   hp:
     base: 10

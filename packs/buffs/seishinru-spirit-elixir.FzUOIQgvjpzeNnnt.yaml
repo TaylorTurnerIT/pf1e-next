@@ -1,0 +1,32 @@
+_id: FzUOIQgvjpzeNnnt
+_key: '!items!FzUOIQgvjpzeNnnt'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: icons/consumables/potions/potion-bottle-stopped-labeled-red.webp
+name: Seishinru, Spirit Elixir
+system:
+  actions:
+    - _id: rAI9544kk1zl0UjZ
+      actionType: heal
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      damage:
+        parts:
+          - formula: 5d8 + 10
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Heal
+  description:
+    value: >-
+      <p>Tracks duration and allows heal when dropped to 0 HP as per
+      @UUID[Compendium.pf1.items.Item.z1Wf1DqtJQoVzbI9].</p>
+  sources:
+    - id: PZO9054
+      pages: '61'
+  subType: item
+type: buff

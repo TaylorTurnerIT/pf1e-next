@@ -1,0 +1,28 @@
+_id: lnC5Qmk5FwJvFjvE
+_key: '!items!lnC5Qmk5FwJvFjvE'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: systems/pf1/icons/items/weapons/longbow.PNG
+name: Daikyu of Commanding Presence
+system:
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[2]] morale against fear effects
+    - target: attack
+      text: +[[1]] morale on attack rolls while charging
+  description:
+    instructions: <p>Set item level to duration in rounds.</p>
+    value: >-
+      <p>Grants +2 morale bonus on saves against fear and +1 morale on attack
+      rolls when charging.</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: item
+type: buff

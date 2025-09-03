@@ -1,0 +1,90 @@
+_id: rqSC4rXoO3EaCxjw
+_key: '!items!rqSC4rXoO3EaCxjw'
+_stats:
+  coreVersion: '13.347'
+folder: Scxh4HUdr1TDOW96
+img: systems/pf1/icons/items/armor/leather.PNG
+name: Armor of the Tireless Warrior
+system:
+  actions:
+    - _id: q9usrpj0A0GbpYLb
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: cone-shaped burst
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-worn-blue.webp
+      measureTemplate:
+        size: '30'
+        type: cone
+      name: Use Waves of Fatigue
+      range:
+        units: ft
+        value: '30'
+    - _id: rKUjFwmvtvWUsxG4
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '10'
+      img: icons/skills/social/intimidation-impressing.webp
+      name: Banish weariness
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.XYly5prMmLVsLT1l]'
+      range:
+        units: personal
+  armor:
+    dex: 6
+    enh: 3
+    material:
+      base:
+        value: leather
+    value: 2
+  aura:
+    school: nec
+  baseTypes:
+    - Leather Armor
+  cl: 9
+  description:
+    instructions: <p>Add +2 to your Rage class feature uses.</p>
+    unidentified: >-
+      <p>This undecorated leather armor is made from strips of boiled
+      horsehide</p>
+    value: >-
+      <p>Crafted by shamans of the Yumogu tribe for their mightiest chieftains,
+      this is a +3
+      @UUID[Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H]{leather
+      armor}. While her enemies tire around her, the wearer of this armor can
+      keep fighting. If the wearer is a barbarian, the armor of the tireless
+      warrior allows her to rage for 2 additional rounds per day. Once per day
+      on command, the wearer can cause her enemies to become fatigued, as per
+      the @UUID[Compendium.pf1.spells.Item.ijvb1exko6dskalz]{waves of fatigue}
+      spell. In addition, once per day, the wearer can draw upon the armor's
+      strength to banish her own weariness. For 10 minutes, the wearer takes no
+      penalties from the fatigued or exhausted conditions. This effect is merely
+      an illusion, however, and when it ends, the wearer takes 1d6 points of
+      nonlethal damage and the condition or conditions
+      return.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Magic Arms and Armor, invigorate, rage, waves of fatigue;
+      <strong>Cost</strong> 12,450 gp</p>
+  hardness: 2
+  masterwork: true
+  price: 25900
+  slot: armor
+  sources:
+    - id: PZO9053
+      pages: '60'
+  spellFailure: 10
+  unidentified:
+    name: Horsehide Leather Armor
+    price: 10
+  weight:
+    value: 15
+type: equipment

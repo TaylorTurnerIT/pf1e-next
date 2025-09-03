@@ -1,0 +1,46 @@
+_id: VktkDAtzYJHWeEUF
+_key: '!items!VktkDAtzYJHWeEUF'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/tools/navigation/map-marked-white-red.webp
+name: Map of the High Ice
+system:
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: div
+  cl: 11
+  contextNotes:
+    - target: skill.sur
+      text: >-
+        +[[2]] competence to avoid getting lost and to avoid hazards in the
+        Crown of the World
+  description:
+    instructions: <p>Add bonus to your caravan manually.</p>
+    unidentified: >-
+      <p>This vellum map depicts the Crown of the World, and delineates a path
+      across the High Ice.</p>
+    value: >-
+      <p>Studying the map provides a +2 competence bonus on Survival checks to
+      avoid getting lost and to avoid hazards in the High Ice region of the
+      Crown of the World, as well as a +5 bonus on caravan Security checks while
+      on the High Ice (with the exception of checks made to avoid the effects of
+      altitude, extreme cold, or severe
+      weather).</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, creator must have 5 ranks in Survival, find the path;
+      <strong>Cost</strong> 1,500 gp</p>
+  hands: null
+  price: 3000
+  sources:
+    - id: PZO9051
+      pages: '62'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Vellum Map
+  weight:
+    value: 1
+type: equipment

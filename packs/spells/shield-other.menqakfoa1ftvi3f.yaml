@@ -1,7 +1,7 @@
 _id: menqakfoa1ftvi3f
 _key: '!items!menqakfoa1ftvi3f'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
 img: icons/skills/melee/shield-block-bash-blue.webp
 name: Shield Other
@@ -47,6 +47,8 @@ system:
       damage is no longer divided between the subject and you, but damage
       already split is not reassigned to the subject.</p><p>If you and the
       subject of the spell move out of range of each other, the spell ends.</p>
+  effectNotes:
+    - '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
   learnedAt:
     class:
       cleric: 2

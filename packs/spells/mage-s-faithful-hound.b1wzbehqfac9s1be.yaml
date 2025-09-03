@@ -1,9 +1,9 @@
 _id: b1wzbehqfac9s1be
 _key: '!items!b1wzbehqfac9s1be'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: Ix6Dc5gXEobiIHKD
-img: icons/magic/control/silhouette-hold-beam-blue.webp
+img: icons/creatures/mammals/humanoid-wolf-dog-blue.webp
 name: Mage's Faithful Hound
 system:
   actions:

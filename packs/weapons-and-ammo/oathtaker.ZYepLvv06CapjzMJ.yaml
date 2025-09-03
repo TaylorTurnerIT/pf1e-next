@@ -1,0 +1,94 @@
+_id: ZYepLvv06CapjzMJ
+_key: '!items!ZYepLvv06CapjzMJ'
+_stats:
+  coreVersion: '13.347'
+folder: 6XZWJB1Fu5AQ6KhP
+img: icons/weapons/clubs/club-banded-barbed-black.webp
+name: Oathtaker
+system:
+  actions:
+    - _id: cJpvMEE59Qw5UDGh
+      ability:
+        attack: _default
+        critMult: 4
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 10, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+        value: '0'
+    - _id: sgEgW4gqojPDFXr2
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 12d6+9
+            types:
+              - untyped
+      duration:
+        units: inst
+      img: icons/skills/wounds/injury-pain-body-orange.webp
+      name: Blood geas
+  aura:
+    school: nec
+  baseTypes:
+    - Tetsubo
+  cl: 9
+  description:
+    unidentified: >-
+      <p>This large
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.E4Xl3ABY1u53Dt7h]{tetsubo} is
+      banded in corroded iron bearing brass studs that are embossed with wicked
+      Tien characters of punishment and pain.</p>
+    value: >-
+      <p>This is a large +1 tetsubo. Once per day, the wielder can bestow a
+      blood geas upon a willing subject who swears an oath to the wielder (the
+      wielder and the subject must agree on the exact nature of the oath). The
+      blood geas functions as a
+      @UUID[Compendium.pf1.spells.Item.3jaumkutti1ytulq]{mark of justice} that
+      activates if the subject of the blood geas breaks his oath, dealing 12d6+9
+      points of damage to the subject. If the subject survives, the blood geas
+      is removed, though the subject can swear a new oath and receive a new
+      blood geas if he chooses. A character can be under only one blood geas at
+      a time. A blood geas is permanent unless removed by the
+      wielder.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Magic Arms and Armor, mark of justice, slay living; <strong>Cost</strong>
+      9,440 gp</p>
+  enh: 1
+  hands: 2
+  hardness: 10
+  held: 2h
+  masterwork: true
+  material:
+    base:
+      value: steel
+  price: 18540
+  showInQuickbar: false
+  size: lg
+  sources:
+    - id: PZO9050
+      pages: '60'
+  subType: exotic
+  unidentified:
+    name: Large Tetsubo
+  weaponGroups:
+    - hammers
+  weaponSubtype: 2h
+  weight:
+    value: 20
+type: weapon

@@ -1,0 +1,96 @@
+_id: VNxtTmFma9otOsqS
+_key: '!items!VNxtTmFma9otOsqS'
+_stats:
+  coreVersion: '13.347'
+folder: mRrefz7QXYD1PQgn
+img: icons/equipment/hand/gauntlet-clawed-steel-blue.webp
+name: Claws of the Ice Bear
+system:
+  actions:
+    - _id: UK92AtoIu1z2Zx3o
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+        value: '0'
+      uses:
+        autoDeductChargesCost: '0'
+    - _id: MNsXX7oQuvSszaKB
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: <p>@Embed[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom inline=true]</p>
+      img: icons/creatures/invertebrates/spider-pink-purple.webp
+      name: Activate Spider Climb
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.0KISG8qU22ncv72d]'
+      uses:
+        self:
+          maxFormula: '3'
+          per: day
+          value: 3
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: trs
+  baseTypes:
+    - Spiked Gauntlet
+  cl: 3
+  contextNotes:
+    - target: skill.acr
+      text: >-
+        +[[2]] competence when using hands to aid movement and no penalty for
+        icy surface
+    - target: skill.clm
+      text: >-
+        +[[2]] competence when using hands to aid movement and no penalty for
+        icy surface
+  description:
+    instructions: <p>Adjust duration of spider climb buff to 1 round when used.</p>
+    unidentified: <p>A pair of spiked climbing claws.</p>
+    value: >-
+      <p>Strapped to the hands, these spiked climbing claws grant a +2
+      competence bonus on Climb checks and Acrobatics checks made when using
+      both hands to aid in movement, and allow the wearer to ignore the normal
+      penalties on those skills for slippery or icy surfaces. In addition, up to
+      3 times per day, the wearer can activate the claws as a swift action to
+      gain the benefits of spider climb for 1 round. The wearer cannot hold
+      anything else in her hands while using claws of the ice bear. If used as a
+      weapon, claws of the ice bear function as spiked
+      gauntlets.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, spider climb; <strong>Cost</strong> 750 gp</p>
+  hands: 2
+  price: 1300
+  slot: hands
+  sources:
+    - id: PZO1123
+      pages: '234'
+    - id: PZO9051
+      pages: '62'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Climbing Claws
+  weight:
+    value: 1
+type: equipment

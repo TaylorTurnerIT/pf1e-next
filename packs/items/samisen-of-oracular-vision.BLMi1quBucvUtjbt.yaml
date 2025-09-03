@@ -1,0 +1,99 @@
+_id: BLMi1quBucvUtjbt
+_key: '!items!BLMi1quBucvUtjbt'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/tools/instruments/lute-gold-brown.webp
+name: Samisen of Oracular Vision
+system:
+  actions:
+    - _id: SFMOOu6IHn6kRkN7
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      img: icons/magic/perception/eye-ringed-green.webp
+      name: Use string of the past
+      range:
+        units: personal
+      target:
+        value: you
+    - _id: 8SzQl5Fc2y8SDR3I
+      actionType: spellsave
+      activation:
+        type: hour
+        unchained:
+          type: hour
+      duration:
+        units: minute
+        value: '@cl'
+      effect: magical sensor
+      img: icons/magic/perception/orb-eye-scrying.webp
+      name: Use string of the present
+      range:
+        units: seeText
+      save:
+        dc: 10 + 4[Spell Level] + 2[Spellcasting Ability]
+        description: Will negates
+        type: will
+    - _id: rjeC0ptFPFeQSJKo
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: inst
+      img: icons/magic/perception/third-eye-blue-red.webp
+      name: Use string of the future
+      range:
+        units: personal
+      target:
+        value: you
+  aura:
+    school: div
+  changes:
+    - _id: 2RqWXyyY
+      formula: '2'
+      target: skill.prf
+      type: circumstance
+  cl: 10
+  description:
+    unidentified: >-
+      <p>This elegant, long-necked samisen is crafted of cat skin stretched over
+      a wooden frame. </p>
+    value: >-
+      <p>The samisen's three silken strings are magically keyed to the past,
+      present, and future. A user must succeed at a DC 20 Perform (string
+      instruments) check to play the correct tune and cast one of the following
+      spell effects: @UUID[Compendium.pf1.spells.Item.b5mz8voksps5g4yq]{legend
+      lore} (using the string of the past),
+      @UUID[Compendium.pf1.spells.Item.g66w32kdup1f43bp]{scrying} (using the
+      string of the present), or
+      @UUID[Compendium.pf1.spells.Item.pwueht12qqo0268e]{divination} (using the
+      string of the future). Each tune can be performed once per day, and the
+      user must play the samisen for the required casting time of the spell
+      effect. In the case of legend lore, if the required casting time is 1 or
+      more days, the user needs to play for just 1 hour. As a masterwork
+      samisen, the samisen of oracular vision provides a +2 circumstance bonus
+      on all Perform checks using the instrument (including Perform checks to
+      use its
+      abilities).</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, divination, legend lore, scrying, creator must have 10
+      ranks in the Perform (string instruments) skill; <strong>Cost</strong>
+      24,075 gp</p>
+  masterwork: true
+  price: 46575
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: wondrous
+  unidentified:
+    name: Cat Skin Samisen
+  weight:
+    value: 3
+type: equipment

@@ -1,0 +1,117 @@
+_id: 0Mkce8sScFXauUT6
+_key: '!items!0Mkce8sScFXauUT6'
+_stats:
+  coreVersion: '13.347'
+folder: 6XZWJB1Fu5AQ6KhP
+img: icons/weapons/swords/sword-katana.webp
+name: Whispering Shrike
+system:
+  actions:
+    - _id: g9uhst9qzuawn878
+      ability:
+        attack: _default
+        critRange: 18
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      conditionals:
+        - _id: wgSKMpZWA79QdiRn
+          default: true
+          modifiers:
+            - _id: CyPzJJtjkH7OOzcA
+              critical: normal
+              damageType: []
+              formula: '-2'
+              subTarget: allAttack
+              target: attack
+              type: untyped
+          name: loose grip
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - piercing
+              - slashing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+      tag: whisperingShrike
+    - _id: e8Le0QQrsGe7FM5t
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.menqakfoa1ftvi3f inline=true]</p>
+      duration:
+        units: inst
+      img: icons/skills/melee/shield-block-bash-blue.webp
+      name: Shield Others
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
+      range:
+        units: touch
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  aura:
+    school: abj
+  baseTypes:
+    - Wakizashi
+  cl: 5
+  description:
+    instructions: <p>Set Shield Other buff to item level 5.</p>
+    unidentified: >-
+      <p>This sword is of incredibly beautiful design and is etched with images
+      of seven shrikes perched on a coiling branch that runs the length of the
+      blade.</p>
+    value: >-
+      <p>Whispering Shrike is a +1
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.Kzhe4nUgCkHTFuyf]{wakizashi}.
+      Once per day, Whispering Shrike can be used to cast
+      @UUID[Compendium.pf1.spells.Item.menqakfoa1ftvi3f]{shield other} on any
+      creature touched by the blade while you wield it. The blade's tsuka (hilt)
+      has not weathered the passage of time as well as the blade itself, and
+      until the pommel is repaired (a process requiring 600 gp, a day's work,
+      and a DC 20 Craft [weapons] check), attacks with the weapon take a -2
+      penalty due to the loose grip. A DC 20 Perception check (an automatic
+      success once repair is underway) reveals a secret compartment in the hilt
+      just large enough to hold a small item such as a flask or rolled piece of
+      paper. This compartment currently holds an important letter-see page 22
+      for details on this
+      find.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
+      Arms and Armor, shield other; <strong>Cost</strong> 3,140 gp</p>
+  enh: 1
+  hardness: 10
+  hp:
+    base: 2
+  masterwork: true
+  material:
+    base:
+      value: steel
+  price: 5940
+  properties:
+    dea: true
+    fin: true
+  showInQuickbar: false
+  sources:
+    - id: PZO9049
+      pages: '61'
+  subType: exotic
+  unidentified:
+    name: Beautiful Wakizashi
+  weaponGroups:
+    - bladesLight
+  weight:
+    value: 2
+type: weapon

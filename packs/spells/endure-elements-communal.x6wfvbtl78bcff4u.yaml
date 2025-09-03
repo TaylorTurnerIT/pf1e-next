@@ -1,9 +1,9 @@
 _id: x6wfvbtl78bcff4u
 _key: '!items!x6wfvbtl78bcff4u'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/armor-shield-barrier-steel.webp
+img: icons/magic/fire/flame-burning-campfire-yellow-blue.webp
 name: Endure Elements, Communal
 system:
   actions:

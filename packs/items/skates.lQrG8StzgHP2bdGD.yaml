@@ -25,7 +25,7 @@ system:
     - target: landSpeed
       text: full speed on level icy surfaces
   description:
-    value: >-
+    unidentified: >-
       <p>These honed metal blades are worn on boots to enable swift passage over
       ice. The wearer may move (but not climb) at her full speed on level icy
       surfaces. Her speed is halved when moving up an icy slope, but she may run

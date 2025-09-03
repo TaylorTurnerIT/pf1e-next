@@ -1,0 +1,64 @@
+_id: i59AylfZ8Yc8ijMV
+_key: '!items!i59AylfZ8Yc8ijMV'
+_stats:
+  coreVersion: '13.347'
+folder: G0R1QiiAlnZyCY7g
+img: icons/equipment/chest/robe-layered-purple.webp
+name: Shozoku of the Night Wind
+system:
+  actions:
+    - _id: PBuRIsnId8JVuYcF
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.oylikodnyku2zewu inline=true]</p>
+      duration:
+        units: round
+        value: '@item.cl'
+      name: Use Invisibility
+      range:
+        units: personal
+  armor:
+    value: 2
+  aura:
+    school: ill
+  changes:
+    - _id: JMbINkhs
+      formula: '5'
+      target: skill.ste
+      type: competence
+  cl: 4
+  description:
+    instructions: >-
+      <p>Adjust uses per day if your character has vanishing trick ninja
+      trick.</p>
+    unidentified: >-
+      <p>This black bodysuit is of the type typically worn by ninjas and
+      assassins.</p>
+    value: >-
+      <p>This black bodysuit grants its wearer a +2 armor bonus and a +5
+      competence bonus on Stealth checks. In addition, if the wearer is in
+      illumination of less than normal light, she can use invisibility, as the
+      spell, once per day. If the wearer is a ninja with the
+      @UUID[Compendium.pf1.class-abilities.Item.2UoAjbdNzZJEjCq2]{vanishing
+      trick} ninja trick, then the wearer can use that ability twice per day
+      without the expenditure of any ki points and regardless of the surrounding
+      light level.</p><h3>Construction</h3><p><strong>Requierments</strong>
+      Craft Wondrous Item, invisibility; <strong>Cost</strong> 6,000 gp</p>
+  price: 12000
+  slot: body
+  sources:
+    - id: PZO9050
+      pages: '60'
+  subType: wondrous
+  unidentified:
+    name: Black Bodysuit
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 2
+type: equipment

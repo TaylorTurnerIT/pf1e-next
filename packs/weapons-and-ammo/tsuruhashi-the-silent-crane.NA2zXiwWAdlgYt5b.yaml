@@ -1,0 +1,112 @@
+_id: NA2zXiwWAdlgYt5b
+_key: '!items!NA2zXiwWAdlgYt5b'
+_stats:
+  coreVersion: '13.347'
+folder: 6XZWJB1Fu5AQ6KhP
+img: systems/pf1/icons/items/weapons/sai.png
+name: Tsuruhashi, the Silent Crane
+system:
+  actions:
+    - _id: rPkDgGjbOShJO1lh
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+        value: '0'
+    - _id: XHclDhvNd3dbsnbW
+      actionType: spellsave
+      activation:
+        type: swift
+        unchained:
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.ow4t1zox6dtybgji inline=true]</p>
+      duration:
+        dismiss: true
+        units: round
+        value: '@item.cl'
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Use Silence
+      range:
+        units: melee
+      save:
+        dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
+        description: Will negates; see text or none (object)
+        type: will
+      target:
+        value: Creature Hit
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  aura:
+    school: nec
+  baseTypes:
+    - Sai
+  cl: 9
+  contextNotes:
+    - target: cmb.sunder
+      text: +[[2]] against enemy weapons
+  description:
+    unidentified: >-
+      <p>The cross-guard and tines of this
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.2aof2pUTrlWL3F5d]{sai} are
+      crafted of a mysterious red metal, adorned with grinning skulls. The haft
+      is wrapped with delicate white crane feathers. </p>
+    value: >-
+      <p>Tsuruhashi is a +2 adamantine sai. Only a handful of tsuruhashi are
+      known to exist, each one crafted as a silent killer. The weapon grants a
+      +1 bonus to the DC of Fortitude saves made against an assassin's death
+      attack or ninja's
+      @UUID[Compendium.pf1.class-abilities.Item.4SSZ3lcMaUltNGYA]{assassinate}
+      ability. In addition, while executing such an attack, the wielder of a
+      tsuruhashi may cast silence upon his victim as a swift action. This
+      ability can be used once per day and affects only the victim of the
+      attack.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Magic Arms and Armor, silence, slay living; <strong>Cost</strong>
+      9,551</p>
+  enh: 2
+  hardness: 10
+  hp:
+    base: 2
+  masterwork: true
+  material:
+    base:
+      value: steel
+    normal:
+      value: adamantine
+  price: 16101
+  properties:
+    dis: true
+    fin: true
+    mnk: true
+  showInQuickbar: false
+  sources:
+    - id: PZO9054
+      pages: '61'
+  subType: exotic
+  unidentified:
+    name: Adorned Sai with Grinning Skulls
+  weaponGroups:
+    - monk
+  weight:
+    value: 1
+type: weapon

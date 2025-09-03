@@ -1,0 +1,23 @@
+_id: N9I7rqVRxAi96UBn
+_key: '!items!N9I7rqVRxAi96UBn'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/fire/flame-burning-campfire-yellow-blue.webp
+name: Endure Elements
+system:
+  description:
+    instructions: <p>Adjust Item level when used for communal version</p>
+    value: >-
+      <p>Tracks duration of the spell
+      @UUID[Compendium.pf1.spells.Item.pau0ejk30fs1eebl]{Endure Elements}</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 24
+  sources:
+    - id: PZO1110
+      pages: '277'
+  subType: spell
+type: buff

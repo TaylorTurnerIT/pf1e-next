@@ -1,0 +1,155 @@
+_id: ZnPo4ZUwpJCH5j9Z
+_key: '!items!ZnPo4ZUwpJCH5j9Z'
+_stats:
+  coreVersion: '13.347'
+folder: 6XZWJB1Fu5AQ6KhP
+img: systems/pf1/icons/items/weapons/nunchaku.png
+name: Dragonmaw Nunchaku
+system:
+  actions:
+    - _id: H3Br6Ql2wGcf8Mf5
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+        value: '0'
+    - _id: Ydv3ORa4TqQKdYhp
+      actionType: spellsave
+      activation:
+        type: free
+        unchained:
+          type: free
+      description: <p>@Embed[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo inline=true]</p>
+      duration:
+        units: round
+        value: '8'
+      img: icons/magic/control/hypnosis-mesmerism-eye.webp
+      measureTemplate:
+        size: '15'
+        type: circle
+      name: Use Confusion on Crit
+      notes:
+        effect:
+          - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
+      range:
+        units: melee
+      save:
+        dc: '16'
+        description: Will negates
+        type: will
+      target:
+        value: One creature
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: neM4x03TN7Y8rsyd
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: 10 feet radius
+      damage:
+        parts:
+          - formula: (@item.cl)d6
+            types:
+              - untyped
+      description: <p>@Embed[Compendium.pf1.spells.Item.z1j8oc2291czpinh inline=true]</p>
+      duration:
+        dismiss: true
+        units: round
+        value: '1'
+      effect: >-
+        wall of whirling blades up to 20 ft. long/level, or a ringed wall of
+        whirling blades with a radius of up to 5 ft. per two levels; either form
+        is 20 ft. high
+      img: icons/skills/melee/swords-triple-orange.webp
+      name: Use Blade Barrier after Disarm
+      range:
+        units: medium
+      save:
+        dc: '19'
+        description: Reflex half or Reflex negates; see text
+        type: ref
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  aura:
+    school: evo
+  baseTypes:
+    - Nunchaku
+  cl: 12
+  description:
+    instructions: <p>Adjust damage of blade barrier according to droped weapon.</p>
+    unidentified: >-
+      <p>The bars of this
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.Kn9rGMb1KReqJhc1]{nunchaku} are
+      solid iron, wrapped in leather decorated with an imperial dragon motif,
+      and connected by a chain. </p>
+    value: >-
+      <p>This is a +2 nunchaku. Once per day, when the wielder of a dragonmaw
+      nunchaku confirms a critical hit against an opponent with the nunchaku, he
+      can cast @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confusion} on
+      that creature as a free action. The confusion effect lasts for 8 rounds,
+      and a DC 16 Will save negates the effect. In addition, in the round
+      following a successful disarm attack with the dragonmaw nunchaku, the
+      wielder can spin the nunchaku as a standard action, creating a curtain of
+      whirling force replicas of the disarmed weapon around himself for 1 round.
+      This functions as a ringed
+      @UUID[Compendium.pf1.spells.Item.z1j8oc2291czpinh]{blade barrier} with a
+      radius of 10 feet around the wielder (Reflex DC 19). The disarmed weapon
+      determines the damage dice of the blade barrier (i.e., 12d6 for a
+      wakizashi, 12d8 for a katana, and so on). The disarmed weapon is
+      unaffected, and drops to the ground as normal. The wielder can create the
+      blade barrier once per day, and only in the round following a successful
+      disarm attack.</p><h3>Construction</h3><p><strong>Requirements</strong>
+      Craft Magic Arms and Armor, blade barrier, confusion;
+      <strong>Cost</strong> 15,102 gp</p>
+  enh: 2
+  hardness: 10
+  hp:
+    base: 2
+  masterwork: true
+  material:
+    base:
+      value: steel
+  price: 29902
+  properties:
+    dis: true
+    fin: true
+    mnk: true
+  showInQuickbar: false
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: exotic
+  unidentified:
+    name: Decorated Nunchaku with Dragon Motif
+    price: 2
+  weaponGroups:
+    - flails
+    - monk
+  weight:
+    value: 2
+type: weapon

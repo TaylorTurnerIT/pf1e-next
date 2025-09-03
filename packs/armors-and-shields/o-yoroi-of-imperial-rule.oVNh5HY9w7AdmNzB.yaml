@@ -1,0 +1,109 @@
+_id: oVNh5HY9w7AdmNzB
+_key: '!items!oVNh5HY9w7AdmNzB'
+_stats:
+  coreVersion: '13.347'
+folder: Scxh4HUdr1TDOW96
+img: systems/pf1/icons/items/armor/o-yoroi.png
+name: O-Yoroi of Imperial Rule
+system:
+  actions:
+    - _id: W1bXRm3fGHnKHFqv
+      ability:
+        critRange: null
+      actionType: mwak
+      activation:
+        type: swift
+        unchained:
+          type: action
+      attackBonus: '10'
+      damage:
+        parts:
+          - formula: '15'
+            types:
+              - force
+      duration:
+        units: inst
+      name: Force release
+      range:
+        units: ft
+        value: '10'
+      save:
+        dc: '22'
+        description: Fortitude negates stun
+        type: fort
+      target:
+        value: One Creature
+  armor:
+    acp: 6
+    dex: 2
+    enh: 4
+    material:
+      base:
+        value: steel
+      normal:
+        value: adamantine
+    value: 8
+  aura:
+    school: evo
+  baseTypes:
+    - O-Yoroi
+  cl: 13
+  description:
+    unidentified: >-
+      <p>Worn almost exclusively by highranking samurai, o-yoroi—or "great
+      armor"—is a heavy combat armor that consists of various supplementary
+      components that include both plate and lamellar elements. Each suit is
+      crafted for a specific individual and displays the owner’s aesthetic. Upon
+      completion, the suit is colored and sealed with a final lacquer finish.
+      The centerpiece of o-yoroi is a cuirass consisting of two parts—a separate
+      reinforcement for the right side called a waidate, and a kikko cuirass.
+      The upper part of the waidate consists of a leather-covered iron plate.
+      The cuirass’s leather shoulder straps—called watagami—are likewise armored
+      with metal plates. Affixed to the cuirass are a number of supplementary
+      pieces, including wide lamellar shoulder guards, a kikko sleeve for the
+      shield arm, lacquered iron greaves worn over padded silk leggings, and a
+      groin protector. The signature component of each suit of armor is the
+      tiered kabuto helmet and its accompanying ho-ate mask. Ho-ate masks can be
+      made of hardened leather or metal and are fashioned into fearsome visages
+      such as oni, dragons, or other mythical beings.</p>
+    value: >-
+      <p>This distinctive +4 adamantine
+      @UUID[Compendium.pf1.rules.JournalEntry.rcLVX5Td4PevCep8.JournalEntryPage.yiNYO6EyQCKQZWHC]{glamered}
+      @UUID[Compendium.pf1.armors-and-shields.Item.XILfVRciS611ZJvm]{o-yoroi}
+      was designed for scions of Minkai's imperial families and their
+      highest-ranking and most loyal samurai, providing its wearer with DR 3/-.
+      In addition, the armor stores the kinetic energy from blows made against
+      it. Once the armor has negated 15 total points of damage, the wearer can
+      release the stored energy as a swift action against a single creature
+      within 10 feet. This energy takes the form of a force effect, and the
+      wearer must make an attack roll at his base attack bonus +10. The energy
+      deals 15 points of force damage to the target, and the target must make a
+      DC 22 Fortitude save or be stunned for 1 round. If the wearer chooses not
+      to release this energy, the armor still provides damage reduction but
+      absorbs no more energy until the stored energy is
+      released.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Magic Arms and Armor, clenched fist, disguise self; <strong>Cos</strong>t
+      42,550 gp</p>
+  dr:
+    - formula: '3'
+  equipmentSubtype: heavyArmor
+  hardness: 20
+  hp:
+    base: 13
+  masterwork: true
+  price: 68400
+  slot: armor
+  sources:
+    - id: PZO9054
+      pages: '60'
+  spellFailure: 35
+  unidentified:
+    name: O-Yoroi
+    price: 1700
+  uses:
+    maxFormula: '15'
+    per: charges
+    value: 0
+  weight:
+    value: 45
+type: equipment

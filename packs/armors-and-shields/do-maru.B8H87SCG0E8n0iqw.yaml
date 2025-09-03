@@ -1,7 +1,7 @@
 _id: B8H87SCG0E8n0iqw
 _key: '!items!B8H87SCG0E8n0iqw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/do-maru.PNG
 name: Do-Maru
@@ -11,7 +11,7 @@ system:
     dex: 4
     material:
       base:
-        value: steel
+        value: leather
     value: 5
   baseTypes:
     - Do-Maru
@@ -28,6 +28,11 @@ system:
     base: 25
   price: 200
   slot: armor
+  sources:
+    - id: PZO1123
+      pages: '9'
+    - id: PZO1118
+      pages: '128'
   spellFailure: 25
   weight:
     value: 30

@@ -1,0 +1,59 @@
+_id: uq4FKIOYqIkw7TFP
+_key: '!items!uq4FKIOYqIkw7TFP'
+_stats:
+  coreVersion: '13.347'
+folder: 4S71d2zlP8LTI0yb
+img: icons/equipment/head/helm-norman-leather-studded.webp
+name: Jingasa of the Fortunate Soldier
+system:
+  actions:
+    - _id: GVbEs97kecxKfdqK
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Negate critical hit or sneak
+      range:
+        units: personal
+  aura:
+    school: div
+  changes:
+    - _id: GOlwO7M3
+      formula: '1'
+      target: ac
+      type: deflection
+  cl: 15
+  description:
+    unidentified: <p>A conical iron jingasa.</p>
+    value: >-
+      <p>This conical iron jingasa, or war hat, grants the wearer a +1
+      deflection bonus to AC. When struck by a critical hit or sneak attack, the
+      wearer can spend an immediate action to negate the critical hit or sneak
+      attack (similar to the fortification armor special ability, but without
+      requiring a roll). The damage is instead rolled normally. This ability
+      functions only once, though the jingasa continues to grant its deflection
+      bonus even after the other ability is
+      expended.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, divine favor, moment of prescience; <strong>Cost</strong>
+      2,500 gp</p>
+  hardness: 10
+  price: 5000
+  slot: head
+  sources:
+    - id: PZO1123
+      pages: '245'
+    - id: PZO9052
+      pages: '60'
+  subType: wondrous
+  unidentified:
+    name: Iron Jingasa
+  uses:
+    autoDeductChargesCost: '1'
+    maxFormula: '1'
+    per: charges
+    value: 1
+  weight:
+    value: 3
+type: equipment

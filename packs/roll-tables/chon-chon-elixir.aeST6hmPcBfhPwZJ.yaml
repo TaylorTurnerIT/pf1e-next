@@ -1,0 +1,135 @@
+_id: aeST6hmPcBfhPwZJ
+_key: '!tables!aeST6hmPcBfhPwZJ'
+_stats:
+  coreVersion: '13.347'
+description: >-
+  <p>Roll Table for @UUID[Compendium.pf1.items.Item.BuvHkpAGmJsyuySn]{Chon Chon
+  Elixir}</p>
+displayRoll: true
+folder: jueNTSw7nLW881Iu
+formula: 1d100
+img: icons/consumables/potions/bottle-pear-corked-labeled-green.webp
+name: Chon Chon Elixir
+replacement: true
+results:
+  - _id: KfEsj55dNGXkRn0S
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.KfEsj55dNGXkRn0S'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 1 Minute
+    range:
+      - 1
+      - 1
+    type: text
+    weight: 1
+  - _id: AWUHagdtNIKRVyQx
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.AWUHagdtNIKRVyQx'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '[[1d10]] minutes'
+    range:
+      - 2
+      - 25
+    type: text
+    weight: 1
+  - _id: NItDDDJHRK2bm8Dj
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.NItDDDJHRK2bm8Dj'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '[[6d10]] minutes'
+    range:
+      - 26
+      - 50
+    type: text
+    weight: 1
+  - _id: mJCUNeJ4EiqgW9Ws
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.mJCUNeJ4EiqgW9Ws'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 1 hour
+    range:
+      - 51
+      - 75
+    type: text
+    weight: 1
+  - _id: 9LEHy5aQRerALzgm
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.9LEHy5aQRerALzgm'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '[[1d10]] hours'
+    range:
+      - 76
+      - 80
+    type: text
+    weight: 1
+  - _id: cabBND3gKrNCnNyZ
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.cabBND3gKrNCnNyZ'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '[[6d10]] hours'
+    range:
+      - 81
+      - 85
+    type: text
+    weight: 1
+  - _id: 4alWHdJCYaqVQCkn
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.4alWHdJCYaqVQCkn'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 1 day
+    range:
+      - 86
+      - 90
+    type: text
+    weight: 1
+  - _id: gZvNHM8faoMhdULK
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.gZvNHM8faoMhdULK'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: '[[1d6]] days'
+    range:
+      - 91
+      - 95
+    type: text
+    weight: 1
+  - _id: sJjvvCdtBD0pFMkl
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.sJjvvCdtBD0pFMkl'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: 1 week
+    range:
+      - 96
+      - 99
+    type: text
+    weight: 1
+  - _id: pVG4eJdvqF7XVzhT
+    _key: '!tables.results!aeST6hmPcBfhPwZJ.pVG4eJdvqF7XVzhT'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: null
+    img: icons/svg/d20-black.svg
+    name: Permanent
+    range:
+      - 100
+      - 100
+    type: text
+    weight: 1
+sort: 0

@@ -1,0 +1,48 @@
+_id: Jnk0HMr9Z3Aboy4T
+_key: '!items!Jnk0HMr9Z3Aboy4T'
+_stats:
+  coreVersion: '13.347'
+img: icons/containers/kitchenware/jug-clay-brown-sealed.webp
+name: Flask of Endless Sake
+system:
+  actions:
+    - _id: gpOkhClRCvOxeijF
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: <p>@Draw[Compendium.pf1.roll-tables.RollTable.zCE6WSUOWqVAXnlS]</p>
+      name: Use
+  aura:
+    school: enc
+  cl: 5
+  description:
+    unidentified: >-
+      <p>This simple ceramic flask looks like any other normal container for
+      serving sake, or rice wine.</p>
+    value: >-
+      <p>If the flask's silver stopper is removed and the command word spoken,
+      up to 1 gallon of sake can be poured from the flask per round. In
+      addition, once per day, a character can drink directly from the flask to
+      gain the effects of a potion, determined randomly from the
+      @UUID[Compendium.pf1.roll-tables.RollTable.zCE6WSUOWqVAXnlS]{Flask of
+      Endless Sake} Roll Table. This potion cannot be poured out or saved for
+      later use; it must be drunk, and the potion's effects take place
+      immediately.</p><h3>Construction</h3><p><strong>Requirements</strong> Brew
+      Potion, Craft Wondrous Item, create water, cure moderate wounds, enlarge
+      person, heroism, lesser restoration, rage, reduce person;
+      <strong>Cost</strong> 2,000 gp</p>
+  price: 4000
+  sources:
+    - id: PZO9052
+      pages: '60'
+  subType: wondrous
+  unidentified:
+    name: Simple Ceramic Flask
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 1
+type: equipment

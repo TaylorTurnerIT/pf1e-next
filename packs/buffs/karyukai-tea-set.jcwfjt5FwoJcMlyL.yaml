@@ -1,0 +1,31 @@
+_id: jcwfjt5FwoJcMlyL
+_key: '!items!jcwfjt5FwoJcMlyL'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: icons/tools/cooking/mortar-herbs-yellow.webp
+name: Karyukai Tea Set
+system:
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[4]] morale against poison
+    - target: allSavingThrows
+      text: +[[4]] morale against fear effects
+  description:
+    instructions: >-
+      <p>Add Heroism or Greater Heroism as individual buffs in case of higher
+      results.</p>
+    value: >-
+      <p>gains a +4 morale bonus on saving throws against poison and fear
+      effects for 12 hours as per
+      @UUID[Compendium.pf1.items.Item.sIXmHL2dR2cQpA3Z].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '12'
+  level: null
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: item
+type: buff

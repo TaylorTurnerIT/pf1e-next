@@ -1,0 +1,82 @@
+_id: tr9lrhc6xYJrQfeL
+_key: '!items!tr9lrhc6xYJrQfeL'
+_stats:
+  coreVersion: '13.347'
+folder: Scxh4HUdr1TDOW96
+img: systems/pf1/icons/items/armor/do-maru.PNG
+name: Do-Maru of Broken Flesh
+system:
+  actions:
+    - _id: pPsZlJ0W9Zrs2Zrx
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 4d8+9
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+  armor:
+    acp: 4
+    dex: 4
+    enh: 2
+    material:
+      base:
+        value: leather
+    value: 5
+  aura:
+    school: evo
+  baseTypes:
+    - Do-Maru
+  cl: 9
+  description:
+    instructions: <p>Roll Charisma damage manually.</p>
+    unidentified: >-
+      <p>The lightest of armors typically favored by samurai, do-maru wraps
+      around the wearer’s body like a short armored coat. It consists primarily
+      of lamellar and lacks a solid breastplate or sleeves, leaving the
+      shoulders and upper body somewhat exposed, but permitting the wearer
+      greater flexibility than do the majority of heavier armors.</p>
+    value: >-
+      <p>Once per day as a standard action, the wearer of this +2
+      @UUID[Compendium.pf1.armors-and-shields.Item.B8H87SCG0E8n0iqw]{do-maru}
+      armor can activate the armor to heal 4d8+9 points of damage and end any
+      and all of the following conditions affecting the wearer: ability damage,
+      blinded, confused, dazzled, deafened, diseased, exhausted, fatigued,
+      nauseated, poisoned, and sickened. In addition, this effect functions as
+      break enchantment upon a single additional effect of the wearer's choice
+      that is affecting the wearer and that can be legally affected by this
+      effect. Such healing, however, comes at a cost. The do-maru of broken
+      flesh creates vivid, ugly scars on the wearer, who takes 1d4 points of
+      Charisma damage each time this ability is
+      used.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
+      Arms and Armor, cleanse; <strong>Cost</strong> 10,775 gp</p>
+  equipmentSubtype: mediumArmor
+  hardness: 2
+  hp:
+    base: 25
+  masterwork: true
+  price: 20550
+  slot: armor
+  sources:
+    - id: PZO9052
+      pages: '60'
+  spellFailure: 25
+  unidentified:
+    name: Do-Maru
+    price: 200
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 30
+type: equipment

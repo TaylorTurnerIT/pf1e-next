@@ -1,0 +1,32 @@
+_id: DTQBBe9QaeqI4jFp
+_key: '!items!DTQBBe9QaeqI4jFp'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/skills/melee/shield-block-bash-blue.webp
+name: Shield Other
+system:
+  changes:
+    - _id: rwKPoWxx
+      formula: '1'
+      target: ac
+      type: deflection
+    - _id: OKVbPSO4
+      formula: '1'
+      target: allSavingThrows
+      type: resist
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants +1 deflection bonus to AC and a +1 resistance bonus on saves as
+      per @UUID[Compendium.pf1.spells.Item.menqakfoa1ftvi3f].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 3
+  sources:
+    - id: PZO1110
+      pages: '342'
+  subType: spell
+type: buff

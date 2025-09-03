@@ -28,7 +28,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.I2nfbgjHKYFFiDDg'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.nEltI9y37rKJTeWo
     img: systems/pf1/icons/races/dwarf.png
     name: Dwarf
@@ -41,7 +40,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.vwnUE0AhVLDvizah'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
     img: systems/pf1/icons/races/elf.png
     name: Elf
@@ -54,7 +52,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.oEqL1iGgAoXxuRQg'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.ITHs6VCRdSQUsoen
     img: systems/pf1/icons/races/gnoll.png
     name: Gnoll
@@ -67,7 +64,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.NksS9k7ywYtlzMTU'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
@@ -80,7 +76,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.1AXZghQFoaeK64EG'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
     img: systems/pf1/icons/races/goblin.png
     name: Goblin
@@ -93,7 +88,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.dvucUBfNfWeotzsm'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.cCepRrfH5SalFfT4
     img: systems/pf1/icons/races/half-elf.png
     name: Half-Elf
@@ -106,7 +100,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.nE1cpWtiYY4fuzN5'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.dCAXgdA6Db1Z3ccz
     img: systems/pf1/icons/races/half-orc.png
     name: Half-Orc
@@ -119,7 +112,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.rhL25JZNYBs5V6cA'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.Hf31mrYb3uucNyLO
     img: systems/pf1/icons/races/halfling.png
     name: Halfling
@@ -132,7 +124,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.S89LgRIxwDlTPuNT'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
     name: Human
@@ -145,7 +136,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.t3TadBWvUTFv5ROH'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.LMNzbqGSRAFQFE2Y
     img: icons/creatures/abilities/dragon-breath-purple.webp
     name: Kobold
@@ -158,7 +148,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.0IhpvBL5r0z6B6Xz'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.LU6Rgor1wTS5cCRN
     img: icons/creatures/eyes/lizard-single-slit-green.webp
     name: Lizardfolk
@@ -171,7 +160,6 @@ results:
     _key: '!tables.results!R58RSCpPHbpmtQhU.7AHoO2xsqLoP7Spw'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
     name: Orc

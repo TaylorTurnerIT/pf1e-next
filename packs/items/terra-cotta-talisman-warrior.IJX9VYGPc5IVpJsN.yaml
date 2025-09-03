@@ -1,0 +1,74 @@
+_id: IJX9VYGPc5IVpJsN
+_key: '!items!IJX9VYGPc5IVpJsN'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/equipment/neck/amulet-engraved-wood-red.webp
+name: Terra-Cotta Talisman, Warrior
+system:
+  actions:
+    - _id: wiviZDFYsICfCzr0
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: h8o34HWia4FAnttd
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@item.cl'
+      img: icons/creatures/magical/spirit-undead-horned-blue.webp
+      name: Summon Spiritual Ally
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: evo
+  cl: 7
+  description:
+    unidentified: >-
+      <p>These ceramic statuette is molded in the likenesses of an armored
+      warrior and is considered a symbols of good fortune in battle.</p>
+    value: >-
+      <p>Once per day, the possessor of a terra-cotta talisman can reroll a
+      single attack roll as an immediate action, with a +1 luck bonus on the
+      reroll, and keep the most favorable result. A terra-cotta talisman also
+      contains the vestige of a spirit of an ancient warrior or warbeast that
+      can be called upon once per day as a standard action to manifest itself as
+      a spiritual force in form of a
+      @UUID[Compendium.pf1.spells.Item.0lrux8tmaml5fkw6]{spiritual
+      ally}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, borrow fortune, spiritual ally; <strong>Cost</strong> 8,000
+      gp</p>
+  hands: null
+  price: 16000
+  sources:
+    - id: PZO9051
+      pages: '63'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Terra-Cotta Talisman
+  weight:
+    value: 1
+type: equipment

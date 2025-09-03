@@ -1,7 +1,7 @@
 _id: 2aof2pUTrlWL3F5d
 _key: '!items!2aof2pUTrlWL3F5d'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sai.png
 name: Sai
@@ -31,6 +31,9 @@ system:
         value: '0'
   baseTypes:
     - Sai
+  contextNotes:
+    - target: cmb.sunder
+      text: +[[2]] against enemy weapons
   description:
     unidentified: >-
       <p>A sai is a metal spike flanked by a pair of prongs used to trap an

@@ -1,0 +1,68 @@
+_id: cBGbpaNdLvb3Rxk0
+_key: '!items!cBGbpaNdLvb3Rxk0'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/commodities/tech/smoke-bomb-yellow.webp
+name: Fugitive's Grenade
+system:
+  actions:
+    - _id: mdMUmrTmqTq6szIW
+      ability:
+        attack: _default
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: round
+        value: '2'
+      measureTemplate:
+        color: '#cccccc'
+        size: '10'
+        type: circle
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      touch: true
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    custom: true
+    school: conjuration and transmutation
+  cl: 3
+  description:
+    unidentified: >-
+      <p>These small hollowed eggshells are filled with assorted powders and
+      reagents and inscribed with magical glyphs.</p>
+    value: >-
+      <p>When broken, a fugitive's grenade creates a 10-foot-radius cloud that
+      lasts for 2 rounds. This cloud is otherwise identical to a fog cloud. A
+      single smoke tendril in the center of the cloud forms a solid-feeling
+      rope, 20 feet long, that functions as a
+      @UUID[Compendium.pf1.spells.Item.hrlql4cdfkppfblb]{rope trick} spell. When
+      the smoke cloud dissipates, so does the smoke rope, though the rope
+      trick's extradimensional space remains for its full duration. Once the
+      smoke rope disperses, any creatures inside the extradimensional space must
+      jump or climb out by other means. A fugitive's grenade may be thrown as a
+      ranged touch attack with a range increment of 10
+      feet.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, fog cloud, rope trick; <strong>Cost</strong> 375 gp</p>
+  equipmentSubtype: ''
+  hands: null
+  price: 750
+  sources:
+    - id: PZO9050
+      pages: '60'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Hollowed Eggshell with Glyphs
+  uses:
+    per: single
+type: equipment

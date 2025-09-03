@@ -1,7 +1,7 @@
 _id: J0zfGICU57qryKxj
 _key: '!items!J0zfGICU57qryKxj'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/sickles/scythe-bone-green-fire.webp
 name: Reaver's Scythe
@@ -63,6 +63,7 @@ system:
     instructions: >-
       <p>Bestow one negative level if the creature wielding the Scythe is good
       aligned.</p>
+    unidentified: <p>The blade of this scythe is black and reflects faint images.</p>
     value: >-
       <p>The black blade of this +2
       @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.92O28LXrM0PUWjxb]{keen}
@@ -79,7 +80,7 @@ system:
       Arms and Armor, @UUID[Compendium.pf1.spells.Item.bbrkkjmgo5kof6gn]{keen
       edge}, @UUID[Compendium.pf1.spells.Item.gTOG6zLrWHgHztQ8]{malediction},
       @UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]{unholy blight};
-      <strong>Price</strong> 40,318 gp</p>
+      <strong>Cost </strong>40,318 gp</p>
   enh: 2
   hands: 2
   hardness: 10
@@ -97,6 +98,8 @@ system:
     - id: PZO1115
       pages: '325'
   subType: martial
+  unidentified:
+    name: Black-bladed Scythe
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 2h

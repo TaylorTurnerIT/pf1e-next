@@ -1,0 +1,100 @@
+_id: FHquac6fZEAhUy0q
+_key: '!items!FHquac6fZEAhUy0q'
+_stats:
+  coreVersion: '13.347'
+folder: Scxh4HUdr1TDOW96
+img: systems/pf1/icons/items/armor/four-mirror.PNG
+name: Ghost Mirror Armor
+system:
+  actions:
+    - _id: LQC2n0xD37jyU71E
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: cone-shaped emanation
+      description: <p>@Embed[Compendium.pf1.spells.Item.1hjxxr3k62rcpb5c inline=true]</p>
+      duration:
+        units: minute
+        value: '10'
+      img: icons/magic/death/undead-skeleton-worn-blue.webp
+      measureTemplate:
+        size: '30'
+        type: cone
+      name: Cast Deathward
+      range:
+        units: ft
+        value: '30'
+      uses:
+        self:
+          maxFormula: '3'
+          per: day
+          value: 3
+    - _id: MlSizz6HebQgpubX
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      description: <p>@Embed[Compendium.pf1.spells.Item.skgjjub1hng29nwo inline=true]</p>
+      duration:
+        dismiss: true
+        units: minute
+        value: '@item.cl'
+      img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+      name: Cast Protection from Evil
+      range:
+        units: personal
+      target:
+        value: you
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  armor:
+    acp: 5
+    dex: 2
+    enh: 1
+    material:
+      base:
+        value: steel
+    value: 6
+  aura:
+    custom: true
+    school: abjuration and transmutation
+  baseTypes:
+    - Four-Mirror
+  cl: 15
+  description:
+    unidentified: >-
+      <p>This ancient four-mirror armor consists of four polished steel plates
+      harnessed together with leather shoulder straps. Two round plates protect
+      the wearer's front and back, while two smaller rectangular plates cover
+      the sides of the torso. </p>
+    value: >-
+      <p>Crafted by Uqtaal spirit-shamans, this is an ancient +1
+      @UUID[Compendium.pf1.rules.JournalEntry.rcLVX5Td4PevCep8.JournalEntryPage.dJwdpRWqXZgHWCOC]{ghost
+      touch}
+      @UUID[Compendium.pf1.armors-and-shields.Item.bP0vKIfcGKDgtiUc]{four-mirror}
+      armor. The wearer of ghost mirror armor can cast deathwatch (caster level
+      1st) three times per day. In addition, when the wearer is attacked by an
+      incorporeal undead creature, the armor automatically casts protection from
+      evil on the wearer as an immediate action up to once per
+      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
+      Arms and Armor, deathwatch, etherealness, protection from evil;
+      <strong>Cost</strong> 11,435 gp</p>
+  equipmentSubtype: mediumArmor
+  hardness: 10
+  masterwork: true
+  price: 22675
+  slot: armor
+  sources:
+    - id: PZO9051
+      pages: '62'
+  spellFailure: 30
+  unidentified:
+    name: Ancient Four-Mirror Armor
+  weight:
+    value: 45
+type: equipment

@@ -1,8 +1,8 @@
 _id: B4jO5VL2XIfir6Io
 _key: '!folders!B4jO5VL2XIfir6Io'
 _stats:
-  coreVersion: '12.343'
+  coreVersion: '13.347'
 name: Reincarnation
-sort: 0
+sort: 100000
 sorting: a
 type: RollTable

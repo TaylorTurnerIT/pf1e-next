@@ -1,0 +1,113 @@
+_id: is6acl54UInDuIOr
+_key: '!items!is6acl54UInDuIOr'
+_stats:
+  coreVersion: '13.347'
+folder: 6XZWJB1Fu5AQ6KhP
+img: icons/weapons/daggers/dagger-curved-guard-blue.webp
+name: Deadly Kiss
+system:
+  actions:
+    - _id: c4qbos2a6mteap4n
+      ability:
+        attack: _default
+        critRange: 19
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - slashing
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      img: icons/weapons/daggers/dagger-curved-guard-blue.webp
+      name: Attack
+      range:
+        units: melee
+      tag: deadlyKiss
+    - _id: YBSqDo797ampLGXP
+      ability:
+        attack: _default
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - piercing
+              - slashing
+      duration:
+        units: inst
+      img: icons/weapons/daggers/dagger-curved-guard-blue.webp
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+    - _id: p2zcgsqao2oWPBSs
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Apply poison
+      range:
+        units: personal
+  aura:
+    school: evo
+  baseTypes:
+    - Dagger
+  cl: 6
+  description:
+    unidentified: <p>This Tian-style dagger has a blue metal blade.</p>
+    value: >-
+      <p>Forged centuries ago for a master poisoner known for her seductive
+      assassinations, is +1
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch]{dagger}. If
+      the wielder is carrying poison on her person, she can, as a swift action,
+      magically apply the poison to the blade with no chance of exposing herself
+      to the poison. The poison simply disappears from its container and
+      reappears on the blade. This consumes the dose of poison. As with any
+      poisoned weapon, if an attack with the blade results in a natural 1, the
+      wielder exposes herself to the poison unless she has the poison use
+      special ability.</p><h3>Construction</h3><p><strong>Requirements</strong>
+      Craft Magic Arms and Armor, unseen servant, creator must have the
+      @UUID[Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP]{poison use}
+      ability; <strong>Cost</strong> 5,151 gp</p>
+  enh: 1
+  hardness: 10
+  hp:
+    base: 2
+  masterwork: true
+  material:
+    base:
+      value: steel
+  price: 10302
+  properties:
+    fin: true
+  showInQuickbar: false
+  sources:
+    - id: PZO9050
+      pages: '60'
+  unidentified:
+    name: Blue Metal Dagger
+    price: 2
+  weaponGroups:
+    - bladesLight
+    - thrown
+    - tribal
+  weight:
+    value: 1
+type: weapon

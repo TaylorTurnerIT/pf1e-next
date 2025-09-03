@@ -1,0 +1,145 @@
+_id: I9IPRFE4DBooAKoy
+_key: '!items!I9IPRFE4DBooAKoy'
+_stats:
+  coreVersion: '13.347'
+img: icons/sundries/documents/document-symbol-person-brown.webp
+name: Kikuya's Sensu
+system:
+  actions:
+    - _id: qdCoViEXGg76q5zf
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: creatures in a 20-ft.-radius spread
+      description: <p>@Embed[Compendium.pf1.spells.Item.6orhthk4g27rncuu inline=true]</p>
+      duration:
+        concentration: true
+        units: spec
+        value: concentration, up to 1 round/level
+      img: icons/magic/holy/meditation-chi-focus-blue.webp
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Use Calm Emotions
+      range:
+        units: medium
+      save:
+        dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
+        description: Will negates
+        type: will
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: W3N21R1cS4PY2m2x
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.aoov6nqfm195txdb inline=true]</p>
+      duration:
+        units: round
+        value: '@item.cl'
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Use Forceful Hand
+      range:
+        units: medium
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: v23ngIpdJv1cLWrx
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      attackBonus: 8[Hand's Strength] + 1[Large] - @sizeBonus[Caster Sizebonus]
+      attackName: Bull Rush
+      bab: '@item.cl'
+      duration:
+        units: inst
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Bull Rush
+      range:
+        units: melee
+      target:
+        value: One Creature
+    - _id: YKQiOmrsvPeXmfGY
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Redirect Hand
+      target:
+        value: One Creature
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
+    - _id: uBUtuKXdfjxD7tWI
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: 10-ft.-radius spread
+      description: <p>@Embed[Compendium.pf1.spells.Item.v8czhud6wpmc9esu inline=true]</p>
+      duration:
+        units: spec
+        value: no more than 1 hour/level or until discharged (destination is reached)
+      img: icons/skills/trades/music-notes-sound-blue.webp
+      name: Use Whispering Wind
+      range:
+        units: mi
+        value: '@item.cl'
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  aura:
+    school: evo
+  changes:
+    - _id: O2COyTEc
+      formula: '2'
+      target: chaChecks
+      type: competence
+  cl: 11
+  description:
+    unidentified: <p>A folding fan made from cypress wood and lacquered paper.</p>
+    value: >-
+      <p>This folding fan made from cypress wood and lacquered paper is said to
+      have belonged to Kikuya, a legendary Minkai oiran, or courtesan. When held
+      in the hand, Kikuya's sensu grants a +2 competence bonus on the bearer's
+      Charisma-based checks. While held, the fan provides the somatic component
+      for spells cast by the bearer. Once per day on command, the bearer can use
+      one face of the fan to cast
+      @UUID[Compendium.pf1.spells.Item.6orhthk4g27rncuu]{calm emotions}. Also
+      once per day, the fan's other face can create a
+      @UUID[Compendium.pf1.spells.Item.aoov6nqfm195txdb]{forceful hand}. In
+      addition, the bearer can whisper behind Kikuya's sensu and send the words
+      up to 3 miles away, as the
+      @UUID[Compendium.pf1.spells.Item.v8czhud6wpmc9esu]{whispering wind} spell,
+      once per day.</p><h3>Construction</h3><p><strong>Requierments</strong>
+      Craft Wondrous Item, calm emotions, cat's grace, forceful hand, whispering
+      wind; <strong>Cost</strong> 15,420 gp</p>
+  hp:
+    base: 2
+  price: 30840
+  sources:
+    - id: PZO9052
+  subType: wondrous
+  unidentified:
+    name: Folding Fan
+  weight:
+    value: 1
+type: equipment

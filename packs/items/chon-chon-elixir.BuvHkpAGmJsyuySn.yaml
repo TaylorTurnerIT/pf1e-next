@@ -1,0 +1,63 @@
+_id: BuvHkpAGmJsyuySn
+_key: '!items!BuvHkpAGmJsyuySn'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/consumables/potions/bottle-pear-corked-labeled-green.webp
+name: Chon Chon Elixir
+system:
+  actions:
+    - _id: 3v0I9AAejNeVyvZN
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Drink
+      notes:
+        effect:
+          - '@Draw[Compendium.pf1.roll-tables.RollTable.aeST6hmPcBfhPwZJ]'
+      range:
+        units: personal
+  aura:
+    school: trs
+  cl: 11
+  description:
+    unidentified: <p>A strange green fluid.</p>
+    value: >-
+      <p>When a humanoid imbibes this foul-tasting green fluid, its ears grow to
+      10 times their size, and its head separates from its body. This effect is
+      similar to beast shape II, shifting the drinker's consciousness into a
+      Tiny form cosmetically similar to that of a chon chon, with the same
+      powers of flight, constant detect magic sight, and +4 racial bonus on
+      Perception checks made to listen, but lacking the creature's acid spit or
+      jabber abilities. The duration of this transformation proves highly
+      unpredictable, though. The GM should roll on the
+      @UUID[Compendium.pf1.roll-tables.RollTable.aeST6hmPcBfhPwZJ]{Chon Chon
+      Elixir Roll Table} to determine how long the effect lasts.</p><p>The
+      transformation can be ended prematurely by
+      @UUID[Compendium.pf1.spells.Item.o87h8gjxevcbztgd]{remove curse} - dispel
+      magic has no effect. However, when the effect ends, the drinker's head
+      immediately returns to normal. If the head is not within 5 feet of its
+      body when the elixir's duration expires, the creature is slain
+      immediately. The drinker knows when the elixir's effects will end 1 minute
+      before they do so (no earlier). If the drinker's body is harmed or
+      destroyed while its head is elsewhere, it takes that damage as soon as it
+      reunites with its body, or is slain if its body has been destroyed. Until
+      the elixir's duration ends, the drinker can only reattach its head to its
+      body through the use of remove curse. The drinker's body is considered
+      helpless while the head is
+      unattached.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, detect magic, polymorph; <strong>Cost</strong> 1,375 gp</p>
+  price: 2750
+  sources:
+    - id: PZO9053
+      pages: '83'
+  subType: wondrous
+  unidentified:
+    name: Green Elixir
+  uses:
+    per: single
+type: equipment

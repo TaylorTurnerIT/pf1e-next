@@ -1,0 +1,26 @@
+_id: XYly5prMmLVsLT1l
+_key: '!items!XYly5prMmLVsLT1l'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: icons/skills/social/intimidation-impressing.webp
+name: Armor of the Tireless Warrior
+system:
+  ci:
+    - exhausted
+    - fatigue
+  description:
+    value: >-
+      <p>Grants immunity to fatigued and exhausted for 10 minutes as per
+      @UUID[Compendium.pf1.armors-and-shields.Item.rqSC4rXoO3EaCxjw]{Armor of
+      the Tireless Warrior}</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '10'
+  level: null
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: item
+type: buff

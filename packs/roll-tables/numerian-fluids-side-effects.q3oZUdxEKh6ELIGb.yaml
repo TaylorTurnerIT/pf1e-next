@@ -2,7 +2,6 @@ _id: q3oZUdxEKh6ELIGb
 _key: '!tables!q3oZUdxEKh6ELIGb'
 _stats:
   coreVersion: '13.346'
-description: ''
 displayRoll: true
 folder: sAUz05nQd6u3BJBM
 formula: 1d100
@@ -346,7 +345,6 @@ results:
     _key: '!tables.results!q3oZUdxEKh6ELIGb.a8vKD5pSrwSA4vj5'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.roll-tables.RollTable.x1eyeyxhEqbmdI8K
     img: icons/consumables/potions/bottle-metal-yellow-gray.webp
     name: Numerian Fluids Exceptional Side Effect

@@ -1,0 +1,87 @@
+_id: zCE6WSUOWqVAXnlS
+_key: '!tables!zCE6WSUOWqVAXnlS'
+_stats:
+  coreVersion: '13.347'
+description: >-
+  <p>Roll Table for @UUID[Compendium.pf1.items.Item.Jnk0HMr9Z3Aboy4T]{Flask of
+  Endless Sake}</p>
+displayRoll: true
+folder: jueNTSw7nLW881Iu
+formula: 1d6
+img: icons/containers/kitchenware/jug-clay-brown-sealed.webp
+name: Flask of Endless Sake
+replacement: true
+results:
+  - _id: 6mNoMCgFMpP9uIfk
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.6mNoMCgFMpP9uIfk'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna
+    img: icons/magic/control/buff-strength-muscle-damage-orange.webp
+    name: Heroism
+    range:
+      - 1
+      - 1
+    type: document
+    weight: 1
+  - _id: CVoNdYjGqzk7C9t8
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.CVoNdYjGqzk7C9t8'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.e67esdjp4nojtbr7
+    img: systems/pf1/icons/spells/heal-sky-1.jpg
+    name: Cure Moderate Wounds
+    range:
+      - 2
+      - 2
+    type: document
+    weight: 1
+  - _id: vgMD1BRS1Vreygw7
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.vgMD1BRS1Vreygw7'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.jnlr9cuepka1l26e
+    img: icons/magic/control/silhouette-grow-shrink-tan.webp
+    name: Enlarge Person
+    range:
+      - 3
+      - 3
+    type: document
+    weight: 1
+  - _id: 733d4zS5kBPJMMN5
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.733d4zS5kBPJMMN5'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.2y9e1l6zso9tdg0a
+    img: icons/magic/control/silhouette-grow-shrink-blue.webp
+    name: Reduce Person
+    range:
+      - 4
+      - 4
+    type: document
+    weight: 1
+  - _id: 3uchWhhpT16kAjMf
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.3uchWhhpT16kAjMf'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.fxz69pwpqt9b6uss
+    img: systems/pf1/icons/spells/heal-jade-1.jpg
+    name: Restoration, Lesser
+    range:
+      - 5
+      - 5
+    type: document
+    weight: 1
+  - _id: E27fo5jwSBXU0fEl
+    _key: '!tables.results!zCE6WSUOWqVAXnlS.E27fo5jwSBXU0fEl'
+    _stats:
+      coreVersion: '13.347'
+    documentUuid: Compendium.pf1.spells.Item.8u1xa5javcxc6szk
+    img: icons/creatures/abilities/mouth-teeth-human.webp
+    name: Rage
+    range:
+      - 6
+      - 6
+    type: document
+    weight: 1
+sort: 0

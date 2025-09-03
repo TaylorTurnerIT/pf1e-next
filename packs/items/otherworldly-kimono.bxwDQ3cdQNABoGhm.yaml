@@ -1,0 +1,83 @@
+_id: bxwDQ3cdQNABoGhm
+_key: '!items!bxwDQ3cdQNABoGhm'
+_stats:
+  coreVersion: '13.347'
+folder: G0R1QiiAlnZyCY7g
+img: icons/equipment/chest/robe-layered-teal.webp
+name: Otherworldly Kimono
+system:
+  actions:
+    - _id: B92p1tF2zYuAVTZT
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+        value: '10'
+      name: Capture Creature
+      range:
+        units: ft
+        value: '60'
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: con
+  changes:
+    - _id: Efsdxb2R
+      formula: '4'
+      target: allSavingThrows
+      type: resist
+    - _id: OdKjG6gL
+      formula: '4'
+      target: cl
+      type: untyped
+  cl: 15
+  description:
+    unidentified: >-
+      <p>Embroidered images of cherry blossoms and cranes in flight adorn this
+      blue silk kimono.</p>
+    value: >-
+      <p>The wearer can move and reposition the images on the kimono at will.
+      The kimono grants its wearer a +4 resistance bonus on all saving throws
+      and a +4 bonus on all caster level checks.</p><p>Once per day, the wearer
+      can capture a single creature within 60 feet within the kimono (no save),
+      shunting the victim into an extradimensional space similar to that created
+      by a @UUID[Compendium.pf1.spells.Item.hi72gh3dlf7a1qyt]{maze} spell.
+      Inside this otherworldly prison, the maze appears as an endless cherry
+      orchard filled with walls of windblown cherry blossoms and cranes flying
+      overhead. Each round on its turn, the victim inside the kimono may attempt
+      a DC 20 Intelligence check to escape the kimono as a full-round action. If
+      the victim doesn't escape, it is released after 10 minutes, returning to
+      where it had been before the kimono drew it in. If this location is
+      occupied by another creature or a solid object, the subject appears in the
+      nearest open space.</p><p>Whenever a creature is drawn inside the kimono,
+      the victim's image temporarily manifests as another embroidered design
+      among the kimono's other images. While a victim is trapped inside, the
+      kimono's bonuses on saving throws and caster level checks are increased by
+      2 (to +6). The kimono's increased bonuses return to normal when the victim
+      is freed or
+      released.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
+      Wondrous Item, Heighten Spell, maze, resistance; <strong>Cost</strong>
+      33,500 gp</p>
+  hands: null
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.Cl3NcY8raqcmeP7x
+  price: 67000
+  slot: body
+  sources:
+    - id: PZO1123
+      pages: '216'
+    - id: PZO9054
+      pages: '60'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Blue Silk Kimono
+  weight:
+    value: 1
+type: equipment

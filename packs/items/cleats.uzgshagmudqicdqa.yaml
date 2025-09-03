@@ -7,7 +7,7 @@ img: icons/equipment/feet/boots-leather-engraved-brown.webp
 name: Cleats
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Useful on any terrain where traction may be a concern, cleats are shoes
       with spikes or hooks attached to the soles. Cleats reduce the penalty for
       walking over slick surfaces by 50%; for example, walking across ice

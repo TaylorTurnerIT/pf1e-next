@@ -1,0 +1,33 @@
+_id: Cl3NcY8raqcmeP7x
+_key: '!items!Cl3NcY8raqcmeP7x'
+_stats:
+  coreVersion: '13.347'
+folder: qSOEcB1IUucbWDCA
+img: icons/equipment/chest/robe-layered-teal.webp
+name: Otherworldly Kimono
+system:
+  changes:
+    - _id: 1Eq1Iwu6
+      formula: '6'
+      target: allSavingThrows
+      type: resist
+    - _id: byw5RKQC
+      formula: '2'
+      target: cl
+      type: untyped
+  description:
+    value: >-
+      <p>Grants +6 resistance to saves and +2 to Caster Level checks as long as
+      someone is trapped inside the Kimono as per
+      @UUID[Compendium.pf1.buffs.Item.Cl3NcY8raqcmeP7x].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '10'
+  sources:
+    - id: PZO9054
+      pages: '60'
+    - id: PZO1123
+      pages: '216'
+  subType: item
+type: buff

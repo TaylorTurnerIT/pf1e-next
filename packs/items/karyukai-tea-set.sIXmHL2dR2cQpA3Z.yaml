@@ -1,0 +1,68 @@
+_id: sIXmHL2dR2cQpA3Z
+_key: '!items!sIXmHL2dR2cQpA3Z'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/tools/cooking/mortar-herbs-yellow.webp
+name: Karyukai Tea Set
+system:
+  actions:
+    - _id: S4aTX9Hry6gSHhiy
+      activation:
+        type: hour
+        unchained:
+          type: hour
+      duration:
+        units: inst
+      name: Use
+  aura:
+    school: con
+  cl: 11
+  description:
+    unidentified: >-
+      <p>This tea set includes an array of utensils, painted with pictures of
+      willows and flowers, used in traditional tea ceremonies: a small teapot,
+      three bowls of various sizes and shapes, six cups, bamboo utensils (a
+      ladle, a scoop, and a whisk), and several smaller containers, all stored
+      in a wooden box.</p>
+    value: >-
+      <p>Once per day, a user can spend 1 hour performing a tea ceremony with
+      the tea set. At the end of this time, the user must make a Diplomacy
+      check. The tea used in the ceremony must be green tea of exceptional
+      quality (worth a minimum of 10 gp per dose) or the user takes a -4 penalty
+      on her Diplomacy roll to perform the ceremony. Up to six creatures
+      (including the user) can drink the tea brewed during the ceremony. The
+      tea's aroma arouses a sense of serenity in those who drink it, as they
+      receive an impression of the sights, sounds, and smells of a blooming
+      willow grove at sunset. The result of the user's Diplomacy check
+      determines the effects of the tea on those who drink it.</p><ul><li>10 or
+      less: No effect.</li><li>11-15: The drinker gains a +4 morale bonus on
+      saving throws against poison and fear effects for 12 hours.</li><li>16-20:
+      As above, and the drinker receives the benefits of
+      @UUID[Compendium.pf1.spells.Item.6l904edkt8jv9jor]{neutralize poison} and
+      @UUID[Compendium.pf1.spells.Item.ocbjt6z7amc3yn8w]{remove
+      disease}.</li><li>21-25: As above, and the drinker receives the benefits
+      of @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]{heroism}.</li><li>26
+      or more: As above, but the drinker receives the benefits of
+      @UUID[Compendium.pf1.spells.Item.z0duc2v2n3ioynta]{greater heroism}
+      instead of
+      heroism.</li></ul><h3>Construction</h3><p><strong>Requierments</strong>
+      Craft Wondrous Item, greater heroism, heroes' feast, heroism;
+      <strong>Cost</strong> 19,080 gp</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.jcwfjt5FwoJcMlyL
+  price: 38160
+  sources:
+    - id: PZO9053
+      pages: '60'
+  subType: wondrous
+  unidentified:
+    name: Tea Set
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
+  weight:
+    value: 4
+type: equipment

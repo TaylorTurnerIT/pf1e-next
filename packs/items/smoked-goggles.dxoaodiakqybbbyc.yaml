@@ -1,0 +1,36 @@
+_id: dxoaodiakqybbbyc
+_key: '!items!dxoaodiakqybbbyc'
+_stats:
+  coreVersion: '13.347'
+folder: BzkdxtDgGZ96mdwR
+img: icons/equipment/head/goggles-leather-grey.webp
+name: Smoked Goggles
+system:
+  changes:
+    - _id: 61pbtwrm
+      formula: '-4'
+      target: skill.per
+      type: untyped
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[8]] vs sight based attacks
+  description:
+    unidentified: >-
+      <p>These spectacles have lenses made of smoked glass that help protect
+      against creatures with gaze attacks. You are always treated as averting
+      your gaze when dealing with gaze attacks, and you gain a +8 circumstance
+      bonus on saving throws against visual-based attacks (any attack that a
+      blind creature would be immune to). You take a -4 penalty on Perception
+      checks while wearing the goggles, and all opponents are treated as having
+      concealment (20% miss chance).</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 10
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO1115
+      pages: '183'
+  subType: adventuring
+type: loot

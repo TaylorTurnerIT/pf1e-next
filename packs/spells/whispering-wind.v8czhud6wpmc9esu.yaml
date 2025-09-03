@@ -1,9 +1,9 @@
 _id: v8czhud6wpmc9esu
 _key: '!items!v8czhud6wpmc9esu'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/skills/trades/music-notes-sound-blue.webp
 name: Whispering Wind
 system:
   actions:
@@ -23,7 +23,7 @@ system:
       name: Use
       range:
         units: mi
-        value: '1'
+        value: '@cl'
   components:
     somatic: true
     verbal: true

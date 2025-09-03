@@ -1,0 +1,72 @@
+_id: NBQ5Ud5F7HfjwrMe
+_key: '!items!NBQ5Ud5F7HfjwrMe'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/equipment/neck/amulet-engraved-wood-red.webp
+name: Terra-Cotta Talisman, Hound
+system:
+  actions:
+    - _id: s5UGi1bc9jc3PqpS
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: p7o73izN7wPYO2ZL
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+        value: '4'
+      img: icons/creatures/mammals/humanoid-wolf-dog-blue.webp
+      name: Summon Hound
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: evo
+  cl: 9
+  description:
+    unidentified: >-
+      <p>These ceramic statuette is molded in the likenesses of an armored dog
+      and is considered a symbols of good fortune in battle.</p>
+    value: >-
+      <p>Once per day, the possessor of a terra-cotta talisman can reroll a
+      single attack roll as an immediate action, with a +1 luck bonus on the
+      reroll, and keep the most favorable result. A terra-cotta talisman also
+      contains the vestige of a spirit of an ancient warrior or warbeast that
+      can be called upon once per day as a standard action to manifest itself as
+      a spiritual force in form of a
+      @UUID[Compendium.pf1.spells.Item.b1wzbehqfac9s1be]{mage's faithful
+      hound}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, borrow fortune, mage's faithful hound;
+      <strong>Cost</strong> 11,000 gp</p>
+  hands: null
+  price: 22000
+  sources:
+    - id: PZO9051
+      pages: '63'
+  spellFailure: null
+  subType: wondrous
+  weight:
+    value: 1
+type: equipment

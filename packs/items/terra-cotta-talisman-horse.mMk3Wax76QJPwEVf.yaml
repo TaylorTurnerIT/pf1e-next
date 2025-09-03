@@ -1,0 +1,74 @@
+_id: mMk3Wax76QJPwEVf
+_key: '!items!mMk3Wax76QJPwEVf'
+_stats:
+  coreVersion: '13.347'
+folder: Xsrr4hrzufdySmSQ
+img: icons/equipment/neck/amulet-engraved-wood-red.webp
+name: Terra-Cotta Talisman, Horse
+system:
+  actions:
+    - _id: h9BViUJ7uUCiQKHX
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: SomjfOlQ6G6bLb5z
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: hour
+        value: '4'
+      img: icons/magic/fire/elemental-creature-horse.webp
+      name: Summon Phantom Steed
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+  armor:
+    acp: null
+    enh: null
+    value: null
+  aura:
+    school: evo
+  cl: 6
+  description:
+    unidentified: >-
+      <p>These ceramic statuette is molded in the likenesses of an armored horse
+      and is considered a symbols of good fortune in battle.</p>
+    value: >-
+      <p>Once per day, the possessor of a terra-cotta talisman can reroll a
+      single attack roll as an immediate action, with a +1 luck bonus on the
+      reroll, and keep the most favorable result. A terra-cotta talisman also
+      contains the vestige of a spirit of an ancient warrior or warbeast that
+      can be called upon once per day as a standard action to manifest itself as
+      a spiritual force in form of a
+      @UUID[Compendium.pf1.spells.Item.zpwd0f19q1lm04p3]{phantom
+      steed}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
+      Wondrous Item, borrow fortune, phantom steed; <strong>Cost</strong> 6,500
+      gp</p>
+  hands: null
+  price: 13000
+  sources:
+    - id: PZO9051
+      pages: '63'
+  spellFailure: null
+  subType: wondrous
+  unidentified:
+    name: Terra-Cotta Talisman
+  weight:
+    value: 1
+type: equipment

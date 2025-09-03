@@ -17,7 +17,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.rVuAa7sM290G4Sh2'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.nEltI9y37rKJTeWo
     img: systems/pf1/icons/races/dwarf.png
     name: Dwarf
@@ -30,7 +29,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.jWMc9xsZ9tHCE9D0'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
     img: systems/pf1/icons/races/elf.png
     name: Elf
@@ -43,7 +41,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.MxBfJDjUPX7aOkaI'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
@@ -56,7 +53,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.CCip0tYwHA6RMcrY'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.cCepRrfH5SalFfT4
     img: systems/pf1/icons/races/half-elf.png
     name: Half-Elf
@@ -69,7 +65,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.lTnqt7x1SXeXHTc9'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.dCAXgdA6Db1Z3ccz
     img: systems/pf1/icons/races/half-orc.png
     name: Half-Orc
@@ -82,7 +77,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.RH5qqVReUNGMHazs'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.Hf31mrYb3uucNyLO
     img: systems/pf1/icons/races/halfling.png
     name: Halfling
@@ -95,7 +89,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.pIS0hhpfbkZ5xzO8'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
     img: systems/pf1/icons/races/human.jpg
     name: Human
@@ -108,7 +101,6 @@ results:
     _key: '!tables.results!lqzmLsAwXh7k2iPt.TybNftxZ1ORIorBO'
     _stats:
       coreVersion: '13.346'
-    description: ''
     documentUuid: Compendium.pf1.roll-tables.RollTable.2Owc2EPYCdet4iOv
     img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
     name: Other Incarnations (ISR)

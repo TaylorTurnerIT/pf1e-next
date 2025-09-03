@@ -1,7 +1,7 @@
 _id: Ie2dCYsVxielCiZd
 _key: '!items!Ie2dCYsVxielCiZd'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/scythe.PNG
 name: Kusarigama
@@ -18,18 +18,39 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(1, 3, @size)
+          - formula: sizeRoll(1, 6, @size)
             types:
-              - bludgeoning
               - slashing
       duration:
         units: inst
       extraAttacks:
         type: standard
-      name: Attack
+      name: Attack (Slashing)
+      range:
+        units: melee
+        value: '0'
+    - _id: CXfmu6Dm2BxwS4Ql
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack (Bludgeoning)
       range:
         units: reach
-        value: '0'
+      tag: dancingWasp
   baseTypes:
     - Kusarigama
   description:
@@ -58,6 +79,8 @@ system:
   sources:
     - id: PZO1123
       pages: '20'
+    - id: PZO1118
+      pages: '132'
   subType: exotic
   weaponGroups:
     - double

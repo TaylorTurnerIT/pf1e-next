@@ -46,7 +46,7 @@ system:
     base: 10
   material:
     base:
-      value: steel
+      value: wood
   price: 8
   properties:
     blc: true
