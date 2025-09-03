@@ -198,7 +198,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
 
     /** @type {HTMLElement} */
     const content = this.element.querySelector(".window-content");
-    content.addEventListener("drop", this._onDrop.bind(this), { signal: this.#controller.signal }, { passive: true });
+    content.addEventListener("drop", this._onDrop.bind(this), { signal: this.#controller.signal, passive: true });
   }
 
   /**
