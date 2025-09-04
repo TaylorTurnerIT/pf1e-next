@@ -48,15 +48,31 @@ export class ActorBasePF extends Actor {
     super._configure(options);
 
     Object.defineProperties(this, {
+      // Changes
       changes: {
         value: new Collection(),
         writable: false,
         enumerable: false,
       },
+      // Item Flags
       itemFlags: {
         value: { boolean: {}, dictionary: {} },
         writable: false,
         enumerable: false,
+      },
+      // Source Info
+      sourceInfo: {
+        value: Object.create(null),
+        writable: false,
+        enumerable: false,
+        configurable: true, // Needed to reset
+      },
+      // Change Flags
+      changeFlags: {
+        value: Object.create(null),
+        writable: false,
+        enumerable: false,
+        configurable: true, // Needed to reset
       },
     });
   }
@@ -271,8 +287,9 @@ export class ActorBasePF extends Actor {
    */
   _prepareItemFlags() {
     const items = this.allItems;
-    const bFlags = {};
-    const dFlags = {};
+
+    const bFlags = this.itemFlags.boolean;
+    const dFlags = this.itemFlags.dictionary;
 
     for (const item of items) {
       if (!item.system.flags) continue;
@@ -312,9 +329,6 @@ export class ActorBasePF extends Actor {
         }
       }
     }
-
-    this.itemFlags.boolean = bFlags;
-    this.itemFlags.dictionary = dFlags;
   }
 
   /**
@@ -704,7 +718,6 @@ export class ActorBasePF extends Actor {
     // Reset previous information
     this.changes.clear();
 
-    /**
     Object.defineProperties(this, {
       sourceInfo: {
         value: Object.create(null),
@@ -719,9 +732,9 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
     });
-     */
-    this.sourceInfo ??= Object.create(null);
-    this.changeFlags ??= Object.create(null);
+
+    this.itemFlags.boolean = Object.create(null);
+    this.itemFlags.dictionary = Object.create(null);
   }
 
   /** @override */

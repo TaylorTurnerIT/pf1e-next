@@ -20,6 +20,15 @@ declare module "./actor-base.mjs" {
     changes: Collection<ItemChange>;
 
     /**
+     * Source info
+     *
+     * Partial duplicate of {@link changes} and manual adjustments.
+     *
+     * @todo This structure should be removed in favor of storing the info in changes.
+     */
+    sourceInfo: Record<string, SourceInfoGroup>;
+
+    /**
      * Change flags
      */
     changeFlags: Record<string, boolean>;
@@ -27,11 +36,14 @@ declare module "./actor-base.mjs" {
     /**
      * Overrides applied by {@link pf1.components.ItemChange changes}
      */
-    changeOverrides: Record<keyof typeof pf1.config.buffTargets, Record<"add" | "set", number>>;
+    changeOverrides: Record<keyof typeof pf1.config.buffTargets, Record<"add" | "set", any>>;
 
     /**
-     * Source info
+     * Item dictionary and boolean flags
      */
-    sourceInfo: Record<string, SourceInfoGroup>;
+    itemFlags: {
+      boolean: Record<string, { sources: Array<ItemPF> }>;
+      dictionary: Record<string, Record<any>>;
+    };
   }
 }
