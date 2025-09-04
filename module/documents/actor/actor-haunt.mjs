@@ -5,7 +5,7 @@ export class ActorHauntPF extends ActorPF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.system.attributes ??= Object.create(null);
+    this.system.attributes ??= {};
     this.system.attributes.attack ??= { general: 0, shared: 0 };
 
     // Handle Health

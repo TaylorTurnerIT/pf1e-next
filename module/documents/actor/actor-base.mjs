@@ -28,14 +28,29 @@ export class ActorBasePF extends Actor {
 
   /** @override */
   _initialize(options) {
-    // Reset roll data cache if it exists.
-    this._rollData = null;
-
-    this._initialized = false; // For preventing items initializing certain data too early
+    Object.defineProperties(this, {
+      // Reset roll data cache if it exists.
+      _rollData: {
+        value: null,
+        enumerable: false,
+        writable: true,
+        configurable: false,
+      },
+      // For preventing items initializing certain data too early
+      _initialized: {
+        value: false,
+        enumerable: false,
+        writable: false,
+        configurable: true,
+      },
+    });
 
     super._initialize(options);
 
-    this._initialized = true;
+    Object.defineProperty(this, "_initialized", {
+      value: true,
+      writable: false,
+    });
   }
 
   /**
@@ -69,6 +84,12 @@ export class ActorBasePF extends Actor {
       },
       // Change Flags
       changeFlags: {
+        value: Object.create(null),
+        writable: false,
+        enumerable: false,
+        configurable: true, // Needed to reset
+      },
+      changeOverrides: {
         value: Object.create(null),
         writable: false,
         enumerable: false,
@@ -108,9 +129,9 @@ export class ActorBasePF extends Actor {
    */
   async _handleConditionTracks(documents) {
     // Record of previously update conditions that didn't get notified about
-    const previousConditions = {};
+    const previousConditions = Object.create(null);
 
-    const conditions = {};
+    const conditions = Object.create(null);
     const tracks = pf1.registry.conditions.trackedConditions();
     for (const ae of documents) {
       for (const statusId of ae.statuses ?? []) {
@@ -153,7 +174,7 @@ export class ActorBasePF extends Actor {
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, context, userId);
 
     if (collection === "effects") {
-      const updatedConditions = {};
+      const updatedConditions = Object.create(null);
       for (const ae of documents) {
         for (const statusId of ae.statuses ?? []) {
           // Toggle off only if it's valid ID and there isn't any other AEs that have same condition still
@@ -224,8 +245,8 @@ export class ActorBasePF extends Actor {
     // Create override structure
     const createOverride = () => {
       const result = {
-        add: {},
-        set: {},
+        add: Object.create(null),
+        set: Object.create(null),
       };
 
       for (const k of bonusTypes) {
@@ -236,7 +257,8 @@ export class ActorBasePF extends Actor {
       return result;
     };
 
-    const allOverrides = {};
+    const allOverrides = Object.create(null);
+
     const validTargets = pf1.utils.internal.getBuffTargets("buffs", { actor: this });
     for (const buffTarget of Object.keys(validTargets)) {
       const flats = pf1.documents.actor.changes.getChangeFlat(this, buffTarget);
@@ -245,7 +267,12 @@ export class ActorBasePF extends Actor {
       }
     }
 
-    this.changeOverrides = allOverrides;
+    Object.defineProperty(this, "changeOverrides", {
+      value: allOverrides,
+      enumerable: false,
+      writable: false,
+      configurable: true,
+    });
   }
 
   /**
@@ -311,7 +338,7 @@ export class ActorBasePF extends Actor {
 
       const dEntries = Object.entries(item.system.flags.dictionary || {});
       if (dEntries.length) {
-        dFlags[tag] ||= {};
+        dFlags[tag] ||= Object.create(null);
 
         for (const [key, value] of dEntries) {
           if (dFlags[tag][key] !== undefined && this.isOwner) {
@@ -352,7 +379,7 @@ export class ActorBasePF extends Actor {
     const changeGrp = this.sourceInfo[path] ?? {};
     const sourceGroups = Object.values(changeGrp);
 
-    const typeBonuses = {};
+    const typeBonuses = Object.create(null);
 
     for (const grp of sourceGroups) {
       for (const src of grp) {
@@ -406,7 +433,7 @@ export class ActorBasePF extends Actor {
 
       // Build separate lists per target
       // Solves issue of armor disabling shield entries
-      const targets = {};
+      const targets = Object.create(null);
       for (const entry of entries) {
         const t = entry.target || "_untargeted";
         targets[t] ??= [];
@@ -598,7 +625,7 @@ export class ActorBasePF extends Actor {
     }
 
     // Add context info for why this update happens to allow modules to understand the cause.
-    context.pf1 ??= {};
+    context.pf1 ??= Object.create(null);
     context.pf1.reason = "duration";
 
     if (deleteActiveEffects.length) {
@@ -885,7 +912,7 @@ export class ActorBasePF extends Actor {
 
     // Perform updates
     // Inform update handlers they don't need to do work
-    context.pf1 ??= {};
+    context.pf1 ??= Object.create(null);
     context.pf1.updateConditionTracks = false;
 
     if (toDelete.length) {

@@ -132,7 +132,7 @@ export class ActorPF extends ActorBasePF {
     super.prepareBaseData();
 
     //  Init resources structure
-    this.system.resources ??= Object.create(null);
+    this.system.resources ??= {};
 
     this._resetInherentTotals();
 
@@ -1184,7 +1184,7 @@ export class ActorPF extends ActorBasePF {
       let acAblMod = abilities[acAbl]?.mod ?? 0;
       let acTouchAblMod = abilities[acTouchAbl]?.mod ?? 0;
       const cmdDexAblMod = abilities[cmdDexAbl]?.mod ?? 0;
-      if (this.changeFlags["loseDexToAC"]) {
+      if (this.changeFlags.loseDexToAC) {
         acAblMod = Math.min(acAblMod, 0);
         acTouchAblMod = Math.min(acTouchAblMod, 0);
       }

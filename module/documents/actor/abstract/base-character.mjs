@@ -110,7 +110,7 @@ export class BaseCharacterPF extends ActorPF {
           if (hp[key] === undefined) continue;
           const diff = hp[key] - (oldHpData?.[type]?.[key] || 0);
           if (diff && Number.isFinite(diff)) {
-            deltas[type] ??= {};
+            deltas[type] ??= Object.create(null);
             deltas[type][key] = diff;
           }
         }
@@ -125,7 +125,7 @@ export class BaseCharacterPF extends ActorPF {
           if (ablData[key] === undefined) continue;
           const diff = ablData[key] - (oldAblData?.[ablKey]?.[key] ?? 0);
           if (diff && Number.isFinite(diff)) {
-            deltas[ablKey] ??= {};
+            deltas[ablKey] ??= Object.create(null);
             deltas[ablKey][key] = diff;
           }
         }
@@ -140,7 +140,7 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     if (Object.keys(deltas).length > 0) {
-      context.pf1 ??= {};
+      context.pf1 ??= Object.create(null);
       context.pf1.deltas = deltas;
     }
   }
@@ -322,6 +322,29 @@ export class BaseCharacterPF extends ActorPF {
     }
   }
 
+  /** @override */
+  _initialize(options) {
+    super._initialize(options);
+
+    const equipment = Object.create(null);
+    equipment.armor = Object.create(null);
+    equipment.shield = Object.create(null);
+
+    Object.defineProperties(this, {
+      equipment: {
+        value: equipment,
+        enumerable: false,
+        writable: false,
+        configurable: true,
+      },
+      classes: {
+        value: Object.create(null),
+        enumerable: false,
+        writable: true,
+        configurable: true,
+      },
+    });
+  }
   /**
    * @protected
    * @override
@@ -334,15 +357,20 @@ export class BaseCharacterPF extends ActorPF {
     this.system.details ??= {};
     this.system.details.level ??= {};
 
+    // Unlinked actors can get weird with data initialization and need to have things re-initialized
+    this.equipment ??= Object.create(null);
+    this.equipment.shield ??= Object.create(null);
+    this.equipment.armor ??= Object.create(null);
+
     // Reset equipment info
-    this.equipment = {
-      shield: { type: pf1.config.shieldTypes.none, id: undefined },
-      armor: { type: pf1.config.armorTypes.none, id: undefined },
-    };
+    this.equipment.shield.type = pf1.config.shieldTypes.none;
+    this.equipment.shield.id = undefined;
+    this.equipment.armor.type = pf1.config.armorTypes.none;
+    this.equipment.armor.id = undefined;
 
     // Reset class info
     /** @type {Record<string, ClassInfo>} */
-    this.classes = {};
+    this.classes = Object.create(null);
 
     system.traits ??= {};
 

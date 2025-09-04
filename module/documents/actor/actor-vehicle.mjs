@@ -5,8 +5,8 @@ export class ActorVehiclePF extends ActorPF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.system.attributes ??= Object.create(null);
-    this.system.attributes.cmb ??= Object.create(null);
+    this.system.attributes ??= {};
+    this.system.attributes.cmb ??= {};
 
     this._resetInherentTotals();
 
