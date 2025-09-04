@@ -809,7 +809,7 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
     const { saturation, brightness, attenuation, contrast } = TokenDocument.schema.getInitialValue().sight;
     updateData.sight = { saturation, brightness, attenuation, contrast, range, visionMode };
 
-    if (tokenData.detectionModes?.length) updateData["detectionModes"] = [];
+    if (tokenData.detectionModes?.length) updateData.detectionModes = [];
   }
 
   // Record migrated version
@@ -3469,7 +3469,7 @@ function _migrateActorFlags(actorData, updateData) {
       }
       // Fix value
       else if (_default !== flags.visionSharing.default) {
-        updateData["flags.pf1.visionSharing"]["default"] = _default;
+        updateData["flags.pf1.visionSharing"].default = _default;
       }
     }
 

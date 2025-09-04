@@ -121,7 +121,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
           case 200: {
             this._cache = this._processChangelog(xhr.response);
             const latestVersion = this._cache.keys().next().value;
-            this.tabGroups["versions"] = latestVersion;
+            this.tabGroups.versions = latestVersion;
             this._expanded.add(pf1.utils.SemanticVersion.fromString(latestVersion).major);
             break;
           }

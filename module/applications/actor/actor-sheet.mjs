@@ -540,7 +540,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const racial = {};
     if (this.actor.statuses.has("incorporeal")) {
       if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
-        racial["incorporeal"] = game.i18n.localize("PF1.Race");
+        racial.incorporeal = game.i18n.localize("PF1.Race");
     }
 
     const collator = pf1.utils.i18n.sortCollator;

@@ -387,7 +387,7 @@ export class ActorVehiclePF extends ActorPF {
     result.attributes.acp = { attackPenalty: 0 };
 
     // Call hook
-    if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     if (options.cache) {
       this._rollData = new WeakRef(result);

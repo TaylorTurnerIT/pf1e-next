@@ -113,7 +113,7 @@ export class ActorTrapPF extends ActorPF {
     result.dFlags = this.itemFlags?.dictionary ?? {};
 
     // Call hook
-    if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     if (options.cache) {
       this._rollData = new WeakRef(result);
@@ -158,7 +158,7 @@ export class ActorTrapPF extends ActorPF {
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per }),
       // chatTemplateData: { properties: props },
-      compendium: { entry: pf1.config.skillCompendiumEntries["per"], type: "JournalEntry" },
+      compendium: { entry: pf1.config.skillCompendiumEntries.per, type: "JournalEntry" },
       subject: { skill: "per" },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       messageData: {

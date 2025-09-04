@@ -1054,7 +1054,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Add @bab alias
     result.bab = result.attributes?.bab?.total || 0;
 
-    if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     return result;
   }
@@ -1892,7 +1892,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       case "damage": {
         // Add specific attacks
         if (this.hasAttack) {
-          entry.choices["attack_0"] = `${game.i18n.localize("PF1.Attack")} 1`;
+          entry.choices.attack_0 = `${game.i18n.localize("PF1.Attack")} 1`;
 
           const exAtk = this.extraAttacks;
           if (exAtk?.manual?.length) {
@@ -1901,7 +1901,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
             });
           }
         } else {
-          delete entry.choices["rapidShotDamage"];
+          delete entry.choices.rapidShotDamage;
         }
         break;
       }

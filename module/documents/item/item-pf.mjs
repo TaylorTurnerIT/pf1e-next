@@ -2072,7 +2072,7 @@ export class ItemPF extends ItemBasePF {
 
     this._addTypeRollData(result);
 
-    if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     return result;
   }

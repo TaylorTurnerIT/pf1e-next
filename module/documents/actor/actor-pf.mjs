@@ -3989,7 +3989,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Call hook
-    if (Hooks.events["pf1GetRollData"]?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     return result;
   }

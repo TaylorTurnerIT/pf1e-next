@@ -103,6 +103,7 @@ export default [
     },
 
     rules: {
+      // Deny bad code
       // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
       "no-restricted-syntax": [
         "error",
@@ -115,67 +116,27 @@ export default [
 
       "no-useless-call": "error",
       "no-underscore-dangle": "off",
-      "import/extensions": "off",
-      "class-methods-use-this": "off",
-      "linebreak-style": "off",
-      "no-mixed-operators": "off",
-      "no-param-reassign": "off",
-      "no-continue": "off",
-      "no-console": "off",
-
-      "getter-return": "off",
-
-      "prefer-const": [
-        "error",
-        {
-          destructuring: "all",
-        },
-      ],
-
       "no-var": "error",
-
-      "no-unused-vars": [
-        "warn",
-        {
-          argsIgnorePattern: "^_",
-        },
-      ],
-
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
       "no-restricted-globals": ["error", "event", "window"],
 
-      "newline-per-chained-call": "off",
-      "no-plusplus": "off",
+      // Leniency
+      "no-mixed-operators": "off",
+      "getter-return": "off",
 
-      "jsdoc/tag-lines": [
-        "error",
-        "any",
-        {
-          startLines: 1,
-        },
-      ],
+      // Style
+      "prefer-const": ["error", { destructuring: "all" }],
+      "dot-notation": "error",
 
-      "jsdoc/check-tag-names": [
-        "warn",
-        {
-          definedTags: ["hidden", "alpha", "experimental", "since", "hooks"],
-        },
-      ],
+      "linebreak-style": "off", // Moved to stylistic
+      "newline-per-chained-call": "off", // Moved to stylistic
 
+      // JSdoc
+      "jsdoc/tag-lines": ["error", "any", { startLines: 1 }],
+      "jsdoc/check-tag-names": ["warn", { definedTags: ["hidden", "alpha", "experimental", "since", "hooks"] }],
       "jsdoc/no-defaults": ["off"],
-
-      "jsdoc/require-jsdoc": [
-        "warn",
-        {
-          enableFixer: false,
-        },
-      ],
-
-      "jsdoc/no-blank-blocks": [
-        "error",
-        {
-          enableFixer: true,
-        },
-      ],
+      "jsdoc/require-jsdoc": ["warn", { enableFixer: false }],
+      "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],
     },
   },
 ];

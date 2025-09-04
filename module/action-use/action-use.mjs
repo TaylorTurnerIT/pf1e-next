@@ -193,18 +193,18 @@ export class ActionUse {
     formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
     formData["measure-template"] ??= useOptions.measureTemplate;
     formData["haste-attack"] ??= useOptions.haste;
-    formData["manyshot"] ??= useOptions.manyshot;
+    formData.manyshot ??= useOptions.manyshot;
     formData["rapid-shot"] ??= useOptions.rapidShot;
     formData["point-blank-shot"] ??= useOptions.pointBlankShot;
     formData["damage-ability-multiplier"] ??= useOptions.abilityMult;
-    formData["flanking"] ??= useOptions.flanking;
-    formData["highGround"] ??= useOptions.highGround;
-    formData["charge"] ??= useOptions.charge;
-    formData["skipAttacks"] ??= useOptions.skipAttacks;
+    formData.flanking ??= useOptions.flanking;
+    formData.highGround ??= useOptions.highGround;
+    formData.charge ??= useOptions.charge;
+    formData.skipAttacks ??= useOptions.skipAttacks;
 
     formData.fullAttack ??= true;
 
-    if (formData["d20"]) rollData.d20 = formData["d20"];
+    if (formData.d20?.length) rollData.d20 = formData.d20;
     const atkBonus = formData["attack-bonus"];
     if (atkBonus) {
       this.shared.attackBonus.push(atkBonus);
@@ -224,17 +224,17 @@ export class ActionUse {
       this.shared.pointBlankShot = true;
     }
 
-    if (formData["flanking"]) {
+    if (formData.flanking) {
       this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Flanking")}]`);
       this.shared.flanking = true;
     }
 
-    if (formData["highGround"]) {
+    if (formData.highGround) {
       this.shared.attackBonus.push(`1[${game.i18n.localize("PF1.HighGround")}]`);
       this.shared.highGround = true;
     }
 
-    if (formData["charge"]) {
+    if (formData.charge) {
       this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge")}]`);
       this.shared.charge = true;
     }
@@ -243,7 +243,7 @@ export class ActionUse {
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Many-shot
-    if (this.shared.fullAttack && formData["manyshot"]) {
+    if (this.shared.fullAttack && formData.manyshot) {
       this.shared.manyShot = true;
     }
 
@@ -260,11 +260,11 @@ export class ActionUse {
     if (formData["measure-template"] != null) this.shared.useMeasureTemplate = formData["measure-template"];
 
     // Set held type
-    const held = formData["held"] || rollData.action.held || rollData.item.held || "1h";
+    const held = formData.held || rollData.action.held || rollData.item.held || "1h";
     rollData.action.held = held;
 
     // Set touch
-    const touch = formData["touch"] ?? this.action.touch;
+    const touch = formData.touch ?? this.action.touch;
     this.shared.touch = touch;
 
     // Damage multiplier
@@ -335,7 +335,7 @@ export class ActionUse {
     this.shared.casterLevelCheck = formData["cl-check"];
 
     // Concentration enabled
-    this.shared.concentrationCheck = formData["concentration"];
+    this.shared.concentrationCheck = formData.concentration;
   }
 
   /**

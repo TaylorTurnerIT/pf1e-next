@@ -683,7 +683,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           context.isRanged = true;
           break;
         default:
-          context.isRanged = wsubtype === "ranged" || system.properties?.["thr"] === true;
+          context.isRanged = wsubtype === "ranged" || system.properties?.thr === true;
           break;
       }
     }
