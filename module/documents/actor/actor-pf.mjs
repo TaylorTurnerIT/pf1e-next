@@ -2188,8 +2188,7 @@ export class ActorPF extends ActorBasePF {
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
    * @param {{ skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
-   * @throws {Error} - If defined skill is not found.
-   * @returns {SkillInfo} - Skill information
+   * @returns {SkillInfo|null} - Skill information or null if the skill was not found
    */
   getSkillInfo(skillId, { rollData } = {}) {
     const skillIdParts = skillId.split(".");
@@ -2210,7 +2209,7 @@ export class ActorPF extends ActorBasePF {
       ? parentSkill.subSkills?.[subSkillId]
       : foundry.utils.deepClone(rollData.skills[mainSkillId]);
 
-    if (!skill) throw new Error(`Invalid skill ID '${skillId}'`);
+    if (!skill) return null;
 
     skill.journal ||= pf1.config.skillCompendiumEntries[isSubSkill ? mainSkillId : skillId];
     skill.name ||= pf1.config.skills[skillId] || skillId;
