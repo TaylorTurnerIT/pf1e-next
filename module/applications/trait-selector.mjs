@@ -138,7 +138,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
         for (const [k, v] of Object.entries(choices)) {
           choices[k] = {
             label: v,
-            chosen: standard.has(k),
+            selected: standard.has(k),
           };
         }
 
@@ -453,12 +453,11 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     const formData = {};
     new FormData(this.element).forEach((value, key) => (formData[key] = value));
 
-    let { choices, custom, search } = foundry.utils.expandObject(formData);
-    choices ??= {};
+    let { choices, custom } = foundry.utils.expandObject(formData);
 
-    choices = Object.entries(choices)
-      .filter(([_, v]) => v)
-      .map(([k]) => k);
+    choices = Object.values(choices ?? {})
+      .filter((c) => c.selected)
+      .map((c) => c.value);
 
     if (custom?.length) this.attributes.custom.add(...this.splitCustom(custom));
 

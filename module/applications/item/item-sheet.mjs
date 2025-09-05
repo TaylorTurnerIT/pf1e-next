@@ -2562,7 +2562,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       if (this.item.actor) {
         options.choices = Object.fromEntries(
           this.item.actor.allSkills
-            .map((skill) => [skill, this.item.actor.getSkillInfo(skill).name])
+            .map((skill) => [skill, this.item.actor.getSkillInfo(skill).fullName])
             .sort(([_0, a], [_1, b]) => collator.compare(a, b))
         );
       } else {

@@ -8,7 +8,8 @@
     {{#each choices}}
     <li data-choice="{{@key}}">
       <label class="checkbox">
-        <input type="checkbox" name="choices.{{@key}}" data-dtype="Boolean" {{checked chosen}}>
+        <input type="checkbox" name="choices.{{@index}}.selected" {{checked selected}}>
+        <input type="hidden" name="choices.{{@index}}.value" value="{{@key}}">
         <span class="name">{{label}}</span>
       </label>
     </li>
