@@ -36,4 +36,16 @@ declare global {
     game: unknown; // the type doesn't matter
     quench: unknown;
   }
+
+  /**
+   * Hack to uncollapse types so they show in their entirety
+   *
+   * @example
+   * ```ts
+   * type foo = Prettify<someType & { ...stuff }>
+   * ```
+   */
+  type Prettify<T> = {
+    [K in keyof T]: T[K];
+  } & {};
 }

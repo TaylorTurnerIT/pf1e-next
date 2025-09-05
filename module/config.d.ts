@@ -1,3 +1,5 @@
+export {};
+
 /**
  * Valid types for the `subTarget` property of an {@link ItemChange}.
  * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.buffTargets}.
@@ -61,3 +63,26 @@ type AbilityActivationTypes = keyof typeof pf1.config.abilityActivationTypes;
  * Ability activation types when using Unchained rules
  */
 type AbilityActivationTypesUnchained = keyof typeof pf1.config.abilityActivationTypes_unchained;
+
+declare module "./config.mjs" {
+  type TokenSize = {
+    /**
+     * Width, in cells
+     *
+     * @defaultValue 1
+     */
+    w: number;
+    /**
+     * Height, in cells
+     *
+     * @defaultValue 1
+     */
+    h: number;
+    /**
+     * Scale ratio
+     *
+     * @defaultValue 1
+     */
+    scale: number;
+  };
+}

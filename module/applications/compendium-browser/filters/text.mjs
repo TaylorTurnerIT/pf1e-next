@@ -5,16 +5,6 @@ import * as baseFilter from "./base.mjs";
  */
 
 /**
- * @typedef {object} InputObject
- * @property {string} key - The key to retrieve choices.
- * @property {string} [label] - The label to display (can be localized).
- * @property {boolean} [active] - Whether this choice is currently active.
- * @property {string} [value] - The value of the choice.
- * @property {string} [placeholder] - The placeholder text for the input.
- * @property {string} [type="text"] - The HTML type property of input.
- */
-
-/**
  * Base class for filters that require text input.
  */
 export class TextFilter extends baseFilter.BaseFilter {

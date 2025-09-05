@@ -3654,12 +3654,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @typedef {object} MobilityPenaltyResult
-   * @property {number|null} maxDexBonus - The maximum dexterity bonus allowed for this result.
-   * @property {number} acp - The armor check penalty of this result.
-   */
-
-  /**
    * Computes encumbrance values for this actor.
    *
    * @internal
@@ -4117,18 +4111,6 @@ export class ActorPF extends ActorBasePF {
   /**
    * Return feat counts.
    *
-   * @typedef FeatCounts
-   * @type {object}
-   * @property {number} max - The maximum allowed feats.
-   * @property {number} active - The current number of active feats.
-   * @property {number} owned - The current number of feats, active or not.
-   * @property {number} levels - Feats gained by levels specifically
-   * @property {number} mythic - Mythic feats
-   * @property {number} formula - Feats gained by custom formula on the feats tab
-   * @property {number} changes - Feats gained via Changes
-   * @property {number} disabled - Disabled feats
-   * @property {number} excess - Feats over maximum allowed
-   * @property {number} missing - Feats under maximum allowed
    * @returns {FeatCounts} An object with a property `value` which refers to the current used feats, and `max` which refers to the maximum available feats.
    */
   getFeatCount() {
@@ -4498,41 +4480,3 @@ export class ActorPF extends ActorBasePF {
     return this._visionSharingSheet;
   }
 }
-
-/**
- * @typedef {object} ActorRestOptions
- * Options given to {@link ActorPF.performRest} affecting an actor's resting.
- * @property {boolean} [restoreHealth=true] - Whether the actor's health should be restored.
- * @property {boolean} [restoreDailyUses=true] - Whether daily uses of spells and abilities should be restored.
- * @property {boolean} [longTermCare=false] - Whether additional hit and ability score points should be restored through the Heal skill.
- * @property {number} [hours=8] - The number of hours the actor will rest.
- * @property {boolean} [verbose=false] - Display notification once rest processing finishes.
- */
-
-/**
- * @typedef {object} ActorRestData
- * @property {ActorRestOptions} options - Options for resting
- * @property {object} updateData - Updates applied to the actor
- * @property {object[]} itemUpdates - Updates applied to the actor's items
- */
-
-/**
- * @typedef {object} DamageInstance
- * @property {number} value - Total damage in this instance
- * @property {object} types - Damage type data
- * @property {string} types.custom - Custom damage types
- * @property {string[]} types.values - Standard damage types
- */
-
-/**
- * @typedef {object} ItemContextNotes
- * @property {Item} item - Item from which the notes are from
- * @property {Array<string>} notes - Note strings
- * @property {Array<string>} enriched - Enriched note things
- */
-
-/**
- * @typedef {object} ParsedContextNoteEntry
- * @property {string} text - Enriched note text
- * @property {string|undefined} source - Source label if any
- */

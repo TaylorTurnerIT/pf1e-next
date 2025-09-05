@@ -607,13 +607,6 @@ export const sizeChart = /** @type {const} */ ({
 });
 
 /**
- * @typedef {object} TokenSize
- * @property {number} w - Width, in cells
- * @property {number} h - Height, in cells
- * @property {number} scale - Scale ratio
- */
-
-/**
  * The size values for Tokens according to the creature's size
  *
  * @type {Record<string,TokenSize>}

@@ -524,7 +524,7 @@ export class AttackDialog extends Application {
   }
 
   /**
-   * @returns {Promise<object|null>} - Attack configuration object or null if rejected
+   * @returns {Promise<AttackDialogResult|null>} - Attack configuration object or null if rejected
    */
   show() {
     return new Promise((resolve, reject) => {
@@ -533,15 +533,3 @@ export class AttackDialog extends Application {
     });
   }
 }
-
-/** @import { AttackAmmo } from "../action-use/action-use.mjs" */
-
-/**
- * @typedef {object} AttackAmmoUsageData
- * @property {number} used - How much of this has been used
- */
-
-// Combine the above, can't have it all in single statement
-/**
- * @typedef {AttackAmmo & AttackAmmoUsageData} AttackAmmoUsage
- */

@@ -38,4 +38,156 @@ declare module "./actor-pf.mjs" {
   interface ActorPF {
     classes: Record<string, ClassInfo>;
   }
+
+  type ActorRestData = {
+    /**
+     * Options used for resting.
+     */
+    options: object;
+
+    /**
+     * Updates applied to the actor
+     */
+    updateData: object;
+
+    /**
+     * Updates applied to the actor's items
+     */
+
+    itemUpdates: object[];
+  };
+
+  type MobilityPenaltyResult = {
+    /**
+     * The maximum dexterity bonus allowed for this result.
+     */
+    maxDexBonus: number;
+    /**
+     * The armor check penalty of this result.
+     */
+    acp: number;
+  };
+
+  type FeatCounts = {
+    /**
+     * The maximum allowed feats.
+     */
+    max: number;
+    /**
+     * The current number of active feats.
+     */
+    active: number;
+    /**
+     * The current number of feats, active or not.
+     */
+    owned: number;
+    /**
+     * Feats gained by levels specifically
+     */
+    levels: number;
+    /**
+     * Mythic feats
+     */
+    mythic: number;
+    /**
+     * Feats gained by custom formula on the feats tab
+     */
+    formula: number;
+    /**
+     * Feats gained via Changes
+     */
+    changes: number;
+    /**
+     * Disabled feats
+     */
+    disabled: number;
+    /**
+     * Feats over maximum allowed
+     */
+    excess: number;
+    /**
+     * Feats under maximum allowed
+     */
+    missing: number;
+  };
+
+  /**
+   * Options given to {@link ActorPF.performRest} affecting an actor's resting.
+   */
+  type ActorRestOptions = {
+    /**
+     * Whether the actor's health should be restored.
+     */
+    restoreHealth?: boolean;
+    /**
+     * Whether daily uses of spells and abilities should be restored.
+     *
+     * @defaultValue `true`
+     */
+    restoreDailyUses?: boolean;
+    /**
+     * Whether additional hit and ability score points should be restored through the Heal skill.
+     *
+     * @defaultValue `false`
+     */
+    longTermCare?: boolean;
+    /**
+     * The number of hours the actor will rest.
+     *
+     * @defaultValue `8`
+     */
+    hours?: number;
+    /**
+     * Display notification once rest processing finishes.
+     *
+     * @defaultValue `false`
+     */
+    verbose?: boolean;
+  };
+
+  type DamageInstance = {
+    /**
+     * Total damage in this instance
+     */
+    value: number;
+    /**
+     * Damage type data
+     */
+    types: {
+      /**
+       * Custom damage types
+       */
+      custom: string;
+      /**
+       * Standard damage types
+       */
+      values: string[];
+    };
+  };
+
+  type ItemContextNotes = {
+    /**
+     * Item from which the notes are from
+     */
+    item: Item;
+    /**
+     * Note strings
+     */
+    notes: string[];
+    /**
+     * Enriched note things
+     */
+    enriched: string[];
+  };
+
+  type ParsedContextNoteEntry = {
+    /**
+     * Enriched note text
+     */
+    text: string;
+    /**
+     * Source label if any
+     */
+    source?: string;
+  };
 }

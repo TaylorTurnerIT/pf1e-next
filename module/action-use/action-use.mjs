@@ -1,6 +1,8 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
+/** @import { AttackDialogResult } from "@app/attack-dialog.mjs" */
+
 /**
  * Error states for when an item does not meet the requirements for an attack.
  *
@@ -170,7 +172,7 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<ItemAttack_Dialog_Result|null>} - Attack dialog result or null if cancelled.
+   * @returns {Promise<AttackDialogResult|null>} - Attack dialog result or null if cancelled.
    */
   createAttackDialog() {
     const dialog = new pf1.applications.AttackDialog(this);
@@ -339,17 +341,10 @@ export class ActionUse {
   }
 
   /**
-   * @typedef {object} ItemAttack_AttackData
-   * @property {string} label - The attack's name
-   * @property {number|string|undefined} [attackBonus] - An attack bonus specific to this attack
-   * @property {number|string|undefined} [damageBonus] - A damage bonus specific to this attack
-   * @property {string|null} [ammo] - The ID of the ammo item used
-   */
-  /**
    * Generates attacks for an item's action.
    *
    * @param {boolean} [forceFullAttack=false] - Generate full attack data, e.g. as base data for an {@link AttackDialog}
-   * @returns {Promise<ItemAttack_AttackData[]> | ItemAttack_AttackData[]} The generated default attacks.
+   * @returns {AttackData[]} The generated default attacks.
    */
   generateAttacks(forceFullAttack = false) {
     const rollData = this.shared.rollData;
@@ -903,13 +898,6 @@ export class ActionUse {
   }
 
   /**
-   * @typedef {object} Attack_MeasureTemplateResult
-   * @property {boolean} result - Whether an area was selected.
-   * @property {Function} [place] - Function to place the template, if an area was selected.
-   * @property {Function} [delete] - Function to delete the template, if it has been placed.
-   */
-
-  /**
    * Prompts the user for areas, based on the attack's measure templates.
    *
    * @returns {Promise<boolean>} True if the placement process was skipped or successful, false if cancelled.
@@ -1014,7 +1002,7 @@ export class ActionUse {
   /**
    * Prompts the user for an area, based on the attack's measure template.
    *
-   * @returns {Promise<Attack_MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
+   * @returns {Promise<MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
    */
   async promptMeasureTemplate() {
     const mt = this.shared.action.measureTemplate;
@@ -1952,19 +1940,3 @@ export class ActionUseAttack {
     this.type = type;
   }
 }
-
-/**
- * @typedef {object} ItemAttack_Dialog_Result
- * @property {boolean} fullAttack - Whether it's a full attack (true) or a single attack (false)
- * @property {JQuery} html - The html containing user input and selections.
- */
-
-/**
- * @typedef {object} AttackAmmo
- * @property {string} id - Ammo item ID
- * @property {number} quantity - Quantity of ammo
- * @property {boolean} abundant - Is abundant?
- * @property {object} data - Ammo document data
- * @property {Item} document - Ammo document
- * @property {boolean} isDefault - Is this default ammo for the item?
- */

@@ -3,7 +3,9 @@
  *
  * DocumentSheetV2 and its descendants have this built-in, anything else needs this mixin.
  *
- * @param {*} Base
+ * @template T
+ * @param {T} Base
+ * @returns {T}
  */
 export const NoAutocomplete = (Base) =>
   class extends Base {

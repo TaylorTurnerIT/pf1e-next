@@ -1,11 +1,4 @@
 /**
- * @typedef {object} FilterChoice
- * @property {string} label - The label for this choice visible to the user; will be localized
- * @property {string} key - The key for this choice used to identify it
- * @property {boolean} [active] - Whether this choice is currently active
- */
-
-/**
  * A basic filter class containing common functionality for all filters.
  *
  * Inheriting classes should define the following static properties: {@link label}, {@link indexField}.

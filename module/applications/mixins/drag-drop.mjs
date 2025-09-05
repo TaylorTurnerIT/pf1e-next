@@ -1,3 +1,8 @@
+/**
+ * @template T
+ * @param {T} BaseApplication
+ * @returns {T}
+ */
 export function DragDropApplicationMixin(BaseApplication) {
   return class DragDropApplication extends BaseApplication {
     static DEFAULT_OPTIONS = {

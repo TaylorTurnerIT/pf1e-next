@@ -1,5 +1,7 @@
 import { ItemPhysicalPF } from "./item-physical.mjs";
 
+/** @import { WeightData } from "@documents/item/item-physical.mjs" */
+
 /**
  * Container item
  *
@@ -198,7 +200,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
   /** @inheritDoc */
   prepareWeight() {
     this.system.weight ??= {};
-    /** @type {ItemWeightData} */
+    /** @type {WeightData} */
     const weight = this.system.weight;
     weight.total = 0; // Reset
 

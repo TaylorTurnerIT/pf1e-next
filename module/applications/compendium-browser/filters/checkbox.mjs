@@ -2,6 +2,7 @@ import * as baseFilter from "./base.mjs";
 import fuzzysort from "fuzzysort";
 
 /** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
+
 /**
  * States for the boolean operator of a filter.
  */

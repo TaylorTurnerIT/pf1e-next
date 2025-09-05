@@ -337,13 +337,3 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
     return app;
   }
 }
-
-/**
- * @typedef {object} ExperienceDistributorActor
- * @property {string} id - Internal reference ID
- * @property {ActorPF} actor - Actor instance
- * @property {boolean} isNPC - Is this an NPC?
- * @property {boolean} selected - Is the actor selected
- * @property {number} xp
- * @property {string} xpLabel
- */

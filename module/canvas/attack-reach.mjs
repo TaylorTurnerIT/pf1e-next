@@ -298,13 +298,6 @@ class SquareGridHighlight extends RangeHighlight {
     this.gridAlt = null;
   }
 
-  /**
-   * @typedef {object} AttackReachHighlight
-   * An object containing highlights belonging to a specific attack
-   * @property {HighlightManager} normal - Highlight for normal range
-   * @property {HighlightManager[]} extra - Additional highlights
-   */
-
   /** @type {AttackReachHighlight|undefined} */
   #currentHighlight;
 

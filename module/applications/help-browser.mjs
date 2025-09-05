@@ -284,9 +284,3 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
  * The singleton instance of the {@link HelpBrowserPF} available at runtime.
  */
 export const helpBrowser = new HelpBrowserPF();
-
-/**
- * @typedef {object} HistoryEntry
- * @property {string} url - URL of this history entry
- * @property {number} [scrollTop] - Scroll position of this history entry
- */

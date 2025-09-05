@@ -1011,23 +1011,3 @@ export class ActorBasePF extends Actor {
     return items;
   }
 }
-
-/**
- * All items sorted by type.
- *
- * Also includes any module introduced types.
- *
- * @typedef ItemTypesMap
- * @property {ItemAttackPF[]} attack - Attacks
- * @property {ItemBuffPF[]} buff - Buffs
- * @property {ItemClassPF[]} class - Classes
- * @property {ItemConsumablePF[]} consumable - Consumables
- * @property {ItemContainerPF[]} container - Containers
- * @property {ItemEquipmentPF[]} equipment - Equipment
- * @property {ItemImplantPF[]} implant - Implants
- * @property {ItemFeatPF[]} feat - Features
- * @property {ItemLootPF[]} loot - Loot
- * @property {ItemRacePF[]} race - Race
- * @property {ItemSpellPF[]} spell - Spells
- * @property {ItemWeaponPF[]} weapon - Weapons
- */

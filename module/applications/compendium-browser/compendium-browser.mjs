@@ -1065,14 +1065,3 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 }
-
-/**
- * @typedef {object} IndexEntry
- * @property {string} _id - The entry's ID
- * @property {string} name - The entry's name
- * @property {string} type - The entry's type
- * @property {string} img - The entry's image
- * @property {string} __pack - The {@link CompendiumCollection} this entry is from
- * @property {string} __packLabel - The label of the {@link CompendiumCollection} this entry is from
- * @property {string} uuid - The UUID of this entry
- */

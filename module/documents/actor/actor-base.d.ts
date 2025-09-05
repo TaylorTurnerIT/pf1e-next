@@ -46,4 +46,74 @@ declare module "./actor-base.mjs" {
       dictionary: Record<string, Record<any>>;
     };
   }
+
+  /**
+   * Additional functionality added to {@link Actor.itemTypes} arrays.
+   */
+  interface ItemTypesExtensions {
+    /**
+     * Get item by name
+     */
+    getName(name: string);
+    /**
+     * Get item by identifier (tag)
+     */
+    getIdentifier(id: string);
+  }
+
+  /**
+   * All items sorted by type.
+   *
+   * Also includes any module introduced types.
+   */
+  type ItemTypesMap = {
+    /**
+     * Attacks
+     */
+    attack: pf1.documents.item.ItemAttackPF[] & ItemTypesExtensions;
+    /**
+     * Buffs
+     */
+    buff: pf1.documents.item.ItemBuffPF[] & ItemTypesExtensions;
+    /**
+     * Classes
+     */
+    class: pf1.documents.item.ItemClassPF[] & ItemTypesExtensions;
+    /**
+     * Consumables
+     */
+    consumable: pf1.documents.item.ItemConsumablePF[] & ItemTypesExtensions;
+    /**
+     * Containers
+     */
+    container: pf1.documents.item.ItemContainerPF[] & ItemTypesExtensions;
+    /**
+     * Equipment
+     */
+    equipment: pf1.documents.item.ItemEquipmentPF[] & ItemTypesExtensions;
+    /**
+     * Implants
+     */
+    implant: pf1.documents.item.ItemImplantPF[] & ItemTypesExtensions;
+    /**
+     * Feats/Features
+     */
+    feat: pf1.documents.item.ItemFeatPF[] & ItemTypesExtensions;
+    /**
+     * Loot
+     */
+    loot: pf1.documents.item.ItemLootPF[] & ItemTypesExtensions;
+    /**
+     * Race
+     */
+    race: pf1.documents.item.ItemRacePF[] & ItemTypesExtensions;
+    /**
+     * Spells
+     */
+    spell: pf1.documents.item.ItemSpellPF[] & ItemTypesExtensions;
+    /**
+     * Weapons
+     */
+    weapon: pf1.documents.item.ItemWeaponPF[] & ItemTypesExtensions;
+  };
 }

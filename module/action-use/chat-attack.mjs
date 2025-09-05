@@ -389,17 +389,3 @@ class AttackDamage {
     return Math.floor(this.total / 2);
   }
 }
-
-/**
- * @typedef {object} AmmoUsage
- * @property {string} id - Ammo ID
- * @property {string} img - Item image
- * @property {string} name - Item name
- * @property {boolean} misfire - Was this a misfire?
- */
-
-/**
- * @typedef {object} ParsedContextNoteEntry
- * @property {string} text - Enriched note text
- * @property {string|undefined} source - Source label if any
- */

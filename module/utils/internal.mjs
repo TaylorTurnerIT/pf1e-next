@@ -72,17 +72,6 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
 }
 
 /**
- * @typedef {object} BuffTargetItem
- * @property {string} [label] - The buff target's label.
- * @property {string} category - The buff target's category.
- * @property {string} [icon] - The URL to an icon.
- * @property {boolean} [untyped] - If true, this target has no type
- * @property {object} [types] - Buff type limitations
- * @property {string[]} [types.exclude] - A list of disallowed buff types
- * @property {string[]} [types.include] - A list of allowed buff types. Supersedes types.exclude if supplied, and
- *                                          disallows all other types
- */
-/**
  * Assembles an array of all possible buff targets.
  *
  * @internal
@@ -171,10 +160,6 @@ export function getBuffTargets(type, { actor, item } = {}) {
   return buffTargets;
 }
 
-/**
- * @typedef {object} BuffTargetCategory
- * @property {string} label - The category's label.
- */
 /**
  * Assembles an array of buff targets and their categories, ready to be inserted into {@link pf1.applications.CategorizedItemPicker}.
  *
