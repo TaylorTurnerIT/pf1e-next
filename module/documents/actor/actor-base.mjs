@@ -1,5 +1,7 @@
 import { RollPF } from "@dice/roll.mjs";
 
+/** @import { MovementType, Defenses, MovementInfo, SourceInfoGroup, ItemTypesMap } from "./actor-base"; */
+
 /**
  * Base actor class with minimal functionality.
  *

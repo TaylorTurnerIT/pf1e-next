@@ -1,41 +1,109 @@
-export {};
+export type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
+
+export type Defenses = {
+  /**
+   * Damage Reduction
+   */
+  dr: any;
+  /**
+   * Energy Resistances
+   */
+  er: any;
+  /**
+   * Vulnerabilities
+   */
+  dv: any;
+  /**
+   * Immunities
+   */
+  di: any;
+  /**
+   * Hardness
+   */
+  h: number;
+};
+
+export type MovementInfo = {
+  speed: number;
+  run: boolean;
+};
+
+export type SourceInfoGroup = {
+  negative: SourceInfo[];
+  positive: SourceInfo[];
+};
+
+/**
+ * Additional functionality added to {@link Actor.itemTypes} arrays.
+ */
+interface ItemTypesExtensions {
+  /**
+   * Get item by name
+   */
+  getName(name: string);
+  /**
+   * Get item by identifier (tag)
+   */
+  getIdentifier(id: string);
+}
+
+/**
+ * All items sorted by type.
+ *
+ * Also includes any module introduced types.
+ */
+export type ItemTypesMap = {
+  /**
+   * Attacks
+   */
+  attack: pf1.documents.item.ItemAttackPF[] & ItemTypesExtensions;
+  /**
+   * Buffs
+   */
+  buff: pf1.documents.item.ItemBuffPF[] & ItemTypesExtensions;
+  /**
+   * Classes
+   */
+  class: pf1.documents.item.ItemClassPF[] & ItemTypesExtensions;
+  /**
+   * Consumables
+   */
+  consumable: pf1.documents.item.ItemConsumablePF[] & ItemTypesExtensions;
+  /**
+   * Containers
+   */
+  container: pf1.documents.item.ItemContainerPF[] & ItemTypesExtensions;
+  /**
+   * Equipment
+   */
+  equipment: pf1.documents.item.ItemEquipmentPF[] & ItemTypesExtensions;
+  /**
+   * Implants
+   */
+  implant: pf1.documents.item.ItemImplantPF[] & ItemTypesExtensions;
+  /**
+   * Feats/Features
+   */
+  feat: pf1.documents.item.ItemFeatPF[] & ItemTypesExtensions;
+  /**
+   * Loot
+   */
+  loot: pf1.documents.item.ItemLootPF[] & ItemTypesExtensions;
+  /**
+   * Race
+   */
+  race: pf1.documents.item.ItemRacePF[] & ItemTypesExtensions;
+  /**
+   * Spells
+   */
+  spell: pf1.documents.item.ItemSpellPF[] & ItemTypesExtensions;
+  /**
+   * Weapons
+   */
+  weapon: pf1.documents.item.ItemWeaponPF[] & ItemTypesExtensions;
+};
 
 declare module "./actor-base.mjs" {
-  type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
-
-  type Defenses = {
-    /**
-     * Damage Reduction
-     */
-    dr: any;
-    /**
-     * Energy Resistances
-     */
-    er: any;
-    /**
-     * Vulnerabilities
-     */
-    dv: any;
-    /**
-     * Immunities
-     */
-    di: any;
-    /**
-     * Hardness
-     */
-    h: number;
-  };
-
-  interface MovementInfo {
-    speed: number;
-    run: boolean;
-  }
-
-  interface SourceInfoGroup {
-    negative: SourceInfo[];
-    positive: SourceInfo[];
-  }
-
   interface ActorBasePF {
     /**
      * All changes from carried items and virtual ones.
@@ -69,74 +137,4 @@ declare module "./actor-base.mjs" {
       dictionary: Record<string, Record<any>>;
     };
   }
-
-  /**
-   * Additional functionality added to {@link Actor.itemTypes} arrays.
-   */
-  interface ItemTypesExtensions {
-    /**
-     * Get item by name
-     */
-    getName(name: string);
-    /**
-     * Get item by identifier (tag)
-     */
-    getIdentifier(id: string);
-  }
-
-  /**
-   * All items sorted by type.
-   *
-   * Also includes any module introduced types.
-   */
-  type ItemTypesMap = {
-    /**
-     * Attacks
-     */
-    attack: pf1.documents.item.ItemAttackPF[] & ItemTypesExtensions;
-    /**
-     * Buffs
-     */
-    buff: pf1.documents.item.ItemBuffPF[] & ItemTypesExtensions;
-    /**
-     * Classes
-     */
-    class: pf1.documents.item.ItemClassPF[] & ItemTypesExtensions;
-    /**
-     * Consumables
-     */
-    consumable: pf1.documents.item.ItemConsumablePF[] & ItemTypesExtensions;
-    /**
-     * Containers
-     */
-    container: pf1.documents.item.ItemContainerPF[] & ItemTypesExtensions;
-    /**
-     * Equipment
-     */
-    equipment: pf1.documents.item.ItemEquipmentPF[] & ItemTypesExtensions;
-    /**
-     * Implants
-     */
-    implant: pf1.documents.item.ItemImplantPF[] & ItemTypesExtensions;
-    /**
-     * Feats/Features
-     */
-    feat: pf1.documents.item.ItemFeatPF[] & ItemTypesExtensions;
-    /**
-     * Loot
-     */
-    loot: pf1.documents.item.ItemLootPF[] & ItemTypesExtensions;
-    /**
-     * Race
-     */
-    race: pf1.documents.item.ItemRacePF[] & ItemTypesExtensions;
-    /**
-     * Spells
-     */
-    spell: pf1.documents.item.ItemSpellPF[] & ItemTypesExtensions;
-    /**
-     * Weapons
-     */
-    weapon: pf1.documents.item.ItemWeaponPF[] & ItemTypesExtensions;
-  };
 }

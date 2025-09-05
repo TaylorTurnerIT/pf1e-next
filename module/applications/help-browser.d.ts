@@ -1,15 +1,11 @@
-export {};
+export type HistoryEntry = {
+  /**
+   * URL
+   */
+  url: string;
 
-declare module "./help-browser.mjs" {
-  type HistoryEntry = {
-    /**
-     * URL
-     */
-    url: string;
-
-    /**
-     * Scroll Position
-     */
-    scrollTop?: number;
-  };
-}
+  /**
+   * Scroll Position
+   */
+  scrollTop?: number;
+};

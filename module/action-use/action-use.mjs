@@ -3,6 +3,8 @@ import { RollPF } from "@dice/roll.mjs";
 
 /** @import { ActionDialogResult } from "@root/applications/action-dialog.mjs" */
 
+/** @import { MeasureTemplateResult, AttackData, AttackAmmo } from "./action-use"; */
+
 /**
  * Error states for when an item does not meet the requirements for an attack.
  *

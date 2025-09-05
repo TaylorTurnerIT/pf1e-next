@@ -1,8 +1,7 @@
 import * as baseFilter from "./base.mjs";
 
-/**
- * @import { FilterChoice } from "./base.mjs"
- */
+/** @import { InputFilterConfig  } from "./text"; */
+/** @import { FilterChoice } from "./base"; */
 
 /**
  * Base class for filters that require text input.
@@ -13,7 +12,7 @@ export class TextFilter extends baseFilter.BaseFilter {
   /**
    * List of inputs for this filter.
    *
-   * @type {Array<InputObject>}
+   * @type {Array<InputFilterConfig>}
    */
   static inputs = [];
 

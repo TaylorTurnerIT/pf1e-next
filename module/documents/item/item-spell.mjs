@@ -439,7 +439,7 @@ export class ItemSpellPF extends ItemPF {
    * @returns {string[]} - Component keys
    */
   getSpellComponents({ compact = false } = {}) {
-    const reSplit = pf1.config.re.traitSeparator,
+    const reSplit = pf1.const.re.traitSeparator,
       srcComponents = this.system.components ?? {},
       srcMaterials = this.system.materials ?? {};
 

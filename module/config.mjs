@@ -12,13 +12,6 @@
  */
 
 /**
- * @internal
- */
-export const re = {
-  traitSeparator: /\s*[;]\s*/g,
-};
-
-/**
  * The set of Ability Scores used within the system
  *
  * @enum {string}
@@ -189,6 +182,9 @@ export const classBABFormulas = /** @type {const} */ ({
   custom: "0",
 });
 
+/**
+ * Fractional Bonuses BAB Formulas
+ */
 export const classFractionalBABFormulas = /** @type {const} */ ({
   low: "@hitDice * 0.5", // 1/2
   med: "@hitDice * 0.75", // 3/4
@@ -483,6 +479,9 @@ export const woundThresholdChangeTargets = /** @type {const} */ ([
   //"abilityChecks", // inherited from allChecks
 ]);
 
+/**
+ * Divine Focus Choices
+ */
 export const divineFocus = /** @type {const} */ ({
   0: "",
   1: "PF1.SpellComponents.DFVariants.DF",
@@ -582,6 +581,9 @@ export const armorWeight = /** @type {const} */ ({
   col: 12,
 });
 
+/**
+ * Item Cost Multipliers
+ */
 export const costMultipliers = /** @type {const} */ ({
   /** Broken */
   broken: 0.75,
@@ -605,6 +607,8 @@ export const sizeChart = /** @type {const} */ ({
   grg: "G",
   col: "C",
 });
+
+/** @import { TokenSize } from "./config"; */
 
 /**
  * The size values for Tokens according to the creature's size
@@ -712,6 +716,9 @@ export const vehicles = /** @type {const} */ ({
   },
 });
 
+/**
+ * Vehicle Materials
+ */
 export const vehicleMaterials = /** @type {const} */ ({
   leather: {
     label: "PF1.Materials.Types.leather",
@@ -1231,8 +1238,14 @@ export const equipmentSlots = /** @type {const} */ ({
   },
 });
 
+/**
+ * Equipment Types with Slots
+ */
 export const slottedEquipmentTypes = new Set(/** @type {const} */ (["wondrous", "clothing", "other"]));
 
+/**
+ * Implant Types
+ */
 export const implantTypes = /** @type {const} */ ({
   cybertech: "PF1.Subtypes.Item.implant.cybertech.Single",
 });
@@ -1317,6 +1330,9 @@ export const consumableTypes = /** @type {const} */ ({
   misc: "PF1.Misc",
 });
 
+/**
+ * Consumable cost formulas
+ */
 export const consumableFormulas = /** @type {const} */ ({
   potion: "50 * max(0.5, @sl) * @cl + @materials",
   scroll: "25 * max(0.5, @sl) * @cl + @materials",
@@ -1324,6 +1340,9 @@ export const consumableFormulas = /** @type {const} */ ({
   spell: "@sl ^ 2 * 10",
 });
 
+/**
+ * Attack Item Types
+ */
 export const attackTypes = /** @type {const} */ ({
   weapon: "PF1.Subtypes.Item.attack.weapon.Single",
   natural: "PF1.Subtypes.Item.attack.natural.Single",
@@ -1333,6 +1352,9 @@ export const attackTypes = /** @type {const} */ ({
   misc: "PF1.Misc",
 });
 
+/**
+ * Feature Types
+ */
 export const featTypes = /** @type {const} */ ({
   feat: "PF1.Subtypes.Item.feat.feat.Single",
   classFeat: "PF1.Subtypes.Item.feat.classFeat.Single",
@@ -1342,6 +1364,9 @@ export const featTypes = /** @type {const} */ ({
   template: "PF1.Subtypes.Item.feat.template.Single",
 });
 
+/**
+ * Feature Types, plurals
+ */
 export const featTypesPlurals = /** @type {const} */ ({
   feat: "PF1.Subtypes.Item.feat.feat.Plural",
   classFeat: "PF1.Subtypes.Item.feat.classFeat.Plural",
@@ -1350,6 +1375,9 @@ export const featTypesPlurals = /** @type {const} */ ({
   template: "PF1.Subtypes.Item.feat.template.Plural",
 });
 
+/**
+ * Trait Types
+ */
 export const traitTypes = /** @type {const} */ ({
   combat: "PF1.Trait.combat",
   magic: "PF1.Trait.magic",
@@ -1368,6 +1396,9 @@ export const traitTypes = /** @type {const} */ ({
   drawback: "PF1.Trait.drawback",
 });
 
+/**
+ * Race Builder Trait Categories
+ */
 export const racialTraitCategories = /** @type {const} */ ({
   defense: "PF1.RacialTraitCategories.defense",
   featSkills: "PF1.RacialTraitCategories.featSkills",
@@ -1379,6 +1410,9 @@ export const racialTraitCategories = /** @type {const} */ ({
   weakness: "PF1.RacialTraitCategories.weakness",
 });
 
+/**
+ * Race Builder Race Types
+ */
 export const raceTypes = /** @type {const} */ ({
   standard: "PF1.RaceTypes.standard",
   advanced: "PF1.RaceTypes.advanced",
@@ -1523,9 +1557,9 @@ export const stackingBonusTypes = new Set(
 
 /* -------------------------------------------- */
 
-/* -------------------------------------------- */
-
 /**
+ * Action Distance Unit Choices
+ *
  * Valid options for the range of abilities and spells
  */
 export const distanceUnits = /** @type {const} */ ({
@@ -1544,6 +1578,9 @@ export const distanceUnits = /** @type {const} */ ({
   unlimited: "PF1.Unlimited",
 });
 
+/**
+ * Distance Units
+ */
 export const measureUnits = /** @type {const} */ ({
   ft: "PF1.Distance.ft",
   mi: "PF1.Distance.mi",
@@ -1553,6 +1590,9 @@ export const measureUnits = /** @type {const} */ ({
   cm: "PF1.Distance.cm",
 });
 
+/**
+ * Distance Units, short form
+ */
 export const measureUnitsShort = /** @type {const} */ ({
   ft: "PF1.Distance.ftShort",
   mi: "PF1.Distance.miShort",
@@ -1562,11 +1602,17 @@ export const measureUnitsShort = /** @type {const} */ ({
   cm: "PF1.Distance.cmShort",
 });
 
+/**
+ * Speed Units
+ */
 export const speedUnits = /** @type {const} */ ({
   mph: "PF1.Speed.mph",
   kmh: "PF1.Speed.kmh",
 });
 
+/**
+ * Speed Units, short form
+ */
 export const speedUnitsShort = /** @type {const} */ ({
   mph: "PF1.Speed.mphShort",
   kmh: "PF1.Speed.kmhShort",
@@ -1580,6 +1626,9 @@ export const weightUnitsShort = {
   lbs: "PF1.Lbs",
 };
 
+/**
+ * Actor Stature
+ */
 export const actorStatures = /** @type {const} */ ({
   tall: "PF1.StatureTall",
   long: "PF1.StatureLong",
@@ -2223,6 +2272,15 @@ export const classSkillBonus = 3;
 
 /* -------------------------------------------- */
 
+/**
+ * Class Caster Progression
+ *
+ * This is a static cache of compendium content and thus may be out of sync with customizations.
+ *
+ * Used by {@link pf1.documents.item.ItemSpellPF.getMinimumCasterLevelBySpellData}
+ *
+ * @todo Generate this from indexes.
+ */
 export const classCasterType = /** @type {const} */ ({
   sorcerer: "high",
   wizard: "high",
@@ -2251,6 +2309,11 @@ export const classCasterType = /** @type {const} */ ({
   ranger: "low",
 });
 
+/**
+ * Spellcasting
+ *
+ * Caster types and kinds of spells
+ */
 export const spellcasting = /** @type {const} */ ({
   type: {
     spontaneous: "PF1.SpellPrepSpontaneous",
@@ -2265,6 +2328,9 @@ export const spellcasting = /** @type {const} */ ({
   },
 });
 
+/**
+ * Spell Descriptors
+ */
 export const spellDescriptors = /** @type {const} */ ({
   acid: "PF1.SpellDescriptors.acid",
   air: "PF1.SpellDescriptors.air",
@@ -2296,6 +2362,9 @@ export const spellDescriptors = /** @type {const} */ ({
   water: "PF1.SpellDescriptors.water",
 });
 
+/**
+ * @deprecated May be removed in the future without warning.
+ */
 export const magicAuraByLevel = /** @type {const} */ ({
   spell: [
     { power: "faint", level: 1 },
@@ -2311,6 +2380,12 @@ export const magicAuraByLevel = /** @type {const} */ ({
   ],
 });
 
+/**
+ * Aura Strengths
+ *
+ * @readonly
+ * @enum {string}
+ */
 export const auraStrengths = /** @type {const} */ ({
   1: "PF1.Aura.Strength.faint",
   2: "PF1.Aura.Strength.moderate",
@@ -2318,11 +2393,9 @@ export const auraStrengths = /** @type {const} */ ({
   4: "PF1.Aura.Strength.overwhelming",
 });
 
-/* -------------------------------------------- */
-
-/* -------------------------------------------- */
-
-// Weapon Types
+/**
+ * Weapon Types
+ */
 export const weaponTypes = /** @type {const} */ ({
   simple: {
     _label: "PF1.Subtypes.Item.weapon.simple.Single",
@@ -3257,8 +3330,6 @@ export const languages = /** @type {const} */ ({
 
 /**
  * Creature types
- *
- * @type {Record<type, string>}
  */
 export const creatureTypes = /** @type {const} */ ({
   aberration: "PF1.CreatureTypes.aberration",
@@ -3278,8 +3349,6 @@ export const creatureTypes = /** @type {const} */ ({
 
 /**
  * Creature subtypes
- *
- * @type {Record<subtype, string>}
  */
 export const creatureSubtypes = /** @type {const} */ ({
   adlet: "PF1.CreatureSubTypes.adlet",
@@ -3369,6 +3438,9 @@ export const creatureSubtypes = /** @type {const} */ ({
   wildHunt: "PF1.CreatureSubTypes.wildHunt",
 });
 
+/**
+ * Standard Spell Ranges
+ */
 export const spellRangeFormulas = /** @type {const} */ ({
   close: "25 + floor(@cl / 2) * 5",
   medium: "100 + @cl * 10",
@@ -3593,7 +3665,7 @@ export const defaultIcons = /** @type {const} */ ({
  *
  * @todo Move this into an actual setting.
  */
-export const feedback = {
+export const feedback = /** @type {const} */ ({
   /**
    * Deltas
    */
@@ -3634,7 +3706,7 @@ export const feedback = {
       negative: "#FF0000",
     },
   },
-};
+});
 
 /**
  * Sheet item section configuration.
@@ -4127,12 +4199,12 @@ export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.
  *
  * @experimental
  */
-export const chatNotes = {
+export const chatNotes = /** @type {const} */ ({
   generic: { label: "PF1.Notes", sort: 1_000 },
   conditions: { label: "PF1.ConRes", sort: 2_000 },
   immunities: { label: "PF1.ImmunityPlural", sort: 3_000 },
   misc: { label: "PF1.MiscShort", sort: 4_000 },
-};
+});
 
 // Prepare sheet sections with data available later
 // ... allowing module modification also.

@@ -804,7 +804,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         case "custom":
           if (value.length > 0) {
             const values = value
-              .split(pf1.config.re.traitSeparator)
+              .split(pf1.const.re.traitSeparator)
               .map((c) => c.trim())
               .filter(Boolean);
             let idx = 0;

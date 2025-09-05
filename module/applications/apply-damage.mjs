@@ -1,6 +1,8 @@
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import { ApplyDamageTarget, DamageInstance, DamageTypeChoice } from "./apply-damage"; */
+
 /**
  * Apply Damage Prompt
  *
@@ -9,6 +11,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Calls {@link ActorPF#applyDamage} when finally committing changes.
  *
  * Called primarily from {@link ActorPF.applyDamage}
+ *
+ * @example
+ * ```
+ * await pf1.applications.ApplyDamage.wait({ value: 20, targets: canvas.tokens.controlled });
+ * ```
  */
 export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /**

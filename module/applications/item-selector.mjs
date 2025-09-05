@@ -1,5 +1,7 @@
 import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 
+/** @import { ItemSelectorOptions } from "./item-selector"; */
+
 /**
  * A specialized form application for selecting an Item from a list of available choices
  *

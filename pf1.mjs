@@ -380,6 +380,19 @@ Hooks.once("init", function () {
 });
 
 function markDeprecations() {
+  Object.defineProperties(pf1.config, {
+    re: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.config.re is deprecated in favor of pf1.const.re", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+
+        return pf1.const.re;
+      },
+    },
+  });
+
   Object.defineProperties(pf1.applications, {
     AttackDialog: {
       get() {

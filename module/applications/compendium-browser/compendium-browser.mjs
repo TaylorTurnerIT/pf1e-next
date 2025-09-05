@@ -2,6 +2,8 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 import { BaseFilter } from "./filters/base.mjs";
 import fuzzysort from "fuzzysort";
 
+/** @import { IndexEntry } from "./compendium-browser"; */
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**

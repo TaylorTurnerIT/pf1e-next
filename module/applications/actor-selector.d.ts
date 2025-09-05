@@ -1,4 +1,4 @@
-interface ActorSelectorOptions {
+export type ActorSelectorOptions = {
   /**
    * Actor list to choose from
    */
@@ -21,4 +21,4 @@ interface ActorSelectorOptions {
    * Retrieve document instead of ID if true.
    */
   document: boolean;
-}
+};

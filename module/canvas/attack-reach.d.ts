@@ -1,17 +1,13 @@
-export {};
-
-declare module "./attack-reach.mjs" {
+/**
+ * An object containing highlights belonging to a specific attack
+ */
+export type AttackReachHighlight = {
   /**
-   * An object containing highlights belonging to a specific attack
+   * Highlight for normal range
    */
-  type AttackReachHighlight = {
-    /**
-     * Highlight for normal range
-     */
-    normal: HighlightManager;
-    /**
-     * Additional highlights past first increment
-     */
-    extra: HighlightManager[];
-  };
-}
+  normal: HighlightManager;
+  /**
+   * Additional highlights past first increment
+   */
+  extra: HighlightManager[];
+};

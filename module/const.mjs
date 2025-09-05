@@ -9,9 +9,18 @@
  */
 
 /**
+ * @readonly
+ */
+export const re = /** @type {const} */ ({
+  traitSeparator: /\s*[;]\s*/g,
+});
+
+/**
  * Action type to change context mapping.
  *
  * @see {@link pf1.documents.item.ItemPF.prototype.getContextChanges}
+ *
+ * @readonly
  */
 export const actionTypeToContext = /** @type {const} */ ({
   mwak: "mwdamage",
@@ -24,20 +33,27 @@ export const actionTypeToContext = /** @type {const} */ ({
 
 /**
  * Movement speed keys
+ *
+ * @readonly
  */
 export const movementKeys = /** @type {const} */ (["land", "fly", "swim", "climb", "burrow"]);
 
 /**
  * Step distance in internal units (ft).
+ *
+ * @readonly
  */
 export const step = 5;
 
 /**
  * Keys for senses that have distance limitations.
+ *
+ * @readonly
  */
 export const rangedSenses = new Set(["lv", "dv", "ts", "ls", "bse", "bs", "sc", "tr", "ths"]);
 
-export const distanceConversions = {
+// typedoc hack
+const _distanceConversions = /** @type {const} */ ({
   exact: {
     in: {
       cm: 2.54,
@@ -63,35 +79,56 @@ export const distanceConversions = {
       km: 1.5,
     },
   },
-};
+});
+
+/**
+ * Distance Conversions
+ *
+ * Used by {@link pf1.utils.swapDistance}
+ *
+ * @readonly
+ */
+export const distanceConversions = Object.freeze(_distanceConversions);
 
 /**
  * Item types that can share charges
+ *
+ * @readonly
  */
 export const chargeSharingItems = new Set(/** @type {const} */ (["feat", "consumable", "attack", "equipment"]));
 
 /**
  * Consumable item subtypes that can have a spell type
+ *
+ * @readonly
  */
 export const spellLikeConsumables = new Set(/** @type {const} */ (["potion", "scroll", "wand", "staff"]));
 
 /**
  * Range types that support minimum range
+ *
+ * @readonly
  */
 export const minRangeType = new Set(/** @type {const} */ (["reach", "ft", "mi", "seeText"]));
 
 /**
  * Range types that do not have definite range
+ *
+ * @readonly
  */
 export const indefiniteRanges = new Set(/** @type {const} */ (["spec", "seeText", "unlimited", "personal"]));
 
 /**
  * Durations without any time period (besides itself).
+ *
+ * @readonly
  */
 export const indefiniteDurations = new Set(/** @type {const} */ (["inst", "perm"]));
 
 /**
  * Data keys identifying health.
+ *
+ * @readonly
  */
 export const healthKeys = new Set(/** @type {const} */ (["hp", "wounds", "vigor"]));
 

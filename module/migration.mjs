@@ -3254,7 +3254,7 @@ function _migrateActorDRandER(ent, updateData) {
     if (Array.isArray(res)) return res;
 
     return res
-      .split(pf1.config.re.traitSeparator)
+      .split(pf1.const.re.traitSeparator)
       .filter((t) => t?.trim().length)
       .map((entry) => {
         const re = /(?<value>\d+)/.exec(entry);
@@ -3366,7 +3366,7 @@ export function _migrateAnyTrait(trait) {
   if (typeof trait.custom == "string") {
     trait.custom =
       trait.custom
-        ?.split(pf1.config.re.traitSeparator)
+        ?.split(pf1.const.re.traitSeparator)
         .map((x) => x.trim())
         .filter(Boolean) ?? [];
   }
@@ -3784,7 +3784,7 @@ function _migrateItemDRandER(ent, updateData) {
     if (Array.isArray(res)) return res;
 
     return res
-      .split(pf1.config.re.traitSeparator)
+      .split(pf1.const.re.traitSeparator)
       .filter((t) => t?.trim().length)
       .map((entry) => {
         const re = /(?<value>\d+)/.exec(entry);

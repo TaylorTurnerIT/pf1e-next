@@ -302,7 +302,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (/;/.test(event.currentTarget.value)) {
       const value = target.value
         .trim()
-        .split(pf1.config.re.traitSeparator)
+        .split(pf1.const.re.traitSeparator)
         .map((c) => c.trim())
         .filter((c) => !!c);
 

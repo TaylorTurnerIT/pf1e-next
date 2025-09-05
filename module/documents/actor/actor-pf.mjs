@@ -2601,7 +2601,7 @@ export class ActorPF extends ActorBasePF {
     const system = this.system;
     const headers = [];
 
-    const reSplit = pf1.config.re.traitSeparator;
+    const reSplit = pf1.const.re.traitSeparator;
     const misc = [];
 
     if (damageResistances) {

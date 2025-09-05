@@ -1,3 +1,5 @@
+/** @import { AttackReachHighlight } from "./attack-reach"; */
+
 /**
  * Grid highlight manager
  */

@@ -1,5 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import { MacroDropData } from "./macro-wizard"; */
+
 export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   #resolve;
   #promise;

@@ -1,5 +1,7 @@
 import { RollPF } from "@dice/roll.mjs";
 
+/** @import { AmmoUsage } from "./chat-attack"; */
+
 export class ChatAttack {
   /** @type {ItemAction} */
   action;

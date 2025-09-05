@@ -184,7 +184,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   splitCustom(value) {
     return value
-      .split(pf1.config.re.traitSeparator)
+      .split(pf1.const.re.traitSeparator)
       .map((c) => c.trim())
       .filter((c) => !!c);
   }

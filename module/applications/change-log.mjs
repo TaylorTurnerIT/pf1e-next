@@ -1,5 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import { VersionInfo } from "./change-log"; */
+
 /**
  * Changelog Fetcher
  *

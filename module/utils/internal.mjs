@@ -71,6 +71,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   };
 }
 
+/** @import { BuffTargetItem } from "./internal"; */
 /**
  * Assembles an array of all possible buff targets.
  *

@@ -1,4 +1,4 @@
-interface ItemSelectorOptions {
+export type ItemSelectorOptions = {
   /**
    * Actor from which to get items from.
    */
@@ -17,4 +17,4 @@ interface ItemSelectorOptions {
    * @defaultValue `true`
    */
   empty: boolean;
-}
+};

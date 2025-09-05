@@ -1,35 +1,31 @@
-export {};
+export type ExperienceDistributorActor = {
+  /**
+   * Internal ID
+   */
+  id: string;
 
-declare module "./experience-distributor.mjs" {
-  type ExperienceDistributorActor = {
-    /**
-     * Internal ID
-     */
-    id: string;
+  /**
+   * Actor instance
+   */
+  actor: ActorPF;
 
-    /**
-     * Actor instance
-     */
-    actor: ActorPF;
+  /**
+   * IS this an NPC
+   */
+  isNPC: boolean;
 
-    /**
-     * IS this an NPC
-     */
-    isNPC: boolean;
+  /**
+   * Is selected
+   */
+  selected: boolean;
 
-    /**
-     * Is selected
-     */
-    selected: boolean;
+  /**
+   * Reward
+   */
+  xp: number;
 
-    /**
-     * Reward
-     */
-    xp: number;
-
-    /**
-     * Formatted XP value
-     */
-    xpLabel: string;
-  };
-}
+  /**
+   * Formatted XP value
+   */
+  xpLabel: string;
+};

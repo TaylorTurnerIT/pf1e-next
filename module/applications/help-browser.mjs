@@ -1,5 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import { HistoryEntry } from "./help-browser"; */
+
 /**
  * An application for displaying system documentation.
  */
