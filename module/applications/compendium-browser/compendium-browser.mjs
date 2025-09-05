@@ -884,8 +884,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         icon: '<i class="fa-solid fa-download"></i>',
         condition: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
         callback: async (li) => {
-          if (li instanceof jQuery) li = li[0];
-
           const collection = game.collections.get(this.constructor.documentName);
           const uuid = li.dataset.uuid;
           const entry = this.entries.get(uuid);
@@ -897,8 +895,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         name: "PF1.CopyUuidToClipboard",
         icon: '<i class="fa-solid fa-id-badge"></i>',
         callback: (li) => {
-          if (li instanceof jQuery) li = li[0];
-
           const uuid = li.dataset.uuid;
           game.clipboard.copyPlainText(uuid);
           const label = game.i18n.localize(getDocumentClass(this.constructor.documentName).metadata.label);

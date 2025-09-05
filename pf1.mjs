@@ -732,8 +732,6 @@ Hooks.on("dropActorSheetData", (act, sheet, data) => {
 async function addTokenConfigSettings(app, html) {
   if (!app.actor) return; // Default Token Config
 
-  if (html instanceof jQuery) html = html[0];
-
   const token = app.token;
 
   const flags = token.flags?.pf1 ?? {};

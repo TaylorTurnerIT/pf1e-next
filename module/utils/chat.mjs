@@ -172,7 +172,7 @@ export function hideGMSensitiveInfo(cm, html) {
 
 /**
  * @param {ChatMessage} cm - Chat message instance
- * @param {HTMLElement} html - JQuery instance
+ * @param {HTMLElement} html - HTML element
  */
 export function alterAmmoRecovery(cm, html) {
   const recoveryData = cm.getFlag("pf1", "ammoRecovery");
