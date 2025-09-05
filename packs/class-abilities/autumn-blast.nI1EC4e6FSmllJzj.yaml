@@ -23,15 +23,15 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (floor(min(@resources.burn.value, floor(@class.unlevel / 3)) /
               2))[Elemental Overflow]
             types:
               - bludgeoning
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
               Overflow]
             types:
@@ -59,15 +59,15 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
               Overflow]
             types:
               - bludgeoning
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
               Overflow]
             types:
@@ -95,15 +95,15 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
               Overflow]
             types:
               - piercing
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2 Level
-              Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[1/2
+              Level Bonus] + (floor(@abilities.con.mod / 2))[1/2 Constitution] +
               (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
               Overflow]
             types:

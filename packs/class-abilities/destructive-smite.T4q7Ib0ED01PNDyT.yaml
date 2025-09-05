@@ -19,8 +19,8 @@ system:
       notes:
         effect:
           - >-
-            Make a single melee attack with +[[max(1, floor(@class.unlevel / 2))]]
-            moral bonus.
+            Make a single melee attack with +[[max(1, floor(@class.unlevel /
+            2))]] moral bonus.
       range:
         units: seeText
       target:

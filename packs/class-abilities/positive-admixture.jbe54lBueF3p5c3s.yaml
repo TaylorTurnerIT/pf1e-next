@@ -24,14 +24,14 @@ system:
         parts:
           - formula: >-
               (ceil(@class.unlevel / 2))d6 + (floor(@abilities.con.mod / 4))[1/4
-              Constitution] +  (min(@resources.burn.value, floor(@class.unlevel /
-              3)))[Elemental Overflow]
+              Constitution] +  (min(@resources.burn.value, floor(@class.unlevel
+              / 3)))[Elemental Overflow]
             types:
               - positive
           - formula: >-
               (ceil(@class.unlevel / 2))d6 + (floor(@abilities.con.mod / 4))[1/4
-              Constitution] +  (min(@resources.burn.value, floor(@class.unlevel /
-              3)))[Elemental Overflow]
+              Constitution] +  (min(@resources.burn.value, floor(@class.unlevel
+              / 3)))[Elemental Overflow]
             types:
               - untyped
       duration:

@@ -26,8 +26,8 @@ system:
         parts:
           - formula: >-
               (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
-              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel /
-              3)) * 2)[Elemental Overflow]
+              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
+              / 3)) * 2)[Elemental Overflow]
             types:
               - bludgeoning
               - piercing
@@ -58,8 +58,8 @@ system:
         parts:
           - formula: >-
               (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
-              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel /
-              3)) * 2)[Elemental Overflow]
+              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
+              / 3)) * 2)[Elemental Overflow]
             types:
               - bludgeoning
               - piercing

@@ -25,8 +25,8 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level Bonus]
-              + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
               2)[Elemental Overflow]
             types:
               - bludgeoning
