@@ -151,12 +151,17 @@ export class CurrencyTransfer extends FormApplication {
     );
   }
 
+  /**
+   * @deprecated
+   * @param docDestId
+   * @param event
+   */
   static async _directoryDrop(docDestId, event) {
     event.preventDefault();
 
     // try to extract the data
     const data = CONFIG.ux.TextEditor.getDragEventData(event);
-    if (data.type !== "Currency") return;
+    if (data.type !== pf1.const.dragTypes.currency) return;
 
     const elem = event.currentTarget;
     const tab = elem.closest("[data-tab]").dataset.tab;
@@ -178,6 +183,37 @@ export class CurrencyTransfer extends FormApplication {
         }
       ).render(true);
     }
+  }
+
+  /**
+   * @internal
+   * @alpha
+   * @param {DragEvent} event - Drag event
+   * @param {object} dropData - Drop data
+   * @param {Item|Actor} target - Target document
+   */
+  static async _onDirectoryDrop(event, dropData, target) {
+    if (!dropData.currency) return;
+
+    event.preventDefault();
+
+    const sourceActor = await fromUuid(dropData.actorUuid || "");
+    if (!sourceActor) return;
+
+    return new CurrencyTransfer(
+      {
+        actor: sourceActor,
+        container: dropData.containerId,
+        alt: dropData.alt,
+      },
+      {
+        actor: target?.actor ?? target,
+        container: target.system.type === "container" ? target.id : null,
+        amount: {
+          [dropData.currency]: parseInt(dropData.amount),
+        },
+      }
+    ).render(true);
   }
 
   /**

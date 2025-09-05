@@ -38,6 +38,7 @@ import * as dice from "./module/dice/_module.mjs";
 import * as calendar from "./module/calendar.mjs";
 import * as components from "./module/components/_module.mjs";
 import * as ux from "./module/ux/_module.mjs";
+import * as sidebar from "./module/sidebar/_module.mjs";
 import * as utils from "./module/utils/_module.mjs";
 import * as registry from "./module/registry/_module.mjs";
 import * as migrations from "./module/migration.mjs";
@@ -61,6 +62,7 @@ export {
   tours,
   utils,
   ux,
+  sidebar,
   chat,
 };
 
@@ -78,6 +80,7 @@ globalThis.pf1 = moduleToObject({
   registry,
   utils,
   ux,
+  sidebar,
   chat,
   // Initialize skip confirm prompt value
   skipConfirmPrompt: false,
@@ -111,6 +114,10 @@ Hooks.once("init", function () {
   // Extend chat log
   CONFIG.ui.chat = pf1.chat.ChatLogPF1;
   CONFIG.ChatMessage.popoutClass = pf1.chat.ChatPopoutPF1;
+
+  // Extend items and actors directories
+  CONFIG.ui.actors = pf1.sidebar.ActorDirectoryPF;
+  CONFIG.ui.items = pf1.sidebar.ItemDirectoryPF;
 
   // Text Editor
   CONFIG.ux.TextEditor = pf1.ux.TextEditorPF1;
@@ -705,25 +712,6 @@ Hooks.on(
 );
 
 Hooks.on("renderChatMessageHTML", (cm, html) => pf1.utils.chat.addListeners(cm, html));
-
-Hooks.on("renderActorDirectory", (app, html) => {
-  for (const li of html.querySelectorAll("li.actor")) {
-    li.addEventListener("drop", pf1.applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.entryId));
-  }
-});
-
-Hooks.on("renderItemDirectory", (app, html) => {
-  for (const li of html.querySelectorAll("li.item")) {
-    li.addEventListener("drop", applications.CurrencyTransfer._directoryDrop.bind(undefined, li.dataset.entryId));
-  }
-});
-
-Hooks.on("dropActorSheetData", (act, sheet, data) => {
-  if (data.type === "Currency") {
-    sheet._onDropCurrency(undefined, data);
-    return false;
-  }
-});
 
 /**
  * @param {TokenConfig} app - Config application

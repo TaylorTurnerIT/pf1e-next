@@ -34,7 +34,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     "bab",
     "attack",
     "defenses",
-    "pf1Action",
+    "pf1Action", // must be in sync with pf1.const.dragTypes.action
   ];
 
   static MACRO_TYPES = ["use", "toggle", "card", "sheet"];

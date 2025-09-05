@@ -326,7 +326,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
     // Set drag data
     const dragData = {
-      type: "pf1ContentSourceEntry",
+      type: pf1.const.dragTypes.source,
       uuid: this.document.uuid,
       index,
       data: {
@@ -346,7 +346,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
 
     switch (dropData.type) {
-      case "pf1ContentSourceEntry":
+      case pf1.const.dragTypes.source:
         this._onDropContentSource(event, dropData);
         break;
     }

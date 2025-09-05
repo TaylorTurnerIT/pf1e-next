@@ -2208,7 +2208,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (actionId) {
       /** @type {pf1.components.ItemAction} */
       const action = this.item.actions.get(actionId);
-      const obj = { type: "pf1Action", uuid: action.uuid, actionId: action.id, data: action.toObject() };
+      const obj = { type: pf1.const.dragTypes.action, uuid: action.uuid, actionId: action.id, data: action.toObject() };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
       return;
     }
@@ -2218,7 +2218,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (changeId) {
       /** @type {pf1.components.ItemChange} */
       const ch = this.item.changes.get(changeId);
-      const obj = { type: "pf1Change", data: ch.toObject(), changeId, uuid: ch.uuid };
+      const obj = { type: pf1.const.dragTypes.change, data: ch.toObject(), changeId, uuid: ch.uuid };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
       return;
     }
@@ -2274,7 +2274,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     switch (type) {
       // Handle actions
-      case "pf1Action": {
+      case pf1.const.dragTypes.action: {
         const actionData = srcDoc.toObject();
 
         /** @type {ItemPF} */
@@ -2313,7 +2313,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         break;
       }
 
-      case "pf1Change": {
+      case pf1.const.dragTypes.change: {
         return this._onChangeDrop(event, dropData);
       }
 
@@ -2323,7 +2323,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         if (linksTab) this._onLinksDrop(event, dropData);
         break;
       }
-      case "pf1ContentSourceEntry": {
+      case pf1.const.dragTypes.source: {
         const src = dropData.data;
         const origin = await fromUuid(dropData.uuid);
         if (!origin) return;

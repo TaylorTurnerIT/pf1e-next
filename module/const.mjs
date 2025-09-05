@@ -108,3 +108,19 @@ export const indefiniteDurations = new Set(/** @type {const} */ (["inst", "perm"
  * Data keys identifying health.
  */
 export const healthKeys = new Set(/** @type {const} */ (["hp", "wounds", "vigor"]));
+
+/**
+ * Drag event types for system content
+ *
+ * @experimental
+ * @readonly
+ * @enum {string}
+ */
+export const dragTypes = /** @type {const} */ ({
+  currency: "pf1Currency",
+  action: "pf1Action",
+  change: "pf1Change",
+  source: "pf1Source",
+  script: "pf1Script",
+  conditional: "pf1Conditional",
+});

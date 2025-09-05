@@ -544,7 +544,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (elem.classList.contains("denomination")) {
       if (!this.item.testUserPermission(game.user, 3)) return;
       dragData = {
-        type: "Currency",
+        type: pf1.const.dragTypes.currency,
         alt: elem.classList.contains("alt-currency"),
         currency: [...elem.classList].find((o) => /[pgsc]p/.test(o)),
         containerId: this.item.id,
@@ -590,12 +590,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     switch (data.type) {
       case "Item":
         return this._onDropItem(event, data);
-      case "Currency": {
+      case pf1.const.dragTypes.currency:
         return this._onDropCurrency(event, data);
-      }
-      case "pf1Change": {
+      case pf1.const.dragTypes.change:
         return this._onChangeDrop(event, data);
-      }
     }
   }
 

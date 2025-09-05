@@ -4685,6 +4685,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     return jq;
   }
 
+  /**
+   * @override
+   * @param {DragEvent} event
+   */
+  _onDrop(event) {
+    const data = CONFIG.ux.TextEditor.getDragEventData(event);
+    if (data.type === pf1.const.dragTypes.currency) {
+      return this._onDropCurrency(event, data);
+    }
+
+    return super._onDrop(event);
+  }
+
   async _onDropCurrency(event, data) {
     const sourceActor = await fromUuid(data.actorUuid || "");
 
@@ -4964,7 +4977,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const currency = isAlt ? this.actor.system.altCurrency : this.actor.system.currency;
       const dragData = {
         actorUuid: this.actor.uuid,
-        type: "Currency",
+        type: pf1.const.dragTypes.currency,
         alt: isAlt,
         currency: denomination,
         amount: currency[denomination],

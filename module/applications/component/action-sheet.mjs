@@ -489,7 +489,7 @@ export class ItemActionSheet extends FormApplication {
     if (elem.dataset?.conditional) {
       const conditional = this.action.conditionals.get(elem.dataset?.conditional);
       const dragData = {
-        type: "pf1Conditional",
+        type: pf1.const.dragTypes.conditional,
         data: conditional.toObject(),
       };
       event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
@@ -529,7 +529,7 @@ export class ItemActionSheet extends FormApplication {
     const action = this.action;
     switch (type) {
       // Handle conditionals
-      case "pf1Conditional": {
+      case pf1.const.dragTypes.conditional: {
         const conditional = dropData.data;
         // Check targets and other fields for valid values, reset if necessary
         for (const modifier of conditional.modifiers ?? []) {

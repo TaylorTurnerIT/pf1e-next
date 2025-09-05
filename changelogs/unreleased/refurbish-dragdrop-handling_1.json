@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Drag data types unified under `pf1.const.dragTypes` enum. Some drag data types were changed.",
+  "type": "API",
+  "issue": ""
+}
