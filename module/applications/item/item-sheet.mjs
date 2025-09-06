@@ -2676,26 +2676,26 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Toggle summary
     if (li.classList.contains("expanded")) {
       const summary = li.querySelector(".action-summary");
-      $(summary).slideUp(200, () => summary.remove());
+      pf1.utils.dom.slideUp(summary, { remove: true });
     } else {
       const templateData = {
         description: actionDescription,
         properties,
       };
-      let content = await foundry.applications.handlebars.renderTemplate(
+      const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
         templateData
       );
-      content = await CONFIG.ux.TextEditor.enrichHTML(content, {
+
+      const div = document.createElement("div");
+      div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
         rollData,
         secrets: this.item.isOwner,
         evaluate: false,
       });
 
-      const div = $(content);
-      div.hide();
-      li.append(...div);
-      div.slideDown(200);
+      const summary = div.firstElementChild;
+      pf1.utils.dom.slideDown(summary, { parent: li });
     }
     li.classList.toggle("expanded");
   }

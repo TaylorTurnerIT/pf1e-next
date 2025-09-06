@@ -262,7 +262,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {Event} event - The event that triggered the action.
    * @param {HTMLElement} button - The button that was clicked to toggle the group.
    */
-  static _toggleGroup(event, button) {
+  static async _toggleGroup(event, button) {
     event.preventDefault();
 
     const versionGroup = button.closest(".version-group");
@@ -272,19 +272,13 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     const version = +versionGroup.dataset.version;
 
     if (this._expanded.has(version)) {
-      pf1.utils.dom.slideUp(versionList, {
-        callback: () => {
-          this._expanded.delete(version);
-          versionGroup.classList.remove("expanded");
-        },
-      });
+      await pf1.utils.dom.slideUp(versionList).finished;
+      this._expanded.delete(version);
+      versionGroup.classList.remove("expanded");
     } else {
-      pf1.utils.dom.slideDown(versionList, {
-        callback: () => {
-          this._expanded.add(version);
-          versionGroup.classList.add("expanded");
-        },
-      });
+      await pf1.utils.dom.slideDown(versionList).finished;
+      this._expanded.add(version);
+      versionGroup.classList.add("expanded");
     }
   }
 

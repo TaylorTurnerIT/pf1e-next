@@ -3093,7 +3093,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static _onToggleSpellConfig(event, target) {
+  static async _onToggleSpellConfig(event, target) {
     event.preventDefault();
 
     /** @type {HTMLElement} */
@@ -3104,11 +3104,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (configEl.classList.contains(toggleCss)) {
       this._hiddenElems[target.dataset.for] = false;
 
-      pf1.utils.dom.slideDown(configEl, { removeClass: toggleCss });
+      await pf1.utils.dom.slideDown(configEl).finished;
+      configEl.classList.remove(toggleCss);
     } else {
       this._hiddenElems[target.dataset.for] = true;
 
-      pf1.utils.dom.slideUp(configEl, { addClass: toggleCss });
+      await pf1.utils.dom.slideUp(configEl).finished;
+      configEl.classList.add(toggleCss);
     }
   }
 
@@ -3391,10 +3393,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Close summary
     if (collapse) {
-      this._expandedItems.delete(expandedId);
-
       const summary = elem.querySelector(".item-summary");
-      summary.inert = true;
+      this._expandedItems.delete(expandedId);
 
       pf1.utils.dom.slideUp(summary, { remove: true, animate: animation });
     }
@@ -3409,6 +3409,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
         templateData
       );
+
       const div = document.createElement("div");
       div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
         rollData,
@@ -3416,18 +3417,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         evaluate: false,
       });
 
-      div.classList.add("item-summary-container"); // Required for pf1.utils.dom.slideDown to behave nicely
-      // Following is better behaviour but it causes the slide animation to fail.
-      // TODO: Make the slide animation not be so picky
-      //div = div.firstElementChild; // The template has only one root element
-      div.style.display = "none";
-
-      elem.append(div);
-
-      pf1.utils.dom.slideDown(div, { animate: animation });
+      const summary = div.firstElementChild;
+      await pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem }).finished;
 
       this._expandedItems.add(expandedId);
     }
+
     elem.classList.toggle("expanded", !collapse);
   }
 

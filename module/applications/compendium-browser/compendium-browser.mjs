@@ -994,7 +994,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @private
    * @param {Event} event - The originating click event
    */
-  _onFilterHeaderClick(event) {
+  async _onFilterHeaderClick(event) {
     if (event.target.dataset.action) return; // Ignore action buttons
 
     const { filterId } = event.target.closest(".filter").dataset;
@@ -1002,19 +1002,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     const filterContents = filter.querySelector(".filter-content");
 
     if (this.expandedFilters.has(filterId)) {
-      pf1.utils.dom.slideUp(filterContents, {
-        callback: () => {
-          this.expandedFilters.delete(filterId);
-          filter.classList.add("collapsed");
-        },
-      });
+      await pf1.utils.dom.slideUp(filterContents).finished;
+      this.expandedFilters.delete(filterId);
+      filter.classList.add("collapsed");
     } else {
-      pf1.utils.dom.slideDown(filterContents, {
-        callback: () => {
-          this.expandedFilters.add(filterId);
-          filter.classList.remove("collapsed");
-        },
-      });
+      await pf1.utils.dom.slideDown(filterContents).finished;
+      this.expandedFilters.add(filterId);
+      filter.classList.remove("collapsed");
     }
   }
 

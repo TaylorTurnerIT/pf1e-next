@@ -459,15 +459,8 @@ export class ItemSheetPF_Container extends ItemSheetPF {
         evaluate: false,
       });
 
-      div.classList.add("item-summary-container"); // Required for pf1.utils.dom.slideDown to behave nicely
-      // Following is better behaviour but it causes the slide animation to fail.
-      // TODO: Make the slide animation not be so picky
-      //div = div.firstElementChild; // The template has only one root element
-      div.style.display = "none";
-
-      elem.append(div);
-
-      pf1.utils.dom.slideDown(div, { animate: animation });
+      const summary = div.firstElementChild;
+      pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem });
 
       this._expandedItems.add(expandedId);
     }
