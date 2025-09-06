@@ -54,8 +54,7 @@ system:
   description:
     instructions: >-
       <p>Change your alignment in the <strong>Summary tab</strong> to any
-      non-lawful.</p><p>Adjust <strong>DR</strong> in the <strong>Details
-      tab</strong>.</p><p>Set <strong>Fly Maneuverability</strong> to
+      non-lawful.</p><p>Set <strong>Fly Maneuverability</strong> to
       <strong>Good</strong> or <strong>Perfect</strong> depending on the base
       creature's <strong>Fly Maneuverability</strong>.</p><p>Add the extra
       <strong>Special Abilities</strong> depending on the creature's
@@ -142,7 +141,7 @@ system:
       skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
       well as any languages spoken by the base creature.</p>
   dr:
-    - formula: '5'
+    - formula: ifelse(gte(@attributes.hd.total, 12), 10, 5)
       types:
         - coldIron
   eres:

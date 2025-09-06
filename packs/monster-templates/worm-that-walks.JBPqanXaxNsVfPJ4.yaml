@@ -1,7 +1,7 @@
 _id: JBPqanXaxNsVfPJ4
 _key: '!items!JBPqanXaxNsVfPJ4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Worm that Walks
 system:
@@ -93,6 +93,7 @@ system:
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.79AXq4OmataZHDe8
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.7OTFbD9OXXSdFd3Y
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.mbbVZLwIlTfJ5cmR
+      inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.eTPO2n4gTtAX1MQK
       inline=true]</p></li></ul><p><strong>Melee Attacks:</strong> A worm that
       walks loses any natural attacks the base creature had, but gains a slam
       attack that deals damage based on its size (see Table 3–1: Natural Attacks

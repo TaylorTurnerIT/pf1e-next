@@ -53,14 +53,13 @@ system:
     - outsider
   description:
     instructions: >-
-      <p>Change <strong>alignment</strong> to any good.</p><p>Add extra
-      <strong>DR</strong> as needed in the <strong>Details
-      tab</strong>.</p><p>Change <strong>Fly Maneuverability</strong> in
-      <strong>Summary tab</strong> to <strong>Good</strong>.</p><p>Adds
-      <strong>Spell-Like Abilities</strong> if the creature fullfils the
-      requirements.</p><p>Change the <strong>modifiers</strong> in the
-      <strong>Changes tab</strong>.</p><p>If the creature has <strong>Racial Hit
-      Dice</strong> modify the entry to add 6 + its Intelligence modifier.</p>
+      <p>Change <strong>alignment</strong> to any good.</p><p>Change <strong>Fly
+      Maneuverability</strong> in <strong>Summary tab</strong> to
+      <strong>Good</strong>.</p><p>Adds <strong>Spell-Like Abilities</strong> if
+      the creature fullfils the requirements.</p><p>Change the
+      <strong>modifiers</strong> in the <strong>Changes tab</strong>.</p><p>If
+      the creature has <strong>Racial Hit Dice</strong> modify the entry to add
+      6 + its Intelligence modifier.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
       Template</strong> No<br /><strong>Usable with Summons</strong>
@@ -105,7 +104,7 @@ system:
       modifier. Racial class skills are unchanged from the base creature's.
       Skill ranks from class levels are unaffected.</p>
   dr:
-    - formula: '5'
+    - formula: ifelse(gte(@attributes.hd.total, 12), 10, 5)
       types:
         - magic
   eres:

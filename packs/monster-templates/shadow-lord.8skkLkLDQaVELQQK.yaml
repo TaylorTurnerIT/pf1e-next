@@ -72,14 +72,14 @@ system:
       +4.</p><p><strong>Skills</strong>: A shadow lord gains a +8 racial bonus
       on all Stealth checks.</p>
   dr:
-    - formula: '10'
+    - formula: lookup(floor(max(5, @attributes.hd.total - 1) / 5), 20, 10, 15)
       types:
         - magic
   eres:
-    - formula: '15'
+    - formula: lookup(floor(max(5, @attributes.hd.total - 1) / 5), 30, 15, 20)
       types:
         - cold
-    - formula: '15'
+    - formula: lookup(floor(max(5, @attributes.hd.total - 1) / 5), 30, 15, 20)
       types:
         - electric
   links:

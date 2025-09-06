@@ -1,7 +1,7 @@
 _id: nLoeB640GSsAUWYm
 _key: '!items!nLoeB640GSsAUWYm'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie
 system:
@@ -134,6 +134,10 @@ system:
       creature. It retains any extraordinary special qualities that improve its
       melee or ranged attacks. A zombie gains the following special
       quality.</p><ul><li><p>@UUID[Compendium.pf1.template-abilities.Item.Ld4w9QurQancak8a]</p></li></ul>
+  dr:
+    - formula: '5'
+      types:
+        - slashing
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij

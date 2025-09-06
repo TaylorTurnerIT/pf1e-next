@@ -32,8 +32,7 @@ system:
       <strong>Attributes tab</strong> and set it to
       <strong>-</strong>.</p><p>Add extra
       @UUID[Compendium.pf1.racial-hd.Item.H8FbMUps5Z0gQdvV] <strong>Hit
-      Points</strong> based on the size.</p><p>Adjust given <strong>DR</strong>
-      in the <strong>Changes tab</strong> if needed.</p><p>Change <strong>Fast
+      Points</strong> based on the size.</p><p>Change <strong>Fast
       Healing</strong> in <strong>Attributes tab</strong> in the
       sheet.</p><p>Change the given
       @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack
@@ -79,7 +78,7 @@ system:
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.vUgD8OJ9fAMalD3d
       inline=true]</p></li></ul>
   dr:
-    - formula: '5'
+    - formula: ifelse(gte(@attributes.hd.total, 11), 10, 5)
       types:
         - adamantine
   links:

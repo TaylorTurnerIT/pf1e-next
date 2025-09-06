@@ -145,6 +145,9 @@ system:
   dr:
     - formula: '5'
       types:
+        - alchemicalSilver
+    - formula: '5'
+      types:
         - slashing
   eres:
     - formula: '10'

@@ -8,16 +8,13 @@ system:
   acquired: true
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
-    instructions: >-
-      <p>Add extra <strong>ER/DR</strong> as needed in the <strong>Details
-      tab</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br
       /><strong>Simple Template</strong> Yes<br /><strong>Usable with
       Summons</strong> Yes</p><p>Creatures with the resolute template live in
       planes where law is paramount. They can be summoned using spells such as
-      summon monster and planar ally. A resolute creature’s CR increases by +1
-      only if the base creature has 5 or more HD. A resolute creature’s quick
+      summon monster and planar ally. A resolute creature's CR increases by +1
+      only if the base creature has 5 or more HD. A resolute creature's quick
       and rebuild rules are the same.</p><p><strong>Rebuild
       Rules:</strong></p><p><strong>Senses</strong> gains darkvision 60
       ft.;</p><p><strong>Defensive Abilities</strong> gains DR and energy
@@ -30,14 +27,18 @@ system:
       /><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>Resist Acid, Cold, and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/chaotic</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/chaotic</p></td></tr></tbody></table>
+  dr:
+    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5
+      types:
+        - chaotic
   eres:
-    - formula: '5'
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:
         - acid
-    - formula: '5'
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:
         - cold
-    - formula: '5'
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:
         - fire
   links:

@@ -13,17 +13,14 @@ system:
       type: untyped
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
-    instructions: >-
-      <p>Add extra <strong>ER/DR</strong> as needed in the <strong>Details
-      tab</strong>.</p>
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br
       /><strong>Simple Template</strong> Yes<br /><strong>Usable with
       Summons</strong> Yes</p><p>Creatures with the fiendish template live in
       the Lower Planes, such as the Abyss and Hell, but can be summoned using
-      spells such as summon monster and planar ally. A fiendish creature’s CR
+      spells such as summon monster and planar ally. A fiendish creature's CR
       increases by +1 only if the base creature has 5 or more HD. A fiendish
-      creature’s quick and rebuild rules are the same.</p><p><strong>Rebuild
+      creature's quick and rebuild rules are the same.</p><p><strong>Rebuild
       Rules:</strong> <strong>Senses</strong> gains darkvision 60 ft.;
       <strong>Defensive Abilities</strong> gains DR and energy resistance as
       noted on the table; <strong>SR</strong> gains SR equal to new CR +5;
@@ -35,11 +32,15 @@ system:
       /><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>Resist Cold and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/good</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/good</p></td></tr></tbody></table>
+  dr:
+    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5`
+      types:
+        - good
   eres:
-    - formula: '5'
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:
         - cold
-    - formula: '5'
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:
         - fire
   links:
