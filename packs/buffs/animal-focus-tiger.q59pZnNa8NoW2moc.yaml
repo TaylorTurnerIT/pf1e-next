@@ -1,0 +1,29 @@
+_id: q59pZnNa8NoW2moc
+_key: '!items!q59pZnNa8NoW2moc'
+_stats:
+  coreVersion: '13.347'
+folder: iM5HtAkxjhXNsbXW
+img: systems/pf1/icons/races/catfolk.png
+name: Animal Focus (Tiger)
+system:
+  changes:
+    - _id: 13ea3qk6
+      formula: 2 + floor((@item.level - 1) / 7) * 2
+      target: dex
+      type: enh
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>The creature gains a +2 enhancement bonus to Constitution. This bonus
+      increases to +4 at 8th level and +6 at 15th level as per
+      @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  level: 1
+  sources:
+    - id: PZO1129
+      pages: '28'
+  subType: feat
+type: buff

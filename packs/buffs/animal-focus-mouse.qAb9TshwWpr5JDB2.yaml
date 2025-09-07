@@ -1,0 +1,30 @@
+_id: qAb9TshwWpr5JDB2
+_key: '!items!qAb9TshwWpr5JDB2'
+_stats:
+  coreVersion: '13.347'
+folder: iM5HtAkxjhXNsbXW
+img: systems/pf1/icons/races/ratfolk.png
+name: Animal Focus (Mouse)
+system:
+  description:
+    instructions: >-
+      <p>Add
+      @UUID[Compendium.pf1.class-abilities.Item.Cc2eFfhJYlClCGEH]{improved
+      evasion} as supplement on level 12.</p>
+    value: >-
+      <p>The creature gains evasion, as the rogue class feature. At 12th level,
+      this increases to improved evasion, as the rogue advanced talent as per
+      @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  level: null
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak
+  sources:
+    - id: PZO1129
+      pages: '28'
+  subType: feat
+type: buff

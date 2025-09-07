@@ -1,7 +1,7 @@
 _id: 4r83TfLHXrRmXtIn
 _key: '!items!4r83TfLHXrRmXtIn'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Animal Focus
 system:
@@ -76,6 +76,20 @@ system:
       with a range of 10 feet. The range of this sense increases to 20 feet at
       8th level and 30 feet at 15th level. The range doubles if the opponent is
       upwind, and is halved if the opponent is downwind.</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.dHZ25yUwzmosJZbw
+      - uuid: Compendium.pf1.buffs.Item.Mgi0taTxLOPN6y2V
+      - uuid: Compendium.pf1.buffs.Item.rjnMUgUmdMU8pQwa
+      - uuid: Compendium.pf1.buffs.Item.30MZFYjOgu59ZoXj
+      - uuid: Compendium.pf1.buffs.Item.Yr2fjmHuiTy4J6nC
+      - uuid: Compendium.pf1.buffs.Item.uiV6m0dNrQRIXoqQ
+      - uuid: Compendium.pf1.buffs.Item.qAb9TshwWpr5JDB2
+      - uuid: Compendium.pf1.buffs.Item.LR64SMLpzgyMNNcm
+      - uuid: Compendium.pf1.buffs.Item.wm3VB0brsAuhua0V
+      - uuid: Compendium.pf1.buffs.Item.9LKumYEPIbzb1dQB
+      - uuid: Compendium.pf1.buffs.Item.q59pZnNa8NoW2moc
+      - uuid: Compendium.pf1.buffs.Item.mZ63Rbpnk9UCwtWN
   sources:
     - id: PZO1129
       pages: 27-28

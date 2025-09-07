@@ -1,0 +1,36 @@
+_id: dHZ25yUwzmosJZbw
+_key: '!items!dHZ25yUwzmosJZbw'
+_stats:
+  coreVersion: '13.347'
+folder: iM5HtAkxjhXNsbXW
+img: systems/pf1/icons/items/inventory/monster-bat.jpg
+name: Animal Focus (Bat)
+system:
+  changes:
+    - _id: Ts6EWNLg
+      formula: ifelse(lte(@item.level, 8), 30, 60)
+      operator: set
+      target: sensedv
+      type: racial
+    - _id: f3oBke3R
+      formula: if(gte(@item.level, 15), 10)
+      operator: set
+      target: sensebse
+      type: racial
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>The creature gains darkvision to a range of 60 feet. At 8th level, the
+      range increases by 30 feet. At 15th level, the creature also gains
+      blindsense to a range of 10 feet as per
+      @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  level: 1
+  sources:
+    - id: PZO1129
+      pages: '27'
+  subType: feat
+type: buff

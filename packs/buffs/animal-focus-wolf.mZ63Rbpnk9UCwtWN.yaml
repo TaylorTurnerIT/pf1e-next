@@ -1,0 +1,32 @@
+_id: mZ63Rbpnk9UCwtWN
+_key: '!items!mZ63Rbpnk9UCwtWN'
+_stats:
+  coreVersion: '13.347'
+folder: iM5HtAkxjhXNsbXW
+img: systems/pf1/icons/skills/blue_29.jpg
+name: Animal Focus (Wolf)
+system:
+  changes:
+    - _id: SRxddCwP
+      formula: 10 + floor((@item.level - 1) / 7) * 10
+      operator: set
+      target: sensesc
+      type: racial
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>The creature gains the scent ability with a range of 10 feet. The range
+      of this sense increases to 20 feet at 8th level and 30 feet at 15th level.
+      The range doubles if the opponent is upwind, and is halved if the opponent
+      is downwind as per
+      @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  level: 1
+  sources:
+    - id: PZO1129
+      pages: '28'
+  subType: feat
+type: buff
