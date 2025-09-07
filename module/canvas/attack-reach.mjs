@@ -96,15 +96,22 @@ class RangeHighlight {
 
   /**
    * @param {Token} token - The token to calculate the attack reach for
-   * @param {pf1.components.ItemAction} action - The action to calculate the reach for
-   * @param {object} [rollData] - Roll data instance
+   * @param {pf1.components.ItemAction} [action] - The action to calculate the reach for
+   * @param {object} [options] - Additional options
    */
-  constructor(token, action) {
+  constructor(token, action, options) {
     if (!(token instanceof foundry.canvas.placeables.Token)) throw new Error("token must be instance of Token");
-    if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instance of ItemAction");
+
+    // Exit if missing both explicit range and action
+    if (options.max === undefined && options.base === undefined) {
+      if (!(action instanceof pf1.components.ItemAction)) {
+        throw new TypeError("action must be instance of ItemAction");
+      }
+    }
 
     this.token = token;
     this.action = action;
+    this.options = options;
 
     this.grid = canvas.grid;
   }
@@ -138,16 +145,26 @@ class RangeHighlight {
     const action = this.action;
 
     if (rollData) this._rollData = rollData;
-    else this._rollData ??= this.action.getRollData();
+    else this._rollData ??= this.action?.getRollData();
     rollData = this._rollData;
 
     // Prepare some common data
     this._range = {
-      min: pf1.utils.getStandardDistance(action.getRange({ type: "min", rollData }))[0],
-      normal: pf1.utils.getStandardDistance(action.getRange({ type: "single", rollData }))[0],
-      units: action.range.units,
-      maxIncrements: action.range.maxIncrements,
+      min: this.options.min,
+      normal: this.options.base,
+      max: this.options.max,
+      units: this.options.units,
+      maxIncrements: this.options.increments,
     };
+
+    if (action) {
+      this._range.min ??= pf1.utils.getStandardDistance(action.getRange({ type: "min", rollData }))[0];
+      this._range.normal ??= pf1.utils.getStandardDistance(action.getRange({ type: "single", rollData }))[0];
+      this._range.maxIncrements ??= action?.range.maxIncrements ?? 1;
+      this._range.units ??= action?.range.units;
+    }
+
+    this._range.max ??= this._range.normal * this._range.maxIncrements;
 
     this.useReachRule = game.settings.get("pf1", "alternativeReachCornerRule") !== true;
     this.userLimit = game.settings.get("pf1", "performance").reachLimit;
@@ -183,6 +200,7 @@ class GridlessHighlight extends RangeHighlight {
 
   /** @override */
   get isValid() {
+    if (!(this._range.normal > 0)) return false;
     return (this.#rangeStops?.length ?? 0) >= 2;
   }
 
@@ -314,6 +332,7 @@ class SquareGridHighlight extends RangeHighlight {
 
   /** @override */
   get isValid() {
+    if (!(this._range.normal > 0)) return false;
     return !!this.#currentHighlight;
   }
 
@@ -568,7 +587,7 @@ class SquareGridHighlight extends RangeHighlight {
  *
  * @type {RangeHighlight|undefined}
  */
-let attackReachHighlight;
+let _activeHighlight;
 
 /**
  * Calculates and renders the {@link AttackReachHighlight} for a token's attack.
@@ -576,11 +595,11 @@ let attackReachHighlight;
  *
  * @param {Token|TokenDocument} token - The token to calculate the attack reach for
  * @param {pf1.components.ItemAction} action - The action to calculate the reach for
+ * @param {object} [options] - Additional options
  * @throws {Error} - In case the parameters are invalid
  */
-export async function render(token, action) {
+export async function render(token, action, options = {}) {
   if (token instanceof TokenDocument) {
-    if (token.scene !== canvas.scene) return;
     token = token.object;
   }
 
@@ -589,28 +608,23 @@ export async function render(token, action) {
   // Check scene
   const tokenDoc = token?.document;
   if (tokenDoc?.parent !== canvas.scene) {
-    console.debug("PF1 | Reach Highlight | Unassociated scene viewed.");
-    return; // Don't bother with unviewed scene
+    return void console.debug("PF1 | Reach Highlight | Unassociated scene viewed.");
   }
 
-  if (!(action instanceof pf1.components.ItemAction)) throw new Error("action must be instanceof ItemAction");
-
-  if (!action.hasRange) return;
-
   // Clear previous highlight
-  clear();
+  pf1.canvas.attackReach.clear();
 
   const cls = getHighlightClass(token);
   /** @type {RangeHighlight} */
-  const highlight = new cls(token, action);
+  const highlight = new cls(token, action, options);
 
   await highlight.calculate();
 
-  // If a highlight could be created, make it the current highlight and render it
-  if (!highlight.isValid) return;
+  // Check if this highlight can be created
+  if (!highlight.isValid) return void highlight.dispose();
 
-  attackReachHighlight = highlight;
-
+  // Make current and render
+  _activeHighlight = highlight;
   await highlight.render();
 }
 
@@ -644,8 +658,8 @@ export function getHighlightClass(token) {
  * Clear active highlight
  */
 export function clear() {
-  attackReachHighlight?.dispose();
-  attackReachHighlight = undefined;
+  _activeHighlight?.dispose();
+  _activeHighlight = undefined;
 }
 
 /**
@@ -685,19 +699,30 @@ export function addMessageListeners(html) {
 const _onPointerEnter = (event) => {
   if (game.settings.get("pf1", "performance").reachLimit < 10) return;
 
-  const reachElement = event.currentTarget;
-  const card = reachElement.closest(".chat-card");
-  const { tokenUuid, actionId, itemId } = card.dataset;
-  if (!(itemId && actionId && tokenUuid)) return;
+  const elem = event.target;
 
-  const token = fromUuidSync(tokenUuid);
-  if (!token) return;
+  const msgId = event.target.closest(".chat-message[data-message-id]").dataset.messageId;
+  const msg = game.messages.get(msgId);
 
-  const item = token.actor.allItems.find((item) => item.id === itemId);
-  const action = item?.actions.get(actionId);
-  if (!action) return;
+  const action = msg.actionSource;
 
-  render(token, action);
+  const { scene: sceneId, token: tokenId } = msg.speaker;
+  const actor = ChatMessage.implementation.getSpeakerActor(msg.speaker);
+  const token = actor.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId);
+
+  if (!token) return void console.debug("PF1 | Origin token not found for range highlight.");
+
+  // Extract explicit range information
+  let { rangeMin: min, rangeMax: max, rangeBase: base, units, increments } = elem.dataset;
+  if (min !== undefined) min = parseInt(min);
+  if (max !== undefined) max = parseInt(max);
+  if (base !== undefined) base = parseInt(base);
+  if (increments !== undefined) increments = parseInt(increments);
+
+  if (!action && max === undefined && base === undefined)
+    return void console.debug("PF1 | Range information missing for range highlight.");
+
+  pf1.canvas.attackReach.render(token, action, { min, max, base, units, increments });
 };
 
 /**

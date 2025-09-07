@@ -20,7 +20,9 @@
 </div>
 
 {{#if range}}
-<div class="card-range gm-sensitive" data-range="{{range}}"
+<div class="card-range gm-sensitive"
+  data-range-min="{{range.min}}" data-range-base="{{range.single}}" data-range-max="{{range.max}}"
+  data-increments="{{range.increments}}" data-units="{{range.units}}"
   {{#if rangeFormula}}data-tooltip-text="{{rangeFormula}}"{{/if}}>
   {{rangeLabel}}
 </div>

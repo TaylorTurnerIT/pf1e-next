@@ -1263,9 +1263,20 @@ export class ActionUse {
 
     // Add range info
     {
-      const range = this.shared.action.getRange({ type: "max", rollData: this.shared.rollData });
-      if (range != null) {
-        this.shared.templateData.range = range;
+      const maxRange = this.shared.action.getRange({ type: "max", rollData: this.shared.rollData });
+      if (maxRange > 0) {
+        const single = this.shared.action.getRange({ type: "single", rollData: this.shared.rollData });
+        const minRange = this.shared.action.getRange({ type: "min", rollData });
+        // Record ranges in grid cells
+        // TODO: Record this in the system data instead
+        this.shared.templateData.range = {
+          single: pf1.utils.getStandardDistance(single)[0],
+          max: pf1.utils.getStandardDistance(maxRange)[0],
+          min: pf1.utils.getStandardDistance(minRange)[0],
+          increments: this.action.range.maxIncrements,
+          units: this.action.range.units,
+        };
+
         const usystem = pf1.utils.getDistanceSystem();
         const isMetric = usystem === "metric";
         const units = isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
@@ -1273,13 +1284,13 @@ export class ActionUse {
         const rangeUnits = this.shared.action.range.units;
         if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
           this.shared.templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
-          this.shared.templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: range, units })})`;
+          this.shared.templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: maxRange, units })})`;
           this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", {
             distance: this.shared.templateData.rangeLabel,
             units: "", // HACK
           });
         } else {
-          this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: range, units });
+          this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: maxRange, units });
         }
       }
     }
