@@ -177,8 +177,9 @@ export class ActionUse {
    * @returns {Promise<AttackDialogResult|null>} - Attack dialog result or null if cancelled.
    */
   createAttackDialog() {
-    const dialog = new pf1.applications.AttackDialog(this);
-    return dialog.show();
+    const app = new pf1.applications.AttackDialog(this);
+    app.render(true);
+    return app.promise;
   }
 
   /**
@@ -1760,7 +1761,10 @@ export class ActionUse {
     if (!skipDialog) {
       form = await this.createAttackDialog();
       // Stop if result is not an object (i.e. when closed is clicked on the dialog)
-      if (!form) return;
+      if (!form) {
+        console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
+        return;
+      }
     }
 
     // Save form data in case modules want to reference it later
@@ -1825,7 +1829,10 @@ export class ActionUse {
 
     // Prompt measure template
     const measureResult = await this.promptMeasureTemplates();
-    if (!measureResult) return; // Action was cancelled
+    if (!measureResult) {
+      console.debug('PF1 | Action "%s (%s)" cancelled during template placement.', this.item.name, this.action.name);
+      return; // Action was cancelled
+    }
 
     await this.getTargets();
 
@@ -1842,6 +1849,7 @@ export class ActionUse {
         "MeasuredTemplate",
         this.shared.templates.map((m) => m.id)
       );
+      console.debug('PF1 | Action "%s (%s)" cancelled in pre-action use hook.', this.item.name, this.action.name);
       return;
     }
 
@@ -1852,6 +1860,7 @@ export class ActionUse {
         "MeasuredTemplate",
         this.shared.templates.map((m) => m.id)
       );
+      console.debug('PF1 | Action "%s (%s)" cancelled by script call.', this.item.name, this.action.name);
       return;
     }
 
@@ -1904,6 +1913,7 @@ export class ActionUse {
 
     Hooks.callAll("pf1PostActionUse", this, this.shared.message ?? null);
 
+    console.debug('PF1 | Action "%s (%s)" completed.', this.item.name, this.action.name);
     return this;
   }
 }

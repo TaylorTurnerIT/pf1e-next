@@ -3,6 +3,9 @@ import { RollPF } from "@dice/roll.mjs";
 
 export class AttackDialog extends Application {
   #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
 
   /**
    * @param {pf1.actionUse.ActionUse} actionUse
@@ -509,6 +512,7 @@ export class AttackDialog extends Application {
     form.fullAttack = fullAttack;
 
     this.#resolvers.resolve(form);
+
     this.close();
   }
 
@@ -516,6 +520,7 @@ export class AttackDialog extends Application {
     delete this.item?.actor?.apps[this.appId];
 
     this.#resolvers.resolve(null);
+
     return super.close(options);
   }
 
