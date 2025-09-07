@@ -2425,6 +2425,43 @@ export class ActorPF extends ActorBasePF {
     atkData.activation.unchained ??= {};
     atkData.activation.unchained.type = "attack";
 
+    // deepClone to avoid dataModel taking ownership of the data
+    let actions = [new pf1.components.ItemAction(foundry.utils.deepClone(atkData)).toObject()];
+
+    // Adding Combat Maneuvers as item actions
+    if (maneuver === true) {
+      const parsedCombatManeuvers = pf1.registry.combatManeuvers.map((combatManeuver) => {
+        return new pf1.components.ItemAction({
+          ...foundry.utils.deepClone(atkData),
+          name: combatManeuver.name,
+          img: combatManeuver.img,
+          activation: combatManeuver.activation,
+          maneuverType: combatManeuver._id,
+        });
+      });
+      const collator = pf1.utils.i18n.sortCollator;
+      parsedCombatManeuvers.sort((a, b) => collator.compare(a.name, b.name));
+
+      actions = [
+        new pf1.components.ItemAction({
+          ...foundry.utils.deepClone(atkData),
+          name: game.i18n.localize("PF1.Rolls.Action.Plain"),
+        }),
+        ...parsedCombatManeuvers,
+      ];
+    } else if (pf1.registry.combatManeuvers.has(maneuver)) {
+      const maneuverEntry = pf1.registry.combatManeuvers.get(maneuver);
+      actions = [
+        new pf1.components.ItemAction({
+          ...foundry.utils.deepClone(atkData),
+          name: maneuverEntry.name,
+          img: maneuverEntry.img,
+          activation: maneuverEntry.activation,
+          maneuverType: maneuverEntry._id,
+        }),
+      ];
+    }
+
     // Generate temporary item
     /** @type {pf1.documents.item.ItemAttackPF} */
     const atk = new Item.implementation(
@@ -2432,7 +2469,7 @@ export class ActorPF extends ActorBasePF {
         type: "attack",
         name: !maneuver ? game.i18n.localize("TYPES.Item.weapon") : game.i18n.localize("PF1.CMBAbbr"),
         system: {
-          actions: [new pf1.components.ItemAction(atkData).toObject()],
+          actions,
         },
       },
       { parent: this }

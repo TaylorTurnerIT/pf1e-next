@@ -11,6 +11,7 @@ People and credits are listed in no particular order.
 - [Battle Gear](https://game-icons.net/1x1/lorc/battle-gear.html)
 - [Bleed](https://game-icons.net/1x1/lorc/bleeding-wound.html)
 - [Brain](https://game-icons.net/1x1/lorc/brain.html)
+- [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
 - [Cowering](https://game-icons.net/1x1/lorc/screaming.html)
 - [Dazzled](https://game-icons.net/1x1/lorc/laser-sparks.html)
 - [Divert](https://game-icons.net/1x1/lorc/divert.html)
@@ -22,6 +23,7 @@ People and credits are listed in no particular order.
 - [Hazard Sign](https://game-icons.net/1x1/lorc/hazard-sign.html)
 - [Heart Inside](https://game-icons.net/1x1/lorc/heart-inside.html)
 - [Helpless](https://game-icons.net/1x1/lorc/imprisoned.html)
+- [Hourglass](https://game-icons.net/1x1/lorc/empty-hourglass.html)
 - [Incorporeal](https://game-icons.net/1x1/lorc/ghost-ally.html)
 - [Magic Palm](https://game-icons.net/1x1/lorc/magic-palm.html)
 - [Magic Swirl](https://game-icons.net/1x1/lorc/magic-swirl.html)
@@ -30,11 +32,11 @@ People and credits are listed in no particular order.
 - [Punch Blast](https://game-icons.net/1x1/lorc/punch-blast.html)
 - [Magnifying Glass](https://game-icons.net/1x1/lorc/magnifying-glass.html)
 - [Quill and Ink](https://game-icons.net/1x1/lorc/quill-ink.html)
+- [Range](https://game-icons.net/1x1/lorc/arrow-dunk.html)
 - [Shaken](https://game-icons.net/1x1/lorc/suspicious.html)
 - [Staggered](https://game-icons.net/1x1/lorc/two-shadows.html)
-- [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
-- [Hourglass](https://game-icons.net/1x1/lorc/empty-hourglass.html)
-- [Range](https://game-icons.net/1x1/lorc/arrow-dunk.html)
+- [Steal](https://game-icons.net/1x1/lorc/snatch.html)
+- [Sunder](https://game-icons.net/1x1/lorc/shattered-sword.html)
 
 #### Cathelineau's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
@@ -42,8 +44,10 @@ People and credits are listed in no particular order.
 
 #### Delapouite's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
+- [Bull Rush](https://game-icons.net/1x1/delapouite/shield-bash.html)
 - [Coins](https://game-icons.net/1x1/delapouite/coins.html)
 - [Confused](https://game-icons.net/1x1/delapouite/misdirection.html)
+- [Dirty Trick](https://game-icons.net/1x1/delapouite/achilles-heel.html)
 - [Expense](https://game-icons.net/1x1/delapouite/expense.html)
 - [Grappled](https://game-icons.net/1x1/delapouite/daemon-pull.html)
 - [Info](https://game-icons.net/1x1/delapouite/info.html)
@@ -61,10 +65,12 @@ People and credits are listed in no particular order.
 #### sbed's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
 - [Battery Pack](https://game-icons.net/1x1/sbed/battery-pack.html)
+- [Reposition](https://game-icons.net/1x1/sbed/expander.html)
 
 #### Skoll's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
 - [Dazed](https://game-icons.net/1x1/skoll/knockout.html)
+- [Disarm](https://game-icons.net/1x1/skoll/drop-weapon.html)
 
 #### tw-dnd's icons ([GPL3](https://www.gnu.org/licenses/gpl-3.0.en.html))
 

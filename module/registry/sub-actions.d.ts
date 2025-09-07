@@ -32,10 +32,7 @@ declare module "./sub-actions.mjs" {
     };
   }
 
-  interface SkillAction extends SubAction {
-    /**
-     * The Skill ID for the sub-action.
-     */
-    action: keyof typeof pf1.config.skills;
-  }
+  interface CombatManeuver extends SubAction {}
+
+  interface SkillAction extends SubAction {}
 }
