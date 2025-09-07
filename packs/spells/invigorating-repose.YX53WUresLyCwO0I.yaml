@@ -1,7 +1,7 @@
 _id: YX53WUresLyCwO0I
 _key: '!items!YX53WUresLyCwO0I'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Invigorating Repose
@@ -26,14 +26,14 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Magrim</strong>. Further
+      details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Magrim</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>This spell enhances your spells that bring the dead
-      back to life. If you cast
-      @UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{raise dead}, the target
-      creature is restored to full hit points. If you cast
+      <p>This spell enhances your spells that bring the dead back to life. If
+      you cast @UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{raise dead}, the
+      target creature is restored to full hit points. If you cast
       @UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]{breath of life}, that spell
       can revive a dead target as long as you cast it within a number of rounds
       equal to half your caster level, and the healing effect is treated as if

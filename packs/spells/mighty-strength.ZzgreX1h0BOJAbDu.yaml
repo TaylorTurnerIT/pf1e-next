@@ -1,7 +1,7 @@
 _id: ZzgreX1h0BOJAbDu
 _key: '!items!ZzgreX1h0BOJAbDu'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Mighty Strength
@@ -26,13 +26,13 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Trudd</strong>. Further
+      details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Trudd</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>As
-      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bulls's strength}, except it
-      grants a +8 enhancement bonus to Strength.</p>
+      <p>As @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bulls's strength},
+      except it grants a +8 enhancement bonus to Strength.</p>
   learnedAt:
     class:
       cleric: 4

@@ -1,7 +1,7 @@
 _id: 1AziQ5GV7j1CnEFw
 _key: '!items!1AziQ5GV7j1CnEFw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Watchful Eye
@@ -31,14 +31,14 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Folgrit</strong>.
+      Further details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Folgrit</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>This spell emulates Folgrit’s motherly protection. It
-      functions as @UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield Other},
-      except as noted above, and you must maintain line of effect to the
-      target.</p>
+      <p>This spell emulates Folgrit’s motherly protection. It functions as
+      @UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield Other}, except as
+      noted above, and you must maintain line of effect to the target.</p>
   learnedAt:
     class:
       cleric: 1

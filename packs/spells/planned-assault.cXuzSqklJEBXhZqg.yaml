@@ -1,7 +1,7 @@
 _id: cXuzSqklJEBXhZqg
 _key: '!items!cXuzSqklJEBXhZqg'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Planned Assault
@@ -28,21 +28,22 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Angradd</strong>.
+      Further details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Angradd</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>This spell increases the effectiveness of a planned
-      action. If the targets spend at least 1 minute studying a situation, they
-      receive bonuses to their first actions in response to the situation. All
-      targets must declare in advance what their intended actions are. If they
-      perform those actions, they receive a +2 sacred bonus to AC, saving
-      throws, and checks for the first round. This bonus increases to +4 at 10th
-      level and +6 at 15th level.</p><p>For example, the PCs discover a camp of
-      orcs; the PC cleric casts <em>planned assault</em>, the group spends 1
-      minute analyzing the layout of the camp, and then declares its actions. As
-      long as the PCs stick to the plan, they gain a +2 morale bonus to AC,
-      saving throws, and all actions for the first round.</p>
+      <p>This spell increases the effectiveness of a planned action. If the
+      targets spend at least 1 minute studying a situation, they receive bonuses
+      to their first actions in response to the situation. All targets must
+      declare in advance what their intended actions are. If they perform those
+      actions, they receive a +2 sacred bonus to AC, saving throws, and checks
+      for the first round. This bonus increases to +4 at 10th level and +6 at
+      15th level.</p><p>For example, the PCs discover a camp of orcs; the PC
+      cleric casts <em>planned assault</em>, the group spends 1 minute analyzing
+      the layout of the camp, and then declares its actions. As long as the PCs
+      stick to the plan, they gain a +2 morale bonus to AC, saving throws, and
+      all actions for the first round.</p>
   learnedAt:
     class:
       cleric: 3

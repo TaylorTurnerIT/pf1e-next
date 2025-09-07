@@ -1,7 +1,7 @@
 _id: 4nqhjbhtb3cdk4oq
 _key: '!items!4nqhjbhtb3cdk4oq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Scoop
@@ -25,6 +25,12 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>This is a rare cantrip. Spellcasters that gain access to all 0-level
+      spells at 1st level do not gain access to rare cantrips. A spellcaster
+      gains access to rare cantrips only by uncovering their secrets in some
+      other way. Some are guarded by jealous mages, while others are lost in
+      missing libraries or molder on forgotten scrolls.</p>
     value: >-
       <p>You will a small vessel of force into existence. As a move action, you
       can direct the container up to 15 feet per round in any direction, though
@@ -33,12 +39,7 @@ system:
       as a move action. The vessel holds up to 1 pint of liquid or small
       objects, weighing up to 5 pounds. You can also gather up a pint of liquid
       or small objects spread cross a surface with 1 minute of careful
-      concentration.</p><p>Editor's note: The following spells are different
-      from your standard cantrips. They are rare cantrips. Spellcasters that
-      gain access to all 0-level spells at 1st level do not gain access to rare
-      cantrips. A spellcaster gains access to rare cantrips only by uncovering
-      their secrets in some other way. Some are guarded by jealous mages, while
-      others are lost in missing libraries or molder on forgotten scrolls.</p>
+      concentration.</p>
   descriptors:
     - force
   learnedAt:
@@ -49,10 +50,11 @@ system:
   level: 0
   school: evo
   sources:
-    - date: '2011-05-24'
-      name: Paizo Blog - Ultimate Cantrips
-      pages: ''
+    - release: '2011-05-24'
+      title: Ultimate Cantrips
       url: https://paizo.com/community/blog/v5748dyo5lc7e&page=2?Ultimate-Cantrips
+  tags:
+    - Rare Cantrip
   uses:
     autoDeductChargesCost: '0'
 type: spell

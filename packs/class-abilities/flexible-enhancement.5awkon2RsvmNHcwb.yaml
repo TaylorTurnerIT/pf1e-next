@@ -1,7 +1,7 @@
 _id: 5awkon2RsvmNHcwb
 _key: '!items!5awkon2RsvmNHcwb'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/nature/root-vine-entangle-foot-green.webp
 name: Flexible Enhancement
 system:
@@ -12,6 +12,7 @@ system:
       target: dex
       type: enh
   description:
+    instructions: <p>Select corresponding ability score in changes tab.</p>
     value: >-
       <p>A master of the wood element is able to bend like bamboo when stressed
       and snap back into place. You gain a +1 enhancement bonus to your
@@ -19,8 +20,7 @@ system:
       +1 for every five wizard levels you possess to a maximum of +5 at 20th
       level. You can change this bonus to a new ability score when you prepare
       spells. At 20th level, this bonus applies to two of these ability scores
-      of your choice.</p><p><em>Editor's note: select corresponding ability
-      score in changes tab</em></p>
+      of your choice.</p>
   sources:
     - id: PZO1117
       pages: '88'

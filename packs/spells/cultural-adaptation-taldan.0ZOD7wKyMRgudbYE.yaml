@@ -1,7 +1,7 @@
 _id: 0ZOD7wKyMRgudbYE
 _key: '!items!0ZOD7wKyMRgudbYE'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: eZeI98zuA6EzppaG
 img: icons/skills/social/diplomacy-unity-alliance.webp
 name: Cultural Adaptation (Taldan)
@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>Further setting information of the spell can be found in
+      @Source[PZO9417]</p>
     value: >-
       <p>When casting this spell, you must concentrate on the culture to which
       you wish to adapt. If you speak the native language of the culture in
@@ -42,9 +45,7 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW]{Disguise}
       checks made to pass yourself off as a member of the culture. Additionally,
       the DCs of enchantment (charm) spells you cast against natives of the
-      culture to which you are attuned increase by +1.</p><p><em>Editor's
-      Note:</em> Further setting information of the spell can be found in
-      <em>Pathfinder Companion: Humans of Golarion.</em></p>
+      culture to which you are attuned increase by +1.</p>
   learnedAt:
     class:
       arcanist: 1

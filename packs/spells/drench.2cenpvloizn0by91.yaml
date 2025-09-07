@@ -1,7 +1,7 @@
 _id: 2cenpvloizn0by91
 _key: '!items!2cenpvloizn0by91'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Drench
@@ -29,6 +29,12 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>This is a rare cantrip. Spellcasters that gain access to all 0-level
+      spells at 1st level do not gain access to rare cantrips. A spellcaster
+      gains access to rare cantrips only by uncovering their secrets in some
+      other way. Some are guarded by jealous mages, while others are lost in
+      missing libraries or molder on forgotten scrolls.</p>
     value: >-
       <p>A sudden downpour soaks the target creature or object. The rain follows
       the subject up to the range of the spell, soaking the target with water.
@@ -45,12 +51,13 @@ system:
   level: 0
   school: con
   sources:
-    - date: '2011-05-24'
-      name: Paizo Blog - Ultimate Cantrips
-      pages: ''
+    - release: '2011-05-24'
+      title: Ultimate Cantrips
       url: https://paizo.com/community/blog/v5748dyo5lc7e&page=2?Ultimate-Cantrips
   subschool:
     - creation
+  tags:
+    - Rare Cantrip
   uses:
     autoDeductChargesCost: '0'
 type: spell

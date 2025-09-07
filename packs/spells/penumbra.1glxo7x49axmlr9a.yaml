@@ -1,7 +1,7 @@
 _id: 1glxo7x49axmlr9a
 _key: '!items!1glxo7x49axmlr9a'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Penumbra
@@ -32,6 +32,12 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>This is a rare cantrip. Spellcasters that gain access to all 0-level
+      spells at 1st level do not gain access to rare cantrips. A spellcaster
+      gains access to rare cantrips only by uncovering their secrets in some
+      other way. Some are guarded by jealous mages, while others are lost in
+      missing libraries or molder on forgotten scrolls.</p>
     value: >-
       <p>This spell keeps the creature or object touched slightly in shadow. The
       target of this spell does not suffer any penalties or blindness caused by
@@ -51,10 +57,11 @@ system:
     value: a bit of soot
   school: evo
   sources:
-    - date: '2011-05-24'
-      name: Paizo Blog - Ultimate Cantrips
-      pages: ''
+    - release: '2011-05-24'
+      title: Ultimate Cantrips
       url: https://paizo.com/community/blog/v5748dyo5lc7e&page=2?Ultimate-Cantrips
+  tags:
+    - Rare Cantrip
   uses:
     autoDeductChargesCost: '0'
 type: spell

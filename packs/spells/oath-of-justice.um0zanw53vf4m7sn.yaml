@@ -1,7 +1,7 @@
 _id: um0zanw53vf4m7sn
 _key: '!items!um0zanw53vf4m7sn'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Oath of Justice
@@ -26,13 +26,14 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Kols</strong>. Further
+      details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Kols</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>This spell seals a solemn vow between two creatures.
-      When this spell is cast, the targets must clasp hands and swear their oath
-      in Kols's name. The spell functions like
+      <p>This spell seals a solemn vow between two creatures. When this spell is
+      cast, the targets must clasp hands and swear their oath in Kols's name.
+      The spell functions like
       @UUID[Compendium.pf1.spells.3jaumkutti1ytulq]{mark of justice}, except as
       noted above and rather than being cursed, the oath-breaker gains a mark on
       the face indicating to all dwarves who see it that the target has broken a

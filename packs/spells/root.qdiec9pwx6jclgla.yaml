@@ -1,7 +1,7 @@
 _id: qdiec9pwx6jclgla
 _key: '!items!qdiec9pwx6jclgla'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Root
@@ -32,6 +32,12 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>This is a rare cantrip. Spellcasters that gain access to all 0-level
+      spells at 1st level do not gain access to rare cantrips. A spellcaster
+      gains access to rare cantrips only by uncovering their secrets in some
+      other way. Some are guarded by jealous mages, while others are lost in
+      missing libraries or molder on forgotten scrolls.</p>
     value: >-
       <p>This spell strengthens the subject's connection to the ground below,
       bolstering its defense against combat maneuvers. It gains a +2 insight
@@ -50,10 +56,11 @@ system:
     value: a pinch of dirt
   school: trs
   sources:
-    - date: '2011-05-24'
-      name: Paizo Blog - Ultimate Cantrips
-      pages: ''
+    - release: '2011-05-24'
+      title: Ultimate Cantrips
       url: https://paizo.com/community/blog/v5748dyo5lc7e&page=2?Ultimate-Cantrips
+  tags:
+    - Rare Cantrip
   uses:
     autoDeductChargesCost: '0'
 type: spell

@@ -1,7 +1,7 @@
 _id: itkmjn8rlkbs63dw
 _key: '!items!itkmjn8rlkbs63dw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/lightning/projectile-orb-blue.webp
 name: Jolt
@@ -32,6 +32,12 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>This is a rare cantrip. Spellcasters that gain access to all 0-level
+      spells at 1st level do not gain access to rare cantrips. A spellcaster
+      gains access to rare cantrips only by uncovering their secrets in some
+      other way. Some are guarded by jealous mages, while others are lost in
+      missing libraries or molder on forgotten scrolls.</p>
     value: >-
       <p>You cause a spark of electricity to strike the target with a successful
       ranged touch attack. The spell deals 1d3 points of electricity damage.</p>
@@ -45,11 +51,12 @@ system:
   level: 0
   school: trs
   sources:
-    - date: '2011-05-24'
-      name: Paizo Blog - Ultimate Cantrips
-      pages: ''
+    - release: '2011-05-24'
+      title: Ultimate Cantrips
       url: https://paizo.com/community/blog/v5748dyo5lc7e&page=2?Ultimate-Cantrips
   sr: false
+  tags:
+    - Rare Cantrip
   uses:
     autoDeductChargesCost: '0'
 type: spell

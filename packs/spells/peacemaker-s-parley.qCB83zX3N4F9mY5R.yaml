@@ -1,7 +1,7 @@
 _id: qCB83zX3N4F9mY5R
 _key: '!items!qCB83zX3N4F9mY5R'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Peacemaker’s Parley
@@ -29,17 +29,17 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Grundinnar</strong>.
+      Further details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Grundinnar</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>You can attempt to influence unfriendly or hostile
-      creatures, altering their attitudes toward you. After casting, make a
-      Diplomacy check against the creatures as a free action; you gain a +2
-      sacred bonus on this check against creatures that failed their saves
-      against the spell. Even if you favorably manipulate the attitude of the
-      affected targets, they quickly revert to their previous attitude if
-      threatened or treated poorly.</p>
+      <p>You can attempt to influence unfriendly or hostile creatures, altering
+      their attitudes toward you. After casting, make a Diplomacy check against
+      the creatures as a free action; you gain a +2 sacred bonus on this check
+      against creatures that failed their saves against the spell. Even if you
+      favorably manipulate the attitude of the affected targets, they quickly
+      revert to their previous attitude if threatened or treated poorly.</p>
   learnedAt:
     class:
       cleric: 2

@@ -1,7 +1,7 @@
 _id: HYi184FA3Iuw7db0
 _key: '!items!HYi184FA3Iuw7db0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/commodities/treasure/statue-bust-stone-grey.webp
 name: Dwarven Veil
@@ -30,15 +30,16 @@ system:
     somatic: true
     verbal: true
   description:
+    instructions: >-
+      <p>In order to prepare this spell, the caster must spend an hour
+      performing a ritual in which he beseeches <strong>Bolka</strong>. Further
+      details can be found in @Source[PZO9408].</p>
     value: >-
-      <p><em>Editor's Note:</em> In order to prepare this spell, the caster must
-      spend an hour performing a ritual in which he beseeches <b>Bolka</b>.
-      Further details can be found in <em>Pathfinder Companion: Dwarves of
-      Golarion.</em></p><p>This spell enhances the target’s dwarven or
-      dwarf-like qualities, making it appear more attractive, personable, and
-      worthy of respect and admiration by dwarves. The target is still
-      recognizable as itself. The target gains a +2 circumstance bonus to checks
-      to influence dwarves (such as Diplomacy, Intimidate, and so on).</p>
+      <p>This spell enhances the target’s dwarven or dwarf-like qualities,
+      making it appear more attractive, personable, and worthy of respect and
+      admiration by dwarves. The target is still recognizable as itself. The
+      target gains a +2 circumstance bonus to checks to influence dwarves (such
+      as Diplomacy, Intimidate, and so on).</p>
   learnedAt:
     class:
       cleric: 2
