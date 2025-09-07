@@ -3220,6 +3220,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       flat: target.dataset.flat === "true",
       fields: target.dataset.fields,
       dtypes: target.dataset.dtypes,
+      choicesIdentifier: target.dataset.choices,
     };
 
     let app = Object.values(foundry.applications.instances).find(

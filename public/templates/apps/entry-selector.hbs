@@ -26,6 +26,15 @@
       </thead>
     {{/if}}
     <tbody>
+    <datalist id="entry-selector-options-{{@root.id}}">
+      {{#each @root.choices}}
+        {{#if @root.optionsIsArray}}
+          <option value="{{this}}">{{this}}</option>
+        {{else}}
+          <option value="{{@key}}">{{this}}</option>
+        {{/if}}
+      {{/each}}
+    </datalist>
     {{#each entries as |entry index|}}
       <tr class="entry" data-drop="true" data-index="{{index}}">
         <td class="drag-control" {{#if @root.editable}}data-drag="true"{{/if}}>
@@ -35,13 +44,13 @@
         </td>
         {{#if @root.isFlat}}
           <td>
-            <input type="{{input}}" class="textarea" data-index="{{index}}"
+            <input type="{{input}}" list="entry-selector-options-{{@root.id}}" data-index="{{index}}"
                    value="{{value}}" data-dtype="{{dtype}}" name="{{index}}">
           </td>
         {{else}}
           {{#each entry}}
             <td>
-              <input type="{{input}}" class="textarea" data-index="{{@key}}"
+              <input type="{{input}}" list="entry-selector-options-{{@root.id}}" data-index="{{@key}}"
                 value="{{value}}" data-dtype="{{dtype}}" name="{{index}}-{{@key}}">
             </td>
           {{/each}}

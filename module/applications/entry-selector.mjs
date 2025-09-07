@@ -20,6 +20,16 @@ export class EntrySelector extends AbstractListSelector {
     },
   };
 
+  /**
+   * The options for the datalist element.
+   *
+   * @type {Array<string, string> | Record<string, string> | undefined}
+   */
+  choices;
+
+  /**
+   * @param {Partial<EntrySelectorOptions>} options
+   */
   constructor(options) {
     super(options);
 
@@ -61,6 +71,65 @@ export class EntrySelector extends AbstractListSelector {
     return options;
   }
 
+  /**
+   * Parses the data to populate the datalist options.
+   *
+   * @see https://developer.mozilla.org/docs/Web/HTML/Element/datalist
+   *
+   * @returns {Promise<Array<string, string> | Record<string, string>>}
+   */
+  async _initializeSelectorOptions() {
+    if (!this.options.choicesIdentifier || this.options.choices) {
+      return this.options.choices ?? [];
+    }
+
+    /**
+     * List of packs based on the Document type
+     *
+     * @type {CompendiumCollection[]}
+     */
+    const packs = game.packs.filter((p) => p.metadata.type === this.document.documentName);
+
+    const documents = [];
+
+    for (const pack of packs) {
+      const packDocuments = await pack.getIndex({ fields: ["system.subType", this.options.choicesIdentifier] });
+
+      /**
+       * Some documents such as {@link pf1.documents.item.ItemFeatPF} rely on the item.type to set the subType
+       * so we need to check whether the subType exists on the document and match it.
+       *
+       * The function {@link pf1.utils.isItemSameSubGroup} does not support index entries so this function is
+       * necessary.
+       *
+       * @param {Document} document - The document to check.
+       * @returns {boolean} Whether the document has a matching subType
+       */
+      const documentSubTypeMatch = (document) => {
+        const subType = document.system.subType || game.model[document.documentName]?.[document.type]?.system?.subType;
+        if (!subType) return true;
+        return this.document.system.subType === subType;
+      };
+
+      documents.push(
+        ...packDocuments.filter((document) => document.type === this.document.type && documentSubTypeMatch(document))
+      );
+    }
+
+    const optionsSet = new Set();
+    for (const document of documents) {
+      const documentOptions = foundry.utils.getProperty(document, this.options.choicesIdentifier);
+      if (documentOptions) {
+        for (const o of documentOptions) optionsSet.add(o);
+      }
+    }
+
+    const isArray = !optionsSet.some((o) => Array.isArray(o));
+    if (isArray) return Array.from(optionsSet).sort();
+
+    return Array.from(optionsSet).reduce((acc, cur) => ({ ...acc, ...cur }), {});
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -90,6 +159,12 @@ export class EntrySelector extends AbstractListSelector {
 
   /* -------------------------------------------- */
 
+  /** @inheritdoc */
+  async _preRender(context, options) {
+    await super._preRender(context, options);
+    if (!this.choices) this.choices = await this._initializeSelectorOptions();
+  }
+
   /**
    * @inheritDoc
    * @protected
@@ -118,6 +193,9 @@ export class EntrySelector extends AbstractListSelector {
       rv.entries = entries;
       rv.isFlat = this.isFlat;
       rv.isBoolean = this.isBoolean;
+      rv.choices = this.choices;
+      rv.optionsIsArray = Array.isArray(this.choices);
+      rv.id = this.id;
     }
 
     return rv;
