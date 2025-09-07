@@ -1024,7 +1024,7 @@ export class BaseCharacterPF extends ActorPF {
         target: "ac",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
-        priority: -1000,
+        priority: -1_000,
       }),
       // Stealth skill
       new pf1.components.ItemChange({
@@ -1032,7 +1032,7 @@ export class BaseCharacterPF extends ActorPF {
         target: "skill.ste",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
-        priority: -1000,
+        priority: -1_000,
       }),
       // Fly skill
       new pf1.components.ItemChange({
@@ -1040,7 +1040,7 @@ export class BaseCharacterPF extends ActorPF {
         target: "skill.fly",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
-        priority: -1000,
+        priority: -1_000,
       }),
       // CMD
       new pf1.components.ItemChange({
@@ -1048,7 +1048,7 @@ export class BaseCharacterPF extends ActorPF {
         target: "cmd",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
-        priority: -1000,
+        priority: -1_000,
       })
     );
 

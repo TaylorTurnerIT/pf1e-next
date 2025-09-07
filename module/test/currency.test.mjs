@@ -4,14 +4,14 @@ const mergings = [
 ];
 
 const conversions = [
-  [1234, "cp", { cp: 1_234 }],
-  [1234, "sp", { sp: 123, cp: 4 }],
-  [6304, "pp", { pp: 6, gp: 3, cp: 4 }],
+  [1_234, "cp", { cp: 1_234 }],
+  [1_234, "sp", { sp: 123, cp: 4 }],
+  [6_304, "pp", { pp: 6, gp: 3, cp: 4 }],
 ];
 
 const splits = [
-  [1234, { gp: 12, sp: 3, cp: 4 }],
-  [43218, { gp: 432, sp: 1, cp: 8 }],
+  [1_234, { gp: 12, sp: 3, cp: 4 }],
+  [43_218, { gp: 432, sp: 1, cp: 8 }],
 ];
 
 // Pretty print simple object
@@ -67,7 +67,7 @@ export function registerCurrencyTests() {
       describe("actor", function () {
         it("base rates", () => {
           const baseCp = actor.getTotalCurrency();
-          expect(baseCp).to.equal(10770);
+          expect(baseCp).to.equal(10_770);
 
           const baseGp = actor.getTotalCurrency({ inLowestDenomination: false });
           expect(baseGp).to.equal(107.7);

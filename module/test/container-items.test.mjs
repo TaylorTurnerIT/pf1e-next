@@ -207,8 +207,8 @@ export const registerContainerItemTests = () => {
             it("should have the correct value", function () {
               expect(items.container.getValue({ recursive: true })).to.equal(105);
               expect(items.container.getTotalCurrency()).to.equal(105);
-              expect(items.container.getValue({ recursive: true, inLowestDenomination: true })).to.equal(10500);
-              expect(items.container.getTotalCurrency({ inLowestDenomination: true })).to.equal(10500);
+              expect(items.container.getValue({ recursive: true, inLowestDenomination: true })).to.equal(10_500);
+              expect(items.container.getTotalCurrency({ inLowestDenomination: true })).to.equal(10_500);
             });
             it("should have the right weight", function () {
               expect(items.container.system.weight.total).to.equal(11.5);

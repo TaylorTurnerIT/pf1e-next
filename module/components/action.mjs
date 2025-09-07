@@ -822,8 +822,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return !!this.range?.units;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Does the item provide an amount of healing instead of conventional damage?
    *
@@ -1164,9 +1162,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     await this.item.update({ "system.actions": updates }, context);
   }
 
-  /* -------------------------------------------- */
-  /*  Chat Data Generation												*/
-  /* -------------------------------------------- */
+  /* --- Chat Data Generation --- */
 
   /**
    * Generates {@link ChatData} for this action's parent item, but with this action's data,
@@ -1608,8 +1604,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     return roll;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Roll damage for an action.

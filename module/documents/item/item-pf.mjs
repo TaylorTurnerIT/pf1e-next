@@ -344,9 +344,7 @@ export class ItemPF extends ItemBasePF {
     return this.actions?.some((o) => o.hasDamage) ?? false;
   }
 
-  /* -------------------------------------------- */
-  /*  Item Properties                             */
-  /* -------------------------------------------- */
+  /* --- Item Properties --- */
 
   /**
    * @abstract
@@ -824,9 +822,7 @@ export class ItemPF extends ItemBasePF {
     return false;
   }
 
-  /* -------------------------------------------- */
-  /*	Data Preparation														*/
-  /* -------------------------------------------- */
+  /* --- Data Preparation --- */
 
   /**
    * @override
@@ -1617,9 +1613,7 @@ export class ItemPF extends ItemBasePF {
     return ChatMessage.implementation.create(msgData);
   }
 
-  /* -------------------------------------------- */
-  /*  Chat Cards																	*/
-  /* -------------------------------------------- */
+  /* --- Chat Cards --- */
 
   /**
    * Generates {@link ChatData} for this item, either in a default configuration or for a specific action.
@@ -1799,9 +1793,7 @@ export class ItemPF extends ItemBasePF {
     return context;
   }
 
-  /* -------------------------------------------- */
-  /*  Item Rolls - Attack, Damage, Saves, Checks  */
-  /* -------------------------------------------- */
+  /* --- Item Rolls - Attack, Damage, Saves, Checks --- */
 
   /**
    * Use an attack, using {@link SharedActionData}
@@ -2658,7 +2650,7 @@ export class ItemPF extends ItemBasePF {
           const isRng = !bonusRoll.isDeterministic;
           if (bonusRoll.total == 0 && !isRng) continue;
           const value = isRng ? bonusRoll.formula : bonusRoll.total;
-          describePart(value, c.name, cc.type, -5000);
+          describePart(value, c.name, cc.type, -5_000);
         }
       }
     }

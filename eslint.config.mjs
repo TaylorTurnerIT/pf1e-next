@@ -4,7 +4,10 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import jsdoc from "eslint-plugin-jsdoc";
 import unicorn from "eslint-plugin-unicorn";
 
+import pf1rules from "./tools/eslint-rules.mjs";
+
 export default [
+  pf1rules.configs.recommended,
   {
     ignores: [
       "**/node_modules",
@@ -81,11 +84,9 @@ export default [
         showdown: "readonly",
         ProseMirror: "readonly",
       },
-
-      ecmaVersion: 2_025,
+      ecmaVersion: 2025, // eslint-disable-line
       sourceType: "module",
     },
-
     settings: {
       jsdoc: {
         mode: "typescript",
@@ -101,7 +102,10 @@ export default [
         },
       },
     },
-
+    plugins: {
+      pf1: pf1rules,
+      jsdoc,
+    },
     rules: {
       // Deny bad code
       // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
