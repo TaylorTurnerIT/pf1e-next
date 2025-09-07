@@ -76,11 +76,9 @@ export class ItemWeaponPF extends ItemPhysicalPF {
     labels.subType = weaponTypes[wType]._label;
     labels.childType = weaponTypes[wType][wSubtype];
 
-    labels.properties = [
-      ...Object.entries(this.system.properties ?? {})
-        .filter(([_, enabled]) => enabled)
-        .map(([id]) => pf1.config.weaponProperties[id] || id),
-    ];
+    labels.properties = Object.entries(this.system.properties ?? {})
+      .filter(([_, enabled]) => enabled)
+      .map(([id]) => pf1.config.weaponProperties[id] || id);
 
     // Add weapon groups
     if (this.system.weaponGroups?.base?.length) {

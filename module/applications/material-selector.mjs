@@ -71,7 +71,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     options = super._initializeApplicationOptions(options);
 
     this.attributes = {
-      base: options.baseMaterial ?? null,
+      base: options.baseMaterial,
       normal: options.normalMaterial ?? { value: "", custom: false },
       addons: options.addonMaterials,
     };
@@ -100,13 +100,11 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       case "form": {
         // Populate choices and source info
         const materialCategories = this._prepareMaterialsAndAddons();
-        let addons = {};
-        if (this.attributes.addons.size) {
-          addons =
-            this.attributes.addons.reduce((obj, v) => {
-              obj[v] = true;
-              return obj;
-            }, {}) ?? {};
+        const addons = {};
+        if (this.attributes.addons.size > 0) {
+          for (const v of this.attributes.addons) {
+            addons[v] = true;
+          }
         }
 
         return {
@@ -117,7 +115,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
           materials: this.materialInfo,
         };
       }
-      case "footer": {
+      case "footer":
         if (!editable) return {}; // No update button if not editable
 
         return {
@@ -129,7 +127,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
             },
           ],
         };
-      }
     }
   }
 
@@ -315,10 +312,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
         const isAllowed = material.isAllowed(this.document, this.attributes.base?.value, this.attributes.normal?.value);
         if (!isAllowed) continue;
 
-        if (!material.addon) {
-          materialList[material.id] = material.name;
-        } else {
+        if (material.addon) {
           addonList.push({ key: material.id, name: material.name });
+        } else {
+          materialList[material.id] = material.name;
         }
       }
     }

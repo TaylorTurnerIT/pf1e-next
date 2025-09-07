@@ -8,10 +8,8 @@ import { ViteLoggerPF } from "../vite-logger.mjs";
  * @returns {import("vite").Plugin}
  */
 export default function restartAfterSleep() {
-  let lastCheck,
-    timer = null,
-    server = null,
-    logger = null;
+  let lastCheck, timer, server, logger;
+
   const interval = 30_000, // 30 seconds
     threshold = interval * 2;
 
@@ -21,7 +19,7 @@ export default function restartAfterSleep() {
     lastCheck = now;
     if (delta > threshold) {
       clearInterval(timer);
-      timer = null;
+      timer = undefined;
       logger.info(`System hibernation end detected! Restarting vite in 10 seconds.`);
       setTimeout(() => server.restart(), 10_000);
     }
@@ -44,9 +42,9 @@ export default function restartAfterSleep() {
     // Do cleanup for vite restarting
     buildEnd() {
       clearInterval(timer);
-      timer = null;
-      server = null;
-      logger = null;
+      timer = undefined;
+      server = undefined;
+      logger = undefined;
     },
   };
 }

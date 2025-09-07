@@ -167,8 +167,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       },
     };
 
-    const getNotes = async (context, all = true) =>
-      (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData })).map((n) => n.text);
+    const getNotes = async (context, all = true) => {
+      const notes = await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData });
+      return notes.map((n) => n.text);
+    };
 
     let header, subHeader;
     const details = [];
@@ -180,7 +182,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     const { id, detail } = re?.groups ?? {};
 
     switch (id) {
-      case "hp": {
+      case "hp":
         paths.push(
           { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max },
           { path: "@attributes.hp.base", value: lazy.rollData.attributes.hp.base || 0 },
@@ -190,8 +192,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
         sources.push({ sources: actor.getSourceDetails("system.attributes.hp.max"), untyped: true });
         break;
-      }
-      case "ac": {
+
+      case "ac":
         if (!system.attributes.ac[detail]) return;
 
         paths.push(
@@ -209,23 +211,22 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
         notes = await getNotes("ac");
         break;
-      }
-      case "cmb": {
+
+      case "cmb":
         paths.push({
           path: "@attributes.cmb.total",
           value: system.attributes.cmb.total,
         });
 
-        sources.push({
-          sources: [
-            {
-              name: game.i18n.localize("PF1.Size"),
-              value: Object.values(pf1.config.sizeSpecialMods)[system.traits.size.value],
-            },
-          ],
-        });
-
         sources.push(
+          {
+            sources: [
+              {
+                name: game.i18n.localize("PF1.Size"),
+                value: Object.values(pf1.config.sizeSpecialMods)[system.traits.size.value],
+              },
+            ],
+          },
           { sources: actor.getSourceDetails("system.attributes.attack.general") },
           { sources: actor.getSourceDetails("system.attributes.cmb.bonus") },
           { sources: actor.getSourceDetails("system.attributes.attack.shared") }
@@ -233,12 +234,12 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
         break;
-      }
-      case "material": {
+
+      case "material":
         paths.push({ path: "@material.base", value: system.material.base });
         break;
-      }
-      case "hardness": {
+
+      case "hardness":
         paths.push(
           { path: "@attributes.hardness.total", value: lazy.rollData.attributes.hardness.total },
           { path: "@attributes.hardness.base", value: system.attributes.hardness.base },
@@ -247,8 +248,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
         sources.push({ sources: actor.getSourceDetails("system.attributes.hardness.total"), untyped: true });
         break;
-      }
-      case "save": {
+
+      case "save":
         if (!system.attributes.savingThrows.save) return;
 
         paths.push(
@@ -269,7 +270,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
         notes = await getNotes("savingThrows");
         break;
-      }
+
       case "acceleration": {
         sources.push({ sources: actor.getSourceDetails(`system.details.acceleration`) });
 
@@ -382,10 +383,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
    *
    * @private
    * @this {ActorSheetPFVehicle}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
+   * @param {PointerEvent} _event
+   * @param {HTMLElement} _target
    */
-  static _onRemoveDriver(event, target) {
+  static _onRemoveDriver(_event, _target) {
     // TODO: Confirm?
     this.actor.update({ "system.driver.uuid": "" });
   }
@@ -431,9 +432,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
    * @private
    * @this {ActorSheetPFVehicle}
    * @param {PointerEvent} event
-   * @param {HTMLElement} target
+   * @param {HTMLElement} _target
    */
-  static _onRollDriverSkill(event, target) {
+  static _onRollDriverSkill(event, _target) {
     event.preventDefault();
 
     /** @type {ActorPF} */
@@ -465,6 +466,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+
     for (const i of attacks) {
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {

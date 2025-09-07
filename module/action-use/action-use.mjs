@@ -19,6 +19,8 @@ export const ERR_REQUIREMENT = Object.freeze({
   DISALLOWED_ACTION_TYPE: 7,
 });
 
+const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
+
 export class ActionUse {
   /**
    * The actor this action use is based on.
@@ -310,16 +312,18 @@ export class ActionUse {
 
     if (conditionals) {
       this.shared.conditionals = [];
-      Object.entries(conditionals).forEach(([condId, enabled]) => {
+      for (const [condId, enabled] of Object.entries(conditionals)) {
         if (enabled) this.shared.conditionals.push(condId);
-      });
+      }
     }
     // Conditional defaults for fast-forwarding
     if (!this.shared.conditionals) {
-      this.shared.conditionals = this.shared.action.conditionals?.reduce((arr, con) => {
-        if (con.default) arr.push(con.id);
-        return arr;
-      }, []);
+      this.shared.conditionals = [];
+      for (const con of this.shared.action.conditionals) {
+        if (con.default) {
+          this.shared.conditionals.push(con.id);
+        }
+      }
     }
 
     // Apply secondary attack penalties
@@ -368,9 +372,8 @@ export class ActionUse {
         const quantity = ammo?.quantity || 0;
         const ammoCost = action.ammo.cost;
         const abundant = ammo?.abundant || false;
-        for (let a = 0; a < allAttacks.length; a++) {
-          const atk = allAttacks[a];
-          if (abundant || quantity >= (a + 1) * ammoCost) atk.ammo = ammo;
+        for (const [aIndex, atk] of allAttacks.entries()) {
+          if (abundant || quantity >= (aIndex + 1) * ammoCost) atk.ammo = ammo;
           else atk.ammo = null;
         }
       }
@@ -400,7 +403,7 @@ export class ActionUse {
       )
       .sort((a, b) => a.system.price - b.system.price);
 
-    if (ammo.length == 0) return;
+    if (ammo.length === 0) return;
 
     await this.item.update({ "system.ammo.default": ammo[0].id });
   }
@@ -472,18 +475,18 @@ export class ActionUse {
     this.shared.ammoUsage = ammoUsage;
 
     if (!foundry.utils.isEmpty(ammoUsage)) {
-      const updateData = Object.entries(ammoUsage).reduce((cur, [ammoId, usage]) => {
+      const itemUpdates = [];
+      for (const [ammoId, usage] of Object.entries(ammoUsage)) {
         const quantity = this.item.actor.items.get(ammoId)?.system.quantity;
         const obj = {
           _id: ammoId,
           "system.quantity": quantity - usage,
         };
 
-        cur.push(obj);
-        return cur;
-      }, []);
+        itemUpdates.push(obj);
+      }
 
-      return this.item.actor.updateEmbeddedDocuments("Item", updateData);
+      return this.item.actor.updateEmbeddedDocuments("Item", itemUpdates);
     }
   }
 
@@ -651,8 +654,8 @@ export class ActionUse {
     const misfire = this.action.misfire ?? 0;
 
     // Fill in ammo use details
-    this.shared.attacks.forEach((/** @type {ChatAttack}*/ attack) => {
-      if (!attack.hasAmmo) return;
+    for (const attack of this.shared.attacks) {
+      if (!attack.hasAmmo) continue;
       /** @type {ChatAttack} */
       const atk = attack.chatAttack;
       if (atk) atk.setAmmo(attack.ammo.id);
@@ -661,7 +664,7 @@ export class ActionUse {
         const d20 = atk.attack?.d20?.total;
         atk.ammo.misfire = d20 <= misfire;
       }
-    });
+    }
 
     // Add save info
     this.shared.save = this.shared.action.save.type;
@@ -850,8 +853,10 @@ export class ActionUse {
 
     // Add CMB notes
     if (this.action.isCombatManeuver) {
-      notes.push(...((await actor?.getContextNotesParsed("cmb", { rollData })) ?? []));
-      notes.push(...((await actor?.getContextNotesParsed(`cmb.${this.action.maneuverType}`, { rollData })) ?? []));
+      notes.push(
+        ...((await actor?.getContextNotesParsed("cmb", { rollData })) ?? []),
+        ...((await actor?.getContextNotesParsed(`cmb.${this.action.maneuverType}`, { rollData })) ?? [])
+      );
     }
 
     if (isAttack) {
@@ -1163,15 +1168,13 @@ export class ActionUse {
 
     const properties = itemChatData.properties;
 
-    const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
-
     // Get properties
     // TODO: Object format
 
     const commonProps = properties.find((i) => i.id === "common").value;
 
     const genericProperties = this.addGenericPropertyLabels();
-    if (genericProperties.length) {
+    if (genericProperties.length > 0) {
       commonProps.push(...formatTextNotes(genericProperties));
     }
 
@@ -1180,7 +1183,7 @@ export class ActionUse {
       // TODO: Object format
       const combatProps = this.addCombatPropertyLabels();
 
-      if (combatProps.length) {
+      if (combatProps.length > 0) {
         properties.push({
           header: game.i18n.localize("PF1.CombatInfo_Header"),
           value: formatTextNotes(combatProps),
@@ -1470,7 +1473,7 @@ export class ActionUse {
     if (this.shared.pointBlankShot) properties.push(game.i18n.localize("PF1.PointBlankShot"));
 
     // Add info for Rapid Shot
-    if (this.shared.attacks.find((o) => o.id === "rapid-shot")) properties.push(game.i18n.localize("PF1.RapidShot"));
+    if (this.shared.attacks.some((o) => o.id === "rapid-shot")) properties.push(game.i18n.localize("PF1.RapidShot"));
 
     if (this.shared.manyShot) properties.push(game.i18n.localize("PF1.Manyshot"));
 
@@ -1788,7 +1791,7 @@ export class ActionUse {
       shared.attacks = shared.attacks.slice(shared.skipAttacks);
 
       // Remove the manyshot label if we've skipped the first attack
-      if (shared.manyShot && !shared.attacks.find((atk) => atk.type === "manyshot")) {
+      if (shared.manyShot && !shared.attacks.some((atk) => atk.type === "manyshot")) {
         shared.manyShot = false;
       }
     }
@@ -1804,10 +1807,10 @@ export class ActionUse {
       const cost = shared.rollData.chargeCost;
       const charges = shared.item.charges;
 
-      shared.attacks.forEach((atk, index) => {
+      for (const [index, atk] of shared.attacks.entries()) {
         if (charges >= (index + 1) * cost) atk.chargeCost = cost;
         else atk.chargeCost = null;
-      });
+      }
 
       shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {

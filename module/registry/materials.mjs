@@ -87,7 +87,7 @@ export class Material extends RegistryEntry {
    * @type {boolean}
    */
   get basic() {
-    return !this.baseMaterial.length && !this.addon;
+    return this.baseMaterial.length === 0 && !this.addon;
   }
 
   /**
@@ -108,10 +108,10 @@ export class Material extends RegistryEntry {
       baseMaterial = item.baseMaterial;
     let result = false;
 
-    if (this.baseMaterial.length && altBaseMaterial && !this.baseMaterial.includes(altBaseMaterial)) {
+    if (this.baseMaterial.length > 0 && altBaseMaterial && !this.baseMaterial.includes(altBaseMaterial)) {
       return result;
     } else if (
-      this.baseMaterial.length &&
+      this.baseMaterial.length > 0 &&
       !altBaseMaterial &&
       baseMaterial &&
       !this.baseMaterial.includes(baseMaterial)
@@ -126,10 +126,9 @@ export class Material extends RegistryEntry {
     } else {
       // Check whether the material is allowed for the given item
       switch (type) {
-        case "spell": {
+        case "spell":
           result = true;
           break;
-        }
         case "weapon":
         case "attack": {
           const weaponCategory = type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type || "all";
@@ -160,14 +159,13 @@ export class Material extends RegistryEntry {
           }
           break;
         }
-        case "equipment": {
+        case "equipment":
           if (subtype === "shield" && item.system.equipmentSubtype === "other") {
             result = this.allowed.buckler;
           } else {
             result = this.allowed[item.system.equipmentSubtype];
           }
           break;
-        }
       }
     }
 

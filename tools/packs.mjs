@@ -121,9 +121,9 @@ if (process.argv[1] === __filename) {
       handler: async (argv) => {
         if (argv.filter || argv.require) argv.keepDeleted = true;
         // Init filters
-        argv.filter = argv.filter?.map(createFilter);
+        argv.filter = argv.filter?.map((arg) => createFilter(arg));
         if (argv.filter?.length) logger.info("Content filters: " + argv.filter.join(", "));
-        argv.require = argv.require?.map(createFilter);
+        argv.require = argv.require?.map((arg) => createFilter(arg));
         if (argv.require?.length) logger.info("Required content: " + argv.require.join(", "));
 
         await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter, required: argv.require });
@@ -192,13 +192,13 @@ function loadManifest() {
  * @returns {Promise<PackResult[]>} An array of pack results
  */
 async function extractPacks(packNames = [], options = {}) {
-  const packDirs = (await fsp.readdir(resolveDist(), { withFileTypes: true }))
-    // Only include directories
-    .filter((packDir) => packDir.isDirectory());
+  const entries = await fsp.readdir(resolveDist(), { withFileTypes: true });
+  // Only include directories
+  const packDirs = entries.filter((packDir) => packDir.isDirectory());
 
   // Filter packs if told to do so
   const packs = [];
-  if (packNames.length) {
+  if (packNames.length > 0) {
     for (const name of packNames) {
       const p = packDirs.find((p) => p.name === name);
       if (p) packs.push(p);
@@ -229,13 +229,13 @@ async function extractPacks(packNames = [], options = {}) {
           const redSign = pc.red("\u26a0");
           const notifications = [];
 
-          if (packResult.addedFiles.length) {
+          if (packResult.addedFiles.length > 0) {
             notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(packResult.addedFiles.length)} files:`);
             const addedFiles = packResult.addedFiles.map((f) => path.basename(f)).join(", ");
             notifications.push(`${pc.dim(addedFiles)}`);
           }
 
-          if (packResult.removedFiles.length && !options.filters?.length && !options.required?.length) {
+          if (packResult.removedFiles.length > 0 && !options.filters?.length && !options.required?.length) {
             if (options.reset) {
               notifications.push(
                 `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
@@ -257,7 +257,7 @@ async function extractPacks(packNames = [], options = {}) {
             }
           }
 
-          if (notifications.length) {
+          if (notifications.length > 0) {
             task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join(`\n`)}`;
           } else {
             task.title = `Extracted ${packDir.name}`;
@@ -302,13 +302,13 @@ async function extractPack(packName, options = {}) {
   /** @type {Map<string, Set<string>>} */
   const ids = new Map();
   let isFirstExtraction = false;
-  if (!fs.existsSync(sourcePath)) {
-    isFirstExtraction = true;
-    await mkdir(sourcePath);
-  } else {
+  if (fs.existsSync(sourcePath)) {
     for (const curFile of fs.readdirSync(sourcePath)) {
       filesBefore.push(path.join(sourcePath, curFile));
     }
+  } else {
+    isFirstExtraction = true;
+    await mkdir(sourcePath);
   }
 
   // Find associated manifest pack data
@@ -424,7 +424,7 @@ function sanitizeFolder(folder) {
 
 // Remove Actor/Item top-level keys not part of Foundry's core data model
 // For usual documents, this is enforced by Foundry. For inventoy items, it is not.
-const allowedCoreFields = [
+const allowedCoreFields = new Set([
   "name",
   "type",
   "img",
@@ -437,11 +437,11 @@ const allowedCoreFields = [
   "_key",
   "_stats",
   "folder",
-];
+]);
 
 function sanitizeItem(entry) {
   for (const key of Object.keys(entry)) {
-    if (!allowedCoreFields.includes(key)) delete entry[key];
+    if (!allowedCoreFields.has(key)) delete entry[key];
   }
 
   // Compact DR/ER
@@ -471,7 +471,7 @@ function sanitizeItem(entry) {
 
 function sanitizeActor(entry) {
   for (const key of Object.keys(entry)) {
-    if (!allowedCoreFields.includes(key)) delete entry[key];
+    if (!allowedCoreFields.has(key)) delete entry[key];
   }
 }
 
@@ -577,11 +577,10 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     case "Actor":
       sanitizeActor(entry);
       break;
-    case "Item": {
+    case "Item":
       sanitizeItem(entry);
       break;
-    }
-    case "JournalEntry": {
+    case "JournalEntry":
       if (entry.pages?.length > 0) {
         for (const page of entry.pages) {
           sanitizePackEntry(page, "JournalEntryPage", { childDocument: true, parent: entry });
@@ -589,8 +588,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       }
       if (!entry.categories?.length) delete entry.categories;
       break;
-    }
-    case "JournalEntryPage": {
+    case "JournalEntryPage":
       if (utils.isEmpty(entry.image)) delete entry.image;
       if (utils.isEmpty(entry.system)) delete entry.system;
       if (entry.src === null) delete entry.src;
@@ -600,15 +598,13 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
 
       delete entry.video; // System doesn't include video
       break;
-    }
-    case "RollTable": {
+    case "RollTable":
       for (const result of entry.results) {
         sanitizePackEntry(result, "TableResult", { childDocument: true, parent: entry });
       }
       if (!entry.description) delete entry.description;
       break;
-    }
-    case "TableResult": {
+    case "TableResult":
       delete entry.drawn; // Drawn state should never be saved
       if (!entry.documentCollection) delete entry.documentCollection;
       if (!entry.img) delete entry.img;
@@ -616,7 +612,6 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.documentUuid) delete entry.documentUuid;
       if (!entry.description) delete entry.description;
       break;
-    }
   }
 
   // Remove folders anyway if null or document is in actor
@@ -633,27 +628,34 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
         childDocument,
       });
     }
-    if (documentType === "Actor") {
-      if (entry.items?.length > 0) {
-        // Treat embedded items like normal items for sanitization
-        entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
-      }
-      if (entry.prototypeToken) {
-        entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", { childDocument: true, parent: entry });
-      }
-    }
-    if (["Actor", "Item"].includes(documentType)) {
-      if (entry.effects?.length > 0) {
-        for (const effect of entry.effects) {
-          sanitizePackEntry(effect, "ActiveEffect", { childDocument: true, parent: entry });
+
+    switch (documentType) {
+      case "Actor":
+        if (entry.items?.length > 0) {
+          // Treat embedded items like normal items for sanitization
+          entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
         }
-      }
+        if (entry.prototypeToken) {
+          entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", {
+            childDocument: true,
+            parent: entry,
+          });
+        }
+        break;
+      case "Item":
+        if (entry.system.items && Object.keys(entry.system.items).length > 0) {
+          // Treat embedded items like normal items for sanitization
+          for (const [itemId, itemData] of Object.entries(entry.system.items)) {
+            entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
+          }
+        }
+        break;
     }
-    if (documentType === "Item" && entry.system.items && Object.keys(entry.system.items).length > 0) {
-      // Treat embedded items like normal items for sanitization
-      for (const [itemId, itemData] of Object.entries(entry.system.items)) {
-        entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
-      }
+  }
+
+  if (["Actor", "Item"].includes(documentType) && entry.effects?.length > 0) {
+    for (const effect of entry.effects) {
+      sanitizePackEntry(effect, "ActiveEffect", { childDocument: true, parent: entry });
     }
   }
 
@@ -684,6 +686,7 @@ function enforceTemplate(object, template, options = {}) {
   // Create a diff of the object and template to remove all default values
   const diff = utils.diffObject(template, object);
   const flattened = utils.flattenObject(diff);
+
   for (const path of Object.keys(flattened)) {
     // Delete additional properties unless in template or in the exception list
     // ... but remove exceptions anyway if they're null or empty string.
@@ -714,11 +717,13 @@ function enforceTemplate(object, template, options = {}) {
     }
 
     // Force removal of certain data that is never desired to be stored
-    if (options.childDocument !== true && !isExempt) {
-      if (TEMPLATE_ENFORCED_CLEARING[options.documentName]?.some((exception) => path.startsWith(exception))) {
-        delete flattened[path];
-        continue;
-      }
+    if (
+      options.childDocument !== true &&
+      !isExempt &&
+      TEMPLATE_ENFORCED_CLEARING[options.documentName]?.some((exception) => path.startsWith(exception))
+    ) {
+      delete flattened[path];
+      continue;
     }
 
     const value = flattened[path];
@@ -736,7 +741,7 @@ function enforceTemplate(object, template, options = {}) {
 
     const templateHasArray = Array.isArray(templateValue);
     if (templateHasArray) {
-      const isEmptyArray = flattened[path] instanceof Array && flattened[path].length === 0;
+      const isEmptyArray = Array.isArray(flattened[path]) && flattened[path].length === 0;
       if (isEmptyArray) delete flattened[path];
     }
   }
@@ -770,9 +775,9 @@ function enforceTemplate(object, template, options = {}) {
       enforceTemplate(change, defaultData, { documentName: "Component", componentName: "Change" })
     );
     // Delete special cases
-    flattened.changes.forEach((ch) => {
+    for (const ch of flattened.changes) {
       if (ch.priority === null) delete ch.priority;
-    });
+    }
   }
 
   return utils.expandObject(flattened);
@@ -785,8 +790,14 @@ function enforceTemplate(object, template, options = {}) {
  */
 async function compileAllPacks() {
   await mkdir(resolveCache());
-  await Promise.all((await fsp.readdir(resolveCache())).map(async (f) => fsp.rm(resolveCache(f), { recursive: true })));
-  const dirs = (await fsp.readdir(resolveSource(), { withFileTypes: true })).filter((f) => f.isDirectory());
+
+  const cacheDirEntries = await fsp.readdir(resolveCache());
+
+  await Promise.all(cacheDirEntries.map(async (f) => fsp.rm(resolveCache(f), { recursive: true })));
+
+  const sourceDirEntries = await fsp.readdir(resolveSource(), { withFileTypes: true });
+  const dirs = sourceDirEntries.filter((f) => f.isDirectory());
+
   return Promise.all(dirs.map((d) => d.name).map((d) => compilePack(d)));
 }
 

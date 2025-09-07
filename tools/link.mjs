@@ -91,11 +91,11 @@ async function linkPackage(clean) {
   if (clean) {
     console.log(`Removing link to built package at ${linkDirectory}.`);
     await fsp.remove(linkDirectory);
-  } else if (!fs.existsSync(linkDirectory)) {
+  } else if (fs.existsSync(linkDirectory)) {
+    console.warn("Target directory or link already exists.");
+  } else {
     console.log(`Linking built package to ${linkDirectory}.`);
     await mkdir(path.resolve(linkDirectory, ".."));
     await fsp.symlink(DIST_DIRECTORY, linkDirectory);
-  } else {
-    console.warn("Target directory or link already exists.");
   }
 }

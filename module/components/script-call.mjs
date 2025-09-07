@@ -106,17 +106,19 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     return data.map((o) => parent.scriptCalls.get(o._id));
   }
 
-  async update(data, options = {}) {
-    if (this.parent != null) {
-      const idx = this.parent.system.scriptCalls.findIndex((o) => o._id === this.id);
-      if (idx >= 0) {
-        data = Object.entries(data).reduce((cur, o) => {
-          cur[`system.scriptCalls.${idx}.${o[0]}`] = o[1];
-          return cur;
-        }, {});
-        return this.parent.update(data, options);
-      }
+  async update(updateData, options = {}) {
+    if (!this.parent) return;
+
+    const idx = this.parent.system.scriptCalls.findIndex((o) => o._id === this.id);
+    if (idx === -1) throw new Error(`Script Call "${this.id}" not found in parent document "${this.parent.name}"`);
+
+    // TODO: Leverage the datamodel
+    updateData = {};
+    for (const [key, value] of Object.entries(updateData)) {
+      updateData[`system.scriptCalls.${idx}.${key}`] = value;
     }
+
+    return this.parent.update(updateData, options);
   }
 
   /**

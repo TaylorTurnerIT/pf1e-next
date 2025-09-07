@@ -23,10 +23,10 @@ export class RollPF extends Roll {
       roll = this.create("0", rollData).evaluateSync({ ...evalOpts });
       roll.err = err;
     }
-    if (roll.warning) roll.err = Error("This formula had a value replaced with null.");
+    if (roll.warning) roll.err = new Error("This formula had a value replaced with null.");
     if (roll.err) {
-      if (context && !suppressError) console.error(context, roll.err);
-      else if (CONFIG.debug.roll) console.error(roll.err);
+      if (context && !suppressError) console.error(context, roll.err, roll);
+      else if (CONFIG.debug.roll) console.error(roll.err, roll);
     }
     return roll;
   }
@@ -52,7 +52,7 @@ export class RollPF extends Roll {
       roll = new this("0", rollData).evaluateSync({ ...evalOpts });
       roll.err = err;
     }
-    if (roll.warning) roll.err = Error("This formula had a value replaced with null.");
+    if (roll.warning) roll.err = new Error("This formula had a value replaced with null.");
     if (roll.err) {
       if (context && !suppressError) console.error(context, roll.err);
       else if (CONFIG.debug.roll) console.error(roll.err);
@@ -61,7 +61,7 @@ export class RollPF extends Roll {
   }
 
   static cleanFlavor(flavor) {
-    return flavor.replace(/\[\];/g, "");
+    return flavor.replaceAll(/\[.*?\]/g, "");
   }
 
   static getTermTooltipData(term) {
@@ -84,15 +84,18 @@ export class RollPF extends Roll {
    * @returns {Promise<string>} The rendered HTML tooltip as a string
    */
   async getTooltip() {
+    // eslint-disable-next-line unicorn/no-array-callback-reference
     const parts = this.dice.filter((d) => d.results.some((r) => r.active)).map(this.constructor.getTermTooltipData);
-    const numericParts = this.terms.reduce((cur, t, idx, arr) => {
-      if (t instanceof foundry.dice.terms.DiceTerm) return cur; // Ignore dice already handled above
-      if (t instanceof foundry.dice.terms.FunctionTerm && t.dice.length) return cur; // Ignore function terms with dice
+    const numericParts = [];
+
+    for (const [idx, t] of this.terms.entries()) {
+      if (t instanceof foundry.dice.terms.DiceTerm) continue; // Ignore dice already handled above
+      if (t instanceof foundry.dice.terms.FunctionTerm && t.dice.length) continue; // Ignore function terms with dice
 
       const ttdata = this.constructor.getTermTooltipData(t);
-      if (!ttdata) return cur;
+      if (!ttdata) continue;
 
-      const prior = arr[idx - 1];
+      const prior = this.terms[idx - 1];
       if (
         t instanceof foundry.dice.terms.NumericTerm &&
         prior &&
@@ -102,10 +105,8 @@ export class RollPF extends Roll {
         ttdata.total = -ttdata.total;
       }
 
-      cur.push(ttdata);
-
-      return cur;
-    }, []);
+      numericParts.push(ttdata);
+    }
 
     return foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dice/tooltip.hbs", {
       parts,

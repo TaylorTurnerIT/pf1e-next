@@ -335,6 +335,7 @@ export class ActorVehiclePF extends ActorPF {
   }
 
   /** @inheritDoc */
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
 
@@ -447,14 +448,12 @@ export class ActorVehiclePF extends ActorPF {
     const changes = this.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set")).reduce((cur, c) => {
-      if (c.value)
-        cur.push({
-          value: c.value,
-          source: c.flavor,
-        });
-      return cur;
-    }, []);
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => ({
+        value: c.value,
+        source: c.flavor,
+      }));
 
     for (const c of changeBonus) {
       const label = pf1.utils.formula.safeFlair(c.source);

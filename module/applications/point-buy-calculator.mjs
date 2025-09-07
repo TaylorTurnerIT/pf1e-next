@@ -56,7 +56,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   constructor(options) {
     super(options);
 
-    const ablValues = Object.keys(pf1.config.abilityCost).map((i) => Number(i));
+    const ablValues = Object.keys(pf1.config.abilityCost).map(Number);
 
     this.abilities = Object.entries(pf1.config.abilities).map(([k, name]) => ({
       key: k,
@@ -75,8 +75,9 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
     const usedPoints = this.spentPoints;
 
     const pointBuy = pf1.config.pointBuy;
-    const limitsArr = Object.entries(pointBuy).map(([key, ldata]) => ({ ...ldata, key }));
-    limitsArr.sort((a, b) => a.points - b.points);
+    const limitsArr = Object.entries(pointBuy)
+      .map(([key, ldata]) => ({ ...ldata, key }))
+      .sort((a, b) => a.points - b.points);
 
     // Find most relevant category
     let closest = limitsArr[0].key;

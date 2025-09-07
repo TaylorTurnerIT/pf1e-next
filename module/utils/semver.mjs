@@ -1,16 +1,14 @@
 export class SemanticVersion {
   static re = /^(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)?$/
 
-  constructor() {
-    this.major = 0;
-    this.minor = 0;
-    this.patch = 0;
-    this.preRelease = "";
-    this.buildMetaData = "";
-  }
+    major = 0;
+    minor = 0;
+    patch = 0;
+    preRelease = "";
+    buildMetaData = "";
 
   static fromString(str) {
-    if (str.match(this.re)) {
+    if (this.re.test(str)) {
       const result = new this();
       result.major = parseInt(RegExp.$1);
       result.minor = parseInt(RegExp.$2);
@@ -19,7 +17,6 @@ export class SemanticVersion {
       result.buildMetaData = RegExp.$5 || "";
       return result;
     }
-    return null;
   }
 
   toString() {

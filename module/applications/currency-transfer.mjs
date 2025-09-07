@@ -1,10 +1,10 @@
 export class CurrencyTransfer extends FormApplication {
-  constructor(
-    source = { actor: null, container: null, amount: {}, alt: false },
-    dest = { actor: null, container: null, amount: {}, alt: false },
-    options = {}
-  ) {
+  constructor(source = {}, dest = {}, options = {}) {
     super(options);
+    source.mount ??= {};
+    dest.amount ??= {};
+    source.alt ??= false;
+    dest.alt ??= false;
 
     if (source.actor) {
       if (typeof source.actor === "string") source.actor = game.actors.get(source.actor);
@@ -20,9 +20,8 @@ export class CurrencyTransfer extends FormApplication {
       if (dest.actor.type == "npc") dest.alt = false;
       else if (dest.actor === source.actor && !source.container && !dest.container) dest.alt = !source.alt;
     }
-    if (dest.container) {
-      if (typeof dest.container === "string")
-        dest.container = dest.actor ? dest.actor.items.get(dest.container) : game.items.get(dest.container);
+    if (dest.container && typeof dest.container === "string") {
+      dest.container = dest.actor ? dest.actor.items.get(dest.container) : game.items.get(dest.container);
     }
 
     // Currency checks
@@ -37,10 +36,10 @@ export class CurrencyTransfer extends FormApplication {
       source.amount = foundry.utils.mergeObject({ pp: "∞", gp: "∞", sp: "∞", cp: "∞" }, source.amount ?? {});
     } else {
       ui.notification.warning("Cannot use Infinite currency transfer as non-gm.");
-      return undefined;
+      return;
     }
 
-    if (!dest.actor && !dest.container) return undefined;
+    if (!dest.actor && !dest.container) return;
 
     this.source = source;
     this.dest = dest;
@@ -48,21 +47,22 @@ export class CurrencyTransfer extends FormApplication {
 
   get title() {
     let title;
-    if (!this.source.actor) {
-      if (this.source.container) title = this.source.container.name + " ";
-      else title = "∞ ";
-    } else {
+    if (this.source.actor) {
       title = this.source.actor.name + " ";
       if (this.source.container) title += `(${this.source.container.name}) `;
+    } else {
+      if (this.source.container) title = this.source.container.name + " ";
+      else title = "∞ ";
     }
     title += "➤ ";
     if (this.source.actor == this.dest.actor && (this.source.alt || this.dest.alt))
       title += this.dest.alt ? game.i18n.localize("PF1.Currency.Weightless") : game.i18n.localize("PF1.Currency.Label");
     else {
-      if (!this.dest.actor) title += this.dest.container.name;
-      else {
+      if (this.dest.actor) {
         title += this.dest.actor.name;
         if (this.dest.container) title += ` (${this.dest.container.name})`;
+      } else {
+        title += this.dest.container.name;
       }
     }
     return title;
@@ -101,8 +101,8 @@ export class CurrencyTransfer extends FormApplication {
       cp: formData.cp ?? 0,
     };
     this.constructor.transfer(
-      this.source.container ? this.source.container : this.source.actor,
-      this.dest.container ? this.dest.container : this.dest.actor,
+      this.source.container ?? this.source.actor,
+      this.dest.container ?? this.dest.actor,
       this.dest.amount,
       this.source.alt,
       this.dest.alt,
@@ -232,8 +232,9 @@ export class CurrencyTransfer extends FormApplication {
 
     if (typeof amount !== "object") amount = { gp: parseInt(amount) };
 
-    this.order.forEach((c) => (amount[c] = amount[c] ?? 0));
-    if (!Object.values(amount).find((a) => a > 0))
+    for (const c of this.order) amount[c] ??= 0;
+
+    if (!Object.values(amount).some((a) => a > 0))
       return (this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false);
 
     let sourceCurrency = foundry.utils.deepClone(
@@ -260,11 +261,10 @@ export class CurrencyTransfer extends FormApplication {
       });
     }
 
-    if (!amount || Object.values(sourceCurrency).find((c) => c < 0)) return false;
+    if (!amount || Object.values(sourceCurrency).some((c) => c < 0)) return false;
 
     if (!sourceDoc.isOwner || !destDoc.isOwner) {
-      if (!game.users.find((o) => o.active && o.isGM))
-        return (this._failed("PF1.Application.CurrencyTransfer.GMRequired"), false);
+      if (!game.users.activeGM) return (this._failed("PF1.Application.CurrencyTransfer.GMRequired"), false);
 
       game.socket.emit("system.pf1", {
         eventType: "currencyTransfer",
@@ -281,7 +281,8 @@ export class CurrencyTransfer extends FormApplication {
       return amount;
     }
 
-    this.order.forEach((c) => (destCurrency[c] += amount[c]));
+    for (const c of this.order) destCurrency[c] += amount[c];
+
     if (sourceDoc === destDoc)
       return sourceDoc.update({
         "system.altCurrency": sourceAlt ? sourceCurrency : destCurrency,
@@ -302,21 +303,31 @@ export class CurrencyTransfer extends FormApplication {
    * @returns {boolean|object} false if failed, currency object containing new amounts on conversion success
    */
   static convert(limit, totalAmount) {
-    if (!limit) limit = Object.fromEntries(this.order.map((o) => [o, Infinity]));
-    else limit = Object.assign({}, limit);
+    if (limit) {
+      limit = Object.assign({}, limit);
+    } else {
+      limit = Object.fromEntries(this.order.map((o) => [o, Infinity]));
+    }
+
     if (typeof totalAmount !== "number")
       totalAmount = this.order.reduce((acc, cur, idx) => acc + totalAmount?.[cur] * 10 ** (1 - idx));
+
     if (!totalAmount) return false;
+
     const amount = {};
+    // BUG: Ignores currency conversion rates
     totalAmount =
+      // eslint-disable-next-line unicorn/no-array-reduce
       this.order.reduce((acc, cur, idx) => {
         const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), //Start from left to allow clumping
           inCopper = minRequired * 10 ** (3 - idx);
         amount[cur] = minRequired;
         limit[cur] -= minRequired;
         return acc - inCopper;
-      }, totalAmount * 100) / 100; //Operate in copper pieces to avoid floating point errors
+      }, totalAmount * 100) / 100; // Operate in copper pieces to avoid floating point errors
+
     if (totalAmount < 0) return false;
+
     return amount;
   }
 }

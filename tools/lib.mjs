@@ -37,7 +37,7 @@ export async function mkdir(path) {
 export function readJSONSync(path) {
   let data;
   try {
-    data = fs.readFileSync(path, { encoding: "utf-8" });
+    data = fs.readFileSync(path, { encoding: "utf8" });
   } catch {
     return;
   }
@@ -51,7 +51,7 @@ export function readJSONSync(path) {
 export async function readJSON(path) {
   let data;
   try {
-    data = await fsp.readFile(path, { encoding: "utf-8" });
+    data = await fsp.readFile(path, { encoding: "utf8" });
   } catch {
     return;
   }
@@ -72,7 +72,7 @@ export async function readdir(path, { recursive = false } = {}) {
       return results.map((p) => p.replaceAll("\\", "/"));
     }
     return results;
-  } catch (err) {
+  } catch {
     //console.error(err); // Happens when the folder doesn't exist, we don't care
     return [];
   }
@@ -216,6 +216,6 @@ export class Watcher {
   }
 
   close() {
-    Object.values(this.#timers).forEach((n) => clearTimeout(n));
+    for (const n of Object.values(this.#timers)) clearTimeout(n);
   }
 }

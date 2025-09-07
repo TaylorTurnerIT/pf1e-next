@@ -33,12 +33,14 @@ export class ActorSelector extends AbstractDocumentSelector {
   /* -------------------------------------------- */
 
   async _getSections() {
-    let actorList = this.options.filterFunc ? this.options.actors.filter(this.filterFunc) : [...this.options.actors];
-
-    actorList = actorList.filter((actor) => actor.testUserPermission(game.user, this.options.ownership));
+    let actorList = this.options.filterFunc
+      ? this.options.actors.filter((a) => this.filterFunc(a))
+      : [...this.options.actors];
 
     const collator = pf1.utils.i18n.sortCollator;
-    actorList.sort((a, b) => collator.compare(a.name, b.name));
+    actorList = actorList
+      .filter((actor) => actor.testUserPermission(game.user, this.options.ownership))
+      .sort((a, b) => collator.compare(a.name, b.name));
 
     const inSceneIds = game.scenes.viewed?.tokens.map((t) => t.actor?.id).filter((id) => !!id) ?? [];
 
@@ -69,7 +71,7 @@ export class ActorSelector extends AbstractDocumentSelector {
 
     let owned, players;
     [actorList, owned] = actorList.partition((actor) => !!actor.isOwner);
-    [actorList, players] = actorList.partition((actor) => !!actor.owners.length);
+    [actorList, players] = actorList.partition((actor) => actor.owners.length > 0);
     const [unowned, inScene] = actorList.partition((actor) => !!actor.inScene);
 
     return [

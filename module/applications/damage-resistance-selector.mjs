@@ -228,14 +228,13 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
     // Disable form if not editable
     if (!editable) {
-      html.querySelectorAll(".resistance-list").forEach((/** @type {HTMLElement} */ input) => {
+      for (const input of html.querySelectorAll(".resistance-list")) {
         input.disabled = true;
-      });
-
+      }
       return;
     }
 
-    html.querySelectorAll(".resistance-list").forEach((/** @type {HTMLElement} */ input) => {
+    for (const input of html.querySelectorAll(".resistance-list")) {
       input.addEventListener("input", this._onCustomInput.bind(this), {
         passive: true,
         signal: this.#controller.signal,
@@ -243,7 +242,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
       input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
       input.addEventListener("pointerleave", this._processTypeInput.bind(this), { signal: this.#controller.signal });
-    });
+    }
   }
 
   _onClose(options) {
@@ -283,7 +282,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
     // If we didn't change anything, don't do anything
     if (!isUpdated) return;
-    this.entries[index].types = Array.from(new Set(this.entries[index].types));
+    this.entries[index].types = [...new Set(this.entries[index].types)];
     this.entries[index].names = this.entries[index].types.map((t) => ({
       label: this.damages[t] || t,
       custom: !this.damages[t],
@@ -304,7 +303,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (this.isDR) this.entries[index].types.push(value);
     else this.entries[index].types = [value];
 
-    this.entries[index].types = Array.from(new Set(this.entries[index].types.filter((t) => t)));
+    this.entries[index].types = [...new Set(this.entries[index].types.filter(Boolean))];
     this.entries[index].names = this.entries[index].types.map((t) => ({
       label: this.damages[t] || t,
       custom: !this.damages[t],
@@ -327,12 +326,11 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const target = event.target;
 
     switch (event.key) {
-      case "Enter": {
+      case "Enter":
         event.preventDefault();
         event.stopPropagation();
         this._processTypeInput(event);
         break;
-      }
       case "Backspace": {
         if (event.currentTarget.value !== "") return;
         if (event.repeat) return; // Ignore when backspace is held down
@@ -398,7 +396,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
       // Attempt to find the damage type id using the input as a value (like "Cold" vs "cold")
       const ivalue = value.toLowerCase().trim();
       for (const [id, label] of Object.entries(this.damages)) {
-        if (value === label.toLowerCase()) {
+        if (ivalue === label.toLowerCase()) {
           target.value = id;
           break;
         }
@@ -438,7 +436,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
         break;
     }
 
-    this.entries[index].types = Array.from(new Set(this.entries[index].types.filter((t) => t)));
+    this.entries[index].types = [...new Set(this.entries[index].types.filter(Boolean))];
     this.entries[index].names = this.entries[index].types.map((t) => ({
       label: this.damages[t] || t,
       custom: !this.damages[t],

@@ -250,14 +250,14 @@ export class ChatMessagePF extends ChatMessage {
  */
 Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
   switch (msg.type) {
-    case "check": {
+    case "check":
       html.classList.add("basic-check", "pf1");
 
       if (!foundry.utils.isEmpty(msg.system.notes)) {
         const noteGroups = [];
 
         for (const [key, notes] of Object.entries(msg.system.notes)) {
-          if (!notes.length) continue;
+          if (notes.length === 0) continue;
 
           const noteConfig = pf1.config.chatNotes[key];
 
@@ -283,7 +283,6 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
         html.querySelector(".message-content").append(template.content);
       }
       break;
-    }
     case "item":
       html.classList.add("item-card", "pf1");
       break;

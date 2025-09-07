@@ -4,7 +4,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "content-source-editor", "standard-form"],
-    dragDrop: [{ dragSelector: "nav.tabs .source", dropSelector: null }],
+    dragDrop: [{ dragSelector: "nav.tabs .source" }],
     position: {
       width: 600,
       height: "auto",
@@ -204,14 +204,11 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
           case "title":
             // Nothing to do here
             break;
-          case "pages": {
+          case "pages":
             if (value) {
-              const parts = value.replace(/\s+/g, "").split(",");
+              const parts = value.replaceAll(/\s+/g, "").split(",");
               valid = parts.every((p) => /^\d+(-\d+)?$/.test(p));
-              if (!valid) {
-                console.warn(`Source pages are in unexpected format: ${value}`, parts);
-                message = "PF1.ContentSource.Errors.InvalidFormat";
-              } else {
+              if (valid) {
                 const numbers = parts.map((n) => parseInt(n));
                 // Test if it's all incremental
                 indeterminate = !numbers.every((v, i, a) => i == 0 || v > a[i - 1]);
@@ -219,6 +216,9 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
                   console.warn("Source pages are not in order!", parts);
                   message = "PF1.ContentSource.Warnings.UnorderedPages";
                 }
+              } else {
+                console.warn(`Source pages are in unexpected format: ${value}`, parts);
+                message = "PF1.ContentSource.Errors.InvalidFormat";
               }
 
               inputEl.value = parts.join(", "); // Reformat
@@ -226,8 +226,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               indeterminate = true;
             }
             break;
-          }
-          case "id": {
+          case "id":
             if (value) {
               const source = pf1.registry.sources.get(value);
               if (source) valid = true;
@@ -239,7 +238,6 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               indeterminate = true;
             }
             break;
-          }
           case "date": {
             const stamp = Date.parse(value);
             valid = Number.isFinite(stamp);

@@ -219,8 +219,10 @@ export const registerActorBasicTests = () => {
             /** @type {Item} */
             const items = [];
             before(async () => {
-              items.push(await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"));
-              items.push(await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest"));
+              items.push(
+                await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"),
+                await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest")
+              );
               await actor.update({ "system.skills.clm.rank": 3 });
               msg = await actor.rollSkill("clm", { skipDialog: true });
               messages.push(msg);

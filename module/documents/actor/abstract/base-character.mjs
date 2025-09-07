@@ -22,8 +22,6 @@ export class BaseCharacterPF extends ActorPF {
     if (!changed.system) return; // No system updates.
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
-    const oldData = this.system;
-
     if (changed.system.attributes?.quadruped !== undefined) {
       const quad = changed.system.attributes.quadruped;
       const quadRace = this.race?.system.quadruped ?? false;
@@ -394,19 +392,16 @@ export class BaseCharacterPF extends ActorPF {
 
     // Update total level and mythic tier
     const classes = this.itemTypes.class;
-    /** @type {{hd:number,mythic:number,level:number}} */
-    const levels = classes.reduce(
-      (cur, o) => {
-        o.reset(); // HACK: Out of order preparation for later.
-        cur.hd += o.hitDice;
-        if (!pf1.config.xpUnboundClasses.has(o.subType)) {
-          cur.level += o.system.level ?? 0;
-        }
-        cur.mythic += o.mythicTier;
-        return cur;
-      },
-      { hd: 0, mythic: 0, level: 0 }
-    );
+
+    const levels = { hd: 0, mythic: 0, level: 0 };
+    for (const o of classes) {
+      o.reset(); // HACK: Out of order preparation for later.
+      levels.hd += o.hitDice;
+      if (!pf1.config.xpUnboundClasses.has(o.subType)) {
+        levels.level += o.system.level ?? 0;
+      }
+      levels.mythic += o.mythicTier;
+    }
 
     this.system.details.level.value = levels.level;
     this.system.details.mythicTier = levels.mythic;
@@ -445,23 +440,22 @@ export class BaseCharacterPF extends ActorPF {
 
     // Reset BAB
     {
-      const k = "system.attributes.bab.total";
-      const v = Math.floor(
-        classes.reduce((cur, cls) => {
-          // HACK: Depends on earlier out of order preparation
-          const bab = cls.system.babBase;
-          if (bab !== 0) {
-            getSourceInfo(this.sourceInfo, k).positive.push(
-              new pf1.components.SourceInfo({
-                name: cls.name,
-                value: pf1.utils.fractionalToString(bab),
-              })
-            );
-          }
-          return cur + bab;
-        }, 0)
-      );
-      this.system.attributes.bab.total = Math.floor(v);
+      const babPath = "system.attributes.bab.total";
+      let babTotal = 0;
+      for (const cls of classes) {
+        // HACK: Depends on earlier out of order preparation
+        const bab = cls.system.babBase || 0;
+        if (bab > 0) {
+          getSourceInfo(this.sourceInfo, babPath).positive.push(
+            new pf1.components.SourceInfo({
+              name: cls.name,
+              value: pf1.utils.fractionalToString(bab),
+            })
+          );
+        }
+        babTotal += bab;
+      }
+      this.system.attributes.bab.total = Math.floor(babTotal);
 
       // Add .value for NPC lite sheet
       if (this.system.attributes.bab.value) this.system.attributes.bab.total += this.system.attributes.bab.value ?? 0;
@@ -536,10 +530,13 @@ export class BaseCharacterPF extends ActorPF {
       let hasGoodSave = false;
       system.attributes.savingThrows[a].total = system.attributes.savingThrows[a]?.base ?? 0;
 
-      const total = allClasses.reduce((cur, cls) => {
+      let totalSave = 0;
+      for (const cls of allClasses) {
         const base = cls.system.savingThrows[a].base;
 
-        if (!useFractional) {
+        if (useFractional) {
+          if (cls.system.savingThrows[a].good === true) hasGoodSave = true;
+        } else {
           // Add per class change
           changes.push(
             new pf1.components.ItemChange({
@@ -549,17 +546,15 @@ export class BaseCharacterPF extends ActorPF {
               flavor: cls.name,
             })
           );
-        } else {
-          if (cls.system.savingThrows[a].good === true) hasGoodSave = true;
         }
-        return cur + base;
-      }, 0);
+        totalSave += base;
+      }
 
       if (useFractional) {
         // Add shared change with fractional
         changes.push(
           new pf1.components.ItemChange({
-            formula: Math.floor(total),
+            formula: Math.floor(totalSave),
             target: a,
             type: "untypedPerm",
             flavor: game.i18n.localize("PF1.Base"),
@@ -596,49 +591,41 @@ export class BaseCharacterPF extends ActorPF {
       );
 
       if (!system.attributes.wounds?.base) {
-        // > a creature has a number of wound points equal to twice its Constitution score.
         changes.push(
+          // > a creature has a number of wound points equal to twice its Constitution score.
           new pf1.components.ItemChange({
             formula: "@attributes.hpAbility.undrained * 2",
             operator: "add",
             target: "wounds",
             type: "base",
             flavor: pf1.config.abilities[hpAbility],
-          })
-        );
-        // > It also has a wound threshold equal to its Constitution score.
-        changes.push(
+          }),
+          // > It also has a wound threshold equal to its Constitution score.
           new pf1.components.ItemChange({
             formula: "@attributes.hpAbility.undrained",
             operator: "add",
             target: "woundThreshold",
             type: "base",
             flavor: pf1.config.abilities[hpAbility],
-          })
-        );
-        // https://www.aonprd.com/Rules.aspx?ID=1157
-        // >  For each point of Constitution damage a creature takes, it loses 2 wound points
-        changes.push(
+          }),
+          // https://www.aonprd.com/Rules.aspx?ID=1157
+          // >  For each point of Constitution damage a creature takes, it loses 2 wound points
           new pf1.components.ItemChange({
             formula: "-(@attributes.hpAbility.damage * 2)",
             operator: "add",
             target: "wounds",
             type: "untyped",
             flavor: game.i18n.localize("PF1.AbilityDamage"),
-          })
-        );
-        // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
-        // > it loses 1 wound point per point of drain or per penalty
-        changes.push(
+          }),
+          // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
+          // > it loses 1 wound point per point of drain or per penalty
           new pf1.components.ItemChange({
             formula: "@attributes.hpAbility.penalty", // no minus since penalty is negative inherently
             operator: "add",
             target: "wounds",
             type: "untyped",
             flavor: game.i18n.localize(`PF1.Ability${hpAbility.capitalize()}Pen`),
-          })
-        );
-        changes.push(
+          }),
           new pf1.components.ItemChange({
             formula: "-@attributes.hpAbility.drain",
             operator: "add",
@@ -740,32 +727,25 @@ export class BaseCharacterPF extends ActorPF {
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB"),
-      })
-    );
-    // Negative levels to attack
-    changes.push(
+      }),
+      // Negative levels to attack
       new pf1.components.ItemChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
-      })
-    );
-    // ACP to attack
-    changes.push(
+      }),
+      // ACP to attack
       new pf1.components.ItemChange({
         formula: "-@attributes.acp.attackPenalty",
         operator: "add",
         target: "~attackCore",
         type: "untyped",
         flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
-      })
-    );
-
-    // Add variables to CMD
-    // BAB to CMD
-    changes.push(
+      }),
+      // Add variables to CMD
+      // BAB to CMD
       new pf1.components.ItemChange({
         formula: "@attributes.bab.total",
         operator: "add",
@@ -874,41 +854,31 @@ export class BaseCharacterPF extends ActorPF {
         target: "allSavingThrows",
         type: "untyped",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
-      })
-    );
-
-    // Spell Resistance
-    changes.push(
+      }),
+      // Spell Resistance
       new pf1.components.ItemChange({
         formula: system.attributes.sr.formula || 0,
         target: "spellResist",
         type: "untyped",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.CustomBonus"),
-      })
-    );
-
-    // Carry capacity strength bonus
-    changes.push(
+      }),
+      // Carry capacity strength bonus
       new pf1.components.ItemChange({
         formula: system.details.carryCapacity.bonus.user || 0,
         target: "carryStr",
         type: "untyped",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
-      })
-    );
-    // Carry capacity multiplier
-    changes.push(
+      }),
+      // Carry capacity multiplier
       new pf1.components.ItemChange({
         formula: system.details.carryCapacity.multiplier.base ?? 1,
         target: "carryMult",
         type: "base",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Base"),
-      })
-    );
-    changes.push(
+      }),
       new pf1.components.ItemChange({
         formula: system.details.carryCapacity.multiplier.user || 0,
         target: "carryMult",
@@ -983,9 +953,7 @@ export class BaseCharacterPF extends ActorPF {
             type: "base",
           },
           { parent: item }
-        )
-      );
-      changes.push(
+        ),
         new pf1.components.ItemChange(
           {
             formula: enhACEffective + brokenAdjust,
@@ -1023,10 +991,7 @@ export class BaseCharacterPF extends ActorPF {
         type: "racial",
         priority: -1,
         flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
-      })
-    );
-
-    changes.push(
+      }),
       new pf1.components.ItemChange({
         formula: "(min(1, @attributes.speed.swim.total) * 8)",
         operator: "add",
@@ -1034,65 +999,50 @@ export class BaseCharacterPF extends ActorPF {
         type: "racial",
         priority: -1,
         flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
-      })
-    );
-
-    // Negative level to skills
-    changes.push(
+      }),
+      // Negative level to skills
       new pf1.components.ItemChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "skills",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
-      })
-    );
-
-    // Wound Threshold to all skills
-    // BUG: This does nothing since the penalty is calculated independent of the change system
-    changes.push(
+      }),
+      // Wound Threshold to all skills
+      // BUG: This does nothing since the penalty is calculated independent of the change system
       new pf1.components.ItemChange({
         formula: "-@attributes.woundThresholds.penalty",
         operator: "add",
         target: "skills",
         type: "untyped",
         flavor: game.i18n.localize("PF1.WoundThreshold"),
-      })
-    );
-
-    // Add size bonuses to various attributes
-    // AC
-    changes.push(
+      }),
+      // Add size bonuses to various attributes
+      // AC
       new pf1.components.ItemChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeMods).join(", ") + ")",
         target: "ac",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
         priority: -1000,
-      })
-    );
-    // Stealth skill
-    changes.push(
+      }),
+      // Stealth skill
       new pf1.components.ItemChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeStealthMods).join(", ") + ")",
         target: "skill.ste",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
         priority: -1000,
-      })
-    );
-    // Fly skill
-    changes.push(
+      }),
+      // Fly skill
       new pf1.components.ItemChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeFlyMods).join(", ") + ")",
         target: "skill.fly",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
         priority: -1000,
-      })
-    );
-    // CMD
-    changes.push(
+      }),
+      // CMD
       new pf1.components.ItemChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeSpecialMods).join(", ") + ")",
         target: "cmd",
@@ -1165,10 +1115,7 @@ export class BaseCharacterPF extends ActorPF {
           type: "untyped",
           priority: -750,
           flavor: game.i18n.localize("PF1.NegativeLevels"),
-        })
-      );
-
-      changes.push(
+        }),
         new pf1.components.ItemChange({
           formula: "-(@attributes.energyDrain * 5)",
           operator: "add",
@@ -1563,9 +1510,7 @@ export class BaseCharacterPF extends ActorPF {
        */
       const existsInGroup = (entry) => {
         return entries.find(
-          (e) =>
-            e.types.length === entry.types.length &&
-            (e.types.length === 0 || e.types.every((t) => entry.types.some((et) => et === t)))
+          (e) => e.types.length === entry.types.length && e.types.every((t) => entry.types.includes(t))
         );
       };
 

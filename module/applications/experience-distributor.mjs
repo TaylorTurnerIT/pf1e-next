@@ -139,7 +139,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
     const actor = await pf1.documents.actor.ActorPF.fromDropData(data);
 
     // Prevent duplicate characters (not NPCs)
-    if (actor.type !== "character" || this._actors.find((o) => o.actor === actor) == null) {
+    if (actor.type !== "character" || !this._actors.some((o) => o.actor === actor)) {
       // Add actor to list
       const actorData = this.constructor.getActorData(actor);
       actorData.selected = true;

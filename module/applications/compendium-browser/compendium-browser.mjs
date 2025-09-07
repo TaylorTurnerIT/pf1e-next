@@ -334,12 +334,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.filters?.clear();
     for (const cls of this.constructor.filterClasses) {
       if (!(cls.prototype instanceof BaseFilter)) {
-        throw new Error(`Filter class ${cls.name} does not extend BaseFilter`);
+        throw new TypeError(`Filter class ${cls.name} does not extend BaseFilter`);
       }
       const filter = new cls(this);
       this.filters.set(filter.id, filter);
       // Add all types handled by that filter to the browser's list of handled types
-      cls.handledTypes.forEach((type) => this.handledTypes.add(type));
+      for (const type of cls.handledTypes) this.handledTypes.add(type);
     }
     this.packs = game.packs.filter((pack) => this.isPackIncluded(pack));
     this._loadingInfo = {
@@ -410,7 +410,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   _queueFilters(filters) {
     // We add the missing filters to the queue
     filters = {
-      sources: Array.from(game.settings.get("pf1", "sources")?.sources ?? []),
+      sources: [...(game.settings.get("pf1", "sources")?.sources ?? [])],
       ...filters,
     };
 
@@ -585,7 +585,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     let entries = this.entries.contents;
 
     const activeFilters = this.filters.filter((filter) => filter.active);
-    if (activeFilters.length)
+    if (activeFilters.length > 0)
       entries = entries.filter((entry) => activeFilters.every((filter) => filter.applyFilter(entry)));
 
     if (!this.worldContent) {
@@ -599,8 +599,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         .go(this._query.normalize("NFKD"), entries, { key: "__name", threshold: 0.5 })
         .sort((a, b) => {
           // Sort by score first, then alphabetically by name
-          if (a.score !== b.score) return b.score - a.score;
-          else return collator.compare(a.obj.name, b.obj.name);
+          if (a.score === b.score) return collator.compare(a.obj.name, b.obj.name);
+          else return b.score - a.score;
         })
         .map((match) => match.obj);
     } else {
@@ -707,10 +707,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return super._preRender(context, options);
   }
 
-  /**
-   * @override
-   * @param {HTMLElement} html
-   */
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -731,20 +728,20 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this._initLazyScrolling(html);
 
     // Activate listeners for filters, allowing them to define their own
-    html.querySelectorAll(".filter-content").forEach((filterContent) => {
+    for (const filterContent of html.querySelectorAll(".filter-content")) {
       const filter = this.filters.get(filterContent.closest(".filter").dataset.filterId);
       filter.activateListeners(filterContent);
-    });
+    }
 
     html.querySelector(".directory-list").addEventListener("click", (event) => {
       this._onClickEntry(event);
     });
 
-    html.querySelectorAll(".filter>h3").forEach((header) => {
+    for (const header of html.querySelectorAll(".filter>h3")) {
       header.addEventListener("click", (event) => {
         this._onFilterHeaderClick(event);
       });
-    });
+    }
 
     html.querySelector("input[name=filter]")?.addEventListener("input", (event) => {
       this._onCustomSearchFilter(event);
@@ -817,10 +814,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Flip the current sort direction.
    *
    * @protected
-   * @param {Event} event The triggering event
+   * @param {Event} _event The triggering event
    * @this {CompendiumBrowser}
    */
-  static _onChangeSortDirection(event) {
+  static _onChangeSortDirection(_event) {
     this.sort.direction = this.sort.direction === "asc" ? "desc" : "asc";
     this.render();
   }
@@ -905,7 +902,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /** @inheritDoc */
-  _canDragStart(selector) {
+  _canDragStart(_selector) {
     return true;
   }
 

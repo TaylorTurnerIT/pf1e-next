@@ -86,6 +86,7 @@ export class ActorHauntPF extends ActorPF {
     );
   }
 
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
 

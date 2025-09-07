@@ -352,7 +352,7 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
   } else if (formula) {
     const fel = document.createElement("code");
-    fel.innerText = formula;
+    fel.textContent = formula;
     tooltip.push(fel.outerHTML);
   }
   if (level) tooltip.push(game.i18n.localize("PF1.Level") + `: ${level}`);
@@ -614,7 +614,7 @@ export async function onHealth(event, target) {
   let value = roll.total;
   if (isHeal) value = -value;
 
-  const damageTypes = Array.from(pf1.registry.damageTypes.keys()).filter((dt) => target.dataset[dt] === "true");
+  const damageTypes = [...pf1.registry.damageTypes.keys()].filter((dt) => target.dataset[dt] === "true");
   if (!damageTypes.length) damageTypes.push("untyped");
 
   const damagePart = new pf1.models.action.DamagePartModel({
@@ -694,7 +694,8 @@ export async function onCondition(event, target) {
 
   if (seconds && !Number.isFinite(seconds) && !targetRollData) {
     rollData = getSpeakerRollData(getMessage(target));
-    seconds = (await RollPF.safeRoll(seconds, rollData)).total * CONFIG.time.roundTime;
+    const roll = await RollPF.safeRoll(seconds, rollData);
+    seconds = roll.total * CONFIG.time.roundTime;
   }
 
   const actors = getRelevantActors(target);
@@ -708,10 +709,12 @@ export async function onCondition(event, target) {
       // Roll
       else {
         if (targetRollData) rollData = actor.getRollData();
-        else
+        else {
+          const roll = await RollPF.safeRoll(seconds, rollData);
           rollData ??= enableConfig = {
-            duration: { seconds: (await RollPF.safeRoll(seconds, rollData)).total * CONFIG.time.roundTime },
+            duration: { seconds: roll.total * CONFIG.time.roundTime },
           };
+        }
       }
     }
 
@@ -1075,12 +1078,12 @@ export const enrichers = [
       a.dataset.formula = formula;
 
       if (a.dataset.types) {
-        pf1.registry.damageTypes.keys().forEach((dt) => {
-          if (dt === "nonlethal") return; // Preserve nonlethal option
+        for (const dt of pf1.registry.damageTypes.keys()) {
+          if (dt === "nonlethal") continue; // Preserve nonlethal option
           delete a.dataset[dt];
-        });
+        }
 
-        a.dataset.types.split(",").forEach((type) => {
+        for (let type of a.dataset.types.split(",")) {
           type = type.trim().toLowerCase();
 
           const [dt] = pf1.registry.damageTypes.entries().find(([key, dt]) => {
@@ -1093,7 +1096,7 @@ export const enrichers = [
           });
 
           if (dt) a.dataset[dt] = "true";
-        });
+        }
 
         delete a.dataset.types;
       }
@@ -1121,13 +1124,13 @@ export const enrichers = [
 
       const card = a.dataset.card === "true";
 
-      const damageTypes = Array.from(pf1.registry.damageTypes.keys()).filter((dt) => a.dataset[dt] === "true");
+      const damageTypes = [...pf1.registry.damageTypes.keys()].filter((dt) => a.dataset[dt] === "true");
 
       if (!card && damageTypes.length) {
         // TODO: Currently doesn't support damage types on card generators
-        damageTypes.forEach((damageType) => {
+        for (const damageType of damageTypes) {
           setIcon(a, pf1.registry.damageTypes.get(damageType).icon);
-        });
+        }
       } else if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
       else setIcon(a, "fa-solid fa-heart-crack");
 
@@ -1295,7 +1298,7 @@ export const enrichers = [
         // No direct match, find closest matching conditions and take the one with longest ID
         const condId = [
           ...pf1.registry.conditions.keys(),
-          ...[...pf1.registry.conditions.values()].map((e) => [...e.aliases]).flat(),
+          ...[...pf1.registry.conditions.values()].flatMap((e) => [...e.aliases]),
         ]
           .filter((c) => c.startsWith(condition))
           .sort((a, b) => b.length - a.length)[0];
@@ -1329,7 +1332,7 @@ export const enrichers = [
       }
 
       if (a.dataset.duration) {
-        let [period, _, unit] = parseDuration(a.dataset.duration);
+        let [period, , unit] = parseDuration(a.dataset.duration);
         if (!period) {
           // On parse failing, treat it as complex formula
           period = a.dataset.duration;

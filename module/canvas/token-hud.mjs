@@ -130,8 +130,9 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
 
   /**
    * @this {TokenHUDPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
+   * @param {PointerEvent} event - Click event
+   * @param {HTMLElement} target - Target element
+   * @returns {void}
    */
   static _onUseItem(event, target) {
     const token = this.object;
@@ -144,10 +145,10 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
     if (isLeftCLick) {
       const item = actor.items.get(target.dataset.itemId);
 
-      if (!event.ctrlKey) {
-        return item.use({ ev: event, token: token.document, skipDialog: getSkipActionPrompt() });
-      } else {
+      if (event.ctrlKey) {
         return item.displayCard({ token: token.document });
+      } else {
+        return item.use({ ev: event, token: token.document, skipDialog: getSkipActionPrompt() });
       }
     }
     // Right-click

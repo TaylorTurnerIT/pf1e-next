@@ -233,8 +233,8 @@ export class ItemContainerPF extends ItemPhysicalPF {
    * @param {object} [options={}] Additional options
    * @returns {Promise<this>} Promise to the updated document.
    */
-  async createContainerContent(itemsData, options = { renderSheet: false }) {
-    itemsData = itemsData instanceof Array ? itemsData : [itemsData];
+  async createContainerContent(itemsData, options = {}) {
+    itemsData = Array.isArray(itemsData) ? itemsData : [itemsData];
 
     const itemOptions = foundry.utils.deepClone(options);
     const user = game.user;
@@ -278,12 +278,14 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
     // Mimic createEmbeddedDocuments()
     const created = this.items.filter((i) => actuallyCreated.includes(i.id));
-    if (options.renderSheet) created.forEach((i) => i.sheet.render(true));
+    if (options.renderSheet !== false) {
+      for (const item of created) item.sheet.render(true);
+    }
     return created;
   }
 
   async deleteContainerContent(data, context = {}) {
-    const ids = new Set(data instanceof Array ? data : [data]);
+    const ids = new Set(Array.isArray(data) ? data : [data]);
 
     const embeddedName = "ContainerContent";
     const user = game.user;
@@ -312,7 +314,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
   }
 
   async updateContainerContents(data) {
-    data = data instanceof Array ? data : [data];
+    data = Array.isArray(data) ? data : [data];
 
     const embeddedName = "ContainerContent";
     const user = game.user;

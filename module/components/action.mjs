@@ -303,9 +303,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   getEmbeddedDocument(embeddedName, id, options = {}) {
     let result;
     switch (embeddedName) {
-      case pf1.components.ItemConditional.metadata.name: {
+      case pf1.components.ItemConditional.metadata.name:
         result = this.conditionals?.get(id);
-      }
+        break;
     }
 
     if (options.strict) throw new Error(`${embeddedName} id [${id}] does not exist in ${this.uuid}`);
@@ -621,7 +621,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const isSpell = this.item.type === "spell";
     const isSpellpointSpell = isSpell && this.item.useSpellPoints();
 
-    let formula = !isSpellpointSpell ? this.uses.autoDeductChargesCost : this.uses.spellPointCost;
+    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.autoDeductChargesCost;
     if (!formula) {
       formula = this.item.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
@@ -656,7 +656,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const isSpell = this.item.type === "spell";
     const isSpellpointSpell = isSpell && this.item.useSpellPoints();
 
-    let formula = !isSpellpointSpell ? this.uses.autoDeductChargesCost : this.uses.spellPointCost;
+    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.autoDeductChargesCost;
     if (!formula) {
       formula = this.item.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
@@ -1268,8 +1268,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
               foundry.utils.setProperty(_rollData, "class.level", 20);
               const maxroll = new RollPF(duration.value, _rollData);
               maxroll.evaluateSync({ maximize: true });
-              if (minroll.total !== maxroll.total) value = `${minroll.total} - ${maxroll.total}`;
-              else value = `${minroll.total}`;
+              if (minroll.total === maxroll.total) value = `${minroll.total}`;
+              else value = `${minroll.total} - ${maxroll.total}`;
             }
             // On actor
             else {
@@ -1525,7 +1525,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Add proficiency penalty
     try {
       config.proficient = this.item.getProficiency(true);
-    } catch (error) {
+    } catch {
       // Treat as proficient if there's proficiency incompatibility.
       config.proficient = true;
     }
@@ -1666,10 +1666,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       );
 
       // add typed conditionals
-      conditionalParts[`damage.${type}`]?.forEach((p) => {
-        const [base, damageType, isExtra] = p;
-        isExtra ? parts[0].extra.push(base) : parts.push({ base, extra: [], damageType, type });
-      });
+      const cparts = conditionalParts[`damage.${type}`];
+      if (cparts) {
+        for (const p of cparts) {
+          const [base, damageType, isExtra] = p;
+          isExtra ? parts[0].extra.push(base) : parts.push({ base, extra: [], damageType, type });
+        }
+      }
     };
 
     addParts("parts", "normal");
@@ -1753,10 +1756,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Create roll
     const rolls = [];
-    for (let a = 0; a < parts.length; a++) {
-      const part = parts[a];
+    for (const [aIndex, part] of parts.entries()) {
       let rollParts = [];
-      if (a === 0) rollParts = [...part.extra, ...extraParts];
+      if (aIndex === 0) rollParts = [...part.extra, ...extraParts];
       const formula = [part.base, ...rollParts].join(" + ");
       // Skip empty formulas instead of erroring on them
       if (formula.length == 0) continue;
@@ -1776,7 +1778,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const firstDie = roll.dice[0];
 
       // Add first normal damage instance as @base damage data in roll data
-      if (a === 0 && !critical) {
+      if (aIndex === 0 && !critical) {
         rollData.base = {
           total: roll.total,
           dice: firstDie?.expression,
@@ -1889,22 +1891,21 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     switch (targetId) {
       // Add subtargets depending on attacks
       case "attack":
-      case "damage": {
+      case "damage":
         // Add specific attacks
         if (this.hasAttack) {
           entry.choices.attack_0 = `${game.i18n.localize("PF1.Attack")} 1`;
 
           const exAtk = this.extraAttacks;
           if (exAtk?.manual?.length) {
-            exAtk.manual.forEach((part, index) => {
+            for (const [index, part] of exAtk.manual.entries()) {
               entry.choices[`attack_${index + 1}`] = part.name;
-            });
+            }
           }
         } else {
           delete entry.choices.rapidShotDamage;
         }
         break;
-      }
     }
 
     this.item.getConditionalSubTargets?.(entry);
@@ -1986,7 +1987,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
      * @returns {string}
      */
     const getUniqueName = (name, template) => {
-      if (template && template.indexOf("{0}") == -1) template = null;
+      if (template && !template.includes("{0}")) template = null;
       let label = name;
       while (unnamedAttackNames.has(label) || !label) {
         unnamedAttack += 1;
@@ -2113,7 +2114,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // TODO: Move this to be part of the output data as formulas
     if (resolve) {
-      const condBonuses = new Array(attacks.length).fill(0);
+      const condBonuses = Array.from({ length: attacks.length }).fill(0);
       if (conditionals) {
         // Conditional modifiers
         const conds = this.conditionals.filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"));
@@ -2132,23 +2133,23 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       let totalBonus = 0;
       if (bonuses) {
         const sources = this.item.getAttackSources(this.id, { rollData });
-        totalBonus = sources.reduce((total, src) => {
+        for (const src of sources) {
           /** @type {number|string}} */
           let value = src.value;
           if (typeof value === "string") {
             const roll = RollPF.safeRollSync(value, rollData, undefined, undefined, { minimize: true });
             value = roll.total;
           }
-          return total + value;
-        }, 0);
+          totalBonus += value;
+        }
       }
 
-      attacks.forEach((atk, i) => {
+      for (const [i, atk] of attacks.entries()) {
         rollData.attackCount = i;
         const roll = RollPF.safeRollSync(atk.bonus, rollData, undefined, undefined, { minimize: true });
         atk.bonus = roll.total + totalBonus + condBonuses[i];
         delete rollData.attackCount;
-      });
+      }
     }
 
     return attacks;
@@ -2256,10 +2257,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
     if (foundry.utils.isEmpty(data.notes)) delete data.notes;
 
-    if (!data.range?.units) delete data.range;
-    else {
+    if (data.range?.units) {
       if (!data.range?.minUnits) delete data.range?.minValue;
       if (data.range?.maxIncrements === 1) delete data.range?.maxIncrements;
+    } else {
+      delete data.range;
     }
 
     if (data.damage) {
@@ -2351,6 +2353,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   render(force = false, context = {}) {
     // TODO: Support AppV2
-    Object.values(this.apps).forEach((app) => app.render(force, context));
+    for (const app of Object.values(this.apps)) app.render(force, context);
   }
 }

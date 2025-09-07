@@ -72,10 +72,8 @@ export class SpellBrowser extends CompendiumBrowser {
 
     /** @type {Record<string, Record<string, number>>} */
     const learnedAtData = result.system.learnedAt ?? {};
-    const learnedAtLevels = Object.values(learnedAtData)
+    const learnedAtLevels = Object.values(learnedAtData).flatMap((learnedAtSource) => Object.values(learnedAtSource));
 
-      .map((learnedAtSource) => Object.values(learnedAtSource))
-      .flat();
     if (typeof result.system.level === "number") learnedAtLevels.push(result.system.level);
     // NOTE: This results in `level` being a number[] instead of a number like in the source data.
     result.system.level = [...new Set(learnedAtLevels)];

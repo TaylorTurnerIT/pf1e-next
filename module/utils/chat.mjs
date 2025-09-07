@@ -4,8 +4,8 @@
  */
 export function hideRollInfo(cm, html) {
   const whisper = cm.whisper || [];
-  const isBlind = whisper.length && cm.blind;
-  const isVisible = whisper.length ? whisper.includes(game.user.id) || (cm.isAuthor && !isBlind) : true;
+  const isBlind = whisper.length > 0 && cm.blind;
+  const isVisible = whisper.length > 0 ? whisper.includes(game.user.id) || (cm.isAuthor && !isBlind) : true;
   if (isVisible) return;
 
   for (const el of html.querySelectorAll(".dice-formula")) {
@@ -18,8 +18,7 @@ export function hideRollInfo(cm, html) {
     el.textContent = "";
   }
   for (const el of html.querySelectorAll(".success,.failure")) {
-    el.classList.remove("success");
-    el.classList.remove("failure");
+    el.classList.remove("success", "failure");
   }
 }
 
@@ -109,7 +108,7 @@ export function hideGMSensitiveInfo(cm, html) {
   // Hide text enricher DCs
   for (const elem of html.querySelectorAll(".pf1-link[data-dc][data-sensitive-label]")) {
     for (const node of elem.childNodes) if (node.nodeName === "#text") node.remove();
-    if (elem.children.length) elem.append(" ");
+    if (elem.children.length > 0) elem.append(" ");
     elem.append(elem.dataset.sensitiveLabel);
     delete elem.dataset.sensitiveLabel;
   }
@@ -237,17 +236,17 @@ export function hideInvisibleTargets(cm, html, recursive = false) {
   if (!canvas.ready) {
     if (recursive) return;
     targetsElem.classList.add("hidden");
-    if (!game.settings.get("core", "noCanvas")) {
-      Hooks.once("canvasReady", () => hideInvisibleTargets(cm, html, true));
-    } else {
+    if (game.settings.get("core", "noCanvas")) {
       // Canvas disabled, remove targets
       targetsElem.remove();
+    } else {
+      Hooks.once("canvasReady", () => hideInvisibleTargets(cm, html, true));
     }
     return;
   }
 
   const targetElems = targetsElem.querySelectorAll(".target");
-  const targets = Array.from(targetElems).map((elem) => ({ uuid: elem.dataset.uuid, elem }));
+  const targets = [...targetElems].map((elem) => ({ uuid: elem.dataset.uuid, elem }));
 
   let hasVisible = false;
   for (const t of targets) {
@@ -265,8 +264,8 @@ export function hideInvisibleTargets(cm, html, recursive = false) {
   }
 
   // Hide targets if there's none visible to not reveal presence of invisible targets
-  if (!hasVisible) targetsElem.remove();
-  else targetsElem.classList.remove("hidden");
+  if (hasVisible) targetsElem.classList.remove("hidden");
+  else targetsElem.remove();
 }
 
 const getTokenByUuid = (uuid) => fromUuidSync(uuid)?.object;
@@ -291,8 +290,10 @@ export function panToToken(token, duration = 250) {
 export function addTargetCallbacks(cm, html) {
   const targetElems = html.querySelectorAll(".attack-targets .target[data-uuid]");
 
+  // eslint-disable-next-line unicorn/consistent-function-scoping
   const _mouseEnterCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
 
+  // eslint-disable-next-line unicorn/consistent-function-scoping
   const _mouseLeaveCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverOut(event);
 
   // Add callbacks

@@ -2,6 +2,8 @@ import { ActionUseAttack } from "../action-use/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 export class AttackDialog extends Application {
+  #resolvers = Promise.withResolvers();
+
   /**
    * @param {pf1.actionUse.ActionUse} actionUse
    * @param {object} appOptions
@@ -81,9 +83,6 @@ export class AttackDialog extends Application {
     if (useOptions.haste) this._toggleExtraAttack("haste-attack", true);
     if (useOptions.manyshot) this._toggleExtraAttack("manyshot", true);
     if (useOptions.rapidShot) this._toggleExtraAttack("rapid-shot", true);
-
-    // Callback for AttackDialog.show()
-    this.resolve = null;
   }
 
   /** @type {number|null} */
@@ -286,10 +285,9 @@ export class AttackDialog extends Application {
     switch (elem.name) {
       case "haste-attack":
       case "rapid-shot":
-      case "manyshot": {
+      case "manyshot":
         this._toggleExtraAttack(elem.name, elem.checked);
         break;
-      }
       case "primary-attack":
         // Update damage mult to match primary/secondary default
         this.attributes["damage-ability-multiplier"] = this.damageMult;
@@ -353,8 +351,7 @@ export class AttackDialog extends Application {
       // Set classes for CSS
       listElem.classList.toggle("open");
       const isOpen = listElem.classList.contains("open");
-      if (isOpen) elem.classList.add("focus");
-      else elem.classList.remove("focus");
+      elem.classList.toggle("focus", isOpen);
     }
   }
 
@@ -383,10 +380,10 @@ export class AttackDialog extends Application {
         else await this.action.item.update({ "system.ammo.default": ammoId });
 
         // Apply CSS class, since we can't do a render in here and keep the dropdown menu open
-        elem
-          .closest("ul")
-          .querySelectorAll(".ammo-item")
-          .forEach((o) => o.classList.remove("default"));
+        for (const el of elem.closest("ul").querySelectorAll(".ammo-item")) {
+          el.classList.remove("default");
+        }
+
         if (ammoId !== "null") elem.closest(".ammo-item").classList.add("default");
         break;
       case "set-all":
@@ -451,12 +448,11 @@ export class AttackDialog extends Application {
   initAmmoUsage() {
     // Init usage record
     /** @type {Record<string,AttackAmmoUsage>} */
-    this.ammoUsage = this.actionUse.getAmmo().reduce((cur, ammoData) => {
+    this.ammoUsage = {};
+    for (const ammoData of this.actionUse.getAmmo()) {
       ammoData.used = 0;
-      cur[ammoData.id] = ammoData;
-
-      return cur;
-    }, {});
+      this.ammoUsage[ammoData.id] = ammoData;
+    }
 
     const ammoCost = this.action.ammo.cost ?? 1;
 
@@ -512,14 +508,14 @@ export class AttackDialog extends Application {
     const form = new foundry.applications.ux.FormDataExtended(this.element.find("form")[0]).object;
     form.fullAttack = fullAttack;
 
-    this.resolve(form);
+    this.#resolvers.resolve(form);
     this.close();
   }
 
   async close(options = {}) {
     delete this.item?.actor?.apps[this.appId];
 
-    this.resolve(null);
+    this.#resolvers.resolve(null);
     return super.close(options);
   }
 
@@ -527,9 +523,7 @@ export class AttackDialog extends Application {
    * @returns {Promise<AttackDialogResult|null>} - Attack configuration object or null if rejected
    */
   show() {
-    return new Promise((resolve, reject) => {
-      this.resolve = resolve;
-      this.render(true);
-    });
+    this.render(true);
+    return this.promise;
   }
 }

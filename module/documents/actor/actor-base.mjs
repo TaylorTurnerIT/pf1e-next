@@ -384,11 +384,11 @@ export class ActorBasePF extends Actor {
     for (const grp of sourceGroups) {
       for (const src of grp) {
         let srcValue =
-          src.value != null
-            ? src.value
-            : RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
+          src.value === undefined
+            ? RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
                 suppressError: !this.isOwner,
-              }).total;
+              }).total
+            : src.value;
 
         if (src.operator === "set") {
           let displayValue = srcValue;
@@ -410,7 +410,7 @@ export class ActorBasePF extends Actor {
           // TODO: Separate source name from item type label
           const label = this.constructor._getSourceLabel(src);
           const info = {
-            name: label.replace(/[[\]]/g, ""),
+            name: label.replaceAll(/[[\]]/g, ""),
             value: srcValue,
             modifier: src.modifier || null,
             target: src.target,
@@ -668,7 +668,7 @@ export class ActorBasePF extends Actor {
     if (status?._id) return super.toggleStatusEffect(statusId, { active, overlay });
 
     // Support toggling buffs via token HUD
-    const [_, buffId] = statusId?.split("buff-") ?? [];
+    const [, buffId] = statusId?.split("buff-") ?? [];
     if (buffId) {
       const buff = this.items.get(buffId);
       if (!buff) throw new Error(`Buff not found to toggle: ${buffId}`);
@@ -706,7 +706,7 @@ export class ActorBasePF extends Actor {
   getConditionImmunities() {
     /** @type {string[]} */
     const ci = this.system.traits?.ci?.total ?? [];
-    const list = new Set([...ci]);
+    const list = new Set(ci);
 
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible
@@ -869,7 +869,9 @@ export class ActorBasePF extends Actor {
 
       // Create
       if (value) {
-        if (!oldAe) {
+        if (oldAe) {
+          delete conditions[conditionId];
+        } else {
           const aeData = {
             flags: {
               pf1: {
@@ -896,8 +898,6 @@ export class ActorBasePF extends Actor {
           }
 
           toCreate.push(aeData);
-        } else {
-          delete conditions[conditionId];
         }
       }
       // Delete

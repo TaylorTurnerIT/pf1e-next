@@ -95,8 +95,10 @@ export class ActorPF extends ActorBasePF {
     for (const [sklKey, skl] of Object.entries(this.system.skills)) {
       if (skl == null) continue;
       // Add main skill
-      skills.push(`skill.${sklKey}`); // Affects this and sub-skills
-      skills.push(`skill.~${sklKey}`); // Special extra target that does not affect sub-skills
+      skills.push(
+        `skill.${sklKey}`, // Affects this and sub-skills
+        `skill.~${sklKey}` // Special extra target that does not affect sub-skills
+      );
       // Add subskills if present
       for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
         skills.push(`skill.${sklKey}.${subSklKey}`);
@@ -615,10 +617,10 @@ export class ActorPF extends ActorBasePF {
 
       const castsModAllLevelsFormula = book.castPerDayAllOffsetFormula || "0";
       const castsModAllLevels =
-        castsModAllLevelsFormula != "0" ? RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total : 0;
+        castsModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total;
       const prepModAllLevelsFormula = book.preparedAllOffsetFormula || "0";
       const prepModAllLevels =
-        prepModAllLevelsFormula != "0" ? RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total : 0;
+        prepModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
 
       for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
         rollData.sl = spellLevel;
@@ -626,9 +628,9 @@ export class ActorPF extends ActorBasePF {
         const levelData = levels.get(spellLevel);
 
         const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
-        const castsOffset = castsOffsetFormula != "0" ? RollPF.safeRollSync(castsOffsetFormula, rollData).total : 0;
+        const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
         const prepOffsetFormula = levelData.preparedOffsetFormula || "0";
-        const prepOffset = prepOffsetFormula != "0" ? RollPF.safeRollSync(prepOffsetFormula, rollData).total : 0;
+        const prepOffset = prepOffsetFormula == "0" ? 0 : RollPF.safeRollSync(prepOffsetFormula, rollData).total;
 
         const abilityBonusSlots = getAbilityBonus(spellLevel);
 
@@ -847,7 +849,11 @@ export class ActorPF extends ActorBasePF {
       if (isSpontaneous) {
         levelData.known.used = lvlSlots.used;
         // Pure
-        if (!isPrepared) {
+        if (isPrepared) {
+          if (useAuto) levelData.mismatchSlots = remaining;
+        }
+        // Hybrid
+        else {
           const known = levelData.known.max - levelData.known.used;
           levelData.known.unused = Math.max(0, known);
           levelData.known.excess = -Math.min(0, known);
@@ -855,10 +861,6 @@ export class ActorPF extends ActorBasePF {
             levelData.mismatchKnown = known;
             levelData.invalidKnown = levelData.known.unused != 0 || levelData.known.excess != 0;
           }
-        }
-        // Hybrid
-        else {
-          if (useAuto) levelData.mismatchSlots = remaining;
         }
       }
 
@@ -1190,8 +1192,8 @@ export class ActorPF extends ActorBasePF {
       }
       const maxDex = attributes.maxDexBonus ?? null;
       const ac = {
-        normal: maxDex !== null ? Math.min(maxDex, acAblMod) : acAblMod,
-        touch: maxDex !== null ? Math.min(maxDex, acTouchAblMod) : acTouchAblMod,
+        normal: maxDex === null ? acAblMod : Math.min(maxDex, acAblMod),
+        touch: maxDex === null ? acTouchAblMod : Math.min(maxDex, acTouchAblMod),
         flatFooted: Math.min(0, acAblMod),
       };
       const acAblKey = {
@@ -1279,16 +1281,15 @@ export class ActorPF extends ActorBasePF {
     let encACPPenalty = null,
       encMaxDex = null;
     switch (attributes.encumbrance.level) {
-      case pf1.config.encumbranceLevels.medium: {
+      case pf1.config.encumbranceLevels.medium:
         encACPPenalty = 3;
         encMaxDex = 3;
         break;
-      }
-      case pf1.config.encumbranceLevels.heavy: {
+
+      case pf1.config.encumbranceLevels.heavy:
         encACPPenalty = 6;
         encMaxDex = 1;
         break;
-      }
     }
     const encLabel = game.i18n.localize("PF1.Encumbrance");
     if (encACPPenalty !== null) {
@@ -1538,15 +1539,14 @@ export class ActorPF extends ActorBasePF {
           if (!linkedItem) continue; // Ignore items not on current actor
 
           switch (type) {
-            case "charges": {
+            case "charges":
               linkedItem.links.charges = item;
               linkedItem.prepareLinks();
               break;
-            }
-            case "children": {
+
+            case "children":
               linkedItem.links.parent = item;
               break;
-            }
           }
         }
       }
@@ -1953,7 +1953,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
    */
-  async _updateTokenSize(sizeKey = undefined) {
+  async _updateTokenSize(sizeKey) {
     const scene = canvas.scene;
     if (!scene) return null;
 
@@ -2028,7 +2028,7 @@ export class ActorPF extends ActorBasePF {
       for (const id of ids) toRemove.delete(id);
 
       if (toRemove.size > 0) {
-        this.deleteEmbeddedDocuments("Item", Array.from(toRemove));
+        this.deleteEmbeddedDocuments("Item", [...toRemove]);
       }
     }
   }
@@ -2402,11 +2402,14 @@ export class ActorPF extends ActorBasePF {
     if (maneuver && this.system.config?.noManeuvers) throw new Error("Manuevers are disabled for this actor.");
 
     let actionType;
-    if (!maneuver) actionType = ranged ? "rwak" : "mwak";
-    else actionType = ranged ? "rcman" : "mcman";
+    if (maneuver) {
+      actionType = ranged ? "rcman" : "mcman";
+    } else {
+      actionType = ranged ? "rwak" : "mwak";
+    }
 
     const atkData = {
-      name: !ranged ? game.i18n.localize("PF1.Melee") : game.i18n.localize("PF1.Ranged"),
+      name: ranged ? game.i18n.localize("PF1.Ranged") : game.i18n.localize("PF1.Melee"),
       actionType,
     };
 
@@ -2467,7 +2470,7 @@ export class ActorPF extends ActorBasePF {
     const atk = new Item.implementation(
       {
         type: "attack",
-        name: !maneuver ? game.i18n.localize("TYPES.Item.weapon") : game.i18n.localize("PF1.CMBAbbr"),
+        name: maneuver ? game.i18n.localize("PF1.CMBAbbr") : game.i18n.localize("TYPES.Item.weapon"),
         system: {
           actions,
         },
@@ -2500,7 +2503,9 @@ export class ActorPF extends ActorBasePF {
     const parts = [];
 
     const sources = this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
-    for (const src of sources.reverse()) {
+    sources.reverse();
+
+    for (const src of sources) {
       const label = pf1.utils.formula.safeFlair(src.name);
       if (src.id === "woundThreshold") {
         // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
@@ -2564,7 +2569,10 @@ export class ActorPF extends ActorBasePF {
     const parts = [];
 
     const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
-    const srcDetails = (s) => s?.reverse().forEach((d) => describePart(d.value, d.name, -10));
+    const srcDetails = (s) => {
+      s.reverse();
+      for (const d of s) describePart(d.value, d.name, -10);
+    };
     srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`));
 
     // Add contextual concentration string
@@ -2784,14 +2792,12 @@ export class ActorPF extends ActorBasePF {
     const changes = this.changes.filter((c) => ["allSavingThrows", savingThrowId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set")).reduce((cur, c) => {
-      if (c.value)
-        cur.push({
-          value: c.value,
-          source: c.flavor,
-        });
-      return cur;
-    }, []);
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => ({
+        value: c.value,
+        source: c.flavor,
+      }));
 
     for (const c of changeBonus) {
       parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
@@ -3213,7 +3219,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
-      hp = !useWoundsAndVigor ? this.system.attributes.hp : this.system.attributes.vigor;
+      hp = useWoundsAndVigor ? this.system.attributes.vigor : this.system.attributes.hp;
     // Cancel if no health data is found
     if (!hp) throw new Error("No health data found!");
 
@@ -3240,7 +3246,7 @@ export class ActorPF extends ActorBasePF {
         if (currentHealth > 0) {
           value = Math.min(currentHealth, value);
         } else {
-          woundAdjust -= critMult > 1 ? critMult : 1;
+          woundAdjust -= Math.max(critMult, 1);
           value = 0; // No other bleedover to wounds
         }
       }
@@ -3286,7 +3292,7 @@ export class ActorPF extends ActorBasePF {
       }
 
       // Temp HP adjustment
-      const dt = !isHealing ? Math.min(tmp, value) : 0;
+      const dt = isHealing ? 0 : Math.min(tmp, value);
 
       // Create update data
       if (nld != 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
@@ -3390,7 +3396,7 @@ export class ActorPF extends ActorBasePF {
     const vigor = hpActorConfig.rules.useWoundsAndVigor;
 
     const curTHP = (vigor ? this.system.attributes.vigor.temp : this.system.attributes.hp.temp) || 0;
-    const newTHP = Math.max(0, !set ? curTHP + value : value);
+    const newTHP = Math.max(0, set ? value : curTHP + value);
 
     return this.update({ system: { attributes: { [vigor ? "vigor" : "hp"]: { temp: newTHP } } } });
   }
@@ -3475,7 +3481,9 @@ export class ActorPF extends ActorBasePF {
 
     const penalty = wt.penalty;
     // TODO: Convert to changes
-    if (penalty != 0) {
+    if (penalty == 0) {
+      this.changes.delete("woundThreshold");
+    } else {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
         if (fk === "cl") continue; // HACK: Handle CL change in spellbook update
@@ -3497,8 +3505,6 @@ export class ActorPF extends ActorBasePF {
         value: -penalty,
       });
       this.changes.set(ch.id, ch);
-    } else {
-      this.changes.delete("woundThreshold");
     }
   }
 
@@ -3652,10 +3658,13 @@ export class ActorPF extends ActorBasePF {
     const noteObjects = this.getContextNotes(context, all);
     await this.enrichContextNotes(noteObjects, rollData, { roll });
 
-    return noteObjects.reduce((all, o) => {
-      all.push(...o.enriched.map((text) => ({ text, source: o.item?.name })));
-      return all;
-    }, []);
+    const notes = [];
+
+    for (const noteObj of noteObjects) {
+      notes.push(...noteObj.enriched.map((text) => ({ text, source: noteObj.item?.name })));
+    }
+
+    return notes;
   }
 
   /**
@@ -3770,7 +3779,7 @@ export class ActorPF extends ActorBasePF {
     let heavy = Math.floor(table[carryStr] * carryMultiplier);
     if (carryStr >= table.length) {
       const multiplierCount = (carryStr - (table.length - 1)) / 10;
-      heavy = Math.floor(table[table.length - 1] * Math.pow(4, multiplierCount) * carryMultiplier);
+      heavy = Math.floor(table.at(-1) * Math.pow(4, multiplierCount) * carryMultiplier);
     }
     // Convert to world unit system
     heavy = pf1.utils.convertWeight(heavy);
@@ -3895,6 +3904,7 @@ export class ActorPF extends ActorBasePF {
    * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
    * @returns {object} - Roll data object
    */
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
 
@@ -4453,7 +4463,7 @@ export class ActorPF extends ActorBasePF {
    * @override
    */
   async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
-    let doc = this;
+    let doc = this; // eslint-disable-line unicorn/no-this-assignment
     const current = foundry.utils.getProperty(this.system, attribute),
       updates = {};
 
@@ -4503,7 +4513,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     const allowed = Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, updates);
-    return allowed !== false ? doc.update(updates) : this;
+    return allowed === false ? this : doc.update(updates);
   }
 
   /**

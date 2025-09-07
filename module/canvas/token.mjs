@@ -122,27 +122,27 @@ export class TokenPF extends foundry.canvas.placeables.Token {
     // Draw the bar
     bar.clear();
     // Draw background of bar
-    bar.beginFill(blk, 0.5).lineStyle(bs, blk, 1.0).drawRoundedRect(0, 0, this.w, h, 3);
+    bar.beginFill(blk, 0.5).lineStyle(bs, blk, 1).drawRoundedRect(0, 0, this.w, h, 3);
     // Draw bar boost
     if (boost?.value > 0) {
       const pct = Math.clamp(val + boost.value, 0, data.max) / data.max;
       bar
-        .beginFill(boost.color, 1.0)
-        .lineStyle(bs, blk, 1.0)
+        .beginFill(boost.color, 1)
+        .lineStyle(bs, blk, 1)
         .drawRoundedRect(0, 0, pct * w, h, 2);
     }
 
     // Draw normal value
     bar
-      .beginFill(color, 1.0)
-      .lineStyle(bs, blk, 1.0)
+      .beginFill(color, 1)
+      .lineStyle(bs, blk, 1)
       .drawRoundedRect(0, 0, pct * w, h, 2);
     // Draw bar underline
     if (underline?.value > 0) {
       const pct = Math.clamp(underline.value, 0, data.max) / data.max;
       bar
-        .beginFill(underline.color, 1.0)
-        .lineStyle(bs, blk, 1.0)
+        .beginFill(underline.color, 1)
+        .lineStyle(bs, blk, 1)
         .drawRoundedRect(0, h / 2, pct * w, h / 2, 2);
     }
 

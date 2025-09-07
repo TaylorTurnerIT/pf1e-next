@@ -314,7 +314,9 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     super._onRender(context, options);
 
     // Add warning about formulas
-    this.element.querySelectorAll("input.formula").forEach(async (el) => this._validateFormula(el));
+    for (const el of this.element.querySelectorAll("input.formula")) {
+      this._validateFormula(el);
+    }
 
     this.element.reportValidity();
 

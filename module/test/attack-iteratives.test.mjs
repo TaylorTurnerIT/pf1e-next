@@ -140,7 +140,10 @@ export const registerAttackIterativesTests = () => {
               .getAttacks({ full: true, resolve: true, bonuses: true })
               .map((i) => i.bonus);
 
-            expect(attacks.sort((a, b) => b - a)).to.deep.equal(expectedProg.sort((a, b) => b - a));
+            attacks.sort((a, b) => b - a);
+            expectedProg.sort((a, b) => b - a);
+
+            expect(attacks).to.deep.equal(expectedProg);
           });
         }
       });
@@ -172,7 +175,10 @@ export const registerAttackIterativesTests = () => {
               .getAttacks({ full: true, resolve: true, bonuses: true })
               .map((i) => i.bonus);
 
-            expect(attacks.sort((a, b) => b - a)).to.deep.equal(expectedProg.sort((a, b) => b - a));
+            attacks.sort((a, b) => b - a);
+            expectedProg.sort((a, b) => b - a);
+
+            expect(attacks).to.deep.equal(expectedProg);
           });
         }
       });

@@ -64,7 +64,7 @@ export const addCompendiumItemToActor = async (actor, packName, itemName, extraD
  * @param {object} [options] - Optional options to pass.
  * @param {string} [options.altName] - An alternate name to give to the test.
  */
-export const unitTest_renderActorSheet = (shared, context, options = { altName: null }) => {
+export const unitTest_renderActorSheet = (shared, context, options = {}) => {
   const { describe, before, it, expect } = context;
 
   describe(options.altName ?? "render sheet", function () {

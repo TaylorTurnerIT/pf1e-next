@@ -169,14 +169,13 @@ export class ItemBasePF extends Item {
           }
           break;
         }
-        case "buff": {
+        case "buff":
           if (item.isActive) {
             const p = item._updateTrackingEffect(data);
             promises.push(p);
           }
           break;
-        }
-        case "race": {
+        case "race":
           // Update owning actor speed to match racial speed.
           // TODO: Make this derived data on the actor instead, eliminating the update.
           if (item.system.speeds) {
@@ -191,7 +190,6 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
           break;
-        }
       }
     }
 
@@ -246,14 +244,13 @@ export class ItemBasePF extends Item {
           promises.push(p);
           break;
         }
-        case "race": {
+        case "race":
           // Change actor size if the old size is same as old race size.
           if (operation._pf1SizeChanged) {
             const p = actor.update({ "system.traits.size": item.system.size });
             promises.push(p);
           }
           break;
-        }
       }
     }
 
@@ -307,7 +304,7 @@ export class ItemBasePF extends Item {
           promises.push(p);
           break;
         }
-        case "race": {
+        case "race":
           if (actor.itemTypes.race.length === 0) {
             // Reset some race dependant details
             // TODO: Make this derived data
@@ -324,7 +321,6 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
           break;
-        }
       }
     }
 
@@ -376,13 +372,13 @@ export class ItemBasePF extends Item {
         }
       }
 
-      if (!newItemData.length) return;
+      if (newItemData.length === 0) return;
 
       // TODO: Make the limits here configurable?
       if (_depth > 3) {
         return void console.warn("Stopping collecting supplements deeper than 3 layers");
       }
-      if (allSupplements.size > 100 && newItemData.length) {
+      if (allSupplements.size > 100 && newItemData.length > 0) {
         return void console.warn(`Too many supplements (${allSupplements.size}), stopping collecting more`);
       }
 
@@ -415,10 +411,7 @@ export class ItemBasePF extends Item {
 
       // Sort to end of the item list of their type
       const oldItemsOfSameType = actor.itemTypes[itemData.type] ?? [];
-      lastSortOrder[itemData.type] ??= oldItemsOfSameType.length
-        ? oldItemsOfSameType.reduce((max, i) => Math.max(i.sort || 0, max), -Number.MIN_SAFE_INTEGER) +
-          CONST.SORT_INTEGER_DENSITY
-        : 0;
+      lastSortOrder[itemData.type] ??= Math.max(0, ...oldItemsOfSameType.map((i) => i.sort || 0));
       itemData.sort = lastSortOrder[itemData.type];
       lastSortOrder[itemData.type] += CONST.SORT_INTEGER_DENSITY;
 
@@ -464,7 +457,7 @@ export class ItemBasePF extends Item {
       update.system.links.children.push({ uuid: item.getRelativeUUID(actor) });
     }
 
-    await actor.updateEmbeddedDocuments("Item", Array.from(updates));
+    await actor.updateEmbeddedDocuments("Item", [...updates]);
   }
 
   /**

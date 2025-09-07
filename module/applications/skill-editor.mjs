@@ -13,7 +13,7 @@ export class SkillEditor extends DocumentSheet {
       ...options,
       width: 380,
       template: "systems/pf1/templates/apps/skill-editor.hbs",
-      dragDrop: [{ dragSelector: null, dropSelector: "*" }],
+      dragDrop: [{ dropSelector: "*" }],
       classes: [...options.classes, "pf1", "skill-editor"],
       sheetConfig: false,
       submitOnChange: true,
@@ -38,7 +38,7 @@ export class SkillEditor extends DocumentSheet {
 
   /** @type {boolean} */
   get isStaticSkill() {
-    return pf1.config.skills[this.skillId] != null && !this.isSubSkill;
+    return this.skillId in pf1.config.skills && !this.isSubSkill;
   }
 
   /** @type {object} */
@@ -59,13 +59,13 @@ export class SkillEditor extends DocumentSheet {
   }
 
   async getData() {
-    const data = await super.getData();
+    const context = await super.getData();
 
     // Configuration
-    data.config = pf1.config;
+    context.config = pf1.config;
 
     // Skill data
-    data.skill = foundry.utils.mergeObject(
+    context.skill = foundry.utils.mergeObject(
       this.skill,
       {
         skillId: this.skillId,
@@ -79,19 +79,19 @@ export class SkillEditor extends DocumentSheet {
     );
 
     // Actor data
-    data.actorData = this.actor.toObject();
+    context.actorData = this.actor.toObject();
 
     // Referenced documents
     try {
-      const document = await fromUuid(data.skill.journal);
-      data.journal = document.toObject();
-      data.journal.uuid = data.skill.journal;
-      data.journal.documentType = document instanceof JournalEntryPage ? "JournalEntryPage" : "JournalEntry";
+      const document = await fromUuid(context.skill.journal);
+      context.journal = document.toObject();
+      context.journal.uuid = context.skill.journal;
+      context.journal.documentType = document instanceof JournalEntryPage ? "JournalEntryPage" : "JournalEntry";
     } catch {
-      data.journal = null;
+      context.journal = undefined;
     }
 
-    return data;
+    return context;
   }
 
   addCallback(fn) {
@@ -127,8 +127,8 @@ export class SkillEditor extends DocumentSheet {
       return void ui.notifications.error(game.i18n.localize("PF1.Error.EmptySkillTag"));
     }
 
-    const subSkillId = this.isSubSkill ? tag : null;
-    const skillId = !this.isSubSkill ? tag : this.skillId;
+    const subSkillId = this.isSubSkill ? tag : undefined;
+    const skillId = this.isSubSkill ? this.skillId : tag;
 
     // Detect skill ID conflicts
     const tagChanged = this.isSubSkill ? tag !== this.subSkillId : tag !== this.skillId;
@@ -149,11 +149,15 @@ export class SkillEditor extends DocumentSheet {
     if (this.isSubSkill) {
       skillCoreUpdateData[skillId] = { subSkills: { [subSkillId]: newData } };
       // Delete old skill
-      if (tagChanged) skillCoreUpdateData[skillId].subSkills[`-=${oldSubSkillId}`] = null;
+      if (tagChanged) {
+        skillCoreUpdateData[skillId].subSkills[`-=${oldSubSkillId}`] = null;
+      }
     } else {
       skillCoreUpdateData[skillId] = newData;
       // Delete old skill
-      if (tagChanged) skillCoreUpdateData[`-=${oldSkillId}`] = null;
+      if (tagChanged) {
+        skillCoreUpdateData[`-=${oldSkillId}`] = null;
+      }
     }
 
     return this.actor.update(updateData);
@@ -162,7 +166,7 @@ export class SkillEditor extends DocumentSheet {
   async close(...args) {
     await super.close(...args);
 
-    this._callbacks.forEach((fn) => fn());
+    for (const fn of this._callbacks) fn();
   }
 
   /**

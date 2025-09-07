@@ -38,7 +38,7 @@ export class ItemClassPF extends ItemPF {
     // Ensure class associations remain in level order
     const classLinks = changed.system.links?.classAssociations;
     if (classLinks?.length) {
-      classLinks.forEach((link) => (link.level ||= 1));
+      for (const link of classLinks) link.level ||= 1;
       classLinks.sort((a, b) => a.level - b.level);
     }
   }
@@ -268,8 +268,6 @@ export class ItemClassPF extends ItemPF {
 
     const context = await super.getDescriptionData({ rollData, isolated });
     rollData ||= context.rollData;
-
-    const lang = game.i18n.lang;
 
     // Hit Die / Health
     context.isMythic = this.subType === "mythic";

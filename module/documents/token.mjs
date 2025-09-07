@@ -1,3 +1,5 @@
+const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
+
 /**
  * Token Document extension
  */
@@ -103,15 +105,15 @@ export class TokenDocumentPF extends TokenDocument {
    * @param {string} barName - Bar name
    * @param {object} [options] - Additional options
    * @param {string} [options.alternative] - Alt bar path to use
-   * @returns {object|null} - Attribute to be displayed if any
-   * Synced with Foundry v12.331
+   * @returns {object | null} - Attribute to be displayed if any
+   * Synced with Foundry v13.348
    */
-  getBarAttribute(barName, { alternative = null } = {}) {
+  getBarAttribute(barName, { alternative } = {}) {
     let data;
     try {
       data = super.getBarAttribute(barName, { alternative });
     } catch {
-      data = null;
+      return null; // Foundry API uses null, though they don't test against it
     }
 
     // Make resources editable
@@ -162,8 +164,6 @@ export class TokenDocumentPF extends TokenDocument {
     const vision = senses.lv?.total ?? Infinity;
     const lightPerception = { id: "lightPerception", enabled: true, range: vision };
     this.detectionModes.push(lightPerception);
-
-    const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
 
     // Darkvision, also includes blindsight until we have a better representation
     const darkvision = senses.dv?.total ?? 0;

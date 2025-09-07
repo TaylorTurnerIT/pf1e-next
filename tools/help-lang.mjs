@@ -117,24 +117,28 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
       })
     );
 
-    helpStrings.forEach(([jsonPath, jsonValue]) => (rawJson[jsonPath] = jsonValue));
+    for (const [jsonPath, jsonValue] of helpStrings) {
+      rawJson[jsonPath] = jsonValue;
+    }
 
     if (language === "en") {
       // English image files require no further changes
-      baseImageFiles.forEach(({ jsonPath, jsonValue }) => (rawJson[jsonPath] = jsonValue));
+      for (const { jsonPath, jsonValue } of baseImageFiles) {
+        rawJson[jsonPath] = jsonValue;
+      }
     } else if (fs.existsSync(`help/${language}/img`)) {
       // Insert localised images by their wiki format path
-      const files = await readdir(`help/${language}/img`);
-      files
-        .filter((file) => baseImageFiles.find(({ fileName }) => file === fileName) !== undefined)
-        .forEach((imageFile) => {
-          rawJson[`PF1.Help/img/${imageFile}`] = `help/${language}/img/${imageFile}`;
-        });
+      let files = await readdir(`help/${language}/img`);
+      files = files.filter((file) => baseImageFiles.some(({ fileName }) => file === fileName));
+
+      for (const imageFile of files) {
+        rawJson[`PF1.Help/img/${imageFile}`] = `help/${language}/img/${imageFile}`;
+      }
     }
 
     const filePath = normalizePath(path.join(langDist, fileName));
     logger.info(`Writing ${filePath}`);
-    await fsp.writeFile(filePath, JSON.stringify(rawJson, null, 2));
+    await fsp.writeFile(filePath, JSON.stringify(rawJson, undefined, 2));
     return { language, content: rawJson };
   } catch (e) {
     const error = new LanguageFileError(`Error writing ${fileName}: ${e.message}`, {

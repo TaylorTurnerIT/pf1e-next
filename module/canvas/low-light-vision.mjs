@@ -26,12 +26,18 @@ export function addLowLightVisionToLightConfig(app, html) {
   // Create containing fieldset
   const field = document.createElement("fieldset");
   const legend = document.createElement("legend");
-  legend.innerText = game.i18n.localize("PF1.Title");
+  legend.textContent = game.i18n.localize("PF1.Title");
   field.append(legend, el);
 
   // Insert new checkbox
   html.querySelector('section.tab[data-tab="advanced"]').append(field);
 }
+
+/**
+ * @param {TokenDocument} token
+ * @returns {boolean}
+ */
+const hasSystemVision = (token) => token.getFlag("pf1", "customVisionRules") !== true;
 
 /**
  * LLV support mixin for AmbientLight and Token
@@ -72,12 +78,6 @@ export const LLVMixin = (Base) =>
       // This light source has LLV handling disabled
       if (this.document.getFlag("pf1", "disableLowLight")) return result;
 
-      /**
-       * @param {TokenDocument} token
-       * @returns {boolean}
-       */
-      const hasSystemVision = (token) => token.getFlag("pf1", "customVisionRules") !== true;
-
       const token = this.object?.document;
       if (token && !hasSystemVision(token)) return result;
 
@@ -93,7 +93,7 @@ export const LLVMixin = (Base) =>
       const lowLightTokens = relevantTokens.filter((o) => o.actorVision.lowLight === true);
 
       if (requiresSelection) {
-        if (lowLightTokens.length && lowLightTokens.length === relevantTokens.length) {
+        if (lowLightTokens.length > 0 && lowLightTokens.length === relevantTokens.length) {
           multiplier = { dim: 999, bright: 999 };
           for (const t of lowLightTokens) {
             const tokenVision = t.actorVision;

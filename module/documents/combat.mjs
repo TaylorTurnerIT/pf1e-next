@@ -124,7 +124,7 @@ export class CombatPF extends Combat {
 
       const properties = [];
       const notes = (await combatant.actor?.getContextNotesParsed?.("init")) ?? [];
-      if (notes.length) {
+      if (notes.length > 0) {
         properties.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
       }
 
@@ -163,7 +163,7 @@ export class CombatPF extends Combat {
       messages.push(chatData);
     }
 
-    if (!updates.length) return this;
+    if (updates.length === 0) return this;
 
     // Update multiple combatants
     await this.updateEmbeddedDocuments("Combatant", updates);
@@ -347,7 +347,7 @@ export class CombatPF extends Combat {
       if (!actor) continue;
 
       // Adjust expiration time for those who come after in initiative (their expiration was for previous round)
-      const turn = this.turns.findIndex((c) => c === combatant);
+      const turn = this.turns.indexOf(combatant);
       const turnTimeOffset = timeOffset + (turn > currentTurn) ? -CONFIG.time.roundTime : 0;
 
       actor.expireActiveEffects?.({ timeOffset: timeOffset + turnTimeOffset, worldTime, combat: this, event });

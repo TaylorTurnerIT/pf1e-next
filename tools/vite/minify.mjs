@@ -24,7 +24,7 @@ export default function forceMinifyEsm() {
           return await minify(code, {
             keep_classnames: true,
             keep_fnames: true,
-            ecma: 2020,
+            ecma: 2020, // eslint-disable-line
             module: true,
             compress: { unsafe: true },
             sourceMap: { content: chunk.map },

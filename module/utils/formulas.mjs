@@ -9,7 +9,7 @@
  * @param {string} formula Formula
  * @returns {string} Stripped formula
  */
-export const unflair = (formula) => formula.replace(/\[[^\]]*]/g, "");
+export const unflair = (formula) => formula.replaceAll(/\[[^\]]*]/g, "");
 
 /**
  * Ensures a flair is safe and does not escape its bounds.
@@ -45,11 +45,11 @@ export const replacements = /** @type {const} */ ([
  */
 export const compress = (formula) =>
   formula
-    .replace(/\s+/g, "") // remove whitespaces
-    .replace(/\+-/g, "-") // + -n = -n
-    .replace(/--/g, "+") // - -n = +n
-    .replace(/-\+/g, "-") // - +n = -n
-    .replace(/\+\++/g, "+"); // + +n = +n
+    .replaceAll(/\s+/g, "") // remove whitespaces
+    .replaceAll("+-", "-") // + -n = -n
+    .replaceAll("--", "+") // - -n = +n
+    .replaceAll("-+", "-") // - +n = -n
+    .replaceAll(/\+\++/g, "+"); // + +n = +n
 
 /**
  * @param {AnyTerm} t - Term to test
@@ -106,7 +106,7 @@ class FormulaPart {
     return this.#formula;
   }
 
-  _total = null;
+  _total;
 
   evaluate() {
     const roll = new Roll.defaultImplementation(this.formula).evaluateSync({ minimize: true });
@@ -114,7 +114,7 @@ class FormulaPart {
   }
 
   get total() {
-    if (this._total === null) {
+    if (this._total === undefined) {
       console.error("Must be evaluated first!", this);
       throw new Error("Must be evaluated first!");
     }
@@ -130,7 +130,7 @@ class FormulaPart {
  */
 function negativeTerms(terms) {
   const nterms = [];
-  while (terms.length) {
+  while (terms.length > 0) {
     const term = terms.shift();
     if (term instanceof foundry.dice.terms.OperatorTerm && term.operator === "-") {
       // Add preceding + if operators are fully consumed
@@ -152,7 +152,7 @@ function negativeTerms(terms) {
  */
 function stringTerms(terms) {
   const nterms = [];
-  while (terms.length) {
+  while (terms.length > 0) {
     const term = terms.shift();
     if (term instanceof foundry.dice.terms.StringTerm) {
       // Partial dice terms combine left
@@ -178,7 +178,7 @@ function stringTerms(terms) {
  */
 function triTermOps(terms, operators, simpleOnly = false) {
   const eterms = [];
-  while (terms.length) {
+  while (terms.length > 0) {
     const term = terms.shift();
     if (term instanceof foundry.dice.terms.OperatorTerm && operators.includes(term.operator)) {
       // Only combine simple terms
@@ -286,7 +286,7 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
   // Make final pass
   const final = new FormulaPart(terms, undefined, false);
 
-  return final.formula.replace(/ \+ 0\b/g, "");
+  return final.formula.replaceAll(/ \+ 0\b/g, "");
 }
 
 /**
@@ -318,7 +318,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
       switch (typeof formula) {
         case "string": {
           // Ensure @item.level and similar gets parsed correctly
-          const rd = formula.indexOf("@") >= 0 ? (change?.parent?.getRollData() ?? lazy.rollData) : {};
+          const rd = formula.includes("@") ? (change?.parent?.getRollData() ?? lazy.rollData) : {};
           if (formula != 0) {
             const newformula = pf1.utils.formula.simplify(formula, rd, { strict });
             if (newformula != 0) parts.push(newformula);
@@ -335,7 +335,9 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
     }
   };
 
-  const handleParts = (parts) => parts.forEach(({ formula }) => handleFormula(formula));
+  const handleParts = (parts) => {
+    for (const { formula } of parts) handleFormula(formula);
+  };
 
   // Normal damage parts
   handleParts(action.damage.parts);
@@ -349,7 +351,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
     const dmgAblBaseMod = Math.min(actorData?.abilities?.[dmgAbl]?.mod ?? 0, ablMax);
     const held = action.held || item?.system.held || "1h";
     let ablDmgMult =
-      action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
+      action.ability.damageMult ?? (isNatural ? undefined : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
     if (isNatural && !(action.naturalAttack?.primary ?? true)) {
       ablDmgMult = action.naturalAttack?.secondary?.damageMult ?? 0.5;
     }
@@ -362,11 +364,11 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
   handleParts(action.damage.nonCritParts);
 
   // Include general sources. Item enhancement bonus is among these.
-  action.allDamageSources.forEach((s) => handleFormula(s.formula, s));
+  for (const s of action.allDamageSources) handleFormula(s.formula, s);
 
   // Something probably went wrong
   // Early exit from invalid formulas
-  if (parts.length === 0 || parts.some((p) => p === "NaN")) {
+  if (parts.length === 0 || parts.includes("NaN")) {
     console.warn("Action damage resulted in invalid formula:", parts.join(" + "), action);
     return "NaN";
   }
@@ -376,7 +378,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
 
   // Simplification turns 1d12+1d8+6-8+3-2 into 1d12+1d8-1
   try {
-    const rollData = semiFinal.indexOf("@") >= 0 ? lazy.rollData : undefined;
+    const rollData = semiFinal.includes("@") ? lazy.rollData : undefined;
     const final = pf1.utils.formula.simplify(semiFinal, rollData, { strict });
     return pf1.utils.formula.compress(final);
   } catch (err) {

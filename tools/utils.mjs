@@ -46,7 +46,14 @@ export function expandObject(object) {
 export function setProperty(object, path, value) {
   const parts = path.split(".");
   const last = parts.pop();
-  const parent = parts.reduce((o, p) => o[p] || (o[p] = {}), object);
+
+  let parent = object;
+  while (parts.length > 0) {
+    const key = parts.shift();
+    if (!(key in parent)) parent[key] = {};
+    parent = parent[key];
+  }
+
   parent[last] = value;
 }
 
@@ -62,7 +69,14 @@ export function hasProperty(object, path) {
   if (typeof object !== "object") return false;
   const parts = path.split(".");
   const last = parts.pop();
-  const parent = parts.reduce((o, p) => o[p] || (o[p] = {}), object);
+
+  let parent = object;
+  while (parts.length > 0) {
+    const key = parts.shift();
+    parent = parent[key];
+    if (!parent) return false;
+  }
+
   if (typeof parent !== "object") return false;
   return last in parent;
 }
@@ -77,7 +91,14 @@ export function hasProperty(object, path) {
 export function getProperty(object, path) {
   const parts = path.split(".");
   const last = parts.pop();
-  const parent = parts.reduce((o, p) => o[p] || (o[p] = {}), object);
+
+  let parent = object;
+  while (parts.length > 0) {
+    const key = parts.shift();
+    parent = parent[key];
+    if (!parent) return;
+  }
+
   return parent[last];
 }
 
@@ -94,7 +115,7 @@ export function unsetProperty(obj, path, recursive = true) {
   const key = path.shift();
 
   // Nested
-  if (path.length) {
+  if (path.length > 0) {
     unsetProperty(obj[key], path, recursive);
     if (recursive && isEmpty(obj[key])) {
       delete obj[key];
@@ -166,9 +187,8 @@ export function diffObject(original, other) {
       if (original.length !== other.length) return [true, other];
 
       // Check individual entries
-      for (let i = 0; i < original.length; i++) {
-        const o0 = original[i],
-          o1 = other[i];
+      for (const [i, o0] of original.entries()) {
+        const o1 = other[i];
         const [isDifferent, difference] = _diff(o0, o1);
         if (isDifferent) return [true, other];
       }
@@ -191,7 +211,7 @@ export function diffObject(original, other) {
 
   // Ensure both objects are objects
   if (!(original instanceof Object) || !(other instanceof Object)) {
-    throw new Error("Both arguments must be objects");
+    throw new TypeError("Both arguments must be objects");
   }
 
   // Compare the objects
@@ -212,10 +232,10 @@ export function mergeObject(first, second) {
     return second;
   }
   // Parse array
-  if (second instanceof Array) {
+  if (Array.isArray(second)) {
     const result = [];
-    for (let a = 0; a < second.length; a++) {
-      result.push(mergeObject({}, second[a]));
+    for (const element of second) {
+      result.push(mergeObject({}, element));
     }
     return result;
   }
@@ -237,15 +257,27 @@ export function mergeObject(first, second) {
  */
 export function pruneObject(obj, { allowNull = false, allowBlank = false } = {}) {
   for (const [key, value] of Object.entries(obj)) {
-    if (value === undefined) {
-      delete obj[key];
-    } else if (value === null) {
-      if (!allowNull) delete obj[key];
-    } else if (value === "") {
-      if (!allowBlank) delete obj[key];
-    } else if (typeof value === "object") {
-      pruneObject(value, { allowNull, allowBlank });
-      if (isEmpty(value)) delete obj[key];
+    switch (value) {
+      case undefined:
+        delete obj[key];
+
+        break;
+
+      case null:
+        if (!allowNull) delete obj[key];
+
+        break;
+
+      case "":
+        if (!allowBlank) delete obj[key];
+
+        break;
+
+      default:
+        if (typeof value === "object") {
+          pruneObject(value, { allowNull, allowBlank });
+          if (isEmpty(value)) delete obj[key];
+        }
     }
   }
 }
@@ -263,7 +295,7 @@ export function pruneObject(obj, { allowNull = false, allowBlank = false } = {})
 export function sluggify(string) {
   return string
     .toLowerCase()
-    .replace(/[^a-z0-9]+/gi, " ")
+    .replaceAll(/[^a-z0-9]+/gi, " ")
     .trim()
-    .replace(/\s+|-{2,}/g, "-");
+    .replaceAll(/\s+|-{2,}/g, "-");
 }

@@ -63,7 +63,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   _error;
 
   tabGroups = {
-    versions: null,
+    versions: undefined,
   };
 
   /**
@@ -112,11 +112,16 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   async _loadCache() {
     if (this._cache || this._error) return;
 
+    const ac = new AbortController();
+
     const xhr = new XMLHttpRequest();
     xhr.open("GET", "systems/pf1/CHANGELOG.md");
 
-    const promise = new Promise((resolve) => {
-      xhr.onload = () => {
+    const { promise, resolve } = Promise.withResolvers();
+
+    xhr.addEventListener(
+      "load",
+      () => {
         switch (xhr.status) {
           case 200: {
             this._cache = this._processChangelog(xhr.response);
@@ -125,7 +130,6 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
             this._expanded.add(pf1.utils.SemanticVersion.fromString(latestVersion).major);
             break;
           }
-
           default:
             this._error = {
               number: xhr.status,
@@ -136,11 +140,22 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         resolve();
-      };
-    });
+      },
+      { signal: ac.signal }
+    );
+
+    // TODO (@mkahvi): Progress display
+    /*
+    xhr.addEventListener("progress", (event) => {
+
+    }, { signal: ac.signal });
+    */
+
     xhr.send();
 
     await promise;
+
+    ac.abort(); // cleanup
   }
 
   /* -------------------------------------------- */
@@ -184,10 +199,10 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       }
 
-      case "footer": {
+      case "footer":
         context.dontShowAgain = game.settings.get("pf1", "dontShowChangelog");
         context.link = game.system.changelog;
-      }
+        break;
     }
 
     return context;
@@ -204,14 +219,14 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   _processChangelog(md) {
     const converter = new showdown.Converter();
-    let currentVersion = null;
+    let currentVersion;
     const lines = md.split(/[\n\r]+/);
     const versions = new Map();
 
     for (const line of lines) {
       if (/^#\s/.test(line)) continue; // Ignore H1
 
-      if (line.match(/##\s+([0-9]+\.[0-9]+(\.[0-9]+)?)/)) {
+      if (/##\s+([0-9]+\.[0-9]+(\.[0-9]+)?)/.test(line)) {
         currentVersion = pf1.utils.SemanticVersion.fromString(RegExp.$1).toString().replace(/\.0$/, "");
 
         let date;

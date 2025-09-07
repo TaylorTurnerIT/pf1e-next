@@ -103,51 +103,51 @@ export async function releaseLog(newVersion) {
     const hasUnreleasedDir = fs.existsSync(paths.unreleasedChangelogsDir);
     const changelogFiles = hasUnreleasedDir ? fs.readdirSync(paths.unreleasedChangelogsDir) : [];
 
-    const { changelogs, formatErrors } = changelogFiles.reduce(
-      (acc, file) => {
-        const content = readJSONSync(path.join(paths.unreleasedChangelogsDir, file));
-        const error = checkJsonFormat(content, config.types);
-        if (error === "") acc.changelogs.push(content);
-        else acc.formatErrors.push(`${file}: ${error}`);
-        return acc;
-      },
-      { changelogs: [], formatErrors: [] }
-    );
+    const changelogs = [],
+      formatErrors = [];
 
-    if (formatErrors.length) {
-      const errors = formatErrors.reduce((acc, err) => `${acc}\n - ${err}`, "");
+    for (const file of changelogFiles) {
+      const content = readJSONSync(path.join(paths.unreleasedChangelogsDir, file));
+      const error = checkJsonFormat(content, config.types);
+      if (error === "") changelogs.push(content);
+      else formatErrors.push(`${file}: ${error}`);
+    }
+
+    if (formatErrors.length > 0) {
+      const errors = formatErrors.join("\n - ");
       throw new Error(`Wrong changelog files format\nIn ${paths.unreleasedChangelogsDir}${errors}`);
     }
 
-    const entries = changelogs.reduce((acc, { message, type, issue, branch }) => {
+    const entries = {};
+    for (const { message, type, issue, branch } of changelogs) {
       const issueNumber = issue ?? branch; // retrocompatibility
-      acc[type] ??= [];
-      acc[type].push({ message, issueNumber });
-      return acc;
-    }, {});
+      entries[type] ??= [];
+      entries[type].push({ message, issueNumber });
+    }
 
-    const formattedData = config.types
-      .reduce((text, type) => {
-        if (entries[type]) {
-          text.push(`\n### ${type}\n`);
-          for (const { message, issueNumber } of entries[type]) {
-            if (issueNumber === "" || issueNumber == null || !config.gitIssueTemplate) {
-              text.push(`- ${message}`);
-            } else {
-              const link = issueNumber
-                .split(",")
-                .filter((n) => !!n)
-                .map((number) => config.gitIssueTemplate.replace(/NUMBER/g, number.trim()))
-                .join(", ");
-              text.push(`- ${message} (${link})`);
-            }
-          }
+    const parsedText = [];
+
+    for (const type of config.types) {
+      if (!entries[type]) continue;
+
+      parsedText.push(`\n### ${type}\n`);
+      for (const { message, issueNumber } of entries[type]) {
+        if (issueNumber === "" || issueNumber == undefined || !config.gitIssueTemplate) {
+          parsedText.push(`- ${message}`);
+        } else {
+          const link = issueNumber
+            .split(",")
+            .filter((n) => !!n)
+            .map((number) => config.gitIssueTemplate.replaceAll("NUMBER", number.trim()))
+            .join(", ");
+          parsedText.push(`- ${message} (${link})`);
         }
-        return text;
-      }, [])
-      .join("\n");
+      }
+    }
 
-    const formattedChangelogs = `## ${releaseVersion} - ${date}\n${formattedData}\n`;
+    const formattedText = parsedText.join("\n");
+
+    const formattedChangelogs = `## ${releaseVersion} - ${date}\n${formattedText}\n`;
 
     const text = `${beginningText}${formattedChangelogs}${endText}`;
 
@@ -155,13 +155,14 @@ export async function releaseLog(newVersion) {
     console.info(`${formattedChangelogs}\nappended in CHANGELOG.md`);
 
     // delete JSON changelog files
-    changelogFiles.forEach((file) => {
+    for (const file of changelogFiles) {
       const filepath = path.join(paths.unreleasedChangelogsDir, file);
       fs.accessSync(filepath);
       fs.unlinkSync(filepath);
-    });
+    }
   } catch (error) {
     console.info(error);
+    // eslint-disable-next-line unicorn/no-process-exit
     process.exit(1);
   }
 }

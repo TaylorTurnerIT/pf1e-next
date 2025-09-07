@@ -70,6 +70,8 @@ export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
   }
 }
 
+const isLargeToken = (t) => t.document.width > 1 || t.document.height > 1;
+
 export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTemplate {
   /**
    * Calculates a set of x & y coordinates that the template actually should have based on type and origin
@@ -260,8 +262,6 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
 
     const results = new Set();
 
-    const isLargeToken = (t) => t.document.width > 1 || t.document.height > 1;
-
     const withinCircle = (target) => {
       const ray = new foundry.canvas.geometry.Ray(tCenter, target);
       // Calculate ray length in relation to circle radius
@@ -312,14 +312,12 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
         const cells = isLargeToken(t) ? t.getOccupiedCells({ center: true }) : [t.center];
 
         switch (type) {
-          case "circle": {
+          case "circle":
             if (cells.some((c) => withinCircle(c))) results.add(t);
             break;
-          }
-          case "cone": {
+          case "cone":
             if (cells.some((c) => withinCone(c, minAngle, maxAngle))) results.add(t);
             break;
-          }
         }
       }
     }
@@ -327,7 +325,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     else {
       const mapCoordsToCell = ({ x, y }) => ({ x, y, width: gridSizePx, height: gridSizePx });
 
-      const highlightSquares = this._getGridHighlightPositions().map(mapCoordsToCell);
+      const highlightSquares = this._getGridHighlightPositions().map((cell) => mapCoordsToCell(cell));
       for (const cell of highlightSquares) {
         for (const t of relevantTokens) {
           const cells = isLargeToken(t) ? t.getOccupiedCells({ center: true }) : [t.center];
@@ -340,7 +338,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
       }
     }
 
-    return Array.from(results);
+    return [...results];
   }
 
   getHighlightLayer() {
@@ -350,13 +348,13 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
   /**
    * Return origin item if any.
    *
-   * @type {Item|pf1.components.ItemAction|null}
+   * @type {Item|pf1.components.ItemAction | void}
    */
   get origin() {
     const { uuid, action: actionId } = this.document.getFlag("pf1", "origin") ?? {};
-    if (!uuid) return null;
+    if (!uuid) return;
     const item = fromUuidSync(uuid);
     const action = item?.actions?.get(actionId);
-    return action ?? item ?? null;
+    return action ?? item;
   }
 }

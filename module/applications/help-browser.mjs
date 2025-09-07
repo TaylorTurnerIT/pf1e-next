@@ -132,7 +132,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     if (this.currentUrl && url !== this.currentUrl) {
       // Add new page to history
       this._backwardHistory.push(this.getCurrentHistoryObject());
-      this._forwardHistory.splice(0, this._forwardHistory.length);
+      this._forwardHistory.splice(0);
     }
     this._currentPage = { url };
     this.render({ header, force: true });
@@ -151,6 +151,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
         contentElement.scrollTop = this._currentPage.scrollTop;
       }, 0);
     } else if (options.header) {
+      // eslint-disable-next-line unicorn/prefer-query-selector
       const headerElement = document.getElementById(`pf1-help-browser-${options.header}`);
       if (headerElement) {
         setTimeout(() => {

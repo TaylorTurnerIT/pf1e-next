@@ -80,7 +80,7 @@ export class ItemPF extends ItemBasePF {
       /** @type {Set<string>} */
       let ids = new Set();
       while (ids.size < changes.length) ids.add(foundry.utils.randomID(8));
-      ids = Array.from(ids);
+      ids = [...ids];
       for (const c of changes) c._id = ids.pop();
       this.updateSource({ "system.changes": changes });
     }
@@ -214,7 +214,7 @@ export class ItemPF extends ItemBasePF {
 
     // Remove special charge sharing links that don't clear on their own
     const links = this.getLinkedItemsSync("charges");
-    if (links.length) {
+    if (links.length > 0) {
       for (const link of links) {
         if (link.links?.charges) {
           delete link.links.charges;
@@ -531,9 +531,7 @@ export class ItemPF extends ItemBasePF {
     if (!staticValue) {
       const formula = uses.rechargeFormula || "";
       // Default to maximizing value
-      if (!formula) {
-        if (uses.max > 0) maximize = true;
-      } else {
+      if (formula) {
         rollData ??= this.getRollData();
         const roll = await RollPF.safeRoll(formula, rollData, "recharge", undefined, { allowInteractive: false });
         value = roll.total;
@@ -541,6 +539,8 @@ export class ItemPF extends ItemBasePF {
         // Cancel if formula produced invalid value
         if (!Number.isFinite(value))
           return void console.warn(`Formula "${formula}" produced non-numeric value "${value}"`);
+      } else {
+        if (uses.max > 0) maximize = true;
       }
     }
 
@@ -710,7 +710,7 @@ export class ItemPF extends ItemBasePF {
     if (action.hasDamage) {
       const firstDamage = action.damage?.parts?.[0]?.formula;
       // Spoof sizeRoll() to work based on weapon size instead of actor size
-      const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
+      const sizeKey = pf1.config.sizeChart[this.system.size > 0 || "med"] || "M";
       const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
       context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
         ...options.rollData,
@@ -725,7 +725,7 @@ export class ItemPF extends ItemBasePF {
       context.action.size = Object.values(pf1.config.actorSizes)[sizeIndex] || pf1.config.actorSizes.med;
 
       const damageTypes = fullInfo
-        ? action.damage?.parts?.map((part) => part.parsed.all.map((t) => t.name || t)).flat()
+        ? action.damage?.parts?.flatMap((part) => part.parsed.all.map((t) => t.name || t))
         : (action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? []);
 
       context.action.damageTypes = pf1.utils.i18n.join(damageTypes);
@@ -1196,14 +1196,14 @@ export class ItemPF extends ItemBasePF {
     this.memorizeVariables();
 
     const parentItem = this.parentItem;
-    if (!parentItem) {
-      return super.update(data, context);
-    } else {
+    if (parentItem) {
       // Update parent item
       context.pf1 ??= {};
       context.pf1.containerItem = this.id;
       await parentItem.update(this._transformContainerUpdateData(data), context);
       return this;
+    } else {
+      return super.update(data, context);
     }
   }
 
@@ -1426,9 +1426,7 @@ export class ItemPF extends ItemBasePF {
     const maxFormula = this.system.uses.maxFormula;
     if (per === "single") {
       this.system.uses.max = 1;
-    } else if (!maxFormula) {
-      this.system.uses.max = null;
-    } else {
+    } else if (maxFormula) {
       try {
         const isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
         if (isDeterministic) {
@@ -1457,6 +1455,8 @@ export class ItemPF extends ItemBasePF {
       } catch (err) {
         console.error("Invalid max uses formula:", { formula: maxFormula, item: this }, err);
       }
+    } else {
+      this.system.uses.max = null;
     }
   }
 
@@ -2037,7 +2037,7 @@ export class ItemPF extends ItemBasePF {
    */
   getRollData(options) {
     const actor = this.actor;
-    const result = { ...(actor?.getRollData(options) ?? {}) };
+    const result = { ...actor?.getRollData(options) };
 
     if (!actor) pf1.utils.rollData.addStatic(result);
 
@@ -2202,12 +2202,11 @@ export class ItemPF extends ItemBasePF {
           return false;
         }
         return true;
-      case "supplements": {
+      case "supplements":
         // Must NOT be on actor
-        if (!item.actor) return true;
-        else ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
+        if (item.actor) ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
+        else return true;
         break;
-      }
       case "children":
         return true;
     }
@@ -2328,7 +2327,7 @@ export class ItemPF extends ItemBasePF {
       }
     }
 
-    return Array.from(results);
+    return [...results];
   }
 
   /**
@@ -2365,7 +2364,7 @@ export class ItemPF extends ItemBasePF {
       }
     }
 
-    return Array.from(results);
+    return [...results];
   }
 
   /**
@@ -2400,7 +2399,7 @@ export class ItemPF extends ItemBasePF {
     for (const [type, linkItems] of Object.entries(this.system.links ?? {})) {
       const items = foundry.utils.deepClone(linkItems);
       const idx = items.findIndex((item) => item.uuid === uuid);
-      if (idx >= 0) {
+      if (idx !== -1) {
         items.splice(idx, 1);
         updateData[`system.links.${type}`] = items;
       }
@@ -2422,21 +2421,21 @@ export class ItemPF extends ItemBasePF {
     const result = {};
     // Add specific skills
     if (target === "skill") {
-      if (!this.actor) {
-        for (const [s, skl] of Object.entries(pf1.config.skills)) {
-          result[`skill.${s}`] = skl;
-        }
-      } else {
+      if (this.actor) {
         const actorSkills = foundry.utils.mergeObject(pf1.config.skills, this.actor.system.skills, { inplace: false });
         for (const [s, skl] of Object.entries(actorSkills)) {
-          if (!skl.subSkills) {
-            if (skl.custom) result[`skill.${s}`] = skl.name;
-            else result[`skill.${s}`] = pf1.config.skills[s];
-          } else {
+          if (skl.subSkills) {
             for (const [s2, skl2] of Object.entries(skl.subSkills)) {
               result[`skill.${s}.${s2}`] = `${pf1.config.skills[s]} (${skl2.name})`;
             }
+          } else {
+            if (skl.custom) result[`skill.${s}`] = skl.name;
+            else result[`skill.${s}`] = pf1.config.skills[s];
           }
+        }
+      } else {
+        for (const [s, skl] of Object.entries(pf1.config.skills)) {
+          result[`skill.${s}`] = skl;
         }
       }
     }
@@ -2459,7 +2458,7 @@ export class ItemPF extends ItemBasePF {
    */
   async addItemBooleanFlag(flagName, context = {}) {
     flagName = String(flagName)
-      .replace(/[^\w_-]/g, "-")
+      .replaceAll(/[^\w_-]/g, "-")
       .replace(/^-+/, "_");
     const flags = this.system.flags?.boolean ?? {};
 
@@ -2520,7 +2519,7 @@ export class ItemPF extends ItemBasePF {
    */
   async setItemDictionaryFlag(flagName, value, context = {}) {
     flagName = String(flagName)
-      .replace(/[^\w_-]/g, "-")
+      .replaceAll(/[^\w_-]/g, "-")
       .replace(/^-+/, "_");
     const flags = this.system.flags?.dictionary ?? {};
 
@@ -2600,7 +2599,7 @@ export class ItemPF extends ItemBasePF {
     const isManeuver = action.isCombatManeuver;
 
     // Unreliable melee/ranged identification
-    const sizeBonus = Object.values(!isManeuver ? pf1.config.sizeMods : pf1.config.sizeSpecialMods)[rollData.size] || 0;
+    const sizeBonus = Object.values(isManeuver ? pf1.config.sizeSpecialMods : pf1.config.sizeMods)[rollData.size] || 0;
 
     // Add size bonus
     if (sizeBonus != 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);
@@ -2633,7 +2632,7 @@ export class ItemPF extends ItemBasePF {
     // Masterwork or enhancement bonus
     // Only add them if there's no larger enhancement bonus from some other source
     const virtualEnh = action.enhancementBonus ?? (itemData.masterwork ? 1 : 0);
-    if (!effectiveChanges.find((i) => i.type === "enh" && i.value > virtualEnh)) {
+    if (!effectiveChanges.some((i) => i.type === "enh" && i.value > virtualEnh)) {
       if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
         describePart(action.enhancementBonus, game.i18n.localize("PF1.EnhancementBonus"), "enh", -300, "enhancement");
       } else if (itemData.masterwork) {
@@ -2749,15 +2748,15 @@ export class ItemPF extends ItemBasePF {
     // Use explicit label or item name with ability type if it has one
     const displayName =
       label ??
-      (!this.system.abilityType
-        ? this.getName()
-        : `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`);
+      (this.system.abilityType
+        ? `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`
+        : this.getName());
 
     // Include content link to match `@Embed` behavior
     /**
      * @type {HTMLLinkElement}
      */
-    const enrichedHeader = cite !== false ? this.toAnchor({ name: displayName }) : displayName;
+    const enrichedHeader = cite === false ? displayName : this.toAnchor({ name: displayName });
 
     /** @type {HTMLElement | undefined} */
     const firstElement = content.firstElementChild;
@@ -2765,18 +2764,18 @@ export class ItemPF extends ItemBasePF {
     if (firstElement instanceof HTMLParagraphElement) {
       // If the first child is a paragraph, we need to insert the header at start of it (so we don't break it)
       firstElement.prepend(enrichedHeader, ": ");
-    } else if (!firstElement) {
-      // Abnormal content likely due to manual update, validity not important
-      if (!content.textContent) {
-        content.append(enrichedHeader);
-      } else {
-        content.prepend(enrichedHeader, ": ");
-      }
-    } else {
+    } else if (firstElement) {
       // For any other HTML tag case we just create a paragraph and insert the header
       const paragraph = document.createElement("p");
       paragraph.append(enrichedHeader, ": ");
       content.prepend(paragraph);
+    } else {
+      // Abnormal content likely due to manual update, validity not important
+      if (content.textContent) {
+        content.prepend(enrichedHeader, ": ");
+      } else {
+        content.append(enrichedHeader);
+      }
     }
 
     // See Document#_createInlineEmbed

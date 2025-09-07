@@ -172,7 +172,7 @@ export class ActorCharacterPF extends BaseCharacterPF {
       case "burrow":
         speed = this.system.attributes?.speed?.burrow?.total ?? 0;
         break;
-      case "swim": {
+      case "swim":
         speed = this.system.attributes?.speed?.swim?.total ?? 0;
         if (speed <= 0) {
           // Special handling for swimming with skill instead of natural speed
@@ -181,8 +181,7 @@ export class ActorCharacterPF extends BaseCharacterPF {
           speed = Math.floor(base / 5 / 4) * 5;
         }
         break;
-      }
-      case "climb": {
+      case "climb":
         speed = this.system.attributes?.speed?.climb?.total ?? 0;
         if (speed <= 0) {
           // Special handling for climbing with skill instead of natural speed
@@ -191,7 +190,6 @@ export class ActorCharacterPF extends BaseCharacterPF {
           speed = Math.floor(base / 5 / 4) * 5;
         }
         break;
-      }
       case "crawl":
         speed = 5;
         break;

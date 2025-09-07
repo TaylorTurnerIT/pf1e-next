@@ -93,12 +93,12 @@ export class ActorNPCPF extends BaseCharacterPF {
     // Gather CR from templates
     const templates = this.itemTypes.feat.filter((item) => item.subType === "template" && item.isActive);
 
-    const crChange = templates.reduce((acc, item) => {
+    let crChange = 0;
+    for (const item of templates) {
       const crOffset = item.system.crOffset;
-      const cur = crOffset ? RollPF.safeRollSync(crOffset, item.getRollData()).total : 0;
-
-      return acc + cur;
-    }, 0);
+      const mod = crOffset ? RollPF.safeRollSync(crOffset, item.getRollData()).total : 0;
+      crChange += mod;
+    }
 
     // Get the final CR
     return pf1.utils.CR.fromStep(base + crChange);

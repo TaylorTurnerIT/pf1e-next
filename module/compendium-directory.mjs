@@ -41,7 +41,7 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
     button.type = "button";
     button.dataset.category = category;
     button.classList.add("compendium", category);
-    button.innerText = game.i18n.localize(info.label);
+    button.textContent = game.i18n.localize(info.label);
     if (info.wide) button.classList.add("colspan-2");
     element.append(button);
     button.addEventListener("click", compendiumButtonClick, { signal: ac.signal });

@@ -68,6 +68,7 @@ export class ActorTrapPF extends ActorPF {
     );
   }
 
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
 
@@ -131,8 +132,11 @@ export class ActorTrapPF extends ActorPF {
     const triggerType = this.system.trigger.type;
     const visionType = this.system.trigger.vision;
 
-    if (triggerType !== "visual") return pf1.config.trapPerceptionModifiers[triggerType] ?? 0;
-    else return pf1.config.trapPerceptionModifiers.vision[visionType] ?? 0;
+    if (triggerType === "visual") {
+      return pf1.config.trapPerceptionModifiers.vision[visionType] ?? 0;
+    } else {
+      return pf1.config.trapPerceptionModifiers[triggerType] ?? 0;
+    }
   }
 
   /**

@@ -17,28 +17,28 @@ let logger;
 
 const ac = new AbortController();
 
+/**
+ * @param {string} language - Language ID
+ */
+const rebuildLanguage = async (language) => {
+  const reloadedLanguage = await buildLanguageFile(language, { logger });
+
+  if ("content" in reloadedLanguage) {
+    // Trigger hot reload within dev server/Foundry
+    server.ws.send({
+      type: "custom",
+      event: "hotLangs:update",
+      data: reloadedLanguage,
+    });
+
+    logger.info(`Hot Reloading ${language}.json`);
+  }
+};
+
 function startLanguageWatcher() {
   // Set up watcher
   watcherJson = new Watcher("lang", /\.json$/i, { signal: ac.signal });
   watcherMD = new Watcher("help", /\.md$/i, { signal: ac.signal });
-
-  /**
-   * @param {string} language - Language ID
-   */
-  const rebuildLanguage = async (language) => {
-    const reloadedLanguage = await buildLanguageFile(language, { logger });
-
-    if ("content" in reloadedLanguage) {
-      // Trigger hot reload within dev server/Foundry
-      server.ws.send({
-        type: "custom",
-        event: "hotLangs:update",
-        data: reloadedLanguage,
-      });
-
-      logger.info(`Hot Reloading ${language}.json`);
-    }
-  };
 
   // Debounce each language separately
   /** @type {Record<string,(string) => void>} */
@@ -98,16 +98,16 @@ export default function langReload() {
 
     closeWatcher() {
       ac.abort();
-      watcherJson = null;
-      watcherMD = null;
+      watcherJson = undefined;
+      watcherMD = undefined;
     },
 
     buildEnd() {
       ac.abort();
-      server = null;
-      logger = null;
-      watcherJson = null;
-      watcherMD = null;
+      server = undefined;
+      logger = undefined;
+      watcherJson = undefined;
+      watcherMD = undefined;
     },
   };
 }

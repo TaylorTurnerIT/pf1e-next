@@ -192,9 +192,7 @@ Hooks.once("init", function () {
 
   // Dice config
   CONFIG.Dice.rolls.unshift(dice.RollPF);
-
-  CONFIG.Dice.rolls.push(dice.D20RollPF);
-  CONFIG.Dice.rolls.push(dice.DamageRoll);
+  CONFIG.Dice.rolls.push(dice.D20RollPF, dice.DamageRoll);
 
   /**
    * Add custom resolver for Take X
@@ -354,11 +352,14 @@ Hooks.once("init", function () {
   // Register token ruler
   CONFIG.Token.rulerClass = pf1.canvas.TokenRulerPF;
 
+  // eslint-disable-next-line unicorn/consistent-function-scoping
+  const baseMovementCost = (cost) => cost;
+
   // Movement action details
   // Foundry defaults climb, crawl and jump to use double movement
-  CONFIG.Token.movement.actions.climb.getCostFunction = () => (cost) => cost;
-  CONFIG.Token.movement.actions.crawl.getCostFunction = () => (cost) => cost;
-  CONFIG.Token.movement.actions.jump.getCostFunction = () => (cost) => cost;
+  CONFIG.Token.movement.actions.climb.getCostFunction = baseMovementCost;
+  CONFIG.Token.movement.actions.crawl.getCostFunction = baseMovementCost;
+  CONFIG.Token.movement.actions.jump.getCostFunction = baseMovementCost;
 
   calendar.register();
 
@@ -523,6 +524,7 @@ Hooks.once("i18nInit", function () {
     return Object.fromEntries(localized);
   };
 
+  // eslint-disable-next-line unicorn/consistent-function-scoping
   const doLocalizePaths = (obj, paths = []) => {
     for (const path of paths) {
       const value = foundry.utils.getProperty(obj, path);
@@ -532,6 +534,7 @@ Hooks.once("i18nInit", function () {
     }
   };
 
+  // eslint-disable-next-line unicorn/consistent-function-scoping
   const doLocalizeKeys = (obj, keys = []) => {
     for (const path of Object.keys(foundry.utils.flattenObject(obj))) {
       const key = path.split(".").at(-1);
@@ -612,7 +615,7 @@ Hooks.once("ready", async function () {
     PREVIOUS_MIGRATION_VERSION = PREVIOUS_MIGRATION_VERSION.toString() + ".0";
   } else if (
     typeof PREVIOUS_MIGRATION_VERSION === "string" &&
-    PREVIOUS_MIGRATION_VERSION.match(/^([0-9]+)\.([0-9]+)$/)
+    /^([0-9]+)\.([0-9]+)$/.test(PREVIOUS_MIGRATION_VERSION)
   ) {
     PREVIOUS_MIGRATION_VERSION = `${PREVIOUS_MIGRATION_VERSION}.0`;
   }
@@ -627,7 +630,7 @@ Hooks.once("ready", async function () {
     else console.debug("PF1 | Migration |", PREVIOUS_MIGRATION_VERSION, "to", game.system.version);
 
     // Use lack of actors and items as soft block against new world migration
-    if (game.actors.size || game.items.size) {
+    if (game.actors.size > 0 || game.items.size > 0) {
       await pf1.migrations.migrateWorld(options);
     } else {
       if (game.user.isGM) {
@@ -880,7 +883,7 @@ Hooks.on("canvasReady", async (canvas) => {
 
   /** @type {TokenDocument[]} */
   const tokens = canvas.scene?.tokens.filter((t) => t.actor);
-  if (!tokens.length) return;
+  if (!tokens?.length) return;
 
   console.debug("PF1 | Ensuring correct sizing of", tokens.length, "tokens(s)...");
   for (const token of tokens) {

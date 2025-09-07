@@ -180,9 +180,11 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.traits.size.value");
       break;
     case "ageCategory":
-      result.push("system.traits.ageCategory.value");
-      result.push("system.traits.ageCategory.mental");
-      result.push("system.traits.ageCategory.physical");
+      result.push(
+        "system.traits.ageCategory.value",
+        "system.traits.ageCategory.mental",
+        "system.traits.ageCategory.physical"
+      );
       break;
     case "ageCategoryMental":
       result.push("system.traits.ageCategory.mental");
@@ -368,24 +370,24 @@ export function getChangeFlat(actor, target, modifierType, value) {
         result.push(`system.skills.${skillId}.mod`);
       }
       break;
-    case "skill.knowledge": {
+    case "skill.knowledge":
       if (!("skills" in system)) return [];
-      result.push("system.skills.kar.mod");
-      result.push("system.skills.kdu.mod");
-      result.push("system.skills.ken.mod");
-      result.push("system.skills.kge.mod");
-      result.push("system.skills.khi.mod");
-      result.push("system.skills.klo.mod");
-      result.push("system.skills.kna.mod");
-      result.push("system.skills.kno.mod");
-      result.push("system.skills.kpl.mod");
-      result.push("system.skills.kre.mod");
+      result.push(
+        "system.skills.kar.mod",
+        "system.skills.kdu.mod",
+        "system.skills.ken.mod",
+        "system.skills.kge.mod",
+        "system.skills.khi.mod",
+        "system.skills.klo.mod",
+        "system.skills.kna.mod",
+        "system.skills.kno.mod",
+        "system.skills.kpl.mod",
+        "system.skills.kre.mod"
+      );
       break;
-    }
     case "reach":
       // Natural reach
-      result.push("system.traits.reach.total.melee");
-      result.push("system.traits.reach.total.reach");
+      result.push("system.traits.reach.total.melee", "system.traits.reach.total.reach");
       break;
     case "strSkills":
       if (!("skills" in system)) return [];

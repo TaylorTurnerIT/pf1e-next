@@ -23,11 +23,14 @@ export class PF1Tour extends foundry.nue.Tour {
    * @returns {Record<string, string>} An object with the normalized step IDs as keys and the step IDs as values.
    */
   get StepsEnum() {
-    return this.steps.reduce((steps, step) => {
-      const stepKey = step.id.replaceAll(/-/g, "_").toUpperCase();
-      steps[stepKey] = step.id;
-      return steps;
-    }, {});
+    const steps = {};
+
+    for (const step of this.steps) {
+      const key = step.id.replaceAll("-", "_").toUpperCase();
+      steps[key] = step.id;
+    }
+
+    return steps;
   }
 
   /**
@@ -152,7 +155,7 @@ export class PF1Tour extends foundry.nue.Tour {
    *
    * @param {string} pack - The name of the compendium from which to get the folder.
    *
-   * @returns {Folder | null} The actors folder.
+   * @returns {Folder | void} The actors folder.
    */
   expandCompendiumFolder(pack) {
     // We'll retrieve the element based on the ID and for that we'll need the folder object from compendium
@@ -164,7 +167,7 @@ export class PF1Tour extends foundry.nue.Tour {
       this._debug(
         "Couldn't find the folder ID for the Basic Monsters compendium. It could be that the compendium isn't in a folder."
       );
-      return null;
+      return;
     }
 
     /**

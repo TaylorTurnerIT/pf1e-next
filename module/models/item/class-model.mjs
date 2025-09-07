@@ -7,7 +7,6 @@ import { ContextNote } from "@component/context-note.mjs";
 import { LinkModel } from "@models/components/link-model.mjs";
 import { SourceModel } from "../components/source-model.mjs";
 
-import { IDField } from "@models/fields/id-field.mjs";
 import { FormulaField } from "@models/fields/formula-field.mjs";
 
 import { RollPF } from "../../dice/roll.mjs";

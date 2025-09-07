@@ -56,9 +56,9 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   getEmbeddedDocument(embeddedName, id, options = {}) {
     let result;
     switch (embeddedName) {
-      case "Modifier": {
+      case "Modifier":
         result = this.modifiers?.get(id);
-      }
+        break;
     }
 
     if (options.strict) throw new Error(`${embeddedName} id [${id}] does not exist in ${this.uuid}`);
@@ -220,11 +220,12 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    */
   static pruneData(data) {
     if (!data.default) delete data.default;
-    if (!(data.modifiers?.length > 0)) delete data.modifiers;
-    else {
+    if (data.modifiers?.length > 0) {
       for (const m of data.modifiers) {
         ItemConditionalModifier.pruneData(m);
       }
+    } else {
+      delete data.modifiers;
     }
   }
 }
@@ -395,7 +396,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   async delete() {
     const modifiers = this.parent.toObject().modifiers ?? [];
     const idx = modifiers.findIndex((m) => m._id === this.id);
-    if (idx < 0) throw new Error(`Modifier not found in parent ${this.parent.name}`);
+    if (idx === -1) throw new Error(`Modifier not found in parent ${this.parent.name}`);
 
     modifiers.splice(idx, 1);
     return this.parent.update({ modifiers });
@@ -437,12 +438,13 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     }
 
     // Damage type is only meaningful with damage target
-    if (data.target !== "damage") delete data.damageType;
-    else {
+    if (data.target === "damage") {
       if (data.damageType?.length) {
         data.damageType = [...new Set(data.damageType)].filter((t) => !!t);
       }
       if (!(data.damageType?.length > 0)) delete data.damageType;
+    } else {
+      delete data.damageType;
     }
 
     // These don't use bonus typing

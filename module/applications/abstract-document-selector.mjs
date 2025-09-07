@@ -98,7 +98,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
 
-      if (!section.documents.length) {
+      if (section.documents.length === 0) {
         sections.splice(i, 1);
         i--;
         continue;

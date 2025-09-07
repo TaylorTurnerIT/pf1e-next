@@ -247,7 +247,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   _preparePartContext(partId, context, _options) {
     switch (partId) {
-      case "footer": {
+      case "footer":
         context.buttons = [
           {
             action: "apply",
@@ -258,11 +258,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           },
         ];
         break;
-      }
-      case "form": {
+      case "form":
         this._prepareFormContext(context);
         break;
-      }
     }
 
     return context;
@@ -460,7 +458,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let hasDRMagic = false;
     if (actor && isNatural) {
       const resistances = actor.system.traits?.dr ?? [];
-      hasDRMagic = resistances.some((r) => !!r.types.find((t) => t.id === "magic"));
+      hasDRMagic = resistances.some((r) => r.types.some((t) => t.id === "magic"));
     }
 
     // Handle materials
@@ -625,7 +623,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const resistances = pf1.utils.deepClone(actor.system.traits?.[resistanceType] ?? []);
 
-    const allDamageTypes = new Set(this.instances.map((i) => [...i.types]).flat());
+    const allDamageTypes = new Set(this.instances.flatMap((i) => [...i.types]));
 
     // Types common to all instances
     const commonTypes = new Set();
@@ -869,17 +867,23 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     if (dr) {
       for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
-      Object.values(dr).forEach((rdata, idx) => foundry.utils.mergeObject(target.dr[idx], rdata));
+      for (const [idx, rdata] of Object.values(dr).entries()) {
+        foundry.utils.mergeObject(target.dr[idx], rdata);
+      }
     }
 
     if (eres) {
       for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
-      Object.values(eres).forEach((rdata, idx) => foundry.utils.mergeObject(target.eres[idx], rdata));
+      for (const [idx, rdata] of Object.values(eres).entries()) {
+        foundry.utils.mergeObject(target.eres[idx], rdata);
+      }
     }
 
     if (di) {
       for (let i = 0; i < target.di.length; i++) di[i] ??= { active: false };
-      Object.values(di).forEach((rdata, idx) => foundry.utils.mergeObject(target.di[idx], rdata));
+      for (const [idx, rdata] of Object.values(di).entries()) {
+        foundry.utils.mergeObject(target.di[idx], rdata);
+      }
     }
   }
 
@@ -1004,10 +1008,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Apply health change
    *
    * @param {Event} event
-   * @param {HTMLElement} target
+   * @param {HTMLElement} _target
    * @this {ApplyDamage}
    */
-  static async _onApply(event, target) {
+  static async _onApply(event, _target) {
     event.preventDefault();
 
     const resolve = this.resolve;

@@ -307,7 +307,7 @@ export class ItemPhysicalPF extends ItemPF {
     let hp = this.system.hp?.base || 10;
 
     // Adjust HP per size
-    let itemSize = Object.keys(pf1.config.actorSizes).indexOf(this.system.size || "med");
+    let itemSize = Object.keys(pf1.config.actorSizes).indexOf(this.system.size > 0 || "med");
     if (itemSize < 0) itemSize = 4;
     while (itemSize !== 4) {
       if (itemSize > 4) {
@@ -366,7 +366,7 @@ export class ItemPhysicalPF extends ItemPF {
   _getArmorWeightMultiplier() {
     // Scale weight for weapons, armor and shields
     const actorSize = Object.keys(pf1.config.sizeChart)[this.actor?.system.traits?.size?.value];
-    const itemSize = this.system.size || "med";
+    const itemSize = this.system.size > 0 || "med";
     const size = this.system.resizing ? actorSize || itemSize : itemSize;
     const mult = pf1.config.armorWeight[size];
     return mult ?? 1;
@@ -385,7 +385,7 @@ export class ItemPhysicalPF extends ItemPF {
 
   _getArmorCostMultiplier() {
     // Scale weight for weapons, armor and shields
-    const itemSize = this.system.size || "med";
+    const itemSize = this.system.size > 0 || "med";
     const tables = pf1.config.armorCost;
     const forNonHumanoid = this.system.nonhumanoid === true;
     const forHumanoid = !forNonHumanoid;

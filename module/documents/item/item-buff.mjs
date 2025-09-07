@@ -112,11 +112,7 @@ export class ItemBuffPF extends ItemPF {
     const oldEffect = this.effect;
 
     // Remove old AE
-    if (!isActive) {
-      oldEffect?.delete({ render: false });
-    }
-    // Add new AE or update old AE
-    else {
+    if (isActive) {
       const aeData = await this.getRawEffectData();
       aeData.active = isActive;
       aeData.transfer = true;
@@ -126,6 +122,10 @@ export class ItemBuffPF extends ItemPF {
       if (oldEffect) oldEffect.update(aeData);
       // Create new
       else ActiveEffect.implementation.create(aeData, { parent: this });
+    }
+    // Add new AE or update old AE
+    else {
+      oldEffect?.delete({ render: false });
     }
   }
 
@@ -207,7 +207,7 @@ export class ItemBuffPF extends ItemPF {
    *
    * @internal
    * @param {object} [options] - Additional options
-   * @param {boolean} [options.interactive=false]
+   * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
    * @param {object} [options.rollData] - Roll data
    * @returns {Promise<number|null>} Duration in seconds or null if if it has no duration.
    */

@@ -95,6 +95,27 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
 
     const sortOrder = this.categoryOrder;
 
+    const categories = [];
+
+    for (const o of types) {
+      let categoryObj = categories.find((o2) => o2.key === o.category);
+      if (!categoryObj) {
+        categoryObj = { key: o.category, label: `PF1.DamageTypeCategory.${o.category}`, types: [] };
+        categories.push(categoryObj);
+      }
+      categoryObj.types.push(o);
+    }
+
+    categories.sort((a, b) => {
+      const idxA = sortOrder.indexOf(a.key);
+      const idxB = sortOrder.indexOf(b.key);
+      if (idxA === -1 && idxB !== -1) return 1;
+      if (idxB === -1 && idxA !== -1) return -1;
+      if (idxA > idxB) return 1;
+      if (idxA < idxB) return -1;
+      return 0;
+    });
+
     return {
       types: this.types,
       customTypes: [...this.customTypes].join(";"), // HACK
@@ -102,25 +123,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
         .filter((o) => o.isModifier)
         .map((dm) => ({ ...dm, id: dm.id, enabled: this.types.has(dm.id) })),
       // Damage type categories
-      categories: types
-        .reduce((cur, o) => {
-          let categoryObj = cur.find((o2) => o2.key === o.category);
-          if (!categoryObj) {
-            categoryObj = { key: o.category, label: `PF1.DamageTypeCategory.${o.category}`, types: [] };
-            cur.push(categoryObj);
-          }
-          categoryObj.types.push(o);
-          return cur;
-        }, [])
-        .sort((a, b) => {
-          const idxA = sortOrder.indexOf(a.key);
-          const idxB = sortOrder.indexOf(b.key);
-          if (idxA === -1 && idxB >= 0) return 1;
-          if (idxB === -1 && idxA >= 0) return -1;
-          if (idxA > idxB) return 1;
-          if (idxA < idxB) return -1;
-          return 0;
-        }),
+      categories,
       buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
     };
   }

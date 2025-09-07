@@ -22,12 +22,11 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     this.#resolve = resolve;
     this.#promise = promise;
 
-    config.hours ??= null;
     this.restConfig = config;
 
     this.constructor._initializeActors(config);
 
-    this.constructor._calculateHours(config, config.hours === null);
+    this.constructor._calculateHours(config, config.hours === undefined);
   }
 
   /** @override */
@@ -91,7 +90,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * @returns {object|null}
    */
   static _initializeActor(actor, config) {
-    if (["haunt", "vehicle", "trap"].includes(actor.type)) return null;
+    if (["haunt", "vehicle", "trap"].includes(actor.type)) return;
 
     const { longTermCare, restoreHealth, restoreUses, restOptions } = config;
 
@@ -285,15 +284,15 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     }
 
     const rv = await this.constructor._performRest(config);
-    if (rv !== false) {
+    if (rv === false) {
+      config.cancelled = true;
+    } else {
       ui.notifications.info(
         game.i18n.format("PF1.Application.PartyRest.Rested", {
           people: config.actors.length,
           hours: pf1.utils.limitPrecision(config.hours, 1),
         })
       );
-    } else {
-      config.cancelled = true;
     }
 
     this.#resolve(config);
@@ -424,7 +423,7 @@ export async function rest({
   restOptions = {},
 } = {}) {
   actors = actors.filter((a) => a instanceof Actor && a.isOwner);
-  if (actors.length == 0) throw new Error("No valid actors chosen to rest");
+  if (actors.length === 0) throw new Error("No valid actors chosen to rest");
 
   if (typeof watches === "boolean") watches = watches ? "solo" : "none";
 

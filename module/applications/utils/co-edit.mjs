@@ -41,10 +41,10 @@ export function saveEditState(sheet, options = {}) {
   // Save active editor data
   // Save {{editor}} state
   for (const [path, editor] of Object.entries(sheet.editors)) {
-    if (!editor.active) {
-      delete sheet._activeEdits[path];
-    } else {
+    if (editor.active) {
       sheet._activeEdits[path] = ProseMirror.dom.serializeString(editor.instance.view.state.doc.content);
+    } else {
+      delete sheet._activeEdits[path];
     }
   }
   // Save <prose-mirror> state, for whenever it works correctly

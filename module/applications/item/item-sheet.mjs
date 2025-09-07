@@ -86,6 +86,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @todo Remove with AppV2 conversion
    */
   static *inheritanceChain() {
+    // eslint-disable-next-line unicorn/no-this-assignment
     let cls = this;
     while (cls) {
       yield cls;
@@ -308,10 +309,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Add hit die size options for classes
     if (isClass) {
-      context.hitDieSizes = context.config.hitDieSizes.reduce((all, size) => {
-        all[size] = game.i18n.format("PF1.DieSize", { size });
-        return all;
-      }, {});
+      context.hitDieSizes = {};
+      for (const size of context.config.hitDieSizes) {
+        context.hitDieSizes[size] = game.i18n.format("PF1.DieSize", { size });
+      }
 
       context.isMythic = this.item.subType === "mythic";
 
@@ -396,12 +397,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         },
       };
 
-      if (!item.actor)
-        context.hasSpellbook = true; // Not true, but avoids unwanted behaviour.
-      else {
+      if (item.actor) {
         context.hasSpellbook = Object.values(rollData.spells ?? {}).find(
           (book) => !!book.class && book.class === system.tag && book.inUse
         );
+      } // Not true, but avoids unwanted behaviour.
+      else {
+        context.hasSpellbook = true;
       }
     }
 
@@ -411,37 +413,38 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Override description attributes
     if (context.isPhysical) {
       // Add quantity
-      context.descriptionAttributes.push({
-        isNumber: true,
-        isRelative: true,
-        name: "system.quantity",
-        label: game.i18n.localize("PF1.Quantity"),
-        value: system.quantity || 0,
-        decimals: 0,
-        id: "data-quantity",
-        constraints: {
-          min: 0,
-          step: 1,
+      context.descriptionAttributes.push(
+        {
+          isNumber: true,
+          isRelative: true,
+          name: "system.quantity",
+          label: game.i18n.localize("PF1.Quantity"),
+          value: system.quantity || 0,
+          decimals: 0,
+          id: "data-quantity",
+          constraints: {
+            min: 0,
+            step: 1,
+          },
         },
-      });
-
-      // Add weight
-      context.descriptionAttributes.push({
-        isNumber: true,
-        isRelative: true,
-        name: "system.weight.value",
-        label: game.i18n.localize("PF1.Weight"),
-        value: system.weight.converted.total,
-        fakeValue: true,
-        inputValue: system.weight.converted.value,
-        decimals: 2,
-        tooltip: "weight",
-        id: "data-weight-value",
-        constraints: {
-          min: 0,
-          step: 0.01,
-        },
-      });
+        // Add weight
+        {
+          isNumber: true,
+          isRelative: true,
+          name: "system.weight.value",
+          label: game.i18n.localize("PF1.Weight"),
+          value: system.weight.converted.total,
+          fakeValue: true,
+          inputValue: system.weight.converted.value,
+          decimals: 2,
+          tooltip: "weight",
+          id: "data-weight-value",
+          constraints: {
+            min: 0,
+            step: 0.01,
+          },
+        }
+      );
 
       const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
 
@@ -512,48 +515,49 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
       // Add hit points
       if (!context.isImplant) {
-        context.descriptionAttributes.push({
-          isRange: true,
-          label: game.i18n.localize("PF1.HPShort"),
-          current: {
-            isNumber: true,
-            isRelative: true,
-            name: "system.hp.value",
-            value: system.hp?.value || 0,
-            constraints: {
-              step: 1,
-              max: system.hp?.max || 0,
+        context.descriptionAttributes.push(
+          {
+            isRange: true,
+            label: game.i18n.localize("PF1.HPShort"),
+            current: {
+              isNumber: true,
+              isRelative: true,
+              name: "system.hp.value",
+              value: system.hp?.value || 0,
+              constraints: {
+                step: 1,
+                max: system.hp?.max || 0,
+              },
+            },
+            max: {
+              isNumber: true,
+              isRelative: true,
+              name: "system.hp.base",
+              fakeValue: true,
+              inputValue: system.hp.base,
+              value: system.hp?.max || 0,
+              constraints: {
+                min: 0,
+                step: 1,
+              },
             },
           },
-          max: {
+          // Add hardness
+          {
             isNumber: true,
             isRelative: true,
-            name: "system.hp.base",
+            label: game.i18n.localize("PF1.Hardness"),
+            name: "system.hardness",
+            decimals: 0,
+            value: system.hardness.total || 0,
             fakeValue: true,
-            inputValue: system.hp.base,
-            value: system.hp?.max || 0,
+            inputValue: this.item._source.system.hardness || 0,
             constraints: {
               min: 0,
               step: 1,
             },
-          },
-        });
-
-        // Add hardness
-        context.descriptionAttributes.push({
-          isNumber: true,
-          isRelative: true,
-          label: game.i18n.localize("PF1.Hardness"),
-          name: "system.hardness",
-          decimals: 0,
-          value: system.hardness.total || 0,
-          fakeValue: true,
-          inputValue: this.item._source.system.hardness || 0,
-          constraints: {
-            min: 0,
-            step: 1,
-          },
-        });
+          }
+        );
       }
 
       let disableEquipping = false;
@@ -643,7 +647,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Add skill list to items that support them
     if (system.classSkills) {
-      context.classSkills = Array.from(system.classSkills)
+      context.classSkills = [...system.classSkills]
         .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s] || s)
         .sort((a, b) => collator.compare(a, b));
     }
@@ -655,11 +659,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const material = isEquipment ? this.item.system.armor?.material : this.item.system.material;
     if (material?.addon?.length) {
-      context.materialAddons =
-        material.addon.reduce((obj, v) => {
-          obj[v] = true;
-          return obj;
-        }, {}) ?? {};
+      context.materialAddons = {};
+      for (const key of material.addon) {
+        context.materialAddons[key] = true;
+      }
     }
 
     // Prepare categories for weapons
@@ -754,7 +757,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
       context.isPreparedSpell = !context.isSpontaneousLike;
-      context.usesSpellpoints = spellbook != null ? (spellbook.spellPoints?.useSystem ?? false) : false;
+      context.usesSpellpoints = spellbook?.spellPoints?.useSystem ?? false;
       context.standardSlots = !context.usesSpellpoints;
       if (!this.item.actor) {
         // Pretend this uses everything when not on an actor
@@ -919,8 +922,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Prepare condition display
     context.conditions = item.effects
       .filter((e) => !e.disabled && e.statuses.size)
-      .map((e) => Array.from(e.statuses))
-      .flat()
+      .flatMap((e) => [...e.statuses])
       .map((s) => pf1.registry.conditions.get(s)?.name || s);
 
     if (item.system.conditions?.length) {
@@ -1131,36 +1133,37 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Add children link type
-    context.links.list.push({
-      id: "children",
-      label: game.i18n.localize("PF1.LinkTypeChildren"),
-      help: game.i18n.localize("PF1.LinkHelpChildren"),
-      items: [],
-    });
-
-    context.links.list.push({
-      id: "supplements",
-      label: game.i18n.localize("PF1.LinkTypeSupplements"),
-      help: game.i18n.localize("PF1.LinkHelpSupplements"),
-      fields: {
-        /*
+    context.links.list.push(
+      {
+        id: "children",
+        label: game.i18n.localize("PF1.LinkTypeChildren"),
+        help: game.i18n.localize("PF1.LinkHelpChildren"),
+        items: [],
+      },
+      {
+        id: "supplements",
+        label: game.i18n.localize("PF1.LinkTypeSupplements"),
+        help: game.i18n.localize("PF1.LinkHelpSupplements"),
+        fields: {
+          /*
         // TODO: Add child link creation toggle
         asChild: {
           type: "Boolean",
           label: game.i18n.localize("PF1.AsChild"),
         },
         */
-      },
-      items: [],
-    });
+        },
+        items: [],
+      }
+    );
 
     // Post process data
     const item = this.item,
       actor = item.actor;
     for (const links of context.links.list) {
-      const items = item.system.links?.[links.id] || [];
-      for (let index = 0; index < items.length; index++) {
-        const linkData = foundry.utils.deepClone(items[index]);
+      const linkList = item.system.links?.[links.id] || [];
+      for (const [index, item_] of linkList.entries()) {
+        const linkData = foundry.utils.deepClone(item_);
         linkData.index = index; // Record index so sorted lists maintain data cohesion
 
         const linkedItem = pf1.utils.internal.fromUuid(linkData.uuid, actor);
@@ -1273,7 +1276,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       let newValue;
 
       // Relative input
-      if (value.match(/^(\+|-)([.\d]+)/)) {
+      if (/^(\+|-)([.\d]+)/.test(value)) {
         const operator = RegExp.$1;
         let value = parseFloat(RegExp.$2);
         if (operator === "-") value = -value;
@@ -1281,7 +1284,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         newValue = current + value;
       }
       // Exact value
-      else if (value.match(/^=?-?\d*(\.\d+)?$/)) {
+      else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
         newValue = parseFloat(value.replace(/^=/, ""));
       }
       // Cleared
@@ -1644,22 +1647,20 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   _onClick(event, target) {
     switch (target.tagName) {
       // <input> handler
-      case "INPUT": {
+      case "INPUT":
         // Select the whole text on click
         if (target.classList.contains("select-on-click")) {
           target.select();
           return true;
         }
         return false;
-      }
       // <span> handler
-      case "SPAN": {
+      case "SPAN":
         // Originally matched span.text-box.value, simplified here
         if (target.dataset.for && target.classList.contains("text-box")) {
           this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
           return true;
         }
-      }
     }
 
     return false;
@@ -1765,7 +1766,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (!wheelStep || !subject) return;
 
     const isInput = target.tagName === "INPUT";
-    const value = isInput ? parseFloat(target.value) : parseFloat(target.innerText);
+    const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
 
     const increase = -Math.sign(event.deltaY);
@@ -1778,7 +1779,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (isInput) {
       target.value = newValue;
     } else {
-      target.innerText = `${newValue}`;
+      target.textContent = `${newValue}`;
     }
 
     if (!this.#PENDING.leave[subject]) {
@@ -1807,7 +1808,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const isInput = target.tagName === "INPUT";
 
-    const value = parseInt(isInput ? target.value : target.innerText);
+    const value = parseInt(isInput ? target.value : target.textContent);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
 
     const [scope, id, subject] = updateTarget.split(".");
@@ -1908,8 +1909,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {Function} callback
    */
   _onSpanTextInput(event, target, callback) {
-    const parent = target.parentElement;
-
     // Replace span element with an input (text) element
     const newEl = document.createElement(`INPUT`);
     newEl.type = "text";
@@ -1925,7 +1924,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Set value of new input element
-    let prevValue = target.innerText;
+    let prevValue = target.textContent;
     if (target.classList.contains("placeholder")) prevValue = "";
 
     const noCap = target.classList.contains("no-value-cap");
@@ -1945,20 +1944,20 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     newEl.value = prevValue;
 
     // Toggle classes
-    const forbiddenClasses = ["placeholder", "direct", "allow-relative"];
+    const forbiddenClasses = new Set(["placeholder", "direct", "allow-relative"]);
     for (const cls of target.classList) {
-      if (!forbiddenClasses.includes(cls)) newEl.classList.add(cls);
+      if (!forbiddenClasses.has(cls)) newEl.classList.add(cls);
     }
 
     // Replace span with input element
     const allowRelative = target.classList.contains("allow-relative"),
       clearValue = parseFloat(target.dataset.clearValue || "0");
-    parent.replaceChild(newEl, target);
+    target.replaceWith(newEl);
     let changed = false;
 
     function resetSpanInput() {
       // console.debug("PF1 | Cancelling <span> edit, resetting element.");
-      parent.replaceChild(target, newEl);
+      newEl.replaceWith(target);
       // Cleanup
       newEl.removeEventListener("keypress", keyPressHandler);
       newEl.removeEventListener("focusout", focusOutHandler);
@@ -2033,7 +2032,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const isInput = target.tagName === "INPUT";
     let value;
     if (isInput) value = target.value;
-    else value = target.innerText;
+    else value = target.textContent;
     value = parseFloat(value);
 
     const paths = {
@@ -2091,7 +2090,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       parent: this.item,
     });
 
-    newScripts?.forEach((script) => script.edit());
+    if (newScripts) for (const script of newScripts) script.edit();
   }
 
   /**
@@ -2296,8 +2295,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           const prevActions = item.toObject().system.actions ?? [];
 
           let targetIdx;
-          if (!targetActionId) targetIdx = prevActions.length - 1;
-          else targetIdx = prevActions.indexOf(prevActions.find((o) => o._id === targetActionId));
+          if (targetActionId) targetIdx = prevActions.indexOf(prevActions.find((o) => o._id === targetActionId));
+          else targetIdx = prevActions.length - 1;
           const srcIdx = prevActions.indexOf(prevActions.find((o) => o._id === actionId));
 
           const [actionData] = prevActions.splice(srcIdx, 1);
@@ -2312,11 +2311,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         }
         break;
       }
-
-      case pf1.const.dragTypes.change: {
+      case pf1.const.dragTypes.change:
         return this._onChangeDrop(event, dropData);
-      }
-
       case "Item": {
         // Add drop handler to link tabs
         const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
@@ -2354,10 +2350,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           return;
         }
 
-        const categoryChoices = categories.reduce((choices, c) => {
-          choices[c.id] = c.name;
-          return choices;
-        }, {});
+        const categoryChoices = {};
+        for (const c of categories) {
+          categoryChoices[c.id] = c.name;
+        }
 
         const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
 
@@ -2439,7 +2435,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Insert link
     // TODO: Replace painted text if any
-    elem.value = !elem.value ? link : elem.value + "\n" + link;
+    elem.value = elem.value ? elem.value + "\n" + link : link;
 
     return this._onSubmit(event); // Save
   }
@@ -2509,7 +2505,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       const removed = changes.findSplice((c) => c._id === changeId);
       if (!removed) return;
       const idx = changes.findIndex((c) => c._id === targetChangeId);
-      if (idx >= 0) {
+      if (idx !== -1) {
         changes.splice(idx, 0, removed);
         return item.update({ "system.changes": changes });
       }
@@ -2556,7 +2552,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     } else if (target.dataset.options === "subschool") {
       const school = target.dataset.school;
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
-      const choices = subs.reduce((acc, curr) => ({ ...acc, [curr]: pf1.config.spellSubschools[curr] }), {});
+      const choices = {};
+      for (const key of subs) {
+        choices[key] = pf1.config.spellSubschools[key];
+      }
       options.choices = choices;
     } else if (target.dataset.options === "classSkills") {
       if (this.item.actor) {
@@ -2762,7 +2761,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     };
 
     const newActions = await pf1.components.ItemAction.create(newActionData, { parent: this.item });
-    newActions.forEach((action) => action.sheet.render(true));
+    for (const action of newActions) action.sheet.render(true);
   }
 
   /**
@@ -2922,6 +2921,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const change = this.item.changes.get(changeId);
     if (!change) throw new Error(`Could not find change "${changeId}"`);
 
+    // eslint-disable-next-line unicorn/prefer-query-selector
     const tooltip = document.getElementById("tooltip");
     const isTooltip = tooltip.contains(target);
 

@@ -112,12 +112,12 @@ class RangeHighlight {
   dispose() {
     this.clear();
 
-    this.layer = null;
-    this.token = null;
-    this.action = null;
-    this._range = null;
-    this._rollData = null;
-    this.grid = null;
+    this.layer = undefined;
+    this.token = undefined;
+    this.action = undefined;
+    this._range = undefined;
+    this._rollData = undefined;
+    this.grid = undefined;
   }
 
   /**
@@ -192,8 +192,8 @@ class GridlessHighlight extends RangeHighlight {
   dispose() {
     super.dispose();
 
-    this.#rangeStops = null;
-    this.#center = null;
+    this.#rangeStops = undefined;
+    this.#center = undefined;
   }
 
   async calculate(rollData) {
@@ -306,7 +306,7 @@ class SquareGridHighlight extends RangeHighlight {
   dispose() {
     super.dispose();
 
-    this.gridAlt = null;
+    this.gridAlt = undefined;
   }
 
   /** @type {AttackReachHighlight|undefined} */
@@ -664,20 +664,6 @@ export function clearHighlight() {
 }
 
 /**
- * Returns a token belonging to either an actor's UUID or a token's UUID
- *
- * @param {string} uuid - UUID of an actor or token
- * @returns {Promise<Token|null|undefined>} A Token, if one can be found
- */
-const _getTokenByUuid = async function (uuid) {
-  if (!uuid) return;
-  /** @type {TokenDocument | Actor} */
-  const actor = await fromUuid(uuid);
-  if (actor instanceof TokenDocument) return actor.object;
-  return actor?.token ?? (actor != null ? canvas.tokens.placeables.find((o) => o.actor === actor) : null);
-};
-
-/**
  * Add listeners on the {@link ChatLog}'s HTML element, checking for hover events involving
  * chat cards' range element using event delegation.
  *
@@ -717,8 +703,8 @@ const _onPointerEnter = (event) => {
 /**
  * Handle clearing of reach highlights created by {@link _onPointerEnter}
  *
- * @param {PointerEvent} event - A `mouseLeave` event
+ * @param {PointerEvent} _event - A `mouseLeave` event
  */
-const _onPointerLeave = (event) => {
+const _onPointerLeave = (_event) => {
   clear();
 };

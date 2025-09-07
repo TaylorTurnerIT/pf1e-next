@@ -131,31 +131,31 @@ export function registerSizeRollTests() {
             ];
 
             // Fill in parts that can be automatically determined
-            medSizeTransforms.forEach(([reduced, enlarged], idx) => {
+            for (const [idx, [reduced, enlarged]] of medSizeTransforms.entries()) {
               if (reduced === null) medSizeTransforms[idx][0] = pf1.config.sizeDie[idx - 2];
               if (enlarged === null) medSizeTransforms[idx][1] = pf1.config.sizeDie[idx + 4];
-            });
+            }
 
             describe("reduced twice", function () {
-              medSizeTransforms.forEach(([reduced], idx) => {
-                if (!reduced) return;
+              for (const [idx, [reduced]] of medSizeTransforms.entries()) {
+                if (!reduced) continue;
                 const formula = pf1.config.sizeDie[idx];
-                const [die, size] = formula.split("d", 2).map((n) => Number(n));
+                const [die, size] = formula.split("d", 2).map(Number);
                 it(`${formula} reduced twice to ${reduced}`, function () {
                   expect(sizeRoll(die || 1, size || 1, tiny)[0].formula).to.equal(reduced);
                 });
-              });
+              }
             });
 
             describe("enlarged twice", function () {
-              medSizeTransforms.forEach(([_, enlarged], idx) => {
-                if (!enlarged) return;
+              for (const [idx, [, enlarged]] of medSizeTransforms.entries()) {
+                if (!enlarged) continue;
                 const formula = pf1.config.sizeDie[idx];
-                const [die, size] = formula.split("d", 2).map((n) => Number(n));
+                const [die, size] = formula.split("d", 2).map(Number);
                 it(`${formula} enlarged twice to ${enlarged}`, function () {
                   expect(sizeRoll(die || 1, size || 1, huge)[0].formula).to.equal(enlarged);
                 });
-              });
+              }
             });
           });
 
@@ -184,15 +184,15 @@ export function registerSizeRollTests() {
               null,
             ];
 
-            lgSizeTransforms.forEach((reduced, idx) => {
+            for (let [idx, reduced] of lgSizeTransforms.entries()) {
               // Fill in parts that can be automatically determined
               if (reduced === null) reduced = pf1.config.sizeDie[idx - 3];
               const formula = pf1.config.sizeDie[idx];
-              const [die, size] = formula.split("d", 2).map((n) => Number(n));
+              const [die, size] = formula.split("d", 2).map(Number);
               it(`${formula} reduced twice to ${reduced}`, function () {
                 expect(sizeRoll(die || 1, size || 1, small, large)[0].formula).to.equal(reduced);
               });
-            });
+            }
           });
         });
       });

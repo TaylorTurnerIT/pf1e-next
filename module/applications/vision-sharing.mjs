@@ -61,17 +61,24 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
   /**
    * @internal
    * @param {*} v
-   * @returns {boolean|null}
+   * @returns {boolean|void}
    */
   _getUniformValue(v) {
     if (v === "true" || v === "yes" || v === true) return true;
     if (v === "false" || v === "no" || v === false) return false;
-    return null;
   }
 
   async _prepareContext() {
     const config = this._config ?? this.actor.getFlag("pf1", "visionSharing");
-    this._config = null;
+    this._config = undefined;
+
+    const users = {};
+    for (const user of game.users.players) {
+      users[user.id] = {
+        user,
+        level: String(this._getUniformValue(config?.users?.[user.id]?.level ?? config?.users?.[user.id] ?? "")),
+      };
+    }
 
     const context = {
       fields: {
@@ -84,13 +91,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
         }),
       },
       default: this._getUniformValue(config?.default) ?? false,
-      users: game.users.players.reduce((rv, user) => {
-        rv[user.id] = {
-          user,
-          level: String(this._getUniformValue(config?.users?.[user.id]?.level ?? config?.users?.[user.id] ?? null)),
-        };
-        return rv;
-      }, {}),
+      users,
     };
 
     // Footer buttons
@@ -142,7 +143,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
 
     // Delete users object entirely if it doesn't exist
     const userUpdateKeys = Object.keys(formData.users);
-    if (userUpdateKeys.length === 0 || userUpdateKeys.every((k) => k.startsWith("-="))) {
+    if (userUpdateKeys.every((k) => k.startsWith("-="))) {
       delete formData.users;
       formData["-=users"] = null;
     }

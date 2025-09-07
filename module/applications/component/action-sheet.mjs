@@ -1,7 +1,7 @@
 export class ItemActionSheet extends FormApplication {
   static _warnedAppV1 = true; // TODO: We know
 
-  /** @type {Record<string,AbortController}} */
+  /** @type {Record<string, AbortController>} */
   #controllers = {
     content: null,
     frame: null,
@@ -334,9 +334,9 @@ export class ItemActionSheet extends FormApplication {
     context.paMultiplier = action.getPowerAttackMult({ rollData: context.rollData });
 
     // Prepare attack configuration
-    context.extraAttacksTypes = Object.fromEntries([
-      ...Object.entries(pf1.config.extraAttacks).map(([key, { label }]) => [key, label]),
-    ]);
+    context.extraAttacksTypes = Object.fromEntries(
+      Object.entries(pf1.config.extraAttacks).map(([key, { label }]) => [key, label])
+    );
 
     context.extraAttacksConfig = { ...pf1.config.extraAttacks[action.extraAttacks?.type] };
     context.extraAttacksConfig.allowCustom = context.extraAttacksConfig.manual || context.extraAttacksConfig.formula;
@@ -345,9 +345,9 @@ export class ItemActionSheet extends FormApplication {
       context._editorState = pf1.applications.utils.restoreEditState(this, context.data);
 
     // Pre-localize choices and feed Field
-    context.maneuverTypes = Object.fromEntries([
-      ...Object.entries(pf1.config.combatManeuvers).map(([key, label]) => [key, label]),
-    ]);
+    context.maneuverTypes = Object.fromEntries(
+      Object.entries(pf1.config.combatManeuvers).map(([key, label]) => [key, label])
+    );
 
     return context;
   }
@@ -581,7 +581,7 @@ export class ItemActionSheet extends FormApplication {
 
     // Insert link
     // TODO: Replace painted text if any
-    elem.value = !elem.value ? link : elem.value + "\n" + link;
+    elem.value = elem.value ? elem.value + "\n" + link : link;
 
     return this._onSubmit(event); // Save
   }

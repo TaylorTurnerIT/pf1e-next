@@ -72,13 +72,13 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     };
 
     // Trigger Types
-    if (!(context.system.type in pf1.config.traps.types)) {
+    if (context.system.type in pf1.config.traps.types) {
+      context.trapTypes = pf1.config.traps.types;
+    } else {
       context.trapTypes = foundry.utils.mergeObject(
         { [`${context.system.type}`]: context.system.type },
         pf1.config.traps.types
       );
-    } else {
-      context.trapTypes = pf1.config.traps.types;
     }
 
     // Challenge Rating
@@ -219,6 +219,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+
     for (const i of attacks) {
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {

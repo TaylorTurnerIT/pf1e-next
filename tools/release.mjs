@@ -63,7 +63,7 @@ async function inc(importance) {
     const manifest = readJSONSync(SYSTEM_MANIFEST);
     manifest.version = newVersion;
     const prettierConfig = await prettier.resolveConfig(".");
-    const formattedManifest = await prettier.format(JSON.stringify(manifest, null, 2), {
+    const formattedManifest = await prettier.format(JSON.stringify(manifest, undefined, 2), {
       ...prettierConfig,
       parser: "json",
     });
@@ -90,8 +90,10 @@ async function commitTag() {
     await simpleGit.commit(`Release v${version}`, [SYSTEM_MANIFEST, "CHANGELOG.md", "changelogs"]);
 
     console.log(`Checking out branch for release generation ${releaseBranchName}`);
-    if ((await simpleGit.branchLocal().current) !== releaseBranchName) {
-      if ((await simpleGit.branchLocal()).all.includes(releaseBranchName)) {
+    const branches = await simpleGit.branchLocal();
+
+    if (branches.current !== releaseBranchName) {
+      if (branches.all.includes(releaseBranchName)) {
         await simpleGit.checkout(releaseBranchName);
       } else {
         await simpleGit.checkoutLocalBranch(releaseBranchName);

@@ -197,7 +197,7 @@ export class SkillAction extends SubAction {
         // Validating the format is `<skill>.<action>`
         validate: (value) => {
           const validSkillsGroup = `(${Object.keys(pf1.config.skills).join("|")})`;
-          return RegExp(`^${validSkillsGroup}\\.\\w+$`).test(value);
+          return new RegExp(`^${validSkillsGroup}\\.\\w+$`).test(value);
         },
       }),
       name: new fields.StringField({

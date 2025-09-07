@@ -112,7 +112,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /* -------------------------------------------- */
 
   clearDragHighlights() {
-    this.element.querySelectorAll("[data-drop]").forEach((el) => el.classList.remove("drag-over", "is-dragged"));
+    for (const el of this.element.querySelectorAll("[data-drop]")) {
+      el.classList.remove("drag-over", "is-dragged");
+    }
   }
 
   /* -------------------------------------------- */
@@ -152,7 +154,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     const editable = this.isEditable;
 
     switch (partId) {
-      case "form": {
+      case "form":
         return {
           editable,
           cssClass: editable ? "" : "locked",
@@ -162,13 +164,11 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
           fields: this.fields,
           dtypes: this.dtypes,
         };
-      }
-      case "footer": {
+      case "footer":
         if (!editable) return {};
         return {
           buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
         };
-      }
     }
 
     return {};

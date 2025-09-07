@@ -52,7 +52,7 @@ export function DragDropApplicationMixin(BaseApplication) {
     _onRender(context, options) {
       super._onRender(context, options);
 
-      this.#dragDrop.forEach((d) => d.bind(this.element));
+      for (const d of this.#dragDrop) d.bind(this.element);
     }
 
     /* -------------------------------------------- */

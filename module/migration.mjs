@@ -425,7 +425,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {boolean} [options.server=false] - Perform server-side migration
- * @param options.prune
+ * @param {boolean} [options.prune] - Prune excess data
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog=null] - Display migration dialog. Falsy disables.
  * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
@@ -497,7 +497,7 @@ export async function migrateCompendiums(
  * @param {boolean} [options.unlock] - Unlock compendiums
  * @param {boolean} [options.fast=false] - Skip unmigrated documents.
  * @param {boolean} [options.server] - Call server-side migration on data. Developers only.
- * @param options.prune
+ * @param {boolean} [options.prune] - Prune excess data
  * @param {MigrationState} [options.state] - Internal only. State tracker.
  * @param {object} [options.dialog={}] - Migration dialog options. Falsy disables the dialog.
  * @returns {Promise<void>}
@@ -577,7 +577,7 @@ export async function migrateModules({ unlock = true, server = true, fast = true
  * @param {MigrationCategory} [options.tracker] - Internal only. Tracker instance.
  * @param {boolean} [options.marker=true] - Add migration marker to migrated documents.
  * @param {boolean} [options.server=false] - Call server-side migration. Developers only.
- * @param options.prune
+ * @param {boolean} [options.prune] - Prune excess data
  * @returns {Promise<void>} - Promise that resolves once migration is complete.
  * @throws {Error} - If defined pack is not found.
  */
@@ -695,7 +695,7 @@ export async function migrateCompendium(
   }
 
   let noUpdates = 0;
-  while (documents.length) {
+  while (documents.length > 0) {
     const document = documents.shift();
     if (fast && isMigrated(document)) continue;
 
@@ -708,10 +708,9 @@ export async function migrateCompendium(
         case "Actor":
           updateData = await migrateActorData(document.toObject(), undefined, { actor: document, prune });
           break;
-        case "Scene": {
+        case "Scene":
           await migrateScene(document);
           break;
-        }
       }
 
       if (updateData && !foundry.utils.isEmpty(updateData)) {
@@ -736,7 +735,7 @@ export async function migrateCompendium(
     }
   }
 
-  if (updates.length) {
+  if (updates.length > 0) {
     await applyUpdates();
   } else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | No updates needed`);
@@ -767,6 +766,7 @@ async function _migrateWorldSettings() {}
  * @param {object} [options] - Additional options
  * @param {TokenDocument} [options.token] - Token document
  * @param {boolean} [options.marker=true] - Add migration marker
+ * @returns {object}
  */
 export async function migrateTokenData(tokenData, { token, marker = true }) {
   const flags = tokenData.flags?.pf1 ?? {};
@@ -871,7 +871,7 @@ export async function migrateActiveEffectsToItems(actor) {
     if (ae.disabled) continue;
     if (ae.type !== "base") continue;
     if (!ae.origin) continue;
-    if (ae.changes.length !== 0) continue;
+    if (ae.changes.length > 0) continue;
     if (ae.description.length > 0) continue;
     if (Object.keys(ae.flags).some((k) => !["pf1"].includes(k))) continue; // Non-PF1 flags
 
@@ -1097,7 +1097,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
     }
   }
 
-  if (updates.length) {
+  if (updates.length > 0) {
     updateData.effects = updates;
   }
 }
@@ -1181,9 +1181,9 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemDRandER(itemData, updateData);
 
   // Migrate action data
-  const alreadyHasActions = itemData.system.actions instanceof Array && itemData.system.actions.length > 0;
+  const alreadyHasActions = Array.isArray(itemData.system.actions) && itemData.system.actions.length > 0;
   const itemActionData = alreadyHasActions ? itemData.system.actions : updateData["system.actions"];
-  if (itemActionData instanceof Array) {
+  if (Array.isArray(itemActionData)) {
     const newActionData = itemActionData.map((action) => migrateItemActionData(action, updateData, { itemData, item }));
 
     const additions = foundry.utils.diffObject(itemActionData, newActionData);
@@ -1196,7 +1196,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   // Migrate container .inventoryItems array to .items map
   // Introduced with PF1 v10
-  if (itemData.system?.inventoryItems instanceof Array) {
+  if (Array.isArray(itemData.system?.inventoryItems)) {
     updateData["system.items"] = {};
     for (const sitem of itemData.system.inventoryItems) {
       sitem._id ||= foundry.utils.randomID(16);
@@ -1216,7 +1216,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
         subItem.updateSource(itemUpdateData);
 
         updateData["system.items"][sitem._id] = subItem.toObject();
-      } catch (err) {
+      } catch {
         console.error("Failed to migrate container content:", { item: sitem, parent: item, actor });
       }
     }
@@ -1518,17 +1518,15 @@ function _migrateFlagsArrayToObject(ent, updateData) {
 
   if (Array.isArray(bflags)) {
     // Compatibility with old data: Convert old array into actual dictionary.
-    updateData["system.flags.boolean"] = bflags.reduce((flags, flag) => {
-      flags[flag] = true;
-      return flags;
-    }, {});
+    const nbflags = {};
+    for (const flag of bflags) flags[flag] = true;
+    updateData["system.flags.boolean"] = nbflags;
   }
 
   if (Array.isArray(dflags)) {
-    updateData["system.flags.dictionary"] = dflags.reduce((flags, [key, value]) => {
-      flags[key] = value;
-      return flags;
-    }, {});
+    const ndflags = {};
+    for (const [key, value] of dflags) flags[key] = value;
+    updateData["system.flags.dictionary"] = ndflags;
   }
 }
 
@@ -1537,7 +1535,7 @@ function _migrateActorNoteArrays(ent, updateData) {
   for (const k of list) {
     const value = foundry.utils.getProperty(ent, k);
     const hasValue = foundry.utils.hasProperty(ent, k);
-    if (hasValue && value instanceof Array) {
+    if (hasValue && Array.isArray(value)) {
       updateData[k] = value.join("\n");
     }
   }
@@ -1694,17 +1692,6 @@ function _migrateActorSpellbookDCFormula(ent, updateData) {
   }
 }
 
-function _migrateActorSpellbookName(ent, updateData) {
-  const spellbooks = Object.entries(foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {});
-  for (const [bookId, book] of spellbooks) {
-    if (book.altName !== undefined) {
-      const key = `system.attributes.spells.spellbooks.${bookId}`;
-      updateData[`${key}.-=altName`] = null;
-      if (book.altName.length) updateData[`${key}.name`] = book.altName;
-    }
-  }
-}
-
 function _migrateActorSpellbookCL(ent, updateData) {
   const spellbooks = Object.keys(foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {});
 
@@ -1762,12 +1749,12 @@ function _migrateActorHPAbility(ent, updateData) {
 
 function _migrateItemArrayTypes(ent, updateData) {
   const conditionals = ent.system.conditionals;
-  if (conditionals != null && !(conditionals instanceof Array)) {
+  if (conditionals != null && !Array.isArray(conditionals)) {
     updateData["system.conditionals"] = [];
   }
 
   const contextNotes = ent.system.contextNotes;
-  if (contextNotes != null && !(contextNotes instanceof Array)) {
+  if (contextNotes != null && !Array.isArray(contextNotes)) {
     if (contextNotes instanceof Object) updateData["system.contextNotes"] = Object.values(contextNotes);
     else updateData["system.contextNotes"] = [];
   }
@@ -1798,16 +1785,21 @@ function _migrateWeaponCategories(ent, updateData) {
 
   // Change category
   const type = ent.system.weaponType;
-  if (type === "misc") {
-    updateData["system.subType"] = "misc";
-    updateData["system.weaponSubtype"] = "other";
-  } else if (type === "splash") {
-    updateData["system.subType"] = "misc";
-    updateData["system.weaponSubtype"] = "splash";
-  } else if (type === "improv") {
-    updateData["system.subType"] = "misc";
-    updateData["system.weaponSubtype"] = "other";
-    updateData["system.properties.imp"] = true;
+  switch (type) {
+    case "misc":
+      updateData["system.subType"] = "misc";
+      updateData["system.weaponSubtype"] = "other";
+      break;
+    case "splash":
+      updateData["system.subType"] = "misc";
+      updateData["system.weaponSubtype"] = "splash";
+      break;
+    case "improv":
+      updateData["system.subType"] = "misc";
+      updateData["system.weaponSubtype"] = "other";
+      updateData["system.properties.imp"] = true;
+      break;
+    // No default
   }
 
   if (type) {
@@ -1943,23 +1935,25 @@ function _migrateEquipmentCategories(item, updateData) {
 function _migrateSpellDescriptors(item, updateData) {
   if (item.type !== "spell" || item.system.types === undefined) return;
 
-  const current = item.system.types
+  const descriptors = item.system.types
     .split(",")
     .flatMap((x) => x.split(";"))
-    .filter((x) => x)
+    .filter(Boolean)
     .map((x) => x.trim());
 
   const value = [];
   const custom = [];
   const entries = Object.entries(pf1.config.spellDescriptors);
-  current.forEach((c) => {
-    const exists = entries.find(([k, v]) => c.toLowerCase() === k.toLowerCase() || c.toLowerCase() === v.toLowerCase());
+  for (const desc of descriptors) {
+    const exists = entries.find(
+      ([k, v]) => desc.toLowerCase() === k.toLowerCase() || desc.toLowerCase() === v.toLowerCase()
+    );
     if (exists) {
       value.push(exists[0]);
     } else {
-      custom.push(c);
+      custom.push(desc);
     }
-  });
+  }
 
   updateData["system.-=types"] = null;
   updateData["system.descriptors.value"] = value;
@@ -1974,7 +1968,7 @@ function _migrateSpellSubschool(item, updateData) {
     .split(",")
     .flatMap((x) => x.split(";"))
     .map((x) => x.trim())
-    .filter((x) => x);
+    .filter(Boolean);
 
   // Attempt to parse custom entries
   const values = [];
@@ -2104,9 +2098,9 @@ function _migrateSavingThrowTypes(ent, updateData) {
     typeof foundry.utils.getProperty(ent.system, "save.description") === "string"
   ) {
     const desc = foundry.utils.getProperty(ent.system, "save.description");
-    if (desc.match(/REF/i)) updateData["system.save.type"] = "ref";
-    else if (desc.match(/FORT/i)) updateData["system.save.type"] = "fort";
-    else if (desc.match(/WILL/i)) updateData["system.save.type"] = "will";
+    if (/REF/i.test(desc)) updateData["system.save.type"] = "ref";
+    else if (/FORT/i.test(desc)) updateData["system.save.type"] = "fort";
+    else if (/WILL/i.test(desc)) updateData["system.save.type"] = "will";
   }
 }
 
@@ -2343,18 +2337,23 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
     for (const link of links) {
       const type = link.dataType;
       if (type !== undefined) {
-        if (type === "data") {
-          delete link.dataType;
-        } else if (type === "world") {
-          // Reconstruct world item UUID
-          link.uuid = link.id.replace(/^world\./, "Item.");
-          delete link.id;
-          delete link.dataType;
-        } else if (type === "compendium") {
-          // Reconstruct compendium UUID
-          link.uuid = `Compendium.${link.id}`;
-          delete link.id;
-          delete link.dataType;
+        switch (type) {
+          case "data":
+            delete link.dataType;
+            break;
+          case "world":
+            // Reconstruct world item UUID
+            link.uuid = link.id.replace(/^world\./, "Item.");
+            delete link.id;
+            delete link.dataType;
+            break;
+          case "compendium":
+            // Reconstruct compendium UUID
+            link.uuid = `Compendium.${link.id}`;
+            delete link.id;
+            delete link.dataType;
+            break;
+          // No default
         }
         delete link.img;
         updated = true;
@@ -2411,7 +2410,7 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
 
       // Clear out invalid links with just a name or no info at all
       const keys = Object.keys(link);
-      if (keys.length < 1 || (keys.length === 1 && keys.includes("name"))) {
+      if (keys.length === 0 || (keys.length === 1 && keys.includes("name"))) {
         link._delete = true;
         updated = true;
       }
@@ -2560,16 +2559,19 @@ function _migrateItemLearnedAt(item, updateData) {
   for (const [category, value] of Object.entries(learnedAt)) {
     if (!Array.isArray(value)) continue;
 
-    updateData[`system.learnedAt.${category}`] = value.reduce((learned, [classId, level]) => {
+    const learned = {};
+    for (const [classId, level] of value) {
       // Skip invalid entries
-      if (typeof classId !== "string" || classId.length == 0) return learned;
+      if (typeof classId !== "string" || classId.length === 0) continue;
       // Split combined entries and transform them to object format
       for (let clsId of classId.split("/")) {
         clsId = clsId.trim().replace(".", "-"); // Sanitize
         if (clsId) learned[clsId] = level;
       }
       return learned;
-    }, {});
+    }
+
+    updateData[`system.learnedAt.${category}`] = learned;
   }
 }
 
@@ -2835,11 +2837,11 @@ function _migrateActionDamageType(action, itemData) {
       // Convert damage types
       if (typeof damageType === "string") {
         damagePart.types = _Action_ConvertDamageType(damageType);
-        if (!damagePart.types.length) damagePart.types = damageType.split(";");
+        if (damagePart.types.length === 0) damagePart.types = damageType.split(";");
         delete damagePart.type;
       }
       // Move existing array
-      else if (damageType instanceof Array) {
+      else if (Array.isArray(damageType)) {
         damagePart.types = damageType;
         delete damagePart.type;
       }
@@ -2870,7 +2872,7 @@ function _migrateActionConditionals(actionData, itemData, { action } = {}) {
       // Convert modifier damage type
       if (modifier.target === "damage" && !modifier.damageType?.length && modifier.type) {
         modifier.damageType = _Action_ConvertDamageType(modifier.type);
-        if (!modifier.damageType.length) modifier.damageType = modifier.type.split(";");
+        if (modifier.damageType.length === 0) modifier.damageType = modifier.type.split(";");
         modifier.type = "";
       }
     }
@@ -2909,7 +2911,7 @@ function _migrateActorCR(ent, updateData) {
   const crBase = foundry.utils.getProperty(ent.system, "details.cr.base");
   if (crBase !== undefined) {
     if (!foundry.utils.hasProperty(ent.system, "details.cr.offset")) {
-      const baseStep = pf1.config.crSteps.findIndex((step) => step === crBase % 1) || 0;
+      const baseStep = pf1.config.crSteps.indexOf(crBase % 1) || 0;
 
       updateData["system.details.cr.offset"] = baseStep + pf1.utils.CR.getStep(Math.floor(crBase));
     }
@@ -3007,20 +3009,20 @@ function _migrateActorCMBRevamp(ent, updateData) {
 
 function _migrateActorChangeRevamp(ent, updateData) {
   // Skills
-  Object.keys(ent.system.skills ?? {}).forEach((s) => {
-    const path = `system.skills.${s}.`;
+  for (const skillId of Object.keys(ent.system.skills ?? {})) {
+    const path = `system.skills.${skillId}.`;
     if (foundry.utils.getProperty(ent, path + "changeBonus") !== undefined) {
       updateData[path + "-=changeBonus"] = null;
     }
 
     // Check for subskill
-    Object.keys(foundry.utils.getProperty(ent, `system.skills.${s}.subSkills`) ?? {}).forEach((s2) => {
-      const subPath = `system.skills.${s}.subSkills.${s2}.`;
+    for (const subSkillId of Object.keys(foundry.utils.getProperty(ent, `system.skills.${skillId}.subSkills`) ?? {})) {
+      const subPath = `system.skills.${skillId}.subSkills.${subSkillId}.`;
       if (foundry.utils.getProperty(ent, subPath + "changeBonus") !== undefined) {
         updateData[subPath + "-=changeBonus"] = null;
       }
-    });
-  });
+    }
+  }
 
   // Remove derived data
   const derivedKeys = {
@@ -3266,21 +3268,21 @@ function _migrateActorDRandER(ent, updateData) {
   const transformArrayRes = (res) => {
     if (!res?.length) return [];
 
-    return res.reduce((arr, e) => {
+    return res.map((e) => {
       const isAND = e.operator === false;
       if (isAND && e.types?.length > 1) {
-        arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
+        return ({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
       } else {
         delete e.operator; // Not used anymore
         e.formula ??= `${e.amount}`; // Ensure formula is set
         delete e.amount; // Remove amount, not used anymore
-        arr.push(e);
+        return e;
       }
-      return arr;
-    }, []);
+    });
   };
 
   // Clear empty types
+
   const cleanTypes = (res) => {
     for (const r of res) {
       if (r.types?.length) {
@@ -3296,18 +3298,18 @@ function _migrateActorDRandER(ent, updateData) {
     // NOP
   } else if (typeof oldDR === "string") {
     newDR = transformStringRes(oldDR);
-  } else if (!Array.isArray(oldDR)) {
+  } else if (Array.isArray(oldDR)) {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
+      newDR = transformArrayRes(oldDR);
+    }
+  } else {
     let customDR = transformStringRes(oldDR.custom);
     customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula?.length);
 
     const valueDR = transformArrayRes(oldDR.value);
 
     newDR = [...valueDR, ...customDR];
-  } else {
-    /** @todo This is temporary. Remove before PF1 vNEXT */
-    if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
-      newDR = transformArrayRes(oldDR);
-    }
   }
 
   let newER;
@@ -3315,18 +3317,18 @@ function _migrateActorDRandER(ent, updateData) {
     // NOP
   } else if (typeof oldER === "string") {
     newER = transformStringRes(oldER);
-  } else if (!Array.isArray(oldER)) {
-    let customER = transformStringRes(oldER.custom);
-    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula.length !== 0);
-
-    const valueER = transformArrayRes(oldER.value);
-
-    newER = [...valueER, ...customER];
-  } else {
+  } else if (Array.isArray(oldER)) {
     /** @todo This is temporary. Remove before PF1 vNEXT */
     if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
       newER = transformArrayRes(oldER);
     }
+  } else {
+    let customER = transformStringRes(oldER.custom);
+    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula.length > 0);
+
+    const valueER = transformArrayRes(oldER.value);
+
+    newER = [...valueER, ...customER];
   }
 
   // Common finalization and cleanup
@@ -3354,8 +3356,8 @@ export function _migrateAnyTrait(trait) {
   const all = new Set();
 
   // Pull standard choices
-  if (Array.isArray(trait.value) && trait.value.length) {
-    trait.value.forEach((v) => all.add(v));
+  if (Array.isArray(trait.value) && trait.value.length > 0) {
+    for (const v of trait.value) all.add(v);
   }
   // Convert older plain string custom traits to array
   if (typeof trait.custom == "string") {
@@ -3363,11 +3365,11 @@ export function _migrateAnyTrait(trait) {
       trait.custom
         ?.split(pf1.config.re.traitSeparator)
         .map((x) => x.trim())
-        .filter((x) => x) ?? [];
+        .filter(Boolean) ?? [];
   }
   // Pull custom choices
-  if (Array.isArray(trait.custom) && trait.custom.length) {
-    trait.custom.forEach((v) => all.add(v));
+  if (Array.isArray(trait.custom) && trait.custom.length > 0) {
+    for (const v of trait.custom) all.add(v);
   }
 
   return [...all];
@@ -3557,11 +3559,11 @@ function _Action_ConvertDamageType(damageTypeString) {
     },
   ];
 
-  const damageTypes = damageTypeString.split(separator).map((o) => o.toLowerCase());
+  const damageTypes = new Set(damageTypeString.split(separator).map((o) => o.toLowerCase()));
   const result = [];
   for (const damageTest of damageTypeList) {
     for (const testString of damageTest.tests) {
-      if (damageTypes.includes(testString)) {
+      if (damageTypes.has(testString)) {
         result.push(damageTest.result);
       }
     }
@@ -3757,7 +3759,7 @@ function _migrateItemClassSkills(itemData, updateData) {
     .filter(([_, v]) => v)
     .map(([k]) => k);
 
-  if (newSkills.length) {
+  if (newSkills.length > 0) {
     updateData["system.classSkills"] = newSkills;
   } else {
     updateData["system.-=classSkills"] = null;
@@ -3796,18 +3798,17 @@ function _migrateItemDRandER(ent, updateData) {
   const transformArrayRes = (res) => {
     if (!res?.length) return [];
 
-    return res.reduce((arr, e) => {
+    return res.map((e) => {
       const isAND = e.operator === false;
       if (isAND && e.types?.length > 1) {
-        arr.push({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
+        return ({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
       } else {
         delete e.operator; // Not used anymore
         e.formula ??= `${e.amount}`; // Ensure formula is set
         delete e.amount; // Remove amount, not used anymore
-        arr.push(e);
+        return e;
       }
-      return arr;
-    }, []);
+    });
   };
 
   // Clear empty types
@@ -3825,18 +3826,18 @@ function _migrateItemDRandER(ent, updateData) {
     // NOP
   } else if (typeof oldDR === "string") {
     newDR = transformStringRes(oldDR);
-  } else if (!Array.isArray(oldDR)) {
-    let customDR = transformStringRes(oldDR.custom);
-    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length !== 0);
-
-    const valueDR = transformArrayRes(oldDR.value);
-
-    newDR = [...valueDR, ...customDR];
-  } else {
+  } else if (Array.isArray(oldDR)) {
     /** @todo This is temporary. Remove before PF1 vNEXT */
     if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
       newDR = transformArrayRes(oldDR);
     }
+  } else {
+    let customDR = transformStringRes(oldDR.custom);
+    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length > 0);
+
+    const valueDR = transformArrayRes(oldDR.value);
+
+    newDR = [...valueDR, ...customDR];
   }
 
   let newER;
@@ -3844,18 +3845,18 @@ function _migrateItemDRandER(ent, updateData) {
     // NOP
   } else if (typeof oldER === "string") {
     newER = transformStringRes(oldER);
-  } else if (!Array.isArray(oldER)) {
+  } else if (Array.isArray(oldER)) {
+    /** @todo This is temporary. Remove before PF1 vNEXT */
+    if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
+      newER = transformArrayRes(oldER);
+    }
+  } else {
     let customER = transformStringRes(oldER.custom);
     customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula?.length);
 
     const valueER = transformArrayRes(oldER.value);
 
     newER = [...valueER, ...customER];
-  } else {
-    /** @todo This is temporary. Remove before PF1 vNEXT */
-    if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
-      newER = transformArrayRes(oldER);
-    }
   }
 
   // Common finalization and cleanup
@@ -3894,7 +3895,7 @@ const _migrateActorActiveEffects = async (actorData, updateData, actor) => {
     }
   }
 
-  if (effects.length) updateData.effects = effects;
+  if (effects.length > 0) updateData.effects = effects;
 };
 
 function _migrateActorUnusedData(actor, updateData) {
@@ -4015,7 +4016,7 @@ const migrateActiveEffectData = async (ae, actor) => {
 
   // Remove pf1_ prefix from status effects
   if (ae.statuses.some((s) => s.startsWith("pf1_"))) {
-    updateData.statuses = Array.from(new Set(ae.statuses.map((s) => s.replace(/^pf1_/, ""))));
+    updateData.statuses = [...new Set(ae.statuses.map((s) => s.replace(/^pf1_/, "")))];
   }
 
   return updateData;
@@ -4191,7 +4192,7 @@ export async function migrateMessage(cm, { commit = true, state } = {}) {
  * @param {boolean} [options.fast=true] - Skip already migrated documents.
  * @param {MigrationState} [options.state] - Internal only. State tracker.
  * @param {*} [options.dialog=null] - Dialog configuration.
- * @param {boolean} [options.noHooks=false]
+ * @param {boolean} [options.noHooks=false] - Emit hooks
  */
 export async function migrateMessages({ fast, state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
@@ -4257,7 +4258,7 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
     if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) await applyUpdates();
   }
 
-  if (updates.length) await applyUpdates();
+  if (updates.length > 0) await applyUpdates();
 
   // Migration complete
   console.log("PF1 | Migration | Chat log complete!");

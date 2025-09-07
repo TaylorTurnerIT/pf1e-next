@@ -201,7 +201,9 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     super.reset();
     this.prepareBooleanOperator();
     this._choiceQuery = "";
-    this.choices?.forEach((choice) => (choice.active = false));
+    if (this.choices) {
+      for (const choice of this.choices) choice.active = false;
+    }
   }
 
   /** @inheritDoc */
@@ -289,8 +291,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     for (const li of html.querySelectorAll("li.filter-choice")) {
       const choiceKey = li.dataset.choice;
       if (choiceKey) {
-        if (choiceSet.has(choiceKey) || !this._choiceQuery) li.classList.remove("hidden");
-        else li.classList.add("hidden");
+        li.classList.toggle("hidden", !(choiceSet.has(choiceKey) || !this._choiceQuery));
       }
     }
     if (this._choiceQuery && matchingChoices.length === 0)

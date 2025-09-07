@@ -462,9 +462,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         // Next ability score
         context.abilityScore.next = this._getNextAbilityScoreLandmark();
         break;
-      case "fcb": {
+      case "fcb":
         return this._prepareFCBPart(context);
-      }
     }
 
     return context;
@@ -645,9 +644,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Next ability score
     const gains = Object.entries(table)
       .map(([level, gained]) => Number(level))
-      .filter((level) => level > hdt);
+      .find((level) => level > hdt);
 
-    return gains[0] ?? null;
+    return gains;
   }
 
   /**
@@ -733,24 +732,23 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let advSkillRanks = 0;
     let bgSkillRanks = 0;
 
-    const intMod = !isMindless ? (tempActor.system.abilities?.int?.mod ?? 0) : 0;
+    const intMod = isMindless ? 0 : (tempActor.system.abilities?.int?.mod ?? 0);
 
-    tempActor.itemTypes.class
-      .filter((cls) => cls.subType !== "mythic")
-      .forEach((cls) => {
-        const hd = cls.hitDice;
-        if (hd === 0) return;
+    const classes = tempActor.itemTypes.class.filter((cls) => cls.subType !== "mythic");
+    for (const cls of classes) {
+      const hd = cls.hitDice;
+      if (hd === 0) return;
 
-        const perLevel = cls.system.skillsPerLevel || 0;
+      const perLevel = cls.system.skillsPerLevel || 0;
 
-        if (perLevel > 0) advSkillRanks += Math.max(1, perLevel + intMod) * hd;
+      if (perLevel > 0) advSkillRanks += Math.max(1, perLevel + intMod) * hd;
 
-        // Background skills
-        if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
-          const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
-          if (bgranks > 0) bgSkillRanks += bgranks;
-        }
-      });
+      // Background skills
+      if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+        const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
+        if (bgranks > 0) bgSkillRanks += bgranks;
+      }
+    }
 
     if (tempActor.system.details?.bonusSkillRankFormula) {
       rollData = tempActor.getRollData();
@@ -918,10 +916,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (clsConf.maximized) {
       const maxHDlimit = hpConfig.maximized;
 
-      const maximized = this.actor.itemTypes.class.reduce((maximized, cls) => {
-        if (!hpConfig.getClassHD(this.item).maximized) return maximized;
-        return maximized + cls.hitDice;
-      }, 0);
+      const maxedClasses = this.actor.itemTypes.class.filter((cls) => hpConfig.getClassHD(this.item).maximized);
+
+      const maximized = maxedClasses.reduce((maximized, cls) => maximized + cls.hitDice, 0);
 
       const maxLeft = maxHDlimit - maximized;
       this.levelUp.health.maximized = Math.max(0, maxLeft);
@@ -1067,16 +1064,16 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
 
-      cardData.ability = Object.entries(this.levelUp.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
-        if (added == 0) return rv;
-        rv[key] = {
+      cardData.ability = {};
+      for (const [key, { added }] of Object.entries(this.levelUp.abilityScore.upgrades)) {
+        if (added == 0) continue;
+        cardData.ability[key] = {
           value: added,
           get formatted() {
             return formatter(this.value);
           },
         };
-        return rv;
-      }, {});
+      }
     }
 
     updateData.level = newLevel;
@@ -1092,11 +1089,11 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Add items
-    if (newItems.length) {
-      await this.actor.createEmbeddedDocuments("Item", newItems, { render: itemUpdates.length == 0 });
+    if (newItems.length > 0) {
+      await this.actor.createEmbeddedDocuments("Item", newItems, { render: itemUpdates.length === 0 });
     }
 
-    if (itemUpdates.length) {
+    if (itemUpdates.length > 0) {
       const newItems = await this.actor.updateEmbeddedDocuments("Item", itemUpdates);
       cls = newItems.find((i) => i.type === "class");
       if (cls) this.item = cls;
@@ -1170,11 +1167,11 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // No ability score upgrades this level
     if (!this.levelUp.abilityScore.upgrades) return;
 
-    const choices = Object.entries(this.levelUp.abilityScore.upgrades).reduce((rv, [key, { added }]) => {
-      if (added == 0) return rv;
-      rv[key] = added;
-      return rv;
-    }, {});
+    const choices = {};
+    for (const [key, { added }] of Object.entries(this.levelUp.abilityScore.upgrades)) {
+      if (added == 0) continue;
+      choices[key] = added;
+    }
 
     if (Object.keys(choices).length === 0) return;
 
@@ -1183,36 +1180,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const item = this.actor.itemTypes.feat.find((o) => o.getFlag("pf1", "levelUp") === true);
 
     // Add level up ability score feature if it doesn't exist yet
-    if (!item) {
-      let itemData = pf1.config.levelAbilityScoreFeature;
-      itemData = foundry.utils.mergeObject(
-        itemData,
-        {
-          system: {
-            changes: Object.entries(choices).reduce((cur, [target, formula]) => {
-              const change = new pf1.components.ItemChange({
-                target,
-                formula: `${formula}`,
-                type: "untypedPerm",
-              }).toObject();
-
-              cur.push(change);
-              return cur;
-            }, []),
-          },
-          flags: {
-            pf1: {
-              levelUp: true,
-            },
-          },
-        },
-        { inplace: false }
-      );
-
-      return { itemData, update: false };
-    }
-    // If a level up ability score feature already exists, update it
-    else {
+    if (item) {
       const changes = item.toObject().system.changes ?? [];
       for (const [target, formula] of Object.entries(choices)) {
         const change = changes.find((o) => o.target === target);
@@ -1238,6 +1206,36 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       }
 
       return { itemData: { "system.changes": changes, _id: item.id }, update: true };
+    }
+    // If a level up ability score feature already exists, update it
+    else {
+      let itemData = pf1.config.levelAbilityScoreFeature;
+
+      const changes = [];
+      for (const [target, formula] of Object.entries(choices)) {
+        const change = new pf1.components.ItemChange({
+          target,
+          formula: `${formula}`,
+          type: "untypedPerm",
+        }).toObject();
+
+        changes.push(change);
+      }
+
+      itemData = foundry.utils.mergeObject(
+        itemData,
+        {
+          system: { changes },
+          flags: {
+            pf1: {
+              levelUp: true,
+            },
+          },
+        },
+        { inplace: false }
+      );
+
+      return { itemData, update: false };
     }
   }
 

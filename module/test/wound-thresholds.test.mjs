@@ -34,7 +34,12 @@ export function registerWoundThresholdsTests() {
 
         // Create actor
         const cpack = game.packs.get("pf1.classes");
-        const cwiz = (await fromUuid(cpack.index.find((e) => e.name === "Wizard").uuid)).toObject();
+
+        const indexEntry = cpack.index.getName("Wizard");
+        /** @type {pf1.documents.item.ItemClassPF} */
+        const wizDoc = await cpack.getDocument(indexEntry._id);
+
+        const cwiz = wizDoc.toObject();
         cwiz.system.level = 5;
         cwiz.system.hp = cwiz.system.hd * 5;
 

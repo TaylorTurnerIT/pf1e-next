@@ -1,11 +1,7 @@
 import { ActorSheetPFNPC } from "./npc-sheet.mjs";
 
 export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
-  /**
-   * Define default rendering options for the NPC sheet
-   *
-   * @returns {object}
-   */
+  /** @override */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -34,6 +30,7 @@ export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+
     for (const i of data.items) {
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {

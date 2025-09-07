@@ -67,16 +67,16 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
   const c = pf1.config.sizeDie;
 
   // "If the exact number of original dice is not found on this chart..."
-  if (c.indexOf(currentDie) === -1 && [6, 8].includes(origSides)) {
+  if (!c.includes(currentDie) && [6, 8].includes(origSides)) {
     // Xd6: "find the next lowest number of d6 on the chart and use that number of d8 as the original damage value"
     let shifted;
-    const fc = c.map((d) => d.split("d").map((n) => Number(n)));
+    const fc = c.map((d) => d.split("d").map(Number));
     if (origSides === 6) {
-      shifted = fc.filter(([c, s]) => c < origCount && s === origSides).at(-1);
+      shifted = fc.findLast(([c, s]) => c < origCount && s === origSides);
     }
     // Xd8: "find the next highest number of d8 on the chart and use that number of d6 as the original damage value"
     else if (origSides === 8) {
-      shifted = fc.filter(([c, s]) => c > origCount && s === origSides).at(0);
+      shifted = fc.find(([c, s]) => c > origCount && s === origSides);
     } else {
       // Paizo has not provided instructions how to resolve this
     }
@@ -276,7 +276,7 @@ export const functions = {
   ifelse,
   if: _if,
   eq: (a, b) => (a === b ? 1 : 0),
-  ne: (a, b) => (a !== b ? 1 : 0),
+  ne: (a, b) => (a === b ? 0 : 1),
   lt: (a, b) => (a < b ? 1 : 0),
   lte: (a, b) => (a <= b ? 1 : 0),
   gt: (a, b) => (a > b ? 1 : 0),

@@ -147,12 +147,12 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
           cssClass: editable ? "" : "locked",
           choices,
           hideSearch: Object.keys(choices).length < pf1.config.traitSelector.minChoicesForSearch,
-          custom: Array.from(new Set(custom)),
+          custom: [...new Set(custom)],
           search: this.#searchFilter.query,
           hasCustom: this.options.hasCustom,
         };
       }
-      case "footer": {
+      case "footer":
         if (!editable) return {}; // No update button if not editable
 
         return {
@@ -164,7 +164,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
             },
           ],
         };
-      }
     }
   }
 
@@ -263,7 +262,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
     const allAttribs = new Set().union(attrib?.total ?? new Set()).union(actorAttrib ?? new Set());
 
-    if (!allAttribs.size) return;
+    if (allAttribs.size === 0) return;
 
     const keys = new Set(attrib?.base);
     for (const key of allAttribs) {
@@ -284,9 +283,9 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     super._onClose(options);
 
     this.#controller?.abort();
-    this.#controller = null;
+    this.#controller = undefined;
 
-    this.#resolvers.resolve(null);
+    this.#resolvers.resolve();
   }
 
   /* -------------------------------------------- */
@@ -318,12 +317,10 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     if (event.isComposing) return;
 
     switch (event.key) {
-      case "Enter": {
+      case "Enter":
         event.preventDefault();
         this._onChangeForm();
         break;
-      }
-
       case "Backspace": {
         if (event.currentTarget.value !== "") return;
         if (event.repeat) return; // Ignore when backspace is held down
@@ -340,7 +337,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
         }
         break;
       }
-
       default:
         this.element.querySelector(".custom-tags .custom-tag:last-of-type")?.classList.remove("pre-delete");
         break;
@@ -445,13 +441,12 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
    * The event handler for changes to form input elements
    *
    * @internal
-   * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
-   * @param {Event} event                               The triggering event
+   * @param {ApplicationFormConfiguration} _formConfig   The configuration of the form being changed
+   * @param {Event} _event                               The triggering event
    * @returns {void}
    */
-  _onChangeForm(formConfig, event) {
-    const formData = {};
-    new FormData(this.element).forEach((value, key) => (formData[key] = value));
+  _onChangeForm(_formConfig, _event) {
+    const formData = new foundry.applications.ux.FormDataExtended(this.element).object;
 
     let { choices, custom } = foundry.utils.expandObject(formData);
 

@@ -108,7 +108,7 @@ export class BaseFilter {
    * @type {Set<string>}
    */
   static get handledTypes() {
-    return new Set([this.type, ...this.types].filter((type) => type));
+    return new Set([this.type, ...this.types].filter(Boolean));
   }
 
   /**

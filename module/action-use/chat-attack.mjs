@@ -255,8 +255,11 @@ export class ChatAttack {
 
     // Add normal data
     if (!flavor) {
-      if (!critical) flavor = this.isHealing ? game.i18n.localize("PF1.Healing") : game.i18n.localize("PF1.Damage");
-      else flavor = game.i18n.localize("PF1.DamageCritical");
+      if (critical) {
+        flavor = game.i18n.localize("PF1.DamageCritical");
+      } else {
+        flavor = this.isHealing ? game.i18n.localize("PF1.Healing") : game.i18n.localize("PF1.Damage");
+      }
     }
 
     // Determine total damage

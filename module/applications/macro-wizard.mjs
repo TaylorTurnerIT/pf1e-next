@@ -38,6 +38,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   ];
 
   static MACRO_TYPES = ["use", "toggle", "card", "sheet"];
+  // eslint-disable-next-line
   #MACRO_TYPES = this.constructor.MACRO_TYPES.reduce((types, type) => {
     types[type] = false;
     return types;
@@ -94,7 +95,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Script configuration
    */
-  #config = { type: null, skipDialog: false, generic: false };
+  #config = { type: undefined, skipDialog: false, generic: false };
 
   /** @override */
   constructor(options) {
@@ -330,7 +331,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const hasDouble = name.includes('"');
 
     if (hasSingle && hasDouble) {
-      return `"${name.replace(/"/g, '\\"')}"`;
+      // eslint-disable-next-line unicorn/prefer-string-raw
+      return `"${name.replaceAll('"', '\\"')}"`;
     } else if (hasDouble) {
       return `'${name}'`;
     } else {
@@ -349,8 +351,11 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const opts = Object.entries(obj)
       .map(([key, value]) => `${key}: ${value}`)
       .join(", ");
-    if (!opts) return "{}";
-    else return `{ ${opts} }`;
+    if (opts) {
+      return `{ ${opts} }`;
+    } else {
+      return "{}";
+    }
   }
 
   /**
@@ -411,11 +416,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     switch (config.type) {
-      case "use": {
+      case "use":
         generateOptionsString({ skip: true });
         script.push(`${baseVar}.use(${params.join(", ")});`);
         break;
-      }
       case "toggle":
         script.push(`${baseVar}.setActive(!${baseVar}.activeState);`);
         break;

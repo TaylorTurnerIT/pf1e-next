@@ -63,9 +63,18 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
     // Script operator is no longer supported
     // And migrate legacy operators
-    if (source.operator === "script") source.operator = "add";
-    else if (source.operator === "+") source.operator = "add";
-    else if (source.operator === "=") source.operator = "set";
+    switch (source.operator) {
+      case "script":
+        source.operator = "add";
+        break;
+      case "+":
+        source.operator = "add";
+        break;
+      case "=":
+        source.operator = "set";
+        break;
+      // No default
+    }
 
     // Replace targets with .subSkills. for ones without
     // @since PF1 v10
@@ -144,7 +153,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   prepareData() {
     this.value ??= 0;
     this.priority ??= 0;
-    this.flavor ||= this.document?.name.replace(/\[|\]/g, "") || this.type;
+    this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
   }
 
   /**
@@ -167,7 +176,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       // Catalog existing IDs
       const ids = new Set(oldChangeData.map((c) => c._id));
       // Remove invalid IDs
-      ids.delete(undefined);
+      ids.delete(undefined); // eslint-disable-line unicorn/no-useless-undefined
       ids.delete("");
       // Ensure new data has unique IDs that don't conflict with old
       const newIds = new Set();
@@ -183,7 +192,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       await parent.update({ "system.changes": newChangeData });
 
       // Return results
-      return [...parent.changes.filter((c) => newIds.has(c._id))];
+      return parent.changes.filter((c) => newIds.has(c._id));
     }
 
     return [];
@@ -326,7 +335,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     const changes = this.document.toObject().system.changes ?? [];
 
     const idx = changes.findIndex((change) => change._id === this.id);
-    if (idx >= 0) {
+    if (idx === -1) {
+      throw new Error(`Change #${this.id} not found on parent ${this.document.uuid}`);
+    } else {
       // Temporary change to validate the update
       const tc = new this.constructor(this.toObject());
       const updated = tc.updateSource(data);
@@ -335,8 +346,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
 
       changes[idx] = tc.toObject();
       return this.document.update({ "system.changes": changes }, context);
-    } else {
-      throw new Error(`Change #${this.id} not found on parent ${this.document.uuid}`);
     }
   }
 
@@ -449,7 +458,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
               override[this.type] = (prior ?? 0) + value;
             } else {
               // Use higher value only
-              const diff = !prior ? value : Math.max(0, value - (prior ?? 0));
+              const diff = prior ? Math.max(0, value - (prior ?? 0)) : value;
               foundry.utils.setProperty(actor, t, base + diff);
               override[this.type] = Math.max(prior ?? 0, value);
             }
@@ -575,12 +584,11 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
           }
         }
         break;
-      case "set": {
+      case "set":
         for (const si of sourceInfoTargets) {
           getSourceInfo(actor.sourceInfo, si).positive.push(infoEntry.clone());
         }
         break;
-      }
     }
   }
 

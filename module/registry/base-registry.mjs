@@ -102,7 +102,7 @@ export class Registry extends foundry.utils.Collection {
   set(id, content) {
     const cls = this.model;
     if (!(content instanceof cls)) {
-      throw new Error(`Registry '${this.name}' can only register ${cls.name}`);
+      throw new TypeError(`Registry '${this.name}' can only register ${cls.name}`);
     }
     return super.set(id, content);
   }

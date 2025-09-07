@@ -100,16 +100,20 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
         return pf1.config.attackTypes;
       case "feat":
         return pf1.config.featTypes;
-      case "weapon":
-        return Object.entries(pf1.config.weaponTypes).reduce((all, [key, value]) => {
-          all[key] = value._label;
-          return all;
-        }, {});
-      case "equipment":
-        return Object.entries(pf1.config.equipmentTypes).reduce((all, [key, value]) => {
-          all[key] = value._label;
-          return all;
-        }, {});
+      case "weapon": {
+        const subtypes = {};
+        for (const [key, value] of Object.entries(pf1.config.weaponTypes)) {
+          subtypes[key] = value._label;
+        }
+        return subtypes;
+      }
+      case "equipment": {
+        const subtypes = {};
+        for (const [key, value] of Object.entries(pf1.config.equipmentTypes)) {
+          subtypes[key] = value._label;
+        }
+        return subtypes;
+      }
       case "consumable":
         return pf1.config.consumableTypes;
       case "loot":
@@ -132,12 +136,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @internal
    * @param {object} context - Context
-   * @param {object} options - Render options
+   * @param {object} _options - Render options
    * @returns {object} - Same as context param
    */
-  _prepareFormContext(context, options) {
-    const lang = game.i18n.lang;
-
+  _prepareFormContext(context, _options) {
     const { parent, pack } = this.options.createOptions;
 
     let collection;
@@ -207,7 +209,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   _preparePartContext(partId, context, options) {
     switch (partId) {
-      case "footer": {
+      case "footer":
         // Footer buttons
         context.buttons = [
           {
@@ -217,10 +219,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
           },
         ];
         break;
-      }
-      case "form": {
+      case "form":
         return this._prepareFormContext(context, options);
-      }
     }
 
     return context;

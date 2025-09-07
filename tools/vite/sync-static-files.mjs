@@ -26,7 +26,7 @@ function startStaticFileWatcher(config) {
     if (!file.endsWith("json")) return;
 
     // Transform OS path into Foundry-suitable path
-    const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
+    const filepathUrl = file.replace(/public\//, "").replaceAll(/^\/+|\/+$/g, "");
 
     // Copy to `dist` to persist the change
     const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
@@ -56,13 +56,13 @@ export default function syncStaticFiles() {
 
     closeWatcher() {
       ac.abort();
-      watcher = null;
+      watcher = undefined;
     },
 
     buildEnd() {
       ac.abort();
-      logger = null;
-      watcher = null;
+      logger = undefined;
+      watcher = undefined;
     },
   };
 }

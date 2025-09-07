@@ -46,7 +46,7 @@ async function* scan(pattern, folder = ".") {
  * @returns {Set<string>|false} - Set of i18n keys found in the file or false if none found
  */
 async function inspectFile(file) {
-  const data = await fs.readFile(file, { encoding: "utf-8" });
+  const data = await fs.readFile(file, { encoding: "utf8" });
 
   const entries = data.match(/(PF1\.[\w.-]+)/g);
   if (entries) return new Set(entries);

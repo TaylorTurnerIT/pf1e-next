@@ -21,9 +21,9 @@ export class FlagSelector extends ActorTraitSelector {
 
     const valueObject = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? {};
 
-    Object.entries(valueObject).forEach(([k, v]) => {
+    for (const [k, v] of Object.entries(valueObject)) {
       if (v) this.attributes.standard.add(k);
-    });
+    }
   }
 
   /* -------------------------------------------- */
@@ -44,9 +44,9 @@ export class FlagSelector extends ActorTraitSelector {
 
     const options = Object.keys(this.options.choices);
     const newValue = {};
-    options.forEach((o) => {
+    for (const o of options) {
       newValue[o] = this.attributes.standard.has(o);
-    });
+    }
 
     const updateData = {
       [this.attribute]: newValue,

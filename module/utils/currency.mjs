@@ -11,9 +11,8 @@
 export function split(cp, { omit = [], standard = true, pad = true } = {}) {
   const cc = pf1.config.currency;
 
-  const rates = Object.entries(cc.rate)
-    .filter(([key]) => !omit.includes(key))
-    .sort((a, b) => b[1] - a[1]);
+  const rates = Object.entries(cc.rate).filter(([key]) => !omit.includes(key));
+  rates.sort((a, b) => b[1] - a[1]);
 
   const maxRate = standard ? cc.standardRate : Infinity;
 
@@ -86,7 +85,8 @@ export function convert(cp, target, { pad = true } = {}) {
   if (target !== cc.base && cc.rate[target] === undefined) throw new Error(`Invalid currency type "${target}"`);
 
   const { base, rate } = cc;
-  const rates = Object.entries(rate).sort((a, b) => b[1] - a[1]);
+  const rates = Object.entries(rate);
+  rates.sort((a, b) => b[1] - a[1]);
 
   /** @type {number} */
   const maxRate = rate[target] ?? 1;

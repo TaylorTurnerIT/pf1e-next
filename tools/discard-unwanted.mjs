@@ -8,7 +8,7 @@
  */
 
 import { simpleGit } from "simple-git";
-import fs from "fs/promises";
+import fs from "node:fs/promises";
 import yaml from "js-yaml";
 import { Listr } from "listr2";
 
@@ -36,7 +36,7 @@ const status = await git.status();
 const staged = status.modified.filter((file) => file.endsWith(".yaml"));
 
 /**
- * Overcomplicated buffer
+ * Overcomplicated queue
  *
  * Ensures blocking operations don't block each other.
  *
@@ -44,7 +44,7 @@ const staged = status.modified.filter((file) => file.endsWith(".yaml"));
  * but since processing was instantaneous compared to reading (couldn't read ahead effectively),
  * part of the functionality in this is wasted.
  */
-class Buffer {
+class Queue {
   /**
    * Cached entries ready to be retrieved.
    */
@@ -74,7 +74,7 @@ class Buffer {
   }
 
   /**
-   * Add entry to buffer. Blocks if buffer is full.
+   * Add entry to queue. Blocks if queue is full.
    *
    * @param {object} data
    */
@@ -143,13 +143,13 @@ async function readFile(path) {
 
   if (utils.isEmpty(diff)) {
     discardTotal++;
-    discardBuffer.push(path);
+    discardQueue.push(path);
     return true;
   }
   return false;
 }
 
-const discardBuffer = new Buffer(Infinity);
+const discardQueue = new Queue(Infinity);
 
 const total = staged.length;
 let discarded = 0,
@@ -167,7 +167,7 @@ new Listr(
           const current = ++processed;
           // Wait for previous processing to finish
           if (concurrent.size >= CONCURRENCY) {
-            await Promise.any([...concurrent.values()]);
+            await Promise.any(concurrent.values());
           }
 
           // BUG: due to parallel reading, this info can jitter
@@ -181,8 +181,8 @@ new Listr(
         }
 
         //Ensure everything finishes
-        await Promise.all([...concurrent.values()]);
-        discardBuffer.push(null); // Signal end of data
+        await Promise.all(concurrent.values());
+        discardQueue.push(undefined); // Signal end of data
 
         task.title = `Checked ${processed} file(s)`;
       },
@@ -192,11 +192,11 @@ new Listr(
       task: async (context, task) => {
         task.title = `Discarding files...`;
         while (true) {
-          const paths = await discardBuffer.pull(MAX_DISCARD);
-          if (!paths.length) break; // Should not be possible
+          const paths = await discardQueue.pull(MAX_DISCARD);
+          if (paths.length === 0) break; // Should not be possible
 
           const discards = paths.filter((p) => !!p);
-          if (discards.length) {
+          if (discards.length > 0) {
             await git.raw(["restore", ...discards]);
           }
 

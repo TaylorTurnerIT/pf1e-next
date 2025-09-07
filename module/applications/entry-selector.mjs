@@ -90,8 +90,9 @@ export class EntrySelector extends AbstractListSelector {
      */
     const packs = game.packs.filter((p) => p.metadata.type === this.document.documentName);
 
-    const documents = [];
+    const indexEntries = [];
 
+    // TODO: Add progress bar for slow fetches
     for (const pack of packs) {
       const packDocuments = await pack.getIndex({ fields: ["system.subType", this.options.choicesIdentifier] });
 
@@ -111,23 +112,30 @@ export class EntrySelector extends AbstractListSelector {
         return this.document.system.subType === subType;
       };
 
-      documents.push(
+      indexEntries.push(
         ...packDocuments.filter((document) => document.type === this.document.type && documentSubTypeMatch(document))
       );
     }
 
-    const optionsSet = new Set();
-    for (const document of documents) {
-      const documentOptions = foundry.utils.getProperty(document, this.options.choicesIdentifier);
-      if (documentOptions) {
-        for (const o of documentOptions) optionsSet.add(o);
-      }
+    let choices = new Set();
+    for (const document of indexEntries) {
+      const options = foundry.utils.getProperty(document, this.options.choicesIdentifier);
+      if (options === undefined) continue;
+
+      // TODO: Support non-array data
+      for (const opt of options) choices.add(opt);
     }
 
-    const isArray = !optionsSet.some((o) => Array.isArray(o));
-    if (isArray) return Array.from(optionsSet).sort();
+    const collator = pf1.utils.i18n.sortCollator;
+    choices = [...choices].sort((a, b) => collator.compare(a, b));
 
-    return Array.from(optionsSet).reduce((acc, cur) => ({ ...acc, ...cur }), {});
+    // TODO: Support non-array data
+    const choiceMap = {};
+    for (const choice of choices) {
+      choiceMap[choice] = choice;
+    }
+
+    return choiceMap;
   }
 
   /* -------------------------------------------- */
@@ -275,16 +283,16 @@ export class EntrySelector extends AbstractListSelector {
     if (this.isFlag) {
       // Convert editor data for flags
       const newKeys = new Set(); // Needed for deletion detection
-      this.entries.forEach(([key, value]) => {
+      for (const [key, value] of this.entries) {
         newKeys.add(key);
         updateData[`${this.attribute}.${key}`] = this.isBoolean ? true : value;
-      });
+      }
 
       // Handle deletions
       const oldKeys = Object.keys(this.originalEntries);
-      oldKeys.forEach((key) => {
+      for (const key of oldKeys) {
         if (!newKeys.has(key)) updateData[`${this.attribute}.-=${key}`] = null;
-      });
+      }
     } else {
       updateData[this.attribute] = this.entries;
     }

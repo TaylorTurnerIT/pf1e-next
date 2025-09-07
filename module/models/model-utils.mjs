@@ -12,17 +12,26 @@ export function prune(data) {
   if (!data.tags?.length) delete data.tags;
 
   // Changes
-  if (!data.changes?.length) delete data.changes;
-  else data.changes.forEach((ch) => pf1.components.ItemChange.pruneData(ch));
+  if (data.changes?.length) {
+    for (const ch of data.changes) pf1.components.ItemChange.pruneData(ch);
+  } else {
+    delete data.changes;
+  }
   // Context notes
   if (!data.contextNotes?.length) delete data.contextNotes;
   //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));
   // Script calls
-  if (!data.scriptCalls?.length) delete data.scriptCalls;
-  else data.scriptCalls.forEach((sc) => pf1.components.ItemScriptCall.pruneData(sc));
+  if (data.scriptCalls?.length) {
+    for (const sc of data.scriptCalls) pf1.components.ItemScriptCall.pruneData(sc);
+  } else {
+    delete data.scriptCalls;
+  }
   // Sources
-  if (!data.sources?.length) delete data.sources;
-  else data.sources.forEach((s) => pf1.models.components.SourceModel.pruneData(s));
+  if (data.sources?.length) {
+    for (const s of data.sources) pf1.models.components.SourceModel.pruneData(s);
+  } else {
+    delete data.sources;
+  }
 
   // Change flags
   if (data.changeFlags) {
@@ -90,19 +99,19 @@ export function migrate(source) {
   if (source.flags) {
     const bFlags = source.flags.boolean;
     if (Array.isArray(bFlags)) {
-      source.flags.boolean = bFlags.reduce((flags, flag) => {
-        flags[flag] = true;
-        return flags;
-      }, {});
+      source.flags.boolean = {};
+      for (const flag of bFlags) {
+        source.flags.boolean[flag] = true;
+      }
     }
 
     // Convert tuple into record
     const dFlags = source.flags.dictionary;
     if (Array.isArray(dFlags)) {
-      source.flags.dictionary = dFlags.reduce((flags, [key, value]) => {
-        flags[key] = value;
-        return flags;
-      }, {});
+      source.flags.dictionary = {};
+      for (const [key, value] of dFlags) {
+        source.flags.dictionary[key] = value;
+      }
     }
   }
 

@@ -22,7 +22,7 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
     if (!source.types && source.type) {
       source.types = source.type?.values ?? [];
 
-      if (typeof source.type?.custom === "string" && source.type.custom.length) {
+      if (typeof source.type?.custom === "string" && source.type.custom.length > 0) {
         source.types.push(source.type.custom.split(";").map((t) => t.trim()));
       }
     }

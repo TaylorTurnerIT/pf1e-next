@@ -35,13 +35,13 @@ export function createTag(
 
   str = str
     .normalize("NFD") // Normalize
-    .replace(/\p{Diacritic}/gu, "") // Remove diacritics
-    .replace(/[^a-zA-Z0-9_\s]/g, replacement) // Replace remaining non-latin letters
+    .replaceAll(/\p{Diacritic}/gu, "") // Remove diacritics
+    .replaceAll(/[^a-zA-Z0-9_\s]/g, replacement) // Replace remaining non-latin letters
     // Camel case and such
     .split(/\s+/)
     .map((s, a) => {
       if (!allowUpperCase) s = s.toLowerCase();
-      if (a > 0 && camelCase) s = s.substring(0, 1).toUpperCase() + s.substring(1);
+      if (a > 0 && camelCase) s = s.slice(0, 1).toUpperCase() + s.slice(1);
       return s;
     })
     .join("");
@@ -69,17 +69,31 @@ export const fractionalToString = (n) => {
   if (f === 0) return `${base}`;
   const rv = [];
   if (base !== 0) rv.push(base);
-  if (f === 0.25) rv.push("1/4");
-  else if (f === 0.333) rv.push("1/3");
-  else if (f === 0.5) rv.push("1/2");
-  else if (f === 0.667) rv.push("2/3");
-  else if (f === 0.75) rv.push("3/4");
+  switch (f) {
+    case 0.25:
+      rv.push("1/4");
+      break;
+    case 0.333:
+      rv.push("1/3");
+      break;
+    case 0.5:
+      rv.push("1/2");
+      break;
+    case 0.667:
+      rv.push("2/3");
+      break;
+    case 0.75:
+      rv.push("3/4");
+      // No default
+      break;
+  }
   return rv.join(" ");
 };
 
 /**
  * Challenge Rating helper functions.
  */
+
 export class CR {
   /**
    * Parse CR string to produce a numeric representation
@@ -129,11 +143,11 @@ export class CR {
    * Return the amount of experience granted by killing a creature of a certain CR.
    *
    * @param {number} cr - The creature's challenge rating
-   * @returns {number|null} - The amount of experience granted per kill. Or null if the CR was invalid.
+   * @returns {number|void} - The amount of experience granted per kill. Or undefined if the CR was invalid.
    */
   static getXP(cr) {
     if (cr < 1) return Math.floor(Math.max(400 * cr, 0));
-    return pf1.config.CR_EXP_LEVELS[cr] || null;
+    return pf1.config.CR_EXP_LEVELS[cr];
   }
 
   /**
@@ -153,8 +167,8 @@ export class CR {
    * @returns {number} - The corresponding CR step in {@link pf1.config.crSteps}
    */
   static getStep(cr) {
-    const step = pf1.config.crSteps.findIndex((s) => s === cr);
-    return step !== -1 ? step : cr + 5;
+    const step = pf1.config.crSteps.indexOf(cr);
+    return step === -1 ? cr + 5 : step;
   }
 }
 
@@ -584,11 +598,14 @@ export const naturalSort = (
   { numeric = true, ignorePunctuation = false, ascending = true } = {}
 ) => {
   const collator = new Intl.Collator(game.i18n.lang, { numeric, ignorePunctuation });
-  return arr.sort((a, b) => {
+
+  arr.sort((a, b) => {
     const propA = propertyKey ? (propertyKey in a ? a[propertyKey] : foundry.utils.getProperty(a, propertyKey)) : a;
     const propB = propertyKey ? (propertyKey in b ? b[propertyKey] : foundry.utils.getProperty(b, propertyKey)) : b;
     return collator.compare(propA, propB) * (ascending ? 1 : -1);
   });
+
+  return arr;
 };
 
 /**
@@ -673,14 +690,14 @@ function uniquePermutations(perm) {
   const total = new Set();
 
   for (let i = 0; i < perm.length; i = i + 1) {
-    const rest = uniquePermutations(perm.slice(0, i).concat(perm.slice(i + 1)));
+    const rest = uniquePermutations([...perm.slice(0, i), ...perm.slice(i + 1)]);
 
-    if (!rest.length) {
-      total.add([perm[i]]);
-    } else {
-      for (let j = 0; j < rest.length; j = j + 1) {
-        total.add([perm[i]].concat(rest[j]));
+    if (rest.length > 0) {
+      for (const element of rest) {
+        total.add([perm[i], ...element]);
       }
+    } else {
+      total.add([perm[i]]);
     }
   }
   return [...total];
@@ -729,14 +746,14 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
   else {
     // If array is too long, search for just a reversed version and one that pivots around commas/ semicolons
     searchMutations = [null];
-    searchMutations.push(searchTerm.split(/[ _-]/).reverse().join(" "));
-    searchMutations.push(
-      searchTerm
-        .split(/[,;] ?/)
-        .reverse()
-        .flatMap((o) => o.split(" "))
-        .join(" ")
-    );
+
+    const terms1 = searchTerm.split(/[ _-]/);
+    terms1.reverse();
+    searchMutations.push(terms1.join(" "));
+
+    const terms2 = searchTerm.split(/[,;] ?/);
+    terms2.reverse();
+    searchMutations.push(terms2.flatMap((o) => o.split(" ")).join(" "));
   }
 
   for (const pack of packs) {
@@ -842,15 +859,14 @@ export function calculateRange(formula, type = "ft", rollData = {}) {
 export function refreshActors({ renderOnly = false, renderForEveryone = false } = {}) {
   // Reset base actors
   if (!renderOnly) {
-    game.actors.forEach((a) => a.reset());
+    for (const a of game.actors) a.reset();
 
     // Reset unlinked actors in all scenes
-    game.scenes.forEach((scene) =>
-      scene.tokens
-        .filter((t) => t.actor && !t.isLinked)
-        .map((t) => t.actor)
-        .forEach((a) => a.reset())
-    );
+    for (const scene of game.scenes) {
+      const actors = scene.tokens.filter((t) => t.actor && !t.isLinked).map((t) => t.actor);
+
+      for (const a of actors) a.reset();
+    }
   }
 
   // Render system sheets. Doesn't matter if this renders more than necessary
@@ -896,7 +912,7 @@ export async function renderApplications({ systemOnly = false, force } = {}) {
  * @param {boolean} [options.action] Include action sheets
  */
 export function refreshSheets({ reset = true, actor = true, item = true, action = true } = {}) {
-  Object.values(ui.windows).forEach((app) => {
+  for (const app of Object.values(ui.windows)) {
     if (
       (actor && app instanceof foundry.appv1.sheets.ActorSheet) ||
       (item && app instanceof foundry.appv1.sheets.ItemSheet) ||
@@ -905,7 +921,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
       if (reset && app.object instanceof Document) app.object.reset();
       app.render();
     }
-  });
+  }
 }
 
 /**
@@ -923,13 +939,12 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  * @param {number} [options.damage=0] - Ability score damage to take into account.
  * @returns {number} The modifier for the given score.
  */
-export function getAbilityModifier(score = null, options = {}) {
-  if (score != null) {
-    const penalty = Math.abs(options.penalty ?? 0);
-    const damage = Math.abs(options.damage ?? 0);
-    return Math.max(-5, Math.floor((score - 10) / 2) - Math.floor(penalty / 2) - Math.floor(damage / 2));
-  }
-  return 0;
+export function getAbilityModifier(score, options = {}) {
+  if (score === undefined) return 0;
+
+  const penalty = Math.abs(options.penalty ?? 0);
+  const damage = Math.abs(options.damage ?? 0);
+  return Math.max(-5, Math.floor((score - 10) / 2) - Math.floor(penalty / 2) - Math.floor(damage / 2));
 }
 
 /**
@@ -977,9 +992,9 @@ export function limit(callback, ms = 100) {
  * Get iterator for all actors.
  *
  * @param {object} [options] - Options for which actors to fetch.
- * @param {Array<string>|null} [options.types=null] - Array of actor types to accept. Returns all if null.
+ * @param {Array<string>|null} [options.types] - Array of actor types to accept. Returns all if undefined.
  * @param {boolean} [options.base=true] - Return base actors (from game.actors).
- * @param {string|Scene|null} [options.scene=null] - Specific scene. Sets `scenes` and `base` to false.
+ * @param {string|Scene|null} [options.scene] - Specific scene. Sets `scenes` and `base` to false.
  * @param {boolean} [options.scenes=false] - All scenes.
  * @param {boolean} [options.linked=true] - Get linked actors from scenes.
  * @param {boolean} [options.unlinked=true] - Get unlinked actors from scenes.
@@ -990,8 +1005,8 @@ export function limit(callback, ms = 100) {
  */
 export function* getActors({
   base = true,
-  types = null,
-  scene = null,
+  types,
+  scene,
   scenes = false,
   linked = true,
   unlinked = true,
@@ -1000,10 +1015,11 @@ export function* getActors({
 } = {}) {
   users = users.map((user) => (user instanceof User ? user : game.users.get(user)));
 
-  const testUsers = (actor) => (users.length ? users.some((user) => actor.testUserPermission(user, ownership)) : true);
+  const testUsers = (actor) =>
+    users.length > 0 ? users.some((user) => actor.testUserPermission(user, ownership)) : true;
 
   if (base) {
-    for (const actor of [...game.actors]) {
+    for (const actor of game.actors) {
       if (types && !types.includes(actor.type)) continue;
       if (!testUsers(actor)) continue;
       yield actor;
@@ -1019,7 +1035,7 @@ export function* getActors({
   }
 
   for (const scene of sceneList) {
-    for (const token of [...scene.tokens]) {
+    for (const token of scene.tokens) {
       const actor = token.actor;
       if (!actor) continue;
 

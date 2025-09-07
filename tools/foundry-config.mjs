@@ -23,9 +23,9 @@ const rawFoundryConfig = readJSONSync("foundryconfig.json");
  * @type {FoundryConfig}
  */
 export const FOUNDRY_CONFIG = Object.freeze({
-  dataPath: null,
-  appPath: null,
-  routePrefix: null,
+  dataPath: undefined,
+  appPath: undefined,
+  routePrefix: undefined,
   openBrowser: false,
   port: 30_000,
   ...rawFoundryConfig,

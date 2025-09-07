@@ -179,11 +179,9 @@ export class ItemAttackPF extends ItemPF {
       labels.weapon.category = cat?._label;
       labels.weapon.type = cat?.[wtype];
 
-      labels.properties = [
-        ...Object.entries(this.system.properties ?? {})
-          .filter(([_, enabled]) => enabled)
-          .map(([id]) => pf1.config.weaponProperties[id] || id),
-      ];
+      labels.properties = Object.entries(this.system.properties ?? {})
+        .filter(([_, enabled]) => enabled)
+        .map(([id]) => pf1.config.weaponProperties[id] || id);
     }
 
     // Add weapon groups

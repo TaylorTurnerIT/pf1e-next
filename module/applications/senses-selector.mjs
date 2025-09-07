@@ -63,10 +63,13 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    */
   _canRender(options) {
     // Prevent render on document update
-    if (options?.renderContext === `update${this.document.documentName}` && options.renderData) {
-      // BUG: Does not detect == or -= syntax
-      if (!foundry.utils.hasProperty(options.renderData, "system.traits.senses")) return false;
-    }
+    if (
+      options?.renderContext === `update${this.document.documentName}` &&
+      options.renderData &&
+      // Does not detect -= nor == logic
+      !foundry.utils.hasProperty(options.renderData, "system.traits.senses")
+    )
+      return false;
 
     return super._canRender(options);
   }
@@ -106,12 +109,11 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
           gridUnits: isMetric ? game.i18n.localize("PF1.Distance.mShort") : game.i18n.localize("PF1.Distance.ftShort"),
         };
       }
-      case "footer": {
+      case "footer":
         if (!editable) return {};
         return {
           buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
         };
-      }
     }
   }
 
@@ -167,12 +169,12 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const senses = formData.system.traits.senses;
 
     // Convert data back
-    Object.entries(this.constructor.convertKeys).forEach(([key, type]) => {
+    for (const [key, type] of Object.entries(this.constructor.convertKeys)) {
       const value = senses[key];
       if (value.value > 0 && type === "distance") {
         senses[key].value = pf1.utils.getStandardDistance(value.value)[0];
       }
-    });
+    }
 
     // Delete undefined or disabled senses
     // But only for linked actor since otherwise you can not override them to be disabled

@@ -122,25 +122,21 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     const trait = context.system.templates;
     const values = trait.total;
 
-    const pTemplates = values.reduce((arr, t) => {
-      arr.push(
-        context.config.hauntTemplates[t]
-          ? CONFIG.ux.TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
-          : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
-      );
-      return arr;
-    }, []);
+    const pTemplates = values.map((t) =>
+      context.config.hauntTemplates[t]
+        ? CONFIG.ux.TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
+        : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
+    );
     const templateLinks = await Promise.all(pTemplates);
-    trait.selected = await values.reduce((obj, t, index) => {
+    trait.selected = {};
+    for (const [index, key] of values.entries()) {
       const link = templateLinks[index];
-      obj[t] = {
-        name: context.config.hauntTemplateLabels[t] || t,
+      trait.selected[key] = {
+        name: context.config.hauntTemplateLabels[key] || key,
         link,
-        broken: link === t,
+        broken: link === key,
       };
-
-      return obj;
-    }, {});
+    }
 
     context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
@@ -215,6 +211,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+
     for (const i of attacks) {
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {
@@ -241,7 +238,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
   }
 
   /** @inheritDoc */
-  _focusTabByItem(item) {
+  _focusTabByItem(_item) {
     // Only one tab exists for items
     this.activateTab("summary", { group: "primary" });
   }

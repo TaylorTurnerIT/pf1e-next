@@ -231,9 +231,9 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       .sort((a, b) => a.sort - b.sort);
 
     // The item's items
-    context.items = this.item.items.map((item) => this._prepareItem(item));
-
-    context.items.sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    context.items = this.item.items
+      .map((item) => this._prepareItem(item))
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     // Organize Inventory
     for (const itemData of context.items) {
@@ -368,7 +368,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
 
     // Add to the end of the list of old items
-    const sort = oldItems.reduce((max, i) => Math.max(max, i.sort || 0), 0) + CONST.SORT_INTEGER_DENSITY;
+    const sort = Math.max(...oldItems.map((i) => i.sort || 0)) + CONST.SORT_INTEGER_DENSITY;
     newItem.updateSource({ sort });
 
     return this.item.createContainerContent(newItem.toObject(), { renderSheet: true });

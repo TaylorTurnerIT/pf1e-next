@@ -40,9 +40,8 @@ export class StatusHudModel extends foundry.abstract.DataModel {
    * @type {Array<string>|undefined}
    */
   get actorTypes() {
-    if (this.include.size) return [...this.include];
-    if (this.exclude.size) return Object.keys(game.model.Actor).filter((type) => !this.exclude.has(type));
-    return undefined;
+    if (this.include.size > 0) return [...this.include];
+    if (this.exclude.size > 0) return Object.keys(game.model.Actor).filter((type) => !this.exclude.has(type));
   }
 }
 

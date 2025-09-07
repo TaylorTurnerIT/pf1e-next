@@ -227,7 +227,13 @@ export class ItemSpellPF extends ItemPF {
         ? Math.max(0, (spellbook.spells?.[`spell${spellLevel}`]?.value || 0) + value)
         : Math.max(0, (this.system.preparation?.value || 0) + value);
 
-      if (!isSpontaneous) {
+      if (isSpontaneous) {
+        const key = `system.attributes.spells.spellbooks.${spellbookKey}.spells.spell${spellLevel}.value`;
+        const actorUpdateData = {};
+        actorUpdateData[key] = newCharges;
+        await this.actor.update(actorUpdateData);
+        return this;
+      } else {
         const key = "system.preparation.value";
         if (data == null) {
           data = {};
@@ -236,12 +242,6 @@ export class ItemSpellPF extends ItemPF {
         } else {
           data[key] = newCharges;
         }
-      } else {
-        const key = `system.attributes.spells.spellbooks.${spellbookKey}.spells.spell${spellLevel}.value`;
-        const actorUpdateData = {};
-        actorUpdateData[key] = newCharges;
-        await this.actor.update(actorUpdateData);
-        return this;
       }
     }
   }
@@ -496,22 +496,29 @@ export class ItemSpellPF extends ItemPF {
    * @returns {[number,number]} - A tuple containing the spell level and caster level in order.
    */
   static getMinimumCasterLevelBySpellData(itemData) {
-    const learnedAt = Object.entries(itemData.system.learnedAt?.class ?? {})?.reduce((cur, [classId, level]) => {
+    const learnedAt = [];
+
+    for (const [classId, level] of Object.entries(itemData.system.learnedAt?.class ?? {})) {
       const classes = classId.split("/");
-      for (const cls of classes) cur.push([cls, level]);
-      return cur;
-    }, []);
+      for (const cls of classes) learnedAt.push([cls.trim(), Number(level)]);
+    }
+
     const result = [9, 20];
     for (const [classId, level] of learnedAt) {
       result[0] = Math.min(result[0], level);
 
       const tc = pf1.config.classCasterType[classId] || "high";
-      if (tc === "high") {
-        result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 2);
-      } else if (tc === "med") {
-        result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 3);
-      } else if (tc === "low") {
-        result[1] = Math.min(result[1], 1 + Math.max(0, level) * 3);
+      switch (tc) {
+        case "high":
+          result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 2);
+          break;
+        case "med":
+          result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 3);
+          break;
+        case "low":
+          result[1] = Math.min(result[1], 1 + Math.max(0, level) * 3);
+          break;
+        // No default
       }
     }
 
@@ -528,9 +535,9 @@ export class ItemSpellPF extends ItemPF {
    */
   static _replaceConsumableConversionString(string, rollData) {
     return string
-      .replace(/@sl/g, `${rollData.sl}[${game.i18n.localize("PF1.SpellLevel")}]`)
-      .replace(/@cl/g, "@item.cl")
-      .replace(/@ablMod/g, `${rollData.ablMod}[${game.i18n.localize("PF1.AbilityScore")}]`);
+      .replaceAll("@sl", `${rollData.sl}[${game.i18n.localize("PF1.SpellLevel")}]`)
+      .replaceAll("@cl", "@item.cl")
+      .replaceAll("@ablMod", `${rollData.ablMod}[${game.i18n.localize("PF1.AbilityScore")}]`);
   }
 
   /**
@@ -593,7 +600,7 @@ export class ItemSpellPF extends ItemPF {
     }
 
     // Initialize default action
-    if (itemData.system.actions.length == 0) itemData.system.actions.push(defaultAction);
+    if (itemData.system.actions.length === 0) itemData.system.actions.push(defaultAction);
     const defaultAction = itemData.system.actions[0] ?? pf1.components.ItemAction.schema.getInitialValue();
 
     // Prepare new action copying over with old data if present
@@ -723,7 +730,7 @@ export class ItemSpellPF extends ItemPF {
    * @param {object} [options.actor=undefined] - The actor the consumable is being created on.
    * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place, or converted data.
    */
-  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", actor = undefined } = {}) {
+  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", actor } = {}) {
     const [sl, cl] = CONFIG.Item.documentClasses.spell.getMinimumCasterLevelBySpellData(itemData);
 
     const createConsumable = (event, button, type) => {
@@ -936,18 +943,17 @@ export class ItemSpellPF extends ItemPF {
     const level = this.system.level || 0;
     switch (type) {
       // Defensive Casting
-      case "defensive": {
+      case "defensive":
         return 15 + level * 2;
-      }
+
       // Maintain spell on damage taken
       case "damage": {
         const damage = options.damage ?? 0;
         return 15 + level + damage;
       }
       // Default nonsense value
-      default: {
+      default:
         throw new Error(`Unrecgnized concentration check type: "${type}"`);
-      }
     }
   }
 }

@@ -4,11 +4,11 @@
  * @internal
  * @param {number} initialValue - The initial number to use for relative operations.
  * @param {string} cmdStr - The exact string inputted by the user.
- * @param {number} [maxValue=null] - The maximum allowed value for this variable.
- * @param {number} [clearValue=null] - What to change the variable to if the user simply erased the value.
+ * @param {number} [maxValue] - The maximum allowed value for this variable.
+ * @param {number} [clearValue] - What to change the variable to if the user simply erased the value.
  * @returns {number} The resulting new value.
  */
-export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue = null, clearValue = null) => {
+export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clearValue) => {
   let result = initialValue;
   const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
   if (re) {
@@ -18,7 +18,7 @@ export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue = nul
     let value = parseInt(rawValue);
     if (isNegative) value = -value;
     result = isAbsolute ? value : initialValue + value;
-  } else if (cmdStr === "" && clearValue !== null) {
+  } else if (cmdStr === "" && clearValue !== undefined) {
     result = clearValue;
   } else {
     result = parseFloat(cmdStr || "0");
@@ -181,26 +181,29 @@ export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
     }[type]
   );
 
-  const categories = Object.values(
-    Object.entries(buffTargets).reduce((cur, [key, { label, category, icon, ...options }]) => {
-      if (!key.startsWith("~")) {
-        cur[category] ??= {
-          key: category,
-          label: targetCategories[category].label,
-          items: [],
-          validity: isValidChangeTarget(targetCategories[category], { actor, item }),
-        };
+  const categoryMap = {};
 
-        cur[category].items.push({
-          key,
-          label,
-          icon,
-          validity: isValidChangeTarget({ key, label, category, icon, ...options }, { actor, item }),
-        });
-      }
-      return cur;
-    }, {})
-  );
+  for (const [key, { label, category, icon, ...options }] of Object.entries(buffTargets)) {
+    if (key.startsWith("~")) continue;
+
+    if (!categoryMap[category]) {
+      categoryMap[category] = {
+        key: category,
+        label: targetCategories[category].label,
+        items: [],
+        validity: isValidChangeTarget(targetCategories[category], { actor, item }),
+      };
+    }
+
+    categoryMap[category].items.push({
+      key,
+      label,
+      icon,
+      validity: isValidChangeTarget({ key, label, category, icon, ...options }, { actor, item }),
+    });
+  }
+
+  const categories = Object.values(categoryMap);
 
   const collator = pf1.utils.i18n.sortCollator;
   categories.sort((a, b) => collator.compare(a.label, b.label));
@@ -264,7 +267,7 @@ export function setDefaultSceneScaling(system) {
  */
 export function keepUpdateArray(sourceObj, targetObj, keepPath) {
   const newValue = foundry.utils.getProperty(targetObj, keepPath);
-  if (newValue == null) return;
+  if (newValue === undefined) return;
   if (Array.isArray(newValue)) return;
 
   const newArray = foundry.utils.deepClone(foundry.utils.getProperty(sourceObj, keepPath) || []);
@@ -298,7 +301,7 @@ export function keepUpdateArray(sourceObj, targetObj, keepPath) {
 export function fromUuid(uuid, parent) {
   if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });
   const result = foundry.utils.parseUuid(uuid, { relative: parent });
-  if (result.embedded.length) {
+  if (result.embedded.length > 0) {
     const [type, itemId] = result.embedded;
     if (type === "Item") return parent.items.get(itemId);
     throw new Error(`Unsupported embedded document type "${type}" for UUID: ${uuid}`);

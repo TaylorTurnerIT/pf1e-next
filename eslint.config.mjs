@@ -1,12 +1,10 @@
 import globals from "globals";
-import js from "@eslint/js";
+import eslintJs from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
 import jsdoc from "eslint-plugin-jsdoc";
+import unicorn from "eslint-plugin-unicorn";
 
 export default [
-  js.configs.recommended,
-  eslintConfigPrettier,
-  jsdoc.configs["flat/recommended-typescript-flavor"],
   {
     ignores: [
       "**/node_modules",
@@ -30,6 +28,8 @@ export default [
       "less/",
     ],
   },
+  eslintJs.configs.recommended,
+  eslintConfigPrettier,
   {
     files: ["vite.config.mjs", "tools/**/*.mjs", "getChangelog.js"],
     languageOptions: {
@@ -82,7 +82,7 @@ export default [
         ProseMirror: "readonly",
       },
 
-      ecmaVersion: 2025,
+      ecmaVersion: 2_025,
       sourceType: "module",
     },
 
@@ -130,13 +130,48 @@ export default [
 
       "linebreak-style": "off", // Moved to stylistic
       "newline-per-chained-call": "off", // Moved to stylistic
-
-      // JSdoc
+    },
+  },
+  // JSDoc
+  jsdoc.configs["flat/recommended-typescript-flavor"],
+  {
+    rules: {
       "jsdoc/tag-lines": ["error", "any", { startLines: 1 }],
       "jsdoc/check-tag-names": ["warn", { definedTags: ["hidden", "alpha", "experimental", "since", "hooks"] }],
-      "jsdoc/no-defaults": ["off"],
-      "jsdoc/require-jsdoc": ["warn", { enableFixer: false }],
+      "jsdoc/no-defaults": "off",
+      "jsdoc/require-jsdoc": "off", // ["warn", { enableFixer: false }],
       "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],
+    },
+  },
+  // Unicorn
+  unicorn.configs.recommended,
+  {
+    rules: {
+      // desirable but is a large refactor, and foundry uses null
+      // re-enable with v14 when they remove the requirement for null for deletions
+      "unicorn/no-null": "off",
+      "unicorn/prevent-abbreviations": "off",
+      "unicorn/switch-case-braces": ["error", "avoid"],
+      "unicorn/catch-error-name": "off",
+      "unicorn/prefer-export-from": "off", // somewhat broken rule
+      "unicorn/prefer-number-properties": "off",
+      // can't handle decimals separately
+      // re-enable with https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2283
+      "unicorn/numeric-separators-style": "off",
+      "unicorn/prefer-ternary": "off", // causes unreadable single-liners
+      "unicorn/escape-case": ["error", "lowercase"],
+      "unicorn/no-nested-ternary": "off", // conflicts with prettier
+      "unicorn/no-lonely-if": "off", // kills readability when conditions become messy
+      // re-enable once the following are fixed
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2734
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2735
+      "unicorn/no-array-sort": "off",
+      "unicorn/consistent-function-scoping": ["warn", { checkArrowFunctions: false }],
+      // Maybe re-enable once the following is fixed
+      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2736
+      "unicorn/explicit-length-check": "off",
+      "unicorn/number-literal-case": "off", // conflicts with prettier
+      "unicorn/no-static-only-class": "off",
     },
   },
 ];

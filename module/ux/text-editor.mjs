@@ -67,9 +67,10 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
     if (name?.indexOf("::") > -1) {
       const args = name.split("::"),
         label = args.pop();
-      if (args.length) {
-        args.forEach((o) => {
-          let [key, value] = o.split(/(?<!\\):/);
+
+      if (args.length > 0) {
+        for (const arg of args) {
+          let [key, value] = arg.split(/(?<!\\):/);
           if (!(key && value)) {
             value = key;
             key = "extra";
@@ -84,7 +85,7 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
             default:
               a.setAttribute("data-" + key, value);
           }
-        });
+        }
         a.lastChild.textContent = label;
       }
     }

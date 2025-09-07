@@ -115,6 +115,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @todo Remove with AppV2 conversion
    */
   static *inheritanceChain() {
+    // eslint-disable-next-line unicorn/no-this-assignment
     let cls = this;
     while (cls) {
       yield cls;
@@ -294,7 +295,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       hasHD: true,
       config: pf1.config,
       isGM: game.user.isGM,
-      race: this.actor.race != null ? this.actor.race.toObject() : null,
+      race: this.actor.race?.toObject(),
       usesAnySpellbook: Object.values(this.actor.system.attributes.spells.spellbooks).some((book) => book.inUse),
       sourceData: {},
       skillsLocked: this._skillsLocked,
@@ -319,7 +320,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       );
     }
 
-    Object.values(context.itemTypes).forEach((items) => items.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)));
+    for (const items of Object.values(context.itemTypes)) {
+      items.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+    }
 
     const rollData = this.actor.getRollData();
     context.rollData = rollData;
@@ -364,8 +367,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // The Actor and its Items
     context.token = this.token;
 
-    context.items = this.actor.items.map((item) => this._prepareItem(item));
-    context.items.sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    context.items = this.actor.items
+      .map((item) => this._prepareItem(item))
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     context.labels = this.actor.getLabels();
     context.filters = this._filters;
@@ -491,35 +495,36 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         identified: [],
         unidentified: [],
       };
-      this.actor.items
-        .filter((o) => {
-          if (!o.isPhysical) return false;
-          if (!o.system.carried) return false;
-          if (o.system.quantity === 0) return false;
 
-          const school = o.system.aura?.school;
-          const cl = o.system.cl;
-          return school?.length > 0 && cl > 0;
-        })
-        .forEach((item) => {
-          const itemData = {
-            name: item.name,
-            unidentifiedName: item.system.unidentified?.name,
-            img: item.img,
-            id: item.id,
-            cl: item.system.cl,
-            aura: {
-              strength: pf1.config.auraStrengths[item.auraStrength],
-              school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
-            },
-            identifyDC: 15 + item.system.cl,
-            identified: item.system.identified === true,
-            quantity: item.system.quantity || 0,
-          };
+      const magicItems = this.actor.items.filter((o) => {
+        if (!o.isPhysical) return false;
+        if (!o.system.carried) return false;
+        if (o.system.quantity === 0) return false;
 
-          if (itemData.identified) context.magicItems.identified.push(itemData);
-          else context.magicItems.unidentified.push(itemData);
-        });
+        const school = o.system.aura?.school;
+        const cl = o.system.cl;
+        return school?.length > 0 && cl > 0;
+      });
+
+      for (const item of magicItems) {
+        const itemData = {
+          name: item.name,
+          unidentifiedName: item.system.unidentified?.name,
+          img: item.img,
+          id: item.id,
+          cl: item.system.cl,
+          aura: {
+            strength: pf1.config.auraStrengths[item.auraStrength],
+            school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
+          },
+          identifyDC: 15 + item.system.cl,
+          identified: item.system.identified === true,
+          quantity: item.system.quantity || 0,
+        };
+
+        if (itemData.identified) context.magicItems.identified.push(itemData);
+        else context.magicItems.unidentified.push(itemData);
+      }
     }
 
     // Prepare (interactive) labels
@@ -534,7 +539,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Get conditions that are inherited from items
-    const inheritedEffects = this.actor.appliedEffects.filter((ae) => ae.parent instanceof Item && ae.statuses.size);
+    const inheritedEffects = this.actor.appliedEffects.filter(
+      (ae) => ae.parent instanceof Item && ae.statuses.size > 0
+    );
     const condImmunities = this.actor.getConditionImmunities();
 
     const racial = {};
@@ -764,17 +771,17 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       if (!trait) continue;
       const values = trait.total;
 
-      trait.selected = values.reduce((obj, t) => {
-        obj[t] = {
+      trait.selected = {};
+      for (const t of values) {
+        trait.selected[t] = {
           // Label
           label: choices[t] || t,
           // Safe ID to use in CSS ID selector
           cssId: pf1.utils.createTag(t, { allowUpperCase: true, camelCase: true }),
         };
-        return obj;
-      }, {});
+      }
 
-      trait.cssClass = !foundry.utils.isEmpty(trait.selected) ? "" : "inactive";
+      trait.cssClass = foundry.utils.isEmpty(trait.selected) ? "inactive" : "";
     }
   }
 
@@ -805,11 +812,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           break;
 
         case "custom":
-          if (value.length) {
+          if (value.length > 0) {
             const values = value
               .split(pf1.config.re.traitSeparator)
               .map((c) => c.trim())
-              .filter((c) => c);
+              .filter(Boolean);
             let idx = 0;
             for (const value of values) {
               result[`custom${idx++}`] = {
@@ -861,7 +868,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const castsPerDay =
         pf1.config.casterProgression.castsPerDay[book.spellPreparationMode]?.[book.casterType]?.[cl - 1];
       // Check against undefined protects against bad CL modifications.
-      max = castsPerDay !== undefined ? castsPerDay.length - 1 : 0;
+      max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
     } else {
       if (book.casterType === "low") max = 4;
       else if (book.casterType === "med") max = 6;
@@ -927,7 +934,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (!book.hasCantrips) spellbook[0].valid = false;
 
     // Append invalid level if it has anything
-    if (invalidLevelData.items.length) spellbook.push(invalidLevelData);
+    if (invalidLevelData.items.length > 0) spellbook.push(invalidLevelData);
 
     // Return only levels with something
     return spellbook.filter((levelData) => {
@@ -962,13 +969,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       return collator.compare(skills[a].label, skills[b].label);
     });
 
-    keys.forEach((a) => {
-      const skl = skills[a];
+    for (const skillId of keys) {
+      const skl = skills[skillId];
       // Include all but Lore and Artistry in all
-      if (!pf1.config.backgroundOnlySkills.has(a)) sets.all.skills[a] = skl;
-      if (skl.background) sets.background.skills[a] = skl;
-      else sets.adventure.skills[a] = skl;
-    });
+      if (!pf1.config.backgroundOnlySkills.has(skillId)) sets.all.skills[skillId] = skl;
+      if (skl.background) sets.background.skills[skillId] = skl;
+      else sets.adventure.skills[skillId] = skl;
+    }
 
     context.skillsets = sets;
   }
@@ -1008,31 +1015,31 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Allowed skill ranks from HD, classes, intelligence, FCB, etc.
-    this.actor.itemTypes.class
-      .filter((cls) => cls.system.subType !== "mythic")
-      .forEach((cls) => {
-        // Favoured Class Bonus
-        if (pf1.config.favoredClassTypes.has(cls.subType)) {
-          skillRanks.allowed += cls.system.fc?.skill?.value || 0;
-        }
+    const classes = this.actor.itemTypes.class.filter((cls) => cls.system.subType !== "mythic");
 
-        // Mindless get nothing else
-        if (isMindless) return;
+    for (const cls of classes) {
+      // Favoured Class Bonus
+      if (pf1.config.favoredClassTypes.has(cls.subType)) {
+        skillRanks.allowed += cls.system.fc?.skill?.value || 0;
+      }
 
-        const hd = cls.hitDice;
-        if (hd === 0) return;
+      // Mindless get nothing else
+      if (isMindless) continue;
 
-        const perLevel = cls.system.skillsPerLevel || 0;
+      const hd = cls.hitDice;
+      if (hd === 0) continue;
 
-        // Int from HD still applies even if skills per level is zero.
-        skillRanks.allowed += Math.max(1, perLevel + intMod) * hd;
+      const perLevel = cls.system.skillsPerLevel || 0;
 
-        // Background skills
-        if (context.useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
-          const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
-          if (bgranks > 0) skillRanks.bgAllowed += bgranks;
-        }
-      });
+      // Int from HD still applies even if skills per level is zero.
+      skillRanks.allowed += Math.max(1, perLevel + intMod) * hd;
+
+      // Background skills
+      if (context.useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+        const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
+        if (bgranks > 0) skillRanks.bgAllowed += bgranks;
+      }
+    }
 
     // Calculate from changes
     skillRanks.allowed += this.actor.system.details?.skills?.bonus || 0;
@@ -1218,23 +1225,21 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   _onClick(event, target) {
     switch (target.tagName) {
       // <input> handler
-      case "INPUT": {
+      case "INPUT":
         // Select the whole text on click
         if (target.classList.contains("select-on-click")) {
           target.select();
           return true;
         }
         return false;
-      }
       // <span> handler
-      case "SPAN": {
+      case "SPAN":
         // Originally matched span.text-box.value, simplified here
         if ((target.dataset.for || target.hasAttribute("name")) && target.classList.contains("text-box")) {
           // TODO: Remove callback use?
           this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
           return true;
         }
-      }
     }
 
     return false;
@@ -1328,7 +1333,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const item = this.actor.items.get(id);
 
       switch (subject) {
-        case "active": {
+        case "active":
           //console.debug(`PF1 | Updating item "${item.id}" active state from`, item.activeState, "to", target.checked);
           if (target.type === "checkbox") {
             target.disabled = true;
@@ -1342,7 +1347,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             return true;
           }
           return false;
-        }
       }
     }
 
@@ -1373,7 +1377,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (!wheelStep || !subject) return;
 
     const isInput = target.tagName === "INPUT";
-    const value = isInput ? parseFloat(target.value) : parseFloat(target.innerText);
+    const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
 
     const increase = -Math.sign(event.deltaY);
@@ -1386,7 +1390,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (isInput) {
       target.value = newValue;
     } else {
-      target.innerText = `${newValue}`;
+      target.textContent = `${newValue}`;
     }
 
     if (!this.#PENDING.leave[subject]) {
@@ -1415,7 +1419,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const isInput = target.tagName === "INPUT";
 
-    const value = parseInt(isInput ? target.value : target.innerText);
+    const value = parseInt(isInput ? target.value : target.textContent);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
 
     // Direct update?
@@ -1537,8 +1541,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         })
       );
     if (weight.contents > 0) {
-      contents.push(game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }));
-      contents.push(game.i18n.format("PF1.StackDetails.Total", { value: weight.total }));
+      contents.push(
+        game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }),
+        game.i18n.format("PF1.StackDetails.Total", { value: weight.total })
+      );
     }
 
     const template = document.createElement("template");
@@ -1618,8 +1624,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       },
     };
 
-    const getNotes = async (context, all = true) =>
-      (await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false })).map((n) => n.text);
+    const getNotes = async (context, all = true) => {
+      const notes = await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false });
+      return notes.map((n) => n.text);
+    };
 
     let header, subHeader;
     const details = [];
@@ -1779,8 +1787,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           shield = [],
           natural = [];
 
-        const allSources = actor.getSourceDetails(`system.attributes.ac.${detail}.total`);
-        allSources.sort((a, b) => a.disabled - b.disabled); // Move disabled to the end
+        const allSources = actor
+          .getSourceDetails(`system.attributes.ac.${detail}.total`)
+          .sort((a, b) => a.disabled - b.disabled); // Move disabled to the end
 
         for (const src of allSources) {
           switch (src.target) {
@@ -1802,19 +1811,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           sources: common,
         });
 
-        if (armor.length) {
+        if (armor.length > 0) {
           sources.push({
             label: game.i18n.localize("PF1.AC.Armor.Short"),
             sources: armor,
           });
         }
-        if (shield.length) {
+        if (shield.length > 0) {
           sources.push({
             label: game.i18n.localize("PF1.AC.Shield.Short"),
             sources: shield,
           });
         }
-        if (natural.length) {
+        if (natural.length > 0) {
           sources.push({
             label: game.i18n.localize("PF1.AC.Natural.Short"),
             sources: natural,
@@ -2044,15 +2053,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       case "asf": {
         // TODO: Make ASF proper change target
         const asfSources = [];
-        this.actor.itemTypes.equipment
-          .filter((item) => item.isActive)
-          .reduce((cur, item) => {
-            const itemASF = item.system.spellFailure || 0;
-            if (itemASF > 0) asfSources.push({ name: item.name, value: `${itemASF}%` });
-            return cur + itemASF;
-          }, 0);
+        const equipment = this.actor.itemTypes.equipment.filter((item) => item.isActive);
 
-        if (asfSources.length) {
+        for (const item of equipment) {
+          const itemASF = item.system.spellFailure || 0;
+          if (itemASF > 0) asfSources.push({ name: item.name, value: `${itemASF}%` });
+        }
+
+        if (asfSources.length > 0) {
           sources.push({ sources: asfSources, untyped: true });
         }
         break;
@@ -2206,7 +2214,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
               });
             }
             break;
-          case "resources": {
+          case "resources":
             if (!item.isCharged || item.isSingleUse) return;
 
             paths.push({ path: `@resources.${item.system.tag}.value`, value: item.system.uses?.value });
@@ -2214,17 +2222,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
               paths.push({ path: `@resources.${item.system.tag}.max`, value: item.system.uses?.max });
             }
             break;
-          }
           case "attacks": {
             const action = item.defaultAction;
             if (!action?.hasAttack) return;
+
             const attacks =
               action
                 ?.getAttacks({ full: true, resolve: true, conditionals: true, bonuses: true })
-                ?.map((atk) => atk.bonus)
-                .sort((a, b) => b - a) ?? [];
+                ?.map((atk) => atk.bonus) ?? [];
 
-            if (attacks.length == 0) return;
+            attacks.sort((a, b) => b - a);
+
+            if (attacks.length === 0) return;
 
             const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" });
             header = attacks.map((n) => formatter.format(n)).join("/");
@@ -2286,25 +2295,26 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
               });
             }
 
-            sources.push({ sources: dmgSources });
+            sources.push(
+              { sources: dmgSources },
+              {
+                sources: action.allDamageSources.map((s) => {
+                  let type = pf1.config.bonusTypes[s.type] || s.type;
 
-            sources.push({
-              sources: action.allDamageSources.map((s) => {
-                let type = pf1.config.bonusTypes[s.type] || s.type;
+                  // Display damage type instead of modifier type for conditional modifiers
+                  if (s.isConditional && s.damageTypes?.size) {
+                    type = [...s.damageTypes].map((typeId) => pf1.registry.damageTypes.get(typeId)?.name || typeId);
+                    type = pf1.utils.i18n.join(type);
+                  }
 
-                // Display damage type instead of modifier type for conditional modifiers
-                if (s.isConditional && s.damageTypes?.size) {
-                  type = [...s.damageTypes].map((typeId) => pf1.registry.damageTypes.get(typeId)?.name || typeId);
-                  type = pf1.utils.i18n.join(type);
-                }
-
-                return {
-                  name: s.flavor,
-                  ...s,
-                  type,
-                };
-              }),
-            });
+                  return {
+                    name: s.flavor,
+                    ...s,
+                    type,
+                  };
+                }),
+              }
+            );
 
             /*
             const hasOptionalConditionals = action?.conditionals.find((c) => !c.default);
@@ -2335,7 +2345,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
             const rollData = action.getRollData();
             const range = {
-              ...(action.range ?? {}),
+              ...action.range,
               min: action.getRange({ type: "min", rollData }),
               max: action.getRange({ type: "max", rollData }),
             };
@@ -2379,17 +2389,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           });
         }
 
-        sources.push({
-          label: game.i18n.localize("PF1.CarryStrength"),
-          sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
-          untyped: true,
-        });
-        sources.push({
-          label: game.i18n.localize("PF1.CarryMultiplier"),
-          sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
-          decimals: 1,
-          untyped: true,
-        });
+        sources.push(
+          {
+            label: game.i18n.localize("PF1.CarryStrength"),
+            sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
+            untyped: true,
+          },
+          {
+            label: game.i18n.localize("PF1.CarryMultiplier"),
+            sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
+            decimals: 1,
+            untyped: true,
+          }
+        );
         break;
       }
       case "feats": {
@@ -2411,16 +2423,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         // Generate fake sources
         const featSources = [];
         // TODO: Move this to the real source info generation
-        this.actor.changes
-          .filter((c) => c.target === "bonusFeats")
-          .forEach((c) => {
-            if (c.parent || c.flavor) {
-              featSources.push({
-                name: c.parent?.name ?? c.flavor,
-                value: c.value,
-              });
-            }
+        const bonusFeatSources = this.actor.changes.filter((c) => c.target === "bonusFeats" && (c.parent || c.flavor));
+        for (const c of bonusFeatSources) {
+          featSources.push({
+            name: c.parent?.name ?? c.flavor,
+            value: c.value,
           });
+        }
 
         if (feats.formula !== 0) {
           featSources.push({
@@ -2440,50 +2449,49 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
         let bgAllowed = 0;
 
-        this.actor.itemTypes.class
-          .filter((cls) => cls.system.subType !== "mythic")
-          .forEach((cls) => {
-            // Favoured Class Bonus
-            // Apply FCB regardless if mindless if user applied such
-            if (pf1.config.favoredClassTypes.has(cls.subType)) {
-              const fcSkills = cls.system.fc?.skill?.value || 0;
-              if (fcSkills > 0 && !isBG) {
-                skillSources.push({
-                  name: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: cls.name }),
-                  value: fcSkills,
-                  untyped: true,
-                });
-              }
-            }
-
-            // Mindless get nothing else
-            if (isMindless) return;
-
-            const hd = cls.hitDice;
-            if (hd === 0) return;
-
-            // Background skills
-            if (useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
-              const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
-              bgAllowed += bgranks;
-              if (bgranks > 0 && isBG) {
-                skillSources.push({
-                  name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
-                  value: bgranks,
-                  untyped: true,
-                });
-              }
-            }
-
-            if (!isBG) {
-              const perLevel = cls.system.skillsPerLevel || 0;
+        const classes = this.actor.itemTypes.class.filter((cls) => cls.system.subType !== "mythic");
+        for (const cls of classes) {
+          // Favoured Class Bonus
+          // Apply FCB regardless if mindless if user applied such
+          if (pf1.config.favoredClassTypes.has(cls.subType)) {
+            const fcSkills = cls.system.fc?.skill?.value || 0;
+            if (fcSkills > 0 && !isBG) {
               skillSources.push({
-                name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
-                value: perLevel * hd,
+                name: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: cls.name }),
+                value: fcSkills,
                 untyped: true,
               });
             }
-          });
+          }
+
+          // Mindless get nothing else
+          if (isMindless) continue;
+
+          const hd = cls.hitDice;
+          if (hd === 0) continue;
+
+          // Background skills
+          if (useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+            const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
+            bgAllowed += bgranks;
+            if (bgranks > 0 && isBG) {
+              skillSources.push({
+                name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
+                value: bgranks,
+                untyped: true,
+              });
+            }
+          }
+
+          if (!isBG) {
+            const perLevel = cls.system.skillsPerLevel || 0;
+            skillSources.push({
+              name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
+              value: perLevel * hd,
+              untyped: true,
+            });
+          }
+        }
 
         // Ability ability score
         if (!isBG && !isMindless) {
@@ -2603,7 +2611,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             });
             notes = await getNotes(`spell.cl.${bookId}`);
             break;
-          case "concentration": {
+          case "concentration":
             paths.push({
               path: `@spells.${bookId}.concentration.total`,
               value: spellbook.concentration?.total,
@@ -2614,7 +2622,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             });
             notes = await getNotes(`spell.concentration.${bookId}`);
             break;
-          }
           case "range": {
             const unit = subTarget;
             paths.push({
@@ -2675,9 +2682,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             const action = item.defaultAction;
 
             if (action?.hasDamage) {
-              const types = action.damage?.parts?.map((d) => d.names).flat() ?? [];
+              const types = action.damage?.parts?.flatMap((d) => d.names) ?? [];
 
-              if (types.length) {
+              if (types.length > 0) {
                 details.push({
                   key: game.i18n.localize("PF1.Damage"),
                   value: pf1.utils.i18n.join(types),
@@ -2711,20 +2718,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
                     value: lazy.rollData.abilities?.[abl]?.mod ?? 0,
                   },
                 ],
-              }
+              },
+              {
+                sources: [
+                  {
+                    name: game.i18n.localize("PF1.Size"),
+                    value: Object.values(pf1.config.sizeMods)[system.traits.size.value],
+                  },
+                ],
+              },
+              { sources: actor.getSourceDetails("system.attributes.attack.general") },
+              { sources: actor.getSourceDetails(`system.attributes.attack.${subTarget}`) }
             );
-
-            sources.push({
-              sources: [
-                {
-                  name: game.i18n.localize("PF1.Size"),
-                  value: Object.values(pf1.config.sizeMods)[system.traits.size.value],
-                },
-              ],
-            });
-
-            sources.push({ sources: actor.getSourceDetails("system.attributes.attack.general") });
-            sources.push({ sources: actor.getSourceDetails(`system.attributes.attack.${subTarget}`) });
 
             notes = [...(await getNotes("attack")), ...(await getNotes(subTarget))];
 
@@ -2759,8 +2764,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   _onSpanTextInput(event, target, callback) {
     if (!this.isEditable) return false;
 
-    const parent = target.parentElement;
-
     const isNumber = target.dataset.dtype === "Number" || target.type === "number";
     const allowNull = target.classList.contains("allow-null");
 
@@ -2788,7 +2791,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       maxValue;
 
     if (name) {
-      const userValue = target.dataset.userValue !== undefined ? parseFloat(target.dataset.userValue) : undefined;
+      let userValue;
+      if (target.dataset.userValue?.length) userValue = parseFloat(target.dataset.userValue);
 
       newEl.name = name;
       prevValue = userValue ?? foundry.utils.getProperty(this.actor, name);
@@ -2801,8 +2805,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     } else {
       if (!target.classList.contains("placeholder")) {
         if (isDirect) prevValue = foundry.utils.getProperty(this.actor, name);
-        if (isNumber) prevValue = parseFloat(target.innerText || "0");
-        else prevValue = target.innerText || "";
+        if (isNumber) prevValue = parseFloat(target.textContent || "0");
+        else prevValue = target.textContent || "";
       }
     }
 
@@ -2817,22 +2821,23 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Toggle classes
-    const forbiddenClasses = ["placeholder", "direct", "allow-relative"];
+    const forbiddenClasses = new Set(["placeholder", "direct", "allow-relative"]);
     for (const cls of target.classList) {
-      if (!forbiddenClasses.includes(cls)) newEl.classList.add(cls);
+      if (!forbiddenClasses.has(cls)) newEl.classList.add(cls);
     }
 
     const allowRelative = target.classList.contains("allow-relative"),
       clearValue = isNumber ? parseFloat(target.dataset.clearValue || "0") : "";
 
     // Replace span with input element
-    parent.replaceChild(newEl, target);
+    target.replaceWith(newEl);
 
     let changed = false;
 
     function resetSpanInput() {
       // console.debug("PF1 | Cancelling <span> edit, resetting element.");
-      parent.replaceChild(target, newEl);
+      newEl.replaceWith(target);
+
       // Cleanup
       newEl.removeEventListener("change", changeHandler);
       newEl.removeEventListener("focusout", focusOutHandler);
@@ -2900,16 +2905,17 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     let value,
       str = target.value;
-    if (newValue !== undefined) {
-      value = newValue;
-    } else {
+
+    if (newValue === undefined) {
       if (isInput) value = target.value;
-      else value = target.innerText;
+      else value = target.textContent;
       str = value;
 
       if (target.type === "number" || target.dataset.dtype === "Number") {
         value = parseFloat(value);
       }
+    } else {
+      value = newValue;
     }
 
     // Direct update
@@ -3228,13 +3234,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const tab = target.closest(".tab");
     tab.classList.toggle("locked", this._skillsLocked);
 
-    tab.querySelectorAll(".lockable").forEach((el) => {
+    for (const el of tab.querySelectorAll(".lockable")) {
       if (["INPUT", "SELECT"].includes(el.tagName)) {
         el.disabled = this._skillsLocked;
       } else {
         el.classList.toggle("hide-contents", this._skillsLocked);
       }
-    });
+    }
   }
 
   /**
@@ -3263,7 +3269,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Basic filters
     for (const [key, value] of Object.entries(cfg)) {
       if (["level", "category"].includes(key)) continue;
-      filters[key] = (Array.isArray(value) ? value : [value]).filter((i) => i);
+      filters[key] = (Array.isArray(value) ? value : [value]).filter(Boolean);
       if (key === "classType" && this.actor.type === "npc") {
         filters[key] = [...filters[key], "npc", "racial"];
       }
@@ -3904,7 +3910,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Add type specific data
     switch (type) {
-      case "spell": {
+      case "spell":
         newItem.updateSource({
           system: {
             level: parseInt(target.dataset.level),
@@ -3912,11 +3918,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           },
         });
         break;
-      }
       case "feat":
         // Add class association to class features
         if (newItem.subType === "classFeat" && !newItem.system.class) {
           const classes = [...this.actor.itemTypes.class].sort((a, b) => (b.system.level || 0) - (a.system.level || 0));
+
           if (classes.length > 0) {
             newItem.updateSource({ system: { class: classes[0].system.tag } });
           }
@@ -4257,15 +4263,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Partition items by category
-    const [items, spells, other] = context.items.reduce(
-      (arr, item) => {
-        if (item.type === "spell") arr[1].push(item);
-        else if (item.isPhysical) arr[0].push(item);
-        else arr[2].push(item);
-        return arr;
-      },
-      [[], [], []]
-    );
+    const items = [],
+      spells = [],
+      other = [];
+    for (const item of context.items) {
+      if (item.type === "spell") spells.push(item);
+      else if (item.isPhysical) items.push(item);
+      else other.push(item);
+    }
 
     // Organize Spellbook
     let hasASF = false;
@@ -4292,12 +4297,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     if (hasASF) {
       // TODO: Make ASF proper change target
+
       const asf = this.actor.itemTypes.equipment
         .filter((item) => item.isActive)
-        .reduce((cur, item) => {
-          const itemASF = item.system.spellFailure || 0;
-          return cur + itemASF;
-        }, 0);
+        .reduce((total, item) => total + (item.system.spellFailure || 0), 0);
 
       context.asf = {
         total: asf,
@@ -4318,7 +4321,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const ct = game.settings.get("pf1", "cybertech");
     // All implanted cybertech applies, even disabled as long as they're implanted
     const cybertech = this.actor.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
-    if (ct || cybertech.length) {
+    if (ct || cybertech.length > 0) {
       const load = cybertech.reduce((total, item) => total + (item.system.implant || 0), 0);
       const abilities = this.actor.system.abilities ?? {};
       context.implants = {
@@ -4358,7 +4361,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       }
     }
 
-    if (this.actor.itemTypes.feat.length) {
+    if (this.actor.itemTypes.feat.length > 0) {
       const section = featureSections.find((f) => f.path === "features.feat");
       section.issues = {
         found: context.featCount?.issues > 0,
@@ -4375,6 +4378,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const buffSections = Object.values(pf1.config.sheetSections.buffs)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+
     for (const i of other) {
       const section = buffSections.find((section) => this._applySectionFilter(i, section));
       if (section) {
@@ -4543,7 +4547,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       : event.shiftKey;
 
     if (tabLikeFilters) {
-      for (const f of Array.from(set)) {
+      // eslint-disable-next-line unicorn/no-useless-spread -- clone needed
+      for (const f of [...set]) {
         if (f !== filter) {
           set.delete(f);
         }
@@ -4552,6 +4557,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     if (set.has(filter)) set.delete(filter);
     else set.add(filter);
+
     this.render();
   }
 
@@ -4591,7 +4597,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     event.preventDefault();
 
     const collator = pf1.utils.i18n.sortCollator;
-    const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
+    const sortTuple = (arr) => arr.sort(([, a], [, b]) => collator.compare(a, b));
 
     let choices;
     if (target.dataset.options in pf1.registry) {
@@ -4824,7 +4830,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @returns
    */
   async _onDropItemCreate(event, itemData) {
-    const itemDatas = itemData instanceof Array ? itemData : [itemData];
+    const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
 
     const creationData = [];
     for (const itemData of itemDatas) {
@@ -4833,6 +4839,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       // Assign associated class if actor has only one class
       if (itemData.type === "feat" && itemData.system?.subType === "classFeat") {
         // Available classes ordered by level
+
         const classes = [...this.actor.itemTypes.class].sort((a, b) => (b.system.level || 0) - (a.system.level || 0));
         if (classes.length === 0) {
           // Nothing to do
@@ -5023,8 +5030,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     super._disableFields(form);
 
     // Ensure search inputs are always functional
-    for (const el of form.getElementsByTagName("INPUT")) {
-      if (el.type === "search") el.disabled = false;
+    for (const el of form.querySelectorAll("input[type='search']")) {
+      el.disabled = false;
     }
   }
 }

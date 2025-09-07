@@ -147,7 +147,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean|void}
    */
   get isCrit() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     if (!Number.isFinite(this.options.critical)) return false;
     return this.d20.total >= this.options.critical;
   }
@@ -158,7 +158,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean|void}
    */
   get isNat20() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     return this.d20.total === 20;
   }
 
@@ -168,7 +168,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean|void}
    */
   get isNat1() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     return this.d20.total === 1;
   }
 
@@ -190,9 +190,9 @@ export class D20RollPF extends RollPF {
    * @type {boolean|undefined}
    */
   get isSuccess() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     const dc = this.dc;
-    if (!Number.isFinite(dc)) return undefined;
+    if (!Number.isFinite(dc)) return;
     if (dc <= this.total) return true;
     return false;
   }
@@ -206,9 +206,9 @@ export class D20RollPF extends RollPF {
    * @type {boolean|undefined}
    */
   get isFailure() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     const dc = this.dc;
-    if (!Number.isFinite(dc)) return undefined;
+    if (!Number.isFinite(dc)) return;
     if (dc > this.total) return true;
     return false;
   }
@@ -247,7 +247,7 @@ export class D20RollPF extends RollPF {
    * @type {boolean|void}
    */
   get isMisfire() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     return this.natural <= (this.options.misfire ?? 0);
   }
 
@@ -257,7 +257,7 @@ export class D20RollPF extends RollPF {
    * @type {number|void}
    */
   get natural() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     return this.d20.total;
   }
 
@@ -303,7 +303,7 @@ export class D20RollPF extends RollPF {
    * @type {number|void}
    */
   get bonus() {
-    if (!this._evaluated) return undefined;
+    if (!this._evaluated) return;
     return this.total - this.natural;
   }
 
@@ -717,7 +717,7 @@ export async function d20Roll(options = {}) {
     subject,
     bonus = "",
     speaker,
-    messageData = undefined,
+    messageData,
     dc,
     reference,
     actions,

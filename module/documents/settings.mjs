@@ -409,10 +409,11 @@ export function registerSystemSettings() {
     default: true,
     type: Boolean,
     onChange: () => {
-      foundry.applications.instances
+      for (const app of foundry.applications.instances
         .values()
-        .filter((app) => app instanceof foundry.applications.sheets.TokenConfig)
-        .forEach((app) => app.render());
+        .filter((app) => app instanceof foundry.applications.sheets.TokenConfig)) {
+        app.render();
+      }
 
       // Initialize lighting is required for LLV to take effect
       canvas.perception.update({ initializeLighting: true, refreshLighting: true, refreshVision: true }, true);
@@ -542,7 +543,10 @@ export function registerSystemSettings() {
     config: true,
     default: false,
     type: Boolean,
-    onChange: () => canvas.tokens?.placeables?.forEach((t) => t._applyRenderFlags({ redrawEffects: true })),
+    onChange: () => {
+      if (!canvas.tokens?.placeables) return;
+      for (const t of canvas.tokens.placeables) t._applyRenderFlags({ redrawEffects: true });
+    },
   });
 
   // TRANSPARENCY

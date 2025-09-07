@@ -33,7 +33,7 @@ function startHandlebarsWatcher(config) {
   watcher = new Watcher("public", /\.hbs$/i, { signal: ac.signal });
 
   // Clean up base dir to determine file placement within Foundry
-  const foundryBaseDir = normalizePath(config.base).replace(/^\/+|\/+$/g, "");
+  const foundryBaseDir = normalizePath(config.base).replaceAll(/^\/+|\/+$/g, "");
 
   /**
    * Handle an individual file change, triggering a hot reload within Foundry
@@ -45,7 +45,7 @@ function startHandlebarsWatcher(config) {
     if (!file.endsWith("hbs")) return;
 
     // Transform OS path into Foundry-suitable path
-    const filepathUrl = file.replace(/public\//, "").replace(/^\/+|\/+$/g, "");
+    const filepathUrl = file.replace(/public\//, "").replaceAll(/^\/+|\/+$/g, "");
 
     const foundryPath = `${removePrefix(foundryBaseDir)}/${filepathUrl}`;
 
@@ -54,19 +54,19 @@ function startHandlebarsWatcher(config) {
     logger.info(`Hot-reloading ${file} as ${foundryPath}`);
 
     // Also copy template to `dist` to persist the change
-    const distFile = normalizePath(path.join(config.build.outDir, filepathUrl));
+    const distributionFile = normalizePath(path.join(config.build.outDir, filepathUrl));
 
     for (let retry = 0; ; retry++) {
       try {
-        await fsp.copyFile(file, distFile);
+        await fsp.copyFile(file, distributionFile);
         break;
-      } catch (err) {
-        if (err.code !== "EBUSY" || retry >= 3) throw err;
+      } catch (error) {
+        if (error.code !== "EBUSY" || retry >= 3) throw error;
         logger.info("Storage device busy, writing delayed...");
         await sleep(200);
       }
     }
-    logger.info(`Copied ${file} to ${distFile}`);
+    logger.info(`Copied ${file} to ${distributionFile}`);
 
     // Batch debounce hot reload
     clearTimeout(reloadTimer);
@@ -100,18 +100,18 @@ export default function handlebarsReload() {
 
     closeWatcher() {
       ac.abort();
-      watcher = null;
+      watcher = undefined;
       clearTimeout(reloadTimer);
-      reloadTimer = null;
+      reloadTimer = undefined;
     },
 
     buildEnd() {
       clearTimeout(reloadTimer);
-      reloadTimer = null;
+      reloadTimer = undefined;
       ac.abort();
-      watcher = null;
-      logger = null;
-      server = null;
+      watcher = undefined;
+      logger = undefined;
+      server = undefined;
     },
   };
 }
