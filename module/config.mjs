@@ -1148,22 +1148,6 @@ export const spellActionTypes = new Set(/** @type {const} */ (["rsak", "msak", "
  */
 export const rangedActionTypes = new Set(/** @type {const} */ (["rwak", "twak", "rsak", "rcman"]));
 
-/**
- * Types of combat maneuvers
- */
-export const combatManeuvers = /** @type {const} */ ({
-  bullRush: "PF1.CombatManeuvers.bullRush",
-  dirtyTrick: "PF1.CombatManeuvers.dirtyTrick",
-  disarm: "PF1.CombatManeuvers.disarm",
-  drag: "PF1.CombatManeuvers.drag",
-  grapple: "PF1.CombatManeuvers.grapple",
-  overrun: "PF1.CombatManeuvers.overrun",
-  reposition: "PF1.CombatManeuvers.reposition",
-  steal: "PF1.CombatManeuvers.steal",
-  sunder: "PF1.CombatManeuvers.sunder",
-  trip: "PF1.CombatManeuvers.trip",
-});
-
 /* -------------------------------------------- */
 
 /**

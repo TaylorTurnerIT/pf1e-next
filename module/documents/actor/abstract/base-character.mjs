@@ -491,7 +491,7 @@ export class BaseCharacterPF extends ActorPF {
 
   /** @inheritDoc */
   _prepareCombatManeuvers() {
-    for (const maneuver in pf1.config.combatManeuvers) {
+    for (const maneuver of pf1.registry.combatManeuvers.keys()) {
       this.system.attributes.cmb[maneuver] = 0;
     }
   }

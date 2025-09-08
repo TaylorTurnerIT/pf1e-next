@@ -187,5 +187,5 @@ interface ActorRollOptions
     D20ActorRollOptions,
     "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
   > {
-  maneuver?: CombatManeuver | boolean | null;
+  maneuver?: string | boolean | null;
 }

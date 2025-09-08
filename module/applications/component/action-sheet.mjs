@@ -345,9 +345,7 @@ export class ItemActionSheet extends FormApplication {
       context._editorState = pf1.applications.utils.restoreEditState(this, context.data);
 
     // Pre-localize choices and feed Field
-    context.maneuverTypes = Object.fromEntries(
-      Object.entries(pf1.config.combatManeuvers).map(([key, label]) => [key, label])
-    );
+    context.maneuverTypes = pf1.registry.combatManeuvers.getLabels({ sort: true });
 
     return context;
   }

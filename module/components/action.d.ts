@@ -125,6 +125,6 @@ declare module "./action.mjs" {
       evil: boolean;
     };
     parent?: ItemPF;
-    maneuverType?: CombatManeuver;
+    maneuverType?: string;
   }
 }
