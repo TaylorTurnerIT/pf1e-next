@@ -737,7 +737,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const classes = tempActor.itemTypes.class.filter((cls) => cls.subType !== "mythic");
     for (const cls of classes) {
       const hd = cls.hitDice;
-      if (hd === 0) return;
+      if (hd === 0) continue;
 
       const perLevel = cls.system.skillsPerLevel || 0;
 
