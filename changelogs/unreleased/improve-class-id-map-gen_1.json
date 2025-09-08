@@ -1,0 +1,5 @@
+{
+  "message": "Class identifier mapping no longer overwrites original names if the identifier is encountered multiple times with different names.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

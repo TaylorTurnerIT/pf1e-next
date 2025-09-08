@@ -40,8 +40,6 @@ export async function generateClassIdMap() {
   const { promise, resolve } = Promise.withResolvers();
   this.promise = promise;
 
-  console.debug("PF1 | Pre-caching class ID map");
-
   const packTypePriority = {
     world: 4_000,
     module: 3_000,
@@ -62,22 +60,54 @@ export async function generateClassIdMap() {
   await Promise.all(packs.map((p) => p.pack.getIndex({ fields: ["system.tag", "system.subType"] })));
 
   // Only take packs with Just classes, assume first item being class is good enough for this
-  packs = packs.filter((p) => p.pack.index.size > 0 && [...p.pack.index][0]?.type === "class");
+  packs = packs.filter((p) => {
+    if (p.pack.index.size == 0) return false;
+    const first = p.pack.index.values().next().value;
+    return first.type === "class";
+  });
 
   const classes = {};
+
+  const conflicts = {};
 
   for (const { pack } of packs) {
     for (const entry of pack.index) {
       if (entry.system?.subType && !["base", "npc"].includes(entry.system?.subType || "base")) continue;
+      if (entry.type !== "class") continue; // Ignore non-classes if they got here by accident
 
       const tag = entry.system?.tag;
-      if (!tag) continue;
+      if (!tag) {
+        console.warn('PF1 | Class "%s" lacks an identifier.\nUUID: %s', entry.name, entry.uuid);
+        continue;
+      }
 
+      const exists = tag in classes;
+
+      // Report conflicts only if they actually conflict
+      if (!exists || entry.name !== classes[tag]) {
+        conflicts[tag] ??= [];
+        conflicts[tag].push(entry);
+      }
+
+      if (exists) continue;
       classes[tag] = entry.name;
     }
   }
 
+  // Report conflicts
+  for (const [tag, entries] of Object.entries(conflicts)) {
+    if (entries.length > 1) {
+      console.warn(
+        'PF1 | Class identifier "%s" shared by multiple classes:\n -',
+        tag,
+        entries.map((e) => `${e.name} [${e.uuid}]`).join("\n - ")
+      );
+    }
+    entries.length = 0;
+  }
+
   pf1.utils.packs.classIdMap = classes;
   resolve(classes);
+
   return classes;
 }
