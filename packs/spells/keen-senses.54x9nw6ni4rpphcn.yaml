@@ -1,9 +1,9 @@
 _id: 54x9nw6ni4rpphcn
 _key: '!items!54x9nw6ni4rpphcn'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: systems/pf1/icons/feats/alertness.jpg
 name: Keen Senses
 system:
   actions:

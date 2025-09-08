@@ -1,0 +1,31 @@
+_id: Qqo3DLdlbnXhXe7G
+_key: '!items!Qqo3DLdlbnXhXe7G'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/equipment/chest/robe-collared-blue.webp
+name: Magic Vestment
+system:
+  changes:
+    - _id: hbfeerzt
+      formula: min(5, floor(@item.level / 4))
+      target: aac
+      type: enh
+  description:
+    instructions: >-
+      <p>Disable the buff if the affected armor or shield is removed. If
+      targeting a shield, switch to Shield AC in the Changes tab.</p>
+    value: >-
+      <p>Grants an enhancement bonus of +[[min(5, floor(@item.level / 4))]] to
+      your armor class or shield ac as per
+      @UUID[Compendium.pf1.spells.Item.73han2zqxg59u18g].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 5
+  sources:
+    - id: PZO1110
+      pages: '310'
+  subType: spell
+type: buff

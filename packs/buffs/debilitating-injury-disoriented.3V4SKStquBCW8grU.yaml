@@ -1,0 +1,35 @@
+_id: 3V4SKStquBCW8grU
+_key: '!items!3V4SKStquBCW8grU'
+_stats:
+  coreVersion: '13.347'
+folder: W0lDQynHK8L9tptK
+img: systems/pf1/icons/skills/weapon_06.jpg
+name: Debilitating Injury (Disoriented)
+system:
+  changes:
+    - _id: qa3vi5t4
+      formula: '-2'
+      target: attack
+      type: untyped
+  contextNotes:
+    - target: attack
+      text: >-
+        Takes an additional -[[floor((@item.level + 2) / 6) * 2]] to attack
+        rolls against attacks made by the rogue.
+  description:
+    instructions: <p>Set item level to Rogue level.</p>
+    value: >-
+      <p>The target takes a –2 penalty on attack rolls. The target takes an
+      additional –[[floor((@item.level + 2) / 6) * 2]] penalty to attack rolls
+      against the rogue as per
+      @UUID[Compendium.pf1.class-abilities.Item.nL9Ds9nflmID84vo].</p><hr />
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  level: 4
+  sources:
+    - id: PZO1131
+      pages: '22'
+  subType: feat
+type: buff

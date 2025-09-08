@@ -1,0 +1,28 @@
+_id: GdU6Xlwn2phRnfc6
+_key: '!items!GdU6Xlwn2phRnfc6'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
+name: Resistance
+system:
+  changes:
+    - _id: 6q14yfli
+      formula: '1'
+      operator: set
+      target: allSavingThrows
+      type: resist
+  description:
+    value: >-
+      <p>You are imbued with a +[[1]] resistance bonus on saves as per
+      @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  level: null
+  sources:
+    - id: PZO1110
+      pages: '334'
+  subType: spell
+type: buff

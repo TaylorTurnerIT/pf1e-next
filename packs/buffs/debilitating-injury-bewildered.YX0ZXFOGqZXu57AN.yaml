@@ -1,0 +1,35 @@
+_id: YX0ZXFOGqZXu57AN
+_key: '!items!YX0ZXFOGqZXu57AN'
+_stats:
+  coreVersion: '13.347'
+folder: W0lDQynHK8L9tptK
+img: systems/pf1/icons/skills/ice_12.jpg
+name: Debilitating Injury (Bewildered)
+system:
+  changes:
+    - _id: qa3vi5t4
+      formula: '-2'
+      target: ac
+      type: untyped
+  contextNotes:
+    - target: ac
+      text: >-
+        Takes an additional -[[floor((@item.level + 2) / 6) * 2]] to AC against
+        attacks made by the rogue.
+  description:
+    instructions: <p>Set item level to Rogue level.</p>
+    value: >-
+      <p>The target takes a –2 penalty to AC. The target takes an additional
+      –[[floor((@item.level + 2) / 6) * 2]] penalty to AC against all attacks
+      made by the rogue as per
+      @UUID[Compendium.pf1.class-abilities.Item.nL9Ds9nflmID84vo].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  level: 4
+  sources:
+    - id: PZO1131
+      pages: '22'
+  subType: feat
+type: buff

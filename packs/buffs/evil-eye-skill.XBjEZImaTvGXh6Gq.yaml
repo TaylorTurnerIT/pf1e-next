@@ -1,0 +1,25 @@
+_id: XBjEZImaTvGXh6Gq
+_key: '!items!XBjEZImaTvGXh6Gq'
+_stats:
+  coreVersion: '13.347'
+folder: pWAnXIA75Y5ZNsCL
+img: systems/pf1/icons/skills/violet_02.jpg
+name: Evil Eye (Skill)
+system:
+  changes:
+    - _id: 6ydq0xow
+      formula: ifelse(gte(@item.level, 8), -4, -2)
+      target: skills
+      type: untyped
+  description:
+    instructions: <p>Set the item level to the level of the witch.</p>
+    value: >-
+      <p>The target takes a -[[ifelse(gte(@item.level, 8), 4, 2)]] penalty on
+      skill checks as per
+      @UUID[Compendium.pf1.class-abilities.Item.U4o5YunSfhiWoZi8]</p>
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '66'
+  subType: feat
+type: buff

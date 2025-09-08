@@ -1,9 +1,9 @@
 _id: 4k9bh8ny1il2oner
 _key: '!items!4k9bh8ny1il2oner'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp
+img: systems/pf1/icons/feats/spell-mastery.jpg
 name: Spell Resistance
 system:
   actions:

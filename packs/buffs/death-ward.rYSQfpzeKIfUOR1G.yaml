@@ -1,0 +1,35 @@
+_id: rYSQfpzeKIfUOR1G
+_key: '!items!rYSQfpzeKIfUOR1G'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/life/ankh-shadow-green.webp
+name: Death Ward
+system:
+  ci:
+    - energyDrain
+  contextNotes:
+    - target: allSavingThrows
+      text: >-
+        +[[4]] Morale vs death spells and magical death effects, even if a save
+        is not normally allowed.
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants +4 morale bonus on saves against all death spells and magical
+      death effects. You are granted a save to negate such effects even if one
+      is not normally allowed. You are immune to energy drain and any negative
+      energy effects, including channeled negative energy as per
+      @UUID[Compendium.pf1.spells.Item.e0rlki4hwu76l5ya].</p>
+  di:
+    - negative
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 7
+  sources:
+    - id: PZO1110
+      pages: '264'
+  subType: spell
+type: buff

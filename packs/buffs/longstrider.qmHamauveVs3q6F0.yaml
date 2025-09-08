@@ -1,0 +1,28 @@
+_id: qmHamauveVs3q6F0
+_key: '!items!qmHamauveVs3q6F0'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/skills/movement/feet-winged-boots-blue.webp
+name: Longstrider
+system:
+  changes:
+    - _id: jy6dc40n
+      formula: '10'
+      target: landSpeed
+      type: enh
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants +10 foot enhancement bonus to your base speed as per
+      @UUID[Compendium.pf1.spells.Item.hosf489xyoexmp57].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1110
+      pages: '305'
+  subType: spell
+type: buff

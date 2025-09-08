@@ -1,0 +1,81 @@
+_id: ora1YS0VXYjJIQkh
+_key: '!items!ora1YS0VXYjJIQkh'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/skills/light_02.jpg
+name: Heightened Awareness
+system:
+  actions:
+    - _id: PwJBQxtiyQkGorP2
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      img: systems/pf1/icons/skills/light_02.jpg
+      name: Dismiss for +4 initiative
+  changes:
+    - _id: UhFlHI9d
+      formula: '2'
+      target: skill.per
+      type: competence
+    - _id: WFA32hHc
+      formula: if(@skills.kar.rank, 2)
+      target: skill.kar
+      type: competence
+    - _id: VdeaL5KZ
+      formula: if(@skills.kdu.rank, 2)
+      target: skill.kdu
+      type: competence
+    - _id: nhzkeNXW
+      formula: if(@skills.ken.rank, 2)
+      target: skill.ken
+      type: competence
+    - _id: 813ykVoS
+      formula: if(@skills.kge.rank, 2)
+      target: skill.kge
+      type: competence
+    - _id: iMma2UNY
+      formula: if(@skills.khi.rank, 2)
+      target: skill.khi
+      type: competence
+    - _id: KtJ60jVd
+      formula: if(@skills.klo.rank, 2)
+      target: skill.klo
+      type: competence
+    - _id: MNCoYESP
+      formula: if(@skills.kna.rank, 2)
+      target: skill.kna
+      type: competence
+    - _id: 4xLXahpx
+      formula: if(@skills.kno.rank, 2)
+      target: skill.kno
+      type: competence
+    - _id: HD5gMUYZ
+      formula: if(@skills.kpl.rank, 2)
+      target: skill.kpl
+      type: competence
+    - _id: XHEAhxg3
+      formula: if(@skills.kre.rank, 2)
+      target: skill.kre
+      type: competence
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants +[[2]] competence bonus on Perception checks and on all
+      Knowledge checks that you are trained in as per
+      @UUID[Compendium.pf1.spells.Item.r8bhei88g6h26fp0].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 1
+  sources:
+    - id: PZO1129
+      pages: '183'
+  subType: spell
+  uses:
+    maxFormula: '1'
+    per: charges
+    value: 1
+type: buff

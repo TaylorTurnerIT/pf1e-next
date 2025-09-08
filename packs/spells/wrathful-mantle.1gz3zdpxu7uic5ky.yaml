@@ -1,9 +1,9 @@
 _id: 1gz3zdpxu7uic5ky
 _key: '!items!1gz3zdpxu7uic5ky'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
-img: icons/magic/light/beam-rays-blue.webp
+img: icons/equipment/back/mantle-collared-leather.webp
 name: Wrathful Mantle
 system:
   actions:

@@ -1,0 +1,33 @@
+_id: klGH5FlCy3d7lydy
+_key: '!items!klGH5FlCy3d7lydy'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/races/vanara.png
+name: Ape Walk
+system:
+  changes:
+    - _id: ttpgvmpx
+      formula: '30'
+      target: climbSpeed
+      type: untyped
+  contextNotes:
+    - target: skill.acr
+      text: >-
+        If you have @Distance[10 ft;dual] to make a running start, you can long
+        jump up to @Distance[10 ft;dual] without a check.
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants climb speed of 30 feet as per
+      @UUID[Compendium.pf1.spells.Item.p6irfohhgss1iod5].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 5
+  sources:
+    - id: PZO9412
+      pages: '28'
+  subType: spell
+type: buff

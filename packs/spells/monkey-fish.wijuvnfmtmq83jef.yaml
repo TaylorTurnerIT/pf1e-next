@@ -1,9 +1,9 @@
 _id: wijuvnfmtmq83jef
 _key: '!items!wijuvnfmtmq83jef'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: systems/pf1/icons/skills/emerald_04.jpg
 name: Monkey Fish
 system:
   actions:

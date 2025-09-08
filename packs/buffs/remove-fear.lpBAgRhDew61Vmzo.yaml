@@ -1,0 +1,25 @@
+_id: lpBAgRhDew61Vmzo
+_key: '!items!lpBAgRhDew61Vmzo'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/holy/prayer-hands-glowing-yellow-green.webp
+name: Remove Fear
+system:
+  contextNotes:
+    - target: will
+      text: +[[4]] Morale vs Fear effects.
+  description:
+    value: >-
+      <p>Grants +[[4]] morale bonus against fear effects as per
+      @UUID[Compendium.pf1.spells.Item.eu4u4mr1naoiqohz].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '10'
+  level: null
+  sources:
+    - id: PZO1110
+      pages: '332'
+  subType: spell
+type: buff

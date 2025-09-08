@@ -1,9 +1,9 @@
 _id: 73han2zqxg59u18g
 _key: '!items!73han2zqxg59u18g'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/equipment/chest/robe-collared-blue.webp
 name: Magic Vestment
 system:
   actions:

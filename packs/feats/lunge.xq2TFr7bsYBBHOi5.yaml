@@ -1,7 +1,7 @@
 _id: xq2TFr7bsYBBHOi5
 _key: '!items!xq2TFr7bsYBBHOi5'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/feats/lunge.jpg
 name: Lunge
 system:
@@ -13,6 +13,9 @@ system:
       melee attacks by 5 feet until the end of your turn by taking a -2 penalty
       to your AC until your next turn. You must decide to use this ability
       before any attacks are made.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.7DtG0pydiheVvIS8
   sources:
     - id: PZO1110
       pages: 115, 130

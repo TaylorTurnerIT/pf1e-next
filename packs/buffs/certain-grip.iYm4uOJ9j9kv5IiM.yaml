@@ -1,0 +1,38 @@
+_id: iYm4uOJ9j9kv5IiM
+_key: '!items!iYm4uOJ9j9kv5IiM'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp
+name: Certain Grip
+system:
+  changes:
+    - _id: rqnwzaal
+      formula: '4'
+      target: skill.clm
+      type: competence
+  contextNotes:
+    - target: skill.acr
+      text: +[[4]] Competence to Balance.
+    - target: cmd
+      text: >-
+        +[[4]] Competence vs Bull Rush, Drag, Reposition, and Trip. Immune to
+        Disarm.
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants a +4 competence bonus on Climb checks, on Acrobatics checks to
+      balance, and to CMD against bull rush, drag, reposition, and trip
+      attempts. While affected by this spell, the target is also immune to the
+      disarm combat maneuver as per
+      @UUID[Compendium.pf1.spells.Item.lmnwhrqgxf9cm9jq].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 3
+  sources:
+    - id: PZO1118
+      pages: '225'
+  subType: spell
+type: buff

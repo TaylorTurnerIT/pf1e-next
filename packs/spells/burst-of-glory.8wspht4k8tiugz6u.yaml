@@ -1,9 +1,9 @@
 _id: 8wspht4k8tiugz6u
 _key: '!items!8wspht4k8tiugz6u'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 5817mpDMdZrVJXp7
-img: icons/magic/control/control-influence-puppet.webp
+img: systems/pf1/icons/skills/light_03.jpg
 name: Burst of Glory
 system:
   actions:

@@ -1,0 +1,42 @@
+_id: SQNQcS6VOXlF7vJx
+_key: '!items!SQNQcS6VOXlF7vJx'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/holy/angel-winged-humanoid-blue.webp
+name: Angelic Aspect, Lesser
+system:
+  changeFlags:
+    lowLightVision: true
+  contextNotes:
+    - target: ac
+      text: +[[2]] Deflection vs Evil creatures.
+    - target: allSavingThrows
+      text: +[[2]] Resistance vs Evil creatures.
+    - target: will
+      text: +[[2]] Morale vs existing Enchantment [charm] and [compulsion] effects.
+    - target: ac
+      text: Bodily contact prevented by Evil summoned creatures.
+  description:
+    value: >-
+      <p>Grants low-light vision, resistance to acid 5, resistance to cold 5,
+      and the benefits of
+      @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]{Protection from Evil}
+      as per @UUID[Compendium.pf1.spells.Item.4ratngmltr3z4om5].</p><hr />
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  eres:
+    - formula: '5'
+      types:
+        - acid
+    - formula: '5'
+      types:
+        - cold
+  level: 3
+  sources:
+    - id: PZO9431
+      pages: '28'
+  subType: spell
+type: buff

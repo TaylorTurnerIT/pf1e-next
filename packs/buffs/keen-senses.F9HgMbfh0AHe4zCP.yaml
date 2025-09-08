@@ -1,0 +1,30 @@
+_id: F9HgMbfh0AHe4zCP
+_key: '!items!F9HgMbfh0AHe4zCP'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/feats/alertness.jpg
+name: Keen Senses
+system:
+  changeFlags:
+    lowLightVision: true
+  changes:
+    - _id: 882nvmi7
+      formula: '2'
+      target: skill.per
+      type: competence
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants +2 competence bonus on Perception checks and low-light vision as
+      per @UUID[Compendium.pf1.spells.Item.54x9nw6ni4rpphcn].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '230'
+  subType: spell
+type: buff

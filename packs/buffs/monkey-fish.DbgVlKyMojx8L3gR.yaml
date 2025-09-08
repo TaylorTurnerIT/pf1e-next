@@ -1,0 +1,36 @@
+_id: DbgVlKyMojx8L3gR
+_key: '!items!DbgVlKyMojx8L3gR'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/skills/emerald_04.jpg
+name: Monkey Fish
+system:
+  changes:
+    - _id: jy6dc40n
+      formula: if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 10)
+      operator: set
+      target: climbSpeed
+      type: racial
+    - _id: naax9jph
+      formula: if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 10)
+      operator: set
+      target: swimSpeed
+      type: racial
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants 10 foot climb speed and swim speed as per
+      @UUID[Compendium.pf1.spells.Item.wijuvnfmtmq83jef]. This buff has no
+      effect if you are wearing medium or heavy armor or carrying a medium or
+      heavy load.</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1129
+      pages: '188'
+  subType: spell
+type: buff

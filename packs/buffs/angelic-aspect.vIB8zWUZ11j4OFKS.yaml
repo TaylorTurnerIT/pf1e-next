@@ -1,0 +1,63 @@
+_id: vIB8zWUZ11j4OFKS
+_key: '!items!vIB8zWUZ11j4OFKS'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/holy/angel-winged-humanoid-blue.webp
+name: Angelic Aspect
+system:
+  changeFlags:
+    lowLightVision: true
+  changes:
+    - _id: 19rf8pBk
+      formula: '30'
+      operator: set
+      target: flySpeed
+      type: racial
+    - _id: bY3gH8qW
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: racial
+  contextNotes:
+    - target: ac
+      text: +[[2]] Deflection vs Evil creatures.
+    - target: allSavingThrows
+      text: +[[2]] Resistance vs Evil creatures.
+    - target: will
+      text: +[[2]] Morale vs existing Enchantment [charm] and [compulsion] effects.
+    - target: ac
+      text: Bodily contact prevented by Evil summoned creatures.
+    - target: attack
+      text: >-
+        Your natural attacks and any weapons you wield count as Good-aligned for
+        the purposes of overcoming damage reduction.
+  description:
+    instructions: <p>Set alignment traits of your weapons to good.</p>
+    value: >-
+      <p>Grants low-light vision, darkvision of 60 feet, resistance to acid 10,
+      resistance to cold 10, DR 5/evil, and fly speed of 30 feet with average
+      maneuverability. In addition, your natural weapons and any weapons you
+      wield are considered good-aligned for the purpose of overcoming damage
+      reduction as per @UUID[Compendium.pf1.spells.Item.8jrtvmhydudy7fks].</p>
+  dr:
+    - formula: '5'
+      types:
+        - evil
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  eres:
+    - formula: '10'
+      types:
+        - acid
+    - formula: '10'
+      types:
+        - cold
+  level: 9
+  sources:
+    - id: PZO9431
+      pages: '28'
+  subType: spell
+type: buff

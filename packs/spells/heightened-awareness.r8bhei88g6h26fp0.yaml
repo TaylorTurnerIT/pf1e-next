@@ -1,9 +1,9 @@
 _id: r8bhei88g6h26fp0
 _key: '!items!r8bhei88g6h26fp0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: eZeI98zuA6EzppaG
-img: icons/magic/perception/eye-ringed-green.webp
+img: systems/pf1/icons/skills/light_02.jpg
 name: Heightened Awareness
 system:
   actions:

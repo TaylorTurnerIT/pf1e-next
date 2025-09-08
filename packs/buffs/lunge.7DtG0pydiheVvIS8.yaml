@@ -1,0 +1,27 @@
+_id: 7DtG0pydiheVvIS8
+_key: '!items!7DtG0pydiheVvIS8'
+_stats:
+  coreVersion: '13.347'
+folder: Rmfd3hAApWG8yfmJ
+img: systems/pf1/icons/feats/lunge.jpg
+name: Lunge
+system:
+  changes:
+    - _id: 2jkriajk
+      formula: '-2'
+      target: ac
+      type: untyped
+  description:
+    value: >-
+      <p>Applies a -[[2]] penalty to your Armor Class until your next turn as
+      per @UUID[Compendium.pf1.feats.Item.xq2TFr7bsYBBHOi5].</p>
+  duration:
+    end: turnStart
+    units: round
+    value: '1'
+  level: null
+  sources:
+    - id: PZO1110
+      pages: 115, 130
+  subType: feat
+type: buff

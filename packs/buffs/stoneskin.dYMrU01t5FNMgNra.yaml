@@ -1,0 +1,30 @@
+_id: dYMrU01t5FNMgNra
+_key: '!items!dYMrU01t5FNMgNra'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/environment/creatures/gargoyle-grey-blue.webp
+name: Stoneskin
+system:
+  description:
+    instructions: <p>Set item level to caster level</p>
+    value: >-
+      <p>You gain DR 10/adamantine. You ignore the first 10 points of damage
+      each time you take damage from a weapon, though an adamantine weapon
+      bypasses the reduction. Once the spell has prevented a total of
+      [[min(@item.level, 15) * 10]] points of damage, it is discharged as per
+      @UUID[Compendium.pf1.spells.Item.knyako6zopc1chrv]{Stoneskin}.</p>
+  dr:
+    - formula: '10'
+      types:
+        - adamantine
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 7
+  sources:
+    - id: PZO1110
+      pages: '350'
+  subType: spell
+type: buff

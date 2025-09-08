@@ -1,9 +1,9 @@
 _id: p6irfohhgss1iod5
 _key: '!items!p6irfohhgss1iod5'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: systems/pf1/icons/races/vanara.png
 name: Ape Walk
 system:
   actions:

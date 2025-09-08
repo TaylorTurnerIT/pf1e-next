@@ -1,0 +1,47 @@
+_id: EmavEsO0Mv42N03v
+_key: '!items!EmavEsO0Mv42N03v'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/skills/light_03.jpg
+name: Burst of Glory
+system:
+  changes:
+    - _id: xk078ke0
+      formula: '1'
+      target: attack
+      type: sacred
+  contextNotes:
+    - target: will
+      text: +[[1]] Sacred bonus vs Fear effects.
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>You gain a +1 sacred bonus on attack rolls and saves against fear
+      effects, plus [[@item.level]] temporary hit point as per
+      @UUID[Compendium.pf1.spells.Item.8wspht4k8tiugz6u].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 9
+  scriptCalls:
+    - _id: B8k44E2t
+      category: toggle
+      hidden: false
+      img: null
+      name: Add Temporary Hit Points
+      priority: 0
+      type: script
+      value: |-
+        if (state) {
+          const tempHP = item.system.level || 0;
+          actor.addTempHP(tempHP);
+        }
+  sources:
+    - id: PZO9267
+      pages: '230'
+    - id: PZO9202
+      pages: '21'
+  subType: spell
+type: buff

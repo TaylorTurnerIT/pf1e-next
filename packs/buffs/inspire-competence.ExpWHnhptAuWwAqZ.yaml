@@ -1,0 +1,30 @@
+_id: ExpWHnhptAuWwAqZ
+_key: '!items!ExpWHnhptAuWwAqZ'
+_stats:
+  coreVersion: '13.347'
+folder: XabT4ksgafPj4Gm7
+img: systems/pf1/icons/feats/tiring-critical.jpg
+name: Inspire Competence
+system:
+  changes:
+    - _id: 0y1p8pzy
+      formula: clamp(floor((@item.level + 5) / 4), 2, 6)
+      target: skill.acr
+      type: competence
+  description:
+    instructions: >-
+      <p>Set item level to class level of the performer. You must set the chosen
+      skill in the changes tab.</p>
+    value: >-
+      <p>Gain a +[[clamp(floor((@item.level + 5) / 4), 2, 6)]] competence bonus
+      on skill checks with a particular skill as long as you continue to hear
+      the bard’s performance as per
+      @UUID[Compendium.pf1.class-abilities.Item.2M56kfIOws5yYtxq].</p>
+  duration:
+    end: turnStart
+  level: 1
+  sources:
+    - id: PZO1110
+      pages: '37'
+  subType: feat
+type: buff

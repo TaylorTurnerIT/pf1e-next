@@ -1,9 +1,9 @@
 _id: knyako6zopc1chrv
 _key: '!items!knyako6zopc1chrv'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: 4NHp2XrrZ02oHYog
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/environment/creatures/gargoyle-grey-blue.webp
 name: Stoneskin
 system:
   actions:

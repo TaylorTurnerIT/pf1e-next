@@ -1,9 +1,9 @@
 _id: ts50hpvkdgerfp1a
 _key: '!items!ts50hpvkdgerfp1a'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/commodities/gems/pearl-water.webp
 name: Touch of the Sea
 system:
   actions:

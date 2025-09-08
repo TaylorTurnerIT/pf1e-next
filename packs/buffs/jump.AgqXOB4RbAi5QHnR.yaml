@@ -1,0 +1,27 @@
+_id: AgqXOB4RbAi5QHnR
+_key: '!items!AgqXOB4RbAi5QHnR'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/skills/movement/feet-winged-boots-brown.webp
+name: Jump
+system:
+  contextNotes:
+    - target: skill.acr
+      text: +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]] to Jump.
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]]
+      enhancement bonus on Acrobatics checks made to attempt high jumps or long
+      jumps as per @UUID[Compendium.pf1.spells.Item.ns2zo6qgd9co02uf].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1110
+      pages: '303'
+  subType: spell
+type: buff

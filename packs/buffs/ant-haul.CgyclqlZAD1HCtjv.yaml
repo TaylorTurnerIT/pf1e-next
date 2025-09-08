@@ -1,0 +1,28 @@
+_id: CgyclqlZAD1HCtjv
+_key: '!items!CgyclqlZAD1HCtjv'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/control/buff-strength-muscle-damage.webp
+name: Ant Haul
+system:
+  changes:
+    - _id: 1orP1ZIJ
+      formula: '2'
+      target: carryMult
+      type: untyped
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Triples the target's carrying capacity as per
+      @Compendium[pf1.spells.ngcx59msygjom4h2].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: 2 * @item.level
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '201'
+  subType: spell
+type: buff

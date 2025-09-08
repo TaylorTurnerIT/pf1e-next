@@ -1,0 +1,52 @@
+_id: bU5ry2F5WAKhacZI
+_key: '!items!bU5ry2F5WAKhacZI'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/equipment/back/mantle-collared-leather.webp
+name: Wrathful Mantle
+system:
+  actions:
+    - _id: krjseDJqM3tsX87U
+      activation:
+        type: swift
+        unchained:
+          type: action
+      damage:
+        parts:
+          - formula: 2d8
+            types:
+              - force
+      img: icons/equipment/back/mantle-collared-leather.webp
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: End effect
+      target:
+        value: all creatures within 5 feet (1.5 meters) of you
+  changes:
+    - _id: dl2nqkev
+      formula: min(5, floor(@item.level / 4))
+      target: allSavingThrows
+      type: resist
+  description:
+    instructions: <p>Set itemlevel to caster level.</p>
+    value: >-
+      <p>Grants a +[[min(5, floor(@item.level / 4))]] resistance bonus on all
+      saving throws. You can end the effect at any time as a swift action to
+      deal 2d8 points of force damage to all creatures within 5 feet as per
+      @UUID[Compendium.pf1.spells.Item.1gz3zdpxu7uic5ky].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 5
+  sources:
+    - id: PZO1115
+      pages: '257'
+  subType: spell
+  uses:
+    maxFormula: '1'
+    per: charges
+    value: 1
+type: buff

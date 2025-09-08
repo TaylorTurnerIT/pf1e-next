@@ -1,0 +1,55 @@
+_id: 0hRYCva2hdwUNFh6
+_key: '!items!0hRYCva2hdwUNFh6'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/feats/alignment-channel.jpg
+name: Divine Power
+system:
+  changes:
+    - _id: 1mfnjlvk
+      formula: (min(6, floor(@item.level / 3)))
+      target: attack
+      type: luck
+    - _id: z1fukusg
+      formula: (min(6, floor(@item.level / 3)))
+      target: wdamage
+      type: luck
+    - _id: jhpfl3cu
+      formula: (min(6, floor(@item.level / 3)))
+      target: strChecks
+      type: luck
+    - _id: op6rs4sh
+      formula: (min(6, floor(@item.level / 3)))
+      target: strSkills
+      type: luck
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>You gain a +[[(min(6, floor(@item.level / 3)))]] luck bonus on attack
+      rolls, weapon damage rolls, Strength checks, and Strength-based skill
+      checks and also gains [[@item.level]] temp. HP as per
+      @UUID[Compendium.pf1.spells.Item.0yvwyclhkf76veo1].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 7
+  scriptCalls:
+    - _id: EZhkszFq
+      category: use
+      hidden: false
+      img: null
+      name: Add Temporary Hit Points
+      priority: 0
+      type: script
+      value: |-
+        if (state) {
+          const tempHP = item.level
+          actor.addTempHP(tempHP);
+        }
+  sources:
+    - id: PZO1110
+      pages: '273'
+  subType: spell
+type: buff

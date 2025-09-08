@@ -1,0 +1,85 @@
+_id: wgnn6S8tN2o5lYtM
+_key: '!items!wgnn6S8tN2o5lYtM'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/holy/angel-winged-humanoid-blue.webp
+name: Angelic Aspect, Greater
+system:
+  changeFlags:
+    lowLightVision: true
+  changes:
+    - _id: 9svsXEF0
+      formula: '60'
+      operator: set
+      target: flySpeed
+      type: racial
+    - _id: hoHLmNb3
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: racial
+  ci:
+    - petrify
+  contextNotes:
+    - target: ac
+      text: >-
+        +[[2]] Deflection vs Evil creatures. Allies within 20 feet (6 meters)
+        have +[[4]] Deflection vs Evil Enemies.
+
+        Bodily contact prevented by Evil summoned creatures.
+    - target: allSavingThrows
+      text: >-
+        +[[2]] Resistance vs Evil creatures. Allies within 20 feet (6 meters)
+        have +[[4]] Resistance vs Evil Enemies.
+
+        +[[4]] Racial vs poison.
+
+        You and allies within 20 feet (6 meters) are immune to spells of 3rd
+        level or lower.
+    - target: will
+      text: +[[2]] Morale vs existing Enchantment, [charm] and [compulsion] effects.
+  description:
+    instructions: >-
+      <p>Set alignment traits of your weapons to good and maneuverability to
+      good</p>
+    value: >-
+      <p>Grants low-light vision; darkvision 60 feet; DR 10/evil; immunity to
+      acid, cold, and petrification; resistance to electricity 10 and fire 10; a
+      +4 racial bonus on saves against poison; and protective aura and
+      truespeech as supernatural abilities for the duration of the spell. Also,
+      your wings give you a fly speed of 60 feet with good
+      maneuverability.</p><p>Protective aura provides a +4 deflection bonus to
+      AC and a +4 resistance bonus on saving throws against attacks made or
+      effects created by evil creatures to anyone within 20 feet. Otherwise, it
+      functions as a @UUID[Compendium.pf1.spells.Item.1i8b1v3dngkxj6jp]{magic
+      circle against evil} and a
+      @UUID[Compendium.pf1.spells.Item.exwa9xra4u82j0sx]{lesser globe of
+      invulnerability}, both with a radius of 20 feet.</p><p>Truespeech allows
+      you to speak with any creature that has a language, as though using the
+      @UUID[Compendium.pf1.spells.Item.m1rmcpcaixcpz9ib]{tongues} spell as per
+      @UUID[Compendium.pf1.spells.Item.ujykn701inq3hm2n].</p><hr />
+  di:
+    - acid
+    - cold
+  dr:
+    - formula: '10'
+      types:
+        - evil
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  eres:
+    - formula: '10'
+      types:
+        - electric
+    - formula: '10'
+      types:
+        - fire
+  level: 15
+  sources:
+    - id: PZO9431
+      pages: '28'
+  subType: spell
+type: buff

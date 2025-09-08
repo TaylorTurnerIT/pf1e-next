@@ -1,0 +1,33 @@
+_id: 9HlefpSamj4Qme3p
+_key: '!items!9HlefpSamj4Qme3p'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/commodities/gems/pearl-water.webp
+name: Touch of the Sea
+system:
+  changes:
+    - _id: abyzt1td
+      formula: '30'
+      operator: set
+      target: swimSpeed
+      type: racial
+  contextNotes:
+    - target: skill.swm
+      text: Can Take 10 even if distracted or endangered.
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants swim speed of [[30]] feet along and the ability to take 10 even
+      if distracted or endangered as per
+      @UUID[Compendium.pf1.spells.Item.ts50hpvkdgerfp1a].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '250'
+  subType: spell
+type: buff
