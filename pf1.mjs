@@ -401,7 +401,6 @@ Hooks.once("i18nInit", function () {
     "abilitiesShort",
     "alignments",
     "alignmentsShort",
-    "combatManeuvers",
     "currencies",
     "distanceUnits",
     "itemActionTypes",
