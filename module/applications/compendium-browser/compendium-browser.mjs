@@ -164,10 +164,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     Object.defineProperty(this, "entries", { value: new Collection() });
 
     this.initialize();
-    this._debouncedRender = foundry.utils.debounce(this.render, 300);
-
-    this._boundResetDragHide = this._resetDragHide.bind(this);
   }
+
+  #debounced = {
+    render: foundry.utils.debounce(this.render, 300),
+  };
 
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -850,7 +851,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this._query = event.target.value;
 
-    this._debouncedRender();
+    this.#debounced.render();
   }
 
   /**
@@ -934,21 +935,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.#controller?.abort(); // Abort old listeners if they exist
     this.#controller = new AbortController();
 
-    document.addEventListener("visibilitychange", this._boundResetDragHide, {
-      passive: true,
-      capture: true,
-      signal: this.#controller.signal,
-    });
-    document.body.addEventListener("dragend", this._boundResetDragHide, {
-      passive: true,
-      capture: true,
-      signal: this.#controller.signal,
-    });
-    globalThis.addEventListener("pointerup", this._boundResetDragHide, {
-      passive: true,
-      capture: true,
-      signal: this.#controller.signal,
-    });
+    const boundReset = this._resetDragHide.bind(this);
+    const signal = this.#controller.signal;
+
+    document.addEventListener("visibilitychange", boundReset, { passive: true, capture: true, signal });
+    document.body.addEventListener("dragend", boundReset, { passive: true, capture: true, signal });
+    globalThis.addEventListener("pointerup", boundReset, { passive: true, capture: true, signal });
   }
 
   _resetDragHide() {
