@@ -1,5 +1,3 @@
-import { D20RollPF } from "@dice/d20roll.mjs";
-
 /**
  * @param {string} formula - Formula
  * @param {Partial<RollTerm.EvaluationOptions> & D20RollConstructorOptions & {rollData?: object}} [options] - Roll options
@@ -7,7 +5,7 @@ import { D20RollPF } from "@dice/d20roll.mjs";
  */
 async function rollD20(formula, options = {}) {
   const { rollData = {}, ...rollOptions } = options;
-  const roll = new D20RollPF(formula, rollData ?? {}, rollOptions);
+  const roll = new pf1.dice.D20RollPF(formula, rollData ?? {}, rollOptions);
   await roll.evaluate();
   return roll;
 }
@@ -134,18 +132,18 @@ export function registerD20RollTests() {
 
         describe("#formula", function () {
           it("should return a correct basic formula", function () {
-            const roll = new D20RollPF("1d20+2");
+            const roll = new pf1.dice.D20RollPF("1d20+2");
             expect(roll.formula).to.equal("1d20 + 2");
           });
 
           it("should return a correct formula with a static roll", function () {
-            const roll = new D20RollPF("1d20+2", {}, { staticRoll: 10 });
+            const roll = new pf1.dice.D20RollPF("1d20+2", {}, { staticRoll: 10 });
             expect(roll.formula).to.equal("1d20 + 2");
             expect(roll.options.staticRoll).to.equal(10);
           });
 
           it("should return a full formula if a bonus is included", function () {
-            const roll = new D20RollPF("1d20+2", {}, { bonus: 2 });
+            const roll = new pf1.dice.D20RollPF("1d20+2", {}, { bonus: 2 });
             expect(roll.formula).to.equal("1d20 + 2 + 2");
           });
         });
@@ -159,7 +157,7 @@ export function registerD20RollTests() {
           /** @type {ChatMessagePF} */
           let msg;
           it("should create a chat message", async function () {
-            const roll = new D20RollPF("1d20");
+            const roll = new pf1.dice.D20RollPF("1d20");
             msg = await roll.toMessage();
             messages.push(msg);
             expect(msg).to.be.an.instanceof(ChatMessage);
@@ -175,7 +173,7 @@ export function registerD20RollTests() {
           });
 
           it("should create a chat message with options", async function () {
-            const roll = new D20RollPF("1d20+@mod", { mod: 3 }, { staticRoll: 12, bonus: 2, flavor: "Test" });
+            const roll = new pf1.dice.D20RollPF("1d20+@mod", { mod: 3 }, { staticRoll: 12, bonus: 2, flavor: "Test" });
             const message = await roll.toMessage(
               {},
               {
@@ -215,7 +213,7 @@ export function registerD20RollTests() {
         it("should roll a d20 with only skipDialog set", async function () {
           const message = await pf1.dice.d20Roll({ skipDialog: true });
           messages.push(message);
-          expect(message.rolls[0]).to.be.an.instanceof(D20RollPF);
+          expect(message.rolls[0]).to.be.an.instanceof(pf1.dice.D20RollPF);
           expect(message.rolls[0].total).to.be.within(1, 20);
           expect(message.rolls[0].terms[0].formula).to.equal("1d20");
         });

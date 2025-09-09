@@ -352,7 +352,6 @@ Hooks.once("init", function () {
   // Register token ruler
   CONFIG.Token.rulerClass = pf1.canvas.TokenRulerPF;
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const baseMovementCost = (cost) => cost;
 
   // Movement action details
@@ -384,7 +383,7 @@ function preparePacks() {
 
 // Load Quench test in development environment
 if (import.meta.env.DEV) {
-  await import("./module/test/index.mjs");
+  await import("./module/test/unit-tests.mjs");
 }
 
 /* -------------------------------------------- */
@@ -523,7 +522,6 @@ Hooks.once("i18nInit", function () {
     return Object.fromEntries(localized);
   };
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const doLocalizePaths = (obj, paths = []) => {
     for (const path of paths) {
       const value = foundry.utils.getProperty(obj, path);
@@ -533,7 +531,6 @@ Hooks.once("i18nInit", function () {
     }
   };
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const doLocalizeKeys = (obj, keys = []) => {
     for (const path of Object.keys(foundry.utils.flattenObject(obj))) {
       const key = path.split(".").at(-1);

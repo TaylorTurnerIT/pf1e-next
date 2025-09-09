@@ -1,4 +1,3 @@
-import { ChatMessagePF } from "@documents/chat-message.mjs";
 import { addCompendiumItemToActor, createTestActor, unitTest_renderActorSheet } from "./actor-utils.mjs";
 
 export const registerActorBasicTests = () => {
@@ -28,7 +27,7 @@ export const registerActorBasicTests = () => {
         await actor.delete();
 
         // Ensure deletion happens for valid targets no matter if the tests return something else
-        const msgIds = messages.filter((msg) => msg instanceof ChatMessagePF).map((msg) => msg.id);
+        const msgIds = messages.filter((msg) => msg instanceof pf1.documents.ChatMessagePF).map((msg) => msg.id);
 
         // Clean messages
         ChatMessage.implementation.deleteDocuments(msgIds);
@@ -39,7 +38,7 @@ export const registerActorBasicTests = () => {
         // BAB                                //
         // ---------------------------------- //
         describe("#rollBAB with defaults", function () {
-          /** @type {ChatMessagePF} */
+          /** @type {pf1.documents.ChatMessagePF} */
           let msg;
           before(async () => {
             msg = await actor.rollBAB({ skipDialog: true });
@@ -183,7 +182,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should be a ChatMessage", function () {
-              expect(msg).to.be.instanceOf(ChatMessagePF);
+              expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
             it("should have the correct subject", function () {
@@ -192,7 +191,7 @@ export const registerActorBasicTests = () => {
           });
 
           describe("for a subSkill", function () {
-            /** @type {ChatMessagePF} */
+            /** @type {pf1.documents.ChatMessagePF} */
             let msg;
             before(async () => {
               await actor.update({ "system.skills.crf.subSkills": { crf1: { name: "foo", ability: "int", rank: 1 } } });
@@ -205,7 +204,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should be a ChatMessage", function () {
-              expect(msg).to.be.instanceOf(ChatMessagePF);
+              expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
             it("should have the correct subject", function () {
@@ -214,7 +213,7 @@ export const registerActorBasicTests = () => {
           });
 
           describe("with ACP and ranks and class skill", function () {
-            /** @type {ChatMessagePF} */
+            /** @type {pf1.documents.ChatMessagePF} */
             let msg;
             /** @type {Item} */
             const items = [];
@@ -242,7 +241,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should be a ChatMessage", function () {
-              expect(msg).to.be.instanceOf(ChatMessagePF);
+              expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
             it("should have the correct subject", function () {
