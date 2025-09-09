@@ -36,7 +36,7 @@
 </div>
 
 <div class="traits flexcol">
-  <div class="trait senses" data-tooltip-extended="senses">
+  <div class="trait senses{{#unless labels.anySenses}} inactive{{/unless}}" data-tooltip-extended="senses">
     <label>{{localize "PF1.Senses"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
@@ -181,7 +181,7 @@
     </div>
   {{/if}}
 
-  <div class="trait quadruped" data-tooltip-extended="quadruped">
+  <div class="trait quadruped{{#if (eq source.attributes.quadruped null)}} inactive{{/if}}" data-tooltip-extended="quadruped">
     <label>{{localize "PF1.Quadruped"}}</label>
     <div class="trait-fields">
       <label class="checkbox">
@@ -190,7 +190,7 @@
     </div>
   </div>
 
-  <div class="trait negative-levels" data-tooltip-extended="negativeLevels">
+  <div class="trait negative-levels{{#unless system.attributes.energyDrain}} inactive{{/unless}}" data-tooltip-extended="negativeLevels">
     <label>{{localize "PF1.NegativeLevels"}}</label>
     <div class="trait-fields">
       <input class="select-on-click" type="text" name="system.attributes.energyDrain"

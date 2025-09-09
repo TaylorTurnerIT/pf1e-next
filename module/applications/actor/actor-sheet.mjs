@@ -463,6 +463,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Update traits
     this._prepareTraits(context.system.traits);
     context.labels.senses = this._prepareSenseLabels();
+    context.labels.anySenses = !foundry.utils.isEmpty(context.labels.senses);
     context.traits = {
       dr: pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr"),
       eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
