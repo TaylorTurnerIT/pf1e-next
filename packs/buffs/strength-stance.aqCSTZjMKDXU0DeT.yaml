@@ -21,10 +21,10 @@ system:
       type: competence
   description:
     value: >-
-      <p>The barbarian gains a +1 competence bonus on combat maneuvers and to
-      her CMD. These bonuses increase by 1 for every 4 levels the barbarian has.
-      In addition, she gains a +8 competence bonus on Strength checks to lift,
-      push, bend, or break objects (this does not apply to combat
+      <p>The barbarian gains a +[[1]] competence bonus on combat maneuvers and
+      to her CMD. These bonuses increase by 1 for every 4 levels the barbarian
+      has. In addition, she gains a +[[8]] competence bonus on Strength checks
+      to lift, push, bend, or break objects (this does not apply to combat
       maneuvers).</p><p>See
       @UUID[Compendium.pf1.class-abilities.Item.3c9wm12qx3pWhh79] for more
       details.</p>

@@ -10,7 +10,7 @@ system:
     - target: skill.acr
       text: +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]] to Jump.
   description:
-    instructions: <p>Set item level to class level.</p>
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]]
       enhancement bonus on Acrobatics checks made to attempt high jumps or long

@@ -38,8 +38,8 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants a +[[2]] morale bonus to Strength and Constitution, a +1 morale
-      bonus on Will saves, and a -2 penalty to AC as per
+      <p>Grants a +[[2]] morale bonus to Strength and Constitution, a +[[1]]
+      morale bonus on Will saves, and a -2 penalty to AC as per
       @UUID[Compendium.pf1.spells.Item.8u1xa5javcxc6szk]{Rage (Spell)}.</p>
   level: 5
   sources:

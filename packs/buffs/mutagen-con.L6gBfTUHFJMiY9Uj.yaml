@@ -22,8 +22,8 @@ system:
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-
-      <p>+2 natural armor bonus, +4 alchemical bonus to Constitution, -2 penalty
-      to Charisma as per
+      <p>+[[2]] natural armor bonus, +[[4]] alchemical bonus to Constitution, -2
+      penalty to Charisma as per
       @UUID[Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G].</p>
   duration:
     end: initiative

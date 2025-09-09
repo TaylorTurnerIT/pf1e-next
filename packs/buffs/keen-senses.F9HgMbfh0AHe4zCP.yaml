@@ -16,8 +16,8 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants +2 competence bonus on Perception checks and low-light vision as
-      per @UUID[Compendium.pf1.spells.Item.54x9nw6ni4rpphcn].</p>
+      <p>Grants +[[2]] competence bonus on Perception checks and low-light
+      vision as per @UUID[Compendium.pf1.spells.Item.54x9nw6ni4rpphcn].</p>
   duration:
     end: initiative
     units: minute

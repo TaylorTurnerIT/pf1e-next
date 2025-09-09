@@ -1,7 +1,7 @@
 _id: GLQo0kv6iZEvBGto
 _key: '!items!GLQo0kv6iZEvBGto'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/feats/improved-disarm.png
 name: Long Arm
@@ -12,6 +12,7 @@ system:
       target: reach
       type: untyped
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Increases natural reach by 5 feet as per
       @UUID[Compendium.pf1.spells.Item.steozrynqopyxiua] spell.</p>

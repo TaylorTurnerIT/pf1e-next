@@ -17,9 +17,9 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>You gain a +4 sacred bonus on all Survival checks for the duration of
-      the spell, and you do not have to move at half your speed while traveling
-      through the wilderness or while tracking as per
+      <p>You gain a +[[4]] sacred bonus on all Survival checks for the duration
+      of the spell, and you do not have to move at half your speed while
+      traveling through the wilderness or while tracking as per
       @UUID[Compendium.pf1.spells.Item.ilcdn4jmdj3g0wac].</p>
   duration:
     end: initiative

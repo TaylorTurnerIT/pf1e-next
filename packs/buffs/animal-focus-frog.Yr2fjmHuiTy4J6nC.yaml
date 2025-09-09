@@ -2,13 +2,13 @@ _id: Yr2fjmHuiTy4J6nC
 _key: '!items!Yr2fjmHuiTy4J6nC'
 _stats:
   coreVersion: '13.347'
-folder: iM5HtAkxjhXNsbXW
+folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/skills/emerald_05.jpg
 name: Animal Focus (Frog)
 system:
   changes:
     - _id: 1k9qck46
-      formula: 4+floor((@item.level-1)/7)*2
+      formula: 4 + floor((@item.level - 1) / 7) * 2
       target: skill.swm
       type: competence
   contextNotes:
@@ -17,9 +17,8 @@ system:
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-
-      <p>The creature gains a +4 competence bonus on Swim checks and on
-      Acrobatics checks to jump. This bonus increases to +6 at 8th level and +8
-      at 15th level
+      <p>The creature gains a +[[4 + floor((@item.level - 1) / 7) * 2]]
+      competence bonus on Swim checks and on Acrobatics checks to jump as per
       @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
   duration:
     end: initiative

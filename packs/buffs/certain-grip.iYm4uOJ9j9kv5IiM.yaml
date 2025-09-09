@@ -21,8 +21,8 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants a +4 competence bonus on Climb checks, on Acrobatics checks to
-      balance, and to CMD against bull rush, drag, reposition, and trip
+      <p>Grants a +[[4]] competence bonus on Climb checks, on Acrobatics checks
+      to balance, and to CMD against bull rush, drag, reposition, and trip
       attempts. While affected by this spell, the target is also immune to the
       disarm combat maneuver as per
       @UUID[Compendium.pf1.spells.Item.lmnwhrqgxf9cm9jq].</p>

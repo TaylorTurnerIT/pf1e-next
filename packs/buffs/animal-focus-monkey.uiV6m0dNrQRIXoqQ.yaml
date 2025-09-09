@@ -2,7 +2,7 @@ _id: uiV6m0dNrQRIXoqQ
 _key: '!items!uiV6m0dNrQRIXoqQ'
 _stats:
   coreVersion: '13.347'
-folder: iM5HtAkxjhXNsbXW
+folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/feats/quick-draw.jpg
 name: Animal Focus (Monkey)
 system:
@@ -14,8 +14,8 @@ system:
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-
-      <p>The creature gains a +4 competence bonus on Climb checks. This bonus
-      increases to +6 at 8th level and +8 at 15th level as per
+      <p>The creature gains a +[[4 + floor((@item.level - 1) / 7) * 2]]
+      competence bonus on Climb checks as per
       @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
   duration:
     end: initiative

@@ -7,7 +7,7 @@ img: icons/environment/creatures/gargoyle-grey-blue.webp
 name: Stoneskin
 system:
   description:
-    instructions: <p>Set item level to caster level</p>
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>You gain DR 10/adamantine. You ignore the first 10 points of damage
       each time you take damage from a weapon, though an adamantine weapon

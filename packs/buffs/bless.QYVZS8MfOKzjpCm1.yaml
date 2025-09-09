@@ -1,7 +1,7 @@
 _id: QYVZS8MfOKzjpCm1
 _key: '!items!QYVZS8MfOKzjpCm1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/light_04.jpg
 name: Bless
@@ -15,8 +15,9 @@ system:
     - target: allSavingThrows
       text: +[[1]] Morale vs Fear effects
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>You have a +1 morale bonus to attack rolls and saves against fear
+      <p>You have a +[[1]] morale bonus to attack rolls and saves against fear
       effects as per @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]
       spell.</p>
   duration:

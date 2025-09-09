@@ -1,7 +1,7 @@
 _id: kXvipUvebDtVfxEv
 _key: '!items!kXvipUvebDtVfxEv'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/yellow_13.jpg
 name: Prayer (Positive)
@@ -24,10 +24,11 @@ system:
       target: skills
       type: luck
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>You have a +1 luck bonus on attack rolls, weapon damage rolls, saves
-      and skill checks as per @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj]
-      spell.</p>
+      <p>You have a +[[1]] luck bonus on attack rolls, weapon damage rolls,
+      saves and skill checks as per
+      @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj].</p>
   duration:
     end: initiative
     units: round

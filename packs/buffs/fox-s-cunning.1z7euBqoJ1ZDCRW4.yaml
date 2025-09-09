@@ -1,7 +1,7 @@
 _id: 1z7euBqoJ1ZDCRW4
 _key: '!items!1z7euBqoJ1ZDCRW4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Fox's Cunning
@@ -12,8 +12,9 @@ system:
       target: int
       type: enh
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>The subject has a +4 enhancement bonus to Intelligence as per
+      <p>The subject has a +[[4]] enhancement bonus to Intelligence as per
       @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd] spell.</p>
   duration:
     end: initiative

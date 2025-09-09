@@ -1,7 +1,7 @@
 _id: fKqcMkjlkUL70WJ0
 _key: '!items!fKqcMkjlkUL70WJ0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Darkvision
@@ -22,5 +22,8 @@ system:
     units: hour
     value: '@item.level'
   level: 3
+  sources:
+    - id: PZO1110
+      pages: '264'
   subType: spell
 type: buff

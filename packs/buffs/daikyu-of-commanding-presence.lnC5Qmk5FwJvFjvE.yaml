@@ -14,8 +14,8 @@ system:
   description:
     instructions: <p>Set item level to duration in rounds.</p>
     value: >-
-      <p>Grants +2 morale bonus on saves against fear and +1 morale on attack
-      rolls when charging.</p>
+      <p>Grants +[[2]] morale bonus on saves against fear and +[[1]] morale on
+      attack rolls when charging.</p>
   duration:
     end: initiative
     units: round

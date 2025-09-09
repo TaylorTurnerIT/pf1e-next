@@ -1,7 +1,7 @@
 _id: NWImcWGTjCtw1Zf0
 _key: '!items!NWImcWGTjCtw1Zf0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Haste
@@ -40,12 +40,14 @@ system:
       target: flySpeed
       type: enh
   description:
-    instructions: <p>Use Haste toggle in attack prompt to trigger additional attack.</p>
+    instructions: >-
+      <p>Set item level to caster level. Use Haste toggle in attack prompt to
+      trigger additional attack.</p>
     value: >-
       <p>When making a full attack action, you may make one extra attack with
       one natural or manufactured weapon at your highest base attack bonus. This
       effect is not cumulative with similar effects, such as that provided by a
-      <em>speed</em> weapon.</p><p>You also gain a +1 bonus on attack rolls,
+      <em>speed</em> weapon.</p><p>You also gain a +[[1]] bonus on attack rolls,
       dodge AC and Reflex saves.</p><p>All your modes of movement (including
       land, fly, burrow, climb and swim) increase by 30ft, to a maximum of twice
       your normal speed using that form of movement. This increase counts as an

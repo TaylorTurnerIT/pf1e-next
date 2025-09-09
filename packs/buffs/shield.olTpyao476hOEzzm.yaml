@@ -1,7 +1,7 @@
 _id: olTpyao476hOEzzm
 _key: '!items!olTpyao476hOEzzm'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Shield
@@ -11,13 +11,15 @@ system:
       formula: '4'
       target: sac
       type: base
+  contextNotes:
+    - target: ac
+      text: +[[4]] against incorporeal touch attacks.
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>An invisible shield of force hovers in front of you, with the following
-      effects:</p><ul><li>+4 Shield Bonus to AC</li><li>Negates Magic Missile
-      attacks direct at you</li></ul><p>These bonuses apply to incorporeal touch
-      attacks.</p><p>See @UUID[Compendium.pf1.spells.Item.sz7j540uypmqqvti]
-      spell for more details.</p>
+      <p>Grants +[[4]] Shield Bonus to AC which also applies to incorporeal
+      touch attacks as per
+      @UUID[Compendium.pf1.spells.Item.sz7j540uypmqqvti].</p>
   duration:
     end: initiative
     units: minute

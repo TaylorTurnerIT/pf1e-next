@@ -1,0 +1,34 @@
+_id: wdZ9dbMnPF0nlMoK
+_key: '!items!wdZ9dbMnPF0nlMoK'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/skills/movement/figure-running-gray.webp
+name: Freedom of Movement
+system:
+  ci:
+    - paralyze
+  contextNotes:
+    - target: skill.esc
+      text: Automatically succeeds to escape a grapple or pin.
+    - target: cmb
+      text: Automatically succeeds to escape a grapple or pin.
+    - target: cmd
+      text: Cannot be grappled.
+    - target: allSavingThrows
+      text: Immune to effects that impedes movement.
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>Grants immunity to paralysed condition as per
+      @UUID[Compendium.pf1.spells.Item.lvzq2mwkqmozolpl].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 9
+  sources:
+    - id: PZO1110
+      pages: '287'
+  subType: spell
+type: buff

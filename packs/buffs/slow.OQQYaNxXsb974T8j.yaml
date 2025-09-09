@@ -1,7 +1,7 @@
 _id: OQQYaNxXsb974T8j
 _key: '!items!OQQYaNxXsb974T8j'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/magic/time/hourglass-brown-orange.webp
 name: Slow
@@ -62,6 +62,7 @@ system:
   conditions:
     - staggered
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>You are @Condition[staggered], and you have a -1 penalty to attack
       rolls, AC and Reflex saves.</p><p>In addition, you move at half speed

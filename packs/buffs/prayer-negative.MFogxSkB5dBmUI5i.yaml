@@ -1,7 +1,7 @@
 _id: MFogxSkB5dBmUI5i
 _key: '!items!MFogxSkB5dBmUI5i'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/yellow_13.jpg
 name: Prayer (Negative)
@@ -24,10 +24,11 @@ system:
       target: skills
       type: untyped
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>You have a -1 luck penalty on attack rolls, weapon damage rolls, saves
-      and skill checks as per @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj]
-      spell.</p>
+      and skill checks as per
+      @UUID[Compendium.pf1.spells.Item.hu8179fdqfkl0bqj].</p>
   duration:
     end: initiative
     units: round

@@ -1,7 +1,7 @@
 _id: 1ovEWVzSp5yZXeVm
 _key: '!items!1ovEWVzSp5yZXeVm'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Enlarge Person
@@ -28,10 +28,11 @@ system:
       target: size
       type: untyped
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Adjusts:</p><ul><li>+2 Size bonus to Strength</li><li>-2 Size penalty
-      to Dexterity</li><li>+1 Size</li></ul><p>Includes carry capacity
-      adjustments partially accounting for your gear not changing in
+      <p>Adjusts:</p><ul><li>+[[2]] Size bonus to Strength</li><li>-2 Size
+      penalty to Dexterity</li><li>+[[1]] Size</li></ul><p>Includes carry
+      capacity adjustments partially accounting for your gear not changing in
       size.</p><p>See @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e] for more
       details.</p>
   duration:

@@ -40,7 +40,7 @@ system:
         that requires patience or concentration while raging.
   description:
     value: >-
-      <p>Gain +2 bonus to melee attack and melee damage rolls, thrown weapon
+      <p>Gain +[[2]] bonus to melee attack and melee damage rolls, thrown weapon
       damage rolls, and Will saving throws. Additionally you suffer -2 penalty
       to Armor Class. You also gain 2 temporary hit points per Hit Die and are
       unable to use various skills. </p><p>See

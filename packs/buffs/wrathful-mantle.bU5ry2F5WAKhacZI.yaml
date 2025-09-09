@@ -30,7 +30,7 @@ system:
       target: allSavingThrows
       type: resist
   description:
-    instructions: <p>Set itemlevel to caster level.</p>
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants a +[[min(5, floor(@item.level / 4))]] resistance bonus on all
       saving throws. You can end the effect at any time as a swift action to

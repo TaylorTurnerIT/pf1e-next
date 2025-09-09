@@ -1,7 +1,7 @@
 _id: 3czZB6whbQo9WhxR
 _key: '!items!3czZB6whbQo9WhxR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/weapon_42.jpg
 name: Divine Favor
@@ -16,7 +16,7 @@ system:
       target: wdamage
       type: luck
   description:
-    instructions: <p>Set the buff's level equal to the caster level Divine Favor.</p>
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>You have a luck bonus to attack rolls and weapon damage rolls as per
       @UUID[Compendium.pf1.spells.Item.21bxbzdaawjrnvyo] spell.</p>

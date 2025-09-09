@@ -13,7 +13,7 @@ system:
       type: competence
   description:
     value: >-
-      <p>+3 competence bonus on Stealth checks in current terrain as per
+      <p>+[[3]] competence bonus on Stealth checks in current terrain as per
       @UUID[Compendium.pf1.technology.Item.tYUaP6Yx45ekrOdR].</p>
   sources:
     - id: PZO9085

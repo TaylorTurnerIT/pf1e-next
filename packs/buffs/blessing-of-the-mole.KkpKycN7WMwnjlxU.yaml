@@ -1,7 +1,7 @@
 _id: KkpKycN7WMwnjlxU
 _key: '!items!KkpKycN7WMwnjlxU'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Blessing of the Mole
@@ -11,16 +11,16 @@ system:
       formula: '30'
       operator: set
       target: sensedv
-      type: base
+      type: untyped
     - _id: ZRTFGWPS
       formula: '2'
       target: skill.ste
       type: competence
   description:
-    instructions: <p>Set item level to caster level</p>
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants darkvision 30 feet and a +2 competence bonus on Stealth as per
-      @UUID[Compendium.pf1.spells.Item.mnsqk035k4hr8vjs] spell.</p>
+      <p>Grants darkvision 30 feet and a +[[2]] competence bonus on Stealth as
+      per @UUID[Compendium.pf1.spells.Item.mnsqk035k4hr8vjs] spell.</p>
   duration:
     end: initiative
     units: minute

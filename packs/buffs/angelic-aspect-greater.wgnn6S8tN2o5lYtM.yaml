@@ -13,12 +13,12 @@ system:
       formula: '60'
       operator: set
       target: flySpeed
-      type: racial
+      type: untyped
     - _id: hoHLmNb3
       formula: '60'
       operator: set
       target: sensedv
-      type: racial
+      type: untyped
   ci:
     - petrify
   contextNotes:
@@ -41,18 +41,18 @@ system:
       text: +[[2]] Morale vs existing Enchantment, [charm] and [compulsion] effects.
   description:
     instructions: >-
-      <p>Set alignment traits of your weapons to good and maneuverability to
-      good</p>
+      <p>Set item level to caster level, alignment traits of your weapons to
+      good and fly maneuverability to good</p>
     value: >-
       <p>Grants low-light vision; darkvision 60 feet; DR 10/evil; immunity to
       acid, cold, and petrification; resistance to electricity 10 and fire 10; a
-      +4 racial bonus on saves against poison; and protective aura and
+      +[[4]] racial bonus on saves against poison; and protective aura and
       truespeech as supernatural abilities for the duration of the spell. Also,
       your wings give you a fly speed of 60 feet with good
-      maneuverability.</p><p>Protective aura provides a +4 deflection bonus to
-      AC and a +4 resistance bonus on saving throws against attacks made or
-      effects created by evil creatures to anyone within 20 feet. Otherwise, it
-      functions as a @UUID[Compendium.pf1.spells.Item.1i8b1v3dngkxj6jp]{magic
+      maneuverability.</p><p>Protective aura provides a +[[4]] deflection bonus
+      to AC and a +[[4]] resistance bonus on saving throws against attacks made
+      or effects created by evil creatures to anyone within 20 feet. Otherwise,
+      it functions as a @UUID[Compendium.pf1.spells.Item.1i8b1v3dngkxj6jp]{magic
       circle against evil} and a
       @UUID[Compendium.pf1.spells.Item.exwa9xra4u82j0sx]{lesser globe of
       invulnerability}, both with a radius of 20 feet.</p><p>Truespeech allows

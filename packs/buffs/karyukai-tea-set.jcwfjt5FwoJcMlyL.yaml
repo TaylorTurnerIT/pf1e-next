@@ -16,7 +16,7 @@ system:
       <p>Add Heroism or Greater Heroism as individual buffs in case of higher
       results.</p>
     value: >-
-      <p>gains a +4 morale bonus on saving throws against poison and fear
+      <p>gains a +[[4]] morale bonus on saving throws against poison and fear
       effects for 12 hours as per
       @UUID[Compendium.pf1.items.Item.sIXmHL2dR2cQpA3Z].</p>
   duration:

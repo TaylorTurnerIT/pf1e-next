@@ -7,10 +7,10 @@ img: icons/magic/fire/flame-burning-campfire-yellow-blue.webp
 name: Endure Elements
 system:
   description:
-    instructions: <p>Adjust Item level when used for communal version</p>
+    instructions: <p>Adjust Item level when used for communal version.</p>
     value: >-
       <p>Tracks duration of the spell
-      @UUID[Compendium.pf1.spells.Item.pau0ejk30fs1eebl]{Endure Elements}</p>
+      @UUID[Compendium.pf1.spells.Item.pau0ejk30fs1eebl]{Endure Elements}.</p>
   duration:
     end: initiative
     units: hour

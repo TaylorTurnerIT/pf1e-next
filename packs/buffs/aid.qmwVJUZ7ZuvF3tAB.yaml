@@ -1,7 +1,7 @@
 _id: qmwVJUZ7ZuvF3tAB
 _key: '!items!qmwVJUZ7ZuvF3tAB'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/spells/haste-royal-1.jpg
 name: Aid
@@ -15,8 +15,9 @@ system:
     - target: allSavingThrows
       text: +[[1]] Morale vs Fear effects
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>You have a +1 morale bonus to attack rolls and saves against fear
+      <p>You have a +[[1]] morale bonus to attack rolls and saves against fear
       effects as per @UUID[Compendium.pf1.spells.Item.ibk7jrc5rwubpia6]
       spell.</p>
   duration:

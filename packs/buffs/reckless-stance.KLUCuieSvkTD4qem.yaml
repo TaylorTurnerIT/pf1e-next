@@ -17,7 +17,7 @@ system:
       type: untyped
   description:
     value: >-
-      <p>The barbarian can focus her ferocity. She gains a +1 bonus on melee
+      <p>The barbarian can focus her ferocity. She gains a +[[1]] bonus on melee
       damage rolls and thrown weapon damage rolls. This bonus increases by 1 for
       every 4 levels the barbarian has.</p><p>See
       @UUID[Compendium.pf1.class-abilities.Item.isntpKkbAc8v2SuT] for more

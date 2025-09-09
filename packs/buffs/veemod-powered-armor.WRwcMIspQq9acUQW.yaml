@@ -20,8 +20,8 @@ system:
       type: untyped
   description:
     value: >-
-      <p>Grants +10 competence bonus on Perception checks, Low-Light Vision and
-      Darkvision 120 ft. while active as per
+      <p>Grants +[[10]] competence bonus on Perception checks, Low-Light Vision
+      and Darkvision 120 ft. while active as per
       @UUID[Compendium.pf1.technology.Item.eecEg8w7FECEclV5].</p>
   duration:
     end: initiative

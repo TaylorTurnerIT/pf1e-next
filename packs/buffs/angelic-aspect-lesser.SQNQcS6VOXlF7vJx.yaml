@@ -18,6 +18,7 @@ system:
     - target: ac
       text: Bodily contact prevented by Evil summoned creatures.
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
       <p>Grants low-light vision, resistance to acid 5, resistance to cold 5,
       and the benefits of

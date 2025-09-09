@@ -1,0 +1,27 @@
+_id: FxGQVAP3ep7xiAC4
+_key: '!items!FxGQVAP3ep7xiAC4'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: icons/magic/life/cross-worn-green.webp
+name: Delay Poison
+system:
+  ci:
+    - poison
+  description:
+    instructions: >-
+      <p>Set item level to caster level and adjust if used for communal
+      version.</p>
+    value: >-
+      <p>Grants immunity to poison as per
+      @UUID[Compendium.pf1.spells.Item.l7e01shgg8c44zfg].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: '@item.level'
+  level: 3
+  sources:
+    - id: PZO1110
+      pages: '265'
+  subType: spell
+type: buff

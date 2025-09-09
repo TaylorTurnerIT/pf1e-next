@@ -14,10 +14,10 @@ system:
   description:
     value: >-
       <p>The barbarian can take on a more defensive posture. This grants her a
-      +1 dodge bonus to her Armor Class for the duration of her current rage.
-      This bonus increases by 1 for every 4 levels the barbarian has.</p><p>See
-      @UUID[Compendium.pf1.class-abilities.Item.Z0EXCnJBeBUdIb4H] for more
-      details.</p>
+      +[[1]] dodge bonus to her Armor Class for the duration of her current
+      rage. This bonus increases by 1 for every 4 levels the barbarian
+      has.</p><p>See @UUID[Compendium.pf1.class-abilities.Item.Z0EXCnJBeBUdIb4H]
+      for more details.</p>
   level: null
   sources:
     - id: PZO1131

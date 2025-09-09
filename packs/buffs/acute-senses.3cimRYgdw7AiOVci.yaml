@@ -1,0 +1,29 @@
+_id: 3cimRYgdw7AiOVci
+_key: '!items!3cimRYgdw7AiOVci'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/feats/alertness.jpg
+name: Acute Senses
+system:
+  changes:
+    - _id: e62ic0bi
+      formula: min(30, (10 + (floor(@item.level / 8) * 10)))
+      target: skill.per
+      type: enh
+  description:
+    instructions: <p>Set item level to caster level.</p>
+    value: >-
+      <p>You gain a +[[min(30, (10 + (floor(@item.level / 8) * 10)))]]
+      enhancement bonus on Perception checks as per
+      @UUID[Compendium.pf1.spells.Item.f9adpo6szijchpva].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 3
+  sources:
+    - id: PZO1117
+      pages: '205'
+  subType: spell
+type: buff

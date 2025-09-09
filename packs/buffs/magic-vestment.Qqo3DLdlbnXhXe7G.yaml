@@ -13,8 +13,9 @@ system:
       type: enh
   description:
     instructions: >-
-      <p>Disable the buff if the affected armor or shield is removed. If
-      targeting a shield, switch to Shield AC in the Changes tab.</p>
+      <p>Set item level to caster level. Disable the buff if the affected armor
+      or shield is removed. If targeting a shield, switch to Shield AC in the
+      Changes tab.</p>
     value: >-
       <p>Grants an enhancement bonus of +[[min(5, floor(@item.level / 4))]] to
       your armor class or shield ac as per

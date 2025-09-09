@@ -17,8 +17,8 @@ system:
       type: untyped
   description:
     value: >-
-      <p>Grants +6 resistance to saves and +2 to Caster Level checks as long as
-      someone is trapped inside the Kimono as per
+      <p>Grants +[[6]] resistance to saves and +[[2]] to Caster Level checks as
+      long as someone is trapped inside the Kimono as per
       @UUID[Compendium.pf1.buffs.Item.Cl3NcY8raqcmeP7x].</p>
   duration:
     end: initiative

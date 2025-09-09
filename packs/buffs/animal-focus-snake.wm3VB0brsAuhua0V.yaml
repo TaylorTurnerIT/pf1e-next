@@ -2,7 +2,7 @@ _id: wm3VB0brsAuhua0V
 _key: '!items!wm3VB0brsAuhua0V'
 _stats:
   coreVersion: '13.347'
-folder: iM5HtAkxjhXNsbXW
+folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/skills/green_21.jpg
 name: Animal Focus (Snake)
 system:
@@ -14,9 +14,10 @@ system:
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-
-      <p>The creature gains a +2 bonus on attack rolls when making attacks of
-      opportunity and a +2 dodge bonus to AC against attacks of opportunity.
-      These bonuses increase to +4 at 8th level and +6 at 15th level as per
+      <p>The creature gains a +[[2 + floor((@item.level - 1) / 7) * 2]] bonus on
+      attack rolls when making attacks of opportunity and a +[[2 +
+      floor((@item.level - 1) / 7) * 2]] dodge bonus to AC against attacks of
+      opportunity as per
       @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
   duration:
     end: initiative

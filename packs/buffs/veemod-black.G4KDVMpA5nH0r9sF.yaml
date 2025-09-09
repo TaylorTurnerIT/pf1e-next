@@ -13,7 +13,7 @@ system:
       type: competence
   description:
     value: >-
-      <p>Grants +2 competence bonus on Perception checks while active as per
+      <p>Grants +[[2]] competence bonus on Perception checks while active as per
       @UUID[Compendium.pf1.technology.Item.0BtaS9u6bxDBaKhH] with
       @UUID[Compendium.pf1.technology.Item.jhIfmOlvPbwZwCq1].</p>
   duration:

@@ -2,7 +2,7 @@ _id: 9LKumYEPIbzb1dQB
 _key: '!items!9LKumYEPIbzb1dQB'
 _stats:
   coreVersion: '13.347'
-folder: iM5HtAkxjhXNsbXW
+folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/skills/green_13.jpg
 name: Animal Focus (Stag)
 system:
@@ -14,9 +14,10 @@ system:
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-
-      <p>The creature gains a 5-foot enhancement bonus to its base land speed.
-      This bonus increases to 10 feet at 8th level and 20 feet at 15th
-      level@UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
+      <p>The creature gains a [[5 * (1 + gte(@item.level, 8) +
+      if(gte(@item.level, 15), 2))]]-foot enhancement bonus to its base land
+      speed as per
+      @UUID[Compendium.pf1.class-abilities.Item.4r83TfLHXrRmXtIn].</p>
   duration:
     end: initiative
     units: minute

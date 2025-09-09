@@ -13,12 +13,12 @@ system:
       formula: '30'
       operator: set
       target: flySpeed
-      type: racial
+      type: untyped
     - _id: bY3gH8qW
       formula: '60'
       operator: set
       target: sensedv
-      type: racial
+      type: untyped
   contextNotes:
     - target: ac
       text: +[[2]] Deflection vs Evil creatures.
@@ -33,7 +33,9 @@ system:
         Your natural attacks and any weapons you wield count as Good-aligned for
         the purposes of overcoming damage reduction.
   description:
-    instructions: <p>Set alignment traits of your weapons to good.</p>
+    instructions: >-
+      <p>Set item level to caster level and alignment traits of your weapons to
+      good.</p>
     value: >-
       <p>Grants low-light vision, darkvision of 60 feet, resistance to acid 10,
       resistance to cold 10, DR 5/evil, and fly speed of 30 feet with average

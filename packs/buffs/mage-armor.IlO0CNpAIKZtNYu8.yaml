@@ -1,7 +1,7 @@
 _id: IlO0CNpAIKZtNYu8
 _key: '!items!IlO0CNpAIKZtNYu8'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp
 name: Mage Armor
@@ -11,10 +11,15 @@ system:
       formula: '4'
       target: aac
       type: base
+  contextNotes:
+    - target: ac
+      text: +[[4]] against incorporeal touch attacks.
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants +4 armor bonus to AC which also apply against incorporeal as per
-      @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh] spell.</p>
+      <p>Grants +[[4]] armor bonus to AC which also applies against incorporeal
+      touch attacks as per
+      @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh].</p>
   duration:
     end: initiative
     units: hour

@@ -36,8 +36,8 @@ system:
         that requires patience or concentration while raging.
   description:
     value: >-
-      <p>Gain +4 morale bonus to Strength and Constitution, +2 morale bonus to
-      Will saves, and -2 penalty to Armor Class as per
+      <p>Gain +[[4]] morale bonus to Strength and Constitution, +[[2]] morale
+      bonus to Will saves, and -2 penalty to Armor Class as per
       @UUID[Compendium.pf1.class-abilities.WSqWT9ZIshtC5vlV].</p>
   duration:
     end: initiative

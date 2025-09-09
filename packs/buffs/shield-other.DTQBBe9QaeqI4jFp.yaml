@@ -18,8 +18,8 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants +1 deflection bonus to AC and a +1 resistance bonus on saves as
-      per @UUID[Compendium.pf1.spells.Item.menqakfoa1ftvi3f].</p>
+      <p>Grants +[[1]] deflection bonus to AC and a +[[1]] resistance bonus on
+      saves as per @UUID[Compendium.pf1.spells.Item.menqakfoa1ftvi3f].</p>
   duration:
     end: initiative
     units: hour

@@ -17,7 +17,7 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>You gain a +1 sacred bonus on attack rolls and saves against fear
+      <p>You gain a +[[1]] sacred bonus on attack rolls and saves against fear
       effects, plus [[@item.level]] temporary hit point as per
       @UUID[Compendium.pf1.spells.Item.8wspht4k8tiugz6u].</p>
   duration:

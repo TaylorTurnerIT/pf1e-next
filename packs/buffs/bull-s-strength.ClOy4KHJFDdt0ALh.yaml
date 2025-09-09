@@ -1,7 +1,7 @@
 _id: ClOy4KHJFDdt0ALh
 _key: '!items!ClOy4KHJFDdt0ALh'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/creatures/mammals/bull-horns-eyes-glowin-orange.webp
 name: Bull's Strength
@@ -12,9 +12,10 @@ system:
       target: str
       type: enh
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>The subject has a +4 enhancement bonus to Strength as per
-      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu] spell.</p>
+      <p>The subject has a +[[4]] enhancement bonus to Strength as per
+      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu].</p>
   duration:
     end: initiative
     units: minute

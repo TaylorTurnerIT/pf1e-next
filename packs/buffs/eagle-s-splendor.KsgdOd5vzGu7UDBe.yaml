@@ -1,7 +1,7 @@
 _id: KsgdOd5vzGu7UDBe
 _key: '!items!KsgdOd5vzGu7UDBe'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/creatures/birds/corvid-flying-wings-purple.webp
 name: Eagle's Splendor
@@ -12,8 +12,9 @@ system:
       target: cha
       type: enh
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>The subject has a +4 enhancement bonus to Charisma as per
+      <p>The subject has a +[[4]] enhancement bonus to Charisma as per
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev] spell.</p>
   duration:
     end: initiative

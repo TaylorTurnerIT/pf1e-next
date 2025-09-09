@@ -18,7 +18,7 @@ system:
         Plain Sight} as ranger in his favored terrain.
   description:
     value: >-
-      <p>+10 competence bonus on Stealth checks as per
+      <p>+[[10]] competence bonus on Stealth checks as per
       @UUID[Compendium.pf1.technology.Item.Nnrom1FPNcjBJRK8].</p>
   duration:
     end: initiative

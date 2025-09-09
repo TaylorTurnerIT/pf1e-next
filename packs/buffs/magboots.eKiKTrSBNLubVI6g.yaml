@@ -11,7 +11,7 @@ system:
       text: +[[10]] circumstance bonus while climbing scaling metal surfaces.
   description:
     value: >-
-      <p>+10 circumstance bonus while climbing metal surfaces as per
+      <p>+[[10]] circumstance bonus while climbing metal surfaces as per
       @UUID[Compendium.pf1.technology.Item.nK3XfCurRf9nRZiD].</p>
   duration:
     end: initiative

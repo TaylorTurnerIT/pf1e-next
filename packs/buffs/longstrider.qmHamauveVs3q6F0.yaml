@@ -14,7 +14,7 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants +10 foot enhancement bonus to your base speed as per
+      <p>Grants +[[10]] foot enhancement bonus to your base speed as per
       @UUID[Compendium.pf1.spells.Item.hosf489xyoexmp57].</p>
   duration:
     end: initiative

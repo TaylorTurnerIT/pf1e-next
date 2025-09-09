@@ -1,7 +1,7 @@
 _id: dVqLY99ECYnLeoB5
 _key: '!items!dVqLY99ECYnLeoB5'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: abSp08elNrsecBYc
 img: icons/creatures/abilities/cougar-roar-rush-orange.webp
 name: Cat's Grace
@@ -12,8 +12,9 @@ system:
       target: dex
       type: enh
   description:
+    instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>The subject has a +4 enhancement bonus to Dexterity as per
+      <p>The subject has a +[[4]] enhancement bonus to Dexterity as per
       @UUID[Compendium.pf1.spells.Item.ns8jbp0ilbvbvuif] spell.</p>
   duration:
     end: initiative

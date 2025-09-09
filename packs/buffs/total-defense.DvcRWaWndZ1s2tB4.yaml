@@ -12,11 +12,11 @@ system:
       type: dodge
   description:
     value: >-
-      <p>You can defend yourself as a standard action. You get a +4 dodge bonus
-      to your AC for 1 round. Your AC improves at the start of this action. You
-      can’t combine total defense with fighting defensively or with the benefit
-      of the Combat Expertise feat. You can’t make attacks of opportunity while
-      using total defense.</p>
+      <p>You can defend yourself as a standard action. You get a +[[4]] dodge
+      bonus to your AC for 1 round. Your AC improves at the start of this
+      action. You can’t combine total defense with fighting defensively or with
+      the benefit of the Combat Expertise feat. You can’t make attacks of
+      opportunity while using total defense.</p>
   duration:
     end: turnStart
     units: round

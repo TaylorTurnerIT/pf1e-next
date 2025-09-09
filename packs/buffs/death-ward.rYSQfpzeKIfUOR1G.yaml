@@ -16,10 +16,10 @@ system:
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
-      <p>Grants +4 morale bonus on saves against all death spells and magical
-      death effects. You are granted a save to negate such effects even if one
-      is not normally allowed. You are immune to energy drain and any negative
-      energy effects, including channeled negative energy as per
+      <p>Grants +[[4]] morale bonus on saves against all death spells and
+      magical death effects. You are granted a save to negate such effects even
+      if one is not normally allowed. You are immune to energy drain and any
+      negative energy effects, including channeled negative energy as per
       @UUID[Compendium.pf1.spells.Item.e0rlki4hwu76l5ya].</p>
   di:
     - negative
