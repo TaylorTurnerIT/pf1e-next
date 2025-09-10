@@ -1,5 +1,31 @@
 import { BOOLEAN_OPERATOR, CheckboxFilter } from "./checkbox.mjs";
 
+/**
+ * Simplification of {@link pf1.registry.Source} Registry entry for {@link SourceFilter} with added data.
+ */
+class SourceEntry {
+  /** @type {string} */
+  id;
+  get key() {
+    return this.id;
+  }
+
+  /** @type {string} */
+  label;
+
+  /** @type {number} */
+  count = 0;
+
+  get hidden() {
+    return this.count === 0;
+  }
+
+  constructor(id, label) {
+    this.id = id;
+    this.label = label || id;
+  }
+}
+
 export class PackFilter extends CheckboxFilter {
   static label = "PF1.Compendium";
   static indexField = "__pack";
@@ -46,29 +72,6 @@ export class SourceFilter extends CheckboxFilter {
 
   /** @override */
   prepareChoices() {
-    class SourceEntry {
-      /** @type {string} */
-      id;
-      get key() {
-        return this.id;
-      }
-
-      /** @type {string} */
-      label;
-
-      /** @type {number} */
-      count = 0;
-
-      get hidden() {
-        return this.count === 0;
-      }
-
-      constructor(id, label) {
-        this.id = id;
-        this.label = label || id;
-      }
-    }
-
     /** @type {SourceEntry[]} */
     const registrySources = pf1.registry.sources.map((source) => new SourceEntry(source.id, source.name));
     const collection = new foundry.utils.Collection(registrySources.map((choice) => [choice.key, choice]));
