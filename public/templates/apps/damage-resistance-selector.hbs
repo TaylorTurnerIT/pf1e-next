@@ -16,7 +16,7 @@
     </tr>
     </thead>
     <tbody>
-      <datalist id="resistance-options">
+      <datalist id="{{@root.uniqueId}}-{{#if @root.isDR}}dr{{else}}er{{/if}}-resistance-options">
         {{#each @root.damages}}
           <option value="{{@key}}">{{this}}</option>
         {{/each}}
@@ -49,10 +49,10 @@
               <li class="info" inert>{{localize "PF1.Application.DamageResistanceSelector.NoResistanceEntries"}}</li>
             {{/each}}
           </ul>
-          <input type="text" list="resistance-options" class="resistance-list" data-index="dr" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+          <input type="text" list="{{@root.uniqueId}}-{{#if @root.isDR}}dr{{else}}er{{/if}}-resistance-options" class="resistance-list" data-index="dr" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
         {{else}}
         <div class="resistance-input-container">
-          <input type="text" list="resistance-options" class="resistance-list" value="{{type}}" data-index="er" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
+          <input type="text" list="{{@root.uniqueId}}-{{#if @root.isDR}}dr{{else}}er{{/if}}-resistance-options" class="resistance-list" value="{{type}}" data-index="er" name="{{@index}}-resistance" placeholder="{{localize "PF1.Application.DamageResistanceSelector.ResistancePlaceholder"}}">
           {{#if name.custom}}
             <i class="fa-solid fa-asterisk"></i>
           {{/if}}

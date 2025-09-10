@@ -126,6 +126,25 @@ export class DamageResistanceSelector extends AbstractListSelector {
   /* -------------------------------------------- */
 
   /**
+   * @inheritdoc
+   */
+  _preSyncPartState(partId, newElement, priorElement, state) {
+    super._preSyncPartState(partId, newElement, priorElement, state);
+
+    // Preserve cursor position if valid input is focused
+    if (partId === "form") {
+      // Focused input selector
+      const focus = priorElement.querySelector("input:focus");
+      if (focus?.name) state.cursorInput = `${focus.tagName}[name="${focus.name}"]`;
+
+      if (state.cursorInput) {
+        // Caret position within the focused field
+        state.cursorPos = focus.selectionStart;
+      }
+    }
+  }
+
+  /**
    * @inheritDoc
    * @protected
    */
@@ -134,6 +153,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (partId === "form") {
       rv.damages = this.damages;
       rv.isDR = this.isDR;
+      rv.uniquId = this.document.uuid.replaceAll(".", "-");
 
       if (!this.isDR) {
         rv.entries = this.entries.map((e) => {
@@ -146,6 +166,23 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     return rv;
+  }
+
+  /**
+   * @inheritDoc
+   */
+  _syncPartState(partId, newElement, priorElement, state) {
+    super._syncPartState(partId, newElement, priorElement, state);
+
+    // Restore cursor position if we have it saved
+    if (partId === "form" && state.cursorInput) {
+      const input = newElement.querySelector(state.cursorInput);
+
+      if (input) {
+        input.setSelectionRange(state.cursorPos, state.cursorPos);
+        input.focus();
+      }
+    }
   }
 
   /* -------------------------------------------- */
@@ -241,7 +278,6 @@ export class DamageResistanceSelector extends AbstractListSelector {
       });
 
       input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
-      input.addEventListener("pointerleave", this._processTypeInput.bind(this), { signal: this.#controller.signal });
     }
   }
 
@@ -294,6 +330,12 @@ export class DamageResistanceSelector extends AbstractListSelector {
     target.value = ""; // Clear the input after adding
   }
 
+  /**
+   * Processes the input for damage resistance types.
+   *
+   * @param {Event} event
+   * @returns {void}
+   */
   _processTypeInput(event) {
     const target = event.target;
     const value = target.value.trim();
@@ -317,18 +359,19 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * The event handler for active keystrokes on the input field.
    *
    * @internal
-   * @param {Event} event         The originating keydown event
+   * @param {InputEvent} event         The originating keydown event
    * @returns {void}
    */
   _onActiveResistanceInput(event) {
     if (!this.isEditable) return;
     if (event.isComposing) return;
+
+    /** @type {HTMLInputElement} */
     const target = event.target;
 
     switch (event.key) {
       case "Enter":
         event.preventDefault();
-        event.stopPropagation();
         this._processTypeInput(event);
         break;
       case "Backspace": {
@@ -421,7 +464,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const tr = target.closest("tr.resistance");
     const index = parseInt(tr.dataset.index);
     const index2 = target.dataset.index;
+    if (!index2) return;
+
     const value = target.value;
+    if (index2 !== "formula" && (!value || this.entries[index].types.includes(value))) {
+      // While the data was already set previously, no render was made to update the
+      // display of the custom marker
+      if (index2 === "er" && value !== this.entries[index].type) this.render();
+      return;
+    }
 
     // Process the value into the types array or assign to an entry property
     switch (index2) {
