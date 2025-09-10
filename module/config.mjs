@@ -1317,6 +1317,13 @@ export const consumableTypes = /** @type {const} */ ({
   misc: "PF1.Misc",
 });
 
+export const consumableFormulas = /** @type {const} */ ({
+  potion: "50 * max(0.5, @sl) * @cl + @materials",
+  scroll: "25 * max(0.5, @sl) * @cl + @materials",
+  wand: "750 * max(0.5, @sl) * @cl + (@materials * @uses)",
+  spell: "@sl ^ 2 * 10",
+});
+
 export const attackTypes = /** @type {const} */ ({
   weapon: "PF1.Subtypes.Item.attack.weapon.Single",
   natural: "PF1.Subtypes.Item.attack.natural.Single",

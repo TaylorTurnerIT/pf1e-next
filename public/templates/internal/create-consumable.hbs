@@ -18,4 +18,8 @@
   {{! Unidentified Name }}
   {{formGroup fields.unidentifiedName name="unidentifiedName" label="PF1.UnidentifiedName" placeholder=(localize "PF1.CreateItemNamePlaceholder") localize=true}}
   {{/if}}
+
+  {{formGroup fields.materialPrice name="materialPrice" label="PF1.SpellComponents.Type.material.Value" localize=true readonly=true}}
+
+  {{formGroup fields.material name="material" label="PF1.SpellComponents.Type.material.Label" localize=true readonly=true}}
 </form>

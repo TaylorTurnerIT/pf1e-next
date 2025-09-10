@@ -60,6 +60,11 @@ type AbilityActivationTypes = keyof typeof pf1.config.abilityActivationTypes;
  */
 type AbilityActivationTypesUnchained = keyof typeof pf1.config.abilityActivationTypes_unchained;
 
+/**
+ * Consumable types IDs
+ */
+type ConsumableTypes = keyof typeof pf1.config.consumableTypes;
+
 declare module "./config.mjs" {
   type TokenSize = {
     /**

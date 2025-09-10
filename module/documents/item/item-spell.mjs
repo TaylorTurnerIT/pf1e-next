@@ -541,6 +541,34 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /**
+   * Get the price of a consumable given the spell level and caster level.
+   *
+   * @param {object} origData - Spell item data.
+   * @param {ConsumableTypes} type - Consumable type.
+   * @returns {number | undefined}
+   */
+  static getConsumablePrice(origData, type) {
+    const value = 0;
+    const [minLevel, minCl] = this.getMinimumCasterLevelBySpellData(origData);
+    const sl = origData.sl ?? minLevel ?? 1;
+    const cl = origData.cl ?? minCl ?? 1;
+    const materialPrice = origData.system.materials?.gpValue ?? 0;
+
+    switch (type) {
+      case "potion":
+        return 50 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice;
+      case "scroll":
+        return 25 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice;
+      case "wand":
+        return 750 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice * 50;
+      case "spell":
+        return Math.max(5, Math.pow(sl, 2) * 10);
+      default:
+        return;
+    }
+  }
+
+  /**
    * Convert spell into a consumable item.
    *
    * @param {object} origData - Spell item data
@@ -796,6 +824,13 @@ export class ItemSpellPF extends ItemPF {
             spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
             identified: new fields.BooleanField({ initial: actor?.type === "character" }),
             unidentifiedName: new fields.StringField(),
+            materialPrice: new fields.NumberField({
+              min: 0,
+              initial: itemData.system.materials?.gpValue ?? 0,
+            }),
+            material: new fields.StringField({
+              initial: itemData.system.materials?.value || game.i18n.localize("PF1.NonApplicable"),
+            }),
           },
           // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
           isNPC: actor?.type === "npc",
@@ -804,6 +839,47 @@ export class ItemSpellPF extends ItemPF {
       itemData,
       buttons,
       close: () => null,
+      render: (event, dialog) => {
+        /** @type {HTMLFormElement | undefined} */
+        const form = dialog.element.querySelector("form");
+        const formFooter = form?.querySelector(".form-footer");
+        /** @type {HTMLButtonElement[] | undefined} */
+        const buttons = formFooter?.querySelectorAll(".form-footer button");
+        /** @type {HTMLDivElement} */
+        const costDiv = document.createElement("div");
+        costDiv.classList.add("flexrow", "consumable-cost-container");
+        formFooter?.prepend(costDiv);
+
+        const updatePrices = () => {
+          const inputSL = form?.querySelector("input[name=sl]")?.value ?? 1;
+          const inputCL = form?.querySelector("input[name=cl]")?.value ?? 1;
+
+          for (const button of buttons) {
+            /** @type {HTMLHeadingElement} */
+            let priceHeader = costDiv.querySelector(`h4.${button.dataset.action}`);
+            if (!priceHeader) {
+              priceHeader = document.createElement("h4");
+              priceHeader.classList.add(button.dataset.action, "cost");
+              priceHeader.dataset.tooltip = pf1.config.consumableFormulas[button.dataset.action];
+              costDiv.append(priceHeader);
+            }
+
+            let priceDetail = priceHeader.querySelector(".price-detail");
+            if (!priceDetail) {
+              priceDetail = document.createElement("span");
+              priceDetail.classList.add("price-detail", "value");
+              priceHeader.append(priceDetail);
+            }
+
+            priceDetail.innerHTML = game.i18n.format("PF1.Currency.Inline.gp", {
+              value: this.getConsumablePrice({ ...itemData, sl: inputSL, cl: inputCL }, button.dataset.action),
+            });
+          }
+        };
+
+        updatePrices();
+        dialog.element.addEventListener("change", () => updatePrices());
+      },
     });
   }
 
