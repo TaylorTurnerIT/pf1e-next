@@ -1,0 +1,877 @@
+import { ActionUseAttack } from "../action-use/action-use.mjs";
+import { RollPF } from "@dice/roll.mjs";
+import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
+
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #resolvers = Promise.withResolvers();
+
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  /** @type {AbortController} */
+  #controller;
+
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "action-dialog-{id}",
+    classes: ["pf1-v2", "action-dialog", "standard-form"],
+    window: {
+      icon: "ra ra-crossed-swords",
+    },
+    position: {
+      width: 520,
+    },
+    form: {
+      closeOnSubmit: true,
+      submitOnChange: false,
+    },
+    actions: {
+      singleAttack: this._onResolveAttack,
+      fullAttack: this._onResolveAttack,
+      openAmmoSelect: this._onOpenAmmoMenu,
+      selectAmmo: this._onSelectAmmo,
+      setDefaultAmmo: this._onSetDefaultAmmo,
+      setAllAmmo: this._onSetAllAmmo,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      template: "systems/pf1/templates/apps/action-dialog.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
+
+  /**
+   * @override
+   * @param {object} options - Application options
+   * @param {pf1.actionUse.ActionUse} options.actionUse - Action Use instance
+   * @param {object} _oldOptions - @deprecated
+   */
+  constructor(options, _oldOptions) {
+    if (_oldOptions) {
+      foundry.utils.logCompatibilityWarning("AttackDialog parameters have changed for AppV2 compatibility.", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      _oldOptions.actionUse = options;
+      options = _oldOptions;
+    }
+
+    super(options);
+
+    this._initializeData();
+  }
+
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = options.actionUse.action.uuid.replaceAll(".", "-");
+
+    return options;
+  }
+
+  get title() {
+    const action = this.action,
+      item = action.item,
+      actor = action.actor;
+
+    if (actor) return `${action.name} (${item.name}) – ${actor.name}`;
+    return `${action.name} (${item.name})`;
+  }
+
+  /** @type {SharedActionData} */
+  get shared() {
+    return this.actionUse.shared;
+  }
+
+  /** @type {pf1.actionUse.ActionUse} */
+  get actionUse() {
+    return this.options.actionUse;
+  }
+
+  /** @type {pf1.components.ItemAction} */
+  get action() {
+    return this.actionUse.action;
+  }
+
+  /**  @type {ItemPF|undefined} */
+  get item() {
+    return this.actionUse.item;
+  }
+
+  /** @type {ActorPF} */
+  get actor() {
+    return this.actionUse.actor;
+  }
+
+  get object() {
+    foundry.utils.logCompatibilityWarning("AttackDialog#object is deprecated in favor of AttackDialog#action", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.action;
+  }
+
+  /** @type {ActionUseAttack[]} */
+  get attacks() {
+    return this.shared.attacks;
+  }
+
+  /**
+   * Initialize data to
+   */
+  _initializeData() {
+    const action = this.action;
+    const item = this.item;
+    const shared = this.shared;
+
+    this.useOptions = shared.useOptions ?? {};
+
+    Object.defineProperties(this, {
+      rollData: {
+        value: shared.rollData,
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      },
+      base: {
+        value: Object.create(null),
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      },
+      conditionals: {
+        value: Object.create(null),
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      },
+      attributes: {
+        value: Object.create(null),
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      },
+      ammoUsage: {
+        value: Object.create(null),
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      },
+    });
+
+    this.base.cl = this.rollData.cl ?? 0;
+    this.base.sl = this.rollData.sl ?? 0;
+
+    this.initAmmoUsage();
+    this.initAttacks();
+
+    const isNaturalAttack = action.item.subType === "natural",
+      isPrimaryAttack = isNaturalAttack ? action.naturalAttack.primary !== false : true;
+
+    const useOptions = this.useOptions;
+
+    /** @type {Record<string,boolean>} */
+    this.flags = {
+      "power-attack": useOptions.powerAttack ?? false,
+      "primary-attack": useOptions.primaryAttack ?? isPrimaryAttack,
+      "cl-check": useOptions.clCheck ?? item?.system.clCheck === true,
+      "measure-template": useOptions.measureTemplate ?? true,
+      "haste-attack": useOptions.haste ?? false,
+      manyshot: useOptions.manyshot ?? false,
+      "rapid-shot": useOptions.rapidShot ?? false,
+      "point-blank-shot": useOptions.pointBlankShot ?? false,
+      flanking: useOptions.flanking ?? false,
+      highGround: useOptions.highGround ?? false,
+      charge: useOptions.charge ?? false,
+      touch: useOptions.touch ?? action.touch,
+    };
+
+    let damageMult = this.damageMult;
+    if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
+
+    Object.assign(this.attributes, {
+      d20: this.rollData.d20 ?? "",
+      "attack-bonus": "",
+      "damage-bonus": "",
+      "cl-offset": "0",
+      "sl-offset": "0",
+      rollMode: shared.rollMode || game.settings.get("core", "rollMode"),
+      "damage-ability-multiplier": damageMult,
+      "measure-template-count": shared.templateCount,
+      held: useOptions.held || this.rollData.action?.held || this.rollData.item?.held || "1h",
+      skipAttacks: 0,
+    });
+
+    for (const conditional of action.conditionals) {
+      this.conditionals[`conditionals.${conditional.id}`] = {
+        enabled: conditional.default === true,
+        conditional,
+      };
+    }
+
+    if (useOptions.haste) this._toggleExtraAttack("haste-attack", true);
+    if (useOptions.manyshot) this._toggleExtraAttack("manyshot", true);
+    if (useOptions.rapidShot) this._toggleExtraAttack("rapid-shot", true);
+  }
+
+  /** @type {number|null} */
+  get damageMult() {
+    const rollData = this.rollData;
+
+    let damageMult = rollData.action?.ability?.damageMult;
+
+    const isNatural = this.item?.subType === "natural";
+    if (isNatural) {
+      damageMult ??= 1;
+      const isPrimaryAttack = this.flags["primary-attack"];
+      if (!isPrimaryAttack) {
+        damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
+      }
+    }
+
+    return damageMult;
+  }
+
+  /** @override */
+  _prepareContext(_options) {
+    const action = this.action,
+      item = action.item;
+
+    const rollData = this.rollData;
+
+    const hasAttack = action.hasAttack;
+    const hasDamage = action.hasDamage;
+
+    const context = {
+      id: this.id,
+      data: rollData,
+      item,
+      action,
+      config: pf1.config,
+      rollMode: game.settings.get("core", "rollMode"),
+      rollModes: CONFIG.Dice.rollModes,
+      hasAttack,
+      hasDamage,
+      hasDamageAbility: hasDamage && !!action.ability?.damage,
+      hasFlags: hasAttack || hasDamage,
+      isNaturalAttack: item.system.subType === "natural",
+      isWeaponAttack: item.system.subType === "weapon",
+      isRanged: action.isRanged,
+      isThrown: this.action.actionType == "twak",
+      isMelee: !action.isRanged,
+      isMeleeWeaponAttackAction: action.actionType === "mwak",
+      isRangedWeaponAttackAction: action.isRanged && !action.isCombatManeuver,
+      isAttack: item.type === "attack",
+      isWeapon: item.type === "weapon",
+      isSpell: item.type === "spell",
+      isFeat: item.type === "feat",
+      isHealing: action.isHealing,
+      hasTemplate: action.hasTemplate,
+      attacks: this.attacks,
+      flags: this.flags,
+      attributes: this.attributes,
+      conditionals: this.conditionals,
+      usesAmmo: !!this.action.ammo.type,
+      ammo: this.ammoUsage,
+    };
+
+    return context;
+  }
+
+  /** @override */
+  _preparePartContext(partId, context, options) {
+    switch (partId) {
+      case "main":
+        this._prepareMainContext(context, options);
+        break;
+      case "footer":
+        this._prepareFooterContext(context, options);
+        break;
+    }
+
+    return super._preparePartContext(partId, context, options);
+  }
+
+  _prepareMainContext(context, options) {
+    context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
+  }
+
+  static DEFAULT_FULL_ATTACK = true;
+
+  _prepareFooterContext(context, options) {
+    const defaultFull = this.constructor.DEFAULT_FULL_ATTACK ?? true;
+
+    context.buttons = [];
+    if (context.hasAttack) {
+      context.buttons.push(
+        {
+          type: defaultFull ? "button" : "submit",
+          label: "PF1.SingleAttack",
+          action: "singleAttack",
+          class: "use single",
+        },
+        {
+          type: defaultFull ? "submit" : "button",
+          label: "PF1.FullAttack",
+          action: "fullAttack",
+          class: "use full",
+        }
+      );
+    } else {
+      context.buttons.push({
+        type: "submit",
+        label: "PF1.Use",
+        action: "fullAttack",
+        class: "use full",
+      });
+    }
+  }
+
+  /** @override */
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
+    /** @type {HTMLElement} */
+    const html = this.element.querySelector(".window-content");
+
+    /** @type {HTMLElement} */
+    const footer = html.querySelector("footer");
+
+    footer.addEventListener("pointerenter", this._onPointerEnter.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+
+    footer.addEventListener("pointerleave", this._onPointerLeave.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+      capture: true,
+    });
+
+    this.element.addEventListener("click", this._unfocusElements.bind(this), {
+      passive: true,
+      signal: this.#controller?.signal,
+    });
+
+    this.element.addEventListener("toggle", this._onTogglePopover.bind(this), {
+      passive: true,
+      signal: this.#controller?.signal,
+    });
+  }
+
+  /**
+   * Pointer Enter event delegate
+   *
+   * @param {PointerEvent} event
+   */
+  _onPointerEnter(event) {
+    const target = event.target;
+
+    if (target.dataset.action === "singleAttack") {
+      this._visualizeExtraAttacks();
+    }
+  }
+
+  /**
+   * Pointer Leave event delegate
+   *
+   * @param {PointerEvent} event
+   */
+  _onPointerLeave(event) {
+    const target = event.target;
+
+    if (target.dataset.action === "singleAttack") {
+      this._resetExtraAttackVisualization();
+    }
+  }
+
+  /**
+   * @override
+   * @param {object} formConfig
+   * @param {PointerEvent} event
+   */
+  _onChangeForm(formConfig, event) {
+    super._onChangeForm(formConfig, event);
+
+    const target = event.target;
+
+    switch (target.tagName) {
+      case "SELECT": {
+        let value = target.options[target.selectedIndex].value;
+        if (target.dataset.dtype === "Number") value = parseFloat(value);
+        this.attributes[target.name] = value;
+        break;
+      }
+      case "INPUT":
+        if (target.classList.contains("attribute")) {
+          this._onChangeAttribute(event, target);
+        } else if (target.classList.contains("flag")) {
+          this._onToggleFlag(event, target);
+        } else if (target.classList.contains("conditional")) {
+          this._onToggleConditional(event, target);
+        }
+        break;
+    }
+
+    this.render({ parts: ["main"] });
+  }
+
+  /**
+   * Visualize Extra Attacks State
+   *
+   * Dim extra attacks when hovering single attack button
+   *
+   * @param {PointerEvent} event
+   */
+  _visualizeExtraAttacks() {
+    const html = this.element.querySelector(".window-content");
+    const attacksEl = html.querySelector(".attacks");
+    for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
+      const index = parseInt(el.dataset.index);
+
+      el.classList.toggle("disabled", index !== this.attributes.skipAttacks);
+    }
+  }
+
+  /**
+   * Reset Extra Attacks Visualization
+   *
+   * Undim extra attacks when single attack button hover ends
+   */
+  _resetExtraAttackVisualization() {
+    const html = this.element.querySelector(".window-content");
+    const attacksEl = html.querySelector(".attacks");
+    for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
+      const index = parseInt(el.dataset.index);
+
+      if (index > this.attributes.skipAttacks) {
+        el.classList.remove("disabled");
+      }
+    }
+  }
+
+  /**
+   * Toggle Flag
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @param {boolean} render - Re-render after
+   */
+  _onToggleFlag(event, target, render = false) {
+    event.preventDefault();
+
+    this.flags[target.name] = target.checked === true;
+
+    // Add or remove haste, rapid-shot or manyshot attack
+    switch (target.name) {
+      case "haste-attack":
+      case "rapid-shot":
+      case "manyshot":
+        this._toggleExtraAttack(target.name, target.checked);
+        break;
+      case "primary-attack":
+        // Update damage mult to match primary/secondary default
+        this.attributes["damage-ability-multiplier"] = this.damageMult;
+        break;
+    }
+
+    if (render) this.render({ parts: ["main"] });
+  }
+
+  _toggleExtraAttack(type, enabled = true) {
+    if (enabled) {
+      const translationString = {
+        "haste-attack": "PF1.Haste",
+        "rapid-shot": "PF1.RapidShot",
+        manyshot: "PF1.Manyshot",
+      };
+
+      const types = new Set(Object.keys(translationString));
+
+      // Correlate manyshot with the first attack, add place the others after
+      // Final order should always result in manyshot -> rapishot -> haste with this setup
+      let place = 1;
+      switch (type) {
+        case "rapid-shot":
+          types.delete("haste-attack"); // Rapid shot can be in front of haste
+        // eslint-disable-next-line no-fallthrough
+        case "haste-attack":
+          // Push place backwards with haste and rapidshot if other choices are present
+          while (types.has(this.attacks[place]?.type)) place++;
+          break;
+      }
+
+      const attack = new ActionUseAttack(game.i18n.localize(translationString[type]), "", null, {
+        abstract: true,
+        type,
+      });
+      attack.attackBonusTotal = 0;
+      this.attacks.splice(place, 0, attack);
+      this.setAttackAmmo(place, this.action.item.system.ammo?.default);
+    } else {
+      this.attacks.findSplice((o) => o.type === type);
+    }
+  }
+
+  /**
+   * Toggle Conditional
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  _onToggleConditional(event, target) {
+    event.preventDefault();
+
+    this.conditionals[target.name].enabled = target.checked === true;
+
+    this.render({ parts: ["main"] });
+  }
+
+  // TODO: Use only one tracker
+  #activeAmmo;
+  #activeAmmoMenu;
+  /**
+   * Open Ammo Select Menu
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onOpenAmmoMenu(event, target) {
+    event.preventDefault();
+
+    /** @type {HTMLElement} */
+    const menu = target.parentElement.querySelector("ul.ammo-list");
+
+    const isOpen = menu.togglePopover({ source: target });
+
+    // Set popover position if browser doesn't support anchor positioning (e.g. Firefox 147)
+    if (isOpen && !CSS.supports("top", "anchor(bottom)")) {
+      const rect = target.getBoundingClientRect();
+      menu.style.position = "absolute";
+      menu.style.top = `${rect.bottom + globalThis.scrollY}px`;
+      menu.style.left = `${rect.left + globalThis.scrollX}px`;
+    }
+  }
+
+  /**
+   * Unfocus Elements
+   *
+   * This is called by every click to ensure ammo selection is closed.
+   *
+   * @param {PointerEvent} event
+   */
+  _unfocusElements(event) {
+    if (!event.cancelable) return; // Was cancelled
+
+    const target = event.target;
+    const actionButton = target.closest("[data-action]");
+    if (actionButton) return;
+
+    this._onCloseAmmoMenu(event);
+  }
+
+  /**
+   * @private
+   */
+  _onCloseAmmoMenu() {
+    this.#activeAmmoMenu?.togglePopover(false);
+  }
+
+  /**
+   *
+   * @param {ToggleEvent} event
+   */
+  _onTogglePopover(event) {
+    switch (event.newState) {
+      case "open":
+        event.source.classList.add("focus");
+        this.#activeAmmoMenu = event.target;
+        this.#activeAmmo = event.source;
+        event.target.style.cssText += `--width: ${event.target.clientWidth}px`;
+        break;
+      case "closed":
+        this.#activeAmmo?.classList.remove("focus");
+        this.#activeAmmo = null;
+        this.#activeAmmoMenu = null;
+        break;
+    }
+  }
+
+  /**
+   * Select Ammo
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onSelectAmmo(event, target) {
+    event.preventDefault();
+
+    const ammoId = target.closest(".ammo-item[data-ammo-id]").dataset.ammoId;
+    const attackIndex = parseInt(target.closest(".attack[data-index]").dataset.index);
+
+    // Set ammo
+    this.setAttackAmmo(attackIndex, ammoId === "null" ? null : ammoId);
+
+    this.render({ parts: ["main"] }); // Unnecessary?
+  }
+
+  /**
+   * Ammo Control
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSetDefaultAmmo(event, target) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    const ammoId = target.closest(".ammo-item[data-ammo-id]").dataset.ammoId;
+
+    if (ammoId === "null") {
+      if (this.item.system.ammo?.default) {
+        await this.item.update({ "system.ammo.-=default": null });
+        if (this.item.system.ammo?.default) return; // Failed to set ammo
+      }
+    } else {
+      if (this.item.system.ammo?.default !== ammoId) {
+        await this.item.update({ "system.ammo.default": ammoId });
+        if (this.item.system.ammo?.default !== ammoId) return; // Failed to set ammo
+      }
+    }
+
+    const ammoList = target.closest(".ammo-list");
+
+    // Apply CSS class, since we can't do a render in here and keep the dropdown menu open
+    for (const o of ammoList.querySelectorAll(".ammo-item")) {
+      o.classList.remove("default");
+    }
+
+    const ammoItem = target.closest(".ammo-item");
+    if (ammoId !== "null") ammoItem.classList.add("default");
+
+    /** @type {ItemPF} */
+    const ammo = this.actor.items.get(ammoId);
+    if (ammo)
+      ui.notifications.success("PF1.Application.ActionUse.SetDefaultAmmo", {
+        format: { ammo: ammo.name, item: this.item.name },
+      });
+    else {
+      ui.notifications.success("PF1.Application.ActionUse.ClearDefaultAmmo", { format: { item: this.item.name } });
+    }
+  }
+
+  /**
+   * Ammo Control
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSetAllAmmo(event, target) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const ammoId = target.closest(".ammo-item[data-ammo-id]").dataset.ammoId;
+
+    for (let atkIndex = 0; atkIndex < this.attacks.length; atkIndex++) {
+      this.setAttackAmmo(atkIndex, ammoId);
+    }
+
+    /** @type {ItemPF} */
+    const ammo = this.actor.items.get(ammoId);
+    ui.notifications.success("PF1.Application.ActionUse.SetAllAmmo", {
+      format: { ammo: ammo?.name || game.i18n.localize("PF1.Application.ActionUse.NoAmmo") },
+    });
+
+    this.render({ parts: ["main"] });
+  }
+
+  /**
+   * Change Attribute
+   *
+   * @todo Relabel
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  _onChangeAttribute(event, target) {
+    event.preventDefault();
+
+    this.attributes[target.name] = target.value;
+
+    // Also change roll data, if appropriate
+    switch (target.name) {
+      case "cl-offset":
+        this.rollData.cl = this.base.cl + parseInt(target.value);
+        break;
+      case "sl-offset":
+        this.rollData.sl = this.base.sl + parseInt(target.value);
+        break;
+      case "damage-ability-multiplier":
+        foundry.utils.setProperty(this.rollData, "action.ability.damageMult", target.value);
+        break;
+      case "held":
+        foundry.utils.setProperty(this.rollData, "action.held", target.value);
+        break;
+    }
+
+    this.render({ parts: ["main"] });
+  }
+
+  initAttacks() {
+    for (const atk of this.attacks) {
+      atk.attackBonusTotal =
+        RollPF.safeRollSync(atk.attackBonus, this.rollData, undefined, undefined, { minimize: true }).total ?? 0;
+    }
+
+    // Set ammo usage; this resets the attack ammo association
+    if (this.action.ammo.type) {
+      const defaultAmmoId = this.action.item.system.ammo?.default;
+      for (let a = 0; a < this.attacks.length; a++) {
+        const ammoId = a.ammo?.id ?? defaultAmmoId;
+        this.setAttackAmmo(a, ammoId);
+      }
+    }
+  }
+
+  // Initializes ammo usage, which helps avoid being able to overuse ammo
+  initAmmoUsage() {
+    // Init usage record
+    for (const ammoData of this.actionUse.getAmmo()) {
+      ammoData.used = 0;
+      this.ammoUsage[ammoData.id] = ammoData;
+    }
+
+    const ammoCost = this.action.ammo.cost ?? 1;
+
+    // Init actual usage
+    for (const atk of this.attacks) {
+      if (atk.ammo) {
+        const ammoUsage = this.ammoUsage[atk.ammo.id];
+        if (ammoUsage.abundant) continue;
+        ammoUsage.used += ammoCost;
+      }
+    }
+  }
+
+  /**
+   * Set ammo type attack at index
+   *
+   * @param {number} attackIndex
+   * @param {string} ammoId
+   */
+  setAttackAmmo(attackIndex, ammoId = null) {
+    if (!this.action.ammo.type) return;
+
+    // Check if ammo exists
+    if (!this.ammoUsage[ammoId]) ammoId = null;
+
+    const ammoCost = this.action.ammo.cost ?? 1;
+
+    const atk = this.attacks[attackIndex];
+
+    const oldAbundant = this.action.actor?.items.get(atk.ammo?.id)?.system.abundant ?? false;
+    const abundant = this.action.actor?.items.get(ammoId)?.system.abundant ?? false;
+
+    // Remove old ammo usage
+    if (!oldAbundant && atk.ammo) this.ammoUsage[atk.ammo.id].used -= ammoCost;
+
+    // Don't allow overuse
+    if (ammoId && !abundant) {
+      const newUsage = this.ammoUsage[ammoId].used + ammoCost;
+      // TODO: Print warning about not enough ammo
+      if (newUsage > this.ammoUsage[ammoId].quantity) ammoId = null;
+    }
+
+    /// Set or clear selected ammo
+    atk.ammo = this.actionUse.getAmmo().find((o) => o.id === ammoId) ?? null;
+    if (!atk.ammo) return;
+
+    // Add to ammo usage tracker
+    if (!abundant) this.ammoUsage[ammoId].used += ammoCost;
+  }
+
+  /**
+   * Resolve Attack
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onResolveAttack(event, target) {
+    event.preventDefault();
+
+    const fullAttack = target.dataset.action === "fullAttack";
+
+    const form = new foundry.applications.ux.FormDataExtended(this.element).object;
+    form.fullAttack = fullAttack;
+
+    this.#resolvers.resolve(form);
+
+    this.close();
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+
+    this.#resolvers.resolve(null);
+  }
+
+  /**
+   * @deprecated
+   * @returns {Promise<AttackDialogResult|null>} - Attack configuration object or null if rejected
+   */
+  show() {
+    foundry.utils.logCompatibilityWarning(
+      "AttackDialog#show() is deprecated in favor of AttackDialog#promise, AttackDialog.wait(), and standard AppV2 features.",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    this.render(true);
+
+    return this.promise;
+  }
+
+  /**
+   * Initialize application and wait for its result.
+   *
+   * This simply initializes the application with provided options, renders it and returns `app.promise`
+   *
+   * @param {pf1.actionUse.ActionUse} actionUse - Action Use instance
+   * @param {object} [options] - Application options
+   * @returns {Promise<object|void>} - Resolved configuration, or void if cancelled.
+   */
+  static wait(actionUse, options = {}) {
+    options.actionUse = actionUse;
+    const app = new this(options);
+    app.render({ force: true, focus: true });
+    return app.promise;
+  }
+}

@@ -370,9 +370,28 @@ Hooks.once("init", function () {
     },
   });
 
+  markDeprecations();
+
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
 });
+
+function markDeprecations() {
+  Object.defineProperties(pf1.applications, {
+    AttackDialog: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.applications.AttackDialog is deprecated in favor of pf1.applications.ActionDialog",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return this.ActionDialog;
+      },
+    },
+  });
+}
 
 /**
  * Prepare pack related data.

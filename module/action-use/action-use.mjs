@@ -1,7 +1,7 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-/** @import { AttackDialogResult } from "@app/attack-dialog.mjs" */
+/** @import { ActionDialogResult } from "@root/applications/action-dialog.mjs" */
 
 /**
  * Error states for when an item does not meet the requirements for an attack.
@@ -174,12 +174,10 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<AttackDialogResult|null>} - Attack dialog result or null if cancelled.
+   * @returns {Promise<ActionDialogResult|null>} - Attack dialog result or null if cancelled.
    */
-  createAttackDialog() {
-    const app = new pf1.applications.AttackDialog(this);
-    app.render(true);
-    return app.promise;
+  async promptUse() {
+    return pf1.applications.ActionDialog.wait(this);
   }
 
   /**
@@ -348,7 +346,7 @@ export class ActionUse {
   /**
    * Generates attacks for an item's action.
    *
-   * @param {boolean} [forceFullAttack=false] - Generate full attack data, e.g. as base data for an {@link AttackDialog}
+   * @param {boolean} [forceFullAttack=false] - Generate full attack data, e.g. as base data for an {@link ActionDialog}
    * @returns {AttackData[]} The generated default attacks.
    */
   generateAttacks(forceFullAttack = false) {
@@ -1770,7 +1768,7 @@ export class ActionUse {
     let form;
     // Show attack dialog, if appropriate
     if (!skipDialog) {
-      form = await this.createAttackDialog();
+      form = await this.promptUse();
       // Stop if result is not an object (i.e. when closed is clicked on the dialog)
       if (!form) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);

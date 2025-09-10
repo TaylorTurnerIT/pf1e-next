@@ -3110,7 +3110,11 @@
       "ActionUse": {
         "PlacingTemplateXOfY": "Placing template {current} of {total}. Shift-click to end placement.",
         "TemplatePlacementAborted": "Template placement aborted. Action was cancelled.",
-        "TemplatePlacementCountIsZeroOrNegative": "Template placement count is zero or negative. Action was cancelled."
+        "TemplatePlacementCountIsZeroOrNegative": "Template placement count is zero or negative. Action was cancelled.",
+        "NoAmmo": "Nothing",
+        "SetAllAmmo": "All attacks set to use {ammo}",
+        "SetDefaultAmmo": "Default ammunition set to {ammo} for {item}",
+        "ClearDefaultAmmo": "Default ammunition cleared from {item}"
       },
       "Damage": {
         "Instances": "Instances",

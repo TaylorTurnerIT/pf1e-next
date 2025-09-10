@@ -2,8 +2,16 @@ import { AttackAmmo } from "../action-use/action-use.mjs";
 
 export {};
 
-export module "./attack-dialog.mjs" {
-  type AttackDialogResult = {
+export module "./action-dialog.mjs" {
+  interface ActionDialog {
+    attributes: Record<string, string>;
+    base: object;
+    conditionals: object;
+    ammoUsage: Record<string, AttackAmmoUsage>;
+    rollData: object;
+  }
+
+  type ActionDialogResult = {
     /**
      * d20 roll override
      */

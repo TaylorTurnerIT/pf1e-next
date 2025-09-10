@@ -1,4 +1,4 @@
-<form autocomplete="off" data-tooltip-class="pf1">
+<section data-tooltip-class="pf1">
   {{#if hasAttack}}
   <div class="form-group">
     <label>{{localize "PF1.Rolls.Check.Override"}}</label>
@@ -39,59 +39,59 @@
   {{/if}}
 
   {{!-- Flags --}}
-  {{#if (or hasAttack hasDamage)}}
+  {{#if hasFlags}}
+  <h5>{{localize "PF1.Misc"}}</h5>
   <div class="form-group stacked flags">
-    <label>{{localize "PF1.Misc"}}</label>
     {{#if isMelee}}
     <label class="checkbox">
-      <input type="checkbox" name="flanking" {{checked flags.flanking}}> {{localize "PF1.Flanking"}}
+      <input type="checkbox" class="flag" name="flanking" {{checked flags.flanking}}> {{localize "PF1.Flanking"}}
     </label>
     <label class="checkbox">
-      <input type="checkbox" name="charge" {{checked flags.charge}}> {{localize "PF1.Charge"}}
+      <input type="checkbox" class="flag" name="charge" {{checked flags.charge}}> {{localize "PF1.Charge"}}
     </label>
     <label class="checkbox">
-      <input type="checkbox" name="highGround" {{checked flags.highGround}}> {{localize "PF1.HighGround"}}
+      <input type="checkbox" class="flag" name="highGround" {{checked flags.highGround}}> {{localize "PF1.HighGround"}}
     </label>
     {{/if}}
     <label class="checkbox">
-      <input type="checkbox" name="haste-attack" {{checked flags.haste-attack}}> {{localize "PF1.Haste"}}
+      <input type="checkbox" class="flag" name="haste-attack" {{checked flags.haste-attack}}> {{localize "PF1.Haste"}}
     </label>
     {{#if touchToggle}}
     <label class="checkbox">
-      <input type="checkbox" name="touch" {{checked flags.touch}}> {{localize "PF1.TouchAttackShort"}}
+      <input type="checkbox" class="flag" name="touch" {{checked flags.touch}}> {{localize "PF1.TouchAttackShort"}}
     </label>
     {{/if}}
     {{#if isMeleeWeaponAttackAction}}
     <label class="checkbox">
-      <input type="checkbox" name="power-attack" {{checked flags.power-attack}}> {{localize "PF1.PowerAttack"}}
+      <input type="checkbox" class="flag" name="power-attack" {{checked flags.power-attack}}> {{localize "PF1.PowerAttack"}}
     </label>
     {{/if}}
     {{#if isRangedWeaponAttackAction}}
     <label class="checkbox">
-      <input type="checkbox" name="power-attack" {{checked flags.power-attack}}> {{localize "PF1.DeadlyAim"}}
+      <input type="checkbox" class="flag" name="power-attack" {{checked flags.power-attack}}> {{localize "PF1.DeadlyAim"}}
     </label>
     <label class="checkbox">
-      <input type="checkbox" name="manyshot" {{checked flags.manyshot}}> {{localize "PF1.Manyshot"}}
+      <input type="checkbox" class="flag" name="manyshot" {{checked flags.manyshot}}> {{localize "PF1.Manyshot"}}
     </label>
     <label class="checkbox">
-      <input type="checkbox" name="rapid-shot" {{checked flags.rapid-shot}}> {{localize "PF1.RapidShot"}}
+      <input type="checkbox" class="flag" name="rapid-shot" {{checked flags.rapid-shot}}> {{localize "PF1.RapidShot"}}
     </label>
     <label class="checkbox">
-      <input type="checkbox" name="point-blank-shot" {{checked flags.point-blank-shot}}> {{localize "PF1.PointBlankShot"}}
+      <input type="checkbox" class="flag" name="point-blank-shot" {{checked flags.point-blank-shot}}> {{localize "PF1.PointBlankShot"}}
     </label>
     {{/if}}
     {{#if isNaturalAttack}}
     <label class="checkbox">
-      <input type="checkbox" {{checked flags.primary-attack}} name="primary-attack"> {{localize "PF1.PrimaryAttack"}}
+      <input type="checkbox" class="flag" {{checked flags.primary-attack}} name="primary-attack"> {{localize "PF1.PrimaryAttack"}}
     </label>
     {{/if}}
   </div>
   {{/if}}
 
   {{!-- Conditionals --}}
-  {{#if action.conditionals}}
+  {{#if action.conditionals.size}}
+  <h5>{{localize "PF1.Conditionals"}}</h5>
   <div class="form-group stacked conditionals">
-    <label>{{localize "PF1.Conditionals"}}</label>
     {{#each conditionals}}
     <label class="checkbox">
       <input type="checkbox" name="conditionals.{{conditional.id}}" class="conditional" {{checked enabled}}> {{conditional.name}}
@@ -100,7 +100,7 @@
   </div>
   {{/if}}
 
-  {{#if hasDamage}}{{#if hasDamageAbility}}
+  {{#if hasDamageAbility}}
   <div class="form-group select">
     <label>{{localize "PF1.DamageAbility"}}</label>
     <div class="form-fields">
@@ -113,7 +113,7 @@
       </select>
     </div>
   </div>
-  {{/if}}{{/if}}
+  {{/if}}
 
   {{#if @root.held.configurable}}
   <div class="form-group select">
@@ -145,14 +145,14 @@
   <div class="form-group">
     <label>{{localize "PF1.ConcentrationCheck"}}</label>
     <div class="form-fields">
-      <input type="checkbox" name="concentration" {{checked flags.concentration}}>
+      <input type="checkbox" class="flag" name="concentration" {{checked flags.concentration}}>
     </div>
   </div>
 
   <div class="form-group">
     <label>{{localize "PF1.CasterLevelCheck"}}</label>
     <div class="form-fields">
-      <input type="checkbox" name="cl-check" {{checked flags.cl-check}}>
+      <input type="checkbox" class="flag" name="cl-check" {{checked flags.cl-check}}>
     </div>
   </div>
   {{/if}}
@@ -161,51 +161,53 @@
   {{#if hasAttack}}
   <div class="attacks">
     <div class='attack-header'>
-      <h3 class='name'>{{localize "PF1.Attack"}}</h3>
-      <h3 class='bonus'>{{localize "PF1.ModifierAbbr"}}</h3>
+      <h4 class='name'>{{localize "PF1.Attack"}}</h4>
+      <h4 class='bonus'>{{localize "PF1.ModifierAbbr"}}</h4>
       {{#if @root.usesAmmo}}
-      <h3 class='ammo'>{{localize "PF1.AmmunitionAbbr"}}</h3>
+      <h4 class='ammo'>{{localize "PF1.AmmunitionAbbr"}}</h4>
       {{/if}}
     </div>
     {{#each attacks as |atk idx|}}
     <div class="attack {{#if (lt idx @root.attributes.skipAttacks)}}disabled{{/if}}" data-index="{{idx}}">
-      <label class="name" data-tooltip="PF1.Name">{{atk.label}}</label>
-      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat atk.attackBonusTotal sign=true}}</label>
+      <label class="name" data-tooltip="PF1.Name">{{label}}</label>
+      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat attackBonusTotal sign=true}}</label>
       {{#if @root.usesAmmo}}
-        <div class="ammo ammo-select">
-          <div class="flexrow">
-            {{#if atk.ammo}}
-              <img src="{{atk.ammo.data.img}}">
-              <span>{{atk.ammo.data.name}}</span>
-            {{else}}
-              <span class="no-ammo-selected">{{#if @root.action.ammo.cost}}<i class="fa-solid fa-triangle-exclamation" inert></i>{{/if}} {{localize "PF1.NotSelected"}}</span>
-            {{/if}}
-            <i class="fa-solid fa-chevron-down" inert></i>
-          </div>
-          <ul class="ammo-list">
-            {{!-- No ammo --}}
-            <li class="ammo-item" data-id="null">
-              <span>{{localize "PF1.None"}}</span>
+        <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}" data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select">
+          {{#if ammo}}
+            <img src="{{ammo.data.img}}">
+            <span class="name">{{ammo.data.name}}</span>
+          {{else}}
+            <span class="no-ammo-selected">{{#if @root.action.ammo.cost}}<i class="fa-solid fa-triangle-exclamation" inert></i>{{/if}} {{localize "PF1.NotSelected"}}</span>
+          {{/if}}
+          <i class="fa-solid fa-chevron-down" inert></i>
+        </button>
+        <ul class="ammo-list" id="{{@root.id}}-{{@index}}-ammo-select" popover style="position-anchor: --anchor-{{@root.id}}-attack-{{@index}};">
+          {{!-- No ammo --}}
+          <li class="ammo-item" data-ammo-id="null">
+            <span data-action="selectAmmo" class="identity">
+              <span class="name">{{localize "PF1.None"}}</span>
+            </span>
 
-              <div class="controls">
-                <a data-type="set-default" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
-                <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
-              </div>
-            </li>
-            {{!-- Ammo items --}}
-            {{#each @root.ammo}}
-            <li class="ammo-item{{#if isDefault}} default{{/if}}{{#if used}} used{{/if}}{{#if (eq ../ammo.id id)}} current{{/if}}" data-id="{{id}}">
+            <div class="controls">
+              <!--a class="setDefault" data-action="setDefaultAmmo"  data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a-->
+              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
+            </div>
+          </li>
+          {{!-- Ammo items --}}
+          {{#each @root.ammo}}
+          <li class="ammo-item{{#if isDefault}} default{{/if}}{{#if used}} used{{/if}}{{#if (eq ../ammo.id id)}} current{{/if}}" data-ammo-id="{{id}}">
+            <span class="identity" data-action="selectAmmo">
               <img src="{{document.img}}">
-              <span>{{document.name}} ({{#if abundant}}<i class="fa-solid fa-infinity fa-fw"></i>{{else}}{{document.system.quantity}}{{#if used}} - {{used}}{{/if}}{{/if}})</span>
-
-              <div class="controls">
-                <a data-type="set-default" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
-                <a data-type="set-all" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
-              </div>
-            </li>
-            {{/each}}
-          </ul>
-        </div>
+              <span class="name">{{document.name}}</span>
+              <span class="quantity">({{#if abundant}}<i class="fa-solid fa-infinity fa-fw"></i>{{else}}{{document.system.quantity}}{{#if used}} - {{used}}{{/if}}{{/if}})</span>
+            </span>
+            <div class="controls">
+              <a class="setDefault" data-action="setDefaultAmmo" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
+              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
+            </div>
+          </li>
+          {{/each}}
+        </ul>
       {{/if}}
     </div>
     {{/each}}
@@ -215,7 +217,7 @@
   <div class="form-group stacked">
     {{#if hasTemplate}}
     <label class="checkbox">
-      <input type="checkbox" name="measure-template" {{checked flags.measure-template}}> {{localize "PF1.MeasureTemplate"}} ({{attributes.measure-template-count}})
+      <input type="checkbox" class="flag" name="measure-template" {{checked flags.measure-template}}> {{localize "PF1.MeasureTemplate"}} ({{attributes.measure-template-count}})
     </label>
     {{/if}}
   </div>
@@ -229,20 +231,4 @@
       </select>
     </div>
   </div>
-
-  <div class="form-group">
-    {{#if hasAttack}}
-    <button type="button" name="attack_single">
-      {{localize "PF1.SingleAttack"}}
-    </button>
-
-    <button type="submit" name="attack_full">
-      {{localize "PF1.FullAttack"}}
-    </button>
-    {{else}}
-    <button type="submit" name="attack_full">
-      {{localize "PF1.Use"}}
-    </button>
-    {{/if}}
-  </div>
-</form>
+</section>

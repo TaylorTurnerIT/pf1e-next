@@ -17,7 +17,7 @@ export * as utils from "./utils/_module.mjs";
 export * as html from "./html/_module.mjs";
 
 export { ActionSelector } from "./action-selector.mjs";
-export { AttackDialog } from "./attack-dialog.mjs";
+export { ActionDialog } from "./action-dialog.mjs";
 export { CategorizedItemPicker } from "./categorizeds-item-picker.mjs";
 export { ChangeLog } from "./change-log.mjs";
 export { CurrencyTransfer } from "./currency-transfer.mjs";

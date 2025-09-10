@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.AttackDialog` is deprecated in favor of `pf1.applications.ActionDialog`.",
+  "type": "API",
+  "issue": ""
+}
