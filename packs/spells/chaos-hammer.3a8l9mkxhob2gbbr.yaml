@@ -1,7 +1,7 @@
 _id: 3a8l9mkxhob2gbbr
 _key: '!items!3a8l9mkxhob2gbbr'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Chaos Hammer
@@ -15,6 +15,12 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
+      damage:
+        parts:
+          - formula: (min(5, @cl))d8
+            types:
+              - untyped
+              - areaOfEffect
       duration:
         units: spec
         value: instantaneous (1d6 rounds); see text
@@ -22,11 +28,40 @@ system:
         size: '20'
         type: circle
       name: Use
+      notes:
+        effect:
+          - >-
+            Adjust damage by half if applied to neutral creature (down to
+            one-quarter of the roll) if will is successful
       range:
         units: medium
       save:
         description: Will partial; see text
         type: will
+    - _id: tcvXuPnRQgboggNI
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, @cl))d6
+            types:
+              - untyped
+              - areaOfEffect
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Damage against Lawful Outsider
+      save:
+        description: Will partial; see text
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

@@ -1,7 +1,7 @@
 _id: jojn72j6k6hs8vvp
 _key: '!items!jojn72j6k6hs8vvp'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Shard of Chaos
@@ -14,16 +14,49 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: (min(5, floor(@cl / 2)))d8
+            types:
+              - untyped
       duration:
         units: spec
         value: instantaneous (1d6 rounds)
       effect: dart-shaped projectile of chaotic energy
       name: Use
+      notes:
+        effect:
+          - >-
+            Adjust damage by half if applied to neutral creature (down to
+            one-quarter of the roll) if will is successful
       range:
         units: close
       save:
         description: Will partial (see text)
         type: will
+    - _id: oexELpRnnmoMbk0M
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, @cl))d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Damage against Lawful Outsider
+      save:
+        description: Will partial; see text
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     divineFocus: 1
     somatic: true

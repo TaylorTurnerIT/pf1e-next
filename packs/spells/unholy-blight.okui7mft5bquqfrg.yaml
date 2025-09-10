@@ -1,7 +1,7 @@
 _id: okui7mft5bquqfrg
 _key: '!items!okui7mft5bquqfrg'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Unholy Blight
@@ -15,6 +15,12 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius spread
+      damage:
+        parts:
+          - formula: (min(5, @cl))d8
+            types:
+              - untyped
+              - areaOfEffect
       duration:
         units: spec
         value: instantaneous (1d4 rounds); see text
@@ -22,11 +28,40 @@ system:
         size: '20'
         type: circle
       name: Use
+      notes:
+        effect:
+          - >-
+            Adjust damage by half if applied to neutral creature (down to
+            one-quarter of the roll) if will is successful
       range:
         units: medium
       save:
         description: Will partial
         type: will
+    - _id: o4I6oFOoYvcg7oM2
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, @cl))d6
+            types:
+              - untyped
+              - areaOfEffect
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Damage against Good Outsider
+      save:
+        description: Will partial; see text
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

@@ -1,7 +1,7 @@
 _id: 8zeulunjetwrdgwj
 _key: '!items!8zeulunjetwrdgwj'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Order's Wrath
@@ -15,6 +15,12 @@ system:
           cost: 2
           type: action
       area: nonlawful creatures within a burst that fills a 30-ft. cube
+      damage:
+        parts:
+          - formula: (min(5, @cl))d8
+            types:
+              - untyped
+              - areaOfEffect
       duration:
         units: spec
         value: instantaneous (1 round); see text
@@ -22,11 +28,40 @@ system:
         size: '30'
         type: rect
       name: Use
+      notes:
+        effect:
+          - >-
+            Adjust damage by half if applied to neutral creature (down to
+            one-quarter of the roll) if will is successful
       range:
         units: medium
       save:
         description: Will partial; see text
         type: will
+    - _id: VeCne8z1D1l9S1kn
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, @cl))d6
+            types:
+              - untyped
+              - areaOfEffect
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Damage against Chaotic Outsider
+      save:
+        description: Will partial; see text
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true
