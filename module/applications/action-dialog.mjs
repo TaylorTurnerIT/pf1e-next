@@ -592,6 +592,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
+   * Handle Popover (Ammo Menu) Toggling
    *
    * @param {ToggleEvent} event
    */

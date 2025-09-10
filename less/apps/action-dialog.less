@@ -5,7 +5,7 @@
 .application.pf1-v2.action-dialog {
   .window-content {
     .attacks {
-      border: 1px solid var(--color-border-light-tertiary);
+      border: 1px solid var(--pf1-v2-border-muted);
       border-radius: 4px;
       display: flex;
       flex-flow: column nowrap;
@@ -44,6 +44,7 @@
 
       .attack-header {
         background-color: var(--pf1-bg-dark-1);
+        height: 1.5rem;
       }
 
       .attack {
@@ -89,9 +90,7 @@
     .ammo-select {
       background: var(--pf1-bg-dark-0);
 
-      .theme-light & {
-        border: 1px solid var(--pf1-tan);
-      }
+      border: none;
 
       border-radius: 3px;
       text-overflow: ellipsis;
@@ -128,17 +127,16 @@
     }
 
     ul.ammo-list {
+      // TODO: Convert into grid
       list-style: none;
       margin: 0;
       padding: 3px;
       margin: 3px;
       line-height: normal;
 
-      --width: 200px;
-
       // Firefox 147 doesn't yet support anchor positioning
       top: anchor(bottom);
-      left: min(anchor(left), calc(100vw - var(--width)));
+      left: min(anchor(left), calc(100vw - var(--width, 200px)));
 
       .theme-light & {
         background: var(--pf1-sheet-background);
@@ -155,19 +153,17 @@
       .scrollbar();
 
       max-height: 250px;
-
       width: var(--width);
+      max-width: 250px;
+
       border: 1px solid var(--color-border);
 
       .theme-dark & {
         border-color: var(--color-border-light-secondary);
       }
 
-      &.open {
-        display: block;
-      }
-
       li {
+        // TODO: Convert into subgrid
         display: flex;
         flex-flow: row nowrap;
         cursor: pointer;
@@ -212,7 +208,10 @@
           flex: 1;
 
           > .name {
-            flex: 0;
+            flex: 1 1 auto;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            min-width: 0; // fix ellipsis
 
             &:first-child {
               padding-left: 3px;
@@ -221,6 +220,7 @@
 
           > .quantity {
             font-weight: normal;
+            flex: 0;
           }
         }
 
