@@ -38,6 +38,10 @@ People and credits are listed in no particular order.
 - [Steal](https://game-icons.net/1x1/lorc/snatch.html)
 - [Sunder](https://game-icons.net/1x1/lorc/shattered-sword.html)
 
+#### Caro Asercion's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
+
+- [Climbing](https://game-icons.net/1x1/caro-asercion/mountain-climbing.html)
+
 #### Cathelineau's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
 - [Frightened](https://game-icons.net/1x1/cathelineau/dread.html)

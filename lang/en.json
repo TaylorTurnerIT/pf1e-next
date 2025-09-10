@@ -3860,6 +3860,7 @@
     }
   },
   "EFFECT": {
-    "StatusSwim": "Swimming"
+    "StatusSwim": "Swimming",
+    "StatusClimb": "Climbing"
   }
 }

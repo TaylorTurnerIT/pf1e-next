@@ -173,7 +173,7 @@ export class Conditions extends Registry {
       aliases: ["burn", "burned"],
       name: "PF1.Condition.burning",
       texture: "systems/pf1/icons/conditions/burning.svg",
-      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.L6DTocj1PbOtuspU",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.z8Dd3sCQEXas82Vz",
       showInAction: false,
       showInDefense: false,
     },
@@ -879,6 +879,13 @@ export class Conditions extends Registry {
       aliases: ["swimming"],
       name: "EFFECT.StatusSwim",
       texture: "systems/pf1/icons/actions/swim.svg",
+      track: "movement",
+    },
+    {
+      _id: "climb",
+      aliases: ["climbing"],
+      name: "EFFECT.StatusClimb",
+      texture: "systems/pf1/icons/conditions/climbing.svg",
       track: "movement",
     },
   ];
