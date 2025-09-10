@@ -302,6 +302,9 @@ export class ItemClassPF extends ItemPF {
     // Alignment
     context.alignment = system.alignment;
 
+    // Skills/Level
+    context.skillsPerLevel = system.skillsPerLevel;
+
     return context;
   }
 }

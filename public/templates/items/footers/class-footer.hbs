@@ -25,4 +25,10 @@
     {{/each}}
   </ul>
   {{/if}}
+
+  {{#if skillsPerLevel}}
+  <p class="skills-per-level">
+    <label>{{localize "PF1.SkillsPerLevel"}}</label> {{skillsPerLevel}} + {{localize "PF1.AbilityShortInt"}}
+  </p>
+  {{/if}}
 </footer>
