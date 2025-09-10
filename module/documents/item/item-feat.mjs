@@ -45,6 +45,7 @@ export class ItemFeatPF extends ItemPF {
   /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
+    /** @type {{subType: FeatTypes, abilityType: AbilityTypes}} */
     const { subType, abilityType } = this.system;
 
     labels.subType = pf1.config.featTypes[subType];
@@ -66,6 +67,14 @@ export class ItemFeatPF extends ItemPF {
       delete labels.abilityType;
     }
 
+    // Subtype specific data
+    if (subType === "template") {
+      labels.acquired = this.system.acquired ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.inherited = this.system.inherited ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.simpleTemplate = this.system.simple ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.usableWithSummons = this.system.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+    }
+
     return labels;
   }
 
@@ -79,13 +88,23 @@ export class ItemFeatPF extends ItemPF {
     body = true,
     isolated = false,
   } = {}) {
-    const headerContent = header
+    let headerContent = header
       ? renderCachedTemplate("systems/pf1/templates/items/headers/effect-header.hbs", {
           ...data,
           ...(await this.getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,
         })
       : "";
+
+    if (this.system.subType === "template") {
+      headerContent += header
+        ? renderCachedTemplate("systems/pf1/templates/items/headers/template-header.hbs", {
+            ...data,
+            ...(await this.getDescriptionData({ rollData, actionId, isolated })),
+            chatcard: chatcard === true,
+          })
+        : "";
+    }
 
     let bodyContent = "";
     if (body) bodyContent = this.system.description.value;
