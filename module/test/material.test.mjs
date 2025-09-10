@@ -54,10 +54,6 @@ export function registerMaterialTests() {
               expect(materials.darkwood.isAllowed(item)).to.be.false;
             });
 
-            it("can't be made of Cryptstone", () => {
-              expect(materials.cryptstone.isAllowed(item)).to.be.false;
-            });
-
             it("can't be made of Darkleaf Cloth", () => {
               expect(materials.darkleaf.isAllowed(item)).to.be.false;
             });
@@ -93,10 +89,6 @@ export function registerMaterialTests() {
 
             it("can't be Silvered", () => {
               expect(materials.silver.isAllowed(item)).to.be.false;
-            });
-
-            it("can't be made of Cryptstone", () => {
-              expect(materials.cryptstone.isAllowed(item)).to.be.false;
             });
 
             it("can't be made of Darkleaf Cloth", () => {

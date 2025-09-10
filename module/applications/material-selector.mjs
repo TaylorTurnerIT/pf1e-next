@@ -60,6 +60,16 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return editable;
   }
 
+  /** @type {ItemPF} */
+  get item() {
+    return this.document.item ?? this.document;
+  }
+
+  /** @type {pf1.components.ItemAction} */
+  get action() {
+    if (this.document instanceof pf1.components.ItemAction) return this.document;
+  }
+
   /**
    * @override
    * @param {object} options - The options for the application.
@@ -187,7 +197,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       basic: {
         normal: {
           ref: `${this.attribute}.base.value`,
-          value: this.attributes.base?.value,
+          value: this.attributes.base?.value || this.item?.baseMaterial,
         },
         custom: {
           ref: `${this.attribute}.base.custom`,
@@ -215,14 +225,18 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /** @inheritDoc */
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);
-    this.document.apps[this.id] = this;
+
+    // TODO: Register to this.document once document updates propagate to action sheet re-rendering
+    this.item.apps[this.id] = this;
   }
 
   /* -------------------------------------------- */
 
   /** @override */
-  _onClose(_options) {
-    delete this.document.apps[this.id];
+  _onClose(options) {
+    super._onClose(options);
+
+    delete this.item.apps[this.id];
   }
 
   /* -------------------------------------------- */
@@ -305,7 +319,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
 
     for (const material of materials) {
-      if (this.hasBase && material.basic) {
+      if (material.basic) {
         // Filter basic materials
         basicList[material.id] = material.name;
       } else {

@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `Material#baseMaterial` and `Material#incompatible` are now sets instead of arrays.",
+  "type": "API",
+  "issue": ""
+}

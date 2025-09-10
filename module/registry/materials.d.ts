@@ -33,7 +33,7 @@ declare module "./materials.mjs" {
     /**
      * Materials this can be added on top of
      */
-    baseMaterial: string[];
+    baseMaterial: Set<string>;
     hardness: number;
     hardnessMultiplier: number;
     healthPerInch: number;
@@ -76,7 +76,7 @@ declare module "./materials.mjs" {
     /**
      * Explicit incompatible materials when not otherwise determinable
      */
-    incompatible: string[];
+    incompatible: Set<string>;
     /**
      * Price modifiers
      */

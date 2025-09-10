@@ -104,6 +104,9 @@
 
     select {
       cursor: pointer;
+      &:disabled {
+        cursor: initial;
+      }
 
       option {
         background: var(--pf1-v2-background-app);

@@ -21,7 +21,7 @@ export class Material extends RegistryEntry {
       addon: new fields.BooleanField({ required: false, initial: false }),
       intrinsic: new fields.BooleanField({ required: false, initial: false }), // Always available, same as base materials
       primitive: new fields.BooleanField({ required: false, initial: false }),
-      baseMaterial: new fields.ArrayField(new fields.StringField(), { required: false, initial: [] }),
+      baseMaterial: new fields.SetField(new fields.StringField(), { required: false, initial: [] }),
       hardness: new fields.NumberField({ required: false, initial: 10, integer: true, min: 0 }),
       hardnessMultiplier: new fields.NumberField({ required: false, initial: null, nullable: true, min: 0 }),
       healthPerInch: new fields.NumberField({ required: false, initial: null, integer: true, min: 0, nullable: true }),
@@ -47,7 +47,7 @@ export class Material extends RegistryEntry {
         asf: new fields.NumberField({ required: false, initial: 0, integer: true }),
       }),
       dr: new fields.BooleanField({ required: false, initial: false }),
-      incompatible: new fields.ArrayField(new fields.StringField(), {
+      incompatible: new fields.SetField(new fields.StringField(), {
         required: false,
         initial: [],
       }),
@@ -87,7 +87,7 @@ export class Material extends RegistryEntry {
    * @type {boolean}
    */
   get basic() {
-    return this.baseMaterial.length === 0 && !this.addon;
+    return this.baseMaterial.size === 0 && !this.addon;
   }
 
   /**
@@ -101,23 +101,18 @@ export class Material extends RegistryEntry {
   isAllowed(source, altBaseMaterial = null, altNormalMaterial = null) {
     // Let's end this early if we can never be allowed
     if (this.basic) return false;
+
     const isAction = source instanceof pf1.components.ItemAction;
     const item = isAction ? source.item : source;
-    const type = item.type,
-      subtype = item.system.subType,
-      baseMaterial = item.baseMaterial;
-    let result = false;
+    const baseMaterial = altBaseMaterial || item.baseMaterial;
+    const normalMaterial = altNormalMaterial || source.normalMaterial;
 
-    if (this.baseMaterial.length > 0 && altBaseMaterial && !this.baseMaterial.includes(altBaseMaterial)) {
-      return result;
-    } else if (
-      this.baseMaterial.length > 0 &&
-      !altBaseMaterial &&
-      baseMaterial &&
-      !this.baseMaterial.includes(baseMaterial)
-    ) {
-      return result;
+    // Material requires base material but base material does not match
+    if (this.baseMaterial.size > 0 && baseMaterial && !this.baseMaterial.has(baseMaterial)) {
+      return false;
     }
+
+    let result = false;
 
     // If source is an action, check that first
     if (isAction) {
@@ -125,13 +120,13 @@ export class Material extends RegistryEntry {
         this.allowed.lightBlade || this.allowed.oneHandBlade || this.allowed.twoHandBlade || this.allowed.rangedWeapon;
     } else {
       // Check whether the material is allowed for the given item
-      switch (type) {
+      switch (item.type) {
         case "spell":
           result = true;
           break;
         case "weapon":
         case "attack": {
-          const weaponCategory = type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type || "all";
+          const weaponCategory = item.type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type || "all";
 
           switch (weaponCategory) {
             case "light":
@@ -160,7 +155,7 @@ export class Material extends RegistryEntry {
           break;
         }
         case "equipment":
-          if (subtype === "shield" && item.system.equipmentSubtype === "other") {
+          if (item.system.subType === "shield" && item.system.equipmentSubtype === "other") {
             result = this.allowed.buckler;
           } else {
             result = this.allowed[item.system.equipmentSubtype];
@@ -171,9 +166,9 @@ export class Material extends RegistryEntry {
 
     if (result && this.addon) {
       // If we're an addon, we need to check if the addon is valid for the item
-      return this.isValidAddon(altNormalMaterial ?? source.normalMaterial) ?? false;
+      return this.isValidAddon(normalMaterial) ?? false;
     }
-    return result; // Finally made it through the gauntlet!
+    return result ?? false; // Finally made it through the gauntlet!
   }
 
   /**
@@ -193,7 +188,7 @@ export class Material extends RegistryEntry {
 
     if (this.addon === material.addon) return false; // Both are addons or both are not addons
 
-    return !this.incompatible.includes(material.id);
+    return !this.incompatible.has(material.id);
   }
 }
 

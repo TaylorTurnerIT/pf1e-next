@@ -3,14 +3,14 @@
   <label>{{localize label}}</label>
   <div class="form-fields">
     {{#if custom}}
-      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}">
+      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}}>
     {{else}}
-      <select name="{{value_ref}}">
+      <select name="{{value_ref}}" {{disabled disabled}}>
         {{selectOptions choices selected=value blank=(localize "PF1.None")}}
       </select>
     {{/if}}
     <label class="checkbox">
-      <input type="checkbox" class="custom" name="{{custom_ref}}" {{checked custom}}>
+      <input type="checkbox" class="custom" name="{{custom_ref}}" {{checked custom}} {{disabled disabled}}>
       {{localize "PF1.Custom"}}
     </label>
   </div>
@@ -18,7 +18,7 @@
 {{/inline}}
 
 {{#*inline "addons"}}
-<div class="form-group stacked addons">
+<div class="addons">
   <h4 class="form-header">
     {{#if label}}
       {{localize label}}
@@ -26,23 +26,23 @@
       {{localize "PF1.Materials.Addon"}}
     {{/if}}
   </h4>
-  <div class="form-group stacked material-addons">
+  <ul class="material-list">
     {{#each choices.addons}}
-    <label class="checkbox">
-      <input type="checkbox" class="addon" value="{{key}}" name="{{../reference}}.{{key}}" {{checked (lookup @root.materialAddons key)}}>
-      {{name}}
-    </label>
+    <li data-material="{{key}}">
+      <label class="checkbox">
+        <input type="checkbox" class="addon" value="{{key}}" name="{{../reference}}.{{key}}" {{checked (lookup @root.materialAddons key)}}>
+        {{name}}
+      </label>
+    </li>
     {{/each}}
-  </div>
+  </ul>
 </div>
 {{/inline}}
 
 <section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
   {{!-- Base Material --}}
-  {{#if hasBase}}
-    {{> "material" label="PF1.Materials.Base" value_ref=materials.basic.normal.ref value=materials.basic.normal.value custom_ref=materials.basic.custom.ref custom=materials.basic.custom.value choices=choices.basics}}
-  {{/if}}
-  
+  {{> "material" label="PF1.Materials.Base" value_ref=materials.basic.normal.ref value=materials.basic.normal.value custom_ref=materials.basic.custom.ref custom=materials.basic.custom.value choices=choices.basics disabled=(not hasBase)}}
+
   {{!-- Chosen Material --}}
   {{> "material" label="PF1.Materials.Normal" value_ref=materials.normal.normal.ref value=materials.normal.normal.value custom_ref=materials.normal.custom.ref custom=materials.normal.custom.value custom=normalCustom choices=choices.materials}}
 
