@@ -450,7 +450,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _preparePartContext(partId, context, options) {
     switch (partId) {
       case "footer":
-        context.visibilityOptions = { ...pf1.const.messageVisibility };
+        // Hopefully eventually obsoleted: https://github.com/foundryvtt/foundryvtt/issues/8856
+        context.visibilityOptions = {
+          publicroll: "PF1.Chat.Visibility.Public",
+          gmroll: "PF1.Chat.Visibility.Private",
+          blindroll: "PF1.Chat.Visibility.Blind",
+          selfroll: "PF1.Chat.Visibility.Self",
+        };
         // Disallow self roll for non-GMs.
         if (!game.user.isGM) delete context.visibilityOptions.selfroll;
         break;

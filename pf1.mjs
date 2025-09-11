@@ -489,9 +489,6 @@ Hooks.once("i18nInit", function () {
     "traps",
   ];
 
-  // Localize pf1.const objects
-  const toLocalizeConst = ["messageVisibility"];
-
   // Config (sub-)objects to be sorted
   const toSort = new Set([
     "bonusTypes",
@@ -565,10 +562,6 @@ Hooks.once("i18nInit", function () {
   // Localize and sort CONFIG objects
   for (const o of toLocalize) {
     pf1.config[o] = doLocalize(pf1.config[o], o);
-  }
-
-  for (const o of toLocalizeConst) {
-    pf1.const[o] = doLocalize(pf1.const[o], o);
   }
 
   // Localize buff targets
