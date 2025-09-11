@@ -33,16 +33,14 @@ system:
       tab</strong>.</p><p>Create a <strong>Buff</strong> for hybrid and vermin
       forms with <strong>Dex +2</strong> and <strong>Con +2</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
-      Template</strong> No<br /><strong>Usable with Summons</strong>
-      No</p><p>Entothropes are humanoids with the ability to turn into large
-      insects and insect-humanoid hybrids.</p><p>"Entothrope" is an inherited
-      (for natural entothropes) or acquired (for afflicted entothropes) template
-      that can be added to any humanoid.</p><p><strong>Challenge
-      Rating:</strong> Base humanoid's or base vermin's CR (whichever is higher)
-      + 1.</p><p><strong>Size and Type:</strong> The humanoid (referred to as
-      the base creature) gains the shapechanger subtype. The entothrope takes on
-      the characteristics of a type of vermin (referred to as the base vermin)
+      <p>Entothropes are humanoids with the ability to turn into large insects
+      and insect-humanoid hybrids.</p><p>"Entothrope" is an inherited (for
+      natural entothropes) or acquired (for afflicted entothropes) template that
+      can be added to any humanoid.</p><p><strong>Challenge Rating:</strong>
+      Base humanoid's or base vermin's CR (whichever is higher) +
+      1.</p><p><strong>Size and Type:</strong> The humanoid (referred to as the
+      base creature) gains the shapechanger subtype. The entothrope takes on the
+      characteristics of a type of vermin (referred to as the base vermin)
       within one size category of the base creature's size. An entothrope's
       hybrid form is the same size as the base creature or base vermin,
       whichever is larger.</p><p><strong>Armor Class:</strong> In hybrid or

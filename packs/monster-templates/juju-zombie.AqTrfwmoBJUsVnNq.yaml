@@ -44,14 +44,12 @@ system:
       <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
       set it to <strong>-</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>A juju zombie is an animated corpse of a
-      creature, created to serve as an undead minion, that retains the skills
-      and abilities it possessed in life.</p><p>"Juju zombie" is an acquired
-      template that can be added to any living corporeal creature, referred to
-      hereafter as the base creature.</p><p><strong>CR:</strong> As base
-      creature +1.</p><p><strong>Alignment:</strong> Any
+      <p>A juju zombie is an animated corpse of a creature, created to serve as
+      an undead minion, that retains the skills and abilities it possessed in
+      life.</p><p>"Juju zombie" is an acquired template that can be added to any
+      living corporeal creature, referred to hereafter as the base
+      creature.</p><p><strong>CR:</strong> As base creature
+      +1.</p><p><strong>Alignment:</strong> Any
       evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
       It retains any subtype except for alignment subtypes and subtypes that
       indicate kind.</p><p><strong>Armor Class:</strong> A juju zombie gains a

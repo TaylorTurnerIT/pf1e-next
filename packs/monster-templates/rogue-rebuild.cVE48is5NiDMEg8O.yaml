@@ -1,7 +1,7 @@
 _id: cVE48is5NiDMEg8O
 _key: '!items!cVE48is5NiDMEg8O'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/tools/hand/lockpicks-steel-grey.webp
 name: Rogue (Rebuild)
 system:
@@ -17,15 +17,13 @@ system:
       <p>Change the gained Sneak Attack formula to be based on creature
       <strong>HD</strong> instead of <strong>Class Level</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>A rogue creature gains sneak attack. It also
-      gains defensive abilities and rogue talents if it has 10 or more Hit Dice.
-      A rogue creature's CR increases by 2 if the creature has 10 or more
-      HD.</p><p><strong>Quick Rules:</strong> +2 to AC and on all rolls based on
-      Dex; gains @UUID[Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk]
-      with a number of sneak attack dice equal to 1/2 its HD (maximum 10d6 at 20
-      HD); gains @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak] and
+      <p>A rogue creature gains sneak attack. It also gains defensive abilities
+      and rogue talents if it has 10 or more Hit Dice. A rogue creature's CR
+      increases by 2 if the creature has 10 or more HD.</p><p><strong>Quick
+      Rules:</strong> +2 to AC and on all rolls based on Dex; gains
+      @UUID[Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk] with a number
+      of sneak attack dice equal to 1/2 its HD (maximum 10d6 at 20 HD); gains
+      @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak] and
       @UUID[Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8] (if the
       creature has 10 or more HD, it also gains
       @UUID[Compendium.pf1.class-abilities.Item.ZfnHhhTFQVo0Lj4P] and two

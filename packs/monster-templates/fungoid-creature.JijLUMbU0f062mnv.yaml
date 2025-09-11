@@ -1,7 +1,7 @@
 _id: JijLUMbU0f062mnv
 _key: '!items!JijLUMbU0f062mnv'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fungoid Creature
 system:
@@ -14,12 +14,10 @@ system:
       <p>Change your alignment in the <strong>Summary tab</strong> to
       <strong>chaotic evil</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>Creatures with the fungoid template appear as
-      they did in life, save that their flesh is pallid and moist, and mushrooms
-      and mold cake their bodies. This template can be applied to any living,
-      non-plant creature. A fungoid creature's quick and rebuild rules are the
+      <p>Creatures with the fungoid template appear as they did in life, save
+      that their flesh is pallid and moist, and mushrooms and mold cake their
+      bodies. This template can be applied to any living, non-plant creature. A
+      fungoid creature's quick and rebuild rules are the
       same.</p><p><strong>Rebuild Rules:</strong> The creature's type changes to
       plant, and it gains all of the traits of the plant type. The creature
       gains telepathy 100 ft. with other fungoid creatures. Its alignment

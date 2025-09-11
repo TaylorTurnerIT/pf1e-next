@@ -61,14 +61,12 @@ system:
       the creature has <strong>Racial Hit Dice</strong> modify the entry to add
       6 + its Intelligence modifier.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
-      Template</strong> No<br /><strong>Usable with Summons</strong>
-      Yes</p><p>"Half-celestial" is an inherited or acquired template that can
-      be added to any living, corporeal creature with an Intelligence score of 4
-      or more. A half-celestial creature retains the base creature's statistics
-      and special abilities except as noted here.</p><p><strong>CR:</strong> HD
-      5 or less, as base creature + 1; HD 6–10, as base creature + 2; HD 11 or
-      more, as base creature + 3.</p><p><strong>Alignment:</strong> Any
+      <p>"Half-celestial" is an inherited or acquired template that can be added
+      to any living, corporeal creature with an Intelligence score of 4 or more.
+      A half-celestial creature retains the base creature's statistics and
+      special abilities except as noted here.</p><p><strong>CR:</strong> HD 5 or
+      less, as base creature + 1; HD 6–10, as base creature + 2; HD 11 or more,
+      as base creature + 3.</p><p><strong>Alignment:</strong> Any
       good.</p><p><strong>Type:</strong> The creature's type changes to outsider
       (native). Do not recalculate HD, BAB, or saves.</p><p><strong>Armor
       Class:</strong> Natural armor improves by

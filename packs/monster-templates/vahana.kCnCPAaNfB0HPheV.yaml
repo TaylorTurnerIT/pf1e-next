@@ -67,16 +67,14 @@ system:
       <p>Change your alignment in the <strong>Summary tab</strong> to be one
       step of the creator's deity.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>Vahanas are steeds of legend, created by the
-      gods. Deities gift vahanas to faithful servants to help them accomplish
-      great deeds or as rewards for the same. Makaras, elephants with crocodile
-      features, are one of the common types of vahana.</p><p>Vahana is an
-      acquired template that can be added to any living creature of the animal
-      type. A vahana retains the base creature's statistics and special
-      abilities except as noted here.</p><p><strong>CR:</strong> Base creature's
-      CR + 2.</p><p><strong>Alignment:</strong> Within one step of the vahana's
+      <p>Vahanas are steeds of legend, created by the gods. Deities gift vahanas
+      to faithful servants to help them accomplish great deeds or as rewards for
+      the same. Makaras, elephants with crocodile features, are one of the
+      common types of vahana.</p><p>Vahana is an acquired template that can be
+      added to any living creature of the animal type. A vahana retains the base
+      creature's statistics and special abilities except as noted
+      here.</p><p><strong>CR:</strong> Base creature's CR +
+      2.</p><p><strong>Alignment:</strong> Within one step of the vahana's
       creator deity.</p><p><strong>Type:</strong> The creature's type changes to
       magical beast, and it gains darkvision 60 feet. Don't recalculate HD, BAB,
       or saves.</p><p><strong>Armor Class:</strong> Natural armor improves by

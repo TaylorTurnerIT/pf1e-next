@@ -38,12 +38,10 @@ system:
       @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack
       damage to be one size category larger.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>"Alter ego" is an acquired template that can be
-      added to any corporeal creature that has an Int score of 3 or higher
-      (referred to hereafter as the base creature). An alter ego uses all of the
-      base creature's statistics and special abilities except as noted
+      <p>"Alter ego" is an acquired template that can be added to any corporeal
+      creature that has an Int score of 3 or higher (referred to hereafter as
+      the base creature). An alter ego uses all of the base creature's
+      statistics and special abilities except as noted
       here.</p><p><strong>Challenge Rating:</strong> Same as base
       creature.</p><p><strong>Alignment:</strong> Usually
       neutral.</p><p><strong>Type:</strong> The creature's type changes to

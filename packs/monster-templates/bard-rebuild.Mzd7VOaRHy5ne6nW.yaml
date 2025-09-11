@@ -1,7 +1,7 @@
 _id: Mzd7VOaRHy5ne6nW
 _key: '!items!Mzd7VOaRHy5ne6nW'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Bard (Rebuild)
 system:
@@ -19,18 +19,15 @@ system:
       <strong>Spellbook</strong> with the needed configuration as well as
       <strong>Known Spells</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>Capable of inspiring its companions to
-      accomplish great things, a
-      bard creature is most
-      effective when surrounded by allies. It also gains some limited
-      spellcasting. A bard creature's CR increases by 2 if the creature has 10
-      or more HD.</p><p><strong>Quick Rules:</strong> +2 on all rolls based on
-      Cha; can use @UUID[Compendium.pf1.class-abilities.Item.ZfCUTi1MiLgR4T7I]
-      for a number of rounds per day equal to 4 + its HD + its Cha modifier
-      (using its HD as its bard level to determine the bonuses and types of
-      performance); can cast a small number of
+      <p>Capable of inspiring its companions to accomplish great things, a bard
+      creature is most effective when surrounded by allies. It also gains some
+      limited spellcasting. A bard creature's CR increases by 2 if the creature
+      has 10 or more HD.</p><p><strong>Quick Rules:</strong> +2 on all rolls
+      based on Cha; can use
+      @UUID[Compendium.pf1.class-abilities.Item.ZfCUTi1MiLgR4T7I] for a number
+      of rounds per day equal to 4 + its HD + its Cha modifier (using its HD as
+      its bard level to determine the bonuses and types of performance); can
+      cast a small number of
       @UUID[Compendium.pf1.class-abilities.Item.S4VHXq1asXBwaRwo] (see the Bard
       Spells Known table, below) using its HD as its CL and gaining two spell
       slots of each level for every level of spells known.</p><p><strong>Rebuild

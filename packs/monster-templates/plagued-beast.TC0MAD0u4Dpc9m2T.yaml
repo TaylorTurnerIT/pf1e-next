@@ -46,18 +46,15 @@ system:
       larger.</p><p>Change <strong>Constitution</strong> in the
       <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>When animals are stricken with demon plague,
-      they may arise as undead and further spread the disease. Some demons and
-      cultists are fond of using plagued horses as mounts.</p><p>"Plagued beast"
-      is an acquired template that can be added to a living, corporeal creature
-      with an Intelligence score of 1 or 2. A plagued beast uses all of the
-      creature's statistics and special abilities except as noted
-      here.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
-      1.</p><p><strong>Alignment:</strong> Neutral
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead
-      (augmented). It retains all subtypes except alignment subtypes and
+      <p>When animals are stricken with demon plague, they may arise as undead
+      and further spread the disease. Some demons and cultists are fond of using
+      plagued horses as mounts.</p><p>"Plagued beast" is an acquired template
+      that can be added to a living, corporeal creature with an Intelligence
+      score of 1 or 2. A plagued beast uses all of the creature's statistics and
+      special abilities except as noted here.</p><p><strong>Challenge
+      Rating:</strong> Base creature's CR + 1.</p><p><strong>Alignment:</strong>
+      Neutral evil.</p><p><strong>Type:</strong> The creature's type changes to
+      undead (augmented). It retains all subtypes except alignment subtypes and
       subtypes that indicate kind. Do not recalculate its saves, BAB, or skill
       ranks.</p><p><strong>Armor Class:</strong> Increase the base creature's AC
       by 2.</p><p><strong>Hit Dice:</strong> Change all of the creature's racial

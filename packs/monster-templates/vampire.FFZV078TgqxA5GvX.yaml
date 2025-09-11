@@ -65,21 +65,18 @@ system:
       attack in the <strong>Details tab</strong> to be
       <strong>Magic</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>"Vampire" is an acquired template that can be
-      added to any living creature with 5 or more Hit Dice (referred to
-      hereafter as the base creature). Most vampires were once humanoids, fey,
-      or monstrous humanoids. A vampire uses the base creature's stats and
-      abilities except as noted here.</p><p><strong>CR:</strong> Same as the
-      base creature + 2.</p><p><strong>AL:</strong> Any
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead
-      (augmented). Do not recalculate class Hit Dice, BAB, or
-      saves.</p><p><strong>Senses:</strong> A vampire gains darkvision 60
-      ft.</p><p><strong>Armor Class:</strong> Natural armor improves by
-      +6.</p><p><strong>Hit Dice:</strong> Change all racial Hit Dice to d8s.
-      Class Hit Dice are unaffected. As undead, vampires use their Charisma
-      modifier to determine bonus hit points (instead of
+      <p>"Vampire" is an acquired template that can be added to any living
+      creature with 5 or more Hit Dice (referred to hereafter as the base
+      creature). Most vampires were once humanoids, fey, or monstrous humanoids.
+      A vampire uses the base creature's stats and abilities except as noted
+      here.</p><p><strong>CR:</strong> Same as the base creature +
+      2.</p><p><strong>AL:</strong> Any evil.</p><p><strong>Type:</strong> The
+      creature's type changes to undead (augmented). Do not recalculate class
+      Hit Dice, BAB, or saves.</p><p><strong>Senses:</strong> A vampire gains
+      darkvision 60 ft.</p><p><strong>Armor Class:</strong> Natural armor
+      improves by +6.</p><p><strong>Hit Dice:</strong> Change all racial Hit
+      Dice to d8s. Class Hit Dice are unaffected. As undead, vampires use their
+      Charisma modifier to determine bonus hit points (instead of
       Constitution).</p><p><strong>Defensive Abilities:</strong> A vampire gains
       channel resistance +4, DR 10/magic and silver, and resistance to cold 10
       and electricity 10, in addition to all of the defensive abilities granted

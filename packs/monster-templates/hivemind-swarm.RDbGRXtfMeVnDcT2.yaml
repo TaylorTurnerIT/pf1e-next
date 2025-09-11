@@ -1,7 +1,7 @@
 _id: RDbGRXtfMeVnDcT2
 _key: '!items!RDbGRXtfMeVnDcT2'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Hivemind Swarm
 system:
@@ -42,17 +42,15 @@ system:
       Feats</strong>.</p><p>Remove <strong>all Skill Ranks</strong>.</p><p>Add
       <strong>additional Languages</strong> on <strong>Changes tab</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>"Hivemind swarm" is an acquired or inherited
-      template that can be added to any creature with the swarm subtype
-      (referred to hereafter as the base creature). The hivemind template allows
-      a swarm to increase in power and abilities, much like a class—when you
-      create a hivemind swarm, you can customize its CR as needed by adjusting
-      the number of additional Hit Dice (and thus associated statistics). A
-      hivemind swarm uses the base creature's statistics and special abilities
-      except as noted here.</p><p><strong>Challenge Rating:</strong> +1 for each
-      additional Hit Die gained above the base creature's Hit
+      <p>"Hivemind swarm" is an acquired or inherited template that can be added
+      to any creature with the swarm subtype (referred to hereafter as the base
+      creature). The hivemind template allows a swarm to increase in power and
+      abilities, much like a class—when you create a hivemind swarm, you can
+      customize its CR as needed by adjusting the number of additional Hit Dice
+      (and thus associated statistics). A hivemind swarm uses the base
+      creature's statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> +1 for each additional Hit
+      Die gained above the base creature's Hit
       Dice.</p><p><strong>Type:</strong> A hivemind swarm's type remains
       unchanged unless the base creature was an animal or vermin. In this case,
       its type changes to magical beast.</p><p><strong>Senses:</strong> A

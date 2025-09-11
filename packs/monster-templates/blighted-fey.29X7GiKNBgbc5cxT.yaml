@@ -58,13 +58,11 @@ system:
       @UUID[Compendium.pf1.template-abilities.Item.7JXzAkDvUXAsRIcN] if
       needed.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>"Blighted fey" is an acquired template that can
-      be added to any fey creature with 2 or more Hit Dice, referred to
-      hereafter as the base creature. A blighted fey uses the base creature's
-      statistics and abilities except as noted here.</p><p><strong>CR:</strong>
-      Base creature's CR + 2.</p><p><strong>Alignment:</strong> Chaotic
+      <p>"Blighted fey" is an acquired template that can be added to any fey
+      creature with 2 or more Hit Dice, referred to hereafter as the base
+      creature. A blighted fey uses the base creature's statistics and abilities
+      except as noted here.</p><p><strong>CR:</strong> Base creature's CR +
+      2.</p><p><strong>Alignment:</strong> Chaotic
       evil.</p><p><strong>Senses:</strong> A blighted fey gains darkvision to a
       range of 60 feet if the base creature did not already have it. If the base
       creature already has darkvision, the ability is extended by an additional

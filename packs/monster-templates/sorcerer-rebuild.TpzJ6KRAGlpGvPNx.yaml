@@ -1,7 +1,7 @@
 _id: TpzJ6KRAGlpGvPNx
 _key: '!items!TpzJ6KRAGlpGvPNx'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/fire/projectile-fireball-smoke-strong-orange.webp
 name: Sorcerer (Rebuild)
 system:
@@ -19,16 +19,14 @@ system:
       <p>Add new <strong>Spellbook</strong> with the needed configuration as
       well as <strong>Known Spells</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>Sorcerer creatures can use a variety of powerful
-      spells and abilities to devastate their foes. Select a sorcerer creature's
-      bloodline when the template is added. A sorcerer creature's CR increases
-      by 2 if the creature has 8 or more HD, and it increases by 3 if the
-      creature has 14 or more HD.</p><p><strong>Quick Rules:</strong> +2 on all
-      rolls based on Cha; gains the bloodline arcana and bloodline powers of its
-      chosen bloodline (using its HD – 2 as its sorcerer level to determine the
-      effect and DC [minimum 1]); can cast a small number of
+      <p>Sorcerer creatures can use a variety of powerful spells and abilities
+      to devastate their foes. Select a sorcerer creature's bloodline when the
+      template is added. A sorcerer creature's CR increases by 2 if the creature
+      has 8 or more HD, and it increases by 3 if the creature has 14 or more
+      HD.</p><p><strong>Quick Rules:</strong> +2 on all rolls based on Cha;
+      gains the bloodline arcana and bloodline powers of its chosen bloodline
+      (using its HD – 2 as its sorcerer level to determine the effect and DC
+      [minimum 1]); can cast a small number of
       @UUID[Compendium.pf1.class-abilities.Item.yaL9DS7Eu5OmsxnV] (see the
       Sorcerer Spells Known table below) using its HD as its CL and gaining two
       spell slots for every level of spells known.</p><p><strong>Rebuild Rules:

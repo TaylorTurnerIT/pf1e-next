@@ -1,7 +1,7 @@
 _id: h6RJAmL7C9bC0aem
 _key: '!items!h6RJAmL7C9bC0aem'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/magic/light/beam-rays-magenta-large.webp
 name: Wizard (Quick)
 system:
@@ -23,20 +23,16 @@ system:
       <p>Add new <strong>Spellbook</strong> with the needed configuration as
       well as <strong>Known Spells</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>A
-      wizard creature is skilled in
-      the ways of arcane magic, and its spellcasting ability is unmatched.
-      Beyond casting damaging spells, a wizard creature can call upon mighty
-      forces to serve the will of the creature and its allies. Select a wizard
-      creature's arcane school when the template is added. A wizard creature's
-      CR increases by 2 if the creature has 7 or more HD, and it increases by 3
-      if the creature has 13 or more HD.</p><p><strong>Quick Rules:</strong> +2
-      on all rolls based on Int; gains the
-      @UUID[Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV] abilities of
-      its chosen school (using its HD – 2 as its wizard level to determine the
-      effect and DC [minimum 1]); can cast a small number of
+      <p>A wizard creature is skilled in the ways of arcane magic, and its
+      spellcasting ability is unmatched. Beyond casting damaging spells, a
+      wizard creature can call upon mighty forces to serve the will of the
+      creature and its allies. Select a wizard creature's arcane school when the
+      template is added. A wizard creature's CR increases by 2 if the creature
+      has 7 or more HD, and it increases by 3 if the creature has 13 or more
+      HD.</p><p><strong>Quick Rules:</strong> +2 on all rolls based on Int;
+      gains the @UUID[Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV]
+      abilities of its chosen school (using its HD – 2 as its wizard level to
+      determine the effect and DC [minimum 1]); can cast a small number of
       @UUID[Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ] (see the
       Cleric, Druid, and Wizard Spell Slots table on @Source[PZO1130;pages=251])
       using its HD as its CL; can designate one item as its

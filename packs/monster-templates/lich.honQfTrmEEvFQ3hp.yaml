@@ -61,14 +61,11 @@ system:
       <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
       set it to <strong>-</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> Yes</p><p>"Lich" is an acquired template that can be
-      added to any living creature (referred to hereafter as the base creature),
-      provided it can create the required phylactery. A lich retains all the
-      base creature's statistics and special abilities except as noted
-      here.</p><p><strong>CR:</strong> Same as the base creature +
-      2.</p><p><strong>Alignment:</strong> Any
+      <p>"Lich" is an acquired template that can be added to any living creature
+      (referred to hereafter as the base creature), provided it can create the
+      required phylactery. A lich retains all the base creature's statistics and
+      special abilities except as noted here.</p><p><strong>CR:</strong> Same as
+      the base creature + 2.</p><p><strong>Alignment:</strong> Any
       evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
       Do not recalculate BAB, saves, or skill
       ranks.</p><p><strong>Senses:</strong> A lich gains darkvision 60

@@ -1,7 +1,7 @@
 _id: gaTNMYfwYbFcqtEA
 _key: '!items!gaTNMYfwYbFcqtEA'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Dragon
 system:
@@ -49,10 +49,8 @@ system:
       Adjust the damage as well.</p><p>If the creature has <strong>Racial Hit
       Dice</strong> modify the entry to add 6 + its Intelligence modifier.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Both<br /><strong>Simple
-      Template</strong> No<br /><strong>Usable with Summons</strong>
-      Yes</p><p>"Half-dragon" is an inherited or acquired template that can be
-      added to any living, corporeal creature (referred to hereafter as the base
+      <p>"Half-dragon" is an inherited or acquired template that can be added to
+      any living, corporeal creature (referred to hereafter as the base
       creature). A half-dragon retains all the base creature's statistics and
       special abilities except as noted here.</p><p><strong>CR:</strong> Same as
       the base creature + 2 (minimum 3).</p><p><strong>Type:</strong> Creature

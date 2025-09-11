@@ -1,7 +1,7 @@
 _id: JwUAifKIprk1G8mO
 _key: '!items!JwUAifKIprk1G8mO'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fungal Creature
 system:
@@ -72,17 +72,15 @@ system:
       <strong>Slam</strong> attack.</p><p>Add <strong>immunities</strong> in the
       sheet <strong>Details tab</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong>
-      Inherited</p><p><strong>Simple Template</strong> No</p><p><strong>Usable
-      with Summons</strong> No</p><p>A fungal creature is an animate plant with
-      the appearance of a living creature. It grows from spores implanted in the
-      dead body of a host creature, and takes on the host creature's basic form
-      and many of that creature's abilities. It retains none of the memories of
-      the creature it grew from, yet it instinctively knows how to use the
-      abilities it inherited from its host. How exactly this is possible is a
-      question that continues to befuddle scholars. The leading theory is that
-      the spores' precise modeling of their host succeeds in capturing some of
-      the creature's physiology—essentially copying its mind—but that for some
+      <p>A fungal creature is an animate plant with the appearance of a living
+      creature. It grows from spores implanted in the dead body of a host
+      creature, and takes on the host creature's basic form and many of that
+      creature's abilities. It retains none of the memories of the creature it
+      grew from, yet it instinctively knows how to use the abilities it
+      inherited from its host. How exactly this is possible is a question that
+      continues to befuddle scholars. The leading theory is that the spores'
+      precise modeling of their host succeeds in capturing some of the
+      creature's physiology—essentially copying its mind—but that for some
       reason the departure of the creature's spirit or soul upon death prevents
       the spores from copying the memories as well.</p><p>Fungal creatures are
       often content to sit in quiet contemplation, absorbing the nutrients they

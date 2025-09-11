@@ -1,7 +1,7 @@
 _id: u9sTYTt9G8qyWbAg
 _key: '!items!u9sTYTt9G8qyWbAg'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ravener
 system:
@@ -57,25 +57,23 @@ system:
       <strong>-</strong>.</p><p>Change <strong>Critical Hit</strong> to
       <strong>19</strong> on <strong>all Natural Attacks</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>Most evil dragons spend their lifetimes coveting
-      and amassing wealth, but when the end draws near, some come to realize
-      that all the wealth in the world cannot forestall death. Faced with this
-      truth, most dragons vent their frustration on the countryside, ravaging
-      the world before their passing. Yet some seek a greater solution to the
-      problem and decide instead to linger on, hoarding life as they once
-      hoarded gold. These foul wyrms attract the attention of dark powers, and
-      through the blackest of necromantic rituals are transformed into undead
-      dragons known as raveners.</p><p>Although its body quickly rots away, a
-      ravener does not care for the needs of the flesh. It seeks only to consume
-      life, be it from wild animals, would-be dragonslayers, or even other
-      dragons. A ravener is often on the move, changing lairs frequently as its
-      territories become devoid of life.</p><p>The ravener presented here is
-      built from a red dragon wyrm.</p><p>"Ravener" is an acquired template that
-      can be added to any evil true dragon of an age category of ancient or
-      older (referred to hereafter as the base creature). A ravener retains all
-      the base creature's statistics and special abilities except as noted
+      <p>Most evil dragons spend their lifetimes coveting and amassing wealth,
+      but when the end draws near, some come to realize that all the wealth in
+      the world cannot forestall death. Faced with this truth, most dragons vent
+      their frustration on the countryside, ravaging the world before their
+      passing. Yet some seek a greater solution to the problem and decide
+      instead to linger on, hoarding life as they once hoarded gold. These foul
+      wyrms attract the attention of dark powers, and through the blackest of
+      necromantic rituals are transformed into undead dragons known as
+      raveners.</p><p>Although its body quickly rots away, a ravener does not
+      care for the needs of the flesh. It seeks only to consume life, be it from
+      wild animals, would-be dragonslayers, or even other dragons. A ravener is
+      often on the move, changing lairs frequently as its territories become
+      devoid of life.</p><p>The ravener presented here is built from a red
+      dragon wyrm.</p><p>"Ravener" is an acquired template that can be added to
+      any evil true dragon of an age category of ancient or older (referred to
+      hereafter as the base creature). A ravener retains all the base creature's
+      statistics and special abilities except as noted
       here.</p><p><strong>CR:</strong> Same as the base creature
       +2.</p><p><strong>Alignment:</strong> Any
       evil.</p><p><strong>Type:</strong> The creature's type changes to undead.

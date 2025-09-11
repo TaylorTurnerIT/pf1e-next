@@ -1,7 +1,7 @@
 _id: PVYC3drphaVss858
 _key: '!items!PVYC3drphaVss858'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Pod-Spawned
 system:
@@ -20,26 +20,24 @@ system:
       tabs</strong>.</p><p>Change your alignment in the <strong>Summary
       tab</strong> to <strong>any evil</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>A creature with the pod-spawned template is a
-      duplicate created by the bodythief. It resembles the original and has all
-      its memories, but can't exhibit sincere emotion.<br />Pod-spawned
-      creatures can't reproduce and remain the same apparent age as their
-      original at the time of replacement.</p><p>"Pod-spawned" is an acquired
-      template that can be added to any living creature (referred to hereafter
-      as the base creature).</p><p><strong>CR:</strong> For creatures with no
-      class levels or only NPC class levels, this is the same as that of the
-      base creature. For creatures with PC class levels, this is the same as
-      that of the base creature –1. Creatures with a significant number of
-      spells, spell-like abilities, or supernatural abilities have their CR
-      further reduced by 1.</p><p><strong>Type:</strong> Type changes to plant.
-      Do not recalculate BAB, hit points, saves, or skill
-      ranks.</p><p><strong>Alignment:</strong> Alignment changes to lawful
-      evil.</p><p><strong>Senses:</strong> A pod-spawned creature gains
-      low-light vision.</p><p><strong>Defensive Abilities:</strong> A
-      pod-spawned creature gains plant traits.</p><p><strong>Special
-      Abilities:</strong> The pod-spawned creature gains the mimic
+      <p>A creature with the pod-spawned template is a duplicate created by the
+      bodythief. It resembles the original and has all its memories, but can't
+      exhibit sincere emotion.<br />Pod-spawned creatures can't reproduce and
+      remain the same apparent age as their original at the time of
+      replacement.</p><p>"Pod-spawned" is an acquired template that can be added
+      to any living creature (referred to hereafter as the base
+      creature).</p><p><strong>CR:</strong> For creatures with no class levels
+      or only NPC class levels, this is the same as that of the base creature.
+      For creatures with PC class levels, this is the same as that of the base
+      creature –1. Creatures with a significant number of spells, spell-like
+      abilities, or supernatural abilities have their CR further reduced by
+      1.</p><p><strong>Type:</strong> Type changes to plant. Do not recalculate
+      BAB, hit points, saves, or skill ranks.</p><p><strong>Alignment:</strong>
+      Alignment changes to lawful evil.</p><p><strong>Senses:</strong> A
+      pod-spawned creature gains low-light vision.</p><p><strong>Defensive
+      Abilities:</strong> A pod-spawned creature gains plant
+      traits.</p><p><strong>Special Abilities:</strong> The pod-spawned creature
+      gains the mimic
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.cvgqKtDW4GbLdsC3
       inline=true]</p></li></ul><p><strong>Ability Scores:</strong> Cha
       –4.</p><p><strong>Feats:</strong> All feats are retained, even if the

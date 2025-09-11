@@ -1,7 +1,7 @@
 _id: wrOqo5s22hCwZJzo
 _key: '!items!wrOqo5s22hCwZJzo'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/commodities/treasure/token-cross-gem-yellow.webp
 name: Cleric (Rebuild)
 system:
@@ -16,16 +16,13 @@ system:
   description:
     instructions: <p>Add new <strong>Spellbook</strong> with the needed configuration.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>As a conduit of divine power, a cleric creature
-      is often viewed with great respect by its community. A
-      cleric creature's CR
-      increases by 2 if the creature has 7 or more HD, and it increases by 3 if
-      the creature has 13 or more HD. A cleric creature must worship a deity
-      (which must be determined when the template is added) and its alignment
-      must be within one step of that deity's.</p><p><strong>Quick
-      Rules:</strong> +2 on all rolls based on Wis; can
+      <p>As a conduit of divine power, a cleric creature is often viewed with
+      great respect by its community. A cleric creature's CR increases by 2 if
+      the creature has 7 or more HD, and it increases by 3 if the creature has
+      13 or more HD. A cleric creature must worship a deity (which must be
+      determined when the template is added) and its alignment must be within
+      one step of that deity's.</p><p><strong>Quick Rules:</strong> +2 on all
+      rolls based on Wis; can
       @UUID[Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9] a number of
       times per day equal to 3 + its Cha modifier (positive if good, negative if
       evil, choose if neutral; using its HD – 2 as its cleric level to determine

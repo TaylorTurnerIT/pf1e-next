@@ -1,7 +1,7 @@
 _id: iwW67ugGGuhJrTHu
 _key: '!items!iwW67ugGGuhJrTHu'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/equipment/gloves.jpg
 name: Monk (Quick)
 system:
@@ -45,24 +45,21 @@ system:
       <p>Add Improved Evasion if the creature has <strong>10 HD</strong> or
       more.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>A
-      monk creature gains extra
-      attacks with unarmed strikes or natural attacks, an increase in damage
-      with those attacks, and defensive abilities. A monk creature's CR
-      increases by 3 if the creature has 10 or more HD. A monk creature must be
-      lawful.</p><p><strong>Quick Rules:</strong> +2 on all rolls based on Dex
-      and Wis; gains the @UUID[Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr] feat.
-      When the creature makes a full attack with unarmed strikes or natural
-      attacks, it can make an extra attack of the same type (of its choice) with
-      a –5 penalty. If the creature uses unarmed strikes, it deals damage as if
-      it were a monk of a level equal to its HD (maximum 20 HD). A creature with
-      10 or more HD that uses natural attacks instead increases the damage dealt
-      by all of its natural attacks by one die step. If the creature is wearing
-      no armor, it gains a bonus to AC equal to 2 + its Wis modifier. This bonus
-      to AC increases by 1 for every 4 HD it possesses (to a maximum of +5 at 20
-      HD). The creature gains
+      <p>A monk creature gains extra attacks with unarmed strikes or natural
+      attacks, an increase in damage with those attacks, and defensive
+      abilities. A monk creature's CR increases by 3 if the creature has 10 or
+      more HD. A monk creature must be lawful.</p><p><strong>Quick
+      Rules:</strong> +2 on all rolls based on Dex and Wis; gains the
+      @UUID[Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr] feat. When the creature
+      makes a full attack with unarmed strikes or natural attacks, it can make
+      an extra attack of the same type (of its choice) with a –5 penalty. If the
+      creature uses unarmed strikes, it deals damage as if it were a monk of a
+      level equal to its HD (maximum 20 HD). A creature with 10 or more HD that
+      uses natural attacks instead increases the damage dealt by all of its
+      natural attacks by one die step. If the creature is wearing no armor, it
+      gains a bonus to AC equal to 2 + its Wis modifier. This bonus to AC
+      increases by 1 for every 4 HD it possesses (to a maximum of +5 at 20 HD).
+      The creature gains
       @UUID[Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak]
       (@UUID[Compendium.pf1.class-abilities.Item.Cc2eFfhJYlClCGEH] if the
       creature has 10 or more HD).</p><p><strong>Rebuild Rules:</strong>

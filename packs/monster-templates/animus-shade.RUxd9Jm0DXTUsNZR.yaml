@@ -1,7 +1,7 @@
 _id: RUxd9Jm0DXTUsNZR
 _key: '!items!RUxd9Jm0DXTUsNZR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Animus Shade
 system:
@@ -73,32 +73,29 @@ system:
       <strong>Charisma</strong>.</p><p>Change <strong>Fly
       Maneuverability</strong> to <strong>Perfect</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>"Animus shade" is an acquired template that can
-      be added to any living creature that has a Charisma score of at least 6
-      and an Intelligence score of at least 8. An animus shade retains all the
-      base creature's statistics and special abilities except as noted
-      here.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
-      2.</p><p><strong>Alignment:</strong> Any
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
-      Do not recalculate the creature's base attack bonus, saves, or skill
-      points. It gains the incorporeal subtype.</p><p><strong>Senses:</strong>
-      An animus shade gains darkvision with a range of 60
-      feet.</p><p><strong>Aura:</strong> The animus shade gains a mental static
-      aura.</p><p><strong>Armor Class:</strong> The animus shade gains a
-      deflection bonus to its Armor Class equal to its Charisma modifier from
-      the incorporeal subtype. It loses the base creature's natural armor bonus,
-      as well as all armor and shield bonuses not from force effects or the
-      ghost touch special ability.</p><p><strong>Hit Dice:</strong> Change the
-      base creature's racial Hit Dice to d8s. Its class Hit Dice are unaffected.
-      As an undead, an animus shade uses its Charisma modifier to determine its
-      bonus hit points (instead of its Constitution
-      modifier).</p><p><strong>Defensive Abilities:</strong> An animus shade
-      retains all of the defensive abilities of the base creature that don't
-      rely on a corporeal form to function. It gains channel resistance +4, the
-      incorporeal ability, and all of the immunities granted by its undead
-      traits. An animus shade also gains the following defensive
+      <p>"Animus shade" is an acquired template that can be added to any living
+      creature that has a Charisma score of at least 6 and an Intelligence score
+      of at least 8. An animus shade retains all the base creature's statistics
+      and special abilities except as noted here.</p><p><strong>Challenge
+      Rating:</strong> Base creature's CR + 2.</p><p><strong>Alignment:</strong>
+      Any evil.</p><p><strong>Type:</strong> The creature's type changes to
+      undead. Do not recalculate the creature's base attack bonus, saves, or
+      skill points. It gains the incorporeal
+      subtype.</p><p><strong>Senses:</strong> An animus shade gains darkvision
+      with a range of 60 feet.</p><p><strong>Aura:</strong> The animus shade
+      gains a mental static aura.</p><p><strong>Armor Class:</strong> The animus
+      shade gains a deflection bonus to its Armor Class equal to its Charisma
+      modifier from the incorporeal subtype. It loses the base creature's
+      natural armor bonus, as well as all armor and shield bonuses not from
+      force effects or the ghost touch special ability.</p><p><strong>Hit
+      Dice:</strong> Change the base creature's racial Hit Dice to d8s. Its
+      class Hit Dice are unaffected. As an undead, an animus shade uses its
+      Charisma modifier to determine its bonus hit points (instead of its
+      Constitution modifier).</p><p><strong>Defensive Abilities:</strong> An
+      animus shade retains all of the defensive abilities of the base creature
+      that don't rely on a corporeal form to function. It gains channel
+      resistance +4, the incorporeal ability, and all of the immunities granted
+      by its undead traits. An animus shade also gains the following defensive
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.mTXwy22RE0LXt4JT
       inline=true]</p></li></ul><p><strong>Speed:</strong> An animus shade loses
       its previous speeds and gains a fly speed of 30 feet (perfect), unless the

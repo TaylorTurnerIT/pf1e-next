@@ -54,17 +54,15 @@ system:
       <strong>Perform</strong> skill and add it as <strong>Class Skill</strong>
       in the <strong>Details tab</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>When an object reaches the 100-year anniversary
-      of its crafting, sometimes it forms an amalgam with a kami, creating a
-      creature known as a tsukumogami. Tsukumogami run the gamut in personality,
-      outlook, and function. Objects that are well kept and cared for often form
-      curious and helpful tsukumogami. Most commonly, tsukumogami are
-      mischievous and frightening but not actually malign. Tsukumogami formed
-      from objects that have been abandoned, neglected, or misused are dangerous
-      both to the humans around and to themselves, as their uncontrolled rage
-      might eventually transform them into oni.</p><p>Tsukumogami is an acquired
+      <p>When an object reaches the 100-year anniversary of its crafting,
+      sometimes it forms an amalgam with a kami, creating a creature known as a
+      tsukumogami. Tsukumogami run the gamut in personality, outlook, and
+      function. Objects that are well kept and cared for often form curious and
+      helpful tsukumogami. Most commonly, tsukumogami are mischievous and
+      frightening but not actually malign. Tsukumogami formed from objects that
+      have been abandoned, neglected, or misused are dangerous both to the
+      humans around and to themselves, as their uncontrolled rage might
+      eventually transform them into oni.</p><p>Tsukumogami is an acquired
       template that can be added to any animated object (referred to hereafter
       as the base creature). A tsukumogami retains all the base creature's
       statistics and special abilities except as noted

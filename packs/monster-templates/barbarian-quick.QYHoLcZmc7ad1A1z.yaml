@@ -34,18 +34,15 @@ system:
       Rage or Greater Rage formula to be based on creature <strong>HD</strong>
       instead of <strong>Class Level</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>A barbarian creature can fly into a rage,
-      granting it numerous bonuses in combat. It also gains additional hit
-      points and a few valuable defensive abilities. A barbarian creature's CR
-      increases by 3 if the creature has 10 or more HD. A barbarian creature
-      must be chaotic.</p><p><strong>Quick Rules:</strong> +2 on all rolls based
-      on Str; can @UUID[Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV]
-      for a number of rounds per day equal to 4 + its HD + its Con modifier
-      (this functions as
-      @UUID[Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX] if the
-      creature has 10 or more HD); gains DR 1/— and
+      <p>A barbarian creature can fly into a rage, granting it numerous bonuses
+      in combat. It also gains additional hit points and a few valuable
+      defensive abilities. A barbarian creature's CR increases by 3 if the
+      creature has 10 or more HD. A barbarian creature must be
+      chaotic.</p><p><strong>Quick Rules:</strong> +2 on all rolls based on Str;
+      can @UUID[Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV] for a
+      number of rounds per day equal to 4 + its HD + its Con modifier (this
+      functions as @UUID[Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX]
+      if the creature has 10 or more HD); gains DR 1/— and
       @UUID[Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8] (DR 3/— and
       @UUID[Compendium.pf1.class-abilities.Item.ZfnHhhTFQVo0Lj4P] if the
       creature has 10 or more HD).</p><p><strong>Rebuild Rules:</strong>

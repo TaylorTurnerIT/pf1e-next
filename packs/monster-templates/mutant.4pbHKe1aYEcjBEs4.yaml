@@ -1,7 +1,7 @@
 _id: 4pbHKe1aYEcjBEs4
 _key: '!items!4pbHKe1aYEcjBEs4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mutant
 system:
@@ -43,16 +43,14 @@ system:
       <strong>Changes tab</strong>.</p><p>Select <strong>Deformities</strong>
       and add them.</p><p>Select <strong>Mutations</strong> and add them.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>When long-term exposure to radiation or bizarre
-      magical fields doesn't result in a creature's death, it might mutate the
-      creature into a twisted version of itself. Some of these mutations can be
-      advantageous, while others are unquestionably a hindrance. Mutants often
-      band together into roving bands of loosely affiliated marauders, traveling
-      the land in search of food, shelter, or whatever else motivates their
-      fractured minds.</p><p>"Mutant" is an acquired template that can be added
-      to any living, corporeal creature. A mutant retains the base creature's
+      <p>When long-term exposure to radiation or bizarre magical fields doesn't
+      result in a creature's death, it might mutate the creature into a twisted
+      version of itself. Some of these mutations can be advantageous, while
+      others are unquestionably a hindrance. Mutants often band together into
+      roving bands of loosely affiliated marauders, traveling the land in search
+      of food, shelter, or whatever else motivates their fractured
+      minds.</p><p>"Mutant" is an acquired template that can be added to any
+      living, corporeal creature. A mutant retains the base creature's
       statistics and special abilities except as noted
       here.</p><p><strong>Challenge Rating:</strong> Base creature's CR +
       1.</p><p><strong>Type:</strong> The creature's type changes to aberration

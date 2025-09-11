@@ -1,7 +1,7 @@
 _id: IGBwcBQf8DBC7CtG
 _key: '!items!IGBwcBQf8DBC7CtG'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Divine Guardian
 system:
@@ -38,41 +38,39 @@ system:
       accordingly.</p><p>Add corresponding subtypes on <strong>Details
       tab</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>A divine guardian is a creature chosen by the
-      gods to guard a sacred site of the faith. Blessed with eternal life (or
-      damned, some might say), a divine guardian spends untold centuries in the
-      service of its deity, tirelessly and deathlessly defending its charge from
-      any who would seek to desecrate it.</p><p>Typically such a creature is
-      transformed into a form more regal than its mortal one, setting it apart
-      from a typical member of its race or species. A divine guardian is
-      spiritually connected to the one site that it must guard for eternity. As
-      long as a divine guardian remains within that site, it does not hunger,
-      thirst, get sick, or even age. Within the bounds of its sacred site, a
-      divine guardian possesses numerous defensive powers to ward it from
-      intruders, but it can never leave the area or the long years of its
-      service will finally catch up to it. A divine guardian must weigh the
-      power and prestige of its endless responsibility against the freedom death
-      might inevitably bring.</p><p>Most divine guardians are chosen servants
-      who agree to willingly serve their gods for all eternity, but some have
-      been cursed with their duty in response for some harm to the god's
-      faithful or as atonement for some great sin. Whatever the nature of its
-      creation, a divine guardian is still beholden to the god that granted it
-      its powers, and to the followers of that god as well.</p><p>A cleric or
-      paladin of the deity that created a divine guardian can issue the guardian
-      commands. This does not give the cleric or paladin complete control over
-      the creature, but the guardian does respond favorably to those requests.
-      For example, a cleric could ask it to not attack her companions, or to
-      help her defend the guardian's sacred site from attackers. A cleric or
-      paladin of the same faith must win an opposed Charisma check to convince a
-      divine guardian to do anything it wouldn't ordinarily do. A divine
-      guardian can never be ordered to leave its sacred site or to go against
-      the tenets of its deity's faith.</p><p>The divine guardian hydra presented
-      here is built using a hydra from the Pathfinder RPG Bestiary. See page 178
-      of the Bestiary for rules on this creature's hydra traits and regenerate
-      head abilities. This divine guardian hydra is a divine guardian of the god
-      of nature and the weather, thus giving it the air and water
+      <p>A divine guardian is a creature chosen by the gods to guard a sacred
+      site of the faith. Blessed with eternal life (or damned, some might say),
+      a divine guardian spends untold centuries in the service of its deity,
+      tirelessly and deathlessly defending its charge from any who would seek to
+      desecrate it.</p><p>Typically such a creature is transformed into a form
+      more regal than its mortal one, setting it apart from a typical member of
+      its race or species. A divine guardian is spiritually connected to the one
+      site that it must guard for eternity. As long as a divine guardian remains
+      within that site, it does not hunger, thirst, get sick, or even age.
+      Within the bounds of its sacred site, a divine guardian possesses numerous
+      defensive powers to ward it from intruders, but it can never leave the
+      area or the long years of its service will finally catch up to it. A
+      divine guardian must weigh the power and prestige of its endless
+      responsibility against the freedom death might inevitably
+      bring.</p><p>Most divine guardians are chosen servants who agree to
+      willingly serve their gods for all eternity, but some have been cursed
+      with their duty in response for some harm to the god's faithful or as
+      atonement for some great sin. Whatever the nature of its creation, a
+      divine guardian is still beholden to the god that granted it its powers,
+      and to the followers of that god as well.</p><p>A cleric or paladin of the
+      deity that created a divine guardian can issue the guardian commands. This
+      does not give the cleric or paladin complete control over the creature,
+      but the guardian does respond favorably to those requests. For example, a
+      cleric could ask it to not attack her companions, or to help her defend
+      the guardian's sacred site from attackers. A cleric or paladin of the same
+      faith must win an opposed Charisma check to convince a divine guardian to
+      do anything it wouldn't ordinarily do. A divine guardian can never be
+      ordered to leave its sacred site or to go against the tenets of its
+      deity's faith.</p><p>The divine guardian hydra presented here is built
+      using a hydra from the Pathfinder RPG Bestiary. See page 178 of the
+      Bestiary for rules on this creature's hydra traits and regenerate head
+      abilities. This divine guardian hydra is a divine guardian of the god of
+      nature and the weather, thus giving it the air and water
       subtypes.</p><p>"Divine guardian" is an acquired template that can be
       added to any creature (referred to hereafter as the base creature). A
       divine guardian uses all the base creature's statistics and special

@@ -33,16 +33,14 @@ system:
       evil.</p><p>Add <strong>regeneration</strong> in the sheet <strong>Details
       tab</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>A devilbound creature has made a bargain with a
-      devil, promising a service and its soul in exchange for infernal power.
-      The specific service depends on the devil's type and motivations, but
-      always furthers the interests of Hell.</p><p>"Devilbound creature" is an
-      acquired template that can be added to any creature with 5 or more Hit
-      Dice and Intelligence, Wisdom, and Charisma scores of 3 or higher
-      (referred to hereafter as the base creature). The creature retains all the
-      base creature's statistics and special abilities except as noted
+      <p>A devilbound creature has made a bargain with a devil, promising a
+      service and its soul in exchange for infernal power. The specific service
+      depends on the devil's type and motivations, but always furthers the
+      interests of Hell.</p><p>"Devilbound creature" is an acquired template
+      that can be added to any creature with 5 or more Hit Dice and
+      Intelligence, Wisdom, and Charisma scores of 3 or higher (referred to
+      hereafter as the base creature). The creature retains all the base
+      creature's statistics and special abilities except as noted
       here.</p><p><strong>CR:</strong> Same as the base creature
       +1.</p><p><strong>Alignment:</strong> Any evil. A devilbound creature
       radiates an evil aura as if it were an evil

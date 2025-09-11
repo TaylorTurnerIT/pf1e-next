@@ -1,7 +1,7 @@
 _id: 3snzuCXL24e4aiOC
 _key: '!items!3snzuCXL24e4aiOC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: icons/weapons/bows/shortbow-recurve-blue.webp
 name: Ranger (Quick, Dex)
 system:
@@ -33,15 +33,12 @@ system:
       <p>Change the gained Combat Style Feat formula to be based on the creature
       <strong>HD</strong> instead of <strong>Class Level</strong>.</p>
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> No</p><p>A
-      ranger creature gains a
-      favored enemy. It also gains a basic combat style, tracking, and some
-      defensive abilities. A ranger creature's CR increases by 2 if the creature
-      has 10 or more HD.</p><p><strong>Quick Rules:</strong> Choose either Str
-      or Dex. The creature gains +2 on all rolls based on the chosen ability
-      score (and +2 to AC if Dex is chosen). The creature gains either
+      <p>A ranger creature gains a favored enemy. It also gains a basic combat
+      style, tracking, and some defensive abilities. A ranger creature's CR
+      increases by 2 if the creature has 10 or more HD.</p><p><strong>Quick
+      Rules:</strong> Choose either Str or Dex. The creature gains +2 on all
+      rolls based on the chosen ability score (and +2 to AC if Dex is chosen).
+      The creature gains either
       @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli] or
       @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs] as a bonus feat (if the
       creature has 10 or more HD, choose two more bonus feats from the lists in

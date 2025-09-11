@@ -14,12 +14,10 @@ system:
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> Yes<br /><strong>Usable with
-      Summons</strong> Yes</p><p>Celestial creatures dwell in the higher planes,
-      but can be summoned using spells such as summon monster and planar ally. A
-      celestial creature's CR increases by +1 only if the base creature has 5 or
-      more HD. A celestial creature's quick and rebuild rules are the
+      <p>Celestial creatures dwell in the higher planes, but can be summoned
+      using spells such as summon monster and planar ally. A celestial
+      creature's CR increases by +1 only if the base creature has 5 or more HD.
+      A celestial creature's quick and rebuild rules are the
       same.</p><p><strong>Rebuild Rules:</strong> <strong>Senses</strong> gains
       darkvision 60 ft.; <strong>Defensive Abilities</strong> gains DR and
       energy resistance as noted on the table; <strong>SR</strong> gains SR
