@@ -1,7 +1,7 @@
 _id: nKbyztRQCU5XMbbs
 _key: '!items!nKbyztRQCU5XMbbs'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/skills/emerald_11.jpg
 name: Inspiration
 system:
@@ -38,6 +38,55 @@ system:
   associations:
     classes:
       - Investigator
+  changes:
+    - _id: ALRqdayt
+      formula: if(@skills.kar.rank, 1d6)
+      target: skill.kar
+      type: untyped
+    - _id: MB6RG3tA
+      formula: if(@skills.kdu.rank, 1d6)
+      target: skill.kdu
+      type: untyped
+    - _id: hfYpzKTH
+      formula: if(@skills.ken.rank, 1d6)
+      target: skill.ken
+      type: untyped
+    - _id: HdU6YkDU
+      formula: if(@skills.kge.rank, 1d6)
+      target: skill.kge
+      type: untyped
+    - _id: 8MAsOuP7
+      formula: if(@skills.khi.rank, 1d6)
+      target: skill.khi
+      type: untyped
+    - _id: gpsQFsQ2
+      formula: if(@skills.klo.rank, 1d6)
+      target: skill.klo
+      type: untyped
+    - _id: ly6sSoJw
+      formula: if(@skills.kna.rank, 1d6)
+      target: skill.kna
+      type: untyped
+    - _id: 8V2JLhE6
+      formula: if(@skills.kno.rank, 1d6)
+      target: skill.kno
+      type: untyped
+    - _id: epxW1jw3
+      formula: if(@skills.kpl.rank, 1d6)
+      target: skill.kpl
+      type: untyped
+    - _id: seMCylrB
+      formula: if(@skills.kre.rank, 1d6)
+      target: skill.kre
+      type: untyped
+    - _id: KZWyOldy
+      formula: if(@skills.lin.rank, 1d6)
+      target: skill.lin
+      type: untyped
+    - _id: 6vxSdcuQ
+      formula: if(@skills.spl.rank, 1d6)
+      target: skill.spl
+      type: untyped
   description:
     value: >-
       <p><em>An investigator is beyond knowledgeable and skilled—he also
