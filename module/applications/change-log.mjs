@@ -375,13 +375,13 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     switch (partId) {
       case "main": {
-        context.activeVersion = this.tabGroups.versions;
+        context.version = this.tabGroups.versions;
 
-        const version = this._versions.get(this.tabGroups.versions);
-        if (version) {
-          version.content ??= this.#converter.makeHtml(version.lines.join("\n").trim());
-          context.releaseDate = version.date.label;
-          context.content = version.content;
+        const vi = this._versions.get(context.version);
+        if (vi) {
+          context.vi = vi;
+          vi.content ??= this.#converter.makeHtml(vi.lines.join("\n").trim());
+          delete vi.lines;
         } else {
           context.error = this._error;
         }
@@ -407,7 +407,6 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
           active: this._expanded.has(major),
           minors,
         }));
-
         context.loading = this.#loading;
         break;
       }

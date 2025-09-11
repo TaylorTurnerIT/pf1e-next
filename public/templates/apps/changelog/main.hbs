@@ -8,11 +8,11 @@
     <div class='url'>{{error.url}}</div>
   {{else}}
     <h1 class="title">
-      <span class="version">{{activeVersion}}</span>
-      <span class="date">{{releaseDate}}</span>
+      <span class="version">{{vi.version.label}}</span>
+      <span class="date">{{vi.date.label}}</span>
     </h1>
     <div class="content">
-      {{{content}}}
+      {{{vi.content}}}
     </div>
   {{/if}}
 </section>
