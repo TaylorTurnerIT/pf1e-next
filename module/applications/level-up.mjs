@@ -304,11 +304,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     classes: ["pf1-v2", "level-up"],
     position: {
       width: 820,
-      height: "auto",
     },
     window: {
       icon: "fa-solid fa-arrow-up-right-dots",
-      resizable: true,
     },
     form: {
       handler: this._onFormUpdate,

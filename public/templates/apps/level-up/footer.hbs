@@ -6,9 +6,12 @@
 
   <div class="padding"> </div>
 
-  <select name="visibility">
-    {{selectOptions visibilityOptions selected=visibility localize=true blank="PF1.Default"}}
-  </select>
+  <div class="message-visibility">
+    <i class="fa-solid fa-eye-low-vision"></i>
+    <select name="visibility">
+      {{selectOptions visibilityOptions selected=visibility localize=true blank="PF1.Default"}}
+    </select>
+  </div>
 
   <button type="submit" {{#unless ready}}disabled{{/unless}} data-action="commit">
     <i class="fa-solid fa-floppy-disk" inert></i>

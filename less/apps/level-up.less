@@ -3,8 +3,9 @@
 /* ----------------------------------------- */
 
 form.application.pf1-v2.level-up {
-  min-width: 820px;
-  min-height: 440px;
+  &:not(.minimized, .minimizing) {
+    min-width: 820px;
+  }
 
   .window-content {
     padding: 0.5rem; // Reduce Foundry padding
@@ -349,6 +350,13 @@ form.application.pf1-v2.level-up {
           line-height: 2;
           height: unset; // Undo Foundry's styling
         }
+      }
+
+      .message-visibility {
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+        gap: 0.5rem;
       }
     }
 
