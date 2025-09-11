@@ -3806,8 +3806,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   _prepareDuplicateItem(itemData, { rename = true, original } = {}) {
     delete itemData._id;
 
+    // Kill links to avoid duplicated relations and unexpected behaviour
     delete itemData.system.links?.children;
     delete itemData.system.links?.charges;
+
+    // Attempt to prevent duplicate resource issues
+    delete itemData.system.tag;
 
     itemData.sort = itemData.sort + 1_000;
 

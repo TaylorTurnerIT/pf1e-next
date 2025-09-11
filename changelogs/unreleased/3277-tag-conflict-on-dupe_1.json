@@ -1,0 +1,5 @@
+{
+  "message": "Item reference identifier is cleared for duplicated or split items to attempt to avoid ID conflicts.",
+  "type": "Changelog",
+  "issue": "3277"
+}
