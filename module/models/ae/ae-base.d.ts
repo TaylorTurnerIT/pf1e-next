@@ -1,8 +1,8 @@
 export {};
 
-type DurationEndEvent = keyof typeof pf1.config.durationEndEvents;
-
 declare module "./ae-base.mjs" {
+  type DurationEndEvent = keyof typeof pf1.config.durationEndEvents;
+
   interface AEBaseModel {
     /**
      * End timing
