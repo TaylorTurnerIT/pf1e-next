@@ -167,7 +167,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   #debounced = {
-    render: foundry.utils.debounce(this.render, 300),
+    render: foundry.utils.debounce(this.render.bind(this), 300),
   };
 
   static DEFAULT_OPTIONS = {
