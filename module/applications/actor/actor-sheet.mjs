@@ -3422,6 +3422,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         rollData,
         secrets: this.actor.isOwner,
         evaluate: false,
+        relativeTo: this.actor,
       });
 
       const summary = div.firstElementChild;
