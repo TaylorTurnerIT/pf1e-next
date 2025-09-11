@@ -1,0 +1,32 @@
+_id: 1BTw6p0EgMD2PZHQ
+_key: '!items!1BTw6p0EgMD2PZHQ'
+_stats:
+  coreVersion: '13.347'
+folder: SeIJ154Yp9IGP1wi
+img: icons/skills/wounds/blood-cells-vessel-red.webp
+name: Curse of Lycanthropy
+system:
+  abilityType: ex
+  actions:
+    - _id: JhFIymZXRl1apMcB
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: '15'
+        description: Fortitude negates
+        type: fort
+  description:
+    value: >-
+      <p>A natural lycanthrope's bite attack in animal or hybrid form infects a
+      humanoid target with lycanthropy (@Save[fort;dc=15] negates). If the
+      victim's size is not within one size category of the lycanthrope, this
+      ability has no effect.</p>
+  sources:
+    - id: PZO1112
+      pages: '196'
+  subType: misc
+type: feat

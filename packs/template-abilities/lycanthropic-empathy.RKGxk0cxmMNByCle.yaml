@@ -1,0 +1,27 @@
+_id: RKGxk0cxmMNByCle
+_key: '!items!RKGxk0cxmMNByCle'
+_stats:
+  coreVersion: '13.347'
+folder: SeIJ154Yp9IGP1wi
+img: icons/creatures/birds/corvid-call-sound-blue.webp
+name: Lycanthropic Empathy
+system:
+  contextNotes:
+    - target: skill.dip
+      text: +[[4]] to alter animal's attitude when not afflicted.
+    - target: skill.dip
+      text: >-
+        +[[4]] to alter animal's attitude when afflicted and in animal or hybrid
+        form.
+  description:
+    value: >-
+      <p>In any form, natural lycanthropes can communicate and empathize with
+      animals related to their animal form. They can use @Skill[dip;info] to
+      alter such an animal's attitude, and when so doing gain a +4 racial bonus
+      on the check. Afflicted lycanthropes only gain this ability in animal or
+      hybrid form.</p>
+  sources:
+    - id: PZO1112
+      pages: '196'
+  subType: misc
+type: feat

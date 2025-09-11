@@ -1,0 +1,48 @@
+_id: cR3nXvyFgdohIkLd
+_key: '!items!cR3nXvyFgdohIkLd'
+_stats:
+  coreVersion: '13.347'
+folder: SeIJ154Yp9IGP1wi
+img: icons/magic/control/silhouette-hold-change-green.webp
+name: Change Shape (Lycanthrope)
+system:
+  abilityType: su
+  actions:
+    - _id: quGmOZtkLBxfgHwj
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Shift
+      range:
+        units: personal
+    - _id: 4Wt2yngvENSBsNZ0
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Shift (Afflicted)
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>All lycanthropes have three forms—a humanoid form, an animal form, and
+      a hybrid form. Equipment does not meld with the new form between humanoid
+      and hybrid form, but does between those forms and animal form. A natural
+      lycanthrope can shift to any of its three alternate forms as a
+      move-equivalent action. An afflicted lycanthrope can assume animal or
+      hybrid form as a full-round action by making a DC 15 @Ability[con] check,
+      or humanoid form as a full-round action by making a DC 20 @Ability[con]
+      check. On nights when the full moon is visible, an afflicted lycanthrope
+      gains a +5 morale bonus to Constitution checks made to assume animal or
+      hybrid form, but a –5 penalty to Constitution checks made to assume
+      humanoid form. An afflicted lycanthrope reverts to its humanoid form
+      automatically with the next sunrise, or after 8 hours of rest, whichever
+      comes first. A slain lycanthrope reverts to its humanoid form, although it
+      remains dead.</p>
+  sources:
+    - id: PZO1112
+      pages: '196'
+  subType: misc
+type: feat
