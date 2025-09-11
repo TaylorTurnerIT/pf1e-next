@@ -307,6 +307,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
     window: {
       icon: "fa-solid fa-arrow-up-right-dots",
+      minimizable: false,
+      resizable: false,
     },
     form: {
       handler: this._onFormUpdate,

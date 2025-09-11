@@ -11,6 +11,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     },
     window: {
       resizable: true,
+      minimizable: false,
       icon: "fa-solid fa-bookmark",
     },
     form: {
