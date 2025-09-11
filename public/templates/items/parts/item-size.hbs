@@ -5,15 +5,15 @@
       {{selectOptions config.actorSizes selected=system.size}}
     </select>
     {{#if (or allowNonHumanoid @root.source.nonhumanoid)}}
-    <label class="nonhumanoid checkbox">
+    <label class="nonhumanoid checkbox" {{~#if isArmorOrShield}}data-tooltip="{{localize "PF1.NonHumanoid.Hint"}}"{{~/if}}>
       <input type="checkbox" name="system.nonhumanoid" {{checked system.nonhumanoid}}>
-      {{localize "PF1.NonHumanoid"}}
+      {{localize "PF1.NonHumanoid.Label"}}
     </label>
     {{/if}}
     {{#if (or allowAutoResizing @root.source.resizing)}}
-    <label class="resizing checkbox">
+    <label class="resizing checkbox" data-tooltip="{{localize "PF1.Resizing.Hint"}}">
       <input type="checkbox" name="system.resizing" {{checked system.resizing}}>
-      {{localize "PF1.Resizing"}}
+      {{localize "PF1.Resizing.Label"}}
     </label>
     {{/if}}
   </div>

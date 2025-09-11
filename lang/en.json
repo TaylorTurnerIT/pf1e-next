@@ -2418,8 +2418,14 @@
       "Mental": "Mental Age Category",
       "Physical": "Physical Age Category"
     },
-    "Resizing": "Resizing",
-    "NonHumanoid": "Non-Humanoid",
+    "Resizing": {
+      "Label": "Resizing",
+      "Hint": "The item resizes to fit the creature's size."
+    },
+    "NonHumanoid": {
+      "Label": "Non-Humanoid",
+      "Hint": "Armors and shields for non-humanoid creatures have different costs."
+    },
     "Special": "Special",
     "SpecialPlural": "Specials",
     "Movement": {
