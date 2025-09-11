@@ -13,7 +13,7 @@
     </div>
     <ul class="version-list tabs">
       {{#each minors}}
-      <li class="version {{#if (eq @root.activeVersion version)}}active{{/if}}"
+      <li class="version {{#if active}}active{{/if}}"
         data-action="tab" data-tab="{{version}}" data-group="versions">
         <span class="title" inert>{{version}}</span>
         {{#if date}}<span class="date" inert>{{{date}}}</span>{{/if}}

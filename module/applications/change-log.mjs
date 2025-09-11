@@ -212,7 +212,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    * Cache of the changelog content, split into versions
    *
    * @private
-   * @type {Map<string, object>}
+   * @type {Map<string, VersionInfo>}
    */
   _versions = new Map();
 
@@ -225,8 +225,8 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   _error;
 
-  tabGroups = {
-    versions: undefined,
+  static TABS = {
+    versions: {},
   };
 
   /**
@@ -359,6 +359,12 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     return vi.date.short;
   }
 
+  /** @override */
+  _prepareContext(options) {
+    // Do not call super to avoid default tab handling
+    return {};
+  }
+
   /**
    * @override
    * @internal
@@ -383,14 +389,17 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
       }
 
       case "sidebar": {
-        const versionMap = new Map();
-        for (const version of this._versions.keys()) {
-          const semVer = pf1.utils.SemanticVersion.fromString(version);
+        const activeVersion = this.tabGroups.versions;
 
-          const group = versionMap.get(semVer.major) || [];
-          const date = this._formatShortDate(this._versions.get(version));
-          group.push({ version, date });
-          versionMap.set(semVer.major, group);
+        const versionMap = new Map();
+        for (const vi of this._versions.values()) {
+          const group = versionMap.get(vi.version.major) || [];
+          group.push({
+            version: vi.version.label,
+            date: this._formatShortDate(vi),
+            active: activeVersion === vi.version.label,
+          });
+          versionMap.set(vi.version.major, group);
         }
 
         context.versions = versionMap.entries().map(([major, minors]) => ({
@@ -398,7 +407,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
           active: this._expanded.has(major),
           minors,
         }));
-        context.activeVersion = this.tabGroups.versions;
+
         context.loading = this.#loading;
         break;
       }
