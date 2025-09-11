@@ -742,7 +742,7 @@ export class BaseCharacterPF extends ActorPF {
         operator: "add",
         target: "~attackCore",
         type: "untyped",
-        flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
+        flavor: game.i18n.localize("PF1.ACPLong"),
       }),
       // Add variables to CMD
       // BAB to CMD
@@ -801,7 +801,7 @@ export class BaseCharacterPF extends ActorPF {
           target: "init",
           type: "untyped",
           priority: -100,
-          flavor: game.i18n.localize("PF1.ArmorCheckPenalty"),
+          flavor: game.i18n.localize("PF1.ACPLong"),
         })
       );
     }

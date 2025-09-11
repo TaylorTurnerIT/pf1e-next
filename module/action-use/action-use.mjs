@@ -1489,7 +1489,7 @@ export class ActionUse {
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
-      properties.push(game.i18n.localize("PF1.ArmorCheckPenalty"));
+      properties.push(game.i18n.localize("PF1.ACPLong"));
 
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {

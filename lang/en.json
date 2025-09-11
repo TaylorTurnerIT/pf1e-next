@@ -1750,7 +1750,6 @@
 
     "ACP": "ACP",
     "ACPLong": "Armor Check Penalty",
-    "ACPTooltip": "Armor Check Penalties",
     "CS": "CS",
     "CSTooltip": "Class Skill",
     "RT": "RT",
@@ -2661,7 +2660,6 @@
     "Usage": "Usage",
     "Slot": "Slot",
     "MaxDexterityModifier": "Max. Dexterity Modifier",
-    "ArmorCheckPenalty": "Armor Check Penalty",
     "ArcaneSpellFailure": "Arcane Spell Failure",
     "ArcaneSpellFailureAbbr": "ASF",
     "AutomaticSpellSlots": "Ability Score Bonus Slots",
