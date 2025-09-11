@@ -814,7 +814,6 @@ Hooks.on("renderTokenConfig", addTokenConfigSettings);
 Hooks.on("renderPrototypeTokenConfig", addTokenConfigSettings);
 
 Hooks.on("renderSettings", (app, html) => {
-  if (!(game.release.generation >= 13)) return;
   if (!(app instanceof CONFIG.ui.settings)) return;
 
   const template = document.createElement("template");

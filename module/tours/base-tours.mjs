@@ -85,11 +85,7 @@ export class PF1Tour extends foundry.nue.Tour {
 
     const app = comp.apps.find((app) => app instanceof comp.applicationClass);
 
-    if (game.release.generation >= 13) {
-      await app.render({ ...options, force: true });
-    } else {
-      await app._render(true, { focus: true, ...options });
-    }
+    await app.render({ ...options, force: true });
 
     this.apps.set(app.id, app);
     return comp;

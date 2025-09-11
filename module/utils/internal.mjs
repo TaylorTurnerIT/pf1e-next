@@ -329,11 +329,9 @@ export function uniformUuid(uuid, parent) {
  * @returns {Record<string,string>}
  */
 export function getTemplateTypes() {
-  if (game.release.generation >= 13)
-    return Object.fromEntries(
-      Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)])
-    );
-  else return CONFIG.MeasuredTemplate.types;
+  return Object.fromEntries(
+    Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)])
+  );
 }
 
 // Get type or label
