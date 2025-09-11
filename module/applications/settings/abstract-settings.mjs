@@ -60,14 +60,16 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   /* -------------------------------------------- */
 
   /** @override */
-  async _prepareContext() {
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
     if (!this.settings) {
       const settings = game.settings.get("pf1", this.options.configKey);
       this.settings = new this.options.model(settings.toObject());
       this.fields = this.settings.fields;
     }
 
-    return {};
+    return context;
   }
 
   /* -------------------------------------------- */
@@ -83,7 +85,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
       case "form":
         {
           Object.assign(context, {
-            activeTab: this.tabGroups.primary,
             settings: this.settings,
             fields: this.settings.schema.fields,
             model: this.options.model,
@@ -104,19 +105,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
       default:
         break;
-    }
-
-    if (["form", "tabs"].includes(partId)) {
-      context.tabs = this.tabs?.primary || {};
-      for (const [id, tab] of Object.entries(context.tabs)) {
-        const active = this.tabGroups.primary === id;
-        Object.assign(tab, {
-          id,
-          group: "primary",
-          active,
-          cssClass: active ? "active" : "",
-        });
-      }
     }
 
     return context;

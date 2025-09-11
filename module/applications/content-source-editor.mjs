@@ -52,6 +52,11 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     return frame;
   }
 
+  /** @override */
+  _prepareContext(options) {
+    return {}; // No super call to avoid normal tab handling
+  }
+
   /**
    * @internal
    * @override
@@ -275,7 +280,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
         validator.classList.add(...css.split(" "));
         if (message) {
           validator.dataset.tooltip = message;
-          inputEl.setCustomValidity(message);
+          inputEl.setCustomValidity(game.i18n.localize(message));
         }
       }
     }

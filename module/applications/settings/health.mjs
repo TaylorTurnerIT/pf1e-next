@@ -192,18 +192,21 @@ export class HealthConfig extends AbstractSettingsApplication {
     },
   };
 
-  tabGroups = { actor: "pc" };
-
-  tabs = {
+  static TABS = {
     actor: {
-      pc: {
-        icon: "fa-solid fa-heartbeat",
-        label: "PF1.PCs",
-      },
-      npc: {
-        icon: "fa-solid fa-prescription-bottle-alt",
-        label: "PF1.NPCs",
-      },
+      initial: "pc",
+      tabs: [
+        {
+          id: "pc",
+          icon: "fa-solid fa-heartbeat",
+          label: "PF1.PCs",
+        },
+        {
+          id: "npc",
+          icon: "fa-solid fa-prescription-bottle-alt",
+          label: "PF1.NPCs",
+        },
+      ],
     },
   };
 
@@ -230,19 +233,6 @@ export class HealthConfig extends AbstractSettingsApplication {
         hdData.label = `PF1.Application.Settings.Health.Class.${hdId}`;
         hdData.fields = context.fields[actorType].fields.classes.fields[hdId].fields;
       }
-    }
-
-    // Prepare tabs
-    context.activeTab = this.tabGroups.actor;
-    context.tabs = this.tabs?.actor || {};
-    for (const [id, tab] of Object.entries(context.tabs)) {
-      const active = this.tabGroups.actor === id;
-      Object.assign(tab, {
-        id,
-        group: "actor",
-        active,
-        cssClass: active ? "active" : "",
-      });
     }
 
     return context;
