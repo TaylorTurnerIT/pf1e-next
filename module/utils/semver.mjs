@@ -20,7 +20,10 @@ export class SemanticVersion {
   }
 
   toString() {
-    return `${this.major}.${this.minor}.${this.patch}`;
+    if (this.patch)
+      return `${this.major}.${this.minor}.${this.patch}`;
+    else
+      return `${this.major}.${this.minor}`;
   }
 
   isHigherThan(otherVersion) {

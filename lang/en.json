@@ -3169,6 +3169,8 @@
         "Title": "Changelog",
         "DontShowAgain": "Don't show changelog after system updates",
         "OpenInBrowser": "Open in Browser",
+        "Progress": "Changelog download & parsing; {received} of {total} kB",
+        "Loading": "Loading...",
         "Legacy": "Legacy",
         "Version": "Version {version}"
       },

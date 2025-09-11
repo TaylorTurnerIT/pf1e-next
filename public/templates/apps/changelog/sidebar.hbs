@@ -1,23 +1,31 @@
 <aside class="sidebar">
-    {{#each versions}}
-    <div class="version-group {{#if active}}expanded{{/if}}" data-version="{{major}}">
-        <div class="version-header" data-action="toggleGroup">
-            <div class="version-title">
-                {{#if major}}
-                    {{localize "PF1.Application.Changelog.Version" version=major}}
-                {{else}}
-                    {{localize "PF1.Application.Changelog.Legacy"}}
-                {{/if}}
-            </div>
-            <i class="fa-solid fa-chevron-down" inert></i>
-        </div>
-        <ul class="version-list tabs">
-            {{#each minors}}
-            <li class="version {{#if (eq @root.activeVersion this)}}active{{/if}}" data-action="tab" data-tab="{{this}}" data-group="versions">
-                {{this}}
-            </li>
-            {{/each}}
-        </ul>
+  {{#each versions}}
+  <div class="version-group {{#if active}}expanded{{/if}}" data-version="{{major}}">
+    <div class="version-header" data-action="toggleGroup">
+      <div class="version-title">
+        {{#if major}}
+          {{localize "PF1.Application.Changelog.Version" version=major}}
+        {{else}}
+          {{localize "PF1.Application.Changelog.Legacy"}}
+        {{/if}}
+      </div>
+      <i class="fa-solid fa-chevron-down" inert></i>
     </div>
-    {{/each}}
+    <ul class="version-list tabs">
+      {{#each minors}}
+      <li class="version {{#if (eq @root.activeVersion version)}}active{{/if}}"
+        data-action="tab" data-tab="{{version}}" data-group="versions">
+        <span class="title" inert>{{version}}</span>
+        {{#if date}}<span class="date" inert>{{{date}}}</span>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/each}}
+  {{#if loading}}
+  <p class="loading">
+    <i class="fa-solid fa-hourglass-half fa-fw" inert></i>
+    {{localize "PF1.Application.Changelog.Loading"}}
+  </p>
+  {{/if}}
 </aside>

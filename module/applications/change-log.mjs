@@ -1,9 +1,180 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
+ * Changelog Fetcher
+ *
+ * Separate class to allow experimenting with different solutions.
+ *
+ * @experimental
+ */
+class MDFetch {
+  #first = Promise.withResolvers();
+  get first() {
+    return this.#first.promise;
+  }
+
+  #resolver = Promise.withResolvers();
+  get promise() {
+    return this.#resolver.promise;
+  }
+
+  #controller = new AbortController();
+  get signal() {
+    return this.#controller.signal;
+  }
+
+  /** @type {string} */
+  #source;
+  /** @type {Function} */
+  #callback;
+  #report;
+
+  constructor(source, callback, report) {
+    this.#source = source;
+    this.#callback = callback;
+    this.#report = report;
+  }
+
+  async fetch() {
+    const response = await fetch(this.#source, { signal: this.signal });
+    const iterator = this._readChunks(response);
+
+    let first = true;
+    for await (const versionInfo of iterator) {
+      if (first) this.#first.resolve(versionInfo);
+      first = false;
+
+      const rv = this.#callback(versionInfo);
+      if (rv === false) {
+        this.#resolver.resolve(false);
+        this.#controller.abort();
+        break;
+      }
+    }
+  }
+
+  // Current version data
+  #version;
+
+  /**
+   * Chunk Data Stream
+   *
+   * @param {Response} response - Fetch response
+   * @param {object} msg - Notification
+   * @yields {object}
+   */
+  async *_readChunks(response) {
+    const reader = response.body.getReader();
+
+    const decoder = new TextDecoder("utf8");
+    let received = 0;
+    const total = parseInt(response.headers.get("Content-Length"));
+    this.#report(received, total);
+
+    let version;
+    let lastPart = "";
+
+    const handlePart = (part) => {
+      const lines = part.split("\n");
+
+      if (lines.length === 1 && /^##\s/.test(lines[0])) {
+        const line = lines.shift();
+
+        const verRe = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)/);
+        if (!verRe) return;
+
+        const sv = pf1.utils.SemanticVersion.fromString(verRe.groups.version);
+        version = sv.toString();
+
+        let date;
+        const dateRe = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
+        if (dateRe) {
+          const { year, month, day } = dateRe.groups;
+          date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+        }
+
+        this.#version = {
+          version: {
+            raw: sv,
+            major: sv.major,
+            minor: sv.minor,
+            patch: sv.patch,
+            label: version,
+          },
+          date: {
+            raw: date,
+            label: date?.toLocaleDateString(undefined, {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            }),
+            short: undefined,
+          },
+          lines: [],
+        };
+      }
+      // Content
+      else {
+        const chunk = this.#version;
+        if (!chunk) return; // Ignore, this is likely preface of the changelog file
+        chunk.lines.push(...lines);
+        return chunk;
+      }
+    };
+
+    let result = { done: false };
+    while (!result.done) {
+      result = await reader.read();
+
+      const added = result.value?.length ?? 0;
+
+      let value = "";
+
+      if (added) {
+        received += added;
+        this.#report(received, total);
+
+        value = decoder.decode(result.value, { stream: true }); // Uint8Array to string
+      }
+
+      // Read new data and append it to the last piece of data
+      const text = lastPart + value;
+      lastPart = "";
+
+      const parts = text.split(/\n(##\s+[^\n]+)\n/);
+      if (!result.done) lastPart = parts.pop() || ""; // Delay last possibly partial chunk
+
+      for (const part of parts) {
+        const version = handlePart(part);
+        if (version) yield version;
+      }
+    }
+
+    this.#resolver.resolve(true);
+  }
+
+  dispose() {
+    this.versions = undefined;
+    this.#source = undefined;
+    this.#report = undefined;
+    this.#callback = undefined;
+  }
+}
+
+/**
  * Changelog Dialog
  */
 export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
+  static SOURCE = "systems/pf1/CHANGELOG.md";
+
+  #converter = new showdown.Converter();
+
+  #loading = true;
+
+  get lastVersion() {
+    return this.options.lastVersion ?? false;
+  }
+
   static DEFAULT_OPTIONS = {
     id: "pf1-changelog",
     classes: ["pf1-v2", "changelog"],
@@ -25,6 +196,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     sidebar: {
       template: "systems/pf1/templates/apps/changelog/sidebar.hbs",
+      scrollable: [""],
     },
     main: {
       template: "systems/pf1/templates/apps/changelog/main.hbs",
@@ -34,24 +206,15 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
-  /**
-   * Changelog dialog constructor.
-   *
-   * @param {Partial<RenderOptions>} options - Options for the changelog dialog.
-   * @param {boolean} [options.lastVersion=false] - If true, the dialog will only show the last version of the changelog.
-   */
-  constructor({ lastVersion = false, ...options } = {}) {
-    super(options);
-    this.lastVersion = lastVersion;
-  }
-
   /* -------------------------------------------- */
 
   /**
+   * Cache of the changelog content, split into versions
+   *
    * @private
-   * @type {Map<string, string>} - The cache of changelog content
+   * @type {Map<string, object>}
    */
-  _cache;
+  _versions = new Map();
 
   /**
    * @private
@@ -77,9 +240,8 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Get the title of the changelog dialog.
    *
-   * @inheritDoc
    * @override
-   * @returns {string} - The title of the changelog dialog.
+   * @type {string}
    */
   get title() {
     return `${game.i18n.localize("PF1.Title")} ~ ${game.i18n.localize("PF1.Application.Changelog.Title")}`;
@@ -93,100 +255,141 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
 
-    // If the last version is requested, only render the main part
+    // If the last version is requested, prevent sidebar render
     if (this.lastVersion) {
-      options.parts = ["main", "footer"];
-    } else {
-      options.parts = ["sidebar", "main", "footer"];
+      options.parts?.findSplice((v) => v === "sidebar");
+
+      // Also adjust window size to be smaller
+      if (options.isFirstRender && options.position.width === 800) {
+        options.position.width = 700;
+      }
     }
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Load the changelog content cache.
+   * Get Changelog
    *
-   * @returns {Promise<void>} - A promise that resolves when the cache is loaded.
+   * Populates {@link _versions}
+   *
    * @internal
+   * @param {Function} firstResolve - Called when first entry is resolved.
    */
-  async _loadCache() {
-    if (this._cache || this._error) return;
+  async _getLog(firstResolve) {
+    const msg = ui.notifications.info("PF1.Application.Changelog.Progress", {
+      progress: true,
+      console: false,
+      format: { received: 0, total: "???" },
+    });
 
-    const ac = new AbortController();
+    let lastMajor;
 
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", "systems/pf1/CHANGELOG.md");
+    const callback = (vi) => {
+      this._versions.set(vi.version.label, vi);
+      const { major } = vi.version;
+      if (major !== lastMajor || major === first) this.render({ parts: ["sidebar"] });
+      lastMajor = vi.version.major;
 
-    const { promise, resolve } = Promise.withResolvers();
+      // Do not process other parts if we only wanted latest
+      if (this.lastVersion) return false;
+    };
 
-    xhr.addEventListener(
-      "load",
-      () => {
-        switch (xhr.status) {
-          case 200: {
-            this._cache = this._processChangelog(xhr.response);
-            const latestVersion = this._cache.keys().next().value;
-            this.tabGroups.versions = latestVersion;
-            this._expanded.add(pf1.utils.SemanticVersion.fromString(latestVersion).major);
-            break;
-          }
-          default:
-            this._error = {
-              number: xhr.status,
-              message: xhr.statusText,
-              url: xhr.responseURL,
-            };
-            break;
-        }
+    const reporter = async (received, total) => {
+      total ||= Math.max(2_000_000, received + 40_000);
 
-        resolve();
-      },
-      { signal: ac.signal }
-    );
+      await msg.update({
+        pct: received / total,
+        message: "PF1.Application.Changelog.Progress",
+        format: { received: Math.floor(received / 1_000), total: Math.floor(total / 1_000) },
+      });
+    };
 
-    // TODO (@mkahvi): Progress display
-    /*
-    xhr.addEventListener("progress", (event) => {
+    const reader = new MDFetch(this.constructor.SOURCE, callback, reporter);
+    reader.fetch();
 
-    }, { signal: ac.signal });
-    */
+    // Control rendering
+    const versionInfo = await reader.first;
+    const first = versionInfo.version.major;
+    firstResolve(); // Tell the caller to proceed
 
-    xhr.send();
+    this.tabGroups.versions = versionInfo.version.label;
+    this._expanded.add(versionInfo.version.major);
 
-    await promise;
+    // Wait for the rest
+    if (!this.lastVersion) {
+      await reader.promise;
 
-    ac.abort(); // cleanup
+      this.#loading = false;
+
+      this.render({ parts: ["sidebar"] }); // final render
+    }
+
+    // Cleanup
+    msg.update({ pct: 1 });
+    reader.dispose();
   }
 
   /* -------------------------------------------- */
 
+  /** @override */
+  async _preFirstRender(context, options) {
+    await super._preFirstRender(context, options);
+
+    const { resolve, promise } = Promise.withResolvers();
+
+    this._getLog(resolve);
+
+    // Wait only for the first entry to be resolved
+    await promise;
+  }
+
+  _formatShortDate(vi) {
+    if (vi.date.short) return vi.date.short;
+
+    const date = vi.date.raw;
+    if (!date) return "";
+
+    const month = String(date.getMonth() + 1)
+      .padStart(2, "0")
+      .replace(/^0/, "<s>0</s>");
+    const day = String(date.getDate()).padStart(2, "0").replace(/^0/, "<s>0</s>");
+    vi.date.short = `${date.getFullYear()}-${month}-${day}`;
+
+    return vi.date.short;
+  }
+
   /**
-   * @inheritDoc
+   * @override
    * @internal
    * @property {string} partId - The part identifier to prepare context for
    */
   async _preparePartContext(partId) {
     const context = {};
 
-    await this._loadCache();
-
     switch (partId) {
       case "main": {
-        const { content, date } = this._cache.get(this.tabGroups.versions) || {};
-        context.releaseDate = date;
-        context.content = content;
         context.activeVersion = this.tabGroups.versions;
-        context.error = this._error;
+
+        const version = this._versions.get(this.tabGroups.versions);
+        if (version) {
+          version.content ??= this.#converter.makeHtml(version.lines.join("\n").trim());
+          context.releaseDate = version.date.label;
+          context.content = version.content;
+        } else {
+          context.error = this._error;
+        }
         break;
       }
 
       case "sidebar": {
         const versionMap = new Map();
-        for (const version of this._cache.keys()) {
+        for (const version of this._versions.keys()) {
           const semVer = pf1.utils.SemanticVersion.fromString(version);
 
           const group = versionMap.get(semVer.major) || [];
-          group.push(version);
+          const date = this._formatShortDate(this._versions.get(version));
+          group.push({ version, date });
           versionMap.set(semVer.major, group);
         }
 
@@ -196,6 +399,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
           minors,
         }));
         context.activeVersion = this.tabGroups.versions;
+        context.loading = this.#loading;
         break;
       }
 
@@ -206,67 +410,6 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     return context;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Process the raw markdown content of the changelog.
-   *
-   * @internal
-   * @param {string} md - The raw markdown content of the changelog.
-   * @returns {Map<string, { version: string, content: string }>} - The cached changelog, with versions as keys and their content as values.
-   */
-  _processChangelog(md) {
-    const converter = new showdown.Converter();
-    let currentVersion;
-    const lines = md.split(/[\n\r]+/);
-    const versions = new Map();
-
-    for (const line of lines) {
-      if (/^#\s/.test(line)) continue; // Ignore H1
-
-      if (/##\s+([0-9]+\.[0-9]+(\.[0-9]+)?)/.test(line)) {
-        currentVersion = pf1.utils.SemanticVersion.fromString(RegExp.$1).toString().replace(/\.0$/, "");
-
-        let date;
-
-        const match = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
-        if (match) {
-          const { year, month, day } = match.groups;
-          date = new Date(year, month - 1, day).toLocaleDateString(undefined, {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          });
-        }
-
-        versions.set(currentVersion, {
-          content: "",
-          date,
-        });
-        continue;
-      }
-
-      // Skip lines not associated with any version
-      if (!currentVersion) continue;
-
-      const { content, ...props } = versions.get(currentVersion) || {};
-      versions.set(currentVersion, {
-        ...props,
-        content: content + line + "\n",
-      });
-    }
-
-    for (const version of versions.keys()) {
-      const { content, ...props } = versions.get(version) || {};
-      versions.set(version, {
-        ...props,
-        content: converter.makeHtml(content.trim()),
-      });
-    }
-
-    return versions;
   }
 
   /* -------------------------------------------- */
@@ -305,6 +448,12 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   changeTab(tab, group, options) {
     super.changeTab(tab, group, options);
     this.render({ parts: ["main"] });
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#converter = undefined;
   }
 
   /* -------------------------------------------- */
