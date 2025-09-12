@@ -1,0 +1,5 @@
+{
+  "message": "Traits now use uniform initialization and structure.",
+  "type": "API",
+  "issue": "4259"
+}
