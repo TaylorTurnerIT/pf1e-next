@@ -1,0 +1,5 @@
+{
+  "message": "Apply damage dialog now handles energy damage vulnerabilities by adding +50% to their value.",
+  "type": "Changelog",
+  "issue": "4321"
+}

@@ -223,7 +223,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       height: "auto",
     },
     form: {
-      handler: this._onFormChange,
+      handler: this._onSubmit,
       submitOnChange: true,
       closeOnSubmit: false,
     },
@@ -341,7 +341,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {HTMLFormElement} form - Form
    * @param {foundry.applications.ux.FormDataExtended} formData - Form data
    */
-  static _onFormChange(event, form, formData) {
+  static _onSubmit(event, form, formData) {
     const target = event.target;
 
     formData = foundry.utils.expandObject(formData.object);
@@ -567,8 +567,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           total: 0,
           manual: undefined, // Manually entered
         },
+        amplification: {
+          total: 0,
+        },
         di: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.di, true),
-        dv: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.dv, false),
+        dv: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.dv, true),
         selected: true,
       };
 
@@ -595,14 +598,27 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
   }
 
+  /**
+   * Get relevant damage type information.
+   *
+   * @param {"dv"|"di"} trait
+   * @param {boolean} enable
+   * @returns {Array<DamageTypeChoice>}
+   */
   _getRelevantDamageTypes(trait, enable = false) {
     const rv = [];
     if (!trait) return rv;
+
+    const isVuln = trait === "dv";
 
     for (const typeId of trait.standard) {
       if (!this.damageIds.has(typeId)) continue; // Skip instances that don't occur
 
       const type = pf1.registry.damageTypes.get(typeId);
+
+      // Vulnerabilities only work on energy damage for this dialog
+      if (isVuln && !type.isEnergy) continue;
+
       rv.push({ label: type?.name || typeId, id: typeId, active: enable, disabled: !enable });
     }
 
@@ -776,6 +792,35 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return available - reduction.available;
   }
 
+  /**
+   * Apply Vulnerabilities
+   *
+   * @param {ApplyDamageTarget} target
+   * @returns {number}
+   */
+  _processVulnerabilities(target) {
+    let amplified = 0;
+
+    const targetVulns = new Set(target.dv.filter((i) => i.active).map((i) => i.id));
+    if (targetVulns.size === 0) return 0;
+
+    for (const instance of target.instances) {
+      if (!instance.typeIds.intersects(targetVulns)) continue;
+
+      const amp = Math.floor(instance.total * 0.5); // +50%
+      instance.total += amp;
+      amplified += amp;
+    }
+
+    return amplified;
+  }
+
+  /**
+   * Apply Immunities
+   *
+   * @param {ApplyDamageTarget} target
+   * @returns {number}
+   */
   _processImmunities(target) {
     const targetImmunities = target.di.filter((i) => i.active).map((i) => i.id);
     const fullTargetImmunities = new Set(targetImmunities.filter((i) => this.fullImmunities.has(i)));
@@ -858,32 +903,39 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return total;
   }
 
+  /**
+   * Add Data to Target
+   *
+   * Used by {@link _onSubmit}
+   *
+   * @internal
+   * @param {string} targetId
+   * @param {object} data
+   */
   _addTargetData(targetId, data) {
     const target = this.targets.get(targetId);
 
-    const { dr, eres, ratio, di, reduction, hardness } = data;
+    const { dr, eres, ratio, di, dv, reduction, hardness } = data;
 
     foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { active: hardness } });
 
-    if (dr) {
-      for (let i = 0; i < target.dr.length; i++) dr[i] ??= { active: false };
-      for (const [idx, rdata] of Object.values(dr).entries()) {
-        foundry.utils.mergeObject(target.dr[idx], rdata);
-      }
-    }
+    if (dr) this._mergeTargetData(target.dr, dr);
+    if (eres) this._mergeTargetData(target.eres, eres);
+    if (di) this._mergeTargetData(target.di, di);
+    if (dv) this._mergeTargetData(target.dv, dv);
+  }
 
-    if (eres) {
-      for (let i = 0; i < target.eres.length; i++) eres[i] ??= { active: false };
-      for (const [idx, rdata] of Object.values(eres).entries()) {
-        foundry.utils.mergeObject(target.eres[idx], rdata);
-      }
-    }
-
-    if (di) {
-      for (let i = 0; i < target.di.length; i++) di[i] ??= { active: false };
-      for (const [idx, rdata] of Object.values(di).entries()) {
-        foundry.utils.mergeObject(target.di[idx], rdata);
-      }
+  /**
+   * Used by {@link addTargetData}
+   *
+   * @internal
+   * @param {*} dest
+   * @param {*} source
+   */
+  _mergeTargetData(dest, source) {
+    for (let i = 0; i < dest.length; i++) source[i] ??= { active: false };
+    for (const [idx, rdata] of Object.values(source).entries()) {
+      foundry.utils.mergeObject(dest[idx], rdata);
     }
   }
 
@@ -893,7 +945,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @internal
    */
   _refreshTargets() {
-    for (const target of this.targets) this._refreshTarget(target.uuid);
+    for (const target of this.targets) {
+      this._refreshTarget(target.uuid);
+    }
   }
 
   /**
@@ -939,6 +993,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       instance.isMixed = instance.isPhysical && instance.isEnergy; // Both
       instance.isUntyped = !instance.isPhysical && !instance.isEnergy; // Neither
     }
+
+    // Vulnerabilities
+    const amplified = this._processVulnerabilities(target);
+    target.amplification.total += amplified;
 
     // Reduction choices
     target.reduction.total = 0;

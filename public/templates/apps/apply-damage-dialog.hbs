@@ -201,7 +201,12 @@
             <h6>{{localize "PF1.DamVuln"}}</h6>
             <ul>
             {{#each dv}}
-              <li class="vulnerability-choice"><a data-type="vulnerability" {{#if id}}data-type="{{id}}"{{/if}}>{{label}}</a></li>
+              <li class="vulnerability-choice" data-type="{{id}}">
+                <label>
+                  <input type="checkbox" class="vulnerability" name="targets.{{targetIdx}}.dv.{{@index}}.active" {{checked active}} {{disabled disabled}}>
+                  {{label}}
+                </label>
+              </li>
             {{/each}}
             </ul>
           </div>
