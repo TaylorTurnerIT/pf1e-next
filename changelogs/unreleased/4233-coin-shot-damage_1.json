@@ -1,0 +1,5 @@
+{
+  "message": "Removed `sizeRoll()` damage formula from _Coin Shot_ spell as temporary measure.",
+  "type": "Compendium",
+  "issue": "4233"
+}

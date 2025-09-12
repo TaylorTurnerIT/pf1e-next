@@ -1,7 +1,7 @@
 _id: 80ojk5ktyh531ul1
 _key: '!items!80ojk5ktyh531ul1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
 img: icons/commodities/currency/coins-assorted-mix-copper-silver-gold.webp
 name: Coin Shot
@@ -36,7 +36,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(1, 4, @size) + min(floor(@cl / 2), 10)[CL/2]
+          - formula: 1d4 + min(floor(@cl / 2), 10)[CL/2]
             types:
               - bludgeoning
               - piercing
@@ -65,7 +65,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(1, 6, @size) + min(floor(@cl / 2), 10)[CL/2]
+          - formula: 1d6 + min(floor(@cl / 2), 10)[CL/2]
             types:
               - bludgeoning
               - piercing
@@ -100,7 +100,7 @@ system:
       attackBonus: 1[Masterwork]
       damage:
         parts:
-          - formula: sizeRoll(1, 8, @size) + min(floor(@cl / 2), 10)[CL/2]
+          - formula: 1d8 + min(floor(@cl / 2), 10)[CL/2]
             types:
               - bludgeoning
               - piercing
@@ -130,7 +130,7 @@ system:
       attackBonus: 1[Masterwork]
       damage:
         parts:
-          - formula: sizeRoll(1, 10, @size) + min(floor(@cl / 2), 10)[CL/2]
+          - formula: 1d10 + min(floor(@cl / 2), 10)[CL/2]
             types:
               - bludgeoning
               - piercing
@@ -141,6 +141,9 @@ system:
           label: 'Coin #{0}'
         type: custom
       img: icons/commodities/currency/coins-engraved-copper.webp
+      material:
+        normal:
+          value: adamantine
       name: Throw Platinum Coins
       notes:
         footer:
