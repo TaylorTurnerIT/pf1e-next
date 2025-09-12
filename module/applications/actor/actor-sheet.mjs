@@ -461,13 +461,32 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Update traits
-    this._prepareTraits(context.system.traits);
     context.labels.senses = this._prepareSenseLabels();
     context.labels.anySenses = !foundry.utils.isEmpty(context.labels.senses);
     context.traits = {
       dr: pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr"),
       eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
     };
+
+    const traitKeys = [
+      "di",
+      "dv",
+      "ci",
+      "armorProf",
+      "languages",
+      "weaponGroups",
+      "weaponProf",
+      "creatureTypes",
+      "creatureSubtypes",
+    ];
+
+    for (const key of traitKeys) {
+      const trait = context.system.traits[key];
+      if (!trait) continue;
+      if (trait.empty) continue;
+
+      context.traits[key] = trait.clone({ sheet: true });
+    }
 
     // Prepare owned items
     this._prepareItems(context);
@@ -750,39 +769,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     for (const k of Object.keys(spellbooks)) {
       const key = `spellbook-info_${k}`;
       if (this._hiddenElems[key] == null) this._hiddenElems[key] = true;
-    }
-  }
-
-  _prepareTraits(traits) {
-    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
-    const map = {
-      // "dr": PF1.damageTypes,
-      di: damageTypes,
-      dv: damageTypes,
-      ci: pf1.config.conditionTypes,
-      languages: pf1.config.languages,
-      armorProf: pf1.config.armorProficiencies,
-      weaponProf: pf1.config.weaponProficiencies,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
-
-    for (const [key, choices] of Object.entries(map)) {
-      const trait = traits[key];
-      if (!trait) continue;
-      const values = trait.total;
-
-      trait.selected = {};
-      for (const t of values) {
-        trait.selected[t] = {
-          // Label
-          label: choices[t] || t,
-          // Safe ID to use in CSS ID selector
-          cssId: pf1.utils.createTag(t, { allowUpperCase: true, camelCase: true }),
-        };
-      }
-
-      trait.cssClass = foundry.utils.isEmpty(trait.selected) ? "inactive" : "";
     }
   }
 

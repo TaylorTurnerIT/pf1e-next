@@ -837,42 +837,28 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
     }
 
-    // Prepare {value: [], custom: []} objects
-    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
-    const traitsMap = {
-      di: damageTypes,
-      dv: damageTypes,
-      ci: pf1.config.conditionTypes,
-      armorProf: pf1.config.armorProficiencies,
-      descriptors: pf1.config.spellDescriptors,
-      languages: pf1.config.languages,
-      subschool: pf1.config.spellSubschools,
-      weaponGroups: pf1.config.weaponGroups,
-      weaponProf: pf1.config.weaponProficiencies,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
+    // Prepare traits
+    const traitKeys = [
+      "di",
+      "dv",
+      "ci",
+      "armorProf",
+      "descriptors",
+      "languages",
+      "subschool",
+      "weaponGroups",
+      "weaponProf",
+      "creatureTypes",
+      "creatureSubtypes",
+    ];
 
-    for (const [traitKey, labels] of Object.entries(traitsMap)) {
-      if (!system[traitKey]) continue;
+    context.traits ??= {};
+    for (const key of traitKeys) {
+      const trait = system[key];
+      if (!trait) continue;
+      if (trait.empty) continue;
 
-      const trait = pf1.utils.deepClone(system[traitKey]);
-
-      context[traitKey] = trait;
-
-      // TODO: Alphasort
-      trait.selected = {};
-      for (const id of trait.standard) {
-        trait.selected[id] = labels[id] || id;
-      }
-
-      // Add custom entry
-      let i = 1;
-      for (const id of trait.custom) {
-        trait.selected[`custom${i++}`] = id;
-      }
-
-      trait.active = !foundry.utils.isEmpty(trait.selected);
+      context.traits[key] = trait.clone({ sheet: true });
     }
 
     // Prepare stuff for changes

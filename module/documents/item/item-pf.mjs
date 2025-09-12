@@ -913,10 +913,9 @@ export class ItemPF extends ItemBasePF {
    * @internal
    */
   _prepareTraits() {
-    const damageTypes = pf1.registry.damageTypes.getLabels({ sort: false });
     const map = {
-      di: damageTypes,
-      dv: damageTypes,
+      di: pf1.registry.damageTypes,
+      dv: pf1.registry.damageTypes,
       ci: pf1.config.conditionTypes,
       descriptors: pf1.config.spellDescriptors,
       weaponGroups: pf1.config.weaponGroups,
@@ -929,29 +928,11 @@ export class ItemPF extends ItemBasePF {
     };
 
     for (const [key, labels] of Object.entries(map)) {
-      if (!this.system[key]) continue;
-      if (this.system[key]?.base) continue; // Preparation has already run, avoid double transform
+      const original = this.system[key];
+      if (!original) continue;
+      if (original.base) continue; // HACK: Preparation has already run, avoid double transform
 
-      const trait = {
-        base: this.system[key],
-        custom: new Set(),
-        standard: new Set(),
-        get total() {
-          return this.standard.union(this.custom);
-        },
-        get names() {
-          return [...this.standard.map((t) => labels[t] || t), ...this.custom];
-        },
-      };
-
-      // Array is used by raw data, Set by datamodel
-      if (Array.isArray(trait.base) || trait.base instanceof Set) {
-        for (const c of trait.base) {
-          if (labels[c]) trait.standard.add(c);
-          else trait.custom.add(c);
-        }
-      }
-      this.system[key] = trait;
+      this.system[key] = new pf1.documents.components.Trait(original, labels);
     }
   }
 

@@ -1356,40 +1356,19 @@ export class BaseCharacterPF extends ActorPF {
     this.system.traits ??= {};
     const traits = this.system.traits;
 
-    const damageTypes = pf1.registry.damageTypes.getLabels();
-    const traitsMap = {
-      di: damageTypes,
-      dv: damageTypes,
-      ci: pf1.config.conditionTypes,
-      languages: pf1.config.languages,
-      armorProf: pf1.config.armorProficiencies,
-      weaponProf: pf1.config.weaponProficiencies,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
+    const traitsMap = [
+      ["di", pf1.registry.damageTypes],
+      ["dv", pf1.registry.damageTypes],
+      ["ci", pf1.config.conditionTypes],
+      ["armorProf", pf1.config.armorProficiencies],
+      ["weaponProf", pf1.config.weaponProficiencies],
+      ["languages", pf1.config.languages],
+      ["creatureTypes", pf1.config.creatureTypes],
+      ["creatureSubtypes", pf1.config.creatureSubtypes],
+    ];
 
-    for (const [key, labels] of Object.entries(traitsMap)) {
-      const trait = {
-        base: traits[key] ?? [],
-        custom: new Set(),
-        standard: new Set(),
-        get total() {
-          return this.standard.union(this.custom);
-        },
-        get names() {
-          return [...this.standard.map((t) => labels[t] || t), ...this.custom];
-        },
-      };
-
-      traits[key] = trait;
-
-      if (Array.isArray(trait.base)) {
-        const canon = traitsMap[key];
-        for (const c of trait.base) {
-          if (canon[c]) trait.standard.add(c);
-          else trait.custom.add(c);
-        }
-      }
+    for (const [key, labels] of traitsMap) {
+      traits[key] = new pf1.documents.components.Trait(traits[key], labels);
     }
   }
 
@@ -1402,64 +1381,61 @@ export class BaseCharacterPF extends ActorPF {
   _finalizeTraits() {
     const traits = this.system.traits;
 
-    const damageTypes = pf1.registry.damageTypes.getLabels();
-    const traitsMap = {
-      di: damageTypes,
-      dv: damageTypes,
-      ci: pf1.config.conditionTypes,
-      armorProf: pf1.config.armorProficiencies,
-      weaponProf: pf1.config.weaponProficiencies,
-      languages: pf1.config.languages,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
+    const traitsMap = ["di", "dv", "ci", "armorProf", "weaponProf", "languages", "creatureTypes", "creatureSubtypes"];
 
     const validItems = this.items.filter((i) => i.isActive);
 
-    for (const [traitKey, labels] of Object.entries(traitsMap)) {
-      const trait = traits[traitKey];
+    for (const key of traitsMap) {
+      const trait = traits[key];
       if (!trait) {
-        console.error(this.name, "actor trait", traitKey, "is missing");
+        console.error(this.name, "actor trait", key, "is missing");
         continue;
       }
 
+      let labels;
+
       // Iterate over all items to create one array of non-custom proficiencies
       for (const item of validItems) {
-        const itemTrait = item.system[traitKey];
-        // Check only items able to grant proficiencies
+        const itemTrait = item.system[key];
         if (!itemTrait) continue;
-        // Lack of migration or prep failure elsewhere
-        if (!itemTrait.total) continue;
-        if (itemTrait.total.size == 0) continue;
+        if (itemTrait.empty) continue;
 
-        // Get existing sourceInfo for item with this name, create sourceInfo if none is found
-        // Remember whether sourceInfo can be modified or has to be pushed at the end
-        let sInfo = getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.find(
-          (o) => o.name === item.name
-        );
-        const hadInfo = !!sInfo;
-        sInfo ??= new pf1.components.SourceInfo({ name: item.name, value: [] });
+        const additions = new Set();
 
         // Regular proficiencies
         for (const traitId of itemTrait.standard) {
           // Add localized source info if item's info does not have this proficiency already
-          const label = labels[traitId];
-          sInfo.value.push(label);
+          // TODO: Somehow make this be done on source info consumer side
+          labels ??= trait.labels; // Lazy label generation/fetching
+          additions.add(labels[traitId] || traitId);
+
           // Add raw proficiency key
           trait.standard.add(traitId);
         }
 
         // Add readable custom profs to sources and overall collection
         for (const name of itemTrait.custom) {
-          sInfo.value.push(name);
+          additions.add(name);
           trait.custom.add(name);
         }
 
-        if (sInfo.value.length) {
+        // Skip what follows if nothing was added
+        if (additions.size == 0) continue;
+
+        // Get existing sourceInfo for item with this name, create sourceInfo if none is found
+        // Remember whether sourceInfo can be modified or has to be pushed at the end
+        let sInfo = getSourceInfo(this.sourceInfo, `system.traits.${key}`).positive.find((o) => o.name === item.name);
+
+        // Use old
+        if (sInfo) {
           // Dedupe values
-          sInfo.value = [...new Set(sInfo.value)];
-          // If sourceInfo was not a reference to existing info, push it now
-          if (!hadInfo) getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive.push(sInfo);
+          for (const v of sInfo.value) additions.add(v);
+          sInfo.value = [...additions];
+        }
+        // Create new source info
+        else {
+          sInfo = new pf1.components.SourceInfo({ name: item.name, value: [...additions] });
+          getSourceInfo(this.sourceInfo, `system.traits.${key}`).positive.push(sInfo);
         }
       }
     }

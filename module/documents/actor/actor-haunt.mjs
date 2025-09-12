@@ -221,29 +221,9 @@ export class ActorHauntPF extends ActorPF {
   }
 
   _prepareTemplates() {
-    const templates = this.system.templates ?? {};
-    const key = "templates";
+    // TODO: This should be part of the datamodel
     const labels = pf1.config.hauntTemplateLabels;
-    const template = {
-      base: templates,
-      custom: new Set(),
-      standard: new Set(),
-      get total() {
-        return this.standard.union(this.custom);
-      },
-      get names() {
-        return [...this.standard.map((t) => labels[t] || t), ...this.custom];
-      },
-    };
-
-    this.system[key] = template;
-
-    if (Array.isArray(template.base)) {
-      for (const c of template.base) {
-        if (labels[c]) template.standard.add(c);
-        else template.custom.add(c);
-      }
-    }
+    this.system.templates = new pf1.documents.components.Trait(this.system.templates, labels);
   }
 
   /**

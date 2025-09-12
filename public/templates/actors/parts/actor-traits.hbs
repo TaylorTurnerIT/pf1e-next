@@ -93,11 +93,11 @@
     </div>
   </div>
 
-  <div class="trait damage-immunity {{system.traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
+  <div class="trait damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
     <label>{{localize "PF1.DamImm"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
-      {{#each system.traits.di.selected}}
+      {{#each traits.di.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
@@ -112,11 +112,11 @@
     </div>
   </div>
 
-  <div class="trait damage-vulnerability {{system.traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
+  <div class="trait damage-vulnerability {{traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
     <label>{{localize "PF1.DamVuln"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
-      {{#each system.traits.dv.selected}}
+      {{#each traits.dv.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
@@ -131,11 +131,11 @@
     </div>
   </div>
 
-  <div class="trait condition-immunity {{system.traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
+  <div class="trait condition-immunity {{traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
     <label>{{localize "PF1.ConImm"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
-      {{#each system.traits.ci.selected}}
+      {{#each traits.ci.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
@@ -143,11 +143,11 @@
     </div>
   </div>
 
-  <div class="trait language {{system.traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
+  <div class="trait language {{traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
     <label>{{localize "PF1.Languages"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
-      {{#each system.traits.languages.selected}}
+      {{#each traits.languages.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
@@ -156,11 +156,11 @@
   </div>
 
   {{#if hasProficiencies}}
-    <div class="trait weapon-proficiency {{system.traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
+    <div class="trait weapon-proficiency {{traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
       <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
-        {{#each system.traits.weaponProf.selected}}
+        {{#each traits.weaponProf.selected}}
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
@@ -168,11 +168,11 @@
       </div>
     </div>
 
-    <div class="trait armor-proficiency {{system.traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
+    <div class="trait armor-proficiency {{traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
       <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
-        {{#each system.traits.armorProf.selected}}
+        {{#each traits.armorProf.selected}}
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
