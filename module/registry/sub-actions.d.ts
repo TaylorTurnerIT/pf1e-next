@@ -12,7 +12,7 @@ declare module "./sub-actions.mjs" {
     /**
      * The base DC if any.
      */
-    baseDC?: number;
+    baseDC?: string;
 
     /**
      * The image to show for the ActionUse if any.
@@ -35,4 +35,6 @@ declare module "./sub-actions.mjs" {
   interface CombatManeuver extends SubAction {}
 
   interface SkillAction extends SubAction {}
+
+  interface ConcentrationAction extends SubAction {}
 }

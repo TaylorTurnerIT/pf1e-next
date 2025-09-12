@@ -26,7 +26,7 @@ function spellCardContextMenu(app, entries) {
       },
     },
     {
-      name: "PF1.ConcentrationCheck",
+      name: "PF1.Concentration.Check.Label",
       id: "pf1-roll-concentration",
       icon: '<i class="fa-solid fa-brain context-icon pf1 concentration"></i>',
       condition: (html) => {

@@ -3044,7 +3044,7 @@ export const buffTargets = /** @type {const} */ ({
     untyped: true,
   },
   concentration: {
-    label: "PF1.Concentration",
+    label: "PF1.Concentration.Label",
     category: "spell",
     sort: 220_000,
     deferred: true,
@@ -3130,7 +3130,7 @@ export const contextNoteTargets = /** @type {const} */ ({
   wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks" },
   chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks" },
   spellEffect: { label: "PF1.BuffTarSpellEffect", category: "spell" },
-  concentration: { label: "PF1.Concentration", category: "spell" },
+  concentration: { label: "PF1.Concentration.Label", category: "spell" },
   cl: { label: "PF1.CasterLevel", category: "spell" },
   ac: { label: "PF1.ACNormal", category: "defense" },
   cmd: { label: "PF1.CMD", category: "combatManeuver" },

@@ -270,7 +270,7 @@ export class Actions {
     return item.actor.rollConcentration(item.system.spellbook, {
       item,
       reference: cm.uuid,
-      dc: item.getConcentrationDC("defensive"),
+      action: "defensive",
     });
   }
 

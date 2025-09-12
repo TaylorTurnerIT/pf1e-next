@@ -137,7 +137,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
     const mainLabel = game.i18n.localize(
       {
         "dc.school": "PF1.DC",
-        concn: "PF1.Concentration",
+        concn: "PF1.Concentration.Label",
         "cl.book": "PF1.CasterLevel",
         "cl.school": "PF1.CasterLevelAbbr",
       }[fullKey]

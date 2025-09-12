@@ -9,7 +9,11 @@ export class SubAction extends RegistryEntry {
 
     return {
       ...super.defineSchema(),
-      baseDC: new fields.NumberField({ initial: undefined, required: false }),
+      baseDC: new fields.StringField({
+        initial: undefined,
+        required: false,
+        validate: (value) => Roll.validate(value),
+      }),
       img: new fields.FilePathField({ blank: false, initial: undefined, categories: ["IMAGE"] }),
       activation: new fields.SchemaField({
         cost: new fields.NumberField({ initial: undefined, required: false }),
@@ -28,6 +32,19 @@ export class SubAction extends RegistryEntry {
         }),
       }),
     };
+  }
+
+  /**
+   * Given the current action and the given data it resolves the base DC for this action.
+   *
+   * @param {Record<string, never>} data - The data for formula resolution.
+   * @returns {Roll | undefined} The resolved DC.
+   */
+  evaluateDC(data = {}) {
+    if (!this.baseDC) return;
+
+    const resolvedFormula = Roll.replaceFormulaData(this.baseDC, data);
+    return new Roll(resolvedFormula).evaluateSync();
   }
 }
 
@@ -973,3 +990,49 @@ export class SkillActions extends Registry {
  * @type {SkillActions}
  */
 export let skillActions;
+
+export class ConcentrationAction extends SubAction {
+  /** @inheritDoc */
+  static defineSchema() {
+    const fields = foundry.data.fields;
+
+    return {
+      ...super.defineSchema(),
+      name: new fields.StringField({
+        required: false,
+        localize: true,
+        initial: (data) => `PF1.Concentration.Check.${data._id}.Label`,
+      }),
+    };
+  }
+}
+
+/**
+ * The singleton registry of concentration checks.
+ *
+ * At runtime this registry is accessible as {@link pf1.registry.concentration}.
+ *
+ * @see {@link Registry}
+ * @see {@link SubAction}
+ * @augments {Registry<SubAction>}
+ * @type {Registry<SubAction>}
+ */
+export class Concentration extends Registry {
+  /** @inheritDoc */
+  static model = ConcentrationAction;
+
+  static _defaultData = /** @type {pf1.registry.ConcentrationAction[]} */ ([
+    { _id: "damage", baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]" },
+    { _id: "spell" },
+    { _id: "grappled" },
+    { _id: "motion" },
+    { _id: "weather" },
+    { _id: "defensive", baseDC: "15[Base] + @sl[Spell Level] * 2" },
+    { _id: "entangled", baseDC: "15[Base] + @sl[Spell Level]" },
+  ]);
+}
+
+/**
+ * @type {Concentration}
+ */
+export let concentration;

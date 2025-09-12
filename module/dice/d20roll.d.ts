@@ -180,6 +180,10 @@ interface D20ActorRollOptions
    * DC threshold
    */
   dc?: number;
+  /**
+   * Associated item
+   */
+  item?: Item;
 }
 
 interface ActorRollOptions
@@ -187,5 +191,12 @@ interface ActorRollOptions
     D20ActorRollOptions,
     "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
   > {
+  /**
+   * Whether this is a maneuver and its id.
+   */
   maneuver?: string | boolean | null;
+  /**
+   * Spell level
+   */
+  sl?: number;
 }

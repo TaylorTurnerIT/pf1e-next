@@ -2558,6 +2558,8 @@ export class ActorPF extends ActorBasePF {
     const rollData = options.rollData ?? this.getRollData();
     rollData.cl = spellbook.cl.total;
     rollData.mod = this.system.abilities[spellbook.ability]?.mod ?? 0;
+    rollData.sl = options?.sl ?? options.item?.spellLevel;
+    rollData.damage = options?.damage ?? 0;
 
     if (
       Hooks.call("actorRoll", "pf1PreActorRollConcentration", undefined, this, "concentration", bookId, options) ===
@@ -2593,9 +2595,10 @@ export class ActorPF extends ActorBasePF {
       parts,
       rollData,
       subject: { core: "concentration", spellbook: bookId },
-      flavor: game.i18n.localize("PF1.ConcentrationCheck"),
+      flavor: game.i18n.localize("PF1.Concentration.Check.Label"),
       chatTemplateData: { properties },
       properties,
+      actions: pf1.registry.concentration.contents,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;

@@ -339,12 +339,18 @@ export class D20RollPF extends RollPF {
   get action() {
     if (!this.options.subject) return;
 
-    const subjectToRegistryKey = /** @type {const} */ {
+    /**
+     * Subject to registry key mapping.
+     *
+     * @type {Record<string, keyof typeof pf1.registry>}
+     */
+    const subjectToRegistryKey = {
       skill: "skillActions",
+      concentration: "concentration",
     };
 
     for (const key in subjectToRegistryKey) {
-      if (key in this.options.subject) {
+      if (key in this.options.subject || key === this.options.subject?.core) {
         return pf1.registry[subjectToRegistryKey[key]]?.get(this.options.action);
       }
     }
@@ -388,6 +394,19 @@ export class D20RollPF extends RollPF {
       pf1.utils.openJournal(target.dataset.uuid);
     }
 
+    /**
+     * Update the placeholder for the DC field.
+     *
+     * @param {HTMLSelectElement} actionElement - The select element for the action.
+     * @param {HTMLInputElement} dcElement - The input element for the DC.
+     */
+    const changeActionPlaceholder = (actionElement, dcElement) => {
+      const action = options.actions?.find((action) => action.id === actionElement.value);
+      const dcEval = action?.evaluateDC(this.data);
+      dcElement.placeholder = dcEval?.total ?? game.i18n.localize("PF1.NonApplicable");
+      dcElement.dataset.tooltip = action?.baseDC ?? "";
+    };
+
     const dialogData = {
       window: { title, icon: "fa-solid fa-dice-d20" },
       position: { width: 420 },
@@ -426,14 +445,10 @@ export class D20RollPF extends RollPF {
         if (!actionEl) return;
         // If action was given, set the DC to the action's base DC
         if (options.action) {
-          const action = options.actions?.find((action) => action.id === options.action);
-          dcEl.placeholder = action?.baseDC ?? game.i18n.localize("PF1.NonApplicable");
+          changeActionPlaceholder(actionEl, dcEl);
         }
         // We listen to every change so we can adjust the DC placeholder
-        actionEl.addEventListener("change", (_event) => {
-          const action = options.actions?.find((action) => action.id === actionEl.value);
-          dcEl.placeholder = action?.baseDC ?? game.i18n.localize("PF1.NonApplicable");
-        });
+        actionEl.addEventListener("change", (_event) => changeActionPlaceholder(actionEl, dcEl));
       },
       close: () => null,
       subject: options.subject,
@@ -497,7 +512,7 @@ export class D20RollPF extends RollPF {
 
     try {
       if (formData.dc?.length) {
-        formData.dc = Roll.safeEval(formData.dc);
+        formData.dc = RollPF.safeRollSync(formData.dc, this.data).total;
       }
     } catch (error) {
       ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
@@ -505,7 +520,7 @@ export class D20RollPF extends RollPF {
     }
 
     if (Number.isFinite(formData.dc)) this.options.dc = formData.dc;
-    this.options.dc ??= this.action?.baseDC;
+    this.options.dc ??= this.action?.evaluateDC(this.data)?.total;
 
     this._formula = this.constructor.getFormula(this.terms);
 

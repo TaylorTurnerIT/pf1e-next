@@ -1010,26 +1010,17 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Concentration DC
    *
-   * @param {string} type - Type of concentration check
+   * @param {string} type - Type of concentration check. See {@link pf1.registry.Concentration}.
    * @param {object} [options] - Additional options
    * @throws {Error} - If type is invalid
    * @returns {number} - DC
    */
   getConcentrationDC(type = "defensive", options = {}) {
     const level = this.system.level || 0;
-    switch (type) {
-      // Defensive Casting
-      case "defensive":
-        return 15 + level * 2;
-
-      // Maintain spell on damage taken
-      case "damage": {
-        const damage = options.damage ?? 0;
-        return 15 + level + damage;
-      }
-      // Default nonsense value
-      default:
-        throw new Error(`Unrecgnized concentration check type: "${type}"`);
+    const check = pf1.registry.concentration.get(type);
+    if (!check) {
+      throw new Error(`Unrecognized concentration check type: "${type}"`);
     }
+    return check.resolveDC(level, { ...options, sl: level });
   }
 }

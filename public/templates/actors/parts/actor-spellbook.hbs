@@ -2,7 +2,7 @@
   <div class="summary">
     {{! Concentration }}
     <div class="info-box spellcasting-concentration rollable" data-action="rollConcentration" data-drag="concentration" data-tooltip-extended="spellbook.{{bookId}}.concentration">
-      <h5><a class="rollable">{{localize "PF1.Concentration"}}</a></h5>
+      <h5><a class="rollable">{{localize "PF1.Concentration.Label"}}</a></h5>
       <span class="value">{{numberFormat spellbook.concentration.total sign=true decimals=0}}</span>
     </div>
 
@@ -49,7 +49,7 @@
 
   <div class="hide spellbook-config spellbook-info_{{bookId}} {{#if (lookup @root.hiddenElems (concat "spellbook-info_" bookId))}}collapsed{{/if}}">
     <div class="spellbook-info">
-    <h3>{{localize "PF1.Concentration"}}</h3>
+    <h3>{{localize "PF1.Concentration.Label"}}</h3>
     <h3>{{localize "PF1.CasterLevel"}}</h3>
     <div class="form-group spellcasting-bonus-formulas">
       <h3>{{localize "PF1.BonusFormula"}}</h3>

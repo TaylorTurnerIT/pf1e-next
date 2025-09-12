@@ -1259,6 +1259,34 @@
       }
     },
 
+    "Concentration": {
+      "Label": "Concentration",
+      "Check": {
+        "Label": "Concentration Check",
+        "damage": {
+          "Label": "Injured"
+        },
+        "spell": {
+          "Label": "Affected by spell"
+        },
+        "grappled": {
+          "Label": "Grappled or pinned"
+        },
+        "motion": {
+          "Label": "Intense motion"
+        },
+        "weather": {
+          "Label": "Violent weather"
+        },
+        "defensive": {
+          "Label": "Casting defensively"
+        },
+        "entangled": {
+          "Label": "Entangled"
+        }
+      }
+    },
+
     "Time": {
       "Format": "{value} {unit}",
       "Period": {
@@ -2644,8 +2672,6 @@
     "Unknown": "Unknown",
     "ElementalSchool": "Elemental School",
     "Bloodline": "Bloodline",
-    "ConcentrationCheck": "Concentration Check",
-    "Concentration": "Concentration",
     "ConcentrationBonusFormula": "Concentration Bonus Formula",
     "ConcentrationNotes": "Concentration Notes",
     "Dismissable": "Dismissable",
