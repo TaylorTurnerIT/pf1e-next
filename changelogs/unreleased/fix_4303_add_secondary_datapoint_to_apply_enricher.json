@@ -1,0 +1,5 @@
+{
+  "message": "`@Apply` enricher did not detect duplicates correctly when original item was not from a compendium.",
+  "type": "Bug Fixes",
+  "issue": "4303"
+}

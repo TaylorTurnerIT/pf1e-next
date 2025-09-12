@@ -754,6 +754,10 @@ export async function onApply(event, target) {
   const itemData = game.items.fromCompendium(item, { clearFolder: true });
   itemData.system.active = true;
 
+  if (!itemData._stats?.compendiumSource) {
+    itemData._stats.duplicateSource ||= uuid;
+  }
+
   let roll;
   const targetRollData = vars === "target";
   const message = getMessage(target);
@@ -772,7 +776,9 @@ export async function onApply(event, target) {
     }
 
     // Activate existing item with same source
-    const old = actor.itemTypes[item.type].find((i) => i._stats?.compendiumSource === uuid);
+    const old = actor.itemTypes[item.type].find(
+      (i) => i._stats?.compendiumSource === uuid || i._stats?.duplicateSource === uuid
+    );
     if (old) {
       const activationData = { system: { active: true } };
       if (roll) activationData.system.level = roll.total;
