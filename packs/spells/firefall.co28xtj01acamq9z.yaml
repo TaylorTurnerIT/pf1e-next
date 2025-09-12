@@ -1,9 +1,9 @@
 _id: co28xtj01acamq9z
 _key: '!items!co28xtj01acamq9z'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: EmIafjKl7hvbinLh
-img: icons/magic/defensive/armor-stone-skin.webp
+img: icons/magic/fire/blast-jet-stream-embers-orange.webp
 name: Firefall
 system:
   actions:
@@ -14,9 +14,23 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 5d6
+            types:
+              - fire
       duration:
         units: inst
+      measureTemplate:
+        color: '#fcab05'
+        size: '60'
+        type: circle
       name: Use
+      notes:
+        effect:
+          - >-
+            Creatures failing the reflex catch fire and start
+            @Condition[burning].
       range:
         units: long
       save:
@@ -24,23 +38,46 @@ system:
         type: ref
       target:
         value: one fire source, up to a 20-foot cube
+    - _id: lfzz2nCLLpMxDGZK
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 120 feet of the original fire source
+      duration:
+        units: inst
+      name: Blinding Save
+      notes:
+        effect:
+          - '@Condition[blinded;duration=1d4+1]'
+      range:
+        units: ft
+        value: '120'
+      save:
+        description: Will negates
+        type: will
+      uses:
+        autoDeductChargesCost: '0'
+        spellPointCost: '0'
   components:
     material: true
     somatic: true
     verbal: true
   description:
     value: >-
-      <p><i>Firefall</i> causes a fire to erupt into a geyser of dazzlingly
+      <p><em>Firefall</em> causes a fire to erupt into a geyser of dazzlingly
       bright liquid flame. The spell uses one fire source, which is immediately
       extinguished. A fire larger than a 20-foot cube is only partly
       extinguished. Magical fires are not extinguished, but a creature of the
       fire subtype used as the source takes 1 point of damage per caster level
       (no saving throw).</p><p>The coruscating rain of fire fills a
       hemispherical burst with a radius of 60 feet. All creatures and objects in
-      the area take 5d6 points of fire damage and catch on fire (<i>Core
-      Rulebook</i> 444).</p><p>Creatures who make successful Reflex saves take
-      half damage and don't catch on fire. Creatures within 120 feet of the
-      original fire source are blinded for 1d4+1 rounds (Will negates).</p>
+      the area take 5d6 points of fire damage and catch on fire (see
+      @UUID[Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.z8Dd3sCQEXas82Vz]{Burning}).</p><p>Creatures
+      who make successful Reflex saves take half damage and don't catch on fire.
+      Creatures within 120 feet of the original fire source are blinded for
+      1d4+1 rounds (Will negates).</p>
   descriptors:
     - fire
   learnedAt:
