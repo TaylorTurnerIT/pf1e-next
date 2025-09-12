@@ -1,0 +1,5 @@
+{
+  "message": "Vehicle hardness was not accounted for in apply damage dialog.",
+  "type": "Bug Fixes",
+  "issue": "4429"
+}

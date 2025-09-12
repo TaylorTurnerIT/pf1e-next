@@ -456,8 +456,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // Attacker having DR/magic with naturals penetrates the same
     let hasDRMagic = false;
-    if (actor && isNatural) {
-      const resistances = actor.system.traits?.dr ?? [];
+    if (actor && isNatural && !hasEnhancement) {
+      const defs = actor.getDefenses();
+      const resistances = defs?.dr ?? [];
       hasDRMagic = resistances.some((r) => r.types.some((t) => t.id === "magic"));
     }
 
@@ -539,7 +540,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const hpconfig = game.settings.get("pf1", "healthConfig");
 
     for (const actor of this.options.targets) {
-      const hardness = actor.system.traits?.hardness || 0;
+      const defs = actor.getDefenses();
+
+      const hardness = defs?.h || 0;
       const hasHardness = this.isHealing ? false : hardness > 0;
 
       const target = {
@@ -549,13 +552,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         value: this.value,
         isToken: !!actor.token,
         ratio: 1,
-        dr: this.hasPhysical ? this.getResistances(actor, "dr") : [],
+        defenses: defs,
+        dr: this.hasPhysical ? this.getResistances(actor, "dr", defs) : [],
         get visibleDR() {
           return this.dr.some((r) => r.visible);
         },
-        eres: this.hasEnergy ? this.getResistances(actor, "eres") : [],
+        er: this.hasEnergy ? this.getResistances(actor, "er", defs) : [],
         get visibleER() {
-          return this.eres.some((r) => r.visible);
+          return this.er.some((r) => r.visible);
         },
         hardness: {
           active: false,
@@ -570,8 +574,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         amplification: {
           total: 0,
         },
-        di: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.di, true),
-        dv: this.isHealing ? [] : this._getRelevantDamageTypes(actor.system.traits?.dv, true),
+        di: this.isHealing ? [] : this._getRelevantDamageTypes(defs?.di, true),
+        dv: this.isHealing ? [] : this._getRelevantDamageTypes(defs?.dv, true),
         selected: true,
       };
 
@@ -587,7 +591,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       }
 
       target.haveDIV = target.di.length || target.dv.length;
-      target.haveDER = target.dr.length || target.eres.length || target.hardness.effective;
+      target.haveDER = target.dr.length || target.er.length || target.hardness.effective;
 
       this.targets.set(target.uuid, target);
 
@@ -630,14 +634,17 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    *
    * @param {ActorPF} actor               - The actor to retrieve resistances for
-   * @param {"dr"|"eres"} resistanceType  - The type of resistance to retrieve
+   * @param {"dr"|"er"} resistanceType  - The type of resistance to retrieve
+   * @param defs
    * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
-  getResistances(actor, resistanceType = "dr") {
-    const res = actor.system.traits?.[resistanceType];
+  getResistances(actor, resistanceType = "dr", defs) {
+    defs ??= actor.getDefenses();
+
+    const res = defs?.[resistanceType];
     if (!res) return [];
 
-    const resistances = pf1.utils.deepClone(actor.system.traits?.[resistanceType] ?? []);
+    const resistances = pf1.utils.deepClone(defs[resistanceType] ?? []);
 
     const allDamageTypes = new Set(this.instances.flatMap((i) => [...i.types]));
 
@@ -915,12 +922,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _addTargetData(targetId, data) {
     const target = this.targets.get(targetId);
 
-    const { dr, eres, ratio, di, dv, reduction, hardness } = data;
+    const { dr, er, ratio, di, dv, reduction, hardness } = data;
 
     foundry.utils.mergeObject(target, { ratio, reduction: { manual: reduction }, hardness: { active: hardness } });
 
     if (dr) this._mergeTargetData(target.dr, dr);
-    if (eres) this._mergeTargetData(target.eres, eres);
+    if (er) this._mergeTargetData(target.er, er);
     if (di) this._mergeTargetData(target.di, di);
     if (dv) this._mergeTargetData(target.dv, dv);
   }
@@ -1012,7 +1019,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     target.reduction.total += physicalReduction;
 
     // Apply energy reduction
-    const energyReduction = this._processReductions(target, target.instances, target.eres, false);
+    const energyReduction = this._processReductions(target, target.instances, target.er, false);
     target.reduction.energy = energyReduction;
     target.reduction.total += energyReduction;
 

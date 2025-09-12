@@ -1,0 +1,5 @@
+{
+  "message": "Actor defensive stats can now be provided by `system.getDefenses()`.",
+  "type": "API",
+  "issue": ""
+}

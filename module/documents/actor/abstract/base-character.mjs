@@ -1569,4 +1569,15 @@ export class BaseCharacterPF extends ActorPF {
       getSourceInfo(this.sourceInfo, `system.traits.${traitKey}`).positive = sourceInfo.filter((o) => o.value.length);
     }
   }
+
+  /** @inheritDoc */
+  getDefenses() {
+    return {
+      dr: this.system.traits?.dr,
+      er: this.system.traits?.eres,
+      di: this.system.traits?.di,
+      dv: this.system.traits?.dv,
+      h: this.system.traits?.hardness,
+    };
+  }
 }

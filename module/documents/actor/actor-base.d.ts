@@ -3,6 +3,29 @@ export {};
 declare module "./actor-base.mjs" {
   type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
 
+  type Defenses = {
+    /**
+     * Damage Reduction
+     */
+    dr: any;
+    /**
+     * Energy Resistances
+     */
+    er: any;
+    /**
+     * Vulnerabilities
+     */
+    dv: any;
+    /**
+     * Immunities
+     */
+    di: any;
+    /**
+     * Hardness
+     */
+    h: number;
+  };
+
   interface MovementInfo {
     speed: number;
     run: boolean;

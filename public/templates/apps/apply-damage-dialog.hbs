@@ -158,20 +158,20 @@
             </ul>
           </div>
           {{/if}}
-          {{#if (and eres.length visibleER @root.hasEnergy)}}
+          {{#if (and er.length visibleER @root.hasEnergy)}}
           <div class="reduction-category energy-resistance">
             <h6>{{localize "PF1.EnRes"}}</h6>
             <ul>
-            {{#each eres}}
+            {{#each er}}
               {{#if visible}}
               <li class="reduction-choice">
                 <label>
-                  <input type="checkbox" name="targets.{{targetIdx}}.eres.{{@index}}.active" {{checked active}} {{disabled disabled}}>
+                  <input type="checkbox" name="targets.{{targetIdx}}.er.{{@index}}.active" {{checked active}} {{disabled disabled}}>
                   {{label}}
                 </label>
               </li>
               {{else}}
-                <input type="hidden" name="targets.{{targetIdx}}.eres.{{@index}}.active" data-dtype="Boolean" value="false">
+                <input type="hidden" name="targets.{{targetIdx}}.er.{{@index}}.active" data-dtype="Boolean" value="false">
               {{/if}}
             {{/each}}
             </ul>

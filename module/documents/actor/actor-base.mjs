@@ -1010,4 +1010,16 @@ export class ActorBasePF extends Actor {
 
     return items;
   }
+
+  /**
+   * Get Defenses
+   *
+   * Calls `this.system.getDefenses()` if not overridden by the document.
+   *
+   * @abstract
+   * @returns {Defenses | void} - Collected defense data
+   */
+  getDefenses() {
+    return this.system.getDefenses?.();
+  }
 }
