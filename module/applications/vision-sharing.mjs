@@ -132,12 +132,10 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     formData.default = this._getUniformValue(formData.default);
 
     // Remove old users that no longer exist
-    const oldUsers = this.actor.getFlag("pf1", "visionSharing")?.users;
-    if (oldUsers) {
-      for (const userId of Object.keys(oldUsers)) {
-        if (!game.users.get(userId)) {
-          formData.users[`-=${userId}`] = null;
-        }
+    const oldUsers = this.actor.getFlag("pf1", "visionSharing")?.users ?? {};
+    for (const userId of Object.keys(oldUsers)) {
+      if (!game.users.get(userId)) {
+        formData.users[`-=${userId}`] = null;
       }
     }
 

@@ -146,7 +146,7 @@ export class BaseFilter {
       this.constructor.indexField &&
       !compendiumIndexFields.includes(this.constructor.indexField)
     ) {
-      compendiumIndexFields?.push(this.constructor.indexField);
+      compendiumIndexFields.push(this.constructor.indexField);
     }
   }
 

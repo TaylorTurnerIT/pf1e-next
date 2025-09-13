@@ -3,6 +3,8 @@ import { MigrationState } from "./migration/migration-state.mjs";
 
 export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
+const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"]);
+
 export const UPDATE_CHUNK_SIZE = 50;
 
 /**
@@ -601,7 +603,7 @@ export async function migrateCompendium(
   }
 
   const docType = pack.metadata.type;
-  if (!["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"].includes(docType)) {
+  if (!SUPPORTED_DOCUMENT_TYPES.includes(docType)) {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Unsupported document type: ${docType}; Ignoring.`);
     return false;
   }
@@ -1709,6 +1711,7 @@ function _migrateActorSpellbookCL(ent, updateData) {
 
 function _migrateActorConcentration(ent, updateData) {
   const spellbooks = Object.keys(foundry.utils.getProperty(ent.system, "attributes.spells.spellbooks") || {});
+
   for (const k of spellbooks) {
     // Delete unused .concentration from old actors
     const key = `system.attributes.spells.spellbooks.${k}`;

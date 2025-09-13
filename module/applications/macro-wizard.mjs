@@ -38,6 +38,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   ];
 
   static MACRO_TYPES = ["use", "toggle", "card", "sheet"];
+  /** @type {Record<string, boolean>} */
   // eslint-disable-next-line
   #MACRO_TYPES = this.constructor.MACRO_TYPES.reduce((types, type) => {
     types[type] = false;
@@ -206,6 +207,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     // TODO: Make this less of a mess.
     const macroTypes = this.#MACRO_TYPES;
     const defaultMacroTypeOptions = this.constructor.DOCUMENT_DEFAULTS[document?.documentName];
+    /** @type {Record<string,boolean>} */
     let macroTypeOptions;
     if (defaultMacroTypeOptions) {
       macroTypeOptions = foundry.utils.mergeObject(macroTypes, defaultMacroTypeOptions?.base ?? {}, { inplace: false });

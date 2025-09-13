@@ -103,7 +103,7 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
   static migrateData(source) {
     // Migrate Alignment info
     const alignment = source.details?.alignment?.toLowerCase();
-    if (alignment && Object.keys(pf1.config.alignments).includes(alignment)) {
+    if (alignment && alignment in pf1.config.alignments) {
       source.details.alignment = alignment;
     }
 

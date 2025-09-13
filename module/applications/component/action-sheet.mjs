@@ -529,24 +529,25 @@ export class ItemActionSheet extends FormApplication {
       // Handle conditionals
       case pf1.const.dragTypes.conditional: {
         const conditional = dropData.data;
+        const targets = action.getConditionalTargets();
+
         // Check targets and other fields for valid values, reset if necessary
         for (const modifier of conditional.modifiers ?? []) {
-          if (!Object.keys(action.getConditionalTargets()).includes(modifier.target)) {
+          if (!(modifier.target in targets)) {
             delete modifier.target;
           }
           if (modifier.subTarget) {
-            const results = action.getConditionalTargets();
-            const choices = results?.[modifier.target]?.choices;
+            const choices = targets?.[modifier.target]?.choices;
             if (!choices) delete modifier.subTarget;
-            else if (!Object.keys(choices).includes(modifier.subTarget)) delete modifier.subTarget;
+            else if (!(modifier.subTarget in choices)) delete modifier.subTarget;
           }
           if (modifier.type) {
-            const keys = Object.keys(action.getConditionalModifierTypes(modifier.target));
-            if (!keys.includes(modifier.type)) delete modifier.type;
+            const modTarges = action.getConditionalModifierTypes(modifier.target);
+            if (!(modifier.type in modTarges)) delete modifier.type;
           }
           if (modifier.critical) {
-            const keys = Object.keys(action.getConditionalCritical(modifier.target));
-            if (!keys.includes(modifier.critical)) delete modifier.critical;
+            const critTargets = action.getConditionalCritical(modifier.target);
+            if (!(modifier.critical in critTargets)) delete modifier.critical;
           }
         }
 

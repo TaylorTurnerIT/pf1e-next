@@ -253,6 +253,7 @@ export class ActionUse {
     // Rapid Shot
     if (this.shared.fullAttack && formData["rapid-shot"]) {
       this.shared.attackBonus.push(`-2[${game.i18n.localize("PF1.RapidShot")}]`);
+      this.shared.rapidShot = true;
     }
 
     // Primary attack
@@ -288,7 +289,7 @@ export class ActionUse {
       powerAttackBonus = Math.floor(powerAttackBonus * paMult);
 
       // Get label
-      const label = ["rwak", "twak", "rsak"].includes(this.action.actionType)
+      const label = pf1.config.rangedActionTypes.has(this.action.actionType)
         ? game.i18n.localize("PF1.DeadlyAim")
         : game.i18n.localize("PF1.PowerAttack");
 
@@ -752,7 +753,7 @@ export class ActionUse {
         // Add power attack bonus
         if (rollData.powerAttackBonus > 0) {
           // Get label
-          const label = ["rwak", "twak", "rsak"].includes(this.shared.action.actionType)
+          const label = pf1.config.rangedActionTypes.has(this.shared.action.actionType)
             ? game.i18n.localize("PF1.DeadlyAim")
             : game.i18n.localize("PF1.PowerAttack");
 
@@ -1444,47 +1445,31 @@ export class ActionUse {
     }
 
     // Add info for alignments
+    const alignments = ["good", "evil", "lawful", "chaotic"];
     const actionAlignments = this.action.alignments;
     const itemAlignments = this.item.system.alignments ?? {};
-    if (actionAlignments) {
-      for (const alignment of Object.keys(actionAlignments)) {
-        if (
-          actionAlignments[alignment] || // The action alignment is true OR
-          (actionAlignments[alignment] === null && // (The action alignment is indeterminate AND
-            itemAlignments[alignment])
-        ) {
-          // The item has the alignment)
-          properties.push(game.i18n.localize(`PF1.Alignments.${alignment[0]}`));
-        }
-      }
-    } else {
-      // Honestly, this should never happen. An action should always have an alignment now.
-      for (const alignment of Object.keys(itemAlignments)) {
-        if (itemAlignments[alignment]) {
-          properties.push(game.i18n.localize(`PF1.Alignments.${alignment[0]}`));
-        }
+    for (const alignment of alignments) {
+      if (actionAlignments[alignment] ?? itemAlignments[alignment]) {
+        properties.push(game.i18n.localize(`PF1.Alignments.${alignment[0]}`));
       }
     }
 
     // Add info for Power Attack to melee, Deadly Aim to ranged attacks
     if (this.shared.powerAttack) {
-      switch (this.action.actionType) {
-        case "rwak":
-        case "twak":
-          properties.push(game.i18n.localize("PF1.DeadlyAim"));
-          break;
-        case "mwak":
-          properties.push(game.i18n.localize("PF1.PowerAttack"));
-          break;
-      }
+      if (pf1.config.rangedActionTypes.has(this.action.actionType))
+        properties.push(game.i18n.localize("PF1.DeadlyAim"));
+      else properties.push(game.i18n.localize("PF1.PowerAttack"));
     }
 
     // Add info for Point-Blank shot
-    if (this.shared.pointBlankShot) properties.push(game.i18n.localize("PF1.PointBlankShot"));
+    if (this.shared.pointBlankShot) {
+      properties.push(game.i18n.localize("PF1.PointBlankShot"));
+    }
 
     // Add info for Rapid Shot
-    if (this.shared.attacks.some((o) => o.id === "rapid-shot")) properties.push(game.i18n.localize("PF1.RapidShot"));
+    if (this.shared.rapidShot) properties.push(game.i18n.localize("PF1.RapidShot"));
 
+    // Add info for Manyshot
     if (this.shared.manyShot) properties.push(game.i18n.localize("PF1.Manyshot"));
 
     // Add Armor Check Penalty's application to attack rolls info

@@ -69,12 +69,14 @@ export class ItemWeaponPF extends ItemPhysicalPF {
     const typeKeys = Object.keys(weaponTypes);
     if (!typeKeys.includes(wType)) wType = typeKeys[0];
 
+    const wTypeInfo = weaponTypes[wType];
+
     let wSubtype = this.system.weaponSubtype;
-    const subtypeKeys = Object.keys(weaponTypes[wType]).filter((o) => !o.startsWith("_"));
+    const subtypeKeys = Object.keys(wTypeInfo).filter((o) => !o.startsWith("_"));
     if (!subtypeKeys.includes(wSubtype)) wSubtype = subtypeKeys[0];
 
-    labels.subType = weaponTypes[wType]._label;
-    labels.childType = weaponTypes[wType][wSubtype];
+    labels.subType = wTypeInfo._label;
+    labels.childType = wTypeInfo[wSubtype];
 
     labels.properties = Object.entries(this.system.properties ?? {})
       .filter(([_, enabled]) => enabled)

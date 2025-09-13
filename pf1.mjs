@@ -549,13 +549,14 @@ Hooks.once("i18nInit", function () {
   };
 
   const doLocalizeKeys = (obj, keys = []) => {
+    keys = new Set(keys);
     for (const path of Object.keys(foundry.utils.flattenObject(obj))) {
       const key = path.split(".").at(-1);
-      if (keys.includes(key)) {
-        const value = foundry.utils.getProperty(obj, path);
-        if (value) {
-          foundry.utils.setProperty(obj, path, game.i18n.localize(value));
-        }
+      if (!keys.has(key)) continue;
+
+      const value = foundry.utils.getProperty(obj, path);
+      if (value) {
+        foundry.utils.setProperty(obj, path, game.i18n.localize(value));
       }
     }
   };

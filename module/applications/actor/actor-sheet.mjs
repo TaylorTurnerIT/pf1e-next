@@ -950,7 +950,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const collator = pf1.utils.i18n.sortCollator;
 
     // Sort skills by label
-    const keys = Object.keys(skills).sort(function (a, b) {
+    const keys = Object.keys(skills).sort((a, b) => {
       if (skills[a].custom && !skills[b].custom) return 1;
       if (!skills[a].custom && skills[b].custom) return -1;
       return collator.compare(skills[a].label, skills[b].label);

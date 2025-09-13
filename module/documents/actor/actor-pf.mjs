@@ -1103,10 +1103,9 @@ export class ActorPF extends ActorBasePF {
     // Set base ability modifier
     for (const ablKey of Object.keys(abilities)) {
       const abl = abilities[ablKey];
-      const base = abl.base;
       const penalty = abl.penalty || 0;
-      const damage = abl.damage;
-      abl.baseMod = pf1.utils.getAbilityModifier(base, { penalty, damage });
+      const damage = abl.damage || 0;
+      abl.baseMod = pf1.utils.getAbilityModifier(abl.base, { penalty, damage });
       // Save also unmodified modifier
       abl.unmod = pf1.utils.getAbilityModifier(abl.undrained);
     }
@@ -1139,32 +1138,15 @@ export class ActorPF extends ActorBasePF {
     // Update wound threshold
     this.updateWoundThreshold();
 
-    // Create arbitrary skill slots
-    for (const skillId of pf1.config.arbitrarySkills) {
-      if (actorData.skills[skillId] == null) continue;
-      /** @type {SkillData} */
-      const skill = actorData.skills[skillId];
-      skill.subSkills = skill.subSkills || {};
-      for (const subSkillId of Object.keys(skill.subSkills)) {
-        if (skill.subSkills[subSkillId] == null) delete skill.subSkills[subSkillId];
-      }
-    }
-
-    // Delete removed skills
-    for (const skillId of Object.keys(actorData.skills)) {
-      const skl = actorData.skills[skillId];
-      if (skl == null) {
-        delete actorData.skills[skillId];
-      }
-    }
+    const skills = actorData.skills;
 
     // Mark background skills
-    for (const skillId of Object.keys(actorData.skills)) {
-      if (pf1.config.backgroundSkills.has(skillId)) {
-        const skill = actorData.skills[skillId];
-        skill.background = true;
-        for (const subSkillId of Object.keys(skill.subSkills ?? {})) skill.subSkills[subSkillId].background = true;
-      }
+    for (const skillId of pf1.config.backgroundSkills) {
+      const skill = skills[skillId];
+      if (!skill) continue;
+
+      skill.background = true;
+      for (const subSkill of Object.values(skill.subSkills ?? {})) subSkill.background = true;
     }
 
     // Combine AC types
@@ -1262,14 +1244,15 @@ export class ActorPF extends ActorBasePF {
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }
 
-      for (const speedKey of Object.keys(this.system.attributes.speed)) {
-        const speedValue = this.system.attributes.speed[speedKey].total;
+      const speeds = this.system.attributes.speed;
+      for (const speedKey of Object.keys(speeds)) {
+        const speedValue = speeds[speedKey].total;
         // Save speed unaffected by speed maluses here (not counting negative changes)
         // TODO: Somehow make this ignore additional set operators
-        this.system.attributes.speed[speedKey].unhindered = speedValue; // @since PF1 v10
+        speeds[speedKey].unhindered = speedValue; // @since PF1 v10
 
         if (reducedSpeed && speedValue > 0) {
-          this.system.attributes.speed[speedKey].total = this.constructor.getReducedMovementSpeed(speedValue);
+          speeds[speedKey].total = this.constructor.getReducedMovementSpeed(speedValue);
           getSourceInfo(this.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(
             new pf1.components.SourceInfo(sInfo)
           );
@@ -1483,17 +1466,17 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Add Broken to sources
-    for (const eqType of Object.keys(broken)) {
-      const value = broken[eqType].value;
+    for (const [eqType, brokenInfo] of Object.entries(broken)) {
+      const value = brokenInfo.value;
       if (value == 0) continue;
-      const brokenId = broken[eqType].item.id;
+      const brokenId = brokenInfo.item.id;
       const sInfo = getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.find(
         (o) => o.brokenId === brokenId
       );
       if (sInfo) sInfo.value = value;
       else {
         const nsInfo = new pf1.components.SourceInfo({
-          name: `${broken[eqType].item.name} (${game.i18n.localize("PF1.Broken")})`,
+          name: `${brokenInfo.item.name} (${game.i18n.localize("PF1.Broken")})`,
           value,
           negative: true,
         });
@@ -1959,8 +1942,8 @@ export class ActorPF extends ActorBasePF {
 
     if (!sizeKey) {
       const sizes = Object.keys(pf1.config.tokenSizes);
-      sizeKey = sizes[this.getRollData({ refresh: true }).size];
-      if (sizeKey === undefined) return;
+      const sizeIndex = Math.clamp(this.system.traits.size.value, 0, sizes.length - 1);
+      sizeKey = sizes[sizeIndex];
     }
 
     const size = pf1.config.tokenSizes[sizeKey];
@@ -3518,13 +3501,15 @@ export class ActorPF extends ActorBasePF {
    */
   get allSkills() {
     const result = [];
+
     for (const [key, skillData] of Object.entries(this.system.skills)) {
-      if (!skillData) continue;
       result.push(key);
+
       for (const subKey of Object.keys(skillData.subSkills ?? {})) {
         result.push(`${key}.${subKey}`);
       }
     }
+
     return result;
   }
 
@@ -3973,10 +3958,11 @@ export class ActorPF extends ActorBasePF {
     // Set age category index
     const ageCategories = Object.keys(pf1.config.ageCategories);
     const maxAgeOffset = ageCategories.length - 1;
+    const ageCategory = result.traits?.ageCategory;
     result.ageCategory = {
-      value: Math.clamp(result.traits?.ageCategory?.value, 0, maxAgeOffset),
-      physical: Math.clamp(result.traits?.ageCategory?.physical, 0, maxAgeOffset),
-      mental: Math.clamp(result.traits?.ageCategory?.mental, 0, maxAgeOffset),
+      value: Math.clamp(ageCategory?.value, 0, maxAgeOffset),
+      physical: Math.clamp(ageCategory?.physical, 0, maxAgeOffset),
+      mental: Math.clamp(ageCategory?.mental, 0, maxAgeOffset),
     };
 
     // Add more info for formulas

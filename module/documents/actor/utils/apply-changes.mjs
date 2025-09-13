@@ -346,14 +346,13 @@ export function getChangeFlat(actor, target, modifierType, value) {
       break;
     case "skills":
       if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        result.push(`system.skills.${a}.mod`);
 
-        if (skl.subSkills != null) {
-          for (const b of Object.keys(skl.subSkills)) {
-            result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const [skillId, skl] of Object.entries(system.skills)) {
+        result.push(`system.skills.${skillId}.mod`);
+        if (!skl.subSkills) continue;
+
+        for (const subSkillId of Object.keys(skl.subSkills)) {
+          result.push(`system.skills.${skillId}.subSkills.${subSkillId}.mod`);
         }
       }
       break;
@@ -762,7 +761,9 @@ export function setSourceInfoByName(obj, key, name, value, positive = true, id) 
 export function getHighestChanges(changes) {
   const highest = Object.create(null);
 
-  for (const k of Object.keys(pf1.config.bonusTypes)) {
+  const bonusTypes = Object.keys(pf1.config.bonusTypes);
+
+  for (const k of bonusTypes) {
     highest[k] = {
       __proto__: null,
       value: 0,
@@ -784,8 +785,7 @@ export function getHighestChanges(changes) {
   }
 
   let type, h;
-
-  for (type of Object.keys(highest)) {
+  for (type of bonusTypes) {
     h = highest[type];
 
     const isStacking = pf1.config.stackingBonusTypes.has(type);

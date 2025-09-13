@@ -8,10 +8,14 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Minimum possible ability score value.
+   *
+   * @type {number}
    */
   min;
   /**
    * Maximum possible ability score value.
+   *
+   * @type {number}
    */
   max;
   /**
@@ -56,13 +60,13 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   constructor(options) {
     super(options);
 
-    const ablValues = Object.keys(pf1.config.abilityCost).map(Number);
-
     this.abilities = Object.entries(pf1.config.abilities).map(([k, name]) => ({
       key: k,
       name,
       value: this.actor.system.abilities[k]?.value ?? 10,
     }));
+
+    const ablValues = Object.keys(pf1.config.abilityCost).map(Number);
     this.min = Math.min(...ablValues);
     this.max = Math.max(...ablValues);
   }

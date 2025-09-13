@@ -1,0 +1,5 @@
+{
+  "message": "Some safeguards about invalid data were removed from actor preparation, such as skill keys with no data are no longer ignored.",
+  "type": "Changelog",
+  "issue": ""
+}
