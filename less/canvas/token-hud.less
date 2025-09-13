@@ -41,6 +41,16 @@
       }
     }
   }
+
+  hr.pf1-buff-separator {
+    grid-column: 1 / -1;
+    margin: 2px;
+
+    // Fix Foundry's bad light-theme coloring. Not that much better, but it's actually visible like in dark theme
+    .theme-light & {
+      background-image: linear-gradient(90deg, transparent 0%, #887971 50%, transparent 100%);
+    }
+  }
 }
 
 .theme-dark {

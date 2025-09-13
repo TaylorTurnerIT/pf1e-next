@@ -6,7 +6,7 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  *
  * @since PF1 v11
  */
-export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
+export class TokenHUDPF extends CONFIG.Token.hudClass {
   static DEFAULT_OPTIONS = {
     actions: {
       useItem: { handler: this._onUseItem, buttons: [0, 2] },
@@ -19,22 +19,23 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
    * Synced with Foundry v13.342
    */
   _getStatusEffectChoices() {
-    const core = super._getStatusEffectChoices(),
-      buffs = {};
+    const core = super._getStatusEffectChoices();
 
     if (!this.actor) return core;
 
     const items = this.actor.itemTypes.buff ?? [];
+
+    const buffs = [];
     for (const buff of items) {
       const id = `buff-${buff.id}`;
-      buffs[id] = {
+      buffs.push({
         id,
         title: buff.name,
         src: buff.img,
         isActive: buff.isActive,
         isOverlay: false,
         cssClass: buff.isActive ? "active" : "",
-      };
+      });
     }
 
     const statuses = this.actor.statuses;
@@ -61,13 +62,37 @@ export class TokenHUDPF extends foundry.applications.hud.TokenHUD {
       }
     }
 
-    return { ...core, ...buffs };
+    // Sort content, keeping dead as the first choice
+    const conditions = {};
+    if (core.dead) {
+      conditions.dead = core.dead;
+      delete core.dead;
+    }
+
+    const collator = pf1.utils.i18n.sortCollator;
+    const sorted = Object.entries(core).sort((a, b) => collator.compare(a[1].title, b[1].title));
+    for (const [id, status] of sorted) conditions[id] = status;
+
+    buffs.sort((a, b) => collator.compare(a.title, b.title));
+    for (const b of buffs) conditions[b.id] = b;
+
+    return conditions;
   }
 
   _onRender(context, options) {
     super._onRender(context, options);
 
     this.addQuickActions(this, this.element);
+
+    // HACK: Add separator between buffs and conditions
+    // This is to avoid need for replacing and syncing the entire HBS file
+    const palette = this.element.querySelector(`.palette[data-palette="effects"]`);
+    const firstBuff = palette.querySelector("[data-status-id^='buff-']");
+    if (firstBuff) {
+      const hr = document.createElement("hr");
+      hr.classList.add("pf1-buff-separator");
+      firstBuff.before(hr);
+    }
   }
 
   /**
