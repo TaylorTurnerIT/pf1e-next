@@ -710,19 +710,21 @@ export class ItemPF extends ItemBasePF {
     if (action.hasDamage) {
       const firstDamage = action.damage?.parts?.[0]?.formula;
       // Spoof sizeRoll() to work based on weapon size instead of actor size
-      const sizeKey = pf1.config.sizeChart[this.system.size || "med"] || "M";
-      const sizeIndex = Object.values(pf1.config.sizeChart).indexOf(sizeKey);
+      /** @type {keyof pf1.config.actorSizes} */
+      const sizeKey = this.system.size || "med";
+      context.action.size = pf1.config.actorSizes[sizeKey] || pf1.config.actorSizes.med;
+
       context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
         ...options.rollData,
-        size: sizeIndex,
+        size: pf1.utils.Size.getIndex(sizeKey),
       });
+
       const critMult = action?.ability?.critMult || 1;
       if (critMult > 1) {
         const critRange = action.critRange || 20;
         if (critRange === 20) context.action.critical = `×${critMult}`;
         else context.action.critical = `${critRange}-20/×${critMult}`;
       }
-      context.action.size = Object.values(pf1.config.actorSizes)[sizeIndex] || pf1.config.actorSizes.med;
 
       const damageTypes = fullInfo
         ? action.damage?.parts?.flatMap((part) => part.parsed.all.map((t) => t.name || t))

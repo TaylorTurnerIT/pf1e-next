@@ -20,7 +20,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
   }
 
   const _getSizeIndex = (size) => {
-    if (typeof size === "string") return Object.values(pf1.config.sizeChart).indexOf(size.toUpperCase());
+    if (typeof size === "string") return Object.values(pf1.config.sizeChart).indexOf(size[0].toUpperCase());
     return size;
   };
 
@@ -163,7 +163,7 @@ export function alignmentSteps(alignment1, alignment2) {
  */
 export const sizeReach = (size = "M", reach = false, stature = "tall") => {
   if (typeof size === "number") size = Object.values(pf1.config.sizeChart)[size];
-  size = Object.entries(pf1.config.sizeChart).find((o) => o[1] === size)[0];
+  else size = pf1.config.sizeChart[size[0].toUpperCase()] || size;
 
   return pf1.documents.actor.ActorPF.getReach(size, stature)[reach ? "reach" : "melee"];
 };

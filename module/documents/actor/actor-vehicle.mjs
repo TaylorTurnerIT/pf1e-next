@@ -13,7 +13,7 @@ export class ActorVehiclePF extends ActorPF {
     // Prepare size data
     this.system.traits ??= {};
     const baseSize = this.system.traits.size || "med";
-    const sizeValue = Object.keys(pf1.config.sizeChart).indexOf(baseSize);
+    const sizeValue = pf1.utils.Size.getIndex(baseSize);
     this.system.traits.size = {
       base: baseSize,
       value: sizeValue,

@@ -234,4 +234,11 @@ export class ActorHauntPF extends ActorPF {
   getCR() {
     return this.system.details?.cr?.total ?? 0;
   }
+
+  /**
+   * Haunts do not adjust size automatically
+   *
+   * @override
+   */
+  async _updateTokenSize() {}
 }

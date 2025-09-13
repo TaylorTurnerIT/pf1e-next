@@ -199,4 +199,11 @@ export class ActorTrapPF extends ActorPF {
   _restingHeal() {
     return {};
   }
+
+  /**
+   * Traps do not adjust size automatically
+   *
+   * @override
+   */
+  async _updateTokenSize() {}
 }

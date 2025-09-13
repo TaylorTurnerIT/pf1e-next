@@ -307,7 +307,7 @@ export class ItemPhysicalPF extends ItemPF {
     let hp = this.system.hp?.base || 10;
 
     // Adjust HP per size
-    let itemSize = Object.keys(pf1.config.actorSizes).indexOf(this.system.size || "med");
+    let itemSize = pf1.utils.Size.getIndex(this.system.size || "med") ?? 4;
 
     if (itemSize < 0) itemSize = 4;
     while (itemSize !== 4) {
@@ -575,7 +575,7 @@ export class ItemPhysicalPF extends ItemPF {
   /** @inheritDoc */
   _addTypeRollData(result) {
     // Convert size string to number
-    result.item.size = Object.keys(pf1.config.actorSizes).indexOf(result.item.size);
+    result.item.size = pf1.utils.Size.getIndex(result.item.size);
 
     // Overwrite broken state
     result.item.broken = this.isBroken;

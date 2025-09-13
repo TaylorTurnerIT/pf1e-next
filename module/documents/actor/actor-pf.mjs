@@ -4031,7 +4031,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {{melee:number,reach:number}} - Ranges
    */
   static getReach(size = "med", stature = "tall") {
-    let effectiveSize = size >= 0 ? size : Object.keys(pf1.config.sizeChart).indexOf(size);
+    let effectiveSize = typeof size === "number" ? size : pf1.utils.Size.getIndex(size);
     // Long creatures larger than medium count as one size smaller
     // https://www.aonprd.com/Rules.aspx?ID=179
     if (stature !== "tall" && effectiveSize > 4) effectiveSize -= 1;

@@ -276,6 +276,55 @@ export class Alignment {
 }
 
 /**
+ * Size helper functions
+ */
+export class Size {
+  /** Index to Key */
+  static #indexToKey;
+  /** Key to Index */
+  static #keyToIndex;
+  static #max;
+
+  /**
+   * Get size index from key
+   *
+   * @param {keyof pf1.config.actorSizes} key - Size key
+   * @returns {number | void} - Size index, 0 to 8
+   */
+  static getIndex(key = "med") {
+    return this.#keyToIndex[key];
+  }
+
+  /**
+   * Get size key from index
+   *
+   * @param {number} index - Size index, 0 to 8
+   * @returns {string | void} - Size key
+   */
+  static getKey(index = 4) {
+    return this.#indexToKey[index];
+  }
+
+  /**
+   * Maximum Size Index
+   *
+   * @defaultValue `8`
+   * @type {number}
+   */
+  static get max() {
+    return this.#max;
+  }
+
+  /** @internal */
+  static _init() {
+    this.#indexToKey ??= Object.keys(pf1.config.actorSizes);
+    this.#keyToIndex ??= Object.fromEntries(this.#indexToKey.map((v, i) => [v, i]));
+    this.#max = this.#indexToKey.length - 1;
+    delete this._init;
+  }
+}
+
+/**
  * Converts feet to what the world is using as a measurement unit.
  *
  * @example

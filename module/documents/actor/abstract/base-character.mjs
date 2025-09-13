@@ -374,7 +374,7 @@ export class BaseCharacterPF extends ActorPF {
 
     // Prepare size data
     const baseSize = system.traits.size || "med";
-    const sizeValue = Object.keys(pf1.config.sizeChart).indexOf(baseSize);
+    const sizeValue = pf1.utils.Size.getIndex(baseSize);
     system.traits.size = {
       base: baseSize,
       value: sizeValue,

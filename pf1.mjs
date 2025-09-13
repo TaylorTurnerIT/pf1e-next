@@ -375,6 +375,8 @@ Hooks.once("init", function () {
 
   // Call post-init hook
   Hooks.callAll("pf1PostInit");
+
+  pf1.utils.Size._init();
 });
 
 function markDeprecations() {
@@ -898,11 +900,9 @@ Hooks.on("canvasReady", async (canvas) => {
   for (const token of tokens) {
     const actor = token.actor;
 
-    try {
-      actor._updateTokenSize?.();
-    } catch (err) {
+    actor._updateTokenSize?.().catch((err) => {
       console.error("PF1 | Failed to adjust token size for", token.name, "\n", actor, "\n", err);
-    }
+    });
   }
 });
 
