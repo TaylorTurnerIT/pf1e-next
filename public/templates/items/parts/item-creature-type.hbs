@@ -15,7 +15,7 @@
   <div class="form-fields">
     <ul class="traits-list tag-list">
       {{#each @root.traits.creatureSubtypes.selected}}
-        <li class="tag type-id-{{@key}}">{{label}}</li>
+        <li class="tag type-id-{{cssId}}">{{label}}</li>
       {{/each}}
     </ul>
     <a class="trait-selector" data-action="editTraits" data-title="PF1.CreatureSubTypes.Plural" data-options="creatureSubtypes" data-for="system.creatureSubtypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>

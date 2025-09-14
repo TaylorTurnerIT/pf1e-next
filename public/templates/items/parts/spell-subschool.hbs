@@ -2,8 +2,8 @@
   <label>{{localize "PF1.Subschool"}}</label>
   <div class="form-fields">
     <ul class="traits-list tag-list">
-      {{#each subschool.selected}}
-        <li class="tag subschool-{{@key}}">{{this}}</li>
+      {{#each traits.subschool.selected}}
+        <li class="tag subschool-{{cssId}}">{{label}}</li>
       {{/each}}
     </ul>
     <a class="trait-selector" data-action="editTraits" data-title="PF1.Subschool" data-for="system.subschool" data-options="subschool" data-school={{system.school}}><i class="fa-solid fa-edit fa-fw" inert></i></a>
