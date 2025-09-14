@@ -31,8 +31,6 @@ Hooks.on("renderApplication", (app, html) => {
 Hooks.on("renderApplicationV2", (app, html) => {
   if (!app.element.classList.contains("pf1-v2")) return;
 
-  html = html.querySelector(".window-content");
-
   const actions = app.options.actions;
 
   // Highlight data-action usage without associated action

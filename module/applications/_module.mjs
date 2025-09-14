@@ -27,6 +27,7 @@ export { EntrySelector } from "./entry-selector.mjs";
 export { ItemSelector } from "./item-selector.mjs";
 export { HelpBrowserPF } from "./help-browser.mjs";
 export { Widget_ItemPicker } from "./item-picker.mjs";
+export { GridPicker } from "./grid-picker.mjs";
 export { LevelUpForm } from "./level-up.mjs";
 export { PointBuyCalculator } from "./point-buy-calculator.mjs";
 export { ScriptEditor } from "./script-editor.mjs";

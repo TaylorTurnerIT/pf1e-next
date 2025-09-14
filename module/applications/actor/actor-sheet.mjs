@@ -3615,15 +3615,27 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static async _onSelectAlignment(event, target) {
     event.preventDefault();
 
-    const items = Object.entries(pf1.config.alignmentsShort).map(([value, label]) => ({ value, label }));
-    const w = new pf1.applications.Widget_ItemPicker(
-      (alignment) => {
-        this.actor.update({ "system.details.alignment": alignment });
-      },
-      { items, columns: 3 }
-    );
+    const id = `alignment-${this.actor.uuid.replace(".", "-")}`;
 
-    w.render(target);
+    const choices = Object.entries(pf1.config.alignmentsShort).map(([key, label]) => ({
+      key,
+      label,
+      hint: pf1.config.alignments[key],
+    }));
+
+    const options = {
+      id,
+      target,
+      columns: 3,
+      title: game.i18n.localize("PF1.Alignment"),
+      selected: this.actor.system.details?.alignment || "tn",
+      choices,
+    };
+
+    const alignment = await pf1.applications.GridPicker.wait(options);
+    if (!alignment) return;
+
+    this.actor.update({ "system.details.alignment": alignment });
   }
 
   /**

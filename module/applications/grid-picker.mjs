@@ -1,0 +1,131 @@
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+/**
+ * Option selector based on a grid.
+ */
+export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
+  #controller = new AbortController();
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  static DEFAULT_OPTIONS = {
+    tag: "dialog",
+    // application is included to benefit from Foundry's closing animations
+    classes: ["application", "grid-picker", "pf1-v2", "widget"],
+    window: {
+      frame: false,
+    },
+    actions: {
+      select: this._onSelect,
+    },
+  };
+
+  static PARTS = {
+    grid: {
+      template: "systems/pf1/templates/widgets/grid-picker.hbs",
+    },
+  };
+
+  _prepareContext(options) {
+    let choices = this.options.choices;
+    // Convert array of tuples to be uniform
+    if (Array.isArray(choices) && Array.isArray(choices[0])) {
+      choices = choices.map(([key, label]) => ({ key, label }));
+    }
+
+    return {
+      title: this.options.title,
+      grid: {
+        rows: this.options.rows,
+        columns: this.options.columns,
+      },
+      cells: {
+        width: this.options.width,
+        height: this.options.height,
+      },
+      selected: this.options.selected,
+      choices,
+    };
+  }
+
+  /**
+   * Select
+   *
+   * @this {GridPicker}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onSelect(event, target) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.#resolvers.resolve(target.dataset.key);
+
+    this.close();
+  }
+
+  /**
+   * Cancel if clicked off the app
+   *
+   * @param {PointerEvent} event
+   */
+  _onCancel(event) {
+    if (this.element.contains(event.target)) return;
+
+    this.close();
+  }
+
+  /** @override */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+
+    game.tooltip.deactivate(); // Kill any tooltip being rendered, just in case
+
+    // Without the delay, this might end up triggering immediately
+    setTimeout(() => {
+      document.addEventListener("click", this._onCancel.bind(this), { signal: this.#controller.signal });
+    }, 20);
+  }
+
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    this.element.style.maxHeight = this.element.scrollHeight + "px";
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+    this.#controller = null;
+    this.#resolvers.resolve(null);
+  }
+
+  /**
+   * Initialize, render & wait for picker to resolve
+   *
+   * @param options.target
+   * @param {object} options
+   * @param {HTMLElement} [options.parent] - Parent element to align next to
+   * @param {object} [renderOpts] - Render options
+   * @returns {Promise<string | undefined>} - Choice
+   */
+  static async wait({ target, ...options } = {}, renderOpts = {}) {
+    renderOpts.force = true;
+
+    // Position based on target element
+    if (target) {
+      const rect = target.getBoundingClientRect();
+      renderOpts.position ??= {};
+      renderOpts.position.top = rect.bottom + 20;
+      renderOpts.position.left = rect.right - 200;
+    }
+
+    const app = new this(options);
+    app.render(renderOpts);
+
+    return app.promise;
+  }
+}

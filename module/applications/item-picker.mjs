@@ -34,6 +34,14 @@ export class Widget_ItemPicker {
     this.#callback = callback;
     this.#items = items;
     this.#columns = columns;
+
+    foundry.utils.logCompatibilityWarning(
+      "pf1.applications.Widget_ItemPicker is deprecated in favor of pf1.applications.GridPicker",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
   }
 
   /**
