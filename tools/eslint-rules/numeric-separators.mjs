@@ -47,7 +47,7 @@ export default {
         correctParts.push(int);
 
         if (fraction?.length > 0) {
-          fraction = fraction.match(/.{1,5}/g).join("_");
+          fraction = fraction.match(/.{1,5}/g)?.join("_") ?? fraction;
           correctParts.push(fraction);
         }
 
