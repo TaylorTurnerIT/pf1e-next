@@ -792,6 +792,16 @@
           "seeInDarkness": false
         }
       },
+      "traits": {
+        "armorProf": [],
+        "weaponProf": [],
+        "languages": [],
+        "dr": [],
+        "eres": [],
+        "di": [],
+        "dv": [],
+        "ci": []
+      },
       "scriptCalls": {
         "scriptCalls": []
       },
@@ -885,11 +895,6 @@
       "tagged": {
         "tag": ""
       },
-      "proficiencies": {
-        "armorProf": [],
-        "weaponProf": [],
-        "languages": []
-      },
       "flags": {
         "flags": {
           "boolean": {},
@@ -916,13 +921,6 @@
           },
           "addon": []
         }
-      },
-      "resistances": {
-        "dr": [],
-        "eres": [],
-        "di": [],
-        "dv": [],
-        "ci": []
       }
     },
     "buff": {
@@ -930,13 +928,13 @@
         "description",
         "changes",
         "contextNotes",
+        "traits",
         "action",
         "resource",
         "links",
         "tagged",
         "flags",
-        "scriptCalls",
-        "resistances"
+        "scriptCalls"
       ],
       "subType": "temp",
       "active": false,
@@ -977,6 +975,7 @@
         "fragile",
         "changes",
         "contextNotes",
+        "traits",
         "action",
         "resource",
         "links",
@@ -985,8 +984,7 @@
         "scriptCalls",
         "enhancable",
         "hasAttack",
-        "ammo",
-        "resistances"
+        "ammo"
       ],
       "subType": "armor",
       "slot": "slotless",
@@ -1023,12 +1021,12 @@
         "resource",
         "changes",
         "contextNotes",
+        "traits",
         "links",
         "tagged",
         "proficiencies",
         "flags",
-        "scriptCalls",
-        "resistances"
+        "scriptCalls"
       ],
       "subType": "feat",
       "traitType": "",
@@ -1058,6 +1056,7 @@
         "resource",
         "changes",
         "contextNotes",
+        "traits",
         "links",
         "tagged",
         "flags",
@@ -1118,6 +1117,7 @@
         "fragile",
         "changes",
         "contextNotes",
+        "traits",
         "action",
         "resource",
         "links",
@@ -1162,16 +1162,7 @@
       "showInQuickbar": true
     },
     "race": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "links",
-        "proficiencies",
-        "flags",
-        "scriptCalls",
-        "resistances"
-      ],
+      "templates": ["description", "changes", "contextNotes", "traits", "links", "flags", "scriptCalls"],
       "size": "med",
       "speeds": {
         "land": null,
@@ -1189,6 +1180,7 @@
         "description",
         "changes",
         "contextNotes",
+        "traits",
         "resource",
         "links",
         "flags",
@@ -1220,7 +1212,17 @@
       }
     },
     "container": {
-      "templates": ["description", "changes", "contextNotes", "physical", "fragile", "inventory", "tagged", "flags"],
+      "templates": [
+        "description",
+        "changes",
+        "contextNotes",
+        "traits",
+        "physical",
+        "fragile",
+        "inventory",
+        "tagged",
+        "flags"
+      ],
       "items": {}
     }
   }
