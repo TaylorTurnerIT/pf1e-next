@@ -28,7 +28,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: PointBuyCalculator._save,
+      handler: this._onSave,
       submitOnChange: false,
       submitOnClose: false,
       closeOnSubmit: true,
@@ -40,7 +40,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
       resizable: false,
     },
     actions: {
-      control: PointBuyCalculator._onAbilityControl,
+      control: this._onAbilityControl,
     },
     position: {
       width: 320,
@@ -176,7 +176,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * @this {PointBuyCalculator}
    * @returns {Promise<void>}
    */
-  static async _save() {
+  static async _onSave() {
     const updateData = {};
     for (const a of this.abilities) {
       updateData[`system.abilities.${a.key}.value`] = a.value;

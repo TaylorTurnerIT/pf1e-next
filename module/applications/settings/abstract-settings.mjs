@@ -11,7 +11,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: this._save,
+      handler: this._onCommitChanges,
       submitOnChange: false,
       closeOnSubmit: true,
       submitOnClose: false,
@@ -160,7 +160,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * @param {Partial<ActorRestOptions>} formData.object             The form data in object form
    * @returns {Promise<void>}
    */
-  static async _save(event, form, formData) {
+  static async _onCommitChanges(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
 
     await game.settings.set("pf1", this.options.configKey, formData);

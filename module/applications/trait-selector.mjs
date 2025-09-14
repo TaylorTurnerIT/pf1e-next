@@ -9,7 +9,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @property {string[]} attributes.standard - Standard choices
  * @property {string[]} attributes.custom - Custom choices
  */
-export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @type {AbortController} */
   #controller;
 
@@ -25,8 +25,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     tag: "form",
     id: `trait-selector-{id}`,
     form: {
-      handler: ActorTraitSelector._updateDocument,
-      submitOnClose: false,
+      handler: this._updateDocument,
       submitOnChange: false,
       closeOnSubmit: false,
     },
@@ -49,9 +48,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     form: {
       template: "systems/pf1/templates/apps/trait-selector.hbs",
       scrollable: [".trait-list"],
-    },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
     },
   };
 
@@ -152,18 +148,6 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
           hasCustom: this.options.hasCustom,
         };
       }
-      case "footer":
-        if (!editable) return {}; // No update button if not editable
-
-        return {
-          buttons: [
-            {
-              type: "submit",
-              label: this.document instanceof Actor ? "PF1.UpdateActor" : "PF1.UpdateItem",
-              icon: "fa-regular fa-floppy-disk",
-            },
-          ],
-        };
     }
   }
 
@@ -316,13 +300,18 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
   _onActiveCustomInput(event) {
     if (event.isComposing) return;
 
+    const target = event.target;
     switch (event.key) {
       case "Enter":
         event.preventDefault();
-        this._onChangeForm();
+        if (target.value?.length) {
+          this.attributes.custom.add(...this.splitCustom(target.value));
+          target.value = "";
+        }
+        this.render();
         break;
       case "Backspace": {
-        if (event.currentTarget.value !== "") return;
+        if (event.target.value !== "") return;
         if (event.repeat) return; // Ignore when backspace is held down
 
         const last = this.element.querySelector(".custom-tags .custom-tag:last-of-type");
@@ -331,7 +320,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
         if (last.classList.contains("pre-delete")) {
           const tag = last.dataset.customTag;
           this.attributes.custom = new Set(this.attributes.custom.filter((t) => t !== tag));
-          this.render();
+          last.remove();
         } else {
           last.classList.add("pre-delete");
         }
@@ -356,8 +345,7 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
     const tag = target.dataset.customTag;
 
     this.attributes.custom.delete(tag);
-
-    this.render();
+    this.submit();
   }
 
   /* -------------------------------------------- */
@@ -437,54 +425,46 @@ export class ActorTraitSelector extends HandlebarsApplicationMixin(DocumentSheet
 
   /* -------------------------------------------- */
 
-  /**
-   * The event handler for changes to form input elements
-   *
-   * @internal
-   * @param {ApplicationFormConfiguration} _formConfig   The configuration of the form being changed
-   * @param {Event} _event                               The triggering event
-   * @returns {void}
-   */
-  _onChangeForm(_formConfig, _event) {
-    const formData = new foundry.applications.ux.FormDataExtended(this.element).object;
+  /** @override */
+  async _preClose(options) {
+    await super._preClose(options);
 
-    let { choices, custom } = foundry.utils.expandObject(formData);
-
-    choices = Object.values(choices ?? {})
-      .filter((c) => c.selected)
-      .map((c) => c.value);
-
-    if (custom?.length) this.attributes.custom.add(...this.splitCustom(custom));
-
-    this.attributes.standard = new Set(choices);
-    this.render();
+    // Submit on close
+    if (this.isEditable) await this.submit();
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Update the Actor object with new trait data processed from the form
    *
    * @private
-   * @this {ActorTraitSelector}
+   * @this {TraitSelector}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @returns {Promise<void>}
    */
   static async _updateDocument(event, form, formData) {
-    // Unregister this app from doc to avoid re-renders
-    delete this.document.apps[this.appId];
+    let { choices, custom } = foundry.utils.expandObject(formData.object);
 
-    const { standard, custom } = this.attributes;
+    choices = Object.values(choices ?? {})
+      .filter((c) => c.selected)
+      .map((c) => c.value);
+
+    this.attributes.standard = new Set(choices);
+
+    const newData = this.attributes.standard.union(this.attributes.custom);
+
+    // Check if this would actually change anything
+    // Arrays are not diffed, so this can not be left to Foundry
+    const oldData = foundry.utils.getProperty(this.document._source, this.attribute);
+    if (new Set(oldData ?? []).equals(newData)) return;
+
     const updateData = {
-      [this.attribute]: [...standard.union(custom)],
+      [this.attribute]: [...newData],
     };
 
-    this.document.update(updateData);
-
-    this.#resolvers.resolve(true);
-
-    this.close({ force: true });
+    this._toggleDisabled(true);
+    await this.document.update(updateData);
+    this._toggleDisabled(false);
   }
 }

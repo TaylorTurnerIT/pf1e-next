@@ -4578,7 +4578,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   /**
    * Open Trait Selector
-   * Handle spawning the ActorTraitSelector application which allows a checkbox of multiple trait options
+   * Handle spawning the TraitSelector application which allows a checkbox of multiple trait options
    *
    * @private
    * @this {ActorSheetPF}
@@ -4613,9 +4613,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
 
     let app = Object.values(this.actor.apps).find(
-      (app) => app instanceof pf1.applications.ActorTraitSelector && app.options.name === options.name
+      (app) => app instanceof pf1.applications.TraitSelector && app.options.name === options.name
     );
-    app ??= new pf1.applications.ActorTraitSelector({ ...options, document: this.actor });
+    app ??= new pf1.applications.TraitSelector({ ...options, document: this.actor });
     app.render({ force: true, focus: true });
   }
 

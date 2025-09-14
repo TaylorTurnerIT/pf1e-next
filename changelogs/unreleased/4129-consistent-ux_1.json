@@ -1,0 +1,5 @@
+{
+  "message": "Explicit save/update button was removed from several dialogs. They now save either immediately or when the dialog is closed.",
+  "type": "Changelog",
+  "issue": "4129"
+}

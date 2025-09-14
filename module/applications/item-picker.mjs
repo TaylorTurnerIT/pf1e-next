@@ -1,4 +1,5 @@
 /**
+ * @deprecated
  * @typedef Widget_ItemPicker_Item
  * @type {object}
  * @property {string} value

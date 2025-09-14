@@ -29,9 +29,6 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     form: {
       template: "systems/pf1/templates/apps/senses-selector.hbs",
     },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
-    },
   };
 
   /* -------------------------------------------- */
@@ -109,11 +106,6 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
           gridUnits: isMetric ? game.i18n.localize("PF1.Distance.mShort") : game.i18n.localize("PF1.Distance.ftShort"),
         };
       }
-      case "footer":
-        if (!editable) return {};
-        return {
-          buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
-        };
     }
   }
 
@@ -188,5 +180,13 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     }
 
     this.document.update({ "system.traits.senses": senses });
+  }
+
+  /** @override */
+  async _preClose(options) {
+    await super._preClose(options);
+
+    // Submit on close
+    if (this.isEditable) await this.submit();
   }
 }

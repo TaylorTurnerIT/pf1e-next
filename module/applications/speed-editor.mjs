@@ -9,10 +9,9 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: SpeedEditor._save,
+      handler: this._onCommitChanges,
       submitOnChange: false,
-      submitOnClose: false,
-      closeOnSubmit: true,
+      closeOnSubmit: false,
     },
     classes: ["pf1-v2", "speed-editor", "standard-form"],
     window: {
@@ -29,9 +28,6 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/speed-editor.hbs",
-    },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
     },
   };
 
@@ -68,7 +64,6 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
         good: "PF1.Movement.FlyManeuverability.Quality.good",
         perfect: "PF1.Movement.FlyManeuverability.Quality.perfect",
       },
-      buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-solid fa-floppy-disk" }],
     };
   }
 
@@ -89,6 +84,14 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /* -------------------------------------------- */
 
+  /** @override */
+  async _preClose(options) {
+    await super._preClose(options);
+
+    // Submit on close
+    if (this.isEditable) await this.submit();
+  }
+
   /**
    * Save the movement speed data back to the item
    *
@@ -100,7 +103,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @param {Record<string, number|string>} formData.object - The movement speed configuration
    * @returns {Promise<void>}
    */
-  static async _save(event, form, formData) {
+  static async _onCommitChanges(event, form, formData) {
     formData = formData.object;
 
     // Convert data back

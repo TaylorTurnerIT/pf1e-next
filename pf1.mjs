@@ -393,6 +393,18 @@ function markDeprecations() {
         return this.ActionDialog;
       },
     },
+    ActorTraitSelector: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.applications.ActorTraitSelector is deprecated in favor of pf1.applications.TraitSelector",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return this.TraitSelector;
+      },
+    },
   });
 }
 

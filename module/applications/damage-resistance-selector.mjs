@@ -22,9 +22,6 @@ export class DamageResistanceSelector extends AbstractListSelector {
     form: {
       template: "systems/pf1/templates/apps/damage-resistance-selector.hbs",
     },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
-    },
   };
 
   /** @override */
@@ -514,5 +511,13 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
     updateData[this.attribute] = valueEntries;
     return updateData;
+  }
+
+  /** @override */
+  async _preClose(options) {
+    await super._preClose(options);
+
+    // Submit on close
+    if (this.isEditable) await this.submit();
   }
 }

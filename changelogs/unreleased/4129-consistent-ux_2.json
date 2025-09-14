@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.ActorTraitSelector` is deprecated in favor of `pf1.applications.TraitSelector`",
+  "type": "API",
+  "issue": ""
+}

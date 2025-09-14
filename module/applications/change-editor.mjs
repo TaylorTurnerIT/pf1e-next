@@ -12,7 +12,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     form: {
       handler: this._onSubmit,
       submitOnChange: true,
-      submitOnClose: true,
       closeOnSubmit: false,
     },
     classes: ["pf1-v2", "change-editor", "standard-form"],

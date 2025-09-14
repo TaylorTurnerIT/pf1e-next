@@ -15,9 +15,6 @@ export class EntrySelector extends AbstractListSelector {
     form: {
       template: "systems/pf1/templates/apps/entry-selector.hbs",
     },
-    footer: {
-      template: "templates/generic/form-footer.hbs",
-    },
   };
 
   /**

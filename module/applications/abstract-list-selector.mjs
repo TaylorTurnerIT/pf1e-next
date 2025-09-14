@@ -11,7 +11,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
-      handler: AbstractListSelector._save,
+      handler: this._onCommitChanges,
       closeOnSubmit: true,
       submitOnClose: false,
     },
@@ -21,8 +21,8 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
       resizable: true,
     },
     actions: {
-      addEntry: AbstractListSelector._onAddEntry,
-      deleteEntry: AbstractListSelector._onDeleteEntry,
+      addEntry: this._onAddEntry,
+      deleteEntry: this._onDeleteEntry,
     },
     position: {
       width: 600,
@@ -322,7 +322,15 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
    * @param {object} formData.object          The object of the form
    * @returns {Promise<void>}
    */
-  static async _save(event, form, formData) {
+  static async _onCommitChanges(event, form, formData) {
     this.document.update(this._getUpdateData());
+  }
+
+  /** @override */
+  async _preClose(options) {
+    await super._preClose(options);
+
+    // Submit on close
+    if (this.isEditable) await this.submit();
   }
 }

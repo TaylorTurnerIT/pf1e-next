@@ -1,4 +1,4 @@
-import { ActorTraitSelector } from "@app/trait-selector.mjs";
+import { TraitSelector } from "@app/trait-selector.mjs";
 
 /**
  * A trait selector variant that reads and stores information into an object with boolean values.
@@ -8,7 +8,7 @@ import { ActorTraitSelector } from "@app/trait-selector.mjs";
  * @property {object} attributes              The currently stored values for this trait selector
  * @property {string[]} attributes.value      Elements from the provided set of choices that have been checked
  */
-export class FlagSelector extends ActorTraitSelector {
+export class FlagSelector extends TraitSelector {
   static DEFAULT_OPTIONS = {
     form: {
       handler: FlagSelector._updateDocument,
