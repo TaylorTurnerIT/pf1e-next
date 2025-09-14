@@ -304,23 +304,15 @@ export class ItemPhysicalPF extends ItemPF {
    * @returns {number} - Size adjusted health
    */
   _sizeAdjustedHealth() {
-    let hp = this.system.hp?.base || 10;
+    /** @type {number} */
+    const base = this.system.hp?.base || 10;
+    const index = pf1.utils.Size.getIndex(this.system.size || "med") ?? 4;
 
-    // Adjust HP per size
-    let itemSize = pf1.utils.Size.getIndex(this.system.size || "med") ?? 4;
+    const delta = index - 4; // Steps from medium in either direction
+    const adjusted = base * Math.pow(2, delta); // Doubles or halves the HP
 
-    if (itemSize < 0) itemSize = 4;
-    while (itemSize !== 4) {
-      if (itemSize > 4) {
-        hp *= 2;
-        itemSize--;
-      } else if (itemSize < 4) {
-        hp /= 2;
-        itemSize++;
-      }
-    }
-
-    return Math.max(1, Math.floor(hp));
+    // Ensure adjustment results in at least 1 HP.
+    return Math.max(1, Math.floor(adjusted));
   }
 
   /**
