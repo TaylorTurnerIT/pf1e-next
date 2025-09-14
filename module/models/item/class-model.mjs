@@ -108,6 +108,8 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange), { ...optionalArray }),
       //changeFlags: new fields.SetField(new fields.StringField(), {...optionalArray}),
       changeFlags: new fields.TypedObjectField(new fields.BooleanField(), { ...optionalObject }),
+      // ER/DR
+      ...pf1.models.factory.resistanceFields(),
       // Advanced data
       scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall), { ...optionalArray }),
       contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote), { ...optionalArray }),
