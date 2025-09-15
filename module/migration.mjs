@@ -603,7 +603,7 @@ export async function migrateCompendium(
   }
 
   const docType = pack.metadata.type;
-  if (!SUPPORTED_DOCUMENT_TYPES.includes(docType)) {
+  if (!SUPPORTED_DOCUMENT_TYPES.has(docType)) {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Unsupported document type: ${docType}; Ignoring.`);
     return false;
   }
