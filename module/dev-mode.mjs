@@ -10,7 +10,7 @@ console.debug(
   "color:unset"
 );
 
-const actionSpecialCases = new Set(["tab"]);
+const actionBuiltIns = new Set(["tab", "close"]);
 
 Hooks.on("renderApplication", (app, html) => {
   if (html.find) html = html[0]; // jQuery
@@ -22,7 +22,7 @@ Hooks.on("renderApplication", (app, html) => {
   // Highlight data-action usage without associated action
   for (const actionEl of html.querySelectorAll("[data-action]")) {
     const { action } = actionEl.dataset;
-    if (!actions[action] && !actionSpecialCases.has(action)) {
+    if (!actions[action] && !actionBuiltIns.has(action)) {
       actionEl.classList.add("pf1-dev", "invalid-action");
     }
   }
@@ -36,7 +36,7 @@ Hooks.on("renderApplicationV2", (app, html) => {
   // Highlight data-action usage without associated action
   for (const actionEl of html.querySelectorAll("[data-action]")) {
     const { action } = actionEl.dataset;
-    if (!actions[action] && !actionSpecialCases.has(action)) {
+    if (!actions[action] && !actionBuiltIns.has(action)) {
       actionEl.classList.add("pf1-dev", "invalid-action");
     }
   }
