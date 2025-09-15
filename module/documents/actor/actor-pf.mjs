@@ -3993,7 +3993,7 @@ export class ActorPF extends ActorBasePF {
     result.range = this.system.traits?.reach?.total ?? { melee: NaN, reach: NaN };
 
     // Add class info
-    result.classes = this.classes;
+    result.classes = foundry.utils.deepClone(this.classes);
     const negLevels = result.attributes.energyDrain ?? 0;
     if (negLevels > 0 && result.classes) {
       for (const cls of Object.values(result.classes)) {
