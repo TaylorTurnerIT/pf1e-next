@@ -1,7 +1,8 @@
 _id: x1y0U5xeCu3Z1qvV
 _key: '!items!x1y0U5xeCu3Z1qvV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Monument
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - kre
   description:
     value: >-
       <p>Cavaliers who join the order of the monument dedicate themselves to the
@@ -31,5 +35,12 @@ system:
       skill, he receives a bonus on the check equal to half his cavalier level
       (minimum +1) as long as the check involves his chosen settlement or a
       faith with a significant presence in his chosen settlement.</p>
+  sources:
+    - id: PZO9488
+      pages: '15'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Monument
 type: feat

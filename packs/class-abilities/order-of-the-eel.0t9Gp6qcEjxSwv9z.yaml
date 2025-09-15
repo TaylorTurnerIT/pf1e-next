@@ -1,7 +1,8 @@
 _id: 0t9Gp6qcEjxSwv9z
 _key: '!items!0t9Gp6qcEjxSwv9z'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Eel
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - per
   description:
     value: >-
       <p>Cavaliers who join the order of the eel believe communication and
@@ -34,5 +38,12 @@ system:
       order of the eel cavalier uses Diplomacy to negotiate the terms of an
       agreement, he receives a bonus on the check equal to half his cavalier
       level (minimum +1).</p>
+  sources:
+    - id: PZO9482
+      pages: '24'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Eel
 type: feat

@@ -1,7 +1,8 @@
 _id: 783ZlVJfCgXAvAAl
 _key: '!items!783ZlVJfCgXAvAAl'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Flame
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - sur
   description:
     value: >-
       <p>A cavalier of the order of the flame devotes his life to the pursuit of
@@ -52,5 +56,12 @@ system:
       hit point total matches or exceeds his maximum hit point total, he gains a
       bonus on Intimidate checks equal to 1/2 his cavalier level (minimum
       +1).</p>
+  sources:
+    - id: PZO9447
+      pages: '7'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Flame
 type: feat

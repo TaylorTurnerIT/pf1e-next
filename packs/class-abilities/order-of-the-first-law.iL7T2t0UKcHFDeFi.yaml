@@ -1,7 +1,8 @@
 _id: iL7T2t0UKcHFDeFi
 _key: '!items!iL7T2t0UKcHFDeFi'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the First Law
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - hea
+    - kre
   description:
     value: >-
       <p>Cavaliers belonging to the order of the First Law are dedicated to
@@ -28,5 +32,12 @@ system:
       untrained. If he has ranks in the skill, he receives a bonus on the check
       equal to 1/2 his cavalier level (minimum +1) when making checks to
       identify members of religious faiths or religious paraphernalia.</p>
+  sources:
+    - id: PZO9441
+      pages: '21'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the First Law
 type: feat

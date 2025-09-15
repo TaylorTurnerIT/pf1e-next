@@ -1,7 +1,8 @@
 _id: nzmgaA6dASbIWDcZ
 _key: '!items!nzmgaA6dASbIWDcZ'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Blue Rose
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - khi
+    - kno
   description:
     value: >-
       <p>The cavaliers of the order of the blue rose dedicate themselves to
@@ -37,5 +41,12 @@ system:
       to mediate a dispute between two parties that do not include him, he
       receives a bonus on the check equal to 1/2 his cavalier level (minimum
       +1).</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Blue Rose
 type: feat

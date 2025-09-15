@@ -1,7 +1,8 @@
 _id: Ci1nJlwChZzbFxB1
 _key: '!items!Ci1nJlwChZzbFxB1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Eastern Star
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kar
+    - kpl
   description:
     value: >-
       <p>This cavalier order exists to keep dangerous secrets hidden from the
@@ -34,5 +38,12 @@ system:
       +1).</p><p><strong>Feats:</strong> A cavalier of this order gains
       @UUID[Compendium.pf1.feats.Item.3owNW4QoIZK6Pwm5]{Psychic Sensitivity} as
       a bonus feat.</p>
+  sources:
+    - id: PZO1132
+      pages: '116'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Eastern Star
 type: feat

@@ -1,7 +1,8 @@
 _id: 1TTuGxSh6EAR2p0G
 _key: '!items!1TTuGxSh6EAR2p0G'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Hammer
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - acr
+    - klo
   description:
     value: >-
       <p>Cavaliers of the order of the hammer respect might over all, and
@@ -28,5 +32,12 @@ system:
       her Strength bonus to the check in addition to her Dexterity modifier, and
       she receives a bonus on Acrobatics checks to jump equal to 1/2 her
       cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO9446
+      pages: '18'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Hammer
 type: feat

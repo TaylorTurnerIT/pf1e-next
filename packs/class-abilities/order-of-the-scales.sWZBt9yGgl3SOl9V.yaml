@@ -1,7 +1,8 @@
 _id: sWZBt9yGgl3SOl9V
 _key: '!items!sWZBt9yGgl3SOl9V'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Scales
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - lin
   description:
     value: >-
       <p>Members of this cavalier order serve the cause of legal integrity. Many
@@ -33,5 +37,12 @@ system:
       a bonus equal to half his level (minimum +1) on Sense Motive checks to
       determine whether someone is bluffing and to determine whether a
       creature’s behavior is being influenced by an enchantment.</p>
+  sources:
+    - id: PZO9443
+      pages: '22'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Scales
 type: feat

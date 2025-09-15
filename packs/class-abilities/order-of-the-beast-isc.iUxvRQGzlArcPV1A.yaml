@@ -1,7 +1,8 @@
 _id: iUxvRQGzlArcPV1A
 _key: '!items!iUxvRQGzlArcPV1A'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Beast (ISC)
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - dev
+    - ste
   description:
     value: >-
       <p>A cavalier belonging to this order seeks only destruction and chaos.
@@ -43,5 +47,12 @@ system:
       Disable Device checks untrained. If he has ranks in the skill, he receives
       a bonus on the check equal to 1/2 his cavalier level (minimum +1) when
       using it to sabotage, jam, or destroy a device.</p>
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Beast (ISC)
 type: feat

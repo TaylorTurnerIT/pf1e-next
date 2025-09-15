@@ -1,7 +1,8 @@
 _id: wRx9URVE3xjbvyn0
 _key: '!items!wRx9URVE3xjbvyn0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Saddle
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kna
+    - per
   description:
     value: >-
       <p>Cavaliers of the order of the saddle have pledged themselves to the
@@ -40,5 +44,12 @@ system:
       skills. When she uses Survival to track a creature or find food and water
       for herself and her mount, she receives a bonus on the check equal to 1/2
       her cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO9299
+      pages: '43'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Saddle
 type: feat

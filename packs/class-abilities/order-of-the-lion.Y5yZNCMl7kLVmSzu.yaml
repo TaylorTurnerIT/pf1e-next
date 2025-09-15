@@ -1,7 +1,8 @@
 _id: Y5yZNCMl7kLVmSzu
 _key: '!items!Y5yZNCMl7kLVmSzu'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Lion
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - kno
   description:
     value: >-
       <p>A cavalier who belongs to this order has pledged himself to a
@@ -27,5 +31,12 @@ system:
       (nobility) skill checks untrained. If he has ranks in the skill, he
       receives a bonus on the check equal to 1/2 his cavalier level (minimum +1)
       as long as the check involves his sovereign.</p>
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Lion
 type: feat

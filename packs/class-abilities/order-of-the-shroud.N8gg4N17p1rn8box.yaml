@@ -1,7 +1,8 @@
 _id: N8gg4N17p1rn8box
 _key: '!items!N8gg4N17p1rn8box'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Shroud
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - kre
   description:
     value: >-
       <p>Cavaliers of this order seek out and destroy undead and those who
@@ -27,5 +31,12 @@ system:
       untrained. If he has ranks in that skill, as long as a Knowledge
       (religion) check involves undead or haunts, he receives a bonus on the
       check equal to 1/2 his cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO1132
+      pages: '117'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Shroud
 type: feat

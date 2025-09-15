@@ -1,7 +1,8 @@
 _id: cGW4ZrNAIml88L2O
 _key: '!items!cGW4ZrNAIml88L2O'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Shield
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - hea
+    - klo
   description:
     value: >-
       <p>Cavaliers who join the order of the shield devote their lives to
@@ -29,5 +33,12 @@ system:
       order of the shield cavalier uses the Heal skill on a creature other than
       himself, he receives a bonus on the check equal to 1/2 his cavalier level
       (minimum +1).</p>
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Shield
 type: feat

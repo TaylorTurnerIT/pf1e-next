@@ -1,13 +1,17 @@
 _id: 4f0n6dk5umYPRIdQ
 _key: '!items!4f0n6dk5umYPRIdQ'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of Vengeance
 system:
   associations:
     classes:
       - Cavalier
+  classSkills:
+    - klo
+    - kno
   description:
     value: >-
       <p>Often affiliated with the church of Calistria, those ex- Galtan
@@ -24,5 +28,11 @@ system:
       Knowledge (local) and Knowledge (nobility) to her list of class skills.
       Whenever the cavalier uses Diplomacy to gather information, she receives a
       bonus on the check equal to 1/2 her cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO9448
+      pages: '10'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Order of Vengeance
 type: feat

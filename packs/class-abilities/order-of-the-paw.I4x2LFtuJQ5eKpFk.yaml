@@ -1,7 +1,8 @@
 _id: I4x2LFtuJQ5eKpFk
 _key: '!items!I4x2LFtuJQ5eKpFk'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Paw
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kna
+    - sur
   description:
     value: >-
       <p>Only dog- or wolf-riding halflings are eligible to join this order of
@@ -33,5 +37,13 @@ system:
       cavalier is adept at following tracks while mounted, using his mount's
       speed rather than his own to determine the penalty for tracking while
       moving, whether he is mounted or not.</p>
+  sources:
+    - id: PZO1121
+      pages: '64'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Paw
+    - Halfling
 type: feat

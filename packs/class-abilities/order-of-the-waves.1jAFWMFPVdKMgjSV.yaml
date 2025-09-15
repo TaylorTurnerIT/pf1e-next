@@ -1,7 +1,8 @@
 _id: 1jAFWMFPVdKMgjSV
 _key: '!items!1jAFWMFPVdKMgjSV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Waves
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kge
+    - per
   description:
     value: >-
       <p>Cavaliers of the order of the waves explore the secrets under the
@@ -25,5 +29,12 @@ system:
       checks untrained, but if he has ranks in the skill, he adds half his
       cavalier level (minimum 1) to all Knowledge (geography) checks that
       involve finding an underwater location.</p>
+  sources:
+    - id: PZO92102
+      pages: '53'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Waves
 type: feat

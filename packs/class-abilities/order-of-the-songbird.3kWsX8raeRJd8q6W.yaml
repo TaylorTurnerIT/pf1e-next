@@ -1,7 +1,8 @@
 _id: 3kWsX8raeRJd8q6W
 _key: '!items!3kWsX8raeRJd8q6W'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Songbird
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Samurai
       - Cavalier
+  classSkills:
+    - kre
+    - prf
   description:
     value: >-
       <p>Samurai of the order of the songbird are artists, scholars, and poets.
@@ -31,5 +35,11 @@ system:
       samurai adds Knowledge (religion) (Int) and Perform (Cha) to her list of
       class skills. The samurai adds half her level to Craft checks and
       Profession (gardener) checks.</p>
+  sources:
+    - id: PZO9491
+      pages: '14'
   subType: classFeat
+  tags:
+    - Samurai Order
+    - Order of the Songbird
 type: feat

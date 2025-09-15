@@ -1,7 +1,8 @@
 _id: CHB0KQWWPdWVVA5Z
 _key: '!items!CHB0KQWWPdWVVA5Z'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Land
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - sur
   description:
     value: >-
       <p>There are some cavaliers who dedicate themselves to the land and the
@@ -28,5 +32,12 @@ system:
       class skills. In addition, whenever an order of the land cavalier makes a
       Survival check to avoid getting lost, he receives a bonus on the check
       equal to 1/2 his cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Land
 type: feat

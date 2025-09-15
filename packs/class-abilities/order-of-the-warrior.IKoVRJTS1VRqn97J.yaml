@@ -1,7 +1,8 @@
 _id: IKoVRJTS1VRqn97J
 _key: '!items!IKoVRJTS1VRqn97J'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Warrior
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Samurai
       - Cavalier
+  classSkills:
+    - khi
+    - kno
   description:
     value: >-
       <p>Most samurai swear themselves to the code of the warrior, which
@@ -36,5 +40,11 @@ system:
       of the
       Samurai}</td></tr><tr><td>15</td><td>@UUID[Compendium.pf1.class-abilities.WppcImIjlm7GI4wx]{Strike
       True}</td></tr></tbody></table>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
+  tags:
+    - Samurai Order
+    - Order of the Warrior
 type: feat

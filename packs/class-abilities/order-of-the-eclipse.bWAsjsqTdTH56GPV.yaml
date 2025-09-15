@@ -1,7 +1,8 @@
 _id: bWAsjsqTdTH56GPV
 _key: '!items!bWAsjsqTdTH56GPV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Eclipse
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Samurai
       - Cavalier
+  classSkills:
+    - per
+    - sur
   description:
     value: >-
       <p>Hobgoblins have long taken advantage of the tactical edge darkvision
@@ -36,5 +40,12 @@ system:
       addition, whenever he makes a Perception check to notice an invisible
       creature or object, he receives a bonus on the check equal to 1/2 his
       samurai level (minimum +1).</p>
+  sources:
+    - id: PZO9285
+      pages: '32'
   subType: classFeat
+  tags:
+    - Samurai Order
+    - Order of the Eclipse
+    - Hobgoblin
 type: feat

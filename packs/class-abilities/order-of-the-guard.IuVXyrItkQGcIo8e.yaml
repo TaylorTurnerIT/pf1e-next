@@ -1,7 +1,8 @@
 _id: IuVXyrItkQGcIo8e
 _key: '!items!IuVXyrItkQGcIo8e'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Guard
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kge
+    - per
   description:
     value: >-
       <p>Cavaliers who join the order of the guard dedicate themselves to the
@@ -43,5 +47,12 @@ system:
       list of class skills. Additionally, an order of the guard cavalier
       receives a bonus on Knowledge (nobility) checks equal to 1/2 his cavalier
       level (minimum +1).</p>
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Guard
 type: feat

@@ -1,7 +1,8 @@
 _id: 9E3JPoScys16i0Oc
 _key: '!items!9E3JPoScys16i0Oc'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Dragon
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - per
+    - sur
   description:
     value: >-
       <p>Cavaliers belonging to the order of the dragon dedicate themselves to a
@@ -28,5 +32,12 @@ system:
       provide food and water for his allies or to protect his allies from harsh
       weather, he receives a bonus on the check equal to 1/2 his cavalier level
       (minimum +1).</p>
+  sources:
+    - id: PZO1115
+      pages: '35'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Dragon
 type: feat

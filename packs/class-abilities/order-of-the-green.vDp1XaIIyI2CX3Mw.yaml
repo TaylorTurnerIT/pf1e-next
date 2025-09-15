@@ -1,7 +1,8 @@
 _id: vDp1XaIIyI2CX3Mw
 _key: '!items!vDp1XaIIyI2CX3Mw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Green
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kna
+    - sur
   description:
     value: >-
       <p>Cavaliers of the order of the Green are dedicated to protecting wild
@@ -33,5 +37,14 @@ system:
       skills. In addition, whenever an order of the Green cavalier attempts a
       Survival check to track foes of the aberration or undead type, he receives
       a bonus on the check equal to half his cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO1140
+      pages: '44'
+    - id: PZO9456
+      pages: '13'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Green
 type: feat

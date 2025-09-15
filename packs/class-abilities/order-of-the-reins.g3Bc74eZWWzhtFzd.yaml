@@ -1,7 +1,8 @@
 _id: g3Bc74eZWWzhtFzd
 _key: '!items!g3Bc74eZWWzhtFzd'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Reins
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - apr
+    - per
   description:
     value: >-
       <p>The cavaliers of the order of the reins hold a strong rapport not just
@@ -32,5 +36,12 @@ system:
       the cavalier is riding can use the cavalier’s Handle Animal modifier in
       place of its own Acrobatics and Swim skill modifiers as long as the
       cavalier is mounted on it.</p>
+  sources:
+    - id: PZO9489
+      pages: '31'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Reins
 type: feat

@@ -1,7 +1,8 @@
 _id: SmRA2qijfaTgoiNZ
 _key: '!items!SmRA2qijfaTgoiNZ'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Hero
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kar
+    - kna
   description:
     value: >-
       <p>A cavalier belonging to this order specializes in hunting down large
@@ -29,5 +33,12 @@ system:
       In addition, whenever an order of the hero cavalier uses a Knowledge check
       to identify a monster, he gains a bonus on this check equal to half his
       cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO9478
+      pages: '13'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Hero
 type: feat

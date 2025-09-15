@@ -1,7 +1,8 @@
 _id: AWmqW7hVufXfaRii
 _key: '!items!AWmqW7hVufXfaRii'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Penitent
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - esc
+    - sen
   description:
     value: >-
       <p>Not all knights begin their careers as nobles’ children or as squires.
@@ -28,5 +32,12 @@ system:
       adds Escape Artist (Dex) and Sense Motive (Wis) to his list of class
       skills. Whenever he makes an Escape Artist check, the cavalier may add his
       Strength bonus to the check in addition to his Dexterity modifier.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Penitent
 type: feat

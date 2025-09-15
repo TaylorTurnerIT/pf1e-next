@@ -1,7 +1,8 @@
 _id: 452dCCDciqIcIMgV
 _key: '!items!452dCCDciqIcIMgV'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Staff
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kar
+    - kna
   description:
     value: >-
       <p>Cavaliers belonging to the order of the staff dedicate their lives to
@@ -29,5 +33,12 @@ system:
       an action to strike a creature when it casts a spell, and identifies the
       spell to be cast with the appropriate Knowledge check, he gains a +1 bonus
       on the attack roll.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Staff
 type: feat

@@ -1,7 +1,8 @@
 _id: MkffsNIGOiMpNBOY
 _key: '!items!MkffsNIGOiMpNBOY'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Seal
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - dev
+    - lin
   description:
     value: >-
       <p>Cavaliers of the order of the seal are a secretive order, each charged
@@ -29,5 +33,12 @@ system:
       of class skills. Whenever the cavalier uses Bluff to conceal information
       about his sworn charge, he receives a competence bonus equal to 1/2 his
       cavalier level (minimum +1).</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Seal
 type: feat

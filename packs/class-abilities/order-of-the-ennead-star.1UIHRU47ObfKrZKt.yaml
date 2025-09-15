@@ -1,7 +1,8 @@
 _id: 1UIHRU47ObfKrZKt
 _key: '!items!1UIHRU47ObfKrZKt'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Ennead Star
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - per
   description:
     value: >-
       <p>Cavaliers belonging to this order have joined the Hellknight crusade
@@ -48,5 +52,12 @@ system:
       class skills. Additionally, he gains a circumstance bonus on Perception
       checks to act in a surprise round equal to 1/2 his cavalier level (minimum
       +1).</p>
+  sources:
+    - id: PZO9293
+      pages: '58'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Ennead Star
 type: feat

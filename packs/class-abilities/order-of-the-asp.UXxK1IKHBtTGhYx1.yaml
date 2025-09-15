@@ -1,7 +1,8 @@
 _id: UXxK1IKHBtTGhYx1
 _key: '!items!UXxK1IKHBtTGhYx1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Asp
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - klo
+    - slt
   description:
     value: >-
       <p>Cavaliers belonging to the order of the asp belong to a cutthroat group
@@ -31,5 +35,12 @@ system:
       organization. She also reduces her armor check penalty when using Sleight
       of Hand by an amount equal to half her cavalier level (to a minimum of
       0).</p>
+  sources:
+    - id: PZO1138
+      pages: '34'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Asp
 type: feat

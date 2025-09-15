@@ -1,7 +1,8 @@
 _id: Ak6o3FhAhaOF7CaO
 _key: '!items!Ak6o3FhAhaOF7CaO'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Sword
 system:
@@ -9,6 +10,9 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kno
+    - kre
   description:
     value: >-
       <p>Cavaliers who join the order of the sword dedicate their lives to the
@@ -28,5 +32,12 @@ system:
       skills. Whenever the cavalier uses Sense Motive to oppose a Bluff check,
       he receives a competence bonus on the check equal to 1/2 his cavalier
       level (minimum +1).</p>
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Sword
 type: feat

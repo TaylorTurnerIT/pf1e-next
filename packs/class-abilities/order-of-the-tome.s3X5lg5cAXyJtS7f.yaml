@@ -1,7 +1,8 @@
 _id: s3X5lg5cAXyJtS7f
 _key: '!items!s3X5lg5cAXyJtS7f'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Tome
 system:
@@ -9,6 +10,10 @@ system:
     classes:
       - Cavalier
       - Samurai
+  classSkills:
+    - kar
+    - kre
+    - lin
   description:
     value: >-
       <p>Knowledge is the stepping stone of both truth and power. The members of
@@ -30,5 +35,12 @@ system:
       skills. Furthermore, he can use Linguistics untrained. If he has ranks in
       Linguistics, he receives a bonus on the check equal to 1/2 his cavalier
       level (minimum +1).</p>
+  sources:
+    - id: PZO1118
+      pages: '35'
   subType: classFeat
+  tags:
+    - Cavalier Order
+    - Samurai Order
+    - Order of the Tome
 type: feat
