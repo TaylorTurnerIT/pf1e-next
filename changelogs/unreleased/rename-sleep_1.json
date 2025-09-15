@@ -1,0 +1,5 @@
+{
+  "message": "Renamed _Sleep_ condition to _Sleeping_, _Bleed_ to _Bleeding_ and added aliases for enricher use.",
+  "type": "Changelog",
+  "issue": "4370, 4490"
+}

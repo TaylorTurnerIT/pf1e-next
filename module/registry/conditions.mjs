@@ -737,7 +737,7 @@ export class Conditions extends Registry {
     },
     {
       _id: "sleep",
-      aliases: ["sleeping"],
+      aliases: ["sleeping, asleep"],
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",
