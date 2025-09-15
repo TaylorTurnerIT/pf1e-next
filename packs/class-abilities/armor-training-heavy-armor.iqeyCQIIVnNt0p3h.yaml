@@ -1,7 +1,7 @@
 _id: iqeyCQIIVnNt0p3h
 _key: '!items!iqeyCQIIVnNt0p3h'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: icons/equipment/chest/breastplate-layered-steel-grey.webp
 name: Armor Training (Heavy Armor)
 system:
@@ -10,7 +10,7 @@ system:
     classes:
       - Fighter
   changeFlags:
-    heavyArmorFullSpeed: true
+    - heavyArmorFullSpeed
   description:
     value: >-
       <p>At 7th level, a fighter can move at his normal speed while wearing

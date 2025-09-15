@@ -1,7 +1,7 @@
 _id: YmBMsDECKIuRWIQ6
 _key: '!items!YmBMsDECKIuRWIQ6'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Armored Swiftness
 system:
@@ -10,7 +10,7 @@ system:
     classes:
       - Slayer
   changeFlags:
-    heavyArmorFullSpeed: true
+    - heavyArmorFullSpeed
   changes:
     - _id: f3teDhAD
       formula: if(eq(@armor.type, 3), floor(@class.unlevel / 6))

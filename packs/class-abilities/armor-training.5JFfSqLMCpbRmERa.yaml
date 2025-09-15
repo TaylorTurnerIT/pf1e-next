@@ -1,7 +1,7 @@
 _id: 5JFfSqLMCpbRmERa
 _key: '!items!5JFfSqLMCpbRmERa'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/armor/field-plate.png
 name: Armor Training
 system:
@@ -10,7 +10,7 @@ system:
     classes:
       - Fighter
   changeFlags:
-    mediumArmorFullSpeed: true
+    - mediumArmorFullSpeed
   changes:
     - _id: pv0gclyb
       formula: '-clamp(floor((@class.unlevel + 1) / 4), 0, 4)'

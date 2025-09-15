@@ -1,16 +1,16 @@
 _id: eV9USBGHA1rYd5P7
 _key: '!items!eV9USBGHA1rYd5P7'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/treasure/statue-bust-stone-grey.webp
 name: Duergar
 system:
   changeFlags:
-    heavyArmorFullSpeed: true
-    mediumArmorFullSpeed: true
-    noHeavyEncumbrance: true
-    noMediumEncumbrance: true
+    - noMediumEncumbrance
+    - noHeavyEncumbrance
+    - mediumArmorFullSpeed
+    - heavyArmorFullSpeed
   changes:
     - _id: a3d9hgo4
       formula: '2'

@@ -1,13 +1,13 @@
 _id: SQNQcS6VOXlF7vJx
 _key: '!items!SQNQcS6VOXlF7vJx'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: abSp08elNrsecBYc
 img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Angelic Aspect, Lesser
 system:
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   contextNotes:
     - target: ac
       text: +[[2]] Deflection vs Evil creatures.

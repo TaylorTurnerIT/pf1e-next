@@ -1,7 +1,7 @@
 _id: FcnBThxlSwMpdl4H
 _key: '!actors!FcnBThxlSwMpdl4H'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/skills/blue_29.jpg
 items:
   - _id: ZsLzNOdrjEIDVOTK
@@ -13,6 +13,7 @@ items:
     name: Animal
     system:
       bab: med
+      ci: []
       classSkills:
         - acr
         - clm
@@ -78,6 +79,10 @@ items:
           <li>Animals breathe, eat, and sleep.</li>
 
           </ul>
+      di: []
+      dr: []
+      dv: []
+      eres: []
       hd: 8
       hp: 9
       level: 2
@@ -180,7 +185,7 @@ items:
     system:
       abilityType: ex
       changeFlags:
-        lowLightVision: true
+        - lowLightVision
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in

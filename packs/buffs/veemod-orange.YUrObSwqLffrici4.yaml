@@ -1,13 +1,13 @@
 _id: YUrObSwqLffrici4
 _key: '!items!YUrObSwqLffrici4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Orange)
 system:
   changeFlags:
-    seeInDarkness: true
+    - seeInDarkness
   description:
     value: >-
       <p>Grants see in darkness while active as per

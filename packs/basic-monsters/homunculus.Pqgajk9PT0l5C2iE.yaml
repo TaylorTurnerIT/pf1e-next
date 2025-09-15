@@ -1,7 +1,7 @@
 _id: Pqgajk9PT0l5C2iE
 _key: '!actors!Pqgajk9PT0l5C2iE'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: icons/creatures/unholy/demon-hairy-winged-pink.webp
 items:
   - _id: NvOfRROzG8g2GhOj
@@ -19,6 +19,7 @@ items:
           operator: add
           target: mhp
           type: untypedPerm
+      ci: []
       description:
         value: >-
           <p>A construct is an animated object or artificially created
@@ -183,6 +184,10 @@ items:
           </tbody>
 
           </table>
+      di: []
+      dr: []
+      dv: []
+      eres: []
       hd: 10
       hp: 11
       level: 2
@@ -369,7 +374,7 @@ items:
     system:
       abilityType: ex
       changeFlags:
-        lowLightVision: true
+        - lowLightVision
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in

@@ -1,13 +1,13 @@
 _id: l9l2uKTWEAuTqXVq
 _key: '!items!l9l2uKTWEAuTqXVq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Gray)
 system:
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   description:
     value: >-
       <p>Grants Low-Light Vision while active as per

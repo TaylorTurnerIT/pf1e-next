@@ -1,7 +1,7 @@
 _id: ULCbksaP9uXP7e5M
 _key: '!actors!ULCbksaP9uXP7e5M'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/skills/fire_01.jpg
 items:
   - _id: NDsOpKu3vouOU59k
@@ -13,6 +13,7 @@ items:
     name: Vermin
     system:
       bab: med
+      ci: []
       description:
         value: >-
           <p>This type includes insects, arachnids, other arthropods, worms, and
@@ -59,6 +60,10 @@ items:
           <li>Vermin breathe, eat, and sleep.</li>
 
           </ul>
+      di: []
+      dr: []
+      dv: []
+      eres: []
       hd: 8
       hp: 4
       level: 1
@@ -150,7 +155,7 @@ items:
     system:
       abilityType: ex
       changeFlags:
-        lowLightVision: true
+        - lowLightVision
       description:
         value: >-
           <p>A creature with low-light vision can see twice as far as a human in

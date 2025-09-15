@@ -1,13 +1,13 @@
 _id: U7fqIfaTpWEcpamb
 _key: '!items!U7fqIfaTpWEcpamb'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: abSp08elNrsecBYc
 img: icons/magic/perception/eye-ringed-glow-angry-red.webp
 name: See Invisibility
 system:
   changeFlags:
-    seeInvisibility: true
+    - seeInvisibility
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-

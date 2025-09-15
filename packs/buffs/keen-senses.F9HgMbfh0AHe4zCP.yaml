@@ -1,13 +1,13 @@
 _id: F9HgMbfh0AHe4zCP
 _key: '!items!F9HgMbfh0AHe4zCP'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/feats/alertness.jpg
 name: Keen Senses
 system:
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   changes:
     - _id: 882nvmi7
       formula: '2'

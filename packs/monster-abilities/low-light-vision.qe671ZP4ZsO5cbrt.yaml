@@ -1,14 +1,14 @@
 _id: qe671ZP4ZsO5cbrt
 _key: '!items!qe671ZP4ZsO5cbrt'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: ks1gs7KC2CO3U9hN
 img: icons/creatures/eyes/humanoid-single-yellow.webp
 name: Low-Light Vision
 system:
   abilityType: ex
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   description:
     value: >-
       <p>A creature with low-light vision can see twice as far as a human in

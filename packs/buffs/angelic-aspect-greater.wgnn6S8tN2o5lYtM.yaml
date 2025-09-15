@@ -1,13 +1,13 @@
 _id: wgnn6S8tN2o5lYtM
 _key: '!items!wgnn6S8tN2o5lYtM'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: abSp08elNrsecBYc
 img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Angelic Aspect, Greater
 system:
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   changes:
     - _id: 9svsXEF0
       formula: '60'

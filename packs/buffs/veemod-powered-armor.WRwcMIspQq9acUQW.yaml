@@ -1,13 +1,13 @@
 _id: WRwcMIspQq9acUQW
 _key: '!items!WRwcMIspQq9acUQW'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Powered Armor)
 system:
   changeFlags:
-    lowLightVision: true
+    - lowLightVision
   changes:
     - _id: eA8BYlpw
       formula: '5'
