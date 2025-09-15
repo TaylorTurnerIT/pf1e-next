@@ -33,8 +33,7 @@ system:
     - Earthmaul
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 6d6; <b>Critical</b> -; <b>Range</b>
-      -; <b>Type</b> B</p><p><b>Crew</b> 3; <b>Aim</b> 0; <b>Load</b> 3;
+      <h3>Statistics</h3><p><b>Crew</b> 3; <b>Aim</b> 0; <b>Load</b> 3;
       <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>
       Siege Engine</p><h3>Description</h3><p>This war machine is fitted with an
       enormous hammer. When dropped into the horizontal position, it functions

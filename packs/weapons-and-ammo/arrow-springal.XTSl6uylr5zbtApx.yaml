@@ -1,7 +1,7 @@
 _id: XTSl6uylr5zbtApx
 _key: '!items!XTSl6uylr5zbtApx'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Arrow Springal
@@ -20,7 +20,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(3, 8, @size)
+          - formula: sizeRoll(3, 8, @size, 6)
             types:
               - piercing
       duration:
@@ -40,10 +40,10 @@ system:
     - Arrow Springal
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 3d8; <b>Critical</b> x3; <b>Range</b>
-      100 ft. (50 ft. min.); <b>Type</b> P</p><p><b>Crew</b> 3; <b>Aim</b> 2;
-      <b>Load</b> 3; <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire
-      (Huge); <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>A
+      <h3>Statistics</h3><p><strong>Crew</strong> 3; <strong>Aim</strong> 2;
+      <strong>Load</strong> 3; <strong>Speed</strong> 0
+      ft.</p><p><strong>Category</strong> Indirect-Fire (Huge);
+      <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>A
       springal uses a torsion-cranked composite paddle to strike a firing rack
       containing multiple arrows or black-powder-propelled rockets, which rain
       down in an arc over a burst area. Springals are indirect-fire weapons that

@@ -1,0 +1,27 @@
+_id: WyvjmZSsYr9b8tY8
+_key: '!items!WyvjmZSsYr9b8tY8'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/magic/earth/projectile-spiked-stone-boulder-brown.webp
+name: Heavy Catapult Stone
+system:
+  description:
+    unidentified: >-
+      <p>A heavy stone sized to be used with a
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.voIH7Ul2BOwG1k7r]</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 25
+  sources:
+    - id: PZO1118
+      pages: '160'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 90
+type: loot

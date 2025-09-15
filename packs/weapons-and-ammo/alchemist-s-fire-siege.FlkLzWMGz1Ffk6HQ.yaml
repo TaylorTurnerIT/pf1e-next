@@ -1,8 +1,8 @@
 _id: FlkLzWMGz1Ffk6HQ
 _key: '!items!FlkLzWMGz1Ffk6HQ'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Alchemist's Fire (Siege)
 system:
@@ -31,6 +31,8 @@ system:
     - id: PZO1118
       pages: '164'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 10
 type: loot

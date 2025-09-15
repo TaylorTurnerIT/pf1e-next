@@ -1,10 +1,10 @@
 _id: LkmVBaF0F1FXu9fK
 _key: '!items!LkmVBaF0F1FXu9fK'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-blue.webp
-name: Chain Shot (Siege)
+name: Chain Shot
 system:
   description:
     unidentified: >-
@@ -23,6 +23,8 @@ system:
     - id: PZO1118
       pages: '164'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 30
 type: loot

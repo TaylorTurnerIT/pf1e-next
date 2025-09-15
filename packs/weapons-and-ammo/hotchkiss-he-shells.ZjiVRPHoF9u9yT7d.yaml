@@ -1,0 +1,27 @@
+_id: ZjiVRPHoF9u9yT7d
+_key: '!items!ZjiVRPHoF9u9yT7d'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/bullets-cartridge-shell-gray.webp
+name: Hotchkiss HE Shells
+system:
+  description:
+    unidentified: >-
+      <p>Shells used by the
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.4ZPiCFQ4y1bXrz3l]</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 25
+  sources:
+    - id: PZO9071
+      pages: '64'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 6
+type: loot

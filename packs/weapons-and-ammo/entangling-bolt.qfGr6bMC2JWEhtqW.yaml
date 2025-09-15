@@ -1,10 +1,10 @@
 _id: qfGr6bMC2JWEhtqW
 _key: '!items!qfGr6bMC2JWEhtqW'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-green.jpg
-name: Entangling Bolt (Siege)
+name: Entangling Bolt
 system:
   description:
     unidentified: >-
@@ -27,6 +27,8 @@ system:
     - id: PZO9276
       pages: '39'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 25
 type: loot

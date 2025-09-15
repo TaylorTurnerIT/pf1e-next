@@ -1,10 +1,10 @@
 _id: RYM8hLZcIe9ahQgd
 _key: '!items!RYM8hLZcIe9ahQgd'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
-name: Defoliant Shot (Siege)
+name: Defoliant Shot
 system:
   description:
     unidentified: >-
@@ -33,6 +33,8 @@ system:
     - id: PZO9276
       pages: '39'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 200
 type: loot

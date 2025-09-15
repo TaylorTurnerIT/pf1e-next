@@ -1,8 +1,8 @@
 _id: 6KIccfc5fgXSn7JZ
 _key: '!items!6KIccfc5fgXSn7JZ'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/arrow-simple-brown.webp
 name: Weighted Bolt
 system:
@@ -30,6 +30,8 @@ system:
     - id: PZO9434
       pages: '27'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 40
 type: loot

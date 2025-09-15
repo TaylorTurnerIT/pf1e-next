@@ -1,0 +1,27 @@
+_id: YZfbNmZkt89QZ8at
+_key: '!items!YZfbNmZkt89QZ8at'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/shot-round-lead.webp
+name: Cannon Ball
+system:
+  description:
+    unidentified: >-
+      <p>This single hard ball is propelled a short distance by black
+      powder.</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 30
+  sources:
+    - id: PZO1118
+      pages: '162'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 25
+type: loot

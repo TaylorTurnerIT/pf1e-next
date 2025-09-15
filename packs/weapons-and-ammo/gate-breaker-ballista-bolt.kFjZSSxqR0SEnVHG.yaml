@@ -1,0 +1,29 @@
+_id: kFjZSSxqR0SEnVHG
+_key: '!items!kFjZSSxqR0SEnVHG'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/arrow-simple-brown.webp
+name: Gate Breaker Ballista Bolt
+system:
+  description:
+    unidentified: >-
+      <p>These bolts are specially weighted quarrels with blunt metal tips. They
+      are used as long-range battering rams, shot at walls or the gates of
+      castles. When they hit a wooden structure, they have a critical range of
+      19-20/x3.</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 50
+  sources:
+    - id: PZO1118
+      pages: '160'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 30
+type: loot

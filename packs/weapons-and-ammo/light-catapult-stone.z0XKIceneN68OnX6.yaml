@@ -1,0 +1,27 @@
+_id: z0XKIceneN68OnX6
+_key: '!items!z0XKIceneN68OnX6'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/magic/earth/projectile-stone-ball-brown.webp
+name: Light Catapult Stone
+system:
+  description:
+    unidentified: >-
+      <p>A heavy stone sized to be used with a
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.E7p6wxTOCAgf0VkE].</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 10
+  sources:
+    - id: PZO1118
+      pages: '160'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 50
+type: loot

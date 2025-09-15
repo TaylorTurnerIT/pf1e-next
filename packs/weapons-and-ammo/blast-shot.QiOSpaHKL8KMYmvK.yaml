@@ -1,10 +1,10 @@
 _id: QiOSpaHKL8KMYmvK
 _key: '!items!QiOSpaHKL8KMYmvK'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-blue.webp
-name: Blast Shot (Siege)
+name: Blast Shot
 system:
   description:
     unidentified: >-
@@ -28,6 +28,8 @@ system:
     - id: PZO1118
       pages: '164'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 25
 type: loot

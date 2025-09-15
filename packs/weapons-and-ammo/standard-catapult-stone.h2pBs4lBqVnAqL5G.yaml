@@ -1,0 +1,27 @@
+_id: h2pBs4lBqVnAqL5G
+_key: '!items!h2pBs4lBqVnAqL5G'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/magic/earth/projectile-stone-boulder-green.webp
+name: Standard Catapult Stone
+system:
+  description:
+    unidentified: >-
+      <p>A heavy stone sized to be used with a
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.qHpg24J89cj8hpfK]</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 15
+  sources:
+    - id: PZO1118
+      pages: '160'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 75
+type: loot

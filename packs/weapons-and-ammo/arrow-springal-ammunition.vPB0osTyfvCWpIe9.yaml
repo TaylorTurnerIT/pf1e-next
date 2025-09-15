@@ -1,0 +1,28 @@
+_id: vPB0osTyfvCWpIe9
+_key: '!items!vPB0osTyfvCWpIe9'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/arrows-barbed-white.webp
+name: Arrow Springal Ammunition
+system:
+  description:
+    unidentified: >-
+      <p>A group of arrows that rains down on the targeted square and in a
+      15-foot burst around that square used by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.XTSl6uylr5zbtApx]</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 10
+  price: 20
+  sources:
+    - id: PZO1118
+      pages: '163'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 10
+type: loot

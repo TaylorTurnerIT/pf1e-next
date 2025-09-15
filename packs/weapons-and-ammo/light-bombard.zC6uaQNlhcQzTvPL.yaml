@@ -1,8 +1,8 @@
 _id: zC6uaQNlhcQzTvPL
 _key: '!items!zC6uaQNlhcQzTvPL'
 _stats:
-  coreVersion: '13.346'
-folder: NC6hzyQTx69Ri5NB
+  coreVersion: '13.347'
+folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Light Bombard
 system:
@@ -41,10 +41,8 @@ system:
     - Light Bombard
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 5d6;
-      <strong>Critical</strong> x4; <strong>Range</strong> 100 ft. (50 ft.
-      min.); <strong>Type</strong> B and P</p><p><strong>Crew</strong> 2;
-      <strong>Aim</strong> 1; <strong>Load</strong> 3; <strong>Speed</strong> 10
+      <h3>Statistics</h3><p><strong>Crew</strong> 2; <strong>Aim</strong> 1;
+      <strong>Load</strong> 3; <strong>Speed</strong> 10
       ft.</p><p><strong>Category</strong> Indirect-Fire (Large);
       <strong>Proficiency</strong> Siege
       Engine</p><h3>Description</h3><p>Resembling either large cauldrons or more
@@ -54,13 +52,13 @@ system:
       direct-fire siege engines. When they are used for direct fire, they take a
       -4 penalty on attack rolls and have their range increment halved, but do
       not have a minimum range. Like all firearms, bombards do not suffer
-      mishaps, but instead have a misfire chance.</p><p><em>Light</em>: These
-      bombards resemble cauldrons attached to swivels. Often they are mounted
-      into the ground or into the stone of castle walls because of the mighty
-      power of their recoil. The targeting DC of a light bombard is 15. A light
-      bombard has a base misfire range of 1-2 (10 feet). Light bombards have a
-      hardness of 10 and 70 hit points. Light bombard balls cost 30 gp each and
-      weigh 25 pounds.</p>
+      mishaps, but instead have a misfire chance.</p><p>These bombards resemble
+      cauldrons attached to swivels. Often they are mounted into the ground or
+      into the stone of castle walls because of the mighty power of their
+      recoil. The targeting DC of a light bombard is 15. A light bombard has a
+      base misfire range of 1-2 (10 feet). Light bombards have a hardness of 10
+      and 70 hit points. Light bombard balls cost 30 gp each and weigh 25
+      pounds.</p>
   hardness: 10
   hp:
     base: 70

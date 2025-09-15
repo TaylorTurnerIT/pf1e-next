@@ -1,0 +1,27 @@
+_id: dGX5tMVJmGMfog19
+_key: '!items!dGX5tMVJmGMfog19'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/bullets-cartridge-shell-gray.webp
+name: Finned Fragmentation Bombs
+system:
+  description:
+    unidentified: >-
+      <p>These bombs are used by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.6Dqqpyf2XpSsWYH8].</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 10
+  sources:
+    - id: PZO9071
+      pages: '64'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 4
+type: loot

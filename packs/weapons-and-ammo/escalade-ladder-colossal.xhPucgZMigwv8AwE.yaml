@@ -28,8 +28,7 @@ system:
     - Escalade Ladder
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> -; <b>Critical</b> -; <b>Range</b> -;
-      <b>Type</b> -</p><p><b>Crew</b> 8; <b>Aim</b> 0; <b>Load</b> 0;
+      <h3>Statistics</h3><p><b>Crew</b> 8; <b>Aim</b> 0; <b>Load</b> 0;
       <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>
       Siege Engine</p><h3>Description</h3><p>Escalade ladders have spiked bases
       for stability, and the upper 5 feet are metal-shod, with hardness 10 and

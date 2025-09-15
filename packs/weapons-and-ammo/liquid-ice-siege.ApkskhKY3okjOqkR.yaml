@@ -1,8 +1,8 @@
 _id: ApkskhKY3okjOqkR
 _key: '!items!ApkskhKY3okjOqkR'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-blue.jpg
 name: Liquid Ice (Siege)
 system:
@@ -28,6 +28,8 @@ system:
     - id: PZO1118
       pages: '164'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 200
 type: loot

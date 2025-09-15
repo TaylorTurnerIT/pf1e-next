@@ -1,7 +1,7 @@
 _id: QC7quoAk2ng9DLJq
 _key: '!items!QC7quoAk2ng9DLJq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-simple.webp
 name: Cannon
@@ -18,7 +18,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @size, 5)
             types:
               - bludgeoning
               - piercing
@@ -37,15 +37,16 @@ system:
     - Cannon
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 6d6; <b>Critical</b> x4; <b>Range</b>
-      100 ft.; <b>Type</b> B and P</p><p><b>Crew</b> 2; <b>Aim</b> 1;
-      <b>Load</b> 3; <b>Speed</b> 10 ft.</p><p><b>Category</b> Direct-Fire
-      (Large); <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>Cannons
-      are crafted of metal-some are cast in one piece, others welded with iron
-      bands-and mounted either in the ground or on wooden frames. Cannons use
-      black powder to propel their projectiles with great force. A cannon has a
-      misfire range of 1 (20 feet). Cannons have a hardness of 10 and 70 hit
-      points. Cannon balls cost 30 gp each and weigh 25 pounds.</p>
+      <h3>Statistics</h3><p><strong>Crew</strong> 2; <strong>Aim</strong> 1;
+      <strong>Load</strong> 3; <strong>Speed</strong> 10
+      ft.</p><p><strong>Category</strong> Direct-Fire (Large);
+      <strong>Proficiency</strong> Siege
+      Engine</p><h3>Description</h3><p>Cannons are crafted of metal-some are
+      cast in one piece, others welded with iron bands-and mounted either in the
+      ground or on wooden frames. Cannons use black powder to propel their
+      projectiles with great force. A cannon has a misfire range of 1 (20 feet).
+      Cannons have a hardness of 10 and 70 hit points. Cannon balls cost 30 gp
+      each and weigh 25 pounds.</p>
   hardness: 10
   hp:
     base: 70

@@ -1,8 +1,8 @@
 _id: PipNhbNHq7mdThw4
 _key: '!items!PipNhbNHq7mdThw4'
 _stats:
-  coreVersion: '13.346'
-folder: NC6hzyQTx69Ri5NB
+  coreVersion: '13.347'
+folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Light Ballista
 system:
@@ -38,30 +38,19 @@ system:
     - Light Ballista
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 3d8;
-      <strong>Critical</strong> 19-20/x2; <strong>Range</strong> 120 ft.;
-      <strong>Type</strong> P</p><p><strong>Crew</strong> 1;
-      <strong>Aim</strong> 0; <strong>Load</strong> 2; <strong>Speed</strong> 10
+      <h3>Statistics</h3><p><strong>Crew</strong> 1; <strong>Aim</strong> 0;
+      <strong>Load</strong> 2; <strong>Speed</strong> 10
       ft.</p><p><strong>Category</strong> Direct-Fire (Large);
       <strong>Proficiency</strong> Siege
       Engine</p><h3>Description</h3><p>Resembling a massive crossbow, a
       ballista's power is provided by twisted skeins of animal sinew used as
       torsion springs driving a pair of adjustable arms. A cord attached to both
       arms is winched back and a projectile is loaded into a grooved slider for
-      release. Ballistae are direct-fire weapons.</p><p><em>Light</em>: This
-      common type of ballista, also called an arbalest or scorpion, is size
-      Large, maneuverable, and often mounted atop towers or even vehicles. Light
+      release. Ballistae are direct-fire weapons.</p><p>This common type of
+      ballista, also called an arbalest or scorpion, is size Large,
+      maneuverable, and often mounted atop towers or even vehicles. Light
       ballistae have a hardness of 5 and 50 hit points. Light ballista bolts
-      cost 10 gp each and weigh 10 pounds.</p><p><em>Heavy</em>: These
-      Huge-sized siege engines are commonly used as castle defenses, as well as
-      on large warships. Heavy ballistae have a hardness of 5 and 100 hit
-      points. Heavy ballista bolts cost 30 gp and weigh 20 pounds
-      each.</p><p><em>Gate Breaker</em>: This massive ballista fires specially
-      weighted quarrels with blunt metal tips. These are used as long-range
-      battering rams, shot at walls or the gates of castles. When they hit a
-      wooden structure, they have a critical range of 19-20/×3. Gate breaker
-      ballistae have a hardness of 5 and 200 hit points. Gate breaker ballista
-      bolts cost 50 gp and weigh 30 pounds each.</p>
+      cost 10 gp each and weigh 10 pounds.</p>
   hardness: 5
   hp:
     base: 50

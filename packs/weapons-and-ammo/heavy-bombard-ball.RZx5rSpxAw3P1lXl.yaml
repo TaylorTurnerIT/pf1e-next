@@ -1,0 +1,27 @@
+_id: RZx5rSpxAw3P1lXl
+_key: '!items!RZx5rSpxAw3P1lXl'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/shot-round-blue.webp
+name: Heavy Bombard Ball
+system:
+  description:
+    unidentified: >-
+      <p>These balls are used by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.u2LFMx6DOUSMUqCj].</p>
+  equipped: false
+  extraType: siege
+  hardness: 10
+  hp:
+    base: 10
+  price: 45
+  sources:
+    - id: PZO1118
+      pages: '161'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 50
+type: loot

@@ -1,10 +1,10 @@
 _id: QtEyY1J0B6jTmEWQ
 _key: '!items!QtEyY1J0B6jTmEWQ'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-brown.webp
-name: Rockwasp Bomb (Siege)
+name: Rockwasp Bomb
 system:
   description:
     unidentified: >-
@@ -19,7 +19,7 @@ system:
       mishap, the wasps escape before the ammunition is launched.</p>
   equipped: false
   extraType: siege
-  hardness: 5
+  hardness: 10
   hp:
     base: 1
   price: 2000
@@ -27,6 +27,8 @@ system:
     - id: PZO9276
       pages: '39'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 100
 type: loot

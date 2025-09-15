@@ -37,18 +37,16 @@ system:
     - Trebuchet
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 6d6; <b>Critical</b> x2; <b>Range</b>
-      300 ft. (150 ft. min.); <b>Type</b> B</p><p><b>Crew</b> 4; <b>Aim</b> 2;
-      <b>Load</b> 3; <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire
-      (Huge); <b>Proficiency</b> Siege
-      Engine</p><h3>Description</h3><p>Trebuchets are similar in form to
-      catapults, with the payload placed into a basket, cup, or sling at the end
-      of a long lever, and a counterweight (often with crew or animals pulling
-      attached ropes) close to the fulcrum. The leverage imparted by a trebuchet
-      allows it to hurl massive missiles that scatter to a number of squares
-      around the target square based on the size of the trebuchet. Trebuchets
-      are too bulky to move on wheels or vehicles and must be assembled on the
-      battlefield. Trebuchets have a minimum range of 150
+      <h3>Statistics</h3><p><b>Crew</b> 4; <b>Aim</b> 2; <b>Load</b> 3;
+      <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire (Huge);
+      <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>Trebuchets are
+      similar in form to catapults, with the payload placed into a basket, cup,
+      or sling at the end of a long lever, and a counterweight (often with crew
+      or animals pulling attached ropes) close to the fulcrum. The leverage
+      imparted by a trebuchet allows it to hurl massive missiles that scatter to
+      a number of squares around the target square based on the size of the
+      trebuchet. Trebuchets are too bulky to move on wheels or vehicles and must
+      be assembled on the battlefield. Trebuchets have a minimum range of 150
       feet.</p><p><em>Light</em>: These Large siege engines typically hurl large
       stones indirectly at a target (targeting DC 15). A light trebuchet's
       ammunition scatters on contact, dealing full damage to the target square

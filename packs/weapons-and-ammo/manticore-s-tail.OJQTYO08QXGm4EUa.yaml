@@ -40,12 +40,11 @@ system:
     - Manticore's Tail
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 3d8; <b>Critical</b> 19-20/x2;
-      <b>Range</b> see text; <b>Type</b> P</p><p><b>Crew</b> 3; <b>Aim</b> 0;
-      <b>Load</b> 4; <b>Speed</b> 0 ft.</p><p><b>Category</b> Direct-Fire
-      (Huge); <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>This
-      massive ballista fires a dozen or more bolts at once in a devastating rain
-      of steel that deals 3d8 points of damage. The crew leader makes a separate
+      <h3>Statistics</h3><p><b>Crew</b> 3; <b>Aim</b> 0; <b>Load</b> 4;
+      <b>Speed</b> 0 ft.</p><p><b>Category</b> Direct-Fire (Huge);
+      <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>This massive
+      ballista fires a dozen or more bolts at once in a devastating rain of
+      steel that deals 3d8 points of damage. The crew leader makes a separate
       attack roll with a -2 penalty against each creature and object within a
       60-foot cone, ignoring concealment. Confirm any critical threats
       separately. This weapon has a mishap only if the first attack roll is a

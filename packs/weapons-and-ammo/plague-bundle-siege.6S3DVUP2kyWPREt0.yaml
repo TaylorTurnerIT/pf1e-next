@@ -1,8 +1,8 @@
 _id: 6S3DVUP2kyWPREt0
 _key: '!items!6S3DVUP2kyWPREt0'
 _stats:
-  coreVersion: '13.346'
-folder: 0gW0aJOeBes695zU
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-green.jpg
 name: Plague Bundle (Siege)
 system:
@@ -26,6 +26,8 @@ system:
     - id: PZO1118
       pages: '164'
   subType: ammo
+  tags:
+    - Siege Ammunition
   weight:
     value: 200
 type: loot

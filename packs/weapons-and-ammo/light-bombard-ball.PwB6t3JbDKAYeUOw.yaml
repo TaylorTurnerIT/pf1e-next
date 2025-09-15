@@ -1,0 +1,28 @@
+_id: PwB6t3JbDKAYeUOw
+_key: '!items!PwB6t3JbDKAYeUOw'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/shot-round-blue.webp
+name: Light Bombard Ball
+system:
+  description:
+    unidentified: >-
+      <p>These balls are used by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.zC6uaQNlhcQzTvPL]{Light
+      Bombard}</p>
+  equipped: false
+  extraType: siege
+  hardness: 10
+  hp:
+    base: 10
+  price: 30
+  sources:
+    - id: PZO1118
+      pages: '161'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 25
+type: loot

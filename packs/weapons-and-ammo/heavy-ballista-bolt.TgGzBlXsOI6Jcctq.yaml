@@ -1,0 +1,27 @@
+_id: TgGzBlXsOI6Jcctq
+_key: '!items!TgGzBlXsOI6Jcctq'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/arrow-simple-brown.webp
+name: Heavy Ballista Bolt
+system:
+  description:
+    unidentified: >-
+      <p>A wooden bolt with a metal tip sized to be used with a
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.KOXje9UR6yAX0Z4i].</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 1
+  price: 30
+  sources:
+    - id: PZO1118
+      pages: '160'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 20
+type: loot

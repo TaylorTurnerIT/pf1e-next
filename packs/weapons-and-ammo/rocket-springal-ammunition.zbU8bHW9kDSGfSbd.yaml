@@ -1,0 +1,28 @@
+_id: zbU8bHW9kDSGfSbd
+_key: '!items!zbU8bHW9kDSGfSbd'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/thrown/rocket.webp
+name: Rocket Springal Ammunition
+system:
+  description:
+    unidentified: >-
+      <p>A group of black-powder rockets that rain down on the targeted square
+      and in a 15-foot burst around the areaused by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.XTSl6uylr5zbtApx].</p>
+  equipped: false
+  extraType: siege
+  hardness: 5
+  hp:
+    base: 10
+  price: 500
+  sources:
+    - id: PZO1118
+      pages: '163'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 30
+type: loot

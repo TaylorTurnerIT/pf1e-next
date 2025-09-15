@@ -1,0 +1,28 @@
+_id: mxJpHrkCF5ca0fz2
+_key: '!items!mxJpHrkCF5ca0fz2'
+_stats:
+  coreVersion: '13.347'
+folder: qfsb9ZX9dovZTP5T
+img: icons/weapons/ammunition/shot-round-blue.webp
+name: Standard Bombard Ball
+system:
+  description:
+    unidentified: >-
+      <p>These balls are used by
+      @UUID[Compendium.pf1.weapons-and-ammo.Item.KpRhiq5ILsjXAhRy]{Standard
+      Bombard}</p>
+  equipped: false
+  extraType: siege
+  hardness: 10
+  hp:
+    base: 10
+  price: 35
+  sources:
+    - id: PZO1118
+      pages: '161'
+  subType: ammo
+  tags:
+    - Siege Ammunition
+  weight:
+    value: 30
+type: loot

@@ -34,8 +34,7 @@ system:
     - Ram
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 3d6; <b>Critical</b> x3; <b>Range</b>
-      -; <b>Type</b> B</p><p><b>Crew</b> 10; <b>Aim</b> 0; <b>Load</b> 0;
+      <h3>Statistics</h3><p><b>Crew</b> 10; <b>Aim</b> 0; <b>Load</b> 0;
       <b>Speed</b> 15 ft.</p><p><b>Category</b> Close Assault;
       <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>The most basic
       close assault weapons are iron-shod logs carried by one or more creatures
