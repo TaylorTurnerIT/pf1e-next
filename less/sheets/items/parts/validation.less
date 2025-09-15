@@ -9,3 +9,31 @@
     }
   }
 }
+
+.pf1.app,
+.application.pf1-v2 {
+  .window-content {
+    select,
+    textarea,
+    input[type="text"] {
+      &:invalid {
+        outline: var(--pf1-invalid-input-border);
+      }
+    }
+
+    select,
+    input[type="text"] {
+      &:invalid {
+        background-image: var(--icon-warning);
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        background-size: contain;
+      }
+    }
+
+    select:invalid {
+      // Adjust position for dropdown wiggler
+      background-position: right 1.5rem center;
+    }
+  }
+}

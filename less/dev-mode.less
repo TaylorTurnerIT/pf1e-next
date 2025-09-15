@@ -1,17 +1,24 @@
 .pf1,
 .pf1-v2 {
+  --invalid-html-anim: pulseOutline 2s infinite;
+
   [i18n],
   [todo] {
     background: red;
+    animation: var(--invalid-html-anim);
   }
 
   .form-group:not(:has(.form-fields)):not(.stacked) {
     outline: 3px dashed red;
+    background-color: rgba(255, 0, 0, 0.1);
+    animation: var(--invalid-html-anim);
   }
 
   a:is([data-action="editResistances"], [data-action="editTraits"], [data-action="selectItem"]) {
     &:not([data-title]) {
       outline: 3px dashed red;
+      background-color: rgba(255, 0, 0, 0.1);
+      animation: var(--invalid-html-anim);
     }
   }
 }
@@ -19,5 +26,22 @@
 .pf1-dev {
   &.invalid-action {
     outline: 3px dashed red;
+    background-color: rgba(255, 0, 0, 0.1);
+    animation: var(--invalid-html-anim);
+  }
+}
+
+@keyframes pulseOutline {
+  0% {
+    outline-color: crimson;
+  }
+  30% {
+    outline-color: orange;
+  }
+  60% {
+    outline-color: orange;
+  }
+  100% {
+    outline-color: crimson;
   }
 }
