@@ -3,7 +3,7 @@
 
   <ul class="selection-grid" style="--columns:{{grid.columns}};">
     {{#each choices}}
-      <li class="choice" data-action="select" data-key="{{key}}"{{#if hint}} data-tooltip-text="{{hint}}"{{/if}}>
+      <li class="choice{{#if (eq @root.selected key)}} selected{{/if}}" data-action="select" data-key="{{key}}"{{#if hint}} data-tooltip-text="{{hint}}"{{/if}}>
         {{label}}
       </li>
     {{/each}}

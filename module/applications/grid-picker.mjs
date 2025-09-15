@@ -85,7 +85,7 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Without the delay, this might end up triggering immediately
     setTimeout(() => {
-      document.addEventListener("click", this._onCancel.bind(this), { signal: this.#controller.signal });
+      document.addEventListener("pointerdown", this._onCancel.bind(this), { signal: this.#controller.signal });
     }, 20);
   }
 
@@ -118,9 +118,10 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
     // Position based on target element
     if (target) {
       const rect = target.getBoundingClientRect();
+      // TODO: Maybe adjust positioning post render instead in first render where picker render size is known?
       renderOpts.position ??= {};
-      renderOpts.position.top = rect.bottom + 20;
-      renderOpts.position.left = rect.right - 200;
+      renderOpts.position.top = rect.bottom + 2;
+      renderOpts.position.left = rect.right - 150;
     }
 
     const app = new this(options);

@@ -44,6 +44,8 @@
     gap: 0.5rem;
 
     > .choice {
+      cursor: pointer;
+
       font-weight: bold;
       margin: 0;
       padding: 0.3rem 0.5rem;
@@ -56,8 +58,22 @@
 
       transition: all 200ms;
 
+      &.selected {
+        .theme-light & {
+          background-color: rgba(135, 206, 250, 0.4); // lightskyblue with added transparency
+          &:hover {
+            background-color: steelblue;
+          }
+        }
+        .theme-dark & {
+          background-color: rgba(70, 130, 180, 0.3); // steelblue with added transparency
+          &:hover {
+            background-color: rgba(70, 130, 180, 0.7);
+          }
+        }
+      }
+
       &:hover {
-        transform: scale(1.2);
         background-color: darkred;
         color: white;
       }
