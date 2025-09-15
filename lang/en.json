@@ -2615,6 +2615,7 @@
     "JoinOr": "or",
     "Range": "Range",
     "RangeFormat": "{distance} {units}",
+    "RangeMinFormat": "{distance} {units} min.",
     "MinRange": "Minimum Range",
     "RangeNote": "Range: {distance} {units}",
     "MaxRangeNote": "Max range: {distance} {units}",

@@ -699,6 +699,9 @@ export class ItemPF extends ItemBasePF {
     // Attack data, for attacks and weapons primarily
     if (!action) return context;
 
+    const baseRangeUnit =
+      pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+
     context.action = {
       hasAttack: action.hasAttack,
       hasRange: action.hasRange,
@@ -718,8 +721,8 @@ export class ItemPF extends ItemBasePF {
       });
 
       const critMult = action?.ability?.critMult || 1;
-      if (critMult > 1) {
-        const critRange = action.critRange || 20;
+      const critRange = action.critRange;
+      if (critMult > 1 && critRange > 0) {
         if (critRange === 20) context.action.critical = `×${critMult}`;
         else context.action.critical = `${critRange}-20/×${critMult}`;
       }
@@ -733,11 +736,28 @@ export class ItemPF extends ItemBasePF {
 
     // Range
     if (action.hasRange) {
-      if (["melee", "reach"].includes(action.range?.units)) context.action.range = "–";
+      const isMeleeOrReach = ["melee", "reach"].includes(action.range?.units);
+
+      // HTML is generated here as otherwise it would not be able to be enriched thus
+      // TODO: Use `@Distance` to format it on demand?
+
+      if (isMeleeOrReach) context.action.range = '<span class="value">–</span>';
       else if (["ft"].includes(action.range?.units)) {
-        context.action.range = action.getRange({ single: true });
-        context.action.unit =
-          pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+        const range = action.getRange({ single: true });
+        if (range) {
+          const distance = `<span class="value">${range}</span>`;
+          const units = `<span class="unit">${baseRangeUnit}</span>`;
+          context.action.range = game.i18n.format("PF1.RangeFormat", { distance, units });
+        }
+      }
+
+      if (!isMeleeOrReach) {
+        const minRange = action.getRange({ type: "min", rollData: options.rollData });
+        if (minRange > 0) {
+          const distance = `<span class="value">${minRange}</span>`;
+          const units = `<span class="unit">${baseRangeUnit}</span>`;
+          context.action.rangeMin = game.i18n.format("PF1.RangeMinFormat", { distance, units });
+        }
       }
     }
 

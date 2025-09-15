@@ -8,7 +8,13 @@
     <div class="critical detail"><label>{{localize "PF1.Critical"}}</label> <span class="value">{{critical}}</span></div>
     {{/if}}
     {{#if range}}
-    <div class="range detail"><label>{{localize "PF1.Range"}}</label> <span class="value">{{range}}</span> {{#if unit}}<span class="unit">{{unit}}</span>{{/if}}</div>
+    <div class="range detail">
+      <label>{{localize "PF1.Range"}}</label>
+      {{{range}}}
+      {{#if rangeMin}}
+      <span class="min-range detail">{{{rangeMin}}}</span>
+      {{/if}}
+    </div>
     {{/if}}
     {{#if damageTypes}}
     <div class="type detail"><label>{{localize "PF1.Type"}}</label> <span class="value">{{damageTypes}}</span></div>
