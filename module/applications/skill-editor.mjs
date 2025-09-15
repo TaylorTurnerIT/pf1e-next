@@ -1,4 +1,6 @@
 export class SkillEditor extends DocumentSheet {
+  static _warnedAppV1 = true; // We know
+
   constructor(actor, skillId, subSkillId, options = {}) {
     super(actor, options);
     this.skillId = skillId;
@@ -59,7 +61,7 @@ export class SkillEditor extends DocumentSheet {
   }
 
   async getData() {
-    const context = await super.getData();
+    const context = Object.create(null);
 
     // Configuration
     context.config = pf1.config;
