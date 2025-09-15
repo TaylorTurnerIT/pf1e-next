@@ -105,6 +105,7 @@ export class DamageTypes extends Registry {
     {
       _id: "fire",
       name: "PF1.DamageTypes.fire.Label",
+      abbr: "PF1.DamageTypes.fire.Abbr",
       icon: "ra ra-fire",
       color: "orange",
       category: "energy",
@@ -116,6 +117,7 @@ export class DamageTypes extends Registry {
     {
       _id: "cold",
       name: "PF1.DamageTypes.cold.Label",
+      abbr: "PF1.DamageTypes.cold.Abbr",
       icon: "ra ra-frost-emblem",
       color: "aqua",
       category: "energy",
@@ -127,6 +129,7 @@ export class DamageTypes extends Registry {
     {
       _id: "electric",
       name: "PF1.DamageTypes.electricity.Label",
+      abbr: "PF1.DamageTypes.electricity.Abbr",
       icon: "ra ra-lightning-bolt",
       color: "yellow",
       category: "energy",
