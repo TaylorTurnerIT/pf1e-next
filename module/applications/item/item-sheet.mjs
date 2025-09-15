@@ -1297,7 +1297,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           if (value === null) {
             system.weight.value = undefined;
           } else {
-            system.weight.value = pf1.utils.convertWeightBack(system.weight.value / this.item.getWeightMultiplier());
+            system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
           }
         }
 
@@ -1407,10 +1407,25 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   _onHoverWeightTooltip(event, content) {
     const unit =
       pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
-    const value = pf1.utils.limitPrecision(this.item.system.weight.converted.value, 3);
+
     // TODO: better i18n support
-    const mValue = `${value} ${unit}`;
-    content.push(game.i18n.format("PF1.StackDetails.Base", { value: mValue }));
+    // Base weight
+    const base = pf1.utils.limitPrecision(this.item.system.weight.converted.value, 3);
+    content.push(game.i18n.format("PF1.StackDetails.Base", { value: `${base} ${unit}` }));
+
+    // Multiplier
+    const wmult = this.item.getWeightMultiplier();
+    if (wmult !== 1) content.push(game.i18n.localize("PF1.WeightMult") + ": " + `×${wmult}`);
+
+    // Single item
+    const one = pf1.utils.limitPrecision(this.item.system.weight.converted.one, 3);
+    if (one !== base) content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: `${one} ${unit}` }));
+
+    // Entire stack
+    if (this.item.system.quantity > 1) {
+      const total = pf1.utils.limitPrecision(this.item.system.weight.converted.total, 3);
+      content.push(game.i18n.format("PF1.StackDetails.Stack", { value: `${total} ${unit}` }));
+    }
   }
 
   _onHoverPriceTooltip(event, content, identified = true) {

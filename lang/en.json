@@ -2512,7 +2512,7 @@
     "Age": "Age",
     "Height": "Height",
     "Weight": "Weight",
-    "ItemWeight": "Weight",
+    "WeightMult": "Weight Multiplier",
     "StackDetails": {
       "Base": "Base: {value}",
       "PerItem": "Per Item: {value}",

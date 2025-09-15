@@ -333,7 +333,8 @@ export class ItemPhysicalPF extends ItemPF {
     weight.total += baseWeight * itemData.quantity;
 
     // Convert weight according metric system (lb vs kg)
-    weight.converted.value = pf1.utils.convertWeight(baseWeight);
+    weight.converted.value = pf1.utils.convertWeight(weight.value);
+    weight.converted.one = pf1.utils.convertWeight(baseWeight);
     weight.converted.total = pf1.utils.convertWeight(weight.total);
   }
 
