@@ -2186,30 +2186,31 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         /** @type {ItemPF} */
         const item = this.actor.items.get(itemId);
         if (!item) return;
+        const tag = item.system.tag;
         switch (target) {
           case "level":
             paths.push({
-              path: `@classes.${item.system.tag}.level`,
-              value: lazy.rollData.classes[item.system.tag].level,
+              path: `@classes.${tag}.level`,
+              value: lazy.rollData.classes[tag].level,
             });
             if (item.subType === "mythic") {
               paths.push({
-                path: `@classes.${item.system.tag}.mythicTier`,
-                value: lazy.rollData.classes[item.system.tag].mythicTier,
+                path: `@classes.${tag}.mythicTier`,
+                value: lazy.rollData.classes[tag].mythicTier,
               });
             } else {
               paths.push({
-                path: `@classes.${item.system.tag}.unlevel`,
-                value: lazy.rollData.classes[item.system.tag].unlevel,
+                path: `@classes.${tag}.unlevel`,
+                value: lazy.rollData.classes[tag].unlevel,
               });
             }
             break;
           case "resources":
             if (!item.isCharged || item.isSingleUse) return;
 
-            paths.push({ path: `@resources.${item.system.tag}.value`, value: item.system.uses?.value });
+            paths.push({ path: `@resources.${tag}.value`, value: item.system.uses?.value });
             if (item.system.uses?.max > 0) {
-              paths.push({ path: `@resources.${item.system.tag}.max`, value: item.system.uses?.max });
+              paths.push({ path: `@resources.${tag}.max`, value: item.system.uses?.max });
             }
             break;
           case "attacks": {
