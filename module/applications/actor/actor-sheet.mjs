@@ -481,9 +481,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     ];
 
     for (const key of traitKeys) {
+      /** @type {pf1.documents.components.Trait} */
       const trait = context.system.traits[key];
-      if (!trait) continue;
-      if (trait.empty) continue;
+      if (!trait || trait.empty) {
+        context.traits[key] = { cssClass: "inactive" };
+        continue;
+      }
 
       context.traits[key] = trait.clone({ sheet: true });
     }

@@ -76,6 +76,7 @@ export class Trait {
   }
 
   clone({ sheet = false } = {}) {
+    /** @type {Trait} */
     const clone = new this.constructor(this.base, this.#definitions);
 
     // Ensure modified sets are copied over
