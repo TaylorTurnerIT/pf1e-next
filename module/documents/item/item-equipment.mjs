@@ -59,10 +59,18 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     const masterwork = system.masterwork ?? false;
     const armor = system.armor ?? {};
 
+    // Change flags from actor or item
+    const flags = this.actor?.changeFlags ?? {};
+    if (!this.actor) {
+      for (const f of this.system.changeFlags) {
+        flags[f] = true;
+      }
+    }
+
     let speed = 30;
-    if (this.system.equipmentSubtype === "mediumArmor" && this.system.changeFlags?.mediumArmorFullSpeed !== true)
+    if (this.system.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
       speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
-    else if (this.system.equipmentSubtype === "heavyArmor" && this.system.changeFlags?.heavyArmorFullSpeed !== true)
+    else if (this.system.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
       speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
 
     context.armor = {

@@ -4,7 +4,7 @@
     <h3>{{localize "PF1.EnabledCheckFlags"}}</h3>
 
     <div class="controls">
-      <a class="control flag-selector" data-action="editFlags" data-title="PF1.CheckFlags"
+      <a class="control trait-selector" data-action="editTraits" data-title="PF1.CheckFlags"
          data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit">
         <i class="fa-solid fa-edit fa-fw" inert></i>
       </a>
@@ -12,14 +12,12 @@
   </div>
 
   <ol class="item-list">
-    {{#each config.changeFlags}}
-      {{#if (lookup ../system.changeFlags @key)}}
+    {{#each changeFlags}}
       <li class="item change-flag flexrow">
-        <div class="item-name flag-name flexrow change-flag-{{@key}}">
-          <h4>{{this}}</h4>
+        <div class="item-name flag-name flexrow change-flag-{{id}}">
+          <h4>{{label}}</h4>
         </div>
       </li>
-      {{/if}}
     {{/each}}
   </ol>
 </div>

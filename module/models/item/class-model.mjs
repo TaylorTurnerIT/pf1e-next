@@ -107,7 +107,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       // Changes
       changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange), { ...optionalArray }),
       //changeFlags: new fields.SetField(new fields.StringField(), {...optionalArray}),
-      changeFlags: new fields.TypedObjectField(new fields.BooleanField(), { ...optionalObject }),
+      changeFlags: new fields.ArrayField(new fields.StringField({ blank: false }), { ...optionalArray }),
       // ER/DR
       ...pf1.models.factory.resistanceFields(),
       di: new fields.ArrayField(new fields.StringField({ blank: false })), // damage immunities

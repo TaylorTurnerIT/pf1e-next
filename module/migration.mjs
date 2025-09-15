@@ -2187,14 +2187,29 @@ function _migrateItemChangeFlags(item, updateData) {
   const flags = item.system?.changeFlags;
   if (!flags) return;
 
-  // Dwarf-like encumbrance to distinct no medium/heavy encumbrance
-  if (flags.noEncumbrance !== undefined) {
-    if (flags.noEncumbrance === true) {
-      updateData["system.changeFlags.noMediumEncumbrance"] = true;
-      updateData["system.changeFlags.noHeavyEncumbrance"] = true;
+  // Already correct shape
+  if (Array.isArray(flags)) {
+    // Check for duplicates just in case
+    const pruned = new Set(flags);
+    if (flags.length !== pruned.size) {
+      updateData["system.changeFlags"] = [...pruned];
     }
-    updateData["system.changeFlags.-=noEncumbrance"] = null;
+    return;
   }
+
+  const newFlags = new Set();
+  for (const [key, enabled] of Object.entries(flags)) {
+    if (!enabled) continue;
+    newFlags.add(key);
+  }
+
+  // Dwarf-like encumbrance to distinct no medium/heavy encumbrance
+  if (newFlags.has("noEncumbrance")) {
+    newFlags.add("noMediumEncumbrance");
+    newFlags.add("noHeavyEncumbrance");
+  }
+
+  updateData["system.changeFlags"] = [...newFlags];
 }
 
 function _migrateEquipmentSize(ent, updateData) {

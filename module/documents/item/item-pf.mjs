@@ -870,6 +870,10 @@ export class ItemPF extends ItemBasePF {
   prepareBaseData() {
     super.prepareBaseData();
 
+    if (Array.isArray(this.system.changeFlags)) {
+      this.system.changeFlags = new Set(this.system.changeFlags);
+    }
+
     this._prepareIdentifier();
     this._prepareTraits();
 
@@ -1266,7 +1270,7 @@ export class ItemPF extends ItemBasePF {
    */
   get adjustsVision() {
     const flags = this.system.changeFlags;
-    if (flags && (flags?.lowLightVision || flags?.seeInvisibility || flags?.seeInDarkness)) {
+    if (flags?.size && (flags.has("lowLightVision") || flags.has("seeInvisibility") || flags.has("seeInDarkness"))) {
       return true;
     }
 
@@ -1379,7 +1383,7 @@ export class ItemPF extends ItemBasePF {
         (context.adjustedVision && !this.adjustsVision)
       ) {
         const initializeVision = true;
-        const refreshLighting = this.system.changeFlags.lowLightVision || false;
+        const refreshLighting = this.system.changeFlags.has("lowLightVision");
         this.actor.updateVision(initializeVision, refreshLighting);
       }
     }

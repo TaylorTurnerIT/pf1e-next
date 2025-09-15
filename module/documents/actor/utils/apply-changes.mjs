@@ -25,17 +25,19 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   // Organize changes by priority
   changes.sort((a, b) => _sortChanges(a, b));
 
-  actor.changeFlags.immuneToMorale = actor.system.traits?.ci?.total?.has("moraleEffects") || false;
+  // TODO: Move to actor data prep
+  if (actor.system.traits?.ci?.total?.has("moraleEffects")) {
+    actor.changeFlags.immuneToMorale = true;
+  }
 
   // Get items with change flags
-  const chflagItems = actor.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags);
+  const chflagItems = actor.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags?.size);
 
   // Parse change flags
   for (const i of chflagItems) {
-    if (!i.system.changeFlags) continue;
-    for (const [k, v] of Object.entries(i.system.changeFlags)) {
-      if (v !== true) continue;
+    for (const k of i.system.changeFlags) {
       actor.changeFlags[k] = true;
+
       if (k !== "loseDexToAC") continue;
 
       for (const k2 of ["normal", "touch"]) {
@@ -58,6 +60,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
       );
     }
   }
+
   if (!simple) actor.refreshDerivedData();
 
   // Determine continuous changes

@@ -148,4 +148,14 @@ export function migrate(source) {
       .filter(([_, v]) => v)
       .map(([k]) => k);
   }
+
+  // @since PF1 vNEXT
+  if (source.changeFlags && !Array.isArray(source.changeFlags)) {
+    const flags = new Set();
+    for (const [k, v] of Object.entries(source.changeFlags)) {
+      if (!v) continue;
+      flags.add(k);
+    }
+    source.changeFlags = [...flags];
+  }
 }

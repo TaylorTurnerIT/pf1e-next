@@ -861,6 +861,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.traits[key] = trait.clone({ sheet: true });
     }
 
+    // Prepare changeflags
+    context.changeFlags = [];
+    for (const id of item.system.changeFlags) {
+      context.changeFlags.push({
+        id,
+        label: pf1.config.changeFlags[id] || id,
+      });
+    }
+    context.changeFlags.sort((a, b) => collator.compare(a.label, b.label));
+
     // Prepare stuff for changes
     if (item.changes?.size) {
       const customTargets = new Set(["skill", "cl", "sl", "concn"]);

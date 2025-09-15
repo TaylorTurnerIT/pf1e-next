@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Change flags on items are now an array of strings instead of n object map.",
+  "type": "API",
+  "issue": "4497"
+}
