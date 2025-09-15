@@ -2046,13 +2046,16 @@
         "Abbr": "S"
       },
       "cold": {
-        "Label": "Cold"
+        "Label": "Cold",
+        "Abbr": "C"
       },
       "fire": {
-        "Label": "Fire"
+        "Label": "Fire",
+        "Abbr": "F"
       },
       "electricity": {
-        "Label": "Electricity"
+        "Label": "Electricity",
+        "Abbr": "E"
       },
       "sonic": {
         "Label": "Sonic"
