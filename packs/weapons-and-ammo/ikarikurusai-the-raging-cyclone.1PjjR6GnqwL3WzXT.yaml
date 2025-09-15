@@ -104,6 +104,10 @@ system:
       Magic Arms and Armor, call lightning or lightning bolt, chain lightning,
       resist energy; <strong>Cost</strong> 45,308 gp</p>
   enh: 3
+  eres:
+    - formula: '10'
+      types:
+        - electric
   hands: 2
   hardness: 10
   held: 2h
