@@ -1,7 +1,8 @@
 _id: J9fakDphA4zSWPPC
 _key: '!items!J9fakDphA4zSWPPC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Heavens Spirit
 system:
@@ -13,8 +14,8 @@ system:
       <p><em>A shaman who selects the heavens spirit has eyes that sparkle like
       starlight, exuding an aura of otherworldliness to those she is around.
       When she calls upon one of this spirit’s abilities, her eyes turn pitch
-      black and the colors around her drain for a brief moment.</em><p><b>Spirit
-      Magic Spells:</b> </p><ul><li>1st -
+      black and the colors around her drain for a brief
+      moment.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.qcjskol4ac3eemhy]{Color Spray}</li><li>2nd -
       @UUID[Compendium.pf1.spells.zyfm6dq35i4hip4u]{Hypnotic
       Pattern}</li><li>3rd -
@@ -24,15 +25,18 @@ system:
       Flight}</li><li>6th - @UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain
       Lightning}</li><li>7th -
       @UUID[Compendium.pf1.spells.mb819hvwpk0zmw53]{Prismatic Spray}</li><li>8th
-      - @UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst} </li><li>9th -
+      - @UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst}</li><li>9th -
       @UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor
-      Swarm}</li></ul><p><b>Spirit Animal:</b> The flesh of the shaman’s spirit
-      animal accurately reflects the stars that would be visible in the night
-      sky, no matter where the animal is or the time of day. Due to this, it can
-      be used as a star map. In addition, it gains a fly speed of 5 feet; if the
-      animal already has a fly speed, instead its fly speed increases by 10
-      feet. While the animal is flying, a small nimbus of light surrounds
-      it.</p>
+      Swarm}</li></ul><p><strong>Spirit Animal:</strong> The flesh of the
+      shaman’s spirit animal accurately reflects the stars that would be visible
+      in the night sky, no matter where the animal is or the time of day. Due to
+      this, it can be used as a star map. In addition, it gains a fly speed of 5
+      feet; if the animal already has a fly speed, instead its fly speed
+      increases by 10 feet. While the animal is flying, a small nimbus of light
+      surrounds it.</p>
+  sources:
+    - id: PZO1129
+      pages: '40'
   subType: classFeat
   tags:
     - Shaman Spirit

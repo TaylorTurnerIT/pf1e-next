@@ -1,7 +1,8 @@
 _id: iX8sKYr2K97JIl0S
 _key: '!items!iX8sKYr2K97JIl0S'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Ancestors Spirit
 system:
@@ -14,7 +15,7 @@ system:
       white or silver hair. Fine wrinkles line the shaman’s face, becoming more
       obvious when she smiles or glowers. When she calls upon one of this
       spirit’s abilities, her hair glows as though lit from within, rustling of
-      its own accord.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      its own accord.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.jhyb2ana8jrk2lut]{Unseen Servant} </li><li>2nd
       - @UUID[Compendium.pf1.spells.avofn5q2v0f0qxjy]{Spiritual Weapon}
       </li><li>3rd - @UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}
@@ -31,6 +32,9 @@ system:
       similar to a wispy mustache or bushy eyebrows. The spirit animal can speak
       and understand a number of bonus languages equal to the shaman’s Charisma
       bonus.</p>
+  sources:
+    - id: PZO9457
+      pages: '19'
   subType: classFeat
   tags:
     - Shaman Spirit

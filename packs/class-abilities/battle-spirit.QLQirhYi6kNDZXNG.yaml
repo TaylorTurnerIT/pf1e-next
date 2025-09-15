@@ -1,7 +1,8 @@
 _id: QLQirhYi6kNDZXNG
 _key: '!items!QLQirhYi6kNDZXNG'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Battle Spirit
 system:
@@ -14,13 +15,13 @@ system:
       she takes, and the grit of battle always seems to cling on her body. When
       she calls upon one of this spirit’s abilities, she grows in
       stature-becoming taller and more muscular, with a grimace of rage
-      stretching across her face.</em><p><b>Spirit Magic Spells:</b>
-      </p><ul><li>1st - @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
-      Person} </li><li>2nd - @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog
-      Cloud} </li><li>3rd - @UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic
-      Vestment} </li><li>4th -
-      @UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire} </li><li>5th -
-      @UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]{Righteous Might}
+      stretching across her face.</em></p><h3>Spirit Magic
+      Spells</h3><ul><li>1st -
+      @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} </li><li>2nd
+      - @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud} </li><li>3rd -
+      @UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic Vestment} </li><li>4th
+      - @UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall Of Fire} </li><li>5th
+      - @UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]{Righteous Might}
       </li><li>6th - @UUID[Compendium.pf1.spells.8xjcrqg79ugxu5qu]{Bull's
       Strength, Mass} </li><li>7th -
       @UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control Weather}
@@ -30,6 +31,9 @@ system:
       animal looks like a fiercer version of its species, with rippling muscles
       and a stockier frame. It gains a +2 natural armor bonus to AC. If it
       already has a natural armor bonus, the bonus increases by 2 instead.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
   subType: classFeat
   tags:
     - Shaman Spirit

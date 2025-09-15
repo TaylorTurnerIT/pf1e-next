@@ -1,7 +1,8 @@
 _id: ELZmtV3KDa0WCS4P
 _key: '!items!ELZmtV3KDa0WCS4P'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Wood Spirit
 system:
@@ -12,8 +13,8 @@ system:
     value: >-
       <p><em>A shaman who selects the wood spirit has a skin tone similar to the
       coloration of trees in her home region. Her vibrant hair is fragrant and
-      resembles leaves and blossoms.</em><p><b>Spirit Magic Spells:</b>
-      </p><ul><li>1st -
+      resembles leaves and blossoms.</em></p><h3>Spirit Magic
+      Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.v05u8sl116ab2n9c]{Shillelagh} </li><li>2nd -
       @UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin} </li><li>3rd -
       @UUID[Compendium.pf1.spells.jsvjsax2eabrlx8g]{Minor Creation} (wood items
@@ -29,6 +30,11 @@ system:
       wooden figurine or a vaguely animal-shaped tree branch when it is
       motionless. The animal gains freeze as per the universal monster rule
       (Pathfinder RPG Bestiary 2 297).</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
+    - id: PZO9456
+      pages: '26'
   subType: classFeat
   tags:
     - Shaman Spirit

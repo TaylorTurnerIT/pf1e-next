@@ -1,7 +1,8 @@
 _id: tNoiauc8tuMcYHAC
 _key: '!items!tNoiauc8tuMcYHAC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Slums Spirit
 system:
@@ -13,7 +14,7 @@ system:
       <p><em>A shaman who selects the slums spirit gains the city’s alleys and
       avenues as steadfast allies. The rats in the gutter, the torches along the
       walls, the coins that flow through the market are all a part of her and
-      serve her whim.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      serve her whim.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.tjog6bufg5b08lvq]{Charm Person}</li><li>2nd -
       @UUID[Compendium.pf1.spells.vxi9c3xwa83xthka]{Summon Swarm}</li><li>3rd -
       @UUID[Compendium.pf1.spells.78kwl5t99j9e8tzh]{Hold Person}</li><li>4th -
@@ -26,6 +27,9 @@ system:
       </li></ul><p><b>Spirit Animal:</b> The shaman’s spirit animal looks like a
       leaner version of its species, with hungry eyes and a wiry frame. It gains
       a +4 bonus on initiative checks.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
   tags:
     - Shaman Spirit

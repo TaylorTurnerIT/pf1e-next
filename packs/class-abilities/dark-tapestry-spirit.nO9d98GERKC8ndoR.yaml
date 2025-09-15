@@ -1,7 +1,8 @@
 _id: nO9d98GERKC8ndoR
 _key: '!items!nO9d98GERKC8ndoR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Dark Tapestry Spirit
 system:
@@ -32,7 +33,7 @@ system:
       with that realm’s spirits, so it may well be that the spirits that shamans
       call upon when they turn to the Dark Tapestry for power are in fact the
       idle thoughts of horrors such as Nyarlathotep, Yog-Sothoth, or even
-      Azathoth.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      Azathoth.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.ja005kj1gh7g0dnk]{Entropic Shield}</li><li>2nd
       - @UUID[Compendium.pf1.spells.gl524v9qd5jji2ex]{Contact Entity
       I}</li><li>3rd - @UUID[Compendium.pf1.spells.6g7x08y9nl7vlffv]{Contact
@@ -53,6 +54,9 @@ system:
       weapon with 5-foot reach. Damage for this tentacle is standard for a
       creature of the spirit animal’s size (1d2 for a Tiny spirit animal, or 1d3
       for a Small one).</p>
+  sources:
+    - id: PZO9297
+      pages: '16'
   subType: classFeat
   tags:
     - Shaman Spirit

@@ -1,7 +1,8 @@
 _id: UnKvyeMQ53NPxoMq
 _key: '!items!UnKvyeMQ53NPxoMq'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Flame Spirit
 system:
@@ -13,7 +14,7 @@ system:
       <p><em>A shaman who selects the flame spirit has a radiant light behind
       her eyes and the faint smell of smoke about her. When she calls upon one
       of this spirit’s abilities, a hungry spectral flame dances around her
-      body.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      body.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning Hands}</li><li>2nd -
       @UUID[Compendium.pf1.spells.tkjnm3lw7ni82tag]{Resist Energy}</li><li>3rd -
       @UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball} </li><li>4th -
@@ -29,6 +30,9 @@ system:
       nimbus is warm to the touch, but doesn’t cause any damage. The animal is
       immune to fire damage, but is vulnerable to cold damage (Bestiary
       305).</p>
+  sources:
+    - id: PZO1129
+      pages: '39'
   subType: classFeat
   tags:
     - Shaman Spirit

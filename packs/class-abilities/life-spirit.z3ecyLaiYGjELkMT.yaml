@@ -1,7 +1,8 @@
 _id: z3ecyLaiYGjELkMT
 _key: '!items!z3ecyLaiYGjELkMT'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Life Spirit
 system:
@@ -13,7 +14,7 @@ system:
       <p><em>A shaman who selects the life spirit appears more vibrant than most
       mortals. Her skin seems to glow, and her teeth are a pearly white. When
       she calls upon one of this spirit’s abilities, her eyes and hair shimmer
-      in the light.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      in the light.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.aa0w7tk852iqn3ni]{Detect Undead} </li><li>2nd
       - @UUID[Compendium.pf1.spells.fxz69pwpqt9b6uss]{Restoration, Lesser}
       </li><li>3rd - @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize
@@ -29,6 +30,9 @@ system:
       seems especially vibrant and full of life. Her animal companion gains fast
       healing 1 (Bestiary 300); if the spirit animal already has fast healing,
       instead its fast healing increases by 1.</p>
+  sources:
+    - id: PZO1129
+      pages: '41'
   subType: classFeat
   tags:
     - Shaman Spirit

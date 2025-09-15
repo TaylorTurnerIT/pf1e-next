@@ -1,7 +1,8 @@
 _id: d7YPocvSnUIA0Dvn
 _key: '!items!d7YPocvSnUIA0Dvn'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Mammoth Spirit
 system:
@@ -15,10 +16,10 @@ system:
       spirit, her muscles ripple and flex, and her stature seems even greater
       than before. At times, particularly when she uses her most powerful
       abilities, a ghostly image of a mammoth may seem to rise around her as a
-      visible aura of ghostly power.</em><p><b>Spirit Magic Spells:</b>
-      </p><ul><li>1st - @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
-      Person} </li><li>2nd -
-      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's Strength}
+      visible aura of ghostly power.</em></p><h3>Spirit Magic
+      Spells</h3><ul><li>1st -
+      @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person} </li><li>2nd
+      - @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's Strength}
       </li><li>3rd - @UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage}
       </li><li>4th - @UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}
       </li><li>5th - @UUID[Compendium.pf1.spells.w88ddxpu89qcr5c0]{Beast Shape
@@ -32,6 +33,10 @@ system:
       It gains a +2 inherent bonus to its Strength score. The spirit animal
       loses this bonus when it manifests as a megafauna companion from the true
       spirit ability.</p>
+  sources:
+    - id: PZO1138
+    - id: PZO9451
+      pages: '16'
   subType: classFeat
   tags:
     - Shaman Spirit

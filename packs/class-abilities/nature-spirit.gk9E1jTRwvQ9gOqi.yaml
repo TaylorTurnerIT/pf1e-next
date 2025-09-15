@@ -1,7 +1,8 @@
 _id: gk9E1jTRwvQ9gOqi
 _key: '!items!gk9E1jTRwvQ9gOqi'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
+folder: HB4hvRJU8z4sXyql
 img: systems/pf1/icons/skills/violet_11.jpg
 name: Nature Spirit
 system:
@@ -16,7 +17,7 @@ system:
       hair, with eyes of sparkling emerald and the scent of green leaves and
       flowers about her. A nature shaman from the tundra is typically alabaster
       pale, with platinum hair and crystal blue eyes, and her skin always seems
-      strangely cold.</em><p><b>Spirit Magic Spells:</b></p><ul><li>1st -
+      strangely cold.</em></p><h3>Spirit Magic Spells</h3><ul><li>1st -
       @UUID[Compendium.pf1.spells.pg7dbmuuaksxhp3v]{Charm Animal}</li><li>2nd -
       @UUID[Compendium.pf1.spells.la7kuehewu85ybnt]{Barkskin} </li><li>3rd -
       @UUID[Compendium.pf1.spells.rrsefzpm3nhztvld]{Speak with Plants}
@@ -33,6 +34,9 @@ system:
       without taking damage or suffering any other impairment. If the animal has
       a fly speed, it can ignore the penalty on Fly skill checks for winds up to
       windstorm strength (see page 439 of the Core Rulebook).</p>
+  sources:
+    - id: PZO1129
+      pages: '44'
   subType: classFeat
   tags:
     - Shaman Spirit
