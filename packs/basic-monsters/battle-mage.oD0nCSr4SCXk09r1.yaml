@@ -1,7 +1,7 @@
 _id: oD0nCSr4SCXk09r1
 _key: '!actors!oD0nCSr4SCXk09r1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 items:
   - _id: KMccq7Tgkzi5LKrp
@@ -1923,7 +1923,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.44Dh2PqfE9g3Mh3J'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.hk3xhc08blqzniv0
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/control/hypnosis-mesmerism-eye.webp
     name: Daze
     system:
@@ -1990,12 +1990,14 @@ items:
       spellbook: primary
       subschool:
         - compulsion
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: 6sZaSAGhsH8Aidkg
     _key: '!actors.items!oD0nCSr4SCXk09r1.6sZaSAGhsH8Aidkg'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.uqh87jz757r2cb7r
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
     name: Detect Magic
     system:
@@ -2098,12 +2100,14 @@ items:
           pages: '267'
       spellbook: primary
       sr: false
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: e3XjMnLJmnyXnfwD
     _key: '!actors.items!oD0nCSr4SCXk09r1.e3XjMnLJmnyXnfwD'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/light/beam-explosion-orange.webp
     name: Light
     system:
@@ -2178,13 +2182,15 @@ items:
           pages: '304'
       spellbook: primary
       sr: false
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: aRBzL92ko3JRBF7v
     _key: '!actors.items!oD0nCSr4SCXk09r1.aRBzL92ko3JRBF7v'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
-      coreVersion: '13.346'
-    img: systems/pf1/icons/misc/magic-swirl.png
+      coreVersion: '13.347'
+    img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
     name: Resistance
     system:
       actions:
@@ -2251,6 +2257,8 @@ items:
         - id: PZO1110
           pages: '334'
       spellbook: primary
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: zbCahkewQNR1mSBW
     _key: '!actors.items!oD0nCSr4SCXk09r1.zbCahkewQNR1mSBW'

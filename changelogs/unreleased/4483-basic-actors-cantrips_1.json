@@ -1,0 +1,5 @@
+{
+  "message": "Fixed _Acolyte_, _Battle Mage_ and _Street Magician_ in _Basic Monsters_ compendium incorrectly having limited casts for cantrips.",
+  "type": "Compendium",
+  "issue": "4483"
+}

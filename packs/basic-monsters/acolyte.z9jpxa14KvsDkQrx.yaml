@@ -1,7 +1,7 @@
 _id: z9jpxa14KvsDkQrx
 _key: '!actors!z9jpxa14KvsDkQrx'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 items:
   - _id: wPDpC0ENDXhtc76U
@@ -1520,7 +1520,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.CJzqmNZUmET6WCNW'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.o8ds5jtvf0hf92dw
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/holy/prayer-hands-glowing-yellow.webp
     name: Guidance
     system:
@@ -1578,13 +1578,15 @@ items:
         - id: PZO1110
           pages: '292'
       spellbook: primary
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: TXh3PopUCzzuH3HS
     _key: '!actors.items!z9jpxa14KvsDkQrx.TXh3PopUCzzuH3HS'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
-      coreVersion: '13.346'
-    img: systems/pf1/icons/misc/magic-swirl.png
+      coreVersion: '13.347'
+    img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
     name: Resistance
     system:
       actions:
@@ -1651,12 +1653,14 @@ items:
         - id: PZO1110
           pages: '334'
       spellbook: primary
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: WwpHsY8aqcgwwcln
     _key: '!actors.items!z9jpxa14KvsDkQrx.WwpHsY8aqcgwwcln'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.22x4iooz3c3vqof9
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/life/heart-hand-gold-green.webp
     name: Virtue
     system:
@@ -1705,6 +1709,8 @@ items:
         - id: PZO1110
           pages: '365'
       spellbook: primary
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: oSgGXwQx9uNBL32k
     _key: '!actors.items!z9jpxa14KvsDkQrx.oSgGXwQx9uNBL32k'

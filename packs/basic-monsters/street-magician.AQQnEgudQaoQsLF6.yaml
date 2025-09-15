@@ -1,7 +1,7 @@
 _id: AQQnEgudQaoQsLF6
 _key: '!actors!AQQnEgudQaoQsLF6'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 items:
   - _id: xWp4XwrxIygzAicz
@@ -1822,7 +1822,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -1885,13 +1885,15 @@ items:
           pages: '263'
       spellbook: primary
       sr: false
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: olKGN6UwKscAYBbt
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '13.346'
-    img: systems/pf1/icons/misc/magic-swirl.png
+      coreVersion: '13.347'
+    img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Ghost Sound
     system:
       actions:
@@ -1961,12 +1963,14 @@ items:
       sr: false
       subschool:
         - figment
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: u8lOmOgKhhZjrDSU
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
-      coreVersion: '13.346'
+      coreVersion: '13.347'
     img: icons/magic/unholy/strike-hand-glow-pink.webp
     name: Mage Hand
     system:
@@ -2020,6 +2024,8 @@ items:
           pages: '306'
       spellbook: primary
       sr: false
+      uses:
+        autoDeductChargesCost: '0'
     type: spell
   - _id: pkIQxJG5UvQXnTvZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
