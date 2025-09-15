@@ -1,7 +1,7 @@
 _id: 8kHcvgFNoGObDhQ8
 _key: '!items!8kHcvgFNoGObDhQ8'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Celestial
 system:
@@ -30,7 +30,7 @@ system:
       Dice</strong></p></td><td><p><strong>Resist Acid, Cold, and
       Electricity</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/evil</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/evil</p></td></tr></tbody></table>
   dr:
-    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5`
+    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5
       types:
         - evil
   eres:
