@@ -863,13 +863,15 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Prepare changeflags
     context.changeFlags = [];
-    for (const id of item.system.changeFlags) {
-      context.changeFlags.push({
-        id,
-        label: pf1.config.changeFlags[id] || id,
-      });
+    if (item.system.changeFlags?.size) {
+      for (const id of item.system.changeFlags) {
+        context.changeFlags.push({
+          id,
+          label: pf1.config.changeFlags[id] || id,
+        });
+      }
+      context.changeFlags.sort((a, b) => collator.compare(a.label, b.label));
     }
-    context.changeFlags.sort((a, b) => collator.compare(a.label, b.label));
 
     // Prepare stuff for changes
     if (item.changes?.size) {
