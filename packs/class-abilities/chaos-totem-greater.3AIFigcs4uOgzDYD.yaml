@@ -1,7 +1,7 @@
 _id: 3AIFigcs4uOgzDYD
 _key: '!items!3AIFigcs4uOgzDYD'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Chaos Totem, Greater
 system:
@@ -19,6 +19,9 @@ system:
       totem rage power to select this rage power.</p>
 
       <p>A barbarian must be at least 10th level to select this rage power.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.ebyFqTewZ1K54aBX
   sources:
     - id: PZO1115
       pages: '74'

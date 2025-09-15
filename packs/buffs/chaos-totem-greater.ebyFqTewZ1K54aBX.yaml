@@ -1,0 +1,23 @@
+_id: ebyFqTewZ1K54aBX
+_key: '!items!ebyFqTewZ1K54aBX'
+_stats:
+  coreVersion: '13.347'
+folder: G78f2ITagA42SADz
+img: systems/pf1/icons/feats/deafening-critical.jpg
+name: Chaos Totem, Greater
+system:
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants DR [[floor(@item.level / 2)]]/lawful as per
+      @UUID[Compendium.pf1.class-abilities.Item.3AIFigcs4uOgzDYD].</p>
+  dr:
+    - formula: floor(@item.level / 2)
+      types:
+        - lawful
+  level: 10
+  sources:
+    - id: PZO1115
+      pages: '74'
+  subType: feat
+type: buff

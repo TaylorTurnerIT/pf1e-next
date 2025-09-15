@@ -1,0 +1,25 @@
+_id: qmrE4n5BsnLVQV10
+_key: '!items!qmrE4n5BsnLVQV10'
+_stats:
+  coreVersion: '13.347'
+folder: G78f2ITagA42SADz
+img: systems/pf1/icons/feats/deafening-critical.jpg
+name: Spirit Steed
+system:
+  description:
+    instructions: >-
+      <p>Set item level to barbarian class level. Give buff to barbarian's
+      mount.</p>
+    value: >-
+      <p>Grants DR [[floor(@item.level / 2)]]/magic as per
+      @UUID[Compendium.pf1.class-abilities.Item.VHvomvdheVblPlA8].</p>
+  dr:
+    - formula: floor(@item.level / 2)
+      types:
+        - magic
+  level: 6
+  sources:
+    - id: PZO1115
+      pages: '77'
+  subType: feat
+type: buff

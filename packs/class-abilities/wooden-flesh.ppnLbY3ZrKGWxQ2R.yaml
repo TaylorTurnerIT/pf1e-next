@@ -1,7 +1,7 @@
 _id: ppnLbY3ZrKGWxQ2R
 _key: '!items!ppnLbY3ZrKGWxQ2R'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Wooden Flesh
 system:
@@ -28,6 +28,12 @@ system:
       modifier (minimum 1) for 1 minute per arcanist level. While this ability
       is in effect, she counts as both her original creature type and a plant
       creature for the purpose of abilities and spells.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.OdGQWPMk0TyRnFN7
+  sources:
+    - id: PZO9494
+      pages: '26'
   subType: classFeat
   tags:
     - Arcanist Exploit

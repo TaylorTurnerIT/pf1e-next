@@ -1,0 +1,34 @@
+_id: OdGQWPMk0TyRnFN7
+_key: '!items!OdGQWPMk0TyRnFN7'
+_stats:
+  coreVersion: '13.347'
+folder: Fc1BH1SWKUXTkllB
+img: systems/pf1/icons/skills/nature_05.jpg
+name: Wooden Flesh
+system:
+  changes:
+    - _id: KWOtpaUD
+      formula: '2'
+      target: nac
+      type: base
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants +[[2]] natural armor bonus and DR/Slashing
+      [[@abilities.cha.mod]] as per
+      @UUID[Compendium.pf1.class-abilities.Item.ppnLbY3ZrKGWxQ2R]{Wooden
+      Flesh}.</p>
+  dr:
+    - formula: '@abilities.cha.mod'
+      types:
+        - slashing
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level'
+  level: 1
+  sources:
+    - id: PZO9494
+      pages: '26'
+  subType: feat
+type: buff

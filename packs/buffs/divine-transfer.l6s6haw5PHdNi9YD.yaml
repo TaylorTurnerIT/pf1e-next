@@ -1,0 +1,29 @@
+_id: l6s6haw5PHdNi9YD
+_key: '!items!l6s6haw5PHdNi9YD'
+_stats:
+  coreVersion: '13.347'
+folder: abSp08elNrsecBYc
+img: systems/pf1/icons/skills/light_08.jpg
+name: Divine Transfer
+system:
+  description:
+    instructions: >-
+      <p>Set item level to caster level and DR to charisma mod of the
+      paladin.</p>
+    value: >-
+      <p>Grants DR/Evil as per
+      @UUID[Compendium.pf1.spells.Item.dq65gtj0phmasj87].</p>
+  dr:
+    - formula: ''
+      types:
+        - evil
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 10
+  sources:
+    - id: PZO1115
+      pages: '216'
+  subType: spell
+type: buff
