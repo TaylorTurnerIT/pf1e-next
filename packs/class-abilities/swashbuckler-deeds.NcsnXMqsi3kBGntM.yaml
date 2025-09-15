@@ -1,6 +1,8 @@
 _id: NcsnXMqsi3kBGntM
 _key: '!folders!NcsnXMqsi3kBGntM'
+_stats:
+  coreVersion: '13.347'
 name: Swashbuckler Deeds
-sort: 0
+sort: 400000
 sorting: a
 type: Item

@@ -1,6 +1,8 @@
 _id: J8razEenJOrdGmdK
 _key: '!folders!J8razEenJOrdGmdK'
+_stats:
+  coreVersion: '13.347'
 name: Warpriest Blessings
-sort: 0
+sort: 100000
 sorting: a
 type: Item
