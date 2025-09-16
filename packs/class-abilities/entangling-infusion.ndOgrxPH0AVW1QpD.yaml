@@ -27,16 +27,23 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth, water, wood; <strong>Type</strong>
-      substance infusion;</p><p><strong>Level</strong> 2; <strong>Burn</strong>
+      substance infusion; <strong>Level</strong> 2; <strong>Burn</strong>
       2</p><p><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
-      @UUID[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz]{cold},
+      @UUID[Compendium.pf1.class-abilities.Item.YdA0tdcZts9G6yYX]{cold},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},
       @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice},
       @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma},
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal},
       @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud},
-      @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm}</p><p><strong>Saving
+      @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},
+      @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
+      @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
+      @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
+      @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}</p>
+      <p><strong>Saving
       Throw</strong> Reflex negates</p><hr /><p>Your kinetic blast surrounds
       your foes in elemental matter. Whenever a blast with this infusion deals
       damage to a foe, that foe becomes entangled for 1 minute. The foe can
@@ -51,6 +58,8 @@ system:
   sources:
     - id: PZO1132
       pages: '19'
+    - id: PZO1140
+      pages: '58'
   subType: classFeat
   tags:
     - Substance Infusion

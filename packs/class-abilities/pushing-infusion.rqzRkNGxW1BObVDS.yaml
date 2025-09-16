@@ -35,6 +35,7 @@ system:
       /><strong>Type</strong> substance infusion; <strong>Level</strong>
       1;<strong> Burn</strong> 1<br /><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},
+      @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
       water},
@@ -43,9 +44,15 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal},
       @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud},
       @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},
+      @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
       @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam},
+      @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
       @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic},
-      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
+      @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
+      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void},
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water},
+      @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>The momentum of your
       kinetic blast knocks foes back. Attempt a bull rush combat maneuver check
       against each target damaged by your infused blast, using your Constitution
@@ -58,6 +65,10 @@ system:
   sources:
     - id: PZO1132
       pages: '21'
+    - id: PZO1140
+      pages: '58'
+    - id: PZO9461
+      pages: '6'
   subType: classFeat
   tags:
     - Substance Infusion

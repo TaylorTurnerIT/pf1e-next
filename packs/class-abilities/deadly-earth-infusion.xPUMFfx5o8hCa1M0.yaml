@@ -32,10 +32,16 @@ system:
       /><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
       range}<br /><strong>Associated Blasts</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},
       @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma},
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal},
-      @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud}<br
+      @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud},
+      @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
+      @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
+      @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
+      @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
       /><strong>Saving Throw</strong> none</p><hr /><p>You infuse the ground in
       a 20-foot radius anywhere within 120 feet of you on an earthen surface (if
       you are using a metal blast, this infusion affects a metal surface
@@ -50,6 +56,8 @@ system:
   sources:
     - id: PZO1132
       pages: '18'
+    - id: PZO1140
+      pages: '58'
   subType: classFeat
   tags:
     - Form Infusion
