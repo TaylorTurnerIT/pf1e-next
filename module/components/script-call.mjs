@@ -112,9 +112,12 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     const idx = this.parent.system.scriptCalls.findIndex((o) => o._id === this.id);
     if (idx === -1) throw new Error(`Script Call "${this.id}" not found in parent document "${this.parent.name}"`);
 
-    // TODO: Leverage the datamodel
-    updateData = {};
-    for (const [key, value] of Object.entries(updateData)) {
+    // Check if anything actually changed
+    const diff = this.updateSource(updateData, { dryRun: true });
+    if (foundry.utils.isEmpty(diff)) return;
+
+    // ItemPF#_preUpdate adds in the rest of the array
+    for (const [key, value] of Object.entries(diff)) {
       updateData[`system.scriptCalls.${idx}.${key}`] = value;
     }
 

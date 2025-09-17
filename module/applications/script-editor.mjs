@@ -183,10 +183,17 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       hidden: formData.hidden ?? false,
     };
 
-    const jsfield = new foundry.data.fields.JavaScriptField();
+    const jsfield = new foundry.data.fields.JavaScriptField({ async: true });
     const invalid = jsfield.validate(result.command);
     if (invalid) {
-      console.error("Invalid javascript\nScript call:", this.scriptCall, "\nValidation errors:", invalid);
+      console.error(
+        "Invalid javascript\nScript call:",
+        this.scriptCall,
+        "\nValidation errors:\n",
+        invalid.message,
+        "\n",
+        invalid
+      );
       const msg = game.i18n.localize("PF1.ScriptCalls.Errors.InvalidJS");
       throw new Error(msg); // Prevent app close; Foundry causes this to be a notification
       // This will prevent the save close even if user has no permission to update the linked macro.
@@ -228,6 +235,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         category: result.category,
         priority: result.priority,
       };
+
       if (!updateData.name) delete updateData.name; // Prevent blank name
       this.scriptCall.update(updateData);
     }
