@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier does not provoke attacks of opportunity when
@@ -23,4 +24,6 @@ system:
       if she wants to deal lethal damage with her unarmed strike, and lethal
       damage dealt with her unarmed strike is not increased by this ability.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

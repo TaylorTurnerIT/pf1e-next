@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier gains <a
@@ -18,4 +19,6 @@ system:
       morale bonus on initiative checks and Perception checks, and can always
       act in the surprise round.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

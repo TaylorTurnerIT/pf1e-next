@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier’s mount becomes healthier and more robust.
@@ -18,4 +19,6 @@ system:
       a feat later, the hit points granted by the feat are doubled) and gains a
       +2 bonus on saving throws.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

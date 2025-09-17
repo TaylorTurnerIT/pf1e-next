@@ -23,6 +23,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, an order of the Green cavalier can touch a weapon and
@@ -32,6 +33,8 @@ system:
       additional damage granted by the <em>bane</em> weapon special ability. At
       16th level, the cavalier can use this ability a second time each day.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: cutTheCorruption
   uses:
     maxFormula: floor(@class.unlevel / 8)

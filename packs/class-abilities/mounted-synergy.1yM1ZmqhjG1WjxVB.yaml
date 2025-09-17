@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier receives
@@ -16,4 +17,6 @@ system:
       feat and, whenever she is mounted, gains a +2 bonus on initiative checks
       as long as her mount is conscious and mobile.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

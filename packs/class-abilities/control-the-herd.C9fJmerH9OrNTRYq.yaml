@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier can direct multiple animals with one
@@ -23,4 +24,6 @@ system:
       though if the cavalier is pushing any animal as described above, it
       requires a full-round action.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

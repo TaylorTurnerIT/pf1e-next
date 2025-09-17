@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, whenever the order of the asp cavalier uses Intimidate to
@@ -21,4 +22,6 @@ system:
       The cavalier can perform a dirty trick combat maneuver against creatures
       with the shaken condition without provoking an attack of opportunity.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

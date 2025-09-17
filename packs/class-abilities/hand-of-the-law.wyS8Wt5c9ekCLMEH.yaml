@@ -23,6 +23,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can declare himself an enforcer of martial
@@ -36,4 +37,6 @@ system:
       against the cavalier, they take a –3 penalty for being shaken (instead of
       –2). A cavalier can use this ability only once per combat.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, when the cavalier deals damage to an opponent with his <a
@@ -21,4 +22,6 @@ system:
       against it. This bonus does not stack with itself, but it does stack with
       the bonus from the cavalier’s challenge.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

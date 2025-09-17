@@ -17,6 +17,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, an order of the blossom cavalier learns to use the
@@ -37,6 +38,8 @@ system:
       @UUID[Compendium.pf1.spells.9avh63v2izqxldze]{Terrible Remorse} to the
       list.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: feyEnchantments
   uses:
     maxFormula: 3 + if(gte(@class.unlevel, 16), 4)

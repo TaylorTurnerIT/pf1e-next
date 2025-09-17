@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier gains a +1 morale bonus on saving throws to
@@ -18,4 +19,6 @@ system:
       alignment is three or more steps away from his settlement’s alignment, the
       bonus increases to +2.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -23,6 +23,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can steel himself against harmful energies.
@@ -32,6 +33,8 @@ system:
       increases by 5, and the cavalier gains an additional daily use of this
       ability.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: resistEnergyCav
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)

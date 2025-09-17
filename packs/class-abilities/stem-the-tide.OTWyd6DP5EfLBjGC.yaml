@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier receives
@@ -19,4 +20,6 @@ system:
       deals damage, the target must stop moving, just as if the cavalier had
       made a successful combat maneuver check.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier can prepare for the terrain through which he
@@ -26,4 +27,6 @@ system:
       along a highway, the cavalier and his mount can travel for 10 hours before
       needing to attempt Constitution checks for a forced march.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can utilize the power of his spellcasting
@@ -22,4 +23,6 @@ system:
       critical hits made against the affected creature while using this
       ability.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

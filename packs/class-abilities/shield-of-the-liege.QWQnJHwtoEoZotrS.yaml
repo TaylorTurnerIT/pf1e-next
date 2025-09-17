@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, an order of the lion cavalier can protect those around
@@ -21,4 +22,6 @@ system:
       or attack the cavalier. The cavalier loses any cover or concealment
       bonuses when subject to the redirected attack.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

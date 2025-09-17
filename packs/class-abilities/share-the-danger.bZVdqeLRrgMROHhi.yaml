@@ -17,6 +17,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, an order of the eel cavalier can form a pact to share
@@ -37,4 +38,6 @@ system:
       swift action to dissolve the partnership. Damage already divided is not
       reassigned when the pact ends.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

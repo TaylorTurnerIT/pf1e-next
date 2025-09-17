@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier gains <a
@@ -17,4 +18,6 @@ system:
       take the –5 penalty on grapple checks to put an opponent in a
       chokehold.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

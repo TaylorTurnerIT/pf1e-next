@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier of the order of the blue rose gains the
@@ -20,4 +21,6 @@ system:
       damage after using this ability, or allowing his allies to kill the
       target, is considered a violation of his edicts.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

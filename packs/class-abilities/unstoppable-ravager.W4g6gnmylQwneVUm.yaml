@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier becomes an unstoppable engine of
@@ -27,4 +28,6 @@ system:
       immediately dies once he can no longer take an action due to this
       ability.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

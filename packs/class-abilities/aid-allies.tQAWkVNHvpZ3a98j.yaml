@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, whenever an order of the dragon cavalier uses the aid
@@ -17,4 +18,6 @@ system:
       level, and every six levels thereafter, this bonus increases by an
       additional +1.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

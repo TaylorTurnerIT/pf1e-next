@@ -25,6 +25,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can display her own brawn to inspire
@@ -35,6 +36,8 @@ system:
       this ability for a number of rounds per day equal 1/2 her cavalier level;
       this duration need not be continuous.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: inspiringFlex
   uses:
     maxFormula: floor(@class.unlevel / 2)

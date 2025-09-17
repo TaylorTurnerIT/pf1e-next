@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, when the cavalier hits the target of his challenge with
@@ -16,4 +17,6 @@ system:
       than the cavalier, he gains a bonus on damage rolls equal to 1/2 his
       cavalier level. This damage is multiplied on a critical hit.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

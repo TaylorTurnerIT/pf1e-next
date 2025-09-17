@@ -9,10 +9,13 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier must select one alignment. As long as he
       maintains the selected alignment, he receives a +2 morale bonus to one
       saving throw of his choice.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

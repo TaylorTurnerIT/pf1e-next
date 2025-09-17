@@ -8,6 +8,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, whenever the cavalier confirms a critical hit with a
@@ -15,4 +16,6 @@ system:
       demoralize all foes within 15 feet who can see him. This ability can be
       used only once per combat.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -16,6 +16,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier has learned that while not all things in the
@@ -27,6 +28,8 @@ system:
       12th level and every four levels thereafter (to a maximum of four times
       per day at 20th level).</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: innerPeace
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)

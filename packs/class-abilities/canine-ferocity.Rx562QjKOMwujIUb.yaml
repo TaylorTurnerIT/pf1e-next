@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, when the cavalier uses his wolf or dog mount to perform a
@@ -25,4 +26,6 @@ system:
       @UUID[Compendium.pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for
       the feat selected.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

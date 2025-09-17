@@ -25,6 +25,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier can ready his allies for impending danger.
@@ -37,6 +38,8 @@ system:
       worse. He can use this ability up to three times per day, once for each
       type of saving throw.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: dangerWard
   uses:
     maxFormula: '3'

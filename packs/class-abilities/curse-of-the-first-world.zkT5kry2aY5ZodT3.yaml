@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, an order of the blossom cavalier channels pandemonium
@@ -19,4 +20,6 @@ system:
       determine its action, it rolls twice and the cavalier chooses which result
       to use. This is a mind-affecting effect.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

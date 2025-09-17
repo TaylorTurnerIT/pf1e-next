@@ -21,4 +21,6 @@ system:
     - id: PZO1129
       pages: '90'
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

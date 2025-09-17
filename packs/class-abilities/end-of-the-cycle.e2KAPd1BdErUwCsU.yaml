@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, things killed by an order of the Green cavalier tends to
@@ -18,4 +19,6 @@ system:
       @UUID[Compendium.pf1.spells.5o8uysrb153tnvci]{Sanctify Corpse} effect
       (using the cavalier’s level as the spell’s caster level).</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

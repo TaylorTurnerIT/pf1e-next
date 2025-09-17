@@ -24,6 +24,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, an order of the lion cavalier can call out to his allies,
@@ -32,4 +33,6 @@ system:
       rolls to all allies within 30 feet. This bonus lasts for 1 round. This
       ability can be used once per combat.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

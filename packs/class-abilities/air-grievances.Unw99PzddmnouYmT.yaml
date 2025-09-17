@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, when the cavalier attempts to demoralize an opponent
@@ -17,4 +18,6 @@ system:
       penalties a cavalier’s target takes for being demoralized increase by
       1.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

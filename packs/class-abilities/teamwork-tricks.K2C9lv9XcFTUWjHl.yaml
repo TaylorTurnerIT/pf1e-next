@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level as a free action, the cavalier can use control the herd to
@@ -18,4 +19,6 @@ system:
       cavalier’s mount knows, in addition to any tasks or tricks they already
       know.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

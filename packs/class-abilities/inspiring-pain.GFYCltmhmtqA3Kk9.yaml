@@ -24,6 +24,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can inspire brutal malice among his allies.
@@ -33,4 +34,6 @@ system:
       allies gain a +2 bonus on nonlethal weapon damage rolls. This effect lasts
       for 1 round and can be used once every 5 minutes.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -23,6 +23,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can, as a free action, declare a moment of
@@ -32,6 +33,8 @@ system:
       addition, any critical threats he makes are automatically confirmed. The
       cavalier can use this ability once per day.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: momentOfTriumph
   uses:
     maxFormula: '1'

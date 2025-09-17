@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier gains the ability to read scrolls and cast
@@ -28,4 +29,6 @@ system:
       Intelligence. If he picked Knowledge (religion), he gains the bonus to
       Wisdom.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

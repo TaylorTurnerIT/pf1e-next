@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier receives
@@ -19,4 +20,6 @@ system:
       At 6th level, and every 4 levels thereafter, this bonus increases by an
       additional +1.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

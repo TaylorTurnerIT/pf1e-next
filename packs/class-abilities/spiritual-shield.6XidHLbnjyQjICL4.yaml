@@ -16,6 +16,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier can call upon the spirits of the fallen for
@@ -24,6 +25,8 @@ system:
       his Charisma modifier to his AC against that attack. The cavalier must
       decide to use this ability before the attack roll.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: spiritualShield
   uses:
     maxFormula: '1'

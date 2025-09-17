@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier ignores the armor check penalty when using
@@ -26,4 +27,6 @@ system:
       @UUID[Compendium.pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for
       the feat selected.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

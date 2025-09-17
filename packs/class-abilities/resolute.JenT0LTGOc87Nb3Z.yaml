@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, whenever the cavalier takes damage from a melee or ranged
@@ -19,4 +20,6 @@ system:
       and every four levels thereafter, the amount of damage the cavalier can
       convert increases by 1.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

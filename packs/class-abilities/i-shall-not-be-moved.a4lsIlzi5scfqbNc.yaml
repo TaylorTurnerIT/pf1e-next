@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can draw on his dedication to overcome
@@ -16,4 +17,6 @@ system:
       step, he receives a +2 dodge bonus to his CMD to resist bull rush,
       overrun, reposition, and trip combat maneuvers until his next turn.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier gains a swim speed equal to his unmodified
@@ -17,4 +18,6 @@ system:
       swim speed also increases by 10 feet. He gains a +1 morale bonus on damage
       rolls when underwater.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

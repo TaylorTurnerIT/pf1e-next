@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, whenever the cavalier makes a melee attack against the
@@ -16,4 +17,6 @@ system:
       cavalier gains a bonus on attack and damage rolls equal to his Charisma
       modifier. This damage is multiplied on a critical hit.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

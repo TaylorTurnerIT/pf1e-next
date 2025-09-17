@@ -24,6 +24,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can spend a standard action to grant one of
@@ -35,4 +36,6 @@ system:
       each ally within range, but allies can only benefit from this ability once
       per combat.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

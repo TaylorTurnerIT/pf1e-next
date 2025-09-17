@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier gains
@@ -19,4 +20,6 @@ system:
       receives a +2 morale bonus on all attack rolls until the end of his next
       turn.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

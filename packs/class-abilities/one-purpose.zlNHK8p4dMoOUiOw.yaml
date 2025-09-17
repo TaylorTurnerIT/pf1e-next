@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier’s mount shares the benefits of the
@@ -19,4 +20,6 @@ system:
       the mount gains all the benefits of the cavalier’s challenge, regardless
       of what barding it wears.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -8,6 +8,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier can charge across the battlefield at a
@@ -18,4 +19,6 @@ system:
       number of feet moved during the initiative check from his total
       movement.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

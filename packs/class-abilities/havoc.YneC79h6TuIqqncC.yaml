@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier’s mount gains the trample monster special
@@ -20,4 +21,6 @@ system:
       from the mount’s trample attack provokes an attack of opportunity from the
       cavalier.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

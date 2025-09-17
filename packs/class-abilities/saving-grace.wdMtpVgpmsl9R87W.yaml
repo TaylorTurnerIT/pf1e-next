@@ -16,6 +16,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, whenever he would strike a creature with a melee attack
@@ -23,4 +24,6 @@ system:
       0, the cavalier can, as a free action, change the type of damage dealt to
       nonlethal damage. The cavalier can use this ability once per round.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

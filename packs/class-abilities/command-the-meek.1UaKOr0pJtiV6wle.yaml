@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier treats all of her allies with the shaken
@@ -22,4 +23,6 @@ system:
       for any creatures that have no more than half the cavalier’s Hit Dice or
       that have the shaken condition when she activates the ability.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

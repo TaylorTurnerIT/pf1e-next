@@ -25,6 +25,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, an order of the lion cavalier gains the ability to rally
@@ -36,4 +37,6 @@ system:
       him to be frightened or panicked, he can immediately make another saving
       throw to resist the effect (if allowed).</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

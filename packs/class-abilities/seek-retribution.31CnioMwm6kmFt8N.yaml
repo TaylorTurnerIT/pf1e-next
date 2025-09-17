@@ -23,6 +23,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, once per day after receiving a request for aid from a
@@ -33,4 +34,6 @@ system:
       rolls, weapon damage rolls, and opposed checks against the oathbreaking
       creature. These bonuses last for 1 round per level.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

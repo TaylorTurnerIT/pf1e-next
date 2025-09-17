@@ -17,6 +17,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can drive opponents back without giving
@@ -26,4 +27,6 @@ system:
       cavalier gains a bonus on the bull rush combat maneuver check equal to
       half the amount of damage dealt on the initial attack.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

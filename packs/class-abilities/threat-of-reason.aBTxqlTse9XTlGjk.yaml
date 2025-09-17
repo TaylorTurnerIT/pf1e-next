@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, whenever the cavalier threatens a space occupied by a
@@ -16,4 +17,6 @@ system:
       concentration checks, dispel checks, or caster level checks she
       attempts.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

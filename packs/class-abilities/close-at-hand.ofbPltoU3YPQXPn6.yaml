@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, when the cavalier is within 30 feet of his ward, he gains
@@ -24,4 +25,6 @@ system:
       and damage rolls and on saving throws increases by 1 and the bonus to
       speed increases by 5 feet.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

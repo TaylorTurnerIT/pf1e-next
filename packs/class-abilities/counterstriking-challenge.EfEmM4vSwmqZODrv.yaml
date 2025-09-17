@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, once per day when he challenges a Large or larger
@@ -22,4 +23,6 @@ system:
       cavalier can perform three such attacks of opportunity over the course of
       a counterstriking challenge.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

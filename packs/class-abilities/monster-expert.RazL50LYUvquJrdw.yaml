@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier learns how to dodge the attacks of his
@@ -16,4 +17,6 @@ system:
       Charisma bonus on Fortitude and Reflex saves against abilities and spells
       that have an area of effect.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

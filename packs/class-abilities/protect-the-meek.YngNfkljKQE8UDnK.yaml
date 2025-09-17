@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can move to intercept foes. As an immediate
@@ -18,4 +19,6 @@ system:
       next turn, the cavalier is staggered and cannot use this ability again for
       1 round.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

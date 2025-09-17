@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier demonstrates his ruthlessness against those
@@ -20,4 +21,6 @@ system:
       as if it were the target of his challenge for this attack of
       opportunity.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

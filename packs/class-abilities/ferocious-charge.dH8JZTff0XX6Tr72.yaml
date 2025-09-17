@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier is the embodiment of nature’s fury. When
@@ -16,4 +17,6 @@ system:
       demoralize his enemy as a free action. If he succeeds, the target is
       frightened.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

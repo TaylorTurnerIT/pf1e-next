@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier may select a terrain type from the ranger
@@ -20,4 +21,6 @@ system:
       his cavalier level. At 12th level and every four levels thereafter, the
       cavalier may select a new terrain type that this ability can affect.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can make a knight's challenge once per day.
@@ -18,4 +19,6 @@ system:
       rolls made to confirm critical hits against the target of his knight's
       challenge.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

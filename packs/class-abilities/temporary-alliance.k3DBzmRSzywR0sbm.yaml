@@ -17,6 +17,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, an order of the eel cavalier gains the ability to create
@@ -32,4 +33,6 @@ system:
       the effects of an existing alliance, the existing alliance immediately
       ends and the new one takes effect.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

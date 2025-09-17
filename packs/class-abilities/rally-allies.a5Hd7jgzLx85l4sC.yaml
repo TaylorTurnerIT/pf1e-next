@@ -24,6 +24,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, an order of the eel cavalier inspires diverse groups of
@@ -36,6 +37,8 @@ system:
       round. The cavalier can use this ability once per day, plus one additional
       time per day at 12th level and every 4 levels thereafter.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: rallyAllies
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)

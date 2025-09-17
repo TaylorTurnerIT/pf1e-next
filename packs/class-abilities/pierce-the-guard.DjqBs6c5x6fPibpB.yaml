@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, when attacking with a light or one-handed weapon, the
@@ -19,4 +20,6 @@ system:
       off-hand weapon is a light weapon. The cavalier can’t use this ability
       with double weapons.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, whenever the cavalier gains a bonus on attack rolls,
@@ -19,4 +20,6 @@ system:
       maximum number of temporary hit points equal to the cavalier’s level.
       These temporary hit points last for 10 minutes.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -24,6 +24,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, an order of the of the beast cavalier gains the ability
@@ -47,6 +48,8 @@ system:
       @UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon I},
       except as above.</p>
   subType: classFeat
+  tags:
+    - Order Ability
   tag: wildMountShape
   uses:
     maxFormula: 1 + floor((@class.unlevel - 6) / 4)

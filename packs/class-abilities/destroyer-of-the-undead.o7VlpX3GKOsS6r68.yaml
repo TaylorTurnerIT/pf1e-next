@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier’s weapons are treated as having the
@@ -16,4 +17,6 @@ system:
       undead creatures. Against an undead target of his challenge, the cavalier
       automatically overcomes all damage reduction that undead possesses.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

@@ -21,6 +21,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, an order of the blossom cavalier can make a sneak attack,
@@ -29,4 +30,6 @@ system:
       levels thereafter. If the cavalier gets a sneak attack bonus from another
       source, the bonus damage stacks.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

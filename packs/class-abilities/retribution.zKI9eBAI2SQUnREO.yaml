@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can take retribution on those who dare to
@@ -20,4 +21,6 @@ system:
       cavalier may treat the enemy as the target of his challenge for the attack
       of opportunity. The cavalier can use this ability once per round.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

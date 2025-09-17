@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   changes:
     - _id: DqzqvRzb
       formula: '1'
@@ -26,4 +27,6 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.3cq9YbgcMrAXC76j
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

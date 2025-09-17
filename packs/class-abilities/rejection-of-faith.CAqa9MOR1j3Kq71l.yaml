@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, the cavalier must refuse all divine magic, including
@@ -17,4 +18,6 @@ system:
       throw of his choice. Each day he can change the saving throw to which this
       bonus applies.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

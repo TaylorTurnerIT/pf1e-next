@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, an order of the tome cavalier can grant nearby allies
@@ -27,4 +28,6 @@ system:
       used is based on Intelligence. If he picked Knowledge (religion) it is
       based on Wisdom.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

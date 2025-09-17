@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 2nd level, as long as he has rope, the cavalier can tie up a
@@ -18,4 +19,6 @@ system:
       bonds secured by the cavalier, the cavalier’s Combat Maneuver Bonus
       increases by 1/2 his cavalier level.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

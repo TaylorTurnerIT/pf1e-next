@@ -16,6 +16,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can interpose an adjacent ally in the way
@@ -31,4 +32,6 @@ system:
       effects (bleed, poison, etc.). An ally can purposefully fail this saving
       throw, but cannot purposefully roll a natural 1.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

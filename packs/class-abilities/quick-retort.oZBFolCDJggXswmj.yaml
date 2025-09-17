@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can strike out at those who mean his ward
@@ -18,4 +19,6 @@ system:
       cavalier. The cavalier receives a +2 bonus on attacks of opportunity he
       makes against such creatures.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

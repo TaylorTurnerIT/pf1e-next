@@ -17,6 +17,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, as a standard action, the cavalier can incite any
@@ -30,4 +31,6 @@ system:
       commanded otherwise by a bonded master (in the case of a familiar or
       animal companion).</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

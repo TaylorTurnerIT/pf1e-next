@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can steal the glory from another creature's
@@ -16,4 +17,6 @@ system:
       critical hit against a target that the cavalier is threatening, he can
       make an attack of opportunity against the same target.</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat

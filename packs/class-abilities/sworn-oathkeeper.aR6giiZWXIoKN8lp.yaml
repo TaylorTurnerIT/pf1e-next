@@ -9,6 +9,7 @@ system:
   associations:
     classes:
       - Cavalier
+      - Samurai
   description:
     value: >-
       <p>At 15th level, the cavalier can formally witness an oath or agreement
@@ -20,4 +21,6 @@ system:
       witnessed oaths cavalier can have active at a time is equal to his
       Charisma modifier (minimum 1).</p>
   subType: classFeat
+  tags:
+    - Order Ability
 type: feat
