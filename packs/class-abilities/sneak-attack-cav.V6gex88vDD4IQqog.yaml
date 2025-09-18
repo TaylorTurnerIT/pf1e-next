@@ -1,7 +1,7 @@
 _id: V6gex88vDD4IQqog
 _key: '!items!V6gex88vDD4IQqog'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Sneak Attack (CAV)
 system:
@@ -29,7 +29,11 @@ system:
       damage is +1d6. This damage increases by 1d6 at 8th level and every 6
       levels thereafter. If the cavalier gets a sneak attack bonus from another
       source, the bonus damage stacks.</p>
+  sources:
+    - id: PZO9480
+      pages: '27'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Blossom
 type: feat

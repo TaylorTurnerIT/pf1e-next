@@ -1,7 +1,7 @@
 _id: dW6qph9SRl5Ua203
 _key: '!items!dW6qph9SRl5Ua203'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Fey Enchantments
 system:
@@ -37,10 +37,14 @@ system:
       @UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm Monster} and
       @UUID[Compendium.pf1.spells.9avh63v2izqxldze]{Terrible Remorse} to the
       list.</p>
+  sources:
+    - id: PZO9480
+      pages: '27'
   subType: classFeat
+  tag: feyEnchantments
   tags:
     - Order Ability
-  tag: feyEnchantments
+    - Order of the Blossom
   uses:
     maxFormula: 3 + if(gte(@class.unlevel, 16), 4)
     per: day

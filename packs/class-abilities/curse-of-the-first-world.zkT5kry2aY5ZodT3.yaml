@@ -1,7 +1,7 @@
 _id: zkT5kry2aY5ZodT3
 _key: '!items!zkT5kry2aY5ZodT3'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Curse of the First World
 system:
@@ -19,7 +19,11 @@ system:
       is confused for 1d6 rounds. Each round the confused creature rolls to
       determine its action, it rolls twice and the cavalier chooses which result
       to use. This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO9480
+      pages: '27'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Blossom
 type: feat

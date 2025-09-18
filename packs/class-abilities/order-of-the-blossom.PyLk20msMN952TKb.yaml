@@ -13,6 +13,9 @@ system:
   classSkills:
     - dis
     - kna
+  contextNotes:
+    - target: skill.blf
+      text: +[[max(1, floor(@class.level / 2))]] to feint in combat
   description:
     value: >-
       <p>Cavaliers of the order of the blossom dedicate their lives to
@@ -37,7 +40,14 @@ system:
       of the blossom cavalier can attempt Knowledge (nature) skill checks
       untrained. Whenever an order of the blossom cavalier attempts a Bluff
       check to feint in combat, he receives a bonus on the check equal to half
-      his cavalier level (minimum +1).</p>
+      his cavalier level (minimum +1).</p><h3>Order Abilities</h3><p>A cavalier
+      belonging to the order of the blossom gains the following abilities as he
+      increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.V6gex88vDD4IQqog
+      inline=true]{Sneak Attack
+      (Ex)}</p><p>@Embed[Compendium.pf1.class-abilities.Item.dW6qph9SRl5Ua203
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.zkT5kry2aY5ZodT3
+      inline=true]</p>
   sources:
     - id: PZO9480
       pages: '27'
