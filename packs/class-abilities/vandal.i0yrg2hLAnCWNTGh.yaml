@@ -1,7 +1,7 @@
 _id: i0yrg2hLAnCWNTGh
 _key: '!items!i0yrg2hLAnCWNTGh'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Vandal
 system:
@@ -10,6 +10,14 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: QPE2Xq1K
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+  contextNotes:
+    - target: cmb.sunder
+      text: +[[floor(@class.level / 2)]] on damage
   description:
     value: >-
       <p>At 2nd level, the cavalier gains
@@ -19,7 +27,14 @@ system:
       roll. If an order of the beast cavalier successfully breaks an object, he
       receives a +2 morale bonus on all attack rolls until the end of his next
       turn.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.lpXdFoT6OqS5vi2X
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Beast (ISC)
 type: feat

@@ -1,7 +1,7 @@
 _id: W4g6gnmylQwneVUm
 _key: '!items!W4g6gnmylQwneVUm'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Unstoppable Ravager
 system:
@@ -27,7 +27,11 @@ system:
       @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle} spell), and he
       immediately dies once he can no longer take an action due to this
       ability.</p>
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Beast (ISC)
 type: feat
