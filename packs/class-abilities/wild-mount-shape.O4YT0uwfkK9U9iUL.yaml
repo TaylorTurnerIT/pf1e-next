@@ -1,7 +1,7 @@
 _id: O4YT0uwfkK9U9iUL
 _key: '!items!O4YT0uwfkK9U9iUL'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Wild Mount Shape
 system:
@@ -18,7 +18,7 @@ system:
         value: '@class.level'
       name: Use
       range:
-        units: close
+        units: touch
       target:
         value: mount
   associations:
@@ -47,10 +47,14 @@ system:
       wild mount shape now functions as
       @UUID[Compendium.pf1.spells.iqcjiyi9leldfzxt]{Form of the Dragon I},
       except as above.</p>
+  sources:
+    - id: PZO1129
+      pages: '90'
   subType: classFeat
+  tag: wildMountShape
   tags:
     - Order Ability
-  tag: wildMountShape
+    - Order of the Beast (ACG)
   uses:
     maxFormula: 1 + floor((@class.unlevel - 6) / 4)
     per: day

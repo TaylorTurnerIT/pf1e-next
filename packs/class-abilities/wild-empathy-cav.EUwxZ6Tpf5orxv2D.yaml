@@ -1,9 +1,9 @@
 _id: EUwxZ6Tpf5orxv2D
 _key: '!items!EUwxZ6Tpf5orxv2D'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
-name: Wild Empathy
+name: Wild Empathy (CAV)
 system:
   abilityType: ex
   associations:
@@ -23,4 +23,5 @@ system:
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Beast (ACG)
 type: feat

@@ -1,7 +1,7 @@
 _id: dH8JZTff0XX6Tr72
 _key: '!items!dH8JZTff0XX6Tr72'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Ferocious Charge
 system:
@@ -16,7 +16,11 @@ system:
       the cavalier charges a creature, he can attempt an Intimidate check to
       demoralize his enemy as a free action. If he succeeds, the target is
       frightened.</p>
+  sources:
+    - id: PZO1129
+      pages: '90'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Beast (ACG)
 type: feat
