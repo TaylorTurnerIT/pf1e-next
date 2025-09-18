@@ -1,7 +1,7 @@
 _id: 7CzUicIO4cKOZrgs
 _key: '!items!7CzUicIO4cKOZrgs'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Steal Glory
 system:
@@ -16,7 +16,11 @@ system:
       successful strike. Whenever a creature other than the cavalier scores a
       critical hit against a target that the cavalier is threatening, he can
       make an attack of opportunity against the same target.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Cockatrice
 type: feat

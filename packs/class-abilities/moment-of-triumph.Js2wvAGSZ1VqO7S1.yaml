@@ -1,7 +1,7 @@
 _id: Js2wvAGSZ1VqO7S1
 _key: '!items!Js2wvAGSZ1VqO7S1'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Moment of Triumph
 system:
@@ -32,10 +32,17 @@ system:
       saving throws, and skill checks. This bonus is also added to his AC. In
       addition, any critical threats he makes are automatically confirmed. The
       cavalier can use this ability once per day.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.EWifq6MrCaGH6t3a
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
+  tag: momentOfTriumph
   tags:
     - Order Ability
-  tag: momentOfTriumph
+    - Order of the Cockatrice
   uses:
     maxFormula: '1'
     per: day

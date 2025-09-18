@@ -1,11 +1,24 @@
 _id: xcttF7UUhJnmwRu7
 _key: '!items!xcttF7UUhJnmwRu7'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Braggart
 system:
   abilityType: ex
+  actions:
+    - _id: pxr7DXBcFTZdpbBd
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: ft
+        value: '30'
   associations:
     classes:
       - Cavalier
@@ -15,6 +28,9 @@ system:
       formula: '1'
       target: bonusFeats
       type: untyped
+  contextNotes:
+    - target: melee
+      text: +[[2]] moral against demoralized targets.
   description:
     value: >-
       <p>At 2nd level, the cavalier can spend a standard action to extol his own
@@ -26,7 +42,11 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.3cq9YbgcMrAXC76j
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Cockatrice
 type: feat

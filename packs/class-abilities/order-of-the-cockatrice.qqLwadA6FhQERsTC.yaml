@@ -32,7 +32,12 @@ system:
       of class skills. In addition, an order of the cockatrice cavalier adds his
       Charisma modifier to the DC on another creature's attempt to demoralize
       him through Intimidate (in addition to his Wisdom modifier, as
-      normal).</p>
+      normal).</p><h3>Order Abilities</h3><p>A cavalier that belongs to the
+      order of the cockatrice gains the following abilities as he increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.xcttF7UUhJnmwRu7
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.7CzUicIO4cKOZrgs
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Js2wvAGSZ1VqO7S1
+      inline=true]</p>
   sources:
     - id: PZO1118
       pages: '34'
