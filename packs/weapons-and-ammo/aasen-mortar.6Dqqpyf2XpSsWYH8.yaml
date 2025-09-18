@@ -13,9 +13,10 @@ system:
         critMult: 3
       actionType: rwak
       activation:
-        type: attack
+        type: standard
         unchained:
-          type: attack
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: sizeRoll(6, 6, @size)
@@ -27,13 +28,65 @@ system:
         units: inst
       extraAttacks:
         type: standard
-      name: Attack
+      measureTemplate:
+        color: '#adadad'
+        size: '30'
+        type: circle
+      name: Attack (indirect-fire)
       range:
         maxIncrements: 10
         minUnits: ft
         minValue: '50'
         units: ft
         value: '200'
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
+    - _id: K79NhCZtKVBhvqNW
+      ability:
+        attack: _default
+        critMult: 3
+      actionType: rwak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: '-4[direct-fire penalty]'
+      damage:
+        parts:
+          - formula: sizeRoll(6, 6, @size)
+            types:
+              - slashing
+              - bludgeoning
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      measureTemplate:
+        color: '#adadad'
+        size: '30'
+        type: circle
+      name: Attack (direct-fire)
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '100'
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
+    - _id: OIeao8iUTcx18Hcd
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: inst
+      name: Reload
   ammo:
     type: siege
   baseTypes:
@@ -77,7 +130,7 @@ system:
     - Modern Firearm
   weaponGroups:
     - firearms
-  weaponSubtype: assault
+  weaponSubtype: indirect
   weight:
     value: 50
 type: weapon

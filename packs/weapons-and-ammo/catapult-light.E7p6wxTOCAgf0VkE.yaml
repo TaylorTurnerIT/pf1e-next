@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/catapult-simple.webp
-name: Light Catapult
+name: Catapult, Light
 system:
   actions:
     - _id: o4pz5fqti88x7vb5
@@ -55,11 +55,11 @@ system:
       each.</p>
   hardness: 5
   hp:
-    base: 50
+    base: 25
   material:
     base:
       value: steel
-  price: 550
+  price: 275
   size: lg
   sources:
     - id: PZO1118

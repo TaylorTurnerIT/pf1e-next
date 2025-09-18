@@ -1,7 +1,7 @@
 _id: 4ZPiCFQ4y1bXrz3l
 _key: '!items!4ZPiCFQ4y1bXrz3l'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Hotchkiss 6 Pounder
@@ -21,25 +21,33 @@ system:
           - formula: sizeRoll(8, 6, @size)
             types:
               - slashing
+              - piercing
+              - bludgeoning
       duration:
         units: inst
       extraAttacks:
         type: standard
+      measureTemplate:
+        color: '#adadad'
+        size: '30'
+        type: circle
       name: Attack
       range:
         maxIncrements: 10
         units: ft
         value: '300'
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
   ammo:
     type: siege
   baseTypes:
     - Hotchkiss 6 Pounder
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 8d6 ;
-      <strong>Critical</strong> x3; <strong>Range</strong> 300 ft.;
-      <strong>Type</strong> B, P, and S</p><p><strong>Misfire</strong> 1;
-      <strong>Crew</strong> 2; <strong>Aim</strong> 0; <strong>Load</strong>
+      <h3>Statistics</h3><p><strong>Misfire</strong> 1; <strong>Crew</strong> 2;
+      <strong>Aim</strong> 0; <strong>Load</strong>
       2</p><p><strong>Category</strong> Siege; <strong>Proficiency</strong>
       Exotic</p><h3>Description</h3><p>The Hotchkiss 6 pounder gun is a
       shortened version of the Hotchkiss 6 pounder naval gun, designed for use
@@ -52,7 +60,7 @@ system:
       points. Hotchkiss HE shells cost 25 gp each and weigh 6 pounds each."</p>
   hardness: 10
   hp:
-    base: 10
+    base: 70
   material:
     base:
       value: steel

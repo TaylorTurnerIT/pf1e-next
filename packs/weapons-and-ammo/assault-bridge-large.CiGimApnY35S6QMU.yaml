@@ -1,30 +1,11 @@
 _id: CiGimApnY35S6QMU
 _key: '!items!CiGimApnY35S6QMU'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Large
 system:
-  actions:
-    - _id: 5r7t8o9nd9coxrh5
-      ability:
-        attack: _default
-        damage: str
-        damageMult: 1
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        units: melee
-        value: '0'
   baseTypes:
     - Assault Bridge
   description:
@@ -46,11 +27,11 @@ system:
       ft.</td></tr></tbody></table>
   hardness: 10
   hp:
-    base: 40
+    base: 20
   material:
     base:
       value: steel
-  price: 1
+  price: 0.5
   size: lg
   sources:
     - id: PZO1118

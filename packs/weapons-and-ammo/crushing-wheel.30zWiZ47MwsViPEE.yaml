@@ -1,7 +1,7 @@
 _id: 30zWiZ47MwsViPEE
 _key: '!items!30zWiZ47MwsViPEE'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/commodities/wood/wood-carved-runes.webp
 name: Crushing Wheel
@@ -11,15 +11,15 @@ system:
       ability:
         attack: _default
         critRange: null
-        damage: str
       actionType: mwak
       activation:
-        type: attack
+        type: full
         unchained:
-          type: attack
+          cost: 3
+          type: action
       damage:
         parts:
-          - formula: sizeRoll(4, 6, @size)
+          - formula: sizeRoll(4, 6, @item.size, 5)
             types:
               - bludgeoning
       duration:
@@ -30,6 +30,10 @@ system:
       range:
         units: melee
         value: '0'
+      save:
+        dc: '15'
+        description: Reflex half and not prone
+        type: ref
   baseTypes:
     - Crushing Wheel
   description:
@@ -48,11 +52,11 @@ system:
       engine.</p>
   hardness: 10
   hp:
-    base: 10
+    base: 50
   material:
     base:
       value: steel
-  price: 500
+  price: 250
   size: lg
   sources:
     - id: PZO9276

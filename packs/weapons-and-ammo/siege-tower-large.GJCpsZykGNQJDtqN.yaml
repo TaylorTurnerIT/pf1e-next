@@ -1,37 +1,18 @@
-_id: azCXfad0MVjPrRlm
-_key: '!items!azCXfad0MVjPrRlm'
+_id: GJCpsZykGNQJDtqN
+_key: '!items!GJCpsZykGNQJDtqN'
 _stats:
-  coreVersion: '13.346'
-folder: 3BIbUnQy7dC6EWdX
+  coreVersion: '13.347'
+folder: kcvTVAG7Ax7g3UcQ
 img: icons/environment/settlement/watchtower-tribe.webp
-name: Gargantuan Siege Tower
+name: Siege Tower, Large
 system:
-  actions:
-    - _id: kcaitk9v8gr4rded
-      ability:
-        attack: _default
-        critRange: null
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        units: melee
-        value: '0'
   baseTypes:
     - Siege Tower
   description:
     unidentified: >-
       <h3>Statistics</h3><p><strong>Damage</strong> -; <strong>Critical</strong>
       -; <strong>Range</strong> -; <strong>Type</strong>
-      -</p><p><strong>Crew</strong> 24; <strong>Aim</strong> 0;
+      -</p><p><strong>Crew</strong> 6; <strong>Aim</strong> 0;
       <strong>Load</strong> 0; <strong>Speed</strong> 15
       ft.</p><p><strong>Category</strong> Close Assault;
       <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>A
@@ -53,14 +34,15 @@ system:
       Complement</h3><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Soldiers</strong></p></td></tr><tr><td><p>Large</p></td><td><p>5</p></td></tr><tr><td><p>Huge</p></td><td><p>10</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>50</p></td></tr><tr><td><p>Colossal</p></td><td><p>200</p></td></tr></tbody></table>
   hardness: 5
   hp:
-    base: 640
+    base: 30
   material:
     base:
       value: steel
-  price: 5000
+  price: 500
+  size: lg
   sources:
     - id: PZO1118
       pages: '166'
-  subType: misc
-  weaponSubtype: other
+  subType: siege
+  weaponSubtype: assault
 type: weapon

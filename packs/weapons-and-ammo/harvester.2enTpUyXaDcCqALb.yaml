@@ -1,7 +1,7 @@
 _id: 2enTpUyXaDcCqALb
 _key: '!items!2enTpUyXaDcCqALb'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 folder: kcvTVAG7Ax7g3UcQ
 img: systems/pf1/icons/skills/weapon_12.jpg
 name: Harvester
@@ -11,7 +11,6 @@ system:
       ability:
         attack: _default
         critMult: 4
-        damage: _default
       actionType: mwak
       activation:
         type: attack
@@ -19,7 +18,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(2, 8, @size)
+          - formula: sizeRoll(2, 8, @item.size, 5)
             types:
               - slashing
       duration:
@@ -48,11 +47,11 @@ system:
       of 5 and 50 hit points.</p><p>A harvester is a Large siege engine.</p>
   hardness: 5
   hp:
-    base: 50
+    base: 25
   material:
     base:
       value: steel
-  price: 800
+  price: 400
   size: lg
   sources:
     - id: PZO9276
