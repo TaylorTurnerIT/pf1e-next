@@ -2431,7 +2431,7 @@ export class ActorPF extends ActorBasePF {
       actions = [
         new pf1.components.ItemAction({
           ...foundry.utils.deepClone(atkData),
-          name: game.i18n.localize("PF1.Rolls.Action.Plain"),
+          name: game.i18n.localize("PF1.Undefined"),
         }),
         ...parsedCombatManeuvers,
       ];

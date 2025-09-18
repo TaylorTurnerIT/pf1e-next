@@ -1697,8 +1697,6 @@
       "SeeInDarkness": "See in darkness"
     },
 
-    "Undefined": "Undefined",
-
     "Error": {
       "NoActorPermission": "You are not authorized to control this actor",
       "NoActorPermissionAlt": "You are not authorized to control actor \"{name}\"",
@@ -1772,6 +1770,8 @@
     "SourceNote": "Source: {source}",
 
     "NonApplicable": "N/A",
+    "Undefined": "Undefined",
+    "None": "None",
 
     "SkillTypeAdventure": "Adventure",
     "SkillTypeBackground": "Background",
@@ -2435,7 +2435,6 @@
     "Features": "Features",
     "Languages": "Languages",
     "NegativeLevels": "Negative Levels",
-    "None": "None",
     "Notes": "Notes",
     "Operator": "Operator",
     "Quadruped": "Quadruped",
@@ -2714,8 +2713,7 @@
     "StartingAttack": "Starting Attack",
     "Rolls": {
       "Action": {
-        "Label": "Action",
-        "Plain": "Plain"
+        "Label": "Action"
       },
       "Check": {
         "Label": "Check",
