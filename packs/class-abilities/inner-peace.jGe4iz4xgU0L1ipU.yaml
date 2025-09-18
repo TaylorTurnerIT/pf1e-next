@@ -1,7 +1,7 @@
 _id: jGe4iz4xgU0L1ipU
 _key: '!items!jGe4iz4xgU0L1ipU'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Inner Peace
 system:
@@ -27,10 +27,14 @@ system:
       fashion. The cavalier can use this ability one additional time per day at
       12th level and every four levels thereafter (to a maximum of four times
       per day at 20th level).</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
+  tag: innerPeace
   tags:
     - Order Ability
-  tag: innerPeace
+    - Order of the Blue Rose
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

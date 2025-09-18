@@ -1,7 +1,7 @@
 _id: Cy0itvjd9zV8Yl2t
 _key: '!items!Cy0itvjd9zV8Yl2t'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Shield of Blades (CAV)
 system:
@@ -19,7 +19,11 @@ system:
       action, as an immediate action, the cavalier can attempt to deflect an
       attack by making an attack roll opposed by the attacker's original attack
       roll. If successful, the attack is deflected and deals no damage.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Blue Rose
 type: feat

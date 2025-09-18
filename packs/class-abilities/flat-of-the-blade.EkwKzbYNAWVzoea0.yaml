@@ -1,7 +1,7 @@
 _id: EkwKzbYNAWVzoea0
 _key: '!items!EkwKzbYNAWVzoea0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Flat of the Blade
 system:
@@ -20,7 +20,11 @@ system:
       must attempt to subdue his target without killing it; dealing lethal
       damage after using this ability, or allowing his allies to kill the
       target, is considered a violation of his edicts.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Blue Rose
 type: feat
