@@ -1,9 +1,12 @@
 import { CompendiumBrowser } from "./compendium-browser.mjs";
-import { PackFilter } from "./filters/common.mjs";
-import * as creatureFilters from "./filters/creature.mjs";
+import * as filters from "./filters/_module.mjs";
 
 export class CreatureBrowser extends CompendiumBrowser {
   static documentName = "Actor";
   static typeName = "PF1.Creatures";
-  static filterClasses = [PackFilter, creatureFilters.ActorTypeFilter, creatureFilters.CreatureCRFilter];
+  static filterClasses = [
+    filters.common.PackFilter,
+    filters.creature.ActorTypeFilter,
+    filters.creature.CreatureCRFilter,
+  ];
 }

@@ -1,4 +1,4 @@
-import { BOOLEAN_OPERATOR, CheckboxFilter } from "./checkbox.mjs";
+import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
 
 /**
  * Simplification of {@link pf1.registry.Source} Registry entry for {@link SourceFilter} with added data.
@@ -24,34 +24,6 @@ class SourceEntry {
     this.id = id;
     this.label = label || id;
   }
-}
-
-export class PackFilter extends CheckboxFilter {
-  static label = "PF1.Compendium";
-  static indexField = "__pack";
-
-  /** @override */
-  prepareChoices() {
-    const entries = this.compendiumBrowser?.entries.contents;
-
-    const usedPacks = this.compendiumBrowser?.packs
-      ?.filter((pack) => entries.some((entry) => entry.__pack === pack.collection))
-      .map((pack) => {
-        const label = pack.metadata.label;
-        return { key: pack.collection, label: game.i18n.has(label) ? game.i18n.localize(label) : label };
-      });
-
-    const collator = pf1.utils.i18n.sortCollator;
-
-    this.choices = new foundry.utils.Collection(
-      usedPacks.sort((a, b) => collator.compare(a.label, b.label)).map((pack) => [pack.key, pack])
-    );
-  }
-}
-
-export class TagFilter extends CheckboxFilter {
-  static label = "PF1.Tags";
-  static indexField = "system.tags";
 }
 
 export class SourceFilter extends CheckboxFilter {

@@ -1,19 +1,18 @@
 import { CompendiumBrowser } from "./compendium-browser.mjs";
-import * as commonFilters from "./filters/common.mjs";
-import * as classFilters from "./filters/class.mjs";
+import * as filters from "./filters/_module.mjs";
 
 export class ClassBrowser extends CompendiumBrowser {
   static typeName = "PF1.Classes";
   static filterClasses = [
-    commonFilters.PackFilter,
-    classFilters.ClassTypeFilter,
-    classFilters.ClassHitDieFilter,
-    classFilters.ClassBaseAttackBonusFilter,
-    classFilters.ClassSkillPointsFilter,
-    classFilters.ClassFortitudeFilter,
-    classFilters.ClassReflexFilter,
-    classFilters.ClassWillFilter,
-    commonFilters.SourceFilter,
-    commonFilters.TagFilter,
+    filters.common.PackFilter,
+    filters.class.ClassTypeFilter,
+    filters.class.ClassHitDieFilter,
+    filters.class.ClassBaseAttackBonusFilter,
+    filters.class.ClassSkillPointsFilter,
+    filters.class.ClassFortitudeFilter,
+    filters.class.ClassReflexFilter,
+    filters.class.ClassWillFilter,
+    filters.common.SourceFilter,
+    filters.common.TagFilter,
   ];
 }

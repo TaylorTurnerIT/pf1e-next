@@ -1,6 +1,5 @@
 import { CompendiumBrowser } from "./compendium-browser.mjs";
-import * as commonFilters from "./filters/common.mjs";
-import * as spellFilter from "./filters/spell.mjs";
+import * as filters from "./filters/_module.mjs";
 
 export class SpellBrowser extends CompendiumBrowser {
   static typeName = "PF1.Spells";
@@ -8,17 +7,17 @@ export class SpellBrowser extends CompendiumBrowser {
   static types = ["spell"];
 
   static filterClasses = [
-    commonFilters.PackFilter,
-    spellFilter.SpellSchoolFilter,
-    spellFilter.SpellSubschoolFilter,
-    spellFilter.SpellDescriptorFilter,
-    spellFilter.SpellLearnedByClassFilter,
-    spellFilter.SpellLearnedByDomainFilter,
-    spellFilter.SpellLearnedBySubdomainFilter,
-    spellFilter.SpellLearnedByBloodlineFilter,
-    spellFilter.SpellLevelFilter,
-    commonFilters.SourceFilter,
-    commonFilters.TagFilter,
+    filters.common.PackFilter,
+    filters.spell.SpellSchoolFilter,
+    filters.spell.SpellSubschoolFilter,
+    filters.spell.SpellDescriptorFilter,
+    filters.spell.SpellLearnedByClassFilter,
+    filters.spell.SpellLearnedByDomainFilter,
+    filters.spell.SpellLearnedBySubdomainFilter,
+    filters.spell.SpellLearnedByBloodlineFilter,
+    filters.spell.SpellLevelFilter,
+    filters.common.SourceFilter,
+    filters.common.TagFilter,
   ];
 
   static sortOrders = {

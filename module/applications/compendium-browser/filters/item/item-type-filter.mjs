@@ -1,0 +1,21 @@
+import { CheckboxFilter } from "../checkbox.mjs";
+
+export class ItemTypeFilter extends CheckboxFilter {
+  static label = "PF1.Type";
+  static indexField = "type";
+  static types = ["weapon", "equipment", "consumable", "container", "loot", "implant"];
+
+  /** @inheritDoc */
+  prepareChoices() {
+    this.choices = new foundry.utils.Collection(
+      [
+        { key: "weapon", label: game.i18n.localize("TYPES.Item.weapon") },
+        { key: "equipment", label: game.i18n.localize("TYPES.Item.equipment") },
+        { key: "consumable", label: game.i18n.localize("TYPES.Item.consumable") },
+        { key: "container", label: game.i18n.localize("TYPES.Item.container") },
+        { key: "loot", label: game.i18n.localize("PF1.Misc") },
+        { key: "implant", label: game.i18n.localize("TYPES.Item.implant") },
+      ].map((choice) => [choice.key, choice])
+    );
+  }
+}

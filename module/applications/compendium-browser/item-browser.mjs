@@ -1,25 +1,24 @@
 import { CompendiumBrowser } from "./compendium-browser.mjs";
-import * as itemFilters from "./filters/item.mjs";
-import * as commonFilters from "./filters/common.mjs";
+import * as filters from "./filters/_module.mjs";
 
 export class ItemBrowser extends CompendiumBrowser {
   static typeName = "PF1.Items";
   static filterClasses = [
-    commonFilters.PackFilter,
-    itemFilters.ItemTypeFilter,
-    itemFilters.WeaponTypeFilter,
-    itemFilters.WeaponSubtypeFilter,
-    itemFilters.WeaponPropertyFilter,
-    itemFilters.WeaponGroupFilter,
-    itemFilters.EquipmentTypeFilter,
-    itemFilters.EquipmentSubtypeFilter,
-    itemFilters.ItemSlotFilter,
-    itemFilters.ConsumableTypeFilter,
-    itemFilters.MiscItemTypeFilter,
-    itemFilters.ItemPriceFilter,
-    itemFilters.ItemCasterLevelFilter,
-    commonFilters.SourceFilter,
-    commonFilters.TagFilter,
+    filters.common.PackFilter,
+    filters.item.ItemTypeFilter,
+    filters.item.WeaponTypeFilter,
+    filters.item.WeaponSubtypeFilter,
+    filters.item.WeaponPropertyFilter,
+    filters.item.WeaponGroupFilter,
+    filters.item.EquipmentTypeFilter,
+    filters.item.EquipmentSubtypeFilter,
+    filters.item.ItemSlotFilter,
+    filters.item.ConsumableTypeFilter,
+    filters.item.MiscItemTypeFilter,
+    filters.item.ItemPriceFilter,
+    filters.item.ItemCasterLevelFilter,
+    filters.common.SourceFilter,
+    filters.common.TagFilter,
   ];
 
   static sortOrders = {

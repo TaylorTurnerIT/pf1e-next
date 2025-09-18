@@ -1,4 +1,4 @@
-import { CheckboxFilter } from "./checkbox.mjs";
+import { CheckboxFilter } from "../checkbox.mjs";
 
 export class BuffTypeFilter extends CheckboxFilter {
   static label = "PF1.Type";

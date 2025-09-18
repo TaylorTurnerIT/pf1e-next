@@ -1,14 +1,13 @@
 import { CompendiumBrowser } from "./compendium-browser.mjs";
-import * as commonFilters from "./filters/common.mjs";
-import * as buffFilters from "./filters/buff.mjs";
+import * as filters from "./filters/_module.mjs";
 
 export class BuffBrowser extends CompendiumBrowser {
   static documentName = "Item";
   static typeName = "PF1.Buffs";
   static filterClasses = [
-    commonFilters.PackFilter,
-    buffFilters.BuffTypeFilter,
-    commonFilters.SourceFilter,
-    commonFilters.TagFilter,
+    filters.common.PackFilter,
+    filters.buff.BuffTypeFilter,
+    filters.common.SourceFilter,
+    filters.common.TagFilter,
   ];
 }
