@@ -1,7 +1,7 @@
 _id: 1UaKOr0pJtiV6wle
 _key: '!items!1UaKOr0pJtiV6wle'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Command the Meek
 system:
@@ -22,7 +22,11 @@ system:
       tactician, greater tactician, or mighty tactician, the duration doubles
       for any creatures that have no more than half the cavalier’s Hit Dice or
       that have the shaken condition when she activates the ability.</p>
+  sources:
+    - id: PZO1138
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Asp
 type: feat

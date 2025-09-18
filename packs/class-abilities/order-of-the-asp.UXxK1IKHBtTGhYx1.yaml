@@ -13,28 +13,39 @@ system:
   classSkills:
     - klo
     - slt
+  contextNotes:
+    - target: skill.klo
+      text: >-
+        +[[max(1, floor(@class.level / 2)]] if her patron or organization is
+        involved.
   description:
     value: >-
       <p>Cavaliers belonging to the order of the asp belong to a cutthroat group
       where ruthless pragmatism and underhanded dealing are the keys to moving
       up the chain of command. They tend to be brutal, self-centered leaders who
-      reap confidence from their subordinates’ misery.<p><b>Edicts:</b> An order
-      of the asp cavalier must endeavor to enhance her prestige, wealth, and
-      power, as well as that of her patrons. She must endeavor to maximize her
-      profits and efficiency, directing hirelings and even sacrificing them when
-      doing so would further her goals and make her appear exceptional by
-      comparison.<p><b>Challenge:</b> Whenever an order of the asp cavalier
-      issues a challenge, she receives a +1 morale bonus on attack and damage
-      rolls made against the target of the challenge so long as it is entangled,
-      exhausted, fatigued, flanked, nauseated, prone, shaken, staggered, or
-      denied its Dexterity bonus to AC. This bonus increases by 1 for every 4
-      levels the cavalier has.<p><b>Skills:</b> An order of the asp cavalier
-      adds Knowledge (local) and Sleight of Hand to her list of class skills.
-      The cavalier gains a bonus on Knowledge (local) checks equal to half her
-      cavalier level (minimum +1) as long as the check involves her patrons or
-      organization. She also reduces her armor check penalty when using Sleight
-      of Hand by an amount equal to half her cavalier level (to a minimum of
-      0).</p>
+      reap confidence from their subordinates’
+      misery.</p><p><strong>Edicts:</strong> An order of the asp cavalier must
+      endeavor to enhance her prestige, wealth, and power, as well as that of
+      her patrons. She must endeavor to maximize her profits and efficiency,
+      directing hirelings and even sacrificing them when doing so would further
+      her goals and make her appear exceptional by
+      comparison.</p><p><strong>Challenge:</strong> Whenever an order of the asp
+      cavalier issues a challenge, she receives a +1 morale bonus on attack and
+      damage rolls made against the target of the challenge so long as it is
+      entangled, exhausted, fatigued, flanked, nauseated, prone, shaken,
+      staggered, or denied its Dexterity bonus to AC. This bonus increases by 1
+      for every 4 levels the cavalier has.</p><p><strong>Skills:</strong> An
+      order of the asp cavalier adds Knowledge (local) and Sleight of Hand to
+      her list of class skills. The cavalier gains a bonus on Knowledge (local)
+      checks equal to half her cavalier level (minimum +1) as long as the check
+      involves her patrons or organization. She also reduces her armor check
+      penalty when using Sleight of Hand by an amount equal to half her cavalier
+      level (to a minimum of 0).</p><h3>Order Abilities</h3><p>An order of the
+      asp cavalier gains the following
+      abilities.</p><p>@Embed[Compendium.pf1.class-abilities.Item.xc0BkSmozyJyvvZz
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.1UaKOr0pJtiV6wle
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.56v3waDA0ML7XC2v
+      inline=true]</p>
   sources:
     - id: PZO1138
       pages: '34'

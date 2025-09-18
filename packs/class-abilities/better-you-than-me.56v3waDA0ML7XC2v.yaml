@@ -1,7 +1,7 @@
 _id: 56v3waDA0ML7XC2v
 _key: '!items!56v3waDA0ML7XC2v'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.347'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Better You Than me
 system:
@@ -31,7 +31,11 @@ system:
       natural 1, the ally takes all of the damage, including any associated
       effects (bleed, poison, etc.). An ally can purposefully fail this saving
       throw, but cannot purposefully roll a natural 1.</p>
+  sources:
+    - id: PZO1138
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Asp
 type: feat
