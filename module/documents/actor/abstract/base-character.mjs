@@ -1485,9 +1485,12 @@ export class BaseCharacterPF extends ActorPF {
        * @returns {ParsedResistanceEntry | undefined} - Returns the existing entry if found, otherwise undefined
        */
       const existsInGroup = (entry) => {
-        return entries.find(
-          (e) => e.types.length === entry.types.length && e.types.every((t) => entry.types.includes(t))
-        );
+        return entries.find((e) => {
+          e.types ??= [];
+          entry.types ??= [];
+          if (e.types.length !== entry.types.length) return false;
+          return e.types.every((t) => entry.types.includes(t));
+        });
       };
 
       /**

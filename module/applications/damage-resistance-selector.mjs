@@ -96,6 +96,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
      */
     this.originalEntries = resistances;
     this.entries = resistances.map((e) => {
+      e.types ??= [];
       e.names = e.types.map((t) => ({ label: damages[t] || t, custom: !damages[t] }));
       return e;
     });
