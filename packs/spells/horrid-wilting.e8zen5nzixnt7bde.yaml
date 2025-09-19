@@ -1,7 +1,7 @@
 _id: e8zen5nzixnt7bde
 _key: '!items!e8zen5nzixnt7bde'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Horrid Wilting
@@ -42,8 +42,8 @@ system:
             types:
               - untyped
       description: >-
-        <p>Damage to Water Elementals & Plant Creatures.</p><p><em>Note: This
-        action does not cast the spell.</em></p>
+        <p>Damage to Water Elementals &amp; Plant Creatures.</p><p><em>Note:
+        This action does not cast the spell.</em></p>
       duration:
         units: inst
       name: Alternate Damage
