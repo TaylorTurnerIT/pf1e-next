@@ -1,7 +1,7 @@
 _id: 2lRwNJn8KGLWurZd
 _key: '!tables!2lRwNJn8KGLWurZd'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: <p>AVERAGE VALUE 100 GP</p>
 displayRoll: true
 formula: 1d100

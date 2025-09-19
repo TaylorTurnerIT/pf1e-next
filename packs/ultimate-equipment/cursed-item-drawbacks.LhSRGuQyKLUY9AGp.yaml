@@ -1,7 +1,7 @@
 _id: LhSRGuQyKLUY9AGp
 _key: '!tables!LhSRGuQyKLUY9AGp'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: >-
   <p>Items with drawbacks are usually still beneficial to the possessor, but
   carry some negative aspect. Although sometimes drawbacks occur only when the
@@ -31,7 +31,6 @@ results:
     _key: '!tables.results!LhSRGuQyKLUY9AGp.WUxUWvA7PCK4JzXg'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: >-
       Character either shrinks 6 inches (01-50, on d%) or grows that much taller
@@ -194,7 +193,6 @@ results:
     _key: '!tables.results!LhSRGuQyKLUY9AGp.dpGYLDC00pQB7dky'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: >-
       Character must attack nearest creature (5% chance [01-05, on d%] [[1d100]]
@@ -332,7 +330,6 @@ results:
     _key: '!tables.results!LhSRGuQyKLUY9AGp.TZwXlel7GNent1Uo'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: >-
       Character is polymorphed into a specific creature (5% chance [01-05, on

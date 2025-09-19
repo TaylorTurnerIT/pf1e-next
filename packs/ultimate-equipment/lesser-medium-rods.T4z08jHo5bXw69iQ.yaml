@@ -1,7 +1,7 @@
 _id: T4z08jHo5bXw69iQ
 _key: '!tables!T4z08jHo5bXw69iQ'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -125,7 +125,6 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.yJjXgqeAeZjD3g61'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Minor
     range:
@@ -137,7 +136,6 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.dP7dJfacO2f6LTFw'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Minor
     range:
@@ -149,7 +147,6 @@ results:
     _key: '!tables.results!T4z08jHo5bXw69iQ.x2ivfOqploTlglmA'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Normal
     range:

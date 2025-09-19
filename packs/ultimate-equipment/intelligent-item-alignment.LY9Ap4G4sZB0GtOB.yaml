@@ -1,7 +1,7 @@
 _id: LY9Ap4G4sZB0GtOB
 _key: '!tables!LY9Ap4G4sZB0GtOB'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.6E58TkJRez5rw5VS'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Chaotic Good
     range:
@@ -24,7 +23,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.Kv9lj994koPAsRe2'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Chaotic Neutral
     range:
@@ -36,7 +34,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.ov8kxIgAq8tnIdFe'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Chaotic Evil
     range:
@@ -48,7 +45,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.D8NBVeyzJpop9xJo'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Neutral Evil
     range:
@@ -60,7 +56,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.steearRtw8kCJXsc'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Lawful Evil
     range:
@@ -72,7 +67,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.ePtwwT5YGDDjmIii'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Lawful Good
     range:
@@ -84,7 +78,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.lV9DCWa6hGwX2y1F'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Lawful Neutral
     range:
@@ -96,7 +89,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.XO1tYs4MJa4SB2hk'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Neutral Good
     range:
@@ -108,7 +100,6 @@ results:
     _key: '!tables.results!LY9Ap4G4sZB0GtOB.X7iVM9hOBgnzutte'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Neutral
     range:

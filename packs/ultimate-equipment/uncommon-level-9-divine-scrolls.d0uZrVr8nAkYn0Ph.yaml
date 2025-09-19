@@ -1,7 +1,7 @@
 _id: d0uZrVr8nAkYn0Ph
 _key: '!tables!d0uZrVr8nAkYn0Ph'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -13,7 +13,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 9 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.1mi4y3g4n8adtfl3]
     range:

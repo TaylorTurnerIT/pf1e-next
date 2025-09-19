@@ -1,7 +1,7 @@
 _id: i25Wu61kmajuCMk4
 _key: '!tables!i25Wu61kmajuCMk4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -229,7 +229,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>GM's choice</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Other light armor
     range:
@@ -242,7 +241,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>GM's choice</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Other medium armor
     range:
@@ -255,7 +253,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>GM's choice</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Other heavy armor
     range:
@@ -268,7 +265,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>GM's choice</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Other shield
     range:

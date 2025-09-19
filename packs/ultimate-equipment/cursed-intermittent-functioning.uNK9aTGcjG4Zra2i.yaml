@@ -1,7 +1,7 @@
 _id: uNK9aTGcjG4Zra2i
 _key: '!tables!uNK9aTGcjG4Zra2i'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: >-
   <p>The three varieties of intermittent functioning items all function
   perfectly as intended - at least some of the time. The three varieties are
@@ -19,7 +19,6 @@ results:
     description: >-
       <p>Each time the item is activated, there is a 5% chance (01–05 on d%)
       [[1d100]] that it does not function.</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Unreliable
     range:
@@ -31,7 +30,6 @@ results:
     _key: '!tables.results!uNK9aTGcjG4Zra2i.F3H6YlvEHYp80y0y'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 'Dependent on:'
     range:
@@ -59,7 +57,6 @@ results:
       <p>An uncontrolled item occasionally activates at random times. Roll d%
       every day. On a result of 01–05, the item activates at some random point
       during that day. [[1d100]]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Uncontrolled
     range:
@@ -71,7 +68,6 @@ results:
     _key: '!tables.results!uNK9aTGcjG4Zra2i.uI5TzDAj2ErvyFJp'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 'Choose One:'
     range:

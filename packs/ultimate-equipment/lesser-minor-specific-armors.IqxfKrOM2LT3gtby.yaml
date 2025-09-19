@@ -1,7 +1,7 @@
 _id: IqxfKrOM2LT3gtby
 _key: '!tables!IqxfKrOM2LT3gtby'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!IqxfKrOM2LT3gtby.TQp5OecQHGOf7k9q'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Mithral Shirt
     range:
@@ -25,7 +24,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.U98fydVBEWj3CRFC]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Masterwork armor or nonmagical armor made with special material
     range:

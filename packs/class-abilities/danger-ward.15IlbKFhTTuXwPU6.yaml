@@ -1,7 +1,7 @@
 _id: 15IlbKFhTTuXwPU6
 _key: '!items!15IlbKFhTTuXwPU6'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Danger Ward
 system:
@@ -38,9 +38,9 @@ system:
       worse. He can use this ability up to three times per day, once for each
       type of saving throw.</p>
   subType: classFeat
+  tag: dangerWard
   tags:
     - Order Ability
-  tag: dangerWard
   uses:
     maxFormula: '3'
     per: day

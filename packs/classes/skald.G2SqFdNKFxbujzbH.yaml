@@ -1,11 +1,10 @@
 _id: G2SqFdNKFxbujzbH
 _key: '!items!G2SqFdNKFxbujzbH'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/drum.jpg
 name: Skald
 system:
-  alignment: ''
   armorProf:
     - lgt
     - med
@@ -15,7 +14,6 @@ system:
     ability: cha
     cantrips: true
     domain: 0
-    offset: null
     progression: med
     spells: arcane
     type: spontaneous
@@ -50,7 +48,6 @@ system:
     - spl
     - swm
     - umd
-  customHD: ''
   description:
     instructions: >-
       <p>Add Perform (oratory, percussion, sing, string, and wind) skills to
@@ -68,14 +65,6 @@ system:
       he’s useful as a healer and scholar, less versatile but more durable than
       a bard.</p><p><strong>Parent Classes</strong>: <em>Barbarian</em> and
       <em>bard</em>.</p>
-  fc:
-    alt:
-      notes: ''
-      value: null
-    hp:
-      value: null
-    skill:
-      value: null
   hd: 8
   level: 1
   links:

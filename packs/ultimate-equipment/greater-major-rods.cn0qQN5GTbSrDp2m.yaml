@@ -1,7 +1,7 @@
 _id: cn0qQN5GTbSrDp2m
 _key: '!tables!cn0qQN5GTbSrDp2m'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -181,7 +181,6 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.uudN8kl73G8OCCBx'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Normal
     range:
@@ -193,7 +192,6 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.wa3fuypvOr6NBDxo'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Greater
     range:
@@ -205,7 +203,6 @@ results:
     _key: '!tables.results!cn0qQN5GTbSrDp2m.mB7bKfDExUrzqTlN'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Greater
     range:

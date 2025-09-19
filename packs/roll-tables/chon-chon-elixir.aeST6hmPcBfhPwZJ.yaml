@@ -1,7 +1,7 @@
 _id: aeST6hmPcBfhPwZJ
 _key: '!tables!aeST6hmPcBfhPwZJ'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 description: >-
   <p>Roll Table for @UUID[Compendium.pf1.items.Item.BuvHkpAGmJsyuySn]{Chon Chon
   Elixir}</p>
@@ -16,7 +16,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.KfEsj55dNGXkRn0S'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 1 Minute
     range:
@@ -28,7 +27,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.AWUHagdtNIKRVyQx'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '[[1d10]] minutes'
     range:
@@ -40,7 +38,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.NItDDDJHRK2bm8Dj'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '[[6d10]] minutes'
     range:
@@ -52,7 +49,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.mJCUNeJ4EiqgW9Ws'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 1 hour
     range:
@@ -64,7 +60,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.9LEHy5aQRerALzgm'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '[[1d10]] hours'
     range:
@@ -76,7 +71,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.cabBND3gKrNCnNyZ'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '[[6d10]] hours'
     range:
@@ -88,7 +82,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.4alWHdJCYaqVQCkn'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 1 day
     range:
@@ -100,7 +93,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.gZvNHM8faoMhdULK'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '[[1d6]] days'
     range:
@@ -112,7 +104,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.sJjvvCdtBD0pFMkl'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 1 week
     range:
@@ -124,7 +115,6 @@ results:
     _key: '!tables.results!aeST6hmPcBfhPwZJ.pVG4eJdvqF7XVzhT'
     _stats:
       coreVersion: '13.347'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Permanent
     range:

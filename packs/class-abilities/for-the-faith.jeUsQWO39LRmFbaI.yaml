@@ -1,7 +1,7 @@
 _id: jeUsQWO39LRmFbaI
 _key: '!items!jeUsQWO39LRmFbaI'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: For the Faith
 system:
@@ -27,9 +27,9 @@ system:
       this ability once per day, plus one additional time per day at 12th level
       and every four levels thereafter.</p>
   subType: classFeat
+  tag: forTheFaith
   tags:
     - Order Ability
-  tag: forTheFaith
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

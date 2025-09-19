@@ -1,7 +1,7 @@
 _id: 9S1QROgEy3ZyQlhX
 _key: '!items!9S1QROgEy3ZyQlhX'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Cut the Corruption
 system:
@@ -33,9 +33,9 @@ system:
       additional damage granted by the <em>bane</em> weapon special ability. At
       16th level, the cavalier can use this ability a second time each day.</p>
   subType: classFeat
+  tag: cutTheCorruption
   tags:
     - Order Ability
-  tag: cutTheCorruption
   uses:
     maxFormula: floor(@class.unlevel / 8)
     per: day

@@ -1,7 +1,7 @@
 _id: RdxNHFjg9vhXma5p
 _key: '!tables!RdxNHFjg9vhXma5p'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -66,7 +66,6 @@ results:
       Physical Might +4 (Dex &amp;
       Con)}</p><p>@UUID[Compendium.pf1.items.Item.bOySfOOLWNtGZFDb]{Belt of
       Physical Might +4 (Str &amp; Con)}</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Belt of Physical Might +4
     range:

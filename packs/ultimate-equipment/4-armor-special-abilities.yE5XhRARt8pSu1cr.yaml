@@ -1,7 +1,7 @@
 _id: yE5XhRARt8pSu1cr
 _key: '!tables!yE5XhRARt8pSu1cr'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -67,7 +67,6 @@ results:
     _key: '!tables.results!yE5XhRARt8pSu1cr.XoAUKMgPNZ0Jzwh2'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Spell Resistance (17)
     range:

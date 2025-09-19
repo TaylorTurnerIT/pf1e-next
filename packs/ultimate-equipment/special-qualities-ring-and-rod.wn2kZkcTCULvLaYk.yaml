@@ -1,7 +1,7 @@
 _id: wn2kZkcTCULvLaYk
 _key: '!tables!wn2kZkcTCULvLaYk'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!wn2kZkcTCULvLaYk.aH5TeEaRwqCd2Nhg'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Item is intelligent
     range:
@@ -24,7 +23,6 @@ results:
     _key: '!tables.results!wn2kZkcTCULvLaYk.W1HMUnFYNRuABCHp'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Something provides clue to function
     range:
@@ -36,7 +34,6 @@ results:
     _key: '!tables.results!wn2kZkcTCULvLaYk.iRtxZ0WWq3Y9M3Ff'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: No indication of special quality
     range:

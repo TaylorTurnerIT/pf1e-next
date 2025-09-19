@@ -1,7 +1,7 @@
 _id: A7az8TWRyRWLojVE
 _key: '!tables!A7az8TWRyRWLojVE'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -62,9 +62,7 @@ results:
       coreVersion: '13.346'
     description: <p>Level 3 Arcane</p>
     img: icons/svg/d20-black.svg
-    name: >-
-      Scroll of
-      @Compendium[pf1.spells.6kmkxepwgsbta6ui]
+    name: Scroll of @Compendium[pf1.spells.6kmkxepwgsbta6ui]
     range:
       - 13
       - 15

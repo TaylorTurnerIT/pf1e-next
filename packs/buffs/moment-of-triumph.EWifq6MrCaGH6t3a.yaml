@@ -1,7 +1,7 @@
 _id: EWifq6MrCaGH6t3a
 _key: '!items!EWifq6MrCaGH6t3a'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: lacW0cStFUR5cp5M
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Moment of Triumph
@@ -36,8 +36,8 @@ system:
       text: Any critical threat is automatically confirmed.
   description:
     value: >-
-      <p>Adds Charisma modifier on all ability checks, attack rolls, damage rolls, saving
-      throws, and skill checks and AC as per
+      <p>Adds Charisma modifier on all ability checks, attack rolls, damage
+      rolls, saving throws, and skill checks and AC as per
       @UUID[Compendium.pf1.class-abilities.Item.Js2wvAGSZ1VqO7S1].</p>
   duration:
     end: initiative

@@ -1,11 +1,10 @@
 _id: JcaqlAawhf14q1lq
 _key: '!items!JcaqlAawhf14q1lq'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/potions/grand-yellow.jpg
 name: Alchemist
 system:
-  alignment: ''
   armorProf:
     - lgt
   bab: med
@@ -13,7 +12,6 @@ system:
     ability: int
     cantrips: false
     domain: 0
-    offset: null
     progression: med
     spells: alchemy
     type: prepared
@@ -33,7 +31,6 @@ system:
     - spl
     - sur
     - umd
-  customHD: ''
   description:
     value: >-
       <p>Whether secreted away in a smoky basement laboratory or gleefully
@@ -55,14 +52,6 @@ system:
       and methods for their use. These traits, while making him a liability and
       risk for most civilized organizations and institutions of higher learning,
       seem to fit quite well with most adventuring groups.</p>
-  fc:
-    alt:
-      notes: ''
-      value: null
-    hp:
-      value: null
-    skill:
-      value: null
   hd: 8
   level: 1
   links:

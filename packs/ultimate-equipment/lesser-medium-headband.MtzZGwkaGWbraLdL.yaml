@@ -1,7 +1,7 @@
 _id: MtzZGwkaGWbraLdL
 _key: '!tables!MtzZGwkaGWbraLdL'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -36,7 +36,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@UUID[Compendium.pf1.items.Item.yXnu3THLQRFvG9Ow]</p><p>@UUID[Compendium.pf1.items.Item.WTGZpsYyhX57kXDe]</p><p>@UUID[Compendium.pf1.items.Item.zO3g8QVOWUP8NWCX]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Headband of Mental Prowess +2
     range:

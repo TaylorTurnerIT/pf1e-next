@@ -1,7 +1,7 @@
 _id: U98fydVBEWj3CRFC
 _key: '!tables!U98fydVBEWj3CRFC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!U98fydVBEWj3CRFC.UbbKbqz4PojIJ6i7'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Standard Material
     range:
@@ -24,7 +23,6 @@ results:
     _key: '!tables.results!U98fydVBEWj3CRFC.X5Axo5wn7h43j9Qe'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Made of a special material
     range:

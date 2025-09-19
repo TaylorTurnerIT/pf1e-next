@@ -1,7 +1,7 @@
 _id: zJ3iW30IzIVL55TJ
 _key: '!tables!zJ3iW30IzIVL55TJ'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -79,7 +79,6 @@ results:
     _key: '!tables.results!zJ3iW30IzIVL55TJ.FSOPETflaailhejh'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Trap-Stealer’s Rod
     range:
@@ -191,7 +190,6 @@ results:
     _key: '!tables.results!zJ3iW30IzIVL55TJ.CWyLB5XViQRxMTub'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Minor
     range:

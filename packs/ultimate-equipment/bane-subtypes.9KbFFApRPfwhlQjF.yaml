@@ -1,7 +1,7 @@
 _id: 9KbFFApRPfwhlQjF
 _key: '!tables!9KbFFApRPfwhlQjF'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -100,7 +100,6 @@ results:
     _key: '!tables.results!9KbFFApRPfwhlQjF.mltIgLNuWfVCWxxl'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 'Bane: Outsider (Pick one subtype)'
     range:
@@ -145,7 +144,6 @@ results:
     _key: '!tables.results!9KbFFApRPfwhlQjF.8t9O1H6ZZkjIHfuL'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: 'Bane: Humanoid (pick one subtype)'
     range:

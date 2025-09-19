@@ -1,7 +1,7 @@
 _id: kFORBvFtu79fYVvA
 _key: '!tables!kFORBvFtu79fYVvA'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -36,7 +36,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@UUID[Compendium.pf1.items.Item.PB4ABBOPG7l7gHe7]</p><p>@UUID[Compendium.pf1.items.Item.zoIfE9UeE65t9T4n]</p><p>@UUID[Compendium.pf1.items.Item.b24bvd97p3za8KiO]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Belt of Physical Might +2
     range:

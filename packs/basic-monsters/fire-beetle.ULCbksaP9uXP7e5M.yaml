@@ -13,7 +13,6 @@ items:
     name: Vermin
     system:
       bab: med
-      ci: []
       description:
         value: >-
           <p>This type includes insects, arachnids, other arthropods, worms, and
@@ -60,10 +59,6 @@ items:
           <li>Vermin breathe, eat, and sleep.</li>
 
           </ul>
-      di: []
-      dr: []
-      dv: []
-      eres: []
       hd: 8
       hp: 4
       level: 1

@@ -13,7 +13,6 @@ items:
     name: Animal
     system:
       bab: med
-      ci: []
       classSkills:
         - acr
         - clm
@@ -79,10 +78,6 @@ items:
           <li>Animals breathe, eat, and sleep.</li>
 
           </ul>
-      di: []
-      dr: []
-      dv: []
-      eres: []
       hd: 8
       hp: 9
       level: 2

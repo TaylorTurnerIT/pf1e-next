@@ -1,7 +1,7 @@
 _id: 6XidHLbnjyQjICL4
 _key: '!items!6XidHLbnjyQjICL4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Spiritual Shield
 system:
@@ -25,9 +25,9 @@ system:
       his Charisma modifier to his AC against that attack. The cavalier must
       decide to use this ability before the attack roll.</p>
   subType: classFeat
+  tag: spiritualShield
   tags:
     - Order Ability
-  tag: spiritualShield
   uses:
     maxFormula: '1'
     per: day

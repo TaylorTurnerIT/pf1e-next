@@ -1,7 +1,7 @@
 _id: D8W4UZx3cuuZGhqB
 _key: '!tables!D8W4UZx3cuuZGhqB'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -13,7 +13,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 9 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.pfy97qyneoa391ek]
     range:
@@ -50,7 +49,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 9 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.ursm11405zobemi3]
     range:
@@ -111,7 +109,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 9 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.n3lp01euzcdmtbw5]
     range:

@@ -1,7 +1,7 @@
 _id: dsO9UXhmgjJZQ4cw
 _key: '!tables!dsO9UXhmgjJZQ4cw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -47,7 +47,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+1, with one +1 special ability:'
     range:
@@ -61,7 +60,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+1, with two +1 special abilities:'
     range:
@@ -75,7 +73,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.TYiIMLFmg8vY5SzD]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.wKfZAs85tvd6gN0b]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+2, with one +1 special ability:'
     range:
@@ -89,7 +86,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.SRngNw1UlfWrcahB]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.XEeC6Vz3hlDl4Tn2]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+1, with one +2 special ability:'
     range:

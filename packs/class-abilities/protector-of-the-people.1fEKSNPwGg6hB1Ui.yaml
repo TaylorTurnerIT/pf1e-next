@@ -1,7 +1,7 @@
 _id: 1fEKSNPwGg6hB1Ui
 _key: '!items!1fEKSNPwGg6hB1Ui'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Protector of the People
 system:
@@ -27,9 +27,9 @@ system:
       requirements. The cavalier can use this ability once per day, plus one
       additional time per day at 12th level and every 4 levels thereafter.</p>
   subType: classFeat
+  tag: protectorOfThePeople
   tags:
     - Order Ability
-  tag: protectorOfThePeople
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

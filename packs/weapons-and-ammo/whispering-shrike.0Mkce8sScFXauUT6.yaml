@@ -1,7 +1,7 @@
 _id: 0Mkce8sScFXauUT6
 _key: '!items!0Mkce8sScFXauUT6'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/swords/sword-katana.webp
 name: Whispering Shrike
@@ -22,8 +22,6 @@ system:
           default: true
           modifiers:
             - _id: CyPzJJtjkH7OOzcA
-              critical: normal
-              damageType: []
               formula: '-2'
               subTarget: allAttack
               target: attack

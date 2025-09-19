@@ -1,7 +1,7 @@
 _id: a5Hd7jgzLx85l4sC
 _key: '!items!a5Hd7jgzLx85l4sC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Rally Allies
 system:
@@ -37,9 +37,9 @@ system:
       round. The cavalier can use this ability once per day, plus one additional
       time per day at 12th level and every 4 levels thereafter.</p>
   subType: classFeat
+  tag: rallyAllies
   tags:
     - Order Ability
-  tag: rallyAllies
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

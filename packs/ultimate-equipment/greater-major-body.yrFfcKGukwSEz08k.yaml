@@ -1,7 +1,7 @@
 _id: yrFfcKGukwSEz08k
 _key: '!tables!yrFfcKGukwSEz08k'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -72,7 +72,6 @@ results:
       @UUID[Compendium.pf1.items.Item.Dt0WMY6EU7M3g6mo]</p><p>46-75:
       @UUID[Compendium.pf1.items.Item.yXDxW8hp2FgIxbdu]</p><p>76-100:
       @UUID[Compendium.pf1.items.Item.CSM3wLxqmR8qMpyT]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Robe of the Archmagi
     range:

@@ -1,11 +1,10 @@
 _id: 6GjOjO6r3R06fLwE
 _key: '!items!6GjOjO6r3R06fLwE'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Bard
 system:
-  alignment: ''
   armorProf:
     - lgt
     - shl
@@ -14,7 +13,6 @@ system:
     ability: cha
     cantrips: true
     domain: 0
-    offset: null
     progression: med
     spells: arcane
     type: spontaneous
@@ -49,7 +47,6 @@ system:
     - spl
     - ste
     - umd
-  customHD: ''
   description:
     value: >-
       <p>Untold wonders and secrets exist for those skillful enough to discover
@@ -69,14 +66,6 @@ system:
       the true strength of bards lies outside melee, where they can support
       their companions and undermine their foes without fear of interruptions to
       their performances.</p>
-  fc:
-    alt:
-      notes: ''
-      value: null
-    hp:
-      value: null
-    skill:
-      value: null
   hd: 8
   level: 1
   links:

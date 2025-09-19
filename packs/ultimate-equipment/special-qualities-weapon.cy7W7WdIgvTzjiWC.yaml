@@ -1,7 +1,7 @@
 _id: cy7W7WdIgvTzjiWC
 _key: '!tables!cy7W7WdIgvTzjiWC'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!cy7W7WdIgvTzjiWC.1WgDgvBLnTD0Dm3k'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Item sheds light
     range:
@@ -24,7 +23,6 @@ results:
     _key: '!tables.results!cy7W7WdIgvTzjiWC.WIswRke3m1qtFXFu'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Something provides clue to function
     range:
@@ -36,7 +34,6 @@ results:
     _key: '!tables.results!cy7W7WdIgvTzjiWC.0vNs08XDKdRtxcjH'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: No indication of special quality
     range:

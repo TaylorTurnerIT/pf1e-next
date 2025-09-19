@@ -1,7 +1,7 @@
 _id: 0PVubenbyMwawXb4
 _key: '!tables!0PVubenbyMwawXb4'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d99
 img: icons/svg/d20-black.svg
@@ -36,7 +36,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+4, with one +1 special ability:'
     range:
@@ -50,7 +49,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.T3CFLxbmJCKB33Fq]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.E4bXrk4chpUqf7Xe]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with one +1 special ability:'
     range:
@@ -64,7 +62,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+4, with one +2 special ability:'
     range:
@@ -78,7 +75,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with one +2 special ability:'
     range:
@@ -92,7 +88,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.YvQv6sJxSfsc3EDe]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.oTf08HGIdHbf3gQP]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with two +2 special abilities:'
     range:
@@ -106,7 +101,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.qYIEE5rBdKRQsnVt]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.z5z0iTlGLlsHonWE]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+4, with one +3 special ability:'
     range:
@@ -120,7 +114,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.qYIEE5rBdKRQsnVt]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.z5z0iTlGLlsHonWE]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with one +3 special ability:'
     range:
@@ -134,7 +127,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.yE5XhRARt8pSu1cr]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.fgCE9DTIHLAmoHaP]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+4, with one +4 special ability:'
     range:
@@ -148,7 +140,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.yE5XhRARt8pSu1cr]</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.fgCE9DTIHLAmoHaP]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with one +4 special ability:'
     range:
@@ -165,7 +156,6 @@ results:
       Armor Special
       Abilities}</p><p>@Draw[Compendium.pf1.ultimate-equipment.RollTable.IgFtgWsDBRwsJV0N]{+5
       Shield Special Abilities}</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '+5, with one +5 special ability:'
     range:

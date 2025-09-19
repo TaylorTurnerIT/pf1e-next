@@ -1,14 +1,11 @@
 _id: cV7yHt8i5YCV0ZTd
 _key: '!items!cV7yHt8i5YCV0ZTd'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_40.jpg
 name: Outsider
 system:
-  alignment: ''
   bab: high
-  casting:
-    type: ''
   classSkills:
     - blf
     - crf
@@ -16,7 +13,6 @@ system:
     - per
     - sen
     - ste
-  customHD: ''
   description:
     instructions: >-
       <p>Set up weak and strong saving throws in details tab and add 4 more
@@ -72,7 +68,6 @@ system:
       pages: '309'
   subType: racial
   tag: outsider
-  wealth: ''
   weaponProf:
     - simple
     - martial

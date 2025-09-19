@@ -19,7 +19,6 @@ items:
           operator: add
           target: mhp
           type: untypedPerm
-      ci: []
       description:
         value: >-
           <p>A construct is an animated object or artificially created
@@ -184,10 +183,6 @@ items:
           </tbody>
 
           </table>
-      di: []
-      dr: []
-      dv: []
-      eres: []
       hd: 10
       hp: 11
       level: 2

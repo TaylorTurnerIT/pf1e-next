@@ -1,7 +1,7 @@
 _id: vFm0iYrZryNMz2BY
 _key: '!tables!vFm0iYrZryNMz2BY'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -100,7 +100,6 @@ results:
     _key: '!tables.results!vFm0iYrZryNMz2BY.o7iy5Nm4jENKtyk2'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Underground
     range:

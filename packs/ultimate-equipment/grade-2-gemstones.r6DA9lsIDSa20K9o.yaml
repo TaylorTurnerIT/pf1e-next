@@ -1,7 +1,7 @@
 _id: r6DA9lsIDSa20K9o
 _key: '!tables!r6DA9lsIDSa20K9o'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: <p>LEAST SEMI-PRECIOUS STONES (CRAFT DC 12)</p>
 displayRoll: true
 formula: 1d100

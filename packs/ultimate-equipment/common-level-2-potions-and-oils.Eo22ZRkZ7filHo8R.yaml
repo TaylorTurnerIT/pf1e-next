@@ -1,7 +1,7 @@
 _id: Eo22ZRkZ7filHo8R
 _key: '!tables!Eo22ZRkZ7filHo8R'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d201
 img: icons/svg/d20-black.svg
@@ -242,9 +242,7 @@ results:
       coreVersion: '13.346'
     description: <p>Level 2</p>
     img: icons/svg/d20-black.svg
-    name: >-
-      Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag],
-      Electricity
+    name: Potion of @Compendium[pf1.spells.tkjnm3lw7ni82tag], Electricity
     range:
       - 85
       - 88

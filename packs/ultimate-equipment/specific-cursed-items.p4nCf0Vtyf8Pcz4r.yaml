@@ -1,7 +1,7 @@
 _id: p4nCf0Vtyf8Pcz4r
 _key: '!tables!p4nCf0Vtyf8Pcz4r'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -12,7 +12,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.IhF5qn8C42xzhuaV'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: '-2 Cursed Sword'
     range:
@@ -24,7 +23,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.0yIRTuvCPmXk2KkK'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Amulet of Inescapable Location
     range:
@@ -36,7 +34,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.yCu5FwD0G3Nod7tP'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Armor of Arrow Attraction
     range:
@@ -48,7 +45,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dSiM9lPvBRHnh28e'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Armor of Rage
     range:
@@ -60,7 +56,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.GKqwguK9TX8SnZUc'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Arrowbreak Bow
     range:
@@ -72,7 +67,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.T2ut7pCWypFdqHvE'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Bag Of Devouring
     range:
@@ -84,7 +78,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.QK8t7KpdylNoCmr9'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Belt Of Weakness
     range:
@@ -96,7 +89,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lcZ2Ei11d3Nl7Dbq'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Berserking Sword
     range:
@@ -108,7 +100,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.63t289ldKduVmYyK'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Biting Battleaxe
     range:
@@ -120,7 +111,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.y4RACom9OEKZCUXt'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Boots of Dancing
     range:
@@ -132,7 +122,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.9RM2QCgDLAA10ouH'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Bracers of Defenselessness
     range:
@@ -144,7 +133,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.YbgTu5DXHLSizGxu'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Broom of Animated Attack
     range:
@@ -156,7 +144,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.GRYfSUbt4f8i7eml'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Cape of Anchoring
     range:
@@ -168,7 +155,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.jPv2SvjUGLWJakgi'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Cursed Backbiter Spear
     range:
@@ -180,7 +166,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.JCNCnjDTL1W5elOT'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Crystal Hypnosis Ball
     range:
@@ -192,7 +177,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.wmIGjDDLHQUnQN3D'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Deadly Returns Throwing Axe
     range:
@@ -204,7 +188,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ckiOOmpmwsjjPBxJ'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Drums of Lethargy
     range:
@@ -216,7 +199,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.by7q15RWDUdhftZf'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Dust of Sneezing and Choking
     range:
@@ -228,7 +210,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.NpjogfuyjMlbGPCp'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Eyes of Blindness
     range:
@@ -240,7 +221,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.T13AH8QB6MblFx84'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Flask of Curses
     range:
@@ -252,7 +232,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.6LS5kc5itEAp4C2k'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Gauntlets of Fumbling
     range:
@@ -264,7 +243,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lQ4RCC8ATAnU0Ael'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Headband of Stupidity
     range:
@@ -276,7 +254,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.EJUXxlPk5wh4CvKb'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Heavy Hammer
     range:
@@ -288,7 +265,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.sibiWApxiYSftMDP'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Helm of Opposite Alignment
     range:
@@ -300,7 +276,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.bsblHzpPnYMfJTMt'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Incense of Obsession
     range:
@@ -312,7 +287,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.aC5a8qHgQ6mbR4i0'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Mace of Blood
     range:
@@ -324,7 +298,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.khVOWFqsVwCjx7j4'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Mask of Ugliness
     range:
@@ -336,7 +309,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dhZREJcyZiX8jfMF'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Medallion of Thought Projection
     range:
@@ -348,7 +320,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.lgkEFVjlti5RFwTS'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Nearfiring Bow
     range:
@@ -360,7 +331,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.0ThXvy17pqbEQkzX'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Necklace of Strangulation
     range:
@@ -372,7 +342,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.uAhQnuSbo3NYBh2U'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Net of Snaring
     range:
@@ -384,7 +353,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ebFkDKZo9bYIu1PB'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Ornery Pistol
     range:
@@ -396,7 +364,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.V45bVWyTKtaYJzhB'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Pauldrons of the Jackass
     range:
@@ -408,7 +375,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.3dYH7yNTS1SPjDUE'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Periapt of Foul Rotting
     range:
@@ -420,7 +386,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.5JuavDeqgyHomC8s'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Petrifying Cloak
     range:
@@ -432,7 +397,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.yY6DFEEtcvztEf9X'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Poisonous Cloak
     range:
@@ -444,7 +408,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dCizVfooU6HHZoEP'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Potion of Poison
     range:
@@ -456,7 +419,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.QqNWpnUqiJGYPdsP'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Ring of Clumsiness
     range:
@@ -468,7 +430,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.99OGTydj442cvR7Z'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Ring of Life Bleed}
     range:
@@ -480,7 +441,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.leAJKQLLSLqNAOz8'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Ring of Spell Devouring
     range:
@@ -492,7 +452,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.2tlpxrr5RVNlTLWr'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Robe of Powerlessness
     range:
@@ -504,7 +463,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.LLiZoHr9K6k5svgT'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Robe of Vermin
     range:
@@ -516,7 +474,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.ejjRN0yRddkbGZER'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Rod of Foiled Magic
     range:
@@ -528,7 +485,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.piCJlTiU3IydnstS'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scarab of Death
     range:
@@ -540,7 +496,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.05DRpsgB6YuY7TdC'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scattershot Bracers
     range:
@@ -552,7 +507,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.zIlUQmnqfvJR29L2'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Staff of Occasional Wonder
     range:
@@ -564,7 +518,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.dHTrNud5UwBMc4xf'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Stone of Weight
     range:
@@ -576,7 +529,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.S2ZYmKcdqWU5wj1B'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Unguent of Aging
     range:
@@ -588,7 +540,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.2CWfwV9Isppdu00h'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Unlucky Figurine
     range:
@@ -600,7 +551,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.no5CMm4YMMVh26qu'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Unstable Musket
     range:
@@ -612,7 +562,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.bKTR94VDBIo5hIvc'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Unwieldy Glaive
     range:
@@ -624,7 +573,6 @@ results:
     _key: '!tables.results!p4nCf0Vtyf8Pcz4r.XrjqwwI5YsFNf01O'
     _stats:
       coreVersion: '13.346'
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: GM’S choice
     range:

@@ -1,7 +1,7 @@
 _id: eEpbFPSa9RL2sMuR
 _key: '!tables!eEpbFPSa9RL2sMuR'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: <p>AVERAGE VALUE 1,000 GP</p>
 displayRoll: true
 formula: 1d100

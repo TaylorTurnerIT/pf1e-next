@@ -1,7 +1,7 @@
 _id: jqzvXvKFZd5NxAH0
 _key: '!tables!jqzvXvKFZd5NxAH0'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -341,7 +341,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 5 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.u01yelxlhrd85181]
     range:
@@ -354,7 +353,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 5 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.vxmp5prgw5fj4h6f] plus
     range:
@@ -379,7 +377,6 @@ results:
     _stats:
       coreVersion: '13.346'
     description: <p>Level 5 Divine</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Scroll of @Compendium[pf1.spells.u01yelxlhrd85181] plus
     range:

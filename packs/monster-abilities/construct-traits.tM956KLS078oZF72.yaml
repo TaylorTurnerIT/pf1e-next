@@ -1,7 +1,7 @@
 _id: tM956KLS078oZF72
 _key: '!items!tM956KLS078oZF72'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 folder: 9o23fjNC6Rsfvgm6
 img: systems/pf1/icons/races/android.png
 name: Construct Traits
@@ -18,9 +18,7 @@ system:
     - poison
     - sleep
     - stun
-    - >-
-      Fortitude saves (unless the effect also works on
-      objects or is harmless)
+    - Fortitude saves (unless the effect also works on objects or is harmless)
   description:
     value: >-
       <p>Constructs are immune to death effects, disease, mind-affecting effects

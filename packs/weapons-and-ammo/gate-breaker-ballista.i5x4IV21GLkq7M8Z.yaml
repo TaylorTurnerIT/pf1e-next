@@ -1,7 +1,7 @@
 _id: i5x4IV21GLkq7M8Z
 _key: '!items!i5x4IV21GLkq7M8Z'
 _stats:
-  coreVersion: '13.347'
+  coreVersion: '13.348'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Gate Breaker Ballista
@@ -20,13 +20,10 @@ system:
           type: attack
       conditionals:
         - _id: 1UpxpM0DifmNhn0u
-          default: false
           modifiers:
             - _id: sCRl9CXwW9QKQ4vp
-              damageType: []
               formula: '1'
               target: critMult
-              type: untyped
           name: Wooden structure target
       damage:
         parts:

@@ -1,7 +1,7 @@
 _id: 2mZAKiVKetSF8pLK
 _key: '!items!2mZAKiVKetSF8pLK'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Soul Siphon
 system:
@@ -27,8 +27,6 @@ system:
         value: one creature
       touch: true
     - _id: 3hyFFmZhFByEad9J
-      ability:
-        critRange: null
       actionType: heal
       activation:
         type: nonaction

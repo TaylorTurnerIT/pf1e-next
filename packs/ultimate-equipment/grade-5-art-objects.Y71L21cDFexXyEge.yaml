@@ -1,7 +1,7 @@
 _id: Y71L21cDFexXyEge
 _key: '!tables!Y71L21cDFexXyEge'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 description: <p>AVERAGE VALUE 5,000 GP</p>
 displayRoll: true
 formula: 1d100

@@ -1,7 +1,7 @@
 _id: SMa8b1IuhvqsGPmw
 _key: '!tables!SMa8b1IuhvqsGPmw'
 _stats:
-  coreVersion: '13.346'
+  coreVersion: '13.348'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -48,7 +48,6 @@ results:
       coreVersion: '13.346'
     description: >-
       <p>@UUID[Compendium.pf1.items.Item.GCU0bHWSSxVS7D6r]</p><p>@UUID[Compendium.pf1.items.Item.cCFOABvA0UIEoX5e]</p><p>@UUID[Compendium.pf1.items.Item.pIqlopSr1Ya1CGeN]</p>
-    documentUuid: null
     img: icons/svg/d20-black.svg
     name: Headband of Metal Prowess +6
     range:
