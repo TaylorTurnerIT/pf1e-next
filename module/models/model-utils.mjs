@@ -78,6 +78,13 @@ export function prune(data) {
 
   // Links
   if (foundry.utils.isEmpty(data.links)) delete data.links;
+
+  // ER, DR, CI, DV, DI
+  if (!data.dr?.length) delete data.dr;
+  if (!data.eres?.length) delete data.eres;
+  if (!data.di?.length) delete data.di;
+  if (!data.ci?.length) delete data.ci;
+  if (!data.dv?.length) delete data.dv;
 }
 
 /**

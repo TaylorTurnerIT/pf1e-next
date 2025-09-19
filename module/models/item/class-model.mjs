@@ -110,9 +110,9 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       changeFlags: new fields.ArrayField(new fields.StringField({ blank: false }), { ...optionalArray }),
       // ER/DR
       ...pf1.models.factory.resistanceFields(),
-      di: new fields.ArrayField(new fields.StringField({ blank: false })), // damage immunities
-      dv: new fields.ArrayField(new fields.StringField({ blank: false })), // damage vulnerabilities
-      ci: new fields.ArrayField(new fields.StringField({ blank: false })), // condition & effect immunities
+      di: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
+      dv: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
+      ci: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
       // Advanced data
       scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall), { ...optionalArray }),
       contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote), { ...optionalArray }),

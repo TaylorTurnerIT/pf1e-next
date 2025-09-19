@@ -11,8 +11,8 @@ export function resistanceFields(dr = true) {
   const { fields } = foundry.data;
 
   return {
-    dr: new fields.ArrayField(resistanceField(true)),
-    eres: new fields.ArrayField(resistanceField(false)),
+    dr: new fields.ArrayField(resistanceField(true), { required: false }),
+    eres: new fields.ArrayField(resistanceField(false), { required: false }),
   };
 }
 
