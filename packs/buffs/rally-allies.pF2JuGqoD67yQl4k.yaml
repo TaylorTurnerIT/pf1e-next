@@ -1,0 +1,30 @@
+_id: pF2JuGqoD67yQl4k
+_key: '!items!pF2JuGqoD67yQl4k'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Rally Allies
+system:
+  changes:
+    - _id: FBoiyiKd
+      formula: '@item.level'
+      target: wdamage
+      type: competence
+  description:
+    instructions: >-
+      <p>Set item level to the number of distinct races in your group of allies
+      within 30 feet up to cavalier/samurai's Charisma modifier.</p>
+    value: >-
+      <p>Grants +[[@item.level]] competence on weapon damage rolls as per
+      @UUID[Compendium.pf1.class-abilities.Item.a5Hd7jgzLx85l4sC].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  level: 1
+  sources:
+    - id: PZO9482
+      pages: '24'
+  subType: feat
+type: buff

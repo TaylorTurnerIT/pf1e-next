@@ -13,7 +13,11 @@ system:
         unchained:
           cost: 3
           type: action
+      duration:
+        units: seeText
       name: Use
+      target:
+        value: One willing creature with intelligence score of 4 or higher
   associations:
     classes:
       - Cavalier
@@ -32,7 +36,11 @@ system:
       one alliance active at a time; if he creates a new alliance while under
       the effects of an existing alliance, the existing alliance immediately
       ends and the new one takes effect.</p>
+  sources:
+    - id: PZO9482
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Eel
 type: feat

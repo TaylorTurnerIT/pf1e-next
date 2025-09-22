@@ -1,0 +1,31 @@
+_id: OCAbaLfEP5nPn6fc
+_key: '!items!OCAbaLfEP5nPn6fc'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Temporary Alliance
+system:
+  contextNotes:
+    - target: attack
+      text: +[[1]] competence on targets threatend by your allying cavalier/samurai.
+    - target: allSavingThrows
+      text: >-
+        +[[1]] competence when caster is threatend by your allying
+        cavalier/samurai.
+  description:
+    instructions: <p>Set item level to allying cavalier/samurai's level.</p>
+    value: >-
+      <p>Grants +[[@item.level]] competence on attack rolls and saving throws
+      when allying cavalier/samurai threatens the target as per
+      @UUID[Compendium.pf1.class-abilities.Item.k3DBzmRSzywR0sbm].</p>
+  duration:
+    end: initiative
+    units: hour
+    value: floor(@item.level / 2)
+  level: 1
+  sources:
+    - id: PZO9482
+      pages: '24'
+  subType: feat
+type: buff

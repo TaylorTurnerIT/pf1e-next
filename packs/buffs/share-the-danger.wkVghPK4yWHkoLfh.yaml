@@ -1,0 +1,30 @@
+_id: wkVghPK4yWHkoLfh
+_key: '!items!wkVghPK4yWHkoLfh'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Share the Danger
+system:
+  changes:
+    - _id: ByUqve0m
+      formula: max(1, @item.level)
+      target: ac
+      type: deflection
+  contextNotes:
+    - target: ac
+      text: Attack damage is split between ally and Samurai/Cavalier.
+  description:
+    instructions: <p>Set item level to allying cavalier/samurai's Charisma modifier.</p>
+    value: >-
+      <p>Grants +[[@item.level]] competence on attack rolls and saving throws
+      when allying samurai threatens the target as per
+      @UUID[Compendium.pf1.class-abilities.Item.k3DBzmRSzywR0sbm].</p>
+  duration:
+    end: initiative
+  level: 1
+  sources:
+    - id: PZO9482
+      pages: '24'
+  subType: feat
+type: buff

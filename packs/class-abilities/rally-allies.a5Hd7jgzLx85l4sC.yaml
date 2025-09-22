@@ -36,10 +36,17 @@ system:
       the cavalier’s Charisma modifier (minimum +1). This bonus lasts for 1
       round. The cavalier can use this ability once per day, plus one additional
       time per day at 12th level and every 4 levels thereafter.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.pF2JuGqoD67yQl4k
+  sources:
+    - id: PZO9482
+      pages: '24'
   subType: classFeat
   tag: rallyAllies
   tags:
     - Order Ability
+    - Order of the Eel
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day
