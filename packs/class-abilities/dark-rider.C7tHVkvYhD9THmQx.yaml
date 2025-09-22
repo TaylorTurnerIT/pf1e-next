@@ -20,5 +20,11 @@ system:
       with darkvision with a range of 60 feet riding a mount that has darkvision
       with a range of 90 feet), both receive the improved version of the
       sense.</p>
+  sources:
+    - id: PZO9285
+      pages: '32'
   subType: classFeat
+  tags:
+    - Order Ability
+    - Order of the Eclipse
 type: feat

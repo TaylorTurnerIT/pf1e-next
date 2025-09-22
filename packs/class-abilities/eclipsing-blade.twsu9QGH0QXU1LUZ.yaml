@@ -34,8 +34,14 @@ system:
       samurai’s hand. He may do this once per day, plus one additional time per
       day for every four levels he possesses above 8th (to a maximum of four
       times per day at 20th level).</p>
+  sources:
+    - id: PZO9285
+      pages: '32'
   subType: classFeat
   tag: eclipsingBlade
+  tags:
+    - Order Ability
+    - Order of the Eclipse
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

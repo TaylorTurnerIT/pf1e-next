@@ -9,9 +9,17 @@ system:
   associations:
     classes:
       - Samurai
+  changeFlags:
+    - seeInDarkness
   description:
     value: >-
       <p>At 15th level the samurai can see perfectly in darkness, even magical
       darkness, as the universal monster ability of the same name.</p>
+  sources:
+    - id: PZO9285
+      pages: '32'
   subType: classFeat
+  tags:
+    - Order Ability
+    - Order of the Eclipse
 type: feat
