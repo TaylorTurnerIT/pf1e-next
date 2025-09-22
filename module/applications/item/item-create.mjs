@@ -65,6 +65,36 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     return Item.implementation.defaultName({ type, subType, pack, parent });
   }
 
+  /**
+   * Pack this item is being created in.
+   *
+   * @type {foundry.documents.collections.CompendiumCollection | void}
+   */
+  get pack() {
+    const { pack: packId } = this.options.createOptions;
+    return game.packs.get(packId);
+  }
+
+  /**
+   * Get most common item type in pack.
+   *
+   * @type {string | void}
+   */
+  get packType() {
+    const pack = this.pack;
+    if (!pack) return;
+
+    const typeCounts = Object.create(null);
+    for (const e of pack.index) {
+      typeCounts[e.type] ??= 0;
+      typeCounts[e.type]++;
+    }
+
+    const types = Object.entries(typeCounts).sort((a, b) => a - b);
+    const commonType = types[0];
+    return commonType[0];
+  }
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -247,8 +277,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @param {object} data
    */
   _updateCreationData(data = {}) {
-    // Fill in default type if missing
-    data.type ||= CONFIG.Item.defaultType;
+    // Fill in default type based on pack contents or use default type
+    data.type ||= this.packType || CONFIG.Item.defaultType;
+
     // If type does not match restrictions, assume first type is correct
     if (this.options.types && !this.options.types.has(data.type)) data.type = this.options.types.first();
 

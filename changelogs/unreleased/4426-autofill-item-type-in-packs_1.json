@@ -1,0 +1,5 @@
+{
+  "message": "Creating item in compendium now auto-fills the initial type based on existing compendium contents.",
+  "type": "Changelog",
+  "issue": "4426"
+}
