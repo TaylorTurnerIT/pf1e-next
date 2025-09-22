@@ -11,15 +11,15 @@ system:
       <p>Set item level to caster level and adjust duration if used for communal
       version of the spell.</p>
     value: >-
-      <p>Grants [[10 * (1 + clamp(ceil((@item.level - 3) / 4), 0, 2))]]
-      resistance against electricity as per
-      @UUID[Compendium.pf1.spells.Item.tkjnm3lw7ni82tag]{Resist Energy}</p>
+      <p>Grants [[10 * clamp(ceil((@item.level + 1) / 4), 1, 3)]] resistance
+      against electricity as per
+      @UUID[Compendium.pf1.spells.Item.tkjnm3lw7ni82tag].</p>
   duration:
     end: initiative
     units: minute
     value: 10 * @item.level
   eres:
-    - formula: 10 * (1 + clamp(ceil((@item.level - 3) / 4), 0, 2))
+    - formula: 10 * clamp(ceil((@item.level + 1) / 4), 1, 3)
       types:
         - electric
   level: 3
