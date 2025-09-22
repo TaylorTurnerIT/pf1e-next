@@ -382,6 +382,12 @@ export class D20RollPF extends RollPF {
       action: options.action,
     };
 
+    // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
+    // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
+    if (options.subject && "skill" in options.subject && !options.action.includes(".")) {
+      templateData.action = options.subject.skill + "." + options.action;
+    }
+
     if (options.compendium?.entry) {
       templateData.compendium = { uuid: options.compendium.entry };
     }
