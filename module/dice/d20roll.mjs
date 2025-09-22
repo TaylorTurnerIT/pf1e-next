@@ -378,8 +378,8 @@ export class D20RollPF extends RollPF {
       bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 v12
       dc: options.dc,
       editDC,
-      actions: options.actions?.length > 0 ? options.actions : undefined,
       action: options.action,
+      actions: options.actions,
     };
 
     // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
@@ -413,10 +413,13 @@ export class D20RollPF extends RollPF {
       dcElement.dataset.tooltip = action?.baseDC ?? "";
     };
 
+    const subjectIds = Object.entries(options.subject ?? {}).map(([type, id]) => `${type}-${id}`);
+
     const dialogData = {
       window: { title, icon: "fa-solid fa-dice-d20" },
+      id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
       position: { width: 420 },
-      classes: ["pf1-v2", "roll-prompt"],
+      classes: ["pf1-v2", "roll-prompt", ...subjectIds],
       content: await foundry.applications.handlebars.renderTemplate(template, templateData),
       actions: {
         journal: openJournal,
@@ -741,8 +744,8 @@ export async function d20Roll(options = {}) {
     messageData,
     dc,
     reference,
-    actions,
     action,
+    actions,
     properties,
   } = options;
 
@@ -760,8 +763,8 @@ export async function d20Roll(options = {}) {
       subject,
       speaker,
       dc,
-      actions,
       action,
+      actions,
       compendium,
     });
     if (dialogResult === null) return;

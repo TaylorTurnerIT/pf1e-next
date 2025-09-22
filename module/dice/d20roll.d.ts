@@ -195,6 +195,7 @@ interface ActorRollOptions
    * Whether this is a maneuver and its id.
    */
   maneuver?: string | boolean | null;
+
   /**
    * Spell level
    */
