@@ -19,7 +19,11 @@ system:
       ignores the penalty for the first attack with each weapon, as long as the
       off-hand weapon is a light weapon. The cavalier can’t use this ability
       with double weapons.</p>
+  sources:
+    - id: PZO1132
+      pages: '116'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Eastern Star
 type: feat

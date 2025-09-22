@@ -19,7 +19,11 @@ system:
       Expertise} to grant these benefits, but the mount need not. In addition,
       the mount gains all the benefits of the cavalier’s challenge, regardless
       of what barding it wears.</p>
+  sources:
+    - id: PZO1132
+      pages: '116'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Eastern Star
 type: feat
