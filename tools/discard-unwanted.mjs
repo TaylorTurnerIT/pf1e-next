@@ -4,7 +4,7 @@
  * Notes:
  * - Does not handle errors caused by simultaneous git alterations (git lock blocking)
  *
- * Transparency: This was written with AI help.
+ * Transparency: This was written with AI help, to understand listr & simple-git APIs.
  */
 
 import { simpleGit } from "simple-git";
@@ -126,22 +126,27 @@ async function readFile(path) {
   // Actual processing
   if (newYaml._stats?.coreVersion === undefined) return false;
 
-  const diff = utils.diffObject(oldYaml, newYaml);
-
-  let canDiscard = false;
+  // Clear unwanted changes
   for (const unwanted of UNWANTED_CHANGES) {
-    if (utils.hasProperty(diff, unwanted)) {
-      canDiscard = true;
-      utils.unsetProperty(diff, unwanted);
+    if (utils.hasProperty(newYaml, unwanted)) {
+      utils.unsetProperty(newYaml, unwanted, true);
+    }
+    if (utils.hasProperty(oldYaml, unwanted)) {
+      utils.unsetProperty(oldYaml, unwanted, true);
     }
   }
 
-  if (!canDiscard) return false;
+  // Detect key order changes not caught by diffing
+  const oldFlat = Object.keys(utils.flattenObject(oldYaml));
+  const newFlat = Object.keys(utils.flattenObject(newYaml));
+  for (const [index, path] of newFlat.entries()) {
+    const op = oldFlat[index];
+    if (op !== path) return false;
+  }
 
-  delete diff._stats?.coreVersion;
-  if (utils.isEmpty(diff._stats)) delete diff._stats;
-
+  const diff = utils.diffObject(oldYaml, newYaml);
   if (utils.isEmpty(diff)) {
+    // No changes, discard
     discardTotal++;
     discardQueue.push(path);
     return true;
@@ -174,7 +179,6 @@ new Listr(
           task.title = `Checking file ${current} of ${total} (${pct(processed / total)}): ${path}`;
           const p = readFile(path);
 
-          //
           concurrent.set(path, p);
           p.then(() => concurrent.delete(path));
           p.catch((err) => (task.output = `❌ Error: ${err.message}`));
