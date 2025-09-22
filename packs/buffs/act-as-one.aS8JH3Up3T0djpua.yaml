@@ -1,0 +1,26 @@
+_id: aS8JH3Up3T0djpua
+_key: '!items!aS8JH3Up3T0djpua'
+_stats:
+  coreVersion: '13.347'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Act as One
+system:
+  changes:
+    - _id: O9k7JjFZ
+      formula: '2'
+      target: ac
+      type: dodge
+  description:
+    value: >-
+      <p>Grants +[[2]] dodge bonus to AC as per
+      @UUID[Compendium.pf1.class-abilities.Item.9BDg29hecpIqySP1].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  sources:
+    - id: PZO1115
+      pages: '35'
+  subType: feat
+type: buff

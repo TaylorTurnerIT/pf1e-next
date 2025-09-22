@@ -1,0 +1,26 @@
+_id: GJ4CGcbf9RW7Jlqi
+_key: '!items!GJ4CGcbf9RW7Jlqi'
+_stats:
+  coreVersion: '13.347'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Strategy (Attack)
+system:
+  changes:
+    - _id: FBoiyiKd
+      formula: '2'
+      target: attack
+      type: morale
+  description:
+    value: >-
+      <p>Grants +[[2]] moral bonus to attacks as per
+      @UUID[Compendium.pf1.class-abilities.Item.fAcozS7Vmm7xLGSX]</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  sources:
+    - id: PZO1115
+      pages: '35'
+  subType: feat
+type: buff

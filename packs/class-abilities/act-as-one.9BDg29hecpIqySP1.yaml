@@ -25,6 +25,7 @@ system:
       - Cavalier
       - Samurai
   description:
+    instructions: <p>Restore charges after battle.</p>
     value: >-
       <p>At 15th level, the cavalier can spend a standard action to move up to
       his speed and make a melee attack. All allies within 30 feet can also move
@@ -33,7 +34,16 @@ system:
       attacks are made at a +2 bonus (this stacks with the bonus from a charge)
       and all participants receive a +2 dodge bonus to their AC for 1 round. A
       cavalier can use this ability once per combat.</p>
+  sources:
+    - id: PZO1115
+      pages: '35'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Dragon
+  uses:
+    autoDeductChargesCost: '1'
+    maxFormula: '1'
+    per: charges
+    value: 1
 type: feat

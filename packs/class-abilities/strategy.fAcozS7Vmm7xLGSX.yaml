@@ -35,7 +35,13 @@ system:
       as an immediate action once. The cavalier can grant a different bonus to
       each ally within range, but allies can only benefit from this ability once
       per combat.</p>
+  sources:
+    - id: PZO1115
+      pages: '35'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Dragon
+  uses:
+    per: charges
 type: feat
