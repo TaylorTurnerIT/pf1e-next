@@ -13,6 +13,9 @@ system:
   classSkills:
     - klo
     - per
+  contextNotes:
+    - target: skill.per
+      text: +[[max(1, floor(@class.level / 2)]] to act in a surprise round.
   description:
     value: >-
       <p>Cavaliers belonging to this order have joined the Hellknight crusade
@@ -51,7 +54,12 @@ system:
       cavalier adds Knowledge (local) (Int) and Perception (Wis) to his list of
       class skills. Additionally, he gains a circumstance bonus on Perception
       checks to act in a surprise round equal to 1/2 his cavalier level (minimum
-      +1).</p>
+      +1).</p><h3>Order Abilities</h3><p>A cavalier belonging to the order of
+      the Ennead Star gains the following abilities as he increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.ZX6hTU45q9lMDLnL
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.4u8YiGFyo93Wlbch
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.wyS8Wt5c9ekCLMEH
+      inline=true]</p>
   sources:
     - id: PZO9293
       pages: '58'

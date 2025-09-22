@@ -6,6 +6,17 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Oppress
 system:
   abilityType: sp
+  actions:
+    - _id: ZgPYBFAVfhHg8yLO
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Detect chaotic alignment
+      range:
+        units: melee
+      target:
+        value: Creature hit with favored weapon of your hellknight order.
   associations:
     classes:
       - Cavalier
@@ -21,7 +32,11 @@ system:
       chaotic by using this ability, he gains a +1 morale bonus on attack rolls
       against it. This bonus does not stack with itself, but it does stack with
       the bonus from the cavalier’s challenge.</p>
+  sources:
+    - id: PZO9293
+      pages: '58'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Ennead Star
 type: feat
