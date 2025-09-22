@@ -1,0 +1,31 @@
+_id: p2JgcKLVXMawO3uL
+_key: '!items!p2JgcKLVXMawO3uL'
+_stats:
+  coreVersion: '13.348'
+folder: abSp08elNrsecBYc
+img: icons/magic/defensive/shield-barrier-flaming-diamond-teal.webp
+name: Protection From Energy
+system:
+  description:
+    instructions: >-
+      <p>Set item level to caster level and adjust duration for communal use. In
+      addition reduce charges when you would receive energy damage of the
+      selected type.</p>
+    value: >-
+      <p>Grants [[min(120, @item.level * 10)]] charges to track the amout of
+      energy damage that can be absorbed as per
+      @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '@item.level * 10'
+  level: 5
+  sources:
+    - id: PZO1110
+      pages: '327'
+  subType: spell
+  uses:
+    autoDeductChargesCost: '0'
+    maxFormula: min(120, @item.level * 10)
+    per: charges
+type: buff
