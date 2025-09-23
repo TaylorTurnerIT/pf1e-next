@@ -320,13 +320,23 @@ export class BaseCharacterPF extends ActorPF {
     }
   }
 
-  /** @override */
-  _initialize(options) {
-    super._initialize(options);
+  /**
+   * @protected
+   * @override
+   */
+  prepareBaseData() {
+    super.prepareBaseData();
 
+    const system = this.system;
+
+    // Reset equipment info
     const equipment = Object.create(null);
     equipment.armor = Object.create(null);
+    equipment.armor.type = pf1.config.armorTypes.none;
+    equipment.armor.id = undefined;
     equipment.shield = Object.create(null);
+    equipment.shield.type = pf1.config.shieldTypes.none;
+    equipment.shield.id = undefined;
 
     Object.defineProperties(this, {
       equipment: {
@@ -342,33 +352,6 @@ export class BaseCharacterPF extends ActorPF {
         configurable: true,
       },
     });
-  }
-  /**
-   * @protected
-   * @override
-   */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    const system = this.system;
-
-    this.system.details ??= {};
-    this.system.details.level ??= {};
-
-    // Unlinked actors can get weird with data initialization and need to have things re-initialized
-    this.equipment ??= Object.create(null);
-    this.equipment.shield ??= Object.create(null);
-    this.equipment.armor ??= Object.create(null);
-
-    // Reset equipment info
-    this.equipment.shield.type = pf1.config.shieldTypes.none;
-    this.equipment.shield.id = undefined;
-    this.equipment.armor.type = pf1.config.armorTypes.none;
-    this.equipment.armor.id = undefined;
-
-    // Reset class info
-    /** @type {Record<string, ClassInfo>} */
-    this.classes = Object.create(null);
 
     system.traits ??= {};
 
@@ -403,6 +386,8 @@ export class BaseCharacterPF extends ActorPF {
       levels.mythic += o.mythicTier;
     }
 
+    this.system.details ??= {};
+    this.system.details.level ??= {};
     this.system.details.level.value = levels.level;
     this.system.details.mythicTier = levels.mythic;
 
