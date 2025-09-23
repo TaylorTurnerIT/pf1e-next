@@ -23,5 +23,14 @@ system:
       even while not bloodraging. When you enter a bloodrage, you can choose a
       second manifestation to affect you simultaneously for the duration of your
       bloodrage.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.dPLj98GIzbwcoOjn
+  sources:
+    - id: PZO9480
+      pages: '20'
   subType: classFeat
+  tags:
+    - Bloodline Power
+    - Shapechanger Bloodline
 type: feat
