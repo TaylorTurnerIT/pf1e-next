@@ -16,7 +16,11 @@ system:
       target of his challenge and that target is a divine spellcaster, the
       cavalier gains a bonus on attack and damage rolls equal to his Charisma
       modifier. This damage is multiplied on a critical hit.</p>
+  sources:
+    - id: PZO9441
+      pages: '21'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the First Law
 type: feat

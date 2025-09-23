@@ -16,7 +16,11 @@ system:
       divine spellcaster, the spellcaster must add 4 to the DC of any
       concentration checks, dispel checks, or caster level checks she
       attempts.</p>
+  sources:
+    - id: PZO9441
+      pages: '21'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the First Law
 type: feat

@@ -17,7 +17,11 @@ system:
       magic in the past 24 hours, he receives a +2 morale bonus on one saving
       throw of his choice. Each day he can change the saving throw to which this
       bonus applies.</p>
+  sources:
+    - id: PZO9441
+      pages: '21'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the First Law
 type: feat
