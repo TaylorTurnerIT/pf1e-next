@@ -140,6 +140,22 @@ if (process.argv[1] === __filename) {
     .parse();
 }
 
+function isWriteLocked(packpath) {
+  try {
+    const fd = fs.openSync(path.join(packpath, "LOCK"), "r+");
+    fs.closeSync(fd);
+    return false;
+  } catch (err) {
+    if (err.code === "ENOENT") return false;
+    else if (["EBUSY", "EPERM", "EACCES"].includes(err.code)) {
+      logger.error("Database locked by another process (e.g. Foundry)");
+    } else {
+      logger.error("Database is not accessible; cause unknown: " + err.code + "\n" + err.message);
+    }
+    return true;
+  }
+}
+
 /**
  * Loads the document templates file.
  *
@@ -195,6 +211,11 @@ async function extractPacks(packNames = [], options = {}) {
   const entries = await fsp.readdir(resolveDist(), { withFileTypes: true });
   // Only include directories
   const packDirs = entries.filter((packDir) => packDir.isDirectory());
+
+  // Test if packs exists and can be accessed
+  if (packDirs.length == 0) return void logger.error("Nothing to extract; have you run build yet?");
+  const testPath = path.join("dist", "packs", packDirs[0]?.name);
+  if (isWriteLocked(testPath)) return;
 
   // Filter packs if told to do so
   const packs = [];
@@ -792,6 +813,12 @@ async function compileAllPacks() {
   await mkdir(resolveCache());
 
   const cacheDirEntries = await fsp.readdir(resolveCache());
+
+  // Test for running foundry if already built before
+  if (cacheDirEntries.length) {
+    const testPath = path.join("dist", "packs", cacheDirEntries[0]);
+    if (isWriteLocked(testPath)) return;
+  }
 
   await Promise.all(cacheDirEntries.map(async (f) => fsp.rm(resolveCache(f), { recursive: true })));
 
