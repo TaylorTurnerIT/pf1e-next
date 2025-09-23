@@ -238,7 +238,6 @@ Hooks.once("init", function () {
   const { Items, Actors } = foundry.documents.collections;
 
   // Register sheet application classes
-  Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet("pf1", applications.actor.ActorSheetPFCharacter, {
     label: "PF1.Sheet.PC",
     types: ["character"],
@@ -275,7 +274,6 @@ Hooks.once("init", function () {
     makeDefault: true,
   });
 
-  Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   Items.registerSheet("pf1", applications.item.ItemSheetPF, {
     label: "PF1.Sheet.Item",
     types: ["class", "feat", "spell", "consumable", "equipment", "loot", "weapon", "buff", "attack", "race", "implant"],
