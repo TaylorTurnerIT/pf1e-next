@@ -322,6 +322,8 @@ async function extractPack(packName, options = {}) {
   const touchedFiles = new Set();
   /** @type {Map<string, Set<string>>} */
   const docIds = new Map();
+  /** @type {Map<string, Set<string>>} */
+  const folderIds = new Map();
 
   let isFirstExtraction = false;
   if (fs.existsSync(sourcePath)) {
@@ -354,25 +356,32 @@ async function extractPack(packName, options = {}) {
       }
       return sanitizePackEntry(entry, packData?.type);
     },
-    transformName: (entry) => {
+    transformName: (entry, { folder }) => {
       const filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
 
       // Abuse the callback to avoid having to read and parse the file later
-      const file = path.join(sourcePath, filename);
+      let file;
+      if (folder) file = path.join(sourcePath, folder, filename);
+      else file = path.join(sourcePath, filename);
 
       touchedFiles.add(file);
       if (docIds.has(entry._id)) docIds.get(entry._id).add(file);
       else docIds.set(entry._id, new Set([file]));
 
+      if (folder) return path.join(folder, filename);
       return filename;
     },
+    transformFolderName: (entry) => {
+      return utils.sluggify(entry.name);
+    },
+    folders: true,
     yaml: true,
     yamlOptions: {
       sortKeys: true, // Prevent random key drift
     },
   });
 
-  const filesAfter = fs.readdirSync(sourcePath).map((f) => path.join(sourcePath, f));
+  const filesAfter = fs.globSync(path.join(sourcePath, "**/*.yaml"));
 
   // Find all untouched files whose IDs could not be retrieved while extracting
   await Promise.all(
@@ -405,7 +414,12 @@ async function extractPack(packName, options = {}) {
     if (!touchedFiles.has(f) && !conflictingFileNames.has(f)) removedFiles.push(f);
   }
   if (options.reset) {
-    await Promise.all(removedFiles.map((f) => fsp.unlink(f)));
+    await Promise.all(
+      [...removedFiles].map((f) => {
+        if (f.endsWith(".yaml")) return fsp.unlink(f);
+      })
+    );
+    // TODO: Remove directories if empty?
   }
 
   return { packName, addedFiles, removedFiles, conflicts };
