@@ -250,30 +250,29 @@ async function extractPacks(packNames = [], options = {}) {
           const redSign = pc.red("\u26a0");
           const notifications = [];
 
-          if (packResult.addedFiles.length > 0) {
-            notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(packResult.addedFiles.length)} files:`);
-            const addedFiles = packResult.addedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(`${pc.dim(addedFiles)}`);
+          const { addedFiles, removedFiles, conflicts } = packResult;
+
+          if (addedFiles.length > 0) {
+            notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(addedFiles.length)} files:`);
+            const addedFilesMsg = addedFiles.map((f) => path.basename(f)).join(", ");
+            notifications.push(`${pc.dim(addedFilesMsg)}`);
           }
 
-          if (packResult.removedFiles.length > 0 && !options.filters?.length && !options.required?.length) {
+          if (removedFiles.size > 0 && !options.filters?.length && !options.required?.length) {
             if (options.reset) {
-              notifications.push(
-                `${yellowSign} Removed ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
-              );
+              notifications.push(`${yellowSign} Removed ${pc.bold(removedFiles.size)} files without DB entry:`);
             } else {
-              notifications.push(
-                `${yellowSign} Found ${pc.bold(packResult.removedFiles.length)} files without DB entry:`
-              );
+              notifications.push(`${yellowSign} Found ${pc.bold(removedFiles.size)} files without DB entry:`);
             }
-            const removedFiles = packResult.removedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(`${pc.dim(removedFiles)}`);
+            /** @type {string} */
+            const removeFilesMsg = removedFiles.map((f) => path.basename(f)).join(", ");
+            notifications.push(`${pc.dim(removeFilesMsg)}`);
           }
 
-          const conflictsNumber = Object.keys(packResult.conflicts).length;
+          const conflictsNumber = Object.keys(conflicts).length;
           if (conflictsNumber) {
             notifications.push(`${redSign} Found ${pc.bold(conflictsNumber)} ID conflicts:`);
-            for (const [id, files] of Object.entries(packResult.conflicts)) {
+            for (const [id, files] of Object.entries(conflicts)) {
               notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => path.basename(f)).join(", "))}`));
             }
           }
@@ -296,9 +295,8 @@ async function extractPacks(packNames = [], options = {}) {
 /**
  * @typedef {object} PackResult
  * @property {string} packName - The name of the db
- * @property {string[][]} conflictingFiles - The files containing keys occuring more than once
- * @property {string[]} addedFiles - The files written during the extraction
- * @property {string[]} removedFiles - The files removed during the extraction
+ * @property {Array<string>} addedFiles - The files written during the extraction
+ * @property {Set<string>} removedFiles - The files removed during the extraction
  */
 
 /**
@@ -318,14 +316,17 @@ async function extractPack(packName, options = {}) {
   if (!fs.existsSync(distPath)) throw new Error(`${packName} does not exist`);
 
   // Index of already existing files, to be checked for files not touched with this extraction
-  const filesBefore = [];
-  const touchedFiles = [];
+  /** @type {Set<string>} */
+  const filesBefore = new Set();
+  /** @type {Set<string>} */
+  const touchedFiles = new Set();
   /** @type {Map<string, Set<string>>} */
-  const ids = new Map();
+  const docIds = new Map();
+
   let isFirstExtraction = false;
   if (fs.existsSync(sourcePath)) {
     for (const curFile of fs.readdirSync(sourcePath)) {
-      filesBefore.push(path.join(sourcePath, curFile));
+      filesBefore.add(path.join(sourcePath, curFile));
     }
   } else {
     isFirstExtraction = true;
@@ -358,9 +359,10 @@ async function extractPack(packName, options = {}) {
 
       // Abuse the callback to avoid having to read and parse the file later
       const file = path.join(sourcePath, filename);
-      touchedFiles.push(file);
-      if (ids.has(entry._id)) ids.get(entry._id).add(file);
-      else ids.set(entry._id, new Set([file]));
+
+      touchedFiles.add(file);
+      if (docIds.has(entry._id)) docIds.get(entry._id).add(file);
+      else docIds.set(entry._id, new Set([file]));
 
       return filename;
     },
@@ -375,30 +377,33 @@ async function extractPack(packName, options = {}) {
   // Find all untouched files whose IDs could not be retrieved while extracting
   await Promise.all(
     filesAfter
-      .filter((f) => f.endsWith("yaml") && !touchedFiles.includes(f))
+      .filter((f) => f.endsWith("yaml") && !touchedFiles.has(f))
       .map(async (file) => {
         const content = await fsp.readFile(file);
         const parsed = yaml.load(content);
         const { _key, _id } = parsed;
         const idFromKey = _key?.split("!").at(-1);
         if (idFromKey !== _id) throw new Error(`ID mismatch in ${file}: ${idFromKey} !== ${_id}`);
-        if (ids.has(_id)) ids.get(_id).add(file);
-        else ids.set(_id, new Set([file]));
+        if (docIds.has(_id)) docIds.get(_id).add(file);
+        else docIds.set(_id, new Set([file]));
       })
   );
   // Array of Sets containing conflicting files
   // const conflicts = [...ids.values()].filter((f) => f.size > 1);
-  const conflicts = Object.fromEntries([...ids.entries()].filter(([, files]) => files.size > 1));
+  const conflicts = Object.fromEntries([...docIds.entries()].filter(([, files]) => files.size > 1));
   const conflictingFileNames = new Set(
     Object.values(conflicts).flatMap((files) => [...files].map((f) => path.basename(f)))
   );
 
   // Find all files that were added by this run
-  const addedFiles = isFirstExtraction ? [] : filesAfter.filter((f) => !filesBefore.includes(f)); //.filter((f) => !conflictingFiles.flat().includes(f));
+  const addedFiles = isFirstExtraction ? [] : filesAfter.filter((f) => !filesBefore.has(f));
 
   // Find all files that were not touched by this run (and thus are candidates for deletion);
   // exclude conflicting files, as they have to be checked manually
-  const removedFiles = filesBefore.filter((f) => !touchedFiles.includes(f) && !conflictingFileNames.has(f));
+  const removedFiles = [];
+  for (const f of filesBefore) {
+    if (!touchedFiles.has(f) && !conflictingFileNames.has(f)) removedFiles.push(f);
+  }
   if (options.reset) {
     await Promise.all(removedFiles.map((f) => fsp.unlink(f)));
   }
