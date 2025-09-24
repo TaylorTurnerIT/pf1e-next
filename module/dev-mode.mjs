@@ -36,6 +36,7 @@ Hooks.on("renderApplicationV2", (app, html) => {
   // Highlight data-action usage without associated action
   for (const actionEl of html.querySelectorAll("[data-action]")) {
     const { action } = actionEl.dataset;
+    if (actionEl.closest("prose-mirror")) continue; // Ignore ProseMirror buttons
     if (!actions[action] && !actionBuiltIns.has(action)) {
       actionEl.classList.add("pf1-dev", "invalid-action");
     }
