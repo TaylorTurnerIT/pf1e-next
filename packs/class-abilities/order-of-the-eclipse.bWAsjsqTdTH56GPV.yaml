@@ -9,7 +9,6 @@ system:
   associations:
     classes:
       - Samurai
-      - Cavalier
   classSkills:
     - per
     - sur
