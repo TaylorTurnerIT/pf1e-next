@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.HTMLEditor` no longer automatically updates the provided document nor supports callbacks. Use the static `wait()` or the `.promise` instead.",
+  "type": "API",
+  "issue": ""
+}

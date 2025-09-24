@@ -2857,13 +2857,17 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     if (!this.isEditable) throw new Error("Document is not editable!");
 
-    const app = new pf1.applications.HTMLEditor({
+    const { path } = event.target.dataset;
+
+    const value = await pf1.applications.HTMLEditor.wait({
       document: this.item,
-      path: event.target.dataset.path,
+      path,
       window: { title: `${game.i18n.localize("PF1.Instructions")} – ${this.item.name}` },
     });
 
-    app.render(true);
+    if (value === null) return;
+
+    this.item.update({ [path]: value });
   }
 
   /**
