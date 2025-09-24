@@ -32,10 +32,16 @@ system:
       against aberrations and undead. This damage does not stack with the
       additional damage granted by the <em>bane</em> weapon special ability. At
       16th level, the cavalier can use this ability a second time each day.</p>
+  sources:
+    - id: PZO1140
+      pages: '44'
+    - id: PZO9456
+      pages: '13'
   subType: classFeat
   tag: cutTheCorruption
   tags:
     - Order Ability
+    - Order of the Green
   uses:
     maxFormula: floor(@class.unlevel / 8)
     per: day

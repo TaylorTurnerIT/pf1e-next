@@ -18,7 +18,13 @@ system:
       life. In addition, it’s placed under the effects of a permanent
       @UUID[Compendium.pf1.spells.5o8uysrb153tnvci]{Sanctify Corpse} effect
       (using the cavalier’s level as the spell’s caster level).</p>
+  sources:
+    - id: PZO9456
+      pages: '13'
+    - id: PZO1140
+      pages: '44'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Green
 type: feat

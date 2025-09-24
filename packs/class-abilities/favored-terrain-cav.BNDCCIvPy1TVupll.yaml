@@ -20,7 +20,13 @@ system:
       another favored terrain. In addition, at each such interval, the skill
       bonus in any one favored terrain (including the one just selected, if so
       desired) increases by 2.</p>
+  sources:
+    - id: PZO9456
+      pages: '13'
+    - id: PZO1140
+      pages: '44'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Green
 type: feat
