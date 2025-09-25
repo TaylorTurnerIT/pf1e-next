@@ -14,7 +14,7 @@ system:
           cost: 2
           type: action
       duration:
-        units: round
+        units: seeText
         value: '1'
       name: Use
       range:
@@ -35,10 +35,17 @@ system:
       cavalier can maintain her inspiring flex as a free action, and she can use
       this ability for a number of rounds per day equal 1/2 her cavalier level;
       this duration need not be continuous.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.YIXC5DZ4SvDaH9pR
+  sources:
+    - id: PZO9446
+      pages: '18'
   subType: classFeat
   tag: inspiringFlex
   tags:
     - Order Ability
+    - Order of the Hammer
   uses:
     maxFormula: floor(@class.unlevel / 2)
     per: day

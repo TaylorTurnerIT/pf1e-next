@@ -1,0 +1,37 @@
+_id: YIXC5DZ4SvDaH9pR
+_key: '!items!YIXC5DZ4SvDaH9pR'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Inspiring Flex
+system:
+  changes:
+    - _id: psfHEjLO
+      formula: '4'
+      target: mattack
+      type: morale
+    - _id: 4Jk8oBm8
+      formula: '4'
+      target: cmb
+      type: morale
+    - _id: 9To5lAeD
+      formula: '4'
+      target: fort
+      type: morale
+    - _id: Xh9KsIxS
+      formula: '4'
+      target: strChecks
+      type: morale
+  description:
+    value: >-
+      <p>Grants +[[4]] morale on melee attack rolls, combat maneuver checks,
+      Fortitude saves and Strength checks as per
+      @UUID[Compendium.pf1.class-abilities.Item.U6dAFqYDRELQROy4].</p>
+  duration:
+    end: initiative
+  sources:
+    - id: PZO9446
+      pages: '18'
+  subType: feat
+type: buff

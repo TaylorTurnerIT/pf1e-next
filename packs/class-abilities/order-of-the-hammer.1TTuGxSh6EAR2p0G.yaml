@@ -6,6 +6,33 @@ folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Hammer
 system:
+  actions:
+    - _id: YaMxwWX9ilYvaw9m
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Free Grapple
+      range:
+        units: melee
+    - _id: tIulzvCkdkPM8Kij
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Free Sunder
+      range:
+        units: melee
   associations:
     classes:
       - Cavalier
@@ -13,25 +40,35 @@ system:
   classSkills:
     - acr
     - klo
+  contextNotes:
+    - target: skill.acr
+      text: +[[@abilities.str.mod + max(1, floor(@class.level / 2)]] to jump
   description:
     value: >-
       <p>Cavaliers of the order of the hammer respect might over all, and
       believe that those who prove their strength have earned the right to make
       decisions for the weak. When the cavalier’s own goals conflict with those
       of a mighty ruler, the cavalier must prove that her own strength and
-      ideals are superior.<p><b>Edicts:</b> The cavalier must continually strive
-      to prove her own strength as well as the strength of those she is allied
-      with, especially when faced with adversity or by those who would seek to
-      best the cavalier’s brawn.<p><b>Challenge:</b> An order of the hammer
-      cavalier can attempt a free grapple check or free sunder combat maneuver
-      check anytime she takes the full-attack action against the target of her
+      ideals are superior.</p><p><strong>Edicts:</strong> The cavalier must
+      continually strive to prove her own strength as well as the strength of
+      those she is allied with, especially when faced with adversity or by those
+      who would seek to best the cavalier’s
+      brawn.</p><p><strong>Challenge:</strong> An order of the hammer cavalier
+      can attempt a free grapple check or free sunder combat maneuver check
+      anytime she takes the full-attack action against the target of her
       challenge. This free combat maneuver does not provoke an attack of
-      opportunity.<p><b>Skills:</b> An order of the hammer cavalier adds
-      Acrobatics (Dex) and Knowledge (local) (Int) to her list of class skills.
-      In addition, whenever the cavalier uses Acrobatics to jump, she can add
-      her Strength bonus to the check in addition to her Dexterity modifier, and
-      she receives a bonus on Acrobatics checks to jump equal to 1/2 her
-      cavalier level (minimum +1).</p>
+      opportunity.</p><p><strong>Skills:</strong> An order of the hammer
+      cavalier adds Acrobatics (Dex) and Knowledge (local) (Int) to her list of
+      class skills. In addition, whenever the cavalier uses Acrobatics to jump,
+      she can add her Strength bonus to the check in addition to her Dexterity
+      modifier, and she receives a bonus on Acrobatics checks to jump equal to
+      1/2 her cavalier level (minimum +1).</p><h3>Order Abilities</h3><p>A
+      cavalier belonging to the order of the hammer gains the following
+      abilities as she increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.jaABDxUOzh0XNXHN
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.VpQaERDK6ALltstl
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.U6dAFqYDRELQROy4
+      inline=true]</p>
   sources:
     - id: PZO9446
       pages: '18'

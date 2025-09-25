@@ -23,7 +23,11 @@ system:
       @UUID[Compendium.pf1.feats.2aTFNMs3pW6nUBlr]{Improved Unarmed Strike} feat
       if she wants to deal lethal damage with her unarmed strike, and lethal
       damage dealt with her unarmed strike is not increased by this ability.</p>
+  sources:
+    - id: PZO9446
+      pages: '18'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Hammer
 type: feat

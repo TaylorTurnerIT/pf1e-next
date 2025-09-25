@@ -10,14 +10,26 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: 0WvkXX1I
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
+    instructions: <p>Remove the -5 penalty in the supplemented Chokehold feat.</p>
     value: >-
-      <p>At 8th level, the cavalier gains <a
-      href="https://aonprd.com/FeatDisplay.aspx?ItemName=Chokehold">Chokehold</a>
-      as a bonus feat, even if she does not meet the prerequisites. She does not
-      take the –5 penalty on grapple checks to put an opponent in a
-      chokehold.</p>
+      <p>At 8th level, the cavalier gains
+      @UUID[Compendium.pf1.feats.Item.fCn7TNdREiH7fzuv]{Chokehold} as a bonus
+      feat, even if she does not meet the prerequisites. She does not take the
+      –5 penalty on grapple checks to put an opponent in a chokehold.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.fCn7TNdREiH7fzuv
+  sources:
+    - id: PZO9446
+      pages: '18'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Hammer
 type: feat
