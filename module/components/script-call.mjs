@@ -117,11 +117,13 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     if (foundry.utils.isEmpty(diff)) return;
 
     // ItemPF#_preUpdate adds in the rest of the array
+    // TODO: Do the actual update here already
+    const itemUpdate = {};
     for (const [key, value] of Object.entries(diff)) {
-      updateData[`system.scriptCalls.${idx}.${key}`] = value;
+      itemUpdate[`system.scriptCalls.${idx}.${key}`] = value;
     }
 
-    return this.parent.update(updateData, options);
+    return this.parent.update(itemUpdate, options);
   }
 
   /**
