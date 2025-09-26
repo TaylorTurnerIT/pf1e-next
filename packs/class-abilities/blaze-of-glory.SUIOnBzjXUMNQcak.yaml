@@ -25,13 +25,25 @@ system:
       - Cavalier
       - Samurai
   description:
+    instructions: <p>Restore charge on combat start.</p>
     value: >-
       <p>At 15th level, the cavalier can declare a blaze of glory as a standard
       action. For a number of rounds equal to his Charisma modifier, the
       cavalier increases his base speed by 10 feet, can ignore difficult terrain
       while charging, and gains a +4 bonus on his attack rolls (instead of +2).
       A cavalier can use this ability only once per combat.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.2TZ7vKK6kC4Tp2W7
+  sources:
+    - id: PZO9447
+      pages: '7'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Flame
+  uses:
+    maxFormula: '1'
+    per: charges
+    value: 1
 type: feat

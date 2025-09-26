@@ -5,6 +5,17 @@ _stats:
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Foolhardy Rush
 system:
+  actions:
+    - _id: GgWnOU1cqzT6Daeo
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Move on initiative
+      range:
+        units: personal
   associations:
     classes:
       - Cavalier
@@ -18,7 +29,11 @@ system:
       cavalier takes an action to move during his next turn, he subtracts the
       number of feet moved during the initiative check from his total
       movement.</p>
+  sources:
+    - id: PZO9447
+      pages: '7'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Flame
 type: feat

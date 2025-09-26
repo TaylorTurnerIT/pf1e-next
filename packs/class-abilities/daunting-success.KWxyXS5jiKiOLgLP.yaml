@@ -5,17 +5,50 @@ _stats:
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Daunting Success
 system:
+  actions:
+    - _id: THrF6ARDIdz5YocV
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Intimidate
+      range:
+        units: ft
+        value: '15'
   associations:
     classes:
       - Cavalier
       - Samurai
+  contextNotes:
+    - target: critical
+      text: Immediate @Skill[int] when done with a melee weapon.
   description:
+    instructions: <p>Restore charge on combat start.</p>
     value: >-
       <p>At 8th level, whenever the cavalier confirms a critical hit with a
       melee weapon, as an immediate action he can attempt an Intimidate check to
       demoralize all foes within 15 feet who can see him. This ability can be
       used only once per combat.</p>
+  scriptCalls:
+    - _id: gef5SBx2
+      category: postUse
+      hidden: false
+      img: null
+      name: Intimidate Check
+      priority: 0
+      type: script
+      value: actor.rollSkill("int", { skipDialog:true, action:"demoralize" });
+  sources:
+    - id: PZO9447
+      pages: '7'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Flame
+  uses:
+    maxFormula: '1'
+    per: charges
+    value: 1
 type: feat
