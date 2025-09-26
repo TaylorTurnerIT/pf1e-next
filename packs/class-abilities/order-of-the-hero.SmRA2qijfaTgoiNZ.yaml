@@ -9,36 +9,61 @@ system:
   associations:
     classes:
       - Cavalier
-      - Samurai
   classSkills:
     - kar
     - kna
+  contextNotes:
+    - target: skill.kar
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kdu
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.ken
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kge
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.khi
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.klo
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kna
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kno
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kpl
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
+    - target: skill.kre
+      text: +[[max(1, floor(@class.level / 2)]] to identify a monster
   description:
     value: >-
       <p>A cavalier belonging to this order specializes in hunting down large
       monsters and protecting communities from them. Cavaliers of this order
       tend to value bravery, dedication, and single-minded
-      determination.<p><b>Edicts:</b> The cavalier must choose an area, whether
-      it’s a settlement or nation, and vows to slay any monster threatening that
-      area. He must fulfill any pledge he makes to slay a beast, tracking it to
-      its lair if necessary, and forsaking any new quarry until his current
-      target is slain. The cavalier must attempt to ensure that no lasting
-      damage is dealt to his domain in the pursuit of his
-      prey.<p><b>Challenge:</b> Whenever an order of the hero cavalier issues a
-      challenge, he receives a +1 morale bonus on melee damage rolls against the
-      target of his challenge if it is at least one size category larger than he
-      is. This bonus increases by 1 for every 4 cavalier levels he
-      has.<p><b>Skills:</b> An order of the hero cavalier adds Knowledge
-      (arcana) (Int) and Knowledge (nature) (Int) to his list of class skills.
-      In addition, whenever an order of the hero cavalier uses a Knowledge check
-      to identify a monster, he gains a bonus on this check equal to half his
-      cavalier level (minimum +1).</p>
+      determination.</p><p><strong>Edicts:</strong> The cavalier must choose an
+      area, whether it’s a settlement or nation, and vows to slay any monster
+      threatening that area. He must fulfill any pledge he makes to slay a
+      beast, tracking it to its lair if necessary, and forsaking any new quarry
+      until his current target is slain. The cavalier must attempt to ensure
+      that no lasting damage is dealt to his domain in the pursuit of his
+      prey.</p><p><strong>Challenge:</strong> Whenever an order of the hero
+      cavalier issues a challenge, he receives a +1 morale bonus on melee damage
+      rolls against the target of his challenge if it is at least one size
+      category larger than he is. This bonus increases by 1 for every 4 cavalier
+      levels he has.</p><p><strong>Skills:</strong> An order of the hero
+      cavalier adds Knowledge (arcana) (Int) and Knowledge (nature) (Int) to his
+      list of class skills. In addition, whenever an order of the hero cavalier
+      uses a Knowledge check to identify a monster, he gains a bonus on this
+      check equal to half his cavalier level (minimum +1).</p><h3>Order
+      Abilities</h3><p>A cavalier who belongs to the order of the hero gains the
+      following abilities as he increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.RazL50LYUvquJrdw
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.TH51moex2K8P4UjM
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.EfEmM4vSwmqZODrv
+      inline=true]</p>
   sources:
     - id: PZO9478
       pages: '13'
   subType: classFeat
   tags:
     - Cavalier Order
-    - Samurai Order
     - Order of the Hero
 type: feat

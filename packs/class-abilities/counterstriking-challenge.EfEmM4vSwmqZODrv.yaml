@@ -6,10 +6,33 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Counterstriking Challenge
 system:
   abilityType: ex
+  actions:
+    - _id: SSk3VtNAUx52kEur
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Activate
+      uses:
+        autoDeductChargesCost: '1'
+    - _id: AexhYSICuqdJcb0q
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Counter Ability
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
+        description: Will negates
+        type: will
+      uses:
+        self:
+          maxFormula: '3'
+          per: charges
+          value: 3
   associations:
     classes:
       - Cavalier
-      - Samurai
   description:
     value: >-
       <p>At 15th level, once per day when he challenges a Large or larger
@@ -22,7 +45,16 @@ system:
       activate the special attack and loses the action it took to do so. The
       cavalier can perform three such attacks of opportunity over the course of
       a counterstriking challenge.</p>
+  sources:
+    - id: PZO9478
+      pages: '13'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Hero
+  uses:
+    autoDeductChargesCost: '0'
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

@@ -3,7 +3,7 @@ _key: '!items!TH51moex2K8P4UjM'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/items/inventory/banner-red.jpg
-name: Resist Energy (CAV)
+name: Resist Energy
 system:
   abilityType: su
   actions:
@@ -23,7 +23,6 @@ system:
   associations:
     classes:
       - Cavalier
-      - Samurai
   description:
     value: >-
       <p>At 8th level, the cavalier can steel himself against harmful energies.
@@ -32,10 +31,14 @@ system:
       chosen type for 1 minute. At 12th, 16th, and 20th levels, the resistance
       increases by 5, and the cavalier gains an additional daily use of this
       ability.</p>
+  sources:
+    - id: PZO9478
+      pages: '13'
   subType: classFeat
   tag: resistEnergyCav
   tags:
     - Order Ability
+    - Order of the Hero
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

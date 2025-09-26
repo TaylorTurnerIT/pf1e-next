@@ -9,14 +9,26 @@ system:
   associations:
     classes:
       - Cavalier
-      - Samurai
+  contextNotes:
+    - target: fort
+      text: >-
+        +[[@abilities.cha.mod]] against abilities and spells that have an area
+        of effect.
+    - target: ref
+      text: >-
+        +[[@abilities.cha.mod]] against abilities and spells that have an area
+        of effect.
   description:
     value: >-
       <p>At 2nd level, the cavalier learns how to dodge the attacks of his
       monstrous foes and the traps in their lairs. He gains a bonus equal to his
       Charisma bonus on Fortitude and Reflex saves against abilities and spells
       that have an area of effect.</p>
+  sources:
+    - id: PZO9478
+      pages: '13'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Hero
 type: feat

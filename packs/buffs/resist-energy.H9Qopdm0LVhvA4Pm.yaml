@@ -1,0 +1,26 @@
+_id: H9Qopdm0LVhvA4Pm
+_key: '!items!H9Qopdm0LVhvA4Pm'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Resist Energy
+system:
+  description:
+    instructions: <p>Set item level to class level and adjust target energy type.</p>
+    value: >-
+      <p>Grants energy resistance [[floor((@item.level - 4) / 4) * 5]] to on
+      energy type as per
+      @UUID[Compendium.pf1.class-abilities.Item.TH51moex2K8P4UjM].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  eres:
+    - formula: floor((@item.level - 4) / 4) * 5
+  level: 8
+  sources:
+    - id: PZO9478
+      pages: '13'
+  subType: feat
+type: buff
