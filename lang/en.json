@@ -1580,6 +1580,10 @@
         "action": {
           "Single": "Action",
           "Plural": "Actions"
+        },
+        "act": {
+          "Single": "Act",
+          "Plural": "Acts"
         }
       }
     },
@@ -3770,8 +3774,8 @@
       "HideTokenConditionsH": "Whether buffs should hide their icons from token status effects",
       "CoreEffectsN": "Default Token Conditions",
       "CoreEffectsH": "Displays only PF1 conditions on tokens (unchecked) or core icons as well (checked)",
-      "UnchainedActionEconomyN": "Unchained Action Economy",
-      "UnchainedActionEconomyH": "Whether to use the Unchained Action Economy optional ruleset.",
+      "UnchainedActionEconomyN": "Revised Action Economy",
+      "UnchainedActionEconomyH": "Whether to use the Revised Action Economy optional ruleset from Pathfinder Unchained.",
       "Cybertech": "Cybertech",
       "CybertechHint": "Enable cybertech features even without cybertech installed, such as displaying implantation capacity.",
       "CriticalConfirm": "Critical Confirmation Rolls",
