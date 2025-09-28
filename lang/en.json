@@ -1742,7 +1742,8 @@
       "InvalidItemSheetDrop": "Invalid drop type \"{type}\" received.",
       "ImmuneToCondition": "{name} is immune to {condition} condition.",
       "CannotCreateChargeLink": "Could not make {target} inherit Charges from {source}, because {target} is sharing its charges already.",
-      "CannotCreateChargeLink2": "Could not make {target} inherit Charges from {source}, because {target} is already inheriting from {deeptarget}",
+      "CannotCreateChargeLink2": "Could not make {target} inherit Charges from {source}, because {source} is inheriting from {deeptarget}",
+      "CannotSelfLink": "Can not link item to itself.",
       "LinkOwnerMismatch": "Can not create link on item with different owner.",
       "LinkOnlyUnowned": "Can not link owned items.",
       "LinkOnlyCompendium": "Can not link items outside of compendiums.",
@@ -2916,6 +2917,7 @@
     "PerAttack": "Per Attack",
     "AlwaysUsable": "Always Usable",
     "ChargeSource": "Charge Source",
+    "ChargeSourceHint": "A linked item that provides charges to this item. If present, the source will manage everything about this item's uses except for the charge cost formula.",
     "MaximumUsesFormula": "Maximum Uses Formula",
     "RechargeFormula": "Recharge Formula",
     "RechargeFormulaHint": "Recharging sets the current charges to result of the formula. For relative recharging, use the current charge value <code>@item.uses.value</code> as part of the formula.",
@@ -3050,6 +3052,8 @@
     "Drink": "Drink",
     "Properties": "Properties",
     "Driving": "Driving",
+    "ResourceTooltip": "Select parent resource item",
+    "ResourcePlaceholder": "Resource Identifier/Tag",
 
     "Migration": {
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",

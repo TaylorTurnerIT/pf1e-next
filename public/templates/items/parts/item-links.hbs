@@ -48,7 +48,7 @@
 
         {{!-- Link Controls --}}
         <td class="controls">
-          {{#if @root.owner}}
+          {{#if (and @root.owner ../canDeleteLink)}}
           <a class="link-control delete-link" data-action="deleteLink" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"
             data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
           {{/if}}

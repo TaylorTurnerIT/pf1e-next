@@ -54,7 +54,7 @@
   <label>{{localize "PF1.LimitedUses.Label"}}</label>
   <div class="form-fields">
     {{#if isCharged}}
-    <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.value : {{system.uses.value}}" {{disabled inheritCharges}}>
+    <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.value : {{system.uses.value}}" {{disabled chargeSource}}>
     <span class="sep"> / </span>
       {{#if (eq system.uses.max null)}}
       <i class="fa-solid fa-infinity fa-fw" inert></i>
@@ -62,29 +62,40 @@
       <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.max : {{system.uses.max}}">
       {{/if}}
     {{/if}}
-    <select name="system.uses.per" {{disabled inheritCharges}}>
+    <select name="system.uses.per" {{disabled chargeSource}}>
       <option value="">{{localize "PF1.Unlimited"}}</option>
       {{selectOptions limitedUsePeriods selected=system.uses.per}}
     </select>
   </div>
 </div>
 {{#if isCharged}}
-{{#if inheritCharges}}
-<div class="form-group uses-source">
+<div class="form-group uses-source" data-tooltip="PF1.ChargeSourceHint">
   <label>{{localize "PF1.ChargeSource"}}</label>
-  <div class="form-fields item-link" data-context-action="openDocument" data-item-id="{{inheritCharges.id}}">
-    <img class="image" src="{{inheritCharges.img}}" width="24" height="24">
-    <label class="item-name">{{inheritCharges.name}}</label>
+  <div class="form-fields item-link" {{#if chargeSource}}data-context-action="openDocument" data-item-id="{{chargeSource.id}}"{{/if}}>
+  {{#with chargeSource}}
+    <img class="image" src="{{img}}" width="24" height="24">
+    <label class="item-name">{{name}}</label>
+    {{#if @root.owner}}
+    <a class="link-control delete-resource" data-action="deleteResource"
+      data-tooltip="PF1.Delete"><i class="fa-solid fa-trash" inert></i></a>
+    {{/if}}
+  {{else}}
+    <input type="text" name="system.uses.source" placeholder="{{localize "PF1.ResourcePlaceholder"}}" value="{{system.uses.source}}">
+  {{/with}}
+    <a class="item-selector" data-action="selectItem" data-charge-source="true" data-tooltip="PF1.ResourceTooltip"
+      data-name="system.uses.source" data-selected="{{@root.chargeSource.id}}" data-empty=true data-title="PF1.ChargeSource" {{disabled (not actor)}}>
+      <i class="fa-solid fa-edit fa-fw" inert></i>
+    </a>
   </div>
 </div>
-{{else}}
+{{#unless chargeSource}}
 <div class="form-group uses-per">
   <label>{{localize "PF1.MaximumUsesFormula"}}</label>
   <div class="form-fields">
     <input class="formula" type="text" name="system.uses.maxFormula" value="{{system.uses.maxFormula}}" placeholder="{{localize "PF1.Infinite"}}">
   </div>
 </div>
-{{/if}}
+{{/unless}}
 <div class="form-group charges-per-use" data-tooltip="PF1.ChargeCostItemFormulaHint">
   <label>{{localize "PF1.ChargeCostFormula"}}</label>
   <div class="form-fields">
@@ -101,7 +112,7 @@
       {{else}}
       placeholder="@item.uses.max"
       {{/if}}
-      {{disabled inheritCharges}}>
+      {{disabled chargeSource}}>
   </div>
 </div>
 {{/if}}

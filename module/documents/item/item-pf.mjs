@@ -216,7 +216,7 @@ export class ItemPF extends ItemBasePF {
     const links = this.getLinkedItemsSync("charges");
     if (links.length > 0) {
       for (const link of links) {
-        if (link.links?.charges) {
+        if (link.links.charges) {
           delete link.links.charges;
           link.reset();
         }
@@ -400,7 +400,7 @@ export class ItemPF extends ItemBasePF {
    */
   get charges() {
     // Get linked charges
-    const link = this.links?.charges;
+    const link = this.links.charges;
     if (link) return link.charges;
 
     if (!this.system.uses?.per) return Infinity;
@@ -453,7 +453,7 @@ export class ItemPF extends ItemBasePF {
    */
   get maxCharges() {
     // Get linked charges
-    const link = this.links?.charges;
+    const link = this.links.charges;
     if (link) return link.maxCharges;
 
     if (!this.system.uses?.per) return Infinity;
@@ -850,8 +850,6 @@ export class ItemPF extends ItemBasePF {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    this.prepareLinks();
-
     // Update changes
     if (this.hasChanges) {
       this._prepareChanges();
@@ -879,6 +877,9 @@ export class ItemPF extends ItemBasePF {
 
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();
+
+    // Prepare resource tracking
+    this.prepareResources();
 
     // Prepare actions only when item preparation is deemed finalized
     if (final) this._prepareActions();
@@ -1023,24 +1024,36 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * Prepare item links.
+   * Prepare item resources.
    *
    * @internal
    */
-  prepareLinks() {
-    if (!this.links) return;
+  prepareResources() {
+    if (!this.system.uses?.source) {
+      delete this.links?.charges;
+      return;
+    }
 
-    for (const [type, item] of Object.entries(this.links)) {
-      if (type === "charges") {
-        // Remove cached link if stale
-        // TODO: This should not exist.
-        const links = item.getLinkedItemsSync("charges");
-        if (!links.some((i) => i.id === this.id)) {
-          delete this.links.charges;
-          continue;
-        }
+    let resourceItem = this.links.charges;
+    if (!resourceItem) {
+      resourceItem = this.actor.system.resources[this.system.uses.source]?.item;
 
-        this._updateInheritedCharges(item);
+      if (resourceItem) this.links.charges = resourceItem;
+    }
+    // Necessary in case an update slips in-between
+    else if (this.links.charges && this.links.charges.system.tag === this.system.uses.source) {
+      resourceItem = this.links.charges;
+    } else {
+      delete this.links.charges;
+      return;
+    }
+
+    if (resourceItem) {
+      this._updateInheritedCharges(resourceItem);
+      // Ensure back-link exists
+      resourceItem.system.links.charges ??= [];
+      if (!resourceItem.system.links.charges.some((l) => l.uuid === this.uuid)) {
+        resourceItem.system.links.charges.push({ uuid: this.uuid });
       }
     }
   }
@@ -1424,7 +1437,7 @@ export class ItemPF extends ItemBasePF {
     if (!per) return;
 
     // Do not evaluate inherited charges
-    if (this.links?.charges) return;
+    if (this.links.charges) return;
 
     const maxFormula = this.system.uses.maxFormula;
     if (per === "single") {
@@ -2100,7 +2113,7 @@ export class ItemPF extends ItemBasePF {
   async _canCreateItemLink(type, item, options = {}) {
     if (!(item instanceof Item)) throw new Error("Item must be instance of Item document");
 
-    if (!["charges", "children", "supplements", "classAssociations"].includes(type))
+    if (!["children", "supplements", "classAssociations"].includes(type))
       throw new Error(`Invalid link type: "${type}"`);
 
     // Don't create link to self
@@ -2109,7 +2122,7 @@ export class ItemPF extends ItemBasePF {
     const sameActor = this.actor && item.actor === this.actor;
 
     // Link happens between items on same actor?
-    const linkOnActor = ["children", "charges"].includes(type);
+    const linkOnActor = type === "children";
     if (linkOnActor && !sameActor) {
       ui.notifications.warn("PF1.Warning.LinkOwnerMismatch", { localize: true });
       return false;
@@ -2156,39 +2169,6 @@ export class ItemPF extends ItemBasePF {
     }
 
     switch (type) {
-      // Charge link requirements
-      case "charges": {
-        // Prevent item from inheriting charges from multiple sources
-        if (item.links?.charges) {
-          ui.notifications.warn(
-            game.i18n.format("PF1.Warning.CannotCreateChargeLink2", {
-              source: this.name,
-              target: item.name,
-              deeptarget: item.links.charges.name,
-            })
-          );
-          return false;
-        }
-        // Target is already sharing charges itself
-        const targetLinks = item.system.links?.charges ?? [];
-        if (targetLinks.length > 0) {
-          ui.notifications.warn(
-            game.i18n.format("PF1.Warning.CannotCreateChargeLink", { source: this.name, target: item.name })
-          );
-          return false;
-        }
-        if (this.links?.charges) {
-          ui.notifications.warn(
-            game.i18n.format("PF1.Warning.CannotCreateChargeLink2", {
-              source: item.name,
-              target: this.name,
-              deeptarget: this.links.charges.name,
-            })
-          );
-          return false;
-        }
-        return true;
-      }
       // Class association link requirements
       case "classAssociations":
         // Item must not be on actor and must be in compendium
@@ -2237,7 +2217,6 @@ export class ItemPF extends ItemBasePF {
           delete result.name;
         }
         break;
-      case "charges":
       case "children":
         // Actor local links
         delete result.name;
@@ -2272,17 +2251,8 @@ export class ItemPF extends ItemBasePF {
 
     const itemUpdate = { _id: this.id, [`system.links.${type}`]: links };
 
-    // Clear value, maxFormula and per from link target to avoid odd behaviour
-    const itemUpdates = [];
-    if (type === "charges") {
-      itemUpdates.push({
-        _id: item.id,
-        system: { uses: { "-=value": null, "-=maxFormula": null, "-=per": null, "-=rechargeFormula": null } },
-      });
-    }
-
-    if (this.actor && itemUpdates.length > 0) {
-      await this.actor.updateEmbeddedDocuments("Item", [itemUpdate, ...itemUpdates]);
+    if (this.actor) {
+      await this.actor.updateEmbeddedDocuments("Item", [itemUpdate]);
     } else {
       await this.update(itemUpdate);
     }

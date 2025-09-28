@@ -22,7 +22,14 @@
 
     // General
 
-    :is(.entry-selector, .speed-editor, .trait-selector, .item-selector, .resistance-selector) {
+    :is(
+      .entry-selector,
+      .speed-editor,
+      .trait-selector,
+      .item-selector,
+      .resistance-selector,
+      .uses-source .delete-resource
+    ) {
       flex: 0 0 16px;
       color: var(--pf1-control-color);
       font-size: var(--font-size-12);

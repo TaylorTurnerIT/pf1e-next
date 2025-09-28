@@ -852,7 +852,44 @@ export async function migrateActor(actor) {
 
   await migrateActiveEffectsToItems(actor);
 
+  const resourceUpdateData = await migrateResourceLinkedItems(actor);
+  if (!foundry.utils.isEmpty(resourceUpdateData)) {
+    await actor.updateEmbeddedDocuments("Item", resourceUpdateData, contextMarker());
+  }
   console.debug("PF1 | Migration | Finished |", actor.name, actor.uuid);
+}
+
+/**
+ * Migrate linked resource items to invert their charge-sharing relationship.
+ * This means that the child will now track the changes.
+ *
+ * Added with PF1 v12
+ *
+ * @param {ActorPF} actor
+ */
+
+export async function migrateResourceLinkedItems(actor) {
+  const itemUpdates = [];
+
+  for (const item of actor.items) {
+    // Skip if there's no charges linked
+    if (!item.system.links?.charges) continue;
+
+    for (const link of item.system.links.charges) {
+      const child = await fromUuid(link.uuid, { relative: actor });
+      if (!child) continue;
+
+      if (itemUpdates.some((u) => u._id === child.id)) continue;
+      if (!item.system.tag) continue; // Invalid link
+      if (child.system.uses?.source) continue; // Already linked
+
+      itemUpdates.push({ _id: child.id, "system.uses.source": item.system.tag });
+    }
+
+    itemUpdates.push({ _id: item.id, "system.links.-=charges": null });
+  }
+
+  return itemUpdates;
 }
 
 /**

@@ -1521,16 +1521,7 @@ export class ActorPF extends ActorBasePF {
           const linkedItem = this.items.get(linkData?.id);
           if (!linkedItem) continue; // Ignore items not on current actor
 
-          switch (type) {
-            case "charges":
-              linkedItem.links.charges = item;
-              linkedItem.prepareLinks();
-              break;
-
-            case "children":
-              linkedItem.links.parent = item;
-              break;
-          }
+          if (type === "children") linkedItem.links.parent = item;
         }
       }
     }
@@ -2050,7 +2041,7 @@ export class ActorPF extends ActorBasePF {
 
   updateItemResources(item, { warnOnDuplicate = true } = {}) {
     if (item.type === "spell") return false;
-    if (item.links?.charges) return false; // Don't create resource for items that are inheriting charges
+    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
     if (!item.isCharged) return false;
     if (item.isSingleUse) return false;
     if (item.isPhysical) return false;

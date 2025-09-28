@@ -49,7 +49,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const links = this._tabs.find((t) => t.group === "links");
     if (this.item.type === "class") {
       links.active = "classAssociations";
-    } else if (["feat", "consumable", "attack", "equipment"].includes(this.item.type)) {
+    } else if (pf1.const.chargeSharingItems.has(this.item.type)) {
       links.active = "charges";
     }
 
@@ -114,6 +114,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         {
           dragSelector: ".tab.links .item-name",
           dropSelector: ".tab.links .tab[data-group='links']",
+        },
+        {
+          dragSelector: null,
+          dropSelector: ".tab.details div.uses-source",
         },
       ],
       tabs: [
@@ -184,6 +188,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Links
     deleteLink: this._onDeleteLink,
+    deleteResource: this._onDeleteResource,
 
     // Traits
     editTraits: this._onTraitSelector,
@@ -331,7 +336,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
     }
 
-    if (item.links.charges) context.inheritCharges = item.links.charges;
+    context.canShareResource = pf1.const.chargeSharingItems.has(item.type);
+    context.chargeSource = item.links.charges;
     context.isCharged = !["single", "", undefined].includes(system.uses?.per);
     context.defaultChargeFormula = item.getDefaultChargeFormula();
 
@@ -1111,6 +1117,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         label: game.i18n.localize("PF1.LinkTypeCharges"),
         help: game.i18n.localize("PF1.LinkHelpCharges"),
         items: [],
+        canDeleteLink: false,
       });
     }
 
@@ -1127,6 +1134,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           },
         },
         items: [],
+        canDeleteLink: true,
       });
     }
 
@@ -1137,6 +1145,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         label: game.i18n.localize("PF1.LinkTypeChildren"),
         help: game.i18n.localize("PF1.LinkHelpChildren"),
         items: [],
+        canDeleteLink: true,
       },
       {
         id: "supplements",
@@ -1152,6 +1161,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         */
         },
         items: [],
+        canDeleteLink: true,
       }
     );
 
@@ -2260,6 +2270,38 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
+   * Handle item drop events
+   *
+   * @param {Event} event     - The originating drop event
+   * @param {ItemPF} srcDoc   - The dropped item document
+   * @param {object} dropData - The drop data
+   * @returns {Promise<void>}
+   */
+  async _onItemDrop(event, srcDoc, dropData) {
+    const item = this.item;
+    if (event.currentTarget.matches("div.uses-source")) {
+      // If the dropped item isn't on the same actor, abort
+      if (!srcDoc || srcDoc.actor !== item.actor) return;
+      if (srcDoc.system.tag === item.system.tag) return; // Same item
+      if (srcDoc.links.charges) {
+        ui.notifications.warn("PF1.Warning.CannotCreateChargeLink2", {
+          localize: true,
+          format: { target: item.name, source: srcDoc.name, deepTarget: srcDoc.links.charges.name },
+        });
+        return; // Already has a resource parent
+      }
+      if (!srcDoc.actor.system.resources[srcDoc.system.tag]) return; // Not a valid resource
+
+      // Add as resource parent
+      await item.update({ "system.uses.source": srcDoc.system.tag });
+    } else {
+      // Add drop handler to link tabs
+      const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
+      if (linksTab) this._onLinksDrop(event, dropData);
+    }
+  }
+
+  /**
    * @override
    * @param {DragEvent} event
    */
@@ -2273,7 +2315,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const { type, uuid } = dropData;
 
     // Droped into a text box or textarea
-    if (event.target.matches("textarea,input[type='text']")) {
+    if (event.target.matches("textarea,input[type='text']") && !event.currentTarget.matches(".uses-source")) {
       return this._onTextDrop(event, dropData);
     }
 
@@ -2326,12 +2368,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
       case pf1.const.dragTypes.change:
         return this._onChangeDrop(event, dropData);
-      case "Item": {
-        // Add drop handler to link tabs
-        const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
-        if (linksTab) this._onLinksDrop(event, dropData);
+      case "Item":
+        await this._onItemDrop(event, srcDoc, dropData);
         break;
-      }
       case pf1.const.dragTypes.source: {
         const src = dropData.data;
         const origin = await fromUuid(dropData.uuid);
@@ -3117,6 +3156,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     return this._updateObject(event, this._getSubmitData(updateData));
   }
 
+  static async _onDeleteResource(event, _target) {
+    event.preventDefault();
+
+    const updateData = { "system.uses.-=source": null };
+    return this._updateObject(event, this._getSubmitData(updateData));
+  }
+
   /**
    * Makes a readonly text input editable, and focus it.
    *
@@ -3262,10 +3308,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
-    const { type, subType, kind, empty, selected, title, name } = target.dataset;
+    const { type, chargeSource, subType, kind, empty, selected, title, name } = target.dataset;
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
+      if (chargeSource && !pf1.const.chargeSharingItems.has(item.type)) return false;
       if (subType && item.subType !== subType) return false;
       if (subType === "ammo" && kind) {
         if (item.system.extraType !== kind) return false;
@@ -3288,6 +3335,45 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const item = await pf1.utils.dialog.getItem(options);
     if (item === null) return;
+
+    if (name === "system.uses.source") {
+      // If the dropped item isn't on the same actor, abort
+      if (!item || item?.actor !== this.item.actor) return;
+      if (item.system.tag === this.item.system.tag) {
+        ui.notifications.warn(game.i18n.localize("PF1.Warning.CannotSelfLink"));
+        return; // Same item
+      }
+      if (item.links?.charges) {
+        console.log("here");
+        ui.notifications.warn("PF1.Warning.CannotCreateChargeLink2", {
+          format: { target: this.item.name, source: item.name, deepTarget: item.links.charges.name },
+        });
+        return; // Already has a resource parent
+      }
+      if (!item.actor.system.resources[item.system.tag]) return; // Not a valid resource
+      // this item is already sharing charges itself
+      const targetLinks = this.item.system.links?.charges ?? [];
+      if (targetLinks.length > 0) {
+        ui.notifications.warn(
+          game.i18n.format("PF1.Warning.CannotCreateChargeLink", { target: item.name, source: this.item.name })
+        );
+        return;
+      }
+
+      // Clear value, maxFormula and per from link target to avoid odd behaviour
+      this.item.update({
+        system: {
+          uses: {
+            "-=value": null,
+            "-=maxFormula": null,
+            "-=per": null,
+            "-=rechargeFormula": null,
+            source: item?.system?.tag ?? null,
+          },
+        },
+      });
+      return;
+    }
 
     this.item.update({ [name]: item?.id ?? null });
   }

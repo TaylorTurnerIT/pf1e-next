@@ -1,0 +1,5 @@
+{
+  "message": "Charge linking has been inverted to now happen in the charge inheritor instead of the charge parent.",
+  "type": "Changelog",
+  "issue": "457, 2053, 2054"
+}
