@@ -134,7 +134,7 @@
       <div class="form-group">
         <label>{{#if @root.actorHealthConfig.rules.useWoundsAndVigor}}{{localize "PF1.Vigor"}}{{else}}{{localize "PF1.HitPoints"}}{{/if}}</label>
         <div class="form-fields">
-          <input type="text" name="system.hp" value="{{system.hp}}" data-dtype="Number">
+          <input type="text" name="system.hp" value="{{source.hp}}" data-dtype="Number" placeholder="0">
         </div>
       </div>
       {{/unless}}

@@ -1145,7 +1145,7 @@ export class BaseCharacterPF extends ActorPF {
      * @param {number} value - Amount of health to add
      * @param {ItemPF} source - Source item
      */
-    function pushHealth(value, source) {
+    function pushHealth(value = 0, source) {
       const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
 
       changes.push(
