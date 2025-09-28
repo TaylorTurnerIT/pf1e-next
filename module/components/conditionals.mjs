@@ -176,7 +176,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * Delete conditional
    */
   async delete() {
-    const conditionals = this.parent.conditionals.map((t) => t.toObject());
+    const conditionals = this.parent.conditionals.map((c) => c.toObject());
     conditionals.findSplice((c) => c._id === this.id);
     return this.parent.update({ conditionals });
   }
@@ -192,8 +192,11 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    */
   _getDiff(data) {
     const diff = this.updateSource(data, { dryRun: true });
-    if (diff.modifiers) {
+
+    // Check if modifiers actually changed
+    if (diff.modifiers && diff.modifiers.length === this.modifiers.size) {
       let changed = false;
+
       for (const m of diff.modifiers) {
         const mod = this.modifiers.get(m._id);
         if (!mod) {
@@ -394,11 +397,8 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * @returns {Promise<ItemAction>} - Updated action
    */
   async delete() {
-    const modifiers = this.parent.toObject().modifiers ?? [];
-    const idx = modifiers.findIndex((m) => m._id === this.id);
-    if (idx === -1) throw new Error(`Modifier not found in parent ${this.parent.name}`);
-
-    modifiers.splice(idx, 1);
+    const modifiers = this.parent.modifiers.map((m) => m.toObject());
+    modifiers.findSplice((m) => m._id === this.id);
     return this.parent.update({ modifiers });
   }
 

@@ -1128,8 +1128,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const diff = this.updateSource(updateData, { dryRun: true });
 
     // Check if conditionals actually changed
-    if (diff.conditionals) {
+    if (diff.conditionals && diff.conditionals.length === this.conditionals.size) {
       let changed = false;
+
       for (const c of diff.conditionals) {
         const cond = this.conditionals.get(c._id);
         if (!cond) {

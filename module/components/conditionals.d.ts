@@ -2,6 +2,7 @@ export {};
 
 declare module "./conditionals.mjs" {
   interface ItemConditional {
+    parent: ItemAction;
     _id: string;
     name: string;
     default?: boolean;
@@ -9,6 +10,7 @@ declare module "./conditionals.mjs" {
   }
 
   interface ItemConditionalModifier {
+    parent: ItemConditional;
     _id: string;
     formula: string;
     target: string;
