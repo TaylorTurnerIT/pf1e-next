@@ -2018,15 +2018,33 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       formulaicAttack: 0,
     };
 
+    if (full) rollData.fullAttack = 1;
+
+    // Initial attack
     const flavor = exAtkCfg.flavor ? game.i18n.localize(exAtkCfg.flavor) : "";
-    let formula = `(${exAtkCfg.bonus || "0"} + ${bonusToAll || "0"})` + (flavor ? `[${flavor}]` : "");
-    formula = replaceSpecificRollData(formula, _rollData);
-    formula = pf1.utils.formula.simplify(formula); // Reduce (0 + 0) to 0 or other similar cases
+
+    const baseFormula = [];
+    const addBaseFormulaPart = (part) => {
+      if (!part) return;
+      part = replaceSpecificRollData(part, _rollData);
+      if (!part.includes("@")) {
+        part = pf1.utils.formula.simplify(part); // Reduce (0 + 0) to 0 or other similar cases
+      }
+      if (part && part !== "0") baseFormula.push(part);
+    };
+    addBaseFormulaPart(exAtkCfg.bonus);
+    addBaseFormulaPart(bonusToAll);
+
+    let formula;
+    if (baseFormula.length || flavor) {
+      formula = baseFormula.length > 1 ? `(${baseFormula.join(" + ")})` : baseFormula.pop();
+      if (flavor) formula += `[${flavor}]`;
+    }
+
     const attacks = [{ bonus: formula, label: getUniqueName(this.attackName) }];
 
     // Extra attacks
     if (full) {
-      rollData.fullAttack = 1;
       /** @type {boolean} */
       const unchainedEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
@@ -2045,7 +2063,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         try {
           for (let i = 0; i < exAtkCount; i++) {
             const _rollData = {
-              attackCount: (attackCount += 1),
+              attackCount: ++attackCount,
               attackSetCount: i,
               formulaicAttack: i + 1, // Add and update attack counter
             };
