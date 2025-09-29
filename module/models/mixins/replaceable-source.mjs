@@ -17,18 +17,14 @@ export const ReplaceableSourceMixin = (Base) =>
      * @returns {object} - Result of DataModel.updateSource()
      */
     replaceSource(source) {
-      source = foundry.utils.deepClone(source); // Prevent mutations to source data
+      // Prevent mutations to source data
+      source = foundry.utils.deepClone(source);
 
+      // Migrate
       this.constructor.migrateData(source);
+      // Clean and prepare for replacement
+      const cleanSource = this.constructor.cleanData(source);
 
-      // Modify update data to ensure old data is replaced in full.
-      for (const [key, schema] of Object.entries(this.schema.fields)) {
-        if (schema.readonly) continue;
-        // Trust recursive:false
-        if (key in source) continue;
-        // Reset otherwise missing data
-        if (key in this._source) source[key] = undefined; // Delete syntax does not work here
-      }
-      return this.updateSource(source, { recursive: false });
+      return this.updateSource(cleanSource, { recursive: false });
     }
   };
