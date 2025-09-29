@@ -32,6 +32,7 @@ export class D20RollPF extends RollPF {
     if (!Number.isFinite(this.options.staticRoll)) delete this.options.staticRoll;
     if (!this.options.bonus) delete this.options.bonus;
     if (!Number.isFinite(this.options.dc)) delete this.options.dc;
+    if (!this.options.action) delete this.options.action;
 
     this.context = context;
 
@@ -365,9 +366,12 @@ export class D20RollPF extends RollPF {
    */
   async promptDialog(options = {}) {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
+
     const d20 = this.isStatic ? this.options.staticRoll : this.d20.formula;
+
     const hasDC = Number.isFinite(options.dc);
     const editDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
+
     const templateData = {
       check: true,
       data: this.data,
@@ -378,15 +382,9 @@ export class D20RollPF extends RollPF {
       bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 v12
       dc: options.dc,
       editDC,
-      action: options.action,
+      action: this.options.action,
       actions: options.actions,
     };
-
-    // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
-    // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
-    if (options.subject && "skill" in options.subject && !options.action.includes(".")) {
-      templateData.action = options.subject.skill + "." + options.action;
-    }
 
     if (options.compendium?.entry) {
       templateData.compendium = { uuid: options.compendium.entry };
@@ -499,7 +497,10 @@ export class D20RollPF extends RollPF {
     const formData = this._getFormData(form);
 
     if (formData.bonus) this.options.bonus = formData.bonus;
+    else delete this.options.bonus;
+
     if (formData.action) this.options.action = formData.action;
+    else delete this.options.action;
 
     if (formData.d20) {
       const baseDice = this.constructor.parse(formData.d20, this.data);
@@ -744,16 +745,29 @@ export async function d20Roll(options = {}) {
     messageData,
     dc,
     reference,
-    action,
     actions,
     properties,
   } = options;
+
+  let { action } = options;
 
   let rollMode = options.rollMode;
 
   const formula = [dice, ...parts].join(" + ");
 
-  const roll = new pf1.dice.D20RollPF(formula, rollData, { flavor, staticRoll, bonus, dc, subject }, { speaker });
+  // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
+  // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
+  if (options.subject && "skill" in options.subject && !options.action.includes(".")) {
+    action = options.subject.skill + "." + options.action;
+  }
+
+  const roll = new pf1.dice.D20RollPF(
+    formula,
+    rollData,
+    { flavor, staticRoll, bonus, dc, subject, action },
+    { speaker }
+  );
+
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
     const dialogResult = await roll.promptDialog({
@@ -763,7 +777,6 @@ export async function d20Roll(options = {}) {
       subject,
       speaker,
       dc,
-      action,
       actions,
       compendium,
     });
