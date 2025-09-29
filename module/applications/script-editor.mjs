@@ -25,6 +25,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     actions: {
       help: this._openHelpBrowser,
       openMacro: this._onOpenMacro,
+      copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
     },
     classes: ["pf1-v2", "script-editor", "standard-form"],
     window: {
@@ -357,6 +358,29 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     macro.sheet.render(true);
   }
 
+  /**
+   * Copy UUID
+   *
+   * Copy of DocumentSheetV2#onCopyUuid
+   *
+   * @internal
+   * @this {ScriptEditor}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   *
+   * Synced with Foundry v13.348
+   */
+  static #onCopyUuid(event, target) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.detail > 1) return;
+    const id = event.button === 2 ? this.scriptCall.id : this.scriptCall.uuid;
+    const type = event.button === 2 ? "id" : "uuid";
+    const label = game.i18n.localize(this.scriptCall.constructor.metadata.label);
+    game.clipboard.copyPlainText(id);
+    ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
+  }
+
   /** @override */
   _onClose(...args) {
     super._onClose(...args);
@@ -368,5 +392,25 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const app = new this(options);
     app.render(true);
     return app.promise;
+  }
+
+  /**
+   * Partial copy of DocumentSheetV2#_renderFrame contents
+   *
+   * @override
+   * Synced with Foundry v13.348
+   */
+  async _renderFrame(options) {
+    const frame = super._renderFrame(options);
+
+    // Add document ID copy
+    const copyLabel = game.i18n.localize("SHEETS.CopyUuid");
+    const copyId = `
+      <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
+        data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>
+      `;
+    this.window.close.insertAdjacentHTML("beforebegin", copyId);
+
+    return frame;
   }
 }

@@ -2,6 +2,8 @@ export {};
 
 declare module "./script-call.mjs" {
   interface ItemScriptCall {
+    constructor: typeof ItemScriptCall;
+
     /**
      * Internal ID.
      */

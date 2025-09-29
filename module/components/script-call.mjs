@@ -5,6 +5,28 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * Script Call
  */
 export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
+  /** @type {string} */
+  get documentName() {
+    return this.constructor.documentName;
+  }
+
+  static get documentName() {
+    return this.metadata.name;
+  }
+
+  /**
+   * Metadata mimicking Foundry documents
+   *
+   * Required by {@link pf1.applications.ScriptEditor}
+   *
+   * @internal
+   * @readonly
+   */
+  static metadata = Object.freeze({
+    name: "Script",
+    label: "PF1.ScriptCalls.Label",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -37,6 +59,17 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
     }
 
     return super.migrateData(source);
+  }
+
+  /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   *
+   * @type {string}
+   */
+  get uuid() {
+    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
   get isMacro() {
