@@ -117,7 +117,6 @@ export class ItemActionSheet extends FormApplication {
     super.render(...args);
 
     if (this.appId !== undefined) {
-      this.item.apps[this.appId] = this;
       this.action.apps[this.appId] = this;
     }
 
@@ -938,7 +937,6 @@ export class ItemActionSheet extends FormApplication {
   }
 
   async close(options = {}) {
-    delete this.item.apps[this.appId];
     delete this.action.apps[this.appId];
 
     this.#controllers.content?.abort();

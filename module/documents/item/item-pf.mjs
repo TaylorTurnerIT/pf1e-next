@@ -209,6 +209,10 @@ export class ItemPF extends ItemBasePF {
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
+    for (const act of this.actions) {
+      act._onDelete();
+    }
+
     const actor = this.actor;
     if (!actor) return;
 
@@ -1119,9 +1123,7 @@ export class ItemPF extends ItemBasePF {
 
     for (const action of prior ?? []) {
       if (this.actions.get(action.id) !== action) {
-        for (const app of Object.values(action.apps)) {
-          app.close({ pf1: { action: "delete" }, submit: false, force: true });
-        }
+        action._onDelete();
       }
     }
   }
@@ -2779,5 +2781,17 @@ export class ItemPF extends ItemBasePF {
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
 
     return template.content;
+  }
+
+  /** @override */
+  render(force, context) {
+    super.render(force, context);
+
+    // Render actions, but only if system data was changed
+    if (context?.renderContext === "updateItem" && "system" in context.renderData) {
+      for (const action of this.actions) {
+        action.render(force, foundry.utils.deepClone(context));
+      }
+    }
   }
 }

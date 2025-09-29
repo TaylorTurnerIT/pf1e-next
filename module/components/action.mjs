@@ -52,7 +52,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     Object.defineProperties(this, {
       // Apps
       apps: {
-        value: {},
+        value: Object.create(null),
         writable: false,
         enumerable: false,
       },
@@ -2365,7 +2365,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} [context={}] - Optional context
    */
   render(force = false, context = {}) {
-    // TODO: Support AppV2
-    for (const app of Object.values(this.apps)) app.render(force, context);
+    for (const app of Object.values(this.apps)) {
+      app.render(force, foundry.utils.deepClone(context));
+    }
+  }
+
+  /**
+   * On-delete handling
+   */
+  _onDelete() {
+    for (const app of Object.values(this.apps)) {
+      app.close({ pf1: { action: "delete" }, submit: false, force: true });
+    }
   }
 }
