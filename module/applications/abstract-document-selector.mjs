@@ -27,7 +27,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     tag: "form",
     form: {
       handler: this._onSubmit,
-      submitOnClose: false,
       submitOnChange: false,
       closeOnSubmit: false,
     },

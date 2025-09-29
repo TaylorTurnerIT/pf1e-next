@@ -17,7 +17,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     tag: "form",
     form: {
       handler: this._updateDocument,
-      submitOnClose: false,
       submitOnChange: false,
       closeOnSubmit: false,
     },

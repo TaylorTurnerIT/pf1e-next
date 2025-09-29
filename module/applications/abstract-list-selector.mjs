@@ -13,7 +13,6 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     form: {
       handler: this._onCommitChanges,
       closeOnSubmit: true,
-      submitOnClose: false,
     },
     classes: ["pf1-v2", "list-selector", "no-padding", "standard-form"],
     window: {

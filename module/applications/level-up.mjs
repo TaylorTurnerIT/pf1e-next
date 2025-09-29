@@ -313,7 +313,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     form: {
       handler: this._onFormUpdate,
       submitOnChange: true,
-      submitOnClose: false,
       closeOnSubmit: false,
     },
     actions: {

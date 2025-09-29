@@ -144,7 +144,6 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     form: {
       handler: this._onSubmit,
       submitOnChange: true,
-      submitOnClose: false,
       closeOnSubmit: false,
     },
     position: {

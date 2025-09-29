@@ -17,7 +17,6 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     form: {
       handler: this._onFormSubmit,
       submitOnChange: true,
-      submitOnClose: true,
       closeOnSubmit: false,
     },
     sheetConfig: false,
