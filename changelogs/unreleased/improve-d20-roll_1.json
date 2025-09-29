@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.dice.D20RollPF#_onDialogSubmit(app, button, d20)` has been replaced with `pf1.dice.D20RollPF#_processDialogResult(formData, d20)`",
+  "type": "API",
+  "issue": ""
+}

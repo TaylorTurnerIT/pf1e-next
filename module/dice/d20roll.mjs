@@ -30,13 +30,28 @@ export class D20RollPF extends RollPF {
     if (this.options.check) delete this.options.check; // Keep only if set to false
     if (!this.options.flavor) delete this.options.flavor;
     if (!Number.isFinite(this.options.staticRoll)) delete this.options.staticRoll;
-    if (!this.options.bonus) delete this.options.bonus;
     if (!Number.isFinite(this.options.dc)) delete this.options.dc;
     if (!this.options.action) delete this.options.action;
 
     this.context = context;
 
     this._applyStaticRoll();
+  }
+
+  /**
+   * Reset base check
+   *
+   * @protected
+   */
+  _resetCheck() {
+    if (this._evaluated) return;
+    const d20 = this.d20;
+    const isDie = d20 instanceof foundry.dice.terms.Die;
+    if (!isDie) return; // TODO: Support resetting to d20
+
+    d20.results = [];
+    d20._evaluated = false;
+    delete d20.method;
   }
 
   /**
@@ -81,7 +96,7 @@ export class D20RollPF extends RollPF {
     ];
 
     die.method = "takeX"; // add custom resolver, takeX doesn't exist for now
-    die.evaluated = true;
+    die._evaluated = true;
 
     // Record spoofed term
     this.terms[0] = new foundry.dice.terms.Die(die);
@@ -309,19 +324,6 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Return a standardized representation for the displayed formula associated with this Roll.
-   * This formula includes any {@link D20RollOptions.bonus bonus} that might not be part of this roll's {@link terms}.
-   *
-   * @type {string}
-   */
-  get formula() {
-    let formula = this.constructor.getFormula(this.terms);
-    const bonusTerms = this.constructor.parse(`${this.options.bonus}`, this.data);
-    if (this.options.bonus && !this._evaluated) formula += ` + ${this.constructor.getFormula(bonusTerms)}`;
-    return formula;
-  }
-
-  /**
    * The flavor this roll was created with.
    *
    * @type {string}
@@ -333,9 +335,7 @@ export class D20RollPF extends RollPF {
   /**
    * The action associated with this roll if any.
    *
-   * @type {pf1.registry.SubAction | undefined}
-   *
-   * @returns {pf1.registry.SubAction | void}
+   * @type {pf1.registry.SubAction | void}
    */
   get action() {
     if (!this.options.subject) return;
@@ -355,33 +355,47 @@ export class D20RollPF extends RollPF {
         return pf1.registry[subjectToRegistryKey[key]]?.get(this.options.action);
       }
     }
-    return;
+  }
+
+  /**
+   * @param options
+   * @deprecated Use {@link prompt} instead
+   */
+  async promptDialog(options) {
+    foundry.utils.logCompatibilityWarning(
+      "pf1.dice.D20RollPF#promptDialog() is deprecated in favor of pf1.dice.D20RollPF#prompt()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.prompt(options);
   }
 
   /**
    * Render a {@link Dialog} for the user to enter additional bonuses, set a static roll result, or take 10/20.
    *
    * @param {D20RollDialogOptions} [options] - Additional options determining what options to show in the dialog
-   * @returns {Promise<this | null>} A promise that resolves when the dialog is closed
+   * @returns {Promise<object | null>} - A promise that resolves when the dialog is closed, representing dialog data, or null if cancelled
    */
-  async promptDialog(options = {}) {
+  async prompt(options = {}) {
     const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
 
     const d20 = this.isStatic ? this.options.staticRoll : this.d20.formula;
 
     const hasDC = Number.isFinite(options.dc);
-    const editDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
+    const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
 
     const templateData = {
       check: true,
       data: this.data,
-      rollMode: options.rollMode || rollMode,
+      rollMode,
       rollModes: CONFIG.Dice.rollModes,
       // TODO: Move this standard roll obfuscation to dialog handling
       d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
-      bonus: this.options.bonus || options.bonus, // DEPRECATED: this.options.bonus to be removed with PF1 v12
+      bonus: options.bonus,
       dc: options.dc,
-      editDC,
+      visibleDC,
       action: this.options.action,
       actions: options.actions,
     };
@@ -392,7 +406,7 @@ export class D20RollPF extends RollPF {
 
     let title = options.title || game.i18n.localize("PF1.Roll");
     // Display DC, if allowed
-    if (hasDC && editDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
+    if (hasDC && visibleDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
 
     function openJournal(event, target) {
       pf1.utils.openJournal(target.dataset.uuid);
@@ -427,19 +441,19 @@ export class D20RollPF extends RollPF {
           action: "normal",
           icon: "fa-solid fa-dice-d20",
           label: game.i18n.localize("PF1.Normal"),
-          callback: (event, button, app) => this._onDialogSubmit(app, button, null),
+          callback: (event, button) => this._getFormData(button.form),
           type: "submit",
         },
         {
           action: "take10",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
-          callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TEN),
+          callback: (event, button) => this._getFormData(button.form, this.constructor.STATIC_ROLL.TEN),
           type: "button",
         },
         {
           action: "take20",
           label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
-          callback: (event, button, app) => this._onDialogSubmit(app, button, this.constructor.STATIC_ROLL.TWENTY),
+          callback: (event, button) => this._getFormData(button.form, this.constructor.STATIC_ROLL.TWENTY),
           type: "button",
         },
       ],
@@ -467,7 +481,9 @@ export class D20RollPF extends RollPF {
       foundry.utils.mergeObject(dialogData, options.dialogOptions);
     }
 
-    return foundry.applications.api.DialogV2.wait(dialogData);
+    const result = await foundry.applications.api.DialogV2.wait(dialogData);
+    if (result) this._processDialogResult(result);
+    return result;
   }
 
   /**
@@ -475,54 +491,54 @@ export class D20RollPF extends RollPF {
    *
    * @protected
    * @param {HTMLFormElement} html
+   * @param {string} [d20] - d20 override
    * @returns {object} - Expanded form data
    */
-  _getFormData(html) {
-    return foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(html).object);
+  _getFormData(html, d20) {
+    const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(html).object);
+    if (d20) formData.d20 = d20;
+    return formData;
   }
 
   /**
-   * A callback applying the user's input from the dialog to the roll and its options.
+   * Process user's input from the dialog and apply it to the roll and its options.
    *
    * @protected
-   * @param {HTMLElement} button - Button
-   * @param {foundry.applications.api.DialogV2} app
-   * @param {number | null} [staticRoll] - A static roll result to use instead of rolling the dice
-   * @returns {D20RollPF} This roll
+   * @param {object} formData - Form data
    */
-  _onDialogSubmit(app, button, staticRoll) {
-    const form = button?.form;
-    if (!form) return this;
-
-    const formData = this._getFormData(form);
-
+  _processDialogResult(formData) {
+    // this.options.bonus is not supported. It is only used to transmit the dialog result out and have unified handling for it.
     if (formData.bonus) this.options.bonus = formData.bonus;
     else delete this.options.bonus;
 
     if (formData.action) this.options.action = formData.action;
     else delete this.options.action;
 
-    if (formData.d20) {
-      const baseDice = this.constructor.parse(formData.d20, this.data);
-      // If a static roll is given as d20 input, Take X button clicks are ignored
-      if (baseDice[0] instanceof foundry.dice.terms.NumericTerm) this.options.staticRoll = baseDice[0].total;
+    // d20 override
+    if (formData.d20?.length) {
+      const baseDice = this.constructor.parse(`${formData.d20}`, this.data);
+      // d20 override is plain number, will be converted to die later
+      if (baseDice[0] instanceof foundry.dice.terms.NumericTerm) {
+        this.options.staticRoll = baseDice[0].total;
+      }
+      // d20 override is abnormal
       else if (baseDice[0] instanceof foundry.dice.terms.Die) {
         this.terms = [...baseDice, ...this.terms.slice(1)];
-        // d20 input is actual dice, so Take X buttons are respected
-        this.options.staticRoll = staticRoll;
+        this.options.staticRoll = formData.d20;
       }
-    } else {
-      // No d20 input, base die is default, so Take X buttons are respected
-      this.options.staticRoll = staticRoll;
+    }
+    // Ensure d20 roll override provided by API but cleared in prompt behaves as expected
+    else {
+      delete this.options.staticRoll;
+      if (this.d20._evaluated) this._resetCheck();
     }
 
-    if (formData.rollMode) {
-      this.options.rollMode = formData.rollMode;
-    }
-
+    // Difficulty Class
     try {
       if (formData.dc?.length) {
-        formData.dc = RollPF.safeRollSync(formData.dc, this.data).total;
+        formData.dc = RollPF.safeRollSync(formData.dc, this.data, undefined, undefined, { minimize: true }).total;
+      } else {
+        delete this.options.dc;
       }
     } catch (error) {
       ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
@@ -533,8 +549,6 @@ export class D20RollPF extends RollPF {
     this.options.dc ??= this.action?.evaluateDC(this.data)?.total;
 
     this._formula = this.constructor.getFormula(this.terms);
-
-    return this;
   }
 
   /**
@@ -584,7 +598,7 @@ export class D20RollPF extends RollPF {
       isAbnormal: this.isAbnormal,
       get abnormalTooltip() {
         if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
-        else if (this.isAbnormal) return "PF1.CustomRollDesc";
+        else if (this.isAbnormal) return game.i18n.localize("PF1.CustomRollDesc");
         else return "";
       },
       journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
@@ -605,7 +619,7 @@ export class D20RollPF extends RollPF {
   async toMessage(messageData = {}, options = {}) {
     if (!this._evaluated) await this.evaluate();
 
-    const rollMode = options.rollMode || this.options.rollMode || game.settings.get("core", "rollMode");
+    const rollMode = options.rollMode || game.settings.get("core", "rollMode");
 
     messageData = foundry.utils.mergeObject(
       {
@@ -710,14 +724,14 @@ export class D20RollPF extends RollPF {
 }
 
 /**
- * Performs an actor based d20 roll.
+ * Performs a d20 roll.
  *
  * @param {Partial<D20ActorRollOptions>} [options] - Options
  * @example Rolling a 1d20 + an actor's BAB + 2 for good behavior
  * ```js
  * const actor = game.actors.getName("Righteous Paladin");
  * await pf1.dice.d20Roll({
- *   skipDialog: true, // Roll away without a dialog
+ *   skipDialog: true, // Roll without a dialog
  *   flavor: "BAB", // Add a flavor/title to the roll
  *   parts: [`${actor.system.attributes.bab.total}[BAB]`], // Use the actor's BAB
  *   dice: "2d20kh", // Roll 2 d20s and keep the highest
@@ -740,7 +754,6 @@ export async function d20Roll(options = {}) {
     dice = pf1.dice.D20RollPF.standardRoll,
     rollData = {},
     subject,
-    bonus = "",
     speaker,
     messageData,
     dc,
@@ -749,14 +762,13 @@ export async function d20Roll(options = {}) {
     properties,
   } = options;
 
-  let { action } = options;
-
-  let rollMode = options.rollMode;
+  let { action, bonus = "", rollMode } = options;
 
   const formula = [dice, ...parts].join(" + ");
 
   // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
   // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
+  // This has no good alternatives as otherwise the relation to the skill action registry becomes convoluted instead
   if (options.subject && "skill" in options.subject && !options.action.includes(".")) {
     action = options.subject.skill + "." + options.action;
   }
@@ -770,7 +782,7 @@ export async function d20Roll(options = {}) {
 
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const dialogResult = await roll.promptDialog({
+    const formData = await roll.prompt({
       title,
       rollMode,
       bonus,
@@ -780,18 +792,13 @@ export async function d20Roll(options = {}) {
       actions,
       compendium,
     });
-    if (dialogResult === null) return;
+    if (formData === null) return;
 
-    // Move roll mode selection from roll data
-    rollMode = roll.options.rollMode;
-    delete roll.options.rollMode;
+    rollMode = formData.rollMode;
+    bonus = formData.bonus;
   }
 
-  // Move deprecated roll.options.bonus out
-  if (roll.options?.bonus) {
-    roll.addBonus(roll.options.bonus);
-    delete roll.options.bonus;
-  }
+  if (bonus) roll.addBonus(bonus);
 
   if (Hooks.call("pf1PreD20Roll", roll, options) === false) return;
 

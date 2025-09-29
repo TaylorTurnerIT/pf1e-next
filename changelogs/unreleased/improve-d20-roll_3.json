@@ -1,0 +1,5 @@
+{
+  "message": "Clearing check override from roll prompt had no effect if the override was provided initially via API.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

@@ -25,7 +25,7 @@
     <label>{{localize "PF1.DifficultyClass"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-vial-circle-check fa-fw" inert></i>
-      {{#if editDC}}
+      {{#if visibleDC}}
       <input class="formula" type="text" name="dc" value="{{dc}}" placeholder="{{localize "PF1.NonApplicable"}}">
       {{else}}
       <input type="hidden" name="dc" value="{{dc}}">

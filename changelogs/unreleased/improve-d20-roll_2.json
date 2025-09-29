@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.dice.D20RollPF#promptDialog()` is deprecated in favor of `pf1.dice.D20RollPF#prompt()`",
+  "type": "API",
+  "issue": ""
+}
