@@ -3,18 +3,12 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * A specialized form used to select material types.
- *
- * @property {object} attributes - The attributes of the material selector.
- * @property {object} attributes.base - The base material, if any.
- * @property {object} attributes.normal - The normal material.
- * @property {object} attributes.addons - The addon materials.
- * @property {string} sourceInfo - The source information for the material selector.
- * @property {boolean} hasBase - Whether the material selector has a base material.
+ * A specialized app used to select material types.
  */
 export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: "material-selector-{id}",
     form: {
       handler: this._updateDocument,
       submitOnChange: false,
@@ -75,20 +69,44 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @returns {object} - The initialized options.
    */
   _initializeApplicationOptions(options) {
-    // Ensure uniqueness to target for material selector
-    options.uniqueId ??= `material-selector-${options.document.uuid.replaceAll(".", "-")}`;
     options = super._initializeApplicationOptions(options);
 
-    this.attributes = {
-      base: options.baseMaterial,
-      normal: options.normalMaterial ?? { value: "", custom: false },
-      addons: options.addonMaterials,
-    };
+    options.uniqueId = `material-selector-${options.document.uuid.replaceAll(".", "-")}`;
 
     return options;
   }
 
+  /** @override */
+  _canRender(options) {
+    if (this.hasBase) return;
+
+    // Re-render only if item material or actions have changed
+    if (options?.renderContext === "updateItem" && "renderData" in options) {
+      if (options.renderData.system?.material === undefined && options.renderData.system?.actions === undefined)
+        return false;
+    }
+  }
+
   /* -------------------------------------------- */
+
+  #material;
+
+  /**
+   * Get material data from document
+   *
+   * @returns {object}
+   */
+  get material() {
+    if (!this.#material) {
+      const material = foundry.utils.getProperty(this.document.toObject(), this.options.name);
+      this.#material = {
+        base: material?.base ?? {},
+        normal: material?.normal ?? {},
+        addons: new Set(material?.addon),
+      };
+    }
+    return this.#material;
+  }
 
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
@@ -107,11 +125,13 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
 
     switch (partId) {
       case "form": {
+        const material = this.material;
+
         // Populate choices and source info
         const materialCategories = this._prepareMaterialsAndAddons();
         const addons = {};
-        if (this.attributes.addons.size > 0) {
-          for (const v of this.attributes.addons) {
+        if (material.addons.size > 0) {
+          for (const v of material.addons) {
             addons[v] = true;
           }
         }
@@ -121,7 +141,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
           hasBase: this.hasBase,
           choices: materialCategories,
           materialAddons: addons,
-          materials: this.materialInfo,
+          materials: this.getStructure(),
         };
       }
       case "footer":
@@ -173,7 +193,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @type {string}
    */
-  get attribute() {
+  get path() {
     return this.options.name;
   }
 
@@ -189,32 +209,34 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * Return the source information for the material selector
    *
-   * @type {object}
+   * @returns {object}
    */
-  get materialInfo() {
+  getStructure() {
+    const material = this.material;
+
     const info = {
       basic: {
         normal: {
-          ref: `${this.attribute}.base.value`,
-          value: this.attributes.base?.value || this.item?.baseMaterial,
+          ref: `${this.path}.base.value`,
+          value: material.base?.value ?? this.item?.baseMaterial,
         },
         custom: {
-          ref: `${this.attribute}.base.custom`,
-          value: this.attributes.base?.custom,
+          ref: `${this.path}.base.custom`,
+          value: material.base?.custom,
         },
       },
       normal: {
         normal: {
-          ref: `${this.attribute}.normal.value`,
-          value: this.attributes.normal.value,
+          ref: `${this.path}.normal.value`,
+          value: material.normal?.value,
         },
         custom: {
-          ref: `${this.attribute}.normal.custom`,
-          value: this.attributes.normal.custom,
+          ref: `${this.path}.normal.custom`,
+          value: material.normal?.custom,
         },
       },
       addons: {
-        ref: `${this.attribute}.addon`,
+        ref: `${this.path}.addon`,
       },
     };
 
@@ -225,8 +247,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);
 
-    // TODO: Register to this.document once document updates propagate to action sheet re-rendering
-    this.item.apps[this.id] = this;
+    this.document.apps[this.id] = this;
   }
 
   /* -------------------------------------------- */
@@ -235,7 +256,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   _onClose(options) {
     super._onClose(options);
 
-    delete this.item.apps[this.id];
+    delete this.document.apps[this.id];
   }
 
   /* -------------------------------------------- */
@@ -276,28 +297,30 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     const element = event.target;
     const property = element.name;
 
+    const material = this.material;
+
     // Update the material value
     switch (property) {
-      case `${this.attribute}.base.value`:
-        this.attributes.base.value = element.value;
+      case `${this.path}.base.value`:
+        material.base.value = element.value;
         break;
-      case `${this.attribute}.normal.value`:
-        this.attributes.normal.value = element.value;
+      case `${this.path}.normal.value`:
+        material.normal.value = element.value;
         break;
-      case `${this.attribute}.base.custom`:
-        this.attributes.base.custom = element.checked;
+      case `${this.path}.base.custom`:
+        material.base.custom = element.checked;
         break;
-      case `${this.attribute}.normal.custom`:
-        this.attributes.normal.custom = element.checked;
+      case `${this.path}.normal.custom`:
+        material.normal.custom = element.checked;
         break;
       default:
         // Handle other cases, such as addons
-        if (element.name.startsWith(`${this.attribute}.addon`)) {
-          const addonId = element.name.replace(`${this.attribute}.addon.`, "");
+        if (element.name.startsWith(`${this.path}.addon`)) {
+          const addonId = element.name.replace(`${this.path}.addon.`, "");
           if (element.checked) {
-            this.attributes.addons.add(addonId);
+            material.addons.add(addonId);
           } else {
-            this.attributes.addons.delete(addonId);
+            material.addons.delete(addonId);
           }
         }
         break;
@@ -317,12 +340,14 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     const collator = pf1.utils.i18n.sortCollator;
     const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
 
+    const usedMaterial = this.material;
+
     for (const material of materials) {
       if (material.basic) {
         // Filter basic materials
         basicList[material.id] = material.name;
       } else {
-        const isAllowed = material.isAllowed(this.document, this.attributes.base?.value, this.attributes.normal?.value);
+        const isAllowed = material.isAllowed(this.document, usedMaterial.base?.value, usedMaterial.normal?.value);
         if (!isAllowed) continue;
 
         if (material.addon) {
@@ -355,28 +380,28 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   static async _updateDocument(event, form, formData) {
     this.close({ force: true });
 
-    const materials = foundry.utils.getProperty(foundry.utils.expandObject(formData.object), this.attribute);
+    const materials = foundry.utils.getProperty(foundry.utils.expandObject(formData.object), this.path);
     materials.addon ??= {};
 
     materials.addon = Object.values(materials.addon).filter((v) => !!v);
 
-    foundry.utils.mergeObject(this.attributes, {
+    const material = this.material;
+
+    foundry.utils.mergeObject(material, {
       base: materials.base ?? {},
       normal: materials.normal,
       addons: new Set(materials.addon),
     });
 
-    const { base, normal, addons } = this.attributes;
+    const { base, normal, addons } = material;
     const updateData = {
-      [this.attribute]: {
+      [this.path]: {
         normal,
         addon: this.document instanceof pf1.components.ItemAction ? addons : [...addons],
       },
     };
 
-    if (this.hasBase) {
-      updateData[this.attribute].base = base;
-    }
+    if (this.hasBase) updateData[this.path].base = base;
 
     await this.document.update(updateData);
   }

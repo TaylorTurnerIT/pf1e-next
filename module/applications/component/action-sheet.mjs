@@ -464,18 +464,12 @@ export class ItemActionSheet extends FormApplication {
   static _onMaterialSelector(event, target) {
     event.preventDefault();
 
-    const material = this.action.toObject().material;
-    const options = {
-      name: target.dataset.for,
-      normalMaterial: material?.normal,
-      addonMaterials: new Set(material?.addon || []),
-      document: this.action,
-    };
+    const name = target.dataset.for;
 
-    let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.action
+    let app = Object.values(this.action.apps).find(
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.action
     );
-    app ??= new pf1.applications.MaterialSelector(options);
+    app ??= new pf1.applications.MaterialSelector({ name, document: this.action });
     app.render({ force: true, focus: true });
   }
 

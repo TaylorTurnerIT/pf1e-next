@@ -1905,21 +1905,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const name = target.dataset.for;
 
-    const itemData = this.item.toObject();
-    const material = foundry.utils.getProperty(itemData, name);
-
-    const options = {
-      name,
-      baseMaterial: material?.base,
-      normalMaterial: material?.normal,
-      addonMaterials: new Set(material?.addon),
-      document: this.item,
-    };
-
     let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.MaterialSelector && o.name === options.name && o.document === this.item
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.item
     );
-    app ??= new pf1.applications.MaterialSelector(options);
+    app ??= new pf1.applications.MaterialSelector({ name, document: this.item });
     app.render({ force: true, focus: true });
   }
 
