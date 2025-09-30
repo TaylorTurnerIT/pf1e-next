@@ -46,6 +46,18 @@ export class SubAction extends RegistryEntry {
     const resolvedFormula = Roll.replaceFormulaData(this.baseDC, data);
     return new Roll(resolvedFormula).evaluateSync();
   }
+
+  /**
+   * Simple consistent selection ID
+   *
+   * This may lose accuracy if used in general.
+   *
+   * @experimental
+   * @type {string}
+   */
+  get selectId() {
+    return this.id;
+  }
 }
 
 export class CombatManeuver extends SubAction {
@@ -227,6 +239,32 @@ export class SkillAction extends SubAction {
       }),
     };
   }
+
+  prepareData() {
+    super.prepareData();
+
+    const [skillId, actionId] = this._id.split(".");
+
+    Object.defineProperties(this, {
+      skillId: {
+        value: skillId,
+        enumerable: false,
+        writable: false,
+        configurable: true,
+      },
+      actionId: {
+        value: actionId,
+        enumerable: false,
+        writable: false,
+        configurable: true,
+      },
+    });
+  }
+
+  /** @inheritDoc */
+  get selectId() {
+    return this.actionId;
+  }
 }
 
 /**
@@ -249,7 +287,7 @@ export class SkillActions extends Registry {
    * @returns {SkillAction[]} The sub-actions associated to the skill.
    */
   getSkill(skillId) {
-    return this.filter((/** @type {SkillAction} */ action) => action._id.startsWith(`${skillId}.`));
+    return this.filter((/** @type {SkillAction} */ action) => action.skillId === skillId);
   }
 
   /**

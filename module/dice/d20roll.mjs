@@ -419,10 +419,35 @@ export class D20RollPF extends RollPF {
      * @param {HTMLInputElement} dcElement - The input element for the DC.
      */
     const changeActionPlaceholder = (actionElement, dcElement) => {
-      const action = options.actions?.find((action) => action.id === actionElement.value);
+      const action = options.actions?.find((action) => action.selectId === actionElement.value);
       const dcEval = action?.evaluateDC(this.data);
       dcElement.placeholder = dcEval?.total ?? game.i18n.localize("PF1.NonApplicable");
       dcElement.dataset.tooltip = action?.baseDC ?? "";
+    };
+
+    const toggleButtons = (app, enabled) => {
+      for (const button of app.element.querySelectorAll("footer button")) {
+        button.disabled = !enabled;
+      }
+    };
+
+    const validateDCFormula = (app, ev) => {
+      /** @type {HTMLInputElement} */
+      const dcEl = ev.target;
+      const formula = dcEl.value;
+      if (formula) {
+        const dcRoll = RollPF.safeRollSync(formula, {}, undefined, undefined, { minimize: true });
+        if (dcRoll.err) {
+          dcEl.setCustomValidity(dcRoll.err.message);
+          dcEl.reportValidity();
+          console.error("Invalid DC formula:", formula, "\n", dcRoll.err);
+          toggleButtons(app, false);
+          return;
+        }
+      }
+      // Clear any validation errors
+      dcEl.setCustomValidity("");
+      toggleButtons(app, true);
     };
 
     const subjectIds = Object.entries(options.subject ?? {}).map(([type, id]) => `${type}-${id}`);
@@ -457,19 +482,25 @@ export class D20RollPF extends RollPF {
           type: "button",
         },
       ],
-      render: (event, html) => {
+      render: (event, app) => {
+        const html = app.element;
+
         // If the selected action has a base DC, set it as the placeholder for the DC input
-        if (!(html instanceof HTMLElement)) html = html.element;
         const dcEl = html.querySelector("input[name='dc']");
         if (!dcEl) return;
+
         const actionEl = html.querySelector("select[name='action']");
         if (!actionEl) return;
+
         // If action was given, set the DC to the action's base DC
         if (options.action) {
           changeActionPlaceholder(actionEl, dcEl);
         }
+
         // We listen to every change so we can adjust the DC placeholder
         actionEl.addEventListener("change", (_event) => changeActionPlaceholder(actionEl, dcEl));
+
+        dcEl.addEventListener("change", (ev) => validateDCFormula(app, ev));
       },
       close: () => null,
       subject: options.subject,
@@ -534,19 +565,23 @@ export class D20RollPF extends RollPF {
     }
 
     // Difficulty Class
-    try {
-      if (formData.dc?.length) {
-        formData.dc = RollPF.safeRollSync(formData.dc, this.data, undefined, undefined, { minimize: true }).total;
+    const haveDC = formData.dc?.length;
+    if (haveDC) {
+      const dcRoll = RollPF.safeRollSync(formData.dc, this.data, undefined, undefined, { minimize: true });
+      if (dcRoll.err) {
+        ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
+        console.error("Invalid DC formula:", formData.dc, "\n", dcRoll.err);
       } else {
-        delete this.options.dc;
+        formData.dc = dcRoll.total;
       }
-    } catch (error) {
-      ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
-      console.error("Invalid DC formula:", formData.dc, "\n", error);
+    } else {
+      delete this.options.dc; // superfluous?
     }
 
+    // Set DC to user input
     if (Number.isFinite(formData.dc)) this.options.dc = formData.dc;
-    this.options.dc ??= this.action?.evaluateDC(this.data)?.total;
+    // Apply action-based DC if no custom DC is present
+    else if (!haveDC) this.options.dc = this.action?.evaluateDC(this.data)?.total;
 
     this._formula = this.constructor.getFormula(this.terms);
   }
@@ -765,13 +800,6 @@ export async function d20Roll(options = {}) {
   let { action, bonus = "", rollMode } = options;
 
   const formula = [dice, ...parts].join(" + ");
-
-  // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
-  // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
-  // This has no good alternatives as otherwise the relation to the skill action registry becomes convoluted instead
-  if (options.subject && "skill" in options.subject && options.action && !options.action?.includes(".")) {
-    action = options.subject.skill + "." + options.action;
-  }
 
   const roll = new pf1.dice.D20RollPF(
     formula,

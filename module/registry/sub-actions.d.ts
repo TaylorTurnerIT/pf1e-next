@@ -34,7 +34,16 @@ declare module "./sub-actions.mjs" {
 
   interface CombatManeuver extends SubAction {}
 
-  interface SkillAction extends SubAction {}
+  interface SkillAction extends SubAction {
+    /**
+     * Base skill ID
+     */
+    skillId: string;
+    /**
+     * Base action ID without skill prefix
+     */
+    actionId: string;
+  }
 
   interface ConcentrationAction extends SubAction {}
 }
