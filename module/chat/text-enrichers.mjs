@@ -378,6 +378,7 @@ export function setElementOptions(el, options, aliases = {}) {
   if (!options) return;
   for (const option of options.split(";")) {
     let [key, value] = option.split("=", 2);
+    key = key.toLowerCase();
     if (key in aliases) key = aliases[key];
     if (el.dataset[key]) el.dataset[key] += ";" + value;
     else el.dataset[key] = value ?? true;
@@ -445,7 +446,7 @@ export async function onDraw(_event, target) {
 export function onSkill(event, target) {
   // Add additional options
   const options = {};
-  const { skill, bonus, roll, info, dc } = target.dataset;
+  const { skill, action, bonus, roll, info, dc } = target.dataset;
   if (!skill) throw new Error("No skill key defined");
 
   if (info) {
@@ -454,6 +455,7 @@ export function onSkill(event, target) {
     return void pf1.utils.openJournal(journal);
   }
 
+  if (action) options.action = action;
   if (roll) options.staticRoll = roll;
   if (bonus) options.bonus = bonus;
   if (dc) options.dc = parseInt(dc);
@@ -976,12 +978,22 @@ export const enrichers = [
   // @Skill
   new PF1TextEnricher(
     "skill",
-    /@Skill\[(?<skill>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
+    /@Skill\[(?<skill>\w+)(?:#(?<action>\w*?))?(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, { rollData }) => {
-      const { skill, label, options } = match.groups;
+      const { skill, action, label, options } = match.groups;
+
+      let act;
+      if (action) {
+        const [mainId] = skill.split(".");
+        const actionId = `${mainId}.${action}`;
+        act = pf1.registry.skillActions.get(actionId);
+        if (!act) return;
+      }
+
       const a = createElement({ click: true, handler: "skill", options });
-      const name = pf1.config.skills[skill] ?? skill;
+      let name = pf1.config.skills[skill] ?? skill;
       a.dataset.skill = skill;
+      if (action) a.dataset.action = action;
 
       if (a.dataset.info) {
         const compendium = pf1.config.skillCompendiumEntries[skill];
@@ -1003,6 +1015,7 @@ export const enrichers = [
       if (label) {
         a.append(label);
       } else {
+        if (act) name = act.name;
         const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
         a.append(title);
       }

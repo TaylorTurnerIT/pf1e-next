@@ -769,7 +769,7 @@ export async function d20Roll(options = {}) {
   // HACK: Fix up action ID to match internal ID to deal with skill sub-actions
   // TODO: Either convert the actions, supplement the actions, or otherwise make this behave better without this
   // This has no good alternatives as otherwise the relation to the skill action registry becomes convoluted instead
-  if (options.subject && "skill" in options.subject && !options.action.includes(".")) {
+  if (options.subject && "skill" in options.subject && options.action && !options.action?.includes(".")) {
     action = options.subject.skill + "." + options.action;
   }
 

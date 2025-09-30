@@ -235,13 +235,14 @@ Roll saving throw.
 
 Roll skill or link skill information.
 
-> Format: `@Skill[skill key;options]`
+> Format: `@Skill[skill key#action;options]`
 
 #### Examples
 
 | Input                                   | Explanation                                                                                  |
 | :-------------------------------------- | :------------------------------------------------------------------------------------------- |
 | `@Skill[acr]`                           | Roll acrobatics with any valid actor.                                                        |
+| `@Skill[int#demoralize;dc=15]`          | Roll DC 15 Intimidate (Demoralize) check.                                                    |
 | `@Skill[acr;bonus=15;roll=10]{Take 10}` | Roll acrobatics with Take 10, +15 bonus, and with extra Take 10 label, with any valid actor. |
 | `@Skill[acr;speaker]`                   | Roll acrobatics as card's speaker.                                                           |
 | `@Skill[per;info]`                      | Link to perception's compendium entry.                                                       |
