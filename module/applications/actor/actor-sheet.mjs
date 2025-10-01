@@ -1,4 +1,3 @@
-import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
@@ -279,7 +278,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   async getData() {
     const isOwner = this.actor.isOwner;
 
-    const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+    const isMetricDist = pf1.settings.distance.metric;
 
     const context = {
       actor: this.actor,
@@ -300,8 +299,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       sourceData: {},
       skillsLocked: this._skillsLocked,
       units: {
-        weight:
-          pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
+        weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
         distance: {
           tactical: isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
           overland: isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi,
@@ -331,7 +329,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     context.inCharacterGeneration = this.inCharacterGeneration;
 
-    context.hasProficiencies = context.isCharacter || game.settings.get("pf1", "npcProficiencies");
+    context.hasProficiencies = context.isCharacter || pf1.settings.npcProficiencies;
 
     // BAB iteratives
     if (!context.unchainedActions) {
@@ -1060,11 +1058,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       medium: system.attributes.encumbrance.levels.medium,
       heavy: system.attributes.encumbrance.levels.heavy,
     };
-    const usystem = pf1.utils.getWeightSystem();
-    const carryLabel =
-      usystem === "metric"
-        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight });
+
+    const carryLabel = pf1.settings.weight.metric
+      ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
+      : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight });
 
     const enc = {
       pct: {
@@ -1731,7 +1728,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         const [tB] = pf1.utils.convertDistance(speed.base || 0);
         const [tR] = pf1.utils.convertDistance(speed.unhindered || 0);
 
-        const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+        const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push(
           { path: `@attributes.speed.${mode}.total`, value: tD, unit: tU },
@@ -2101,7 +2098,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         break;
       case "senses":
         for (const i of pf1.const.rangedSenses) {
-          const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+          const isMetricDist = pf1.settings.distance.metric;
           paths.push({
             path: `@traits.senses.${i}.total`,
             value: pf1.utils.convertDistance(system.traits.senses[i]?.total || 0)[0],
@@ -2618,10 +2615,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             paths.push({
               path: `@spells.${bookId}.range.${unit}`,
               value: spellbook.range?.[unit],
-              unit:
-                pf1.utils.getDistanceSystem() === "metric"
-                  ? pf1.config.measureUnitsShort.m
-                  : pf1.config.measureUnitsShort.ft,
+              unit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
             });
             break;
           }
@@ -3048,7 +3042,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static async _onRest(event, target) {
     event.preventDefault();
 
-    const skipDialog = pf1.documents.settings.getSkipActionPrompt();
+    const skipDialog = pf1.utils.internal.getSkipActionPrompt();
     if (skipDialog) {
       target.disabled = true;
       try {
@@ -3569,7 +3563,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     let confirm = true;
 
-    if (!getSkipActionPrompt()) {
+    if (!pf1.utils.internal.getSkipActionPrompt()) {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: { title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }), icon: "fa-solid fa-trash" },
         content: `<p>${game.i18n.localize("PF1.DeleteSkillConfirmation")}</p>`,
@@ -4000,7 +3994,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     target.disabled = true;
     try {
-      if (getSkipActionPrompt()) return item.delete();
+      if (pf1.utils.internal.getSkipActionPrompt()) return item.delete();
 
       // Find linked items that would be deleted with this
       const linked = new Set();

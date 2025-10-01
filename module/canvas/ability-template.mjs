@@ -11,9 +11,6 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   #isCone = this.document.t === "cone";
   //#isRect = this.document.t === "rect";
 
-  // Use system style
-  #PF_STYLE = game.settings.get("pf1", "measureStyle") === true;
-
   SNAP_MODE =
     CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
 
@@ -51,15 +48,13 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     // Additional type-specific data
     switch (type) {
-      case "cone": {
-        const pfStyle = game.settings.get("pf1", "measureStyle") !== false;
-        templateData.angle = pfStyle
+      case "cone":
+        templateData.angle = pf1.settings.measure
           ? game.canvas.grid.isHexagonal
             ? 60
             : CONFIG.MeasuredTemplate.defaults.angle
           : CONFIG.MeasuredTemplate.defaults.originalAngle;
         break;
-      }
       case "rect":
         templateData.distance = distance * Math.SQRT2;
         templateData.direction = 45;
@@ -221,7 +216,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     } else {
       let snap;
       const isHex = this.#isHexagonal;
-      if (this.#PF_STYLE && this.#isCone) {
+      if (pf1.settings.measure && this.#isCone) {
         snap = event.shiftKey ? (isHex ? 60 : 90) : isHex ? 30 : 45;
       } else {
         snap = event.shiftKey ? 15 : 5;

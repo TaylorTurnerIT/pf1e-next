@@ -45,9 +45,11 @@ import * as migrations from "./module/migration.mjs";
 
 // Other
 import "./module/hotbar.mjs";
+import { settings, registerSystemSettings } from "./module/settings.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
+  settings,
   actionUse,
   applications,
   _canvas as canvas,
@@ -67,6 +69,7 @@ export {
 };
 
 globalThis.pf1 = moduleToObject({
+  settings,
   actionUse,
   applications,
   canvas: _canvas,
@@ -95,6 +98,8 @@ Hooks.once("init", function () {
   if (import.meta.env.DEV) {
     pf1.devMode = true;
   }
+
+  registerSystemSettings();
 
   migrations.registerRedirects();
 
@@ -226,8 +231,6 @@ Hooks.once("init", function () {
   CONFIG.AmbientLight.objectClass = _canvas.lowLightVision.LLVMixin(CONFIG.AmbientLight.objectClass);
   CONFIG.Token.objectClass = _canvas.lowLightVision.LLVMixin(CONFIG.Token.objectClass);
 
-  // Register System Settings
-  documents.settings.registerSystemSettings();
   pf1.utils.internal.setDefaultSceneScaling();
 
   // Preload Handlebars Templates
@@ -378,6 +381,32 @@ Hooks.once("init", function () {
 });
 
 function markDeprecations() {
+  const settings = Object.create(null);
+  Object.defineProperties(settings, {
+    getSkipActionPrompt: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.documents.settings.getSkipActionPrompt() is deprecated with no replacement",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.utils.internal.getSkipActionPrompt;
+      },
+      enumerable: false,
+    },
+  });
+
+  Object.defineProperties(pf1.documents, {
+    settings: {
+      value: settings,
+      enumerable: false,
+      configurable: false,
+      writable: false,
+    },
+  });
+
   Object.defineProperties(pf1.config, {
     re: {
       get() {
@@ -680,9 +709,6 @@ Hooks.once("ready", async function () {
     ui.notifications.warn("PF1.Migration.InProgress", { localize: true });
   }
 
-  // Migrate system settings
-  await documents.settings.migrateSystemSettings();
-
   // Populate `pf1.applications.compendiums`
   pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers();
 
@@ -770,7 +796,7 @@ async function addTokenConfigSettings(app, html) {
     sizingTemplateData
   );
 
-  const systemVision = game.settings.get("pf1", "systemVision");
+  const systemVision = pf1.settings.vision;
 
   html
     .querySelector('.tab[data-tab="appearance"] input[name="width"]')

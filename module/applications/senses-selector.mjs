@@ -90,20 +90,20 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
           }
         }
 
-        const isMetric = pf1.utils.getDistanceSystem() !== "imperial";
+        const isMetric = pf1.settings.distance.metric;
 
         return {
           editable,
           cssClass: editable ? "" : "locked",
           actor: this.actor,
           noSystemVision:
-            !game.settings.get("pf1", "systemVision") ||
+            !pf1.settings.vision ||
             (actor.token?.getFlag("pf1", "customVisionRules") ??
               actor.prototypeToken?.getFlag("pf1", "customVisionRules")) ||
             false,
           senses,
           isMetric,
-          gridUnits: isMetric ? game.i18n.localize("PF1.Distance.mShort") : game.i18n.localize("PF1.Distance.ftShort"),
+          gridUnits: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
         };
       }
     }

@@ -2,7 +2,6 @@ import { ItemBasePF } from "@item/item-base.mjs";
 import { getHighestChanges } from "@documents/actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { ActionUse } from "@actionUse/action-use.mjs";
-import { getSkipActionPrompt } from "@documents/settings.mjs";
 
 /**
  * Override and extend the basic :class:`Item` implementation
@@ -703,14 +702,16 @@ export class ItemPF extends ItemBasePF {
     // Attack data, for attacks and weapons primarily
     if (!action) return context;
 
-    const baseRangeUnit =
-      pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
-
     context.action = {
       hasAttack: action.hasAttack,
       hasRange: action.hasRange,
       hasDamage: action.hasDamage,
+      unit: undefined,
     };
+
+    context.action.unit = pf1.settings.distance.metric
+      ? pf1.config.measureUnitsShort.m
+      : pf1.config.measureUnitsShort.ft;
 
     if (action.hasDamage) {
       const firstDamage = action.damage?.parts?.[0]?.formula;
@@ -750,7 +751,7 @@ export class ItemPF extends ItemBasePF {
         const range = action.getRange({ single: true });
         if (range) {
           const distance = `<span class="value">${range}</span>`;
-          const units = `<span class="unit">${baseRangeUnit}</span>`;
+          const units = `<span class="unit">${context.action.unit}</span>`;
           context.action.range = game.i18n.format("PF1.RangeFormat", { distance, units });
         }
       }
@@ -759,7 +760,7 @@ export class ItemPF extends ItemBasePF {
         const minRange = action.getRange({ type: "min", rollData: options.rollData });
         if (minRange > 0) {
           const distance = `<span class="value">${minRange}</span>`;
-          const units = `<span class="unit">${baseRangeUnit}</span>`;
+          const units = `<span class="unit">${context.action.unit}</span>`;
           context.action.rangeMin = game.i18n.format("PF1.RangeMinFormat", { distance, units });
         }
       }
@@ -774,8 +775,7 @@ export class ItemPF extends ItemBasePF {
         capacity: capacity > 0 ? capacity : "–",
         enabled: misfire > 0 || capacity > 0,
         radius: pf1.utils.convertDistance(ammo.explode || 0)[0],
-        radiusUnit:
-          pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+        radiusUnit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
       };
     }
 
@@ -1842,7 +1842,7 @@ export class ItemPF extends ItemBasePF {
    * @param {string} [options.actionId=""] - The ID of the action to use, defaults to the first action
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
    * @param {Event | null} [options.ev=null] - The event that triggered the use, if any
-   * @param {boolean} [options.skipDialog=getSkipActionPrompt()] - Whether to skip the dialog for this action
+   * @param {boolean} [options.skipDialog=pf1.utils.internal.getSkipActionPrompt()] - Whether to skip the dialog for this action
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
    * @param {string} [options.rollMode] - The roll mode to use for the chat message
@@ -1855,7 +1855,7 @@ export class ItemPF extends ItemBasePF {
     actionId = "",
     cost = null,
     ev = null,
-    skipDialog = getSkipActionPrompt(),
+    skipDialog = pf1.utils.internal.getSkipActionPrompt(),
     chatMessage = true,
     dice = pf1.dice.D20RollPF.standardRoll,
     rollMode,

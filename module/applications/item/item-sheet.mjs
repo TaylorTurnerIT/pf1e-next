@@ -957,9 +957,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Add actions
     context.actions = this.item.actions;
 
-    context.distanceUnit = game.i18n.localize(
-      pf1.utils.getDistanceSystem() === "imperial" ? "PF1.Distance.ftShort" : "PF1.Distance.mShort"
-    );
+    context.distanceUnit = pf1.settings.distance.metric
+      ? pf1.config.measureUnitsShort.m
+      : pf1.config.measureUnitsShort.ft;
 
     // Prepare speeds
     if (item.type === "race") {
@@ -1427,8 +1427,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   _onHoverWeightTooltip(event, content) {
-    const unit =
-      pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
+    const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
 
     // TODO: better i18n support
     // Base weight

@@ -1,4 +1,3 @@
-import { getSkipActionPrompt } from "module/documents/settings.mjs";
 import { RollPF } from "./roll.mjs";
 
 /**
@@ -778,7 +777,7 @@ export class D20RollPF extends RollPF {
  */
 export async function d20Roll(options = {}) {
   const {
-    skipDialog = getSkipActionPrompt(),
+    skipDialog = pf1.utils.internal.getSkipActionPrompt(),
     staticRoll = null,
     chatTemplateData = {},
     chatMessage = true,

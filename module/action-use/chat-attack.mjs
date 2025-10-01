@@ -325,8 +325,7 @@ export class ChatAttack {
       const explosionRadius = this.action.item?.system.ammo?.explode ?? 0;
       if (explosionRadius) {
         const radius = pf1.utils.convertDistance(explosionRadius, "ft")[0];
-        const unit =
-          pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+        const unit = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         label += ` (${radius} ${unit})`;
       }
       this.effectNotes.push({ text: label });

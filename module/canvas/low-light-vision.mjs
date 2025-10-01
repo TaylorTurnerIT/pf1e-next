@@ -74,7 +74,7 @@ export const LLVMixin = (Base) =>
       let multiplier = { dim: 1, bright: 1 };
 
       // System vision is disabled
-      if (!game.settings.get("pf1", "systemVision")) return result;
+      if (!pf1.settings.vision) return result;
       // This light source has LLV handling disabled
       if (this.document.getFlag("pf1", "disableLowLight")) return result;
 

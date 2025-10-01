@@ -61,9 +61,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
       hasHD: false,
       fields: this.actor.system.schema.fields,
-      units: game.i18n.localize(
-        pf1.utils.getDistanceSystem() === "imperial" ? "PF1.Distance.ftShort" : "PF1.Distance.mShort"
-      ),
+      units: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
     };
 
     const rollData = this.actor.getRollData();

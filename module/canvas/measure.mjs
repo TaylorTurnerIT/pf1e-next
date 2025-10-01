@@ -30,7 +30,7 @@ export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
    * Synced with Foundry v12.331
    */
   _onDragLeftMove(event) {
-    if (!game.settings.get("pf1", "measureStyle")) return super._onDragLeftMove(event);
+    if (!pf1.settings.measure) return super._onDragLeftMove(event);
 
     const interaction = event.interactionData;
 
@@ -158,10 +158,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     const templateType = this.document.t;
     // In case this is not initialized, not circle or cone, or system measure templates are disabled, let Foundry handle it.
     // Foundry's handling of Ray is perfectly usable even if slightly wrong, so no override needed.
-    if (
-      !game.settings.get("pf1", "measureStyle") ||
-      (templateType !== "circle" && (templateType !== "cone" || canvas.grid.isHexagonal))
-    ) {
+    if (!pf1.settings.measure || (templateType !== "circle" && (templateType !== "cone" || canvas.grid.isHexagonal))) {
       return super._getGridHighlightPositions();
     }
 

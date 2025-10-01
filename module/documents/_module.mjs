@@ -5,7 +5,6 @@ export { CombatantPF } from "./combatant.mjs";
 export * as components from "./components/_module.mjs";
 export * as controls from "./controls.mjs";
 export * as macros from "./macros.mjs";
-export * as settings from "./settings.mjs";
 export { TokenDocumentPF } from "./token.mjs";
 
 export * as actor from "./actor/_module.mjs";

@@ -1,5 +1,4 @@
 import { ItemSheetPF } from "./item-sheet.mjs";
-import { getSkipActionPrompt } from "@documents/settings.mjs";
 import { CurrencyTransfer } from "../currency-transfer.mjs";
 
 export class ItemSheetPF_Container extends ItemSheetPF {
@@ -94,8 +93,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     quantitySidebar.constraints.max = 1;
 
     context.units = {
-      weight:
-        pf1.utils.getWeightSystem() === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
+      weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // Add filters
@@ -108,10 +106,9 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     this._prepareContents(context);
 
     // Get contents weight
-    const usystem = pf1.utils.getWeightSystem();
     context.weight = {
       contents: this.item.system.weight.converted.contents,
-      units: usystem === "metric" ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
+      units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // Get contents value
@@ -481,7 +478,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     if (target.disabled) return;
 
     const li = event.currentTarget.closest(".item");
-    if (getSkipActionPrompt()) {
+    if (pf1.utils.internal.getSkipActionPrompt()) {
       this.item.deleteContainerContent(li.dataset.itemId);
     } else {
       target.disabled = true;

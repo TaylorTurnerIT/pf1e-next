@@ -510,7 +510,7 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add class data to saving throws
-    const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses") === true;
+    const useFractional = pf1.settings.fractional;
     for (const a of Object.keys(system.attributes.savingThrows)) {
       let hasGoodSave = false;
       system.attributes.savingThrows[a].total = system.attributes.savingThrows[a]?.base ?? 0;

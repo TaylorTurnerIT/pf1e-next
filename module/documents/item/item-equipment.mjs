@@ -80,8 +80,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
       acp: -Math.max(0, (armor.acp ?? 0) + (masterwork ? -1 : 0)),
       speed: pf1.utils.convertDistance(speed)[0],
       asf: system.spellFailure ?? 0,
-      unit:
-        pf1.utils.getDistanceSystem() === "metric" ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.f,
+      unit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
     };
 
     return context;

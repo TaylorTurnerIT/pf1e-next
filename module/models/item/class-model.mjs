@@ -289,7 +289,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       }
     }
 
-    const useFractional = game.settings.get("pf1", "useFractionalBaseBonuses");
+    const useFractional = pf1.settings.fractional;
 
     // Prepare base save
     const saveFormulas = useFractional

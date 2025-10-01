@@ -1340,7 +1340,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         case "long": {
           const range = this.getRange({ type: "single", rollData });
           // Ranges with explicit formulas
-          const isMetric = pf1.utils.getDistanceSystem() === "metric";
+          const isMetric = pf1.settings.distance.metric;
           // getRange() gives only feet or meters
           const [d, u] = pf1.utils.simplifyRange(range, isMetric ? "m" : "ft");
           labels.range = game.i18n.format("PF1.RangeFormat", {
@@ -1358,21 +1358,21 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
       // Special formatting when no actor present
       if (!hasActor) {
-        const units = pf1.utils.getDistanceSystem();
+        const isMetric = pf1.settings.distance.metric;
         switch (rangeUnit) {
           case "close":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              units == "metric" ? "PF1.SpellRangeShortMetric" : "PF1.SpellRangeShort"
+              isMetric ? "PF1.SpellRangeShortMetric" : "PF1.SpellRangeShort"
             )})`;
             break;
           case "medium":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              units == "metric" ? "PF1.SpellRangeMediumMetric" : "PF1.SpellRangeMedium"
+              isMetric ? "PF1.SpellRangeMediumMetric" : "PF1.SpellRangeMedium"
             )})`;
             break;
           case "long":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              units == "metric" ? "PF1.SpellRangeLongMetric" : "PF1.SpellRangeLong"
+              isMetric ? "PF1.SpellRangeLongMetric" : "PF1.SpellRangeLong"
             )})`;
             break;
         }

@@ -12,6 +12,57 @@ import {
 } from "@app/settings/_module.mjs";
 
 /**
+ * System of Units wrapper
+ *
+ * @internal
+ */
+export class SystemOfUnits {
+  /**
+   * Current system of units ID.
+   *
+   * @type {"metric"|"imperial"}
+   */
+  system;
+  /**
+   * Is this in metric?
+   *
+   * @type {boolean}
+   */
+  metric;
+  /**
+   * Is this in imperial?
+   *
+   * @type {boolean}
+   */
+  imperial;
+
+  /**
+   * @param {"metric"|"imperial"} system
+   */
+  constructor(system) {
+    const isMetric = system === "metric";
+
+    Object.defineProperties(this, {
+      system: {
+        value: system,
+        writable: false,
+        configurable: false,
+      },
+      metric: {
+        value: isMetric,
+        writable: false,
+        configurable: false,
+      },
+      imperial: {
+        value: !isMetric,
+        writable: false,
+        configurable: false,
+      },
+    });
+  }
+}
+
+/**
  * Register System Settings
  */
 export function registerSystemSettings() {
@@ -110,6 +161,9 @@ export function registerSystemSettings() {
     default: new PerformanceConfigModel(),
     type: PerformanceConfigModel,
     config: false,
+    onChange: (value) => {
+      pf1.settings.performance = value;
+    },
   });
 
   game.settings.registerMenu("pf1", "performance", {
@@ -151,6 +205,7 @@ export function registerSystemSettings() {
     config: true,
     default: true,
     type: Boolean,
+    onChange: (value) => (pf1.settings.measure = value),
   });
 
   /**
@@ -168,6 +223,10 @@ export function registerSystemSettings() {
       metric: "PF1.SETTINGS.Units.Metric",
     },
     requiresReload: true,
+    onChange: () => {
+      pf1.settings.distance = new SystemOfUnits(pf1.utils.getDistanceSystem(), true);
+      pf1.settings.weight = new SystemOfUnits(pf1.utils.getWeightSystem(), false);
+    },
   });
 
   /**
@@ -186,6 +245,9 @@ export function registerSystemSettings() {
       metric: "PF1.SETTINGS.Units.MetricDistance",
     },
     requiresReload: true,
+    onChange: () => {
+      pf1.settings.distance = new SystemOfUnits(pf1.utils.getDistanceSystem(), true);
+    },
   });
 
   /**
@@ -204,6 +266,9 @@ export function registerSystemSettings() {
       metric: "PF1.SETTINGS.Units.MetricWeight",
     },
     requiresReload: true,
+    onChange: () => {
+      pf1.settings.weight = new SystemOfUnits(pf1.utils.getWeightSystem(), false);
+    },
   });
 
   /**
@@ -219,6 +284,7 @@ export function registerSystemSettings() {
       rounded: "PF1.SETTINGS.OverlandMetricRounded",
       exact: "PF1.SETTINGS.OverlandMetricExact",
     },
+    onChange: (/** @type {boolean} */ value) => (pf1.settings.overlandVariant = value),
   });
 
   // OPTIONAL RULES
@@ -247,6 +313,9 @@ export function registerSystemSettings() {
     default: false,
     type: Boolean,
     requiresReload: true,
+    onChange: (value) => {
+      pf1.settings.fractional = value;
+    },
   });
 
   /**
@@ -408,7 +477,9 @@ export function registerSystemSettings() {
     config: true,
     default: true,
     type: Boolean,
-    onChange: () => {
+    onChange: (value) => {
+      pf1.settings.vision = value;
+
       for (const app of foundry.applications.instances
         .values()
         .filter((app) => app instanceof foundry.applications.sheets.TokenConfig)) {
@@ -503,6 +574,7 @@ export function registerSystemSettings() {
     config: true,
     default: false,
     type: Boolean,
+    onChange: (value) => (pf1.settings.altReach = value),
   });
 
   /**
@@ -514,7 +586,10 @@ export function registerSystemSettings() {
     scope: "world",
     config: true,
     default: false,
-    onChange: () => pf1.utils.refreshSheets({ reset: false }),
+    onChange: (value) => {
+      pf1.settings.npcProficiencies = value;
+      pf1.utils.refreshSheets({ reset: false });
+    },
     type: Boolean,
   });
 
@@ -652,25 +727,40 @@ export function registerSystemSettings() {
     default: false,
     type: Boolean,
   });
+
+  // Define setting cache
+  Object.defineProperty(pf1, "settings", {
+    value: {
+      // System vision
+      vision: game.settings.get("pf1", "systemVision"),
+      // Performance settings
+      performance: game.settings.get("pf1", "performance"),
+      // Measure style, true for system
+      measure: game.settings.get("pf1", "measureStyle"),
+      // Weight system of units
+      weight: new SystemOfUnits(pf1.utils.getWeightSystem(), false),
+      // Distance system of units
+      distance: new SystemOfUnits(pf1.utils.getDistanceSystem(), true),
+      // Alt 10 ft diagonal reach
+      altReach: game.settings.get("pf1", "alternativeReachCornerRule"),
+      // Fractional bonuses
+      fractional: game.settings.get("pf1", "useFractionalBaseBonuses"),
+      // NPC proficiencies
+      npcProficiencies: game.settings.get("pf1", "npcProficiencies"),
+      // Overland variant
+      overlandVariant: game.settings.get("pf1", "overlandMetricVariant"),
+    },
+    enumerable: false,
+    writable: false,
+    configurable: false,
+  });
 }
 
 /**
- * Migrate system settings.
- */
-export function migrateSystemSettings() {
-  if (!game.user.isGM) return;
-
-  // Currently empty, since the last option was removed (2022-06-06)
-}
-
-/**
- * Returns whether the user's settings and key presses signal that dialogs should be skipped.
+ * Settings cache
  *
- * @returns {boolean} - True if prompt should be skipped
+ * @internal
+ * @import {SettingsCache} from "./settings.d.ts"
+ * @type {SettingsCache}
  */
-export const getSkipActionPrompt = () => {
-  return (
-    (game.settings.get("pf1", "skipActionDialogs") && !pf1.skipConfirmPrompt) ||
-    (!game.settings.get("pf1", "skipActionDialogs") && pf1.skipConfirmPrompt)
-  );
-};
+export const settings = {};

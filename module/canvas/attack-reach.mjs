@@ -168,8 +168,8 @@ class RangeHighlight {
 
     this._range.max ??= this._range.normal * this._range.maxIncrements;
 
-    this.useReachRule = game.settings.get("pf1", "alternativeReachCornerRule") !== true;
-    this.userLimit = game.settings.get("pf1", "performance").reachLimit;
+    this.useReachRule = !pf1.settings.altReach;
+    this.userLimit = pf1.settings.performance.reachLimit;
   }
 
   /** @abstract */
@@ -699,7 +699,7 @@ export function addMessageListeners(html) {
  * @param {PointerEvent} event - A `mouseEnter` event
  */
 const _onPointerEnter = (event) => {
-  if (game.settings.get("pf1", "performance").reachLimit < 10) return;
+  if (pf1.settings.performance.reachLimit < 10) return;
 
   const elem = event.target;
 

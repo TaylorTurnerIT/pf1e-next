@@ -4,7 +4,7 @@
  * @module
  */
 
-import { CompendiumBrowser } from "./compendium-browser/compendium-browser.mjs";
+import "./compendium-browser/compendium-browser.mjs";
 
 export * as actor from "./actor/_module.mjs";
 export * as item from "./item/_module.mjs";

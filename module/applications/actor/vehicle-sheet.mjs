@@ -77,7 +77,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       isLootSheet: true, // inventory include unwanted data otherwise,
       fields: this.actor.system.schema.fields,
       settings: {
-        isMetricDistance: pf1.utils.getDistanceSystem() === "metric",
+        isMetricDistance: pf1.settings.distance.metric,
       },
     };
 
@@ -278,7 +278,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         const speed = system.details.acceleration;
         const [tD] = pf1.utils.convertDistance(speed);
 
-        const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+        const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push({ path: `@details.acceleration`, value: tD, unit: tU });
 
@@ -292,7 +292,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         const speedOverland = system.details.currentSpeedOverland;
         const [tD] = pf1.utils.convertDistance(speed);
 
-        const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+        const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push({ path: `@details.currentSpeed`, value: tD, unit: tU });
 
@@ -311,7 +311,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
         const speedOverland = system.details.maxSpeedOverland;
         const [tD] = pf1.utils.convertDistance(speed);
 
-        const isMetricDist = pf1.utils.getDistanceSystem() === "metric";
+        const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push({ path: `@details.maxSpeed`, value: tD, unit: tU });
 

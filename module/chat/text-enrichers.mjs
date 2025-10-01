@@ -1221,7 +1221,7 @@ export const enrichers = [
     const kgl = `${pf1.utils.limitPrecision(kg, 3)} ${pf1.config.weightUnitsShort.kg}`;
     const lbsl = `${pf1.utils.limitPrecision(lbs, 3)} ${pf1.config.weightUnitsShort.lbs}`;
 
-    const isMetric = pf1.utils.getWeightSystem() == "metric";
+    const isMetric = pf1.settings.weight.metric;
 
     let label;
     if (isDual) {
@@ -1295,7 +1295,7 @@ export const enrichers = [
     const metricLabel = `${pf1.utils.limitPrecision(metric, 3)} ${pf1.config.measureUnitsShort[metricUnit]}`;
     const imperialLabel = `${pf1.utils.limitPrecision(imperial, 3)} ${pf1.config.measureUnitsShort[imperialUnit]}`;
 
-    const isMetric = pf1.utils.getDistanceSystem() === "metric";
+    const isMetric = pf1.settings.distance.metric;
 
     a.textContent =
       (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");

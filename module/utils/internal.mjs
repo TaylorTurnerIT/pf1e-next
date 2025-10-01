@@ -242,7 +242,7 @@ export function moduleToObject(module) {
  * @param {UnitSystem | undefined} [system] System of units. Pull current setting if undefined.
  */
 export function setDefaultSceneScaling(system) {
-  system ??= pf1.utils.getDistanceSystem();
+  system ??= pf1.settings.distance.system;
 
   let scaling, units;
   if (system == "metric") {
@@ -322,6 +322,19 @@ export function fromUuid(uuid, parent) {
 export function uniformUuid(uuid, parent) {
   return foundry.utils.parseUuid(uuid, { relative: parent }).uuid;
 }
+
+/**
+ * Returns whether the user's settings and key presses signal that dialogs should be skipped.
+ *
+ * @deprecated
+ * @returns {boolean} - True if prompt should be skipped
+ */
+export const getSkipActionPrompt = () => {
+  return (
+    (game.settings.get("pf1", "skipActionDialogs") && !pf1.skipConfirmPrompt) ||
+    (!game.settings.get("pf1", "skipActionDialogs") && pf1.skipConfirmPrompt)
+  );
+};
 
 /**
  * Return map of template ID to label.

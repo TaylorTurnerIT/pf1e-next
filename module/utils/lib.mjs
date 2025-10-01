@@ -342,8 +342,7 @@ export class Size {
 export const convertDistance = (value, type = "ft") => {
   value ??= 0; // Error tolerance for null/undefined
 
-  const system = getDistanceSystem();
-  const isMetric = system === "metric";
+  const isMetric = pf1.settings.distance.metric;
 
   switch (type) {
     case "in":
@@ -415,8 +414,7 @@ export const convertDistanceBack = (value, type = "ft") => {
   );
 
   // Mimic old behaviour
-  const system = pf1.utils.getDistanceSystem();
-  if (system == "metric") {
+  if (pf1.settings.distance.metric) {
     const inType = type === "mi" ? "km" : "ft";
     return pf1.utils.getStandardDistance(value || 0, inType);
   } else {
@@ -434,8 +432,7 @@ export const convertDistanceBack = (value, type = "ft") => {
 export function getStandardDistance(value, type) {
   value ??= 0;
 
-  const system = getDistanceSystem();
-  type ||= system === "metric" ? "m" : "ft";
+  type ||= pf1.settings.distance.metric ? "m" : "ft";
 
   switch (type) {
     case "km":
@@ -557,8 +554,8 @@ export function swapWeight(value, type) {
  * @returns {{speed:number,unit:string}} - Object with overland speed and unit.
  */
 export function overlandSpeed(speed) {
-  const system = getDistanceSystem();
-  const variant = system === "metric" ? game.settings.get("pf1", "overlandMetricVariant") : "default";
+  const system = pf1.settings.distance.system;
+  const variant = pf1.settings.distance.metric ? pf1.settings.overlandVariant : "default";
   const { per, out, unit } = pf1.config.overlandSpeed[system][variant];
 
   return { speed: (speed / per) * out, unit };
@@ -589,14 +586,8 @@ export const getWeightSystem = () => {
  * @returns {number} The converted value. In the case of the metric system, converts to kg.
  */
 export const convertWeight = (value) => {
-  const system = getWeightSystem();
-  switch (system) {
-    case "metric":
-      // 1 kg is not exactly 2 lb but this conversion is officially used by Paizo/BBE
-      return value / 2;
-    default:
-      return value;
-  }
+  // 1 kg is not exactly 2 lb but this conversion is officially used by Paizo/BBE
+  return pf1.settings.weight.metric ? value / 2 : value;
 };
 
 /**
@@ -616,13 +607,8 @@ export const convertWeight = (value) => {
  * @returns {number} The converted value. In the case of the metric system, converts from kg.
  */
 export const convertWeightBack = (value) => {
-  const system = getWeightSystem();
-  switch (system) {
-    case "metric":
-      return value * 2; // 1 kg is not exactly 2 lb but this conversion is officially used by Paizo/BBE
-    default:
-      return value;
-  }
+  // 1 kg is not exactly 2 lb but this conversion is officially used by Paizo/BBE
+  return pf1.settings.weight.metric ? value * 2 : value;
 };
 
 /**

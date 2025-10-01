@@ -69,7 +69,7 @@ export class ActorNPCPF extends BaseCharacterPF {
    */
   hasArmorProficiency(item) {
     // Assume NPCs to be proficient with their armor
-    return game.settings.get("pf1", "npcProficiencies") ? super.hasArmorProficiency(item) : true;
+    return pf1.settings.npcProficiencies ? super.hasArmorProficiency(item) : true;
   }
 
   /**
@@ -78,7 +78,7 @@ export class ActorNPCPF extends BaseCharacterPF {
    */
   hasWeaponProficiency(item, options = {}) {
     // Assume NPCs to be proficient with their weapon
-    return game.settings.get("pf1", "npcProficiencies") ? super.hasWeaponProficiency(item, options) : true;
+    return pf1.settings.npcProficiencies ? super.hasWeaponProficiency(item, options) : true;
   }
 
   /**

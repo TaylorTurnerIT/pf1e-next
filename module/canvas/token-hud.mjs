@@ -1,4 +1,3 @@
-import { getSkipActionPrompt } from "module/documents/settings.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
@@ -132,7 +131,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
    * @param {DocumentFragment} html - Quick actions element
    */
   addQuickActionListeners(html) {
-    const showReach = game.settings.get("pf1", "performance").reachLimit >= 10;
+    const showReach = pf1.settings.performance.reachLimit >= 10;
     if (!showReach) return;
 
     const token = this.object;
@@ -173,7 +172,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       if (event.ctrlKey) {
         return item.displayCard({ token: token.document });
       } else {
-        return item.use({ ev: event, token: token.document, skipDialog: getSkipActionPrompt() });
+        return item.use({ ev: event, token: token.document, skipDialog: pf1.utils.internal.getSkipActionPrompt() });
       }
     }
     // Right-click

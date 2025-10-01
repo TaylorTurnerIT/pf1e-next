@@ -1278,9 +1278,7 @@ export class ActionUse {
           units: this.action.range.units,
         };
 
-        const usystem = pf1.utils.getDistanceSystem();
-        const isMetric = usystem === "metric";
-        const units = isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+        const units = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
 
         const rangeUnits = this.shared.action.range.units;
         if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
