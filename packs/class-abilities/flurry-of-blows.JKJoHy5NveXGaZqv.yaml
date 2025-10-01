@@ -6,6 +6,32 @@ img: systems/pf1/icons/items/weapons/claw-blades.PNG
 name: Flurry of Blows
 system:
   abilityType: ex
+  actions:
+    - _id: EzmP80e7zYzVZ8D2
+      ability:
+        attack: _default
+        damage: _default
+      actionType: mwak
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      bab: '@class.level'
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: flurry
+      name: Use
+      range:
+        units: melee
   associations:
     classes:
       - Monk
@@ -46,6 +72,7 @@ system:
       weapons</em> cannot use such weapons as part of a flurry of blows, nor can
       he make <em>natural attacks</em> in addition to his flurry of blows
       attacks.</p>
+  showInCombat: true
   sources:
     - id: PZO1110
       pages: 57-58

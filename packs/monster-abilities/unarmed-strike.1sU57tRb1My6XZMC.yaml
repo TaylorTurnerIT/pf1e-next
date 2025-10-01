@@ -38,10 +38,15 @@ system:
       Strength modifier to attack rolls with an unarmed strike.</p><p>Unarmed
       strikes do not count as natural weapons (see Combat in core rulebook).</p>
   proficient: true
+  properties:
+    nnl: true
   sources:
     - id: PZO1110
       pages: 142, 149
   subType: weapon
+  weapon:
+    category: simple
+    type: light
   weaponGroups:
     - close
     - monk

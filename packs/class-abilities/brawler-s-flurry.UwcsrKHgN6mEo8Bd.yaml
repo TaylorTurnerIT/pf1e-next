@@ -6,6 +6,31 @@ img: systems/pf1/icons/skills/fire_07.jpg
 name: Brawler's Flurry
 system:
   abilityType: ex
+  actions:
+    - _id: VRPfZaFmWjjrkKep
+      ability:
+        attack: _default
+        damage: _default
+      actionType: mwak
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: flurry
+      name: Use
+      range:
+        units: melee
   associations:
     classes:
       - Brawler
@@ -31,5 +56,9 @@ system:
       <p>At 15th level, she gains use of the
       @UUID[Compendium.pf1.feats.ieltigobtFrlTXIt]{Greater Two-Weapon Fighting}
       feat when using brawler’s flurry.</p>
+  showInCombat: true
+  sources:
+    - id: PZO1129
+      pages: '23'
   subType: classFeat
 type: feat

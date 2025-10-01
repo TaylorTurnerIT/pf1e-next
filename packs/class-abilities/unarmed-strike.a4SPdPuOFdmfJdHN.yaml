@@ -5,6 +5,28 @@ _stats:
 img: systems/pf1/icons/skills/blood_11.jpg
 name: Unarmed Strike
 system:
+  actions:
+    - _id: KMDdPLA1fIyD16Qf
+      ability:
+        attack: str
+        damage: str
+        damageMult: 1
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - bludgeoning
+      name: Attack
+      range:
+        units: melee
+      tag: unarmedStrike
   associations:
     classes:
       - Monk
@@ -39,6 +61,7 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr
+  showInCombat: true
   sources:
     - id: PZO1110
       pages: 58-59

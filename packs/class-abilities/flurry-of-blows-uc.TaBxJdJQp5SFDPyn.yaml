@@ -8,12 +8,29 @@ system:
   abilityType: ex
   actions:
     - _id: ayzdgxjqnttq48zt
+      ability:
+        attack: _default
+        damage: _default
+      actionType: mwak
       activation:
         type: full
         unchained:
           cost: 3
           type: action
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: unflurry
       name: Use
+      range:
+        units: melee
       uses:
         autoDeductChargesCost: '0'
   associations:
@@ -35,6 +52,7 @@ system:
       highest base attack bonus whenever he makes a flurry of blows. This stacks
       with the first attack from this ability and additional attacks from haste
       and similar effects.</p>
+  showInCombat: true
   sources:
     - id: PZO1131
       pages: '14'
