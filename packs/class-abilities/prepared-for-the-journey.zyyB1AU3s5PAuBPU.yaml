@@ -26,7 +26,14 @@ system:
       terrain with a road or trail as though it were a highway. If traveling
       along a highway, the cavalier and his mount can travel for 10 hours before
       needing to attempt Constitution checks for a forced march.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.l0md6rNYbCHzDaZk
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Guard
 type: feat

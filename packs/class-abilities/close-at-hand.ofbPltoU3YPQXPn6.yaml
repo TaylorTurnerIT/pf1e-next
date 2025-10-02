@@ -24,7 +24,14 @@ system:
       10 feet. At 12th level and every 4 levels thereafter, the bonus on attack
       and damage rolls and on saving throws increases by 1 and the bonus to
       speed increases by 5 feet.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.aIQ1v9zaOYTFbBcZ
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Guard
 type: feat

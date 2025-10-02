@@ -1,0 +1,35 @@
+_id: aIQ1v9zaOYTFbBcZ
+_key: '!items!aIQ1v9zaOYTFbBcZ'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Close at Hand
+system:
+  changes:
+    - _id: 4FXsO5tj
+      formula: 1 + max(0, floor((@item.level - 8) / 4))
+      target: attack
+      type: morale
+    - _id: cEeqcr0o
+      formula: 1 + max(0, floor((@item.level - 8) / 4))
+      target: damage
+      type: morale
+    - _id: keH5gh2z
+      formula: 1 + max(0, floor((@item.level - 8) / 4))
+      target: allSavingThrows
+      type: morale
+  description:
+    instructions: <p>Set item level to cavalier/samurai level.</p>
+    value: >-
+      <p>Grants +[[1 + max(0, floor((@item.level - 8) / 4))]] morale bonus on
+      attack rolls, damage rolls, and saving throws as per
+      @UUID[Compendium.pf1.class-abilities.Item.ofbPltoU3YPQXPn6].</p>
+  duration:
+    end: initiative
+  level: 8
+  sources:
+    - id: PZO9268
+      pages: '30'
+  subType: feat
+type: buff

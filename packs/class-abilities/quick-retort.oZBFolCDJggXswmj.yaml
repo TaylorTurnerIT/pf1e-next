@@ -18,7 +18,11 @@ system:
       allies, the attacking creature provokes an attack of opportunity from the
       cavalier. The cavalier receives a +2 bonus on attacks of opportunity he
       makes against such creatures.</p>
+  sources:
+    - id: PZO9268
+      pages: '30'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Guard
 type: feat

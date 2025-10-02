@@ -1,0 +1,43 @@
+_id: l0md6rNYbCHzDaZk
+_key: '!items!l0md6rNYbCHzDaZk'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Prepared for the Journey
+system:
+  changes:
+    - _id: WDdu3sZF
+      formula: 2 + max(0, floor((@item.level - 2) / 6))
+      target: init
+      type: untyped
+    - _id: tCEt9liE
+      formula: 2 + max(0, floor((@item.level - 2) / 6))
+      target: skill.kge
+      type: untyped
+    - _id: K0bh8rpC
+      formula: 2 + max(0, floor((@item.level - 2) / 6))
+      target: skill.per
+      type: untyped
+    - _id: ZOJrdpGv
+      formula: 2 + max(0, floor((@item.level - 2) / 6))
+      target: skill.ste
+      type: untyped
+    - _id: 5S9YJV57
+      formula: 2 + max(0, floor((@item.level - 2) / 6))
+      target: skill.sur
+      type: untyped
+  description:
+    instructions: <p>Set item level to cavalier/samurai level.</p>
+    value: >-
+      <p>Grants +[[2 + max(0, floor((@item.level - 2) / 6))]] bonus to
+      initiative, knowledge (geography), perception, stealth and survival checks
+      as per @UUID[Compendium.pf1.class-abilities.Item.zyyB1AU3s5PAuBPU].</p>
+  duration:
+    end: initiative
+  level: 2
+  sources:
+    - id: PZO9268
+      pages: '30'
+  subType: feat
+type: buff
