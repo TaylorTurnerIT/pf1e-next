@@ -17,9 +17,6 @@ system:
       opportunity, as if they were simply drawing a weapon. Like a normal
       backpack, it can hold 2 cubic feet of material in its main
       compartment.</p>
-  flags:
-    dictionary:
-      Category: Adventuring Gear
   hp:
     base: 10
   price: 25

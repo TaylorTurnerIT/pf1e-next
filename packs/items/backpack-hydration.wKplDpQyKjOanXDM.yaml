@@ -19,9 +19,6 @@ system:
       drink liquid stored in the attached bladder. Consuming water in this way
       grants a +2 circumstance bonus on Constitution checks to avoid nonlethal
       damage during a forced march.</p>
-  flags:
-    dictionary:
-      Category: Adventuring Gear
   hp:
     base: 10
   price: 40

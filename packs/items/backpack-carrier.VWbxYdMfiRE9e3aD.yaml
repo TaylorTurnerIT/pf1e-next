@@ -17,9 +17,6 @@ system:
       and pouch can safely contain a Tiny or smaller creature. While harnessed,
       the creature can't leave the backpack or see outside of it; it takes a
       full-round action to remove the harness from a carried creature.</p>
-  flags:
-    dictionary:
-      Category: Adventuring Gear
   hp:
     base: 10
   price: 25
