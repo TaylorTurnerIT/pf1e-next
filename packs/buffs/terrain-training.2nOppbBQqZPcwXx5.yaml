@@ -1,0 +1,43 @@
+_id: 2nOppbBQqZPcwXx5
+_key: '!items!2nOppbBQqZPcwXx5'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Terrain Training
+system:
+  changes:
+    - _id: WDdu3sZF
+      formula: '@item.level'
+      target: init
+      type: competence
+    - _id: tCEt9liE
+      formula: '@item.level'
+      target: skill.kge
+      type: competence
+    - _id: K0bh8rpC
+      formula: '@item.level'
+      target: skill.per
+      type: competence
+    - _id: ZOJrdpGv
+      formula: '@item.level'
+      target: skill.sur
+      type: competence
+  description:
+    instructions: >-
+      <p>Set item level to cavalier's/samurai's Charisma modifier and duration
+      to cavalier level / 2.</p>
+    value: >-
+      <p>Grants +[[@item.level]] competence bonus to initiative, knowledge
+      (geography), perception and survival checks as per
+      @UUID[Compendium.pf1.class-abilities.Item.BJbgAVT6pZhML9im].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '4'
+  level: null
+  sources:
+    - id: PZO9426
+      pages: '24'
+  subType: feat
+type: buff

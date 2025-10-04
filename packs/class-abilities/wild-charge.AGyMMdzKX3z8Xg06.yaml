@@ -18,7 +18,11 @@ system:
       with difficult terrain, the cavalier gains a +2 competence bonus when
       using his mighty charge ability to make a bull rush, disarm, sunder, or
       trip combat maneuver.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Land
 type: feat

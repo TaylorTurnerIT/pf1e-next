@@ -6,6 +6,20 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Terrain Training
 system:
   abilityType: ex
+  actions:
+    - _id: 26LulOms1bqWWk3i
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: floor(@class.level / 2)
+      name: Shout orders
+      range:
+        units: ft
+        value: '60'
   associations:
     classes:
       - Cavalier
@@ -20,7 +34,14 @@ system:
       checks while they are in this terrain for a number of rounds equal to 1/2
       his cavalier level. At 12th level and every four levels thereafter, the
       cavalier may select a new terrain type that this ability can affect.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.2nOppbBQqZPcwXx5
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Land
 type: feat
