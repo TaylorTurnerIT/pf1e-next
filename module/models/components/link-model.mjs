@@ -1,4 +1,4 @@
-import { CompactingMixin } from "../mixins/compacting-mixin.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
   static defineSchema() {

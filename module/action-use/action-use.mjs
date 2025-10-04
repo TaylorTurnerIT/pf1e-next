@@ -1,7 +1,7 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-/** @import { ActionDialogResult } from "@root/applications/action-dialog.mjs" */
+/** @import { ActionDialogResult } from "@app/action-dialog.mjs" */
 
 /** @import { MeasureTemplateResult, AttackData, AttackAmmo } from "./action-use"; */
 

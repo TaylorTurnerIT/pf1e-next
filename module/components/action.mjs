@@ -1,6 +1,6 @@
 import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
-import { RollPF } from "../dice/roll.mjs";
-import { DamageRoll } from "../dice/damage-roll.mjs";
+import { RollPF } from "@dice/roll.mjs";
+import { DamageRoll } from "@dice/damage-roll.mjs";
 
 import { DocumentLikeModel } from "@models/abstract/document-like-model.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";

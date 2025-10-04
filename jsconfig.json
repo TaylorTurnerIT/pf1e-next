@@ -18,7 +18,6 @@
       "@models/*": ["./module/models/*"],
       "@app/*": ["./module/applications/*"],
       "@dice/*": ["./module/dice/*"],
-      "@config": ["./module/config.mjs"],
       "@actionUse/*": ["./module/action-use/*"],
       "@utils/*": ["./module/utils/*"]
     },

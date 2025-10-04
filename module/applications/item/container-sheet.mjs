@@ -1,5 +1,5 @@
 import { ItemSheetPF } from "./item-sheet.mjs";
-import { CurrencyTransfer } from "../currency-transfer.mjs";
+import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 
 export class ItemSheetPF_Container extends ItemSheetPF {
   #searchFilter;

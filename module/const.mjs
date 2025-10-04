@@ -18,7 +18,7 @@ export const re = /** @type {const} */ ({
 /**
  * Action type to change context mapping.
  *
- * @see {@link pf1.documents.item.ItemPF.prototype.getContextChanges}
+ * @see {@link pf1.documents.item.ItemPF.getContextChanges}
  *
  * @readonly
  */

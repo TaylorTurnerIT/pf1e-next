@@ -1,4 +1,4 @@
-import { FormulaField } from "../fields/formula-field.mjs";
+import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
  * Generate fields for DR/ER usage

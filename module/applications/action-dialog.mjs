@@ -1,6 +1,6 @@
-import { ActionUseAttack } from "../action-use/action-use.mjs";
+import { ActionUseAttack } from "@actionUse/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
+import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 

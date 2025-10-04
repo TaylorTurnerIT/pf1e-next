@@ -1,4 +1,4 @@
-import { MigrationState } from "../../migration/migration-state.mjs";
+import { MigrationState } from "@root/migration/migration-state.mjs";
 import { MigrationIssuesDialog } from "./migration-issues-dialog.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;

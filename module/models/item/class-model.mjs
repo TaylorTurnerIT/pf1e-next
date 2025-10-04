@@ -1,15 +1,15 @@
-import { CompactingMixin } from "../mixins/compacting-mixin.mjs";
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 import { ItemChange } from "@component/change.mjs";
 import { ItemScriptCall } from "@component/script-call.mjs";
 import { ContextNote } from "@component/context-note.mjs";
 
 import { LinkModel } from "@models/components/link-model.mjs";
-import { SourceModel } from "../components/source-model.mjs";
+import { SourceModel } from "@models/components/source-model.mjs";
 
 import { FormulaField } from "@models/fields/formula-field.mjs";
 
-import { RollPF } from "../../dice/roll.mjs";
+import { RollPF } from "@dice/roll.mjs";
 
 export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   static defineSchema() {
