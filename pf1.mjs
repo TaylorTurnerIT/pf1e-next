@@ -8,44 +8,44 @@
 import "./less/pf1.less";
 if (import.meta.env.DEV) {
   import("./less/dev-mode.less");
-  import("./module/dev-mode.mjs");
+  import("@root/dev-mode.mjs");
 }
-import "./module/hmr.mjs";
-import "./module/patch-core.mjs";
-import "module/compendium-directory.mjs";
-import "./module/chatlog.mjs";
+import "@root/hmr.mjs";
+import "@root/patch-core.mjs";
+import "@root/compendium-directory.mjs";
+import "@root/chatlog.mjs";
 
 // Import Modules
-import { moduleToObject } from "./module/utils/internal.mjs";
-import { initializeSocket } from "./module/socket.mjs";
-import { SemanticVersion } from "./module/utils/semver.mjs";
-import * as chatUtils from "./module/utils/chat.mjs";
-import { initializeModuleIntegration } from "./module/modules.mjs";
+import { moduleToObject } from "@root/utils/internal.mjs";
+import { initializeSocket } from "@root/socket.mjs";
+import { SemanticVersion } from "@root/utils/semver.mjs";
+import * as chatUtils from "@root/utils/chat.mjs";
+import { initializeModuleIntegration } from "@root/modules.mjs";
 import { ActorPFProxy } from "@actor/actor-proxy.mjs";
 import { ItemPFProxy } from "@item/item-proxy.mjs";
-import * as tours from "module/tours.mjs";
+import * as tours from "@root/tours.mjs";
 
 // New API
-import * as PF1 from "./module/config.mjs";
-import * as PF1CONST from "./module/const.mjs";
-import * as applications from "./module/applications/_module.mjs";
-import * as documents from "./module/documents/_module.mjs";
-import * as models from "./module/models/_module.mjs";
-import * as actionUse from "./module/action-use/_module.mjs";
-import * as chat from "./module/chat/_module.mjs";
-import * as _canvas from "./module/canvas/_module.mjs";
-import * as dice from "./module/dice/_module.mjs";
-import * as calendar from "./module/calendar.mjs";
-import * as components from "./module/components/_module.mjs";
-import * as ux from "./module/ux/_module.mjs";
-import * as sidebar from "./module/sidebar/_module.mjs";
-import * as utils from "./module/utils/_module.mjs";
-import * as registry from "./module/registry/_module.mjs";
-import * as migrations from "./module/migration.mjs";
+import * as PF1 from "@root/config.mjs";
+import * as PF1CONST from "@root/const.mjs";
+import * as applications from "@root/applications/_module.mjs";
+import * as documents from "@root/documents/_module.mjs";
+import * as models from "@root/models/_module.mjs";
+import * as actionUse from "@root/action-use/_module.mjs";
+import * as chat from "@root/chat/_module.mjs";
+import * as _canvas from "@root/canvas/_module.mjs";
+import * as dice from "@root/dice/_module.mjs";
+import * as calendar from "@root/calendar.mjs";
+import * as components from "@root/components/_module.mjs";
+import * as ux from "@root/ux/_module.mjs";
+import * as sidebar from "@root/sidebar/_module.mjs";
+import * as utils from "@root/utils/_module.mjs";
+import * as registry from "@root/registry/_module.mjs";
+import * as migrations from "@root/migration.mjs";
 
 // Other
-import "./module/hotbar.mjs";
-import { settings, registerSystemSettings } from "./module/settings.mjs";
+import "@root/hotbar.mjs";
+import { settings, registerSystemSettings } from "@root/settings.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -457,7 +457,7 @@ function preparePacks() {
 
 // Load Quench test in development environment
 if (import.meta.env.DEV) {
-  await import("./module/test/unit-tests.mjs");
+  await import("@root/test/unit-tests.mjs");
 }
 
 /* -------------------------------------------- */

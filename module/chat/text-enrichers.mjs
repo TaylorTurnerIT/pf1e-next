@@ -1,4 +1,4 @@
-import { RollPF } from "module/dice/roll.mjs";
+import { RollPF } from "@dice/roll.mjs";
 
 const affirmative = new Set(["yes", "true", "1", "y"]);
 const negatory = new Set(["no", "false", "0", "n"]);

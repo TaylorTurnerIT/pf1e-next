@@ -1,15 +1,15 @@
-import { ActorBasePF } from "./actor-base.mjs";
+import { ActorBasePF } from "@actor/actor-base.mjs";
 import {
   applyChanges,
   getChangeFlat,
   getSourceInfo,
   setSourceInfoByName,
   getHighestChanges,
-} from "./utils/apply-changes.mjs";
+} from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { Spellbook, SpellRanges, SpellbookMode, SpellbookSlots } from "./utils/spellbook.mjs";
-import { VisionSharingSheet } from "module/applications/vision-sharing.mjs";
-import { Resource } from "./components/resource.mjs";
+import { Spellbook, SpellRanges, SpellbookMode, SpellbookSlots } from "@actor/utils/spellbook.mjs";
+import { VisionSharingSheet } from "@app/vision-sharing.mjs";
+import { Resource } from "@actor/components/resource.mjs";
 
 /**
  * Extend the base Actor class to implement additional game system logic.

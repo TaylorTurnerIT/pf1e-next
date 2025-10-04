@@ -1,5 +1,5 @@
-import { ItemSelector } from "module/applications/item-selector.mjs";
-import { ActorSelector } from "module/applications/actor-selector.mjs";
+import { ItemSelector } from "@app/item-selector.mjs";
+import { ActorSelector } from "@app/actor-selector.mjs";
 
 /** @import { GetActorOptions, GetItemOptions } from "./dialog"; */
 
