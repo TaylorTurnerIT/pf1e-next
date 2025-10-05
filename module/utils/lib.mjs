@@ -681,6 +681,7 @@ export async function openJournal(uuid, options = {}) {
 /**
  * A simple binary search to be used on sorted arrays
  *
+ * @deprecated
  * @internal
  * @template T
  * @param {T[]} searchArr - Sorted Array to be searched
@@ -742,6 +743,7 @@ function uniquePermutations(perm) {
  * Searches through compendia quickly using the system generated index caches.
  * Exact matches excluding punctuation and case are prioritized before searching word order permutations.
  *
+ * @deprecated
  * @param {string} searchTerm - The name of the Document being searched for
  * @param {object} [options] - Provides a filter to limit search to specific packs or Document types
  * @param {string[]} [options.packs] - An array of packs to search in
@@ -751,6 +753,11 @@ function uniquePermutations(perm) {
  * @returns {{pack: CompendiumCollection, index: object}|false} The index and pack containing it or undefined if no match is found
  */
 export const findInCompendia = (searchTerm, { packs = [], type, docType, disabled = false } = {}) => {
+  foundry.utils.logCompatibilityWarning("pf1.utils.findInCompendia() is deprecated with no replacement", {
+    since: "PF1 vNEXT",
+    until: "PF1 vNEXT+1",
+  });
+
   if (packs?.length) packs = packs.flatMap((o) => game.packs.get(o) ?? []);
   else packs = game.packs.filter((o) => !type || o.metadata.type == type);
   if (!disabled) packs = packs.filter((o) => o.config?.pf1?.disabled !== true);
