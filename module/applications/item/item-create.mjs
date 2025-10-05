@@ -203,9 +203,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
     const collator = pf1.utils.i18n.sortCollator;
     const types = Object.fromEntries(
-      Object.entries(CONFIG.Item.typeLabels).sort(([_key0, label0], [_key1, label1]) =>
-        collator.compare(label0, label1)
-      )
+      Object.entries(CONFIG.Item.typeLabels)
+        .map(([key, label]) => [key, game.i18n.localize(label)])
+        .sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1))
     );
     delete types.base; // base is Foundry's unusable default
     if (this.options.types) {
