@@ -38,10 +38,14 @@
 }
 
 /**
- * Stop releasing modifiers on HTMLButtonElement. Check again on proper support of popouts. How blur is handled will have to be reevaluated
+ * Stop releasing modifiers on HTMLButtonElement.
+ *
+ * Check again on proper support of popouts. How blur is handled will have to be reevaluated
+ *
+ * Without this {@link pf1.utils.internal.getSkipActionPrompt()} does not work with buttons.
  *
  * Introduced Foundry VTT v10.291
- * Still needed with v12.331
+ * Still needed with v13.350
  */
 {
   foundry.helpers.interaction.KeyboardManager.prototype._onFocusIn = function (event) {
@@ -51,13 +55,4 @@
       this.releaseKeys();
     }
   };
-
-  Object.defineProperty(foundry.helpers.interaction.KeyboardManager.prototype, "hasFocus", {
-    get() {
-      // Pulled from https://www.w3schools.com/html/html_form_elements.asp
-      const formElements = ["input", "select", "textarea", "option", "[contenteditable]"];
-      const selector = formElements.map((el) => `${el}:focus`).join(", ");
-      return document.querySelectorAll(selector).length > 0;
-    },
-  });
 }
