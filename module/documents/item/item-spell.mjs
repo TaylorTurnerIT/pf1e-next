@@ -749,7 +749,7 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Open Consumable conversion dialog.
    *
-   * Automatically calls {@link this.toConsumable} as appropriate.
+   * Automatically calls {@link toConsumable()} as appropriate.
    *
    * @param {object} itemData - Spell item data
    * @param {object} [options] - Additional options
