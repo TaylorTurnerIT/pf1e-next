@@ -4743,7 +4743,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Create the owned item
     this._alterDropItemData(itemData, sourceItem);
-    const rv = await this._onDropItemCreate(event, itemData);
+    const rv = await this._onDropItemCreate(event, itemData, sourceItem);
 
     // Remove from container if item was successfully created
     if (data.containerId && rv?.length && sourceActor === this.actor) {
@@ -4827,15 +4827,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
-   * @param {Event} event
-   * @param {object} itemData
-   * @returns
+   * @param {Event} event - Drop event
+   * @param {object} itemData - Item data
+   * @param {Item} [sourceItem] - Source item document
+   * @returns {Promise<Item[] | void>} - Created items
    */
-  async _onDropItemCreate(event, itemData) {
+  async _onDropItemCreate(event, itemData, sourceItem) {
     const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
+    const sourceItems = Array.isArray(sourceItem) ? sourceItem : [sourceItem];
 
     const creationData = [];
-    for (const itemData of itemDatas) {
+    for (const [index, itemData] of itemDatas.entries()) {
+      const source = sourceItems?.[index];
       delete itemData._id;
 
       // Assign associated class if actor has only one class
@@ -4885,12 +4888,16 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           spellType,
           actor: this.actor,
           allowSpell: Object.values(spells).some((s) => s.inUse),
+          item: source,
         });
 
         if (resultData) {
           creationData.push(resultData);
           continue;
-        } else if (resultData === null) continue;
+        } else if (resultData === null) {
+          console.debug("PF1 | User cancelled spell to consumable conversion for", sourceItem.name);
+          continue;
+        }
         // else continue with regular spell creation
       }
 

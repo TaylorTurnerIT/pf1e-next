@@ -3165,6 +3165,13 @@
         "DualHealHint": "Heal both normal health and nonlethal.",
         "AsWounds": "As Wounds"
       },
+      "CreateConsumable": {
+        "WandChargesHint": "Remaining charges. For wands only.",
+        "PotionHint": "50 × (SL, min .5) × CL + Material Cost",
+        "WandHint": "750 × (SL, min .5) × CL + (Material Cost × Uses)",
+        "ScrollHint": "25 × (SL, min .5) × CL + Material Cost",
+        "ScribeHint": "(SL² × 10), min 5"
+      },
       "MacroWizard": {
         "Title": "Macro Wizard",
         "ActionName": "{item} ({action})",

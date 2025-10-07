@@ -1331,13 +1331,31 @@ export const consumableTypes = /** @type {const} */ ({
 });
 
 /**
- * Consumable cost formulas
+ * Spell costs when crafting consumables or scribing
+ *
+ * @todo i18n for human readable references
  */
-export const consumableFormulas = /** @type {const} */ ({
-  potion: "50 * max(0.5, @sl) * @cl + @materials",
-  scroll: "25 * max(0.5, @sl) * @cl + @materials",
-  wand: "750 * max(0.5, @sl) * @cl + (@materials * @uses)",
-  spell: "@sl ^ 2 * 10",
+export const spellCosts = /** @type {const} */ ({
+  // Create potion
+  potion: {
+    formula: "50 * max(0.5, @sl) * @cl",
+    hint: "PF1.Application.CreateConsumable.PotionHint",
+  },
+  // Create wand
+  wand: {
+    formula: "750 * max(0.5, @sl) * @cl",
+    hint: "PF1.Application.CreateConsumable.WandHint",
+  },
+  // Create scroll
+  scroll: {
+    formula: "25 * max(0.5, @sl) * @cl",
+    hint: "PF1.Application.CreateConsumable.ScrollHint",
+  },
+  // Scribe spell
+  scribe: {
+    formula: "max(5, pow(@sl, 2) * 10)",
+    hint: "PF1.Application.CreateConsumable.ScribeHint",
+  },
 });
 
 /**

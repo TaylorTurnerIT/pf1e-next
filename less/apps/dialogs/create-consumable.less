@@ -1,22 +1,31 @@
-.application.dialog.pf1-v2.create-consumable {
-  .standard-form {
-    .form-footer {
-      > button {
-        min-width: 8em; // Undo min width of 180px which doubles the dialog size
-      }
-    }
+.application.pf1-v2.create-consumable {
+  .form-group {
+    gap: 0 0.5rem;
   }
 
-  .consumable-cost-container {
-    // Adjusting the box so the headers match the buttons
-    flex-grow: 1;
-    flex-basis: 100%;
+  footer {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 0.5em;
 
-    h4 {
-      border-bottom: none;
-      // Override default margin (see common/v2-basic.less)
-      margin-top: 0;
+    > .choice {
+      flex: 1;
+      display: flex;
+      flex-flow: column nowrap;
       text-align: center;
+      gap: 0.3rem;
+
+      > h4 {
+        border: none;
+        margin: 0;
+        text-align: center;
+        font-family: inherit;
+        font-weight: normal;
+        font-variant: normal;
+        font-size: var(--font-size-14);
+      }
     }
   }
 }

@@ -639,6 +639,9 @@ Hooks.once("i18nInit", function () {
   // Extra attack structure
   doLocalizeKeys(pf1.config.extraAttacks, ["label", "flavor"]);
 
+  // Spell conversion hints
+  doLocalizeKeys(pf1.config.spellCosts, ["hint"]);
+
   // Level-up data
   doLocalizePaths(pf1.config.levelAbilityScoreFeature, ["name", "system.description.value"]);
 

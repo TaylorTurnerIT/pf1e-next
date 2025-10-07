@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ItemSpellPF.toConsumable()` has deprecated taking overrides as part of item data and they should be given separately in the options parameter.",
+  "type": "API",
+  "issue": ""
+}

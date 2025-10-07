@@ -1,0 +1,18 @@
+<footer>
+  {{#each buttons}}
+  <div class="choice" data-type="{{type}}">
+    {{#with preview}}
+    <h4 class="price-preview" data-tooltip="{{tooltip}}">
+      {{{localize @root.previewLabel value=formattedPrice}}}
+    </h4>
+    {{/with}}
+
+    <button type="{{#if default}}submit{{else}}button{{/if}}"
+      data-action="{{action}}"
+      data-type="{{type}}">
+      <i class="{{icon}}" inert></i>
+      {{localize label}}
+    </button>
+  </div>
+  {{/each}}
+</footer>

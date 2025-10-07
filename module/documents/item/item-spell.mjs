@@ -543,29 +543,46 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Get the price of a consumable given the spell level and caster level.
    *
-   * @param {object} origData - Spell item data.
-   * @param {ConsumableTypes} type - Consumable type.
-   * @returns {number | undefined}
+   * @param {object} itemData - Spell item data.
+   * @param {"potion"|"wand"|"scroll"|"spell"} type - Consumable type.
+   * @param {object} [overrides] - Data overrides
+   * @param {number} [overrides.sl] - Spell level
+   * @param {number} [overrides.cl] - Caster level
+   * @param {number} [overrides.uses=50] - Number of uses (for wands)
+   * @returns {number | undefined} - Price in GP, or undefined if type is invalid.
    */
-  static getConsumablePrice(origData, type) {
-    const value = 0;
-    const [minLevel, minCl] = this.getMinimumCasterLevelBySpellData(origData);
-    const sl = origData.sl ?? minLevel ?? 1;
-    const cl = origData.cl ?? minCl ?? 1;
-    const materialPrice = origData.system.materials?.gpValue ?? 0;
+  static getConsumablePrice(itemData, type, { sl, cl, uses = 50 } = {}) {
+    const [minLevel, minCl] = this.getMinimumCasterLevelBySpellData(itemData);
+    sl ??= minLevel ?? 1;
+    cl ??= minCl ?? 1;
 
+    const materials = itemData.system.materials?.gpValue ?? 0;
+
+    const formula = pf1.config.spellCosts[type].formula;
+
+    const rollData = { sl, cl, uses };
+
+    let price = Roll.create(formula, rollData).evaluateSync().total;
+
+    // Type specific adjustments
     switch (type) {
-      case "potion":
-        return 50 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice;
-      case "scroll":
-        return 25 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice;
       case "wand":
-        return 750 * Math.clamp(sl, 0.5, 9) * Math.max(cl, 1) + materialPrice * 50;
-      case "spell":
-        return Math.max(5, Math.pow(sl, 2) * 10);
+        if (uses < 50) {
+          price = (price / 50) * uses;
+        }
+        break;
       default:
-        return;
+        uses = 1;
+        break;
     }
+
+    // Add material cost
+    price += materials * uses;
+
+    const rate = pf1.config.currency.standardRate;
+    const decimals = `${rate}`.length - 1;
+
+    return pf1.utils.limitPrecision(price, decimals);
   }
 
   /**
@@ -573,30 +590,72 @@ export class ItemSpellPF extends ItemPF {
    *
    * @param {object} origData - Spell item data
    * @param {"wand"|"scroll"|"potion"} type - Consumable type
-   * @param {object} [options] - Additional options
+   * @param {object} [options] - Options & overrides
    * @param {string} [options.spellType="arcane"] - Spell type
+   * @param {number} [options.cl] - Caster level
+   * @param {number} [options.sl] - Spell level
+   * @param {string} [options.unidentifiedName]
+   * @param {number} [options.uses]
+   * @param {boolean} [options.identified]
    * @returns {Promise<object|null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
    */
-  static async toConsumable(origData, type, { spellType = "arcane" } = {}) {
+  static async toConsumable(origData, type, { spellType = "arcane", cl, sl, unidentifiedName, uses, identified } = {}) {
     const isWand = type === "wand",
       isPotion = type === "potion",
       isScroll = type === "scroll";
 
     const [minLevel, minCl] = this.getMinimumCasterLevelBySpellData(origData);
-    const level = origData.sl ?? minLevel ?? 1;
-    const cl = origData.cl ?? minCl ?? 1;
-    const materialPrice = origData.system.materials?.gpValue ?? 0;
+
+    // Deprecated params
+    const deprecatedOrigData = {
+      sl: "Spell Level",
+      cl: "Caster Level",
+      spellType: "Spell Type",
+      unidentifiedName: "Unidentified Name",
+    };
+
+    for (const [key, label] of Object.entries(deprecatedOrigData)) {
+      if (origData[key] !== undefined) {
+        foundry.utils.logCompatibilityWarning(
+          `ItemSpellPF.toConsumable() should have ${label} override in the overrides parameter instead of item data.`,
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+
+        switch (key) {
+          case "sl":
+            sl = origData.sl;
+            break;
+          case "cl":
+            cl = origData.cl;
+            break;
+          case "spellType":
+            spellType = origData.spellType;
+            break;
+          case "unidentifiedName":
+            unidentifiedName = origData.unidentifiedName;
+            break;
+        }
+        delete origData[key];
+      }
+    }
+
+    // TODO: Deprecation for including options in item data
+    sl ??= minLevel ?? 1;
+    cl ??= minCl ?? 1;
 
     const itemData = {
       type: "consumable",
       name: origData.name,
       system: {
         subType: type,
-        spellType: origData.spellType || spellType,
+        spellType,
         description: {},
-        identified: origData.identified ?? true,
+        identified: identified ?? true,
         unidentified: {
-          name: origData.unidentifiedName || game.i18n.localize(`PF1.CreateItem${type.capitalize()}`),
+          name: unidentifiedName || game.i18n.localize(`PF1.CreateItem${type.capitalize()}`),
         },
         cl, // Caster level
         aura: { school: origData.system.school },
@@ -604,8 +663,8 @@ export class ItemSpellPF extends ItemPF {
         price: 0,
         hardness: 0,
         hp: { value: 1, max: 1 },
-        actions: origData.system.actions ?? [],
-        sources: origData.system.sources ?? [],
+        actions: origData.system.actions,
+        sources: origData.system.sources,
       },
     };
 
@@ -641,36 +700,38 @@ export class ItemSpellPF extends ItemPF {
     // Fill in pseudo roll data object
     const rollData = {
       item: origData.system,
-      ablMod: Math.floor(level / 2), // Minimum usable ability modifier
-      sl: level,
+      ablMod: Math.floor(sl / 2), // Minimum usable ability modifier
+      sl: sl,
       cl,
     };
+
+    const overrides = { cl, sl, uses };
 
     if (isWand) {
       itemData.name = game.i18n.format("PF1.CreateItemWandOf", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Use");
       itemData.img = "systems/pf1/icons/items/inventory/wand-star.jpg";
-      itemData.system.uses.pricePerUse =
-        pf1.utils.limitPrecision((Math.max(0.5, level) * cl * 750) / 50, 2, "floor") + materialPrice;
+      itemData.system.price = 0;
+      itemData.system.uses.pricePerUse = this.getConsumablePrice(origData, "wand", overrides);
       itemData.system.hardness = 5;
       itemData.system.hp.max = 5;
       itemData.system.hp.value = 5;
       // Set charges
       itemData.system.uses.maxFormula = "50";
-      itemData.system.uses.value = 50;
+      itemData.system.uses.value = uses ?? 50;
       itemData.system.uses.max = 50;
       itemData.system.uses.per = "charges";
     } else if (isPotion) {
       itemData.name = game.i18n.format("PF1.CreateItemPotionOf", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Drink");
       itemData.img = "systems/pf1/icons/items/potions/minor-blue.jpg";
-      itemData.system.price = Math.max(0.5, level) * cl * 50 + materialPrice;
+      itemData.system.price = this.getConsumablePrice(origData, "potion", overrides);
       itemData.system.hardness = 1;
     } else if (isScroll) {
       itemData.name = game.i18n.format("PF1.CreateItemScrollOf", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Use");
       itemData.img = "systems/pf1/icons/items/inventory/scroll-magic.jpg";
-      itemData.system.price = Math.max(0.5, level) * cl * 25 + materialPrice;
+      itemData.system.price = this.getConsumablePrice(origData, "scroll", overrides);
     }
 
     const convertNotes = (data, keys = []) => {
@@ -722,9 +783,7 @@ export class ItemSpellPF extends ItemPF {
       // Set save
       if (action.save?.type) {
         const oldSaveDC = action.save.dc;
-        action.save.dc = `10 + ${origData.sl}[${game.i18n.localize("PF1.SpellLevel")}] + ${Math.floor(
-          origData.sl / 2
-        )}[${game.i18n.localize("PF1.SpellcastingAbility")}]`;
+        action.save.dc = `10 + ${sl}[${game.i18n.localize("PF1.SpellLevel")}] + ${Math.floor(sl / 2)}[${game.i18n.localize("PF1.SpellcastingAbility")}]`;
         // Add DC offset
         if (oldSaveDC?.length) action.save.dc += ` + (${oldSaveDC})[${game.i18n.localize("PF1.DCOffset")}]`;
       }
@@ -756,131 +815,26 @@ export class ItemSpellPF extends ItemPF {
    * @param {boolean} [options.allowSpell=true] - Allow spell creation
    * @param {string} [options.spellType="arcane"] - Spell type
    * @param {object} [options.actor=undefined] - The actor the consumable is being created on.
-   * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place, or converted data.
+   * @param {ItemPF} [options.item=undefined] - Source item document
+   * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place (spell chosen), or converted data.
    */
-  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", actor } = {}) {
+  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", item, actor } = {}) {
     const [sl, cl] = CONFIG.Item.documentClasses.spell.getMinimumCasterLevelBySpellData(itemData);
 
-    const createConsumable = (event, button, type) => {
-      const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(button.form).object);
-      foundry.utils.mergeObject(itemData, formData);
-      // NaN check here to allow SL 0
-      if (Number.isNaN(itemData.sl)) itemData.sl = 1;
-
-      return this.toConsumable(itemData, type, { spellType: formData.spellType });
-    };
-
-    const buttons = [
-      {
-        icon: "fa-solid fa-prescription-bottle",
-        label: game.i18n.localize("PF1.CreateItemPotion"),
-        action: "potion",
-        default: true,
-        callback: (event, button) => createConsumable(event, button, "potion"),
-      },
-      {
-        icon: "fa-solid fa-scroll",
-        label: game.i18n.localize("PF1.CreateItemScroll"),
-        action: "scroll",
-        callback: (event, button) => createConsumable(event, button, "scroll"),
-      },
-      {
-        icon: "fa-solid fa-magic",
-        label: game.i18n.localize("PF1.CreateItemWand"),
-        action: "wand",
-        callback: (event, button) => createConsumable(event, button, "wand"),
-      },
-    ];
-
-    if (allowSpell) {
-      buttons.push({
-        icon: "fa-solid fa-hand-sparkles",
-        label: game.i18n.localize("TYPES.Item.spell"),
-        action: "spell",
-        callback: () => false,
-      });
-    }
-
-    const fields = foundry.data.fields;
-
-    return foundry.applications.api.DialogV2.wait({
-      window: { title: game.i18n.format("PF1.CreateItemForSpell", { name: itemData.name }) },
-      position: {
-        width: "auto",
-        height: "auto",
-      },
-      classes: ["pf1-v2", "create-consumable"],
-      content: await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/internal/create-consumable.hbs",
-        {
-          name: itemData.name,
-          sl,
-          cl,
-          isGM: game.user.isGM,
-          spellType,
-          fields: {
-            sl: new fields.NumberField({ min: 0, integer: true }),
-            cl: new fields.NumberField({ min: 1, integer: true }),
-            spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
-            identified: new fields.BooleanField({ initial: actor?.type === "character" }),
-            unidentifiedName: new fields.StringField(),
-            materialPrice: new fields.NumberField({
-              min: 0,
-              initial: itemData.system.materials?.gpValue ?? 0,
-            }),
-            material: new fields.StringField({
-              initial: itemData.system.materials?.value || game.i18n.localize("PF1.NonApplicable"),
-            }),
-          },
-          // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
-          isNPC: actor?.type === "npc",
-        }
-      ),
+    const result = await pf1.applications.item.CreateConsumablePrompt.wait({
       itemData,
-      buttons,
-      close: () => null,
-      render: (event, dialog) => {
-        /** @type {HTMLFormElement | undefined} */
-        const form = dialog.element.querySelector("form");
-        const formFooter = form?.querySelector(".form-footer");
-        /** @type {HTMLButtonElement[] | undefined} */
-        const buttons = formFooter?.querySelectorAll(".form-footer button");
-        /** @type {HTMLDivElement} */
-        const costDiv = document.createElement("div");
-        costDiv.classList.add("flexrow", "consumable-cost-container");
-        formFooter?.prepend(costDiv);
-
-        const updatePrices = () => {
-          const inputSL = form?.querySelector("input[name=sl]")?.value ?? 1;
-          const inputCL = form?.querySelector("input[name=cl]")?.value ?? 1;
-
-          for (const button of buttons) {
-            /** @type {HTMLHeadingElement} */
-            let priceHeader = costDiv.querySelector(`h4.${button.dataset.action}`);
-            if (!priceHeader) {
-              priceHeader = document.createElement("h4");
-              priceHeader.classList.add(button.dataset.action, "cost");
-              priceHeader.dataset.tooltip = pf1.config.consumableFormulas[button.dataset.action];
-              costDiv.append(priceHeader);
-            }
-
-            let priceDetail = priceHeader.querySelector(".price-detail");
-            if (!priceDetail) {
-              priceDetail = document.createElement("span");
-              priceDetail.classList.add("price-detail", "value");
-              priceHeader.append(priceDetail);
-            }
-
-            priceDetail.innerHTML = game.i18n.format("PF1.Currency.Inline.gp", {
-              value: this.getConsumablePrice({ ...itemData, sl: inputSL, cl: inputCL }, button.dataset.action),
-            });
-          }
-        };
-
-        updatePrices();
-        dialog.element.addEventListener("change", () => updatePrices());
-      },
+      sl,
+      cl,
+      spellType,
+      allowSpell,
+      actor,
+      document: item,
     });
+
+    // Null or false, no conversion
+    if (!result) return result;
+
+    return this.toConsumable(itemData, result.type, result.overrides);
   }
 
   /**

@@ -1,11 +1,13 @@
-<form autocomplete="off" data-tooltip-class="pf1">
+<section data-tooltip-class="pf1" class="configuration">
   {{!-- Spell Level --}}
   {{formGroup fields.sl value=sl name="sl" placeholder="1" label="PF1.SpellLevel" localize=true}}
 
   {{!-- Caster Level --}}
   {{formGroup fields.cl value=cl name="cl" placeholder="1" label="PF1.CasterLevel" localize=true autofocus=true}}
 
-  {{formGroup fields.spellType value=spellType name="spellType" label=(localize "PF1.Spellcasting.Type.Label")}}
+  {{formGroup fields.spellType value=spellType name="spellType" label=(localize "PF1.Spellcasting.Type.Label") blank=false}}
+
+  {{formGroup fields.uses value=uses name="uses" placeholder="50" max="50" label="PF1.ChargePlural" localize=true hint="PF1.Application.CreateConsumable.WandChargesHint"}}
 
   {{#if isGM}}
   <div class="form-group stacked">
@@ -22,4 +24,4 @@
   {{formGroup fields.materialPrice name="materialPrice" label="PF1.SpellComponents.Type.material.Value" localize=true readonly=true}}
 
   {{formGroup fields.material name="material" label="PF1.SpellComponents.Type.material.Label" localize=true readonly=true}}
-</form>
+</section>

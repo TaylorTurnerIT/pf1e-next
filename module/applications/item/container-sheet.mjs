@@ -640,6 +640,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
         allowSpell: false,
         actor: this.actor,
+        item: droppedItem,
       });
       if (resultData) return this.item.createContainerContent(resultData);
       else return false;
