@@ -1,0 +1,36 @@
+_id: p5dhLgMdgA1MsT28
+_key: '!items!p5dhLgMdgA1MsT28'
+_stats:
+  coreVersion: '13.348'
+folder: U5q4LhZ06bCIZWVh
+img: systems/pf1/icons/items/jewelry/ring-red.jpg
+name: Ring of Acid Resistance, Minor
+system:
+  aura:
+    school: abj
+  cl: 11
+  description:
+    value: >-
+      <p>Rings of this type come in a wide variety of designs and colorations,
+      typically related to the types of energy they defend against. These rings
+      continually protect their wearers from damage from one type of
+      energy-acid, cold, electricity, fire, or sonic (chosen by the creator of
+      the item; determine randomly if found as part of a treasure hoard). Each
+      time the wearer would normally take such damage, subtract the ring's
+      resistance value from the damage dealt. A minor ring of energy resistance
+      grants 10 points of
+      resistance.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge
+      Ring, resist energy; <strong>Cost</strong> 6,000 gp</p>
+  eres:
+    - formula: '10'
+      types:
+        - acid
+  price: 12000
+  slot: ring
+  sources:
+    - id: PZO1123
+      pages: '170'
+    - id: PZO1110
+      pages: '479'
+  subType: wondrous
+type: equipment
