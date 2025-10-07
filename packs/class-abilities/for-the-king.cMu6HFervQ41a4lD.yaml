@@ -26,13 +26,25 @@ system:
       - Cavalier
       - Samurai
   description:
+    instructions: <p>Reset charges after combat.</p>
     value: >-
       <p>At 8th level, an order of the lion cavalier can call out to his allies,
       inspiring them to greatness. As a swift action, the cavalier can grant a
       competence bonus equal to his Charisma modifier on all attack and damage
       rolls to all allies within 30 feet. This bonus lasts for 1 round. This
       ability can be used once per combat.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.sCy51w5LtO94euQQ
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Lion
+  uses:
+    maxFormula: '1'
+    per: charges
+    value: 1
 type: feat

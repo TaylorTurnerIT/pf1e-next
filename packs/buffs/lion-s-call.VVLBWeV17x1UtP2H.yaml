@@ -1,0 +1,34 @@
+_id: VVLBWeV17x1UtP2H
+_key: '!items!VVLBWeV17x1UtP2H'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Lion's Call
+system:
+  changes:
+    - _id: O9k7JjFZ
+      formula: '1'
+      target: attack
+      type: competence
+  contextNotes:
+    - target: allSavingThrows
+      text: +[[0]] competence against fear
+  description:
+    instructions: >-
+      <p>Set item level to cavalier/samurai level and adjust modifier in context
+      note to their charisma modifier.</p>
+    value: >-
+      <p>Grants +[[0]] competence against fear effects and +[[1]] competence on
+      attack rolls as per
+      @UUID[Compendium.pf1.class-abilities.Item.i7Od2w9px0gmbkjU].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@item.level'
+  level: 2
+  sources:
+    - id: PZO1115
+      pages: '36'
+  subType: feat
+type: buff

@@ -1,0 +1,32 @@
+_id: sCy51w5LtO94euQQ
+_key: '!items!sCy51w5LtO94euQQ'
+_stats:
+  coreVersion: '13.348'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: For the King
+system:
+  changes:
+    - _id: O9k7JjFZ
+      formula: '@item.level'
+      target: attack
+      type: competence
+    - _id: buAP6QzU
+      formula: '@item.level'
+      target: damage
+      type: competence
+  description:
+    instructions: <p>Set item level to samurai/cavalier charisma modifier.</p>
+    value: >-
+      <p>Grants + [[@item.level]] competence on all attack and damage rolls as
+      per @UUID[Compendium.pf1.class-abilities.Item.cMu6HFervQ41a4lD].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  level: null
+  sources:
+    - id: PZO1115
+      pages: '36'
+  subType: feat
+type: buff

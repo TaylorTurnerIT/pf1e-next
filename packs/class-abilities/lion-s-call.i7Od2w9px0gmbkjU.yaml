@@ -36,7 +36,14 @@ system:
       ally within range is under the effect of a spell or ability that causes
       him to be frightened or panicked, he can immediately make another saving
       throw to resist the effect (if allowed).</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.VVLBWeV17x1UtP2H
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Lion
 type: feat

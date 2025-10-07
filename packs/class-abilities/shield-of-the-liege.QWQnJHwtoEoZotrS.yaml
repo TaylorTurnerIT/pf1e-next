@@ -21,7 +21,11 @@ system:
       cavalier's AC and defenses, even if the creature could not normally reach
       or attack the cavalier. The cavalier loses any cover or concealment
       bonuses when subject to the redirected attack.</p>
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Lion
 type: feat
