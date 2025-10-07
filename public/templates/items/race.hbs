@@ -21,14 +21,14 @@
 
       <h4 class="size">{{lookup config.actorSizes system.size}}</h4>
 
-      {{#if creatureTypes.total.size}}
-      {{#if (eq creatureTypes.total.size 1)}}
-      <h4 class="creature-type">{{creatureTypes.names.[0]}}</h4>
+      {{#if traits.creatureTypes.total.size}}
+      {{#if (eq traits.creatureTypes.total.size 1)}}
+      <h4 class="creature-type">{{traits.creatureTypes.names.[0]}}</h4>
       {{else}}
       <ul class="property-list creature-types">
         <h5>{{localize "PF1.TypePlural"}}</h5>
 
-        {{#each creatureTypes.names}}
+        {{#each traits.creatureTypes.names}}
         <li class="property creature-type">{{this}}</li>
         {{/each}}
       </ul>
@@ -38,7 +38,7 @@
 
     <ul class="property-list creature-subtypes">
       <h5>{{localize "PF1.RaceSubtypePlural"}}</h5>
-      {{#each creatureSubtypes.selected}}
+      {{#each traits.creatureSubtypes.names}}
       <li class="property creature-subtype">{{this}}</li>
       {{else}}
       <li class="no-properties">{{localize "PF1.NonApplicable"}}</li>
