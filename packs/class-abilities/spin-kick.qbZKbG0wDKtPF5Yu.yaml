@@ -3,7 +3,7 @@ _key: '!items!qbZKbG0wDKtPF5Yu'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Spin Kick (UC)
+name: Spin Kick
 system:
   abilityType: ex
   associations:

@@ -3,7 +3,7 @@ _key: '!items!dVcmbZI7ljlwCyWh'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Dirty Strikes (UC)
+name: Dirty Strikes
 system:
   abilityType: ex
   associations:

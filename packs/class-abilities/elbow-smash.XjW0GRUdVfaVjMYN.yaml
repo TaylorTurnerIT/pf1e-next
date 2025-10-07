@@ -3,7 +3,7 @@ _key: '!items!XjW0GRUdVfaVjMYN'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Elbow Smash (UC)
+name: Elbow Smash
 system:
   abilityType: ex
   associations:

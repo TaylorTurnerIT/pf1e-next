@@ -3,7 +3,7 @@ _key: '!items!a0mZhmzG38NkiOtB'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Overbearing Assault (UC)
+name: Overbearing Assault
 system:
   abilityType: ex
   associations:

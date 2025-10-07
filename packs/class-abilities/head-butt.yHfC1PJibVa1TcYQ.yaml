@@ -3,7 +3,7 @@ _key: '!items!yHfC1PJibVa1TcYQ'
 _stats:
   coreVersion: '13.348'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Head-Butt (UC)
+name: Head-Butt
 system:
   abilityType: ex
   associations:
