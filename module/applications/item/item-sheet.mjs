@@ -193,7 +193,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Traits
     editTraits: this._onTraitSelector,
     editEntries: this._onEntrySelector,
-    editFlags: this._onFlagSelector,
     editResistances: this._onResistanceSelector,
     editSpeeds: this._onEditSpeeds,
     editMaterial: this._onMaterialSelector,
@@ -2645,33 +2644,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     } else {
       new pf1.applications.DamageResistanceSelector({ document: this.item, ...options }).render(true);
     }
-  }
-
-  /**
-   * Handle spawning the FlagSelector application which allows a checkbox of multiple trait options
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event   The click event which originated the selection
-   * @param {HTMLElement} target
-   */
-  static _onFlagSelector(event, target) {
-    event.preventDefault();
-
-    if (!this.isEditable) return;
-
-    const options = {
-      name: target.dataset.for,
-      title: game.i18n.localize(target.dataset.title),
-      subject: target.dataset.options,
-      choices: pf1.config[target.dataset.options],
-    };
-
-    let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.FlagSelector && o.options.name === options.name
-    );
-    app ??= new pf1.applications.FlagSelector({ ...options, document: this.item });
-    app.render({ force: true, focus: true });
   }
 
   /**

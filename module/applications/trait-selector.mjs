@@ -4,10 +4,6 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 
 /**
  * A specialized form used to select types.
- *
- * @property {object} attributes - The currently stored values for this trait selector
- * @property {string[]} attributes.standard - Standard choices
- * @property {string[]} attributes.custom - Custom choices
  */
 export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @type {AbortController} */
@@ -79,17 +75,17 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.options.classes.push(options.subject);
 
     // Get current values
-    const keys = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? [];
+    const keys = foundry.utils.getProperty(options.document.toObject(), this.path) ?? [];
 
-    this.attributes = {
+    this.trait = {
       standard: new Set(),
       custom: new Set(),
     };
 
     if (Array.isArray(keys)) {
       for (const key of keys) {
-        if (this.options.choices[key]) this.attributes.standard.add(key);
-        else this.attributes.custom.add(key);
+        if (this.options.choices[key]) this.trait.standard.add(key);
+        else this.trait.custom.add(key);
       }
     }
 
@@ -127,7 +123,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     switch (partId) {
       case "form": {
-        const { standard, custom } = this.attributes;
+        const { standard, custom } = this.trait;
 
         // Populate choices
         const choices = foundry.utils.deepClone(this.options.choices);
@@ -166,11 +162,11 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * Return a reference to the target attribute
+   * Data path to the trait
    *
    * @type {string}
    */
-  get attribute() {
+  get path() {
     return this.options.name;
   }
 
@@ -234,27 +230,35 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   _markExternallySourcedChoices() {
     const html = this.element.querySelector(".window-content");
 
-    const attrib = foundry.utils.getProperty(this.document, this.attribute);
+    const trait = foundry.utils.getProperty(this.document, this.path);
 
     // Find choices present on actor if this is item sheet
-    const actor = this.document.actor;
-    let actorAttrib;
+    /** @type {ActorPF} */
+    let actor = this.document.actor;
+    if (!actor && this.document instanceof Actor) actor = this.document;
+
+    let actorTrait;
+    // Special handling to get the same trait from actor
     if (actor) {
-      const actorPath = this.attribute.replace(/^system\./, "system.traits.");
-      actorAttrib = foundry.utils.getProperty(this.document.actor, actorPath)?.total;
+      let path = this.path;
+      if (actor !== this.document) {
+        path = this.path.replace(/^system\./, "system.traits.");
+      }
+      actorTrait = foundry.utils.getProperty(actor, path)?.total;
     }
 
-    const allAttribs = new Set().union(attrib?.total ?? new Set()).union(actorAttrib ?? new Set());
+    const allTraits = new Set().union(trait?.total ?? new Set()).union(actorTrait ?? new Set());
+    if (allTraits.size === 0) return;
 
-    if (allAttribs.size === 0) return;
+    const keys = new Set(trait?.base);
 
-    const keys = new Set(attrib?.base);
-    for (const key of allAttribs) {
+    for (const key of allTraits) {
       if (keys.has(key)) continue;
 
       /** @type {HTMLInputElement} */
-      const el = html.querySelector(`input[name="choices.${key}"]`);
+      const el = html.querySelector(`[data-choice="${key}"] input[type="checkbox"]`);
       if (!el) continue; // Probably custom choice
+
       if (!el.checked) {
         el.indeterminate = true;
         el.parentElement.dataset.tooltip = "PF1.OtherSource";
@@ -288,6 +292,21 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
+  /**
+   * @protected
+   * @param {object} formConfig
+   * @param {Event} event
+   */
+  _onChangeForm(formConfig, event) {
+    super._onChangeForm(formConfig, event);
+
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.checked === false) {
+      // Redo inherited marks if unchecking a choice
+      this._markExternallySourcedChoices();
+    }
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -305,7 +324,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       case "Enter":
         event.preventDefault();
         if (target.value?.length) {
-          this.attributes.custom.add(...this.splitCustom(target.value));
+          this.trait.custom.add(...this.splitCustom(target.value));
           target.value = "";
         }
         this.render();
@@ -319,7 +338,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
         if (last.classList.contains("pre-delete")) {
           const tag = last.dataset.customTag;
-          this.attributes.custom = new Set(this.attributes.custom.filter((t) => t !== tag));
+          this.trait.custom = new Set(this.trait.custom.filter((t) => t !== tag));
           last.remove();
         } else {
           last.classList.add("pre-delete");
@@ -344,7 +363,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static _onDeleteCustom(event, target) {
     const tag = target.dataset.customTag;
 
-    this.attributes.custom.delete(tag);
+    this.trait.custom.delete(tag);
     this.submit();
   }
 
@@ -450,17 +469,17 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       .filter((c) => c.selected)
       .map((c) => c.value);
 
-    this.attributes.standard = new Set(choices);
+    this.trait.standard = new Set(choices);
 
-    const newData = this.attributes.standard.union(this.attributes.custom);
+    const newData = this.trait.standard.union(this.trait.custom);
 
     // Check if this would actually change anything
     // Arrays are not diffed, so this can not be left to Foundry
-    const oldData = foundry.utils.getProperty(this.document._source, this.attribute);
+    const oldData = foundry.utils.getProperty(this.document._source, this.path);
     if (new Set(oldData ?? []).equals(newData)) return;
 
     const updateData = {
-      [this.attribute]: [...newData],
+      [this.path]: [...newData],
     };
 
     this._toggleDisabled(true);

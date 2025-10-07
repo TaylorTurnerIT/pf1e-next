@@ -3,27 +3,37 @@ import { TraitSelector } from "@app/trait-selector.mjs";
 /**
  * A trait selector variant that reads and stores information into an object with boolean values.
  *
- * @property {string} _searchFilter           Current search filter
- * @property {string} _collator               Collator for sorting
- * @property {object} attributes              The currently stored values for this trait selector
- * @property {string[]} attributes.value      Elements from the provided set of choices that have been checked
+ * @deprecated
  */
 export class FlagSelector extends TraitSelector {
   static DEFAULT_OPTIONS = {
     form: {
-      handler: FlagSelector._updateDocument,
+      handler: this._updateDocument,
     },
   };
 
   constructor(options) {
-    options.hasCustom = false;
     super(options);
 
-    const valueObject = foundry.utils.getProperty(options.document.toObject(), this.attribute) ?? {};
+    foundry.utils.logCompatibilityWarning("pf1.applications.FlagSelector is deprecated with no replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
 
+    const valueObject = foundry.utils.getProperty(options.document.toObject(), this.path) ?? {};
+
+    console.log(valueObject);
     for (const [k, v] of Object.entries(valueObject)) {
-      if (v) this.attributes.standard.add(k);
+      if (v) this.trait.standard.add(k);
     }
+  }
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.hasCustom = false;
+
+    return options;
   }
 
   /* -------------------------------------------- */
@@ -45,11 +55,11 @@ export class FlagSelector extends TraitSelector {
     const options = Object.keys(this.options.choices);
     const newValue = {};
     for (const o of options) {
-      newValue[o] = this.attributes.standard.has(o);
+      newValue[o] = this.trait.standard.has(o);
     }
 
     const updateData = {
-      [this.attribute]: newValue,
+      [this.path]: newValue,
     };
 
     this.document.update(updateData);

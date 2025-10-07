@@ -13,6 +13,7 @@
 
       &:indeterminate {
         &::before {
+          position: initial; // Fix for Foundry v13 having weird position via using absolute
           content: "\f0fe";
         }
       }
