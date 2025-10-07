@@ -2365,10 +2365,10 @@ export class ActorPF extends ActorBasePF {
    * @param {ActorRollOptions} [options={}] - Roll options
    * @param {boolean | string} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
-   * @param {boolean} [options.ability=null] - Attack ability. If not defined, appropriate one is chosen based on the ranged option.
+   * @param {boolean} [options.ability] - Attack ability. If not defined, appropriate one is chosen based on the ranged option. Set to null to disable.
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
-  async rollAttack({ maneuver = false, ranged = false, ability = null, ...options } = {}) {
+  async rollAttack({ maneuver = false, ranged = false, ability, ...options } = {}) {
     if (!this.isOwner) {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
@@ -2391,7 +2391,8 @@ export class ActorPF extends ActorBasePF {
     const atkAbl = this.system.attributes?.attack?.[`${ranged ? "ranged" : "melee"}Ability`];
     atkData.ability ??= {};
     if (maneuver) atkData.ability.attack = ability || this.system.attributes?.cmbAbility;
-    atkData.ability.attack ||= ability || atkAbl || (ranged ? "dex" : "str");
+    if (ability === null) atkData.ability.attack = null;
+    else atkData.ability.attack = ability || atkAbl;
 
     // Add maneuver type if given
     if (maneuver && typeof maneuver === "string") atkData.maneuverType ??= maneuver;
