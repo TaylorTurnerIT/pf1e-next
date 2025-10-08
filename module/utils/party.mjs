@@ -6,21 +6,16 @@ const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
  * Party Rest Configuration Dialog
  */
 export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   /** @type {AbortController} */
   #controller;
 
-  #resolve;
-  #promise;
-  get promise() {
-    return this.#promise;
-  }
-
   constructor(config, options) {
     super(options);
-
-    const { resolve, promise } = Promise.withResolvers();
-    this.#resolve = resolve;
-    this.#promise = promise;
 
     this.restConfig = config;
 
@@ -295,7 +290,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       );
     }
 
-    this.#resolve(config);
+    this.#resolvers.resolve(config);
 
     this.close();
   }
@@ -352,7 +347,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     this.#controller?.abort();
     this.#controller = null;
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   /**

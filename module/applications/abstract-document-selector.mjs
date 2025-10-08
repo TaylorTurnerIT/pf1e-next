@@ -7,6 +7,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * @abstract
  */
 export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   /**
    * The currently selected document ID
    *
@@ -19,9 +24,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
 
   /** @type {Map<string, foundry.abstract.Document>} */
   #map;
-
-  #promise;
-  #resolve;
 
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -60,17 +62,13 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     inputSelector: ".document-list-search input[type='search']",
   });
 
-  constructor({ selected, ...options }) {
-    super(options);
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-    const { resolve, promise } = Promise.withResolvers();
-    this.#promise = promise;
-    this.#resolve = resolve;
-    this.#selected = selected || "";
-  }
+    this.#selected = options.selected || "";
 
-  get promise() {
-    return this.#promise;
+    return options;
   }
 
   /** @type {foundry.abstract.Document[]} */
@@ -201,7 +199,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       result = this.#map.get(result) || false;
     }
 
-    this.#resolve(result);
+    this.#resolvers.resolve(result);
 
     this.close();
   }
@@ -210,7 +208,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     super._onClose(options);
 
     // Ensure promise is resolved.
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   /* -------------------------------------------- */

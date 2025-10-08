@@ -3,11 +3,9 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
-  #promise;
-  #resolve;
-
+  #resolvers = Promise.withResolvers();
   get promise() {
-    return this.#promise;
+    return this.#resolvers.promise;
   }
 
   /** @type {pf1.components.ItemScriptCall} */
@@ -48,15 +46,6 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       template: "templates/generic/form-footer.hbs",
     },
   };
-
-  constructor(options) {
-    super(options);
-
-    const { promise, resolve } = Promise.withResolvers();
-
-    this.#promise = promise;
-    this.#resolve = resolve;
-  }
 
   /** @override */
   _initializeApplicationOptions(options) {
@@ -241,7 +230,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       this.scriptCall.update(updateData);
     }
 
-    this.#resolve(result);
+    this.#resolvers.resolve(result);
   }
 
   /* -------------------------------------------- */
@@ -385,7 +374,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onClose(...args) {
     super._onClose(...args);
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   static wait(options) {

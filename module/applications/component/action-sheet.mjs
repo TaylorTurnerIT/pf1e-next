@@ -41,14 +41,9 @@ export class ItemActionSheet extends FormApplication {
     };
   }
 
-  constructor(...options) {
-    super(...options);
+  // TODO: Remove after AppV2 conversion
+  ACTIONS = { ...this.constructor.ACTIONS };
 
-    // TODO: Remove after AppV2 conversion
-    this.ACTIONS = { ...this.constructor.ACTIONS };
-  }
-
-  ACTIONS;
   static ACTIONS = {
     selectImage: this._onSelectImage,
 

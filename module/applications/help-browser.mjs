@@ -61,19 +61,12 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @type {showdown.Converter}
    * @private
    */
-  #converter;
-
-  /** @inheritdoc */
-  constructor(options = {}) {
-    super(options);
-
-    this.#converter = new showdown.Converter({
-      extensions: [HelpBrowserPF.defaultExtensions],
-      noHeaderId: false,
-      ghCompatibleHeaderId: true,
-      prefixHeaderId: "pf1-help-browser-",
-    });
-  }
+  #converter = new showdown.Converter({
+    extensions: [HelpBrowserPF.defaultExtensions],
+    noHeaderId: false,
+    ghCompatibleHeaderId: true,
+    prefixHeaderId: "pf1-help-browser-",
+  });
 
   /* -------------------------------------------- */
 

@@ -1,12 +1,13 @@
 export class SkillEditor extends DocumentSheet {
   static _warnedAppV1 = true; // We know
 
+  _callbacks = [];
+
   constructor(actor, skillId, subSkillId, options = {}) {
     super(actor, options);
+
     this.skillId = skillId;
     this.subSkillId = subSkillId;
-
-    this._callbacks = [];
   }
 
   static get defaultOptions() {

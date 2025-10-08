@@ -5,9 +5,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Level-up and class addition wizard.
  */
 export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
-  /** @type {Promise<Item|null>} */
-  #promise;
-
+  #resolvers = Promise.withResolvers();
   /**
    * Promise for when the wizard finishes.
    *
@@ -16,11 +14,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @type {Promise<Item|null>}
    */
   get promise() {
-    return this.#promise;
+    return this.#resolvers.promise;
   }
-
-  /** @type {Function} */
-  #resolve;
 
   /**
    * @internal
@@ -130,11 +125,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.#token = token ?? this.actor?.token;
 
     this.#setup();
-
-    const { promise, resolve } = Promise.withResolvers();
-
-    this.#promise = promise;
-    this.#resolve = resolve;
   }
 
   #setup() {
@@ -295,7 +285,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     super._onClose(options);
 
     // Ensure promise is resolved
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   static DEFAULT_OPTIONS = {
@@ -1120,7 +1110,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     await this.createChatMessage(cardData);
 
     // Resolve promise and close interface
-    this.#resolve(cls);
+    this.#resolvers.resolve(cls);
     this.close();
   }
 
@@ -1153,7 +1143,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       cls = await Item.implementation.create(cls.toObject(), { parent: this.actor, renderSheet: true });
     }
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
     this.close();
   }
 

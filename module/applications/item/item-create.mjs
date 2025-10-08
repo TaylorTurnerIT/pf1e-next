@@ -6,6 +6,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Derivate of Foundry's Item.createDialog() functionality.
  */
 export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   /**
    * Data supplied to dialog for creation
    *
@@ -20,35 +25,17 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   createData = {};
 
-  #promise;
+  _initializeApplicationOptions({ creationData = {}, ...options } = {}) {
+    options = super._initializeApplicationOptions(options);
 
-  get promise() {
-    return this.#promise;
-  }
-
-  #resolve;
-
-  /**
-   * @param {object} [options] - Optional configuration
-   * @param {object} [options.creationData] - Initial item data
-   * @param {object} [options.createOptions] - Context data to create
-   * @param {object} [options.options] - FormApplication options
-   * @param {Array<string>} options.types - Array of types to limit the choices to.
-   */
-  constructor({ creationData = {}, ...options } = {}) {
     options.createOptions ??= {};
 
     if (options.types) options.types = new Set(options.types);
 
-    super(options);
-
-    const { promise, resolve } = Promise.withResolvers();
-    this.#promise = promise;
-    this.#resolve = resolve;
-
     this.initialData = foundry.utils.deepClone(creationData);
-
     this._updateCreationData(this.initialData);
+
+    return options;
   }
 
   /** @override */
@@ -315,7 +302,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
     const promise = Item.implementation.create(createData, { renderSheet: true, ...this.options.createOptions });
 
-    this.#resolve(promise);
+    this.#resolvers.resolve(promise);
 
     this.close();
   }
@@ -324,7 +311,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   _onClose(options) {
     super._onClose(options);
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   /**

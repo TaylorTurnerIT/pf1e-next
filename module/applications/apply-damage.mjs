@@ -18,6 +18,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * ```
  */
 export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   /**
    * Base damage/healing value
    *
@@ -115,9 +120,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   damageIds = new Set();
 
-  /** @type {Function} */
-  resolve;
-
   /**
    * Does this count as real adamantine?
    *
@@ -144,13 +146,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static ADAMANTINE_THRESHOLD = /** @type {const} */ (20);
   static ADAMANTINE_ID = /** @type {const} */ ("adamantine");
 
-  constructor(options) {
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
     const isHealing = options.value < 0;
     if (isHealing) options.value = -options.value;
-
-    const { resolve } = options;
-
-    super(options);
 
     this.extraOptions = {
       action: options.action,
@@ -173,11 +174,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // TODO: Preserve arbitrary options
 
     Object.defineProperties(this, {
-      resolve: {
-        value: resolve,
-        writable: true,
-        enumerable: false,
-      },
       isHealing: {
         value: isHealing,
         writable: false,
@@ -216,6 +212,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this._prepareInstances();
     this._evaluateAttack();
     this._prepareTargets();
+
+    return options;
   }
 
   static DEFAULT_OPTIONS = {
@@ -392,7 +390,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _onClose(options) {
     super._onClose(options);
 
-    this.resolve?.(null);
+    this.#resolvers.resolve(null);
   }
 
   /**
@@ -1086,8 +1084,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static async _onApply(event, _target) {
     event.preventDefault();
 
-    const resolve = this.resolve;
-    this.resolve = null; // Prevent _onClose() calling resolve
     const config = {
       value: this.options.value,
       reduction: this.reduction || 0,
@@ -1144,7 +1140,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       this.close();
 
       config.updated = updated;
-      resolve(config);
+
+      this.#resolvers.resolve(config);
     }
   }
 
@@ -1180,10 +1177,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {Promise<null|object>} - Null if cancelled, object describing applied settings.
    */
   static async wait(options, renderOptions = {}) {
-    return new Promise((resolve) => {
-      options.resolve = resolve;
-      const app = new this(options);
-      app.render(true, renderOptions);
-    });
+    const app = new this(options);
+    app.render(true, renderOptions);
+    return app.promise;
   }
 }

@@ -21,10 +21,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   sl;
   /** @type {number} */
   uses;
-
-  get actor() {
-    return this.options.actor;
-  }
+  /** @type {boolean} */
+  identified;
 
   get type() {
     return this.options.spellType || "arcane";
@@ -50,8 +48,13 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     },
   };
 
-  constructor(options) {
-    super(options);
+  _initializeApplicationOptions(options = {}) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = options.actor?.uuid.replaceAll(".", "-") ?? "actorless";
+
+    if (options.document) options.uniqueId += "-" + options.document.uuid.replaceAll(".", "-");
+    else options.uniqueId += "-" + options.itemData._id + "-" + foundry.utils.randomID();
 
     this.#document = options.document;
     this.#itemData = options.itemData;
@@ -59,15 +62,6 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this.cl = options.cl ?? 1;
     this.sl = options.sl ?? 1;
     this.uses = options.uses ?? 50;
-  }
-
-  _initializeApplicationOptions(options = {}) {
-    options = super._initializeApplicationOptions(options);
-
-    options.uniqueId = options.actor.uuid.replaceAll(".", "-");
-
-    if (options.document) options.uniqueId += "-" + options.document.uuid.replaceAll(".", "-");
-    else options.uniqueId += "-" + options.itemData._id + "-" + foundry.utils.randomID();
 
     return options;
   }

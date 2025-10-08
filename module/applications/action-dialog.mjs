@@ -64,8 +64,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     super(options);
-
-    this._initializeData();
   }
 
   /** @override */
@@ -73,6 +71,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     options = super._initializeApplicationOptions(options);
 
     options.uniqueId = options.actionUse.action.uuid.replaceAll(".", "-");
+
+    this._initializeData();
 
     return options;
   }

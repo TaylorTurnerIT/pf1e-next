@@ -9,10 +9,7 @@ export function DragDropApplicationMixin(BaseApplication) {
       dragDrop: [],
     };
 
-    constructor(options = {}) {
-      super(options);
-      this.#dragDrop = this.#createDragDropHandlers();
-    }
+    #dragDrop = this.#createDragDropHandlers();
 
     /* -------------------------------------------- */
 
@@ -36,8 +33,6 @@ export function DragDropApplicationMixin(BaseApplication) {
         return new foundry.applications.ux.DragDrop.implementation(d);
       });
     }
-
-    #dragDrop;
 
     /* -------------------------------------------- */
 

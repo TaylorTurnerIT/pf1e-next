@@ -95,10 +95,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     return super.migrateData(source);
   }
 
-  constructor(data, options = {}) {
-    super(data, options);
-    this.updateTime = new Date();
-  }
+  updateTime = new Date();
 
   /**
    * Either parent name or flavour text.
@@ -176,7 +173,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
       // Catalog existing IDs
       const ids = new Set(oldChangeData.map((c) => c._id));
       // Remove invalid IDs
-      ids.delete(undefined); // eslint-disable-line unicorn/no-useless-undefined
+      ids.delete(undefined);
       ids.delete("");
       // Ensure new data has unique IDs that don't conflict with old
       const newIds = new Set();

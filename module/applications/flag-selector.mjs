@@ -22,7 +22,6 @@ export class FlagSelector extends TraitSelector {
 
     const valueObject = foundry.utils.getProperty(options.document.toObject(), this.path) ?? {};
 
-    console.log(valueObject);
     for (const [k, v] of Object.entries(valueObject)) {
       if (v) this.trait.standard.add(k);
     }

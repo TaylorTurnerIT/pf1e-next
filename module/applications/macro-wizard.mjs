@@ -3,10 +3,9 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 /** @import { MacroDropData } from "./macro-wizard"; */
 
 export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
-  #resolve;
-  #promise;
+  #resolvers = Promise.withResolvers();
   get promise() {
-    return this.#promise;
+    return this.#resolvers.promise;
   }
 
   /**
@@ -99,15 +98,6 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    * Script configuration
    */
   #config = { type: undefined, skipDialog: false, generic: false };
-
-  /** @override */
-  constructor(options) {
-    super(options);
-
-    const { resolve, promise } = Promise.withResolvers();
-    this.#resolve = resolve;
-    this.#promise = promise;
-  }
 
   _initializeApplicationOptions(options) {
     switch (options.type) {
@@ -301,7 +291,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {HTMLElement} target
    */
   static _onCreate(event, target) {
-    this.#resolve({
+    this.#resolvers.resolve({
       name: this.#config.name || this._generateName(),
       img: this.options.img,
       script: this.#script,
@@ -618,7 +608,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   _onClose(options) {
     super._onClose(options);
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   /**

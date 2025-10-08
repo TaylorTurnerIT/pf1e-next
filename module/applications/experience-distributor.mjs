@@ -53,11 +53,13 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
    */
   _actors = [];
 
-  constructor(options) {
-    super(options);
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
     const actors = options.actors ?? [];
     this._actors = actors.map((actor) => this.constructor.getActorData(actor)).filter((o) => !!o);
+
+    return options;
   }
 
   /* -------------------------------------------- */

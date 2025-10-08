@@ -61,11 +61,6 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
    */
   _choiceQuery = "";
 
-  constructor(...args) {
-    super(...args);
-    this._debouncedFilterChoices = foundry.utils.debounce(this._onCustomSearchFilter, 100);
-  }
-
   /**
    * Generate a {@link Collection} of {@link FilterChoice}s from a {@link CONFIG} object.
    *
@@ -266,6 +261,8 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
       }
     });
   }
+
+  _debouncedFilterChoices = foundry.utils.debounce(this._onCustomSearchFilter, 100);
 
   /**
    * Filter this filter's choices based on a string query.

@@ -18,7 +18,10 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * Target selector for changes
  */
 export class CategorizedItemPicker extends HandlebarsApplicationMixin(ApplicationV2) {
-  #resolve;
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
 
   /**
    * Previously selected category and item
@@ -35,11 +38,6 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @type {CategorizedItemCategory[]}
    */
   #categories;
-
-  #promise;
-  get promise() {
-    return this.#promise;
-  }
 
   #controller = new AbortController();
 
@@ -65,15 +63,13 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     },
   };
 
-  constructor({ selected, categories, ...options } = {}) {
-    super(options);
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-    this.#selected = selected;
-    this.#categories = categories;
+    this.#selected = options.selected;
+    this.#categories = options.categories;
 
-    const { promise, resolve } = Promise.withResolvers();
-    this.#resolve = resolve;
-    this.#promise = promise;
+    return options;
   }
 
   /**
@@ -167,7 +163,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   _onClose(options) {
     super._onClose(options);
 
-    this.#resolve(null);
+    this.#resolvers.resolve(null);
 
     this.#controller.abort();
     this.#controller = null;
@@ -207,7 +203,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @param {HTMLElement} target
    */
   static _onClickItem(event, target) {
-    this.#resolve(target.dataset.value);
+    this.#resolvers.resolve(target.dataset.value);
 
     this.close();
   }

@@ -93,14 +93,22 @@ export class BaseFilter {
    *
    * @type {pf1.applications.compendiumBrowser.CompendiumBrowser | null}
    */
-  compendiumBrowser = null;
+  compendiumBrowser;
 
   /**
    * @param {pf1.applications.compendiumBrowser.CompendiumBrowser} compendiumBrowser - The compendium browser this filter is used in.
    */
   constructor(compendiumBrowser) {
-    this.compendiumBrowser = compendiumBrowser;
-    Object.defineProperty(this, "id", { value: foundry.utils.randomID(), writable: false, configurable: false });
+    Object.defineProperties(this, {
+      compendiumBrowser: {
+        value: compendiumBrowser,
+      },
+      id: {
+        value: foundry.utils.randomID(),
+        writable: false,
+        configurable: false,
+      },
+    });
     this.registerIndexFields();
   }
 

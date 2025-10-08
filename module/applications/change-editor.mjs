@@ -37,15 +37,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   };
 
   /** @type {ItemChange} */
-  change;
-
-  /**
-   * @internal
-   * @param options
-   */
-  constructor(options) {
-    super(options);
-    this.change = options.change;
+  get change() {
+    return this.options.change;
   }
 
   /**
