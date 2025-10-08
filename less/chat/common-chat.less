@@ -2,7 +2,10 @@
 /*  Chat Cards
 /* ----------------------------------------- */
 
-.pf1.chat-card {
+// System messages
+.chat-message.pf1,
+// Legacy cards and others that can't embed the pf1 class in the root
+.chat-message .pf1 {
   font-style: normal;
   font-size: var(--font-size-12);
 
@@ -11,6 +14,7 @@
       cursor: pointer;
     }
   }
+
   .identified-info header .item-name {
     cursor: default; // GM-only identified info has no interaction
   }
@@ -384,91 +388,7 @@
     }
   }
 
-  .property-group {
-    flex: 0 0 24px;
-
-    /* Tags */
-    .tag {
-      display: inline-block;
-      padding: 1px 3px;
-      font-size: var(--font-size-11);
-      line-height: 1.2;
-      border: 1px solid #999;
-      border-radius: 3px;
-      background: var(--pf1-bg-dark-0);
-      flex: 0 1 auto;
-      white-space: initial;
-    }
-
-    input[type="text"] {
-      height: 24px;
-      margin: 2px;
-    }
-
-    label {
-      flex: 2;
-      color: var(--pf1-olive);
-      font-weight: bold;
-    }
-  }
-
-  .extra-text {
+  .card-footer {
     margin-top: 8px;
-    flex: 0 0 100%;
-
-    label {
-      flex: 2;
-      color: var(--pf1-olive);
-      font-weight: bold;
-    }
   }
-
-  .extra-effect:not(:last-child),
-  .extra-misc:not(:last-child) {
-    margin-bottom: 5px;
-  }
-
-  .extra-effect {
-    position: relative;
-    margin: 0;
-    line-height: 20px;
-    text-align: center;
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid #999;
-    border-radius: 3px;
-    box-shadow: 0 0 2px #fff inset;
-  }
-
-  .extra-misc {
-    position: relative;
-    margin: 0;
-    line-height: 20px;
-    text-align: center;
-    background: rgba(0, 0, 0, 0.05);
-    border: 1px solid #999;
-    border-radius: 3px;
-    box-shadow: 0 0 2px #fff inset;
-  }
-
-  .extra-roll-label {
-    font-weight: bold;
-    font-size: var(--font-size-12);
-  }
-
-  div.defense {
-    table {
-      font-size: var(--font-size-12);
-      width: 100%;
-      table-layout: fixed;
-
-      td,
-      th {
-        text-align: center;
-      }
-    }
-  }
-}
-
-.chat-message .property-group .tag-list {
-  gap: 1px;
 }

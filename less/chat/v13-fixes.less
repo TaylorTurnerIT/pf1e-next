@@ -2,7 +2,8 @@
 // These ensure stylings seen in v12 and prior persist
 #chat,
 .application.chat-popout .chat-message {
-  .message-content > .pf1.chat-card {
+  &.pf1 .message-content,
+  .message-content .pf1 {
     table {
       --table-background-color: transparent;
 
@@ -22,6 +23,7 @@
     }
   }
 
+  &.pf1,
   .pf1 {
     .item-description {
       // Define missing color from v12 and prior for v13

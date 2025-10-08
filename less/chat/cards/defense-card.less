@@ -1,44 +1,43 @@
 .chat-message {
-  .pf1.chat-card {
-    &.defense-card {
+  .pf1.defense-card {
+    display: flex;
+    flex-flow: column;
+    gap: 1px;
+
+    .defense {
       display: flex;
-      flex-flow: column;
-      gap: 1px;
+      flex-flow: row;
+      gap: 3px;
 
-      .defense {
+      h5 {
+        flex: 1;
+      }
+
+      .value {
+        flex: 0;
+      }
+
+      > .cmd {
+        flex: 2;
+      }
+    }
+
+    .saving-throws {
+      //margin-top: 4px;
+      button {
         display: flex;
-        flex-flow: row;
-        gap: 3px;
+        flex-flow: column nowrap;
+        gap: 0;
 
-        h5 {
-          flex: 1;
-        }
-        .value {
-          flex: 0;
-        }
+        height: unset; // Undo Foundry v13
 
-        > .cmd {
-          flex: 2;
-        }
+        line-height: unset;
+        align-items: center;
       }
+    }
 
-      .saving-throws {
-        //margin-top: 4px;
-        button {
-          display: flex;
-          flex-flow: column nowrap;
-          gap: 0;
-
-          height: unset; // Undo Foundry v13
-
-          line-height: unset;
-          align-items: center;
-        }
-      }
-
-      .tag-list {
-        margin-bottom: 2px;
-      }
+    .tag-list {
+      margin-bottom: 2px;
     }
   }
 }

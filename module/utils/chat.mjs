@@ -229,7 +229,7 @@ export function alterTargetDefense(cm, html) {
  * @param {boolean} recursive - Is this recursive call?
  */
 export function hideInvisibleTargets(cm, html, recursive = false) {
-  const targetsElem = html.querySelector(".pf1.chat-card .attack-targets");
+  const targetsElem = html.querySelector(".pf1 .attack-targets");
   if (!targetsElem) return; // No targets
 
   // Delay until canvas ready if it's not yet so.
@@ -290,10 +290,8 @@ export function panToToken(token, duration = 250) {
 export function addTargetCallbacks(cm, html) {
   const targetElems = html.querySelectorAll(".attack-targets .target[data-uuid]");
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const _mouseEnterCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverIn(event, { hoverOutOthers: false });
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   const _mouseLeaveCallback = (event, uuid) => getTokenByUuid(uuid)?._onHoverOut(event);
 
   // Add callbacks
