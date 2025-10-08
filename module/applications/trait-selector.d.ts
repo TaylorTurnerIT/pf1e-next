@@ -11,11 +11,11 @@ declare module "./trait-selector.mjs" {
       /**
        * System recognized choices
        */
-      standard: string[];
+      standard: Set<string>;
       /**
        * Custom choices
        */
-      custom: string[];
+      custom: Set<string>;
     };
   }
 }

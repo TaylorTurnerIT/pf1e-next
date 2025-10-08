@@ -68,14 +68,29 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   _collator = pf1.utils.i18n.sortCollator;
 
+  trait;
+
   constructor(options) {
     super(options);
 
-    // Enrich dialog identity
-    this.options.classes.push(options.subject);
+    this._initialize();
+  }
 
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    // Enrich dialog identity
+    options.classes.push(options.subject);
+
+    // Ensure uniqueness to target for trait selector
+    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${options.subject}`;
+
+    return options;
+  }
+
+  _initialize() {
     // Get current values
-    const keys = foundry.utils.getProperty(options.document.toObject(), this.path) ?? [];
+    const keys = foundry.utils.getProperty(this.options.document.toObject(), this.path) ?? [];
 
     this.trait = {
       standard: new Set(),
@@ -101,15 +116,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
 
     this.#searchIndex = searchIndex;
-  }
-
-  _initializeApplicationOptions(options) {
-    options = super._initializeApplicationOptions(options);
-
-    // Ensure uniqueness to target for trait selector
-    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${options.subject}`;
-
-    return options;
   }
 
   /* -------------------------------------------- */
