@@ -13,7 +13,6 @@
     "@ethaks/fvtt-quench": "^0.10.0",
     "@foundryvtt/foundryvtt-cli": "^2.0.0",
     "@guanghechen/rollup-plugin-copy": "^6.0.9",
-    "@league-of-foundry-developers/foundry-vtt-types": "^13.346.0-beta.20250812191140",
     "@types/bun": "^1.2.21",
     "@types/js-yaml": "^4.0.9",
     "@types/showdown": "^2.0.6",

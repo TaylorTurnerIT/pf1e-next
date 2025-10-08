@@ -21,7 +21,7 @@
       "@actionUse/*": ["./module/action-use/*"],
       "@utils/*": ["./module/utils/*"]
     },
-    "types": ["@league-of-foundry-developers/foundry-vtt-types", "@ethaks/fvtt-quench"]
+    "types": ["@ethaks/fvtt-quench"]
   },
   "include": ["**/*.mjs", "**/*.js", "foundry", "**/*.d.ts"],
   "exclude": ["node_modules", "dist", "foundry/node_modules"]
