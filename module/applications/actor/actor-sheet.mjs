@@ -4888,6 +4888,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           spellType,
           actor: this.actor,
           allowSpell: Object.values(spells).some((s) => s.inUse),
+          identified: this.actor.type !== "npc",
           item: source,
         });
 

@@ -62,6 +62,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this.cl = options.cl ?? 1;
     this.sl = options.sl ?? 1;
     this.uses = options.uses ?? 50;
+    this.identified = options.identified ?? true;
 
     return options;
   }
@@ -94,7 +95,6 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   async _prepareMainContext(options, context) {
-    const actor = this.actor;
     const itemData = this.#itemData;
 
     const { fields } = foundry.data;
@@ -107,12 +107,13 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
       uses: this.uses,
       isGM: game.user.isGM,
       spellType: this.type,
+      identified: this.identified,
       fields: {
         sl: new fields.NumberField({ min: 0, integer: true }),
         cl: new fields.NumberField({ min: 1, integer: true }),
         uses: new fields.NumberField({ min: 0, max: 50, integer: true }),
         spellType: new fields.StringField({ choices: pf1.config.spellcasting.spells }),
-        identified: new fields.BooleanField({ initial: actor?.type === "character" }),
+        identified: new fields.BooleanField(),
         unidentifiedName: new fields.StringField(),
         materialPrice: new fields.NumberField({
           min: 0,
@@ -122,8 +123,6 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
           initial: itemData.system.materials?.value || game.i18n.localize("PF1.NonApplicable"),
         }),
       },
-      // We assume every other check done at `ActorSheetPF._alterDropItemData` has passed
-      isNPC: this.options.actor?.type === "npc",
     };
 
     return context;
@@ -232,6 +231,9 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
       case "uses":
         this.uses = event.target.valueAsNumber || 0;
         this.render({ parts: ["footer"] });
+        break;
+      case "identified":
+        this.identified = event.target.checked;
         break;
     }
   }

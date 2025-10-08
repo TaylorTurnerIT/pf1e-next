@@ -588,7 +588,7 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Convert spell into a consumable item.
    *
-   * @param {object} origData - Spell item data
+   * @param {object | ItemSpellPF} origData - Spell item data or spell item document
    * @param {"wand"|"scroll"|"potion"} type - Consumable type
    * @param {object} [options] - Options & overrides
    * @param {string} [options.spellType="arcane"] - Spell type
@@ -597,9 +597,19 @@ export class ItemSpellPF extends ItemPF {
    * @param {string} [options.unidentifiedName]
    * @param {number} [options.uses]
    * @param {boolean} [options.identified]
+   * @param options.item
    * @returns {Promise<object|null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
    */
-  static async toConsumable(origData, type, { spellType = "arcane", cl, sl, unidentifiedName, uses, identified } = {}) {
+  static async toConsumable(
+    origData,
+    type,
+    { spellType = "arcane", cl, sl, unidentifiedName, uses, identified, item } = {}
+  ) {
+    if (origData instanceof Item) {
+      item ??= origData;
+      origData = origData.toObject();
+    }
+
     const isWand = type === "wand",
       isPotion = type === "potion",
       isScroll = type === "scroll";
@@ -810,21 +820,28 @@ export class ItemSpellPF extends ItemPF {
    *
    * Automatically calls {@link toConsumable()} as appropriate.
    *
-   * @param {object} itemData - Spell item data
+   * @param {object | ItemSpellPF} itemData - Spell item data or spell item
    * @param {object} [options] - Additional options
    * @param {boolean} [options.allowSpell=true] - Allow spell creation
    * @param {string} [options.spellType="arcane"] - Spell type
    * @param {object} [options.actor=undefined] - The actor the consumable is being created on.
    * @param {ItemPF} [options.item=undefined] - Source item document
+   * @param {boolean} [options.identified] - Initial identified state
    * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place (spell chosen), or converted data.
    */
-  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", item, actor } = {}) {
+  static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", identified, item, actor } = {}) {
     const [sl, cl] = CONFIG.Item.documentClasses.spell.getMinimumCasterLevelBySpellData(itemData);
+
+    if (itemData instanceof Item) {
+      item ??= itemData;
+      itemData = itemData.toObject();
+    }
 
     const result = await pf1.applications.item.CreateConsumablePrompt.wait({
       itemData,
       sl,
       cl,
+      identified,
       spellType,
       allowSpell,
       actor,
