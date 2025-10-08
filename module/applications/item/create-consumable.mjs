@@ -24,10 +24,12 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /** @type {boolean} */
   identified;
 
+  /** @type {string} */
   get type() {
     return this.options.spellType || "arcane";
   }
 
+  /** @override */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "create-consumable", "standard-form"],
@@ -48,6 +50,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     },
   };
 
+  /** @override */
   _initializeApplicationOptions(options = {}) {
     options = super._initializeApplicationOptions(options);
 
@@ -67,6 +70,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return options;
   }
 
+  /** @override */
   get title() {
     const name = this.#itemData.name;
     return game.i18n.format("PF1.CreateItemForSpell", { name });
