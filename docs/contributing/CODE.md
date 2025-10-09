@@ -34,7 +34,7 @@ Low priority, but favor solutions that leave the door open for configurability. 
 
 Although taking examples from existing project code is fine, you should avoid taking examples from too old code. Even recent code can be badly written.
 
-Foundry specifically requires `ES2022` support. Anything that can be done better with newer standards up to that should be.
+Foundry specifically requires `ES2022` support, but _Foundry v13_ uses _Electron 34.4_ which is equivalent of _Chrome 132 (Jan 2025)_. Anything supported by that (and relatively recent Firefox) is good to go.
 
 ## Better Options
 
