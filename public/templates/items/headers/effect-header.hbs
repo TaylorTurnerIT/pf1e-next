@@ -11,11 +11,11 @@
     {{#if labels.target}}<label>{{localize "PF1.Targets"}}</label> <span class="value">{{{labels.target}}}</span><br>{{/if}}
     {{#if labels.effect}}<label>{{localize "PF1.Effect"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
     {{#if labels.duration}}<label>{{localize "PF1.Duration"}}</label> <span class="value">{{{labels.duration}}}</span><br>{{/if}}
-    {{#if useDCandSR}}
+    {{#if labels.useDCandSR}}
     <div class="resist">
       <div class="detail"><label>{{localize "PF1.SavingThrow"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
       <div class="detail"><label>{{localize "PF1.SpellResistance"}}</label> <span class="value">{{{labels.sr}}}</span></div>
-      {{~#if label.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
+      {{~#if labels.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
     </div>
     {{/if}}
   </div>

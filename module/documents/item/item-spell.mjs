@@ -112,19 +112,6 @@ export class ItemSpellPF extends ItemPF {
   }
 
   /** @inheritDoc */
-  getLabels({ actionId, rollData, isolated } = {}) {
-    const labels = super.getLabels({ actionId, rollData, isolated });
-    const itemData = this.system;
-
-    // Spell Level, School, and Components
-    labels.level = pf1.config.spellLevels[itemData.level];
-    labels.school = pf1.config.spellSchools[itemData.school];
-    labels.components = this.getSpellComponents({ compact: true }).join(" ");
-
-    return labels;
-  }
-
-  /** @inheritDoc */
   _addTypeRollData(result) {
     result.sl = this.spellLevel || 0;
 
@@ -915,17 +902,9 @@ export class ItemSpellPF extends ItemPF {
     const system = this.system;
     result.system = system;
 
-    /** @type {ItemAction} */
-    const action = this.actions.get(options.actionId) ?? this.defaultAction;
-
     options.rollData ||= result.rollData;
 
-    const labels = this.getLabels(options);
-    result.labels = labels;
-
-    labels.school = pf1.config.spellSchools[system.school];
-    labels.subschool = pf1.utils.i18n.join([...(system.subschool.names ?? [])]);
-    labels.descriptors = pf1.utils.i18n.join([...(system.descriptors.names ?? [])], "conjunction", false);
+    result.labels = this.getLabels(options);
 
     // Set information about when the spell is learned
     result.learnedAt = {};
@@ -940,28 +919,25 @@ export class ItemSpellPF extends ItemPF {
       }
     }
 
-    // Set components label
-    labels.components = pf1.utils.i18n.join(this.getSpellComponents());
-
-    // Set effect label
-    const effect = action?.effect;
-    if (effect) labels.effect = effect;
-
-    // Set DC and SR
-    if (action) {
-      const savingThrowDescription = action.save?.description;
-      labels.savingThrow = savingThrowDescription || game.i18n.localize("PF1.None");
-
-      const sr = system.sr;
-      labels.sr = (sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
-
-      if (action.range?.units !== "personal") result.useDCandSR = true;
-    }
-
-    const harmless = action?.save?.harmless ?? false;
-    if (harmless) labels.harmless = game.i18n.localize("PF1.Yes").toLowerCase();
-
     return result;
+  }
+
+  /** @inheritDoc */
+  getLabels({ actionId, rollData, isolated } = {}) {
+    const labels = super.getLabels({ actionId, rollData, isolated });
+
+    const system = this.system;
+
+    // Spell Level, School, and Components
+    labels.level = pf1.config.spellLevels[system.level];
+    labels.school = pf1.config.spellSchools[system.school];
+    labels.subschool = pf1.utils.i18n.join([...(system.subschool.names ?? [])]);
+    labels.components = this.getSpellComponents({ compact: true }).join(" ");
+    labels.descriptors = pf1.utils.i18n.join([...(system.descriptors.names ?? [])], "conjunction", false);
+
+    labels.sr = (system.sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
+
+    return labels;
   }
 
   /**

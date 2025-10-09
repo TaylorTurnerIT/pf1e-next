@@ -1191,6 +1191,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     const hasActor = !!this.actor;
 
+    if (this.effect) labels.effect = this.effect;
+
     // Activation method
     if (this.activation) {
       /** @type {object} - Activation data */
@@ -1300,6 +1302,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (duration.concentration)
         labels.duration = game.i18n.format("PF1.ConcentationDuration", { duration: labels.duration });
     }
+
+    // Harmless
+    const harmless = this.save?.harmless ?? false;
+    if (harmless) labels.harmless = game.i18n.localize("PF1.Yes").toLowerCase();
+
+    // Set DC and SR
+    if (this.range?.units !== "personal") labels.useDCandSR = true;
 
     // Difficulty Class
     if (this.hasSave) {
