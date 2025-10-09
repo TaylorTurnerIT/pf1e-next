@@ -116,7 +116,7 @@ Settings JSON, use the following or something similar:
 
 #### Extensions
 
-The following extensions can smooth out development experience.
+The following extensions can smooth out development experience significantly.
 
 - EditorConfig for VS Code
 - `i18n Ally`
@@ -146,3 +146,14 @@ The following extensions can smooth out development experience.
 
   monopoly: true
   ```
+
+- Eslint
+- Prettier
+
+Less useful and alternatives exist to these:
+
+- GitLens
+- Error Lens
+- Todo Tree
+- markdownlint
+- Spell Checker
