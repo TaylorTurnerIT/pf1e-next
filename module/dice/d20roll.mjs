@@ -337,7 +337,9 @@ export class D20RollPF extends RollPF {
    * @type {pf1.registry.SubAction | void}
    */
   get action() {
-    if (!this.options.subject) return;
+    const { subject, action } = this.options;
+    if (!subject) return;
+    if (!action) return;
 
     /**
      * Subject to registry key mapping.
@@ -345,13 +347,19 @@ export class D20RollPF extends RollPF {
      * @type {Record<string, keyof typeof pf1.registry>}
      */
     const subjectToRegistryKey = {
-      skill: "skillActions",
       concentration: "concentration",
     };
 
-    for (const key in subjectToRegistryKey) {
-      if (key in this.options.subject || key === this.options.subject?.core) {
-        return pf1.registry[subjectToRegistryKey[key]]?.get(this.options.action);
+    const [category] = Object.keys(subject);
+    const key = subject[category];
+
+    switch (category) {
+      case "skill":
+        // Support skills with their layered selection (action specific to a skill)
+        return pf1.registry.skillActions.getSkill(key).find((a) => a.selectId === action);
+      case "core": {
+        const regId = subjectToRegistryKey[category];
+        return pf1.registry[regId].get(action);
       }
     }
   }
