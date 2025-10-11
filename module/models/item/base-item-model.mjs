@@ -19,7 +19,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return {
       // Common
       tag: new fields.StringField({ ...optionalString }),
-      subType: new fields.StringField({ ...nonEmpty, initial: "base" }),
+      subType: new fields.StringField({ ...nonEmpty, initial: undefined }),
       description: new fields.SchemaField(
         {
           value: new fields.HTMLField({ ...optionalString }),
@@ -86,9 +86,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     };
   }
 
+  /** @override */
   static migrateData(source) {
-    if (!source) return;
-
     // Context notes
     // @since ???
     if (source.contextNotes && !Array.isArray(source.contextNotes) && typeof source.contextNotes === "object") {
@@ -177,6 +176,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
   }
 
+  /** @inheritDoc */
   static pruneData(source) {
     if (!source) return;
 

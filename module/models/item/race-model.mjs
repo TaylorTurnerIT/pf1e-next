@@ -1,12 +1,10 @@
 import { BaseItemModel } from "./base-item-model.mjs";
 
-import { RollPF } from "@dice/roll.mjs";
-
 export class RaceModel extends BaseItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
-    return {
+    const schema = {
       ...super.defineSchema(),
       // Race specific
       size: new fields.StringField({ initial: "med", blank: false }),
@@ -19,6 +17,10 @@ export class RaceModel extends BaseItemModel {
         burrow: new fields.NumberField({ required: false }),
       }),
     };
+
+    delete schema.subType; // Races lack subtypes unlike most other items
+
+    return schema;
   }
 
   static migrateData(source) {

@@ -449,7 +449,7 @@ function sanitizeFolder(folder) {
 }
 
 // Remove Actor/Item top-level keys not part of Foundry's core data model
-// For usual documents, this is enforced by Foundry. For inventoy items, it is not.
+// For usual documents, this is enforced by Foundry. For inventory items, it is not.
 const allowedCoreFields = new Set([
   "name",
   "type",

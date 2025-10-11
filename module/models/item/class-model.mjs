@@ -193,6 +193,8 @@ export class ClassModel extends BaseItemModel {
   /** @override */
   prepareBaseData() {
     // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
+
+    this.subType ||= "base";
     this.description ??= {};
     this.fc ??= {};
     this.fc.alt ??= {};

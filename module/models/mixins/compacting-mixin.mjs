@@ -25,6 +25,5 @@ export const CompactingMixin = (Base) =>
      * @param {object} data - Source data to prune
      * @returns {void}
      */
-    // eslint-disable-next-line no-unused-vars
     static pruneData(data) {}
   };
