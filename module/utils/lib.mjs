@@ -768,7 +768,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 
   for (const pack of packs) {
     if (!pack.fuzzyIndex) {
-      const index = foundry.utils.deepClone(pack.index);
+      const index = foundry.utils.deepClone([...pack.index]);
       const collator = pf1.utils.i18n.sortCollator;
       index.sort((a, b) => collator.compare(a.name, b.name));
       pack.fuzzyIndex = index;
