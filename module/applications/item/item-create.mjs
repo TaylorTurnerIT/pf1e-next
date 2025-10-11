@@ -25,15 +25,19 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   createData = {};
 
-  _initializeApplicationOptions({ creationData = {}, ...options } = {}) {
+  constructor({ creationData = {}, ...options } = {}) {
+    super(options);
+
+    this.initialData = foundry.utils.deepClone(creationData);
+    this._updateCreationData(this.initialData);
+  }
+
+  _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
     options.createOptions ??= {};
 
     if (options.types) options.types = new Set(options.types);
-
-    this.initialData = foundry.utils.deepClone(creationData);
-    this._updateCreationData(this.initialData);
 
     return options;
   }
