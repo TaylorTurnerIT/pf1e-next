@@ -1,5 +1,3 @@
-import { FormulaField } from "@datafields/formula-field.mjs";
-
 /**
  * Generate fields for DR/ER usage
  *
@@ -7,22 +5,22 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * @param {boolean} dr
  * @returns {foundry.data.fields.SchemaField}
  */
-export function resistanceFields(dr = true) {
+export function resistances(dr = true) {
   const { fields } = foundry.data;
 
   return {
-    dr: new fields.ArrayField(resistanceField(true), { required: false }),
-    eres: new fields.ArrayField(resistanceField(false), { required: false }),
+    dr: new fields.ArrayField(resistance(true), { required: false }),
+    eres: new fields.ArrayField(resistance(false), { required: false }),
   };
 }
 
 /**
- * Called by {@link resistanceFields}
+ * Called by {@link resistances}
  *
  * @internal
  * @param {boolean} dr
  */
-function resistanceField(dr = true) {
+function resistance(dr = true) {
   const { fields } = foundry.data;
 
   const typeArrayOptions = {};
@@ -30,6 +28,6 @@ function resistanceField(dr = true) {
 
   return new fields.SchemaField({
     types: new fields.ArrayField(new fields.StringField({ blank: false }), typeArrayOptions), // TODO: Convert to Set
-    formula: new FormulaField(),
+    formula: new pf1.models.fields.FormulaField(),
   });
 }

@@ -1,1 +1,3 @@
-export { ClassModel } from "./class-model.mjs";
+export * as factory from "./factory/_module.mjs";
+export * from "./class-model.mjs";
+export * from "./race-model.mjs";

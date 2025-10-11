@@ -1,15 +1,17 @@
 import { getChangeFlat, getSourceInfo } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
+import { DocumentLikeModel } from "../models/abstract/document-like-model.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
+import { IDField } from "@datafields/id-field.mjs";
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
  * Change datamodel
  */
-export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
+export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**
    * Metadata mimicking Foundry documents
    *
@@ -24,14 +26,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      _id: new fields.StringField({
-        blank: false,
-        initial: () => foundry.utils.randomID(8),
-        required: true,
-        readonly: true,
-      }),
+      _id: new IDField({ initial: () => foundry.utils.randomID(8) }),
       formula: new FormulaField(),
-      operator: new fields.StringField({ blank: false, initial: "add", choices: ["add", "set"] }),
+      operator: new fields.StringField({ blank: false, choices: ["add", "set"], required: false }),
       target: new fields.StringField({ blank: true, required: false }),
       type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
       priority: new fields.NumberField({ required: false }),
@@ -129,20 +126,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   }
 
   /**
-   * @override
-   */
-  _initialize(options = {}) {
-    super._initialize(options);
-    // Required to overcome Foundry's _id special case
-    Object.defineProperty(this, "_id", {
-      value: this._source._id,
-      writable: false,
-      configurable: true,
-    });
-    this.prepareData();
-  }
-
-  /**
    * Prepare in-memory data.
    *
    * @internal
@@ -150,6 +133,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
   prepareData() {
     this.value ??= 0;
     this.priority ??= 0;
+    this.operator ||= "add";
     this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
   }
 
@@ -599,17 +583,19 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(foundry.a
     return getChangeFlat(actor, this.target, this.type, this.value);
   }
 
-  static pruneData(data) {
+  static pruneData(source) {
     // Null/zero priority is pointless
-    if (data.priority === null) delete data.priority;
-    if (data.priority === 0) delete data.priority;
+    if (source.priority === null) delete source.priority;
+    if (source.priority === 0) delete source.priority;
 
     // Clear undefined values
-    for (const [key, value] of Object.entries(data)) {
-      if (value === undefined) delete data[key];
+    for (const [key, value] of Object.entries(source)) {
+      if (value === undefined) delete source[key];
     }
 
-    delete data.value;
+    if (source.operator === "add") delete source.operator;
+
+    delete source.value;
   }
 
   toObject(source, prune) {

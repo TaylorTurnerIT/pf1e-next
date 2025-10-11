@@ -757,19 +757,7 @@
     }
   },
   "Item": {
-    "types": [
-      "weapon",
-      "equipment",
-      "consumable",
-      "loot",
-      "spell",
-      "feat",
-      "buff",
-      "attack",
-      "race",
-      "implant",
-      "container"
-    ],
+    "types": ["weapon", "equipment", "consumable", "loot", "spell", "feat", "buff", "attack", "implant", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -1151,20 +1139,6 @@
       "weaponGroups": [],
       "properties": {},
       "showInQuickbar": true
-    },
-    "race": {
-      "templates": ["description", "changes", "contextNotes", "traits", "links", "flags", "scriptCalls"],
-      "size": "med",
-      "speeds": {
-        "land": null,
-        "fly": null,
-        "flyManeuverability": "",
-        "swim": null,
-        "climb": null,
-        "burrow": null
-      },
-      "creatureTypes": [],
-      "creatureSubtypes": []
     },
     "implant": {
       "templates": [

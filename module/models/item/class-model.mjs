@@ -1,17 +1,8 @@
-import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
-
-import { ItemChange } from "@component/change.mjs";
-import { ItemScriptCall } from "@component/script-call.mjs";
-import { ContextNote } from "@component/context-note.mjs";
-
-import { LinkModel } from "@models/components/link-model.mjs";
-import { SourceModel } from "@models/components/source-model.mjs";
-
-import { FormulaField } from "@models/fields/formula-field.mjs";
+import { BaseItemModel } from "./base-item-model.mjs";
 
 import { RollPF } from "@dice/roll.mjs";
 
-export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+export class ClassModel extends BaseItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -22,18 +13,10 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
 
     const nonEmpty = { nullable: false, blank: false };
 
-    return {
-      // Common
-      tag: new fields.StringField({ ...optionalString }),
-      subType: new fields.StringField({ ...nonEmpty, initial: "base" }),
-      description: new fields.SchemaField(
-        {
-          value: new fields.HTMLField({ ...optionalString }),
-          instructions: new fields.HTMLField({ ...optionalString }),
-        },
-        { ...optionalObject }
-      ),
-      tags: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
+    const { FormulaField } = pf1.models.fields;
+
+    const schema = {
+      ...super.defineSchema(),
       // Class specific
       level: new fields.NumberField({ integer: true, min: 0, initial: 1, nullable: false }),
       hd: new fields.NumberField({ integer: true, min: 0, initial: 8, nullable: false }), // HD size
@@ -83,14 +66,6 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
       ),
       wealth: new FormulaField(), // Starting wealth
       alignment: new fields.StringField(), // Alignment restrictions
-      // Common bits to most items
-      classSkills: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
-      // Proficiencies
-      languages: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
-      weaponProf: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
-      armorProf: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
-      creatureTypes: new fields.SetField(new fields.StringField(), { ...optionalArray }),
-      creatureSubtypes: new fields.SetField(new fields.StringField(), { ...optionalArray }),
       // Casting
       casting: new fields.SchemaField(
         {
@@ -104,42 +79,19 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
         },
         { ...optionalObject }
       ),
-      // Changes
-      changes: new fields.ArrayField(new fields.EmbeddedDataField(ItemChange), { ...optionalArray }),
-      //changeFlags: new fields.SetField(new fields.StringField(), {...optionalArray}),
-      changeFlags: new fields.ArrayField(new fields.StringField({ blank: false }), { ...optionalArray }),
-      // ER/DR
-      ...pf1.models.factory.resistanceFields(),
-      di: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
-      dv: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
-      ci: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
-      // Advanced data
-      scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(ItemScriptCall), { ...optionalArray }),
-      contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(ContextNote), { ...optionalArray }),
-      flags: new fields.SchemaField(
-        {
-          boolean: new fields.ObjectField({ ...optionalObject }), // TODO: Make this a SetField
-          dictionary: new fields.ObjectField({ ...optionalObject }), // TODO: Make this a TOF
-        },
-        { ...optionalObject }
-      ),
-      links: new fields.SchemaField(
-        {
-          children: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), { ...optionalArray }),
-          classAssociations: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), { ...optionalArray }),
-          supplements: new fields.ArrayField(new fields.EmbeddedDataField(LinkModel), { ...optionalArray }),
-        },
-        { ...optionalObject }
-      ),
-      sources: new fields.ArrayField(new fields.EmbeddedDataField(SourceModel), { ...optionalArray }),
     };
+
+    // Add base datamodel extensions
+    schema.links.fields.classAssociations = new fields.ArrayField(
+      new fields.EmbeddedDataField(pf1.models.components.LinkModel),
+      { ...optionalArray }
+    );
+
+    return schema;
   }
 
   static migrateData(source) {
-    if (!source) return;
-
-    // Apply common migrations
-    pf1.models.utils.migrate(source);
+    super.migrateData(source);
 
     if (source.level < 0) source.level = 0;
 
@@ -181,61 +133,61 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
   }
 
   /** @inheritDoc */
-  static pruneData(data) {
-    if (!data) return;
+  static pruneData(source) {
+    if (!source) return;
 
-    if (!(data.babFormula?.length > 0)) delete data.babFormula;
-    if (data.bab !== "custom") delete data.babFormula;
-    if (!(data.customHD?.length > 0)) delete data.customHD;
+    super.pruneData(source);
+
+    if (!(source.babFormula?.length > 0)) delete source.babFormula;
+    if (source.bab !== "custom") delete source.babFormula;
+    if (!(source.customHD?.length > 0)) delete source.customHD;
 
     // FCB
-    if (data.fc) {
-      if (!data.fc.hp?.value) delete data.fc.hp?.value;
-      if (foundry.utils.isEmpty(data.fc.hp)) delete data.fc.hp;
+    if (source.fc) {
+      if (!source.fc.hp?.value) delete source.fc.hp?.value;
+      if (foundry.utils.isEmpty(source.fc.hp)) delete source.fc.hp;
 
-      if (!data.fc.skill?.value) delete data.fc.skill?.value;
-      if (foundry.utils.isEmpty(data.fc.skill)) delete data.fc.skill;
+      if (!source.fc.skill?.value) delete source.fc.skill?.value;
+      if (foundry.utils.isEmpty(source.fc.skill)) delete source.fc.skill;
 
-      if (!data.fc.alt?.value) delete data.fc.alt?.value;
-      if (!data.fc.alt?.notes) delete data.fc.alt?.notes;
-      if (foundry.utils.isEmpty(data.fc.alt)) delete data.fc.alt;
+      if (!source.fc.alt?.value) delete source.fc.alt?.value;
+      if (!source.fc.alt?.notes) delete source.fc.alt?.notes;
+      if (foundry.utils.isEmpty(source.fc.alt)) delete source.fc.alt;
 
-      if (foundry.utils.isEmpty(data.fc)) delete data.fc;
+      if (foundry.utils.isEmpty(source.fc)) delete source.fc;
     }
 
-    if (data.savingThrows) {
-      if (data.savingThrows.fort?.value !== "custom") delete data.savingThrows.fort?.custom;
-      if (data.savingThrows.ref?.value !== "custom") delete data.savingThrows.ref?.custom;
-      if (data.savingThrows.will?.value !== "custom") delete data.savingThrows.will?.custom;
+    if (source.savingThrows) {
+      if (source.savingThrows.fort?.value !== "custom") delete source.savingThrows.fort?.custom;
+      if (source.savingThrows.ref?.value !== "custom") delete source.savingThrows.ref?.custom;
+      if (source.savingThrows.will?.value !== "custom") delete source.savingThrows.will?.custom;
     }
 
     // Casting
-    if (data.casting) {
-      if (!data.casting?.type) delete data.casting;
-      if (data.casting?.domain === null) delete data.casting.domain;
-      if (data.casting?.offset === null) delete data.casting.offset;
+    if (source.casting) {
+      if (!source.casting?.type) delete source.casting;
+      if (source.casting?.domain === null) delete source.casting.domain;
+      if (source.casting?.offset === null) delete source.casting.offset;
 
-      if (foundry.utils.isEmpty(data.casting)) delete data.casting;
+      if (foundry.utils.isEmpty(source.casting)) delete source.casting;
     }
 
     // Wealth & Alignment
-    if (!data.wealth) delete data.wealth;
-    if (!data.alignment) delete data.alignment;
+    if (!source.wealth) delete source.wealth;
+    if (!source.alignment) delete source.alignment;
 
     // Class associations
-    if (data.links) {
-      if (foundry.utils.isEmpty(data.links.classAssociations)) delete data.links.classAssociations;
+    if (source.links) {
+      if (foundry.utils.isEmpty(source.links.classAssociations)) delete source.links.classAssociations;
     }
 
-    if (data.sources?.length) {
-      for (const src of data.sources) {
+    if (source.sources?.length) {
+      for (const src of source.sources) {
         pf1.models.components.SourceModel.pruneData(src);
       }
     }
 
-    if (!(data.hp > 0)) delete data.hp;
-
-    pf1.models.utils.prune(data);
+    if (!(source.hp > 0)) delete source.hp;
   }
 
   /** @override */
@@ -324,6 +276,7 @@ export class ClassModel extends CompactingMixin(foundry.abstract.TypeDataModel) 
     this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
   }
 
+  /** @inheritDoc */
   getLabels(labels, { rollData, isolated } = {}) {
     labels.subType = pf1.config.classTypes[this.subType];
 

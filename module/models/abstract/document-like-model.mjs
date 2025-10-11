@@ -11,7 +11,8 @@ import { IDField } from "@datafields/id-field.mjs";
  */
 export class DocumentLikeModel extends PreparedModel {
   static defineSchema(options) {
-    const fields = foundry.data.fields;
+    const { fields } = foundry.data;
+
     return {
       _id: new IDField(),
       name: new fields.StringField({

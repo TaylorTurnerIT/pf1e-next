@@ -2,12 +2,6 @@ export {};
 
 declare module "./class-model.mjs" {
   interface ClassModel {
-    tag: string;
-    subType: string;
-    description: {
-      value: string;
-      instructions: string;
-    };
     level: number;
     hd: number;
     customHD: string;
@@ -43,22 +37,10 @@ declare module "./class-model.mjs" {
     };
     wealth: string;
     alignment: string;
-    classSkills: Set<string>;
-    languages: Set<string>;
-    weaponProf: Set<string>;
-    armorProf: Set<string>;
-    changes: Array<ItemChange>;
-    changeFlags: Set<string>;
-    scriptCalls: Array<ItemScriptCall>;
-    contextNotes: Array<ContextNote>;
-    flags: {
-      boolean: {};
-      dictionary: {};
-    };
     links: {
       children: Array<LinkModel>;
       classAssociations: Array<LinkModel>;
+      supplements: Array<LinkModel>;
     };
-    parent: ItemPF;
   }
 }

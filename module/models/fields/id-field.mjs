@@ -20,7 +20,7 @@ export class IDField extends foundry.data.fields.StringField {
   }
 
   _validateType(value) {
-    if (typeof value !== "string") throw new Error("must be a string");
-    if (!/^[a-z\d]+$/i.test(value)) throw new Error("must be alphanumeric");
+    if (typeof value !== "string") throw new Error(`must be a string, got ${value}`);
+    if (!/^[a-z\d_-]+$/i.test(value)) throw new Error(`must be alphanumeric, got ${value}`);
   }
 }

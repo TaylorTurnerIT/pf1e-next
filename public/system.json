@@ -306,6 +306,9 @@
     "Item": {
       "class": {
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+      },
+      "race": {
+        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       }
     },
     "ActiveEffect": {

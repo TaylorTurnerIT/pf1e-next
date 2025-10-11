@@ -509,15 +509,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * Action ID
-   *
-   * @type {string}
-   */
-  get id() {
-    return this._id;
-  }
-
-  /**
    * Can this action be used?
    *
    * Returns false if any known criteria for use limitation fails. Calls owning item's canUse functionality also.

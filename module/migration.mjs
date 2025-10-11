@@ -1209,7 +1209,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateEquipmentCategories(itemData, updateData);
   _migrateSpellDescriptors(itemData, updateData);
   _migrateItemTraits(itemData, updateData);
-  _migrateRaceItemCreatureType(itemData, updateData);
   _migrateItemMaterials(itemData, updateData);
   _migrateSpellSubschool(itemData, updateData);
   _migrateItemDefaultAmmo(itemData, updateData);
@@ -2039,31 +2038,6 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
     updateData["system.ammo.default"] = ammoId;
   }
   updateData["flags.pf1.-=defaultAmmo"] = null;
-}
-
-function _migrateRaceItemCreatureType(itemData, updateData) {
-  if (itemData.type !== "race") return;
-
-  if (itemData.system.creatureType) {
-    if (!itemData.system.creatureTypes?.length) updateData["system.creatureTypes"] = [itemData.system.creatureType];
-    updateData["system.-=creatureType"] = null;
-  }
-
-  if (Array.isArray(itemData.system.subTypes)) {
-    const subtypes = [];
-    const oldTypes = itemData.system.subTypes.flat();
-    for (const subtype of oldTypes) {
-      if (!subtype) continue; // Should not happen
-      const lowerCaseKey = subtype.charAt(0).toLowerCase() + subtype.slice(1).replace(" ", "");
-      if (lowerCaseKey in pf1.config.creatureSubtypes) {
-        subtypes.push(lowerCaseKey);
-      } else {
-        subtypes.push(subtype);
-      }
-    }
-    if (!itemData.system.creatureSubtypes?.length) updateData["system.creatureSubtypes"] = subtypes;
-    updateData["system.-=subTypes"] = null;
-  }
 }
 
 function _migrateItemDurability(itemData, updateData) {
@@ -3997,15 +3971,6 @@ function _migrateActorUnusedData(actor, updateData) {
  * @param updateData
  */
 function _migrateItemTuples(item, updateData) {
-  // Race subtypes
-  if (item.type === "race") {
-    if (item.system.subTypes?.length) {
-      if (typeof item.system.subTypes[0] !== "string") {
-        updateData["system.subTypes"] = item.system.subTypes.flat();
-      }
-    }
-  }
-
   // Tags
   if (item.system.tags?.length) {
     if (typeof item.system.tags[0] !== "string") {
