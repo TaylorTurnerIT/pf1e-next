@@ -1,0 +1,125 @@
+import { BaseItemModel } from "./base-item-model.mjs";
+
+export class PhysicalItemModel extends BaseItemModel {
+  static defineSchema() {
+    const fields = foundry.data.fields;
+
+    const optional = { required: false, initial: undefined };
+
+    const schema = {
+      ...super.defineSchema(),
+      // Durability
+      hp: new fields.SchemaField({
+        base: new fields.NumberField({ integer: true, min: 0, required: false }),
+      }),
+      broken: new fields.BooleanField({ ...optional }),
+      hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
+      //  Physical qualities
+      quantity: new fields.NumberField({ integer: true, min: 0, initial: 1, ...optional }),
+      weight: new fields.SchemaField(
+        {
+          value: new fields.NumberField({ min: 0 }),
+        },
+        { ...optional }
+      ),
+      price: new fields.NumberField({ min: 0, ...optional }),
+      size: new fields.StringField({ blank: false, ...optional }),
+      resizing: new fields.BooleanField({ ...optional }),
+      // Status
+      equipped: new fields.BooleanField({ ...optional }),
+      carried: new fields.BooleanField({ ...optional }),
+      // Magical, supernatural & technological qualities
+      timeworn: new fields.BooleanField({ ...optional }),
+      artifact: new fields.BooleanField({ ...optional }),
+      cursed: new fields.BooleanField({ ...optional }),
+      identified: new fields.BooleanField({ ...optional }),
+      unidentified: new fields.SchemaField(
+        {
+          price: new fields.NumberField({ min: 0, ...optional }),
+          name: new fields.StringField({ ...optional }),
+        },
+        { ...optional }
+      ),
+      cl: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
+      aura: new fields.SchemaField(
+        {
+          custom: new fields.BooleanField({ ...optional }),
+          school: new fields.StringField({ ...optional }),
+        },
+        { ...optional }
+      ),
+    };
+
+    schema.description.fields.unidentified = new fields.HTMLField({ ...optional });
+
+    return schema;
+  }
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.size ??= "med";
+    this.resizing ??= false;
+
+    this.timeworn ??= false;
+    this.artifact ??= false;
+    this.cursed ??= false;
+    this.identified ??= false;
+
+    this.unidentified ??= {};
+
+    this.cl ??= null;
+    this.aura ??= {};
+    this.aura.custom ??= false;
+
+    this.hp.base ??= 0;
+    this.hp.max ??= this.hp.base;
+    this.hp.value ??= this.hp.max;
+
+    this.broken ??= false;
+    this.hardness ??= 0;
+  }
+
+  /** @inheritDoc */
+  static pruneData(source) {
+    super.pruneData(source);
+
+    if (source.aura) {
+      if (!source.aura.custom) delete source.aura.custom;
+      if (!source.aura.school) delete source.aura.school;
+      if (foundry.utils.isEmpty(source.aura)) delete source.aura;
+    }
+
+    if (!source.artifact) delete source.artifact;
+    if (!source.timeworn) delete source.timeworn;
+    if (!source.cursed) delete source.cursed;
+    if (!source.broken) delete source.broken;
+
+    if (!source.equipped) delete source.equipped;
+    if (!source.carried) delete source.carried;
+
+    if (!source.identified) delete source.identified;
+    if (!source.size || source.size === "med") delete source.size;
+    if (!source.resizing) delete source.resizing;
+    if (!source.hardness) delete source.hardness;
+
+    if (!source.cl) delete source.cl;
+
+    if (source.description) {
+      if (!source.description.instructions) delete source.description.instructions;
+      if (!source.description.unidentified) delete source.description.unidentified;
+    }
+
+    if (source.unidentified) {
+      if (!source.unidentified.name) delete source.unidentified.name;
+      if (!source.unidentified.price) delete source.unidentified.price;
+      if (foundry.utils.isEmpty(source.unidentified)) delete source.unidentified;
+    }
+
+    if (source.weight) {
+      if (!source.weight.value) delete source.weight.value;
+      if (foundry.utils.isEmpty(source.weight)) delete source.weight;
+    }
+  }
+}
