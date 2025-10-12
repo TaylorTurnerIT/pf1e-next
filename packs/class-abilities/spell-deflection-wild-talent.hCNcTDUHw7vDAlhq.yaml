@@ -1,0 +1,50 @@
+_id: hCNcTDUHw7vDAlhq
+_key: '!items!hCNcTDUHw7vDAlhq'
+_stats:
+  coreVersion: '13.348'
+folder: 2d6BU1ebPZTB2fOU
+img: systems/pf1/icons/spells/link-blue-2.jpg
+name: Spell Deflection (Wild Talent)
+system:
+  abilityType: su
+  actions:
+    - _id: ZT7Wr1CxoKbMQV3s
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Use
+      range:
+        units: personal
+      target:
+        value: You
+  associations:
+    classes:
+      - Kineticist
+  description:
+    value: >-
+      <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 7; <strong>Burn</strong> 0</p><hr /><p>You weave
+      strands of aether around yourself in order to deflect targeted magic back
+      at the caster. Until the beginning of your next turn, every time you are
+      targeted by a spell that could be affected by
+      @UUID[Compendium.pf1.spells.Item.uyn64zazmaydnk7o]{spell turning}, roll
+      1d10–1 and determine the effects of the spell as if you had spell turning
+      with that many spell levels remaining. You can accept 1 point of burn to
+      increase the duration to 10 minutes per kineticist level you possess, but
+      in that case, it deflects only 10 spell levels in total (still rolled
+      1d10–1 at a time) before ending early.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.8AEPlLbeiTbQBJbV
+  sources:
+    - id: PZO9286
+      pages: '8'
+  subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Aether Element
+type: feat

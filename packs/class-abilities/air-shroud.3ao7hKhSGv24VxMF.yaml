@@ -8,20 +8,6 @@ name: Air Shroud
 system:
   abilityType: sp
   actions:
-    - _id: LFq3TFH4peqtm3FW
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '@class.level'
-      name: Self
-      target:
-        value: self
-      uses:
-        autoDeductChargesCost: '0'
     - _id: wdpft52sqwf85ics
       actionType: spellsave
       activation:
@@ -32,7 +18,7 @@ system:
       duration:
         units: minute
         value: '@class.level'
-      name: Multiple People
+      name: Grant others
       notes:
         footer:
           - >-
@@ -48,15 +34,20 @@ system:
   associations:
     classes:
       - Kineticist
+  contextNotes:
+    - target: conChecks
+      text: Can breathe underwater and is not affected by suffocation.
+    - target: concentration
+      text: Can breathe underwater and does not need to roll to cast underwater.
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
       <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You are
       always surrounded by air, as
-      @UUID[Compendium.pf1.spells.5m7ci3da78ugjwkz]{Air Bubble}.</p><p>As a
-      standard action, you can accept 1 point of burn to extend the effect to a
-      number of additional creatures equal to your Constitution modifier for 1
-      minute per kineticist level you possess.</p>
+      @UUID[Compendium.pf1.spells.5m7ci3da78ugjwkz].</p><p>As a standard action,
+      you can accept 1 point of burn to extend the effect to a number of
+      additional creatures equal to your Constitution modifier for 1 minute per
+      kineticist level you possess.</p>
   sources:
     - id: PZO1132
       pages: '23'

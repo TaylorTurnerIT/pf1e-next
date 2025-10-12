@@ -1,0 +1,54 @@
+_id: Cg4NTJaIQnI1Y7hS
+_key: '!items!Cg4NTJaIQnI1Y7hS'
+_stats:
+  coreVersion: '13.348'
+folder: XDGoJzoT5wdiOJWC
+img: systems/pf1/icons/spells/wind-sky-3.jpg
+name: Wings of Air (Wild Talent)
+system:
+  abilityType: sp
+  actions:
+    - _id: dTHMOUi95ujztfjb
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: perm
+      name: Recall Fly
+      range:
+        units: personal
+      target:
+        value: You
+  associations:
+    classes:
+      - Kineticist
+  changes:
+    - _id: BTFzdf3s
+      formula: >-
+        ifelse(or(gt(@attributes.encumbrance.level, 0), gt(@armor.type, 1)), 40,
+        60)
+      operator: set
+      target: flySpeed
+      type: untyped
+    - _id: cHM2TXon
+      formula: floor(@class.level / 2)
+      target: skill.fly
+      type: untyped
+  description:
+    instructions: <p>Disable if dispelled.</p>
+    value: >-
+      <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>The air
+      bends to your will, allowing you to soar to great heights. You are
+      constantly under the effects of fly. If this effect is dispelled, you can
+      call it forth again as a standard action.</p>
+  sources:
+    - id: PZO1132
+      pages: '22'
+  subType: classFeat
+  tags:
+    - Utility Wild Talent
+    - Air Element
+type: feat

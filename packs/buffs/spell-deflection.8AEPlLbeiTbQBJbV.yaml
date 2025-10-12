@@ -1,0 +1,27 @@
+_id: 8AEPlLbeiTbQBJbV
+_key: '!items!8AEPlLbeiTbQBJbV'
+_stats:
+  coreVersion: '13.348'
+folder: 1ckPAo0nLTEdZPgk
+img: systems/pf1/icons/spells/link-blue-2.jpg
+name: Spell Deflection
+system:
+  description:
+    instructions: <p>Adjust duration of burn was used to increase duration.</p>
+    value: >-
+      <p>Allows to track consumed spell levels via charges and duration as per
+      @UUID[Compendium.pf1.class-abilities.Item.hCNcTDUHw7vDAlhq]{Spell
+      Deflection}.</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  sources:
+    - id: PZO9286
+      pages: '8'
+  subType: feat
+  uses:
+    maxFormula: '9'
+    per: charges
+    value: 9
+type: buff

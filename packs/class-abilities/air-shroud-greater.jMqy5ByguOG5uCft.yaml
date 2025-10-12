@@ -17,7 +17,7 @@ system:
           type: action
       duration:
         units: seeText
-      name: Use
+      name: Grant others
       notes:
         footer:
           - >-
@@ -33,16 +33,23 @@ system:
   associations:
     classes:
       - Kineticist
+  contextNotes:
+    - target: allSavingThrows
+      text: >-
+        Immune to harmful gases and vapors, including inhaled diseases and
+        poisons and spells like cloudkill and stinking cloud
+    - target: fort
+      text: Not effected by extremes of temperature as well as extremes of pressure
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
       <strong>Level</strong> 5; <strong>Burn</strong> 0<br
       /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.3ao7hKhSGv24VxMF]{air
-      shroud}</p><hr /><p>Your air shroud improves, granting you the benefits of
-      @UUID[Compendium.pf1.spells.f6lqt3ju8m7r5la2]{Life Bubble}. When you
-      accept burn to grant the benefit to others, the benefit lasts until the
-      next time your burn is removed.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.3ao7hKhSGv24VxMF]</p><hr
+      /><p>Your air shroud improves, granting you the benefits of
+      @UUID[Compendium.pf1.spells.f6lqt3ju8m7r5la2]. When you accept burn to
+      grant the benefit to others, the benefit lasts until the next time your
+      burn is removed.</p>
   sources:
     - id: PZO1132
       pages: '23'
