@@ -1,7 +1,7 @@
 _id: H8FbMUps5Z0gQdvV
 _key: '!items!H8FbMUps5Z0gQdvV'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: systems/pf1/icons/skills/mech_7.jpg
 name: Construct
 system:
@@ -9,7 +9,6 @@ system:
   changes:
     - _id: bo1uudua
       formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
-      operator: add
       target: mhp
       type: untypedPerm
   description:
