@@ -1,7 +1,7 @@
 _id: qrNomo1XETstmGXN
 _key: '!tables!qrNomo1XETstmGXN'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
