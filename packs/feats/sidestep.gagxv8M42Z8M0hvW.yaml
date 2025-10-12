@@ -1,0 +1,42 @@
+_id: gagxv8M42Z8M0hvW
+_key: '!items!gagxv8M42Z8M0hvW'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/armor_01.jpg
+name: Sidestep
+system:
+  actions:
+    - _id: RRywdxb1j0OiMvWk
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Use
+  contextNotes:
+    - target: ac
+      text: >-
+        When opponent misses you with melee attack, move @Distance[5 ft] as an
+        immediate action without provoking AoO.
+  description:
+    value: >-
+      <p><em>You can reposition yourself after a foe's missed
+      swing.</em></p><p><strong>Prerequisites</strong>: Dex 13, Dodge,
+      Mobility.</p><p><strong>Benefits</strong>: Whenever an opponent misses you
+      with a melee attack, you may move 5 feet as an immediate action so long as
+      you remain within that opponent's threatened area. This movement does not
+      provoke attacks of opportunity. If you take this step, you cannot take a
+      5-foot step during your next turn. If you take an action to move during
+      your next turn, subtract 5 feet from your total movement.</p><h3>Combat
+      Trick</h3><p>When this feat lets you move, you can spend 2 stamina points
+      to move 10 feet instead of 5. You must still remain in your opponent's
+      threatened area. You still lose your 5-foot step or 5 feet of movement —
+      the movement lost doesn't increase to 10 feet.</p>
+  sources:
+    - id: PZO1131
+      pages: '131'
+    - id: PZO1115
+      pages: '169'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

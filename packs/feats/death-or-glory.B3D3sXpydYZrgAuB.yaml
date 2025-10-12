@@ -1,0 +1,37 @@
+_id: B3D3sXpydYZrgAuB
+_key: '!items!B3D3sXpydYZrgAuB'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/affliction_07.jpg
+name: Death or Glory
+system:
+  description:
+    instructions: >-
+      <p>Add conditional modifier to attacks to gain attack, damage and critical
+      confirmation bonus.</p>
+    value: >-
+      <p><em>Even when facing a larger foe, you aren't afraid to take great
+      risks in order to finish the
+      fight.</em></p><p><strong>Prerequisites</strong>: Str 13, Power Attack,
+      base attack bonus +6.</p><p><strong>Benefits</strong>: Against a creature
+      of size Large or larger, you can make a single melee attack as a
+      full-round action, gaining a +4 bonus on the attack roll, damage roll, and
+      critical confirmation roll. You gain an additional +1 on this bonus at
+      base attack bonus +11, +16, and +20 (for a maximum of +7 at base attack
+      +20). After you resolve your attack, the opponent you attack can spend an
+      immediate action to make a single melee attack against you with the same
+      bonuses.</p><p><strong>Special</strong>: You can combine the full-round
+      action attack this feat allows with the benefit of Vital Strike, Improved
+      Vital Strike, or Greater Vital Strike.</p><h3>Combat Trick</h3><p>When you
+      make a Death or Glory attack, you can spend 5 stamina points to
+      automatically negate the opponent's immediate-action attack against you
+      after it takes the action but before it rolls the attack.</p>
+  sources:
+    - id: PZO1131
+      pages: '117'
+    - id: PZO1118
+      pages: '94'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

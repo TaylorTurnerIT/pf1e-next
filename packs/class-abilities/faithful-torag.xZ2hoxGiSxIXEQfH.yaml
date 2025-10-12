@@ -12,15 +12,18 @@ system:
   description:
     value: >-
       <p>If the ranger selects faithful (torag), he can choose from the
-      following list whenever he gains a combat style feat: Bludgeoner,
+      following list whenever he gains a combat style feat:
+      @UUID[Compendium.pf1.feats.Item.pTPorNenRhXAtdYg]{Bludgeoner},
       @UUID[Compendium.pf1.feats.Item.lpXdFoT6OqS5vi2X]{Improved Sunder},
       @UUID[Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq]{Power Attack}, and
       @UUID[Compendium.pf1.feats.Item.7mD4ZksvKFaorAfj]{Shield Focus}.</p><p>At
-      6th level, he adds Felling Smash and
+      6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.HvYZ9O5dhlfkFjDq]{Felling Smash} and
       @UUID[Compendium.pf1.feats.Item.wJNggbGTZBx7BW9W]{Greater Sunder} to the
       list.</p><p>At 10th level, he adds
       @UUID[Compendium.pf1.feats.Item.XRPuApgE1Ltz4YHN]{Greater Shield Focus}
-      and Sundering Strike to the list.</p>
+      and @UUID[Compendium.pf1.feats.Item.kl3ehmJ2wydNdtvu]{Sundering Strike} to
+      the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

@@ -1,0 +1,29 @@
+_id: EiSKVmyOAd6mGdEb
+_key: '!items!EiSKVmyOAd6mGdEb'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/arrow_11.jpg
+name: Improved Snap Shot
+system:
+  description:
+    value: >-
+      <p><em>You can take advantage of your opponent's vulnerabilities from a
+      greater distance, and without exposing
+      yourself.</em></p><p><strong>Prerequisites</strong>: Dex 15, Point-Blank
+      Shot, Rapid Shot, Snap Shot, Weapon Focus, base attack bonus
+      +9.</p><p><strong>Benefits</strong>: You threaten an additional 5 feet
+      with Snap Shot.</p><p><strong>Normal</strong>: Making a ranged attack
+      provokes attacks of opportunity.</p><h3>Combat Trick</h3><p>At the end of
+      your turn, you can spend 5 stamina points to threaten an additional 15
+      feet with Snap Shot (instead of an additional 10 feet) until you take an
+      attack of opportunity against an opponent in the expanded threat range or
+      the beginning of your next turn, whichever comes first.</p>
+  sources:
+    - id: PZO1131
+      pages: '123'
+    - id: PZO1118
+      pages: '106'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

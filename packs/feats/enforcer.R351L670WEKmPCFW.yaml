@@ -1,0 +1,37 @@
+_id: R351L670WEKmPCFW
+_key: '!items!R351L670WEKmPCFW'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/athletic.jpg
+name: Enforcer
+system:
+  contextNotes:
+    - target: meleeWeapon
+      text: >-
+        Free @Skill[int#demoralize] attempt against target of nonlethal damage.
+        Target is shaken for rounds equal to damage. Critical hit frightens
+        target for [[1]] round in addition.
+  description:
+    value: >-
+      <p><em>You are skilled at causing fear in those you
+      brutalize.</em></p><p><strong>Prerequisites</strong>: Intimidate 1
+      rank.</p><p><strong>Benefits</strong>: Whenever you deal nonlethal damage
+      with a melee weapon, you can make an Intimidate check to demoralize your
+      target as a free action. If you are successful, the target is shaken for a
+      number of rounds equal to the damage dealt. If your attack was a critical
+      hit, your target is frightened for 1 round with a successful Intimidate
+      check, as well as being shaken for a number of rounds equal to the damage
+      dealt.</p><h3>Combat Trick</h3><p>When you score a critical hit with a
+      weapon dealing nonlethal damage, you can spend 5 stamina points to
+      frighten the target for 1d4 rounds instead of 1 round.</p>
+  sources:
+    - id: PZO1131
+      pages: '119'
+    - id: PZO1111
+      pages: '125'
+    - id: PZO1115
+      pages: '159'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

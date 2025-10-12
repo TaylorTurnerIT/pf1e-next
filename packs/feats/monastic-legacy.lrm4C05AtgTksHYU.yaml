@@ -1,0 +1,29 @@
+_id: lrm4C05AtgTksHYU
+_key: '!items!lrm4C05AtgTksHYU'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/blue_23.jpg
+name: Monastic Legacy
+system:
+  description:
+    instructions: <p>Modify unarmed strike damage formula accordingly.</p>
+    value: >-
+      <p><em>Your formal unarmed training continues to bolster your training in
+      other areas.</em></p><p><strong>Prerequisites</strong>: Still mind class
+      feature, Improved Unarmed Strike.</p><p><strong>Benefits</strong>: Add
+      half the levels you have in classes other than monk to your monk level to
+      determine your effective monk level for your base unarmed strike damage.
+      This feat does not make levels in classes other than monk count toward any
+      other monk class features.</p><h3>Combat Trick</h3><p>At the start of your
+      turn, you can spend 5 stamina points to use your full character level to
+      determine your effective monk level for your unarmed strike damage. This
+      increase lasts until the start of your next turn.</p>
+  sources:
+    - id: PZO1131
+      pages: '127'
+    - id: PZO1118
+      pages: '109'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

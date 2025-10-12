@@ -1,0 +1,36 @@
+_id: tcBSikJXg2YhVXPF
+_key: '!items!tcBSikJXg2YhVXPF'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/animal-affinity.jpg
+name: Trick Riding
+system:
+  contextNotes:
+    - target: skill.rid
+      text: No -[[5]] on riding bareback.
+    - target: skill.rid
+      text: >-
+        Automatically succeed on ride checks DC 15 or lower when wearing light
+        or no armor.
+  description:
+    instructions: <p>Set max. charges of mounted combat to 2.</p>
+    value: >-
+      <p><em>You are not only skilled at controlling a horse in combat; you can
+      make it look like art.</em></p><p><strong>Prerequisites</strong>: Ride 9
+      ranks, Mounted Combat.</p><p><strong>Benefits</strong>: While wearing
+      light or no armor, you do not need to make Ride skill checks for any task
+      listed in the Ride skill with a DC of 15 or lower. You do not take a -5
+      penalty for riding a mount bareback. You can make a check using Mounted
+      Combat to negate a hit on your mount twice per round instead of just
+      once.</p><h3>Combat Trick</h3><p>As long as you have 1 stamina point in
+      your stamina pool, you gain the effects of this feat when wearing medium
+      armor.</p>
+  sources:
+    - id: PZO1131
+      pages: '134'
+    - id: PZO1115
+      pages: '173'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

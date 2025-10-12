@@ -17,10 +17,13 @@ system:
       @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot},
       @UUID[Compendium.pf1.feats.Item.NABgOSBRECIREaha]{Rapid Shot}, and
       @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon
-      Finesse}.</p><p>At 6th level, he adds Distance Thrower and Opening Volley
-      to the list.</p><p>At 10th level, he adds Close-Quarters Thrower and
-      @UUID[Compendium.pf1.feats.Item.ymtj17MI4MdwB0v2]{Shot on the Run} to the
-      list.</p>
+      Finesse}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.vRjWh9GGi2iUzmsF]{Distance Thrower} and
+      @UUID[Compendium.pf1.feats.Item.IsGNUF8XmxwTkxmI]{Opening Volley} to the
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.WtVQV3QZvm2VHIAX]{Close-Quarters Thrower}
+      and @UUID[Compendium.pf1.feats.Item.ymtj17MI4MdwB0v2]{Shot on the Run} to
+      the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

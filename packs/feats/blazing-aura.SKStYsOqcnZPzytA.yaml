@@ -1,0 +1,69 @@
+_id: SKStYsOqcnZPzytA
+_key: '!items!SKStYsOqcnZPzytA'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/yellow_13.jpg
+name: Blazing Aura
+system:
+  actions:
+    - _id: KM5VWlHrMmIK710y
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: turn
+      name: Activate
+      range:
+        units: personal
+      target:
+        value: Self
+    - _id: 0AepmqvPOZkE6ZBD
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6 + floor(@skills.kpl.rank / 2)
+            types:
+              - fire
+      name: Damage
+      save:
+        dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
+        description: Reflex half
+        type: ref
+      uses:
+        autoDeductChargesCost: '0'
+  description:
+    instructions: >-
+      <p>Change activation cost to move at 9 ranks of Knowledge (planes) and to
+      swift at 15 ranks.</p>
+    value: >-
+      <p><em>You cover yourself in coils of flame drawn from the Plane of
+      Fire.</em></p><p><strong>Prerequisites</strong>: Knowledge (planes) 3
+      ranks.</p><p><strong>Benefits</strong>: As a standard action, you can
+      shroud yourself in fire. Until the end of your turn, whenever a creature
+      makes a successful melee attack against you, that creature takes a number
+      of points of fire damage equal to 1d6 plus half your ranks in Knowledge
+      (planes); attacks made using reach weapons ignore this effect. A creature
+      can halve this fire damage with a successful Reflex save (DC = 10 + half
+      your level + your Constitution modifier).</p><p>You can use this feat's
+      benefit a number of times per day equal to your ranks in Knowledge
+      (planes). If you have at least 9 ranks in Knowledge (planes), activating
+      this ability is a move action. If you have at least 15 ranks in Knowledge
+      (planes), you can activate this ability as a move action or a swift
+      action.</p>
+  sources:
+    - id: PZO1141
+      pages: '26'
+  tags:
+    - Combat
+    - Conduit
+  uses:
+    maxFormula: '@skills.kpl.rank'
+    per: day
+    value: 0
+type: feat

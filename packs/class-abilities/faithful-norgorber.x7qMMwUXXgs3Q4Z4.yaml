@@ -14,13 +14,16 @@ system:
       <p>If the ranger selects faithful (norgorber), he can choose from the
       following list whenever he gains a combat style feat:
       @UUID[Compendium.pf1.feats.Item.pmAO1Sni8xx71pLF]{Blind-Fight},
-      @UUID[Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP]{Quick Draw}, Wave
-      Strike, and @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon
+      @UUID[Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP]{Quick Draw},
+      @UUID[Compendium.pf1.feats.Item.TEK26tHXdje9NV4Y]{Wave Strike}, and
+      @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon
       Finesse}.</p><p>At 6th level, he adds
       @UUID[Compendium.pf1.feats.Item.TbOPtIL8Fv8obXtP]{Improved Critical (short
       sword)} and @UUID[Compendium.pf1.feats.Item.tocde3sKG1O3GKgd]{Improved
-      Feint} to the list.</p><p>At 10th level, he adds Deadly Finish and Greater
-      Blind-Fight to the list.</p>
+      Feint} to the list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.sWnRp7fvHlK2egrw]{Deadly Finish} and
+      @UUID[Compendium.pf1.feats.Item.IOPS4W1mVH76IgxX]{Greater Blind-Fight} to
+      the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

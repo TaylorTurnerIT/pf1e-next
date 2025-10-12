@@ -21,8 +21,11 @@ system:
       and @UUID[Compendium.pf1.feats.Item.Kbuy0bkPlOYz5yaO]{Improved
       Steal}.</p><p>At 6th level, he adds
       @UUID[Compendium.pf1.feats.Item.mY29nl8eCF5GjchB]{Greater Dirty Trick} and
-      Greater Steal to the list.</p><p>At 10th level, he adds Quick Dirty Trick
-      and Quick Steal to the list.</p>
+      @UUID[Compendium.pf1.feats.Item.XxZgIRc2UMLXHtZh]{Greater Steal} to the
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.MCHLkpm99e5wbTbB]{Quick Dirty Trick} and
+      @UUID[Compendium.pf1.feats.Item.f8BDCG8XvJlfGfFG]{Quick Steal} to the
+      list.</p>
   sources:
     - id: PZO1134
       pages: '40'

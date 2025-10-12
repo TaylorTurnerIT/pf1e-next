@@ -14,10 +14,18 @@ system:
       <p>If the ranger selects Underwater, he can choose from the following list
       whenever he gains a combat style feat (Dolphin Dart, Dolphin Circle, Shark
       Tear, and Shark Leap still require the corresponding style feat, but the
-      ranger ignores all other prerequisites): Aquadynamic Focus, Aquadynamic
-      Shot, Dolphin Style, and Shark Style.</p><p>At 6th level, he adds Dolphin
-      Dart and Shark Tear to the list.</p><p>At 10th level, he adds Dolphin
-      Circle and Shark Leap to the list.</p>
+      ranger ignores all other prerequisites):
+      @UUID[Compendium.pf1.feats.Item.Ta1GLdnipoC2qpCO]{Aquadynamic Focus},
+      @UUID[Compendium.pf1.feats.Item.5X0iLon184CkZ1sI]{Aquadynamic Shot},
+      @UUID[Compendium.pf1.feats.Item.tFWADj9sdIRLjdOY]{Dolphin Style}, and
+      @UUID[Compendium.pf1.feats.Item.RaOVZlAzRHFKyr24]{Shark Style}.</p><p>At
+      6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.W5w7Az6CbDm6bgpE]{Dolphin Dart} and
+      @UUID[Compendium.pf1.feats.Item.yg43xz1qpQ3jEGk2]{Shark Tear} to the
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.TF9tm6ls38bkwqij]{Dolphin Circle} and
+      @UUID[Compendium.pf1.feats.Item.GD9p63eAGY4TppNL]{Shark Leap} to the
+      list.</p>
   sources:
     - id: PZO92102
       pages: '55'

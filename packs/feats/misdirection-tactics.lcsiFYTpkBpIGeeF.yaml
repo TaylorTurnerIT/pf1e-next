@@ -1,0 +1,42 @@
+_id: lcsiFYTpkBpIGeeF
+_key: '!items!lcsiFYTpkBpIGeeF'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/combat-expertise.jpg
+name: Misdirection Tactics
+system:
+  actions:
+    - _id: uhVeLuDCXaa9muAO
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Use
+      target:
+        value: Attacker
+  description:
+    value: >-
+      <p><em>You have learned to use deception and trickery to misdirect your
+      opponent's weapon attack.</em></p><p><strong>Prerequisites</strong>: Int
+      13, Combat Expertise, Deceitful, Bluff 4
+      ranks.</p><p><strong>Benefits</strong>: While you are using the total
+      defense action, if a melee attack would still hit your AC, you can attempt
+      a Bluff check with a DC equal to the foe's attack roll as an immediate
+      action. If you succeed at the check, you negate the attack (treat it as a
+      miss). If the attack still hits, you cannot use this feat against the same
+      opponent for 24 hours.</p>
+  scriptCalls:
+    - _id: UkCBJ3Qe
+      category: postUse
+      hidden: false
+      img: null
+      name: Use
+      priority: 0
+      type: script
+      value: actor.rollSkill("blf", { skipDialog:true });
+  sources:
+    - id: PZO1134
+      pages: '87'
+  tags:
+    - Combat
+type: feat

@@ -1,0 +1,34 @@
+_id: WtVQV3QZvm2VHIAX
+_key: '!items!WtVQV3QZvm2VHIAX'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/weapon_40.jpg
+name: Close-Quarters Thrower
+system:
+  contextNotes:
+    - target: rangedWeapon
+      text: >-
+        Does not provoke AoO with chosen thrown weapon when attacking while
+        threatened.
+  description:
+    value: >-
+      <p><em>You are agile enough to avoid melee attacks while throwing weapons
+      or bombs.</em></p><p><strong>Prerequisites</strong>: Dex 13, Dodge, Weapon
+      Focus with selected thrown weapon.</p><p><strong>Benefits</strong>: Choose
+      a type of thrown weapon. You do not provoke attacks of opportunity for
+      making ranged attacks using the selected weapon. If you are an alchemist,
+      and you select this feat and choose alchemist bombs, you do not provoke
+      attacks of opportunity for the process of drawing components of, creating,
+      and throwing a bomb.</p><p><strong>Normal</strong>: Making a ranged attack
+      provokes attacks of opportunity.</p><h3>Combat Trick</h3><p>When throwing
+      any thrown weapon, you can spend 2 stamina points. If you do, you do not
+      provoke attacks of opportunity for that throw.</p>
+  sources:
+    - id: PZO1118
+      pages: '92'
+    - id: PZO1131
+      pages: '115'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

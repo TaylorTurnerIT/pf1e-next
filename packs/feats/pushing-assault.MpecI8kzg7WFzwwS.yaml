@@ -1,0 +1,37 @@
+_id: MpecI8kzg7WFzwwS
+_key: '!items!MpecI8kzg7WFzwwS'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/gray_08.jpg
+name: Pushing Assault
+system:
+  contextNotes:
+    - target: meleeWeapon
+      text: >-
+        When hitting smaller creature with two-handed power attack, may forgo
+        additional damage to push creature @Distance[5 ft], or @Distance[10 ft]
+        on critical hit.
+  description:
+    value: >-
+      <p><em>A strike made with a two-handed weapon can push a similar sized
+      opponent backward.</em></p><p><strong>Prerequisites</strong>: Str 15,
+      Power Attack, base attack bonus +1.</p><p><strong>Benefits</strong>: When
+      you hit a creature your size or smaller with a two-handed weapon attack
+      modified by the Power Attack feat, you can choose to push the target 5
+      feet directly away from you instead of dealing the extra damage from Power
+      Attack. If you score a critical hit, you can instead push the target 10
+      feet directly away from you. This movement does not provoke attacks of
+      opportunities, and the target must end this move in a safe space it can
+      stand in. You choose which effect to apply after the attack roll has been
+      made, but before the damage is rolled.</p><h3>Combat Trick</h3><p>You can
+      spend 5 stamina points to gain the effects of this feat and still deal the
+      extra damage from Power Attack.</p>
+  sources:
+    - id: PZO1131
+      pages: '129'
+    - id: PZO1115
+      pages: '167'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

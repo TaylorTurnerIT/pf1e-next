@@ -14,11 +14,14 @@ system:
       <p>If the ranger selects menacing, he can choose from the following list
       whenever he gains a combat style feat:
       @UUID[Compendium.pf1.feats.Item.3cq9YbgcMrAXC76j]{Dazzling Display},
-      Enforcer, Gory Finish, and
-      @UUID[Compendium.pf1.feats.Item.O0jbkTJcIji9BNiF]{Intimidating Prowess}.
-      </p><p>At 6th level, he adds Martial Dominance and
+      @UUID[Compendium.pf1.feats.Item.R351L670WEKmPCFW]{Enforcer},
+      @UUID[Compendium.pf1.feats.Item.bSvHafwjbsYsXeoW]{Gory Finish}, and
+      @UUID[Compendium.pf1.feats.Item.O0jbkTJcIji9BNiF]{Intimidating
+      Prowess}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.gGx5DrPAWiFc0WOt]{Martial Dominance} and
       @UUID[Compendium.pf1.feats.Item.kn854Ovz0BDA2Dgz]{Shatter Defenses} to the
-      list.</p><p>At 10th level, he adds Dreadful Carnage and
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.8w8oazSjfoqLMCR1]{Dreadful Carnage} and
       @UUID[Compendium.pf1.feats.Item.TbOPtIL8Fv8obXtP]{Improved Critical} to
       the list.</p>
   sources:

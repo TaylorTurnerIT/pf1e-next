@@ -1,0 +1,34 @@
+_id: j7eMQ1ExZORIO63I
+_key: '!items!j7eMQ1ExZORIO63I'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/gray_08.jpg
+name: Shield of Swings
+system:
+  contextNotes:
+    - target: attack
+      text: >-
+        Reduce damage of two-handed full attack by 1/2 to gain +[[4]] to AC and
+        CMD until beginning of next turn.
+  description:
+    instructions: <p>Create buff to apply AC and CMD bonus.</p>
+    value: >-
+      <p><em>A wild frenzy of attacks serves to bolster your
+      defenses.</em></p><p><strong>Prerequisites</strong>: Str 13, Power Attack,
+      base attack bonus +1.</p><p><strong>Benefits</strong>: When you take a
+      full-attack action while wielding a two-handed weapon, you can choose to
+      reduce the damage by 1/2 to gain a +4 shield bonus to AC and CMD until the
+      beginning of your next turn. The reduction in damage applies until the
+      beginning of your next turn.</p><h3>Combat Trick</h3><p>When using this
+      feat, you can spend 2 stamina points to reduce your damage dealt by half
+      only until the end of your turn, but you gain the +2 shield bonus to AC
+      only from the end of your turn until the start of your next turn.</p>
+  sources:
+    - id: PZO1131
+      pages: '131'
+    - id: PZO1115
+      pages: '169'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

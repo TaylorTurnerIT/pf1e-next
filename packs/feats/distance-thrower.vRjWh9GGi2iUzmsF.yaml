@@ -1,0 +1,27 @@
+_id: vRjWh9GGi2iUzmsF
+_key: '!items!vRjWh9GGi2iUzmsF'
+_stats:
+  coreVersion: '13.348'
+img: icons/weapons/polearms/javelin-simple.webp
+name: Distance Thrower
+system:
+  contextNotes:
+    - target: rangedWeapon
+      text: Reduce ranged penalties for thrown weapon by [[2]].
+  description:
+    value: >-
+      <p><em>You are accurate with thrown weapons at longer ranges than
+      normal.</em></p><p><strong>Prerequisites</strong>: Str
+      13.</p><p><strong>Benefits</strong>: With a thrown weapon, you reduce your
+      penalty on ranged attack rolls due to range by 2.</p><h3>Combat
+      Trick</h3><p>Thrown weapons wielded by you have twice their normal
+      range.</p>
+  sources:
+    - id: PZO1131
+      pages: '118'
+    - id: PZO1118
+      pages: '97'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

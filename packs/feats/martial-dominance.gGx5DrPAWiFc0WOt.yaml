@@ -1,0 +1,39 @@
+_id: gGx5DrPAWiFc0WOt
+_key: '!items!gGx5DrPAWiFc0WOt'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/iron-will.jpg
+name: Martial Dominance
+system:
+  actions:
+    - _id: tWaueGp7rZxo2aP1
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Use
+  changes:
+    - _id: r62xJKCs
+      formula: max(@attributes.bab.total - @skill.int.rank, 0)
+      target: skill.int
+      type: untyped
+  contextNotes:
+    - target: critical
+      text: >-
+        When confirming a critical hit, can @Skill[int#demoralize] target as
+        immediate action through @Use[Martial Dominance;speaker]
+  description:
+    value: >-
+      <p><em>Your skill at arms intimidates your
+      foes.</em></p><p><strong>Prerequisites</strong>: Base attack bonus +5,
+      Intimidate 1 rank.</p><p><strong>Benefits</strong>: You can use your base
+      attack bonus in place of your ranks in Intimidate to determine your
+      Intimidate skill bonus. When you confirm a critical hit against a
+      creature, you can attempt an Intimidate check to demoralize that creature
+      as an immediate action.</p>
+  sources:
+    - id: PZO1134
+      pages: '86'
+  tags:
+    - Combat
+type: feat

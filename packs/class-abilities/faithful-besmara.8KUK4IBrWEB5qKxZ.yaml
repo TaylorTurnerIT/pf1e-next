@@ -18,10 +18,12 @@ system:
       @UUID[Compendium.pf1.feats.Item.tocde3sKG1O3GKgd]{Improved Feint}, and
       @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon
       Finesse}.</p><p>At 6th level, he adds
-      @UUID[Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8]{Greater Feint} and Quick
-      Dirty Trick to the list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8]{Greater Feint} and
+      @UUID[Compendium.pf1.feats.Item.MCHLkpm99e5wbTbB]{Quick Dirty Trick} to
+      the list.</p><p>At 10th level, he adds
       @UUID[Compendium.pf1.feats.Item.JNlMhMhcDO8wkXiw]{Critical Focus} and
-      Disengaging Flourish to the list.</p>
+      @UUID[Compendium.pf1.feats.Item.PehrgtZkD4jn5PUV]{Disengaging Flourish} to
+      the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

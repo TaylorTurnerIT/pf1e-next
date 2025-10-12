@@ -1,0 +1,25 @@
+_id: yg43xz1qpQ3jEGk2
+_key: '!items!yg43xz1qpQ3jEGk2'
+_stats:
+  coreVersion: '13.348'
+img: icons/environment/creatures/fish-swordfish-silver.webp
+name: Shark Tear
+system:
+  contextNotes:
+    - target: attack
+      text: +[[1]] attack and damage vs. bleeding creatures while in Shark Style
+  description:
+    instructions: <p>Add custom sense entry.</p>
+    value: >-
+      <p><em>You tear into bleeding foes and can smell their blood in the
+      water.</em></p><p><strong>Prerequisites</strong>: Improved Unarmed Strike,
+      Shark Style, Swim 6 ranks, base attack bonus +6 or monk level
+      6th.</p><p><strong>Benefits</strong>: While in Shark Style, you gain scent
+      while in water, but only against bleeding creatures. You also gain a +1
+      bonus on attack and damage rolls against bleeding creatures.</p>
+  sources:
+    - id: PZO92102
+      pages: '59'
+  tags:
+    - Combat
+type: feat

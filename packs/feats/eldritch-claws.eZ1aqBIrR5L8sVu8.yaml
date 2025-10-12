@@ -1,0 +1,27 @@
+_id: eZ1aqBIrR5L8sVu8
+_key: '!items!eZ1aqBIrR5L8sVu8'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/beast_01.jpg
+name: Eldritch Claws
+system:
+  description:
+    instructions: <p>Set magic and silver properties in natural attacks.</p>
+    value: >-
+      <p><em>Who needs magic weapons? Eldritch tricks are no match for your
+      bestial ferocity.</em></p><p><strong>Prerequisites</strong>: Str 15,
+      natural weapons, base attack bonus +6.</p><p><strong>Benefits</strong>:
+      Your natural weapons are considered both magic and silver for purpose of
+      overcoming damage reduction.</p><h3>Combat Trick</h3><p>As long as you
+      have 1 stamina point in your stamina pool, your claws are also considered
+      to be cold iron weapons for the purpose of overcoming damage
+      reduction.</p>
+  sources:
+    - id: PZO1131
+      pages: '119'
+    - id: PZO1115
+      pages: '158'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

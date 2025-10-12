@@ -18,11 +18,13 @@ system:
       @UUID[Compendium.pf1.feats.Item.BJBC4lbo7xGWPsKJ]{Exotic Weapon
       Proficiency (spiked chain)}, and
       @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon
-      Finesse}.</p><p>At 6th level, he adds Bloody Assault and
+      Finesse}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.xKJhMF8gS9c53RGl]{Bloody Assault} and
       @UUID[Compendium.pf1.feats.Item.gTrGPxzN054GfpkM]{Improved Trip} to the
       list.</p><p>At 10th level, he adds
       @UUID[Compendium.pf1.feats.Item.K1BvVIrp30BUKQB5]{Bleeding Critical} and
-      Pin Down to the list.</p>
+      @UUID[Compendium.pf1.feats.Item.JYp3KC5jVI9sgsSL]{Pin Down} to the
+      list.</p>
   sources:
     - id: PZO9268
       pages: '11'

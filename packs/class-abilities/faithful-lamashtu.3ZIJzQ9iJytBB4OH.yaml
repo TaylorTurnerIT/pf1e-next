@@ -16,9 +16,12 @@ system:
       @UUID[Compendium.pf1.feats.Item.Zeq6RWYv5otvg8q7]{Cleave},
       @UUID[Compendium.pf1.feats.Item.UcEIgufLJlIfhHmu]{Furious Focus},
       @UUID[Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq]{Power Attack}, and
-      Pushing Assault.</p><p>At 6th level, he adds Bloody Assault and
+      @UUID[Compendium.pf1.feats.Item.MpecI8kzg7WFzwwS]{Pushing
+      Assault}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.xKJhMF8gS9c53RGl]{Bloody Assault} and
       @UUID[Compendium.pf1.feats.Item.26k1Gi7t5BoqxhIj]{Vital Strike} to the
-      list.</p><p>At 10th level, he adds Dreadful Carnage and
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.8w8oazSjfoqLMCR1]{Dreadful Carnage} and
       @UUID[Compendium.pf1.feats.Item.DorPGQ2mifJbMKH8]{Improved Vital Strike}
       to the list.</p>
   sources:

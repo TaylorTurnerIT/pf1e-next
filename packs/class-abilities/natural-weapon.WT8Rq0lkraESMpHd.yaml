@@ -15,11 +15,13 @@ system:
       list whenever he gains a combat style feat:
       @UUID[Compendium.pf1.feats.Item.dPLj98GIzbwcoOjn]{Aspect of the Beast},
       @UUID[Compendium.pf1.feats.Item.8viuSwNbDvZZaiak]{Improved Natural
-      Attack}, Rending Claws, and
-      @UUID[Compendium.pf1.feats.Item.n250dFlbykAIAg5Z]{Weapon Focus}.</p><p>At
-      6th level, he adds Eldritch Claws and
+      Attack}, @UUID[Compendium.pf1.feats.Item.NS0DdgEs4bxZm9Gx]{Rending Claws},
+      and @UUID[Compendium.pf1.feats.Item.n250dFlbykAIAg5Z]{Weapon
+      Focus}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.eZ1aqBIrR5L8sVu8]{Eldritch Claws} and
       @UUID[Compendium.pf1.feats.Item.26k1Gi7t5BoqxhIj]{Vital Strike} to the
-      list.</p><p>At 10th level, he adds Multiattack and
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.RmhtvELGu73iR8yh]{Multiattack} and
       @UUID[Compendium.pf1.feats.Item.DorPGQ2mifJbMKH8]{Improved Vital Strike}
       to the list.</p>
   sources:

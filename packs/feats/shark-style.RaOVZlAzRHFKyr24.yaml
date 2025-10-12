@@ -1,0 +1,25 @@
+_id: RaOVZlAzRHFKyr24
+_key: '!items!RaOVZlAzRHFKyr24'
+_stats:
+  coreVersion: '13.348'
+img: icons/environment/creatures/fish-swordfish-silver.webp
+name: Shark Style
+system:
+  description:
+    instructions: >-
+      <p>Add damage types to unarmed attacks, and add extra damage conditional
+      modifier to unarmed and bite attacks.</p>
+    value: >-
+      <p><em>You fight like a shark, shredding your
+      foes.</em></p><p><strong>Prerequisites</strong>: Improved Unarmed Strike,
+      Swim 3 ranks, base attack bonus +3 or monk level
+      3rd.</p><p><strong>Benefits</strong>: You can deal piercing or bludgeoning
+      damage with your unarmed strikes. Your piercing unarmed strikes and bite
+      attacks deal an additional 1d6 points of bleed damage.</p>
+  sources:
+    - id: PZO92102
+      pages: '59'
+  tags:
+    - Combat
+    - Style
+type: feat

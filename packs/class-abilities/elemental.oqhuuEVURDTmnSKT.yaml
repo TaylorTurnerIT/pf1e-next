@@ -12,13 +12,17 @@ system:
   description:
     value: >-
       <p>If the ranger selects elemental, he can choose from the following list
-      whenever he gains a combat style feat: Aquadynamic Focus, Scorching
-      Weapons, Stony Step, and
+      whenever he gains a combat style feat:
+      @UUID[Compendium.pf1.feats.Item.Ta1GLdnipoC2qpCO]{Aquadynamic Focus},
+      @UUID[Compendium.pf1.feats.Item.vZI5uTnmKJuEXPnu]{Scorching Weapons},
+      @UUID[Compendium.pf1.feats.Item.QsGY4DuSVU3iIfjA]{Stony Step}, and
       @UUID[Compendium.pf1.feats.Item.9p0aAtCyLdcwnftS]{Wind Stance}.</p><p>At
-      6th level, he adds Inner Flame and
-      @UUID[Compendium.pf1.feats.Item.jbvXxHpu7BVbCpwr]{Lightning Stance} to the
-      list.</p><p>At 10th level, he adds Blazing Aura and Whirlwind Attack to
-      the list.</p>
+      6th level, he adds @UUID[Compendium.pf1.feats.Item.DAC7m76dINHq2liy]{Inner
+      Flame} and @UUID[Compendium.pf1.feats.Item.jbvXxHpu7BVbCpwr]{Lightning
+      Stance} to the list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.SKStYsOqcnZPzytA]{Blazing Aura} and
+      @UUID[Compendium.pf1.feats.Item.UnmST9BvRhxT4vq3]{Whirlwind Attack} to the
+      list.</p>
   sources:
     - id: PZO9488
       pages: '5'

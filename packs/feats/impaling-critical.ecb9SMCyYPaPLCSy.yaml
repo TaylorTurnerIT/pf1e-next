@@ -1,0 +1,54 @@
+_id: ecb9SMCyYPaPLCSy
+_key: '!items!ecb9SMCyYPaPLCSy'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/red_11.jpg
+name: Impaling Critical
+system:
+  actions:
+    - _id: WWK0CSANj3lYBUWC
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Immediate
+    - _id: 1ZHLTAlUm1HpAPiV
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Free
+  contextNotes:
+    - target: critical
+      text: >-
+        Can impale opponent with confirmed critical hit with chosen weapon to
+        deal extra damage each round opponent remains impaled.
+  description:
+    value: >-
+      <p><em>Your critical hits can skewer your
+      foes.</em></p><p><strong>Prerequisites</strong>: Critical Focus, Weapon
+      Specialization with selected piercing melee weapon, base attack bonus
+      +11.</p><p><strong>Benefits</strong>: Whenever you score a critical hit
+      with the selected piercing melee weapon, you can impale your opponent on
+      your weapon. While your opponent is impaled in this way, each time he
+      starts his turn, you deal damage equal to your weapon's damage dice plus
+      the extra damage dice from your weapon's properties. As an immediate
+      action, you can pull your weapon out of your opponent. If your opponent is
+      ever outside your reach, you must spend a free action to let go of your
+      weapon or pull it out of him. Your opponent can also spend a move action
+      to pull your weapon out. When the weapon comes out, your opponent takes
+      damage as if starting his turn impaled. While you impale your opponent
+      with your weapon, you cannot use it to attack, and you must hold on to
+      it.</p><h3>Combat Trick</h3><p>When you impale a foe with this feat, you
+      can spend 5 stamina points to make the weapon require a standard action to
+      remove (rather than a move action).</p>
+  sources:
+    - id: PZO1118
+      pages: '105'
+    - id: PZO1131
+      pages: '122'
+  tags:
+    - Combat
+    - Critical
+    - Combat Trick
+type: feat

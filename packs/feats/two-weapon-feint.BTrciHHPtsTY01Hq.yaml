@@ -1,0 +1,31 @@
+_id: BTrciHHPtsTY01Hq
+_key: '!items!BTrciHHPtsTY01Hq'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
+name: Two-Weapon Feint
+system:
+  description:
+    value: >-
+      <p><em>You use one weapon to distract your enemy while slipping another
+      past his defenses.</em></p><p><strong>Prerequisites</strong>: Dex 15, Int
+      13, Combat Expertise, Two-Weapon
+      Fighting.</p><p><strong>Benefits</strong>: While using Two-Weapon Fighting
+      to make melee attacks, you can forgo your first primary-hand melee attack
+      to make a Bluff check to feint an opponent.</p><h3>Combat Trick</h3><p>You
+      can select this feat even if you don't meet the ability score prerequisite
+      (Intelligence 13). You gain the benefits of this feat only as long as you
+      have at least 1 stamina point in your stamina pool. When using Two-Weapon
+      Fighting to make a melee attack, you can spend 5 stamina points to forgo
+      any one of your melee attacks (not just your first primary-hand attack) to
+      attempt a Bluff check to feint an opponent. This feint attempt occurs
+      before all of your attacks, even if you give up a later attack.</p>
+  sources:
+    - id: PZO1118
+      pages: '123'
+    - id: PZO1131
+      pages: '135'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

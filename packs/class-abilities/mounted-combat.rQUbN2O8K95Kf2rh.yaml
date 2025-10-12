@@ -16,9 +16,12 @@ system:
       @UUID[Compendium.pf1.feats.Item.0spsP9ylE3goD3jc]{Mounted Combat},
       @UUID[Compendium.pf1.feats.Item.rp9HV7wYcMb333si]{Mounted Archery},
       @UUID[Compendium.pf1.feats.Item.liPAO5urMI9chctT]{Ride-By Attack}, and
-      Trick Riding.</p><p>At 6th level, he adds Mounted Shield and
+      @UUID[Compendium.pf1.feats.Item.tcBSikJXg2YhVXPF]{Trick Riding}.</p><p>At
+      6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.zrxZvMHYH2QHKH8f]{Mounted Shield} and
       @UUID[Compendium.pf1.feats.Item.jKVhOxHu6VmUgFdp]{Spirited Charge} to the
-      list.</p><p>At 10th level, he adds Mounted Skirmisher and
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.N2utLmu8WBxNWo5y]{Mounted Skirmisher} and
       @UUID[Compendium.pf1.feats.Item.4fAgch4ut1JYPBbL]{Unseat} to the list.</p>
   sources:
     - id: PZO1115

@@ -1,0 +1,34 @@
+_id: 8w8oazSjfoqLMCR1
+_key: '!items!8w8oazSjfoqLMCR1'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/blood_12.jpg
+name: Dreadful Carnage
+system:
+  contextNotes:
+    - target: attack
+      text: >-
+        When reducing an enemy to 0 or fewer hit points, make a free
+        @Skill[int#demoralize] check against all enemies within @Distance[30
+        ft].
+  description:
+    value: >-
+      <p><em>Slaying an enemy demoralizes your other nearby
+      foes.</em></p><p><strong>Prerequisites:</strong> Str 15, Power Attack,
+      Furious Focus, base attack bonus +11.</p><p><strong>Benefit:</strong>
+      Whenever you reduce an enemy to 0 or fewer hit points, you can make an
+      Intimidate check to demoralize all enemies within 30 feet as a free
+      action. Enemies that cannot see both you and the enemy you reduced to 0 or
+      fewer hit points are unaffected.</p><h3>Combat Trick</h3><p>When you
+      reduce an enemy to 0 or fewer hit points, you can spend up to 6 stamina
+      points to increase the radius of this feat’s effect by 5 feet for each
+      stamina point you spent (to a maximum of 60 feet).</p>
+  sources:
+    - id: PZO1115
+      pages: '158'
+    - id: PZO1131
+      pages: '118'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

@@ -1,0 +1,41 @@
+_id: 7pQ5ew0XWvQaT826
+_key: '!items!7pQ5ew0XWvQaT826'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/weapon_04.jpg
+name: Disarming Strike
+system:
+  contextNotes:
+    - target: critical
+      text: >-
+        On a critical hit with a melee weapon, if confirmation roll exceeds
+        opponents CMD, opponent may be disarmed.
+  description:
+    value: >-
+      <p><em>Your critical hits can disarm your
+      foes.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat Expertise,
+      Improved Disarm, base attack bonus +9.</p><p><strong>Benefits</strong>:
+      Whenever you score a critical hit with a melee attack, you can disarm your
+      opponent, in addition to the normal damage dealt by the attack. If your
+      confirmation roll exceeds your opponent's CMD, you may disarm your
+      opponent as if from the disarm combat maneuver. This does not provoke an
+      attack of opportunity.</p><p><strong>Normal</strong>: You must perform a
+      disarm combat maneuver to disarm an
+      opponent.</p><p><strong>Special</strong>: You can only apply the effects
+      of one of the following feats to a given critical hit</p><h3>Combat
+      Trick</h3><p>When you fail to confirm a critical hit with a melee attack,
+      you can spend 2 stamina points to attempt to disarm the target anyway.
+      When you do, reroll the confirmation roll and use it to determine if the
+      disarm attempt exceeds the opponent's CMD. This reroll is used only for
+      the disarm combat maneuver; it can't cause the critical to be confirmed.
+      You still can't make the attempt if the target is immune to critical
+      hits.</p>
+  sources:
+    - id: PZO1115
+      pages: '157'
+    - id: PZO1131
+      pages: '117'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

@@ -1,0 +1,33 @@
+_id: SNLBrZVKytb0S3tS
+_key: '!items!SNLBrZVKytb0S3tS'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
+name: Improved Two-Weapon Feint
+system:
+  description:
+    value: >-
+      <p><em>Your primary weapon keeps a foe off balance, allowing you to slip
+      your off-hand weapon past his
+      defenses.</em></p><p><strong>Prerequisites</strong>: Dex 17, Int 13,
+      Combat Expertise, Improved Two-Weapon Fighting, Two-Weapon Feint,
+      Two-Weapon Fighting, base attack bonus
+      +6.</p><p><strong>Benefits</strong>: While using Two-Weapon Fighting to
+      make melee attacks, you can forgo your first primary-hand melee attack to
+      make a Bluff check to feint an opponent. If you successfully feint, that
+      opponent is denied his Dexterity bonus to AC until the end of your
+      turn.</p><h3>Combat Trick</h3><p>You can select this feat even if you
+      don't meet the ability score prerequisite (Intelligence 13). You gain the
+      benefits of this feat only as long as you have at least 1 stamina point in
+      your stamina pool. You can spend 5 stamina points to increase the duration
+      for which the opponent is denied its Dexterity bonus until the start of
+      your next turn.</p>
+  sources:
+    - id: PZO1118
+      pages: '106'
+    - id: PZO1131
+      pages: '124'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

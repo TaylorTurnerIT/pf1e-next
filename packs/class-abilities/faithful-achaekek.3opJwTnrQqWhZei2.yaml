@@ -15,11 +15,13 @@ system:
       following list whenever he gains a combat style feat:
       @UUID[Compendium.pf1.feats.Item.VK8TgwfjeomMwGjd]{Double Slice},
       @UUID[Compendium.pf1.feats.Item.BJBC4lbo7xGWPsKJ]{Exotic Weapon
-      Proficiency (sawtooth sabre)}, Two-Weapon Feint, and
+      Proficiency (sawtooth sabre)},
+      @UUID[Compendium.pf1.feats.Item.BTrciHHPtsTY01Hq]{Two-Weapon Feint}, and
       @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs]{Two-Weapon
-      Fighting}.</p><p>At 6th level, he adds Improved Two-Weapon Feint and
-      @UUID[Compendium.pf1.feats.Item.YDqp3yrAsuXh103W]{Two-Weapon Defense} to
-      the list.</p><p>At 10th level, he adds
+      Fighting}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.SNLBrZVKytb0S3tS]{Improved Two-Weapon
+      Feint} and @UUID[Compendium.pf1.feats.Item.YDqp3yrAsuXh103W]{Two-Weapon
+      Defense} to the list.</p><p>At 10th level, he adds
       @UUID[Compendium.pf1.feats.Item.ieltigobtFrlTXIt]{Greater Two-Weapon
       Fighting} and @UUID[Compendium.pf1.feats.Item.tGDNVHHZnNFPPgiY]{Two-Weapon
       Rend} to the list.</p>

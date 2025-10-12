@@ -13,14 +13,17 @@ system:
     value: >-
       <p>If the ranger selects faithful (gozreh), he can choose from the
       following list whenever he gains a combat style feat:
-      @UUID[Compendium.pf1.feats.Item.K4FEFu94JKOP2l51]{Deadly Aim}, Distance
-      Thrower, @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank
-      Shot}, and Two-Handed Thrower.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.K4FEFu94JKOP2l51]{Deadly Aim},
+      @UUID[Compendium.pf1.feats.Item.vRjWh9GGi2iUzmsF]{Distance Thrower},
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot}, and
+      @UUID[Compendium.pf1.feats.Item.ZyqqdwtKnQncl5Fd]{Two-Handed
+      Thrower}.</p><p>At 6th level, he adds
       @UUID[Compendium.pf1.feats.Item.xq2TFr7bsYBBHOi5]{Lunge} and
       @UUID[Compendium.pf1.feats.Item.53urYIbYYpQuoSLd]{Precise Shot} to the
-      list.</p><p>At 10th level, he adds Impaling Critical (trident) and
-      @UUID[Compendium.pf1.feats.Item.PkktjwppuVzoLn19]{Strike Back} to the
-      list.</p>
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.ecb9SMCyYPaPLCSy]{Impaling Critical
+      (Trident)} and @UUID[Compendium.pf1.feats.Item.PkktjwppuVzoLn19]{Strike
+      Back} to the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

@@ -1,0 +1,26 @@
+_id: 5X0iLon184CkZ1sI
+_key: '!items!5X0iLon184CkZ1sI'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/emerald_01.jpg
+name: Aquadynamic Shot
+system:
+  contextNotes:
+    - target: rangedWeapon
+      text: Projectile attacks take a -[[1]] penalty per @Distance[5 ft] of water.
+  description:
+    value: >-
+      <p><em>You use projectiles and special trick shots that lose less accuracy
+      when underwater.</em></p><p><strong>Prerequisites</strong>: Far Shot,
+      Point-Blank Shot, base attack bonus +4.</p><p><strong>Benefits</strong>:
+      Your projectile attacks take a -1 penalty per 5 feet of water between you
+      and the target. You still can't use thrown weapons effectively underwater
+      except in special circumstances (Aquatic Adventures
+      44).</p><p><strong>Normal</strong>: Projectile attacks underwater take a
+      -2 penalty per 5 feet of water between the shooter and the target.</p>
+  sources:
+    - id: PZO92102
+      pages: '57'
+  tags:
+    - Combat
+type: feat

@@ -17,11 +17,14 @@ system:
       @UUID[Compendium.pf1.feats.Item.BJBC4lbo7xGWPsKJ]{Exotic Weapon
       Proficiency (Whip)},
       @UUID[Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme]{Weapon Finesse}, and
-      Whip Mastery.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.pUmoxJHnoITAStYq]{Whip Mastery}.</p><p>At
+      6th level, he adds
       @UUID[Compendium.pf1.feats.Item.gTrGPxzN054GfpkM]{Improved Trip} and
-      Improved Whip Mastery to the list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.pDzBCnBZXHydBPJx]{Improved Whip Mastery}
+      to the list.</p><p>At 10th level, he adds
       @UUID[Compendium.pf1.feats.Item.lNyMFFQaOxxTOW7M]{Greater Trip} and
-      Greater Whip Mastery to the list.</p>
+      @UUID[Compendium.pf1.feats.Item.ypozx6qcx3ilwH9B]{Greater Whip Mastery} to
+      the list.</p>
   sources:
     - id: PZO9268
       pages: '11'

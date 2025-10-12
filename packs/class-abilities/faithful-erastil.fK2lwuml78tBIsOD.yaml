@@ -17,8 +17,11 @@ system:
       @UUID[Compendium.pf1.feats.Item.HMCAM3Zyo77kG8Yg]{Far Shot},
       @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot}, and
       @UUID[Compendium.pf1.feats.Item.53urYIbYYpQuoSLd]{Precise Shot}.</p><p>At
-      6th level, he adds Clustered Shots and Snap Shot to the list.</p><p>At
-      10th level, he adds Improved Snap Shot and
+      6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.6b29HYy9MgWVO7oW]{Clustered Shots} and
+      @UUID[Compendium.pf1.feats.Item.tk0zKjZTUTvs0y7g]{Snap Shot} to the
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.EiSKVmyOAd6mGdEb]{Improved Snap Shot} and
       @UUID[Compendium.pf1.feats.Item.ztV5oURW9cFsLdXT]{Pinpoint Targeting} to
       the list.</p>
   sources:

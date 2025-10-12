@@ -1,0 +1,50 @@
+_id: bSvHafwjbsYsXeoW
+_key: '!items!bSvHafwjbsYsXeoW'
+_stats:
+  coreVersion: '13.348'
+img: systems/pf1/icons/skills/red_17.jpg
+name: Gory Finish
+system:
+  actions:
+    - _id: xPLIj32WR8YdewAv
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Use
+      target:
+        value: All foes within 30 feet who can see your attack
+  description:
+    value: >-
+      <p><em>By drawing upon wells of savagery, you can slay your foe in
+      creative and horrifyingly gruesome manners, intimidating nearby
+      foes.</em></p><p><strong>Prerequisites</strong>: Dazzling Display, Weapon
+      Focus.</p><p><strong>Benefits</strong>: When you use the attack action,
+      you can use a weapon with which you have Weapon Focus to make a single
+      attack at your highest base attack bonus. If you reduce your target to
+      negative hit points, you can spend a swift action to make an Intimidate
+      check to demoralize all foes within 30 feet who could see your
+      attack.</p><h3>Combat Trick</h3><p>You can spend 5 stamina points when
+      confirming a critical on a Gory Finish attack to attempt an Intimidate
+      check to demoralize all foes within 30 feet of you who can see your
+      attack.</p>
+  scriptCalls:
+    - _id: Hik4l9EP
+      category: postUse
+      hidden: false
+      img: null
+      name: Use
+      priority: 0
+      type: script
+      value: >-
+        await actor.rollSkill("int", { skipDialog: true, action: "demoralize"
+        });
+  sources:
+    - id: PZO1118
+      pages: '102'
+    - id: PZO1131
+      pages: '120'
+  tags:
+    - Combat
+    - Combat Trick
+type: feat

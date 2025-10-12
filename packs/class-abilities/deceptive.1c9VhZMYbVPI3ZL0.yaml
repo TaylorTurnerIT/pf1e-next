@@ -12,12 +12,18 @@ system:
   description:
     value: >-
       <p>If the ranger selects deceptive, he can choose from the following list
-      whenever he gains a combat style feat: Disengaging Feint,
-      @UUID[Compendium.pf1.feats.Item.tocde3sKG1O3GKgd]{Improved Feint}, Ranged
-      Feint, and Two-Weapon Feint.</p><p>At 6th level, he adds
+      whenever he gains a combat style feat:
+      @UUID[Compendium.pf1.feats.Item.86WJUgilNgbeQXBH]{Disengaging Feint},
+      @UUID[Compendium.pf1.feats.Item.tocde3sKG1O3GKgd]{Improved Feint},
+      @UUID[Compendium.pf1.feats.Item.LJgvLlAoX4FHf93G]{Ranged Feint}, and
+      @UUID[Compendium.pf1.feats.Item.BTrciHHPtsTY01Hq]{Two-Weapon
+      Feint}.</p><p>At 6th level, he adds
       @UUID[Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8]{Greater Feint} and
-      Misdirection Tactics to the list.</p><p>At 10th level, he adds Disengaging
-      Shot and Passing Trick to the list.</p>
+      @UUID[Compendium.pf1.feats.Item.lcsiFYTpkBpIGeeF]{Misdirection Tactics} to
+      the list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.Fir5fuh0SqWX6wtw]{Disengaging Shot} and
+      @UUID[Compendium.pf1.feats.Item.tZEAN61G7WEFHD4J]{Passing Trick} to the
+      list.</p>
   sources:
     - id: PZO1134
       pages: '40'

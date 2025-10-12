@@ -17,9 +17,11 @@ system:
       @UUID[Compendium.pf1.feats.Item.7mD4ZksvKFaorAfj]{Shield Focus},
       @UUID[Compendium.pf1.feats.Item.GEo7nDHxddLxi66j]{Shield Slam}, and
       @UUID[Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs]{Two-Weapon
-      Fighting}.</p><p>At 6th level, he adds Saving Shield and
+      Fighting}.</p><p>At 6th level, he adds
+      @UUID[Compendium.pf1.feats.Item.7wKFKyTQ97nci84x]{Saving Shield} and
       @UUID[Compendium.pf1.feats.Item.yB4JlE2GC1MYlweS]{Shield Master} to the
-      list.</p><p>At 10th level, he adds Bashing Finish and
+      list.</p><p>At 10th level, he adds
+      @UUID[Compendium.pf1.feats.Item.DUg7ErlHBmdhlh8n]{Bashing Finish} and
       @UUID[Compendium.pf1.feats.Item.XRPuApgE1Ltz4YHN]{Greater Shield Focus} to
       the list.</p>
   sources:
