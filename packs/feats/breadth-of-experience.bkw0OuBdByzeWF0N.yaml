@@ -1,0 +1,31 @@
+_id: bkw0OuBdByzeWF0N
+_key: '!items!bkw0OuBdByzeWF0N'
+_stats:
+  coreVersion: '13.348'
+img: icons/sundries/documents/document-bound-white.webp
+name: Breadth of Experience
+system:
+  changes:
+    - _id: IoMj6vvU
+      formula: '2'
+      target: skill.knowledge
+      type: untyped
+    - _id: cd2aQha5
+      formula: '2'
+      target: skill.pro
+      type: untyped
+  description:
+    value: >-
+      <p><em>Although still young for your kind, you have a lifetime of
+      knowledge and training.</em></p><p><strong>Prerequisites</strong>: Dwarf,
+      elf, or gnome; 100+ years old.</p><p><strong>Benefits</strong>: You get a
+      +2 bonus on all Knowledge and Profession skill checks, and can make checks
+      with those skills untrained.</p>
+  sources:
+    - id: PZO1115
+      pages: '151'
+  tags:
+    - Gnome
+    - Elf
+    - Dwarf
+type: feat
