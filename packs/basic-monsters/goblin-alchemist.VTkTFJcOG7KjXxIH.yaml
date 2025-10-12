@@ -1,7 +1,7 @@
 _id: VTkTFJcOG7KjXxIH
 _key: '!actors!VTkTFJcOG7KjXxIH'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 items:
   - _id: B9x5DowlQy8ZoBEN
@@ -128,7 +128,6 @@ items:
       changes:
         - _id: GMNN1tvb
           formula: '@classes.alchemist.level'
-          operator: add
           target: skill.crf.crf1
           type: untyped
       classSkills:

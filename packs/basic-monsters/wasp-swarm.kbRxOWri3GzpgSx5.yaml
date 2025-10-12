@@ -1,7 +1,7 @@
 _id: kbRxOWri3GzpgSx5
 _key: '!actors!kbRxOWri3GzpgSx5'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: icons/creatures/invertebrates/wasp-swarm-attack.webp
 items:
   - _id: pSvEXKEqAjadbkA0
@@ -16,7 +16,6 @@ items:
       changes:
         - _id: AH2l0Fte
           formula: '8'
-          operator: add
           target: skill.per
           type: racial
       description:
