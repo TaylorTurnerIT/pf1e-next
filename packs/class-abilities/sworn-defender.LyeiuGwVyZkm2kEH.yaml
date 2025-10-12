@@ -10,6 +10,12 @@ system:
     classes:
       - Cavalier
       - Samurai
+  contextNotes:
+    - target: allSavingThrows
+      text: >-
+        +[[1]] morale to resist effects by creatures whose alignments are at
+        least two steps away from his settlement’s alignment. This increases to
+        +[[2]] if alignment is 3 or more steps away.
   description:
     value: >-
       <p>At 2nd level, the cavalier gains a +1 morale bonus on saving throws to
@@ -18,7 +24,11 @@ system:
       good settlement and an opponent of neutral alignment). If the creature’s
       alignment is three or more steps away from his settlement’s alignment, the
       bonus increases to +2.</p>
+  sources:
+    - id: PZO9488
+      pages: '15'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Monument
 type: feat

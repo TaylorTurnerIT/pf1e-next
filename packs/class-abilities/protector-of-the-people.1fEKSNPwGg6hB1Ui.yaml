@@ -12,7 +12,17 @@ system:
         type: swift
         unchained:
           type: action
+      duration:
+        units: round
+        value: '1'
       name: Use
+      range:
+        units: ft
+        value: '30'
+      target:
+        value: >-
+          Resident cavaliers settlement or whose alignment is within one step of
+          the cavalier’s
   associations:
     classes:
       - Cavalier
@@ -26,10 +36,14 @@ system:
       Charisma modifier for 1 round. This bonus doubles if a creature meets both
       requirements. The cavalier can use this ability once per day, plus one
       additional time per day at 12th level and every 4 levels thereafter.</p>
+  sources:
+    - id: PZO9488
+      pages: '15'
   subType: classFeat
   tag: protectorOfThePeople
   tags:
     - Order Ability
+    - Order of the Monument
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

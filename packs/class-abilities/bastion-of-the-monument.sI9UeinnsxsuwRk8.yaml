@@ -31,10 +31,14 @@ system:
       use this ability for a number of rounds per day equal to half his cavalier
       level. This duration need not be continuous but must be used in 1-round
       increments.</p>
+  sources:
+    - id: PZO9488
+      pages: '15'
   subType: classFeat
   tag: bastionOfTheMonument
   tags:
     - Order Ability
+    - Order of the Monument
   uses:
     maxFormula: floor(@class.unlevel / 2)
     per: day
