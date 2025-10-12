@@ -40,13 +40,16 @@ system:
     instructions: <p>Disable if dispelled.</p>
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>The air
-      bends to your will, allowing you to soar to great heights. You are
-      constantly under the effects of fly. If this effect is dispelled, you can
-      call it forth again as a standard action.</p>
+      <strong>Level</strong> 3; <strong>Burn</strong> 0<br
+      /><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.LhghRhNNLRoWN9fQ] or
+      @UUID[Compendium.pf1.class-abilities.Item.YAA5DN3XtRANPreU]</p><hr
+      /><p>The air bends to your will, allowing you to soar to great heights.
+      You are constantly under the effects of fly. If this effect is dispelled,
+      you can call it forth again as a standard action.</p>
   sources:
     - id: PZO1132
-      pages: '22'
+      pages: '29'
   subType: classFeat
   tags:
     - Utility Wild Talent

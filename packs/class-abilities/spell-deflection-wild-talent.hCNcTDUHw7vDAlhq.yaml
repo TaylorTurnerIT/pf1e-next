@@ -41,8 +41,8 @@ system:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.8AEPlLbeiTbQBJbV
   sources:
-    - id: PZO9286
-      pages: '8'
+    - id: PZO1132
+      pages: '27'
   subType: classFeat
   tags:
     - Utility Wild Talent
