@@ -1,7 +1,7 @@
 _id: cCepRrfH5SalFfT4
 _key: '!items!cCepRrfH5SalFfT4'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/half-elf.png
 name: Half-Elf
@@ -79,6 +79,7 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.7zJTztNW7hdaqjKc
+  size: med
   sources:
     - id: PZO1110
       pages: '24'

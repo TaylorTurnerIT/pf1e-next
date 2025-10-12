@@ -1,7 +1,7 @@
 _id: 9FBT6uqlRgaw9gug
 _key: '!items!9FBT6uqlRgaw9gug'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/changeling.png
 name: Changeling
@@ -94,6 +94,7 @@ system:
       resolving wind effects.</li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO9280
       pages: '240'

@@ -1,7 +1,7 @@
 _id: c70OjHyAAlq4eUGI
 _key: '!actors!c70OjHyAAlq4eUGI'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: icons/skills/melee/shield-block-bash-yellow.webp
 items:
   - _id: rfa7VBu7rvMxoBbp
@@ -60,6 +60,7 @@ items:
           whenever they gain a level.</li></ul>
       languages:
         - common
+      size: med
       sources:
         - id: PZO1110
           pages: '27'

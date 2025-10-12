@@ -1,7 +1,7 @@
 _id: WxPc1Nw2V3ohdl2x
 _key: '!items!WxPc1Nw2V3ohdl2x'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/blue_06.jpg
 name: Locathah
@@ -55,6 +55,7 @@ system:
   languages:
     - common
     - aquan
+  size: med
   sources:
     - id: PZO9482
       pages: '10'

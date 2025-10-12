@@ -1,7 +1,7 @@
 _id: bOv30pyHB1gFbSTj
 _key: '!items!bOv30pyHB1gFbSTj'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/goblin.png
 name: Goblin
@@ -35,21 +35,22 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>12
-      years</td><td><p>+1d4 years<br>(13 – 16 years)</p></td><td><p>+1d6
-      years<br>(13 – 18 years)</p></td><td><p>+2d6 years<br>(14 – 24
+      years</td><td><p>+1d4 years<br />(13 – 16 years)</p></td><td><p>+1d6
+      years<br />(13 – 18 years)</p></td><td><p>+2d6 years<br />(14 – 24
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
-      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
-      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
-      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
+      category includes bards, cavaliers, fighters, gunslingers, paladins,
+      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
+      alchemists, clerics, druids, inquisitors, magi, monks, and
+      wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>2 ft. 8
-      in.</td><td><p>+2d4 in.<br>(2 ft 10 in. – 3 ft. 4 in.)</p></td><td>30
-      lbs.</td><td><p>+(2d4 lbs.)<br>(32 – 38
+      in.</td><td><p>+2d4 in.<br />(2 ft 10 in. – 3 ft. 4 in.)</p></td><td>30
+      lbs.</td><td><p>+(2d4 lbs.)<br />(32 – 38
       lbs.)</p></td></tr><tr><td>Female</td><td>2 ft. 6 in.</td><td><p>+2d4
-      in.<br>(2 ft. 8 in. – 3 ft. 2 in.)</p></td><td>25 lbs.</td><td><p>+(2d4
-      lbs.)<br>(27 – 33 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br />(2 ft. 8 in. – 3 ft. 2 in.)</p></td><td>25 lbs.</td><td><p>+(2d4
+      lbs.)<br />(27 – 33 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Goblins are
       fast, but weak and unpleasant to be around. They gain +4
       <em>Dexterity</em>, -2 <em>Strength</em>, and -2

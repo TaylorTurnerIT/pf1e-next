@@ -1,7 +1,7 @@
 _id: ryBQiQNP6ZrkwZCy
 _key: '!items!ryBQiQNP6ZrkwZCy'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/red_26.jpg
 name: Syrinx
@@ -60,6 +60,7 @@ system:
       <em>phoenixes</em> and <em>thunderbirds</em>).</li></ul>
   languages:
     - syrinx
+  size: med
   sources:
     - id: PZO9280
       pages: '251'

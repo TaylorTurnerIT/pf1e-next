@@ -1,7 +1,7 @@
 _id: HKRRq2tdZVEGlmHG
 _key: '!items!HKRRq2tdZVEGlmHG'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Duskwalker
@@ -70,6 +70,7 @@ system:
       property for 1 minute.</li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO1141
       pages: '230'

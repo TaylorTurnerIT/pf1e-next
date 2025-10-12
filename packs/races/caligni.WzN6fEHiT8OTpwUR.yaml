@@ -1,7 +1,7 @@
 _id: WzN6fEHiT8OTpwUR
 _key: '!items!WzN6fEHiT8OTpwUR'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/unholy/silhouette-robe-evil-power.webp
 name: Caligni
@@ -51,6 +51,7 @@ system:
   languages:
     - common
     - dark
+  size: med
   sources:
     - id: PZO1133
       pages: '66'

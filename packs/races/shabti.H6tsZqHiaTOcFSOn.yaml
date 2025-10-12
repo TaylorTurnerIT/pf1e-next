@@ -1,7 +1,7 @@
 _id: H6tsZqHiaTOcFSOn
 _key: '!items!H6tsZqHiaTOcFSOn'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/light_07.jpg
 name: Shabti
@@ -73,6 +73,7 @@ system:
       period).</li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO1133
       pages: '227'

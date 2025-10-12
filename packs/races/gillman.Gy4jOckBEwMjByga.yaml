@@ -1,7 +1,7 @@
 _id: Gy4jOckBEwMjByga
 _key: '!items!Gy4jOckBEwMjByga'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/human-single-blue.webp
 name: Gillman
@@ -79,6 +79,7 @@ system:
   languages:
     - common
     - aboleth
+  size: med
   sources:
     - id: PZO9482
       pages: '8'

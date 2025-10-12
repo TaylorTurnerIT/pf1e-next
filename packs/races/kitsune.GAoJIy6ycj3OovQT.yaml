@@ -1,7 +1,7 @@
 _id: GAoJIy6ycj3OovQT
 _key: '!items!GAoJIy6ycj3OovQT'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Kitsune
@@ -88,6 +88,7 @@ system:
   languages:
     - common
     - sylvan
+  size: med
   sources:
     - id: PZO9280
       pages: '245'

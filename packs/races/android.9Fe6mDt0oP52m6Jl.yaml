@@ -1,7 +1,7 @@
 _id: 9Fe6mDt0oP52m6Jl
 _key: '!items!9Fe6mDt0oP52m6Jl'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/android.png
 name: Android
@@ -83,6 +83,7 @@ system:
       illumination for 1 round.</li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO1133
       pages: '19'

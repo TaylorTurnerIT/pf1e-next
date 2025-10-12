@@ -1,7 +1,7 @@
 _id: ITHs6VCRdSQUsoen
 _key: '!items!ITHs6VCRdSQUsoen'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/gnoll.png
 name: Gnoll
@@ -42,6 +42,7 @@ system:
       feet.</li></ul>
   languages:
     - gnoll
+  size: med
   sources:
     - id: PZO1112
       pages: '155'

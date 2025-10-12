@@ -1,7 +1,7 @@
 _id: m1Yvpz1t8S9x4PPr
 _key: '!items!m1Yvpz1t8S9x4PPr'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/weapons/clubs/club-bone-blue.webp
 name: Primitive Human
@@ -59,6 +59,7 @@ system:
       made.</li></ul>
   languages:
     - common
+  size: med
   sources:
     - pages: '1'
       title: 'Paizo Blog: The Gauntlet Will Be Ours!'

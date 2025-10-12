@@ -1,7 +1,7 @@
 _id: 19JcztRuEWbrOqQW
 _key: '!items!19JcztRuEWbrOqQW'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/hobgoblin.png
 name: Hobgoblin
@@ -62,6 +62,7 @@ system:
   languages:
     - common
     - goblin
+  size: med
   sources:
     - id: PZO9280
       pages: '244'

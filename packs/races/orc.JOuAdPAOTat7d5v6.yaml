@@ -1,7 +1,7 @@
 _id: JOuAdPAOTat7d5v6
 _key: '!items!JOuAdPAOTat7d5v6'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
 name: Orc
@@ -31,21 +31,22 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>12
-      years</td><td><p>+1d4 years<br>(13 – 16 years)</p></td><td><p>+1d6
-      years<br>(13 – 18 years)</p></td><td><p>+2d6 years<br>(14 – 24
+      years</td><td><p>+1d4 years<br />(13 – 16 years)</p></td><td><p>+1d6
+      years<br />(13 – 18 years)</p></td><td><p>+2d6 years<br />(14 – 24
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
-      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
-      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
-      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
+      category includes bards, cavaliers, fighters, gunslingers, paladins,
+      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
+      alchemists, clerics, druids, inquisitors, magi, monks, and
+      wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>5 ft. 1
-      in.</td><td><p>+2d12 in.<br>(5 ft. 3 in. – 7 ft. 1 in.)</p></td><td>160
-      lbs.</td><td><p>+(2d12×7 lbs.)<br>(174 – 328
+      in.</td><td><p>+2d12 in.<br />(5 ft. 3 in. – 7 ft. 1 in.)</p></td><td>160
+      lbs.</td><td><p>+(2d12×7 lbs.)<br />(174 – 328
       lbs.)</p></td></tr><tr><td>Female</td><td>4 ft. 9 in.</td><td><p>+2d12
-      in.<br>(4 ft. 11 in. – 6 ft. 9 in.)</p></td><td>120
-      lbs.</td><td><p>+(2d12x7 lbs.)<br>(134 – 288
+      in.<br />(4 ft. 11 in. – 6 ft. 9 in.)</p></td><td>120
+      lbs.</td><td><p>+(2d12x7 lbs.)<br />(134 – 288
       lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Orcs are
       brutal and savage. They gain +4 <em>Strength</em>, -2
@@ -78,6 +79,7 @@ system:
   languages:
     - common
     - orc
+  size: med
   sources:
     - id: PZO9280
       pages: '246'

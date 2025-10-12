@@ -1,7 +1,7 @@
 _id: yLaDS5HGbwtgpkbP
 _key: '!items!yLaDS5HGbwtgpkbP'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/control/mouth-smile-deception-purple.webp
 name: Drow
@@ -99,6 +99,7 @@ system:
   languages:
     - undercommon
     - elven
+  size: med
   sources:
     - id: PZO9280
       pages: '241'

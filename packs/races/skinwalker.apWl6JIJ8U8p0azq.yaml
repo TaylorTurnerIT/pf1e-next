@@ -1,7 +1,7 @@
 _id: apWl6JIJ8U8p0azq
 _key: '!items!apWl6JIJ8U8p0azq'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Skinwalker
@@ -68,6 +68,7 @@ system:
       armor</em>.</li></ul></li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO1133
       pages: '233'

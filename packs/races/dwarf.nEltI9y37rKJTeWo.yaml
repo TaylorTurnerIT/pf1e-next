@@ -1,7 +1,7 @@
 _id: nEltI9y37rKJTeWo
 _key: '!items!nEltI9y37rKJTeWo'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/dwarf.png
 name: Dwarf
@@ -106,6 +106,7 @@ system:
   languages:
     - common
     - dwarven
+  size: med
   sources:
     - id: PZO1110
       pages: '21'

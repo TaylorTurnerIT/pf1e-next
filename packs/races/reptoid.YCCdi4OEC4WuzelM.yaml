@@ -1,7 +1,7 @@
 _id: YCCdi4OEC4WuzelM
 _key: '!items!YCCdi4OEC4WuzelM'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/feats/gorgons-fist.jpg
 name: Reptoid
@@ -73,6 +73,7 @@ system:
   languages:
     - common
     - Reptoid
+  size: med
   sources:
     - id: PZO1133
       pages: '202'

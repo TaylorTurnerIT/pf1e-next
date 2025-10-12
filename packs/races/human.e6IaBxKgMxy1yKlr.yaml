@@ -1,7 +1,7 @@
 _id: e6IaBxKgMxy1yKlr
 _key: '!items!e6IaBxKgMxy1yKlr'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/human.jpg
 name: Human
@@ -58,6 +58,7 @@ system:
       gain a level.</li></ul>
   languages:
     - common
+  size: med
   sources:
     - id: PZO1110
       pages: '27'

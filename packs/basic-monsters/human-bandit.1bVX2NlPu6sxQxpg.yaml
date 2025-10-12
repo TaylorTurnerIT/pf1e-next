@@ -1,7 +1,7 @@
 _id: 1bVX2NlPu6sxQxpg
 _key: '!actors!1bVX2NlPu6sxQxpg'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: systems/pf1/icons/items/weapons/club.PNG
 items:
   - _id: 5tYN4ah1BBghlXJs
@@ -68,6 +68,7 @@ items:
           whenever they gain a level.</li></ul>
       languages:
         - common
+      size: med
       sources:
         - id: PZO1110
           pages: '27'

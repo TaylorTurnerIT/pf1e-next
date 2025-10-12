@@ -1,7 +1,7 @@
 _id: oD0nCSr4SCXk09r1
 _key: '!actors!oD0nCSr4SCXk09r1'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 items:
   - _id: KMccq7Tgkzi5LKrp
@@ -501,6 +501,7 @@ items:
       languages:
         - common
         - elven
+      size: med
       sources:
         - id: PZO1110
           pages: '22'

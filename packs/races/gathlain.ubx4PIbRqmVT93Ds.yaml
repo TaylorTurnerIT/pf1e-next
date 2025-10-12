@@ -1,7 +1,7 @@
 _id: ubx4PIbRqmVT93Ds
 _key: '!items!ubx4PIbRqmVT93Ds'
 _stats:
-  coreVersion: '13.348'
+  coreVersion: '13.350'
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/wood/bark-beige.webp
 name: Gathlain
@@ -55,6 +55,7 @@ system:
   languages:
     - common
     - sylvan
+  size: med
   sources:
     - id: PZO1140
       pages: '9'
