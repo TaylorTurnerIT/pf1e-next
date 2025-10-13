@@ -50,11 +50,11 @@
 {{!-- Limited Uses --}}
 {{#unless isSpell}}
 {{#if showIdentified}}
-<div class="form-group uses-per">
+<div class="form-group uses-per" data-tooltip-text="@resources.{{#if isChargeLinked}}{{system.uses.source}}{{else}}{{system.tag}}{{/if}}.value : {{system.uses.value}}">
   <label>{{localize "PF1.LimitedUses.Label"}}</label>
   <div class="form-fields">
     {{#if isCharged}}
-    <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.value : {{system.uses.value}}" {{disabled chargeSource}}>
+    <input type="text" name="system.uses.value" value="{{system.uses.value}}" data-dtype="Number" {{disabled isChargeLinked}}>
     <span class="sep"> / </span>
       {{#if (eq system.uses.max null)}}
       <i class="fa-solid fa-infinity fa-fw" inert></i>
@@ -62,7 +62,7 @@
       <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.max : {{system.uses.max}}">
       {{/if}}
     {{/if}}
-    <select name="system.uses.per" {{disabled chargeSource}}>
+    <select name="system.uses.per" {{disabled isChargeLinked}}>
       <option value="">{{localize "PF1.Unlimited"}}</option>
       {{selectOptions limitedUsePeriods selected=system.uses.per}}
     </select>
@@ -88,7 +88,7 @@
     </a>
   </div>
 </div>
-{{#unless chargeSource}}
+{{#unless isChargeLinked}}
 <div class="form-group uses-per">
   <label>{{localize "PF1.MaximumUsesFormula"}}</label>
   <div class="form-fields">
@@ -99,10 +99,12 @@
 <div class="form-group charges-per-use" data-tooltip="PF1.ChargeCostItemFormulaHint">
   <label>{{localize "PF1.ChargeCostFormula"}}</label>
   <div class="form-fields">
-    <input class="formula roll" type="text" name="system.uses.autoDeductChargesCost" value="{{system.uses.autoDeductChargesCost}}" placeholder="{{defaultChargeFormula}}">
+    <input class="formula roll" type="text" name="system.uses.autoDeductChargesCost"
+      value="{{system.uses.autoDeductChargesCost}}" placeholder="{{defaultChargeFormula}}">
   </div>
 </div>
 {{#if isRechargeable}}
+{{#unless isChargeLinked}}
 <div class="form-group charges-per-recharge" data-tooltip="PF1.RechargeFormulaHint">
   <label>{{localize "PF1.RechargeFormula"}}</label>
   <div class="form-fields">
@@ -111,10 +113,10 @@
       placeholder="@item.uses.value"
       {{else}}
       placeholder="@item.uses.max"
-      {{/if}}
-      {{disabled chargeSource}}>
+      {{/if}}>
   </div>
 </div>
+{{/unless}}
 {{/if}}
 {{#if (and isPhysical item.hasFiniteCharges)}}
   <div class="form-group">

@@ -1038,6 +1038,9 @@ export class ItemPF extends ItemBasePF {
       return;
     }
 
+    // Don't bother with charge linking if not on actor
+    if (!this.actor) return;
+
     let resourceItem = this.links.charges;
     if (!resourceItem) {
       resourceItem = this.actor.system.resources[this.system.uses.source]?.item;

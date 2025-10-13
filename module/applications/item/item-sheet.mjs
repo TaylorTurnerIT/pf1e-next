@@ -337,6 +337,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     context.canShareResource = pf1.const.chargeSharingItems.has(item.type);
     context.chargeSource = item.links.charges;
+    context.isChargeLinked = item.system.uses?.source?.length;
     context.isCharged = !["single", "", undefined].includes(system.uses?.per);
     context.defaultChargeFormula = item.getDefaultChargeFormula();
 
@@ -3272,7 +3273,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
-      if (chargeSource && !pf1.const.chargeSharingItems.has(item.type)) return false;
+      if (chargeSource) {
+        if (!pf1.const.chargeSharingItems.has(item.type)) return false;
+        if (!item.system.tag) return false; // Untagged items do not have resources
+        if (!item.system.uses?.per) return false; // Doesn't have charge to link
+        if (item.links.charges) return false; // Is inheriting charges
+        if (item.system.tag === this.item.system.tag) return false;
+      }
       if (subType && item.subType !== subType) return false;
       if (subType === "ammo" && kind) {
         if (item.system.extraType !== kind) return false;
@@ -3297,20 +3304,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (item === null) return;
 
     if (name === "system.uses.source") {
-      // If the dropped item isn't on the same actor, abort
-      if (!item || item?.actor !== this.item.actor) return;
+      if (!item.actor.system.resources[item.system.tag]) return; // Not a valid resource
+
       if (item.system.tag === this.item.system.tag) {
         ui.notifications.warn(game.i18n.localize("PF1.Warning.CannotSelfLink"));
         return; // Same item
       }
-      if (item.links?.charges) {
-        console.log("here");
-        ui.notifications.warn("PF1.Warning.CannotCreateChargeLink2", {
-          format: { target: this.item.name, source: item.name, deepTarget: item.links.charges.name },
-        });
-        return; // Already has a resource parent
-      }
-      if (!item.actor.system.resources[item.system.tag]) return; // Not a valid resource
+
       // this item is already sharing charges itself
       const targetLinks = this.item.system.links?.charges ?? [];
       if (targetLinks.length > 0) {
