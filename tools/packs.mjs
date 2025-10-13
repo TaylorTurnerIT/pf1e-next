@@ -60,6 +60,15 @@ const templateData = loadDocumentTemplates();
 const manifest = loadManifest();
 
 /**
+ * Normalize path to use posix slashes.
+ *
+ * path.normalize() gives platform specific slashes which can become inconsistent with other posix paths.
+ *
+ * @param {string} fpath - Path
+ */
+const normalizePath = (fpath) => fpath.replaceAll("\\", "/");
+
+/**
  * Helper function that resolves a path from the pack source directory
  *
  * @param {...string} file - String path segments
@@ -269,11 +278,11 @@ async function extractPacks(packNames = [], options = {}) {
             notifications.push(`${pc.dim(removeFilesMsg)}`);
           }
 
-          const conflictsNumber = Object.keys(conflicts).length;
-          if (conflictsNumber) {
-            notifications.push(`${redSign} Found ${pc.bold(conflictsNumber)} ID conflicts:`);
+          const conflictCount = Object.keys(conflicts).length;
+          if (conflictCount) {
+            notifications.push(`${redSign} Found ${pc.bold(conflictCount)} ID conflicts:`);
             for (const [id, files] of Object.entries(conflicts)) {
-              notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => path.basename(f)).join(", "))}`));
+              notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => f).join(", "))}`));
             }
           }
 
@@ -297,6 +306,7 @@ async function extractPacks(packNames = [], options = {}) {
  * @property {string} packName - The name of the db
  * @property {Array<string>} addedFiles - The files written during the extraction
  * @property {Set<string>} removedFiles - The files removed during the extraction
+ * @property {Record<string, Set<string>>} conflicts - Conflicts
  */
 
 /**
@@ -317,23 +327,13 @@ async function extractPack(packName, options = {}) {
 
   // Index of already existing files, to be checked for files not touched with this extraction
   /** @type {Set<string>} */
-  const filesBefore = new Set();
+  const filesBefore = new Set(fs.globSync(path.join(sourcePath, "**/*.yaml")).map((f) => normalizePath(f)));
   /** @type {Set<string>} */
   const touchedFiles = new Set();
   /** @type {Map<string, Set<string>>} */
   const docIds = new Map();
   /** @type {Map<string, Set<string>>} */
   const folderIds = new Map();
-
-  let isFirstExtraction = false;
-  if (fs.existsSync(sourcePath)) {
-    for (const curFile of fs.readdirSync(sourcePath)) {
-      filesBefore.add(path.join(sourcePath, curFile));
-    }
-  } else {
-    isFirstExtraction = true;
-    await mkdir(sourcePath);
-  }
 
   // Find associated manifest pack data
   const packData = manifest.packs.find((p) => {
@@ -361,14 +361,14 @@ async function extractPack(packName, options = {}) {
 
       // Abuse the callback to avoid having to read and parse the file later
       let file;
-      if (folder) file = path.join(sourcePath, folder, filename);
+      if (folder) file = normalizePath(path.join(sourcePath, folder, filename));
       else file = path.join(sourcePath, filename);
 
       touchedFiles.add(file);
       if (docIds.has(entry._id)) docIds.get(entry._id).add(file);
       else docIds.set(entry._id, new Set([file]));
 
-      if (folder) return path.join(folder, filename);
+      if (folder) return normalizePath(path.join(folder, filename));
       return filename;
     },
     transformFolderName: (entry) => {
@@ -381,12 +381,13 @@ async function extractPack(packName, options = {}) {
     },
   });
 
-  const filesAfter = fs.globSync(path.join(sourcePath, "**/*.yaml"));
+  const filesAfter = fs.globSync(path.join(sourcePath, "**/*.yaml")).map((f) => normalizePath(f));
 
   // Find all untouched files whose IDs could not be retrieved while extracting
+  // Redundant?
   await Promise.all(
     filesAfter
-      .filter((f) => f.endsWith("yaml") && !touchedFiles.has(f))
+      .filter((f) => !touchedFiles.has(f))
       .map(async (file) => {
         const content = await fsp.readFile(file);
         const parsed = yaml.load(content);
@@ -397,15 +398,14 @@ async function extractPack(packName, options = {}) {
         else docIds.set(_id, new Set([file]));
       })
   );
+
   // Array of Sets containing conflicting files
   // const conflicts = [...ids.values()].filter((f) => f.size > 1);
   const conflicts = Object.fromEntries([...docIds.entries()].filter(([, files]) => files.size > 1));
-  const conflictingFileNames = new Set(
-    Object.values(conflicts).flatMap((files) => [...files].map((f) => path.basename(f)))
-  );
+  const conflictingFileNames = new Set(Object.values(conflicts).flatMap((files) => [...files].map((f) => f)));
 
   // Find all files that were added by this run
-  const addedFiles = isFirstExtraction ? [] : filesAfter.filter((f) => !filesBefore.has(f));
+  const addedFiles = filesAfter.filter((f) => !filesBefore.has(f));
 
   // Find all files that were not touched by this run (and thus are candidates for deletion);
   // exclude conflicting files, as they have to be checked manually
