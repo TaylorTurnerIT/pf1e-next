@@ -858,5 +858,5 @@ async function compilePack(name) {
   logger.info(`Creating pack: ${name}`);
   const cachePath = resolveCache(name);
   if (fs.existsSync(cachePath)) await fsp.rm(cachePath, { recursive: true });
-  return fvtt.compilePack(resolveSource(name), cachePath, { yaml: true });
+  return fvtt.compilePack(resolveSource(name), cachePath, { recursive: true, yaml: true });
 }
