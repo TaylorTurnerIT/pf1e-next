@@ -21,4 +21,7 @@ system:
   subType: classFeat
   tags:
     - Magus Arcana
+  uses:
+    per: charges
+    source: kiPool
 type: feat
