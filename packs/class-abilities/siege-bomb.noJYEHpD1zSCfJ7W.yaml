@@ -42,7 +42,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>As a standard action, the alchemist infuses a single piece of
       ammunition on a loaded siege weapon with the power of his bomb. As long as
@@ -65,4 +64,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

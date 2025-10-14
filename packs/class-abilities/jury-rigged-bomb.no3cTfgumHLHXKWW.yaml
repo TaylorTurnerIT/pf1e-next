@@ -50,7 +50,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Unlike normal bombs, jury-rigged bombs can be created from whatever
       materials the alchemist has on hand; this makes them particularly handy in
@@ -75,4 +74,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

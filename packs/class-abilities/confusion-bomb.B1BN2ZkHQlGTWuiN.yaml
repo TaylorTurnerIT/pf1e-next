@@ -71,7 +71,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist’s bombs twist the target’s perception of friend and foe.
       A creature that takes a direct hit from a confusion bomb takes damage from
@@ -89,4 +88,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

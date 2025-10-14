@@ -57,7 +57,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>This bomb crushes the target like a
       @UUID[Compendium.pf1.class-abilities.Item.tdevhSAiiOchinl7]{void bomb},
@@ -77,4 +76,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

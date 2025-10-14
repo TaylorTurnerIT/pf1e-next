@@ -33,7 +33,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist launches an explosive paste bomb that bonds with any
       earthen surface. Each application of this paste deals no damage and
@@ -49,4 +48,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

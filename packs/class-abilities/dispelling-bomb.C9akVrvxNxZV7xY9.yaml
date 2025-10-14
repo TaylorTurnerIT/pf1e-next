@@ -30,7 +30,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it dispel
       magic effects instead of deal damage. Creatures that take a direct hit
@@ -46,4 +45,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

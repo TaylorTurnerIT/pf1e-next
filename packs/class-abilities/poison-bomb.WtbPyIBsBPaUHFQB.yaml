@@ -87,7 +87,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the smoke created by an alchemist's bomb duplicates the
       effects of @UUID[Compendium.pf1.spells.im8z5kfg8ohowie9]{Cloudkill}
@@ -105,4 +104,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

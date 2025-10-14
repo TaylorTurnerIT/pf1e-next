@@ -37,7 +37,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to give it the
       potential to end certain ongoing effects instead of dealing damage. Each
@@ -58,4 +57,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

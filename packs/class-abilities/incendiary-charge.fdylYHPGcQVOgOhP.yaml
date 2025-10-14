@@ -39,7 +39,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>An incendiary charge is a bomb specifically designed to overcome the
       effects of any nonmagical object’s hardness. As a full-round action, the
@@ -56,4 +55,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

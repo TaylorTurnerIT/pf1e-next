@@ -76,7 +76,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the alchemist’s
       @UUID[Compendium.pf1.class-abilities.Item.NYCJPKxtOT6baDxb]{plague bomb}
@@ -96,4 +95,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

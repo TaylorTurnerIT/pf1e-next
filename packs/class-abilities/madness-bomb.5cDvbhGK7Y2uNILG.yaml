@@ -50,7 +50,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist's bombs do more than sear flesh—they sear the mind. A
       creature that takes a direct hit from a madness bomb takes damage from the
@@ -70,4 +69,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

@@ -50,7 +50,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist gains the ability to throw bombs underwater (normally,
       thrown weapons cannot be used underwater), including throwing from the air
@@ -63,4 +62,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

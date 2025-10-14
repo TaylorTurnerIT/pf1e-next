@@ -54,7 +54,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can place a bomb so that it explodes a number of rounds
       after the alchemist ceases contact with the bomb. This delay can be any
@@ -81,4 +80,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

@@ -49,9 +49,7 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: >-
-      <p>Link charges to <em>bomb</em> class feature</p><p>Roll poison dose for
-      poison effect after using bombs throw action.</p>
+    instructions: <p>Roll poison dose for poison effect after using bombs throw action.</p>
     value: >-
       <p>When an alchemist creates a bomb, he can apply a dose of contact or
       injury poison to it, as if applying poison to a weapon. If the poisoned
@@ -69,4 +67,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

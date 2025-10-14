@@ -50,7 +50,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can infuse her bombs with a special unction that damages
       incorporeal creatures and reveals the presence of undead creatures hiding
@@ -72,4 +71,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

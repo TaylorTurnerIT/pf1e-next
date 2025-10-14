@@ -70,7 +70,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Your anguish bombs are filled with memories of sadness and regret.
       Creatures who take damage from your anguish bombs are also affected as per
@@ -87,4 +86,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

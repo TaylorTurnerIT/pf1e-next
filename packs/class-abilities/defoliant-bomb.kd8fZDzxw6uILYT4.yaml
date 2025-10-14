@@ -51,7 +51,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>These poisonous bombs clear away foliage, dealing extra damage to plant
       creatures.<p>When the alchemist creates a bomb, he can choose to have it
@@ -71,4 +70,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

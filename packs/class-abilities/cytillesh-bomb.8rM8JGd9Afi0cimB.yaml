@@ -65,7 +65,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>When the alchemist creates a bomb, he can infuse it with cytillesh
       extract. Cytillesh bombs deal 1d4 points of damage, plus 1d4 points of
@@ -86,4 +85,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

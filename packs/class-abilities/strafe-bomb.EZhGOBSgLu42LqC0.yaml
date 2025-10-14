@@ -90,7 +90,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can throw bombs that splash in a 40-foot line rather than
       affecting a radius. The line starts at the alchemist and extends away from
@@ -108,4 +107,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

@@ -21,7 +21,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>A penetrating charge is a bomb specifically designed to disable locks
       and similar mechanisms, though not other means of sealing a door, a
@@ -39,4 +38,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

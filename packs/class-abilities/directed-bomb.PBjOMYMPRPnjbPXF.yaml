@@ -49,7 +49,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can cause his bombs to splash in a 15-foot cone instead
       of a 5-foot-radius burst. The alchemist chooses the direction of the cone.
@@ -64,4 +63,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

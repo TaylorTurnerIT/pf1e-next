@@ -58,7 +58,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The alchemist can spend two uses of his daily bombs to create a special
       bomb that is manually detonated. When the bomb is created, the alchemist
@@ -77,4 +76,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat

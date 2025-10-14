@@ -78,7 +78,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>The effects of the smoke created by an alchemist's bomb can duplicate
       the effects of @UUID[Compendium.pf1.spells.kjke96zd1j1jz48z]{Stinking
@@ -95,4 +94,7 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
     - Does not stack
+  uses:
+    per: charges
+    source: bomb
 type: feat

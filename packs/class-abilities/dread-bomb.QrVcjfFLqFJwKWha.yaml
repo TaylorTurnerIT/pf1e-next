@@ -56,7 +56,6 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: <p>Link charges to <em>bomb</em> class feature</p>
     value: >-
       <p>Your anguish bombs are tainted with fear and dread. Creatures who take
       damage from your anguish bombs become frightened for 1d6 rounds. A target
@@ -72,4 +71,7 @@ system:
   tags:
     - Alchemist Discovery
     - Bomb Discovery
+  uses:
+    per: charges
+    source: bomb
 type: feat
