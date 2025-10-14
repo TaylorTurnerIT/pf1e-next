@@ -32,4 +32,7 @@ system:
   tags:
     - Ninja Trick
     - Rogue Talent
+  uses:
+    per: charges
+    source: kiPool
 type: feat

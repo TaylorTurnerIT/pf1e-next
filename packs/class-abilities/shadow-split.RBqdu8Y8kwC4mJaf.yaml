@@ -29,4 +29,7 @@ system:
   subType: classFeat
   tags:
     - Ninja Trick, Master
+  uses:
+    per: charges
+    source: kiPool
 type: feat
