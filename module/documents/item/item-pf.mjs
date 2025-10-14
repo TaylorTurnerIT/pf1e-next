@@ -184,8 +184,10 @@ export class ItemPF extends ItemBasePF {
    * @param {object} context - Context
    */
   async _chargePreUpdate(changed, context) {
-    // Make sure charges doesn't exceed max charges
     const uses = changed.system.uses;
+    if (!uses) return;
+
+    // Make sure charges doesn't exceed max charges
     if (uses?.value && this.isCharged) {
       const maxCharges = this.maxCharges;
       if (uses.value > maxCharges) uses.value = maxCharges;
@@ -197,6 +199,14 @@ export class ItemPF extends ItemBasePF {
         // Remove updating current item's inherited value
         delete changed.system.uses.value;
       }
+    }
+
+    // If source is added/modified, delete secondary data
+    if (uses.source?.length) {
+      uses["-=value"] = null;
+      uses["-=maxFormula"] = null;
+      uses["-=per"] = null;
+      uses["-=rechargeFormula"] = null;
     }
   }
 
@@ -1033,6 +1043,7 @@ export class ItemPF extends ItemBasePF {
    * @internal
    */
   prepareResources() {
+    const source = this.system.uses?.source;
     if (!this.system.uses?.source) {
       delete this.links?.charges;
       return;
@@ -1044,15 +1055,7 @@ export class ItemPF extends ItemBasePF {
     let resourceItem = this.links.charges;
     if (!resourceItem) {
       resourceItem = this.actor.system.resources[this.system.uses.source]?.item;
-
-      if (resourceItem) this.links.charges = resourceItem;
-    }
-    // Necessary in case an update slips in-between
-    else if (this.links.charges && this.links.charges.system.tag === this.system.uses.source) {
-      resourceItem = this.links.charges;
-    } else {
-      delete this.links.charges;
-      return;
+      this.links.charges = resourceItem;
     }
 
     if (resourceItem) {
@@ -1485,10 +1488,10 @@ export class ItemPF extends ItemBasePF {
    * Update this item's charges based on provided item.
    *
    * @internal
-   * @param {Item} item - Charge source
+   * @param {Item} source - Charge source
    */
-  _updateInheritedCharges(item) {
-    const iuses = item.system.uses;
+  _updateInheritedCharges(source) {
+    const iuses = source.system.uses;
     if (!iuses) return;
 
     const uses = this.system.uses;

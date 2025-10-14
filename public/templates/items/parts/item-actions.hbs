@@ -82,8 +82,8 @@
   {{else}}
     <input type="text" name="system.uses.source" placeholder="{{localize "PF1.ResourcePlaceholder"}}" value="{{system.uses.source}}">
   {{/with}}
-    <a class="item-selector" data-action="selectItem" data-charge-source="true" data-tooltip="PF1.ResourceTooltip"
-      data-name="system.uses.source" data-selected="{{@root.chargeSource.id}}" data-empty=true data-title="PF1.ChargeSource" {{disabled (not actor)}}>
+    <a class="item-selector" data-action="selectItem" data-category="charges" data-tooltip="PF1.ResourceTooltip"
+      data-name="system.uses.source" data-empty=true data-title="PF1.ChargeSource" {{disabled (not actor)}}>
       <i class="fa-solid fa-edit fa-fw" inert></i>
     </a>
   </div>

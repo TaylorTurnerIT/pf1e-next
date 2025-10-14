@@ -1199,6 +1199,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemActionToActions(itemData, updateData, { item, actor });
   _migrateItemChargeCost(itemData, updateData);
   _migrateItemLimitedUses(itemData, updateData);
+  _migrateItemUsesCleanup(itemData, updateData);
   _migrateItemWeight(itemData, updateData);
   _migrateItemHealth(itemData, updateData);
   _migrateContainerReduction(itemData, updateData);
@@ -2833,6 +2834,18 @@ function _migrateItemLimitedUses(itemData, updateData) {
       updateData["system.uses.per"] = "charges";
       updateData["system.uses.maxFormula"] = "1";
     }
+  }
+}
+
+function _migrateItemUsesCleanup(itemData, updateData) {
+  const uses = itemData.system?.uses;
+  if (!uses) return;
+
+  if (uses.source) {
+    updateData["system.uses.-=value"] = null;
+    updateData["system.uses.-=maxFormula"] = null;
+    updateData["system.uses.-=per"] = null;
+    updateData["system.uses.-=rechargeFormula"] = null;
   }
 }
 

@@ -3269,21 +3269,27 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
-    const { type, chargeSource, subType, kind, empty, selected, title, name } = target.dataset;
+    const { type, subType, kind, category, empty, title, name } = target.dataset;
+
+    const isAmmo = category === "ammo";
+    const isCharge = category === "charges";
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
-      if (chargeSource) {
+      if (subType && item.subType !== subType) return false;
+
+      if (isCharge) {
         if (!pf1.const.chargeSharingItems.has(item.type)) return false;
         if (!item.system.tag) return false; // Untagged items do not have resources
         if (!item.system.uses?.per) return false; // Doesn't have charge to link
         if (item.links.charges) return false; // Is inheriting charges
         if (item.system.tag === this.item.system.tag) return false;
       }
-      if (subType && item.subType !== subType) return false;
-      if (subType === "ammo" && kind) {
-        if (item.system.extraType !== kind) return false;
+
+      if (isAmmo) {
+        if (kind && item.system.extraType !== kind) return false;
       }
+
       return true;
     };
 
@@ -3297,13 +3303,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       actor: this.actor,
       empty: empty === "true" || empty !== "false",
       filterFunc: filter,
-      selected,
+      selected: foundry.utils.getProperty(this.item, name),
     };
 
     const item = await pf1.utils.dialog.getItem(options);
     if (item === null) return;
 
-    if (name === "system.uses.source") {
+    // Validate charge source linking
+    if (isCharge) {
       if (!item.actor.system.resources[item.system.tag]) return; // Not a valid resource
 
       if (item.system.tag === this.item.system.tag) {
@@ -3320,18 +3327,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         return;
       }
 
-      // Clear value, maxFormula and per from link target to avoid odd behaviour
-      this.item.update({
-        system: {
-          uses: {
-            "-=value": null,
-            "-=maxFormula": null,
-            "-=per": null,
-            "-=rechargeFormula": null,
-            source: item?.system?.tag ?? null,
-          },
-        },
-      });
+      // Link item tag instead of ID
+      this.item.update({ [name]: item?.system.tag ?? null });
       return;
     }
 

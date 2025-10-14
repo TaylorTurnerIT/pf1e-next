@@ -22,8 +22,8 @@
     {{#if @root.invalidDefaultAmmo}}
     <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.InvalidAmmoType"></i>
     {{/if}}
-    <a class="item-selector" data-action="selectItem" data-type="loot" data-sub-type="ammo" data-kind="{{@root.system.ammo.type}}"
-      data-name="system.ammo.default" data-selected="{{@root.defaultAmmo.id}}" data-empty=true data-title="PF1.Ammunition">
+    <a class="item-selector" data-action="selectItem" data-category="ammo" data-type="loot" data-sub-type="ammo" data-kind="{{@root.system.ammo.type}}"
+      data-name="system.ammo.default" data-empty=true data-title="PF1.Ammunition">
       <i class="fa-solid fa-edit fa-fw" inert></i>
     </a>
   </div>

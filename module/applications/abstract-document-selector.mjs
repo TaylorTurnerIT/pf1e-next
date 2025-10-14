@@ -62,11 +62,15 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     inputSelector: ".document-list-search input[type='search']",
   });
 
+  constructor(options) {
+    super(options);
+
+    this.#selected = options?.selected || "";
+  }
+
   /** @override */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
-
-    this.#selected = options.selected || "";
 
     return options;
   }
