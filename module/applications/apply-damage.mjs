@@ -146,12 +146,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static ADAMANTINE_THRESHOLD = /** @type {const} */ (20);
   static ADAMANTINE_ID = /** @type {const} */ ("adamantine");
 
-  /** @override */
-  _initializeApplicationOptions(options) {
-    options = super._initializeApplicationOptions(options);
+  constructor(options) {
+    super(options);
 
-    const isHealing = options.value < 0;
-    if (isHealing) options.value = -options.value;
+    this._initialize();
+  }
+
+  _initialize() {
+    const options = this.options;
 
     this.extraOptions = {
       action: options.action,
@@ -175,7 +177,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     Object.defineProperties(this, {
       isHealing: {
-        value: isHealing,
+        value: options.isHealing,
         writable: false,
       },
       asWounds: {
@@ -212,6 +214,14 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this._prepareInstances();
     this._evaluateAttack();
     this._prepareTargets();
+  }
+
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.isHealing = options.value < 0;
+    if (options.isHealing) options.value = -options.value;
 
     return options;
   }

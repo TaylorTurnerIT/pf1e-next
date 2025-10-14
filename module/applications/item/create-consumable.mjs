@@ -50,14 +50,14 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     },
   };
 
-  /** @override */
-  _initializeApplicationOptions(options = {}) {
-    options = super._initializeApplicationOptions(options);
+  constructor(options) {
+    super(options);
 
-    options.uniqueId = options.actor?.uuid.replaceAll(".", "-") ?? "actorless";
+    this._initialize();
+  }
 
-    if (options.document) options.uniqueId += "-" + options.document.uuid.replaceAll(".", "-");
-    else options.uniqueId += "-" + options.itemData._id + "-" + foundry.utils.randomID();
+  _initialize() {
+    const options = this.options;
 
     this.#document = options.document;
     this.#itemData = options.itemData;
@@ -66,6 +66,16 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this.sl = options.sl ?? 1;
     this.uses = options.uses ?? 50;
     this.identified = options.identified ?? true;
+  }
+
+  /** @override */
+  _initializeApplicationOptions(options = {}) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = options.actor?.uuid.replaceAll(".", "-") ?? "actorless";
+
+    if (options.document) options.uniqueId += "-" + options.document.uuid.replaceAll(".", "-");
+    else options.uniqueId += "-" + options.itemData._id + "-" + foundry.utils.randomID();
 
     return options;
   }

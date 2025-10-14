@@ -68,13 +68,6 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     this.#selected = options?.selected || "";
   }
 
-  /** @override */
-  _initializeApplicationOptions(options) {
-    options = super._initializeApplicationOptions(options);
-
-    return options;
-  }
-
   /** @type {foundry.abstract.Document[]} */
   get documents() {
     return this.options.documents ?? [];

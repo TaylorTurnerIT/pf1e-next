@@ -63,13 +63,11 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     },
   };
 
-  _initializeApplicationOptions(options) {
-    options = super._initializeApplicationOptions(options);
+  constructor(options) {
+    super(options);
 
     this.#selected = options.selected;
     this.#categories = options.categories;
-
-    return options;
   }
 
   /**
