@@ -32,8 +32,7 @@ system:
       - Alchemist
   description:
     instructions: >-
-      <p>Link charges to <em>bomb</em> class feature.</p><p>Roll exctract effect
-      for heal effect after using bombs throw action.</p>
+      <p>Roll extract effect for heal effect after using bombs throw action.</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it heal damage
       instead of dealing it. Creating a healing bomb requires the alchemist to
