@@ -24,6 +24,5 @@ system:
     - Alchemist Discovery
     - Bomb Discovery
   uses:
-    per: charges
     source: bomb
 type: feat

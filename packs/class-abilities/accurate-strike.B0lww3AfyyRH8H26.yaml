@@ -28,6 +28,5 @@ system:
     - Magus Arcana
   uses:
     autoDeductChargesCost: '2'
-    per: charges
     source: kiPool
 type: feat

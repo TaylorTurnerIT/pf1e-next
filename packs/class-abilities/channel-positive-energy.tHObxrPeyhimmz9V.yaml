@@ -78,6 +78,5 @@ system:
       pages: '61'
   subType: classFeat
   uses:
-    per: charges
     source: layOnHands
 type: feat

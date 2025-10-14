@@ -79,6 +79,5 @@ system:
       pages: '118'
   subType: classFeat
   uses:
-    per: charges
     source: touchOfCorruption
 type: feat

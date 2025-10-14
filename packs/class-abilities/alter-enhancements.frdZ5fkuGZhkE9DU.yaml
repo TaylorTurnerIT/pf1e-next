@@ -46,6 +46,5 @@ system:
   tags:
     - Arcanist Exploit, Greater
   uses:
-    per: charges
     source: arcaneReservoir
 type: feat

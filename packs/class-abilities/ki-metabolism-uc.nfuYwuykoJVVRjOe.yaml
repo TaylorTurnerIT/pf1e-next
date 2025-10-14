@@ -30,6 +30,5 @@ system:
       triggering condition, after which he awakens.</p>
   subType: classFeat
   uses:
-    per: charges
     source: kiPool
 type: feat

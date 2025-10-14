@@ -69,6 +69,5 @@ system:
     - Bomb Discovery
     - Does not stack
   uses:
-    per: charges
     source: bomb
 type: feat

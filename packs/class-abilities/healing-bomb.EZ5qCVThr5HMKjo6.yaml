@@ -31,8 +31,7 @@ system:
     classes:
       - Alchemist
   description:
-    instructions: >-
-      <p>Roll extract effect for heal effect after using bombs throw action.</p>
+    instructions: <p>Roll extract effect for heal effect after using bombs throw action.</p>
     value: >-
       <p>When the alchemist creates a bomb, he can choose to have it heal damage
       instead of dealing it. Creating a healing bomb requires the alchemist to
@@ -51,6 +50,5 @@ system:
     - Bomb Discovery
     - Does not stack
   uses:
-    per: charges
     source: bomb
 type: feat

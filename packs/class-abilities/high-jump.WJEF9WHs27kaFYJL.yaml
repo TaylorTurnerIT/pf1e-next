@@ -31,6 +31,5 @@ system:
       pages: '59'
   subType: classFeat
   uses:
-    per: charges
     source: kiPool
 type: feat

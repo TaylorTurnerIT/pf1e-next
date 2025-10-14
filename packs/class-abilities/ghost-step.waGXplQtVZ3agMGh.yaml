@@ -36,6 +36,5 @@ system:
     - Ninja Trick, Master
     - Rogue Talent, Advanced
   uses:
-    per: charges
     source: kiPool
 type: feat

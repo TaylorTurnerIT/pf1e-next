@@ -36,6 +36,5 @@ system:
       <p>A monk must be at least 7th level before selecting this ki power.</p>
   subType: classFeat
   uses:
-    per: charges
     source: kiPool
 type: feat

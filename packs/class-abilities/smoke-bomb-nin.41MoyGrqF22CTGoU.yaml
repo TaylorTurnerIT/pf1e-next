@@ -31,6 +31,5 @@ system:
   tags:
     - Ninja Trick
   uses:
-    per: charges
     source: kiPool
 type: feat

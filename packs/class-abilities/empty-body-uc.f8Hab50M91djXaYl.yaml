@@ -41,6 +41,5 @@ system:
   subType: classFeat
   uses:
     autoDeductChargesCost: '3'
-    per: charges
     source: kiPool
 type: feat

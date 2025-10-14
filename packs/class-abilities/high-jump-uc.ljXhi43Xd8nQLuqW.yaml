@@ -27,6 +27,5 @@ system:
       a +20 bonus on Acrobatics checks to jump for 1 round.</p>
   subType: classFeat
   uses:
-    per: charges
     source: kiPool
 type: feat

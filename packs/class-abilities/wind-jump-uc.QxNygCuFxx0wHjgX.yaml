@@ -35,6 +35,5 @@ system:
       before selecting this ki power.</p>
   subType: classFeat
   uses:
-    per: charges
     source: kiPool
 type: feat

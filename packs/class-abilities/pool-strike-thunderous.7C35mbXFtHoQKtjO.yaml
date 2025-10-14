@@ -22,6 +22,5 @@ system:
   tags:
     - Magus Arcana
   uses:
-    per: charges
     source: kiPool
 type: feat

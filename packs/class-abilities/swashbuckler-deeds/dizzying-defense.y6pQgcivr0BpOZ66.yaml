@@ -32,6 +32,5 @@ system:
   tags:
     - Swashbuckler Deed
   uses:
-    per: charges
     source: panache
 type: feat

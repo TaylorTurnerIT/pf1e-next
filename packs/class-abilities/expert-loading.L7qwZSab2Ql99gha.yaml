@@ -25,6 +25,5 @@ system:
   tags:
     - Gunslinger Deed
   uses:
-    per: charges
     source: grit
 type: feat

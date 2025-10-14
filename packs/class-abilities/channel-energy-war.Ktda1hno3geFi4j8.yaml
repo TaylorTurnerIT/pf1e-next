@@ -151,6 +151,5 @@ system:
       pages: '60'
   subType: classFeat
   uses:
-    per: charges
     source: fervor
 type: feat
