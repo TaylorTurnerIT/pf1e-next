@@ -25,4 +25,7 @@ system:
   subType: classFeat
   tags:
     - Arcanist Exploit
+  uses:
+    per: charges
+    source: arcaneReservoir
 type: feat
