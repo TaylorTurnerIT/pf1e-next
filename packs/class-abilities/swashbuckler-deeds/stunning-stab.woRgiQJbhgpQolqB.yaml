@@ -22,13 +22,10 @@ system:
         dc: '@10 + floor(@class.unlevel / 2) + @abilities.dex.mod'
         description: Fortitude negates
         type: fort
-      uses:
-        autoDeductChargesCost: '2'
   associations:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 19th level, when a swashbuckler hits a creature with a light or
       one-handed piercing melee weapon, she can spend 2 panache points to stun
@@ -42,4 +39,8 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    autoDeductChargesCost: '2'
+    per: charges
+    source: panache
 type: feat

@@ -18,7 +18,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 15th level, while wielding a light or one-handed piercing melee
       weapon in one hand, the swashbuckler can spend 1 panache point to take the
@@ -32,4 +31,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

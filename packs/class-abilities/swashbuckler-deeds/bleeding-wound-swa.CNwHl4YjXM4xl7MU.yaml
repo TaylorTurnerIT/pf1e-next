@@ -26,7 +26,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 11th level, when the swashbuckler hits a living creature with a
       light or one-handed piercing melee weapon attack, as a free action she can
@@ -42,4 +41,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

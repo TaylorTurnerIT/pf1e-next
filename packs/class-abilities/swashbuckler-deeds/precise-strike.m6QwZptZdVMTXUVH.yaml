@@ -41,7 +41,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 3rd level, while she has at least 1 panache point, a swashbuckler
       gains the ability to strike precisely with a light or one-handed piercing
@@ -66,4 +65,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

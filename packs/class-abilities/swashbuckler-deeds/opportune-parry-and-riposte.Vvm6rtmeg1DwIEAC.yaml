@@ -33,7 +33,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 1st level, when an opponent makes a melee attack against the
       swashbuckler, she can spend 1 panache point and expend a use of an attack
@@ -55,4 +54,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

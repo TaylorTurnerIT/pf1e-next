@@ -18,7 +18,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 1st level, a swashbuckler can spend 1 panache point when she makes
       an Acrobatics, Climb, Escape Artist, Fly, Ride, or Swim check to roll 1d6
@@ -33,4 +32,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

@@ -34,7 +34,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 3rd level, while the swashbuckler has at least 1 panache point, she
       can kip-up from prone as a move action without provoking an attack of
@@ -46,4 +45,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

@@ -25,7 +25,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 1st level, when an opponent attempts a melee attack against the
       swashbuckler, the swashbuckler can as an immediate action spend 1 panache
@@ -43,4 +42,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat

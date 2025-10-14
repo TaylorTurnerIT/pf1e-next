@@ -24,7 +24,6 @@ system:
     classes:
       - Swashbuckler
   description:
-    instructions: <p>Link charges to <em>Panache</em> class feature</p>
     value: >-
       <p>At 19th level, when the swashbuckler confirms a critical hit with a
       light or one-handed piercing melee weapon, in addition to the normal
@@ -39,4 +38,7 @@ system:
   subType: classFeat
   tags:
     - Swashbuckler Deed
+  uses:
+    per: charges
+    source: panache
 type: feat
