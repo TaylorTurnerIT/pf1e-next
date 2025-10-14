@@ -36,4 +36,7 @@ system:
 
       <p>A monk must be 8th level before selecting this power.</p>
   subType: classFeat
+  uses:
+    per: charges
+    source: kiPool
 type: feat

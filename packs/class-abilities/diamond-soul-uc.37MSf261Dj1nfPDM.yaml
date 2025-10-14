@@ -33,4 +33,8 @@ system:
 
       <p>A monk must be at least 12th level before selecting this ki power.</p>
   subType: classFeat
+  uses:
+    autoDeductChargesCost: '2'
+    per: charges
+    source: kiPool
 type: feat

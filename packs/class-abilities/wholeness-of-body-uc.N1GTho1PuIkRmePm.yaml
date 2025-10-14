@@ -37,4 +37,8 @@ system:
       By spending 2 points from his ki pool, he can heal an amount of damage
       equal to 1d8 + his monk level.</p>
   subType: classFeat
+  uses:
+    autoDeductChargesCost: '2'
+    per: charges
+    source: kiPool
 type: feat

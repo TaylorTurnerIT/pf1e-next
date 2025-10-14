@@ -29,4 +29,7 @@ system:
       action to grant himself a sudden burst of speed. This increases the monk’s
       base land speed by 30 feet for 1 minute.</p>
   subType: classFeat
+  uses:
+    per: charges
+    source: kiPool
 type: feat
