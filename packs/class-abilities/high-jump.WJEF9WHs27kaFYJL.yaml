@@ -14,7 +14,7 @@ system:
           type: action
       duration:
         units: inst
-      name: 'Ki Pool: +20 Bonus to Acrobatics'
+      name: Use
   associations:
     classes:
       - Monk
@@ -30,4 +30,7 @@ system:
     - id: PZO1110
       pages: '59'
   subType: classFeat
+  uses:
+    per: charges
+    source: kiPool
 type: feat

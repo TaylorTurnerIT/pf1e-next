@@ -26,8 +26,6 @@ system:
         units: personal
       target:
         value: Self
-      uses:
-        autoDeductChargesCost: '0'
   associations:
     classes:
       - Monk
@@ -40,4 +38,8 @@ system:
     - id: PZO1110
       pages: '59'
   subType: classFeat
+  uses:
+    autoDeductChargesCost: '2'
+    per: charges
+    source: kiPool
 type: feat

@@ -14,7 +14,7 @@ system:
           type: action
       duration:
         units: inst
-      name: 'Ki Pool: Dimension Door (self only)'
+      name: Use
       range:
         units: ft
         value: 400 + (@class.level * 40)
@@ -35,4 +35,8 @@ system:
     - id: PZO1110
       pages: '59'
   subType: classFeat
+  uses:
+    autoDeductChargesCost: '2'
+    per: charges
+    source: kiPool
 type: feat
