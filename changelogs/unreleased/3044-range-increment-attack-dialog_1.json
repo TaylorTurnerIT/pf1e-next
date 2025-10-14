@@ -1,0 +1,5 @@
+{
+  "message": "Added range increment adjustment in action dialog when appropriate.",
+  "type": "Changelog",
+  "issue": "3044"
+}

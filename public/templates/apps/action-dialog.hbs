@@ -38,6 +38,20 @@
   </div>
   {{/if}}
 
+  {{#if (gt maxIncrement 1)}}
+    <div class="form-group range-increment">
+      <label>{{localize "PF1.RangeIncrement"}}</label>
+      <div class="form-fields">
+        <i class="ra ra-archer ra-fw" inert></i>
+        <input class="attribute" type="range" name="rangeIncrement" value="{{attributes.rangeIncrement}}"
+               min="0" max="{{maxIncrement}}" step="1"/>
+        <span class="range-value">{{attributes.rangeIncrement}}</span>
+        <label>{{localize "PF1.Penalty"}}</label>
+        <input class="attribute" type="number" name="rangePenalty" placeholder="{{rangePenaltyPlaceholder}}" value="{{rangePenalty}}" min="0" step="1"/>
+      </div>
+    </div>
+  {{/if}}
+
   {{!-- Flags --}}
   {{#if hasFlags}}
   <h5>{{localize "PF1.Misc"}}</h5>

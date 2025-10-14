@@ -206,6 +206,9 @@ export class ActionUse {
     formData.highGround ??= useOptions.highGround;
     formData.charge ??= useOptions.charge;
     formData.skipAttacks ??= useOptions.skipAttacks;
+    formData.rangeIncrement ??= useOptions.rangeIncrement ?? 0;
+    formData.rangeIncrementPenalty ??= useOptions.rangeIncrementPenalty ?? -2;
+    formData.rangePenalty ??= formData.rangeIncrement * formData.rangeIncrementPenalty;
 
     formData.fullAttack ??= true;
 
@@ -221,6 +224,11 @@ export class ActionUse {
 
     if (formData.rollMode) this.shared.rollMode = formData.rollMode;
     if (formData.skipAttacks) this.shared.skipAttacks = formData.skipAttacks;
+
+    // Range Penalty, if any
+    if (formData.rangePenalty < 0 && this.action.isRanged) {
+      this.shared.attackBonus.push(`${formData.rangePenalty}[${game.i18n.localize("PF1.RangePenalty")}]`);
+    }
 
     // Point-Blank Shot
     if (formData["point-blank-shot"]) {

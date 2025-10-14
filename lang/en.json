@@ -2566,6 +2566,8 @@
     "MeleeWeapon": "Melee Weapon",
     "MeleeSpell": "Melee Spell",
     "Ranged": "Ranged",
+    "RangeIncrement": "Range Increment",
+    "RangePenalty": "Range Penalty",
     "RangedWeapon": "Ranged Weapon",
     "RangedSpell": "Ranged Spell",
     "WeaponDamage": "Weapon Damage",

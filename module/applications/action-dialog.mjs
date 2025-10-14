@@ -197,6 +197,32 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     let damageMult = this.damageMult;
     if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
 
+    let rangeIncrement = useOptions.rangeIncrement ?? 0;
+    const rangeIncrementPenalty = useOptions.rangeIncrementPenalty ?? -2;
+
+    // Calculate distance between the actor and the first target, if any exists
+    const target = game.user.targets.first();
+
+    if (!useOptions.rangeIncrement && action.range.maxIncrements > 1 && target) {
+      const targetPos = target.getOccupiedCells();
+      const tokenPos = this.shared.token.object.getOccupiedCells();
+
+      let distance = 0;
+      // Find the shortest path between the token and the target
+      for (const sPos of tokenPos) {
+        for (const tPos of targetPos) {
+          const d = canvas.grid.measurePath([sPos, tPos]).distance;
+
+          if (d < distance || distance === 0) distance = d;
+        }
+      }
+
+      const increment = action.getRange({ type: "single", rollData: shared.rollData });
+      if (increment > 0) {
+        rangeIncrement = Math.min(Math.floor(distance / increment), action.range.maxIncrements || 0);
+      }
+    }
+
     Object.assign(this.attributes, {
       d20: this.rollData.d20 ?? "",
       "attack-bonus": "",
@@ -208,6 +234,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       "measure-template-count": shared.templateCount,
       held: useOptions.held || this.rollData.action?.held || this.rollData.item?.held || "1h",
       skipAttacks: 0,
+      rangeIncrement,
+      rangeIncrementPenalty,
+      rangePenalty: rangeIncrement * rangeIncrementPenalty,
     });
 
     for (const conditional of action.conditionals) {
@@ -281,6 +310,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       conditionals: this.conditionals,
       usesAmmo: !!this.action.ammo.type,
       ammo: this.ammoUsage,
+      rangePenalty: this.attributes.rangePenalty,
+      rangePenaltyPlaceholder: this.attributes.rangeIncrement * this.attributes.rangeIncrementPenalty,
+      maxIncrement: this.rollData.action?.range.maxIncrements || 0,
     };
 
     return context;
