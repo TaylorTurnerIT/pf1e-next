@@ -46,6 +46,9 @@ system:
       effect that specifically works with the lay on hands paladin class
       feature. For example, the Extra Lay On Hands feat grants an antipaladin 2
       additional uses of the touch of corruption class feature.</p>
+  sources:
+    - id: PZO1115
+      pages: '118'
   subType: classFeat
   tag: touchOfCorruption
   uses:

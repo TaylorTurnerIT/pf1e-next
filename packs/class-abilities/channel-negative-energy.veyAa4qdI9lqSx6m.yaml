@@ -66,10 +66,6 @@ system:
     classes:
       - Antipaladin
   description:
-    instructions: >-
-      <p>Link this class feat to
-      @UUID[Compendium.pf1.class-abilities.Item.aabyB4FV9OH7hcYZ]{touch of
-      corruption} charges.</p>
     value: >-
       <p>When an antipaladin reaches 4th level, he gains the supernatural
       ability to
@@ -78,5 +74,11 @@ system:
       his touch of corruption ability. An antipaladin uses his level as his
       effective cleric level when channeling negative energy. This is a
       Charisma-based ability.</p>
+  sources:
+    - id: PZO1115
+      pages: '118'
   subType: classFeat
+  uses:
+    per: charges
+    source: touchOfCorruption
 type: feat
