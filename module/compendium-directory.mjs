@@ -27,8 +27,8 @@ function onOpenCompendiumBrowser(event, target) {
  * @param {HTMLElement} html
  * @param {object} options
  */
-Hooks.on("renderCompendiumDirectory", async (app, html) => {
-  if (html.querySelector("section.pf1.action-buttons")) return; // Avoid duplicating the buttons
+Hooks.on("renderCompendiumDirectory", async (app, html, context, options) => {
+  if (!options.isFirstRender) return;
 
   const element = document.createElement("section");
   element.classList.add("pf1", "action-buttons");
