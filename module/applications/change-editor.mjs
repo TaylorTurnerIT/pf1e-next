@@ -300,6 +300,15 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return super.render(options, _options);
   }
 
+  /** @override */
+  _canRender(options) {
+    if (options.renderContext === "updateItem") {
+      // Block render if the item was updated but not any changes
+      if (options.renderData?.system?.changes === undefined) return false;
+    }
+    return super._canRender(options);
+  }
+
   /**
    * Attach event listeners to the rendered application form.
    *
@@ -381,16 +390,17 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Update the object with the new change data from the form.
    *
+   * @private
    * @this {ChangeEditor}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @returns {Promise<void>}
-   * @private
    */
   static _onSubmit(event, form, formData) {
     formData = formData.object;
     const updateData = foundry.utils.expandObject(formData).change;
+
     this.change.update(updateData);
   }
 }
