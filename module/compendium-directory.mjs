@@ -9,14 +9,15 @@ const buttons = {
 };
 
 /**
- * @param {Event} event - Triggering event
+ * @param {PointerEvent} event - Triggering event
+ * @param {HTMLElement} target - Button
  */
-function compendiumButtonClick(event) {
+function onOpenCompendiumBrowser(event, target) {
   event.preventDefault();
 
-  const type = event.target.dataset.category;
+  const { category } = target.dataset;
 
-  pf1.applications.compendiums[type].render({ force: true, focus: true });
+  pf1.applications.compendiums[category].render({ force: true, focus: true });
 }
 
 /**
@@ -33,9 +34,6 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
   element.classList.add("pf1", "action-buttons");
   html.append(element);
 
-  const ac = new AbortController();
-  app.addEventListener("render", () => ac.abort(), { once: true, signal: ac.signal }); // Kill old listeners on render
-
   for (const [category, info] of Object.entries(buttons)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -44,8 +42,12 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
     button.textContent = game.i18n.localize(info.label);
     if (info.wide) button.classList.add("colspan-2");
     element.append(button);
-    button.addEventListener("click", compendiumButtonClick, { signal: ac.signal });
+    button.dataset.action = "pf1-compendium-browser";
   }
+
+  Object.assign(app.options.actions, {
+    "pf1-compendium-browser": onOpenCompendiumBrowser,
+  });
 });
 
 // Add compendium sidebar context options
