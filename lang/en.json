@@ -2920,6 +2920,7 @@
     "AlwaysUsable": "Always Usable",
     "ChargeSource": "Charge Source",
     "ChargeSourceHint": "A linked item that provides charges to this item. If present, the source will manage everything about this item's uses except for the charge cost formula.",
+    "Inherited": "Inherited",
     "MaximumUsesFormula": "Maximum Uses Formula",
     "RechargeFormula": "Recharge Formula",
     "RechargeFormulaHint": "Recharging sets the current charges to result of the formula. For relative recharging, use the current charge value <code>@item.uses.value</code> as part of the formula.",

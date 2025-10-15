@@ -63,12 +63,16 @@
       {{/if}}
     {{/if}}
     <select name="system.uses.per" {{disabled isChargeLinked}}>
+      {{#if (and (not actor) isChargeLinked)}}
+      <option>{{localize "PF1.Inherited"}}</option>
+      {{else}}
       <option value="">{{localize "PF1.Unlimited"}}</option>
       {{selectOptions limitedUsePeriods selected=system.uses.per}}
+      {{/if}}
     </select>
   </div>
 </div>
-{{#if isCharged}}
+{{#if (or isCharged isChargeLinked)}}
 <div class="form-group uses-source" data-tooltip="PF1.ChargeSourceHint">
   <label>{{localize "PF1.ChargeSource"}}</label>
   <div class="form-fields item-link" {{#if chargeSource}}data-context-action="openDocument" data-item-id="{{chargeSource.id}}"{{/if}}>
