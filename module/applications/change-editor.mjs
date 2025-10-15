@@ -6,6 +6,11 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @since PF1 v10
  */
 export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "change-editor-{id}",
@@ -320,6 +325,13 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolvers.resolve(this.change);
+  }
+
   /**
    * Override document ID/UUID handling and redirect them to the Change
    *
@@ -345,7 +357,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @param {object} options - Application options
    * @param {ItemChange} options.change - Change to modify
    * @param {object} oldOptions - Deprecated application options
-   * @returns {Promise<void|ChangeEditor>} - Promise that resolves when the app is closed. Returns application instance if no new instance was created.
+   * @returns {Promise<void>} - Promise that resolves when the app is closed.
    */
   static async wait(options) {
     const old = Object.values(foundry.applications.instances).find(
@@ -354,15 +366,14 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     if (old) {
       old.render({ focus: true, force: true });
-      return old;
+      return old.promise;
     }
 
-    return new Promise((resolve) => {
-      options.document ??= options.change.document;
-      const app = new this(options);
-      app.resolve = resolve;
-      app.render({ focus: true, force: true });
-    });
+    options.document ??= options.change.document;
+
+    const app = new this(options);
+    app.render({ focus: true, force: true });
+    return app.promise;
   }
 
   /* -------------------------------------------- */
