@@ -1,45 +1,46 @@
-export class CurrencyTransfer extends FormApplication {
+const { api } = foundry.applications;
+
+export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.ApplicationV2) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   constructor(source = {}, dest = {}, options = {}) {
     super(options);
+
+    if (!dest.actor && !dest.container) throw new Error("No destination actor or container");
+
     source.mount ??= {};
     dest.amount ??= {};
     source.alt ??= false;
     dest.alt ??= false;
 
-    if (source.actor) {
-      if (typeof source.actor === "string") source.actor = game.actors.get(source.actor);
-      if (source.actor.type == "npc") source.alt = false;
-    }
     if (source.container) {
       source.alt = false;
-      if (typeof source.container === "string")
-        source.container = source.actor ? source.actor.items.get(source.container) : game.items.get(source.container);
-    }
-    if (dest.actor) {
-      if (typeof dest.actor === "string") dest.actor = game.actors.get(dest.actor);
-      if (dest.actor.type == "npc") dest.alt = false;
-      else if (dest.actor === source.actor && !source.container && !dest.container) dest.alt = !source.alt;
-    }
-    if (dest.container && typeof dest.container === "string") {
-      dest.container = dest.actor ? dest.actor.items.get(dest.container) : game.items.get(dest.container);
-    }
 
-    // Currency checks
-    if (source.container) {
-      source.amount = foundry.utils.mergeObject(source.container.system.currency, source.amount ?? {});
+      if (typeof source.container === "string") {
+        source.container = source.actor.allItems.find((i) => i.id === source.container);
+      }
+
+      source.amount = foundry.utils.mergeObject(source.container.system.currency, source.amount ?? {}, {
+        inplace: false,
+      });
     } else if (source.actor) {
       source.amount = foundry.utils.mergeObject(
         source.alt ? source.actor.system.altCurrency : source.actor.system.currency,
-        source.amount ?? {}
+        source.amount ?? {},
+        { inplace: false }
       );
-    } else if (game.user.isGM) {
-      source.amount = foundry.utils.mergeObject({ pp: "∞", gp: "∞", sp: "∞", cp: "∞" }, source.amount ?? {});
-    } else {
-      ui.notification.warning("Cannot use Infinite currency transfer as non-gm.");
-      return;
     }
 
-    if (!dest.actor && !dest.container) return;
+    if (dest.container) {
+      dest.alt = false;
+
+      if (typeof dest.container === "string") {
+        dest.container = dest.actor.allItems.find((i) => i.id === dest.container);
+      }
+    }
 
     this.source = source;
     this.dest = dest;
@@ -68,121 +69,186 @@ export class CurrencyTransfer extends FormApplication {
     return title;
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["pf1", "currency-transfer"],
-      template: "systems/pf1/templates/apps/currency-transfer.hbs",
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "currency-transfer-{id}",
+    classes: ["pf1-v2", "currency-transfer", "standard-form"],
+    window: {
+      icon: "fa-solid fa-receipt",
+    },
+    position: {
       width: 380,
-      height: 235,
-    });
+    },
+    form: {
+      handler: this._onCommit,
+    },
+    actions: {
+      sendNone: this._onSendNone,
+      sendAll: this._onSendAll,
+    },
+  };
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    return options;
   }
 
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/currency-transfer.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
+
+  static #order;
   /**
    * Order of coin types, descending in value
    *
    * @type {CoinType[]}
    */
   static get order() {
-    return ["pp", "gp", "sp", "cp"]; // Object conversion ordering cannot be trusted in js
+    if (!this.#order) {
+      const rates = Object.entries(pf1.config.currency.rate);
+      if (!(pf1.config.currency.base in pf1.config.currency.rate)) {
+        rates.push([pf1.config.currency.base, 1]);
+      }
+      rates.sort((a, b) => b[1] - a[1]);
+
+      this.#order = rates.map(([c]) => c);
+    }
+    return this.#order;
   }
 
-  activateListeners(html) {
-    html.find("button.cur-range").click(this._curRange.bind(this));
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
 
-    html.find("input").on("input", this._calcTotal.bind(this));
-    $(html.find("input")[0]).trigger("input");
+    switch (partId) {
+      case "form": {
+        const { standard } = pf1.config.currency;
+
+        context.source = this.source;
+        context.dest = this.dest;
+        context.options = this.options;
+        context.title = this.title;
+        const currency = {};
+        for (const c of this.constructor.order) {
+          currency[c] = {
+            label: game.i18n.localize(`PF1.Currency.Full.${c}`),
+            source: this.source.amount[c] ?? 0,
+            dest: this.dest.amount[c] ?? 0,
+          };
+        }
+
+        context.total = {
+          source: Number.isFinite(this.source.amount[standard]) ? pf1.utils.currency.merge(this.source.amount) : "∞",
+          dest: pf1.utils.currency.merge(this.dest.amount, "gp"),
+        };
+
+        context.currency = currency;
+
+        context.labels = {
+          baseline: `PF1.Currency.Inline.${standard}`,
+        };
+
+        break;
+      }
+      case "footer":
+        context.buttons = [
+          {
+            default: true,
+            type: "submit",
+            icon: "fa-solid fa-floppy-disk",
+            label: "PF1.Application.CurrencyTransfer.Send",
+          },
+        ];
+        break;
+    }
+
+    return context;
   }
 
-  _updateObject(event, formData) {
-    this.dest.amount = {
-      pp: formData.pp ?? 0,
-      gp: formData.gp ?? 0,
-      sp: formData.sp ?? 0,
-      cp: formData.cp ?? 0,
-    };
+  /**
+   * Commit Send
+   *
+   * @protected
+   * @this {CurrencyTransfer}
+   * @param {SubmitEvent} event
+   * @param {HTMLFormElement} form
+   * @param {foundry.applications.ux.FormDataExtended} formData
+   */
+  static _onCommit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+
+    const transferAmount = {};
+    for (const c of this.constructor.order) {
+      transferAmount[c] = formData[c] ?? 0;
+    }
+
+    const total = pf1.utils.currency.merge(transferAmount);
+    if (!Number.isFinite(total) || total <= 0) {
+      console.debug("PF1 | Currency transfer canceled");
+      this.close();
+    }
+
+    this.#resolvers.resolve(foundry.utils.deepClone(transferAmount));
+
     this.constructor.transfer(
       this.source.container ?? this.source.actor,
       this.dest.container ?? this.dest.actor,
-      this.dest.amount,
+      transferAmount,
       this.source.alt,
       this.dest.alt,
       2
     );
-  }
 
-  getData(_options = {}) {
-    return {
-      source: this.source,
-      dest: this.dest,
-      options: this.options,
-      title: this.title,
-      total:
-        this.source.amount.gp === "∞"
-          ? "∞"
-          : this.constructor.order.reduce((acc, c, idx) => acc + this.source.amount[c] * 10 ** (1 - idx), 0),
-    };
-  }
-
-  _curRange(ev) {
-    ev.preventDefault();
-    const button = ev.target.closest("button");
-    const formField = button.closest(".form-fields");
-    const min = button.classList.contains("down");
-    const input = formField.querySelector("input");
-
-    if (min) input.value = "";
-    else input.value = formField.querySelector("span").textContent;
-    $(input).trigger("input");
-  }
-
-  _calcTotal(ev) {
-    const form = ev.target.closest(".currency-transfer");
-    const amounts = Object.fromEntries(
-      [...form.querySelectorAll("input")].map((o) => [o.name, parseInt(o.value || 0)])
-    );
-    const value = this.constructor.order.reduce((acc, c, idx) => acc + amounts[c] * 10 ** (1 - idx), 0);
-
-    form.querySelector(".currency-total .form-fields label").textContent = pf1.utils.limitPrecision(value, 2) + " gp";
-  }
-
-  static _failed(i18nKey) {
-    return void ui.notifications.error(
-      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey)
-    );
+    this.close();
   }
 
   /**
-   * @deprecated
-   * @param docDestId
-   * @param event
+   * Send All
+   *
+   * @protected
+   * @this {CurrencyTransfer}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  static async _directoryDrop(docDestId, event) {
-    event.preventDefault();
+  static _onSendAll(event, target) {
+    const { currency } = target.dataset;
 
-    // try to extract the data
-    const data = CONFIG.ux.TextEditor.getDragEventData(event);
-    if (data.type !== pf1.const.dragTypes.currency) return;
+    this.dest.amount[currency] = this.source.amount[currency] ?? 0;
 
-    const elem = event.currentTarget;
-    const tab = elem.closest("[data-tab]").dataset.tab;
+    this.render({ parts: ["form"] });
+  }
 
-    let destDoc;
-    if (tab === "items") destDoc = game.items.get(docDestId);
-    else if (tab === "actors") destDoc = game.actors.get(docDestId);
-    if (!destDoc) throw new Error("Could not find target actor or item!");
+  /**
+   * Send None
+   *
+   * @protected
+   * @this {CurrencyTransfer}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onSendNone(event, target) {
+    const { currency } = target.dataset;
 
-    const sourceActor = await fromUuid(data.actorUuid || "");
+    this.dest.amount[currency] = 0;
 
-    if (data.currency && sourceActor) {
-      return new CurrencyTransfer(
-        { actor: sourceActor, container: data.containerId, alt: data.alt },
-        {
-          actor: destDoc?.actor ?? destDoc,
-          container: destDoc.system.type === "container" ? destDoc.id : null,
-          amount: Object.fromEntries([[data.currency, parseInt(data.amount)]]),
-        }
-      ).render(true);
-    }
+    this.render({ parts: ["form"] });
+  }
+
+  /**
+   * Error message handler
+   *
+   * @param {string} i18nKey
+   */
+  static _onFail(i18nKey) {
+    return void ui.notifications.error(
+      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey)
+    );
   }
 
   /**
@@ -200,7 +266,7 @@ export class CurrencyTransfer extends FormApplication {
     const sourceActor = await fromUuid(dropData.actorUuid || "");
     if (!sourceActor) return;
 
-    return new CurrencyTransfer(
+    return this.wait(
       {
         actor: sourceActor,
         container: dropData.containerId,
@@ -213,7 +279,7 @@ export class CurrencyTransfer extends FormApplication {
           [dropData.currency]: parseInt(dropData.amount),
         },
       }
-    ).render(true);
+    );
   }
 
   /**
@@ -230,12 +296,12 @@ export class CurrencyTransfer extends FormApplication {
   static async transfer(sourceDoc, destDoc, amount, sourceAlt = false, destAlt = false, allowConversion = false) {
     if ((!sourceDoc && !game.user.isGM) || !destDoc || !amount) return false;
 
-    if (typeof amount !== "object") amount = { gp: parseInt(amount) };
+    if (typeof amount !== "object") amount = { [pf1.config.currency.standard]: parseInt(amount) };
 
     for (const c of this.order) amount[c] ??= 0;
 
     if (!Object.values(amount).some((a) => a > 0))
-      return (this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false);
+      return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     let sourceCurrency = foundry.utils.deepClone(
       sourceAlt ? sourceDoc?.system.altCurrency : sourceDoc?.system.currency
@@ -244,10 +310,10 @@ export class CurrencyTransfer extends FormApplication {
     if ((!sourceCurrency && !game.user.isGM) || !destCurrency) return false;
     const originalSource = Object.assign(Object.fromEntries(this.order.map((o) => [o, Infinity])), sourceCurrency);
 
-    const totalAmount = this.order.reduce((acc, c, idx) => acc + amount[c] * 10 ** (1 - idx), 0);
-    const totalSource = this.order.reduce((acc, c, idx) => acc + sourceCurrency[c] * 10 ** (1 - idx), 0);
+    const totalAmount = pf1.utils.currency.merge(amount);
+    const totalSource = pf1.utils.currency.merge(sourceCurrency);
 
-    if (totalAmount > totalSource) return (this._failed("PF1.Application.CurrencyTransfer.Insufficient"), false);
+    if (totalAmount > totalSource) return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     if (sourceCurrency) {
       this.order.some((a) => {
@@ -264,7 +330,7 @@ export class CurrencyTransfer extends FormApplication {
     if (!amount || Object.values(sourceCurrency).some((c) => c < 0)) return false;
 
     if (!sourceDoc.isOwner || !destDoc.isOwner) {
-      if (!game.users.activeGM) return (this._failed("PF1.Application.CurrencyTransfer.GMRequired"), false);
+      if (!game.users.activeGM) return void this._onFail("PF1.Application.CurrencyTransfer.GMRequired");
 
       game.socket.emit("system.pf1", {
         eventType: "currencyTransfer",
@@ -296,7 +362,7 @@ export class CurrencyTransfer extends FormApplication {
   }
 
   /**
-   * Convert totalAmount to a currency object containing
+   * Convert totalAmount to object
    *
    * @param {object} limit currency object containing max number of coins. Falsey values will assume infinity
    * @param {number|object} totalAmount currency as gold pieces. If provided as a currency object, will convert to gold
@@ -304,18 +370,19 @@ export class CurrencyTransfer extends FormApplication {
    */
   static convert(limit, totalAmount) {
     if (limit) {
-      limit = Object.assign({}, limit);
+      limit = foundry.utils.deepClone(limit);
     } else {
       limit = Object.fromEntries(this.order.map((o) => [o, Infinity]));
     }
 
-    if (typeof totalAmount !== "number")
-      totalAmount = this.order.reduce((acc, cur, idx) => acc + totalAmount?.[cur] * 10 ** (1 - idx));
+    if (typeof totalAmount !== "number") {
+      totalAmount = pf1.utils.currency.merge(totalAmount);
+    }
 
     if (!totalAmount) return false;
 
     const amount = {};
-    // BUG: Ignores currency conversion rates
+
     totalAmount =
       // eslint-disable-next-line unicorn/no-array-reduce
       this.order.reduce((acc, cur, idx) => {
@@ -329,5 +396,43 @@ export class CurrencyTransfer extends FormApplication {
     if (totalAmount < 0) return false;
 
     return amount;
+  }
+
+  /**
+   * Initialize transfer and wait for it to finish
+   *
+   * @param source
+   * @param dest
+   * @param options
+   * @returns {Promise<void>}
+   */
+  static wait(source, dest, options) {
+    const app = new this(source, dest, options);
+    app.render(true);
+    return app.promise;
+  }
+
+  /**
+   * @override
+   * @param {object} config
+   * @param {Event} event
+   */
+  _onChangeForm(config, event) {
+    super._onChangeForm(config, event);
+
+    const target = event.target;
+
+    if (target instanceof HTMLInputElement) {
+      const c = target.name;
+      this.dest.amount[c] = target.valueAsNumber;
+      this.render({ parts: ["form"] });
+    }
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolvers.resolve(null);
   }
 }

@@ -1,75 +1,27 @@
-<form class="currency-transfer" data-tooltip-class="pf1" autocomplete="off">
+<section data-tooltip-class="pf1">
+  {{#each currency}}
   <div class="form-group">
-    <label>{{localize "PF1.Currency.Full.pp"}}</label>
+    <label>{{label}}</label>
     <div class="form-fields">
-      <button class="cur-range down" type="button" data-tooltip="PF1.None" tabindex="-1">
+      <button class="cur-range down" data-action="sendNone" data-currency="{{@key}}" type="button" data-tooltip="PF1.None" tabindex="-1">
         <i class="fa-solid fa-arrow-alt-circle-down" inert></i>
       </button>
-      <input type="number" name="pp" placeholder="0" value="{{dest.amount.pp}}" step="1">
+      <input class="dest-currency" type="number" name="{{@key}}" placeholder="0" value="{{dest}}" step="1" min="0" max="{{source}}">
       <label>/</label>
-      <span class="text-box readonly">{{source.amount.pp}}</span>
-      <button class="cur-range up" type="button" data-tooltip="PF1.All" tabindex="-1">
+      <span class="text-box readonly source-currency">{{source}}</span>
+      <button class="cur-range up" data-action="sendAll" data-currency="{{@key}}" type="button" data-tooltip="PF1.All" tabindex="-1">
         <i class="fa-solid fa-arrow-alt-circle-up" inert></i>
       </button>
     </div>
   </div>
-
-  <div class="form-group">
-    <label>{{localize "PF1.Currency.Full.gp"}}</label>
-    <div class="form-fields">
-      <button class="cur-range down" type="button" data-tooltip="PF1.None" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-down" inert></i>
-      </button>
-      <input type="number" name="gp" placeholder="0" value="{{dest.amount.gp}}" step="1">
-      <label>/</label>
-      <span class="text-box readonly">{{source.amount.gp}}</span>
-      <button class="cur-range up" type="button" data-tooltip="PF1.All" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-up" inert></i>
-      </button>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label>{{localize "PF1.Currency.Full.sp"}}</label>
-    <div class="form-fields">
-      <button class="cur-range down" type="button" data-tooltip="PF1.None" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-down" inert></i>
-      </button>
-      <input type="number" name="sp" placeholder="0" value="{{dest.amount.sp}}" step="1">
-      <label>/</label>
-      <span class="text-box readonly">{{source.amount.sp}}</span>
-      <button class="cur-range up" type="button" data-tooltip="PF1.All" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-up" inert></i>
-      </button>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label>{{localize "PF1.Currency.Full.cp"}}</label>
-    <div class="form-fields">
-      <button class="cur-range down" type="button" data-tooltip="PF1.None" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-down" inert></i>
-      </button>
-      <input type="number" name="cp" placeholder="0" value="{{dest.amount.cp}}" step="1">
-      <label>/</label>
-      <span class="text-box readonly">{{source.amount.cp}}</span>
-      <button class="cur-range up" type="button" data-tooltip="PF1.All" tabindex="-1">
-        <i class="fa-solid fa-arrow-alt-circle-up" inert></i>
-      </button>
-    </div>
-  </div>
+  {{/each}}
 
   <div class="form-group currency-total">
     <label>{{localize "PF1.Total"}}</label>
     <div class="form-fields">
-      <label></label>
+      <label>{{total.dest}}</label>
       <label>/</label>
-      <label>{{localize "PF1.Currency.Inline.gp" value=total}}</label>
+      <label>{{localize labels.baseline value=total.source}}</label>
     </div>
   </div>
-
-  <button type="submit" class="submit">
-    <i class="fa-solid fa-floppy-disk" inert></i>
-    {{localize "PF1.Application.CurrencyTransfer.Send"}}
-  </button>
-</form>
+</section>

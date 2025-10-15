@@ -1,4 +1,3 @@
-import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
@@ -4706,10 +4705,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const { currency, amount, containerId, alt } = data;
 
-    return new CurrencyTransfer(
+    return pf1.applications.CurrencyTransfer.wait(
       { actor: sourceActor, container: containerId, alt },
       { actor: this.actor, amount: Object.fromEntries([[currency, parseInt(amount)]]) }
-    ).render(true);
+    );
   }
 
   /**

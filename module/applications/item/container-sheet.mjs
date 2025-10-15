@@ -1,5 +1,4 @@
 import { ItemSheetPF } from "./item-sheet.mjs";
-import { CurrencyTransfer } from "@app/currency-transfer.mjs";
 
 export class ItemSheetPF_Container extends ItemSheetPF {
   #searchFilter;
@@ -596,14 +595,14 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   async _onDropCurrency(event, data) {
     const sourceActor = await fromUuid(data.actorUuid || "");
 
-    return new CurrencyTransfer(
+    return pf1.applications.CurrencyTransfer.wait(
       { actor: sourceActor, container: data.containerId, alt: data.alt },
       {
         actor: this.actor,
-        container: this.item.id,
+        container: this.item,
         amount: Object.fromEntries([[data.currency, parseInt(data.amount)]]),
       }
-    ).render(true);
+    );
   }
 
   /**

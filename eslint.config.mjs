@@ -44,7 +44,6 @@ export default [
   {
     languageOptions: {
       globals: {
-        ...globals.jquery,
         ...globals.browser,
         Collection: "readonly",
         Hooks: "readonly",
