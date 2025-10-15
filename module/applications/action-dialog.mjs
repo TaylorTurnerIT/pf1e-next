@@ -197,13 +197,16 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     let damageMult = this.damageMult;
     if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
 
-    let rangeIncrement = useOptions.rangeIncrement ?? 0;
-    const rangeIncrementPenalty = useOptions.rangeIncrementPenalty ?? -2;
-
     // Calculate distance between the actor and the first target, if any exists
     const target = game.user.targets.first();
 
-    if (!useOptions.rangeIncrement && action.range.maxIncrements > 1 && target) {
+    let rangeIncrement = Math.max(1, useOptions.rangeIncrement ?? 1);
+    const rangeIncrementPenalty = useOptions.rangeIncrementPenalty
+      ? Math.abs(useOptions.rangeIncrementPenalty ?? 2)
+      : undefined;
+
+    const maxIncrement = action.range.maxIncrements || 1;
+    if (!useOptions.rangeIncrement && maxIncrement > 1 && target) {
       const targetPos = target.getOccupiedCells();
       const tokenPos = this.shared.token.object.getOccupiedCells();
 
@@ -214,12 +217,13 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           const d = canvas.grid.measurePath([sPos, tPos]).distance;
 
           if (d < distance || distance === 0) distance = d;
+          if (distance < 0) break;
         }
       }
 
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
-        rangeIncrement = Math.min(Math.floor(distance / increment), action.range.maxIncrements || 0);
+        rangeIncrement = Math.min(Math.floor(distance / increment), maxIncrement);
       }
     }
 
@@ -236,7 +240,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       skipAttacks: 0,
       rangeIncrement,
       rangeIncrementPenalty,
-      rangePenalty: rangeIncrement * rangeIncrementPenalty,
+      rangePenalty:
+        useOptions.rangeIncrement && useOptions.rangeIncrementPenalty
+          ? (rangeIncrement - 1) * rangeIncrementPenalty
+          : undefined,
     });
 
     for (const conditional of action.conditionals) {
@@ -269,6 +276,28 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return damageMult;
   }
 
+  /**
+   * Get Current Range Penalty
+   *
+   * @experimental
+   * @returns {number} - Penalty, 0 or higher
+   */
+  getRangePenalty() {
+    const increment = Math.max(1, this.attributes.rangeIncrement ?? 1);
+    const penalty = Math.abs(this.attributes.rangeIncrementPenalty ?? 2);
+    return Math.max(0, increment - this.noPenaltyIncrements) * penalty;
+  }
+
+  /**
+   * Number of Increments with No Penalty
+   *
+   * @experimental
+   * @type {number} - Free increments, default 1.
+   */
+  get noPenaltyIncrements() {
+    return 1;
+  }
+
   /** @override */
   _prepareContext(_options) {
     const action = this.action,
@@ -278,6 +307,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const hasAttack = action.hasAttack;
     const hasDamage = action.hasDamage;
+
+    const { fields } = foundry.data;
 
     const context = {
       id: this.id,
@@ -310,10 +341,17 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       conditionals: this.conditionals,
       usesAmmo: !!this.action.ammo.type,
       ammo: this.ammoUsage,
-      rangePenalty: this.attributes.rangePenalty,
-      rangePenaltyPlaceholder: this.attributes.rangeIncrement * this.attributes.rangeIncrementPenalty,
-      maxIncrement: this.rollData.action?.range.maxIncrements || 0,
+      maxIncrement: this.action.range.maxIncrements || 1,
+      fields: {
+        number: new fields.NumberField(),
+        boolean: new fields.BooleanField(),
+      },
     };
+
+    if (context.maxIncrement > 1) {
+      context.rangePenalty = this.attributes.rangePenalty; // Manual penalty
+      context.rangePenaltyPlaceholder = this.getRangePenalty();
+    }
 
     return context;
   }
@@ -403,6 +441,22 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     });
   }
 
+  /** @override */
+  _preSyncPartState(partId, newElement, priorElement, state) {
+    super._preSyncPartState(partId, newElement, priorElement, state);
+
+    if (state.focus) return;
+
+    // Hack for <range-picker>
+    const activeElement = document.activeElement;
+    if (!priorElement?.contains(activeElement)) return;
+
+    const picker = activeElement.parentElement;
+    if (picker.tagName === "RANGE-PICKER") {
+      state.focus = `[name="${picker.name}"] ${activeElement.tagName}[type="${activeElement.type}"]`;
+    }
+  }
+
   /**
    * Pointer Enter event delegate
    *
@@ -446,6 +500,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         this.attributes[target.name] = value;
         break;
       }
+      case "RANGE-PICKER":
+        this._onChangeAttribute(event, target);
+        break;
       case "INPUT":
         if (target.classList.contains("attribute")) {
           this._onChangeAttribute(event, target);

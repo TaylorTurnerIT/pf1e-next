@@ -209,6 +209,22 @@ interface UseOptions {
    * Override _Enhancement Bonus_
    */
   enhancement?: number;
+
+  /**
+   * Range increment
+   *
+   * Defaults to first increment where you get no penalties.
+   *
+   * @defaultValue `1`
+   */
+  rangeIncrement?: number;
+
+  /**
+   * Penalty per increment exceeding the first.
+   *
+   * @defaultValue `2`
+   */
+  rangeIncrementPenalty?: number;
 }
 
 /**
