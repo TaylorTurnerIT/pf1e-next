@@ -721,9 +721,9 @@ export async function onCondition(event, target) {
     }
 
     if (toggle) {
-      actor.toggleCondition(condition, enableConfig);
+      actor.toggleCondition(condition, enableConfig, { pf1: { interactive: true } });
     } else {
-      actor.setCondition(condition, enableConfig);
+      actor.setCondition(condition, enableConfig, { pf1: { interactive: true } });
     }
   }
 }

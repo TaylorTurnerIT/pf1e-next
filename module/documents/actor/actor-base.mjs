@@ -786,12 +786,13 @@ export class ActorBasePF extends Actor {
    *
    * @param {boolean} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object} [aeData] - Extra data to add to the AE if it's being enabled
+   * @param {object} [context] - Additional context options to pass to {@link setCondition()}
    * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
    */
-  async toggleCondition(conditionId, aeData) {
+  async toggleCondition(conditionId, aeData, context) {
     let active = !this.statuses.has(conditionId);
     if (active && aeData) active = aeData;
-    return this.setCondition(conditionId, active);
+    return this.setCondition(conditionId, active, context);
   }
 
   /**
@@ -827,6 +828,12 @@ export class ActorBasePF extends Actor {
    * ```js
    * await actor.setConditions({ blind: true, sleep: false, shaken:true });
    * ```
+   * Enable Deafened with UI notification if immune
+   * ```js
+   * await actor.setConditions({ deaf: true }, { pf1: { interactive: true } });
+   * ```
+   * @remarks
+   * - If the interactive flag is not set, UI noise is reduced to avoid out of context notifications.
    *
    * @param {object} conditions Condition ID to boolean (or update data) mapping of new condition states. See {@link setCondition()}
    * @param {object} [context] Update context
@@ -846,6 +853,8 @@ export class ActorBasePF extends Actor {
       }
     }
 
+    const isInteractive = context.pf1?.interactive === true;
+
     // Create update data
     const toDelete = [],
       toCreate = [];
@@ -861,7 +870,16 @@ export class ActorBasePF extends Actor {
       }
 
       if (value === true && immunities.has(conditionId)) {
-        console.warn("Actor is immune to condition:", conditionId, this);
+        console.warn(`Actor "${this.name}" is immune to condition: ${condition.name}`);
+        if (isInteractive) {
+          ui.notifications.warn("PF1.Warning.ImmuneToCondition", {
+            format: {
+              name: this.name,
+              condition: condition.name,
+            },
+            console: false,
+          });
+        }
         delete conditions[conditionId];
         continue;
       }

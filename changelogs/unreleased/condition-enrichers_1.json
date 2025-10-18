@@ -1,0 +1,5 @@
+{
+  "message": "`@Condition` enricher now displays a warning if target is immune to the condition.",
+  "type": "Changelog",
+  "issue": ""
+}
