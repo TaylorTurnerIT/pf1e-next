@@ -281,7 +281,7 @@ async function extractPacks(packNames = [], options = {}) {
           const conflictCount = Object.keys(conflicts).length;
           if (conflictCount) {
             notifications.push(`${redSign} Found ${pc.bold(conflictCount)} ID conflicts:`);
-            for (const [id, files] of Object.entries(conflicts)) {
+            for (const [id, { files }] of Object.entries(conflicts)) {
               notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => f).join(", "))}`));
             }
           }
@@ -365,8 +365,8 @@ async function extractPack(packName, options = {}) {
       else file = path.join(sourcePath, filename);
 
       touchedFiles.add(file);
-      if (docIds.has(entry._id)) docIds.get(entry._id).add(file);
-      else docIds.set(entry._id, new Set([file]));
+      if (docIds.has(entry._id)) docIds.get(entry._id).originals.add(file);
+      else docIds.set(entry._id, { originals: new Set([file]), files: new Set([file]) });
 
       if (folder) return normalizePath(path.join(folder, filename));
       return filename;
@@ -394,15 +394,15 @@ async function extractPack(packName, options = {}) {
         const { _key, _id } = parsed;
         const idFromKey = _key?.split("!").at(-1);
         if (idFromKey !== _id) throw new Error(`ID mismatch in ${file}: ${idFromKey} !== ${_id}`);
-        if (docIds.has(_id)) docIds.get(_id).add(file);
-        else docIds.set(_id, new Set([file]));
+        if (docIds.has(_id)) docIds.get(_id).files.add(file);
+        else docIds.set(_id, { files: new Set([file]) });
       })
   );
 
   // Array of Sets containing conflicting files
   // const conflicts = [...ids.values()].filter((f) => f.size > 1);
-  const conflicts = Object.fromEntries([...docIds.entries()].filter(([, files]) => files.size > 1));
-  const conflictingFileNames = new Set(Object.values(conflicts).flatMap((files) => [...files].map((f) => f)));
+  const conflicts = Object.fromEntries([...docIds.entries()].filter(([, { files }]) => files.size > 1));
+  const conflictingFileNames = new Set(Object.values(conflicts).flatMap(({ files }) => [...files].map((f) => f)));
 
   // Find all files that were added by this run
   const addedFiles = filesAfter.filter((f) => !filesBefore.has(f));
