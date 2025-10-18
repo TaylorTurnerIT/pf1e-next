@@ -411,8 +411,9 @@ async function extractPack(packName, options = {}) {
   // exclude conflicting files, as they have to be checked manually
   const removedFiles = [];
   for (const f of filesBefore) {
-    if (!touchedFiles.has(f) && !conflictingFileNames.has(f)) removedFiles.push(f);
+    if (!touchedFiles.has(f)) removedFiles.push(f);
   }
+
   if (options.reset) {
     await Promise.all(
       [...removedFiles].map((f) => {
