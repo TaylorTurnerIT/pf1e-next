@@ -799,7 +799,8 @@
       "description": {
         "description": {
           "value": "",
-          "instructions": ""
+          "instructions": "",
+          "summary": ""
         },
         "tags": []
       },
