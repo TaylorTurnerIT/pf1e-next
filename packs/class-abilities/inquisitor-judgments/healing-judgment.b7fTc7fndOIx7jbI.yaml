@@ -1,0 +1,34 @@
+_id: b7fTc7fndOIx7jbI
+_key: '!items!b7fTc7fndOIx7jbI'
+_stats:
+  coreVersion: '13.350'
+folder: MAMcW3xgoki5dpmu
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Healing (Judgment)
+system:
+  actions:
+    - _id: L2HwkwRFl0rDBq9I
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  associations:
+    classes:
+      - Inquisitor
+  description:
+    value: >-
+      <p>The inquisitor is surrounded by a healing light, gaining fast healing
+      1. This causes the inquisitor to heal 1 point of damage each round as long
+      as the inquisitor is alive and the judgment lasts. The amount of healing
+      increases by 1 point for every three inquisitor levels she possesses.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: classFeat
+  tags:
+    - Judgement
+type: feat

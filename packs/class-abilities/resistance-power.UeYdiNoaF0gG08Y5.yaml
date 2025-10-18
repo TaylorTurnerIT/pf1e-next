@@ -3,7 +3,7 @@ _key: '!items!UeYdiNoaF0gG08Y5'
 _stats:
   coreVersion: '13.350'
 img: systems/pf1/icons/items/inventory/element-fire.jpg
-name: Resistance
+name: Resistance (Power)
 system:
   abilityType: ex
   associations:

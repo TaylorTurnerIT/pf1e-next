@@ -1,0 +1,21 @@
+_id: hzu5SyhALN2TBoAe
+_key: '!items!hzu5SyhALN2TBoAe'
+_stats:
+  coreVersion: '13.350'
+folder: 4THjOTxrpTjQqNiL
+img: icons/magic/life/cross-explosion-burst-green.webp
+name: Healing
+system:
+  description:
+    value: >-
+      <p><span class="notImp">This buff acts as a placeholder to track buff
+      state but currently does not modify any values on the
+      actor.</span></p><p>Tracks
+      @UUID[Compendium.pf1.class-abilities.Item.b7fTc7fndOIx7jbI]{Healing}
+      Judgement state.</p>
+  level: null
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: feat
+type: buff

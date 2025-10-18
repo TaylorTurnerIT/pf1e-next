@@ -1,0 +1,22 @@
+_id: kFYQF6YT5GIO5EdP
+_key: '!items!kFYQF6YT5GIO5EdP'
+_stats:
+  coreVersion: '13.350'
+folder: 4THjOTxrpTjQqNiL
+img: systems/pf1/icons/feats/channel-smite.jpg
+name: Smiting
+system:
+  description:
+    instructions: <p>Adjust your weapon alignment trait and or material modifiers.</p>
+    value: >-
+      <p><span class="notImp">This buff acts as a placeholder to track buff
+      state but currently does not modify any values on the
+      actor.</span></p><p>Tracks
+      @UUID[Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31]{Smiting}
+      Judgement state.</p>
+  level: null
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: feat
+type: buff

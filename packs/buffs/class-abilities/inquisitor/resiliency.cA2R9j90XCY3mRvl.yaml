@@ -1,0 +1,26 @@
+_id: cA2R9j90XCY3mRvl
+_key: '!items!cA2R9j90XCY3mRvl'
+_stats:
+  coreVersion: '13.350'
+folder: 4THjOTxrpTjQqNiL
+img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
+name: Resiliency
+system:
+  description:
+    instructions: >-
+      <p>Set item level to class level. Change type to opposite alignment on
+      level 10.</p>
+    value: >-
+      <p>Grants DR [[1 + floor(@item.level / 5)]]/magic (or alignment at level
+      10) as per
+      @UUID[Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7]{Resiliency}.</p>
+  dr:
+    - formula: 1 + floor(@item.level / 5)
+      types:
+        - magic
+  level: 1
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: feat
+type: buff

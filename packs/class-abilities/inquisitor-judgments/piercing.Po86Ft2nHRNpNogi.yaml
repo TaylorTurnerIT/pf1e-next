@@ -1,0 +1,34 @@
+_id: Po86Ft2nHRNpNogi
+_key: '!items!Po86Ft2nHRNpNogi'
+_stats:
+  coreVersion: '13.350'
+folder: MAMcW3xgoki5dpmu
+img: icons/magic/light/beam-red-orange.webp
+name: Piercing
+system:
+  actions:
+    - _id: L2HwkwRFl0rDBq9I
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+  associations:
+    classes:
+      - Inquisitor
+  description:
+    value: >-
+      <p>This judgment gives the inquisitor great focus and makes her spells
+      more potent. This benefit grants a +1 sacred bonus on concentration checks
+      and caster level checks made to overcome a target’s spell resistance. This
+      bonus increases by +1 for every three inquisitor levels she possesses.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: classFeat
+  tags:
+    - Judgement
+type: feat

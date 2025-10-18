@@ -1,0 +1,32 @@
+_id: BNP9ZzsT0hEy2V31
+_key: '!items!BNP9ZzsT0hEy2V31'
+_stats:
+  coreVersion: '13.350'
+folder: MAMcW3xgoki5dpmu
+img: systems/pf1/icons/feats/channel-smite.jpg
+name: Smiting
+system:
+  associations:
+    classes:
+      - Inquisitor
+  description:
+    value: >-
+      <p>This judgment bathes the inquisitor’s weapons in a divine light. The
+      inquisitor’s weapons count as magic for the purposes of bypassing damage
+      reduction. At 6th level, the inquisitor’s weapons also count as one
+      alignment type (chaotic, evil, good, or lawful) for the purpose of
+      bypassing damage reduction. The type selected must match one of the
+      inquisitor’s alignments. If the inquisitor is neutral, she does not
+      receive this bonus. At 10th level, the inquisitor’s weapons also count as
+      adamantine for the purpose of overcoming damage reduction (but not for
+      reducing hardness).</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP
+  sources:
+    - id: PZO1115
+      pages: '39'
+  subType: classFeat
+  tags:
+    - Judgement
+type: feat

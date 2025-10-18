@@ -3,7 +3,7 @@ _key: '!items!GNhrmHfjQek5sz81'
 _stats:
   coreVersion: '13.350'
 img: icons/magic/life/heart-cross-strong-green.webp
-name: Healing
+name: Healing (Hex)
 system:
   abilityType: su
   actions:
