@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/arcane-strike.jpg
 name: Arcane Strike
 system:
   description:
+    summary: +1 damage and weapons are considered magic
     value: >-
       <i>You draw upon your arcane power to enhance your weapons with magical
       energy.</i><p><strong>Prerequisites</strong>: Ability to cast arcane

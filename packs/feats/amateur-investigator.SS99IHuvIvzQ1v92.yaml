@@ -6,6 +6,9 @@ img: icons/sundries/misc/pipe-elegant.webp
 name: Amateur Investigator
 system:
   description:
+    summary: >-
+      Gain a minor pool of inspiration for use with Knowledge, Linguistics, or
+      Spellcraft checks
     value: >-
       <p><em>Your knowledge is more than plain smarts—it’s
       inspired.</em></p><p><strong>Prerequisites</strong>: Int 13, 1 rank in at

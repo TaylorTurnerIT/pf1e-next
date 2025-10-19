@@ -8,6 +8,7 @@ system:
   armorProf:
     - lgt
   description:
+    summary: No penalties on attack rolls while wearing light armor
     value: >-
       <p><em>You are skilled at wearing light
       armor.</em></p><p><strong>Benefits</strong>: When you wear a type of armor

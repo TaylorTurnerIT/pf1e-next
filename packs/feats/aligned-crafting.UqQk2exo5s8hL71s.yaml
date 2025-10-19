@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/weapon-focus.jpg
 name: Aligned Crafting
 system:
   description:
+    summary: Create magic items infused with your alignment
     value: >-
       <p><em>Your magical creations reject those you
       oppose.</em></p><p><strong>Prerequisites</strong>:

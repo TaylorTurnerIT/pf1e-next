@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/acrobatic-step.png
 name: Acrobatic Steps
 system:
   description:
+    summary: Ignore 20 feet of difficult terrain when you move
     value: >-
       <p><em>You can easily move over and through
       obstacles.</em></p><p><strong>Prerequisites</strong>: Dex 15,

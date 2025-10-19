@@ -9,6 +9,7 @@ system:
     - target: rangedWeapon
       text: Projectile attacks take a -[[1]] penalty per @Distance[5 ft] of water.
   description:
+    summary: Halve penalties for using projectile weapons underwater
     value: >-
       <p><em>You use projectiles and special trick shots that lose less accuracy
       when underwater.</em></p><p><strong>Prerequisites</strong>: Far Shot,

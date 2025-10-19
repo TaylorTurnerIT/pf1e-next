@@ -15,6 +15,7 @@ system:
       target: skill.swm
       type: untyped
   description:
+    summary: +2 bonus on Climb and Swim checks
     value: >-
       <p><em>You possess inherent physical
       prowess.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on Climb

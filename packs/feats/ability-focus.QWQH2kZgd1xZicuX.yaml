@@ -7,6 +7,7 @@ name: Ability Focus
 system:
   description:
     instructions: <p>Adjust the DC formula of the special attack by +2.</p>
+    summary: Increase the DC of a special attack by 2.
     value: >-
       <p><em>One of this creature's special attacks is particularly difficult to
       resist.</em></p><p><strong>Prerequisites</strong>: Special

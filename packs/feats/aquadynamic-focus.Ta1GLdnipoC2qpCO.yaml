@@ -11,6 +11,7 @@ system:
         No penalty for attack and damage rolls when fighting underwater with
         your weapon focus weapon.
   description:
+    summary: Use bludgeoning and slashing weapons normally underwater
     value: >-
       <p><em>Your skill with your chosen weapons is so great that you can use
       them underwater without

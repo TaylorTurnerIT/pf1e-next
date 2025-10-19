@@ -9,6 +9,7 @@ system:
     - target: spellEffect
       text: '[[-10]]% arcane spell failure'
   description:
+    summary: Reduce your arcane spell failure chance by 10%
     value: >-
       <p><em>You have learned how to cast spells while wearing
       armor.</em></p><p><strong>Prerequisites</strong>:

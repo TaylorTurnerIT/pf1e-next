@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/weapon_38.jpg
 name: Amateur Gunslinger
 system:
   description:
+    summary: Gain limited amount of grit and access to gunslinger deeds
     value: >-
       <p><em>Although you are not a gunslinger, you have and can use
       grit.</em></p><p><strong>Prerequisites:</strong> You have no levels in a

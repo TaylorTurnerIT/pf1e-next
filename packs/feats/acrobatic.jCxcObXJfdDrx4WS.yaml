@@ -15,6 +15,7 @@ system:
       target: skill.fly
       type: untyped
   description:
+    summary: 2 bonus on Acrobatics and Fly checks
     value: >-
       <p><em>You are skilled at leaping, jumping, and
       flying.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on all

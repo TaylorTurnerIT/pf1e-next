@@ -15,6 +15,7 @@ system:
       target: skill.per
       type: untyped
   description:
+    summary: +2 bonus on Perception and Sense Motive checks
     value: >-
       <i>You often notice things that others might
       miss.</i><p><strong>Benefits</strong>: You get a +2 bonus on Perception

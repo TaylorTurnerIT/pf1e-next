@@ -13,6 +13,7 @@ system:
       target: cmb
       type: untyped
   description:
+    summary: Use your Dex bonus when calculating your CMB
     value: >-
       <i>You've learned to use your quickness in place of brute force when
       performing combat maneuvers.</i><p><strong>Benefits</strong>: You add your

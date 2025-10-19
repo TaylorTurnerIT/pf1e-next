@@ -47,6 +47,7 @@ system:
     instructions: >-
       <p>Adjust the damage dice of the blow accordingly to the creature using
       it.</p>
+    summary: Learn a maneuver to send opponent’s flying backwards.
     value: >-
       <p><em>This creature can send opponents
       flying.</em></p><p><strong>Prerequisites</strong>: Str 25,

@@ -6,6 +6,9 @@ img: icons/equipment/head/hat-tricorn-brown.webp
 name: Amateur Swashbuckler
 system:
   description:
+    summary: >-
+      Gain a minor pool of panache to use with a 1st-level swashbuckler deed of
+      your choice
     value: >-
       <p><em>Though not a swashbuckler, you have and can use
       panache.</em></p><p><strong>Prerequisites</strong>: No levels in a class

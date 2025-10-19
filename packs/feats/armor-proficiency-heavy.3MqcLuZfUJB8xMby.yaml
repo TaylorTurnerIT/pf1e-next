@@ -8,6 +8,7 @@ system:
   armorProf:
     - hvy
   description:
+    summary: No penalties on attack rolls while wearing heavy armor
     value: >-
       <p><em>You are skilled at wearing heavy
       armor.</em></p><p><strong>Prerequisites</strong>: Light Armor Proficiency,

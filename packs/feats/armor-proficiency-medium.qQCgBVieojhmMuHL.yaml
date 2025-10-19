@@ -8,6 +8,7 @@ system:
   armorProf:
     - med
   description:
+    summary: No penalties on attack rolls while wearing medium armor
     value: >-
       <p><em>You are skilled at wearing medium
       armor.</em></p><p><strong>Prerequisites</strong>: Light Armor

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/augument-summoning.jpg
 name: Augment Summoning
 system:
   description:
+    summary: Summoned creatures gain +4 Str and Con
     value: >-
       <p><em>Your summoned creatures are more powerful and
       robust.</em></p><p><strong>Prerequisites</strong>:

@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/blue_29.jpg
 name: Aspect of the Beast
 system:
   description:
+    summary: Gain one of four bestial advantages
     value: >-
       <p><em>Whether by magic or a curse of your blood, some part of you is more
       beast than man.</em></p><p><strong>Prerequisites</strong>: wild shape
