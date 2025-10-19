@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hamper vision and movement.
     value: >-
       <p>Driving ash blocks all sight (even darkvision) within the spell's area
       of effect, and falling cinders cause the ground in the area to become

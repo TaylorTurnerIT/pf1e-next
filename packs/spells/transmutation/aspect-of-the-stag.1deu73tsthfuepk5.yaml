@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +2 AC against attacks of opportunity and increases speed.
     value: >-
       <p>When you cast this spell, you take on an aspect of a stag, including
       some of its physical characteristics. Your features become elongated and

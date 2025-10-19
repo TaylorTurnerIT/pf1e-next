@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Transport yourself and willing creatures to a random planar destination
     value: >-
       <p>This spell functions similarly to <i>plane shift</i>, but instead of
       transporting the targets to a destination near an intended location on a

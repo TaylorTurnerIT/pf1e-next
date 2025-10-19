@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures take penalty to saving throws against your enchantment spells
     value: >-
       <p>This spell creates a burst of spores that weaken the mind. Creatures
       within the area must succeed at a Fortitude save or take a -1 penalty on

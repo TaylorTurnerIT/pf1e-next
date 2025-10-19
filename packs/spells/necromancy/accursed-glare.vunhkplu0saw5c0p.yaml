@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Channel a fell curse through your gaze.
     value: >-
       <p>You channel a fell curse through your glare. If the target fails its
       saving throw, it begins to obsessively second-guess its actions and

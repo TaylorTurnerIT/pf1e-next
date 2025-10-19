@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your voice becomes clear and pleasant, like a nightingale.
     value: >-
       <p>You take on an aspect of a nightingale. Your voice becomes clear and
       pleasant. You gain a +2 competence bonus on Perform (sing) checks and a +2

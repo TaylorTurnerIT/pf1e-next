@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Send or receive a Tiny or smaller animal via teleportation.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kdnkszyxk0a7n62w]{apport object} except

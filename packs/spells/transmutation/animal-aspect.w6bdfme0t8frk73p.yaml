@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain some of the beneficial qualities of an animal.
     value: >-
       <p>You gain some of the beneficial qualities of an animal. Your base form
       is largely unchanged and your size is unaltered, but some of your body

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Removes burden of misdeeds from subject and reverses magical alignment
+      change.
     value: >-
       <p>This spell removes the burden of misdeeds from the subject. The
       creature seeking atonement must be truly repentant and desirous of setting

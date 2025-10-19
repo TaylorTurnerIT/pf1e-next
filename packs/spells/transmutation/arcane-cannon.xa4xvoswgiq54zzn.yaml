@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your focus becomes a magical cannon that fires on its own.
     value: >-
       <p>Your focus becomes a Medium arcane cannon that appears in an unoccupied
       square within the spell's range. If no unoccupied square is within range,

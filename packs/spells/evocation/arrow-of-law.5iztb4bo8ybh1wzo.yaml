@@ -62,6 +62,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harm and possibly daze chaotic creatures.
     value: >-
       <p>You fire a shimmering arrow of pure order from your holy symbol at any
       one target in range as a ranged touch attack.</p><p>A chaotic creature

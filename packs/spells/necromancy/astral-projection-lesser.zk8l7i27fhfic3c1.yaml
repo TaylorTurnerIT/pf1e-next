@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Limited astral travel.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.lnahlmp5mih2ongh]{astral projection},

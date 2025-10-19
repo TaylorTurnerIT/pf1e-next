@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Masks a creature’s or an object’s alignment, emotion, health, and magic
+      auras.
     value: >-
       <p>You mask and manipulate the target creature's or object's aura,
       confounding those who would attempt to discern helpful information from it

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increases strength of a paladin's aura of courage.
     value: >-
       <p>When you cast this spell you strengthen your paladin's aura of courage.
       Until the end of its duration, all allies within that aura are immune to

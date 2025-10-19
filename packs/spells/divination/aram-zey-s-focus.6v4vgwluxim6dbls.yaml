@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant the trapfinding ability or a +5 Disable Device bonus.
     value: >-
       <p>Aram Zey created this spell for use by his students, both to increase
       their confidence in their skills and to ensure more of them survived

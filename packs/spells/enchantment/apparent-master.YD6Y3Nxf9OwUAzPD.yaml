@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take control over a construct, forcing it to regard you as its master.
     value: >-
       <p>This charm makes a construct regard you as its master. The spell only
       affects mindless constructs that are attuned to the commands of a master,

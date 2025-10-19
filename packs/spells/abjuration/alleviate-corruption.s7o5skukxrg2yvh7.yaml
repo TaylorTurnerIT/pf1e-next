@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attempt to weakne a corruption's effect at risk to yourself
     value: >-
       <p>You combat the rising corruption (see page 14) in another creature or
       advance the long-term process of exorcising it entirely. This spell has

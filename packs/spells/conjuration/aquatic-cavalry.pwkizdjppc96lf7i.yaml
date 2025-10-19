@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon hippocampi to serve as aquatic mounts
     value: >-
       <p>You summon a school of hippocampi (one plus one per 3 caster levels, to
       a maximum of six at 15th level; Pathfinder RPG Bestiary 2 155) to serve as

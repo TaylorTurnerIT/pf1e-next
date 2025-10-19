@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Gain potion's benefits without consuming it.
     value: >-
       <p>This extract causes a pale aura to emanate from your mouth.</p><p>If
       you consume a potion or elixir on the round following the consumption of

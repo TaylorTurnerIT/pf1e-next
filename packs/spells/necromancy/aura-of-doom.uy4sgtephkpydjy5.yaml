@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures in your aura become shaken.
     value: >-
       <p>You emanate an almost palpable aura of horror. All non-allies within
       this spell's area, or that later enter the area, must make a Will save to

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attackers’ weapons stick to your gluey blood.
     value: >-
       <p>Your blood thickens to becomes a glue-like substance upon contact with
       air. A piercing or slashing weapon that deals hit point damage to you is

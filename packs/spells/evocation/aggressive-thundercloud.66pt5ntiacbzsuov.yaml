@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Flying storm cloud deals 3d6 electricity damage.
     value: >-
       <p>A crackling, spherical storm cloud flies in whichever direction you
       point and deals electricity damage to those it strikes. It has a fly speed

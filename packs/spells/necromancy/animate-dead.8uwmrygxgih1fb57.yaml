@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates undead skeletons and zombies.
     value: >-
       <p>This spell turns corpses into undead skeletons or zombies (see the
       <i>Pathfinder RPG</i> Bestiary) that obey your spoken commands.</p><p>The

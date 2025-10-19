@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magically locks a portal or chest.
     value: >-
       <p>An <i>arcane lock</i> spell cast upon a door, chest, or portal
       magically locks it. You can freely pass your own arcane lock without

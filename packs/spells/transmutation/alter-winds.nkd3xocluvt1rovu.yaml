@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase/decrease strength of natural winds.
     value: >-
       <p>You subtly enhance or diminish the effects of natural winds within the
       spell's area, which is an immobile emanation around a point touched by you

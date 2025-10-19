@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a mental mine that damages creatures that target you with
+      mind-affecting effects
     value: >-
       <p>You implant a mental mine within your psyche that triggers against
       anyone attempting to manipulate your thoughts. Any creature that uses a

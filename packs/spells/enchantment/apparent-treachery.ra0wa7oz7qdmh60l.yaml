@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shroud creatures in an aura of suspicion and paranoia.
     value: >-
       <p>You shroud a number of creatures in an aura of suspicion and fill them
       with extreme paranoia regarding their allies. Affected targets believe

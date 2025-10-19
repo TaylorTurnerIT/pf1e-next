@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect a creautre from incedental exposure to poison
     value: >-
       <p>The target's skin secretes a small amount of venom-resistant oils for
       the spell's duration. The target cannot accidentally poison itself while

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue all manufactured weapons in range with magic.
     value: >-
       <p>You imbue all manufactured weapons carried by allies within range with
       magic, granting each weapon a +1 enhancement bonus on attack rolls and

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect an area from ranged attacks
     value: >-
       <p>You ward all creatures and objects in the area from ranged weapons. The
       spell's area of effect is often a sphere, although you can shape it to be

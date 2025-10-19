@@ -58,6 +58,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a pit with a layer of acid on the bottom.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.8w67l6dzzsi6oz5f]{create pit}, except

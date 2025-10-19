@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Empowers or extends the effects of any potion or elixir.
     value: >-
       <p>This extract greatly enhances the effects of any potion or elixir you
       consume. For the duration of this extract, any potion or elixir you

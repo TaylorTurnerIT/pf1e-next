@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Threats seem like a ridiculous farce.
     value: >-
       <p>Your targets perceive intimidation and threats as laughably absurd. A
       character attempting to intimidate your targets is instead perceived as

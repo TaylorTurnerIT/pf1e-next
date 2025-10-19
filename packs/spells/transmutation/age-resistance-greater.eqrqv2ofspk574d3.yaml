@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore penalties from venerable age.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.w8v617tw8wjlcl53]{lesser age resistance},

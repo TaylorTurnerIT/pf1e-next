@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 Str and Dex, and +2 bonus on trip attacks.
     value: >-
       <p>When you cast this spell, you take on an aspect of a wolf, including
       some of its physical characteristics. You become more rugged, your ears

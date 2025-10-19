@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain +5 armor bonus to your AC, natural attacks are good and silver, and
+      infuse your breath weapon with holy power.
     value: >-
       <p>You envelop your body with silver radiance that manifests as scales
       surrounding your body, granting you a +5 armor bonus to your AC and

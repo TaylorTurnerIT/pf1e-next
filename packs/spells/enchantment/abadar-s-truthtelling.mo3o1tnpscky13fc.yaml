@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force the target to speak the truth.
     value: >-
       <p>This spell functions identically to the spell <i>zone of truth</i>,
       except as noted above. The target momentarily takes on the semblance of a

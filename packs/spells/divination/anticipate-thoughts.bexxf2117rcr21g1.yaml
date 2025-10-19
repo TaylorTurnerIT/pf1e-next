@@ -28,6 +28,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Gain increasing bonuses to AC and on attack rolls and damage rolls against
+      one creature.
     value: >-
       <p>This spell taps into the target's mind so you get an impression of the
       actions it will take. You gain a +2 insight bonus to AC against the

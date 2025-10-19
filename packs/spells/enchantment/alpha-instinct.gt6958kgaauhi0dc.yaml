@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain bonuses when you're interacting with animals
     value: >-
       <p>Animals perceive you as a social superior. The starting attitude of
       animals you interact with improves by one step, and you gain a +2 morale

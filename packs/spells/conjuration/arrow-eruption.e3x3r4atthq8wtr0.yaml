@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates duplicates of killing arrow.
     value: >-
       <p>You create exact duplicates of the arrow or crossbow bolt you used to
       kill a creature in the previous round and launch one at enemy creatures

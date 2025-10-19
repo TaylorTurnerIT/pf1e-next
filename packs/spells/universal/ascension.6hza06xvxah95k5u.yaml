@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue creatures with mythic power.
     value: >-
       <p>You imbue a number of creatures with mythic power, granting each of
       them 1st tier in a mythic path of its choice. The creatures immediately

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wards an area for 2 hours/level.
     value: >-
       <p><i>Alarm</i> creates a subtle ward on an area you select. Once the
       spell effect is in place, it thereafter sounds a mental or audible alarm

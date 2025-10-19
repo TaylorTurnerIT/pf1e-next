@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Add your Spellcraft to Craft when creating a magic item.
     value: >-
       <p>You cast this spell as you begin crafting an item using a Craft skill,
       and add your Spellcraft ranks to Craft checks made to create that item. As

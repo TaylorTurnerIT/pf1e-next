@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fire multiple rays that deal nonlethal force.
     value: >-
       <p>You blast your enemies with rays of nonlethal force. You may fire one
       ray, plus one additional ray for every four levels you possess beyond 3rd

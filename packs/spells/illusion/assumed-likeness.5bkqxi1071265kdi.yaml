@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cloak yourself in a phantasm that ellicits certain emotions from observing
+      creatures
     value: >-
       <p>You draw upon the memories of the targets to create a visual disguise
       for yourself that only they can see. When you cast the spell, you choose

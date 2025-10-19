@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You become immune to diseases and toxins, absorb one, and then spread it
+      to others.
     value: >-
       <p>You absorb the toxicity of your surroundings, becoming toxic as a
       result. While under the effect of this spell, you are immune to diseases

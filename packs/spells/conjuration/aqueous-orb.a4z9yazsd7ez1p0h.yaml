@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates rolling sphere of water.
     value: >-
       <p>You create a rolling sphere of churning water that can engulf those it
       strikes. The <em>aqueous orb</em> can move up to 30 feet per round,

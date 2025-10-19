@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain some minor aspects of angelic creatures.
     value: >-
       <p>You take on an aspect of an angelic being, including some of its
       physical characteristics. You gain low-light vision, resistance to acid 5,

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a creature to lose interest in its passions
     value: >-
       <p>You cause a creature to temporarily lose interest in a passion or
       pursuit, taking the heat off your trail to facilitate a getaway, the

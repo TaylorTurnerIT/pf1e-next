@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Replaces nonmagical ammunition every round.
     value: >-
       <p>When cast on a container such as a quiver or a pouch that contains
       nonmagical ammunition or shuriken (including masterwork ammunition or

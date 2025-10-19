@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Triples carrying capacity of a creature.
     value: >-
       <p>The target's carrying capacity triples (see Table 7-4: Carrying
       Capacity on page 171 of the Core Rulebook). This does not affect the

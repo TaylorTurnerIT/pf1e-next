@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore the effects of addictions.
     value: >-
       <p>The subject ignores the effects of addictions. The subject can
       naturally recover from damage dealt by the drug if she is under the

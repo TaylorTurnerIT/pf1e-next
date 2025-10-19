@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Track creatures underwater
     value: >-
       <p>You use divination magic to enhance the underwater trails in the area
       around you, allowing you to track creatures through the water as if across

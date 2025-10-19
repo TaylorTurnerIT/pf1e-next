@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instill the target with the ability to withdraw items quickly.
     value: >-
       <p>You instill the target with the ability to withdraw small items from
       her pockets or packs with supernatural swiftness. When the target

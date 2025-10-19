@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One animal/level gains advanced template.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.gygtx59c2tj4ybsb]{atavism}, except it

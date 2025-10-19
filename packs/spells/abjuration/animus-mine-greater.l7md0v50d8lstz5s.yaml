@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As animus mind, but stuns the offending creatures
     value: >-
       <p>This functions as per
       @UUID[Compendium.pf1.spells.3cwzop9xd0gl8vnd]{animus mine}, except the

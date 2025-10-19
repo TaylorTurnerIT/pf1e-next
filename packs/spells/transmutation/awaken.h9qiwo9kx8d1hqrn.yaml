@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animal or tree gains human intellect.
     value: >-
       <p>You awaken a tree or animal to human-like sentience. To succeed, you
       must make a Will save (DC 10 + the animal's current HD, or the HD the tree

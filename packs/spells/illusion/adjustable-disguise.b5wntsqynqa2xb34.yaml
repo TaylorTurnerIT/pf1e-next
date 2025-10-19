@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As disguise self, but you can change the disguise as a swift action.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.oj36nfak6jc2s5ky]{disguise self}, except

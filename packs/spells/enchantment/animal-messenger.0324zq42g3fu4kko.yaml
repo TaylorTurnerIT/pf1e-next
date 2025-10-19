@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sends a Tiny animal to a specific place.
     value: >-
       <p>You compel a Tiny animal to go to a spot you designate. The most common
       use for this spell is to get an animal to carry a message to your allies.

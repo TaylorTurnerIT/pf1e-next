@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As arcane sight, but also reveals magic effects on creatures and objects.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.2dc7e9wby8qpi6m0]{arcane sight}, except that

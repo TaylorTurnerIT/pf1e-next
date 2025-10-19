@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an area to completely block out spells of your choosing.
     value: >-
       <p>One of many spells originally created by the Last Azlanti before he
       became a god, Aroden's <em>spellbane</em> creates an area within which

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Objects attack your foes.
     value: >-
       <p>You imbue inanimate objects with mobility and a semblance of life. Each
       such animated object then immediately attacks whomever or whatever you

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon becomes good, evil, lawful, or chaotic.
     value: >-
       <p><i>Align weapon</i> makes a weapon chaotic, evil, good, or lawful, as
       you choose. A weapon that is aligned can bypass the damage reduction of

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain a bonus on Diplomacy checks and performance combat checks.
     value: >-
       <p>The target of this spell is the subject of adoration by those whom it
       tries to affect with Diplomacy or during performance  combat. If the

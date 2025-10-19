@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Amplify your natural stench ability.
     value: >-
       <p>You amplify your natural stench special ability-its save DC increases
       by 2, and creatures that fail their saving throws against your stench

@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Send or receive a small object via teleportation.
     value: >-
       <p>This spell allows you to instantaneously transport a small nonliving
       object from one location to another. There are two ways to use the spell:

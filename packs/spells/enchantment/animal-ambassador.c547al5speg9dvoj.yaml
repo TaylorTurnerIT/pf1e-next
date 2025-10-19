@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant an animal messenger sentience to deliver your message.
     value: >-
       <p>You compel a single animal to travel to a spot you designate and
       deliver a message to a creature you identify. This spell is similar to

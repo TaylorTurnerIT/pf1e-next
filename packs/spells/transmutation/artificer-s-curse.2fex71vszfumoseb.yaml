@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily suppress the most powerful qualities of a magical item.
     value: >-
       <p>You temporarily suppress the most powerful qualities of a magical item.
       This item can be any object you suspect bears a magical enchantment, but

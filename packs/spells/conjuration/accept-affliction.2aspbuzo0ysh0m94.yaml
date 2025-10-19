@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer the effects of afflictions from someone else to yourself.
     value: >-
       <p>The caster can transfer the effects of afflictions such as curses,
       diseases, and poisons from the target creature to himself. This spell can

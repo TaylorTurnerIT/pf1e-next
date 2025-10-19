@@ -51,6 +51,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ranged touch attack; 2d4 damage for 1 round + 1 round/three levels.
     value: >-
       <p>An arrow of acid springs from your hand and speeds to its target. You
       must succeed on a ranged touch attack to hit your target. The arrow deals

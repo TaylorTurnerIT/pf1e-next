@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Contact the spirits of your ancestors to bolster your own knowledge.
     value: >-
       <p>You contact the spirits of your ancestors and use their great wisdom to
       bolster your own knowledge. Consulting with the spirits is a full-round

@@ -31,6 +31,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Creates a small pocket of air around your head or an object.
     value: >-
       <p><i>Air bubble</i> creates a small pocket of breathable air that
       surrounds the touched creature's head or the touched object. The <i>air

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Pain encourages an outsider to obey you.
     value: >-
       <p>You afflict a creature you have conjured via <i>planar ally</i> (or a
       similar spell) with bolts of vicious energy. These foul energies inflict

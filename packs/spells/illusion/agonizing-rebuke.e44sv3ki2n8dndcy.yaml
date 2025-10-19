@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force your attacker to suffer mental pain when harming you.
     value: >-
       <p>With a word and a gesture, you instill such apprehension in your target
       that the thought of attacking you causes it mental distress and pain. Each

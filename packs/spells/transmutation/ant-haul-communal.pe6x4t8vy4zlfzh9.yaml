@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As ant haul, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ngcx59msygjom4h2]{ant haul}, except you

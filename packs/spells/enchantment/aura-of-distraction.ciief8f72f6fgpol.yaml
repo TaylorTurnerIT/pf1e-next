@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Aura of psychic noise makes concentration difficult
     value: >-
       <p>You emit an aura of subsonic noise and mental imagery that makes
       concentrating difficult. Any creature within the aura that fails its save

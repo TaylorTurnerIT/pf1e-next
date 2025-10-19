@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform an alchemical item or firearm into another similar item.
     value: >-
       <p>You transform one alchemical item or firearm into another alchemical
       item or firearm of the same or lesser cost. Magic items are unaffected by

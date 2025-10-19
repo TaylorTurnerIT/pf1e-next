@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse vermin with fiendish qualities.
     value: >-
       <p>You infuse the target with power from the Abyss, granting it the
       fiendish creature simple template. The swarm gains DR 5/ good if it has at

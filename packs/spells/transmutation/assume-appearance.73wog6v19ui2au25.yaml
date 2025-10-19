@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a creature's corpse to adopt its form
     value: >-
       <p>This spell functions similarly to <i>alter self</i>, except for the
       following differences. You assume the exact form of a deceased Small or

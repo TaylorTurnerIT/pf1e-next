@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magical auras become visible to you.
     value: >-
       <p>This spell makes your eyes glow blue and allows you to see magical
       auras within 120 feet of you. The effect is similar to that of a <i>detect

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect yourself against magical traps.
     value: >-
       <p>While he was researching the underlying causes of the resonance created
       by overlapping abjurations, Aram Zey discovered a way to manipulate that

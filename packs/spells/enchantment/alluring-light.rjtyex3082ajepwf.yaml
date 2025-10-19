@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected creatures are compelled to move closer to you
     value: >-
       <p>You glow with a soft radiance that calls out to all who see it. Each
       enemy that fails its save is drawn to you and must use its move action to

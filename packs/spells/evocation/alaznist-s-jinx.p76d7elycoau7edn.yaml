@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inlfict the spell burn spellblight
     value: >-
       <p>You inflict a curse similar to the spell burn spellblight
       (<i>Pathfinder RPG Ultimate Magic</i> 97) on a creature. Each time a

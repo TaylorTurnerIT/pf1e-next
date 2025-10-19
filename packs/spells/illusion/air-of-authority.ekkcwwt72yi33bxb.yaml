@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures believe you are their direct superior.
     value: >-
       <p>You gain an unmistakable Air of Authority, which clouds creatures'
       minds and causes them to believe that you are their direct superior. Each

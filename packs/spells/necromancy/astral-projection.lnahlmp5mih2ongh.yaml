@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Projects you and companions onto Astral Plane.
     value: >-
       <p>By freeing your spirit from your physical body, this spell allows you
       to project an astral body onto another plane altogether. You can bring the

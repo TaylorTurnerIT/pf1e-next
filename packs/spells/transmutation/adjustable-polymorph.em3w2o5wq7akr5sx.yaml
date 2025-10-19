@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As alter self, but you can change the shape as a swift action.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.kouqz0pm1xl8xilm]{alter self}, except you

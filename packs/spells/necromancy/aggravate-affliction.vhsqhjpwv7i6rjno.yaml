@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force ongoing afflictions to trigger.
     value: >-
       <p>All recurring afflictions (those with a frequency,including curses,
       diseases, and poison) possessed by the targeted creature immediately

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Vines beneath your feet stabilize you but slow you down.
     value: >-
       <p>Powerful tendrils grow out of the bottom of your feet or footwear,
       partially anchoring you to the ground and making it more difficult for

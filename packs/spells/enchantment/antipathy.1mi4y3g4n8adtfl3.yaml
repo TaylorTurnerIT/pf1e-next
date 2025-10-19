@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Object or location affected by spell repels certain creatures.
     value: >-
       <p>You cause an object or location to emanate magical vibrations that
       repel either a specific kind of intelligent creature or creatures of a

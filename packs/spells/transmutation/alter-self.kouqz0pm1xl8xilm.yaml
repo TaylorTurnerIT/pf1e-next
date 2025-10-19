@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume form of a Small or Medium humanoid.
     value: >-
       <p>When you cast this spell, you can assume the form of any Small or
       Medium creature of the humanoid type. If the form you assume has any of

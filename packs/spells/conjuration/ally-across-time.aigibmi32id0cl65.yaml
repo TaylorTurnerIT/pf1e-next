@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a duplicate of yourself from a parallel world to aid another
     value: >-
       <p>You create one or more 5-foot cubes of temporal possibility where your
       timeline overlaps with those of your parallel existences. As a free

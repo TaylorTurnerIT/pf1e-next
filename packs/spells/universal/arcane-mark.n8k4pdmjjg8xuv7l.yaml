@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inscribes a personal rune on an object or creature (visible or invisible).
     value: >-
       <p>This spell allows you to inscribe your personal rune or mark, which can
       consist of no more than six characters. The writing can be visible or

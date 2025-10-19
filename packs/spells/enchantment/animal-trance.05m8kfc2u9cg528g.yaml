@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fascinates 2d6 HD of animals.
     value: >-
       <p>Your swaying motions and music (or singing, or chanting) compel animals
       and magical beasts to do nothing but watch you. Only a creature with an

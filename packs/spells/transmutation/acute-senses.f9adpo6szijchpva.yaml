@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains a bonus on Perception checks.
     value: >-
       <p>The target gains a +10 enhancement bonus on Perception checks. The
       bonus increases to +20 at caster level 8th, and +30 (the maximum) at

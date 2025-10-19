@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As align weapon, but you can divide the duration among weapons touched.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.zujht80bgjdk9cyb]{align weapon}, except

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force the target to contract an advanced form of scurvy.
     value: >-
       <p>The subject contracts an advanced form of scurvy. He becomes constantly
       fatigued, suffers from bone pain (-1 penalty on Strength-and

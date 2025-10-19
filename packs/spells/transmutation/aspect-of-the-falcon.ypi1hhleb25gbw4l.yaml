@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives bonuses on Perception and ranged attacks.
     value: >-
       <p>You take on an aspect of a falcon. Your eyes become wide and
       raptor-like, and you grow feathers on the sides of your head. You gain a

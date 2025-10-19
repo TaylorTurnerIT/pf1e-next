@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow creatures to breathe air.
     value: >-
       <p>The transmuted creatures can breathe air freely. Divide the duration
       evenly among all the creatures you touch. The spell doesn't make creatures

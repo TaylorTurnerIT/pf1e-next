@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animal becomes bipedal.
     value: >-
       <p>You transform the touched animal into a bipedal hybrid of its original
       form with a humanoid form, similar to how a lycanthrope's hybrid form is a

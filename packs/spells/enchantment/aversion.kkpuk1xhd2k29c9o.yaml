@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause the target to avoid an object or location.
     value: >-
       <p>You plant a revulsion in the mind of the subject, causing her to avoid
       an object or location. You must choose a specific object or place. A

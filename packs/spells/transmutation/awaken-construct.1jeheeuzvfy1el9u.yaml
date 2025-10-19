@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a construct humanlike sentience.
     value: >-
       <p>You amplify the animating force of a construct to more closely resemble
       a true soul, granting the construct humanlike sentience. To do so, you

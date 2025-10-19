@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns item up to 5 lbs./level into food.
     value: >-
       <p>You can transform one object, weighing up to 5 lbs. per caster level,
       into an edible substance that any living creature can chew, swallow, and

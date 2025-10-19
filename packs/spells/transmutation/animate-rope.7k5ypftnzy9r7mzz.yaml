@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes a rope move at your command.
     value: >-
       <p>You can animate a nonliving rope-like object. The maximum length
       assumes a rope with a 1-inch diameter. Reduce the maximum length by 50%

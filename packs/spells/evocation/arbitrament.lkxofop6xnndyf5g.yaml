@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Harms creatures of extreme alignments
     value: >-
       <p>All chaotic evil, chaotic good, lawful evil, and lawful good creatures
       within the area of this spell suffer the following conditions, based on

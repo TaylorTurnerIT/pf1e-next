@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learns whether an action will be good or bad.
     value: >-
       <p>An <i>augury</i> can tell you whether a particular action will bring
       good or bad results for you in the immediate future.</p><p>The base chance

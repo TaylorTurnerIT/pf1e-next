@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore penalties from middle age.
     value: >-
       <p>You ignore the physical detriments of being middle-aged. This spell
       does not cause you to look younger, nor does it prevent you from dying of

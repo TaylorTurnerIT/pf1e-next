@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Aura penalizes enemy attacks and AC.
     value: >-
       <p>You gain a powerful aura, similar to an archon's aura of
       menace.</p><p>Any hostile creature within a 20-foot radius of you must

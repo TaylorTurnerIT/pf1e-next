@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conceal a drow’s appearance with that of a surface elf.
     value: >-
       <p>The target drow transforms into a surface elf. The drow loses her
       darkvision and light-blindness racial traits and gains the low-light

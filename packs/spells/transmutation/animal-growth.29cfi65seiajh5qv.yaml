@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One animal doubles in size.
     value: >-
       <p>The target animal grows to twice its normal size and eight times its
       normal weight. This alteration changes the animal's size category to the

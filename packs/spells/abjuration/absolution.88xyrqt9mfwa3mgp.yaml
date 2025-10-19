@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Removes enchantments and forgives actions taken under their effects.
     value: >-
       <p>You purge impure thoughts from the target's mind and fill him with
       exultant relief at the forgiveness of his sins. <i>Absolution</i> ends all

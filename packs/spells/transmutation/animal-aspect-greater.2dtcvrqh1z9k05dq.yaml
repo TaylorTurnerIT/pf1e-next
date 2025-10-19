@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As animal aspect, but you gain two animal qualities.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.w6bdfme0t8frk73p]{animal aspect}, except you

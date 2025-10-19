@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Completely inhale a cloud-like effect, keeping it stored harmlessly in
+      your body.
     value: >-
       <p>You grant your lungs inhuman strength and capacity, allowing you to
       harmlessly and completely inhale one gas, fog, smoke, mist, or similar

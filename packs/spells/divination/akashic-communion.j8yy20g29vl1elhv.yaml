@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make 1 knowledge check /3 levels with a +10 bonus
     value: >-
       <p>You attempt to obtain a glimpse of some specific event from the Akashic
       Record (<i>Occult Adventures</i> 244), the extraplanar repository of all

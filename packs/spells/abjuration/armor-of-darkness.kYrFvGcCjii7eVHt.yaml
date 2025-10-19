@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Envelop someone in shadows to improve their AC, vision, and saves against
+      holy, good, and light spells.
     value: >-
       <p>This spell envelops the target in shadows that can, if you desire,
       conceal the creature's features. It grants the recipient a +3 deflection

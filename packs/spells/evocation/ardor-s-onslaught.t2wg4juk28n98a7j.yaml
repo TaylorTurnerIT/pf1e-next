@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: The power of conviction assaults neutral foes
     value: >-
       <p>You unleash the power of zealous conviction to smite your enemies with
       a burst of pulsing metallic energy. Only creatures with a neutral

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As angelic aspect, lesser with improved angelic qualities.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.4ratngmltr3z4om5]{lesser angelic aspect},

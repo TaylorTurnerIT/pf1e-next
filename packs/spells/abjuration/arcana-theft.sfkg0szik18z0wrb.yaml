@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targeted dispel transfers an effect to you.
     value: >-
       <p>This spell functions as a targeted <i>dispel magic</i> spell, except it
       only affects creatures and it requires a melee touch attack. If the melee

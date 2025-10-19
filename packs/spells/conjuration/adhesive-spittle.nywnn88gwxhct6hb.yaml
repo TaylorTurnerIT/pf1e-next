@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Spit a tanglefoot bag at a creature.
     value: >-
       <p>Once during this spell's duration, you can spit a viscous liquid as a
       standard action. This liquid functions as a tanglefoot bag, except you do

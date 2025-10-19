@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a likeness to adopt a dead creature's form
     value: >-
       <p>This spell functions similar to
       @UUID[Compendium.pf1.spells.73wog6v19ui2au25]{assume appearance}, except

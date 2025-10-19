@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Gain haste while maintaining bardic performance.
     value: >-
       <p>This spell allows you to act more swiftly while maintaining a bardic
       performance. You must already be maintaining a bardic performance before

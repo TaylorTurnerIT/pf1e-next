@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Caster absorbs an item for 1 day/level.
     value: >-
       <p>You absorb the next object your hand touches into your body. If you are
       already holding an object, you can attempt to absorb it; otherwise, you

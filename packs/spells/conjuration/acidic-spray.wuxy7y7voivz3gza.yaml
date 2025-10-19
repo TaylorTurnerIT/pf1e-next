@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d6/level acid damage plus 1 round of acid.
     value: >-
       <p>A spray of acid erupts from your outstretched hand, dealing 1d6 points
       of acid damage per caster level (maximum 15d6) to each creature within its

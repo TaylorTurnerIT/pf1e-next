@@ -53,6 +53,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fog deals acid damage.
     value: >-
       <p><i>Acid fog</i> creates a billowing mass of misty vapors like the
       <i>solid fog</i> spell. In addition to slowing down creatures and

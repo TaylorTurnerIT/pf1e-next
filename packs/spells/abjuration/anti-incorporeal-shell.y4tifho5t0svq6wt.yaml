@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Incorporeal creatures stay 10 ft. away from you.
     value: >-
       <p>You bring into being a mobile, hemispherical energy field that
       incorporeal creatures cannot enter.</p><p>This spell can be used only

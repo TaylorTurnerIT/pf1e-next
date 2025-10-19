@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Absorb a magic rune up to 3rd level, which can be moved or dispelled
     value: >-
       <p>This spell allows you to lay your hand upon a magical glyph, symbol, or
       other magical spell effect (referred to in this spell description as a

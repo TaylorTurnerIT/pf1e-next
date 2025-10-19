@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Merge a melee weapon with a rod or staff.
     value: >-
       <p>When you cast this spell on a weapon, you cause an extradimensional
       space to open within the weapon. As part of the casting, you can insert a

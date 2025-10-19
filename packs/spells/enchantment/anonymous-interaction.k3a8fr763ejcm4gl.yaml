@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures forget details about you and conversations with you.
     value: >-
       <p>You cause the targets to forget all but the most general information
       about you. If they saw you or interacted with you, they still remember

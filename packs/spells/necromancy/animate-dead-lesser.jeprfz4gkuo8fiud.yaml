@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create one skeleton or zombie.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.8uwmrygxgih1fb57]{animate dead}, except

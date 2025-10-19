@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As air walk, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.e4v1uv8hexeu9sxj]{air walk}, except

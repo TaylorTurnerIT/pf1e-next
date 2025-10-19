@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent a target from understanding language.
     value: >-
       <p>You render the target unable to understand any language, including
       spoken language, written language, sign language, gestures attempting to

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter the flow of water in a natural freshwater channel.
     value: >-
       <p>You alter the flow of water in a natural freshwater channel such as a
       river, stream, or waterfall. The first version of this spell alters the

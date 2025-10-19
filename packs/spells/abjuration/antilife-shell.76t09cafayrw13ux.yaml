@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 10-ft.-radius field hedges out living creatures.
     value: >-
       <p>You bring into being a mobile, hemispherical energy field that prevents
       the entrance of most types of living creatures.</p><p>The effect hedges

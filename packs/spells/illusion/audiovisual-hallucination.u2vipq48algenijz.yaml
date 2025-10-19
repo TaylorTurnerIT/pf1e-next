@@ -33,6 +33,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Create a phantasm with auditory and visual effects.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.uab18yhecv8djvbg]{auditory hallucination},

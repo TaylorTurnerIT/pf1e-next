@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One ally/level polymorphs into chosen animal.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.w88ddxpu89qcr5c0]{beast shape III},
       except you change the form of up to one willing creature per caster level

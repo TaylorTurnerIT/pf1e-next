@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You can move slowly and safely and still cast spells, until you move
+      quickly, make an attack, or cast a harmful spell.
     value: >-
       <p>This spell creates a subtle and complicated force effect that is most
       effective when used by a still or slow-moving spellcaster or formula user.

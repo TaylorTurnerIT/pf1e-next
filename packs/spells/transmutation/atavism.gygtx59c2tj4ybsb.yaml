@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animal gains advanced creature simple template.
     value: >-
       <p>By bringing forth the primeval ancestry of the target animal, you
       awaken a savage engine of destruction. The animal immediately gains the

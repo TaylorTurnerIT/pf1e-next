@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a bonus on Appraise/Linguistics checks related to books and scrolls,
+      along with some magical detection abilities.
     value: >-
       <p>Your understanding of the written word becomes analytical and
       discerning. You gain an insight bonus equal to your caster level (maximum

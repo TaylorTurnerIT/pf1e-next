@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tread unsteadily on air, with limitations.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.e4v1uv8hexeu9sxj]{air walk}, except you

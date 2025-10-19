@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make it difficult for others to cast arcane spells.
     value: >-
       <p>This spell makes it difficult for the subject to cast arcane spells,
       use spell-like abilities, and use some abilities granted by arcane

@@ -31,6 +31,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Impede the use of summon spells.
     value: >-
       <p>Within the area of effect, this spell impedes the use of spells of the
       summoning subschool and other effects that summon creatures. Any such

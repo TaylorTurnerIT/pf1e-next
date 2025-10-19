@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tree branches attack opponents.
     value: >-
       <p>This spell animates a tree's branch and directs it against your foes.
       At caster level 10th or lower, you can target a Huge tree. At caster level

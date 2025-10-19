@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon an ancestor to bring you a ghostly, magical weapon.
     value: >-
       <p>A ghostly manifestation of one of your ancestors appears before you
       bearing a weapon of your choice in its hands. The weapon may be any

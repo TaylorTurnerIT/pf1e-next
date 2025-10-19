@@ -37,6 +37,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Enchanted cloak grants shield bonus to AC and can use aid another on you
+      once per round
     value: >-
       <p>You cause a cloak, shawl, poncho, or other outer garment you are
       wearing to animate to aid and defend you. The cloak provides a +2 shield

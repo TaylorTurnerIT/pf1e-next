@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject treads on air as if solid (climb or descend at 45-degree angle).
     value: >-
       <p>The subject can tread on air as if walking on solid ground. Moving
       upward is similar to walking up a hill. The maximum upward or downward

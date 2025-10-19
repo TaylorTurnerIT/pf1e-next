@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals magical aspects of subject.
     value: >-
       <p>You can observe magical auras. Each round, you may examine a single
       creature or object that you can see as a free action. In the case of a

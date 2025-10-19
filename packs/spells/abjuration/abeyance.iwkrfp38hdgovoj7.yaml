@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Suppress the effects of a single curse.
     value: >-
       <p><i>Abeyance</i> suppresses the effects of a single  curse on a
       creature. It does not restore any damage or drain that might have been

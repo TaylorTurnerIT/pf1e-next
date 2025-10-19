@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animal gains a new general purpose.
     value: >-
       <p>You instill the target animal with a general purpose (see the Handle
       Animal skill), which can be any purpose except combat training-fighting,

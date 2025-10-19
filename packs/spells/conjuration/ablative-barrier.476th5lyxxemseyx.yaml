@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Surrounds the target with layers of force.
     value: >-
       <p>Invisible layers of solid force surround and protect the target,
       granting that target a +2 armor bonus to AC. Additionally, the first 5

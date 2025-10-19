@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a wall of faintly shimmering elemental energy; this can be
+      configured to allow ranged weapons to pass through it in one direction.
     value: >-
       <p>You create a wall of faintly shimmering elemental energy. Upon casting
       the spell, choose either acid, cold, electricity, or fire. The spell gains

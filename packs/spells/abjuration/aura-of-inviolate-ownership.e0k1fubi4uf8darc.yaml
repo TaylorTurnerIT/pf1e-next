@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ward your attended items against theft.
     value: >-
       <p>This spell wards the attended items of all creatures it targets (items
       held, securely fastened to their person, or in containers on their

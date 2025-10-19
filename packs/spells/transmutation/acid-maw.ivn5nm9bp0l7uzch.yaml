@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance your animal companion’s bite attack with acid.
     value: >-
       <p>Your animal companion's bite attack deals an additional 1d4 points of
       acid damage, and the acid deals another 1d4 points of acid damage to the

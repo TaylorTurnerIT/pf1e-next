@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a field that prevents advanced technology from entering
     value: >-
       <p>You bring into being a mobile, hemispherical energy field that prevents
       technological objects, signals, and creatures from entering.</p><p>An

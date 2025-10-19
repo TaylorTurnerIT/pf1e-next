@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make one instrument sound like a different kind of instrument.
     value: >-
       <p>You alter an instrument so it sounds like a different kind of
       instrument you are familiar with. The change could be minor (such as

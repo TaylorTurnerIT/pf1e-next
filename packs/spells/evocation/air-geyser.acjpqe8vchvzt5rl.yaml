@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blast of air deals 2d6 bludgeoning damage and knocks opponent upward.
     value: >-
       <p><em>You create a powerful blast of air capable of flinging an opponent
       upward.</em></p><p>If the target fails its Reflex save, the force of the

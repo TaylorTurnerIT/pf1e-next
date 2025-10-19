@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Undead appear to be alive
     value: >-
       <p>The illusion makes undead creatures of Medium size or smaller appear as
       if they were living humanoid creatures. You can target a number of undead

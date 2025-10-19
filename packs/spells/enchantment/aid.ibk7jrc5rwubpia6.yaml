@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      +1 on attack rolls and saves against fear, 1d8 temporary hp +1/level (max
+      +10).
     value: >-
       <p><i>Aid</i> grants the target a +1 morale bonus on attack rolls and
       saves against fear effects, plus temporary hit points equal to 1d8 +

@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Petition your ancestors for aid, gaining a +5 bonus to Intelligence-based
+      skill checks.
     value: >-
       <p>When you cast this spell, you open your mind to the vast experiences of
       your ancestors in the hope of learning something pertinent about your

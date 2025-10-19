@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Orb deals 1d3 acid damage.
     value: >-
       <p>You fire a small orb of acid at the target. You must succeed on a
       ranged touch attack to hit your target. The orb deals 1d3 points of acid

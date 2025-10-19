@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a safe house for air-breathing creatures underwater
     value: >-
       <p>You conjure a small stone building on any relatively flat nonliving
       surface at least 20 feet square that can support its weight (such as the

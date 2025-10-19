@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchant someone to climb as well as an ape.
     value: >-
       <p>The subject can climb as well as an ape or monkey, gaining a climb
       speed of 30 feet and a +8 racial bonus on Climb skill checks. The affected

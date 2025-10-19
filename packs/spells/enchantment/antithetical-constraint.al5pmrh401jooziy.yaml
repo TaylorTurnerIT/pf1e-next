@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Constrain the target so they cannot make attack rolls against anyone
+      except those of the opposite alignment.
     value: >-
       <p>You constrain the target such that the target automatically misses with
       all attacks made against creatures that are not of the opposite alignment

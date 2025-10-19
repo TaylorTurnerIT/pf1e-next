@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make actions seem mundane to nearby creatures.
     value: >-
       <p>An invisible sphere of magic surrounds you, clouding the minds of
       creatures in the area so they regard even the strangest actions as

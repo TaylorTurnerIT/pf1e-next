@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Allow one or more creatures to ignore airborne effects and see through
+      magical smoke and fog
     value: >-
       <p>You grant the creature touched the ability to breathe with ease air
       that is contaminated with ash, spores, smoke, dust, or the like. The

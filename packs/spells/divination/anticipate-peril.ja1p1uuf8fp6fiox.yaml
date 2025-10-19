@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains a bonus on one initiative check.
     value: >-
       <p>A creature affected by <i>anticipate peril</i> gains a preternatural
       sense of danger. The first time during this spell's duration that the

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swap one summoned creature with another.
     value: >-
       <p>You swap a creature summoned by a conjuration (summoning) spell for a
       creature you could summon with a <i>summon monster</i> or summon nature's

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Invisible floating eye moves 30 ft./round.
     value: >-
       <p>You create an invisible magical sensor that sends you visual
       information. You can create the <i>arcane eye</i> at any point you can

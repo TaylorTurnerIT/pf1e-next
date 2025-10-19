@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Track flying creatures through the air.
     value: >-
       <p>You cause the air in the area to ripple where creatures have flown
       through it up to 1 day ago per caster level. These aerial ripples are

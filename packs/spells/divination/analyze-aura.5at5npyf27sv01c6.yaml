@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Read a creature’s or an object’s alignment, emotion, health, and magic
+      auras.
     value: >-
       <p>You peer into the aura of one target creature or object, gaining
       valuable information about its condition and nature. Each round, choose

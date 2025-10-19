@@ -24,6 +24,7 @@ system:
     focus: true
     verbal: true
   description:
+    summary: Conjure an extradimensional space inside a pouch or pocket.
     value: >-
       <p>With a touch, you conjure an extradimensional space inside a pouch or
       pocket. The pocket acts as a <i>bag of holding</i>, except it can hold

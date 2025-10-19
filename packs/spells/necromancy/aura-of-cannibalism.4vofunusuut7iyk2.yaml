@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sap the strength of those around you.
     value: >-
       <p>You emanate an aura that saps the strength of others of your kind and
       channels their energy into you. Each round that a creature starts its turn

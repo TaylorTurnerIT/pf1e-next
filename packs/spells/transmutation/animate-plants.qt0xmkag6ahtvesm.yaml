@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: One or more plants animate and fight for you.
     value: >-
       <p>You imbue inanimate plants with mobility and a semblance of life. Each
       animated plant then immediately attacks whomever or whatever you initially

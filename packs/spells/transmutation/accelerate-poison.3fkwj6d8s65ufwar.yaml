@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hastens targeted poison's onset.
     value: >-
       <p>You hasten the onset of poison in the target. If the poison normally
       has an onset time, its effects begin immediately. If the poison has no

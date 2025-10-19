@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target loses most of its memories
     value: >-
       <p>You cause the target to lose most of its memories; its skills, its
       past, and even its name become mysteries to it. While the target can build
