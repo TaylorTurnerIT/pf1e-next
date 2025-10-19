@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/yellow_40.jpg
 name: Ki Throw
 system:
   description:
+    summary: Throw opponent into adjacent square with a trip attack
     value: >-
       <p>Your physical control and mastery of momentum allows you to throw
       enemies.</p><p><strong>Prerequisites</strong>:
