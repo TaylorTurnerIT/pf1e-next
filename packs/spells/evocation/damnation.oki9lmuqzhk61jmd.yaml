@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Punish creatures for evil spells they know or that affect them
     value: >-
       <p>You pass judgment on your enemies' intentions and punish them with holy
       power. Each creature in the spell's area takes 1d8 points of damage per

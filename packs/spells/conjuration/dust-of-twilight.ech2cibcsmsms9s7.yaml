@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Black particles extinguish light sources within area.
     value: >-
       <p>A shower of iridescent black particles clings to and extinguishes
       torches, lanterns, sunrods, and similar mundane light sources and

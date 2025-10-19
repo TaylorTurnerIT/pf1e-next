@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bars extradimensional movement.
     value: >-
       <p>A green ray springs from your hand. You must make a ranged touch attack
       to hit the target. Any creature or object struck by the ray is covered

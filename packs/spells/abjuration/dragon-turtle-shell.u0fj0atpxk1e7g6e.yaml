@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Treat the natural attack damage of a creature attacking you as five sizes
+      smaller.
     value: >-
       <p>When you are struck by an opponent's natural attacks, the damage is
       resolved as if the attack came from a creature one size smaller per 5

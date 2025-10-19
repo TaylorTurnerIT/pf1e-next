@@ -25,6 +25,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Extract doesn't come into effect until you want it to.
     value: >-
       <p>When you consume this extract, you quickly consume another extract of
       your choice-this second extract's effects do not come into effect until a

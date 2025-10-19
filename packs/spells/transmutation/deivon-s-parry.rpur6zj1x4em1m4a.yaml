@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Parry an incoming melee attack
     value: >-
       <p>Originally designed by an Aldori magus who had long admired
       swashbucklers for their ability to deflect blows, Deivon's parry has

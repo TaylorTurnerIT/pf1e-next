@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Inflicts an ill fate on a creature, halving its damage when it attacks or
+      casts a spell
     value: >-
       <p>The target is surrounded by a glowing green aura of ill fate. Each time
       the spell's subject makes an attack or casts a spell, it must succeed at a

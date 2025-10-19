@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Attacks miss subject 50% of the time.
     value: >-
       <p>The subject of this spell appears to be about 2 feet away from its true
       location. The creature benefits from a 50% miss chance as if it had total

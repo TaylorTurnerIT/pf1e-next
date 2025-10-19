@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targeted ammunition exudes radiant energy.
     value: >-
       <p>You cause ammunition, including shuriken, to exude radiant energy.
       Creatures that take penalties in bright light take these penalties for 1

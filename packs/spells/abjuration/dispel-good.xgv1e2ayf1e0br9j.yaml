@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +4 bonus against attacks.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.sg3eq6xpsum65fgm]{dispel evil}, except

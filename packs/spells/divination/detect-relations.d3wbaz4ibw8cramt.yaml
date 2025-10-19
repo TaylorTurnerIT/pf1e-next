@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect whether or not creatures are related by blood.
     value: >-
       <p>You can determine whether or not two or more creatures are related by
       blood. The amount of information gleaned depends on how long you study a

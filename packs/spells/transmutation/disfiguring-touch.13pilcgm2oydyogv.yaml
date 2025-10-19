@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target becomes disfigured.
     value: >-
       <p>With a touch, you cause the victim of this spell to suffer a painful
       curse that causes it to grow hideously disfigured. The physical appearance

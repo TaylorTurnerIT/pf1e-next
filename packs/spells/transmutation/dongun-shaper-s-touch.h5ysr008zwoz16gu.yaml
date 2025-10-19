@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily reshape nonmagical materials
     value: >-
       <p>You create an alchemical residue on your hands that allows you to
       reshape any nonmagical, unattended object with  hardness 19 or less as

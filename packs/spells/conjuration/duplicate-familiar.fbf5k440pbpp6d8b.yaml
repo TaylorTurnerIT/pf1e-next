@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a duplicate of your familiar.
     value: >-
       <p>You create a duplicate of a familiar. The familiar's master can use the
       duplicate as if it were his familiar in all respects, though he doesn't

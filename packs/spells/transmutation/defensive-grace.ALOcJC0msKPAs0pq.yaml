@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Roll an inspiration die each round without expending uses of inspiration.
     value: >-
       <p>Each round you can roll an inspiration die without expending a use of
       inspiration and gain the result as a dodge bonus to AC for that round. You

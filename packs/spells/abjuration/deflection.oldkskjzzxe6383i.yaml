@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attacks that miss are redirected back to the source of the attack.
     value: >-
       <p>You surround yourself in a whirling barrier of force that sends any
       attack that misses you hurling back toward its source.</p><p>This applies

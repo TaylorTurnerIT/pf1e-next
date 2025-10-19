@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target can safely remove its head
     value: >-
       <p>A thin red line circles the target's neck. The target's head becomes
       detachable so long as she removes it willingly. While the target's head is

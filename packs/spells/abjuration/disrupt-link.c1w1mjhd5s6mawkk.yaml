@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sever the target’s link with her bonded creature.
     value: >-
       <p>The target has her link with her bonded creature temporarily severed.
       If the subject has a familiar, she loses the benefits of the alertness,

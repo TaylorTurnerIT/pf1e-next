@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your might increases with every kill you make.
     value: >-
       <p>With every enemy life you take, you become increasingly dangerous and
       difficult to stop. During the duration of the spell, you gain a cumulative

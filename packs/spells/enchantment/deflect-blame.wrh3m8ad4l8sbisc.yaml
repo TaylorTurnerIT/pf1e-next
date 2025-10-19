@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blame someone else for your actions.
     value: >-
       <p>You can cast this spell immediately after attacking a creature, causing
       that creature to believe that a different creature that threatens it was

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Doctor the evidence on a corpse.
     value: >-
       <p>You cause the flesh and bones of a corpse to shift themselves to suit a
       narrative of your choosing. This spell can hide or create telltale wounds,

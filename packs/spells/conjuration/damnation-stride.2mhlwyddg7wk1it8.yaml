@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As dimension door, except you leave behind a burst of flame.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ojwg1ki98tq8xyh9]{dimension door}, except

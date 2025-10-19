@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes your appearance.
     value: >-
       <p>You make yourself--including clothing, armor, weapons, and
       equipmen--look different. You can seem 1 foot shorter or taller, thin,

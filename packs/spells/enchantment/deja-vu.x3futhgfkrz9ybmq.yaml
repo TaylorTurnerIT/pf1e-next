@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Make a creature repeat its actions.
     value: >-
       <p>You reach into the target's mind and put its thought processes into a
       temporary loop. Whatever full-round, standard, or move actions the

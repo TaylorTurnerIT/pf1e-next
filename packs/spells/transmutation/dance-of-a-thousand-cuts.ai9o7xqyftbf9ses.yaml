@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As dance of a hundred cuts, plus the benefits of haste.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.mkn0jklea8knq1lz]{dance of a hundred

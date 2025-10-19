@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reshape an undead creature to appear living.
     value: >-
       <p>You reshape the substance of a willing undead creature to resemble a
       living, breathing creature of the same size. This is a physical change to

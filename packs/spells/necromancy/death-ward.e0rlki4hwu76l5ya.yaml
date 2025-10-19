@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants bonuses against death spells and negative energy.
     value: >-
       <p>The subject gains a +4 morale bonus on saves against all death spells
       and magical death effects. The subject is granted a save to negate such

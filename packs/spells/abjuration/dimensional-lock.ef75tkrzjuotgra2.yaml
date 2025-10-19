@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleportation and interplanar travel blocked for 1 day/level.
     value: >-
       <p>You create a shimmering emerald barrier that completely blocks
       extradimensional travel. Forms of movement barred include <i>astral

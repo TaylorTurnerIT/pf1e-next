@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You become an incorporeal creature of dust for a short period of time.
     value: >-
       <p>Upon casting this spell, you keep your relative form, but you and your
       equipment become composed entirely of dust. While in this dust form, you

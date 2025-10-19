@@ -70,6 +70,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hurl a tiny ball of negative energy to destroy plant life.
     value: >-
       <p>You hurl a tiny ball of negative energy, destroying plant life either
       in a line 60 feet long or a 10-foot-radius spread. This effect removes the

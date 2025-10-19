@@ -23,6 +23,10 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A stronger version of bleed for your master, this forces the animal
+      servant to intercept any attack that targets you, even if it does not
+      require an attack roll.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.7mm9xz5uiifjkx1p]{Bleed for your Master},

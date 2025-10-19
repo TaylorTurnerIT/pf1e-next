@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read the target’s mind to learn about its family.
     value: >-
       <p>You can scan the thoughts of one individual and learn the names and
       locations of the target's living relatives, as well as the attitude of the

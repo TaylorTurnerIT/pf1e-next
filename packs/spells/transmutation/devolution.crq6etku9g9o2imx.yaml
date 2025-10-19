@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: An eidolon temporarily loses 1 evolution +1/five levels.
     value: >-
       <p>This spell causes an eidolon to lose one evolution plus one additional
       evolution for every five caster levels. Evolutions with the highest total

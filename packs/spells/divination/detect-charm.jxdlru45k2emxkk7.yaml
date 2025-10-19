@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect charm, compulsion, and possession effects in the area
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.uqh87jz757r2cb7r]{detect magic}, except

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Living creature of 6 HD or less loses next action.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.hk3xhc08blqzniv0]{daze}, but it can

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals exact location of creature or object.
     value: >-
       <p>A <i>discern location</i> spell is among the most powerful means of
       locating creatures or objects. Nothing short of a <i>mind blank</i> spell

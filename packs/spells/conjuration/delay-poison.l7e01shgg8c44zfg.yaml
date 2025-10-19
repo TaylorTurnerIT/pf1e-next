@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stops poison from harming target for 1 hour/level.
     value: >-
       <p>The subject becomes temporarily immune to poison. Any poison in its
       system or any poison to which it is exposed during the spell's duration

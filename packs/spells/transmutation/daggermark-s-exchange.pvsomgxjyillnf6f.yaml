@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transmute one poison into another of equal or lesser value
     value: >-
       <p>You swallow a dose of poison with no effect and regurgitate a dose of a
       different poison (your choice) into the old container (or another you have

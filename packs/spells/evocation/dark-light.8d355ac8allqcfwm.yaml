@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a dazzling light that only affects those without light sensitivity.
     value: >-
       <p>You evoke a powerful light that affects all sighted creatures that do
       not posses light sensitivity. Those that succeed on their saves are

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alerts you to magical eavesdropping.
     value: >-
       <p>You immediately become aware of any attempt to observe you by means of
       a divination (scrying) spell or effect. The spell's area radiates from you

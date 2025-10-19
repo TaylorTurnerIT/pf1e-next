@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Feed someone while they sleep.
     value: >-
       <p>The next time the target sleeps (within the next 8 hours), she dreams
       of a rich feast with her favorite foods and drinks. When she awakens, she

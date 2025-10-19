@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cancels one magical spell or effect.
     value: >-
       <p>You can use <em>dispel magic</em> to end one ongoing spell that has
       been cast on a creature or object, to temporarily suppress the magical

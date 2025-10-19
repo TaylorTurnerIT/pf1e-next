@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes one weapon’s appearance.
     value: >-
       <p>You make one manufactured weapon look like a different manufactured
       weapon of the same size and relative encumbrance (light, one-handed, or

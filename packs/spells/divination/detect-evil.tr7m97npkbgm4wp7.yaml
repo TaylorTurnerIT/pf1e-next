@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals creatures, spells, or objects of selected alignment.
     value: >-
       <p>You can sense the presence of evil. The amount of information revealed
       depends on how long you study a particular area or subject.</p><p><i>1st

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ward a target’s mind to protect them while unconscious.
     value: >-
       <p>You ward the target's mind against intrusion and influence while she is
       unconscious. While sleeping, the target is protected against divinations

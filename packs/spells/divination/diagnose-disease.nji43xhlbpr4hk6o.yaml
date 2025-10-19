@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect and identify diseases.
     value: >-
       <p>You determine whether a creature, object, or area carries any sort of
       disease or infestation (including molds, slimes, and similar hazards), or

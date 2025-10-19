@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sense the presence and attributes of mindscapes.
     value: >-
       <p>This spell functions similarly to
       @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5]{detect thoughts},

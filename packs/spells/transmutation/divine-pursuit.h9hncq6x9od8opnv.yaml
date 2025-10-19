@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a movement type of your prey.
     value: >-
       <p>Select one creature within 60 feet that you have damaged. If that
       creature has a burrow, climb, fly, or swim speed, you gain that form of

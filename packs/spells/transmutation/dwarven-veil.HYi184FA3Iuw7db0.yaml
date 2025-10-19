@@ -34,6 +34,9 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Bolka</strong>. Further
       details can be found in @Source[PZO9408].</p>
+    summary: >-
+      Enhance a target's dwarf-like qualities, giving it a +2 bonus to influence
+      dwarves.
     value: >-
       <p>This spell enhances the target’s dwarven or dwarf-like qualities,
       making it appear more attractive, personable, and worthy of respect and

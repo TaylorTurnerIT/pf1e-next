@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate a glove or gauntlet from a distance.
     value: >-
       <p>You animate the target of the spell, manipulating the glove with your
       own hand from a distance. The glove moves as you direct it with a fly

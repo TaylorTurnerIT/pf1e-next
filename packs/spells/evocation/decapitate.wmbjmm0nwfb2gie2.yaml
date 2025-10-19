@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a critical hit into a decapitation.
     value: >-
       <p>You can cast this spell only as a response to a confirmed critical hit
       against the target that would deal slashing damage. If the target fails

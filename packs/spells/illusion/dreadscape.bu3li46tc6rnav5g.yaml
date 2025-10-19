@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Surroundings and unfamiliar creatures seem like something out of a
+      nightmare.
     value: >-
       <p>Your targets see their surroundings as a nightmarish reflection of the
       world around them. Buildings and furnishings take on a dirty, ruined

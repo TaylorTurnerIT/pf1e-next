@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Teleports you a short distance.
     value: >-
       <p>You instantly transfer yourself from your current location to any other
       spot within range. You always arrive at exactly the spot desired--whether

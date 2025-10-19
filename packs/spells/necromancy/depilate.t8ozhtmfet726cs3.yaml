@@ -28,6 +28,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Creature takes -2 penalty to Diplomacy, Intimidate, and Perform for 1 week
     value: >-
       <p>This simple jinx causes a target's hair or fur to fall out in patchy
       clumps, leaving the creature disheveled and less commanding. A jinxed

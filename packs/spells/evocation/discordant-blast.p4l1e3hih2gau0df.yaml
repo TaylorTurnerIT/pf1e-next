@@ -43,6 +43,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      3d6 sonic damage in 10-ft. burst or 30-ft. cone can also bull rush
+      creatures.
     value: >-
       <p>You create a wave of thunder and force, either in a 10-foot-radius
       burst centered on you or in 30-foot cone-shaped burst.</p><p>Creatures in

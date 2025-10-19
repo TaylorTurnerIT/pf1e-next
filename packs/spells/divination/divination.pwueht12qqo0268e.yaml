@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Provides useful advice for specific proposed actions.
     value: >-
       <p>Similar to <i>augury</i> but more powerful, a <i>divination</i> spell
       can provide you with a useful piece of advice in reply to a question

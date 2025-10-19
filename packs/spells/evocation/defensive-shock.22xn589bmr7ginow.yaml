@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Electricity damages your attackers.
     value: >-
       <p>Electrical energy floods your body, shocking the next creature that
       touches you. Any creature striking you with its body or a handheld weapon

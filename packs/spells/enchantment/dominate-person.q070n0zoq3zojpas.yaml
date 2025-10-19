@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Controls humanoid telepathically.
     value: >-
       <p>You can control the actions of any humanoid creature through a
       telepathic link that you establish with the subject's mind.</p><p>If you

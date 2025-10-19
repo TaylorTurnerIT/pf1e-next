@@ -34,6 +34,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Disrupt all silence effects in an area.
     value: >-
       <p>You suppress magical sound-dampening effects within the
       area.</p><p><em>Disrupt silence</em> temporarily negates magical

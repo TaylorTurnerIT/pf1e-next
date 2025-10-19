@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One animal obeys your silent mental commands and orders.
     value: >-
       <p>This spell allows you to enchant the targeted animal and direct it with
       simple commands such as "Attack," "Run," and "Fetch." Suicidal or

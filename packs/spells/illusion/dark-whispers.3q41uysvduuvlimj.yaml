@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Whisper through the shadows.
     value: >-
       <p>You communicate through the shadows of one or more targets within
       range. The shadows have no physical presence and don't move or animate.

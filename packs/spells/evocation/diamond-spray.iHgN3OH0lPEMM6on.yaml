@@ -40,6 +40,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fire a cone of slivers that deal 1d6 damage/level and bypass adamantine
+      and cold iron DR.
     value: >-
       <p>A cone of tiny, sparkling slivers as hard and sharp as filed diamonds
       springs from your outstretched fingers at tremendous speed. Any creature

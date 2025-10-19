@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disparage your opponents, sapping their will to fight
     value: >-
       <p>By speaking eloquently on the subject of your opponents’ ineptitude in
       combat, past failures, personal hygiene, or other faults, you sap their

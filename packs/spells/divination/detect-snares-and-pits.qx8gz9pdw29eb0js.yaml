@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals natural or primitive traps.
     value: >-
       <p>You can detect simple pits, deadfalls, and snares as well as mechanical
       traps constructed of natural materials. The spell does not detect complex

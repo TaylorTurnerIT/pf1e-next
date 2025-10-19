@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant the target temporary immunity to disease.
     value: >-
       <p>The target becomes temporarily immune to disease. Any disease to which
       it is exposed during the spell's duration does not affect the target until

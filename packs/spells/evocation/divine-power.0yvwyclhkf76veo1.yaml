@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain attack bonuses and 1 hp/level.
     value: >-
       <p>Calling upon the divine power of your patron, you imbue yourself with
       strength and skill in combat. You gain a +1 luck bonus on attack rolls,

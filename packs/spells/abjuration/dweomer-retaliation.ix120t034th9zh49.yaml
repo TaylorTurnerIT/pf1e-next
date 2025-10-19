@@ -22,6 +22,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Gain hit points and damage your opponent immediately after counterspelling
+      a spell.
     value: >-
       <p>You may only cast this spell immediately after successfully
       counterspelling an opponent. Drawing upon the residual energy of the

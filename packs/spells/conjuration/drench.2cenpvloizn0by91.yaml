@@ -35,6 +35,7 @@ system:
       gains access to rare cantrips only by uncovering their secrets in some
       other way. Some are guarded by jealous mages, while others are lost in
       missing libraries or molder on forgotten scrolls.</p>
+    summary: Soak the target creature or object.
     value: >-
       <p>A sudden downpour soaks the target creature or object. The rain follows
       the subject up to the range of the spell, soaking the target with water.

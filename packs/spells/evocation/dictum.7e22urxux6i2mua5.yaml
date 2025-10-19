@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Kills, paralyzes, staggers, or deafens nonlawful targets.
     value: >-
       <p>Any nonlawful creature within the area of a <i>dictum</i> spell suffers
       the following ill effects.</p><p>HD Effect Equal to caster level

@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Turn your weapon into a two-dimensional object that can more easily bypass
+      armor.
     value: >-
       <p>This spell gives you the power to turn one melee weapon in your hand
       into a two-dimensional object with length and height but no width. A sword

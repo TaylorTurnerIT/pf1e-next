@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Worsens creatures' attitudes.
     value: >-
       <p>You speak out against a single creature within line of sight and turn
       possible allies against it by drawing upon the power of your voice and

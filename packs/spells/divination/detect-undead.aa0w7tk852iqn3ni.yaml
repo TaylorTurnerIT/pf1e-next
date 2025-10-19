@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals undead within 60 ft.
     value: >-
       <p>You can detect the aura that surrounds undead creatures. The amount of
       information revealed depends on how long you study a particular

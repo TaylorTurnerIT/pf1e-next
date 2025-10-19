@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +4 bonus against attacks.
     value: >-
       <p>Shimmering, white holy energy surrounds you. This energy has three
       effects.</p><p>First, you gain a +4 deflection bonus to AC against attacks

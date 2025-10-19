@@ -41,6 +41,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target enemies as nightmare or fellow worshipers of Lamashtu as dream
     value: >-
       <p>When the target of <em>demon dream</em> is a worshiper of a demon lord
       or Lamashtu, the caster has the option of making the spell function

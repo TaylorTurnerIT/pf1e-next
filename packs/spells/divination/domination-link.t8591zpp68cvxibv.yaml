@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read thought echoes of a creature mentally controlling another.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5]{detect thoughts}, with

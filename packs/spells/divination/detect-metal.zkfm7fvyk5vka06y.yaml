@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect metal objects or creatures.
     value: >-
       <p>You detect any metal objects or creatures within a 60-foot
       cone.</p><p>You can specify all metal objects or one or more specific

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore pain for 1 hour/level.
     value: >-
       <p>You override the target's ability to feel pain. Pain effects (such as
       @UUID[Compendium.pf1.spells.Item.jy64xofud29j5ju6]{pain strike} and

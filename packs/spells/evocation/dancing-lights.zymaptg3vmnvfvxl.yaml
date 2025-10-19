@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates torches or other lights.
     value: >-
       <p>Depending on the version selected, you create up to four lights that
       resemble lanterns or torches (and cast that amount of light), or up to

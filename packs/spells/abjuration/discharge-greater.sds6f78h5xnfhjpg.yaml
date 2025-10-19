@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As discharge, but with greater effects that can effect an area.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.cnn3hvm9e4bub6pr]{discharge}, except it can

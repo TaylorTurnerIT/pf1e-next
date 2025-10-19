@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As debilitating pain, with multiple targets
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.gquzbutzeh5ezxap]{debilitating pain},

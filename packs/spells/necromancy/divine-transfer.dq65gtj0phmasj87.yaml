@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer hit points and give DR/evil to target creature.
     value: >-
       <p>With a single touch, you transfer some of your life essence to the
       subject, transferring your hit points and your resolve. When you touch the

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduces size or blights the growth of normal plants.
     value: >-
       <p>This spell has two versions.</p><p><i>Prune Growth</i>: This version of
       the spell causes normal vegetation within long range (400 feet + 40 feet

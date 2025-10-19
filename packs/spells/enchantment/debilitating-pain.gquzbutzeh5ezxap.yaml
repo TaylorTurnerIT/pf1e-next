@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stun a creature with pain for 1 round
     value: >-
       <p>The target is overcome with intense pain, causing it to be stunned on a
       failed save or dazed for 1 round on a successful save.</p>

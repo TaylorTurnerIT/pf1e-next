@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send messages as per message with a suggestion for one creature.
     value: >-
       <p>This spell initially functions as
       @UUID[Compendium.pf1.spells.Item.msaqovkgfxi6q8s8]{message} (allowing no

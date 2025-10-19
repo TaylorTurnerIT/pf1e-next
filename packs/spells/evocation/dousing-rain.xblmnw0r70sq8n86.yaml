@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magical rain dampens fire but amplfies electricity
     value: >-
       <p>With a beckoning gesture, you call forth a downpour of rain. For the
       duration of the spell, the following effects apply within the affected

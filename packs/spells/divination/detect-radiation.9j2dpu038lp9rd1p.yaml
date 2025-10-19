@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect radiation in the surrounding area.
     value: >-
       <p>You detect radiation in the surrounding area. You see radioactive auras
       as a glowing green shimmer in the air that emanates from radioactive

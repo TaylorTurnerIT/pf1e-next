@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a duplicate of yourself to provoke enemy attacks of opportunity.
     value: >-
       <p>An illusory duplicate of you steps clumsily into an adjacent square,
       presenting a tempting target before winking out of existence. Any creature

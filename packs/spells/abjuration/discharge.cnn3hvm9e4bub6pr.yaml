@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Dissipate the charges from a technical object or hamper a creature with
+      the robot subtype.
     value: >-
       <p><i>Discharge</i> dissipates the charges from one technical object,
       temporarily depowers one electrically powered technological object that

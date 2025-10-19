@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ward an item so it will be destroyed if others try to learn its purpose or
+      use it.
     value: >-
       <p>You ward a magic item against other creatures who try to learn to use
       or copy it. When you cast the spell, you designate one creature type,

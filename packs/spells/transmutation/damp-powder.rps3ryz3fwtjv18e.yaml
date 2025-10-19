@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ruins ammunition loaded in the targeted firearm.
     value: >-
       <p>This spell causes ammunition already loaded into the target firearm is
       ruined with moisture. Any attempt to fire that ammunition fails, with no

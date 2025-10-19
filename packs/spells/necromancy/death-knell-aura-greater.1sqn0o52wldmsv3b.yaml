@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As death knell aura, except dying creatures die much faster within the
+      aura.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.fmk73r47lhjvordp]{death knell aura}, except a

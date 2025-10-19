@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make someone seem like an obvious liar.
     value: >-
       <p>You subtly alter both the target's aura and subtle cues in its body
       language, tone of voice, and word choice, which makes everything that the

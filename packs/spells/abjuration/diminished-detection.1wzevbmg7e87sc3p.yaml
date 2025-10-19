@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the areas of divination spells for the purpose of targeting you
     value: >-
       <p>You can avoid being <i>detect</i>ed when you are on the edges of some
       divination spells' ranges. Whenever you would normally be within the area

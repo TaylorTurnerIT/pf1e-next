@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Excise memories involving a single creature from others.
     value: >-
       <p>You name one creature and excise all memory of that creature's
       involvement in events the targets remember. The targets either forget who

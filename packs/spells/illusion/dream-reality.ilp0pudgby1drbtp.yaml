@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Cause a creature to think it is dreaming
     value: >-
       <p>You cause the target to perceive the world as if in a dream. When the
       spell ends, the target forgets all identifying details of events that

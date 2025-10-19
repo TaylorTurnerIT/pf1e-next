@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Noise makes it difficult to cast.
     value: >-
       <p>The air fills with loud and discordant noise, making concentration
       difficult. Casting a spell in this area of cacophony requires a

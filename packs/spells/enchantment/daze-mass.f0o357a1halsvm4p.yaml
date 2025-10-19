@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As daze, but affecting multiple creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.hk3xhc08blqzniv0]{daze}, except as noted

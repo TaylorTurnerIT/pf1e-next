@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create four spheres of floating darkness.
     value: >-
       <p>You create either up to four spheres of darkness that each reduce the
       illumination level by one step within a 20-foot-radius, or one dimly lit,

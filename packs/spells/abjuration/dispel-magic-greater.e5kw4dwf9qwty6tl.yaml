@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Works as dispel magic, but can affect multiple targets.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{dispel magic}, except that

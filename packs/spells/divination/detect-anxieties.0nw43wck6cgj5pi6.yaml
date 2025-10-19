@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn what makes a creautre anxious.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5]{detect thoughts} except

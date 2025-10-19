@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Spew a noxious cloud in a 30 ft. cone.
     value: >-
       <p>This spell emanates from your mouth and functions like
       @UUID[Compendium.pf1.spells.kjke96zd1j1jz48z]{Stinking Cloud}, except as

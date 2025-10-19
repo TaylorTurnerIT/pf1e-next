@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create an arrow of crackling electricity to harm your enemies or alert
+      your allies.
     value: >-
       <p>You create an arrow made of crackling electricity, which you may use
       for one of two effects.</p><p><i>Attack</i>: You may throw the arrow up to

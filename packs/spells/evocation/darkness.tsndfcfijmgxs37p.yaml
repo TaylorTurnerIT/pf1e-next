@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: 20-ft. radius of supernatural shadow.
     value: >-
       <p>This spell causes an object to radiate <i>darkness</i> out to a 20-foot
       radius. This <i>darkness</i> causes the illumination level in the area to

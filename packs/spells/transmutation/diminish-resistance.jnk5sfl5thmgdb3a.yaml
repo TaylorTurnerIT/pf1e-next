@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weaken a creature's resistance to one type of energy
     value: >-
       <p>You weaken a creature's resistance against one energy type you select:
       acid, cold, electricity, fire, or sonic. The creature's resistance to that

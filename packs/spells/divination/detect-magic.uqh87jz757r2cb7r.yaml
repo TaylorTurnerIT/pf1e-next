@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detects spells and magic items within 60 ft.
     value: >-
       <p>You detect magical auras. The amount of information revealed depends on
       how long you study a particular area or subject.</p><p><i>1st Round</i>:

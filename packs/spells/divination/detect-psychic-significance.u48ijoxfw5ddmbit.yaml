@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Find psychically charged items.
     value: >-
       <p>You detect the presence of psychically significant items in your
       vicinity. Such items are those that might have significant psychic

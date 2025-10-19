@@ -22,6 +22,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Create an improvised weapon.
     value: >-
       <p>You create a one-handed object that you might expect to see in your
       current surroundings, which you can then use as an improvised weapon. The

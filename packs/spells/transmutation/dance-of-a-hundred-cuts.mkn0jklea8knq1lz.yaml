@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Gain +1 combat bonus/3 levels.
     value: >-
       <p>You become a lethal combat dancer, swirling and spinning with grace and
       precision. You gain a morale bonus on melee attack rolls, melee damage

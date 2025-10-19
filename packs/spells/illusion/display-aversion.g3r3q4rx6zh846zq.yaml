@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an illusion to repulse a vampire.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.27o3msobhyghmfid]{minor image}, except it

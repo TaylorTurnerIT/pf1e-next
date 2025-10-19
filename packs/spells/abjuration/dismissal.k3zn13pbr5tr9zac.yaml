@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Forces a creature to return to native plane.
     value: >-
       <p>This spell forces an extraplanar creature back to its proper plane if
       it fails a Will save. If the spell is successful, the creature is

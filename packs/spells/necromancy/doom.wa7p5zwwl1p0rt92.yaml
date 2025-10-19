@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One subject takes –2 on attack rolls, damage rolls, saves, and checks.
     value: >-
       <p>This spell fills a single subject with a feeling of horrible dread that
       causes it to become shaken.</p>

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect presence of aberrations.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.65i0wc0e6fq0evk5]{detect animals or

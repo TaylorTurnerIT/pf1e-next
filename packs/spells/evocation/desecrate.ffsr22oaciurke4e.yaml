@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fills area with negative energy, making undead stronger.
     value: >-
       <p>This spell imbues an area with negative energy. The DC to resist
       negative channeled energy within this area gains a +3 profane bonus. Every

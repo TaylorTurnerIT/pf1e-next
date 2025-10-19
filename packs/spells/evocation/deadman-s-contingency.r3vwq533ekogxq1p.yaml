@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Set one of a list of contingencies for your demise.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.4br9puuneexco5hx]{contingency}, except as

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As dominate person, but any creature.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.q070n0zoq3zojpas]{dominate person},

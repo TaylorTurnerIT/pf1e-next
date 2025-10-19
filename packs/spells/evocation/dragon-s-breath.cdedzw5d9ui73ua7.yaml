@@ -52,6 +52,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives you a dragon's breath weapon.
     value: >-
       <p>You breathe out a blast of energy. Creatures in the affected area take
       1d6 points of energy damage per caster level (maximum of 12d6). A

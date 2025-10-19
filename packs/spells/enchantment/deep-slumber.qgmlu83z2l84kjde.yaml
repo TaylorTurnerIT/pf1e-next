@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Puts 10 HD of creatures to sleep.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.3plb67e51webutdz]{sleep}, except that it

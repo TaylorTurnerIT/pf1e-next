@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read a dreaming creature’s thoughts.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ifcnx1yyw6e7ousm]{dream}, but rather than

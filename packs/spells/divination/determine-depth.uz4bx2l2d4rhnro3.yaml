@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Determine the exact thickness of a wall, ceiling, or other barrier.
     value: >-
       <p>With a touch, you can determine the exact thickness of a wall, ceiling,
       or other solid barrier, measuring from the point you are touching to the

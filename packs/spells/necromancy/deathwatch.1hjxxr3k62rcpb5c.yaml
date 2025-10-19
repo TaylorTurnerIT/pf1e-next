@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals how near death subjects within 30 ft. are.
     value: >-
       <p>Using the powers of necromancy, you can determine the condition of
       creatures near death within the spell's range. You instantly know whether

@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause living creatures to lose their immunity to fear or mind-affecting
+      effects vs your spells.
     value: >-
       <p>You surround yourself with a palpable aura of draconic fear and dread.
       Living creatures within this aura that are normally immune to fear or

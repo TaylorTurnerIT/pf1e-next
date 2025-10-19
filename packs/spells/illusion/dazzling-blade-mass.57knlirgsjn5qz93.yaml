@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As dazzling blade, except with multiple weapons.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.jaxzdishpxpvxu3t]{dazzling blade}, except

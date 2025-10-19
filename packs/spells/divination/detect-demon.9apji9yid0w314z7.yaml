@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sense the presence of demons, their servants, and the Abyss.
     value: >-
       <p>You sense the presence of a specific kind of evil-that of demons, their
       servants, and the Abyss. The amount of information revealed depends on how

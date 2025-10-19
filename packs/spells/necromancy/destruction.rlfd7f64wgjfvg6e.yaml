@@ -56,6 +56,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Kills subject and destroys remains.
     value: >-
       <p>This spell instantly delivers 10 points of damage per caster level. If
       the spell slays the target, it consumes the remains utterly in holy (or

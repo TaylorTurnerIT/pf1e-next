@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Find others of the same faith.
     value: >-
       <p>You can detect other worshipers of your deity (mortal worshipers,
       outsider servants, and so on). The amount of information revealed depends

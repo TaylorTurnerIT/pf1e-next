@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blast of song deals 3d10 damage and deafens targets.
     value: >-
       <p>Three notes you sing or perform become tangible bolts of arcane energy
       that shriek across the battlefield. Each bolt requires a ranged touch

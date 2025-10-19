@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As detect evil, except this specifically detects outsiders with the evil
+      subtype and their servants.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.tr7m97npkbgm4wp7]{detect evil}, except

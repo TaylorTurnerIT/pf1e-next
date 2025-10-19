@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animates a lantern that follows you.
     value: >-
       <p>You can animate a lantern and order it to follow you. The lantern
       floats at shoulder height and remains within 5 feet of you, no matter how

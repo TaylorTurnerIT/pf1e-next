@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Emulate the vocal inflections of dragons.
     value: >-
       <p>By magically altering the way your vocal cords create sounds, you can
       emulate the vocal inflections of dragons. This grants a +6 circumstance

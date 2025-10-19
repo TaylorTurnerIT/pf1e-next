@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains dodge bonus to AC against larger creatures.
     value: >-
       <p>You grant the target a dodge bonus to its Armor Class against attacks
       from larger creatures. The bonus is equal to +1 for every size category

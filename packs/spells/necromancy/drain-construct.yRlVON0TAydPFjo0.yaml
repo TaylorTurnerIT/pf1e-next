@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Incapacitate a construct by draining its animating force
     value: >-
       <p>You weaken a target construct, temporarily sapping its animating force
       and limiting its normal functionality. If the construct fails its saving

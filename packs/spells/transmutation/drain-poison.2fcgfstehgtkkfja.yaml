@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Drain a creature’s poison and apply it to your weapon.
     value: >-
       <p>By touching a weapon against the fang of a poisonous creature and
       casting this spell, you drain 1 dose of the creature's poison, which is

@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sends message to anyone sleeping.
     value: >-
       <p>You, or a messenger you touch, send a message to others in the form of
       a <i>dream</i>. At the beginning of the spell, you must name the recipient

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a potion into a pool of necromantic energy.
     value: >-
       <p>This spell allows you to turn a potion into a temporary pool of
       necromantic energy. Only a potion created using a conjuration (healing)

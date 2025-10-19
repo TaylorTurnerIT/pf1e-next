@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make a creature so delicious that all others nearby are consumed by the
+      desire to eat it.
     value: >-
       <p>Choose a creature within range as the object of hunger. All other
       creatures within 15 feet of the target that can see or smell the target's

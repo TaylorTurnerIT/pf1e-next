@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 60-ft. radius of bright light.
     value: >-
       <p>You touch an object when you cast this spell, causing the object to
       shed bright light in a 60-foot radius. This illumination increases the

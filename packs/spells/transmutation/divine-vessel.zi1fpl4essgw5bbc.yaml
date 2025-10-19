@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change into a huge, otherworldly creature.
     value: >-
       <p>You accept otherworldly energies into your body and
       transform.</p><p>Your size increases by one category, your height doubles,

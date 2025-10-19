@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate a bone to float near you and block physical attacks.
     value: >-
       <p>You animate a bone with necromantic energy, giving it the power to
       float near your body and interpose itself against physical attacks. This

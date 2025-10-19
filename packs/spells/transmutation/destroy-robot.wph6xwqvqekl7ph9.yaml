@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Focus electricity on destroying a robot or robot-like creation.
     value: >-
       <p>You attempt to destroy any one robot in range. When you cast this
       spell, your hand crackles with electricity. You must succeed at a ranged

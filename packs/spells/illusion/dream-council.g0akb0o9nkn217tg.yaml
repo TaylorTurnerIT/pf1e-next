@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Communicate with multiple sleeping creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ifcnx1yyw6e7ousm]{dream}, but you and the

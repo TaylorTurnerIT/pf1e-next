@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Take control of a creature’s mind and implant deadly subconscious
+      commands.
     value: >-
       <p>You take control of a creature's mind and implant deadly subconscious
       commands. This spell functions as

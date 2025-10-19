@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Quickly analyze the monetary value of objects and identify which are most
+      valuable.
     value: >-
       <p>You can quickly analyze the monetary value of objects and identify
       which are most valuable to an average trader. You must specify a minimum

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Humanoid creature of 4 HD or less loses next action.
     value: >-
       <p>This spell clouds the mind of a humanoid creature with 4 or fewer Hit
       Dice so that it takes no actions. Humanoids of 5 or more HD are not

@@ -24,6 +24,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Partition your mind, allowing you to roll twice on Will saves and Int
+      checks, and to take extra mental actions.
     value: >-
       <p>You partition your mind to maximize your mental power. Until the spell
       ends, you roll twice and use the higher result for all Will saves,

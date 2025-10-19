@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You are protected from neutral enemies
     value: >-
       <p>Pulsing bronze energy surrounds you, bestowing three effects.  First,
       you gain a +3 deflection bonus to AC against attacks by chaotic neutral,

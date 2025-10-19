@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Object touched emanates bright light, granting Perception and Sense Motive
+      bonuses.
     value: >-
       <p>An object you touch emanates a 20-foot radius of bright light. The
       effect looks like a regular flame but creates no heat and uses no oxygen.

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an aura that feeds on the souls of those who die within it.
     value: >-
       <p>You gain a shimmering gray aura that feeds on the souls of creatures
       who die within it. The aura sheds light as a candle. If a creature at -1

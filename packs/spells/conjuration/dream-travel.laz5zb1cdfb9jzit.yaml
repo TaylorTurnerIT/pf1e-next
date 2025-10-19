@@ -30,6 +30,10 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Venture into the Dimension of Dreams to enter the dreams of a designated
+      creature, then exit near that creature’s body on the plane where it lies
+      sleeping.
     value: >-
       <p>You and the other targets of the spell are physically drawn from the
       Material Plane into the Dimension of Dreams on a voyage into the dreams of

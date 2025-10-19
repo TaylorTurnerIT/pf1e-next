@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As sending, plus you can send suggestion.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.d0d86z521shpman1]{sending}, but the

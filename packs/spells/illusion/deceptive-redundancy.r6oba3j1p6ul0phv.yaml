@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect your magic from attempts to dispel it
     value: >-
       <p>You create a contingent ward that defies those who would dispel your
       magic, convincing them that their spell worked. When a spell such as

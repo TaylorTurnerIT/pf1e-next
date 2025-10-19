@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call forth spectral Hellknights to trample targets in your path
     value: >-
       <p>By performing part of the Chelish opera <i>Victory of the
       Hellknights</i>, you call forth spectral illusions of mounted Hellknights

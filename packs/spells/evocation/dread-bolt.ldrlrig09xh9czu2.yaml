@@ -62,6 +62,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harm and possibly sicken good creatures.
     value: >-
       <p>You unleash a crackling missile of darkness from your unholy symbol at
       any one target in range as a ranged touch attack.</p><p>A good creature

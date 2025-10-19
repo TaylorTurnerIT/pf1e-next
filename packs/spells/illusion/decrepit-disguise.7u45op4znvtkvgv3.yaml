@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Make an object seem worthless.
     value: >-
       <p>You make an object seem like a worthless version of itself. A
       masterwork or magic sword could seem to be a useless, rusting, discarded

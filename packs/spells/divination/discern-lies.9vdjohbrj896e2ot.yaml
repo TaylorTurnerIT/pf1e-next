@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveals deliberate falsehoods.
     value: >-
       <p>Each round, you concentrate on one target, who must be within range.
       You know if the target deliberately and knowingly speaks a lie by

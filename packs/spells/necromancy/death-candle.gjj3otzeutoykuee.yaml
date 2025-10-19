@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a howling fire elemental from the remains of the target’s life
+      energy.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.k0k8gvqyy3rd5gke]{death knell}, except

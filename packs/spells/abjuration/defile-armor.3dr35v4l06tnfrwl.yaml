@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As sanctify armor, but gain DR 5/good when using judgment or smite.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.mjddoap3a58b2bux]{sanctify armor},
       except you gain DR 5/good when using your judgment or smite ability.</p>

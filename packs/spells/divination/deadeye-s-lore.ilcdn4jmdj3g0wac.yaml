@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a +4 bonus on Survival and move full speed while tracking.
     value: >-
       <p>While subject to this spell, you take upon yourself the mantle of the
       hunter, channeling the insights of the spirits of the wild. You gain a +4

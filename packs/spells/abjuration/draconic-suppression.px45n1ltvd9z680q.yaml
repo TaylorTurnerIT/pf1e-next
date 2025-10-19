@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Stop a dragon from using its breath weapon along with reducing its magical
+      prowess.
     value: >-
       <p>A dragon that fails its saving throw cannot use its breath weapon for
       the duration of the spell and is treated as one age category younger for

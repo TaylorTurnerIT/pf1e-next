@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allows “listening” to surface thoughts.
     value: >-
       <p>You detect surface thoughts. The amount of information revealed depends
       on how long you study a particular area or subject.</p><p><i>1st

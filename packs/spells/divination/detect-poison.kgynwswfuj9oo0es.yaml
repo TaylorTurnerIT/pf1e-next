@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detects poison in one creature or object.
     value: >-
       <p>You determine whether a creature, object, or area has been poisoned or
       is poisonous. You can determine the exact type of poison with a DC 20

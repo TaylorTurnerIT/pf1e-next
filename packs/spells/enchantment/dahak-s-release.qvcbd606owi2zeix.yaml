@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You unleash all the target’s anger and destructive urges, causing it to
+      fly into a violent bloodlust.
     value: >-
       <p>You unleash all the target's anger and destructive urges, causing it to
       fly into a violent bloodlust. The target attacks creatures as determined

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport multiple times between two designated locations.
     value: >-
       <p>You designate two locations within range and create a dimensional link
       between them; you must have line of effect to both locations when casting

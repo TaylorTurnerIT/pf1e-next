@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an invisible circle to trap outsiders.
     value: >-
       <p>Your touch creates an invisible circle on a flat surface. Any outsider
       passing through this circle must succeed at a Will save or be caught

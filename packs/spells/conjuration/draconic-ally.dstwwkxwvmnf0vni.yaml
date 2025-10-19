@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creates a semi-living intelligent draconic servant that loyally obeys and
+      serves you.
     value: >-
       <p>You create a semi-living intelligent draconic servant that loyally
       obeys and serves you. Treat this servant as a pseudodragon with all of the

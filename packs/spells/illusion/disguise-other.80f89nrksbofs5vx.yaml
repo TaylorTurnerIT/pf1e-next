@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As disguise self, but affects you or another.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.oj36nfak6jc2s5ky]{disguise self}, except

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject can absorb energy damage and enhance melee attacks with it.
     value: >-
       <p><em>Draconic reservoir</em> functions as
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk]{protection from

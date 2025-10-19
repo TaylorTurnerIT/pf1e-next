@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ward shadows so light cannot penetrate them.
     value: >-
       <p>You ward an area's shadows such that light cannot penetrate them. The
       illumination level in the affected area no longer changes when nonmagical

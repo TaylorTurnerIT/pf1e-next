@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflicts 1d8/level energy damage to all creatures within 15 ft.
     value: >-
       <p>You flood yourself with a potent surge of elemental energy.</p><p>One
       round after completing the casting of the spell, the energy explodes from

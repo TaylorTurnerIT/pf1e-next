@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As dream travel, but with more flexibility and able to affect more
+      creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.laz5zb1cdfb9jzit]{dream travel}, but you

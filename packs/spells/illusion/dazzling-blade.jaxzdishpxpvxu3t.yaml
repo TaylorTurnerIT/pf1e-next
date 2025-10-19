@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make a weapon appear dazzingly shiny, making it easier to disarm and feint
+      in combat.
     value: >-
       <p><i>Dazzling blade</i> makes a weapon appear dazzlingly shiny, as if
       crafted from pure silver and heavily polished. In combat, the flashing

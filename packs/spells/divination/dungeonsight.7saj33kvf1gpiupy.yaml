@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Receive a clear and memorable view of the layout of the nearby area.
     value: >-
       <p>You receive a clear and memorable view of the layout of chambers,
       barriers, and connecting passages within the area of effect. This spell

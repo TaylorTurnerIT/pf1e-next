@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detects kinds of animals or plants.
     value: >-
       <p>You can detect a particular kind of animal or plant in a cone emanating
       out from you in whatever direction you face. You must think of a kind of

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent death from hit point damage so long as this spell persists.
     value: >-
       <p>The target's soul is strongly anchored to its body, preventing death
       from hit point damage. No matter how low the target's hit points get, it

@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Object sheds supernatural shadow in 60-ft. radius.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{darkness}, except that

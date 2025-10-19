@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Kills dying creature; you gain 1d8 temporary hp, +2 to Str, and +1 caster
+      level.
     value: >-
       <p>You draw forth the ebbing life force of a creature and use it to fuel
       your own power. Upon casting this spell, you touch a living creature that

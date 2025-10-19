@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target is penalized on attacks and checks but gains bonus against charms
+      and compulsions.
     value: >-
       <p>The target becomes so distracted by an overblown sense of its worth
       that it takes a -2 penalty on attacks and skill checks.</p><p>However,

@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn what a creatures desire.
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5]{detect thoughts},

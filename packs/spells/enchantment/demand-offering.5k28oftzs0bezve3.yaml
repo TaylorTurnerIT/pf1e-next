@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a creature give you an object it’s holding.
     value: >-
       <p>A creature that fails its save uses an immediate action to hand you
       whatever object it's currently wielding or holding. If the target doesn't
