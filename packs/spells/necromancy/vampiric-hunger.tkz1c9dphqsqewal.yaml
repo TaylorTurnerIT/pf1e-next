@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a target the fangs and hunger of a vampire.
     value: >-
       <p>The target of this spell grows the fangs of a vampire, as well as a
       thirst for blood. For the duration of this spell, the target gains the

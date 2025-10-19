@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per violent misfire, but 1 target/level
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.aP3q2vkBQ6PnvHFk]{violent misfire} except as

@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Gain a +5 bonus on checks with one mental ability score for 24 hours,
+      discharge for a one-time mental boost
     value: >-
       <p>You enhance a single aspect of your mind, nurturing and empowering it.
       Choose a single mental ability score (Charisma, Intelligence, or Wisdom).

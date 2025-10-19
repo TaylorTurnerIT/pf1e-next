@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take the form and some of the powers of a Small or Medium vermin.
     value: >-
       <p>When you cast this spell, you assume the form of any <i>Small</i> or
       <i>Medium</i> creature of the vermin type. If the form you assume has any

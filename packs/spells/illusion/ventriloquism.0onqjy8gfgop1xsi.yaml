@@ -28,6 +28,7 @@ system:
     focus: true
     verbal: true
   description:
+    summary: Throws voice for 1 min./level.
     value: >-
       <p>You can make your voice (or any sound that you can normally make
       vocally) seem to issue from someplace else. You can speak in any language

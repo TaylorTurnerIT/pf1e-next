@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Surround yourself with protection against evil outsiders.
     value: >-
       <p>You surround yourself with a veil of positive energy, making it harder
       for evil outsiders to harm you. For the duration of this spell, you gain a

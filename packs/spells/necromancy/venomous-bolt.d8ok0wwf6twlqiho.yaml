@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Arrow or bolt poisons target.
     value: >-
       <p>You infuse a single arrow or crossbow bolt with natural venom as you
       fire it. In addition to its normal damage, anyone struck by this arrow or

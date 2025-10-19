@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a group of orbiting comets that can immediately strike those who
+      target you with spells.
     value: >-
       <p>This spell causes a number of miniature comets (up to one per four
       caster levels) to orbit in the air above your head. Bits of snow and cold

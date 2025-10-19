@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a small cloud of burning ash in the target's face.
     value: >-
       <p>This spell causes a small cloud of searing, choking ash to appear
       around the face of the target. The creature must succeed at a Fortitude

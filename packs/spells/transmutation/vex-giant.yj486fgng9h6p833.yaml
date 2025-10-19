@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain increased senses against a target larger than you.
     value: >-
       <p>The giants and their kin have long plagued the peoples of Varisia,
       particularly the Shoanti of the Storval Plateau. Among the various tactics

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a sleeping creature to retain some perception of its surroundings
     value: >-
       <p>While the target of this spell is asleep, she retains some of her
       normal powers of perception. While she tunes out harmless sounds such as

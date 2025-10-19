@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Constrict the subject with choking vines.
     value: >-
       <p>Vines choked with thorns, blossoms, leaflets, and other floral debris
       burst to life on and around the subject of this spell, winding around

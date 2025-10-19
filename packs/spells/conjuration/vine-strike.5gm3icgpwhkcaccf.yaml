@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance one of your natural or unarmed attacks with thorny vine growth
     value: >-
       <p>Bristles burst from your body, lodging in your opponent and blossoming
       into entangling vines as you pummel your target. While this spell is in

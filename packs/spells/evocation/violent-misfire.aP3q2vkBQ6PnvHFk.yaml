@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a firearm to misfire and explode
     value: >-
       <p>This spell creates a chaotic charge within the black powder loaded in a
       target firearm. The next time the target weapon fires during this spell’s

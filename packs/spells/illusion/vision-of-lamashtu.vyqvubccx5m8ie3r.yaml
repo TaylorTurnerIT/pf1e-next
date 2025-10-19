@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As nightmare, but can deliver a second spell when the target awakens.
     value: >-
       <p>This spell functions exactly as the spell <i>nightmare</i>. In addition
       to the effects of that spell, you can cause a second spell to be delivered

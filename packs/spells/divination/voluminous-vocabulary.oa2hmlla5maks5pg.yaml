@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant ability to speak, read, and write one or more languages for 8 hours.
     value: >-
       <p>You choose any language (except for secret languages, such as Druidic).
       The target gains the ability to speak, understand, read, and write that

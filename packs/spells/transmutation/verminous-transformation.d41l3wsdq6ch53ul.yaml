@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Partially transform into a swarm.
     value: >-
       <p>You partially transform your body into a swarm of bats, insects, rats,
       and spiders. As a standard action, you can send out a piece of your body

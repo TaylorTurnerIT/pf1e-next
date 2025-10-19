@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform ordinary dogs into fiendish minions.
     value: >-
       <p>You transform one or more dogs into evil, monstrous creatures. Each dog
       can attempt a Will save to negate the transformation, but if the dog

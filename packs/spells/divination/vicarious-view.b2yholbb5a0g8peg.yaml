@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Plant a scrying sensor that you can use to spy on a creature, object, or
+      location.
     value: >-
       <p>You plant a scrying sensor on a touched creature, object, or point in
       space, allowing you to see and hear the creature, object, or point and its

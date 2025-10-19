@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Illusory hellscape makes creatures shaken.
     value: >-
       <p>You overlay a realistic illusion of a terrifying hellscape upon an
       area. Structures, equipment, and creatures within the area are not hidden,

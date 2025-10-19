@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon bypasses some DR.
     value: >-
       <p>You transform the physical makeup of a weapon as you desire.</p><p>This
       spell functions like

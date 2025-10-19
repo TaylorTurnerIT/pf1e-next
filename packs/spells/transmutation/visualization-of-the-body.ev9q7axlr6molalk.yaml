@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Gain a +5 bonus on checks with one physical ability score for 24 hours,
+      discharge for a one-time physical boost
     value: >-
       <p>You focus your mind on one aspect of your body, aligning the energies
       within your body to enhance that element. Choose a single physical ability

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise target's voice.
     value: >-
       <p>You alter the target's voice to something else. For example, you could
       make the target's voice high-pitched, husky, or nasal, or change its

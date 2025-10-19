@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a target creature’s bite with poison.
     value: >-
       <p>When you touch the poison vial against the target creature and cast
       this spell, the vial drains and the target's teeth become envenomed with

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Quickly advance the spread of diseases within the targeted creatures.
     value: >-
       <p>All living creatures within the area of effect, including yourself,
       must immediately attempt a saving throw with a -2 penalty against any and

@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Start a second bardic performance while maintaining the first.
     value: >-
       <p>While this spell is active, you may start a second bardic performance
       while maintaining another. Starting the second performance costs 2 rounds

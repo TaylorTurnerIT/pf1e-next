@@ -28,6 +28,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Entwine your words with poison, harming the target if they share your
+      message.
     value: >-
       <p>You guard your words and person with poisonous power. You can impart a
       short amount of information-up to 25 words-as you cast this spell,

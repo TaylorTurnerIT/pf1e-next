@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As fire shield, except acid damage.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.nfm6i9z9r3n2fku7]{fire shield}, except it

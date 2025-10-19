@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give someone a +1 bonus on their next melee damage roll.
     value: >-
       <p>This spell infuses the subject with a small surge of
       strength.</p><p>The creature gets a +1 competence bonus on a single melee

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grow a long, wasp-like tail with stinger.
     value: >-
       <p>You grow a long, wasp-like tail complete with stinger that can strike
       those who dare attack you. While you are under the effects of this spell,

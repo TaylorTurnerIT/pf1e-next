@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse a target to have a lethal accident in the near future
     value: >-
       <p>You curse the target to suffer a violent accident  within the next 24
       hours. You have no control over the form the accident takes or when it

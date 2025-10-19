@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Make a single container appear empty.
     value: >-
       <p>This spell makes a single bag, chest, sack, or other container look and
       feel empty. The container must be no larger than 1 cubic foot per caster

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As legend lore, but quicker.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.b5mz8voksps5g4yq]{legend lore}, except

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make an area seem worthless to others.
     value: >-
       <p>You throw an illusion over an area to make creatures that view or
       interact with it believe it has suffered some great catastrophe or

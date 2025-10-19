@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hot rocks deal 5d6 damage.
     value: >-
       <p>Chunks of hot volcanic rock and clumps of ash pound down when this
       spell is cast, dealing 3d6 points of bludgeoning damage and 2d6 points of

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a whirlpool in water.
     value: >-
       <p>You create a powerful and immobile whirlpool in any body of liquid
       large enough to contain the spell's effect. Any Large or smaller creature

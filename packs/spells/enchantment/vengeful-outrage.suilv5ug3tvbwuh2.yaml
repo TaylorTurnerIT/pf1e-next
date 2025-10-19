@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to destroy one enemy.
     value: >-
       <p>You place a magical command upon a creature to seek out and destroy a
       single enemy that has inflicted some perceived or actual harm to the

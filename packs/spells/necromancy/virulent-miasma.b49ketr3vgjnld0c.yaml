@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As fog cloud, but vapor is diseased
     value: >-
       <p><i>Virulent miasma</i> creates fog like <i>fog cloud</i>, except that
       the vapors carry the taint of disease. Living creatures take a -4 penalty

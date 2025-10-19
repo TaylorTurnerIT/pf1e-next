@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Vomit an ooze copy of yourself that you can swap places with.
     value: >-
       <p>Upon casting this spell, you vomit forth a disgusting ooze copy of
       yourself into a single adjacent square. As long as the twin exists,

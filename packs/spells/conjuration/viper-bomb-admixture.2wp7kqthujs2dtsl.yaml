@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Empowers bombs you throw to summon poisonous biting vipers that bite those
+      hit or splashed by the bomb.
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of all

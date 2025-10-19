@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +2 AC, +2 on saves vs. undead.
     value: >-
       <p>You surround yourself with a veil of positive energy, making it harder
       for undead creatures to harm you. When under the effect of this spell, you

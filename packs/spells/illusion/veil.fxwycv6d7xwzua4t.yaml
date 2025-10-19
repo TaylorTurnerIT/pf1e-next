@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes appearance of group of creatures.
     value: >-
       <p>You instantly change the appearance of the subjects and then maintain
       that appearance for the spell's duration. You can make the subjects appear
