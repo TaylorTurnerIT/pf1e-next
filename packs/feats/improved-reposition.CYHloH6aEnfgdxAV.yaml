@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Reposition
   description:
+    summary: +2 bonus on reposition attempts, no attack of opportunity
     value: >-
       <p><em>You have learned how to force your enemies to move around the
       battlefield.</em></p><p><strong>Prerequisites:</strong> Int 13,

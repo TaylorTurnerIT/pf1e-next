@@ -14,6 +14,7 @@ system:
       img: systems/pf1/icons/feats/shield-master.jpg
       name: Use
   description:
+    summary: Take the damage of a successful attack upon an adjacent ally
     value: >-
       <p><em>You put yourself in danger’s path to save your
       allies.</em></p><p><strong>Prerequisites:</strong>

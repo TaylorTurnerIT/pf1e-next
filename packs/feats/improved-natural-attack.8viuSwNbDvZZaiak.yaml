@@ -7,6 +7,7 @@ name: Improved Natural Attack
 system:
   description:
     instructions: <p>Add +1 to @size formula in the selected natural attack.</p>
+    summary: Increase the damage dice for one of your natural attacks.
     value: >-
       <p><em>Attacks made by one of this creature’s natural attacks leave
       vicious wounds.</em></p><p><strong>Prerequisites</strong>: Natural weapon,

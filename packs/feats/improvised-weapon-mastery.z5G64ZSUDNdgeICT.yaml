@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improvised-weapon-mastery.jpg
 name: Improvised Weapon Mastery
 system:
   description:
+    summary: Make an improvised weapon deadly
     value: >-
       <p><em>You can turn nearly any object into a deadly weapon, from a
       razor-sharp chair leg to a sack of

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-shield-bash.jpg
 name: Improved Shield Bash
 system:
   description:
+    summary: Keep your shield bonus when shield bashing
     value: >-
       <p><em>You can protect yourself with your shield, even if you use it to
       attack.</em></p><p><strong>Prerequisites</strong>:

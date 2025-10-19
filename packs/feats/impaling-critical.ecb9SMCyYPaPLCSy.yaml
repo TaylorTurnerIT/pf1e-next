@@ -24,6 +24,7 @@ system:
         Can impale opponent with confirmed critical hit with chosen weapon to
         deal extra damage each round opponent remains impaled.
   description:
+    summary: May impale and deal extra damage to opponent with a critical hit
     value: >-
       <p><em>Your critical hits can skewer your
       foes.</em></p><p><strong>Prerequisites</strong>: Critical Focus, Weapon

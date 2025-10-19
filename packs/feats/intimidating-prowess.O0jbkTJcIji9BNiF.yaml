@@ -11,6 +11,7 @@ system:
       target: skill.int
       type: untyped
   description:
+    summary: Add Str to Intimidate in addition to Cha
     value: >-
       <i>Your physical might is intimidating to
       others.</i><p><strong>Benefits</strong>: Add your Strength modifier to

@@ -20,6 +20,7 @@ system:
       target:
         value: Two Targets
   description:
+    summary: Attack up to two targets intead of one when you use Spring Attack
     value: >-
       <p><em>You dart through the press of battle like a breeze, assaulting foes
       as you pass.</em></p><p><strong>Prerequisites</strong>: Dex 15,

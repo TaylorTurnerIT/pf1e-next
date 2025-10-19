@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Drag
   description:
+    summary: +2 bonus on drag attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at dragging foes around the
       battlefield.</em></p><p><strong>Prerequisites:</strong> Str 13,

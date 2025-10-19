@@ -6,6 +6,9 @@ img: systems/pf1/icons/spells/link-blue-1.jpg
 name: Improved Swap Places
 system:
   description:
+    summary: >-
+      When you use Swap Places, your ally can be smaller or larger and your
+      movement does not provoke attacks of opportunity
     value: >-
       <p><em>When you switch places with your comrade, your sizes don’t
       matter.</em></p><p><strong>Prerequisites</strong>: Swap

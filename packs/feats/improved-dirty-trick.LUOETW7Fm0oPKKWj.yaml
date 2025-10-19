@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Dirty Trick
   description:
+    summary: +2 bonus on dirty trick attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at pulling dirty tricks on your
       foes.</em></p><p><strong>Prerequisites:</strong> Int 13,

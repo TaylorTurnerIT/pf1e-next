@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-great-fortitude.jpg
 name: Improved Great Fortitude
 system:
   description:
+    summary: Once per day, you may reroll a Fortitude save
     value: >-
       <p><em>You can draw upon an inner reserve to resist diseases, poisons, and
       other grievous harm.</em></p><p><strong>Prerequisites</strong>:

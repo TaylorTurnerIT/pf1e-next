@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
 name: Improved Two-Weapon Feint
 system:
   description:
+    summary: Make a Bluff check instead of your first attack
     value: >-
       <p><em>Your primary weapon keeps a foe off balance, allowing you to slip
       your off-hand weapon past his

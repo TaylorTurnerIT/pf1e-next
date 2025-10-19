@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Grapple
   description:
+    summary: +2 bonus on grapple attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at grappling
       opponents.</em></p><p><strong>Prerequisites</strong>: Dex 13,

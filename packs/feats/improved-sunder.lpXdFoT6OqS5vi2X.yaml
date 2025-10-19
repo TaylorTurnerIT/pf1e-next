@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Sunder
   description:
+    summary: +2 bonus on sunder attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at damaging your foes' weapons and
       armor.</em></p><p><strong>Prerequisites</strong>: Str 13,

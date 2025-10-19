@@ -7,6 +7,7 @@ name: Inner Flame
 system:
   description:
     instructions: <p>Update relevant features to grant higher bonuses.</p>
+    summary: +4 save vs. fire/light spells, deal extra damage with Scorching Weapons
     value: >-
       <p><em>Your body generates so much heat that your mere touch scorches your
       enemies.</em></p><p><strong>Prerequisites</strong>: Scorching Weapons,

@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Trip
   description:
+    summary: +2 bonus on trip attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at sending your opponents to the
       ground.</em></p><p><strong>Prerequisites</strong>: Int 13,

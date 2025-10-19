@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-lighting-reflexes.jpg
 name: Improved Lightning Reflexes
 system:
   description:
+    summary: Once per day, you may reroll a Reflex save
     value: >-
       <p><em>You have a knack for avoiding danger all around
       you.</em></p><p><strong>Prerequisites</strong>:

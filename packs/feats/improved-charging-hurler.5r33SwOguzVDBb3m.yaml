@@ -7,6 +7,7 @@ name: Improved Charging Hurler
 system:
   description:
     instructions: <p>Add conditional modifier to thrown weapon to gain extra damage.</p>
+    summary: Your target may be at any range
     value: >-
       <p><em>Every muscle in your body adds its force to your thrown
       weapons.</em></p><p><strong>Prerequisites</strong>: Charging Hurler,

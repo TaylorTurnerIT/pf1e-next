@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Overrun
   description:
+    summary: +2 bonus on overrun attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at running down your
       foes.</em></p><p><strong>Prerequisites</strong>: Str 13,

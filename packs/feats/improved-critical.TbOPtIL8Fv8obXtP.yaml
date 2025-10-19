@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-critical.jpg
 name: Improved Critical
 system:
   description:
+    summary: Double the threat range of one weapon
     value: >-
       <i>Attacks made with your chosen weapon are quite
       deadly.</i><p><strong>Prerequisites</strong>: Proficient with weapon, base

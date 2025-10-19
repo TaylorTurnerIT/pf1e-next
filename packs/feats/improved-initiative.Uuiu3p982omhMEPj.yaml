@@ -11,6 +11,7 @@ system:
       target: init
       type: untyped
   description:
+    summary: +4 bonus on initiative checks
     value: >-
       <p><em>Your quick reflexes allow you to react rapidly to
       danger.</em></p><p><strong>Benefits</strong>: You get a +4 bonus on

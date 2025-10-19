@@ -11,6 +11,7 @@ system:
       target: will
       type: untyped
   description:
+    summary: +2 bonus on Will saves
     value: >-
       <p><em>You are more resistant to mental
       effects.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on all

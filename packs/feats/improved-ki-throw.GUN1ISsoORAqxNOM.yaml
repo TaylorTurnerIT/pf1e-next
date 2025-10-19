@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/yellow_40.jpg
 name: Improved Ki Throw
 system:
   description:
+    summary: Throw opponent into occupied square as a bull rush
     value: >-
       <p><em>Your enemies are living weapons in your
       hands.</em></p><p><strong>Prerequisites</strong>:

@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/arrow_11.jpg
 name: Improved Snap Shot
 system:
   description:
+    summary: You threaten an additional 10 feet with Snap Shot
     value: >-
       <p><em>You can take advantage of your opponent's vulnerabilities from a
       greater distance, and without exposing

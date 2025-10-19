@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-counterspell.jpg
 name: Improved Counterspell
 system:
   description:
+    summary: Counterspell with spell of the same school
     value: >-
       <i>You are skilled at countering the spells of others using similar
       spells.</i><p><strong>Benefits</strong>: When counterspelling, you may use

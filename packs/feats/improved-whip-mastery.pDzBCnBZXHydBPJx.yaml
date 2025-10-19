@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/battle-poi.png
 name: Improved Whip Mastery
 system:
   description:
+    summary: Threaten with your whip and grasp Tiny objects
     value: >-
       <p><em>You are able to entangle opponents with the coils of your
       whip.</em></p><p><strong>Prerequisites</strong>: Weapon Focus (whip), Whip

@@ -16,6 +16,7 @@ system:
     - target: cmd
       text: +[[2]] vs Bull Rush
   description:
+    summary: +2 bonus on bull rush attempts, no attack of opportunity
     value: >-
       <p><em>You are skilled at pushing your foes
       around.</em></p><p><strong>Prerequisites</strong>: Str 13,

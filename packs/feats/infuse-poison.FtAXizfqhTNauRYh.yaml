@@ -6,6 +6,7 @@ img: icons/magic/death/skull-poison-green.webp
 name: Infuse Poison
 system:
   description:
+    summary: Infuse poisons with other spells
     value: >-
       <p>You can infuse a poison with a magical
       effect.</p><p><strong>Prerequisites</strong>:

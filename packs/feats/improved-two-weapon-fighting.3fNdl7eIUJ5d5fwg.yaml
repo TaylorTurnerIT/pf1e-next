@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
 name: Improved Two-Weapon Fighting
 system:
   description:
+    summary: Gain additional off-hand attack
     value: >-
       <p><em>You are skilled at fighting with two
       weapons.</em></p><p><strong>Prerequisites</strong>: Dex 17,

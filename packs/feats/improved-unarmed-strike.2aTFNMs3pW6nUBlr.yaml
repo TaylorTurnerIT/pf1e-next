@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-unarmed-strike.jpg
 name: Improved Unarmed Strike
 system:
   description:
+    summary: Always considered armed
     value: >-
       <i>You are skilled at fighting while
       unarmed.</i><p><strong>Benefits</strong>: You are considered to be armed

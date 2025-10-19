@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-feint.jpg
 name: Improved Feint
 system:
   description:
+    summary: Feint as a move action
     value: >-
       <p><em>You are skilled at fooling your opponents in
       combat.</em></p><p><strong>Prerequisites</strong>: Int 13,

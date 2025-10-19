@@ -6,6 +6,7 @@ img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Inscribe Magical Tattoo
 system:
   description:
+    summary: Learn to craft magical tattoos
     value: >-
       <p><em>You can craft magical
       tattoos.</em></p><p><strong>Prerequisites</strong>: Craft (calligraphy,

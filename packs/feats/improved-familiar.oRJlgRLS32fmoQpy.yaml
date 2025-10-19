@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Improved Familiar
 system:
   description:
+    summary: Gain a more powerful familiar
     value: >-
       <p><em>This feat allows you to acquire a powerful familiar, but only when
       you could normally acquire a new

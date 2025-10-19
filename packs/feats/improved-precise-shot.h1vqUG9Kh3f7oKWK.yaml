@@ -12,6 +12,7 @@ system:
         than total cover, and the miss chance granted to targets by anything
         less than total concealment.
   description:
+    summary: No cover or concealment chance on ranged attacks
     value: >-
       <p><em>Your ranged attacks ignore anything but total concealment and
       cover.</em></p><p><strong>Prerequisites</strong>: Dex 19,
