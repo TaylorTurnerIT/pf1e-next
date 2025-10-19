@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is considered ally for 1 round.
     value: >-
       <p>You befuddle the target's mind. The target has difficulty telling
       friend from foe for a short period of time. The subject is considered your

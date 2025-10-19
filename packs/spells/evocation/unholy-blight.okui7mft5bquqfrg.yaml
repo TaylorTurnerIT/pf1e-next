@@ -66,6 +66,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harms and sickens good creatures (1d8 damage/2 levels).
     value: >-
       <p>You call up unholy power to smite your enemies. The power takes the
       form of a cold, cloying miasma of greasy darkness. Only good and neutral

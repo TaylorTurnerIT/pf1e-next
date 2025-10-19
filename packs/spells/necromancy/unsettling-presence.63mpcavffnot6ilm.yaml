@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflict creatures with paranoia and be repulsive to others
     value: >-
       <p>Those in this spell's area who fail their Will saving throws harbor a
       faint sense of paranoia and evoke the same feeling in others for the

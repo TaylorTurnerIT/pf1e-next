@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Infuse mindless undead with power from the Shadow Plane, increasing their
+      power.
     value: >-
       <p>You infuse the target mindless undead creature with power drawn from
       the Shadow Plane, immediately granting it the advanced creature simple

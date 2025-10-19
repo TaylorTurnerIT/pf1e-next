@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to avoid another creature.
     value: >-
       <p>You fill the target with a terrible loathing aimed at a specific
       creature. At the time of the casting, you designate a single creature as

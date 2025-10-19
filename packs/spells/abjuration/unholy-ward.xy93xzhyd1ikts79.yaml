@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Resist damage from holy sources, smite evil, etc.
     value: >-
       <p>This spell grants you resistance to the holy powers of good-aligned
       deities and their servants. You resist 10 points of damage from holy

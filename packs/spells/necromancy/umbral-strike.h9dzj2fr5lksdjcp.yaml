@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Throw a bolt of dark energy, dealing cold and negative energy damage.
     value: >-
       <p>You create a bolt of dark energy and use it to make a ranged touch
       attack that ignores concealment (but not total concealment).  If you hit,

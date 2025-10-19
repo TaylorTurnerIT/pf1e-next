@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to kiss or caress another.
     value: >-
       <p>Your target is filled with lust and desire for a single creature or
       object as designated by you at the time of casting. That creature or

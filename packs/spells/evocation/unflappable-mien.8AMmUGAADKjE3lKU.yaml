@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protective barrier of force knocks creatures and deals force damage
     value: >-
       <p>When a creature attempts to touch you with an attack (such as a
       <em>touch attack</em>, an <em>unarmed strike</em>, an attack with a

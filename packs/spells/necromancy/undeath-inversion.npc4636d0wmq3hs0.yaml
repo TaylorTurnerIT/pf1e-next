@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Alter an undead creature’s energy affinity so it takes damage from
+      negative energy and heals from positive energy.
     value: >-
       <p>You alter an undead creature's energy affinity so that it takes damage
       from negative energy and gains healing from positive energy, as if it were

@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grants a +2 bonus, +1 per four caster levels, on attack rolls to confirm a
+      critical hit.
     value: >-
       <p>This spell causes a weapon to veer closer to vital areas, improving the
       result of a critical threat. This transmutation grants a +2 bonus on

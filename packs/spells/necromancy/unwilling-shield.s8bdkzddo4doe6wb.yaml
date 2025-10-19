@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject shares wounds you receive.
     value: >-
       <p>Like <i>shield other</i>, <i>unwilling shield</i> creates a mystic
       connection between you and the target, but unlike <i>shield other</i>, the

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per detect undead, but affecting a creature you touch
     value: >-
       <p>You grant the target the ability to pick up on the subtle scents and
       disturbances to the natural order that are specific to the living dead,

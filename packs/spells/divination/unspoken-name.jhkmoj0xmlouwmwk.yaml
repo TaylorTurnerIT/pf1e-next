@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn when a nearby creature refers to you with a particular name or title
     value: >-
       <p>Prized among those who seek to monitor the attention paid to them, this
       spell is said to be used by Arazni to identify those followers who dare

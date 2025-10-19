@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Move through crowds and urban settings with ease.
     value: >-
       <p>You become one with the city around you, allowing you to move more
       easily through its crowds and buildings. For the duration of this spell,

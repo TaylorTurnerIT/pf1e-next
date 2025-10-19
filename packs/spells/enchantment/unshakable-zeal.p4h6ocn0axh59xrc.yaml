@@ -30,6 +30,9 @@ system:
     focus: true
     somatic: true
   description:
+    summary: >-
+      Grant benefits on future attempts after failed checks, and protect against
+      fear and emotion effects.
     value: >-
       <p>You fill the target with boundless enthusiasm and faith in its ultimate
       triumph. Whenever the target fails an attack roll, a save, a skill check,

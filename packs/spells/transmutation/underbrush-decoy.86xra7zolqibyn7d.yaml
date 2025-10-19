@@ -27,6 +27,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Create a rustling distraction to hide.
     value: >-
       <p>You cause a plant to rustle noisily, distracting nearby creatures. You
       can attempt a Bluff check to create a distraction to hide, using your

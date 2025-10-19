@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: The target loses it’s body’s natural ability to breathe automatically.
     value: >-
       <p>The target loses its body's natural ability to breathe automatically.
       As long as it remains conscious and is able to take physical actions, it

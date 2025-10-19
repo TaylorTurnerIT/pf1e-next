@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take the form and some of the powers of a Diminutive or Huge undead.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.joj6h1croepb9itx]{undead anatomy II},

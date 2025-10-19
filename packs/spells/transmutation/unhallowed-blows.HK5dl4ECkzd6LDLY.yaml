@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      One natural weapon or unarmed strike of subject undead gets +1 on attack
+      and damage rolls
     value: >-
       <p>This spell empowers the natural attacks or unarmed strikes of undead
       creatures, granting a +1 enhancement bonus on attack and damage rolls made

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give a +4 bonus on saves against effects which rely on negative emotions.
     value: >-
       <p>The target creature gains a +4 morale bonus on saving throws against
       mind-affecting effects that rely on negative emotions (such as <i>crushing

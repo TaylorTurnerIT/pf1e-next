@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause creatures to attract the attention of undead
     value: >-
       <p>You shroud an area in Urgathoa's unclean influence, rendering those who
       pass through it and fail their Will saving throws more enticing to

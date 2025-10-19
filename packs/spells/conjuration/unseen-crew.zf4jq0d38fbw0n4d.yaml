@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a number of invisible crew members to work on a ship.
     value: >-
       <p>An unseen crew member is an invisible, shapeless force that performs
       the duties of one crew member. It can tie off ropes, hoist sails, swab

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stagger a living creature or deal 1d6 damage/level to a corporeal undead
     value: >-
       <p>By touching a creature with a bladed instrument, you cause the
       creature's flesh to loosen and slide against its skeletal moorings. A

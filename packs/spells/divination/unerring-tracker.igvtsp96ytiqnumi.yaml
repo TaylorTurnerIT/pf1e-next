@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Follow an entire trail unerringly.
     value: >-
       <p>During this spell's duration, you can touch the sign of a creature's
       passage that you have identified using the Survival skill to make the

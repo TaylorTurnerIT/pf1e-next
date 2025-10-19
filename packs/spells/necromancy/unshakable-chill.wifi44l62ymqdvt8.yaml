@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is afflicted with severe cold.
     value: >-
       <p>The target is filled with an unshakable chill for the duration of the
       spell, and suffers from the effects of severe cold (<i>Core Rulebook</i>

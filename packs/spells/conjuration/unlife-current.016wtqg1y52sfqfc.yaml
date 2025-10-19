@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Infuse a current with negative energy, damaging all living creatures
+      within
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.leiz2fbqmoktng36]{life current} except

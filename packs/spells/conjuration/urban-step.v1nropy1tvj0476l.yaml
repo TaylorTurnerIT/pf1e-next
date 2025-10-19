@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Step into one doorway and out another.
     value: >-
       <p>You set up a magical connection between two doors (or other physical
       portals, such as windows) that both must be within range, line of sight,

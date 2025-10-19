@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Invisible force obeys your commands.
     value: >-
       <p>An <i>unseen servant</i> is an invisible, mindless, shapeless force
       that performs simple tasks at your command. It can run and fetch things,

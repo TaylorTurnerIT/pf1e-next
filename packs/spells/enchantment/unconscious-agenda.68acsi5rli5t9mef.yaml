@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Plant a subconscious directive in the target’s mind.
     value: >-
       <p>This spell plants a subconscious directive in the target's mind that
       forces him to act as you dictate when specific circumstances arise. The

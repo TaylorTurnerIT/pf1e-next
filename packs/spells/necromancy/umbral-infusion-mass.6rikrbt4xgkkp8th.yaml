@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As umbral infusion, except it can affect multiple mindless undead
+      creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.56ntc8i3qfn2nyxc]{umbral infusion},

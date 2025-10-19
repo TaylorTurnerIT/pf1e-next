@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Designates location as unholy.
     value: >-
       <p><i>Unhallow</i> makes a particular site, building, or structure an
       unholy site. This has three major effects.</p><p>First, the site or

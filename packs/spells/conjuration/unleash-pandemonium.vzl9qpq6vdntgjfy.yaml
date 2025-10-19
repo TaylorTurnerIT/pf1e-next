@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call upon the wild winds of the Abyssal atmosphere.
     value: >-
       <p>You call upon the wild winds of the Abyssal atmosphere, howling with
       the screams of damned and demented souls in torment. The area is filled

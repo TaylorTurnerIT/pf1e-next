@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create wall or javelins of frozen unholy water.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.7re5tyxfpphormys]{holy ice}, except it is

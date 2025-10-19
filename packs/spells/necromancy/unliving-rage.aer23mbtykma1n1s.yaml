@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As rage, except affecting only undead.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.8u1xa5javcxc6szk]{rage}, except it

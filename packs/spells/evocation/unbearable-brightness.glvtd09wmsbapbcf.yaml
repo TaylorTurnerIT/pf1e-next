@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your glowing body dazzles or blinds others.
     value: >-
       <p>Your body glows with a terrible light. Creatures within 30 feet of you
       that can see you are dazzled (no saving throw).</p><p>Creatures with light

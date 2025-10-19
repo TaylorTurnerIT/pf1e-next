@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conceals alignment for 24 hours.
     value: >-
       <p>An <i>undetectable alignment</i> spell conceals the alignment of an
       object or a creature from all forms of divination.</p>

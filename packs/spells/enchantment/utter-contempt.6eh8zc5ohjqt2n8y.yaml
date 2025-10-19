@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target's attitude worsens by two categories.
     value: >-
       <p>You fill the target's heart with malice for all other
       creatures.</p><p>The target's attitude toward all creatures other than

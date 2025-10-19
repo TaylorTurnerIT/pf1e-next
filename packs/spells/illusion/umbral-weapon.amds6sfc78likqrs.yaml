@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a shadowy afterimage that can damage enemies if the initial attack
+      misses.
     value: >-
       <p>A shadowy afterimage trails behind the targeted weapon, potentially
       damaging foes even when the weapon misses. Once per round, when the

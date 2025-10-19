@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Destroys 1d4 HD/level undead (max. 20d4).
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.3a162m66toj22fpa]{circle of death},

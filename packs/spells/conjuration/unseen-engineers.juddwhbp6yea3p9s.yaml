@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a small team of tiny engineers to construct a trap for you.
     value: >-
       <p>You conjure an invisible team of tiny engineers to construct a trap at
       alarming speed. Originating at your location, the team must remain within

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creature takes a penalty to rolls based on number of hero points
+      possessed.
     value: >-
       <p>You utter a dire portent, causing destiny and fate to unravel around
       the target. This profoundly disturbing effect causes the target to suffer

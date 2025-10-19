@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Remove distance restriction on eidolon.
     value: >-
       <p>This spell breaks the life link between you and your eidolon. This
       spell allows your eidolon to venture more than 100 feet away from you

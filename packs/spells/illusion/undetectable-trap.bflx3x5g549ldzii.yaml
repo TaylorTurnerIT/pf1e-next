@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a trap extremely difficult to find.
     value: >-
       <p>You shroud a single trap with a powerful illusion to make it more
       difficult to locate. Spells like <em>detect magic</em> can't locate any

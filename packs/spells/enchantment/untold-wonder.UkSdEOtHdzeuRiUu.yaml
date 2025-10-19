@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Treat penalties from emotion effects as bonuses instead
     value: >-
       <p>You fill the target’s mind with childlike wonder, allowing that
       creature to marvel at things that would be debilitating to others.

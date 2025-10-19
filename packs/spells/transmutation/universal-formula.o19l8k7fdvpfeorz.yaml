@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Acts as any extract 3rd level or lower.
     value: >-
       <p>As you ingest this extract, it transforms into the appropriate extract
       for any formula you know of 3rd level or lower and takes effect

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take the form and some of the powers of a Small or Medium undead.
     value: >-
       <p>When you cast this spell, you can assume the form of any <i>Small</i>
       or <i>Medium</i> corporeal creature of the undead type, which must be

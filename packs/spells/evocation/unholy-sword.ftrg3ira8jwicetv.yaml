@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon becomes +5, deals +2d6 damage vs. good.
     value: >-
       <p>This spell allows you to channel the powers of evil into your sword, or
       any other melee weapon you choose. The weapon acts as a <i>+5 unholy

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase construct hardness or DR.
     value: >-
       <p>This spell increases the target's DR/adamantine by 5 or its hardness by
       5. If the target does not have DR/adamantine or hardness, this spell has

@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a barrier to repel undead.
     value: >-
       <p>You create a pale silver barrier that repels undead. Mindless undead
       and intelligent undead with fewer Hit Dice than your caster level cannot

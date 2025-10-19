@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As undead anatomy III, but with more abilities.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.h4ewhg376sfgp9d8]{undead anatomy III},

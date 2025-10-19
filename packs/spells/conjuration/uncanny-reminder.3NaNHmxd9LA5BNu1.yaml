@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a replica of the target that attempts to kill them
     value: >-
       <p>This spell creates an animated replica of the target drawn from the
       target’s subconscious. This living memory is an animated form of the

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per unhallowed blows, but a +1 bonus per 4 caster levels
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.HK5dl4ECkzd6LDLY]{unhallowed blows}, except
