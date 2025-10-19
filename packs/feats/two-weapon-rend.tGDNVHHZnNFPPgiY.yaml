@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/two-weapon-rend.jpg
 name: Two-Weapon Rend
 system:
   description:
+    summary: Rend a foe hit by both your weapons
     value: >-
       <p><em>Striking with both of your weapons simultaneously, you can use them
       to deliver devastating wounds.</em></p><p><strong>Prerequisites</strong>:

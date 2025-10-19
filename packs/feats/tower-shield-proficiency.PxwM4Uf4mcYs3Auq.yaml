@@ -8,6 +8,7 @@ system:
   armorProf:
     - twr
   description:
+    summary: No penalties on attack rolls when using a tower shield
     value: >-
       <p><em>You are trained in how to properly use a tower
       shield.</em></p><p><strong>Prerequisites</strong>:

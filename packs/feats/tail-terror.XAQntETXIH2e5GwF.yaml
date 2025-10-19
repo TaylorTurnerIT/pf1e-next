@@ -6,6 +6,7 @@ img: icons/creatures/eyes/lizard-single-slit-blue.webp
 name: Tail Terror
 system:
   description:
+    summary: Use your tail as a weapon, learn to use tail attachments
     value: >-
       <p><em>You have strengthened your tail enough to make slap attacks with
       it.</em></p><p><strong>Prerequisites</strong>: Base attack bonus +1,

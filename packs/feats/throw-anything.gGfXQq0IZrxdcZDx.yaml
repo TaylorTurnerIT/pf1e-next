@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/throw-anything.jpg
 name: Throw Anything
 system:
   description:
+    summary: No penalties for improvised ranged weapons
     value: >-
       <i>You are used to throwing things you have on
       hand.</i><p><strong>Benefits</strong>: You do not suffer any penalties for

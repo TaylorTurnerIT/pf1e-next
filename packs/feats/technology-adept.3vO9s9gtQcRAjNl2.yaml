@@ -6,6 +6,7 @@ img: icons/commodities/tech/bearing-steel-green.webp
 name: Technology Adept
 system:
   description:
+    summary: Gain a bonus on save DCs to resist the effects of technological firearms
     value: >-
       <p><em>You utilize high-tech firearms to maximum
       effect.</em></p><p><strong>Prerequisites</strong>: Dex 13,

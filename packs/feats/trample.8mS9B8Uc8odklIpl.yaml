@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/trample.jpg
 name: Trample
 system:
   description:
+    summary: Overrun targets while mounted
     value: >-
       <p><em>While mounted, you can ride down opponents and trample them under
       your mount.</em></p><p><strong>Prerequisites</strong>: Ride 1 rank,

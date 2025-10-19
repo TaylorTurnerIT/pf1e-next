@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
 name: Two-Weapon Feint
 system:
   description:
+    summary: Forgo first melee attack to feint
     value: >-
       <p><em>You use one weapon to distract your enemy while slipping another
       past his defenses.</em></p><p><strong>Prerequisites</strong>: Dex 15, Int

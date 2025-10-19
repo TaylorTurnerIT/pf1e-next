@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/two-weapon-fighting.jpg
 name: Two-Weapon Fighting
 system:
   description:
+    summary: Reduce two-weapon fighting penalties
     value: >-
       <i>You can fight with a weapon wielded in each of your hands. You can make
       one extra attack each round with the secondary

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/turn-undead.jpg
 name: Turn Undead
 system:
   description:
+    summary: Channel energy can be used to make undead flee
     value: >-
       <i>Calling upon higher powers, you cause undead to flee from the might of
       your unleashed divine energy.</i><p><strong>Prerequisites</strong>:

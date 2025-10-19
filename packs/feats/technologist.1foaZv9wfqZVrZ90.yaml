@@ -6,6 +6,7 @@ img: icons/commodities/tech/blueprint.webp
 name: Technologist
 system:
   description:
+    summary: Can use skills to interact with technology
     value: >-
       <p><em>You are familiar with the basic mechanics of
       technology.</em></p><p><strong>Benefits</strong>: You are considered to be

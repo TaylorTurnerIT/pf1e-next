@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/two-weapon-defense.jpg
 name: Two-Weapon Defense
 system:
   description:
+    summary: Gain +1 shield bonus when fighting with two weapons
     value: >-
       <p><em>You are skilled at defending yourself while
       dual-wielding.</em></p><p><strong>Prerequisites</strong>: Dex 15,

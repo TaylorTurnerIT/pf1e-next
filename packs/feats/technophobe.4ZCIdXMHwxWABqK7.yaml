@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/affliction_23.jpg
 name: Technophobe
 system:
   description:
+    summary: Gain a morale bonus when you destroy a robot or technological item
     value: >-
       <p><em>Smashing technological abominations brings you
       joy.</em></p><p><strong>Prerequisites</strong>:

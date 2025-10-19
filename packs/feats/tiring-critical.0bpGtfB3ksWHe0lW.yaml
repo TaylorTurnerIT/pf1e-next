@@ -9,6 +9,7 @@ system:
     - target: critical
       text: Causes @Condition[fatigued]
   description:
+    summary: Whenever you score a critical hit, the target is fatigued
     value: >-
       <p><em>Your critical hits cause opponents to become
       fatigued.</em></p><p><strong>Prerequisites</strong>:

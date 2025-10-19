@@ -11,6 +11,7 @@ system:
       target: mhp
       type: untyped
   description:
+    summary: +3 hit points, +1 per Hit Die beyond 3
     value: >-
       <i>You have enhanced physical stamina.</i><p><strong>Benefits</strong>:
       You gain +3 hit points. For every Hit Die you possess beyond 3, you gain

@@ -7,6 +7,7 @@ name: Two-Handed Thrower
 system:
   description:
     instructions: <p>Update damage bonus and action economy of thrown weapon attacks.</p>
+    summary: Gain Str bonus when using two hands to throw a one or two-handed weapon
     value: >-
       <p><em>You hurl weapons with both hands and with great force, sometimes
       using a whirling technique to send your weapon flying through the air at
