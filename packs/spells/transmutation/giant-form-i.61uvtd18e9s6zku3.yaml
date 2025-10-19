@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Large giant.
     value: >-
       <p>When you cast this spell you can assume the form of any Large humanoid
       creature of the giant subtype (see the <i>Pathfinder RPG Bestiary</i>).

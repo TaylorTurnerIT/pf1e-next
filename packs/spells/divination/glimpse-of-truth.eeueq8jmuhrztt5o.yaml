@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain true seeing for 1 round.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv]{true seeing}, except as

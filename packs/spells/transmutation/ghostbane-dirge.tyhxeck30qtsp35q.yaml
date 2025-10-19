@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Incorporeal creature takes half damage from nonmagical weapons.
     value: >-
       <p>The target coalesces into a semi-physical form for a short period of
       time. While subject to the spell, the incorporeal creature takes half

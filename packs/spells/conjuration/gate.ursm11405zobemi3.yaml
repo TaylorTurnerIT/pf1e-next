@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Connects two planes for travel or summoning.
     value: >-
       <p>Casting a <i>gate</i> spell has two effects. First, it creates an
       interdimensional connection between your plane of existence and a plane

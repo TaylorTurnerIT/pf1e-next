@@ -58,6 +58,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bless a monument to imbue nearby humans with 2/magic damage reduction.
     value: >-
       <p>You touch an unattended, nonmagical object to create a touchstone for
       humans defending the area. Such human defenders are protected by a

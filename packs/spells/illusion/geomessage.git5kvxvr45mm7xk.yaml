@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Leave a message hidden on a surface
     value: >-
       <p>You create a written message of 50 words or fewer, or else an image, a
       drawing, or a similar diagram. The figment hangs invisible and obscured

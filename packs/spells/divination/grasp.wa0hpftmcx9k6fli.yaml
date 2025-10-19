@@ -22,6 +22,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Retry a Climb check as an immediate action
     value: >-
       <p>You can cast this spell as an immediate action when you fail a Climb
       check and would fall. You can immediately attempt another Climb check as a

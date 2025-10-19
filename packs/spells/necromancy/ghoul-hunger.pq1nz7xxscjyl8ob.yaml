@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Awaken an unnatural hunger in the target, causing it to seek out humanoid
+      flesh.
     value: >-
       <p>You awaken an unnatural hunger in the target, compelling it to fall
       upon a nearby helpless or dead humanoid creature and begin eating its

@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a +4 insight bonus on saving throws vs a creature's abilitiy you have
+      identified with a Knowledge check
     value: >-
       <p>Upon casting this spell, choose a specific variety of monster (red
       dragon rather than dragon) and one of its special attacks that you have

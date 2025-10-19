@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As minor reversion, but healing 3d8+1/level
     value: >-
       <p>You create a fine-tuned replica of yourself within the Akashic Record
       at the time the spell is cast. You must currently have a number of hit

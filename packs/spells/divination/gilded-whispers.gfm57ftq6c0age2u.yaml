@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a single coin as a conduit for eavesdropping.
     value: >-
       <p>Developed by priests of Abadar to catch thieves and skimmers, <i>gilded
       whispers</i> later spread to other faiths and was adapted to the arcane

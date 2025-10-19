@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter the gravity in a 30-foot-radius area.
     value: >-
       <p>You affect the local <i>gravity</i> field in a 30-foot-radius sphere
       around the spell's designated point of origin. Creatures in the affected

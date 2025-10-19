@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes one 5-ft. square or one object sticky.
     value: >-
       <p>You cover a solid surface with a layer of sticky glue. Anyone in the
       area when the spell is cast must attempt a Reflex save. Those who fail

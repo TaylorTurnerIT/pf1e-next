@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns centipedes, scorpions, or spiders into giant vermin.
     value: >-
       <p>You turn a number of normal-sized centipedes, scorpions, or spiders
       into their giant counterparts (see the <i>Pathfinder RPG Bestiary</i>).

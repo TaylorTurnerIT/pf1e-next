@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Arrows do damage as though one size category bigger.
     value: >-
       <p><i>Gravity bow</i> significantly increases the weight and density of
       arrows or bolts fired from your bow or crossbow the instant before they

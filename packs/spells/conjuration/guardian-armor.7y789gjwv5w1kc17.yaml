@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport your armor onto an ally in range
     value: >-
       <p>This spell teleports the suit of armor you are wearing off of your body
       and onto an ally within range; the target must be the same size and

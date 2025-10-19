@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grow a group of poisonous mushrooms.
     value: >-
       <p>Vividly colored poisonous mushrooms instantly spring into existence in
       squares you select. The mushrooms can appear on any solid surface, even

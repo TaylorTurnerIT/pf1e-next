@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You take no falling damage and move 60 ft./round while falling.
     value: >-
       <p>You take no damage from falls (as if from <i>feather fall</i>). In
       addition, you can move up to 5 feet in any horizontal direction for every

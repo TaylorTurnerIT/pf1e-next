@@ -24,6 +24,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      You gain +20 bonus on Bluff checks, and your lies can escape magical
+      discernment.
     value: >-
       <p>Your speech becomes fluent and more believable, causing those who hear
       you to believe every word you say. You gain a +20 bonus on Bluff checks

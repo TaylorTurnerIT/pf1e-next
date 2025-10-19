@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Raise the ground up underneath you.
     value: >-
       <p>This spell allows the target to cause the ground to rise up beneath
       him. As a swift action, the target can cause the ground to rise 5 feet,

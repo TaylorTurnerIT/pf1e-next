@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a massive bonus to all rolls for 1 minute, than stunned and sickened
     value: >-
       <p>You expand your consciousness in an attempt to tap into the perfect
       knowledge contained within the Akashic Record. Such a connection is

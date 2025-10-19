@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Slowly transform a creature into an inanimate plant.
     value: >-
       <p>You cause the target to transform into a plant over time. You must
       succeed at a melee touch attack to infect the target. If the target

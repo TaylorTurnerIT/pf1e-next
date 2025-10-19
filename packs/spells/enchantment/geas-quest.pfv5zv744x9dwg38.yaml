@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As lesser geas, but affects any creature.
     value: >-
       <p>This spell functions similarly to
       @UUID[Compendium.pf1.spells.Item.ofw6gnp6r7t2wcba]{lesser geas}, except

@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As glyph of warding, but up to 10d8 damage or 6th-level spell.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph of Warding}, except

@@ -69,6 +69,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a ghost touch whip that passes through objects.
     value: >-
       <p>A white, 15-foot-long lash of ghostly evanescence appears from your
       hand. This weapon is treated as a <i>ghost touch whip</i> with no

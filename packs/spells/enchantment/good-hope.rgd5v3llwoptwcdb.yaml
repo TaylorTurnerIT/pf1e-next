@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects gain +2 on attack rolls, damage rolls, saves, and checks.
     value: >-
       <p>This spell instills powerful hope in the subjects. Each affected
       creature gains a +2 morale bonus on saving throws, attack rolls, ability

@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a bubble to block out all natural and magical precipitation within
+      an area.
     value: >-
       <p>Upon casting this spell, a rippling bubble of calm water extends
       outward from you to a radius of 20 feet and remains centered on you when

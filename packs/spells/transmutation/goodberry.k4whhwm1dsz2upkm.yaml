@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 2d4 berries each cure 1 hp (max 8 hp/24 hours).
     value: >-
       <p>Casting <i>goodberry</i> makes 2d4 freshly picked berries magical. You
       (as well as any other druid of 3rd or higher level) can immediately

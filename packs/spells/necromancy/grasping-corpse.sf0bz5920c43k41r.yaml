@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a corpse to grab or trip a foe
     value: >-
       <p>You can cause one nearby corpse to animate for a brief moment. Choose a
       creature within 30 feet of the corpse (even if the creature is outside the

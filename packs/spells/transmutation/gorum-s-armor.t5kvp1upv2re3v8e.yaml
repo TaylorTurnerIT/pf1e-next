@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make a suit of armor or shield erupt in thousands of spikes, causing
+      damage to natural attacks against you.
     value: >-
       <p>The targeted suit of armor or shield sprouts thousands of tiny iron
       spikes like porcupine quills. These do not harm the armor's wearer (though

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a forked trident of electricity.
     value: >-
       <p>A 4-foot-long, blazing, forked bolt of electricity springs forth from
       your hand. You wield this spear-like bolt as if it were a trident (you are

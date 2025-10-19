@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blows away or knocks down smaller creatures.
     value: >-
       <p>This spell creates a severe blast of air (approximately 50 mph) that
       originates from you, affecting all creatures in its path. All flying

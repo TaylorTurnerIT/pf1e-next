@@ -37,6 +37,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Paralyzes one subject, which exudes stench that makes those nearby
+      sickened.
     value: >-
       <p>Imbuing you with negative energy, this spell allows you to paralyze a
       single living humanoid for the duration of the spell with a successful

@@ -22,6 +22,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Movement doesn't provoke attacks of opportunity.
     value: >-
       <p>Until the end of your turn, your movement does not provoke attacks of
       opportunity.</p>

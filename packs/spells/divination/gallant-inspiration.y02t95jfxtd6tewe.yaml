@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: +2d4 bonus on failed attack roll or skill check.
     value: >-
       <p>This word of arcane-empowered inspiration often ensures success of a
       crucial endeavor. Cast this spell when a creature fails an attack roll or

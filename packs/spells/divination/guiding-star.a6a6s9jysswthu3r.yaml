@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Know approximate distance from where you cast this spell.
     value: >-
       <p>You form a bond with your surroundings when you cast this spell. For
       the remaining duration of the spell you can always, as a standard action,

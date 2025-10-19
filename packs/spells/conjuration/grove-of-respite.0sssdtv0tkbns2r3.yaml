@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates trees and a small spring.
     value: >-
       <p>You conjure a sheltered grove of trees surrounding a shallow spring.
       The grove appears from nowhere even in the most barren, rocky soil

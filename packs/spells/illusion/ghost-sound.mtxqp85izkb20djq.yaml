@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Figment sounds.
     value: >-
       <p><i>Ghost sound</i> allows you to create a volume of sound that rises,
       recedes, approaches, or remains at a fixed place. You choose what type of

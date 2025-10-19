@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Commands subject of 7 HD or less.
     value: >-
       <p>A <em>lesser geas</em> places a magical command on a creature to carry
       out some service or to refrain from some action or course of activity, as

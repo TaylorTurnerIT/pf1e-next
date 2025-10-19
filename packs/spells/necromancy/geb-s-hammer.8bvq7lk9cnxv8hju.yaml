@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Draw the remains of nearby destroyed undead, throwing them as a single
+      mass of flesh at your enemy.
     value: >-
       <p>Centuries of war with Nex trained the necromancers of Geb to extract
       every last resource from the mindless undead that make up most of Geb's

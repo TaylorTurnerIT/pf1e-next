@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleports you and select creatures to predetermined location.
     value: >-
       <p><i>Getaway</i> teleports you and allies you designate at the time of
       casting to a predetermined location. You must initially cast the spell at

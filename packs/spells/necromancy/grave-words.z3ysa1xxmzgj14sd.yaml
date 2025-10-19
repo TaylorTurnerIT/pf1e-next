@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Force a corpse to babble.
     value: >-
       <p>With this spell and a touch, you can force a corpse talk to you, but
       you can't ask it specific questions or communicate with it at all. The

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target takes a -10 penalty to Sense Motive and creatures using Bluff
+      against them gain a +10 bonus on such checks
     value: >-
       <p>You befuddle the target's mind, making it more willing to believe even
       the most outlandish tales. The target takes a -10 penalty on Sense Motive

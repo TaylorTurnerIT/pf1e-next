@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a geyser of boiling water.
     value: >-
       <p>You cause a column of boiling water to spring forth from any horizontal
       surface, knocking over creatures directly over it and exposing nearby

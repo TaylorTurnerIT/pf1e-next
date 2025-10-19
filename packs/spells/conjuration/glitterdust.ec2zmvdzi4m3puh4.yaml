@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blinds creatures, outlines invisible creatures.
     value: >-
       <p>A cloud of golden particles covers everyone and everything in the area,
       causing creatures to become blinded and visibly outlining invisible things

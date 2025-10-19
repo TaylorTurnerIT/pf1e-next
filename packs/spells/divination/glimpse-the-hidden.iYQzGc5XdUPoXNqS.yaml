@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per see invisibility, except affecting a creature you touch
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{see invisibility}, except as

@@ -58,6 +58,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser guardian monument, except with DR 4/magic.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.klgbztt1jdgupsoi]{Lesser Guardian Monument},

@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Release a swirling ball of wind to move around and knock your enemies
+      about.
     value: >-
       <p>A swirling ball of wind rolls in whichever direction you point, hurling
       those it strikes with great force. The sphere is treated in all ways as an

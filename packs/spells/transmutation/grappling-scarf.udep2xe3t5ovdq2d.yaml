@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchanted scarf functions as grappling hook with 100 ft of rope
     value: >-
       <p>A scarf you are wearing frays at the end into hook-like shapes  and can
       extend to incredible lengths. Although your scarf retains its weight, its

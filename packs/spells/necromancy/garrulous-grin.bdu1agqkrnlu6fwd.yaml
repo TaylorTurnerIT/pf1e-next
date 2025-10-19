@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Plant a seed of doubt in the target, causing self-doubt.
     value: >-
       <p>This Nidalese spell plants a seed of supernatural fear deep in a
       subject's mind, causing self-doubt, stuttering, and evasiveness. Affected

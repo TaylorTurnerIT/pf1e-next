@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a mass of tentacles to perform dirty tricks.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.wralcmyi4tdcai24]{black tentacles},

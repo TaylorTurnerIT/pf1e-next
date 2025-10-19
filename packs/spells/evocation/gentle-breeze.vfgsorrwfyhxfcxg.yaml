@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Light wind protects one target from clouds, gases, heat, and vapors.
     value: >-
       <p>You create a light wind that blows only against the target, from a
       direction of your choice. The breeze grants the target a +2 circumstance

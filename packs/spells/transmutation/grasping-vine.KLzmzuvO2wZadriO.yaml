@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sprout a 20-ft long vine that can assist with numerous tasks.
     value: >-
       <p>You cause a long, thin vine to sprout from your body—typically from the
       center of your chest or from the palm of an outstretched hand. As a

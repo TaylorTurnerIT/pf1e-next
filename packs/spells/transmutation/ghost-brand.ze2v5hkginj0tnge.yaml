@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow an item to transform into a brand and back.
     value: >-
       <p>You alter the fundamental substance of a single object up to 2 cubic
       feet per level in size and at least one size category smaller than the

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant your summoned creatures a deflection bonus to their AC.
     value: >-
       <p>You create a magical field around summoned creatures you control that
       deflects attacks made against them. The targets gain a deflection bonus to

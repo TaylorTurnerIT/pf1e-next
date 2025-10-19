@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create bolts of negative energy to harm the living or heal the undead,
+      possibly blinding the target.
     value: >-
       <p>You create one or more bolts of negative energy infused with shadow
       pulled from the Shadow Plane. You can fire one bolt, plus one for every

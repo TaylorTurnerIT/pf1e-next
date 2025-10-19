@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a hail of tiny pieces of rock and dust.
     value: >-
       <p>You create a hail of tiny pieces of rock and dust that batter and
       scrape against all things in the area, dealing 5d6 points of bludgeoning

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You look like a ghost of yourself.
     value: >-
       <p>You make yourself-including clothing, armor, weapons, and
       equipment-appear translucent like a ghost. Any mundane or magical disguise

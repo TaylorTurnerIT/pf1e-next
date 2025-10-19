@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inscription harms those who pass it.
     value: >-
       <p>This powerful inscription harms those who enter, pass, or open the
       warded area or object. A <i>Glyph of Warding</i> can guard a bridge or

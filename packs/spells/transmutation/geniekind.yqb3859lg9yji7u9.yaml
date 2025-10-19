@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain the power and influence of a genie.
     value: >-
       <p>Keleshite wizards and clerics have always sought to emulate the genies
       that they bind. The <i>geniekind</i> spell is the result of attempts to

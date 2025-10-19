@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant a target the ability to see through plant matter as if it were
+      transparent
     value: >-
       <p>The target of this spell gains the ability to see up to 60 feet through
       thick plant matter as though it were transparent. Greenery, leaves, and

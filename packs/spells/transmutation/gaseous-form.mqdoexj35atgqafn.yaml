@@ -27,6 +27,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Subject becomes insubstantial and can fly slowly.
     value: >-
       <p>The subject and all its gear become insubstantial, misty, and
       translucent. Its material armor (including natural armor) becomes

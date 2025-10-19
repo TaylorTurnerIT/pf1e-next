@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target is protected by shield of faith and a protection spell, and can
+      transfer the effects to another creature.
     value: >-
       <p>The target gains the benefit of <i>Shield of Faith</i> and your choice
       of <i>Protection from Chaos</i>, <i>evil</i>, <i>good</i>, or <i>law</i>.

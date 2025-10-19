@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a sahuagin unique powers like mutants.
     value: >-
       <p>You give the targets the appearance and many of the abilities of
       sahuagin mutants, with effects as described below. Choose one benefit for

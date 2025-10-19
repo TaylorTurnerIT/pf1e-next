@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +1 on one attack roll, saving throw, or skill check.
     value: >-
       <p>This spell imbues the subject with a touch of divine
       guidance.</p><p>The creature gets a +1 competence bonus on a single attack

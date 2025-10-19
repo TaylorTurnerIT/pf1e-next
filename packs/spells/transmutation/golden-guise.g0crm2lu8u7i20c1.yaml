@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause an object to briefly transform into gold.
     value: >-
       <p>You cause an object to briefly transform into gold. Affected items gain
       the properties of gold (<i>Pathfinder RPG Ultimate Equipment</i> 53) until

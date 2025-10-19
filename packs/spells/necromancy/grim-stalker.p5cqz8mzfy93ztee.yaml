@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a Grim to disrupt the targets sleep
     value: >-
       <p>You bind spirits of ill fate to an object, focusing their wrath onto
       the next creature that touches the object. When a creature touches the

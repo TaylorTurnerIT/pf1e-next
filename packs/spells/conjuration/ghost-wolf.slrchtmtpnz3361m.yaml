@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a wolf mount made of black smoke which emanates fear.
     value: >-
       <p>This spell conjures a Large, quasi-real, wolflike creature made of
       roiling black smoke. It functions as

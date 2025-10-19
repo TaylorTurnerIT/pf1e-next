@@ -28,6 +28,10 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant target a +4 competence bonus on any attack, caster level check,
+      saving throw, or skill check (can be used multiple times at higher
+      levels).
     value: >-
       <p>You inspire the target with the power to seize a <i>grand destiny</i>.
       The target gains a +4 competence bonus that it can choose to apply before

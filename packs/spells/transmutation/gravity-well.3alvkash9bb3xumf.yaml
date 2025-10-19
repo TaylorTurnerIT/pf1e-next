@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase the power of gravity in an area.
     value: >-
       <p>You bring into being a localized region of increased gravity that
       crushes a creature to the ground. Affected targets weigh twice as much as

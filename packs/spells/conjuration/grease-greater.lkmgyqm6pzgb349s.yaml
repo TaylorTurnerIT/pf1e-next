@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As grease, but with a greater area and/or targets
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease}, except as noted

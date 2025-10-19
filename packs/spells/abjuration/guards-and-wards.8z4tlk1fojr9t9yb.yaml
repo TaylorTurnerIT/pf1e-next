@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Array of magic effects protect area.
     value: >-
       <p>This powerful spell is primarily used to defend a stronghold or
       fortress by creating a number of magical wards and effects. The ward
