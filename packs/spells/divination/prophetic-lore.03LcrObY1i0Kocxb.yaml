@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prophesize about a person, place, item, or event
     value: >-
       <p>You call to mind prophecies regarding a person, place, item, or event.
       These might be predictions made in the past, lost to history, or entirely

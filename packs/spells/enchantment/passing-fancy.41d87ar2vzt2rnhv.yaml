@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Control the topic of conversation
     value: >-
       <p>Taldor's infamous Lion Blades imported this spell from the ninja clans
       of Minkai, and both groups use it to great effect when maneuvering among

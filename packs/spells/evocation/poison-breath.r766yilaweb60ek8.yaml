@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Expel a cone of poison from your mouth.
     value: >-
       <p>You expel a cone-shaped burst of toxic mist from your mouth, subjecting
       everyone caught in the area to a deadly <i>poison</i>, as per the

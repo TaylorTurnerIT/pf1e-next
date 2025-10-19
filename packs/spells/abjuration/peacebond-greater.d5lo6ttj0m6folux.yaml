@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As peacebond, but on multiple weapons, even if they aren't sheathed.
     value: >-
       <p>If a target weapon is sheathed or slung as the spell is cast, this
       functions as @UUID[Compendium.pf1.spells.7vdlcav97p98hgy5]{Peacebond},

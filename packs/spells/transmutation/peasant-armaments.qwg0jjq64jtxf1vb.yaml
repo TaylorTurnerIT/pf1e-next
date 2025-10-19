@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform improvised weapons into actual weapons.
     value: >-
       <p>You transform one or more improvised weapons into equivalent simple or
       martial weapons. The bearer of such a weapon can wield it with proficiency

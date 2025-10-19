@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes food and water inedible.
     value: >-
       <p>This spell causes otherwise edible food to rot and spoil instantly, and
       water and other liquids to become brackish and undrinkable. Holy water and

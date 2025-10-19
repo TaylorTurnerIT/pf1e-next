@@ -32,6 +32,7 @@ system:
   components:
     focus: true
   description:
+    summary: Compel similar creatures to follow you.
     value: >-
       <p>You call forth a melody so compelling and attractive that creatures
       belonging to a group with a specific, identifiable physical trait (such as

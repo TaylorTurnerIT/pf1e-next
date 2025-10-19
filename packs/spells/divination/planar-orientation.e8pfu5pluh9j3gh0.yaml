@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Locate places of power on your current plane
     value: >-
       <p>This spell helps creatures accustomed to the concrete reality of the
       Material Plane to navigate within the confusing realities of other planes.

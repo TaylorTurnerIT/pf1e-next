@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Perform a lengthy mental task in a private mindscape.
     value: >-
       <p>You retreat into a mindscape (see page 234) of your own making that
       allows you to perform a lengthy mental task in an instant. You create a

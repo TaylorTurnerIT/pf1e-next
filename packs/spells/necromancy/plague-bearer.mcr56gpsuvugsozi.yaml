@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make the target a carrier of numerous diseases.
     value: >-
       <p>You make the target an asymptomatic carrier for a host of virulent
       diseases. Creatures that end their turn adjacent to the target must

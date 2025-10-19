@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Heal a creature and remove its physical impairments
     value: >-
       <p>You align the target's chakras and soothe any unwanted imperfections
       found within its physical form, leaving its body pristine and without any

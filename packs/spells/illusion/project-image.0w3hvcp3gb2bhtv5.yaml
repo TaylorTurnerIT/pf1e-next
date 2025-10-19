@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Illusory double can talk and cast spells.
     value: >-
       <p>You tap energy from the Plane of Shadow to create a quasi-real,
       illusory version of yourself. The projected image looks, sounds, and

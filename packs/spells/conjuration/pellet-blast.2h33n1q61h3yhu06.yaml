@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates an explosion of conjured metal pellets.
     value: >-
       <p>This spell creates an explosion of conjured metal pellets, striking
       everything within its area and dealing 1d8 points of piercing damage per

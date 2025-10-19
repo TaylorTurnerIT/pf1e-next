@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As produce flame, but shedding dimlight and increased damage vs plants
     value: >-
       <p>This spell functions as per <i>produce flame</i>, except that the
       flames never glow brighter than dim light, including any fires started by

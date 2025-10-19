@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Temporarily suppress an affliction or condition.
     value: >-
       <p>The subject temporarily ceases to feel the ill effects of a single
       ongoing affliction or condition from the following list: blinded, cursed,

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates passage through wood or stone wall.
     value: >-
       <p>You create a passage through wooden, plaster, or stone walls, but not
       through metal or other harder materials. The passage is 10 feet deep plus

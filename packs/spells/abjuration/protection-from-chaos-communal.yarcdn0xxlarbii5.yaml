@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As protection from chaos, but you may divide the duration among creatures
+      touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.md6ltvqh9paadsm4]{Protection from Chaos},

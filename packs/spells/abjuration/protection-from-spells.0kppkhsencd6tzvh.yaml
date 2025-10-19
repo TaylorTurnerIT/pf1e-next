@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Confers +8 resistance bonus.
     value: >-
       <p>The subject gains a +8 resistance bonus on saving throws against spells
       and spell-like abilities (but not against supernatural and extraordinary

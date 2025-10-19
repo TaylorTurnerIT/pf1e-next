@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ward a creature against attacks from outsides with a specific racial
+      subtype, more powerful than protection from evil or similar spells.
     value: >-
       <p>This spell wards a creature from attacks by outsiders with a specific
       racial subtype, from mental control exerted by creatures of the chosen

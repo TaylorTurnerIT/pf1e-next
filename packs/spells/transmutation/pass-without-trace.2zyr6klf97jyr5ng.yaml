@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One subject/level leaves no tracks.
     value: >-
       <p>The subject or subjects of this spell do not leave footprints or a
       scent trail while moving. Tracking the subjects is impossible by

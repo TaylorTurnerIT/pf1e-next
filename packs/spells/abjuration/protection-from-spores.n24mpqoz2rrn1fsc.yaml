@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bolster a creature’s body against the harmful effects of spore and fungus.
     value: >-
       <p>With a touch, you bolster a creature's body to protect it from the
       harmful effects of spores and similar afflictions. While under the effect

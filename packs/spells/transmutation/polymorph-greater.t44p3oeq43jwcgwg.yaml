@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives one willing subject a new, more powerful form.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.d40ia71c2eljm91k]{Polymorph} except that it

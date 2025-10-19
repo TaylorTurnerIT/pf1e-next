@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use planar energy to protect yourself and retaliate with one energy type
     value: >-
       <p>You draw motes of essence from material native to a plane that has
       elemental or energy essence traits (<i>Pathfinder RPG Planar

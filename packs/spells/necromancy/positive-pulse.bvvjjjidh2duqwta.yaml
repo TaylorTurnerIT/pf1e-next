@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Energy harms undead or bolsters the living
     value: >-
       <p>This spell causes a wave of positive energy to spread from a point you
       designate, damaging foes vulnerable to positive energy and bolstering

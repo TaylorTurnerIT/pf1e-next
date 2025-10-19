@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As planetary adaptation but on a group of creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ewfehtcszgqok4d7]{planetary adaptation},

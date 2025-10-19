@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Targets gain fast healing 1, immunity to bleed, crtitical hits, and
+      precision damage
     value: >-
       <p>The targets' physical forms undergo a bizarre transformation. They look
       and function normally, but are composed of countless particles that

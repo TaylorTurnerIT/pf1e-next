@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Locks a weapon in place on the target's body.
     value: >-
       <p>You lock a weapon in place on its owner's body, or within the weapon's
       sheath or holster. Anyone who then tries to draw the weapon must spend a

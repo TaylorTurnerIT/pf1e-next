@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Kill a creature and steal its strongest spell-like ability
     value: >-
       <p>You must sacrifice a creature just as you finish casting this spell.
       When the sacrifice dies, its blood or ichor pools and hardens into a

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Purifies 1 cu. ft./level of food or water.
     value: >-
       <p>This spell makes spoiled, rotten, diseased, poisonous, or otherwise
       contaminated food and water pure and suitable for eating and drinking.

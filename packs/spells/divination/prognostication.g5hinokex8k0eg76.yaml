@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain cryptic information from further in the future than divination.
     value: >-
       <p>You glimpse the future. <em>Prognostication</em> functions as
       @UUID[Compendium.pf1.spells.Item.pwueht12qqo0268e]{divination} except that

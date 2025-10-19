@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As scripted hallucination, but permanent.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.u2vipq48algenijz]{audiovisual

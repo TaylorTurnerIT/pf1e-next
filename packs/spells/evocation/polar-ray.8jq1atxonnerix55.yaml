@@ -36,6 +36,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ranged touch attack deals 1d6/level cold damage and 1d4 points of
+      Dexterity drain.
     value: >-
       <p>A blue-white ray of freezing air and ice springs from your
       hand.</p><p>You must succeed on a ranged touch attack with the ray to deal

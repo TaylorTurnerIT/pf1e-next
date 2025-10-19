@@ -32,6 +32,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      As psychic crush IV, but deal 11d6 + 1 points of damage per level on a
+      save.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.wtw123wqg2eej75w]{psychic crush IV}, but

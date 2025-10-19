@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: (Downtime Spell) Increase the appeal a targeted room has.
     value: >-
       <p>The targeted room is enchanted to have magical appeal for customers, an
       increase in the workflow of its employees, or the generation of additional

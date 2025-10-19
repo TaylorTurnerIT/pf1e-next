@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Performs minor tricks.
     value: >-
       <p>Prestidigitations are minor tricks that novice spellcasters use for
       practice. Once cast, a prestidigitation spell enables you to perform

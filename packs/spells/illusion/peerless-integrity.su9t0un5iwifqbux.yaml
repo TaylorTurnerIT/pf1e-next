@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conceal the alignment of creatures from divination magic.
     value: >-
       <p><i>Peerless integrity</i> conceals the alignment of creatures from
       divination magic. All creatures within the spell's area, including you,

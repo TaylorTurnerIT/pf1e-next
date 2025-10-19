@@ -32,6 +32,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      Sicken a target and cause it to start dying, or deal 3d6 + 1 points of
+      damage per level on a save.
     value: >-
       <p>Using your psychic power, you invade the mind of the target and tear it
       asunder, causing massive internal damage to both its mind and body. If the

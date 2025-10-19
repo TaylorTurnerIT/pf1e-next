@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase target’s strength with consumption of pesh.
     value: >-
       <p>The target gains a +2 enhancement bonus to its Strength. Once per round
       as a free action, the target can choose to increase the enhancement bonus

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ghost from corpse hunts killer.
     value: >-
       <p>When you cast this eerie spell upon a recently slain creature, you
       cause a ghastly, spectral image of it to rise up from its corpse,

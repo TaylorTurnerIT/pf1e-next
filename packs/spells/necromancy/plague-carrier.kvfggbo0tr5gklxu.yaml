@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target's attacks carry filth fever.
     value: >-
       <p>The target's natural attacks carry filth fever (DC 10 + 1/2 of the
       creature's Hit Dice + creature's Con modifier)</p>

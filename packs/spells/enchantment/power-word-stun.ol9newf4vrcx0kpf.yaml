@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Stuns creature with 150 hp or less.
     value: >-
       <p>You utter a single word of power that instantly causes one creature of
       your choice to become stunned, whether the creature can hear the word or

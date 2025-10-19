@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Thrown pinecone deals 1d6 piercing damage/2 levels in a 10-ft.-radius
     value: >-
       <p>Created by Ghorus when he was working to create the ghorans,
       <em>pinecone bomb</em> infuses a small pinecone with power, causing it to

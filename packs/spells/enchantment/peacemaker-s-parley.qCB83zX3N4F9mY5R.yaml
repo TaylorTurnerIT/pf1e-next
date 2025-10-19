@@ -33,6 +33,7 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Grundinnar</strong>.
       Further details can be found in @Source[PZO9408].</p>
+    summary: Quickly manipulate unfriendly or hostile creatures with diplomacy.
     value: >-
       <p>You can attempt to influence unfriendly or hostile creatures, altering
       their attitudes toward you. After casting, make a Diplomacy check against

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As many as 8 subjects travel to another plane.
     value: >-
       <p>You move yourself or some other creature to another plane of existence
       or alternate dimension. If several willing persons link hands in a circle,

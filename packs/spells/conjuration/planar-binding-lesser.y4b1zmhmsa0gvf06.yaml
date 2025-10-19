@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Traps extraplanar creature of 6 HD or less until it performs a task.
     value: >-
       <p>Casting this spell attempts a dangerous act: to lure a creature from
       another plane to a specifically prepared trap, which must lie within the

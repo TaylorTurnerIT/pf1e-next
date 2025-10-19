@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Play instrument as if you were skilled.
     value: >-
       <p>You may play one instrument of your choice as if you had 1 rank in the
       appropriate Perform skill. Instead of a conventional instrument, you may

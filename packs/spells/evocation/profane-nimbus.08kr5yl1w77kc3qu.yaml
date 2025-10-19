@@ -42,6 +42,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Unholy energy damages good creatures that attack you and protects you from
+      good attacks.
     value: >-
       <p>You are surrounded by a nimbus of shadow shaped like your god's unholy
       symbol or a symbol of your faith.</p><p>Any good creature striking you

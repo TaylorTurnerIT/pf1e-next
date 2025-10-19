@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse the target with the weaknesses of your vampirism.
     value: >-
       <p>You curse the target with the weaknesses of your kind of vampirism. The
       creature reacts to garlic, mirrors, ringing bells, sunlight, and so on as

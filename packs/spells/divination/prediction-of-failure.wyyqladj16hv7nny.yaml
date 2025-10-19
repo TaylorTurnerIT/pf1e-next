@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is permanently shaken and sickened, and may gain a spellblight.
     value: >-
       <p>You wrack the target's body and mind with the anguish and suffering of
       every bitter failure it will ever experience, rendering it permanently

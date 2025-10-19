@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Make a creature become bestial and unintelligent.
     value: >-
       <p>This spell sequesters the targets' ability for higher reasoning,
       allowing their darker impulses to come to the fore. An affected target

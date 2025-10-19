@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As planar adaptation, but only on different worlds of the Material Plane.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.evoz9r9n186nsjf0]{planar adaptation},

@@ -58,6 +58,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns fire into blinding light or choking smoke.
     value: >-
       <p><i>Pyrotechnics</i> turns a fire into a burst of blinding fireworks or
       a thick cloud of choking smoke, depending on your choice. The spell uses

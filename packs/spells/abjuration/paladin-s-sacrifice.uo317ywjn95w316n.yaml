@@ -28,6 +28,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Take the damage and effects for another creature.
     value: >-
       <p>You open up a brief but powerful divine conduit between you and another
       creature, taking on the damage and any other effects that creature

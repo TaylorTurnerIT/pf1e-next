@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Convince a target hat it contracted an affliction.
     value: >-
       <p>You cause the creature to believe she has a debilitating affliction.
       The target can attempt a Will save to recognize the affliction as unreal.

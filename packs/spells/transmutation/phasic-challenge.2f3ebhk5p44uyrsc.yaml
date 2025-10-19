@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enemy and ally can only harm and be harmed by each other
     value: >-
       <p>You select one enemy and one willing ally as targets. The enemy gains a
       new Will saving throw at the beginning of each turn, and on a successful

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Rays hit subjects with variety of effects.
     value: >-
       <p>This spell causes seven shimmering, multicolored beams of light to
       spray from your hand. Each beam has a different power. Creatures in the

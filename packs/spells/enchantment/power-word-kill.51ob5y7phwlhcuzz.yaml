@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Kills one creature with 100 hp or less.
     value: >-
       <p>You utter a single word of power that instantly kills one creature of
       your choice, whether the creature can hear the word or not. Any creature

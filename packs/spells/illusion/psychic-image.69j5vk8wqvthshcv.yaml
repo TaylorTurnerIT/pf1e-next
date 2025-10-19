@@ -28,6 +28,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Create a perfect illusion of yourself that is incorporeal and capable of
+      casting psychic spells, and switch between it and your body at will.
     value: >-
       <p>You envelop your consciousness in a quasi-real image of yourself. Your
       <i>psychic image</i> looks, sounds, and smells like you, but is

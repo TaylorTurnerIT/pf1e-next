@@ -32,6 +32,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      As psychic crush I, but deal 9d6 + 1 points of damage per level on a save
+      and no Fort save at 1/2 hp or fewer.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.199pl2cgawz38smh]{psychic crush I}, but

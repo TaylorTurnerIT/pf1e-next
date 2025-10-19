@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mask your features with shadowy illumination.
     value: >-
       <p>You mask your features with shadowy illumination, gaining a competence
       bonus equal to your caster level on Disguise checks and Stealth checks

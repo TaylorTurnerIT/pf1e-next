@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser planar ally, but up to 18 HD.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.c3vws58yy0pk47gs]{Lesser Planar Ally}, except

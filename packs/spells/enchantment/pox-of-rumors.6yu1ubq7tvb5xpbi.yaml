@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse a creature to attract nasty rumors.
     value: >-
       <p>You curse the target to attract negative assumptions and rumors of a
       sort you specify when you cast the spell. If the target fails the initial

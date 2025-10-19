@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As phantom steed, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.zpwd0f19q1lm04p3]{phantom steed}, except

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a +4 bonus to a random ability score and a -2 penalty to another one.
     value: >-
       <p>You take a mental journey through the doors of perception to enter an
       altered state of consciousness. Despite this hallucinatory transmigration

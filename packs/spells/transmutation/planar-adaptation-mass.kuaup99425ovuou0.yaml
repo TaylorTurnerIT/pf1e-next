@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As planar adaptation, but affects multiple creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.evoz9r9n186nsjf0]{planar adaptation},

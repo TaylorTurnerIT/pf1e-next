@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies gain benefits against outsiders of an alignment you choose.
     value: >-
       <p>The magic of your allies in the area becomes more potent against
       certain outsiders. Choose one alignment subtype (chaotic, evil, good, or

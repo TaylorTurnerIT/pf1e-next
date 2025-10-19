@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As pain strike, but affects multiple creatures.
     value: >-
       <p>This spell works like
       @UUID[Compendium.pf1.spells.Item.jy64xofud29j5ju6]{pain strike}, except as

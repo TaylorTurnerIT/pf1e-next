@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +2 to AC and saves, plus additional protection against technology.
     value: >-
       <p>This spell wards a creature from attacks by technological objects and
       creatures of the robot subtype, and protects against mental control from

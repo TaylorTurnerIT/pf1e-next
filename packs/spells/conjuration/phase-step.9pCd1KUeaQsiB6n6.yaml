@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As per dimension door, but with more restrictions and affecting a creature
+      you touch
     value: >-
       <p>You instantly transfer the touched creature to a point you designate
       within range. This otherwise functions as the spell

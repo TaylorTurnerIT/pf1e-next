@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain DR 5/- vs one type of natural attack
     value: >-
       <p>Upon casting this spell, select one type of natural attack from the
       following: bite, claw, gore, hoof, pincers, slam, sting, swarm, tail slap,

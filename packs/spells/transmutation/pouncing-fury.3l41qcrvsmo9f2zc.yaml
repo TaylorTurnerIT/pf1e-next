@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a full attack with your claws after a charge
     value: >-
       <p>When you charge, you can make a full attack at the end of that charge,
       but only with claw attacks you have, and you can make only one attack per

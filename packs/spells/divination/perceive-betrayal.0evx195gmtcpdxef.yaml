@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sense when nearby creatures have tratorous intent towards your lord
     value: >-
       <p>By donning a silver circlet anointed with blood, you gain the ability
       to sense traitorous intent toward a single person to whom you defer,

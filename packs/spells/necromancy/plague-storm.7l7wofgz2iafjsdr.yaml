@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cloud infects creatures like contagion.
     value: >-
       <p>You create a hideous gray cloud, similar to <i>fog cloud</i>, that
       occasionally crackles with foul-smelling bolts of sickly green lightning.

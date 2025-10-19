@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Exchange services with a 6 HD extraplanar creature.
     value: >-
       <p>By casting this spell, you request your deity to send you an outsider
       (of 6 HD or less) of the deity's choice. If you serve no particular deity,

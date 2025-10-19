@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call forth mighty winds to clear a path for you.
     value: >-
       <p>With a sweeping gesture, you call forth mighty winds to clear a path
       ahead of you. The winds are the equivalent of a windstorm (<i>Core

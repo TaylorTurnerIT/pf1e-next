@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature re-lives an injury, taking 1d6 damage/level
     value: >-
       <p>You create a memory loop of a successful attack made against the
       target, forcing its conscious mind to recall the details of the attack in

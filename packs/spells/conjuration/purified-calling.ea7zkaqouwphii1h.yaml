@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Eidolon summoned is fully healed.
     value: >-
       <p>Your eidolon is restored to full health when you summon it. Upon
       casting this spell, you must immediately begin the ritual to summon your

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch deals 1d3 Con damage 1/round for 6 rounds.
     value: >-
       <p>Calling upon the venomous powers of natural predators, you infect the
       subject with a horrible poison by making a successful melee touch attack.

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes item seem trapped.
     value: >-
       <p>This spell makes a lock or other small mechanism seem to be trapped to
       anyone who can detect traps. You place the spell upon any small mechanism

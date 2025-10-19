@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Absorb 12 points/level of damage from one kind of energy.
     value: >-
       <p><i>Protection from energy</i> grants temporary immunity to the type of
       energy you specify when you cast it (acid, cold, electricity, fire, or

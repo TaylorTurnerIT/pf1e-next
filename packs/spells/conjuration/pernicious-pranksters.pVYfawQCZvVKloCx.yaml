@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fey forces target enemies with random combat maneuvers
     value: >-
       <p>You summon intangible forces of whimsy to perform a variety of tricks
       and pranks upon your foes. Each round on your turn (including the round

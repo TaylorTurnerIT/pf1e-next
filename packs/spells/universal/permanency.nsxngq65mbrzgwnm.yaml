@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes certain spells permanent.
     value: >-
       <p>This spell makes the duration of certain other spells
       permanent.</p><p>You first cast the desired spell and then follow it with

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Project your soul into a creature’s body.
     value: >-
       <p>You attempt to possess a creature by projecting your soul into its
       body. The target creature must be within spell range and you must know

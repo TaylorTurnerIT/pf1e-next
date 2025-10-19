@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d4 + 1/level floating eyes scout for you.
     value: >-
       <p>You create a number of semitangible, visible magical orbs (called
       "eyes") equal to 1d4 + your caster level. These eyes move out, scout

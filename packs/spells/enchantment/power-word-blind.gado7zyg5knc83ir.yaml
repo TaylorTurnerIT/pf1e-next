@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Blinds creature with 200 hp or less.
     value: >-
       <p>You utter a single word of power that causes a creature to become
       blinded, whether the creature can hear the word or not. The duration of

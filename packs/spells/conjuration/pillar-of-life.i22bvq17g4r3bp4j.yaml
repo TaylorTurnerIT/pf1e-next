@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Created pillar heals 2d8 + 1/level (max +20).
     value: >-
       <p>You conjure a pillar of positive energy in a single 5-foot square
       within range that radiates light as if it were a sunrod. Living creatures

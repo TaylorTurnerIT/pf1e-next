@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a trapped soul into a new body.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.8ai7fslz4zu8xe9s]{magic jar} except as

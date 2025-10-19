@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Removes one negative effect.
     value: >-
       <p>You must have a bardic performance in effect to cast this spell. With a
       flourish, you immediately end your bardic performance, removing one of the

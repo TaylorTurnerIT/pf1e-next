@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enforce the rules of the Material Plane on another plane.
     value: >-
       <p>This spell enforces the rules of the Material Plane on other planes of
       existence. Upon casting this spell on another plane, a spherical pocket of

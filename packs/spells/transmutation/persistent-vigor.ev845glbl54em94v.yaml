@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain fast healing 2, immunity to bleed, and faster recovery from diseases
+      and poisons.
     value: >-
       <p>You are filled with a persistent vigor. You gain fast healing 2 and are
       immune to bleed effects as well as the sickened and nauseated conditions.

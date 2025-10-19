@@ -28,6 +28,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Shredded parchment deals 1d6 points of damage per level, and has a spell
+      effect if you shred a scroll.
     value: >-
       <p>When you cast this spell, you quickly tear a <i>parchment</i> into
       shreds, releasing the flying fragments to swarm around a target creature

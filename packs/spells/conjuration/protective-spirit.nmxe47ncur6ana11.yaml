@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protects from attacks of opportunity.
     value: >-
       <p>A <i>protective spirit</i> is an invisible, mindless, shapeless force
       that hovers about you, defending you against unexpected attacks. When a

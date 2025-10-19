@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an empathic bond with allies.
     value: >-
       <p>You create an instinctual connection between the targets. Each can
       sense the others' overall emotional states, which allows them to

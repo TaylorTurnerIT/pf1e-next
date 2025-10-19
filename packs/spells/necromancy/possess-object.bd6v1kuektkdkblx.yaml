@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Possess and animate one object.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.8ai7fslz4zu8xe9s]{magic jar}, except you

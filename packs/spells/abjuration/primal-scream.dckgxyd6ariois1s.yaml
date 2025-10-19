@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Free yourself from enchantments and paralysis effects.
     value: >-
       <p>You voice a mighty yell from the depths of your soul, invigorating
       yourself and dispelling enchantment and paralysis effects. This functions

@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a semi-visible psychic manifestation of a limb, allowing a creature
+      to replace a missing body part or parts.
     value: >-
       <p>This spell creates a semi-visible psychic manifestation that allows a
       creature to replace a missing body part or parts. This could be as simple

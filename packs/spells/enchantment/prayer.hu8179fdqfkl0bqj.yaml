@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies get +1 bonus on most rolls, enemies –1 penalty.
     value: >-
       <p>You bring special favor upon yourself and your allies while bringing
       disfavor to your enemies. You and each of your allies gain a +1 luck bonus

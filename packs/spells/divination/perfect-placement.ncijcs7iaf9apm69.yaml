@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant tactical knowledge to your allies, increasing their AC and Reflex
+      saves.
     value: >-
       <p>Affected creatures gain tactical knowledge and maximize their
       efficiency on the field of battle. Each gains a +1 insight bonus to AC and

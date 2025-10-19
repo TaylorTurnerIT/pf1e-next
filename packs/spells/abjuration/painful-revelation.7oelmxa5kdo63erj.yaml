@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: damage creature who recognize an illusion for what it is
     value: >-
       <p>You augment an ongoing illusion effect to strike out painfully at
       creatures that see through it. When a creature successfully disbelieves an

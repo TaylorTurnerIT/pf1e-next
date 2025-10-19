@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily convert a deadly poison into intoxicating alcohol.
     value: >-
       <p>This spell temporarily converts even the deadliest poison affecting a
       creature into an intoxicating alcohol. If the subject is affected by a

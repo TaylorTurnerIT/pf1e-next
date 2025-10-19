@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wall's colors have array of effects.
     value: >-
       <p><i>Prismatic wall</i> creates a vertical, opaque wall-a shimmering,
       multicolored plane of light that protects you from all forms of attack.

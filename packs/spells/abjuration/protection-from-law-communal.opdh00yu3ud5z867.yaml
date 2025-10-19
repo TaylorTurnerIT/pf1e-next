@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As protection from law, but you may divide the duration among creatures
+      touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ekhygw5fzfe52n35]{Protection from Law},

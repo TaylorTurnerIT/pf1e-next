@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a creature to see the negative side of things.
     value: >-
       <p>You erode the target's confidence and instill a sense of despair. This
       fear of failure manifests as a -2 penalty on attack rolls, saving throws,

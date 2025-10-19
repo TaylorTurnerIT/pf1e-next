@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Transforms a single animal or magical beast into a younger and cuter
+      version of itself for a short period of time.
     value: >-
       <p>You transform the subject animal into a Small magical beast (or a
       magical beast one size category smaller than the original creature,

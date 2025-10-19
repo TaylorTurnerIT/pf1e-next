@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Find answers to Knowledge questions by looking at alternate realities.
     value: >-
       <p>You gain a glimpse of a potential reality similar to this one but that
       never was. If the target fails her Will save, you can ask about one topic

@@ -37,6 +37,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A large pulse of positive enrgy damages undead and bolsters living
+      creatures
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.bvvjjjidh2duqwta]{positive pulse}, except

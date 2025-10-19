@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fill an empty book with knowledge on a topic from around the world.
     value: >-
       <p>You magically scour the world's libraries for information that might
       refresh your memory about a topic. Upon casting this spell, the focus

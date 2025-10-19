@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform a single egg into a dose of poison.
     value: >-
       <p>You transform the contents of a normal egg into a single dose of small
       centipede poison (injury; <i>save</i> DC 11; <i>frequency</i> 1/round for

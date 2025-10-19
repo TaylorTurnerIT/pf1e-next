@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjures a quasi-real heavy chariot pulled by four horses.
     value: >-
       <p>You conjure a quasi-real heavy chariot with four horselike creatures in
       a team to pull it. (The exact description can be customized as you wish.)

@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Sleeping creature answers your questions
     value: >-
       <p>This spell can be cast only on a sleeping creature, which must be
       present for the full duration of the casting time. You grant the semblance

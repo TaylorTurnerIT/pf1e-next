@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shadow protects the target from light.
     value: >-
       <p>This spell keeps the target slightly in shadow. A target with light
       blindness, light sensitivity, or vulnerability to sunlight (such as

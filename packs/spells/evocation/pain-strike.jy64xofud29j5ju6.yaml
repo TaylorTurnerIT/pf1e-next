@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflicts 1d6 nonlethal damage 1 round/level.
     value: >-
       <p><i>Pain strike</i> racks the targeted creature with agony, inflicting
       1d6 points of nonlethal damage per round for 1 round per level (maximum 10

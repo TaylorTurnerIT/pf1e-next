@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Creates an invisible passage through a barrier.
     value: >-
       <p>This spell creates an ethereal passage through wooden, plaster, or
       stone walls, but not other materials. The <i>phase door</i> is invisible

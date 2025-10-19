@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Place a protective ward to ensare creatures that attempt to possess you.
     value: >-
       <p>You place a protective ward over your spirit that ensnares creatures
       attempting to possess you. Should a creature attempt to possess you (such

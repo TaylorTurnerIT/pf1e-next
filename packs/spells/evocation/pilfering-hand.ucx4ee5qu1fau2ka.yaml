@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: You may seize an object or manipulate it from afar.
     value: >-
       <p>You create and control an invisible telekinetic force, manipulating it
       with either startling abruptness or careful deliberateness, allowing you

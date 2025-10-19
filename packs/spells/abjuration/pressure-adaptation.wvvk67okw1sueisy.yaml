@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target acclimates to pressure changes more quickly
     value: >-
       <p>The target adapts incredibly quickly to changes in pressure, adjusting
       to 100 feet of new pressure (or the entire shift, in the case of an

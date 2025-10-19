@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Induce an irrational fear in a creature to the point of madness.
     value: >-
       <p>You instill the target with an intense, instinctual fear of a condition
       or circumstance, more powerful than the <i>phobia</i> lesser madness (see

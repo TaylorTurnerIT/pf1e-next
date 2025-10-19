@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes a subject into anything else.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Greater Polymorph}<em>,</em>

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an expanding glow that heals allies within it of 1 hp of damage.
     value: >-
       <p>You cause four 5-foot squares (one of which must be your space) to glow
       with dim illumination. Starting on your next turn, as a swift action you

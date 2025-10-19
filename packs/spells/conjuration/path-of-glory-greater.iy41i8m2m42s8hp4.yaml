@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an expanding glow that heals allies within it of 5 hp of damage.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.sugdl20lzrng97wp]{Path of Glory}, except as

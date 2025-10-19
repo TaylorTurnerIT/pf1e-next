@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser planar binding, but up to 12 HD.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]{Lesser Planar Binding},

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As cure serious wounds, but leave behind a latent venom.
     value: >-
       <p>You mend the target's injuries, curing 3d8 hit points + 1 point per
       caster level (maximum +15) as <i>cure serious wounds</i>, but leaving its

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a plant creature the ability to speak, hear, and understand you.
     value: >-
       <p>You grant one plant creature the ability to speak, hear, and understand
       any of the languages you know. If you know more than one language, you may

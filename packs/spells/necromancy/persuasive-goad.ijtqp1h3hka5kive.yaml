@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes 1d6 nonlethal damage; you gain an Intimidate bonus.
     value: >-
       <p>Your eyes flash and the target takes 1d6 points of nonlethal damage.
       For the next minute, you gain a +4 circumstance bonus on Intimidate checks

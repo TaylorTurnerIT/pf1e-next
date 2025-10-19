@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +2 enhancement to Dexterity and Intelligence, gain use of any one feat.
     value: >-
       <p>You surge with ancestral power, temporarily embodying all the strengths
       of both elvenkind and humankind simultaneously, and transforming into a

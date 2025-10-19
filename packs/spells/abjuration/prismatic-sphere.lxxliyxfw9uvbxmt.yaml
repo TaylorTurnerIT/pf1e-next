@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As prismatic wall, but surrounds on all sides.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ijwcwnt3oatnfghq]{prismatic wall}, except

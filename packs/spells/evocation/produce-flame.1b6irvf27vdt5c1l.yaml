@@ -64,6 +64,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d6 damage + 1/level, touch or thrown.
     value: >-
       <p>Flames as bright as a torch appear in your open hand. The flames harm
       neither you nor your equipment.</p><p>In addition to providing

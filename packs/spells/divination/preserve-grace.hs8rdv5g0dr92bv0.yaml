@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a creature the guidence of a phylactery of faithfulness
     value: >-
       <p>The Lantern Bearers must often make difficult decisions during their
       missions, such as determining what to do with captured enemies-should they

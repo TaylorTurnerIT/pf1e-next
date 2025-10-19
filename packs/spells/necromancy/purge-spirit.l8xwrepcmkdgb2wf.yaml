@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Deal 1d6 points of damage per level to one haunt or spirit creature and
+      stagger it.
     value: >-
       <p><i>Purge spirit</i> rips away at the target's spiritual substance,
       scattering it over a wide area and hampering the target's ability to

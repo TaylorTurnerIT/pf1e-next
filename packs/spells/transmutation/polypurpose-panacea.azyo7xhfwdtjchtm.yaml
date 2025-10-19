@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Gain a relaxing or entertaining effect.
     value: >-
       <p>This creates one of several cantrip-level effects relating to your
       health, well-being, and entertainment. The panacea has no side effects

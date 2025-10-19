@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As prying eyes, but eyes have true seeing.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.68quvqg93a3da02z]{prying eyes}, except

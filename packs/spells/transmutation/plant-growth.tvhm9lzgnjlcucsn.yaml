@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grows vegetation, improves crops.
     value: >-
       <p><em>Plant growth</em> has different effects depending on the version
       chosen.</p><p><strong>Overgrowth</strong><em>:</em> This effect causes

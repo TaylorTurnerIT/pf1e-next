@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjures a phantom to drive vehicles.
     value: >-
       <p>You conjure a Small or Medium, quasi-real, humanlike creature (the
       exact physical features can be customized as you wish). This creation can

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call an outsider to answer questions
     value: >-
       <p>Although he was hardly the first to turn to the Outer Planes for
       answers, Jatembe's dealings with outsiders in his pursuit of enlightenment

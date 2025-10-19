@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magic horse appears for 1 hour/level.
     value: >-
       <p>You conjure a Large, quasi-real, horselike creature (the exact
       coloration can be customized as you wish). It can be ridden only by you or

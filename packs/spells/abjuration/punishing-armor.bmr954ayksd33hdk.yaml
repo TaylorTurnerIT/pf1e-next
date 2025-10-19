@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Coat yourself with a thin layer of energy that turns back nonlethal damage
+      on your attacker.
     value: >-
       <p>You coat yourself with a thin layer of shimmering energy. Any creature
       dealing nonlethal damage to you immediately takes half the amount of

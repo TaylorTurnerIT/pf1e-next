@@ -40,6 +40,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cold darkness paralyzes and deals damage.
     value: >-
       <p>You plunge an area into the brutal chill of the arctic
       night.</p><p>Illumination conditions are dropped by two steps (though only

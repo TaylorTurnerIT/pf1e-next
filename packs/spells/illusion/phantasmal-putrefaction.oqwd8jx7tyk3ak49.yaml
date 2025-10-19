@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Trick a creature into thinking their flesh is rotting.
     value: >-
       <p>You implant within the minds of your targets the illusion that their
       skin is rotting away, large rents are appearing all over their bodies, and

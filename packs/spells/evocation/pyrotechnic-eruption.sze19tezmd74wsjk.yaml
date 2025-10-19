@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Erupting flames burn a target several times.
     value: >-
       <p>The caster causes jets of flame to erupt from the ground and surround
       the target. The target takes 1d6 points of damage per caster level

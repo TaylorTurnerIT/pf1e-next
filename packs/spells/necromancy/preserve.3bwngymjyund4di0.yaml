@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent objects from rotting and spoiling
     value: >-
       <p>You imbue one or more objects with magic that dramatically slows down
       natural processes that lead to decay and spoilage. For the duration of the

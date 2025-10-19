@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +2 to AC and saves, plus additional protection against selected alignment.
     value: >-
       <p>This spell wards a creature from attacks by evil creatures, from mental
       control, and from summoned creatures. It creates a <i>magic</i>al barrier

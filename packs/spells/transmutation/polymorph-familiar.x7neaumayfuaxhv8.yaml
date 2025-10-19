@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give your familiar the shape of another animal.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.tjdfluulncmqacc3]{beast shape I}, except

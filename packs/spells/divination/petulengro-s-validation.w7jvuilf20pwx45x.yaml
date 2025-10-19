@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect what creature a missing portion came from.
     value: >-
       <p>After a particularly harrowing brush with death at the hands of
       doppelgangers, Venture-Captain Eliza Petulengro devised a means of being

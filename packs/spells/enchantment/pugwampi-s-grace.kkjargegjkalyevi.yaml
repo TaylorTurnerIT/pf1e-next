@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force the unluck effect of a pugwampi onto an unwilling creature.
     value: >-
       <p>Hated by adventurers throughout the Inner Sea region, the gremlins
       known as pugwampis infect those around them with a malignant form of

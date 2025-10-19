@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target is staggered by a painful sound.
     value: >-
       <p>You emit an ear-splitting shriek which can be heard only by the target
       of this spell; all other observers merely see you screaming silently. The

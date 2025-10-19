@@ -25,6 +25,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Cure all Int, Wis, and Cha damage and drain, plus remove other mental
+      afflictions and conditions.
     value: >-
       <p><i>Psychic surgery</i> cures the target of all Intelligence, Wisdom,
       and Charisma damage and restores all points permanently drained from the

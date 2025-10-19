@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Project a current image of the nighty sky in places you would normally be
+      unable to view it.
     value: >-
       <p>You project an image of the night sky based on your current location
       and the local time, allowing you to observe the heavens and all of its

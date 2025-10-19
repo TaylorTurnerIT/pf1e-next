@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a glowing rune of peace to protect targets from your own magic.
     value: >-
       <p>This spell creates one glowing rune of <i>peace</i>, plus one per 2
       caster levels above 1st (to a maximum of five runes at 9th level). An

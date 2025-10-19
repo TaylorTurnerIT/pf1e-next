@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per fog cloud, but lethally poisonous
     value: >-
       <p><em>Poisonous cloud</em> creates a bank of fog like that created by
       @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{fog cloud}, except that the

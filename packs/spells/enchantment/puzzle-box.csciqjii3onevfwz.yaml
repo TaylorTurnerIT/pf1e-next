@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target forgets how to use commonly used objects.
     value: >-
       <p>This spell causes even commonly used objects to become conundrums. When
       cast on a creature, the target loses all weapon and shield proficiencies.

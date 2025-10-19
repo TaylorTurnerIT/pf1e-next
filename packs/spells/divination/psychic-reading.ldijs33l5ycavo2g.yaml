@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Read surface thoughts to learn information about a subject.
     value: >-
       <p>You are able to read a person's surface thoughts and take cues from the
       person's appearance, body language, and manner of speech to infer a great

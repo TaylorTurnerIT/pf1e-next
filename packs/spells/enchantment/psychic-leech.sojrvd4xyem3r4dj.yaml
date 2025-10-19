@@ -29,6 +29,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      Leech a target’s strength, forcing them to become fatigued in order to
+      grant you power.
     value: >-
       <p>The target experiences feelings of ennui and lethargy, becoming
       fatigued for the spell's duration. While the target is fatigued and is

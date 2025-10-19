@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Resist harmful effects of other plane.
     value: >-
       <p><em>Planar adaptation</em> grants you immunity to the harmful
       environmental effects of a particular plane of existence, including such

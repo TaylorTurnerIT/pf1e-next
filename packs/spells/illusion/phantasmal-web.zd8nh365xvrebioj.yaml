@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Catches subjects in illusory web.
     value: >-
       <p>You implant within the minds of your targets the illusion that they are
       engulfed in tangled <i>web</i>s teeming with swarms of tiny spiders. Those
