@@ -11,6 +11,7 @@ system:
         Treat first @Distance[5 ft] of earth- or stone-based terrain as normal
         terrain.
   description:
+    summary: Move through earth/stone difficult terrain as if it were normal
     value: >-
       <p><em>The earth recognizes its kinship with you and does not impede your
       movement.</em></p><p><strong>Prerequisites</strong>:

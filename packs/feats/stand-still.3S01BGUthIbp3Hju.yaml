@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/stand-still.jpg
 name: Stand Still
 system:
   description:
+    summary: Stop enemies from moving past you
     value: >-
       <p><em>You can stop foes that try to move past
       you.</em></p><p><strong>Prerequisites</strong>:

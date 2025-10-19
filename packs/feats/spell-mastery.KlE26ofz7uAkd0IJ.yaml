@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/spell-mastery.jpg
 name: Spell Mastery
 system:
   description:
+    summary: Prepare some spells without a spellbook
     value: >-
       <i>You have mastered a small handful of spells, and can prepare these
       spells without referencing your spellbooks at

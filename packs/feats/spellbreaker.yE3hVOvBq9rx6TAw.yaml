@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/spellbreaker.jpg
 name: Spellbreaker
 system:
   description:
+    summary: Enemies provoke attacks if their spells fail
     value: >-
       <p><em>You can strike at enemy spellcasters who fail to cast defensively
       when you threaten them.</em></p><p><strong>Prerequisites</strong>:

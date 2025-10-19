@@ -8,6 +8,7 @@ system:
   armorProf:
     - shl
   description:
+    summary: No penalties on attack rolls when using a shield
     value: >-
       <p><em>You are trained in how to properly use a
       shield.</em></p><p><strong>Benefits</strong>: When you use a shield

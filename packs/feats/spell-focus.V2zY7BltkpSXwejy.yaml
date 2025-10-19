@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/spell-focus.jpg
 name: Spell Focus
 system:
   description:
+    summary: +1 bonus on save DCs for one school
     value: >-
       <i>Choose a school of magic. Any spells you cast of that school are more
       difficult to resist.</i><p><strong>Benefits</strong>: Add +1 to the

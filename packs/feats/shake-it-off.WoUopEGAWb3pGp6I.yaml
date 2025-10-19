@@ -6,6 +6,7 @@ img: icons/skills/wounds/injury-face-impact-orange.webp
 name: Shake It Off
 system:
   description:
+    summary: Gain +1 to all saving throws per adjacent ally
     value: >-
       <p><em>You support your allies and help them recover from crippling
       effects.</em></p><p><strong>Benefit</strong>: When you are adjacent to one

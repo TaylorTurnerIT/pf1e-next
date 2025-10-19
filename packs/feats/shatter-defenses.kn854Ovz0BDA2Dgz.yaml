@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/shatter-defenses.jpg
 name: Shatter Defenses
 system:
   description:
+    summary: Hindered foes are flat-footed
     value: >-
       <p><em>Your skill with your chosen weapon leaves opponents unable to
       defend themselves if you strike them when their defenses are already

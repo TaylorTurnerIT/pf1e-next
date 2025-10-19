@@ -10,6 +10,7 @@ system:
       text: +[[1]] attack and damage vs. bleeding creatures while in Shark Style
   description:
     instructions: <p>Add custom sense entry.</p>
+    summary: Gain scent and combat bonuses against bleeding creatures
     value: >-
       <p><em>You tear into bleeding foes and can smell their blood in the
       water.</em></p><p><strong>Prerequisites</strong>: Improved Unarmed Strike,

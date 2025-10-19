@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/selective-channeling.jpg
 name: Selective Channeling
 system:
   description:
+    summary: Choose whom to affect with channel energy
     value: >-
       <i>You can choose whom to affect when you channel
       energy.</i><p><strong>Prerequisites</strong>: Cha 13, channel energy class

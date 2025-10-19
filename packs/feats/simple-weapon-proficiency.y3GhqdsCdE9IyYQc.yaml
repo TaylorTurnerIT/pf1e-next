@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/club.PNG
 name: Simple Weapon Proficiency
 system:
   description:
+    summary: No penalty on attacks made with simple weapons
     value: >-
       <p><em>You are trained in the use of basic
       weapons.</em></p><p><strong>Benefits</strong>: You make attack rolls with

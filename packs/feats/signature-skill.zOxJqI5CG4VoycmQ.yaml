@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/blue_01.jpg
 name: Signature Skill
 system:
   description:
+    summary: Gain unique abilities with a chosen skill
     value: >-
       <p><em>Your ability with a particular skill is the stuff of legends, and
       you can do things with that skill that others

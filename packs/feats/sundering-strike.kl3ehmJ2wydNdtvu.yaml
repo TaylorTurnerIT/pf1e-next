@@ -11,6 +11,7 @@ system:
         May sunder targets weapon as part of the critical hit, if confirmation
         roll exceeds targets CMD.
   description:
+    summary: Attempt a sunder attack on a successful critical hit
     value: >-
       <p><em>Your critical hits can sunder your foes'
       weapons.</em></p><p><strong>Prerequisites</strong>: Str 13, Improved

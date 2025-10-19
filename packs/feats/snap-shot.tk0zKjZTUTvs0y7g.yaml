@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/arrow_11.jpg
 name: Snap Shot
 system:
   description:
+    summary: Threaten squares within 5 feet of you when wielding a ranged weapon
     value: >-
       <p><em>With a ranged weapon, you can take advantage of any opening in your
       opponent's defenses.</em></p><p><strong>Prerequisites</strong>: Dex 13,

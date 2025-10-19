@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/stunning-fist.jpg
 name: Stunning Fist
 system:
   description:
+    summary: Stun opponent with an unarmed strike
     value: >-
       <p><em>You know just where to strike to temporarily stun a
       foe.</em></p><p><strong>Prerequisites</strong>: Dex 13, Wis 13,

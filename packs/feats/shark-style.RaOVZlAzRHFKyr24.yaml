@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Add damage types to unarmed attacks, and add extra damage conditional
       modifier to unarmed and bite attacks.</p>
+    summary: Can use your unarmed strikes to deal piercing damage and bleed damage
     value: >-
       <p><em>You fight like a shark, shredding your
       foes.</em></p><p><strong>Prerequisites</strong>: Improved Unarmed Strike,

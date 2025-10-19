@@ -18,6 +18,7 @@ system:
         When opponent misses you with melee attack, move @Distance[5 ft] as an
         immediate action without provoking AoO.
   description:
+    summary: Make 5-foot step immediately after an opponent misses
     value: >-
       <p><em>You can reposition yourself after a foe's missed
       swing.</em></p><p><strong>Prerequisites</strong>: Dex 13, Dodge,

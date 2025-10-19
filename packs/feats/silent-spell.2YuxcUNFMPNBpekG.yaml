@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/silent-spell.jpg
 name: Silent Spell
 system:
   description:
+    summary: Cast spell without verbal components
     value: >-
       <i>You can cast your spells without making any
       sound.</i><p><strong>Benefits</strong>: A silent spell can be cast with no

@@ -12,6 +12,7 @@ system:
         CMD until beginning of next turn.
   description:
     instructions: <p>Create buff to apply AC and CMD bonus.</p>
+    summary: Reduce damage with a two handed weapon to gain a +4 shield bonus
     value: >-
       <p><em>A wild frenzy of attacks serves to bolster your
       defenses.</em></p><p><strong>Prerequisites</strong>: Str 13, Power Attack,

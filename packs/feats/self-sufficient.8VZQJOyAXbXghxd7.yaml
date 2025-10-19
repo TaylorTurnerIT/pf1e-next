@@ -15,6 +15,7 @@ system:
       target: skill.sur
       type: untyped
   description:
+    summary: +2 bonus on Heal and Survival checks
     value: >-
       <p><em>You know how to get along in the wild and how to effectively treat
       wounds.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on all

@@ -6,6 +6,9 @@ img: systems/pf1/icons/feats/combat-casting.jpg
 name: Snatch
 system:
   description:
+    summary: >-
+      Start a grapple when hitting a creature with your claw or bite attack, as
+      if you had the Grab ability.
     value: >-
       <p><em>This creature can grab other creatures with
       ease.</em></p><p><strong>Prerequisites</strong>: Size Huge or

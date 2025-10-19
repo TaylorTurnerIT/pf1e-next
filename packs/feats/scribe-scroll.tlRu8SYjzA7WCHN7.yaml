@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/scribe-scroll.jpg
 name: Scribe Scroll
 system:
   description:
+    summary: Create magic scrolls
     value: >-
       <i>You can create magic scrolls.</i><p><strong>Prerequisites</strong>:
       Caster level 1st.</p><p><strong>Benefits</strong>: You can create a scroll

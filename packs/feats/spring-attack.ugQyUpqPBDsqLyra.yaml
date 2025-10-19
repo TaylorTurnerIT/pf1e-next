@@ -20,6 +20,7 @@ system:
       target:
         value: One Target
   description:
+    summary: Move before and after melee attack
     value: >-
       <p><em>You can deftly move up to a foe, strike, and withdraw before he can
       react.</em></p><p><strong>Prerequisites</strong>: Dex 13,

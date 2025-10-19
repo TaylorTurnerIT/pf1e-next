@@ -15,6 +15,7 @@ system:
       target: skill.esc
       type: untyped
   description:
+    summary: +2 bonus on Escape Artist and Stealth checks
     value: >-
       <i>You are good at avoiding unwanted attention and slipping out of
       bonds.</i><p><strong>Benefits</strong>: You get a +2 bonus on all Escape

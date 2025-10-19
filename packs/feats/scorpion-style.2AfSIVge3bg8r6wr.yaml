@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/scorpion-style.jpg
 name: Scorpion Style
 system:
   description:
+    summary: Reduce target's speed to 5 ft.
     value: >-
       <p><em>You can perform an unarmed strike that greatly hampers your
       target's movement.</em></p><p><strong>Prerequisites</strong>:

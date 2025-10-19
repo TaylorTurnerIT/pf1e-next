@@ -20,6 +20,7 @@ system:
         +[[2]] bonus vs. fire attacks and spells with the fire or light
         descriptor
   description:
+    summary: +2 save vs. fire/light spells, deal fire damage with weapons you wield
     value: >-
       <p><em>Elemental fire stirs within your body, boiling your blood and
       rendering you resistant to

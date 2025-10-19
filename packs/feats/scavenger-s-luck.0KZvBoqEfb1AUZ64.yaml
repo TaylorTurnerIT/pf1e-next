@@ -6,6 +6,7 @@ img: icons/commodities/tech/console-steel.webp
 name: Scavenger's Luck
 system:
   description:
+    summary: When using timeworn technology, roll twice to determine the glitch effect
     value: >-
       <p><em>You coax better behavior out of timeworn
       technology.</em></p><p><strong>Prerequisites</strong>: Knowledge

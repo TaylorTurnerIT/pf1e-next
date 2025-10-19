@@ -31,6 +31,7 @@ system:
         type: fort
       touch: true
   description:
+    summary: Spit poison up to 10 feet to blind your opponent
     value: >-
       <p><em>You have mastered the nagaji warrior technique of spitting venom
       into your opponent’s eyes.</em></p><p><strong>Prerequisites</strong>:

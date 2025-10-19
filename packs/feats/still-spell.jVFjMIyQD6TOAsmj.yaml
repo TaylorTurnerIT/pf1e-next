@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/still-spell.jpg
 name: Still Spell
 system:
   description:
+    summary: Cast spell without somatic components
     value: >-
       <i>You can cast spells without moving.</i><p><strong>Benefits</strong>: A
       stilled spell can be cast with no somatic components. Spells without

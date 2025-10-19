@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/shield-master.jpg
 name: Shield Master
 system:
   description:
+    summary: No two-weapon penalties when attacking with a shield
     value: >-
       <p><em>Your mastery of the shield allows you to fight with it without
       hindrance.</em></p><p><strong>Prerequisites</strong>:

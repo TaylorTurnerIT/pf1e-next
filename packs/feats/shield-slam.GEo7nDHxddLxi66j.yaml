@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/shield-slam.jpg
 name: Shield Slam
 system:
   description:
+    summary: Free bull rush with a bash attack
     value: >-
       <p><em>In the right position, your shield can be used to send opponents
       flying.</em></p><p><strong>Prerequisites</strong>:

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/shot-on-the-run.jpg
 name: Shot on the Run
 system:
   description:
+    summary: Make ranged attack at any point during movement
     value: >-
       <p><em>You can move, fire a ranged weapon, and move again before your foes
       can react.</em></p><p><strong>Prerequisites</strong>: Dex 13,

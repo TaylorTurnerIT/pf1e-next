@@ -17,6 +17,7 @@ system:
       target:
         value: One ally
   description:
+    summary: Grant shield bonus to an adjacent ally
     value: >-
       <p><em>You deflect attacks that could mean your ally's
       death.</em></p><p><strong>Prerequisites</strong>: Shield

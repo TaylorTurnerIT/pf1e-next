@@ -6,6 +6,9 @@ img: icons/environment/creatures/fish-swordfish-silver.webp
 name: Shark Leap
 system:
   description:
+    summary: >-
+      Make a special charge while underater that deals bonus damage and knows
+      the target off-balance
     value: >-
       <p><em>Like a deadly predator, you bolt at unsuspecting foes from
       below.</em></p><p><strong>Prerequisites</strong>: Improved Unarmed Strike,

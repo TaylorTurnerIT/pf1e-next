@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/snatch-arrows.jpg
 name: Snatch Arrows
 system:
   description:
+    summary: Catch one ranged attack per round
     value: >-
       <p><em>Instead of knocking an arrow or ranged attack aside, you can catch
       it in mid-flight.</em></p><p><strong>Prerequisites</strong>: Dex 15,
