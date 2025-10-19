@@ -6,6 +6,7 @@ img: icons/creatures/abilities/wolf-heads-swirl-purple.webp
 name: Magical Tail
 system:
   description:
+    summary: Grow an extra tail that increases your spell-like abilities
     value: >-
       <p><em>You grow an extra tail that represents your growing magical
       powers.</em></p><p><strong>Prerequisites</strong>:

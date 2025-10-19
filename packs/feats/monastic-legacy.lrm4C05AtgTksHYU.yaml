@@ -7,6 +7,7 @@ name: Monastic Legacy
 system:
   description:
     instructions: <p>Modify unarmed strike damage formula accordingly.</p>
+    summary: Count half your non-monk levels as monk levels for unarmed strike damage
     value: >-
       <p><em>Your formal unarmed training continues to bolster your training in
       other areas.</em></p><p><strong>Prerequisites</strong>: Still mind class

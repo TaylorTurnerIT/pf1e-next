@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/mounted-archery.jpg
 name: Mounted Archery
 system:
   description:
+    summary: Halve the penalty for ranged attacks while mounted
     value: >-
       <p><em>You are skilled at making ranged attacks while
       mounted.</em></p><p><strong>Prerequisites</strong>: Ride 1 rank,

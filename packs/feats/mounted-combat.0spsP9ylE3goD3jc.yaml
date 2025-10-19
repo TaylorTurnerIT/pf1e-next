@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/mounted-combat.png
 name: Mounted Combat
 system:
   description:
+    summary: Avoid attacks on mount with Ride check
     value: >-
       <i>You are adept at guiding your mount through
       combat.</i><p><strong>Prerequisites</strong>: Ride 1

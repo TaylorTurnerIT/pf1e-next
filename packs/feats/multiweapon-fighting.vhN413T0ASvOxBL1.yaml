@@ -6,6 +6,9 @@ img: icons/weapons/swords/sword-guard-steel-green.webp
 name: Multiweapon Fighting
 system:
   description:
+    summary: >-
+      Reduce the penalties for fighting with multiple weapons from -6/-10 to
+      -2/-6.
     value: >-
       <p>This multi-armed creature is skilled at making attacks with multiple
       weapons.</p><p><strong>Prerequisites</strong>: Dex 13, three or more

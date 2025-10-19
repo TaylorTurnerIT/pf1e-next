@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/spirited-charge.jpg
 name: Mounted Skirmisher
 system:
   description:
+    summary: Make a full attack if mount moves its speed or less
     value: >-
       <p><em>You are adept at attacking from upon a swift moving
       steed.</em></p><p><strong>Prerequisites</strong>: Ride rank 14, Mounted

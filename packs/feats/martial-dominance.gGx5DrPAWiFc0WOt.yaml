@@ -23,6 +23,7 @@ system:
         When confirming a critical hit, can @Skill[int#demoralize] target as
         immediate action through @Use[Martial Dominance;speaker]
   description:
+    summary: Intimidate with martial training and on critical hits
     value: >-
       <p><em>Your skill at arms intimidates your
       foes.</em></p><p><strong>Prerequisites</strong>: Base attack bonus +5,

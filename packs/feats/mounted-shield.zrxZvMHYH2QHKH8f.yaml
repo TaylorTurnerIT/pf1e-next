@@ -10,6 +10,7 @@ system:
       text: Add Shield Bonus when making Mounted Combat ride check.
   description:
     instructions: <p>Add a buff to your mount granting it the relevant AC bonus.</p>
+    summary: Apply shield bonus to mount’s AC
     value: >-
       <p><em>Your defensive tactics defend both you and your
       mount.</em></p><p><strong>Prerequisites</strong>: Mounted Combat, Shield

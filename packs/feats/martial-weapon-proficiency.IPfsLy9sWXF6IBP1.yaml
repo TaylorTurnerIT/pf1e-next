@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/martial-weapon-proficiency.jpg
 name: Martial Weapon Proficiency
 system:
   description:
+    summary: No penalty on attacks made with one martial weapon
     value: >-
       <i>Choose a type of martial weapon. You understand how to use that type of
       martial weapon in combat.</i><p><strong>Benefits</strong>: You make attack

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/manyshot.jpg
 name: Manyshot
 system:
   description:
+    summary: Shoot two arrows simultaneously
     value: >-
       <p><em>You can fire multiple arrows at a single
       target.</em></p><p><strong>Prerequisites</strong>: Dex 17,

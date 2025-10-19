@@ -15,6 +15,7 @@ system:
       target: skill.umd
       type: untyped
   description:
+    summary: +2 bonus on Spellcraft and Use Magic Device checks
     value: >-
       <p><em>You are skilled at spellcasting and using magic
       items.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on all

@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Reduce secondary attack modifer of natural attacks to -2 instead of
       -5.</p>
+    summary: Reduce the penalty of your secondary attacks from -5 to -2.
     value: >-
       <p><em>This creature is particularly skilled at making attacks with its
       natural weapons.</em></p><p><strong>Prerequisites</strong>: Three or more

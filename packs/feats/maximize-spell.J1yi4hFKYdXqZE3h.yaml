@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/maximize-spell.jpg
 name: Maximize Spell
 system:
   description:
+    summary: Maximize spell variables
     value: >-
       <i>Your spells have the maximum possible
       effect.</i><p><strong>Benefits</strong>: All variable, numeric effects of

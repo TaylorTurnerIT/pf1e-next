@@ -6,6 +6,7 @@ img: icons/equipment/back/cape-layered-simple-brown.webp
 name: Monstrous Crafter
 system:
   description:
+    summary: Integrate an ornament into a magic item to gain its benefit once per day
     value: >-
       <p><em>You can weave pieces of beasts into your magic
       items.</em></p><p><strong>Prerequisites</strong>:

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/mobility.jpg
 name: Mobility
 system:
   description:
+    summary: +4 AC against attacks of opportunity from movement
     value: >-
       <p><em>You can easily move through a dangerous
       melee.</em></p><p><strong>Prerequisites</strong>: Dex 13,

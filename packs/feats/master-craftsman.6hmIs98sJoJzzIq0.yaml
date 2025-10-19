@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/master-craftsman.jpg
 name: Master Craftsman
 system:
   description:
+    summary: You can craft magic items without being a spellcaster
     value: >-
       <i>Your superior crafting skills allow you to create simple magic
       items.</i><p><strong>Prerequisites</strong>: 5 ranks in any Craft or
