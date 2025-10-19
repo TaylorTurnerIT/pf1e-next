@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/deadly-aim.jpg
 name: Deadly Aim
 system:
   description:
+    summary: Trade ranged attack bonus for damage
     value: >-
       <p><em>You can make exceptionally deadly ranged attacks by pinpointing a
       foe's weak spot, at the expense of making the attack less likely to

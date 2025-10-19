@@ -17,6 +17,7 @@ system:
         type: circle
       name: Use
   description:
+    summary: Intimidate all foes within 30 feet
     value: >-
       <p><em>Your skill with your favored weapon can frighten
       enemies.</em></p><p><strong>Prerequisites</strong>: Weapon Focus,

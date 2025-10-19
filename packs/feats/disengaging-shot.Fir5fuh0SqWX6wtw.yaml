@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Update disengaging feint or disengaging flourish with an action
       note.</p>
+    summary: When using Disengaging Flourish, you may make a single attack
     value: >-
       <p><em>You make one last attack before beating a hasty
       retreat.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat

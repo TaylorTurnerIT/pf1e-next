@@ -9,6 +9,9 @@ system:
     instructions: >-
       <p>Add conditional modifier to attacks to gain attack, damage and critical
       confirmation bonus.</p>
+    summary: >-
+      Gain +4 on attack, damage, and critical rolls vs. Large or larger
+      opponents
     value: >-
       <p><em>Even when facing a larger foe, you aren't afraid to take great
       risks in order to finish the

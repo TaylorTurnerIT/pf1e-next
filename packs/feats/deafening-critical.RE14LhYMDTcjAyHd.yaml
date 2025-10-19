@@ -26,6 +26,7 @@ system:
     - target: critical
       text: '@Use[Deafening Critical;speaker]'
   description:
+    summary: Whenever you score a critical hit, the target is deafened
     value: >-
       <p><em>Your critical hits cause enemies to lose their
       hearing.</em></p><p><strong>Prerequisites</strong>:

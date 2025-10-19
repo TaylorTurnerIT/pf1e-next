@@ -11,6 +11,7 @@ system:
       target: ac
       type: dodge
   description:
+    summary: +1 dodge bonus to AC
     value: >-
       <i>Your training and reflexes allow you to react swiftly to avoid an
       opponents' attacks.</i><p><strong>Prerequisites</strong>: Dex

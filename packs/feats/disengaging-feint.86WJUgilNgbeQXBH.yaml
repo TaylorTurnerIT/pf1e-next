@@ -16,6 +16,7 @@ system:
       target:
         value: One opponent
   description:
+    summary: Feint lets you move your speed without provoking attacks of opportunity
     value: >-
       <p><em>You can feint to disengage from
       combat.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat

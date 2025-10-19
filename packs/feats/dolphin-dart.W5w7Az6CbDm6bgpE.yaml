@@ -14,6 +14,7 @@ system:
           type: action
       name: Use
   description:
+    summary: Swim before and after melee attack
     value: >-
       <p><em>Like a dolphin, you can quickly dart at a foe and
       retreat.</em></p><p><strong>Prerequisites</strong>: Dolphin Style,

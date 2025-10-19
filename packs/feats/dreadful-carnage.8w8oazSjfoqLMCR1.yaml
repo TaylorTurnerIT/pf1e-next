@@ -12,6 +12,7 @@ system:
         @Skill[int#demoralize] check against all enemies within @Distance[30
         ft].
   description:
+    summary: Make a free Intimidate check when you knock down a foe
     value: >-
       <p><em>Slaying an enemy demoralizes your other nearby
       foes.</em></p><p><strong>Prerequisites:</strong> Str 15, Power Attack,

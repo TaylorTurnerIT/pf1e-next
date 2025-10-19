@@ -16,6 +16,7 @@ system:
       target:
         value: Each opponent threatening you
   description:
+    summary: Successful feint causes your starting square to not count as threatened
     value: >-
       <p><em>Distracting your opponents gives you the opportunity to make a
       swift retreat.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat

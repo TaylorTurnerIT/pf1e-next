@@ -9,6 +9,7 @@ system:
     - target: rangedWeapon
       text: Reduce ranged penalties for thrown weapon by [[2]].
   description:
+    summary: Reduce ranged penalties for thrown weapons by 2
     value: >-
       <p><em>You are accurate with thrown weapons at longer ranges than
       normal.</em></p><p><strong>Prerequisites</strong>: Str

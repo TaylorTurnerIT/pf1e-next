@@ -15,6 +15,7 @@ system:
       target: skill.slt
       type: untyped
   description:
+    summary: +2 bonus on Disable Device and Sleight of Hand checks
     value: >-
       <i>You have exceptional manual dexterity.</i><p><strong>Benefits</strong>:
       You get a +2 bonus on Disable Device and Sleight of Hand skill checks. If

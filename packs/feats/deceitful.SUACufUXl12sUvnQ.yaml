@@ -15,6 +15,7 @@ system:
       target: skill.dis
       type: untyped
   description:
+    summary: +2 bonus on Bluff and Disguise checks
     value: >-
       <p><em>You are skilled at deceiving others, both with the spoken word and
       with physical disguises.</em></p><p><strong>Benefits</strong>: You get a

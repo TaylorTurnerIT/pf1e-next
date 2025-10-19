@@ -13,6 +13,9 @@ system:
         Gain a +[[1]] bonus to attacks against targets that are adjacent to at
         least two allies and not currently flanked by you.
   description:
+    summary: >-
+      Gain bonuses when enemies are grouped together and bypass bonuses from aid
+      another
     value: >-
       <p><em>You fight like a dolphin, bunching your enemies up together to make
       it easier to pick them off.</em></p><p><strong>Prerequisites</strong>:

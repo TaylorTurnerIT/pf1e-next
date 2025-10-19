@@ -9,6 +9,7 @@ system:
     - target: conChecks
       text: You automatically stabilize.
   description:
+    summary: Automatically stabilize and remain conscious below 0 hp
     value: >-
       <p><em>You are especially hard to kill. Not only do your wounds
       automatically stabilize when grievously injured, but you can remain

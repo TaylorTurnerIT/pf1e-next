@@ -11,6 +11,7 @@ system:
       target: cmd
       type: untyped
   description:
+    summary: Use your total Hit Dice as your base attack bonus for CMD
     value: >-
       <p><em>You excel at defending yourself from all manner of combat
       maneuvers.</em></p><p><strong>Benefits</strong>: You treat your total Hit

@@ -6,6 +6,9 @@ img: icons/skills/ranged/projectile-strike-egg-blue.webp
 name: Dirty Fighting
 system:
   description:
+    summary: >-
+      Ignore a flanking bonus in order to prevent attacks of opportunity on your
+      combat maneuvers
     value: >-
       <p><em>You can take advantage of a distracted
       foe.</em></p><p><b>Benefit</b>: When you attempt a combat maneuver check

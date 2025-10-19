@@ -7,6 +7,7 @@ name: Double Slice
 system:
   description:
     instructions: <p>For your off-hand attack change Damage Ability to x1.</p>
+    summary: Add your Str bonus to off-hand damage rolls
     value: >-
       <p><em>Your off-hand weapon while dual-wielding strikes with greater
       power.</em></p><p><strong>Prerequisites</strong>: Dex 15,
