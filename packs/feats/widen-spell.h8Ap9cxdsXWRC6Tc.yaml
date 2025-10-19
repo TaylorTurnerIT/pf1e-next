@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/widen-spell.jpg
 name: Widen Spell
 system:
   description:
+    summary: Double spell area
     value: >-
       <i>You can cast your spells so that they occupy a larger
       space.</i><p><strong>Benefits</strong>: You can alter a burst, emanation,

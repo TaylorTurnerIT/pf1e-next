@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/weapon-focus.jpg
 name: Weapon Focus
 system:
   description:
+    summary: +1 bonus on attack rolls with one weapon
     value: >-
       <i>Choose one type of weapon. You can also choose unarmed strike or
       grapple (or ray, if you are a spellcaster) as your weapon for the purposes

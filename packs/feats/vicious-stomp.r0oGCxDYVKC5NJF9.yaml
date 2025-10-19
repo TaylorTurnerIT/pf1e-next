@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/beast_01.jpg
 name: Vicious Stomp
 system:
   description:
+    summary: When opponent falls prone, it provokes an attack of opportunity from you
     value: >-
       <p><em>You take advantage of the moment to brutally kick an enemy when he
       is down.</em></p><p><strong>Prerequisites</strong>:

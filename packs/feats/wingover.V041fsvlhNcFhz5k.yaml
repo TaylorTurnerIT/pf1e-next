@@ -17,6 +17,9 @@ system:
       range:
         units: personal
   description:
+    summary: >-
+      Turn up to 180 degrees while flying once per round without the need of a
+      fly check.
     value: >-
       <p><em>This creature can make turns with ease while
       flying.</em></p><p><strong>Prerequisites</strong>: Fly

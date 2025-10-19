@@ -6,6 +6,7 @@ img: systems/pf1/icons/spells/link-spirit-3.jpg
 name: Wrest Charge
 system:
   description:
+    summary: Jury-rig a depleted battery to hold 1 charge
     value: >-
       <p><em>You can extract a charge from otherwise depleted
       technology.</em></p><p><strong>Prerequisites</strong>: Disable Device 5

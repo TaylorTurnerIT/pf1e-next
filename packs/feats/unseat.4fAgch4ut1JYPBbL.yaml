@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/unseat.png
 name: Unseat
 system:
   description:
+    summary: Knock opponents from their mounts
     value: >-
       <p><em>You are skilled at unseating your mounted
       opponents.</em></p><p><strong>Prerequisites</strong>: Str 13, Ride 1 rank,

@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/battle-poi.png
 name: Whip Mastery
 system:
   description:
+    summary: Using a whip does not provoke attacks of opportunity
     value: >-
       <p><em>Your superior expertise with this weapon does not provoke attacks
       of opportunity from your

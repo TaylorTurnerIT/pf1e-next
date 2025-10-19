@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/whirlwind-attack.jpg
 name: Whirlwind Attack
 system:
   description:
+    summary: Make one melee attack against all foes within reach
     value: >-
       <p><em>You can strike out at every foe within
       reach.</em></p><p><strong>Prerequisites</strong>: Dex 13, Int 13,

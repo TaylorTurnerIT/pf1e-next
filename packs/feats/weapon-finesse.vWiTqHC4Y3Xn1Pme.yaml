@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/weapon-finesse.jpg
 name: Weapon Finesse
 system:
   description:
+    summary: Use Dex instead of Str on attack rolls with light weapons
     value: >-
       <i>You are trained in using your agility in melee combat, as opposed to
       brute strength.</i><p><strong>Benefits</strong>: With a light weapon,

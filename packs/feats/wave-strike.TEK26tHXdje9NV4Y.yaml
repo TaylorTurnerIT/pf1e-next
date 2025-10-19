@@ -13,6 +13,7 @@ system:
           type: action
       name: Use
   description:
+    summary: Spend a swift action to make a Bluff check to feint
     value: >-
       <p><em>You present a serene facade until you unsheathe your weapon and
       strike in one fluid motion.</em></p><p><strong>Prerequisites</strong>:
