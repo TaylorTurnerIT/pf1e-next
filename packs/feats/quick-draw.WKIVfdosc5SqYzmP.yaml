@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/quick-draw.jpg
 name: Quick Draw
 system:
   description:
+    summary: Draw weapon as a free action
     value: >-
       <i>You can draw weapons faster than
       most.</i><p><strong>Prerequisites</strong>: Base attack bonus

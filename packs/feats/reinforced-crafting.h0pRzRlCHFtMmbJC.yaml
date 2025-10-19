@@ -6,6 +6,7 @@ img: icons/equipment/chest/breastplate-metal-scaled-grey.webp
 name: Reinforced Crafting
 system:
   description:
+    summary: Your magic items are more resilient
     value: >-
       <p><em>Your magical creations are hardier than
       most.</em></p><p><strong>Prerequisites</strong>:

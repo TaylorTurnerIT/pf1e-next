@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/rapid-reload.jpg
 name: Rapid Reload
 system:
   description:
+    summary: Reload your weapon quickly
     value: >-
       <p><em>Choose a type of crossbow (hand, light, or heavy). You can reload
       such weapons quickly.</em></p><p><strong>Prerequisite</strong>: Weapon

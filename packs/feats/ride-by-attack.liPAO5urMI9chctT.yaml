@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/ride-by-attack.jpg
 name: Ride-By Attack
 system:
   description:
+    summary: Move before and after a charge attack while mounted
     value: >-
       <p><em>While mounted and charging, you can move, strike at a foe, and then
       continue moving.</em></p><p><strong>Prerequisites</strong>: Ride 1 rank,

@@ -6,6 +6,7 @@ img: icons/equipment/hand/gauntlet-armored-red-gold.webp
 name: Quick Dirty Trick
 system:
   description:
+    summary: May perform a dirty trick in place of one of your melee attacks
     value: >-
       <p><em>You can perpetrate a dirty trick and deliver an attack before your
       opponent is the wiser.</em></p><p><strong>Prerequisites</strong>: Int 13,

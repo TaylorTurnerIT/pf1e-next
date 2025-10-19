@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/mech_8.jpg
 name: Robot's Bane
 system:
   description:
+    summary: Gain offensive and defensive bonuses against robots
     value: >-
       <p><em>You have trained to avoid the attacks and effects employed by
       robots and technology and to combat them

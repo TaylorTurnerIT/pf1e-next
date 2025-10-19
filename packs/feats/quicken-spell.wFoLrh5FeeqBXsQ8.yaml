@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/quicken-spell.jpg
 name: Quicken Spell
 system:
   description:
+    summary: Cast spell as a swift action
     value: >-
       <i>You can cast spells in a fraction of the normal
       time.</i><p><strong>Benefits</strong>: Casting a quickened spell is a

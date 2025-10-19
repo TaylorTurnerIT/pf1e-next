@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/gray_08.jpg
 name: Quick Stow
 system:
   description:
+    summary: Quickly sheath or stow items
     value: >-
       <p><em>You effortlessly stow items and sheathe
       weapons.</em></p><p><strong>Prerequisites</strong>: Quick Draw, base

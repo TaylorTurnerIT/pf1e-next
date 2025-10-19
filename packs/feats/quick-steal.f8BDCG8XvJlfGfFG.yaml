@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/quick-draw.jpg
 name: Quick Steal
 system:
   description:
+    summary: May steal in place of one of your melee attacks
     value: >-
       <p><em>You are adept at relieving foes of their belongings even while you
       strike.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat

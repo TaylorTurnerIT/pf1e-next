@@ -9,6 +9,7 @@ system:
     - target: skill.acr
       text: +[[4]] to jump after a running start
   description:
+    summary: Run at 5 times your normal speed
     value: >-
       <p><em>You are swift of foot.</em><p><strong>Benefits</strong>: When
       running, you move five times your normal speed (if wearing medium, light,
