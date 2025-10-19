@@ -18,16 +18,19 @@ system:
       - Investigator
   description:
     value: >-
-      <p>When granting a bonus to allies via the inspirational expertise
-      investigator talent (Pathfinder RPG Advanced Class Guide 33), the
-      investigator can spend one use of inspiration as a swift action the
-      following round to extend the duration of the granted bonus for 1
-      additional round. The insight bonus granted decreases by 1 each round this
-      ability is used.</p>
-
-      <p>The investigator must be at least 11th level and have the inspirational
-      expertise talent to select this talent.</p>
+      <p>When granting a bonus to allies via the
+      @UUID[Compendium.pf1.class-abilities.Item.R1JgCnq5qojorFlC] investigator
+      talent, the investigator can spend one use of inspiration as a swift
+      action the following round to extend the duration of the granted bonus for
+      1 additional round. The insight bonus granted decreases by 1 each round
+      this ability is used.</p><p>The investigator must be at least 11th level
+      and have the inspirational expertise talent to select this talent.</p>
+  sources:
+    - id: PZO9292
+      pages: '31'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

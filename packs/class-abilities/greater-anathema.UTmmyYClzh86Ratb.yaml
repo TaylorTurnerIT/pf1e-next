@@ -17,10 +17,9 @@ system:
       he can designate a specific kind of creature (such as vampires) in
       addition to the creature type. When used against this specific foe, the DC
       of the save against the anathema is 2 higher than the component
-      poison.</p>
-
-      <p>An investigator must have the anathema investigator talent to select
-      this talent.</p>
+      poison.</p><p>An investigator must have the
+      @UUID[Compendium.pf1.class-abilities.Item.A3ykiDT9zpBWk4a6] investigator
+      talent to select this talent.</p>
   subType: classFeat
   tags:
     - Investigator Talent

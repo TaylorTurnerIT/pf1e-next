@@ -6,6 +6,13 @@ img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Numerical Strike, Masterful
 system:
   abilityType: ex
+  actions:
+    - _id: 8O6SO54vBxeYJvYw
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
   associations:
     classes:
       - Investigator
@@ -18,7 +25,14 @@ system:
 
       <p>The investigator must have the numerical strike and greater numerical
       strike talents and be at least 17th level to select this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '17'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    maxFormula: '3'
+    per: charges
+    value: 3
 type: feat

@@ -22,7 +22,12 @@ system:
       exactly which muscle movements are necessary to mix an extract in the
       quickest, most efficient way. The investigator can expend one use of
       inspiration to mix an extract in 1 round (as opposed to 1 minute).</p>
+  sources:
+    - id: PZO9488
+      pages: '17'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

@@ -10,10 +10,16 @@ system:
     classes:
       - Investigator
   description:
+    instructions: >-
+      <p>Replace the formulas in the <strong>Inspiration</strong> class feat
+      with <code>1d6</code></p>
     value: >-
       <p>An investigator can add his inspiration die to all Knowledge,
       Linguistics, or Spellcraft checks without expending a use of inspiration,
       even those he’s not trained in.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

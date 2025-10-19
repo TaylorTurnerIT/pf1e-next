@@ -9,12 +9,20 @@ system:
   associations:
     classes:
       - Investigator
+  changes:
+    - _id: EeJUDCV6
+      formula: if(@skills.umd.rank, 1d6)
+      target: skill.umd
+      type: untyped
   description:
     value: >-
       <p>The investigator can use the Use Magic Device skill even if not trained
       in that skill. If the investigator is trained in Use Magic Device, he can
       use the inspiration ability with that skill without expending uses of
       inspiration.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

@@ -24,7 +24,12 @@ system:
 
       <p>The investigator must have the numerical alchemy talent and be at least
       11th level to select this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '17'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

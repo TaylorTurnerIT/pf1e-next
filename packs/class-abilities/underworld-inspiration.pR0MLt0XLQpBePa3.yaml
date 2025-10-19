@@ -9,11 +9,35 @@ system:
   associations:
     classes:
       - Investigator
+  changes:
+    - _id: D2RhOJ0p
+      formula: if(@skills.blf.rank, 1d6)
+      target: skill.blf
+      type: untyped
+    - _id: CmcY6IUl
+      formula: if(@skills.dev.rank, 1d6)
+      target: skill.dev
+      type: untyped
+    - _id: aUjwSwp4
+      formula: if(@skills.dis.rank, 1d6)
+      target: skill.dis
+      type: untyped
+    - _id: ftdtLUJL
+      formula: if(@skills.int.rank, 1d6)
+      target: skill.int
+      type: untyped
+    - _id: wUem5ciP
+      formula: if(@skills.slt.rank, 1d6)
+      target: skill.slt
+      type: untyped
   description:
     value: >-
       <p>An investigator can use his inspiration on Bluff, Disable Device,
       Disguise, Intimidate, or Sleight of Hand checks without expending uses of
       inspiration, provided he’s trained in the skill.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

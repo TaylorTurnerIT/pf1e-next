@@ -13,6 +13,8 @@ system:
         unchained:
           cost: 3
           type: action
+      duration:
+        units: seeText
       name: Use
   associations:
     classes:
@@ -26,7 +28,21 @@ system:
       result of that Knowledge (engineering) check in place of a Strength check
       to break the object or in place of a Perception check to locate hidden
       doors or compartments in that area.</p>
+  scriptCalls:
+    - _id: ee5Lsdlj
+      category: postUse
+      hidden: false
+      img: null
+      name: Engineering check
+      priority: 0
+      type: script
+      value: actor.rollSkill("ken", { skipDialog:true });
+  sources:
+    - id: PZO9451
+      pages: '15'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

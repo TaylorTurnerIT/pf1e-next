@@ -33,7 +33,12 @@ system:
       monster for 1 round.</p>
 
       <p>An investigator must be at least 7th level to take this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

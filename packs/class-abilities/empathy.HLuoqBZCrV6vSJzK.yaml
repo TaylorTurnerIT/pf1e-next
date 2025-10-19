@@ -8,11 +8,30 @@ system:
   abilityType: ex
   actions:
     - _id: vs8fuzlnu12j9g46
+      actionType: save
       activation:
-        type: special
+        type: standard
         unchained:
-          type: special
-      name: Use
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: floor(@class.level / 2)
+      name: Detect Thoughts
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Will negates
+        type: will
+      target:
+        value: One visible creature
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
   associations:
     classes:
       - Investigator
@@ -24,15 +43,20 @@ system:
       higher result. Once per day, the investigator can expend one use of
       inspiration to target a single creature that he can see and hear within 30
       feet. Upon doing so, the investigator detects the surface thoughts of the
-      target’s mind, as if he concentrated for 3 rounds while using the detect
-      thoughts spell, unless the creature succeeds a Will saving throw. The DC
-      of this save is 10 + 1/2 the investigator’s level + his Intelligence
-      modifier. If the target fails, the investigator can continue to detect the
-      surface thoughts of the target creature for a number of rounds equal to
-      1/2 his investigator level.</p>
-
-      <p>An investigator must be at least 5th level to select this talent.</p>
+      target’s mind, as if he concentrated for 3 rounds while using the
+      @UUID[Compendium.pf1.spells.Item.xllxylvvqr82o2d5] spell, unless the
+      creature succeeds a Will saving throw. The DC of this save is 10 + 1/2 the
+      investigator’s level + his Intelligence modifier. If the target fails, the
+      investigator can continue to detect the surface thoughts of the target
+      creature for a number of rounds equal to 1/2 his investigator
+      level.</p><p>An investigator must be at least 5th level to select this
+      talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

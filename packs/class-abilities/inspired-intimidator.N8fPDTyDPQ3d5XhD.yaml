@@ -6,6 +6,15 @@ img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Inspired Intimidator
 system:
   abilityType: ex
+  actions:
+    - _id: Bmi0zGLuSxTUrI7M
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Increase demoralize result by 5
   associations:
     classes:
       - Investigator
@@ -21,7 +30,12 @@ system:
 
       <p>The underworld inspiration investigator talent has no effect on this
       talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat

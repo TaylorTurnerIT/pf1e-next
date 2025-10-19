@@ -9,9 +9,11 @@ system:
   actions:
     - _id: py7fd8dn2xr9398b
       activation:
-        type: special
+        type: nonaction
         unchained:
-          type: special
+          type: nonaction
+      duration:
+        units: inst
       name: Use
   associations:
     classes:
@@ -22,7 +24,12 @@ system:
       inspiration to ignore that condition. He must be conscious to do so, and
       must decide to do so when he becomes flat-footed. Using this ability
       doesn’t require an action.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent
+  uses:
+    source: inspiration
 type: feat
