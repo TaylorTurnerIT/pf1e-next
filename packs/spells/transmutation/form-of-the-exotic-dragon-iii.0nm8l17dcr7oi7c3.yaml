@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Huge imperial or primal dragon.
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.gwyeoo4ksso71zfo]{Form of the Exotic

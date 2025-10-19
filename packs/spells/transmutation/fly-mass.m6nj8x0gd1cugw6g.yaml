@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One creature/level gains ability to fly.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.7d6sv5ecvi7kho3m]{fly}, save that it can

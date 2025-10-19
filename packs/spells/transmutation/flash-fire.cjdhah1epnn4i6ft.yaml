@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ammunition in the targeted firearm creates a tremendous flash capable of
+      blinding the weapon's bearer and those around him.
     value: >-
       <p>The firearm fires with a blinding flash, even if the firearm is not
       currently loaded. Every creature within 15 feet of the creature carrying

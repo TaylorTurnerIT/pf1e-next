@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Strike a creature with great force, dealing extra damage and knocking it
+      back.
     value: >-
       <p>You cast this spell as you strike a creature with a melee weapon,
       unarmed strike, or natural attack to unleash a concussive blast of force.

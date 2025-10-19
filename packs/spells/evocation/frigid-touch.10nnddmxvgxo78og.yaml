@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes cold damage and is staggered.
     value: >-
       <p>This spell causes your hand to glow with a pale blue radiance. Your
       melee touch attack deals 4d6 points of cold damage and causes the target

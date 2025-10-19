@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Outlines subjects with light, canceling blur, concealment, and the like.
     value: >-
       <p>A pale glow surrounds and outlines the subjects. Outlined subjects shed
       light as candles. Creatures outlined by <i>faerie fire</i> take a -20

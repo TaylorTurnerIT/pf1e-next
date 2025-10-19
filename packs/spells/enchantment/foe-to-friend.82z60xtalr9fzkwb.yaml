@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Redirect an enemy creature's attack.
     value: >-
       <p>Cast this spell when an enemy is about to make an attack against an
       ally. The creature makes the attack against a valid target of your choice

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure balls of flame to throw.
     value: >-
       <p>Upon casting this spell, you conjure forth one or two balls of flame,
       each resting in a free hand. As part of casting this spell or as a

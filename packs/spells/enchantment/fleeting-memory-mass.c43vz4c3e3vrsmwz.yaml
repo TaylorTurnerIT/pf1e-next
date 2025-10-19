@@ -32,6 +32,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As fleeting memory, except that it affects multiple creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.vf1baze7fk1p04my]{fleeting memory},

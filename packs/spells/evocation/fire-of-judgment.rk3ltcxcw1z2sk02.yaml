@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Smited creature takes damage when it attacks.
     value: >-
       <p>After casting this spell, the next creature you attack using your smite
       evil class ability is engulfed in flames of positive energy. At the start

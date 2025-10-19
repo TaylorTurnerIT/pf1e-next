@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject flies at speed of 60 ft.
     value: >-
       <p>The subject can <i>fly</i> at a speed of 60 feet (or 40 feet if it
       wears medium or heavy armor, or if it carries a medium or heavy

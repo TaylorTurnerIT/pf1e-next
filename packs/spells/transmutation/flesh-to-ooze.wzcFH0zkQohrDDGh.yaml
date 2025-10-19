@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn someone into an ooze.
     value: >-
       <p>This functions like
       @UUID[Compendium.pf1.spells.t8ei2mrmqg7252vw]{baleful polymorph}, except

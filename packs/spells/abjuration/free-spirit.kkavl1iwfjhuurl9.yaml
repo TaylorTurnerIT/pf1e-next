@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain the effects of freedom of movement, but also become drunk
     value: >-
       <p>This spell allows you to channel the essence of Cayden Cailean's
       philosophy, giving you the benefits of a <i>freedom of movement</i> spell

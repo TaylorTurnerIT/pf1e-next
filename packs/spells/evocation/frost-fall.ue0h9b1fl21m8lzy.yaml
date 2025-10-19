@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: The area is covered in a chilling frost.
     value: >-
       <p>The area of this spell is covered in chilling frost, dealing 2d6 points
       of cold damage to all creatures within it. Creatures that the spell

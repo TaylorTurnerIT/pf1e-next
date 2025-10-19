@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse someone with a disfiguring or painful mutation.
     value: >-
       <p>You curse the target with a disfiguring or painful mutation. The target
       gains one random deformity from the

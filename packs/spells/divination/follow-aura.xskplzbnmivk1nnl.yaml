@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain ability to follow the trail of the aura of an alignment.
     value: >-
       <p>Choose one alignment type: chaotic, evil, good, or lawful. You gain the
       ability to follow the trail of a strong or overwhelming aura of that

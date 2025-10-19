@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your ability to smite evil also entangles your foe.
     value: >-
       <p>The next creature you attack using your smite evil class ability is
       wreathed in flames that impede its movement.</p><p>Until the end of the

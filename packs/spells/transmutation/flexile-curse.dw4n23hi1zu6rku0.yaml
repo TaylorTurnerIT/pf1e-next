@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature's armor and shield lose 1 AC and hardness/hour
     value: >-
       <p>You curse your target with a withering aura that degrades its armor and
       shield (if any). This reduces the hardness, armor bonus, and enhancement

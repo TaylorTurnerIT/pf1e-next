@@ -31,6 +31,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As forbid action, but 1 creature/level.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.mmdypasgl5us00wb]{forbid action}, except up to

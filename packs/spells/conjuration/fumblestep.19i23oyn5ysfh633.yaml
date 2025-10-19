@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target takes -1 penalty to Reflex and Acrobatics, discharge to perform a
+      trip combat maneuver.
     value: >-
       <p><i>Fumblestep</i> coats a target's feet in slick ectoplasm that retains
       some psychic connection to your mind. While the spell remains in effect,

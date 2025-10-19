@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Toadstool circle leads to an extradimensional meadow.
     value: >-
       <p>You conjure up an extradimensional meadow that can be accessed from a
       single entrance on the plane from which the spell was cast. The entry

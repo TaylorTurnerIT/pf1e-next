@@ -25,6 +25,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Gain DR 10/slashing, increases reach 10 ft., and breathe water.
     value: >-
       <p>When you cast this spell, your body takes on a slick, oily appearance.
       For the duration of this spell, your form can stretch and shift with ease

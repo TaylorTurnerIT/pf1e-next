@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blocks planar travel, damages creatures of different alignment.
     value: >-
       <p><i>Forbiddance</i> seals an area against all planar travel into or
       within it. This includes all teleportation spells (such as <i>dimension

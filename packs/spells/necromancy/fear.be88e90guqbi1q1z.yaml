@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects within cone flee for 1 round/level.
     value: >-
       <p>An invisible cone of terror causes each living creature in the area to
       become panicked unless it succeeds on a Will save. If cornered, a panicked

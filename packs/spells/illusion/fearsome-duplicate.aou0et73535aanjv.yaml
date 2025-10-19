@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a menacing duplicate of yourself to interact with others.
     value: >-
       <p>You create a larger and far more menacing version of yourself that you
       can send forth, manipulate like a puppet, and use to interact with others.

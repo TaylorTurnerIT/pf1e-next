@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Large esoteric or outer dragon.
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.g3d29t4amz91ewy5]{Form of the Alien

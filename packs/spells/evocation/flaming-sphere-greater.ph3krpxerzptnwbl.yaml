@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Rolling ball of fire deals 6d6 fire damage and ignites targets.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.lzos34s87qsc620l]{flaming sphere}, except that

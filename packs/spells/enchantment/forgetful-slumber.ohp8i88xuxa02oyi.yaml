@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As deeper slumber, but only on one creature. This also causes them to lose
+      some memories.
     value: >-
       <p>This spell acts as the <i>deeper slumber</i> spell, but only affects
       one creature of 10 Hit Dice or fewer. In addition, a creature affected by

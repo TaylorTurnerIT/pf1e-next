@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a powerful fey creature
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.7il67b57towi3o6w]{fey form III} except it

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hook of force drags you to the target.
     value: >-
       <p>You create a hook of force that strikes the target and drags you to a
       space adjacent to it. Make a ranged touch attack against the target; if

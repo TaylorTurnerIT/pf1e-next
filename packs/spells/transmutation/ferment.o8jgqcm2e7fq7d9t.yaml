@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected liquid becomes alcoholic
     value: >-
       <p>This spell temporarily imbues a potable liquid (including elixirs,
       extracts, potions, and poisons) with an intoxicant. The caster must

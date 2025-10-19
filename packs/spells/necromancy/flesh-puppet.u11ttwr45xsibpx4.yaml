@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Control a zombie in human guise.
     value: >-
       <p>You animate one corpse that has been dead no more than 48 hours. It
       rises as a zombie (<i>Pathfinder RPG Bestiary</i> 288) that is magically

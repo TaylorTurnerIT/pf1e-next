@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes cold damage and is fatigued.
     value: >-
       <p>Your melee touch attack deals 1d6 points of nonlethal cold damage + 1
       point per level, and the target is fatigued. The fatigued condition ends

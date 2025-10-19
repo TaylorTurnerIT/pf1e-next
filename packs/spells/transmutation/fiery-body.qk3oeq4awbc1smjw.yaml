@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: You gain various fire-related powers.
     value: >-
       <p>This spell transforms your body into living flame. You and your
       equipment are immune to fire damage. In fact, every time you would

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a Huge mastodon made of ice and snow
     value: >-
       <p>A blast of snow suddenly fills an area with a space of 15 feet,
       immediately taking the shape of a woolly mammoth made of snow with tusks

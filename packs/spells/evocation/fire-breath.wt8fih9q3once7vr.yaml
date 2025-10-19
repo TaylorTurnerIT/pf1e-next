@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Exhale a cone of flame at will.
     value: >-
       <p>Up to thrice during this spell's duration, you can belch forth a cone
       of fire as a standard action. The first cone deals 4d6 points of fire

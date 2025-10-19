@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creatures attacking you take fire damage; you're protected from heat or
+      cold.
     value: >-
       <p>This spell wreathes you in flame and causes damage to each creature
       that attacks you in melee. The flames also protect you from either

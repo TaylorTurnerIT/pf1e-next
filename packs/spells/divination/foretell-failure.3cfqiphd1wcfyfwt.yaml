@@ -23,6 +23,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Learn if an action you are about to take would be too difficult; choose an
+      alternate path if it is.
     value: >-
       <p>You cast this spell immediately before you would take an action that
       requires a d20 roll, such as a skill check, attack roll, or ability check.

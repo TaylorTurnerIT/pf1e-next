@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disrupt and dispel spells that protect against cold
     value: >-
       <p>You harness the Irriseni people's palpable fear of their frozen
       environment and cruel Jadwiga overlords into a haunt that withers defenses

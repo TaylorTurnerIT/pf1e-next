@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      resist fire 5, DR 5/magic, +4 to saves vs pain for 24 hours, discharge to
+      temporarily increase to resist 30, DR 10, and immunity to pain
     value: >-
       <p>You focus your mind on blocking out pain, allowing your body to endure
       punishments that would be otherwise unbearable. While under the effects of

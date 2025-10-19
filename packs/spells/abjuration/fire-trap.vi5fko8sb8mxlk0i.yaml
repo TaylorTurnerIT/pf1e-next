@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Opened object deals 1d4 + 1/level damage.
     value: >-
       <p><i>Fire trap</i> creates a fiery explosion when an intruder opens the
       item that the trap protects. A <i>fire trap</i> spell can ward any object

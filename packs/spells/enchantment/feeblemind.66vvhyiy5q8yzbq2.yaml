@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject's Int and Cha drop to 1.
     value: >-
       <p>Target creature's Intelligence and Charisma scores each drop to 1. The
       affected creature is unable to use Intelligence- or Charisma-based skills,

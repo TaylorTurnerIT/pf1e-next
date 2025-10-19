@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As flare, but affects all creatures in 10 ft.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.eg67vvykmv9c6j7h]{flare}, except it

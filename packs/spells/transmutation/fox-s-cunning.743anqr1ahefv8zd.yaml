@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 to Int for 1 min./level.
     value: >-
       <p>The target becomes smarter. The spell grants a +4 enhancement bonus to
       Intelligence, adding the usual benefits to Intelligencebased skill checks

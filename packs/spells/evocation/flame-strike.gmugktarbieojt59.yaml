@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Smites foes with divine fire (1d6/level damage).
     value: >-
       <p>A <i>flame strike</i> evokes a vertical column of divine fire. The
       spell deals 1d6 points of damage per caster level (maximum 15d6). Half the

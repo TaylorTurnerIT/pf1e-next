@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Modify the target’s memory in a specific way.
     value: >-
       <p>This spell functions similarly to <i>modify memory</i>, except you can
       modify the target's memory only in a specific way. In response to a

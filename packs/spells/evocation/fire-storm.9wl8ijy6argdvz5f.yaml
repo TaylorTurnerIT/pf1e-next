@@ -46,6 +46,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 1d6/level fire damage.
     value: >-
       <p>When a <i>fire storm</i> spell is cast, the whole area is shot through
       with sheets of roaring flame. The raging flames do not harm natural

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Charge a weapon with magical fiery runes.
     value: >-
       <p>You charge a weapon with a magic rune of fire. When the wielder of the
       weapon successfully strikes a foe in melee with the weapon, the wielder

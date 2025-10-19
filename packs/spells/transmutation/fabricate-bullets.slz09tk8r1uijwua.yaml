@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Converts 1 pound of metal into ammunition.
     value: >-
       <p>You convert 1 pound of lead into bullets. When you cast this spell, you
       decide whether you create normal sling bullets, firearm bullets, or

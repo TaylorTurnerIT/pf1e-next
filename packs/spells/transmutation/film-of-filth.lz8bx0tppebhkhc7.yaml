@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause the target’s flesh to exude a layer of putrescent slime with a
+      horrible stench.
     value: >-
       <p>You cause the target's flesh to exude a layer of putrescent slime so
       foul that the target is sickened (Fortitude negates) for the duration of

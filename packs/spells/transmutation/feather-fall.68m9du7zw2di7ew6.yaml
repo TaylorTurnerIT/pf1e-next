@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Objects or creatures fall slowly.
     value: >-
       <p>The affected creatures or objects fall slowly. <i>Feather fall</i>
       instantly changes the rate at which the targets fall to a mere 60 feet per

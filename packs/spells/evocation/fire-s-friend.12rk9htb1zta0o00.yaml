@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cloak yourself in flames that harm nearby enemies.
     value: >-
       <p>You cloak yourself in flames that do not harm you or your carried
       equipment but damage other creatures and objects. The flames cast light as

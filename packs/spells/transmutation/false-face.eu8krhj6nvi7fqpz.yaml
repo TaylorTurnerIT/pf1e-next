@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Polymorph into a disguised identity
     value: >-
       <p>This spell alters details of your appearance so that you are no longer
       recognizable as yourself. Your new appearance is within the norms for your

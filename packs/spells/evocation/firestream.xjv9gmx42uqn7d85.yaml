@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Spray a rushing stream of fire from your hand.
     value: >-
       <p>A rushing stream of fire sprays from your outstretched hand, dealing
       2d6 points of fire damage to every creature in the area. Each round you

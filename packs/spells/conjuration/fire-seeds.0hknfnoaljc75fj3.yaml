@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Acorns and berries become grenades and bombs.
     value: >-
       <p>Depending on the version of <i>fire seeds</i> you choose, you turn
       acorns into splash weapons that you or another character can throw, or you

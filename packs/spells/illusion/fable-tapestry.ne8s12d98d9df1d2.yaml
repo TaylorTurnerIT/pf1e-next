@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a shadowy version of a legendary character.
     value: >-
       <p>The spell weaves shadows and colors from your kapenia into the shape of
       legendary characters from Varisian folktales.  This spell functions as

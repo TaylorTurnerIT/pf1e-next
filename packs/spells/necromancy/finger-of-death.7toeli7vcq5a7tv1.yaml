@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 10 damage/level to one subject.
     value: >-
       <p>This spell instantly delivers 10 points of damage per caster level. If
       the target's Fortitude saving throw succeeds, it instead takes 3d6 points

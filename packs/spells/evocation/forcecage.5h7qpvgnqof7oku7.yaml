@@ -52,6 +52,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cube or cage of force imprisons all inside.
     value: >-
       <p>This spell creates an immobile, invisible cubical prison composed of
       either bars of force or solid walls of force (your

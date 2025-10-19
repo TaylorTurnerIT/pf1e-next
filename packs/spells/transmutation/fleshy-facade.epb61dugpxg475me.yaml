@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter your appearance to appear living.
     value: >-
       <p>The target's flesh fills out and gains a healthy, natural color. This
       gives the target the appearance of a living creature of the type it was

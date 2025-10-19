@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As fester, but affecting multiple targets.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.thnav06t8k8ox78j]{fester}, except that it

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Charge, then teleport back to starting poisiton
     value: >-
       <p>You cheat the laws of time and enter into combat before reverting back
       to your original position. As part of the action to cast the spell, you

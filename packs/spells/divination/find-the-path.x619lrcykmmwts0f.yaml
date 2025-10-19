@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shows most direct way to a location.
     value: >-
       <p>The recipient of this spell can find the shortest, most direct physical
       route to a prominent specified destination, such as a city, keep, lake, or

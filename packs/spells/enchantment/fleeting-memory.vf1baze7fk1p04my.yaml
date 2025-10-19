@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Create a gap in the target’s memory.
     value: >-
       <p>You create a gap in the target's memory, preventing the target from
       remembering anything that happens from the moment you cast this spell

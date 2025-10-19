@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As feather step, but affects many targets rather than one.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.bf2lu50t56iswz18]{feather step},
       except this spell affects multiple creatures.</p>

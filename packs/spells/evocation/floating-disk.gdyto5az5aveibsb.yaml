@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates 3-ft.-diameter horizontal disk that holds 100 lbs./level.
     value: >-
       <p>You create a slightly concave, circular plane of force that follows you
       about and carries loads for you. The disk is 3 feet in diameter and 1 inch

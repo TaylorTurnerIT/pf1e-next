@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives subject SR 12 + your level vs. healing effects.
     value: >-
       <p>Necrotic energy permeates the target, blocking healing
       abilities.</p><p>The subject gains spell resistance equal to 12 + your

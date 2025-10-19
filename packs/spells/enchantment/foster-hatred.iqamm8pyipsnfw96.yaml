@@ -32,6 +32,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Cause creatures to hate one type of creature.
     value: >-
       <p>You build upon your targets' innate prejudice, stoking it from a simmer
       to the full flame of hatred. Choose a creature type (if you choose

@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a portal that allows travel to the First World
     value: >-
       <p>This spell functions as the planar travel function of <i>gate</i>,
       except it can be used to travel only between points on the Material Plane

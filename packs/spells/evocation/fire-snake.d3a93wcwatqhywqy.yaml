@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creates a serpentine path of fire 5 ft. long/level that deals 1d6 fire
+      damage/level.
     value: >-
       <p>You create a sinuous line of flames that you may shape as desired. The
       <i>fire snake</i> affects one 5-foot square per caster level, and each

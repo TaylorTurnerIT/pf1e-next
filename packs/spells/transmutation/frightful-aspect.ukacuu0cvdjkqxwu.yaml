@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You take on a terrifying, Large-sized form of yourself and emit an aura
+      that causes creatures to become shaken or frightened.
     value: >-
       <p>You become a larger, awful version of yourself. You grow to size Large,
       and take on features that horrify your enemies. You gain the following

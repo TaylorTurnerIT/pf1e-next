@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain the fire subtype or enhance an already existing subtype.
     value: >-
       <p>The spell allows you channel fire into your very being. If you don't
       already have the fire subtype, this spell grants you the fire subtype. If

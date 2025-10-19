@@ -34,6 +34,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Paralyzes creatures listening to your song.
     value: >-
       <p>You produce and sustain a single perfect musical note that holds nearby
       creatures, friend as well as foe, utterly spellbound until you stop

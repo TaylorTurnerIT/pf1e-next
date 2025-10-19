@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change to become one age category younger or older
     value: >-
       <p>Half-elves are accustomed to aging at a different rate from those close
       to them and can temporarily present themselves at a different age. Select

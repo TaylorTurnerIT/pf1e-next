@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Learn many of the target’s weaknesses and gain a +5 bonus on your next
+      attack.
     value: >-
       <p>You instantly learn many of the target's weaknesses, as if you had made
       an appropriate Knowledge skill check with a result equal to 20 + your

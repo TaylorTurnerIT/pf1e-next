@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Target cannot make loud noises.
     value: >-
       <p>With a gesture, you muffle sound around the target, making it unable to
       yell or otherwise make loud noises. This does not affect spellcasting by

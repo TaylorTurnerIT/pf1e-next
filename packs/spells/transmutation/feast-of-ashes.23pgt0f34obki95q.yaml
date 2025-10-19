@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: A target starves with an insatiable hunger.
     value: >-
       <p>You curse the target with a hunger no food can assuage. On a failed
       saving throw, the target begins to starve (see page 444 of the <i>Core</i>

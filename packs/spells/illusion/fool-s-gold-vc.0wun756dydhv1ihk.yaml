@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise copper pieces or silver pieces as gold pieces
     value: >-
       <p>You can temporarily make copper or silver seem to be an equivalent
       amount of gold. The spell affects 1 gp/level worth of material (thus, at

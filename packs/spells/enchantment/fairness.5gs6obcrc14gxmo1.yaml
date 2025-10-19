@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force humanoid creatures to trade fairly with each other.
     value: >-
       <p>Humanoid creatures affected by this spell must trade fairly with others
       to the best of their knowledge. If they know the fair value (or even an

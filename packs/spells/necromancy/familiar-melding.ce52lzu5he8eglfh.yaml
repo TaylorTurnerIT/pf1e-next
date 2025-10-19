@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Possess your familiar.
     value: >-
       <p>You project your soul into your familiar, taking over its body while
       leaving its consciousness intact. When you transfer your soul upon

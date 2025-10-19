@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Appear to resurrect someone but instead allow a shadow demon to possess
+      the corpse.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.thh46ghi51lrl3cl]{resurrection} except

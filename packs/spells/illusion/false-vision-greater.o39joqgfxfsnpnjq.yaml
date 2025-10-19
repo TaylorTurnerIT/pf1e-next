@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As false vision, but moves with the target.
     value: >-
       <p>This functions similarly to
       @UUID[Compendium.pf1.spells.gk8fqfvj99d46p2h]{false vision}, but instead

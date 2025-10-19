@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As freedom of movement, but only allowing a creature to move freely
+      underwater
     value: >-
       <p>The target can move and attack underwater normally without the usual
       penalties involved with underwater combat, as if under the effects of

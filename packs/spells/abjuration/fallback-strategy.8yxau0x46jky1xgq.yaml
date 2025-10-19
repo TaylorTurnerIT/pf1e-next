@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a free re-roll while this spell is active.
     value: >-
       <p>While this spell is active, you may reroll one attack roll, combat
       maneuver check, or skill check before the result of the roll or check is

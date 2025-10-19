@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse the target with internal heatstroke.
     value: >-
       <p>You curse the target to suffer unbearable heat. On a failed saving
       throw, the target is immediately subjected to severe heat (<i>Core

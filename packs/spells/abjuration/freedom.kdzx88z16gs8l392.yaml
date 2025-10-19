@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Releases creature from imprisonment.
     value: >-
       <p>The subject is freed from spells and effects that restrict movement,
       including <i>binding, entangle</i>, grappling, <i>imprisonment, maze</i>,

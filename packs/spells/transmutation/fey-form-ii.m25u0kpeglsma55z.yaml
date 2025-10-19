@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: assume the form of a Tiny or Large fey creature
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.r26vk747yhmjdeqv]{fey form I}, except it

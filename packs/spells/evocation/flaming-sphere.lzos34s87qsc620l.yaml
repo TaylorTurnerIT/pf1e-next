@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Rolling ball of fire deals 3d6 fire damage.
     value: >-
       <p>A burning globe of fire rolls in whichever direction you point and
       burns those it strikes. It moves 30 feet per round. As part of this

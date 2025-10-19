@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily plant a false memory.
     value: >-
       <p>You temporarily alter the target's memory (similar to <i>modify</i>
       memory) to eliminate, change, or implant a memory of up to 1 hour in

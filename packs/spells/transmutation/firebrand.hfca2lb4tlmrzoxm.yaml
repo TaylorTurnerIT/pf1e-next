@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Allies gain flaming weapons, immunity to your fire spells, and a one-use
+      ray of fire attack.
     value: >-
       <p>You mark several allies with a flaming rune. This rune does not cause
       damage, and sheds light as if it were a torch. While the <i>firebrand</i>

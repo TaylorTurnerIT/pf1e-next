@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Plants in a forested area become helpful instead of hindering you and your
+      allies.
     value: >-
       <p>While subject to this spell, the targets find that forested areas
       become helpful instead of hindering. The targets suffer no hindrances to

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Notice traps as a rogue does.
     value: >-
       <p>You gain intuitive insight into the workings of traps. You gain an
       insight bonus equal to 1/2 your caster level (maximum +10) on Perception

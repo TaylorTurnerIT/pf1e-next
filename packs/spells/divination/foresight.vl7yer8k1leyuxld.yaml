@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: “Sixth sense” warns of impending danger.
     value: >-
       <p>This spell grants you a powerful sixth sense in relation to yourself or
       another. Once <i>foresight</i> is cast, you receive instantaneous warnings

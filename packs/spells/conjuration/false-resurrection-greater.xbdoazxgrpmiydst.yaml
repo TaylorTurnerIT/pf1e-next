@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Appear to use true resurrection on someone but instead allow a belier
+      devil to possess the corpse.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.338vg8knwliacgbi]{false resurrection} except

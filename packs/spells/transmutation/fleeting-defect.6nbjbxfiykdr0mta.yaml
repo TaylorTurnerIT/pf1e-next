@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause a single object to become broken. Can also disrupt a construct’s
+      animating force.
     value: >-
       <p>You cause a single object to temporarily gain the broken condition. The
       target must be a single solid object, regardless of its composition,

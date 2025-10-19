@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make someone who accepts one of your gold pieces more vulnerable to your
+      magic.
     value: >-
       <p>You cast this spell on one or more gold pieces, which make those who
       have them more vulnerable to your magics. A creature with one or more of

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Leak a trail of flame that follows your every step.
     value: >-
       <p>When you cast this spell, flammable liquid oozes from your pores,
       dripping onto the ground and spontaneously combusting. The flame does not

@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d6 damage per level, 20-ft. radius.
     value: >-
       <p>A <i>fireball</i> spell generates a searing explosion of flame that
       detonates with a low roar and deals 1d6 points of fire damage per caster

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Skewer and anchor incorporeal targets with a force anchor.
     value: >-
       <p>You conjure an anchor of pure force that immediately skewers your
       target on a successful ranged touch attack. If it hits, the attack deals

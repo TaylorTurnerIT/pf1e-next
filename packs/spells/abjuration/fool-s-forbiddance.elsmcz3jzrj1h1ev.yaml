@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Confuses enemies who come within a magical emanation centered on you.
     value: >-
       <p>Through your antics and performance, you create an area of warding that
       adversely affects all enemies that dare enter it. When an enemy creature

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swap one rage power for another.
     value: >-
       <p>You swap one of your current rage powers for another rage power you
       qualify for. If the rage power granted by this spell has a use limitation

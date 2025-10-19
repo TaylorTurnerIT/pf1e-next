@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause divinations of the future to reveal the result you choose.
     value: >-
       <p>You interfere with attempts to predict the target's future by
       preventing divinations from revealing what the target will do and what

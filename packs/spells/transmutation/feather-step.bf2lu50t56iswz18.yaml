@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject ignores adverse movement effects in difficult terrain.
     value: >-
       <p>For the duration of this spell, the subject ignores the adverse
       movement effects of difficult terrain, and can even take 5-foot steps in

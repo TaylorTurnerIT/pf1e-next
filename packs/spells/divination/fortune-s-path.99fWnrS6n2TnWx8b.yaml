@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a glimpse of the future
     value: >-
       <p>You predict events in your near future. Visions of the foretold events
       appear in the mirror after you cast this spell. Roll d% and add your

@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As fox's cunning, affects 1 subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{fox's cunning}, except

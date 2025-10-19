@@ -54,6 +54,9 @@ system:
     verbal: true
   description:
     instructions: <p>Setup max charges of burst blister action after cast</p>
+    summary: >-
+      Develop a small number of fungal growths which burst as you take damage,
+      choking your enemies with harmful spores.
     value: >-
       <p>When you cast this spell, horrible, fungal growths sprout forth all
       over your body. You develop 1d2+1 of these blisters per 2 caster levels.

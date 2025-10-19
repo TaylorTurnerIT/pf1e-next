@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Divide a consumable alchemical item into two nearly identical copies.
     value: >-
       <p>You cast this spell as you draw out a consumable alchemical item to
       use. The object must be an alchemical item, but not a dose of disease, a

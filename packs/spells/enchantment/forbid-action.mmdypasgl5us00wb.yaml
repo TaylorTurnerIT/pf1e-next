@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target obeys command to not do something.
     value: >-
       <p>You forbid the target a single course of action, which it avoids to the
       best of its ability. You may demand the target not take actions that fall

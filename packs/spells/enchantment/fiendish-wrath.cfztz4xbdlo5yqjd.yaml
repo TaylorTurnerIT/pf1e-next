@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Targets gain a moral bonus to Strength, Constitution, and Will, as well as
+      the rend ability with claws or unarmed strikes
     value: >-
       <p>Each affected creature flies into a combat frenzy. The target gains a
       +2 morale bonus to Strength and Constitution, and a +1 morale bonus on

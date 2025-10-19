@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Impose light blindness on your enemies.
     value: >-
       <p>Each target that fails its saving throw gains light blindness, as per
       the universal monster rule. When exposed to bright light, affected targets

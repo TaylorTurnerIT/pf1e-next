@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targeted weapon bypasses some DR of undead creatures
     value: >-
       <p>You imbue a weapon with a faint silvery glow that dimly illuminates a
       5-foot square. An affected weapon also easily bypasses the physical

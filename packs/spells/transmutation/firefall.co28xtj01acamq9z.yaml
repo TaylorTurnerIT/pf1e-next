@@ -65,6 +65,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Causes fire to burst up, dealing 2d6 fire damage.
     value: >-
       <p><em>Firefall</em> causes a fire to erupt into a geyser of dazzlingly
       bright liquid flame. The spell uses one fire source, which is immediately

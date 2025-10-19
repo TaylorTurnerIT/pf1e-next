@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain skill bonuses when interacting with the target.
     value: >-
       <p>You gain heightened sensitivity to the mannerisms, reactions, and body
       language of one creature you can perceive, allowing you to sense its state

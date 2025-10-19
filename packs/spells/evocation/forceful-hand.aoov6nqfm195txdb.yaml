@@ -59,6 +59,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hand pushes creatures away.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.wu4y1ilg6iq28cr6]{interposing hand},

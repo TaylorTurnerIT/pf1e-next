@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Medium imperial or primal dragon
     value: >-
       <p>You become a Medium imperial or primal dragon. Druids can choose from
       the primal dragon (brine, cloud, crystal, magma, or umbral) forms only.

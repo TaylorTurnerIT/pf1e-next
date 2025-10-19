@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an illusory duplicate of your familiar to fool enemies.
     value: >-
       <p>You create an illusory duplicate of your familiar that moves
       erratically around your familiar's space, frequently moving through the

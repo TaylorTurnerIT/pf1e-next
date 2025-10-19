@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Create a disguise in an instant.
     value: >-
       <p>You change outfits or create a disguise out of materials you are
       wearing or carrying (potentially including a disguise kit). The spell

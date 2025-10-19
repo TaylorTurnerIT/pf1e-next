@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target falls prone and confesses sins.
     value: >-
       <p>You force an evil creature that does not have the evil subtype to
       momentarily reflect on its past actions and be overcome by grief and

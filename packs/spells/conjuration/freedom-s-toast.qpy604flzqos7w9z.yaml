@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport the target a short distance while freeing them from restraints.
     value: >-
       <p>When the caster hoists a flagon and delivers a toast to freedom, the
       target is transported up to 15 feet from its position to a space of your

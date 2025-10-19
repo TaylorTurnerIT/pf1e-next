@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an area of inconsistent lighting.
     value: >-
       <p>You cause the illumination in the area to seem to flicker erratically,
       fluctuating between absolute darkness and blinding brightness. The level

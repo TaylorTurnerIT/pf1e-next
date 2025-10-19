@@ -45,6 +45,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As phantom steed, but immune to fire and can breathe a cone of smoke and
+      ash
     value: >-
       <p>You conjure a Large, quasi-real creature made of flame. It functions
       like @UUID[Compendium.pf1.spells.zpwd0f19q1lm04p3]{Phantom Steed}, except

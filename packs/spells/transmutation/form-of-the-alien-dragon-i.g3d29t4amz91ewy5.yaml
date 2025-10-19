@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Medium esoteric or outer dragon.
     value: >-
       <p>You become a Medium esoteric or outer dragon. Psychics can choose from
       the esoteric dragon (astral, dream, etheric, nightmare, or occult) forms

@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Gives weapon flaming property.
     value: >-
       <p>With a touch, you cause a glowing rune to appear on a single weapon,
       granting that weapon the <i>flaming</i> property (and allowing it to cause

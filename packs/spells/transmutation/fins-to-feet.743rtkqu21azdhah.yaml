@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give a creature legs, allowing it to walk on land.
     value: >-
       <p>You transform the target's fins, flippers, or tail into legs and feet,
       allowing it to walk on land. The target loses its swim speed but gains a

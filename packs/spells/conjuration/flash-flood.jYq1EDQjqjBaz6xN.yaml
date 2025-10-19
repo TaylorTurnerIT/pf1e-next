@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wave of water batters and pushes creatures
     value: >-
       <p>You call forth a fast-moving wave that batters all creatures in its
       path and leaves the target area flooded. Each creature in the area must

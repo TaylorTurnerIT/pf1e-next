@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Freezes water or deals cold damage.
     value: >-
       <p><i>Freezing sphere</i> creates a frigid globe of cold energy that
       streaks from your fingertips to the location you select, where it explodes

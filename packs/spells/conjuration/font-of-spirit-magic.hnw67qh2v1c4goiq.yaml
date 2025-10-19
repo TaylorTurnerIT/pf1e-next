@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: When allies cast your spirit’s spells, they gain other bonuses.
     value: >-
       <p>You amplify the effect of magic associated with your spirit and your
       wandering spirit (any spells on the spirit magic spell lists for these

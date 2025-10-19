@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Curse the target, based on the caster’s fey race.
     value: >-
       <p>The target is cursed, gaining the bane of the caster's fey race (see
       below). A creature that succeeds at its saving throw is immune to further

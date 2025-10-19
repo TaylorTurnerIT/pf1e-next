@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hurl a warhammer of magically hardened ice at your target.
     value: >-
       <p>You create a warhammer of magically hardened ice and send it hurling
       toward the target. You must succeed at a ranged touch attack to strike the

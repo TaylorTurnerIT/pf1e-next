@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Become invisible, but appear as if you used teleportation magic to escape.
     value: >-
       <p>This spell instantly renders you unseen as per
       @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]{invisibility}, but

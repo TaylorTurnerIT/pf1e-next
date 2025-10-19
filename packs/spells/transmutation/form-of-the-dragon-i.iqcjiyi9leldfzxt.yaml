@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Medium dragon.
     value: >-
       <p>You become a Medium chromatic or metallic dragon (see the
       <em>Pathfinder RPG Bestiary</em>). You gain a +4 size bonus to Strength, a

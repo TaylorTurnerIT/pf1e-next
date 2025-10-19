@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Calls forth several fiery projectiles ready to be flung at opponents.
     value: >-
       <p>You call forth two fiery projectiles resembling shuriken, plus one more
       for every two caster levels beyond 3rd (to a maximum of eight shuriken at

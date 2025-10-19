@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a summoned creature to explode.
     value: >-
       <p>You disrupt the conjuring energies within a summoned creature, causing
       it to violently explode. If the target fails its Fortitude save, it is

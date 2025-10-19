@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Warp a creature's flesh, inflicting deformaties and penalties to
+      Constitution and Charisma
     value: >-
       <p>The body of the target creature twists and distorts, reshaping into a
       grotesque figure. Because of the disfigurement, the creature takes a –4

@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Heal yourself with the next spell that also deals damage.
     value: >-
       <p>This spell channels a portion of the next spell you cast into magic
       that heals you. The next instantaneous area damage spell of 3rd level or

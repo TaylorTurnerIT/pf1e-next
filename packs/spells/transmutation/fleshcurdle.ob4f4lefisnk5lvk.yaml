@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Warp a creature's flesh, penalizing it in attack, defense, or movement.
     value: >-
       <p>You warp the target creature's flesh, discoloring it and causing it to
       become misshapen and impairing its function. When you cast this spell, you

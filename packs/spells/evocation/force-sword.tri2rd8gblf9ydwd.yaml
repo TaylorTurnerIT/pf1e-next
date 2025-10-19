@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a magical longsword made entirely of force.
     value: >-
       <p>You create a <i>+1 longsword</i> of pure force sized appropriately for
       you that you can wield or give to another creature like any other

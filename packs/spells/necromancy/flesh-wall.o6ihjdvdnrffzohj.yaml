@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall of zombies
     value: >-
       <p>You animate corpses, forming them into a wall of joined flesh and
       limbs. The wall inserts itself into any surrounding nonliving material if

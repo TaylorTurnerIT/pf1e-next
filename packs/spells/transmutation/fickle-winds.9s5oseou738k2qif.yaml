@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wind walls selectively block attacks.
     value: >-
       <p>You create a mobile cylinder of wind encompassing every target of the
       spell and protecting them as <i>wind wall</i>, but not interfering with

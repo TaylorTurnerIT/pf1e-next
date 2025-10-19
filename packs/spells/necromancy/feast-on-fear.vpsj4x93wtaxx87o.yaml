@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targets are panicked, and you gain temporary hit points.
     value: >-
       <p>Each round, as a standard action, you can target a single living
       creature of up to 9 HD and strike it with terrifying waves of power. If

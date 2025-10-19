@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Worms deal hp and Dex damage.
     value: >-
       <p>With a touch, you cause an infestation of ravenous worms to manifest in
       the target's flesh. The target must make a Fortitude save every round.

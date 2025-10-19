@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Horribly mutate the target’s face, disfiguring it while granting it a
+      natural attack.
     value: >-
       <p>You transform the target's face into a hideous shape, such as a
       half-melted visage with insect legs instead of teeth, seeping pits instead

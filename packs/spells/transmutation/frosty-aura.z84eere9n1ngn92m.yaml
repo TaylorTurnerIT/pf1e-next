@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain the cold subtype or enhance an already existing subtype.
     value: >-
       <p>The spell allows you to channel cold into your very being. If you don't
       already have the cold subtype, this spell grants you the cold subtype. If

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject moves normally despite impediments to restrict movement.
     value: >-
       <p>This spell enables you or a creature you touch to move and attack
       normally for the duration of the spell, even under the influence of magic

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target cannot speak intelligently.
     value: >-
       <p>This enchantment causes a creature to be unable to speak intelligibly.
       Any effort the target makes to talk, in any language, comes out as a

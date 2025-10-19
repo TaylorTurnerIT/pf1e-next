@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a Small or Medium fey creature
     value: >-
       <p>You assume the form of a Small or Medium creature of the fey type. Your
       base speed changes to match the new form's base speed, with a maximum

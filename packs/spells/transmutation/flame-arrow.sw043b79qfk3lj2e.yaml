@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Arrows deal +1d6 fire damage.
     value: >-
       <p>This spell allows you to turn ammunition (such as arrows, crossbow
       bolts, shuriken, and sling stones) into fiery projectiles. Each piece of

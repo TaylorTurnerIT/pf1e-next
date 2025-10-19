@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You can sense whether a particular creature is within 20 miles of your
+      location.
     value: >-
       <p>You sense whether a well-known creature you can clearly visualize is
       within a 20-mile radius of your current location, as well as the distance

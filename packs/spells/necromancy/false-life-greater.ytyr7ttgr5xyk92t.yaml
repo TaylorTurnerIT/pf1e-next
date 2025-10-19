@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain 2d10 temporary hp + 1/level.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.3ze0kso9hxff5u2f]{false life}, except you gain

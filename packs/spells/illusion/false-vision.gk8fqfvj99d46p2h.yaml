@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fools scrying with an illusion.
     value: >-
       <p>This spell creates a subtle illusion, causing any divination (scrying)
       spell used to view anything within the area of this spell to instead

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes bleed from attacks.
     value: >-
       <p>You coat the target in necrotic fungus that makes its flesh soft and
       fragile. Toadstools, ringworm, and other disgusting fungal growths sprout

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fog obscures vision.
     value: >-
       <p>A bank of fog billows out from the point you designate. The fog
       obscures all sight, including darkvision, beyond 5 feet. A creature within
