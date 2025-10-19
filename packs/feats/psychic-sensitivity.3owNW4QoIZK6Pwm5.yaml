@@ -6,6 +6,7 @@ img: icons/magic/unholy/silhouette-robe-evil-glow.webp
 name: Psychic Sensitivity
 system:
   description:
+    summary: Use occult skill unlocks for trained skills
     value: >-
       <p><em>You unlock the secrets of the occult
       world.</em></p><p><strong>Benefit</strong>: You gain access to <em>occult

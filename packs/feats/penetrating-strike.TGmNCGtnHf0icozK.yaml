@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/penetrating-strike.jpg
 name: Penetrating Strike
 system:
   description:
+    summary: Your attacks ignore 5 points of damage reduction
     value: >-
       <p><em>Your attacks are capable of penetrating the defenses of some
       creatures.</em></p><p><strong>Prerequisites</strong>:

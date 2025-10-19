@@ -6,6 +6,7 @@ img: icons/weapons/daggers/dagger-twin-curved-black.webp
 name: Paired Opportunists
 system:
   description:
+    summary: +4 bonus on attacks of opportunity
     value: >-
       <p><em>You know how to make an enemy pay for lax
       defenses.</em></p><p><strong>Benefit</strong>: Whenever you are adjacent

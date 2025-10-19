@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/nimble-moves.png
 name: Nimble Moves
 system:
   description:
+    summary: Ignore 5 feet of difficult terrain when you move
     value: >-
       <i>You can move across a single obstacle with
       ease.</i><p><strong>Prerequisites</strong>: Dex

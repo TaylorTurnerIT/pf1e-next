@@ -17,6 +17,7 @@ system:
       range:
         units: personal
   description:
+    summary: Ally's attack allows you to take a 5-foot step
     value: >-
       <p><em>You are skilled at surrounding your
       enemies.</em></p><p><strong>Prerequisites</strong>: Base attack bonus

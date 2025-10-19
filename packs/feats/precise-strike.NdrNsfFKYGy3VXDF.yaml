@@ -18,6 +18,7 @@ system:
               - precision
       name: Use
   description:
+    summary: Deal +1d6 points of precision damage with melee attacks
     value: >-
       <p><em>You are skilled at striking where it counts, as long as an ally
       distracts your foe.</em></p><p><b>Prerequisites</b>: Dex 13, base attack

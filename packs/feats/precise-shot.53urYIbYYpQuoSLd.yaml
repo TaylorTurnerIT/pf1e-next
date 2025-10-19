@@ -11,6 +11,7 @@ system:
         Shoot or throw ranged weapons at an opponent engaged in melee w/o taking
         the standard -4 penalty on your attack roll.
   description:
+    summary: No penalty for shooting into melee
     value: >-
       <p><em>You are adept at firing ranged attacks into
       melee.</em></p><p><strong>Prerequisites</strong>:

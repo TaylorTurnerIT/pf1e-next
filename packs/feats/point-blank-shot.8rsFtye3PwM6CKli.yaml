@@ -11,6 +11,7 @@ system:
         +1 bonus on attack and damage rolls with ranged weapons at ranges of up
         to 30 feet.
   description:
+    summary: +1 attack and damage on targets within 30 feet
     value: >-
       <p><em>You are especially accurate when making ranged attacks against
       close targets.</em><p><strong>Benefits</strong>: You get a +1 bonus on

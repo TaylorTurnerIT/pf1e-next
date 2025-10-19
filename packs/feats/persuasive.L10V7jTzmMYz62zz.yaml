@@ -15,6 +15,7 @@ system:
       target: skill.int
       type: untyped
   description:
+    summary: +2 bonus on Diplomacy and Intimidate checks
     value: >-
       <i>You are skilled at swaying attitudes and intimidating others into your
       way of thinking.</i><p><strong>Benefits</strong>: You get a +2 bonus on

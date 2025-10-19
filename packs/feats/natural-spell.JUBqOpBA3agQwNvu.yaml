@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/natural-spell.jpg
 name: Natural Spell
 system:
   description:
+    summary: Cast spells while using wild shape
     value: >-
       <i>You can cast spells even while in a form that cannot normally cast
       spells.</i><p><strong>Prerequisites</strong>: Wis 13, wild shape class

@@ -13,6 +13,9 @@ system:
           type: nonaction
       name: Use
   description:
+    summary: >-
+      Opponents that take 5-foot step or withdraw provoke attack of opportunity
+      from you
     value: >-
       <p><em>You easily block enemy
       escapes.</em></p><p><strong>Prerequisites</strong>: Combat Reflexes,

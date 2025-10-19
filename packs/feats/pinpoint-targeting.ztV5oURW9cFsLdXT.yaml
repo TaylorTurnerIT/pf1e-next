@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/pinpoint-targeting.jpg
 name: Pinpoint Targeting
 system:
   description:
+    summary: No armor or shield bonus on one ranged attack
     value: >-
       <p><em>You can target the weak points in your opponent's
       armor.</em></p><p><strong>Prerequisites</strong>: Dex 19,

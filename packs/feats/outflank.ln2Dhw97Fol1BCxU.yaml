@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/yellow_18.jpg
 name: Outflank
 system:
   description:
+    summary: Gain +4 bonus on attack rolls when flanking
     value: >-
       <p><em>You look for every edge when flanking an
       enemy.</em></p><p><b>Prerequisites</b>: Base attack bonus

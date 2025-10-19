@@ -12,6 +12,7 @@ system:
         additional damage to push creature @Distance[5 ft], or @Distance[10 ft]
         on critical hit.
   description:
+    summary: Push a foe back with a two-handed weapon
     value: >-
       <p><em>A strike made with a two-handed weapon can push a similar sized
       opponent backward.</em></p><p><strong>Prerequisites</strong>: Str 15,

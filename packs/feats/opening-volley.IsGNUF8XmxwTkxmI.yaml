@@ -12,6 +12,7 @@ system:
         against this target until end of next round.
   description:
     instructions: <p>Add conditional modifier to melee attacks.</p>
+    summary: Successful ranged attack grants +4 on next melee attack roll
     value: >-
       <p><em>Your ranged assault leaves your foe disoriented and vulnerable to
       your melee attack.</em></p><p><strong>Benefits</strong>: Whenever you deal

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/power-attack.jpg
 name: Power Attack
 system:
   description:
+    summary: Trade melee attack bonus for damage
     value: >-
       <i>You can make exceptionally deadly melee attacks by sacrificing accuracy
       for strength.</i><p><strong>Prerequisites</strong>: Str 13, base attack

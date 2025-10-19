@@ -20,6 +20,7 @@ system:
         @Skill[blf#feint] opponent as swift action if moving through their space
         successfully with acrobatics via @Use[Passing Trick;speaker]
   description:
+    summary: Successful Acrobatics check allows you to feint
     value: >-
       <p><em>Slipping past a foe gives you the chance to
       feint.</em></p><p><strong>Prerequisites</strong>: Int 13, Combat
