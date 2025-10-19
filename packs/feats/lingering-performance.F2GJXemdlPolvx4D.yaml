@@ -6,6 +6,7 @@ img: icons/magic/symbols/circle-ouroboros.webp
 name: Lingering Performance
 system:
   description:
+    summary: Bardic performance continues for 2 rounds after you stop performing
     value: >-
       <p><em>The effects of your bardic performance carry on, even after you
       have stopped performing.</em></p><p><strong>Prerequisites</strong>:

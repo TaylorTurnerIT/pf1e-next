@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/lighting-stance.jpg
 name: Lightning Stance
 system:
   description:
+    summary: Gain 50% concealment if you move
     value: >-
       <p><em>The speed at which you move makes it nearly impossible for
       opponents to strike you.</em></p><p><strong>Prerequisites</strong>: Dex

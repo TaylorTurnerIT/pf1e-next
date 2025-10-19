@@ -6,6 +6,7 @@ img: icons/equipment/head/mask-carved-wood-brown.webp
 name: Lifecrafting
 system:
   description:
+    summary: Create a new wyrwood from an ioun stone
     value: >-
       <p><em>Your crafting skill and the secret knowledge of your people allows
       you to create new wyrwoods.</em></p><p><strong>Prerequisites</strong>:

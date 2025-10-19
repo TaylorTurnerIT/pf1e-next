@@ -11,6 +11,7 @@ system:
       target: ref
       type: untyped
   description:
+    summary: +2 bonus on Reflex saves
     value: >-
       <p><em>You have faster reflexes than
       normal.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on all

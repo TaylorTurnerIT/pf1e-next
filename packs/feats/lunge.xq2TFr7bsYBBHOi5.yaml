@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/lunge.jpg
 name: Lunge
 system:
   description:
+    summary: Take a –2 penalty to your AC to attack with reach
     value: >-
       <i>You can strike foes that would normally be out of
       reach.</i><p><strong>Prerequisites</strong>: Base attack bonus

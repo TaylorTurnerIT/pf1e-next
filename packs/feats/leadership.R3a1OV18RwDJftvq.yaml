@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/leadership.jpg
 name: Leadership
 system:
   description:
+    summary: Gain a cohort and followers
     value: >-
       <p><em>You attract followers to your cause and a companion to join you on
       your adventures.</em></p><p><strong>Prerequisites</strong>: Character
