@@ -66,6 +66,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Acidic patch damages an opponent.
     value: >-
       <p>With a touch, this spell causes a small, rapidly growing patch of
       corrosive acid to appear on the target. On the first round, the acid deals

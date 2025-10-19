@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shadows protect you from bright light and grants defensive abilities
     value: >-
       <p>You wrap yourself in a protective mantle of semi-real shadow. This
       grants a number of advantages: you gain concealment (20% miss chance), a

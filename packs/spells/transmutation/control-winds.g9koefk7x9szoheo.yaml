@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes wind direction and speed.
     value: >-
       <p>You alter wind force in the area surrounding you. You can make the wind
       blow in a certain direction or manner, increase its strength, or decrease

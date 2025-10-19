@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant a weapon the evil outsider bane quality and nauseate evil outsiders
+      with a critical hit.
     value: >-
       <p>This spell was created by the paladins of the Mendevian Crusades, and
       co-opted by inquisitors and rangers dedicated to tracking and fighting

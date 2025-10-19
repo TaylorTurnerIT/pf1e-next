@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d6/level damage and 1 secondary bolt/level.
     value: >-
       <p>This spell creates an electrical discharge that begins as a single
       stroke commencing from your fingertips. Unlike <i>lightning bolt</i>,

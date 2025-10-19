@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +4 to AC, +4 resistance, and SR 25 against lawful spells.
     value: >-
       <p>A random pattern of color surrounds the subjects, protecting them from
       attacks, granting them resistance to spells cast by lawful creatures, and

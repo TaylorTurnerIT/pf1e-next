@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Speak, read, and Write a new code language.
     value: >-
       <p>Upon casting this spell, all recipients gain the ability to speak a new
       language. This language sounds like random, babbling syllables to anyone

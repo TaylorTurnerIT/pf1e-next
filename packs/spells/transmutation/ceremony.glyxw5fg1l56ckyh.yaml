@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harness divine power to create a ceremony.
     value: >-
       <p>You harness divine power to create one of four different ceremonies-a
       funeral, holiday fete, marriage, or naming-and can also create two

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create ghasts, ghouls, mohrgs, or mummies.
     value: >-
       <p>A much more potent spell than <i>animate dead</i>, this evil spell
       allows you to infuse a dead body with negative energy to create more

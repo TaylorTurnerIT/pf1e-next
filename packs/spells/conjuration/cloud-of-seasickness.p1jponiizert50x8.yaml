@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a sickening cloud that mimics the effects of seasickness.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kjke96zd1j1jz48z]{stinking cloud}, except

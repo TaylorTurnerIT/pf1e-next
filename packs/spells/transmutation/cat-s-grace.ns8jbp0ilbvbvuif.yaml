@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 to Dex for 1 min./level.
     value: >-
       <p>The transmuted creature becomes more graceful, agile, and coordinated.
       The spell grants a +4 enhancement bonus to Dexterity, adding the usual

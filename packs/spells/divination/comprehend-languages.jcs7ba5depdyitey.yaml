@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You understand all languages.
     value: >-
       <p>You can understand the spoken words of creatures or read otherwise
       incomprehensible written messages. The ability to read does not

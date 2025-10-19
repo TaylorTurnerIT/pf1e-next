@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cold metal damages those who touch it.
     value: >-
       <p><i>Chill metal</i> makes metal extremely cold. Unattended, nonmagical
       metal gets no saving throw. Magical metal is allowed a saving throw

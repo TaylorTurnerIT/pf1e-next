@@ -74,6 +74,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As call lightning, but 5d6 damage per bolt.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.rrheoc0h80mbss7z]{call lightning}, except

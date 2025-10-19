@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target can't gain the benefit of any luck ability.
     value: >-
       <p>You curse the target, making it incredibly unlucky. While affected by
       <i>Curse of Befouled Fortune</i>, the target can't receive luck bonuses or

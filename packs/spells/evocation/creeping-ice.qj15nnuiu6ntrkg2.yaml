@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sheet of ice slowly spreads outward on a horizontal surface.
     value: >-
       <p>This spell covers the floor, the ground, or some other calm horizontal
       surface (such as a placid lake or a gentle river) with a sheet of slowly

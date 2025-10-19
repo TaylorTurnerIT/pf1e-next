@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take control of a construct.
     value: >-
       <p>You wrest the control of a construct from its master. For as long as
       you concentrate, you can control the construct as if you were its master.

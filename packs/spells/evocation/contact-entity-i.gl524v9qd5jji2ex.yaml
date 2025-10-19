@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ask eldritch entities to find and converse with you
     value: >-
       <p>You send out a magical message to any eldritch entities of a particular
       kind within a 100-mile radius, which can be delivered to up to 20 such

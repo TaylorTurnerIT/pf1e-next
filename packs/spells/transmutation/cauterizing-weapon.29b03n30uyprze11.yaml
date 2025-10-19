@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse a weapon with just enough energy to negate regeneration.
     value: >-
       <p>You infuse a weapon with faint but pernicious energy that stymies
       accelerated healing. Damage dealt by the weapon or ammunition is treated

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduces effects of intense sun exposure and environmental heat.
     value: >-
       <p>This spell provides the subject with some degree of protection from the
       harmful effects of the sun. The cloaked subject treats environmental heat

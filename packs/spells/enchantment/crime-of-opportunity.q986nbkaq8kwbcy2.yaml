@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compel a target to take a criminal action
     value: >-
       <p>You awaken a sudden criminal impulse in the target, compelling it to
       commit a criminal act as if affected by the

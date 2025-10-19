@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Apply a metamagic property to an ally’s spell.
     value: >-
       <p>You tap into the magical resonance between you and your allies to
       enhance one another's magic. Cast this spell when an ally casts a spell at

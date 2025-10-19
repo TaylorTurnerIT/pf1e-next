@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target object curses the next creature to touch it
     value: >-
       <p>You touch a piece of treasure or container filled with treasure and
       place a terrible curse upon it, choosing from any option available with

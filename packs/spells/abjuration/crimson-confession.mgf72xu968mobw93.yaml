@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touching the marked object or area turns one’s skin red.
     value: >-
       <p>You ward an object or an area with your personal rune or mark. You can
       choose for the writing to be visible or invisible, and it doesn't harm the

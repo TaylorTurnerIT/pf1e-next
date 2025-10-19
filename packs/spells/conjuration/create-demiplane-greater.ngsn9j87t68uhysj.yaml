@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As create demiplane, but larger and with more planar traits.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.wniqskqkk0cubu9u]{create demiplane}, except

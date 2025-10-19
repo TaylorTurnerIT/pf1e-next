@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Knocks unconscious, blinds, and/or stuns weak creatures.
     value: >-
       <p>A vivid cone of clashing colors springs forth from your hand, causing
       creatures to become stunned, perhaps also blinded, and possibly knocking

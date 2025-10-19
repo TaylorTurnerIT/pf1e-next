@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates 2 gallons/level of pure water.
     value: >-
       <p>This spell generates wholesome, drinkable water, just like clean rain
       water. Water can be created in an area as small as will actually contain

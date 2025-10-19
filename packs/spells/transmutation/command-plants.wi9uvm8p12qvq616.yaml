@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Sways the actions of plant creatures.
     value: >-
       <p>This spell allows you some degree of control over one or more plant
       creatures. Affected plant creatures can understand you, and they perceive

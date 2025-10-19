@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target gains +4 to AC and saves;; resist attacks and spells from neutral
+      creatures
     value: >-
       <p>An oscillating bronze glow surrounds the targets, protecting them from
       attacks, granting them resistance to spells cast by neutral creatures, and

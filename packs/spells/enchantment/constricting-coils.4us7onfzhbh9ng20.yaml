@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Paralyze a target with constricting snake coils.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.d8hypv6zdyan3rzr]{hold monster}, except

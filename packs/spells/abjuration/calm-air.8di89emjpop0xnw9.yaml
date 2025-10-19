@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the strength of wind in an area.
     value: >-
       <p>This spell calms the air and disperses fog, dust, and other particles.
       The wind force in the area is reduced in strength by one step per 4 caster

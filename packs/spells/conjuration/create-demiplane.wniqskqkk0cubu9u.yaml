@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser create demiplane, but larger and with planar traits.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.r4znakt4ukpebsxg]{create lesser

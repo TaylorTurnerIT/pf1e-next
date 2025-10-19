@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Plants die, living creatures catch diseases, or dead creatures rise as
+      zombies.
     value: >-
       <p>You lay a terrible curse upon the land, blighting those who live and
       die there. Choose one of the following effects.</p><p>Famine: All normal

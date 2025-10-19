@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes one animal your friend.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.tjog6bufg5b08lvq]{charm person}, except

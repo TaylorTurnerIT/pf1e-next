@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As castigate, but affects multiple creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.h8zit03e88jxrg9t]{castigate}, except it

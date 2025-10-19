@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wasp swarm defends or carries you.
     value: >-
       <p>You summon a wasp swarm (<i>Bestiary</i> 275), which fills your space
       (up to 5 feet by 5 feet) but does not attack you. The dense cloud of

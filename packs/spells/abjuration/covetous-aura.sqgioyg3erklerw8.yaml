@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sap the powers of beneficial spells cast near to you.
     value: >-
       <p>Anytime a harmless (so noted by a spell's saving throw description)
       spell of 3rd level or lower is cast within a <i>covetous</i> aura's area

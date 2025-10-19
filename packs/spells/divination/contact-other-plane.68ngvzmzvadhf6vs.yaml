@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Lets you ask question of extraplanar entity.
     value: >-
       <p>You send your mind to another plane of existence (an Elemental Plane or
       some plane farther removed) in order to receive advice and information

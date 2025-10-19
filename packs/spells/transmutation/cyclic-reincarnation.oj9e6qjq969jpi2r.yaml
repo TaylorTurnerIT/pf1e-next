@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Return a creature to life in a new body closely resembling their original
+      one.
     value: >-
       <p>This spell allows a dead creature that died no more than 1 year before
       the casting of the spell to return to life in a body that closely

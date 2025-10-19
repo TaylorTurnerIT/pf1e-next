@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make yourself heard over great distances.
     value: >-
       <p>The subject of this spell gains two benefits. First, the affected
       creature gains the ability to create a sound like the blast of a mighty

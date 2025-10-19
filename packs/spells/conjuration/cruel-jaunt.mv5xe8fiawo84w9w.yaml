@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sense creatures suffering from fear, then teleport close to them.
     value: >-
       <p>You gain the ability to detect fear, as per <i>sense fear</i> (see page
       127), but you sense creatures within medium range.  Once per round as a

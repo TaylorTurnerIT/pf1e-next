@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a drug.
     value: >-
       <p>The caster conjures into being one of the following drugs: aether,
       flayleaf, opium, pesh, scour, shiver, or zerk. (At the GM's discretion,

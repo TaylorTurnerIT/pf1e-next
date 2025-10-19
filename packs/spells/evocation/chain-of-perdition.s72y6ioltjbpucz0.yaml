@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a floating chain of force.
     value: >-
       <p>A floating chain of force with hooks at each end appears within an
       unoccupied space of your choosing within range. This chain is a Medium

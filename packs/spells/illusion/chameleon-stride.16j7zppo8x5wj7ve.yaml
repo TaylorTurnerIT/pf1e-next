@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives a +4 bonus on Stealth checks and concealment.
     value: >-
       <p>You fade into the background, and while you are not truly invisible,
       you are hard to pinpoint due to your translucent state.</p><p>While under

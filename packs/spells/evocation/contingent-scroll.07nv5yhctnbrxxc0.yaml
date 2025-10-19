@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Transfer a scroll’s power to the target; the scroll is then triggered as
+      contingency.
     value: >-
       <p>You transfer the power of a scroll to the target so that it comes into
       effect under some condition you dictate. Casting this spell destroys the

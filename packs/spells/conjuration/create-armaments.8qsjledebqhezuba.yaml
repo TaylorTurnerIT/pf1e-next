@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a nonmagical weapon, shield, or set of armor.
     value: >-
       <p>You create one nonmagical weapon, shield, or set of armor. To determine
       whether the item functions as intended, you must attempt an appropriate

@@ -30,6 +30,7 @@ system:
     instructions: >-
       <p>Further setting information of the spell can be found in
       @Source[PZO9417]</p>
+    summary: Better impersonate the member of a specific culture.
     value: >-
       <p>When casting this spell, you must concentrate on the culture to which
       you wish to adapt. If you speak the native language of the culture in

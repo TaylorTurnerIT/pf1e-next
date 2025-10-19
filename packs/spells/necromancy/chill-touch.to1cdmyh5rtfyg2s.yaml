@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One touch/level deals 1d6 damage and possibly 1 Str damage.
     value: >-
       <p>A touch from your hand, which glows with blue energy, disrupts the life
       force of living creatures. Each touch channels negative energy that deals

@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures 4d8 damage + 1/level for many creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ejk08uk2e3h5eg3a]{mass cure light

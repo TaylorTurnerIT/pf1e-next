@@ -30,6 +30,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Sickens creature if it refuses to fight you.
     value: >-
       <p>You challenge an evil creature to bring the fight to you, or suffer the
       consequences. You gain a +2 sacred bonus on all melee attacks against the

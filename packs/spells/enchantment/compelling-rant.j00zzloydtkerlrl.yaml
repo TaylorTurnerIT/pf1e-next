@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: People believe your ridiculous speech as long as you keep talking
     value: >-
       <p>You deliver a confusing but fascinating monologue, relaying
       conspiracies or metaphysical revelations that confound your audience,

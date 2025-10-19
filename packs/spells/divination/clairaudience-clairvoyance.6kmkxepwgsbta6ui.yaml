@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hear or see at a distance for 1 min./level.
     value: >-
       <p><i>Clairaudience/clairvoyance</i> creates an invisible magical sensor
       at a specific location that enables you to hear or see (your choice)

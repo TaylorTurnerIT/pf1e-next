@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport a familiar or spirit animal to your side when it is injured
     value: >-
       <p>If the target takes hit point damage while within range of this spell,
       it immediately teleports to your space (or adjacent to your space) after

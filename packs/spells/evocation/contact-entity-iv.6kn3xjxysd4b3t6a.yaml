@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ask extraordinarily powerful eldritch entities to find and converse with
+      you, or they may reply telepathically.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.0n789r9rokr1ktd1]{contact entity III},

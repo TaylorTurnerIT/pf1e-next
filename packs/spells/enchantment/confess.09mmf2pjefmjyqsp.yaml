@@ -38,6 +38,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creature answers question truthfully or takes 1d6 damage/two levels (max
+      5d6).
     value: >-
       <p>You ask the target creature a single question. On the subject's next
       action, it must answer truthfully in the same language as the question or

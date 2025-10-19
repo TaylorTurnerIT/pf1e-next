@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Shrink an animal or magical beast down to stone, ready to be enlarged
+      again when summoned.
     value: >-
       <p>You touch an animal or magical beast that has a helpful attitude toward
       you, instantly transforming the creature into a miniature figurine of

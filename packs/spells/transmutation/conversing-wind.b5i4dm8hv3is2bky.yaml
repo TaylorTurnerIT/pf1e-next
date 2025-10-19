@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As whispering wind, except it can carry responses and multiple messages.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.v8czhud6wpmc9esu]{whispering wind},

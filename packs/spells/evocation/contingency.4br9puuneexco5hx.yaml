@@ -22,6 +22,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sets trigger condition for another spell.
     value: >-
       <p>You can place another spell upon your person so that it comes into
       effect under some condition you dictate when casting

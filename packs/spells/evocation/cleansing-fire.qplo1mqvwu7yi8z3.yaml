@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a ring of fire that damages creatures passing through and dispels
+      evil magic within
     value: >-
       <p>A ring of fire surrounds the area affected by the spell. The flames
       radiate heat, but not enough to damage adjacent creatures. The flames deal

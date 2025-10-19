@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One creature is confused for 1 round.
     value: >-
       <p>This spell causes a single creature to become
       @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confused} for 1

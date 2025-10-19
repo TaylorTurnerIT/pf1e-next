@@ -52,6 +52,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attack a creature with cosmic energy.
     value: >-
       <p>You fling a ray of deadly cosmic energy at the target creature. If you
       succeed at a ranged touch attack with the ray, the target takes 1d6 points

@@ -31,6 +31,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Hold breath without negative effects
     value: >-
       <p>This spell allows affected creatures to hold their breath freely
       without negative effects or risk of suffocation. Divide the duration

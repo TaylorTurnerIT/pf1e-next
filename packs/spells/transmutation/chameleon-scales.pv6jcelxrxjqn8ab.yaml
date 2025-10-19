@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change the color of your skin to something else.
     value: >-
       <p>You temporarily alter the color of your skin, hide, or scales to
       another option legal for your race. You take no penalty for using Disguise

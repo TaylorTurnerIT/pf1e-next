@@ -160,6 +160,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Turn coins into deadly projectiles.
     value: >-
       <p>You turn up to three coins into deadly projectiles that gain the
       velocity of a bullet when thrown. The coins retain their normal appearance

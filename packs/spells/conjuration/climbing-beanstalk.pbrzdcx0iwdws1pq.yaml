@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a beanstalk that is easy to climb.
     value: >-
       <p>You cause a thick, sturdy beanstalk to sprout from the ground and grow
       upward to a height of 10 feet + 5 feet per 2 caster levels. The growing

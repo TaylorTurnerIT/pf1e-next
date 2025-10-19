@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant bonuses and temporary hit points that spread from creature to
+      creature.
     value: >-
       <p>The target gains a +2 morale bonus on attack rolls and weapon damage
       rolls, 1d6 temporary hit points, and a +4 morale bonus on saving throws

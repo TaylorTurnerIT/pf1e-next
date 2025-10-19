@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Reduce the targets move speeds, increased effect with creatures vulnerable
+      to cold iron
     value: >-
       <p>Cold iron shackles materialize around the target's limbs, reducing each
       of the target's movement speeds by half. Any flying target has its

@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d6/level cold damage.
     value: >-
       <p><i>Cone of cold</i> creates an area of extreme cold, originating at
       your hand and extending outward in a cone. It drains heat, dealing 1d6

@@ -60,6 +60,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Burst deals 1d6 acid/level and lingers.
     value: >-
       <p>Acid erupts from your space in all directions, causing 1d6 points of
       damage per caster level (maximum 20d6) to creatures and unattended objects

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Surround yourself with an aura of nothingness.
     value: >-
       <p>This spell surrounds you with an aura of nothingness that channels the
       mysterious energies of the Dark Tapestry. Creatures adjacent to you when

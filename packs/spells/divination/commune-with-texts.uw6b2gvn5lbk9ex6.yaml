@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Quckly search though a collection of texts to find the right information
     value: >-
       <p>You quickly absorb the knowledge in the target, which can be any
       assortment of books, scrolls, or other texts. During the spell's duration,

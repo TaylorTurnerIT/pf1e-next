@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Steal a creature's face
     value: >-
       <p>You steal the target's face, transforming yourself into a flawless
       imitation of it. All of the target's facial features, vocal cues, and

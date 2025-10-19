@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause two creatures to automatically fail to confirm critical hits
     value: >-
       <p>The randomness of critical hits has long vexed certain duelists in the
       Aldori school who consider luck to be an unwelcome addition to duels,

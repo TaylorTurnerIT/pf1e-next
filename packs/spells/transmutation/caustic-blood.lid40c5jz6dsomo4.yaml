@@ -68,6 +68,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue your blood with corrosive acid, damaging those who wound you.
     value: >-
       <p>You imbue your blood with corrosive acid. Any time you take piercing or
       slashing damage, a spray of acidic blood spurts from your body in the

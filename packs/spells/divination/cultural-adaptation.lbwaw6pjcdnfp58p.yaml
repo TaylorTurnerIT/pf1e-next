@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Adapt to fit the local cultural
     value: >-
       <p>When casting this spell, you must concentrate on a culture or
       subculture to which you wish to adapt. If you speak the native language of

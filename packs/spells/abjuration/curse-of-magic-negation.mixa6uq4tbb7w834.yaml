@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains the negated spellblight.
     value: >-
       <p>You disrupt the target creature's ability to draw upon magical
       energies. For the duration of the spell, it gains the negated spellblight

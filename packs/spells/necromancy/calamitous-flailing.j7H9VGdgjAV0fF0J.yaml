@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause the target’s attacks to gain a miss chance.
     value: >-
       <p>You cause the victim's attacks to careen wildly, endangering itself and
       those around it. Your target gains a 25% miss chance on all attack rolls.

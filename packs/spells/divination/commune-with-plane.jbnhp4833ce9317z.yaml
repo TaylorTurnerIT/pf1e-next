@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn about local planar terrain
     value: >-
       <p>You become one with the plane around you, attaining knowledge of the
       surrounding territory. You instantly gain knowledge of as many as three

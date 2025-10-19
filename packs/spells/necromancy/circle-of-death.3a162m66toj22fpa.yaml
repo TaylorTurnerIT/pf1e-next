@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Kills 1d4/level HD of creatures.
     value: >-
       <p><i>Circle of Death</i> snuffs out the life force of living creatures,
       killing them instantly. The spell slays 1d4 HD worth of living creatures

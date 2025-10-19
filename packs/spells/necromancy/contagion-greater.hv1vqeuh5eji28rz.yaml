@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infect a subject with a magical disease.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.ppeb97nxg1rmdpme]{contagion}, except the

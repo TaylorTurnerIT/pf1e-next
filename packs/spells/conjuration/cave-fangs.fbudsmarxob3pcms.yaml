@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a trap from stalactites and stalagmites
     value: >-
       <p>You create a magical trap in the area that causes deadly stalactites or
       stalagmites to lurch out of the floor or ceiling of a stone surface to

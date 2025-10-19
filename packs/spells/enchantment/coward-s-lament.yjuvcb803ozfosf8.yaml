@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: If subject doesn't attack you it receives a penalty.
     value: >-
       <p>You compel an opponent to face you in combat, or suffer for its
       cowardice. Each round that the target fails to attack you in melee, it

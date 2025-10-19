@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants allies a teamwork feat.
     value: >-
       <p>Choose a single teamwork feat that you possess. You forge a link with
       your allies, allowing them to gain the benefits of the chosen feat even if

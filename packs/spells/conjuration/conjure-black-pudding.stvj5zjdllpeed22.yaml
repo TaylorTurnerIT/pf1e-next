@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a black pudding.
     value: >-
       <p>You summon a black pudding (<i>Bestiary</i> 35) that immediately
       attacks creatures near it. You have no control over the creature, and it

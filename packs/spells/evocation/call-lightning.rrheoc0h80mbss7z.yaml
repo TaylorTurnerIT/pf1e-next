@@ -74,6 +74,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Calls down lightning bolts (3d6 per bolt) from sky.
     value: >-
       <p>Immediately upon completion of the spell, and once per round
       thereafter, you may call down a 5-foot-wide, 30-foot-long, vertical bolt

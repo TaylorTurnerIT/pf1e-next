@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Nauseates target.
     value: >-
       <p>You fill your target's mind with a blaring cacophony of discordant
       sounds, making it hard for the target to act and concentrate.</p><p>The

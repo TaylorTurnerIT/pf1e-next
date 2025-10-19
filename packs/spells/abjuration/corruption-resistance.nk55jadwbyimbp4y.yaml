@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protects creature against damage from alignment-based attacks.
     value: >-
       <p>You grant the touched creature limited protection from magical effects
       that inflict damage based on the target creature's alignment, such as

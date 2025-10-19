@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants DR 5/Adamantine
     value: >-
       <p>The target's skin becomes as thick and tough as clay, granting the
       target DR 5/adamantine. Once the spell has prevented a total of 5 points

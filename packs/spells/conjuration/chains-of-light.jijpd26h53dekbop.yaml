@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Hold a creature immobile with glowing chains with the added benefit of
+      preventing the use of any extradimension travel.
     value: >-
       <p>A creature targeted by this spell is held immobile by glowing golden
       chains composed of pure light. The creature is paralyzed and held in

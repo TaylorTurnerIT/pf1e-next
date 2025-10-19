@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse a creature with a chance of instant and unexpected death.
     value: >-
       <p>You curse one living creature with a chance of instant and unexpected
       death. When you cast this spell, your hand seethes with eerie gray fire.

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force bands protect against crushing.
     value: >-
       <p>Invisible bands of force encircle vital areas of the target. The bands
       resist crushing forces and impacts without interfering with movement. The

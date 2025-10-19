@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a sickly version of dancing lights.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]{dancing lights}, except

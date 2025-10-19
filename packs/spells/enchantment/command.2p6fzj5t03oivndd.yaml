@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: One subject obeys selected command for 1 round.
     value: >-
       <p>You give the subject a single command, which it obeys to the best of
       its ability at its earliest opportunity. You may select from the following

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a swarm of wasps to ward and area
     value: >-
       <p>You summon a wasp swarm (<i>Pathfinder RPG Bestiary</i> 275) that
       builds a 10-foot-by-10-foot nest in the place you designate-typically

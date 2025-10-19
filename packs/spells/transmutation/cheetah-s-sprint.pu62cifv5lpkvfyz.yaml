@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Sprint or charge with amazing speed.
     value: >-
       <p>A wild surge of energy courses through your body and propels you into a
       sprint. If you take a charge or run action before the end of your turn,

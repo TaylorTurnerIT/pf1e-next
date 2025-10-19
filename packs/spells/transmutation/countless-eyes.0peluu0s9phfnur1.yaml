@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Extra eyes give all-around vision.
     value: >-
       <p>The target sprouts extra eyes all over its body, including on the back
       of its head. It gains all-around vision (<i>Bestiary 2</i> 294) and cannot

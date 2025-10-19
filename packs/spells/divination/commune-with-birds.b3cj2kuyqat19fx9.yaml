@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ask a question to all birds within a mile of your location.
     value: >-
       <p>You utter a question in the form of a low-pitched bird call that can be
       heard up to a mile away, and can understand the responses given by birds

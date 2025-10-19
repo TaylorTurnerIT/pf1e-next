@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Animate the target undead’s organs to lead you to its most recent
+      controller or cause of undeath.
     value: >-
       <p>You animate one of the target's fetid organs so that it leads you to
       the undead creature's most recent controller or the cause of the

@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Bestow a curse that is difficult to remove without fulfilling the
+      condition.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.lsboosfk26m0ycqv]{bestow curse}, except

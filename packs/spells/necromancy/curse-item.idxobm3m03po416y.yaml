@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an object to make it flawed and prone to failure.
     value: >-
       <p>The object becomes flawed and prone to failure. The effects of this
       spell depend on the nature of the object. <i>Magic Item</i>: The item

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Draw a recently dead creature's soul into a gem.
     value: >-
       <p>You draw forth the ebbing life force of a dying creature or one that
       has died in the past round, focusing it through a crystal lens focus to

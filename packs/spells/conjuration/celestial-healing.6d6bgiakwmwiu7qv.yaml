@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant fast healing 1 for 1 round/2 levels.
     value: >-
       <p>You anoint a wounded creature with the blood of an outsider with the
       good subtype (such as an angel) or holy water, giving it fast healing 1.

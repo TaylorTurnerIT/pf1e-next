@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As chain lightning but with fire damage, albeit at a shorter range.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.6vfauefzzmwl4az7]{chain lightning},

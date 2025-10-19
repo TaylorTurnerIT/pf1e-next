@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn about terrain for 1 mile/level.
     value: >-
       <p>You become one with nature, attaining knowledge of the surrounding
       territory. You instantly gain knowledge of as many as three facts from

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature catches fire the next time it sleeps for an hour.
     value: >-
       <p>You place a curse upon the target that triggers 1 hour after the next
       time it falls asleep. When the curse is triggered, the creature bursts

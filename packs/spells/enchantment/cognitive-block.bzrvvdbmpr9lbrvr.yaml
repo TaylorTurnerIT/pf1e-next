@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Add a thought component to all of the target’s spells.
     value: >-
       <p>You create a mental block in the target's mind, impeding the flow of
       his mental spellcasting process and forcing him to incorporate a thought

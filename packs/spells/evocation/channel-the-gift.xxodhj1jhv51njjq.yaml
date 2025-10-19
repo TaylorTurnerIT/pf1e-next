@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fuel a target’s spellcasting, spontaneously cast spells without expending
+      the slot.
     value: >-
       <p>You channel your magical power to fuel the target's
       spellcasting.</p><p>The next spell the target casts of 3rd level or lower

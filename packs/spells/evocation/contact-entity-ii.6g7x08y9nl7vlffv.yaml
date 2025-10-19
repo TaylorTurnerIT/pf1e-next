@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ask more powerful entities to find and converse with you
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.gl524v9qd5jji2ex]{contact entity I},

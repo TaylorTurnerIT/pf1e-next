@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As create mindscape, but affecting more creatures, having a longer
+      duration, and allowing magic alteration.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.nn4gjuby3uovsv78]{create mindscape}, except it

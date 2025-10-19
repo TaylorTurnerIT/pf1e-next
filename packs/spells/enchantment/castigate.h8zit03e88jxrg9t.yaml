@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Causes target to be shaken and cower.
     value: >-
       <p>You compel the target to beg for forgiveness. On a failed save, the
       target cowers with fear. On a successful save, it is shaken for 1 round.

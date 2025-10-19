@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon your construct to you.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.o6vh3lrmi1hsdzmm]{instant summons},

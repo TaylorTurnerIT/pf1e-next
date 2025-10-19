@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Kills 3 HD or less; 4–6 HD save or die, 6+ HD take Con damage.
     value: >-
       <p>This spell generates a bank of fog, similar to a <em>fog cloud</em>,
       except that its vapors are yellowish green and poisonous. These vapors

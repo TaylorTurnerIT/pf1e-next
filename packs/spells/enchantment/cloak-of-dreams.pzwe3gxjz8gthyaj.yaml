@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Causes living creatures within 5 ft. to fall asleep.
     value: >-
       <p>You are surrounded by a soporific aroma that causes living creatures
       that begin their turn or end their movement within 5 feet of you to fall

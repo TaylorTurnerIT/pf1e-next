@@ -31,6 +31,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As command, but affects one subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]{command}, except that up to

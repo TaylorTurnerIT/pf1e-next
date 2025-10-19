@@ -27,6 +27,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Assume the appearance of a large cloud.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.mqdoexj35atgqafn]{gaseous form}, except

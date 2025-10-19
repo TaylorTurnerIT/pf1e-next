@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Clear out vegetation from a small area.
     value: >-
       <p>Trees, shrubs, and other thick vegetation move out of the spell's area.
       The affected area is cleared of all vegetation thick enough to provide

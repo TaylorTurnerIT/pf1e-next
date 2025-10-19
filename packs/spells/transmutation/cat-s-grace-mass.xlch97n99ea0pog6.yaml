@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As cat's grace, affects 1 subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ns8jbp0ilbvbvuif]{cat's grace}, except

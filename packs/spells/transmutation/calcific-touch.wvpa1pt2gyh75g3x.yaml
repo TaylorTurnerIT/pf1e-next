@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch attack slows target, 1d4 Dex damage.
     value: >-
       <p>Your touch progressively transmutes the substance of creatures you
       touch into stone. Once per round, you may deliver a touch attack that

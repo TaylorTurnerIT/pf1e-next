@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deity answers one yes-or-no question/level.
     value: >-
       <p>You contact your deity--or agents thereof--and ask questions that can
       be answered by a simple yes or no. (A cleric of no particular deity

@@ -142,6 +142,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a spiked falling block above the heads of your enemies.
     value: >-
       <p>You conjure a large metal cube covered in sharp spikes. If you conjure
       the block so that it appears in midair, it immediately plummets downward

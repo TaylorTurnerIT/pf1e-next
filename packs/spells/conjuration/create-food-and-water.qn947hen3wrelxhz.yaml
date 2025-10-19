@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Feeds three humans (or one horse)/level.
     value: >-
       <p>The food that this spell creates is simple fare of your choice--highly
       nourishing, if rather bland. Food so created decays and becomes inedible

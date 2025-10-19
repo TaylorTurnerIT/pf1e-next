@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a fine carriage.
     value: >-
       <p>You create a fine wooden carriage with whatever cosmetic embellishments
       you desire. It is well constructed, although not exceptionally

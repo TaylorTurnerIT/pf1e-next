@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon an ally's weapon from a distance.
     value: >-
       <p>This spell first rose to prominence among the elves of Kyonin in the
       war to retake their ancestral land from the demon lord Treerazer and his

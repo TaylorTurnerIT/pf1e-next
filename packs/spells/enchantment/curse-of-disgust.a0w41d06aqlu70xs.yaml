@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is sickened while viewing trigger.
     value: >-
       <p>You place a curse upon a creature, causing it to avoid the sight of a
       specific trigger, which is a kind of creature, object, or condition

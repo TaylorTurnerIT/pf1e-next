@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create handholds out of earth, plaster, stone, or wood.
     value: >-
       <p>You create a path of handholds on earthen, plaster, stone, or wooden
       walls (not on walls made of metal or other, harder materials). The

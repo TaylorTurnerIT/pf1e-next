@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a shelter around a campfire.
     value: >-
       <p>You can create a barrier around a fire of at least campfire size that
       shelters everyone inside so long as the fire continues to burn. The

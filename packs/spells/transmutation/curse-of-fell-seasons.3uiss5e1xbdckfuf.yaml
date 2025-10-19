@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an area's weather
     value: >-
       <p>By touching the ground, you drastically change the weather in the area,
       as the unseasonable weather curse (see page 145). The focus merges into

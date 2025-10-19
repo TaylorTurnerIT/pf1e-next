@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Duplicate a drug’s effects on others.
     value: >-
       <p>While under the effects of a drug, you can duplicate those effects in
       others. You can touch another creature once per round (this requires a

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compel a creature to aid others rather than use violence.
     value: >-
       <p>This spell makes a creature more charitable, compelling it to aid
       others rather than use violence. An affected creature practices nonviolent

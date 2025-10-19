@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a creautre into a mask, which can be used to take on its appearence
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.6rs8aoks1cqkr6o5]{claim identity}, except it

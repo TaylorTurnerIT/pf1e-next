@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Set the condition for triggering a target’s readied standard, move, or
+      swift action.
     value: >-
       <p>The target gains an extra action that becomes available when a
       condition that you dictate is met. At the time of casting, you dictate the

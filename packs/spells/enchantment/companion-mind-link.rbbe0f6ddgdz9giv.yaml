@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You can talk with your animal companion, and can handle it with
+      supernatural ease.
     value: >-
       <p>The link between you and your animal companion becomes stronger. As
       long as you are within line of sight of your animal companion, you can

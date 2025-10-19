@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an area with three mild hazards
     value: >-
       <p>By touching the ground, you curse the land with three unnatural
       hazards, as the minor perilous demesne curse (see page 145). Though this

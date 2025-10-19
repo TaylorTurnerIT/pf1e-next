@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects behave oddly for 1 round/level.
     value: >-
       <p>This spell causes confusion in the targets, making them unable to
       determine their actions. Roll on the following table at the start of each

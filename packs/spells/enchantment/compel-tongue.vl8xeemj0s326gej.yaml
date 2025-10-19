@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As share language, but target can only speak and write in the language
+      imparted.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.etskn140auk6cjj2]{share language},

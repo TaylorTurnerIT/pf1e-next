@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compel targets to commit criminal actions.
     value: >-
       <p>You instill overwhelming avarice in the targets and impel them toward a
       wild spree of larceny. Creatures affected by a crime wave must roll

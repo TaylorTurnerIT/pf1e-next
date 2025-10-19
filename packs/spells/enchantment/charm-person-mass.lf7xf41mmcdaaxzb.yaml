@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As charm person, but affects multiple creatures within 30 ft.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.tjog6bufg5b08lvq]{charm person}, except

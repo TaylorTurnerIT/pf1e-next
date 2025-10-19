@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Teleport a familiar or spirit animal to your side from miles away when it
+      is injured
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.uuatu68e7gkxnfbi]{callback}, except as noted

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Causes a creature to become dehydrated.
     value: >-
       <p>You curse the target with a thirst no drink can quench. On a failed
       saving throw, the target begins to dehydrate (see page 444 of the <i>Core

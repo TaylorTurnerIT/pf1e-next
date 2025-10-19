@@ -24,6 +24,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Provide another spell whose effects reverse if the target breaks a
+      restriction.
     value: >-
       <p>You must cast this spell immediately before casting another spell on
       the same creature, eliciting a promise or warning against a behavior and

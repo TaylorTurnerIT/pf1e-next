@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target a creature with a curse that impacts its ability to fly.
     value: >-
       <p>You invest a target with cursed elemental energy, making the open skies
       anathema to it. If the affected creature ever tries to fly more than 5

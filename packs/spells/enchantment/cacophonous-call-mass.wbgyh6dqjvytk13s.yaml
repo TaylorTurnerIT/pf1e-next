@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Nauseates multiple targets.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.p222zrbf0ynwblzd]{cacophonous call},

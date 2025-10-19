@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As chameleon stride, but affecting all nearby creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.16j7zppo8x5wj7ve]{chameleon stride}

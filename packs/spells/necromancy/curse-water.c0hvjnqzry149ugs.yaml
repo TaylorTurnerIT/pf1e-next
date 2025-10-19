@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes unholy water.
     value: >-
       <p>This spell imbues a flask (1 pint) of water with negative energy,
       turning it into unholy water (see Equipment). Unholy water damages good

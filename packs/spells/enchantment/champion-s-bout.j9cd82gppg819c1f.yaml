@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent others from interfering in a duel.
     value: >-
       <p>You allow two chosen champions to fight without interference. The two
       creatures must be willing in order for the spell to work. After you cast

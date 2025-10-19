@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use the Path of Numbers to boost your combat preparedness.
     value: >-
       <p>You are able to use the Path of Numbers to substantially boost your
       combat preparedness, but your foresight comes at a price.</p><p>Roll 3d8

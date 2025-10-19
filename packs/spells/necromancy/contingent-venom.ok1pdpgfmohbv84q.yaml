@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As languid venom, but with a triggering condition.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.1rt2lg6tt2kms0z0]{languid venom}, but you

@@ -24,6 +24,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      +5 bonus to convince a target to do what you want or get in trouble with
+      their superiors.
     value: >-
       <p>You gain a +5 bonus on Bluff, Diplomacy, and Intimidate checks to
       convince a listener that they will get in trouble with their superiors or

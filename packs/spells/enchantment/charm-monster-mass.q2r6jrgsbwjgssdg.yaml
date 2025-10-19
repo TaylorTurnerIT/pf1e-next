@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As charm monster, but all within 30 ft.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.smbkd2yobhshbpqf]{charm monster}, except

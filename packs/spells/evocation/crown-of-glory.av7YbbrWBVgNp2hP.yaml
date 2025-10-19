@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance your charisma and uses suggestions against all those around you.
     value: >-
       <p>You gain a +4 enhancement bonus to Charisma. All creatures with fewer
       than 8 HD are compelled to stop and pay attention to you. Any such

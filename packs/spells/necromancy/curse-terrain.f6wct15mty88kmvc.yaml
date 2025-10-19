@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an area with four hazards
     value: >-
       <p>By touching the ground, you curse the land with four unnatural hazards.
       This functions as

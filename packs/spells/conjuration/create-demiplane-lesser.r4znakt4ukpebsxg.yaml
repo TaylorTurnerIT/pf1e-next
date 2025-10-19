@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create your own demiplane.
     value: >-
       <p>You create a small, finite demiplane. You must be on the Astral or
       Ethereal Plane or on a plane that has access to one of those planes (such

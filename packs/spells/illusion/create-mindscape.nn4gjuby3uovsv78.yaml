@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Form an immersive mindscape.
     value: >-
       <p>You create an immersive mindscape (see page 235) that the minds of both
       you and another creature enter together. You choose whether the mindscape

@@ -48,6 +48,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue an object with an acidic protective ward.
     value: >-
       <p>You imbue a single object with an acidic protective ward. Any creature
       other than you that touches the object takes 1d6 points of acid damage per

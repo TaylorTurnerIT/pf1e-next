@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a target’s defensive instincts.
     value: >-
       <p>You imbue the target with a compulsion to avoid threats, enhancing its
       defensive instincts. So long as the affected creature  does not move

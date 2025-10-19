@@ -86,6 +86,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Large hand provides cover, pushes, or attacks your foes.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.wu4y1ilg6iq28cr6]{interposing hand},

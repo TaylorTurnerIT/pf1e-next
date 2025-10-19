@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to help injured ally.
     value: >-
       <p>At the sight of an injured ally, the target immediately disengages from
       its current course of action and rushes to provide aid. If the target

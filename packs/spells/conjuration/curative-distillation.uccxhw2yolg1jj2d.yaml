@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance an healing remady
     value: >-
       <p>You concentrate the healing potential of the material component so that
       it's exceptionally potent and restorative. This spell restores a number of

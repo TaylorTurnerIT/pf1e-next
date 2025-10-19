@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As celestial healing, except target gains a stronger aura and fast healing
+      4 instead of 1.
     value: >-
       <p>As per @UUID[Compendium.pf1.spells.6d6bgiakwmwiu7qv]{celestial
       healing}, except the target gains fast healing 4 and the target radiates

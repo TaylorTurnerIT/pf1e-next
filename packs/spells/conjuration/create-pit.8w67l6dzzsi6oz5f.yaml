@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates an extradimensional pit.
     value: >-
       <p>You create a 10-foot-by-10-foot extradimensional hole with a depth of
       10 feet per two caster levels (maximum 30 feet).</p><p>You must create the

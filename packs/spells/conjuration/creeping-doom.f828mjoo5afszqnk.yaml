@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swarms of centipedes attack at your command.
     value: >-
       <p>This spell summons four massive swarms of biting and stinging insects.
       These swarms appear adjacent to one another, but can be directed to move

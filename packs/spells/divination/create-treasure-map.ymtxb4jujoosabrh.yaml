@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates treasure map out of a creature's corpse.
     value: >-
       <p>You can take a piece from a dead creature's body and use it to create a
       map that reveals the locations of any valuables that creature knew about

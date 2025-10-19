@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes a permanent, heatless light.
     value: >-
       <p>A flame, equivalent in brightness to a torch, springs forth from an
       object that you touch. The effect looks like a regular flame, but it

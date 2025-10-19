@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Postpone hostile action by a haunt or incorporeal undead.
     value: >-
       <p>This spell temporarily calms agitated haunts and incorporeal undead
       such as ghosts. You have no control over the affected creatures, but

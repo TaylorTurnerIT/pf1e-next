@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Sense whenever your companion is wounded and call out to it in a time of
+      need.
     value: >-
       <p>You create a life link between yourself and the target.</p><p>You sense
       whenever the target is wounded and are made immediately aware if the

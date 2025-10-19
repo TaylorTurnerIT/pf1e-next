@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to steal valuable objects
     value: >-
       <p>You curse the target with insatiable greed, causing it to attempt to
       steal any item worth 100 gp or more that it can see, each time it enters a

@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Performance deals 2d6 piercing damage.
     value: >-
       <p>During your bardic performance, you can strike a chord whose notes
       transform into a shower of razor sharp, crystalline shards. The shards

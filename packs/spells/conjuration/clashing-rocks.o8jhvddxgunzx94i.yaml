@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 20d6 damage to target creature.
     value: >-
       <p>You create two Colossal-sized masses of rock, dirt, and stone and slam
       them together against a single creature between them. The <i>clashing

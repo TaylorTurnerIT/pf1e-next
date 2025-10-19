@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Calms 2d4 + level HD of animals.
     value: >-
       <p>This spell soothes and quiets animals, rendering them docile and
       harmless. Only ordinary animals (those with Intelligence scores of 1 or 2)

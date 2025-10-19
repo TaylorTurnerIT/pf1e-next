@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make the spirit of one creature manifest.
     value: >-
       <p>You attempt to cause the spirit of a specific individual to manifest
       from its final resting place. You must request the spirit's presence by

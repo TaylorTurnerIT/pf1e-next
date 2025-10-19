@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infects subject with chosen disease.
     value: >-
       <p>The subject contracts one of the following diseases: blinding sickness,
       bubonic plague, cackle fever, filth fever, leprosy, mindfire, red ache,

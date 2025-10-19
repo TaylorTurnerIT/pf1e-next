@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent target from speaking the truth.
     value: >-
       <p>The target becomes unable to speak the truth. Lies the target speaks
       don't need to be convincing, nor do they even need to be consistent, but

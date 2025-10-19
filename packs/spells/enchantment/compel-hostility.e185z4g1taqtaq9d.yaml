@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compels opponents to attack you instead of your allies.
     value: >-
       <p>Whenever a creature you can see that threatens you makes an attack
       against one of your allies, as an immediate action, you can compel that

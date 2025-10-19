@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create shadows, wraiths, spectres, or devourers.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]{create undead}, except that

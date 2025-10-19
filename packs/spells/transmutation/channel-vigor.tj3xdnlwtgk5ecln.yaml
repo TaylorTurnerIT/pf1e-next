@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Focus your energy into a specific part of your body, giving you various
+      enhancements.
     value: >-
       <p>You focus the energy of your mind, body, and spirit into a specific
       part of your being, granting yourself an exceptional ability to perform

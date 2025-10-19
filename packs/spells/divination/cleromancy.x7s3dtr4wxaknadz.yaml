@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use rolled dice to grant luck bonuses to future spells.
     value: >-
       <p><i>Cleromancy</i> involves casting bones and interpreting the results.
       Those able to arrive at the proper interpretation are granted knowledge of

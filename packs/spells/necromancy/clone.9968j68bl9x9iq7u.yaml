@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Duplicate awakens when original dies.
     value: >-
       <p>This spell makes an inert duplicate of a creature. If the original
       individual has been slain, its soul immediately transfers to the clone,

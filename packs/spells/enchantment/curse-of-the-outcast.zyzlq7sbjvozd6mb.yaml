@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse someone to rub people the wrong way.
     value: >-
       <p>Everything about the target seems off-putting and grating, and everyone
       he meets is compelled to see the worst in him.  Whenever the target

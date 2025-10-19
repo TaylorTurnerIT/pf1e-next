@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an area with eternal night
     value: >-
       <p>By touching the ground, you curse an area to remain in bleak darkness,
       as the endless night curse (see page 143). The focus merges into the

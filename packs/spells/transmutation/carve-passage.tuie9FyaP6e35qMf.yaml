@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Excavate and move snow, earth, dust, and loose/packed rocks or ice chunks.
     value: >-
       <p>You can excavate and move an amount of snow, earth, dust, sand, and
       loose or packed rocks or ice chunks (each no more than 5 feet in diameter)

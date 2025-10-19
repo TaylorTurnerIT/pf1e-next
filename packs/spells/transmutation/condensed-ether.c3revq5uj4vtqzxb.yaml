@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creates a planar conjunction that slows movement, penalizes AC and Reflex
+      saves, and imposes a miss chance on ranged attacks.
     value: >-
       <p>You condense the substance of the Ethereal Plane as it interpenetrates
       the Material Plane. This thickened planar conjunction slows movement

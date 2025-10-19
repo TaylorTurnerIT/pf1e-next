@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cast a suggestion that gets passed on to secondary targets
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.zqj5qzyl46af27v0]{suggestion}, except the

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Eviscerate a target, creating an advanced mummy from its life essence.
     value: >-
       <p>This spell eviscerates the target, drawing forth its life essence as
       well as its internal organs. The target takes 1d6 hit points of damage per

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects take –2 on attack rolls, damage rolls, saves, and checks.
     value: >-
       <p>An invisible cone of despair causes great sadness in the subjects. Each
       affected creature takes a -2 penalty on attack rolls, saving throws,

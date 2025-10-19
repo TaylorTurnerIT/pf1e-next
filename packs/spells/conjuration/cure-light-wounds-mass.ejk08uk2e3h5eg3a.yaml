@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures 1d8 damage + 1/level, affects 1 subject/level.
     value: >-
       <p>You channel positive energy to cure 1d8 points of damage + 1 point per
       caster level (maximum +25) on each selected creature. Like other cure

@@ -25,6 +25,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Make a willing target appear to be dead.
     value: >-
       <p>You touch the target and place it into a deathlike state that persists
       for the duration. The target appears to be dead, and any creature that

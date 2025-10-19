@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Interfere with nearby teleportation effects.
     value: >-
       <p>All creatures in the area gain a +4 bonus on saving throws against
       teleportation effects. If any creature would enter or depart the area via

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an area of semi-real gore
     value: >-
       <p>By sacrificing a living creature, you create the grisly illusion of
       viscera and gore splattered about the nearby area. When the casting time

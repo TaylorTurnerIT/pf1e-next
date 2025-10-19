@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes one person your friend.
     value: >-
       <p>This charm makes a humanoid creature regard you as its trusted friend
       and ally (treat the target's attitude as friendly). If the creature is

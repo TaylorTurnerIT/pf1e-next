@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a bog mummy, ice mummy, or Osirian tomb guardian.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.c1e7f0ct04k270wy]{create undead}, except

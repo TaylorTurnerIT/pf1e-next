@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Curse a target with the inability to sell, barter, or give away any item
+      they own.
     value: >-
       <p>You curse the target with the inability to sell, barter, or give away
       any item it owns, other than ordinary currency, for as long as the spell

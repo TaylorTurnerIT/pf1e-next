@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes an animal come to you.
     value: >-
       <p>This spell calls the nearest wild animal of a particular type you
       designate (provided the animal's CR is equal to or less than your caster

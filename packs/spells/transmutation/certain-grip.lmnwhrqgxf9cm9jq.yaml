@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain a +4 competence bonus on Acrobatics and Climb checks and to CMD.
     value: >-
       <p>The subject's grip and footing become sure, granting a +4 competence
       bonus on Climb checks, on Acrobatics checks to balance, and to CMD against

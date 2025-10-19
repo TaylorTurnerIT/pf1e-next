@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protection from the River Styx.
     value: >-
       <p>The target of this spell gains immunity to the harmful effects of
       touching or drinking from the River Styx and a +4 profane bonus on saves

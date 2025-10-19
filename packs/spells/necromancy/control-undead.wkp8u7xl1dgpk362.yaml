@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Undead don't attack you while under your command.
     value: >-
       <p>This spell enables you to control undead creatures for a short period
       of time. You command them by voice and they understand you, no matter what

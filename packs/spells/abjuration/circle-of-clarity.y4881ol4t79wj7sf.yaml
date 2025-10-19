@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Emanation hampers illusions and stealth.
     value: >-
       <p>You create a magical emanation that interferes with all figments and
       glamers within it, giving creatures a +4 bonus on saving throws to

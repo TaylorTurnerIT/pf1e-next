@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your staff becomes a treant on command.
     value: >-
       <p>You change a specially prepared quarterstaff into a Huge treant-like
       creature (see the <i>Pathfinder RPG</i> Bestiary), about 24 feet

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Direct a summoned monster as if you had summoned it.
     value: >-
       <p>You seize control of a summoned creature by disrupting the bond between
       it and the caster who summoned it. If the creature fails its save, you may

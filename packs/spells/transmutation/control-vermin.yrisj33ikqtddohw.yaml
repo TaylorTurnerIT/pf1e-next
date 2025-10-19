@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Control a number of vermin for you and your allies to ride.
     value: >-
       <p>You and a number of allies less than or equal to your caster level
       designated upon casting can use Handle Animal and Ride checks to influence

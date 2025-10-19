@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch attack deals 1d4 acid/level.
     value: >-
       <p>Your successful melee touch attack deals 1d4 points of acid damage per
       caster level (maximum 5d4).</p>

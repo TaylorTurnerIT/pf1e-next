@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Raises or lowers bodies of water.
     value: >-
       <p>This spell has two different applications, both of which control water
       in different ways. The first version of this spell causes water in the

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse an area with six dangerous hazards
     value: >-
       <p>By touching the ground, you curse the land with six unnatural hazards.
       This functions as @UUID[Compendium.pf1.spells.ug4qh4cuh5f9ralf]{lesser

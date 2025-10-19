@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a screen of wind around you.
     value: >-
       <p>You shroud a creature in a whirling screen of strong, howling wind. The
       subject is never checked or blown away by strong winds of windstorm or

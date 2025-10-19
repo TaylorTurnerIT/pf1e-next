@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Calms creatures, negating emotion effects.
     value: >-
       <p>This spell calms agitated creatures. You have no control over the
       affected creatures, but <i>calm emotions</i> can stop raging creatures
