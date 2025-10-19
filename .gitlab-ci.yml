@@ -1,4 +1,4 @@
-image: node
+image: node:alpine
 
 variables:
   # Name of the package; the build directory will be renamed to this, so the name should be free
