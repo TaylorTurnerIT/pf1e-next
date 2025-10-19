@@ -26,6 +26,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Shroud your unconscious self in a cocoon on the Ethereal Plane.
     value: >-
       <p>You place yourself into a cataleptic meditative state and shunt
       yourself to the Ethereal Plane, where your body is cocooned within a

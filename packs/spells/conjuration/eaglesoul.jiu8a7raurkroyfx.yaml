@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse yourself with power from a good-aligned outsider.
     value: >-
       <p>As the Inner Sea's bravest men and women answered the call of what
       became the Second Mendevian Crusade, constructing the <i>wardstones</i>

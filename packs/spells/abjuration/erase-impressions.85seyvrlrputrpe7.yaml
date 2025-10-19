@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Erase psychic impressions from an object.
     value: >-
       <p>You banish psychic impressions from the object touched, rendering it
       devoid of recent history. You choose how much time to erase, up to a

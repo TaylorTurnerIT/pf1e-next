@@ -25,6 +25,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Your claws, unarmed strikes, and touch spells affect ethereal creatures.
     value: >-
       <p>Your hands reach simultaneously into the Ethereal and Material planes,
       allowing you to deal normal damage with claws, unarmed strikes, and touch

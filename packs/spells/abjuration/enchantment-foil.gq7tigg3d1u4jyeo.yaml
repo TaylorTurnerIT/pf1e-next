@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Trick opponents who try to cast enchantments on you.
     value: >-
       <p>You gain a +4 bonus on saving throws against enchantment effects. If
       you succeed at a save against an enchantment effect, you identify the

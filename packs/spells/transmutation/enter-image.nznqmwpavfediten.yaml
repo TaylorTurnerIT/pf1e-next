@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfers your consciousness to an object bearing your likeness.
     value: >-
       <p>You gain a dim impression of the activities around any object bearing
       your face or form and can also project your consciousness into one such

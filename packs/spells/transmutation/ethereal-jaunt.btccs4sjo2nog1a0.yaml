@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You become ethereal for 1 round/level.
     value: >-
       <p>You become ethereal, along with your equipment. For the duration of the
       spell, you are in the Ethereal Plane, which overlaps the Material Plane.

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 to Cha for 1 min./level.
     value: >-
       <p>The transmuted creature becomes more poised, articulate, and personally
       forceful. The spell grants a +4 enhancement bonus to Charisma, adding the

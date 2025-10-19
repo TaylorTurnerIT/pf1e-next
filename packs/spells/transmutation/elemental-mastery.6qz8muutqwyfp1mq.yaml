@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain mastery over your elemental essence, granting bonus movement and
+      attack.
     value: >-
       <p>You gain mastery over the element matching the elemental essence in
       your blood (fire for ifrits, earth for oreads, air for sylphs, and water

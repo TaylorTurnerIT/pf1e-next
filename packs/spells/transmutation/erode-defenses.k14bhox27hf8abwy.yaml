@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Eat away at the damage reduction and natural armor of your opponent.
     value: >-
       <p>Your spell slowly begins to eat away at the defenses of your target. If
       the target fails its saving throw, it loses 1 point from any damage

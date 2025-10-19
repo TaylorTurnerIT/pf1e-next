@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infect a subject with a highly contagious disease.
     value: >-
       <p>The target contracts one of the following diseases: blinding sickness,
       bubonic plague, cackle fever, filth fever, leprosy, mindfire, red ache,

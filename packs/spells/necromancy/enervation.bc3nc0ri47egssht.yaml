@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains 1d4 negative levels.
     value: >-
       <p>You point your finger and fire a black ray of negative energy that
       suppresses the life force of any living creature it strikes. You must make

@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A Large siege engine deals energy damage that you designate with other
+      effects depending on the type of energy you choose.
     value: >-
       <p>This spell transforms any ammunition fired by the target ranged siege
       engine into ammunition made of pure energy. When casting the spell, the

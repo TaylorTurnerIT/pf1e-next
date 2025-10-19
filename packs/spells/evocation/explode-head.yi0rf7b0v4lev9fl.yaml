@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Explode the head of a creature with 20 hp or fewer and deal damage in a
+      10-ft. radius around it.
     value: >-
       <p>You cause incredible pressure to build in the target's head; this spell
       works only on a creature that has a head and would die from the loss of a

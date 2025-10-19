@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Entice service from a fey with 12 Hit Dice or fewer.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.fv17a5jsmapb0wcz]{lesser entice fey}, except

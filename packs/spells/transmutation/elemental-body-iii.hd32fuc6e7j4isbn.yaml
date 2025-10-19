@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Large elemental.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.yldjnorgbx4jsldz]{elemental body II},

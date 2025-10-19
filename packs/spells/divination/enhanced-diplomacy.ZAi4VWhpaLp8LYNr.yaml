@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a +2 to diplomacy or intimidate to a single subject.
     value: >-
       <p>You imbue the subject with divine diplomacy skills. The creature gets a
       +2 competence bonus on a single Diplomacy or Intimidate check. It must

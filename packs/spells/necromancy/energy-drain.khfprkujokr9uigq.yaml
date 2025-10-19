@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains 2d4 negative levels.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.bc3nc0ri47egssht]{enervation}, except

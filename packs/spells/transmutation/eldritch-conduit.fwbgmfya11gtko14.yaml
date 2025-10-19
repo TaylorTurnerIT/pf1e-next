@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a conduit with which you can cast area effect spells from.
     value: >-
       <p>Originally created by a disciple of the archwizard Nex, this spell was
       used to turn enemy soldiers in Geb's undead armies into conduits capable

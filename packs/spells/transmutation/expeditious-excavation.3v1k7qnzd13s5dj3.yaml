@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Moves 5-ft. cubes of earth.
     value: >-
       <p>You can excavate and move earth, dust, and sand up to the size of a
       5-foot cube. If you are buried, you may open a 5-foot cube around

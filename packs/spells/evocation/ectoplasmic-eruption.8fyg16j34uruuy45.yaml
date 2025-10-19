@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Deal 6d6 points of damage and entangle creatures in a 30-ft. radius, and
+      push ethereal and incorporeal creatures onto the Material Plane.
     value: >-
       <p>A cascading avalanche of pale, swirling ectoplasmic matter erupts from
       a point you select. All creatures in the area when the spell is cast take

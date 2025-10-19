@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: See enchantment spells active on creatures
     value: >-
       <p>Your irises take on a purplish tinge and you can see whether creatures
       within 60 feet of you are affected by an enchantment effect. To your eyes

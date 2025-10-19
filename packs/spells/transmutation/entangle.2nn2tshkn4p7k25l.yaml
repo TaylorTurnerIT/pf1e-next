@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Plants entangle everyone in 40-ft. radius.
     value: >-
       <p>This spell causes tall grass, weeds, and other plants to wrap around
       creatures in the area of effect or those that enter the area. Creatures

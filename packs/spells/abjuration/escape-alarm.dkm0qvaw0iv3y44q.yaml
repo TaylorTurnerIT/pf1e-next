@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As alarm, but alerts you when a creatuer leaves the area
     value: >-
       <p>You place a ward on an area that notifies you when a creature exits
       it.</p><p>This functions as

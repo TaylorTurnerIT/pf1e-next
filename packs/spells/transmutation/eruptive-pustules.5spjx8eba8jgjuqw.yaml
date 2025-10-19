@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Acid boils burst when you are attacked.
     value: >-
       <p>Your skin erupts in swollen, pus-filled bumps that burst open if you
       are struck. Any creature that strikes you with its body or a hand-held

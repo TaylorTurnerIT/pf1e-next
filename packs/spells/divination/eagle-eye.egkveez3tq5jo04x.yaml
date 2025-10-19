@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a magical sensor high above you.
     value: >-
       <p><i>Eagle eye</i> creates a magical sensor directly above you. The
       sensor can appear anywhere above you, to a maximum height equal to the

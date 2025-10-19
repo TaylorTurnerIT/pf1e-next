@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: See 60 ft. in darkness, including magical darkness.
     value: >-
       <p>You gain darkvision, the ability to see 60 feet even in total darkness,
       including that created by <i>deeper darkness</i>.</p><p>Darkvision is

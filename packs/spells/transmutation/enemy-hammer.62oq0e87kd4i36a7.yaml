@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allows you to telekinetically use a creature as a weapon.
     value: >-
       <p>You grab a creature with telekinesis and use it to batter nearby
       opponents or objects. You must target a specific creature when casting

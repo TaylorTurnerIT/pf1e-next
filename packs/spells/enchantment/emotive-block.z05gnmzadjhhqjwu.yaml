@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Add an emotion component to all of the target’s spells.
     value: >-
       <p>You create an emotional block in the target's mind, adding an emotion
       component to each spell or spell-like ability he uses. This is in addition

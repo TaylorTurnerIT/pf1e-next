@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant others a bonus against your favored enemies.
     value: >-
       <p>You forge a mental bond between yourself and the other targets, each of
       which must have an Intelligence score of 3 or higher. Choose one of your

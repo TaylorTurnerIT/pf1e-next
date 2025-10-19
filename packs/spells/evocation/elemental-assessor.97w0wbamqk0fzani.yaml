@@ -112,6 +112,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shoot a ray made up of multiple energies at your enemy.
     value: >-
       <p>Azata champions developed this spell to deal with fiends with unknown
       resistances. A ray of spiraling colors springs from your hand and streaks

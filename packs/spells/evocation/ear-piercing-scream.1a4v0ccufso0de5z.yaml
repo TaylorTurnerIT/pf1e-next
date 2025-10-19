@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deal sonic damage and daze target.
     value: >-
       <p>You unleash a powerful scream, inaudible to all but a single target.
       The target is dazed for 1 round and takes 1d6 points of sonic damage per

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target becomes panicked, sickened, and/or comatose.
     value: >-
       <p>Each round, you can target a single living creature, striking it with
       waves of power. Depending on the target's HD, this attack has as many as

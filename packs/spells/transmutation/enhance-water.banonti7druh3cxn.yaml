@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform water into an alcoholic beverage.
     value: >-
       <p>This spell transforms water into an alcoholic beverage, typically ale,
       beer, mead, or wine. The alcohol is of middling quality but perfectly

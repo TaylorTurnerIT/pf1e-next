@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Coerce a target, cloud its memory of the encounter
     value: >-
       <p>As part of casting this spell, you can attempt a single Intimidate
       skill check to make a target act friendly toward you. If you succeed, the

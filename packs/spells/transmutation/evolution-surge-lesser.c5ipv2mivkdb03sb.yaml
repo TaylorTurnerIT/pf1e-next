@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants eidolon an evolution with 2 evolution points.
     value: >-
       <p>This spell causes your eidolon to take on new
       characteristics.</p><p>You can grant the eidolon any evolution whose total

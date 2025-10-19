@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Change the energy of your spells to match an energy you were attacked
+      with.
     value: >-
       <p>You can cast this spell only when you take 10 or more points of acid,
       cold, electricity, or fire damage from a spell or spell-like ability-this

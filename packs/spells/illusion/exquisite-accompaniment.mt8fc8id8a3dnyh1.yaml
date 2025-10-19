@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instrument maintains bardic performance for you.
     value: >-
       <p>You create a phantom instrument, a glowing construct of magic in the
       form of a portable musical instrument of your choice. The instrument

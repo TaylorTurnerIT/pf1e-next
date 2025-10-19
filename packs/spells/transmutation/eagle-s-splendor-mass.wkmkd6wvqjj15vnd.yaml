@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As eagle's splendor, affects 1 subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},

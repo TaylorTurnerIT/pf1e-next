@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fog obscures vision and fascinates living creatures.
     value: >-
       <p>You create a bank of fog similar to that created by <i>fog cloud</i>
       except its vapors are intoxicating. Living creatures in the cloud become

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ward yourself against thought detection and memory alteration.
     value: >-
       <p>You become warded against the mental prying of others, including the
       effects of divination spells such as <i>detect thoughts</i> and <i>seek

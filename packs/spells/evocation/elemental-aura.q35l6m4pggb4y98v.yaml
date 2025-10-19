@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates an aura of energy around you.
     value: >-
       <p>This spell forms an aura of energy around you, damaging all those that
       come near you. Choose an energy type: acid, cold, electricity, or fire.

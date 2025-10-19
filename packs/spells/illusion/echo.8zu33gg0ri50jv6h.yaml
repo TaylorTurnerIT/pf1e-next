@@ -32,6 +32,7 @@ system:
     focus: true
     somatic: true
   description:
+    summary: Cause a sound to repeat itself
     value: >-
       <p>You cause a sound heard in the target area up to 1 round ago and
       lasting up to 1 round in duration to repeat at a regular interval. The

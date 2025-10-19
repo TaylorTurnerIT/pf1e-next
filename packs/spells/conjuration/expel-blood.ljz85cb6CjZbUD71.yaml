@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Rip out the targets blood, forming it into a fiendish water elemental with
+      blood drain
     value: >-
       <p>You animate a portion of the target's blood, causing it to force itself
       out of the victim's body and form a corrupted water elemental. The target

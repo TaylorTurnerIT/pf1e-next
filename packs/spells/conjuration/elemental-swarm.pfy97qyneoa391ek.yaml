@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summons multiple elementals.
     value: >-
       <p>This spell opens a portal to an Elemental Plane and summons elementals
       from it. A druid can choose any plane (Air, Earth, Fire, or Water); a

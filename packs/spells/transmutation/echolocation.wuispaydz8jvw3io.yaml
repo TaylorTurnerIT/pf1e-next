@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Sonic sense gives you blindsight 40 ft.
     value: >-
       <p>You can perceive the world by creating high-pitched noises and
       listening to their echoes. This gives you blindsight to a range of 40

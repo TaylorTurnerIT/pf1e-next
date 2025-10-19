@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Travel to Ethereal Plane with companions.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.btccs4sjo2nog1a0]{ethereal jaunt}, except

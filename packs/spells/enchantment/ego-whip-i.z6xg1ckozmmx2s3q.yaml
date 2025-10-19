@@ -28,6 +28,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      Cause a creature to take a –2 penalty to Int, Wis, or Cha and be staggered
+      for 1 round.
     value: >-
       <p>You can use your psychic power to overwhelm the target's ego, leaving
       the target feeling hopeless and unsure of itself. Choose Intelligence,

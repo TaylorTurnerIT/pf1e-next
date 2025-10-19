@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Entice service from a fey with 6 Hit Dice or fewer.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.c3vws58yy0pk47gs]{lesser planar ally},

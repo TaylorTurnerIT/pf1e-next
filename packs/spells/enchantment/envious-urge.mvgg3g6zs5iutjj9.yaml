@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targets steal from or disarm others.
     value: >-
       <p>You fill creatures with feelings of seething envy. Affected targets
       turn upon the nearest creature (whether an ally or enemy) and attempt to

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Empower holy water to deal more damage to the undead.
     value: >-
       <p>You empower a vial of holy water to deal additional damage to undead
       creatures. You can empower one vial of holy water at 4th level, two at 8th

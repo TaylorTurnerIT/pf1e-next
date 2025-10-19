@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes Dex and Con damage.
     value: >-
       <p>Your touch attack causes your target to become painfully malformed. Its
       limbs twist and buckle, while its body contorts uncontrollably, shifting

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Armor you wear no longer slows your speed.
     value: >-
       <p>Armor you wear no longer reduces your speed. You also reduce the
       armor's armor check penalty by 1 + 1 per five caster levels (maximum

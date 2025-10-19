@@ -29,6 +29,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Fill an area with invisible shards that slow movement and damage
+      creatures.
     value: >-
       <p>You harden interpenetrated ethereal substance into deadly
       transdimensional razors that are invisible to normal sight. Movement

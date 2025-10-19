@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns you into a Small elemental.
     value: >-
       <p>When you cast this spell, you can assume the form of a Small air,
       earth, fire, or water elemental. The abilities you gain depend upon the

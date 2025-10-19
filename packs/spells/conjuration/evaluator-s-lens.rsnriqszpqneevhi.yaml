@@ -23,6 +23,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Summon a lens of force to help protect yourself from figments/patterns or
+      identify items.
     value: >-
       <p>You summon an insubstantial lens of force 4 inches in diameter that
       hovers in front of your face. When you attempt a saving throw against a

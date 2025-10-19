@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tendril of ectoplasm grapples a creature and tethers you to it.
     value: >-
       <p>You unleash a writhing tendril of ectoplasm to grapple  or entangle a
       target creature. You must make a ranged touch attack to strike a target.

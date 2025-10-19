@@ -30,6 +30,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: As ethereal envelope, but able to affect an unwilling creature.
     value: >-
       <p>This spell is similar to
       @UUID[Compendium.pf1.spells.Item.jmtzhbgzqpboahhn]{ethereal envelope}, but

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1 humanoid creature/level doubles in size.
     value: >-
       <p>This spell functions like
       <em>@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{enlarge person}</em>,

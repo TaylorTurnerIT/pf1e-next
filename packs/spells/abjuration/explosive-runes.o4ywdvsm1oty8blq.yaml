@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 6d6 damage when read.
     value: >-
       <p>You trace mystic runes upon a book, map, scroll, or similar object
       bearing written information. The <i>explosive runes</i> detonate when

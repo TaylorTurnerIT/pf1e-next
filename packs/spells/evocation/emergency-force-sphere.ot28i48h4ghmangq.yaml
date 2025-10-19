@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Create a quick hemispherical wall of force to protect you from falling
+      debris.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.fb38vn4hm4rur6gm]{Wall of Force},
       except you create a hemispherical dome of force with hardness 20 and a

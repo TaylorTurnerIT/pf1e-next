@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Exist comfortably in hot or cold regions.
     value: >-
       <p>A creature protected by <i>endure elements</i> suffers no harm from
       being in a hot or cold environment. It can exist comfortably in conditions

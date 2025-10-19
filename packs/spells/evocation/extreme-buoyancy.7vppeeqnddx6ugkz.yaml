@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter creature's buoyancy so that it swiftly rises to the surface
     value: >-
       <p>The target's buoyancy becomes and stays swiftly rising, regardless of
       how dense the target and its gear are. Among other effects, the target

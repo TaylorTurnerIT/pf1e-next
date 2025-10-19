@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Draw forth a ghostly, animated ectoplasmic hand to do your bidding.
     value: >-
       <p>You draw forth a ghostly, animated hand through the ectoplasmic veil to
       manipulate objects, attack creatures, and deliver touch spells at a

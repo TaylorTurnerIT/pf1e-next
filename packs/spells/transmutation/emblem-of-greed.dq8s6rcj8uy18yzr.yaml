@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Transform a melee weapon into a powerful burning glaive like ones wielded
+      by the ancient Runelords.
     value: >-
       <p>You transform one melee weapon into a burning glaive similar to the
       ones wielded by the runelords of old. The target of your spell must be a

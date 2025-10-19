@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Puts you in temporary suspended animation.
     value: >-
       <p>You place yourself in a state of suspended animation, similar to
       <i>temporal stasis</i>. At the time of casting, you choose when the stasis

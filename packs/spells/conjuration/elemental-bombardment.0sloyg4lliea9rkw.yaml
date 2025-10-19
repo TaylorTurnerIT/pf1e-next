@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hurl elementals from their respective planes onto your enemies.
     value: >-
       <p>You summon elementals from their elemental planes and hurl them onto
       your enemies with great force. You must have line of effect to a point at

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a combination spherical wall of force and antimagic field.
     value: >-
       <p>You call into being around you an invisible barrier of force within
       which magic cannot persist. Within the area of the spell, effects are

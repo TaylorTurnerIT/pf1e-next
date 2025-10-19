@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate and send your ear to spy for you
     value: >-
       <p>You cause one of your ears to tear itself free of your body and
       transform into a fly-like magical creature you control. This functions

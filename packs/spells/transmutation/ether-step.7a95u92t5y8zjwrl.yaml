@@ -22,6 +22,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      Step briefly into the Ethereal Plane to avoid attacks and dangers that
+      would otherwise harm you
     value: >-
       <p>You step into the Ethereal Plane long enough to dodge a blow or
       confound a spell; you must cast <em>ether step</em> after you are targeted

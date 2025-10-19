@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a conduit between master and familiar, allowing you to affect one
+      while targeting the other.
     value: >-
       <p>You make a conduit between the targeted master and her familiar,
       allowing you to target the master or the familiar with your spells in

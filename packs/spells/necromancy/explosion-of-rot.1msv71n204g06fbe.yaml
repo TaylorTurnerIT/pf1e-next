@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call forth a burst of decay that damages and can stagger targets
     value: >-
       <p>You call forth a burst of decay that ravages all creatures in the area.
       Even nonliving creatures such as constructs and undead crumble or wither

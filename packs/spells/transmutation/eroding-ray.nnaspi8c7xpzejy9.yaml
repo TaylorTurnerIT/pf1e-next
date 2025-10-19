@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      ranged touch attack deals 2d6 to construct or object, +1 ray/four levels
+      (max 3)
     value: >-
       <p>You channel a fraction of the tumultuous ecosystem of the Hao Jin
       Tapestry and redirect it through your hands as a beam of deteriorating

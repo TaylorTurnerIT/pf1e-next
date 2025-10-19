@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain energy damage touch attack.
     value: >-
       <p>Upon completing the casting of this spell, elemental energy infuses
       your hands. Choose an energy type: acid, cold, electricity, or fire. You

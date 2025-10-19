@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a low wall or other simple structure of packed earth or stone.
     value: >-
       <p>You create a low wall or other simple structure of packed earth or
       loose stone measuring 3 feet thick, 3 feet tall, and 10 feet long per 3

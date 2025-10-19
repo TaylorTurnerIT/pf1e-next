@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enables you to speak to elementals and some creatures.
     value: >-
       <p>This spell enables you to converse with creatures associated with a
       chosen element, including but not limited to true elemental creatures.

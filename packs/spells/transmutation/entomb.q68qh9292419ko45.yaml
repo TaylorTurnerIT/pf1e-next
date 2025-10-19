@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a location into a secure, underground vault
     value: >-
       <p>You designate an aboveground area and send it deep within the earth.
       During the casting of this spell, the chosen area is rocked by minor

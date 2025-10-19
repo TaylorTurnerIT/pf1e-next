@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains the eldritch ague spellblight.
     value: <p>The target gains the eldritch ague spellblight (see page 96).</p>
   descriptors:
     - curse

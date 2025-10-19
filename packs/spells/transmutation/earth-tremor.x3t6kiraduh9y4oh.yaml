@@ -77,6 +77,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Unleash a tremor that creates difficult terrain and can knock foes down
+      and damage them
     value: >-
       <p>You strike the ground and unleash a tremor of seismic force, hurling up
       earth, rock, and sand. You choose whether the earth tremor affects a

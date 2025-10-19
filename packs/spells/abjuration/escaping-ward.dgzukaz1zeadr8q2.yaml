@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain maneuverability by avoiding the attacks of larger creatures.
     value: >-
       <p>This ward grants you extra maneuverability when you avoid attacks
       against larger foes. While affected by this spell, when you are attacked

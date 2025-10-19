@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Intense tremor shakes 80-ft. radius.
     value: >-
       <p>When you cast <i>earthquake</i>, an intense but highly localized tremor
       rips the ground. The powerful shockwave created by this spell knocks

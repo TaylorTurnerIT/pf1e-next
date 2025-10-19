@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Absorb an enemy’s power by eating it’s heart.
     value: >-
       <p>You cut out an enemy's heart and consume it, absorbing that enemy's
       power as your own. As part of casting this spell, you perform a coup de

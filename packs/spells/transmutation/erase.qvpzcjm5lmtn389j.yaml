@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mundane or magical writing vanishes.
     value: >-
       <p><i>Erase</i> removes writings of either magical or mundane nature from
       a scroll or from one or two pages of paper, parchment, or similar

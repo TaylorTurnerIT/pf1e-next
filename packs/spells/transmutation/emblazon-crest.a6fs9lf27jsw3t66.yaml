@@ -30,6 +30,7 @@ system:
     focus: true
     somatic: true
   description:
+    summary: Display your crest on anything you carry.
     value: >-
       <p>This spell ensures the subject touched is always able to display her
       proper crest and coat of arms. Any tabard or tunic worn and any shield

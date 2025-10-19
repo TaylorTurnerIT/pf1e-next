@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Stagger a creature and reduce their speed by half, but increase the time
+      they can hold their breath.
     value: >-
       <p>This spell slows the metabolism and other bodily functions of a
       creature for a short amount of time. The target is staggered and moves at

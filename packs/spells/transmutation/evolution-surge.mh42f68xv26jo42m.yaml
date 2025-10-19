@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants eidolon an evolution with 4 evolution points.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.c5ipv2mivkdb03sb]{lesser evolution surge},

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Show a creature the reward or punishment that awaits it after death.
     value: >-
       <p>You show one creature the effect of its life so far and what it might
       expect when it passes under Pharasma's impartial gaze at the end of its

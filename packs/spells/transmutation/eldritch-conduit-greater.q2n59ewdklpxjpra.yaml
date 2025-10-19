@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use Eldritch Conduit on more creatures at greater range.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.fwbgmfya11gtko14]{eldritch conduit} save for

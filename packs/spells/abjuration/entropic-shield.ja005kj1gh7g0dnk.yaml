@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ranged attacks against you have 20% miss chance.
     value: >-
       <p>A magical field appears around you, glowing with a chaotic blast of
       multicolored hues. This field deflects incoming arrows, rays, and other

@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      The target of this spell sees and hears a stream of past scenes and pieces
+      of conversations related to local people and events.
     value: >-
       <p>The target of this spell sees and hears a stream of past scenes and
       pieces of conversations related to local people and events. The flashes

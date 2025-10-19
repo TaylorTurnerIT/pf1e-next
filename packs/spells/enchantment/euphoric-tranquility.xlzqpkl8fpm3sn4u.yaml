@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes a creature friendly.
     value: >-
       <p>A creature under the effect of this enchantment enters a state of
       euphoria. The target treats all creatures as dear friends and abhors

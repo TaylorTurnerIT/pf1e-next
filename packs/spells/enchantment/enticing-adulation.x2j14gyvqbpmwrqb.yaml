@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a creature to protect and care for you.
     value: >-
       <p>A targeted creature that fails its saving throw is filled with a deep
       desire to protect and care for you, fawning over your needs and ensuring

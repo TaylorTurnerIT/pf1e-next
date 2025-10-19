@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Trap an incorporeal creature or a haunt in a mirror.
     value: >-
       <p>You trap the target in the mirror used as the spell's focus. The target
       cannot be affected by any means while inside the mirror. If the mirror is
