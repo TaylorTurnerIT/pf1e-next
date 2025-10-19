@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/greater-weapon-specialization.jpg
 name: Greater Weapon Specialization
 system:
   description:
+    summary: +2 bonus on damage rolls with one weapon
     value: >-
       <p><em>Choose one type of weapon (including unarmed strike or grapple) for
       which you possess the Weapon Specialization feat. Your attacks with the

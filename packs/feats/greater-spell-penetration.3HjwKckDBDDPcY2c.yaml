@@ -9,6 +9,7 @@ system:
     - target: cl
       text: +[[2]] spell penetration
   description:
+    summary: +2 bonus on level checks to beat spell resistance
     value: >-
       <p><em>Your spells break through spell resistance much more easily than
       most.</em></p><p><strong>Prerequisites</strong>:

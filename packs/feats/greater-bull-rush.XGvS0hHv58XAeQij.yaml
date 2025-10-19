@@ -11,6 +11,7 @@ system:
       target: cmb.bullRush
       type: untyped
   description:
+    summary: Enemies you bull rush provoke attacks of opportunity
     value: >-
       <p><em>Your bull rush attacks throw enemies off
       balance.</em></p><p><strong>Prerequisites</strong>:

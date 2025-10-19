@@ -11,6 +11,7 @@ system:
       target: cmb.sunder
       type: untyped
   description:
+    summary: Damage from sunder attempts transfers to your enemy
     value: >-
       <p><em>Your devastating strikes cleave through weapons and armor and into
       their wielders, damaging both item and wielder alike in a single terrific

@@ -6,6 +6,9 @@ img: icons/commodities/leather/fur-pelt-bear.webp
 name: Grisly Ornament
 system:
   description:
+    summary: >-
+      Craft grotesque ornaments that provide moral bonuses to AC, attack, CMB,
+      CMD, saves, or skills
     value: >-
       <p><em>You adorn your gear with mementos from your
       foes.</em></p><p><strong>Prerequisites</strong>:

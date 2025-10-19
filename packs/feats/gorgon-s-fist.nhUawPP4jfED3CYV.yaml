@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/gorgons-fist.jpg
 name: Gorgon's Fist
 system:
   description:
+    summary: Stagger a foe whose speed is reduced
     value: >-
       <p><em>With one well-placed blow, you leave your target
       reeling.</em></p><p><strong>Prerequisites</strong>:

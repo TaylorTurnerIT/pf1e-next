@@ -20,6 +20,7 @@ system:
       target:
         value: Three Targets
   description:
+    summary: Attack up to three targets instead of one when you use Spring Attack
     value: >-
       <p><em>You are a scything wind cutting through the battlefield as you
       topple your foes.</em></p><p><strong>Prerequisites</strong>: Dex 17,

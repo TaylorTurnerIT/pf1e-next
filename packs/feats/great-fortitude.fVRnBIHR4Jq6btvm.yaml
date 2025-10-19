@@ -11,6 +11,7 @@ system:
       target: fort
       type: untyped
   description:
+    summary: +2 on Fortitude saves
     value: |-
       <i>You are resistant to poisons, diseases, and other maladies.</i>
       <p><b>Benefits</b></p>

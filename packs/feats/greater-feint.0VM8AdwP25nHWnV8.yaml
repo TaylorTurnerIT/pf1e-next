@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/greater-feint.png
 name: Greater Feint
 system:
   description:
+    summary: Enemies you feint lose their Dex bonus for 1 round
     value: >-
       <p><em>You are skilled at making foes overreact to your
       attacks.</em></p><p><strong>Prerequisites</strong>:

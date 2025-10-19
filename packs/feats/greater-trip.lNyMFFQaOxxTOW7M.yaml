@@ -11,6 +11,7 @@ system:
       target: cmb.trip
       type: untyped
   description:
+    summary: Enemies you trip provoke attacks of opportunity
     value: >-
       <p><em>You can make free attacks on foes that you knock
       down.</em></p><p><strong>Prerequisites</strong>:

@@ -11,6 +11,7 @@ system:
       target: cmb.dirtyTrick
       type: untyped
   description:
+    summary: Dirty trick penalty lasts 1d4 rounds
     value: >-
       <p><em>When you pull a dirty trick, your foe is truly
       hindered.</em></p><p><strong>Prerequisites:</strong> Int 13, Combat

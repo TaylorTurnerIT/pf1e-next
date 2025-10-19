@@ -11,6 +11,7 @@ system:
       target: cmb.reposition
       type: untyped
   description:
+    summary: Enemies you reposition provoke attacks of opportunity
     value: >-
       <p><em>When you reposition foes, they are left vulnerable to the attacks
       of your allies.</em></p><p><strong>Prerequisites:</strong> Int 13,

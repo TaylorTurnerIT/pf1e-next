@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/greater-penatrating-strike.jpg
 name: Greater Penetrating Strike
 system:
   description:
+    summary: Your attacks ignore 10 points of damage reduction
     value: >-
       <p><em>Your attacks penetrate the defenses of most
       foes.</em></p><p><strong>Prerequisites</strong>:

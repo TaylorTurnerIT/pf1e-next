@@ -11,6 +11,7 @@ system:
       target: cmb.overrun
       type: untyped
   description:
+    summary: Enemies you overrun provoke attacks of opportunity
     value: >-
       <p><em>Enemies must dive to avoid your dangerous
       move.</em></p><p><strong>Prerequisites</strong>:

@@ -15,6 +15,7 @@ system:
       target:
         value: All foes within 30 feet who can see your attack
   description:
+    summary: Make an Intimidate check if you reduce an opponent to negative hit points
     value: >-
       <p><em>By drawing upon wells of savagery, you can slay your foe in
       creative and horrifyingly gruesome manners, intimidating nearby

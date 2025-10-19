@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/greater-spell-focus.jpg
 name: Greater Spell Focus
 system:
   description:
+    summary: +1 bonus on save DCs for one school
     value: >-
       <p><em>Choose a school of magic to which you have already applied the
       Spell Focus feat. Any spells you cast of this school are very hard to

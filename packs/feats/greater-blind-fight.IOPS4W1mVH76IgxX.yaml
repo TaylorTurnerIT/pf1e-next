@@ -15,6 +15,7 @@ system:
         Does not lose Dex to AC against pinpointed invisible/hidden attacker,
         and such attacker does not gain +[[2]] to hit.
   description:
+    summary: Total concealment is considered normal concealment
     value: >-
       <p><em>Your enemies cannot hide from
       you.</em></p><p><strong>Prerequisites</strong>: Perception 15 ranks,

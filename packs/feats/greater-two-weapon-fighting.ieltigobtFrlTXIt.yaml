@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/greater-two-weapon-fighting.jpg
 name: Greater Two-Weapon Fighting
 system:
   description:
+    summary: Gain a third off-hand attack
     value: >-
       <p><em>You are incredibly skilled at fighting with two weapons at the same
       time.</em></p><p><strong>Prerequisites</strong>: Dex 19,
