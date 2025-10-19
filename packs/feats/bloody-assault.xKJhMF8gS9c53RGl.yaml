@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Add conditional modifier to attacks to apply penalty and extra
       damage.</p>
+    summary: Trade melee attack bonus for bleed damage
     value: >-
       <p><em>Sacrificing accuracy, you can inflict bloody wounds that are slow
       to heal.</em></p><p><strong>Prerequisites</strong>: Str 13, Power Attack,

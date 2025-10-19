@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/earthbreaker.PNG
 name: Bludgeoner
 system:
   description:
+    summary: Inflict nonlethal damage with bludgeoning weapons
     value: >-
       <p><em>You can knock foes out cold with just about any blunt
       instrument.</em></p><p><strong>Benefits</strong>: You take no penalty on

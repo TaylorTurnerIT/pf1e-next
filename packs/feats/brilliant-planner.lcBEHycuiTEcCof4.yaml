@@ -6,6 +6,7 @@ img: icons/skills/trades/academics-merchant-scribe.webp
 name: Brilliant Planner
 system:
   description:
+    summary: Use gold to fund unspecified plans
     value: >-
       <p><em>Your experience and intellect enable you to create prescient plans
       and contingencies.</em></p><p><strong>Prerequisites</strong>: Int 13,

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/brew-potion.jpg
 name: Brew Potion
 system:
   description:
+    summary: Create magic potions
     value: >-
       <i>You can create magic potions.</i><p><strong>Prerequisites</strong>:
       Caster level 3rd.</p><p><strong>Benefits</strong>: You can create a potion

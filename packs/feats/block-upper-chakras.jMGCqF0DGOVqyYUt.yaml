@@ -6,6 +6,7 @@ img: icons/skills/wounds/blood-cells-vessel-red-orange.webp
 name: Block Upper Chakras
 system:
   description:
+    summary: Block a creature's upper chakra with an unarmed strike
     value: >-
       <p><em>You can block additional
       chakras.</em></p><p><strong>Prerequisites</strong>: Block Chakras, Psychic

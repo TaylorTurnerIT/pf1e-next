@@ -41,6 +41,7 @@ system:
     instructions: >-
       <p>Change activation cost to move at 9 ranks of Knowledge (planes) and to
       swift at 15 ranks.</p>
+    summary: Create an aura of heat around you after using Scorching Weapons
     value: >-
       <p><em>You cover yourself in coils of flame drawn from the Plane of
       Fire.</em></p><p><strong>Prerequisites</strong>: Knowledge (planes) 3

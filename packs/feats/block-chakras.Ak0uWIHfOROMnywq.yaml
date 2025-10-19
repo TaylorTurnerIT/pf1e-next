@@ -6,6 +6,7 @@ img: icons/skills/wounds/blood-cells-vessel-red-orange.webp
 name: Block Chakras
 system:
   description:
+    summary: Block a creature's chakra with an unarmed strike
     value: >-
       <p><em>You’ve learned how to block the lower chakras of your
       foes.</em></p><p><strong>Prerequisites</strong>: Psychic Sensitivity or

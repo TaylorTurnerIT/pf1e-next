@@ -11,6 +11,7 @@ system:
         [[/r 2d6]] bleed damage on critical hit with a slashing or piercing
         weapon
   description:
+    summary: Whenever you score a critical hit, the target takes 2d6 bleed
     value: >-
       <p><em>Your critical hits cause opponents to bleed
       profusely.</em></p><p><strong>Prerequisites</strong>:

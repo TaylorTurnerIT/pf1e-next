@@ -11,6 +11,7 @@ system:
     - target: ac
       text: Invisible attacker gets no advantages related to hitting you in melee
   description:
+    summary: Reroll miss chances for concealment
     value: >-
       <p><em>You are skilled at attacking opponents that you cannot clearly
       perceive.</em><p><strong>Benefits</strong>: In melee, every time you miss
