@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Treat the terrain you are in as a favored terrain for the spell's
+      duration.
     value: >-
       <p>You call upon the spirits of nature to help you adapt to your
       environment. You treat the terrain you are in as your most favored terrain

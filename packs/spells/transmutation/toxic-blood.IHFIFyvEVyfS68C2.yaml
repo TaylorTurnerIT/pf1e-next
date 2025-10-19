@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn your blood into venom, poisoning creatures that wound you
     value: >-
       <p>The target creature’s blood becomes poisonous. Anytime the target takes
       piercing or slashing damage, a spray of acidic blood spurts from its body

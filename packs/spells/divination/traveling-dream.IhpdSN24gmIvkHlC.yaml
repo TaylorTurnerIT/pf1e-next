@@ -25,6 +25,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Create a magical sensor that you can watch through while you sleep.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.fmuea6pmgrylbux7]{arcane eye}, except as noted

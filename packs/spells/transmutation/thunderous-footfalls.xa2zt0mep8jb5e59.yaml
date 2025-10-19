@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Knock down smaller creatures by moving close to them.
     value: >-
       <p>This spell makes the target creature's footfalls shake the ground
       violently as he trundles, which may knock down smaller creatures as he

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You look exactly like a tree for 1 hour/level.
     value: >-
       <p>This spell allows you to assume the form of a Large living tree or
       shrub or a Large dead tree trunk with a small number of limbs. The exact

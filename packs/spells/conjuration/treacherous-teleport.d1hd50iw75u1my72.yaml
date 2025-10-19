@@ -27,6 +27,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As teleport, except you choose some creatures to suffer a mishap or go
+      elsewhere.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ptqu8gtrujxsvwy1]{teleport} except that

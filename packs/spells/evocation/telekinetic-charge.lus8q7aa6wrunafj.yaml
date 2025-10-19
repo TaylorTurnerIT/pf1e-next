@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Launches an ally through the air.
     value: >-
       <p>You telekinetically launch an ally across the battlefield to anywhere
       within this spell's range. While moving, your ally is flying just above

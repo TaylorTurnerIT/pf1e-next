@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ammunition in the targeted firearm deafens opponents.
     value: >-
       <p>The firearm targeted creates a thunderous report, even if the firearm
       is not loaded. Every creature within 15 feet of the creature wielding or

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transmute a touched object to iron, paper, or wood
     value: >-
       <p>You create an alchemical residue on your hands that gradually converts
       a touched, unattended, nonmagical object into iron, paper, or wood (your

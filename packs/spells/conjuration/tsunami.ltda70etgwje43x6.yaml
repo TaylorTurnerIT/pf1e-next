@@ -55,6 +55,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Huge wave damages and sweeps up all in its path.
     value: >-
       <p>You create a massive wave of water that then moves in a straight line
       across water or land-you select the direction the wave travels (which must

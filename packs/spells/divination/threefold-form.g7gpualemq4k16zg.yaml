@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As bilocation, but three copies instead of two
     value: >-
       <p>You pull forth idealized versions of yourself at various ages from your
       mind, splitting into three copies of yourself. <em>Threefold form</em>

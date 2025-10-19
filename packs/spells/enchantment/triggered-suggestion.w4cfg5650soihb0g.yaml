@@ -29,6 +29,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      As suggestion, but triggered only and target doesn’t remember the
+      suggestion.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.zqj5qzyl46af27v0]{suggestion}, except you

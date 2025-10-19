@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Lower a creature's Will vs mind-affecting effects
     value: >-
       <p>You implant a minor suggestion within the target creature's psyche that
       makes it less inclined to resist mental intrusion. The target creature

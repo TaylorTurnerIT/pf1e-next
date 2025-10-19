@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue a creature's limbs with force, adding damage to unarmed strikes
     value: >-
       <p>The touched creature's limbs are charged with telekinetic force. For
       the duration of the spell, the target's unarmed attacks or natural weapons

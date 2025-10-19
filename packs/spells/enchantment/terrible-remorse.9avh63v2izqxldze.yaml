@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature is compelled to harm itself.
     value: >-
       <p>You fill a target with such profound remorse that it begins to harm
       itself. Each round, the target must save or deal 1d8 points of damage +

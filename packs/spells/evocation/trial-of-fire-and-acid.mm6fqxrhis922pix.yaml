@@ -58,6 +58,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cover the target creature in burning acid.
     value: >-
       <p>The target creature is covered in burning acid that deals 1d6 points of
       acid damage and 1d6 points of fire damage each round. The subject can

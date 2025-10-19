@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject takes 1d6 penalty to Int, Wis, and Cha.
     value: >-
       <p>With a touch, you reduce the target's mental faculties. Your successful
       melee touch attack applies a 1d6 penalty to the target's Intelligence,

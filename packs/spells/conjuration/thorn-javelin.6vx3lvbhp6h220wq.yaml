@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wield a javelin that sickens opponents when it strikes.
     value: >-
       <p>A wooden thorn the size of a javelin (appropriate for your size)
       appears in your open hand. You can wield this thorn as a javelin, and you

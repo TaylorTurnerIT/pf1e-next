@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Take two distinct actions, learn the results, than choose one to take
+      effect
     value: >-
       <p>This spell allows you to witness two divergent decisions and choose
       which to pursue. Upon completing this spell, you must immediately choose

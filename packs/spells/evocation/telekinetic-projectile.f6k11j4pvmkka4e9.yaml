@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Telekinetically hurl an object, dealing 1d6 points of damage to the target
+      and object.
     value: >-
       <p>You fling an object weighing up to 5 pounds at the target. You must
       succeed at a ranged attack (not a ranged touch attack) to hit your target;

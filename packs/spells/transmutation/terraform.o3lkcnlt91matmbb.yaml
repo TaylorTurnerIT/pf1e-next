@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Expend mythic power to alter the immediate area’s climate and terrain.
     value: >-
       <p>You alter the area's terrain and climate to a new terrain and climate
       type appropriate to the planet or plane. For example, you might transform

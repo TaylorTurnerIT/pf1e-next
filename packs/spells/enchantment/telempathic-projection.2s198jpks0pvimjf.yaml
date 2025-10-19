@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Alter the target’s attitude or give bonuses to those interacting with the
+      target.
     value: >-
       <p>You alter the target's mood, adjusting its attitude toward you or
       another creature you designate by one step either positively or negatively

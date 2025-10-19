@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Link lets allies communicate.
     value: >-
       <p>You forge a telepathic bond among yourself and a number of willing
       creatures, each of which must have an Intelligence score of 3 or higher.

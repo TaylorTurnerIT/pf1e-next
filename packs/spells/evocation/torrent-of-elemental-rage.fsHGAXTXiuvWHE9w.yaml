@@ -50,6 +50,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fire raw elemental energy in a 30 ft. long line.
     value: >-
       <p>A shimmering torrent of raw elemental power springs into existence,
       originating from your outstretched palms. The blast resembles a horizontal

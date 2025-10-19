@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mix a potion that creates a magical chest tattoo when drunk.
     value: >-
       <p>When you cast this spell, you mix special tattoo inks into a potion of
       your choice. Once you finish casting <i>tattoo potion</i>, the potion

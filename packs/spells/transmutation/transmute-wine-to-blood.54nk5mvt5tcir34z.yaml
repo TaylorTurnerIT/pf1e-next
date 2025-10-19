@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform a bottle of fine wine into a pint of animal blood.
     value: >-
       <p>You transform one bottle of fine wine into 1 pint of animal blood,
       sufficient for a creature with the blood drain ability to feed upon as if

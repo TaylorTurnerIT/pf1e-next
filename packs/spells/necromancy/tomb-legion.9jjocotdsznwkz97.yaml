@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon 1d4+2 advanced mummies.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.bp4s030vn5iwwf58]{shambler}, except that

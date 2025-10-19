@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch infests a target with green slime.
     value: >-
       <p>You create a coating of slime on your hand. When you make a successful
       melee touch attack with the slime, it pulls free of you and sticks to the

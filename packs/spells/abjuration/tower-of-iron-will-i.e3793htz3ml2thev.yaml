@@ -26,6 +26,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As an immediate action, gives creatures in a 10-ft. radius spell
+      resistance against psychic magic and mind-affecting effects.
     value: >-
       <p>You project a fortress of mental power that blocks out the psychic
       energy of others, granting mental strength and resiliency to all inside

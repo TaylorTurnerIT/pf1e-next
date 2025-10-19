@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As tower of iron will I, but lasts 2 rounds.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.e3793htz3ml2thev]{Tower of Iron Will I},

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Trip one creature within range.
     value: >-
       <p>You stomp your foot or strike your weapon against the ground or floor,
       creating a ripple of power that you can use to trip a creature. Attempt

@@ -72,6 +72,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Moves object, attacks creature, or hurls object or creature.
     value: >-
       <p>You move objects or creatures by concentrating on them.</p><p>Depending
       on the version selected, the spell can provide a gentle, sustained force,

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore fatigue while hustling.
     value: >-
       <p>You harden your body against the stresses of long travel. You halve the
       damage caused by hustling and forced marching (see <i>Pathfinder RPG Core

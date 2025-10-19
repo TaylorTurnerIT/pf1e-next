@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: When rolling a d20, roll 3d20 and choose the middle result
     value: >-
       <p>You view several possible futures at once, allowing you to thread a
       needle around disasters by taking a middle path. For the duration of this

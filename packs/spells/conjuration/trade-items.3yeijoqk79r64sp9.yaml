@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swap a focus object with a target object.
     value: >-
       <p>You cause the target object and the object used as a focus for the
       spell to immediately swap places. The target object appears in your hand

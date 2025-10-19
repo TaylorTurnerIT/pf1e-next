@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Become grounded and nearly immovable.
     value: >-
       <p>You become grounded and nearly immovable. You are immune to the pull
       and push special abilities, and all bull rush, grapple, overrun,

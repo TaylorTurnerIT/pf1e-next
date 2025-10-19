@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Targeted creature's attacks target a random square instead of the intended
+      target.
     value: >-
       <p>You distort the space around a creature, twisting the path of its melee
       attacks unpredictably, but always toward a nearby creature that the target

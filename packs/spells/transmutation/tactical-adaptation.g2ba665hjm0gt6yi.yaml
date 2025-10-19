@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a combat feat for the spell's duration
     value: >-
       <p>This spell was developed by an Aldori Academy student after several
       weeks of observing (and occasionally joining) Restov barroom brawls. You

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Objects on cloth become embroidered.
     value: >-
       <p>You can transform all objects placed on a cloth into an embroidered,
       two-dimensional representation, making it easy for you to store and

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target suffers the effect of the poison in you.
     value: >-
       <p>You can cast this spell only if you are currently poisoned. You draw
       upon the poison in your body and duplicate its effects in the target,

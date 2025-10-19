@@ -31,6 +31,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Speak and understand any language.
     value: >-
       <p>This spell grants the creature touched the ability to speak and
       understand the language of any intelligent creature, whether it is a

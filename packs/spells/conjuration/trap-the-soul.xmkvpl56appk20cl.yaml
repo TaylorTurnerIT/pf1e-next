@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imprisons subject within gem.
     value: >-
       <p><i>Trap the soul</i> forces a creature's life force (and its material
       body) into a gem. The gem holds the trapped entity indefinitely or until

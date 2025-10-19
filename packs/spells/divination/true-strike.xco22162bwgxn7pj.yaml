@@ -24,6 +24,7 @@ system:
     focus: true
     verbal: true
   description:
+    summary: +20 on your next attack roll.
     value: >-
       <p>You gain temporary, intuitive insight into the immediate future during
       your next attack. Your next single attack roll (if it is made before the

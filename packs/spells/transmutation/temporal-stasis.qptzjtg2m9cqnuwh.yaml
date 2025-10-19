@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Puts subject into suspended animation.
     value: >-
       <p>You must succeed on a melee touch attack. You place the subject into a
       state of suspended animation. For the creature, time ceases to flow, and

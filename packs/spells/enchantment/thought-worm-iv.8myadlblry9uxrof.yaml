@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As thought worm III, with greater penalties
     value: >-
       <p>This functions as per
       @UUID[Compendium.pf1.spells.Item.3edtpx9oabq3oeeg]{thought worm III},

@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As thought worm II, with a partial penalty on a successful saving throw
     value: >-
       <p>This functions as per
       @UUID[Compendium.pf1.spells.Item.mrtqusfmpohlprve]{thought worm II},

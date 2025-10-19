@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your attackers take 1d6 +1 damage/level.
     value: >-
       <p>This spell causes spines to grow from your exposed skin, damaging
       creatures that strike you. Any creature striking you with a melee weapon,

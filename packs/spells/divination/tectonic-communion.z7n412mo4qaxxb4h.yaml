@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As commune with nature but at a much greater range.
     value: >-
       <p><em>Tectonic communion</em> functions as
       @UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]{commune with nature}

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Step from one tree to another far away.
     value: >-
       <p>When you cast this spell, you gain the ability to step into a tree,
       magically infusing yourself with the plant. Once within a tree, you can

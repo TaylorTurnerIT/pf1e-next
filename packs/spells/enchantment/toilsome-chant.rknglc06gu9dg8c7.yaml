@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow inspire competence to last for the duration of the skill affected.
     value: >-
       <p>You can cast this spell as part of the action to begin an inspire
       competence bardic performance. The benefit of inspire competence persists

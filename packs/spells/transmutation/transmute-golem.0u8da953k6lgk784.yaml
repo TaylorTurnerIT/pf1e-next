@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn one type of golem into another.
     value: >-
       <p>You turn one type of golem into another. The golem must be willing-it
       must be commanded to transform by its master or must be a creature able to

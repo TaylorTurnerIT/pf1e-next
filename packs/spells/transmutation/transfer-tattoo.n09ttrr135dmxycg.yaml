@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer a magical tattoo from one creature to another.
     value: >-
       <p>With this spell, you can transfer one magic tattoo from one creature to
       another. A target that isn't willing to have his tattoo removed or to

@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As thought worm I, with a greater penalty to Will
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.pp8bk7vlpgtdv77c]{thought worm I}, but

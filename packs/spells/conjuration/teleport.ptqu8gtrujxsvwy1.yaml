@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Instantly transports you as far as 100 miles per level.
     value: >-
       <p>This spell instantly transports you to a designated destination, which
       may be as distant as 100 miles per caster level. Interplanar travel is not

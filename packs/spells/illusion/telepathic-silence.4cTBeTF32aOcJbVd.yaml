@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent all forms of telepathy in the area
     value: >-
       <p>Creatures within the area cannot send or receive telepathic messages,
       and anyone in the area casting a spell with a thought component must

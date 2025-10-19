@@ -25,6 +25,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Grant yourself a +2 insight bonus to Charisma-related checks.
     value: >-
       <p>This spell allows you to tap into the natural beauty of your soul and
       let it shine from your eyes and your speech. While the spell is active,

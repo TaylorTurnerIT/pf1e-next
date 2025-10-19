@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Gives bonus on failed check/attack.
     value: >-
       <p>A word of arcane-empowered inspiration can snatch victory from seeming
       defeat. Cast this spell when a creature fails an attack roll or skill

@@ -25,6 +25,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Automatically detect nearby conscious creatures.
     value: >-
       <p>You automatically detect and locate conscious creatures within 60 feet,
       as if you possessed the blindsight ability. <i>Nondetection</i>, <i>mind

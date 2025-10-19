@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bestow your regeneration on your allies.
     value: >-
       <p>You bestow your regenerative abilities on the target. Your regeneration
       stops functioning for the duration of the spell, and the target gains your

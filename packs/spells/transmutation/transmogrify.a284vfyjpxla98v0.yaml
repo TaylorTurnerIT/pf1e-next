@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change your eidolon's evolutions.
     value: >-
       <p>Your eidolon's form shifts and transforms. This spell allows you to
       change any of the eidolon's evolutions by allocating its evolution pool on

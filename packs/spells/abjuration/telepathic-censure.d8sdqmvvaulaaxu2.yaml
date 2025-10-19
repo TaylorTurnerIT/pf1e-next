@@ -29,6 +29,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Create an invisible psychic interference that inhibits telepathic
+      communication.
     value: >-
       <p>This spell creates an invisible psychic interference that inhibits
       telepathic communication. When cast upon a creature that can communicate

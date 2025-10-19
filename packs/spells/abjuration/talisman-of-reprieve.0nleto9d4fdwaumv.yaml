@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an item that protects against the effects of an aligned plane
     value: >-
       <p>You imbue an item with an aura of divine amnesty, allowing all allies
       within the aura's area to ignore penalties to Intelligence-, Wisdom-, and

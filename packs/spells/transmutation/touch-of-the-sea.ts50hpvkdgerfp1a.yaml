@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swim speed becomes 30 ft.
     value: >-
       <p>You cause webs to grow between the target's fingers and its feet to
       transform into flippers, granting a swim speed of 30 feet along with the

@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As thought shield IV, but lasts 1 round per level.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.2p265l26tq5xh0f6]{thought shield IV},

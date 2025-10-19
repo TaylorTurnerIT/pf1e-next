@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As teleport, but no range limit and no off-target arrival.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ptqu8gtrujxsvwy1]{teleport}<em>,</em>

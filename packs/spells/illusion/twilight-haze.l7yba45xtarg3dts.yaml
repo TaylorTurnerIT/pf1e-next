@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Illusory fog obscures vision.
     value: >-
       <p>You create a gray haze that obscures sight (as <i>fog</i> cloud) and
       causes the illumination level within it to dim by one step (as per

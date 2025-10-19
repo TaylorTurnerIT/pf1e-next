@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant allies a +4 bonus to resist enchantments/illusions.
     value: >-
       <p>You fortify your allies against attempts to control or mislead them.
       Each ally in the spell's range gains a +4 insight bonus on the saving

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch a group of items, launching them as ranged attacks.
     value: >-
       <p>The touched items levitate in your space. When you cast the spell and
       once per round thereafter, you can launch one item at a target of your

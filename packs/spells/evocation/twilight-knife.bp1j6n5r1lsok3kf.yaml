@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Floating knife attacks with you.
     value: >-
       <p>You create a darkly sinister floating knife that attacks the same
       creature as you each round. If you choose not to attack a creature, or you

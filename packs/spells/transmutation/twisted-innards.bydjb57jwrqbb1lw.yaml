@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Avoid critical hits and sneak attacks by making your vital organs writhe
+      around.
     value: >-
       <p>For the duration of this spell, your vital organs writhe, shift, and
       move about, making it difficult to strike you in a vulnerable area. While

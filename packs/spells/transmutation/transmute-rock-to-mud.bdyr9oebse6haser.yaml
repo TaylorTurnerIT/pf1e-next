@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transforms two 10-ft. cubes per level.
     value: >-
       <p>This spell turns natural, uncut, or unworked rock of any sort into an
       equal volume of mud. Magical stone is not affected by the spell. The depth

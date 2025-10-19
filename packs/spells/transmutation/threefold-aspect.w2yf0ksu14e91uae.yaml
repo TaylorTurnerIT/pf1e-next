@@ -26,6 +26,7 @@ system:
     focus: true
     somatic: true
   description:
+    summary: Appear older or younger.
     value: >-
       <p><i>Threefold aspect</i> allows you to shift your appearance between
       your natural age and three idealized age categories: young adult

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a rose to leave a scented trail along your path as you move.
     value: >-
       <p>This spell creates an illusory trail in the form of a misty and visible
       scent coming from the rose used as this spell's material component. When

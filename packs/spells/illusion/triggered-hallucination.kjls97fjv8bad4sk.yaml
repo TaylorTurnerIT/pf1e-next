@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As scripted hallucination, but it only appears when triggered.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.u2vipq48algenijz]{audiovisual

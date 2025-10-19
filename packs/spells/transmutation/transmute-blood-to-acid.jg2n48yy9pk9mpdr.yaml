@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes acid damage each round, and its attackers take acid damage.
     value: >-
       <p>You transmute blood in the target's body to acid, dealing 1d6 points of
       acid damage/2 levels (maximum 12d6) each round.</p><p>The creature is

@@ -38,6 +38,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You gain an additional +1 on attack rolls or to AC due to battlefield
+      positioning.
     value: >-
       <p><i>Tactical acumen</i> grants you and your allies a mastery of
       battlefield tactics. Whenever you would gain a bonus on attack rolls or to

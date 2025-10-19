@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a trap that redirects teleport attempts into an area of your
+      choosing.
     value: >-
       <p><i>Teleport trap</i> wards an area, redirecting all teleportation into
       or out of the area to a specific point within the area determined by you

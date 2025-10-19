@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assembles a siege engine using 1 fewer worker for every two caster levels.
     value: >-
       <p>You assemble a siege engine, using up to one fewer worker per two
       caster levels you possess. You can do without one additional worker if you

@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As an immediate action, gain a +4 bonus on Will saves against
+      mind-affecting effects.
     value: >-
       <p>Sensing an intrusion, you throw up a defense to protect your mind from
       attack or analysis. This grants you a +4 circumstance bonus on Will saving

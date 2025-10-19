@@ -26,6 +26,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Teleports creatures inside circle.
     value: >-
       <p>You create a circle on the floor or other horizontal surface that
       teleports, as @UUID[Compendium.pf1.spells.Item.5cdmojmydhwowzy1]{greater

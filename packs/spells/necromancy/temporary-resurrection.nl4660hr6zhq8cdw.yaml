@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bring a creature to life for 24 hours.
     value: >-
       <p>You restore temporary life to a body that has been dead for less than
       48 hours. The spell lasts for 24 hours, after which the target dies again.

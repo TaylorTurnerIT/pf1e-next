@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Convince target that a nearby creature knows her greatest secret.
     value: >-
       <p>You instill a target with the fear that the nearest other intelligent
       creature knows her darkest secret. If she is in the midst of another

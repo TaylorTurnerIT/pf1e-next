@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Communicate mentally with creatures within 100 ft.
     value: >-
       <p>You can mentally communicate with any other creature within 100 feet
       that has a language. It is possible to address multiple creatures at once

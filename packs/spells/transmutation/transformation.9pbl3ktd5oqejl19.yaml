@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain combat bonuses.
     value: >-
       <p>You become a fighting machine- stronger, tougher, faster, and more
       skilled in combat. Your mindset changes so that you relish combat and you

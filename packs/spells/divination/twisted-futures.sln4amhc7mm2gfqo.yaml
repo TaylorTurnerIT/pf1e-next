@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Prevent creatures from taking advantage of "roll twice, take better"
+      abiltiies.
     value: >-
       <p>By rearranging the threads of fate, you disrupt fortunate outcomes for
       other creatures. A creature affected by this spell is unable to benefit

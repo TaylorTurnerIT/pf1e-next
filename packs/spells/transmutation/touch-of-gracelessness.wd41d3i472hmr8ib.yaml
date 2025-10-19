@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject loses 1d6 + 1 Dex/two levels and is prone to falling down.
     value: >-
       <p>With a single touch, you reduce a creature to a fumbling
       clown.</p><p>The target takes a penalty to its Dexterity equal to 1d6+1

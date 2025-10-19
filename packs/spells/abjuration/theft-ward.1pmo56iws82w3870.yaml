@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a +10 Perception bonus to notice someone trying to take a specific
+      object from you.
     value: >-
       <p>You ward a single object in your possession against theft. You gain a
       +10 bonus on Perception checks to notice someone trying to take the object

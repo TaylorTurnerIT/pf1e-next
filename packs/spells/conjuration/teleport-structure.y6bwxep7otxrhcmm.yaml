@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: (Downtime Spell) Teleport a building to a different lot.
     value: >-
       <p>You instantly teleport a building in a settlement you control to
       another lot or series of lots in the same settlement district. The

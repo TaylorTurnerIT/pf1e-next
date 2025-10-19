@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Imbue a creature with disfiguring abyssal energy, harming them when they
+      use celestial or healing magic
     value: >-
       <p>With a gentle caress, you infuse the creature touched with a blight of
       energy from the Abyss that feeds upon goodness and transforms flesh into

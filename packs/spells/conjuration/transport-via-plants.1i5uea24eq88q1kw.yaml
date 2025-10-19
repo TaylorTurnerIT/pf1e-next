@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Move instantly from one plant to another of the same kind.
     value: >-
       <p>You can enter any normal plant (equal to your size or larger) and pass
       any distance to a plant of the same kind in a single round, regardless of

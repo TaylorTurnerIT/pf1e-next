@@ -30,6 +30,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Gain a supernatural ability to detect tracks and other clues.
     value: >-
       <p>You gain a supernatural ability to detect tracks and other clues left
       behind by the target. You treat the DCs of all Survival checks made to

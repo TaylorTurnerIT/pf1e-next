@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As thought shield III, but stun for 1d4 rounds and resist psychic crush
+      spells.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.dvwgvy2b4v92tugv]{thought shield III},

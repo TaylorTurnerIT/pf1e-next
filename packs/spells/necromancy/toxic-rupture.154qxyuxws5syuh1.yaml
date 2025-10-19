@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a target to save against its own poison.
     value: >-
       <p>With a squeezing hand gesture, you cause internal bleeding in the
       target creature's venom glands or similar organs. The target must attempt

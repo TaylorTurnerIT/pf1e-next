@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Coat a creature’s eyes in darkness, blinding them.
     value: >-
       <p>A touch from your hand, which is engulfed in darkness, disrupts a
       creature's vision by coating its eyes in supernatural darkness. Each touch

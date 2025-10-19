@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates shelter for 10 creatures.
     value: >-
       <p>You create an unmoving, opaque sphere of force of any color you desire
       around yourself. Half the sphere projects above the ground, and the lower

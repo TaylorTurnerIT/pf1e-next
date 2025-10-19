@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Test a creature's purity of convictions by exposing it to a sheet of
+      divine fire.
     value: >-
       <p>You test a creature's purity of convictions by exposing it to a sheet
       of divine fire. Unless the target's alignment is within one step of your

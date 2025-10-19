@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily grant control of your familiar to another creature.
     value: >-
       <p>You temporarily grant control of your familiar to another willing
       creature. You, your familiar, and the target creature must all be touching

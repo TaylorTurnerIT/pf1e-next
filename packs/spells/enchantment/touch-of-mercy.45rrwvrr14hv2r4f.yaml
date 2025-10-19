@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change the damage a creature can deal from lethal to nonlethal.
     value: >-
       <p>The target creature deals only nonlethal damage with all of its weapon
       attacks. Damage taken by creatures or objects that are not subject to

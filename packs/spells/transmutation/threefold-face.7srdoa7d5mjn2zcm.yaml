@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain two more faces, which grant you bonuses to sight
     value: >-
       <p>You grow two additional faces set equidistantly around your head, each
       embodying a different aspect of your personality that you choose (such as

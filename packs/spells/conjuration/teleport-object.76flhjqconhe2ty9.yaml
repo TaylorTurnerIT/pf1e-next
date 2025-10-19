@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As teleport, but affects a touched object.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ptqu8gtrujxsvwy1]{teleport}, except that

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent a creature from making attacks of opportunity.
     value: >-
       <p>The target becomes fixated on avoiding damage and fails to spot even
       the most opportune moments to attack. Whenever a creature the target

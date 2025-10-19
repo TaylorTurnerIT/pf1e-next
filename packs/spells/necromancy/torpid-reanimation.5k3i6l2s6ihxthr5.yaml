@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate dead when a specific trigger condition occurs.
     value: >-
       <p>This spell works like <i>animate dead</i> except you set a specific
       condition for when the animation occurs and you do not immediately have

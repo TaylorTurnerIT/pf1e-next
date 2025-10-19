@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip made of sound that damages foes and can frighten animals
     value: >-
       <p>A 15-foot-long whip of sonic energy springs from your hand, delivering
       a loud crack when you strike with it. The <i>tamer's lash</i> acts as a

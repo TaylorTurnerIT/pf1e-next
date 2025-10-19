@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Remove the face and eyes of a creature, magically melding them with your
+      own.
     value: >-
       <p>This spell allows you to add a creature's stolen face to or remove such
       a face that you've already applied from your own. Before casting this

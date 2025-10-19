@@ -36,6 +36,7 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Torag</strong>. Further
       details can be found in @Source[PZO9408].</p>
+    summary: Grant targets a bonus to AC so long as they remain in formation.
     value: >-
       <p>This spell increases the effectiveness of a group's formation in
       battle. When cast, all creatures under the effect of the spell must be

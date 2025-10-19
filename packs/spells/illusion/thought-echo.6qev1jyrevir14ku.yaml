@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Replace surface thoughts with a mental echo.
     value: >-
       <p>When you cast this spell, you establish a mental echo of up to 25
       words. Any attempt to read the surface thoughts of the target creature

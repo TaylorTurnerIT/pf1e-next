@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a current of wind to enhance or impede flight
     value: >-
       <p>You compel the wind to push the targets in a direction of your choice.
       The subjects can hustle during local and overland movement without risk of

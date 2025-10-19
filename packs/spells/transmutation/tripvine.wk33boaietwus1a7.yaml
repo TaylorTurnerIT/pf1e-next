@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate a rope/vine/etc. to trip nearby creatures.
     value: >-
       <p>You animate a rope, vine, or similar object so that it attempts to trip
       any creature that comes near. The rope attacks anything in a

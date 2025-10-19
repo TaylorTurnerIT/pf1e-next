@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As resilient sphere, but you move the sphere telekinetically.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.p0bhjyhpgn4pfgzi]{resilient sphere}, but

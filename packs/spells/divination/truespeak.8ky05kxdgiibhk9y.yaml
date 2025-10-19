@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Communicate with any creature with a mind.
     value: >-
       <p>You can communicate with any creature that is not mindless. As long as
       you can be heard, your speech is understandable to all creatures, each of

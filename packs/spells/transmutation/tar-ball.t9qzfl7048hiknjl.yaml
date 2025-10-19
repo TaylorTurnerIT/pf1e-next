@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Burning tar harms target and penalizes its Dex.
     value: >-
       <p>You create a sticky ball of burning tar that you can hurl at your
       enemies as a ranged attack. If the tar ball strikes, it deals 1d4 points

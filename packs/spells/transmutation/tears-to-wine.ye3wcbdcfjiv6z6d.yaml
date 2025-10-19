@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Turn nonmagic liquids into special mead or wine, enhancing the
+      intelligence and wisdom of those who drink.
     value: >-
       <p>Legend claims runelords used this spell to literally benefit from
       drinking the tears of their captured foes. This spell turns nonmagic

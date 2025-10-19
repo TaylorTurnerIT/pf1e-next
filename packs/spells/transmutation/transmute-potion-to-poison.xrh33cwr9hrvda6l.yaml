@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Spit poison onto weapon after drinking potion.
     value: >-
       <p>This extract causes you to take on a pale, sickly pallor for 1 round.
       During this time, if you consume a potion, it has no effect. Instead, your

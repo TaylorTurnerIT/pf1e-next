@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain an insight bonus equal to half your caster level on one skill check
     value: >-
       <p>When faced with an important situation, you grant yourself a magical
       edge to ensure your success. When casting this spell, select one skill for

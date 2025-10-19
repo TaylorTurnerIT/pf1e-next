@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: (Mass Combat Spell) Grant mastery of a single tactic to an army.
     value: >-
       <p>Choose a single army tactic. You grant mastery of this tactic to the
       target army for the spell's duration. This tactic may bring an army's

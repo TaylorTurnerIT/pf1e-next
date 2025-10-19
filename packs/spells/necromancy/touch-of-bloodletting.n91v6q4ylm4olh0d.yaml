@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause any wounds the target has to bleed profusely.
     value: >-
       <p>This spell causes any existing wounds that the target possesses to
       bleed profusely. If the creature's current total hit points are less than

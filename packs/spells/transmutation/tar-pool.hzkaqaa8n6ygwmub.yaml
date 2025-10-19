@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Converts the top layer of the ground into hot tar.
     value: >-
       <p>You convert a layer of the ground to hot tar. Creatures in the area
       when the tar appears take 1d6 points of fire damage per two caster levels

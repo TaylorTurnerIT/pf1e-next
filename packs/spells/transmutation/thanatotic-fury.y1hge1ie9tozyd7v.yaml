@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stifle other creatures’ abilities to cast divine spells by attacking them.
     value: >-
       <p>You may cast this spell only if you have the giant subtype. When
       casting this spell, you channel the fury and the abilities of thanatotic

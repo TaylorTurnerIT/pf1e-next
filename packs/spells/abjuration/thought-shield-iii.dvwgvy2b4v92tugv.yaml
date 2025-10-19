@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As thought shield I, but +8 on Will saves and stun creatures that read
+      your thoughts for 1 round.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.gzgg3o1y238crj50]{thought shield I}, but

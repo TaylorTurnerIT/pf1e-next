@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a piece of a ship to track it on a nautical chart.
     value: >-
       <p>In order to cast this spell, you must have a piece of the ship you wish
       to track. Merchants often preserve slivers from their trade ships

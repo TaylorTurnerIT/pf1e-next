@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates controllable duplicate of you.
     value: >-
       <p>This extract splits a perfect double of yourself from your body,
       dressed and equipped exactly as you are. You are able to shift your

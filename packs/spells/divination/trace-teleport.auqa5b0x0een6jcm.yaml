@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Determine where and when teleportation occurred, and glimpse the origin or
+      destination.
     value: >-
       <p>You immediately become aware of any <i>teleport</i>ation effects that
       begin or end within the spell's area. The spell's area radiates from you

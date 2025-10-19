@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause someone to combust with a touch.
     value: >-
       <p>Your successful melee touch attack causes the target to ignite in a
       violent burst of flame, dealing 1d6 points of fire damage. If it fails its

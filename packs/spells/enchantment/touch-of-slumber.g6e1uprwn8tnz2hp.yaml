@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touched nonhostile creature falls asleep
     value: >-
       <p>This spell functions only against a creature with an attitude toward
       you of indifferent or better, and only if the target is not hostile toward

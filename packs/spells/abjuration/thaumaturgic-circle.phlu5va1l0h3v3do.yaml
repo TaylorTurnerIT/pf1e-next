@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As magic circle, but affecting a non-alignment subtype or outsider race.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.1i8b1v3dngkxj6jp]{magic circle against

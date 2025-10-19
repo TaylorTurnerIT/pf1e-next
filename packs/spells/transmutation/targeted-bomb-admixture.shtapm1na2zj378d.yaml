@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Empowers bombs you throw to deal more damage to a single creature.
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of all

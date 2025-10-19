@@ -86,6 +86,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a surge of water to bludgeon foes and extinguish fires
     value: >-
       <p>If you cast <i>tidal surge</i> on land, you create an onrushing surge
       of water 10 feet high in a 30-foot cone that deals 1d6 points of

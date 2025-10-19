@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Set a beacon in time that you can rewind to
     value: >-
       <p>When you complete this spell, note your current location and condition,
       including your hit point total and any ongoing conditions affecting you as

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You can deliver an infusion, elixir, poison, or potion as a touch attack.
     value: >-
       <p>You must hold an elixir, infused extract, poison, or potion in hand as
       you cast this spell. The held substance drains from its container into a

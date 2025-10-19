@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Lets you see all things as they really are.
     value: >-
       <p>You confer on the subject the ability to see all things as they
       actually are. The subject sees through normal and magical darkness,

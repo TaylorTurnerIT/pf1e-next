@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d8 damage/level and knocked prone.
     value: >-
       <p>You strike the ground in front of you, filling the area in front of you
       with the thunder of pounding drums. Any creature in the area takes 1d8

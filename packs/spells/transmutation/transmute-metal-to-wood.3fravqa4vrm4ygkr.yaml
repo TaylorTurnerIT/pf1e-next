@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Metal within 40 ft. becomes wood.
     value: >-
       <p>This spell enables you to change all metal objects within its area to
       wood. Weapons, armor, and other metal objects carried by creatures are

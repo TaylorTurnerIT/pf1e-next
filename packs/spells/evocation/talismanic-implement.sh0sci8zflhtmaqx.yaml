@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As contingency, but invests a spell into one of your implements.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.4br9puuneexco5hx]{contingency}, but you
