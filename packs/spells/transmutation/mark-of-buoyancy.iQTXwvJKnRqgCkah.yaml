@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a touched object weightless
     value: >-
       <p>You cause the touched object to become lighter than air, such that it
       floats if not weighted down. The object is effectively weightless and, if

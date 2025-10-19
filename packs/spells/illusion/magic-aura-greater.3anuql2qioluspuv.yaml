@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As magic aura, but also affects creatures and allows more options.
     value: >-
       <p>If cast on an object, this spell functions as
       @UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}, except that if

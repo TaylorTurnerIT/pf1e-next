@@ -32,6 +32,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As mind thrust I, but deal 1d8 points of damage per level (maximum 5d8).
     value: >-
       <p>This functions as
       <em>@UUID[Compendium.pf1.spells.Item.rvf2gxyy1d4strae]{mind thrust

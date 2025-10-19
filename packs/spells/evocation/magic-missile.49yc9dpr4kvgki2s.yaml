@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d4+1 damage; +1 missile per two levels above 1st (max 5).
     value: >-
       <p>A missile of magical energy darts forth from your fingertip and strikes
       its target, dealing 1d4+1 points of force damage.</p><p>The missile

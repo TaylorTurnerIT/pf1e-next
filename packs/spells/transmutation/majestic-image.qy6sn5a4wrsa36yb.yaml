@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As enter image, but also gain bonuses on social skills while in the image.
     value: >-
       <p>You cast your consciousness into a single object within range that
       bears your likeness, as if choosing a specific image with the spell

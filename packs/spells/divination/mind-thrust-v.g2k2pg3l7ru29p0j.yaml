@@ -32,6 +32,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As mind thrust IV, but target is exhausted or fatigued for 1 round.
     value: >-
       <p>This functions as
       <em>@UUID[Compendium.pf1.spells.Item.lagfx4z1pzeyib95]{mind thrust

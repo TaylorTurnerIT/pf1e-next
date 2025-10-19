@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Delay the effects of damage dealt to you.
     value: >-
       <p>Among the faithful followers of the gods of purity-whether they be the
       servants of Desna in Nidal, zealous followers of Milani struggling against

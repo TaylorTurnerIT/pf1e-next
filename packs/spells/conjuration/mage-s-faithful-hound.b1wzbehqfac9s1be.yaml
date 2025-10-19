@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Phantom dog can guard a location and attack intruders.
     value: >-
       <p>You conjure up a phantom watchdog that is invisible to everyone but
       yourself. It then guards the area where it was conjured (it does not

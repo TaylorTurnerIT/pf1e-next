@@ -50,6 +50,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Molten metal splash weapon deals 2d6 fire damage plus ongoing damage.
     value: >-
       <p>You create a fist-sized, red-hot ball of molten metal that you
       immediately hurl as a splash weapon. A direct hit deals 2d6 points of fire

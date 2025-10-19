@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Merge the body of your familiar or spirit animal into your own
     value: >-
       <p>As long as the target is at least one size category smaller than you
       are, it can merge harmlessly into your body while under the effect of this

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes minor repairs on an object.
     value: >-
       <p>This spell repairs damaged objects, restoring 1d4 hit points to the
       object. If the object has the broken condition, this condition is removed

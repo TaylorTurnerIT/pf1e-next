@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Amplify music of the spheres to grant fast healing, resistance, and saving
+      throw bonuses to all creatures in the area.
     value: >-
       <p>As any scholar of Desnan lore or astrologer can tell you, the music of
       the spheres is the harmonic constant that plays under and through all of

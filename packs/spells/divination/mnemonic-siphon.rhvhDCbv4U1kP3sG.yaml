@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Steal the spells of a creature carrying the affected object
     value: >-
       <p>You inscribe a rune on the target object. The rune remains dormant
       until the object finds its way into the hands of a spellcaster, at which

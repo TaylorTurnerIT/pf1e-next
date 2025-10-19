@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As mental barrier III, plus 50% chance to prevent critical hits and sneak
+      attacks.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.3bw76h8kazudq45e]{mental barrier III},

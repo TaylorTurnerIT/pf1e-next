@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to plot against another.
     value: >-
       <p>You invoke feelings of a driving malicious intent. The target's malice
       is directed at a second individual as designated by you at the time of

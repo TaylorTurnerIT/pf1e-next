@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use the Path of Numbers to place a mathematical curse on someone.
     value: >-
       <p>Using the Path of Numbers, you are able to influence the seemingly
       random elements in the environment around a creature, reducing that

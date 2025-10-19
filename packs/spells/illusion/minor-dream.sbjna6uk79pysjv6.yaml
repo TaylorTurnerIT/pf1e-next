@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As the dream spell, except delivering a shorter message.
     value: >-
       <p>This spell functions as the <i>dream</i> spell, except as follows. The
       messenger must be yourself or a gnome touched. The message can be no

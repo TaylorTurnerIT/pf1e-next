@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Frighten creature with an existential crisis
     value: >-
       <p>You imbue the target with an exaggerated sense of its own mortality and
       a drive for self-preservation. The target is shaken, and the first time

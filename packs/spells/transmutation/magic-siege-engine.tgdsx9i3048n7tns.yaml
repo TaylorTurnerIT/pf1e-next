@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Siege gains +1 on targeting and damage rolls.
     value: >-
       <p>This spell permits an indirect fire siege engine to bombard its targets
       with greater accuracy, delivering more damage. The siege weapon receives a

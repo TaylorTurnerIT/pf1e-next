@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Protects those in an area with protection from technology, and other
+      effects that suppress or resist technology.
     value: >-
       <p>All creatures within the area gain the effects of a
       @UUID[Compendium.pf1.spells.Item.lygujduijp64f0wj]{Protection from

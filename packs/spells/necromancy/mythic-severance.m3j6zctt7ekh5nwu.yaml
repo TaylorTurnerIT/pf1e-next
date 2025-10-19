@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Restrict target’s access to its mythic power.
     value: >-
       <p>You restrict the target's access to its mythic power. Each time the
       target attempts to cast a mythic spell, expend mythic power to activate a

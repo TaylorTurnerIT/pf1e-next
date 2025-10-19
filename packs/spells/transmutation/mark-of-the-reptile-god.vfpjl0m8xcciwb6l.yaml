@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mark a creature with an acidic curse.
     value: >-
       <p>If you succeed at a ranged touch attack, you burn your handprint onto
       the flesh of a creature, dealing 1d6 points of acid damage. The mark can

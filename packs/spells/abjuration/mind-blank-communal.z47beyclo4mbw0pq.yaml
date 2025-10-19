@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As mind blank, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.blvetbc929cfx4m8]{mind blank}, except you

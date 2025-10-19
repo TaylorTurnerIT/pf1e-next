@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Neutralize the rage effects of those who have attacked you.
     value: >-
       <p>You surround yourself with a Mantle of Calm serenity. You take a -2
       penalty on attack rolls, and opponents gain a +2 bonus on saving throws

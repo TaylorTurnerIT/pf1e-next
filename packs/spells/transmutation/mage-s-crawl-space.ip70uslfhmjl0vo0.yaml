@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a personal hideaway in a surface
     value: >-
       <p>When you cast this spell, you merge with an adjacent natural stone
       surface, forming a 5-foot pocket within. If the stone surface does not

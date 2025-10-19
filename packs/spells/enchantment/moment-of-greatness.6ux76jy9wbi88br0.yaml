@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Doubles a morale bonus.
     value: >-
       <p>Each creature affected by this spell is given the potential for greater
       success and glory. If the affected creature is benefiting from a morale

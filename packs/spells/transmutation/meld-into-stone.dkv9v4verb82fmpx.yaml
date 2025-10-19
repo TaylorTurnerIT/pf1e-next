@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You and your gear merge with stone.
     value: >-
       <p><i>Meld into stone</i> enables you to meld your body and possessions
       into a single block of stone. The stone must be large enough to

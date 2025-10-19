@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Communicate a great deal of information in an instant.
     value: >-
       <p>You link your mind to that of a touched creature to swiftly communicate
       a large amount of complex information in an instant. You decide what the

@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Gain a +4 shield bonus to AC and resist mind thrust for 1 round as an
+      immediate action.
     value: >-
       <p>You put a barrier of mental energy that protects you from harm. This
       barrier grants you a +4 shield bonus to AC. In addition, you take half

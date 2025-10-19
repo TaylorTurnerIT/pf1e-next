@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send a target into a dangerous extradimensional maze.
     value: >-
       <p>This spell works like <i>maze</i>, except the DC of the Intelligence
       check to escape is 22 and each round a creature remains in the <i>maze</i>

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause splitting headaches and an oversensitivity to light and darkness.
     value: >-
       <p>You overstimulate the target with alternating flashes of light and
       shadow within its eyes, causing its pupils to rapidly dilate and contract.

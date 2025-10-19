@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Become immune to gaze attacks and reflect them back on the creature using
+      it
     value: >-
       <p>This spell causes your eyes to take on a silvery mirror-like quality,
       transforming your eyes into metallic-looking orbs that reflect the world

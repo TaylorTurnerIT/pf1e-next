@@ -29,6 +29,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Cause two creatures to fall in love.
     value: >-
       <p>You entice the target creatures to become romantically interested in
       one another. Each creature saves and applies spell resistance separately.

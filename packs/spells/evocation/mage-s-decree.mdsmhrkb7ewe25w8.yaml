@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send a message to creatures within miles.
     value: >-
       <p>You speak a short message (up to 25 words), and it is immediately
       transmitted to each target, who hear it as clearly as if you were standing

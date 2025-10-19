@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a climb speed and a swim speed of 10 ft. for a time.
     value: >-
       <p>Your hands and feet alter to make you better at climbing and swimming.
       You gain a 10 foot climb speed and swim speed. This spell has no effect if

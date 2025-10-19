@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a portal allowing entry to and exit from a mindscape.
     value: >-
       <p>You or other creatures enter into or escape from a mindscape (see page
       234) through an imaginary doorway. This doorway takes on any form of your

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send spectres of crippling doubt into those who would attack you.
     value: >-
       <p>You wrap your mind in phantasms of crippling doubt that assail any who
       dare harm you. When a creature within the mantle's radius attacks you or

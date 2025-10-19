@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn answers from a subject’s memories.
     value: >-
       <p>You gain access to the subject's memories and knowledge. You can
       attempt to learn the answer to one question per round. A successful Will

@@ -80,6 +80,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Four exploding spheres each deal 6d6 fire damage.
     value: >-
       <p><i>Meteor swarm</i> is a very powerful and spectacular spell that is
       similar to <i>fireball</i> in many aspects. When you cast it, four

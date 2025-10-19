@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touched object deals increasing sonic damage each round.
     value: >-
       <p>You cause the touched object to vibrate and release sonic energy once
       per round as a loud, dangerous chime. The sound grows in strength as time

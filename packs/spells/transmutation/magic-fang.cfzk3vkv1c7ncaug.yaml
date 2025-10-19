@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One natural weapon of subject creature gets +1 on attack and damage rolls.
     value: >-
       <p><i>Magic fang</i> gives one natural weapon or unarmed strike of the
       subject a +1 enhancement bonus on attack and damage rolls. The spell can

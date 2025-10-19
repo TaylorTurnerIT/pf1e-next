@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Swap minds with another creature forever.
     value: >-
       <p>The spell functions as
       @UUID[Compendium.pf1.spells.Item.nepwelwi6tlh1vo0]{mind swap}, except as

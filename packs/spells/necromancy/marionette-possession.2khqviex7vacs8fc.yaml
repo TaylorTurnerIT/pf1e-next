@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As magic jar, but limited to line of sight.
     value: >-
       <p>You project your soul out of your body and into the body of a willing
       creature. This possession is blocked by <i>Protection from Evil</i> or a

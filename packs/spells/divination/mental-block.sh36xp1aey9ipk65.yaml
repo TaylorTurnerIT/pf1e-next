@@ -29,6 +29,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Prevent the target from using its skill ranks, spells, feats, and
+      abilities.
     value: >-
       <p>You lock access to the target's procedural memories, preventing it from
       drawing upon its experience and expertise. The target loses all skill

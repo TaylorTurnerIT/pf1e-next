@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enables possession of another creature.
     value: >-
       <p>By casting <i>magic jar</i>, you place your soul in a gem or large
       crystal (known as the <i>magic jar</i>), leaving your body lifeless. Then

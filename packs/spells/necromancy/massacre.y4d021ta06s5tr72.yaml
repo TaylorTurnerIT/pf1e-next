@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Slaughter creatures in a line
     value: >-
       <p>You unleash a wave of necromantic energy that snuffs out the life force
       of those in its path. This wave pulses out from you in a line 5 feet wide

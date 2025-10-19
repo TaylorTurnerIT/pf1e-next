@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create up to four motes that shed light or darkness.
     value: >-
       <p>When you cast this spell, you create up to four motes that shed light
       or darkness in a 20-foot-radius, increasing or decreasing the illumination

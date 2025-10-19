@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target perfectly memorizes one page of information.
     value: >-
       <p>The target gains a perfect memory of the page you used as a focus
       component. The target can visualize this page as easily as looking at it

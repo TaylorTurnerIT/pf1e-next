@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As many as eight creatures hide in an extradimensional space.
     value: >-
       <p>You transform a mirror into a portal to an extradimensional space. The
       space can hold as many as eight Medium creatures. Creatures that enter

@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Take the form and some of the powers of a Small or Medium monstrous
+      humanoid.
     value: >-
       <p>When you cast this spell, you can assume the form of any Small or
       Medium creature of the monstrous humanoid type. If the form you assume has

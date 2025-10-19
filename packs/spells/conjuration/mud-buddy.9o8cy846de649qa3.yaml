@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a small minion out of mud.
     value: >-
       <p>You create a Small minion out of mud, and it obeys your commands. The
       <i>mud buddy</i> has AC 12, 10 hit points, Strength 5, and a speed of 30

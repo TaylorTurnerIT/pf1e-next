@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As minor reversion, but one creature per level
     value: >-
       <p>You create a replica within the Akashic Record of each target at the
       time the spell is cast. Each targeted creature must currently have at

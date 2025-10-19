@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies can hustle without penalty while you sing or chant.
     value: >-
       <p>You invigorate your allies, who can hustle (<i>Core Rulebook</i> 170)
       as long as you continue to sing or chant (which requires your

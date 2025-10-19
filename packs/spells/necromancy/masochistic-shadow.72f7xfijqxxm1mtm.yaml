@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate a target’s shadow, making it hunger for it’s owner’s life energy.
     value: >-
       <p>You animate the target's shadow with semi-living energies drawn from
       the Shadow Plane, instilling a maddening hunger for its owner's life

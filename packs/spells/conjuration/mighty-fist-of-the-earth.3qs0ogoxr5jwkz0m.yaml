@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fling a fist-sized rock at your opponent, this rock can channel your ki.
     value: >-
       <p>You create a fist-sized rock that flies toward one enemy. Make an
       unarmed strike attack roll against the target as if it were in your

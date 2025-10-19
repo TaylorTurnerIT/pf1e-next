@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Digs trenches and builds hills.
     value: >-
       <p><i>Move earth</i> moves dirt (clay, loam, sand, and soil), possibly
       collapsing embankments, moving hillocks, shifting dunes, and so

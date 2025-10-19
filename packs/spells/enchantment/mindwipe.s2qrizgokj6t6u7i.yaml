@@ -28,6 +28,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Erase a portion of the target’s mind and experiences, inflicting negative
+      levels.
     value: >-
       <p>You erase a portion of the target's mind and experiences, inflicting 2
       temporary negative levels on the target for 1 day per caster level. If the

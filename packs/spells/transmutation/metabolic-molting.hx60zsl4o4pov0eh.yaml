@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Place the target in suspended animation, restoring ability drain and
+      regenerating missing limbs.
     value: >-
       <p>You encase the willing subject in a jeweled shell that has the same
       hardness and hit points as 5 inches of iron (hardness 10, hp 150). For 7

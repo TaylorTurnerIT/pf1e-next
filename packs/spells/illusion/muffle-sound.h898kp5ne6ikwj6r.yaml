@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies gain a bonus on Stealth checks but risk verbal spell failure.
     value: >-
       <p>You suppress sounds made by the targets, granting them a +4 bonus on
       Stealth checks. The targets have a 20% chance of spell failure when

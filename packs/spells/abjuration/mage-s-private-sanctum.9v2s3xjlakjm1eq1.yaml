@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevents anyone from viewing or scrying an area for 24 hours.
     value: >-
       <p>This spell ensures privacy. Anyone looking into the area from outside
       sees only a dark, foggy mass. Darkvision cannot penetrate it. No sounds,

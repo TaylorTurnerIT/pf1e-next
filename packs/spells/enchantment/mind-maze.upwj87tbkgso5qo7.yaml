@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target must act as though they are wandering through a maze.
     value: >-
       <p>This spell causes the target to act as though it's wandering through a
       maze. While under the effects of the spell, the target can't make attacks

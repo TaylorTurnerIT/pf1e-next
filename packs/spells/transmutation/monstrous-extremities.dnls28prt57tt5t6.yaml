@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mutate an extremity of the creature touched.
     value: >-
       <p>You change one of the extremities of the creature touched-arms or legs
       only-into another shape of approximately the same size and mass. You can

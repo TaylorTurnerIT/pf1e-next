@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject forgets events back to last turn.
     value: >-
       <p>You cause the target to forget what happened from the casting of the
       spell back to the beginning of its last turn. This may allow a retry on a

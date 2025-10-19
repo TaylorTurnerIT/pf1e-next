@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Banish a soul to Hell if it dies within the next minute.
     value: >-
       <p>Channeling the blasphemy of fiends into your hand, you mark your target
       with a brief but fundamental corruption, causing its soul to be

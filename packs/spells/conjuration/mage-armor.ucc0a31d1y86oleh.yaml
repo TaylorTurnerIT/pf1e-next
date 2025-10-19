@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives subject +4 armor bonus.
     value: >-
       <p>An invisible but tangible field of force surrounds the subject of a
       <i>mage armor</i> spell, providing a +4 armor bonus to AC.</p><p>Unlike

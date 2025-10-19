@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target is compelled to kill its ally.
     value: >-
       <p>You give the target a mental urge to kill its nearest ally, which it
       obeys to the best of its ability. The target attacks its nearest ally on

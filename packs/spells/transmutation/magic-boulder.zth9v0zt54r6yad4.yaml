@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As magic stone, but with boulders.
     value: >-
       <p>This spell works like <i>magic stone</i>, except you transmute as many
       as three boulders (rocks up to two size categories smaller than yourself)

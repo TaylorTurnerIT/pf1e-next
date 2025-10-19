@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As silent image, plus sound, smell, and thermal effects.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kq916lznxo0ig68v]{silent image}, except

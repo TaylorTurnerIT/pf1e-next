@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Charge your attacks with violent psychic energy.
     value: >-
       <p>You charge yourself with violent psychic energy so attacks you make
       with weapons, natural weapons, and unarmed strikes cause the target to

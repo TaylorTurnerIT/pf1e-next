@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects in fog get –10 to Wis and Will checks.
     value: >-
       <p><i>Mind fog</i> produces a bank of thin mist that weakens the mental
       resistance of those caught in it. Creatures in the <i>mind fog</i> take a

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reassign ability damage/drain from one ability to another.
     value: >-
       <p>You blur the lines between mind and body, reassigning ability damage or
       drain your target has taken to a corresponding ability score, as per the

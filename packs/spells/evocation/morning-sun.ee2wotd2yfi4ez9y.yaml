@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a sphere that sheds sunlight
     value: >-
       <p>This spell conjures a miniature sphere of sunlight, approximately the
       size of a human fist, at a desired location within range. The sphere sheds

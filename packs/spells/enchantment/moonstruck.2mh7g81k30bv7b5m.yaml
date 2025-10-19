@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is enraged and confused.
     value: >-
       <p>You invoke the mystical power of the moon to drive the target into a
       mad, bestial frenzy. If the target fails its save, it is dazed for 1

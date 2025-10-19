@@ -29,6 +29,9 @@ system:
     focus: true
     somatic: true
   description:
+    summary: >-
+      Creature sees an looming assassin whenever they see their reflection in a
+      mirror
     value: >-
       <p>Whenever the target of this spell looks into a mirror or other
       reflective surface where it can see its own visage clearly, it sees a Red

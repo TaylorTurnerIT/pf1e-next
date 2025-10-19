@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain +1/level insight bonus on single attack roll, check, or save.
     value: >-
       <p>This spell grants you a sixth sense. Once during the spell's duration,
       you may choose to use its effect. This spell grants you an insight bonus

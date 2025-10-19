@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As mental barrier I, but +6 to AC.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.i929fpupr0ekvf1o]{mental barrier I}, but

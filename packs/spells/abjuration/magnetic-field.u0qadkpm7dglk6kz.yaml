@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a spherical magnetic field around yourself to pull metal objects
+      toward you.
     value: >-
       <p>You create a spherical magnetic field that surrounds you to a range of
       30 feet and follows you for the duration of the spell.</p><p>Unattended

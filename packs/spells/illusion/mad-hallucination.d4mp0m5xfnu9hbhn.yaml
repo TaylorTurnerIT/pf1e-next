@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes penalties to mental actions.
     value: >-
       <p>This spell induces a hallucinogenic reality in the mind of your target.
       Surfaces seem to swim, and movement constantly distracts the eye. The

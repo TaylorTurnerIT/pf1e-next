@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue targets with animal spirits, granting them unique bonuses.
     value: >-
       <p>You weave golden masks shaped like animals around the targets' faces,
       imbuing each target with an animal spirit that matches her strength of

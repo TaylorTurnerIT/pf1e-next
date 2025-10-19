@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Requests a deity's intercession.
     value: >-
       <p>You don't so much cast a <em>miracle</em> as request one. You state
       what you would like to have happen and request that your deity (or the

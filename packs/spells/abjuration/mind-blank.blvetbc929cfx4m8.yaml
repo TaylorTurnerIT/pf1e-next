@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is protected from mental/emotional magic and scrying.
     value: >-
       <p>The subject is protected from all devices and spells that gather
       information about the target through divination magic (such as <i>detect

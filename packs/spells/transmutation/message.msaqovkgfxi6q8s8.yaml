@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Whisper conversation at distance.
     value: >-
       <p>You can whisper messages and receive whispered replies.</p><p>Those
       nearby can hear these messages with a DC 25 Perception check. You point

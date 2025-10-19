@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prepare extra spells or retain one just cast.
     value: >-
       <p>Casting this spell allows you to prepare additional spells or retain
       spells recently cast. Pick one of these two versions when the spell is

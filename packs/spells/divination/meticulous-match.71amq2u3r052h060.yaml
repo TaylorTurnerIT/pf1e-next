@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Determine if two things are identical.
     value: >-
       <p>You compare two similar items and know if they are identical to one
       another or not. The spell can indicate an identical match, a categorical

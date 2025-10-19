@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon gains +1 bonus.
     value: >-
       <p><i>Magic weapon</i> gives a weapon a +1 enhancement bonus on attack and
       damage rolls. An enhancement bonus does not stack with a masterwork

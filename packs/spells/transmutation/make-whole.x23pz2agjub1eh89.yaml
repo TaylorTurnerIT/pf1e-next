@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Repairs an object.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.24zg8a05hqum3e6j]{mending}, except that

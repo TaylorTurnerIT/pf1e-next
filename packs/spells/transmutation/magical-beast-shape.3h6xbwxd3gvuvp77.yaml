@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a magical beast
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.br37848gchetel0q]{beast shape IV} except

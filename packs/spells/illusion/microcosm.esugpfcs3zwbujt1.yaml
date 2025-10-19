@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Trap creatures in a veiled mindscape permanently, causing their bodies to
+      waste away in the real world.
     value: >-
       <p>You plunge the targets' minds into a veiled immersive mindscape (see
       page 235) of your own design. You can affect any number of creatures whose

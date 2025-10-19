@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transport the target to a dank prison in a horrific demiplane.
     value: >-
       <p>The target is transported to a dark and dank prison in some unspecified
       horrific demiplane, where tentacles writhe around, clawed fingers grab at

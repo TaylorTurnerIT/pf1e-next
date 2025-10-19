@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a swarm of mischievous monkeys.
     value: >-
       <p>You summon a swarm of screeching, mischievous monkeys. The swarm
       understands and obeys your commands and has the statistics of a monkey

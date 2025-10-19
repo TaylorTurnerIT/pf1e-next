@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Changes 5 minutes of subject's memories.
     value: >-
       <p>You reach into the subject's mind and modify as many as 5 minutes of
       its memories in one of the following ways.</p><ul><li> Eliminate all

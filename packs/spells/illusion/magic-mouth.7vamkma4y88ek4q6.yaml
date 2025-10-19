@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Objects speaks once when triggered.
     value: >-
       <p>This spell imbues the chosen object or creature with an enchanted mouth
       that suddenly appears and speaks its message the next time a specified

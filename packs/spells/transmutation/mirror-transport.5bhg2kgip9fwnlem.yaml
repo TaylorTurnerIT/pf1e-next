@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mirror becomes a multiple-use dimension door.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.lsmtsbph1d14fq0r]{mirror hideaway},

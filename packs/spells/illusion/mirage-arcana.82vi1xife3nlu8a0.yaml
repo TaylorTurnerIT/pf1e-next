@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As hallucinatory terrain, plus structures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.a2y1yf0a4jy3610w]{hallucinatory terrain},

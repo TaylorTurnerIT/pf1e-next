@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create illusory terrain
     value: >-
       <p>You create an image of a pool of water, a group of standing stones, a
       cove, an island, or another simple land formation over a stretch of flat

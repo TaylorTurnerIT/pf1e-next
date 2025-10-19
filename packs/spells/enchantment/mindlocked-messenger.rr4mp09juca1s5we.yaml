@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains a message that can be given only to its intended recipient.
     value: >-
       <p>You speak a short message (up to 10 words per caster level), implanting
       both it and the identity of the message's intended recipient in the mind

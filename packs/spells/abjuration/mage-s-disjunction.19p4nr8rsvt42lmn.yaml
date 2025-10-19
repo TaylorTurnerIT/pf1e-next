@@ -50,6 +50,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Dispels magic, disenchants magic items.
     value: >-
       <p>All magical effects and magic items within the radius of the spell,
       except for those that you carry or touch, are disjoined.</p><p>That is,

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Other creatures can determine the target’s alignment.
     value: >-
       <p>You mark one creature with a glowing sigil. The target's alignment must
       be opposite yours on at least one alignment axis-if you are neutral with

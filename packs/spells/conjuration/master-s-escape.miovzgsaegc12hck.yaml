@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a link between you and a summoned creature, allowing you to switch
+      places.
     value: >-
       <p>You create an extradimensional link between yourself and one summoned
       creature you control that allows you to switch places. After casting

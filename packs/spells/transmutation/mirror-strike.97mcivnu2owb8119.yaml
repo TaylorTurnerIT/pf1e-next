@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You may strike multiple opponents with a single attack.
     value: >-
       <p>You briefly alter the flow of time to split a melee attack into two
       attacks. Before the end of your next turn, when you make your next melee

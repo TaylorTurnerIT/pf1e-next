@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alters object's magic aura.
     value: >-
       <p>You alter an item's aura so that it registers to <i>detect</i> spells
       (and spells with similar capabilities) as though it were nonmagical, or a

@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As make whole, but repairs 1d6+1/level damage to a max of 10d6+10.
     value: >-
       <p>This spell repairs 1d6 points of damage plus 1 point per level when
       cast on a construct creature (maximum 10d6+10).</p>

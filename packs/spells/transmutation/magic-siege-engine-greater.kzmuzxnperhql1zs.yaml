@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Siege engine gains +1 on targeting and damage rolls for every four caster
+      levels.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.tgdsx9i3048n7tns]{Magic Siege Engine}, except

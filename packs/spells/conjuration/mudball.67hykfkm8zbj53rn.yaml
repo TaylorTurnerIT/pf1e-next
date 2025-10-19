@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Throw a ball of mud to blind your enemy.
     value: >-
       <p>When you cast this spell, you conjure a single ball of sticky mud and
       launch it at an enemy's face as a ranged touch attack. If the mudball

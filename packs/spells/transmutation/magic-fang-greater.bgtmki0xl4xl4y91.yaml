@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One natural weapon gets + 1/four levels (max +5).
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}, except that the

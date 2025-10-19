@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Restore a broken object, drained piece of timeworn technology, or
+      destroyed construct to a functional state.
     value: >-
       <p>Even a broken object remembers what it means to be a functioning whole.
       You restore a broken object or damaged construct to a functional state, as

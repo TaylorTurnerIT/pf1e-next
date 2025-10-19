@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deal damage to yourself to damage the marked target
     value: >-
       <p>Half-drow take substantial pains to ensure their enemies’ defeat. You
       must succeed at a ranged touch attack to place your mark on the victim.

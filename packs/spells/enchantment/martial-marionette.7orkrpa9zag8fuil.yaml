@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take partial control of an opponent's limbs.
     value: >-
       <p>When you cast this spell, you take partial control of an opponent's
       limbs, making it difficult for him to attack you.</p><p>Any attacks made

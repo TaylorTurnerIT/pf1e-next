@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Store a replica of yourself in the Akashic Record, end the spell when
+      injured to be healed 1d8+1/level
     value: >-
       <p>You create an imperfect replica of yourself within the Akashic Record
       at the time the spell is cast. You must currently have a number of hit

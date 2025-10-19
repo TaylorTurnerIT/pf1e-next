@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Floating magic blade strikes opponents.
     value: >-
       <p>This spell brings into being a shimmering, sword-like plane of force.
       The sword strikes at any opponent within its range, as you desire,

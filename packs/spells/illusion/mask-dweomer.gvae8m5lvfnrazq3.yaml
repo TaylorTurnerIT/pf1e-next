@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hides presence of a spell from detect magic.
     value: >-
       <p>You mask and manipulate a spell's magic aura to make it harder to
       detect. Select one spell effect on the target creature or object. You must

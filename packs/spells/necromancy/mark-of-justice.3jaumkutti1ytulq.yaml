@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Designates action that triggers curse on subject.
     value: >-
       <p>You mark a subject and state some behavior on the part of the subject
       that will activate the mark. When activated, the mark curses the subject.

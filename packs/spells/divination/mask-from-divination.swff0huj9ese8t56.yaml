@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect a creature from divination effects
     value: >-
       <p>As part of the action used to cast this spell, you place the mask used
       as the focus component on the target's face, after which it adheres

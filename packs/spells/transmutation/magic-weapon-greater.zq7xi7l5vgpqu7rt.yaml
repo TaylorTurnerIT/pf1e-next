@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon gains +1 bonus/four levels (max +5).
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.cvv6oimqks9n62vy]{Magic Weapon}, except that

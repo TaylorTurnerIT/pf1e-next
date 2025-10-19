@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse a creature's shadow to disrupt their actions
     value: >-
       <p>You direct spirits into the shadows of creatures. The shadows of
       creatures that fail their Will saving throws appear slightly different for

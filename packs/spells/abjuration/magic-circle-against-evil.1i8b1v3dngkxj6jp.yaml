@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As protection spells, but 10-ft. radius and 10 min./level.
     value: >-
       <p>All creatures within the area gain the effects of a
       @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]{Protection from Evil}

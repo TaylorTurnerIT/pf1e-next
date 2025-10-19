@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates decoy duplicates of you (1d4 + 1 per three levels, max 8).
     value: >-
       <p>This spell creates a number of illusory doubles of you that inhabit
       your square. These doubles make it difficult for enemies to precisely

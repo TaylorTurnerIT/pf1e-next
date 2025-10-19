@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As mask dweomer, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.gvae8m5lvfnrazq3]{mask dweomer}, except

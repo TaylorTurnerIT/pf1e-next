@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bizarre cacohony fascinates eldritch creatures.
     value: >-
       <p>You imitate the mad cacophony created by the awful beings associated
       with the Outer God, Azathoth. This spell targets only creatures with the

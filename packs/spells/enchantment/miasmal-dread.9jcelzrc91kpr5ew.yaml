@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Spew a cloud of sickly green mist to demoralize all it contacts.
     value: >-
       <p>A cloud of sickly green mist pours from your mouth and coalesces around
       creatures in the cone. Attempt a single Intimidate check to demoralize as

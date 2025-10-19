@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a supernaturally vicious and clever crow to watch over you.
     value: >-
       <p>You conjure a supernaturally vicious and clever crow to watch over you
       on the battlefield. Choose one of the following templates; the crow has

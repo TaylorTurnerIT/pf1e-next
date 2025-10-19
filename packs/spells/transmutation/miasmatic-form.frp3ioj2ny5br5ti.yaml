@@ -28,6 +28,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: As gaseous form, except the form is dangerous to creatures who touch it.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.mqdoexj35atgqafn]{gaseous form}, except

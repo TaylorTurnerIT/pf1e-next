@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Traps subject in extradimensional maze.
     value: >-
       <p>You banish the subject into an extradimensional labyrinth. Each round
       on its turn, it may attempt a DC 20 Intelligence check to escape the

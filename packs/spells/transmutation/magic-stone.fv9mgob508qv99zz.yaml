@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Three stones gain +1 on attack, deal 1d6 +1 damage.
     value: >-
       <p>You transmute as many as three pebbles, which can be no larger than
       sling bullets, so that they strike with great force when thrown or slung.

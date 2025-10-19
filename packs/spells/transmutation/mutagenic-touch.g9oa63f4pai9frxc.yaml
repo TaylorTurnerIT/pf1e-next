@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You can pass a weaker version of your mutagen to another creature.
     value: >-
       <p>When you are under of the effects of your  mutagen, you can cast this
       spell to safely pass it to another creature with a touch. You must make a

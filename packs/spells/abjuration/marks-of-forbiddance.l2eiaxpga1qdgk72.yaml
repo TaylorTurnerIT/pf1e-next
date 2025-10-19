@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes 2 creatures pass Will saves in order to attack each other.
     value: >-
       <p><i>Marks of Forbiddance</i> magically brand two creatures, preventing
       them from committing violence against one another. When you cast this

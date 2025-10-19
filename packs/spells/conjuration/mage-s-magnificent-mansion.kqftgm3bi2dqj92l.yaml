@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Door leads to extradimensional mansion.
     value: >-
       <p>You conjure up an extradimensional dwelling that has a single entrance
       on the plane from which the spell was cast. The entry point looks like a

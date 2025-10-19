@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As minor creation, plus stone and metal.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.jsvjsax2eabrlx8g]{minor creation}, except

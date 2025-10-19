@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Misleads divinations for one creature or object.
     value: >-
       <p>By means of this spell, you misdirect the information from divination
       spells that reveal auras (detect <i>evil, detect magic, discern lies,</i>

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mutate a summoned creature to grant it new abilities.
     value: >-
       <p>You can mold the ephemeral substance of the Outer Planes, mutating one
       summoned creature that you control to better suit your needs. Select up to

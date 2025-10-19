@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a normal item into a masterwork one.
     value: >-
       <p>You convert a non-masterwork item into its masterwork equivalent. A
       normal sword becomes a masterwork sword, a suit of leather armor becomes a
