@@ -11,6 +11,7 @@ system:
       target: landSpeed
       type: base
   description:
+    summary: Your base speed increases by 5 feet
     value: >-
       <p><em>You are faster than most.</em></p><p><strong>Benefits</strong>:
       While you are wearing light or no armor, your base speed increases by 5

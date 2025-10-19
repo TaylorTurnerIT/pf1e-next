@@ -6,6 +6,7 @@ img: icons/skills/wounds/injury-stitched-flesh-red.webp
 name: Fleshwarper
 system:
   description:
+    summary: Create fleshwarped creatures and items
     value: >-
       <p><em>You can create creatures through an abominable alchemical
       process.</em></p><p><strong>Prerequisites</strong>: Craft (alchemy) 5

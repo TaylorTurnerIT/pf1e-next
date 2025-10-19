@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/red_12.jpg
 name: Furious Focus
 system:
   description:
+    summary: Do not take the Power Attack penalty on the first attack each round
     value: >-
       <p><em>Even in the midst of fierce and furious blows, you can find focus
       in the carnage and your seemingly wild blows strike

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/point-blank-shot.jpg
 name: False Opening
 system:
   description:
+    summary: May choose to provoke attacks of opportunity; gain +4 AC vs. attacks
     value: >-
       <p><em>When you make a ranged attack while threatened, you can fool your
       opponent into thinking he has an

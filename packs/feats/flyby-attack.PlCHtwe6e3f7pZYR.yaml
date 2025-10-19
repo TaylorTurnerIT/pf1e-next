@@ -17,6 +17,7 @@ system:
       range:
         units: seeText
   description:
+    summary: Take a standard action during your move action while flying.
     value: >-
       <p><em>This creature can make an attack before and after it moves while
       flying.</em> </p><p><strong>Prerequisites</strong>: Fly

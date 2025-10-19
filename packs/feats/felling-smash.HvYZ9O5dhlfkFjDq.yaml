@@ -19,6 +19,7 @@ system:
         On hit with power attack, swift action trip attempt through @Use[Felling
         Smash;speaker]
   description:
+    summary: Trip a foe when you make a power attack
     value: >-
       <p><em>You commit all your focus to a devastating blow, trying to crush
       your opponent to the ground.</em></p><p><strong>Prerequisites</strong>:

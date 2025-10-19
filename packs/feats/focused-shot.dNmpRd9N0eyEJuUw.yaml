@@ -17,6 +17,7 @@ system:
     instructions: >-
       <p>Add conditional modifier to bows and crossbows to gain int modifier to
       damage rolls.</p>
+    summary: Add Int modifier on damage rolls with bows or crossbows
     value: >-
       <p><em>Your anatomical insight adds deadliness to your
       shots.</em></p><p><strong>Prerequisites</strong>: Int 13, Point-Blank

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/forge-ring.jpg
 name: Forge Ring
 system:
   description:
+    summary: Create magic rings
     value: >-
       <i>You can create magic rings.</i><p><strong>Prerequisites</strong>:
       Caster level 7th.</p><p><strong>Benefits</strong>: You can create magic

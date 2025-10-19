@@ -9,6 +9,7 @@ system:
     - target: rangedWeapon
       text: Decrease ranged penalties by half.
   description:
+    summary: Decrease ranged penalties by half
     value: >-
       <p><em>You are more accurate at longer
       ranges.</em></p><p><strong>Prerequisites</strong>:
