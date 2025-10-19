@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use the Path of Numbers to fire rays of elemental energy.
     value: >-
       <p>You can use the Path of Numbers to calculate the latent magical
       energies all around you and fire customized rays of elemental energy that

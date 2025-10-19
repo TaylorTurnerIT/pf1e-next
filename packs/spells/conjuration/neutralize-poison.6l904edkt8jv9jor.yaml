@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Immunizes subject against poison, detoxifies venom in or on subject.
     value: >-
       <p>You detoxify any sort of venom in the creature or object touched. If
       the target is a creature, you must make a caster level check (1d20 +

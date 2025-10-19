@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As named bullet, but deals 2 points of damage for every caster level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.09ug139wqsyr0lu6]{Named Bullet}, except it

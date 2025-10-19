@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take the form of a Large naga
     value: >-
       <p>Whenever you cast this spell, you can assume the form of any type of
       Large naga (including most nagas, but not royal nagas), though not the

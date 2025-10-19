@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain your charisma bonus as a deflection bonus to AC when not wearing
+      armor.
     value: >-
       <p>You radiate the unearthly grace of a nereid. If you're not wearing
       armor, you gain a deflection bonus to your AC and CMD equal to your

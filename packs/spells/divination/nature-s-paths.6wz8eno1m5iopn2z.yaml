@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn the best way to travel overland
     value: >-
       <p>The target instinctively knows the shortest, easiest, and fastest way
       through the wilderness. For the purpose of determining overland speed, the

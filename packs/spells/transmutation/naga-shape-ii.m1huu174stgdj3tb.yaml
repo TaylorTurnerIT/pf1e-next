@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As naga shape I, with improved abilities
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.57es4kax66ag4tw7]{naga shape I}.

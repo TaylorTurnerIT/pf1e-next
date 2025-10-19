@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject cannot be tracked by scent.
     value: >-
       <p>With a gesture, this spell allows you to dismiss even the foulest or
       most distinctive scents. When cast, the targeted creatures or objects lose

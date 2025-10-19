@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbues ammunition with accuracy against a specific creature type.
     value: >-
       <p>You imbue the target with deadly accuracy against a selected creature
       type (and subtype for humanoids or outsiders) or a specific creature you

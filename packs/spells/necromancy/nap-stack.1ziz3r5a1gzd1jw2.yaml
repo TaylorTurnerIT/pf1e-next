@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Subjects only need 2 hours for a night's sleep, and can sleep even longer
+      for more benefits.
     value: >-
       <p>You reduce the amount of uninterrupted sleep or rest creatures within
       the spell's area need in order to recover from injuries, regain spells, or

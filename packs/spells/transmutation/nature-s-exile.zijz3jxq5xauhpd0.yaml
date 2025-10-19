@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives subject –10 on Survival checks.
     value: >-
       <p>This spell curses the creature touched, making it inimical to the
       natural world. All animals have an initial attitude of hostile toward the

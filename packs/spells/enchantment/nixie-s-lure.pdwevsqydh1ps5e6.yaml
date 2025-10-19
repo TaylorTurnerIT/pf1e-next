@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a seductive song to lure all nearby creatures.
     value: >-
       <p>This spell creates an unearthly and infectious song that seductively
       summons all who hear it. Nixie's lure affects a maximum of 24 Hit Dice of

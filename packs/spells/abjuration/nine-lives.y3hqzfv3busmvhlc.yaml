@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Avoid trouble and harmful effects up to nine times.
     value: >-
       <p>Despite its name, this powerful ward does not grant the target multiple
       lives, but rather gives the target the ability to get out of trouble and

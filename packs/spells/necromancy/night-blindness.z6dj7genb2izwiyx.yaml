@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Impair target’s vision as if it were darker.
     value: >-
       <p>Your target's vision becomes impaired as if the light level were one
       step lower, treating bright light as normal light, normal light as dim

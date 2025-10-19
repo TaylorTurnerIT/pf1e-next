@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As nondetection, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.awia42zci8nufpfl]{nondetection}, except

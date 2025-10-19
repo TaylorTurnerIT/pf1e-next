@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As nature’s ravages, except the target corpse ages much faster.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.0y3go94j3gfmkduu]{Nature's Ravages}, except

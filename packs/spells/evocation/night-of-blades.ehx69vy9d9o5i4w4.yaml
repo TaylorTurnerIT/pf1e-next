@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an immobile wall of tiny black blades.
     value: >-
       <p>Useful primarily to those who skulk in the darkness, this spell is a
       temporary trap for the unwary. You create an immobile wall of tiny black

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature leaves a trail of stinking cloud squares.
     value: >-
       <p>The target exudes stinking vapors that fill its space. The vapors do
       not obscure sight, but it nauseates creatures as <i>stinking cloud</i>.

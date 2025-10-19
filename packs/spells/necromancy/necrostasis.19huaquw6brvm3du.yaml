@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stagger an undead creature
     value: >-
       <p>You drain necromantic energy from an undead creature, inducing a
       sluggish stupor. The target becomes staggered. For the duration of the

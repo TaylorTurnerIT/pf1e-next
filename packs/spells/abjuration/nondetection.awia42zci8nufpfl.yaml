@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hides subject from divination, scrying.
     value: >-
       <p>The warded creature or object becomes difficult to <i>detect</i> by
       divination spells such as <i>clairaudience/clairvoyance, locate

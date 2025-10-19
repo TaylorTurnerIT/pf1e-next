@@ -27,6 +27,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Poisonous stinger deals 1d2 damage and sickens target.
     value: >-
       <p>You spit a poisonous stinger around the size of a quill at a creature
       within range, as though you had fired a dart from a blowgun. You must

@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As neutralize poison, but with an automatic success on all caster level
+      checks to neutralize poisons.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.6l904edkt8jv9jor]{Neutralize Poison}, except

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sends vision dealing 1d10 damage, fatigue.
     value: >-
       <p>You send a hideous and unsettling phantasmal vision to a specific
       creature that you name or otherwise specifically designate.</p><p>The

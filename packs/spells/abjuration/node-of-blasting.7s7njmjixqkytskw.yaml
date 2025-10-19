@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Place a trap on an object to mentally damage a creature that touches it.
     value: >-
       <p>You imbue an object with psychic energy. The <i>Node of Blasting</i>
       unleashes a mental blast when a creature with a mind touches the object,

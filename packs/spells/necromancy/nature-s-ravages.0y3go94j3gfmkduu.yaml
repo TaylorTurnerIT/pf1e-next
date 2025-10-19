@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Speed up the decomposition of a corpse.
     value: >-
       <p>You greatly speed up the decomposition process of a nearby corpse and
       warp the fibers of time that permeate it, aging the corpse an additional

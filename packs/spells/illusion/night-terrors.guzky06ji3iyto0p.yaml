@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disturb a creature's rest with dark dreams
     value: >-
       <p>The target of this spell gains no benefit from normal or magical sleep,
       writhing in a series of nightmares that torture its psyche and diminish

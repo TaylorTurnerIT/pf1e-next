@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Alter a creature's buoyancy to be neutral, granting them increased
+      maneuverability
     value: >-
       <p>The target's buoyancy becomes and stays neutral, regardless of how
       dense the target and its gear are. Among other effects, the target neither

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +1 on damage rolls with each hit (max +5).
     value: >-
       <p>You enhance a creature's ability to harm an opponent based on the
       number of times it has already injured that opponent with a natural

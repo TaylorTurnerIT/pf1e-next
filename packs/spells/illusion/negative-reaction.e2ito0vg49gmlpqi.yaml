@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Targeted creature may not positively influence anyone.
     value: >-
       <p>The target's actions and words fail to impress. The target of this
       spell takes a -10 penalty on any Bluff, Diplomacy, and Intimidate checks

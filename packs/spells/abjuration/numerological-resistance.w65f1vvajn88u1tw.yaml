@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Use the Path of Numbers to grant your allies resilience in the face of
+      elemental dangers.
     value: >-
       <p><i>Numerological resistance</i> allows numerologists to use the Path of
       Numbers to grant their allies resilience in the face of elemental dangers.
