@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sends a short message 1 mile/level.
     value: >-
       <p>You send a message or sound on the wind to a designated spot. The
       <i>whispering wind</i> travels to a specific location within range that is

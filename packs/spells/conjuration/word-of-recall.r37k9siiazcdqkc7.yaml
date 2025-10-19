@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Teleports you back to designated place.
     value: >-
       <p><i>Word of recall</i> teleports you instantly back to your sanctuary
       when the word is uttered. You must designate the sanctuary when you

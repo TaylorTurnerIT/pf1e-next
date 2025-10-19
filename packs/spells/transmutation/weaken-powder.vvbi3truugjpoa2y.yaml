@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Targeted firearm's ammunition halves the firearm's range and imposes a –2
+      penalty on damage rolls.
     value: >-
       <p>Ammunition in the target firearm generates less of an explosive charge
       when fired. With such ammunition, the firearm's range increment is halved

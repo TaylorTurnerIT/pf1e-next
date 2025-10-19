@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reshapes wooden objects to suit you.
     value: >-
       <p>Wood <i>shape</i> enables you to form one existing piece of wood into
       any <i>shape</i> that suits your purpose. While it is possible to make

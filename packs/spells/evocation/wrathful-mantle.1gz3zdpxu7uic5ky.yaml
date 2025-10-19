@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject shines and gets +1/four levels on all saves.
     value: >-
       <p>A shimmering mantle of light shrouds the subject, light like a torch.
       The subject of the spell gains a +1 resistance bonus on all saving throws

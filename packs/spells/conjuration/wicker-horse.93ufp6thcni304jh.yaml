@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a mount out of the surrounding flora
     value: >-
       <p>Reeds, grasses, creepers, or thin tree branches (your choice) that you
       touch animate, twisting and bending to form a wicker horse complete with a

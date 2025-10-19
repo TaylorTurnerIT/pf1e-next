@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject treads on water as if solid.
     value: >-
       <p>The transmuted creatures can tread on any liquid as if it were firm
       ground. Mud, oil, snow, quicksand, running water, ice, and even lava can

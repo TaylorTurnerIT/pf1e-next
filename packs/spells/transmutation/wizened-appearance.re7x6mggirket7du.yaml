@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a target appear as an older version of itself.
     value: >-
       <p>You polymorph your target to look like an older version of itself. You
       select how much older (for example, "10 years older" or "as an adult").

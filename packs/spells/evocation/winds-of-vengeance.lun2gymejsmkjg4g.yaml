@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives you the ability to fly and attack with wind.
     value: >-
       <p>You surround yourself with a buffeting shroud of supernatural,
       tornado-force winds. These winds grant you a fly speed of 60 feet with

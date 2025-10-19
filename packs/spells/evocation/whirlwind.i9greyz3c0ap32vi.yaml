@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cyclone deals damage and can pick up creatures.
     value: >-
       <p>This spell creates a powerful cyclone of raging wind that moves through
       the air, along the ground, or over water at a speed of 60 feet per round.

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target becomes waterproof for the spells duration
     value: >-
       <p>This spell renders a touched object waterproof for the duration of the
       spell. The object must be no larger than 10 pounds per caster level. The

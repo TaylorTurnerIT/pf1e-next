@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Merge a wand with your weapon, allowing you to wield the wand at the same
+      time you use your weapon.
     value: >-
       <p>When you cast this spell on a weapon, you cause a portion of the weapon
       to open like the skin of a partially peeled apple, revealing a space large

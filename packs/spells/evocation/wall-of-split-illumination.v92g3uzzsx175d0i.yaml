@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall of illumination, darkness on one side, light on the other.
     value: >-
       <p>An immobile curtain of illumination springs into existence. When
       created, one side of the wall (designated by you) radiates bright light to

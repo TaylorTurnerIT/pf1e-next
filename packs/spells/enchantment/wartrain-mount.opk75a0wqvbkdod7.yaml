@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animal gains combat training.
     value: >-
       <p>You instill the target animal with the combat training general purpose
       (see the Handle Animal skill, <i>Core Rulebook</i> 98). This supersedes

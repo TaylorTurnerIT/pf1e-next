@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon gets +2 on damage rolls.
     value: >-
       <p>You transform a single weapon into an awe-inspiring instrument. The
       weapon gains a +2 sacred bonus on damage rolls, and if the weapon scores a

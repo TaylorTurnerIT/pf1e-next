@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As create pit, but filled with water and contains sharks
     value: >-
       <p>This spell functions as per
       @UUID[Compendium.pf1.spells.Item.8w67l6dzzsi6oz5f]{Create Pit}, except as

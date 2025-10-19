@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Wall damages foes that try to enter, periodically launches lava at nearby
+      targets.
     value: >-
       <p>This spell creates a vertical <i>wall of lava</i> that is 1 inch thick
       for every 4 caster levels and composed of up to one 5-foot square per

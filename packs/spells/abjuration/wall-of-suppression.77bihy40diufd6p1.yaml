@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates wall that disables magic.
     value: >-
       <p>You create a <i>wall of</i> glittering motes that suppresses or even
       negates any magical effect passing through it. The wall appears to have no

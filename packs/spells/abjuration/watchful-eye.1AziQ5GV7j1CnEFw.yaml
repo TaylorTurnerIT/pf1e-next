@@ -35,6 +35,9 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Folgrit</strong>.
       Further details can be found in @Source[PZO9408].</p>
+    summary: >-
+      As shield other, but with a shorter duration and the requirement that you
+      must maintain line of effect with whom you are linked to.
     value: >-
       <p>This spell emulates Folgrit’s motherly protection. It functions as
       @UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield Other}, except as

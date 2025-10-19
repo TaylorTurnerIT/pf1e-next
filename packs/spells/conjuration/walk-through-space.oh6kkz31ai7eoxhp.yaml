@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You can spend a move action to teleport 30 feet or to stand while prone
+      without provoking attacks of opportunity.
     value: >-
       <p>When under the effects of this spell, you can teleport up to 30 feet as
       a move action. You must end this movement in an unoccupied space that you

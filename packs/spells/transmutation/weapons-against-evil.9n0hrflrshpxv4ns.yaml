@@ -30,6 +30,9 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: >-
+      Enhance weapons with pale light that allow them to bypass minor DR of evil
+      creatures.
     value: >-
       <p>Each weapon this spell affects each shines with pale light that dimly
       illuminates a 5-foot square. These weapons also ignore the DR of evil

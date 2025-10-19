@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a 5-foot-thick wall of seawater with a powerful current.
     value: >-
       <p>You conjure a 5-foot-thick wall of seawater with a powerful current
       flowing toward one side of the wall, selected by you; a creature

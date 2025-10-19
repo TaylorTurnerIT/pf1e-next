@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As limited wish, but with fewer limits.
     value: >-
       <p><em>Wish is</em> the mightiest spell a wizard or sorcerer can cast. By
       simply speaking aloud, you can alter reality to better suit you. Even

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a slippery sheet of ice on the ground
     value: >-
       <p>Ice encrusts the ground, radiating supernatural cold and making it hard
       for creatures to maintain their balance. This icy ground is treated as

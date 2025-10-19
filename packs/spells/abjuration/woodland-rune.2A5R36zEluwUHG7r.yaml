@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Triggered rune slows the movements of creatures in the area
     value: >-
       <p>Created by Ghorus as a safety measure to limit his enemies’ movements,
       this spell allows you to inscribe a powerful rune on any surface. Woodland

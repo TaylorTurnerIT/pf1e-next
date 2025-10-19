@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Pleasure stuns and staggers creatures.
     value: >-
       <p>You emanate waves of intense pleasure that cause all targets within
       range to falter. Affected creatures are stunned for 1 round and are

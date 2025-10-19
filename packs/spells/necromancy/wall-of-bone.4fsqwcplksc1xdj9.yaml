@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall of bones that damages and grapples adjacent creatures
     value: >-
       <p>This spell creates a vertical wall of skeletal arms that attaches
       itself to any solid surface. The wall of bone works identically to

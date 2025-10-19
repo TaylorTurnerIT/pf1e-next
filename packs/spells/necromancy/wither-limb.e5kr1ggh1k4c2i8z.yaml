@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make one of the creature's limbs useless.
     value: >-
       <p>You cause one limb of the target to shrivel and weaken. The target
       takes 2d6 points of damage. The points are permanently lost until the

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Warp a creatures trail through the area.
     value: >-
       <p>You cause the trail left by the targets within range to automatically
       reroute, potentially taking any course within the area. Your modification

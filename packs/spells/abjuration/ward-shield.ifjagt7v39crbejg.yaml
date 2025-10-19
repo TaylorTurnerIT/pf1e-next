@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Enchant a shield with Spell Resistance and a bonus against area-effect
+      spells.
     value: >-
       <p>With a touch, you enchant a shield and enable it to protect its wielder
       from hostile spells. The shield grants spell resistance 10 + your caster

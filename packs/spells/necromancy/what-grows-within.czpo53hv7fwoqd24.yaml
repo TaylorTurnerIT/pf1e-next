@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Infect others with Xhamen-Dor’s seeded infestation.
     value: >-
       <p>By speaking the name "Xhamen-Dor," you infuse yourself with the essence
       of the Inmost Blot and gain a +3 profane bonus on Will saving throws for

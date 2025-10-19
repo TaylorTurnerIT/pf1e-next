@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall of mist that creates concealment
     value: >-
       <p>With a whispered incantation, you conjure a stationary vertical wall of
       misty vapor. The wall is straight, is 1 foot thick, and has a length up to

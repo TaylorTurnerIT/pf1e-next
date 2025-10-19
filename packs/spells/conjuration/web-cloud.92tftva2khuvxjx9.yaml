@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a cloud-like spread of flame-resistant webbing.
     value: >-
       <p>You create a cloud of flame-resistant strands of adhesive webbing that
       billows and flows much like a

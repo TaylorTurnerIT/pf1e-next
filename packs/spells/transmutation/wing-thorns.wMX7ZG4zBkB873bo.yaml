@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sprout poisonous thorns from your wings.
     value: >-
       <p>Your wings sprout poisonous thorns each the size of a dagger. You can
       use these thorns like armor spikes. In addition, you can make two wing

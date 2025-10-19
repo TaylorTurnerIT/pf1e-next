@@ -23,6 +23,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Briefly become insubstantial, allowing an attack to pass harmlessly
+      through you.
     value: >-
       <p>You respond to an attack by briefly becoming vaporous and
       insubstantial, allowing the attack to pass harmlessly through you. You

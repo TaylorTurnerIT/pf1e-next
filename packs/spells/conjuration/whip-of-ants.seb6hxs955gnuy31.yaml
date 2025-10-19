@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip made of army ants.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.2uvfb4b01cr3c823]{Whip of Spiders},

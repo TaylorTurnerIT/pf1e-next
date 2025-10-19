@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You and your allies turn vaporous and travel fast.
     value: >-
       <p>You alter the substance of your body to a cloudlike vapor (as the
       <i>gaseous form</i> spell) and move through the air, possibly at great

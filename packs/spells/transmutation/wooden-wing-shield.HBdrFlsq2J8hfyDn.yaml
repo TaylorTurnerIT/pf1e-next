@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Transmute your wings into a wooden shield-like barrier.
     value: >-
       <p>Your wings transmute into a wooden barrier resembling a tower shield to
       block attacks, granting you a +4 shield bonus to AC. If you move, the

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant a weapon the throwing special ability.
     value: >-
       <p>The weapon targeted by this spell grows small feathered wings. For the
       duration of the spell, the weapon acts as if it had the <i>throwing</i>

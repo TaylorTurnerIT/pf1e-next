@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Fire a ray to deal Dexterity and Strength damage.
     value: >-
       <p>A ray of sickly greenish-gray negative energy issues forth from the
       palm of your hand. Make a ranged touch attack against the target. A

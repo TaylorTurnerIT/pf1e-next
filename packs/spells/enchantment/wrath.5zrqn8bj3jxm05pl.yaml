@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +1 attack and damage against target creature.
     value: >-
       <p>You focus your anger against an enemy. Choose one enemy creature that
       you can see. You gain a +1 morale bonus on attack rolls and weapon damage

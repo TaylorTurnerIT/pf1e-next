@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Translucent wall blinds or deafens creatures that pass through it.
     value: >-
       <p>You create a translucent wall of energy, within which can be seen
       indistinct images of faces with their eyes or ears sewn shut. When you

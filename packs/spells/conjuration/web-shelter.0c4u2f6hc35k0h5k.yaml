@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a comfortable shelter made of webbing.
     value: >-
       <p>You create a shelter of slightly sticky webbing. The shelter has a
       hinged door large enough to accommodate a Medium creature. The opaque

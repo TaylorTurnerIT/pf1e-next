@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Remove an affliction and inflict it on another creature.
     value: >-
       <p>You push your hand into the subject, then withdraw an affliction from
       the body of the sufferer as a tangible object. This extraction appears as

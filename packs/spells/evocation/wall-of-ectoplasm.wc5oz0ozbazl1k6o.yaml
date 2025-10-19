@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Wall of spirits blocks movement on Material Plane and Ethereal Plane and
+      causes fear.
     value: >-
       <p>You draw forth a massive veil of ectoplasm that roils with restless
       spirits. Immovable once formed, the <i>Wall of Ectoplasm</i> is 1 inch

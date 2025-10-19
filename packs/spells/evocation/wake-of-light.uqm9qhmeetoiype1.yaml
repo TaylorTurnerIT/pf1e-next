@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magical trail aids good creatures, hinders evil ones.
     value: >-
       <p>You and your mount lay down a trail of glowing, heavenly mist behind
       you as you move that makes passage easier for good creatures but more

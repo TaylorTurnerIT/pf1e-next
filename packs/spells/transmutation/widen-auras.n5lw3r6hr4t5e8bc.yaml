@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Increase the range of auras bestowed by your class.
     value: >-
       <p>The range of your antipaladin or paladin auras doubles. For example, if
       you're a paladin, your aura of courage affects allies within 20 feet

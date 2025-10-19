@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Nearby plants aid you in combat.
     value: >-
       <p>You call on the plants nearby to aid you in combat. This spell is
       ineffective if no plants you can direct are within the area. You can spend

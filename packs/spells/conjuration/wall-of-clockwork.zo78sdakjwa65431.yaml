@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall made up of spinning cogs and gears.
     value: >-
       <p>An immobile, vertical wall of spinning cogs and gears springs into
       existence. Any creature passing through the wall takes 1d6 points of

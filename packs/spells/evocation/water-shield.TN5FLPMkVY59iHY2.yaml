@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Surround yourself with a protective spout of acid.
     value: >-
       <p>This spell surrounds you in a spout of clear acid that aids in
       deflecting attacks and damages creatures that attack you in melee. The

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a poison which looks like clean and pure water.
     value: >-
       <p>This spell generates what appears to be clear, pure water, but it is in
       fact a foul secretion known as the <i>Waters of Lamashtu</i>. The liquid

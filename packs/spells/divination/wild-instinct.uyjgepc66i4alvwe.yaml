@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sharpen your senses, gain a bonus to Perception even while asleep.
     value: >-
       <p>This spell sharpens your senses, allowing you to perceive threats you
       would otherwise miss. You become aware of sounds and smells you would

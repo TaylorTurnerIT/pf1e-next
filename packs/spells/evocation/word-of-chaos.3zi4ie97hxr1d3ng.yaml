@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Kills, confuses, stuns, or deafens nonchaotic subjects.
     value: >-
       <p>Any nonchaotic creature within the area of a <i>Word of Chaos</i> spell
       suffers the following ill effects, depending on their

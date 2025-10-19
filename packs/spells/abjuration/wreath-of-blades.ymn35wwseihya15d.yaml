@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Four mithral daggers speed around you, attacking nearby creatures and
+      protecting your spellcasting from attacks of opportunity.
     value: >-
       <p>The daggers serving as focus of this spell take on a deadly sharpness
       as they animate and spin around you, creating a 5-foot-radius emanation of

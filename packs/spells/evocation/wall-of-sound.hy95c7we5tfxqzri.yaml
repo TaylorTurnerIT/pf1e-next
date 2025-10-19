@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sonic wall deflects and damages creatures.
     value: >-
       <p>A translucent barrier of pure sound springs into existence. This wall
       is silent except for a faint hum, but bursts with discordant noise when

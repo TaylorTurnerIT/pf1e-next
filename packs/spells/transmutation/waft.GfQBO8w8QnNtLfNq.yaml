@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter the targets so they are light enough to be carried by the wind.
     value: >-
       <p>You make the targets light enough to be carried by wind. Creatures
       affected by this spell suffer cumulative penalties for attacking as if

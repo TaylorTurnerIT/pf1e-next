@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a stone wall that can be shaped.
     value: >-
       <p>This spell creates a wall of rock that merges into adjoining rock
       surfaces. A <i>Wall of Stone</i> is 1 inch thick per four caster levels

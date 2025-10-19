@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures that pass through the wall are nauseated and might fall prone.
     value: >-
       <p>You create a transparent, shimmering wall through which creatures and
       objects appear to be wildly distorted to viewers. Any creature that passes

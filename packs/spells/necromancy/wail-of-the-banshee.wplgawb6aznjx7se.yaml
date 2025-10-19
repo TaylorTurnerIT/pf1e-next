@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Deals 10 damage/level to 1 creature/level.
     value: >-
       <p>When you cast this spell, you emit a terrible, soul-chilling scream
       that possibly kills creatures that hear it (except for yourself ). The

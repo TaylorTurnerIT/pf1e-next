@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Thorns damage anyone who tries to pass.
     value: >-
       <p>A <i>Wall of Thorns</i> spell creates a barrier of very tough, pliable,
       tangled brush bearing needle-sharp thorns as long as a human's finger. Any

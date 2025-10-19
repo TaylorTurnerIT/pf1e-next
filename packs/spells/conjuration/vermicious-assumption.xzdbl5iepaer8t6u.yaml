@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Call upon a vermlek demon to invade and inhabit the body of a nearby
+      corpse.
     value: >-
       <p>You call a single vermlek demon (<i>Lords of Chaos</i> 54) to invade
       and inhabit the body of the target corpse, taking on its likeness. The

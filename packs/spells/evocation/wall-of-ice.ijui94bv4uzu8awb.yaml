@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ice plane creates wall or hemisphere creates dome.
     value: >-
       <p>This spell creates an anchored plane of ice or a <i>hemisphere</i> of
       ice, depending on the version selected. A <i>Wall of Ice</i> cannot form

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures of same faith gain bonuses to AC and on saving throws.
     value: >-
       <p>All creatures within the area who worship the same god as you gain a +2
       deflection bonus to AC and a +2 resistance bonus on all saves. At 12th

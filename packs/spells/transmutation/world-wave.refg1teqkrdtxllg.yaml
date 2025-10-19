@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Earth moves you across distances.
     value: >-
       <p>You cause any sort of natural terrain (including water, forest, desert,
       tundra, and so on) to surge beneath your feet and safely propel you with

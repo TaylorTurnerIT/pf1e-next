@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subjects can breathe underwater.
     value: >-
       <p>The transmuted creatures can breathe water freely. Divide the duration
       evenly among all the creatures you touch. The spell does not make

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall of blinding light.
     value: >-
       <p>An immobile, blinding curtain of white light that blocks line of sight
       springs into existence. The wall sheds bright light to a range of 60 feet

@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A cone of blood pushes creatures, sickens them, and makes the ground
+      slick.
     value: >-
       <p>You cause torrents of roiling blood to push your opponents away from
       you. This wave attempts a bull rush combat maneuver against all creatures

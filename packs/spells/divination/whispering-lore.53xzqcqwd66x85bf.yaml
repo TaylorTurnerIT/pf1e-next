@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a bonus to Knowledge based on the terrain you are in.
     value: >-
       <p>Upon casting this spell, you are able to gain knowledge from the land
       itself. As you walk through the terrain, it whisper information in a

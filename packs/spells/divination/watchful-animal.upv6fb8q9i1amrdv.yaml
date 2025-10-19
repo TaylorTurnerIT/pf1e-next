@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Place a scrying sensor on your animal companion or familiar.
     value: >-
       <p>You place a scrying sensor on your animal companion or familiar. This
       allows the animal companion or familiar to function as if it were an

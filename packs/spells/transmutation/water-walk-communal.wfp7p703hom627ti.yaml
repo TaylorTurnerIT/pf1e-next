@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As water walk, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.g2obld7y0lpyztes]{water walk}, except you

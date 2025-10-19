@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect a feathered creature from the cold for a day.
     value: >-
       <p>The target's feathers thicken and fluff up to ward against winter's
       chill. The target suffers no harm from being in a cold environment, and

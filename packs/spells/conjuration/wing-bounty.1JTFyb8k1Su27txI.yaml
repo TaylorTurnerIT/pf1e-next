@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sprout berries from your wings, enhanced as if by goodberry.
     value: >-
       <p>Your wings sprout a variety of colorful and flavorful berries. Each
       berry functions as if affected by

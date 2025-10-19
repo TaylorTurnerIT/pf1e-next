@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip made of poisonous spiders.
     value: >-
       <p>You summon hundreds of Diminutive spiders, which cling together in the
       form of a whip made for a creature of your size. You can wield this object

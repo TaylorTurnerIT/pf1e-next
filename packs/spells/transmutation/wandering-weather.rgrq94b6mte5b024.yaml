@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Control weather in a large area that moves with you
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.578t0lra5ll3aifs]{control weather} except

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a creature with the power of a season.
     value: >-
       <p>This spell harnesses the power of the seasons to protect the target and
       grant a number of bonuses. This spell has one of four different effects.

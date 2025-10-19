@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Enhance a weapon with the anarchic, axiomatic, holy, or unholy special
+      ability.
     value: >-
       <p>You grant the targeted weapon one of the following weapon special
       abilities: <i>anarchic</i>, <i>axiomatic</i>, <i>holy</i>, or

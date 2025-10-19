@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As phantasmal killer, but affects all within 30 ft.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.6efjgs1qvmj6yxqv]{phantasmal killer},

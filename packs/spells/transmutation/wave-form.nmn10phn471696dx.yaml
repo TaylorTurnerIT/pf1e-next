@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Briefly turn into a huge wave that knocks down everything in your path
     value: >-
       <p>You transform into a wave of frothing water up to 15 feet wide and 15
       feet tall, as space permits, and then surge forth in a straight line in

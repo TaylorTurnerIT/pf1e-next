@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deflects arrows, smaller creatures, and gases.
     value: >-
       <p>An invisible vertical curtain of wind appears. It is 2 feet thick and
       of considerable strength. It is a roaring blast sufficient to blow away

@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As sending, but the target gets the ability to teleport to your side if
+      they desire
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.d0d86z521shpman1]{sending}, except the

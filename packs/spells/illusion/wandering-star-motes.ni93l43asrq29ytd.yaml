@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Outlines subject and produces light as a sunrod.
     value: >-
       <p>You create sparkling motes of bright light that shoot toward the target
       and swirl around it in a complex pattern. The pattern clearly outlines the

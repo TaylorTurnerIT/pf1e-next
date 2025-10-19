@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Throw a fist-sized ball of webbing at a target to ensare them.
     value: >-
       <p>You launch a ball of <i>web</i>bing at a target, which must make a save
       or be affected as if by a <i>web</i> spell occupying only the creature's

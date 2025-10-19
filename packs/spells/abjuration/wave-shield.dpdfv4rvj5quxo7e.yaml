@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Water blunts one incoming attack or fire effect.
     value: >-
       <p>You create a rushing torrent of water in the rough outline of a shield.
       The water protects you from one physical or fire attack, granting you DR/-

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wall is immune to damage.
     value: >-
       <p>A <i>Wall of Force</i> creates an invisible wall of pure force. The
       wall cannot move and is not easily destroyed. A <i>Wall of Force</i> is

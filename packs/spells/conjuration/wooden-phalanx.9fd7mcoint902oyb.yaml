@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates 1d4+2 temporary wood golems to fight for you.
     value: >-
       <p>You create 1d4+2 wood golems with the advanced template
       (<i>Bestiary</i> 164, 294). The golems willingly aid you in combat or

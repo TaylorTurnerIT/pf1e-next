@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wall of energy that only blocks and affects evil creatures and spells
     value: >-
       <p>You create a wall of translucent silver energy that hums and vibrates
       at the slightest touch. Objects and nonevil creatures can pass through

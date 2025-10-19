@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harden the air around the target into jagged invisible blades.
     value: >-
       <p>You harden the air around the target into jagged invisible blades that
       deal damage based on how fast the target moves. On its turn, the target

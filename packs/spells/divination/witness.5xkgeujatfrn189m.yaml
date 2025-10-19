@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: See through the target's eyes and ears.
     value: >-
       <p>You link your senses to the target, allowing you to see and hear
       through its eyes and ears. As a move action you can shift your senses from
