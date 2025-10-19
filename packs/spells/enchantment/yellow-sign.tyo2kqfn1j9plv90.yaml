@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use this symbol to subject all who view it to the will of Hastur.
     value: >-
       <p>This spell functions as per <i>symbol of death</i>, save that creatures
       that succumb to this spell become <i>dominate</i>d (as per <i>dominate</i>

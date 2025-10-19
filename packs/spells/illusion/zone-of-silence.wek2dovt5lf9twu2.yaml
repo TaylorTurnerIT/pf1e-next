@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Keeps eavesdroppers from overhearing you.
     value: >-
       <p>By casting <i>zone of silence</i>, you manipulate sound waves in your
       immediate vicinity so that you and those within the spell's area can

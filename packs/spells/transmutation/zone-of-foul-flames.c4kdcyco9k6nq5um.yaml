@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create an area that returns fire spells and effects back onto their
+      caster.
     value: >-
       <p>The twisted druids of the Uskwood forsook fire in ages past for the
       glory of Zon-Kuthon. Despite this aversion, these servants of Nidal know

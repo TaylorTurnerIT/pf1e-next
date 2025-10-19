@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +30 foot land and fly speed (if any) to your allies.
     value: >-
       <p>You can call upon the spirits of the air to grant agility to your
       allies. Each target gains a +30 foot enhancement bonus to its land speed

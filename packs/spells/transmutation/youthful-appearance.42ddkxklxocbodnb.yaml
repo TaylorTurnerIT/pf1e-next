@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target appears younger.
     value: >-
       <p>You make your target look like a younger version of itself. You select
       how much younger it looks (for example, "10 years" or "as a young adult").
