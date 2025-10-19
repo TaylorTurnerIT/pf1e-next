@@ -25,6 +25,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Make it harder to detect a poison or venomous creature.
     value: >-
       <p>You make the touched poison difficult to detect or identify. <i>Detect
       poison</i> and similar effects detect an obscured poison only with a

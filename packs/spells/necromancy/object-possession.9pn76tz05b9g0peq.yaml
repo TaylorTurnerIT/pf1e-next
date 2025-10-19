@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser object possession, but with a larger object.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.g9bxi9inholodv0o]{lesser object

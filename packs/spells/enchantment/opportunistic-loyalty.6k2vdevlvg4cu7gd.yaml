@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily act as an ally to benefit from other creatures’ spells.
     value: >-
       <p>Cast this spell when a creature within range casts a spell that
       provides an effect for its allies (such as <i>bless</i> or prayer). You

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Converts the surface of the ground into molten glass.
     value: >-
       <p>You convert a thin layer of the ground to molten glass that cools
       quickly. Creatures in the area take 1d6 points of fire damage per two

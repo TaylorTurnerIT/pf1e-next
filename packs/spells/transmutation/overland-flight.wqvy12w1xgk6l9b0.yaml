@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You fly at a speed of 40 ft. and can hustle over long distances.
     value: >-
       <p>This spell functions like a <i>fly</i> spell, except you can <i>fly</i>
       at a speed of 40 feet (30 feet if wearing medium or heavy armor, or if

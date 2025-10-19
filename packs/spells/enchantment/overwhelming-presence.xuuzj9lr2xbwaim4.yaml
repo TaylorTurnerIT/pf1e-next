@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures bow before you as if you were divine.
     value: >-
       <p>Your presence inspires incredible awe in those nearby. A creature that
       fails a save against this spell falls to the ground and prostrates itself

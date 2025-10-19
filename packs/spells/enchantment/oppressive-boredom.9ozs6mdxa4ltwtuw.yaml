@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target loses its next action.
     value: >-
       <p>You fill your target with boredom. The target loses all interest in its
       current task and must make a Will save against the spell's effect in order

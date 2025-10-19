@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read psychic impressions left on an object.
     value: >-
       <p>You read the psychic impressions left upon an object by emotionally or
       psychically charged events in the item's history, or the information

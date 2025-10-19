@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make it permanently easier to learn more about a target.
     value: >-
       <p>You lay bare not only the mind of a target, but the target's history as
       well. The target takes a -2 penalty on saving throws against  divinations,

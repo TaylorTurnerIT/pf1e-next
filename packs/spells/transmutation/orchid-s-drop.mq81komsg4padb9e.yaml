@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Add a potent healing effect to your mutagens.
     value: >-
       <p>Alchemists have tried for centuries to recreate Artokus Kirran's feat
       of genius that created the <i>sun orchid elixir</i>.</p><p>Although they

@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Enhance your ability to seem small and unimportant, increasing your
+      Stealth.
     value: >-
       <p>You enhance your natural ability to seem small and unimportant, causing
       those around you to overlook you. You gain a +20 bonus on Stealth checks,

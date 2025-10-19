@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a Small or Medium ooze creature
     value: >-
       <p>You assume the form of a Small or Medium ooze. Regardless of the type
       of ooze you transform into, you gain base speed 10 feet, climb speed 10

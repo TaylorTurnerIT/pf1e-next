@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Redirect the flow of water toward a designated point.
     value: >-
       <p>This spell functions in any natural terrain on the Material Plane. It
       redirects the flow of water in the ground toward the surface at the

@@ -30,6 +30,7 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Kols</strong>. Further
       details can be found in @Source[PZO9408].</p>
+    summary: Seal an oath between two creatures.
     value: >-
       <p>This spell seals a solemn vow between two creatures. When this spell is
       cast, the targets must clasp hands and swear their oath in Kols's name.

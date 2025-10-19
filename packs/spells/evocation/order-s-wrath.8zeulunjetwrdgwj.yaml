@@ -66,6 +66,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harms and dazes chaotic creatures (1d8 damage/2 levels).
     value: >-
       <p>You channel lawful power to smite enemies. The power takes the form of
       a three-dimensional grid of energy. Only chaotic and neutral (not lawful)

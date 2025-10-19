@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a Huge ooze creature
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.g4di5mkja7ne1p0j]{ooze form II} except

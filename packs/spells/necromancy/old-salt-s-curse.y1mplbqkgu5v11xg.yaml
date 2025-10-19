@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Permanently sicken someone, worse if target is on or in the water far from
+      shore.
     value: >-
       <p>You inflict a curse of the roiling sea upon the target, making it
       permanently sickened. Anytime the target is on or in the water more than a

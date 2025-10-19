@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Obfuscate whether a door is open or closed.
     value: >-
       <p>You alter the appearance of a door and disguise whether it is open or
       closed. You can cause the touched door to appear closed regardless of

@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Creature is affected by negative oracle's curse effects.
     value: >-
       <p>You entreat the forces of fate to bestow your oracle's curse upon
       another creature. The target creature suffers all the hindrances and none

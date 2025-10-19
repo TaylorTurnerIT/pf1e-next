@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fog surrounds you.
     value: >-
       <p>A misty vapor arises around you. It is stationary. The vapor obscures
       all sight, including darkvision, beyond 5 feet. A creature 5 feet away has

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As possess object, but the object is more powerful and you can possess a
+      construct.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.9pn76tz05b9g0peq]{Object Possession}, except

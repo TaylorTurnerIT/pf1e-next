@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target creature gains the ferocity ability
     value: >-
       <p>You deprive a creature of the blissful oblivion of unconsciousness,
       either to keep it going despite grievous injuries or to prolong its

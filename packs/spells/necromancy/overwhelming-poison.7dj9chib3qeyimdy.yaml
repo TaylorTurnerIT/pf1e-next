@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a poison more difficult to resist.
     value: >-
       <p>This spell increases the virulence of the targeted dose of poison,
       making the poison more difficult to resist. The poison is unaffected by

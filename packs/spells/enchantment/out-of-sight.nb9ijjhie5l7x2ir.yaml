@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause creatures to forget about you once you have left their sight.
     value: >-
       <p>The spell inhibits the memories of creatures that perceive you. While
       creatures can perceive you normally, when a creature stops observing you,

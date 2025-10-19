@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Opens or closes small or light things.
     value: >-
       <p>You can open or close (your choice) a door, chest, box, window, bag,
       pouch, bottle, barrel, or other container. If anything resists this

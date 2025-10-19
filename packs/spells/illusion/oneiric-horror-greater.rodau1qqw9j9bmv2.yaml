@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As oneiric horror, plus Str damage.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.j7mhkhixnvd0amye]{Oneiric Horror} except each

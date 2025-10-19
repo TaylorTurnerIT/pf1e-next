@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As owl's wisdom, affects 1 subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom}, except

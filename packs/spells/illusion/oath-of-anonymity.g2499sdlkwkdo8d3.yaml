@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Cloak yourself in an illusion that hides your true identity
     value: >-
       <p>You swear an oath not to reveal your identity, magically preventing
       anyone from discovering it so long as you avoid revealing your face or

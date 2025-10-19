@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Project your soul into an object, animating it.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.4mw83czf7b62rar3]{possession}, except you

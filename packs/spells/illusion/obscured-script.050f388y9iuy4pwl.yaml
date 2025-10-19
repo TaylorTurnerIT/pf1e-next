@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make the text on a page more difficult to decipher
     value: >-
       <p>You create a latent illusion that clouds the judgment and reading
       ability of any creature that examines a targeted text. While casting the

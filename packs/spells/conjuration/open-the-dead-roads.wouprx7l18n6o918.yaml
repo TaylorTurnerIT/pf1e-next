@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Open a path to the Dead Roads, speeding your travel on the Material Plane
+      or the Boneyard
     value: >-
       <p>To cast <i>open the Dead Roads</i>, you must be in an area of fog or
       dim light. Upon completion of the spell, swirling mists part and deposit

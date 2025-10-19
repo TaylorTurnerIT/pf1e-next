@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ward off the challenge/smite and similar attempts of an enemy creature.
     value: >-
       <p>You cast this spell in response to a specific cavalier's challenge
       (<i>Pathfinder Roleplaying Game</i>: Advanced Player's Guide 32),

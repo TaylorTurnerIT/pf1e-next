@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Distract and fatigue the target with a creature from its nightmares.
     value: >-
       <p>You cause the subject to believe it is being attacked by a creature out
       of its nightmares. Each round, the subject makes a full-attack action

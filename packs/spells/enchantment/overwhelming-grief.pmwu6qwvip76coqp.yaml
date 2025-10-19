@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grieving target can take no actions and is denied its Dex bonus.
     value: >-
       <p>You cause a single opponent to become profoundly stricken with intense
       grief. He can take no actions, takes a -2 penalty to Armor Class, and

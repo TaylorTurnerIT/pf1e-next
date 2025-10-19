@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants +5 AC and DR 10/evil, can't attack.
     value: >-
       <p>Entreating your deity for aid, you make a temporary Oath of Peace,
       granting you superior defenses but means you can't attack for the duration

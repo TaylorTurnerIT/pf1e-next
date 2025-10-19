@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Diseased creatures in the area become extremely contagious
     value: >-
       <p>You cause any diseased creatures in the area to become extremely
       contagious. Any affected creature is overcome by a fit of wracking coughs,

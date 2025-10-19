@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 to Wis for 1 min./level.
     value: >-
       <p>The transmuted creature becomes wiser. The spell grants a +4
       enhancement bonus to Wisdom, adding the usual benefit to Wisdom-related
