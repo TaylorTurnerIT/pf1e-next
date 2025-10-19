@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Exercise limited control over the quintessence of an Outer Plane, creating
+      or shaping terrain
     value: >-
       <p>This spell grants the caster limited control over the quintessence of
       an Outer Plane. The control granted by quintessence mastery can take one

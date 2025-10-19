@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target gains penalties on ability checks, skill checks, and concentration
+      checks until it spends an entire round doing nothing.
     value: >-
       <p>The target is suddenly beset with unexplainable doubts about the
       effectiveness of its actions and the righteousness of its cause. The

@@ -28,6 +28,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Weapons make no sound and quiet their victims.
     value: >-
       <p>The target weapons and any ammunition they fire make no sound as part
       of their normal functions as a weapon. For instance, a firearm's firing

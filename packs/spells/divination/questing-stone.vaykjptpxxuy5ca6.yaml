@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn an ioun stone into a scrying sensor.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.fmuea6pmgrylbux7]{arcane eye}, except

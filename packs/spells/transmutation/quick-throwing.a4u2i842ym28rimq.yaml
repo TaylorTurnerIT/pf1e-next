@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Draw thrown weapons faster, gaining full attacks with such weapons.
     value: >-
       <p>Those under the effects of this spell become faster in the use of
       thrown weapons. They can draw thrown weapons (including rocks if they have

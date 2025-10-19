@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the target’s ability to tap into a specific energy type
     value: >-
       <p>You reduce the target creature's ability to tap into a single energy
       type (acid, cold, electricity, fire, or sonic) of your choice. This

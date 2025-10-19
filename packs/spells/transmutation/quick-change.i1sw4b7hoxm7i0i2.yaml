@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use change shape as a swift action and surprise foes.
     value: >-
       <p>If you have the change shape special quality, you can revert to your
       true form as a swift action. If a creature is not aware of your true form,

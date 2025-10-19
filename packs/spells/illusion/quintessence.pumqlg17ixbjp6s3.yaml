@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mask any flaws of or damage to a creature or object.
     value: >-
       <p>You draw forth the idealized image of the target creature or object,
       masking any flaws or damage. An injured or ill creature appears healthy,

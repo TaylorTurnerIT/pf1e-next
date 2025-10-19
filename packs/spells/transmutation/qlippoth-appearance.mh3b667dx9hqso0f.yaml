@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assault the mind of your enemies with your hideous face
     value: >-
       <p>When under the effects of this spell, your face and body appear subtly
       wrong, though you are still recognizable as yourself. You gain a +4

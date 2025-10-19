@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Extinguishes fires.
     value: >-
       <p><i>Quench</i> is often used to put out forest fires and other
       conflagrations. It extinguishes all nonmagical fires in its
