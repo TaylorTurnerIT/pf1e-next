@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures all diseases affecting subject.
     value: >-
       <p><i>Remove disease</i> can cure all diseases from which the subject is
       suffering. You must make a caster level check (1d20 + caster level)

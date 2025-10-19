@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Foes take 1d8 damage/two caster levels (max 5d8).
     value: >-
       <p>Your wrathful words cause physical harm to your enemies.</p><p>Your
       enemies take 1d8 points of damage per two caster levels (maximum 5d8) and

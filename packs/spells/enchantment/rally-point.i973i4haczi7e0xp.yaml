@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Square gives good creatures bonuses.
     value: >-
       <p>You create a spot that has the power to briefly hearten any good
       creature who comes into contact with it. A good creature who enters this

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Resize a magical weapon or suit of armor to become larger or smaller.
     value: >-
       <p>You alter a magic weapon or suit of armor to be up to two size
       categories larger or smaller. If the spell on a resized suit of armor ends

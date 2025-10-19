@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Immediate burst of force provides +1 deflection bonus to AC per 2 caster
+      levels
     value: >-
       <p>In the blink of an eye, you erect a deflective barrier of force to
       protect one target. The target gains a deflection bonus to its AC equal to

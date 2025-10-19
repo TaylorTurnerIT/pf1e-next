@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Render all targets silent, but only one-way.
     value: >-
       <p>All targets are rendered silent, as per <i>silence</i>. The
       <i>silence</i> affects the entirety of each creature but does not extend

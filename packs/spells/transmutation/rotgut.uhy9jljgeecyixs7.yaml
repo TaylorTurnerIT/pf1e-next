@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn water into cheap alcohol
     value: >-
       <p>You transform the target into a cheap alcohol of your choice, such as
       beer, grog, mead, rum, or wine. The alcohol doesn't taste good, but it's

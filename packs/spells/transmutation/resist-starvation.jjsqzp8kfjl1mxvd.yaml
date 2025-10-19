@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Last longer without food
     value: >-
       <p>If the target doesn't eat on the day this spell is cast on it, the DC
       to avoid taking nonlethal damage from starvation on the following day

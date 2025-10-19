@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      +2 to saves vs diseases, drugs, and poison for 24 hours, discharge to
+      reroll a failed save vs a disease, drug, or poison
     value: >-
       <p>You energize your body's immune system, improving your ability to
       resist toxins and ailments. You gain a +2 resistance bonus on saving

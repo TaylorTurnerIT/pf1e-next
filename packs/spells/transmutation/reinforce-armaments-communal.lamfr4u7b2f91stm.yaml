@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As reinforce armaments, but you may divide the spell's duration among
+      objects touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.hmqkmh2d5no4nprp]{reinforce armaments},

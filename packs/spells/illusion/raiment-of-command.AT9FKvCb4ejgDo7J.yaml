@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cloak yourself in an illusion of authority.
     value: >-
       <p>You are cloaked in an illusion of authority. Others perceive you to be
       a legitimate figure of authority, such as a higher-ranking official, a

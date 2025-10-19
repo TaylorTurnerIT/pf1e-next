@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain great insight into the inner workings of a puzzle, device, or trap.
     value: >-
       <p>You gain a brief understanding of the workings of a single puzzle,
       device, or trap, gaining an insight bonus equal to your caster level

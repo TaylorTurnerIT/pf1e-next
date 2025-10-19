@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate an area of rocks to create a dangerous, rolling area of debris.
     value: >-
       <p>You animate an area of rubble, gravel, or other small stones, creating
       a dangerous, rolling area of debris. The animated rubble has a space of 10

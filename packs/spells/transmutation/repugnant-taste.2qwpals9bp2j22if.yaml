@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Foul liquid nauseates creatures that bite the target
     value: >-
       <p>The target creature begins sweating a foul liquid that makes it
       repugnant to most living creatures. When a creature deals damage to the

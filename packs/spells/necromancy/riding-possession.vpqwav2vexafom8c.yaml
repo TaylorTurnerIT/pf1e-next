@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As possession, but you observe instead of control the subject.
     value: >-
       <p>You stealthily project your soul into the host's body as an observer,
       with limited ability to influence the target.</p><p>This functions as

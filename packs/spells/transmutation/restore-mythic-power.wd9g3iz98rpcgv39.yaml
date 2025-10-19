@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer some of your mythic essence to another creature.
     value: >-
       <p>By laying your hands on the target, you're able to transfer some of
       your mythic essence to the target. You expend three uses of your mythic

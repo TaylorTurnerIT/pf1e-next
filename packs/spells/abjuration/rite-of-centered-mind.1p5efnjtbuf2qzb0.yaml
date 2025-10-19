@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      +1 to saves vs mind-affecting effects for 24 hours, discharge to reroll a
+      failed save vs a mind-affecting effect.
     value: >-
       <p>You heighten your awareness of your own thoughts, allowing you to more
       easily resist outside influences. You gain a +1 resistance bonus on saving

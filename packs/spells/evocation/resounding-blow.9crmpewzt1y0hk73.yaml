@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Melee attack deals 1d6 more damage.
     value: >-
       <p>You must have a melee weapon in hand to cast this spell.</p><p>On a
       successful melee attack, your weapon resounds with a thunderous clash. The

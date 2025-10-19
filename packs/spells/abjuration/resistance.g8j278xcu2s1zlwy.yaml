@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +1 on saving throws.
     value: >-
       <p>You imbue the subject with magical energy that protects it from harm,
       granting it a +1 resistance bonus on saves.</p><p><i>Resistance</i> can be

@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Dispels magical ability penalty or repairs 1d4 ability damage.
     value: >-
       <p><i>Lesser restoration</i> dispels any magical effects reducing one of
       the subject's ability scores or cures 1d4 points of temporary ability

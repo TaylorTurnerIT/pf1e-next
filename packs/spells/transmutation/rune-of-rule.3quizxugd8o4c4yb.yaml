@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bestow upon a creature one of the seven runes of rule
     value: >-
       <p><em>Investigations into the ancient and mysterious traditions of the
       seven virtues of rule of the lost human empire of Azlant, which were later

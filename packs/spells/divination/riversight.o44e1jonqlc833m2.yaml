@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: See events transpiring along a natural watercourse you touch.
     value: >-
       <p>You can view events transpiring along a natural watercourse you touch.
       You can see anything on or within the river as if you were present at that

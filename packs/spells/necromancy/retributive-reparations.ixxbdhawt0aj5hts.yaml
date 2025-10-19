@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures that take this item become cursed with fatigue.
     value: >-
       <p>If a creature successfully takes the item targeted by this spell while
       you are holding, wearing, or wielding it, the creature must attempt a Will

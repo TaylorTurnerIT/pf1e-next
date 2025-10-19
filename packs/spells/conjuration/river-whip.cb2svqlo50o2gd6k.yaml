@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip of water that you wield as a weapon.
     value: >-
       <p>You create a coil of flowing fresh water, functioning a whip
       appropriate for your size, except you make a melee touch attack instead of

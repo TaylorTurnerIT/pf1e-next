@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip that passes through unworked stone
     value: >-
       <p>A 15-foot-long lash of crumbling crystal and earth emerges from the
       palm of your hand. This weapon is treated as a nonmagical whip that deals

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alters item to transport its possessor to you.
     value: >-
       <p>When you cast this spell, you create powerful magic in a specially
       prepared object. This object contains the power to instantly transport its

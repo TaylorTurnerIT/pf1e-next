@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Insects, spiders, and other vermin stay 10 ft. away.
     value: >-
       <p>An invisible barrier holds back vermin. A vermin with HD of less than
       one-third your level cannot penetrate the barrier.</p><p>A vermin with HD

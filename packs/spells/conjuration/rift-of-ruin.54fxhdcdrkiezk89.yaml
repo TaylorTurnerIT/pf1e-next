@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a rift filled with demons that extends into the Abyss.
     value: >-
       <p>This spell tears a rift in reality, creating an extradimensional hole
       with a depth of 60 feet. You must create the rift on a horizontal surface

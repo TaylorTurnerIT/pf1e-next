@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stain the hand of a creature's killer red.
     value: >-
       <p>Drawing upon the spiritual link between a corpse and its killer, you
       reach out across space to brand the killer of the corpse you used as a

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Regain a use of all 0-level and 1st-level spell-like abilities.
     value: >-
       <p>You channel magic energy into your own aura, recharging your innate
       magic abilities. You regain one use of all 0-level and 1st-level

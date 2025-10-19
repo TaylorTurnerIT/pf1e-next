@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A stream of wind causes nonlethal damage and can knock down or push
+      creatures.
     value: >-
       <p>Summoning up the power of the tempest, you direct a current of forceful
       winds where you please. This spell creates a 5-foot-diameter line of

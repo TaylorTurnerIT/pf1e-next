@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignores 10 (or more) points of damage/attack from specified energy type.
     value: >-
       <p>This abjuration grants a creature limited <i>protection</i> from damage
       of whichever one of five energy types you select: acid, cold, electricity,

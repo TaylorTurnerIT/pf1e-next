@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Restores life to subject who died as long as one day/level ago.
     value: >-
       <p>You restore life to a deceased creature. You can raise a creature that
       has been dead for no longer than 1 day per caster level. In addition, the

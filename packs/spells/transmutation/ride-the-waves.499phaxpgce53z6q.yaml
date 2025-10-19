@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target can breathe water and swim.
     value: >-
       <p>The target gains the ability to breathe water and a swim speed of 30
       feet. This swim speed means the target also gains the standard +8 bonus on

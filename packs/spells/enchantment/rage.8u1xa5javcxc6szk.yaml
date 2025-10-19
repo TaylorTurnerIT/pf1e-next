@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives +2 to Str and Con, +1 on Will saves, –2 to AC.
     value: >-
       <p>Each affected creature gains a +2 morale bonus to Strength and
       Constitution, a +1 morale bonus on Will saves, and a -2 penalty to AC. The

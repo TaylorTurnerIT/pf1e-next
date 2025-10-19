@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Recent attacker is afflicted with penalties.
     value: >-
       <p><i>Retribution</i> blasts those who have the temerity to assault your
       person. You may target anyone who has just struck you with an attack

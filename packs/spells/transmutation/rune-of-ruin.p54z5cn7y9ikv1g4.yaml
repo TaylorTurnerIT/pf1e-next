@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Curse a magic item, weakening it and causing its magical qualities to fail
+      half of the time.
     value: >-
       <p>You curse a magic item, such as magical clothing, a suit of armor, or a
       weapon. The object is reduced to 1/4 its normal hit point total, gains the

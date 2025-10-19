@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target weapon gains bonus damage for defeating enemies.
     value: >-
       <p>The target weapon becomes a reservoir of spiritual energy, fueling its
       destructive power by drawing in a tiny fragment of the essence of each

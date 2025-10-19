@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a minor earthquake to trip creatures.
     value: >-
       <p>You create a minor earthquake that can trip creatures. Attempt a single
       combat maneuver check and apply the result against the CMD of every

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform the target into a tree
     value: >-
       <p>This spell transforms your targets into trees as per
       @UUID[Compendium.pf1.spells.6ho3wsspkqkhypt0]{tree shape}, except the

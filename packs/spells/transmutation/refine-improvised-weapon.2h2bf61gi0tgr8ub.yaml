@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform improvised weapon into a masterwork simple or martial weapon.
     value: >-
       <p>You transform an improvised weapon into an equivalent simple or martial
       weapon of masterwork quality. This does not alter the weapon's shape or

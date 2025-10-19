@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target's attacks count as being of your alignment, can banish creature's
+      critically hit to an Outer Plane matching your alignment
     value: >-
       <p>All attacks made by the target match your alignment, counting as either
       chaotic, evil, good, or lawful as appropriate. If your alignment includes

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Charge magical runes to an explosive degree.
     value: >-
       <p>This spell charges magical runes to an explosive degree. If cast on a
       creature with magical runes on its body, such as a rune giant or a

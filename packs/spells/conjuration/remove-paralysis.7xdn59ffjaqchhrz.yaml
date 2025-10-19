@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Frees creatures from paralysis or slow effect.
     value: >-
       <p>You can free one or more creatures from the effects of temporary
       paralysis or related magic, including spells and effects that cause a

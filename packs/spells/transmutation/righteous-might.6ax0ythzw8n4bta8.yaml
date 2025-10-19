@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your size increases, and you gain bonuses in combat.
     value: >-
       <p>Your height immediately doubles, and your weight increases by a factor
       of eight. This increase changes your size category to the next larger one.

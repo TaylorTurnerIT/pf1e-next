@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a potent rune that evokes the mighty Oliphant of Jandelay, warding
+      the area against chaos and destruction.
     value: >-
       <p>You scribe a potent rune of power upon a surface, similar to the way in
       which a <i>symbol</i> spell is cast. When inscribed, the <i>Rune of

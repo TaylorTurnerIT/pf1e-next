@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is compelled to stay near another.
     value: >-
       <p>You fill your target with feelings of intense infatuation for a
       specific individual known to the target. At the time of the casting, you

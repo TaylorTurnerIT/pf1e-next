@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures waste away while close to one another
     value: >-
       <p>You curse two or more creatures to sicken and waste away while in each
       others' company. Each target that fails a Fortitude save becomes cursed

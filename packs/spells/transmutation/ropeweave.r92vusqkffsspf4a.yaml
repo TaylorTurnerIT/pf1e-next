@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create useful tools from a coil of rope
     value: >-
       <p>You cause the target rope to grow in length and weave itself into one
       of several forms, each of which can support up to 1,000 pounds, plus 200

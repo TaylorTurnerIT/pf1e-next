@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser rejuvenate eidolon, but cures 5d10 damage +1/level (max +20).
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.qwdi86zm5wbnd92l]{lesser rejuvenate

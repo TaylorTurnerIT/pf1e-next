@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inscribe a rune upon a weapon to double its hit points.
     value: >-
       <p>You inscribe an angular rune upon the surface of a weapon, increasing
       its hit points. A weapon that bears this rune multiplies its hit points by

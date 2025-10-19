@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain psychic impressions from a distant location.
     value: >-
       <p>Your body enters a trance as you send your psychic senses to a distant
       location and gain psychic impressions of that location. You must specify

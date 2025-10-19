@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Remove radiation effects from a target.
     value: >-
       <p>You remove all ongoing radiation effects, both primary and secondary,
       on a single target if you succeed at a caster level check (DC = the

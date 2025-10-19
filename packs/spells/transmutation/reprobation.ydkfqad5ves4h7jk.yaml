@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Marked target is shunned by your religion.
     value: >-
       <p>You cast the target out of your religion as a curse and punishment for
       acts or misdeeds against the tenets of your faith. This has three

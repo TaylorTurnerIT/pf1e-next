@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform into electricity.
     value: >-
       <p>You may transform into lightning as a standard action and instantly
       travel in a straight line to a distance of up to 120 feet, rematerializing

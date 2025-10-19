@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance an object to function as if it were masterwork quality.
     value: >-
       <p>The target object is enhanced to function as a masterwork item. In
       addition to any bonuses for the masterwork quality, the object gains other

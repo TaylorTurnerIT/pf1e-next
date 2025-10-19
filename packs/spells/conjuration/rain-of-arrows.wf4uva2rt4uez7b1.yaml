@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a cloud of magical arrows.
     value: >-
       <p>You point your finger and conjure a cloud of magical arrows that rain
       down on any creatures and objects in the indicated area. You must have

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Eidolon cured 1d10 damage +1/level (max +5).
     value: >-
       <p>By laying your hand upon an eidolon, you cause its wounds to close and
       its form to solidify. This spell cures 1d10 points of damage +1 point per

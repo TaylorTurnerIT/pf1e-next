@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Painfully swell a targets joints.
     value: >-
       <p>The joints of a creature affected by this spell stiffen and swell,
       making movement painful and slow. The target takes 1d6 points of nonlethal

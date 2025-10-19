@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call a small item into your hand from anywhere.
     value: >-
       <p>You call a specific nonliving item directly to your hand from a nearby
       location. First, you must cast the spell on the item while holding it.

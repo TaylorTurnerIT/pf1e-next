@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: (Downtime Spell) Rearrange and resize rooms in a building you constructed.
     value: >-
       <p>Upon casting this spell, you permanently rearrange and resize the rooms
       in a building you constructed as a downtime activity (see page 84 of

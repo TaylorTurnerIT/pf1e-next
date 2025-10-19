@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a +2 bonus on damage rolls and heal slightly when you kill a creature
     value: >-
       <p>You infuse the target with the blood used as a material component,
       imparting malicious power. As long as the hat is worn (occupying the

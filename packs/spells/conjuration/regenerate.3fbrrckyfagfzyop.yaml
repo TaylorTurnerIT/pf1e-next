@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject's severed limbs grow back, cures 4d8 damage +1/level (max +35).
     value: >-
       <p>The subject's severed body members (fingers, toes, hands, feet, arms,
       legs, tails, or even heads of multiheaded creatures), broken bones, and

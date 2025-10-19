@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bring a destroyed construct back to action for a limited time.
     value: >-
       <p>Whispering in the dense, information-rich machine language of the First
       Ones, you bring a destroyed construct back to operational status for a

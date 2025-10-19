@@ -32,6 +32,7 @@ system:
     focus: true
     somatic: true
   description:
+    summary: Create a loud clangor that causes metallic objects to vibrate wildly.
     value: >-
       <p>You create a loud, resonating clangor that causes metallic objects to
       vibrate wildly. Affected creatures wielding metal weapons take a -1

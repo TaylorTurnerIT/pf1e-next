@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain psychic impressions from past events in a location.
     value: >-
       <p>This spell allows you to gain psychic impressions from past events that
       occurred in your current location. <i>Retrocognition</i> reveals psychic

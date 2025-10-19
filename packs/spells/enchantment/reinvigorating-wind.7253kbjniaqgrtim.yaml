@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magical wind invigorates your allies
     value: >-
       <p>You exhale deeply, creating a gentle magical wind that invigorates any
       allies in the affected area, as follows. Any sleeping allies immediately

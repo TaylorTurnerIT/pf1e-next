@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As resist energy, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.tkjnm3lw7ni82tag]{resist energy}, except

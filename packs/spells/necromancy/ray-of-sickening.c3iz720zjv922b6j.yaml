@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ray makes subject sickened.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.vlzave855irdc7yu]{ray of exhaustion},

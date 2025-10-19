@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conceal items with uncanny skill.
     value: >-
       <p>While this spell is in effect, your body and clothing flutter and
       distort subtly, allowing you to conceal items with uncanny skill. You

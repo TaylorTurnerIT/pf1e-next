@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tornado-force winds knock creatures prone or from the air
     value: >-
       <p>A spiraling twister of tornado-force wind surges forth from your palm,
       unbalancing those it rushes over. Creatures on the ground within the area

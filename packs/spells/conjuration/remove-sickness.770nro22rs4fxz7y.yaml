@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Suppress disease, nausea, and the sickened condition.
     value: >-
       <p>You quell feelings of illness and nausea in the target, giving it a +4
       morale bonus on saving throws against disease, nausea, and sickened

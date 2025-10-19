@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force globe protects but traps one subject.
     value: >-
       <p>A globe of shimmering force encloses a creature, provided the creature
       is small enough to fit within the diameter of the sphere.</p><p>The sphere

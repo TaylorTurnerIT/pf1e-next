@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Objects and creatures fall upward.
     value: >-
       <p>This spell reverses gravity in an area, causing unattached objects and
       creatures in the area to fall upward and reach the top of the area in 1

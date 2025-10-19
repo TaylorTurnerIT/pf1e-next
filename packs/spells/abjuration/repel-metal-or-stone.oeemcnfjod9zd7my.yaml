@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Pushes away metal and stone.
     value: >-
       <p>This spell creates waves of invisible energy that roll forth from you.
       All metal or stone objects in the path of the spell are pushed away from

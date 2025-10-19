@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Follow a rumor to see where it spreads.
     value: >-
       <p>You utter a brief anecdote or bit of news as the verbal component of
       this spell and track its progress through a social gathering or other

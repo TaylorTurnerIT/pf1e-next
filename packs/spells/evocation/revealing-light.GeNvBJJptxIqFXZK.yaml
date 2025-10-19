@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As light, but hampers Stealth checks
     value: >-
       <p>The touched object emits a shimmering light (as per
       @UUID[Compendium.pf1.spells.ip9onjfp6nf1vlv9]{light}) that causes shadows

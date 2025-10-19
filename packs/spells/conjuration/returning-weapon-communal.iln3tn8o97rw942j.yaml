@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As returning weapon, but you may divide the duration among weapons
+      touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ld8vm51vaavu0p2a]{returning weapon},

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Boosts attack bonus with each hit.
     value: >-
       <p>Infusing the target with a surge of furious divine energy, you enhance
       a creature's ability to hit an opponent based on the number of times it

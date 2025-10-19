@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As raise dead, but on an animal.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.c5anior2ysy6s2xy]{raise dead}, but it

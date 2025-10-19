@@ -27,6 +27,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Telekinetic force rips your target limb from limb
     value: >-
       <p>You lacerate the body of the target creature with telekinetic force,
       rending it limb from limb. The target creature takes 1d6 points of damage

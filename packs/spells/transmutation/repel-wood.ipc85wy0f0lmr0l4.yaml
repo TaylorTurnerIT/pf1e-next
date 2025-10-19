@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Pushes away wooden objects.
     value: >-
       <p>Waves of energy roll forth from you, moving in the direction that you
       determine, causing all wooden objects in the path of the spell to be

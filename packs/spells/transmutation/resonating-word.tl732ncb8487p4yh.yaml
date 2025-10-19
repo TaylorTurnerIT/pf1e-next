@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target is damaged, staggered, and stunned.
     value: >-
       <p>You speak a terrible word of power, setting up potentially lethal
       vibrations in the chosen target. The target must save once each round on

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read scrolls and spellbooks.
     value: >-
       <p>You can decipher magical inscriptions on objects-books, scrolls,
       weapons, and the like-that would otherwise be unintelligible. This

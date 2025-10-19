@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ammunition in the targeted firearm generates excessive recoil.
     value: >-
       <p>The target firearm suddenly fires of its own volition, even if it is
       unloaded, generating a recoil so great that the wielder or carrier of the

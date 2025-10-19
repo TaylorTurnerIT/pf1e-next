@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Dead creature cannot be revived.
     value: >-
       <p>You place a curse upon a dead creature that bars its spirit from
       returning. Anyone casting a spell that would communicate with the dead

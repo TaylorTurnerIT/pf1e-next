@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tell creature's appearance by footprint.
     value: >-
       <p>By touching a footprint, you receive a clear mental image of the person
       or creature that made it. The image has the exact same appearance as the

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fully restore dead subject.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.c5anior2ysy6s2xy]{raise dead}, except

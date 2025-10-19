@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures normal or magical blindness or deafness.
     value: >-
       <p><i>Remove blindness/deafness</i> cures blindness or deafness (your
       choice), whether the effect is normal or magical in nature. The spell does

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Brings dead subject back in a random body.
     value: >-
       <p>With this spell, you bring back a dead creature in another body,
       provided that its death occurred no more than 1 week before the casting of

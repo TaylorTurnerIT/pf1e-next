@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a swarm of wolves
     value: >-
       <p>This spell summons a pack of canines that respond to the spellcaster's
       commands and act in perfect unison, causing them to function like a swarm.

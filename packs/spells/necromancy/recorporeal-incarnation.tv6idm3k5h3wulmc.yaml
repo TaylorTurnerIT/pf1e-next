@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wear the target corpse like a suit, disguising yourself as the deceased
     value: >-
       <p><em>Recorporeal incarnation</em> effectively replaces the target living
       creature's body with that of the target corpse. The target corpse must be

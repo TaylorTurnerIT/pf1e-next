@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Quickly turn into a tiny blurred shape with flight.
     value: >-
       <p>You can cast this spell only if it is the first action you take on your
       turn. In a burst of shadowy feathers, you turn into a Tiny blurred shape

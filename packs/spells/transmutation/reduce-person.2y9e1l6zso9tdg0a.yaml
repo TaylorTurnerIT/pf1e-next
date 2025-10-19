@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Humanoid creature halves in size.
     value: >-
       <p>This spell causes instant diminution of a humanoid creature, halving
       its height, length, and width and dividing its weight by 8. This decrease

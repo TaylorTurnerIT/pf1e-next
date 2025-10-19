@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Remove a piece of knowledge from your mind.
     value: >-
       <p>This spell allows you to safeguard important knowledge, even from
       yourself. When casting this spell, you recount one piece of knowledge you

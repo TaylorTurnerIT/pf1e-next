@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Convert bludgeoning and falling damage into nonlethal damage.
     value: >-
       <p>Your skin becomes more elastic, distributing crushing damage
       efficiently. For the duration of the spell, all bludgeoning and falling

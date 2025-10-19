@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates 5-ft.-thick earthen barrier.
     value: >-
       <p>You create a massive <i>rampart</i> of hard-packed earth and stone 5
       feet thick. The <i>rampart</i> cannot be conjured so that it occupies the

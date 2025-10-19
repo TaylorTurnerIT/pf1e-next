@@ -31,6 +31,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Lights fascinate 24 HD of creatures.
     value: >-
       <p>A glowing, rainbow-hued pattern of interweaving colors fascinates those
       within it. <i>Rainbow pattern</i> fascinates a maximum of 24 HD of

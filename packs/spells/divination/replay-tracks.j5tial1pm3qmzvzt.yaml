@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reconstruct past events from a set of tracks
     value: >-
       <p>This spell allows you to reconstruct past events that occurred in your
       current location based on the tracks and other signs left behind.

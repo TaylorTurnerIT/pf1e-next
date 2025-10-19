@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a pillar of water
     value: >-
       <p>You conjure a cylinder of calm water on an area of solid ground or on
       top of a body of water. The water forms quickly but displaces only air; it

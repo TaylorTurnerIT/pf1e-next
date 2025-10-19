@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Frees object or person from curse.
     value: >-
       <p><i>Remove curse</i> can remove all curses on an object or a creature.
       If the target is a creature, you must make a caster level check (1d20 +

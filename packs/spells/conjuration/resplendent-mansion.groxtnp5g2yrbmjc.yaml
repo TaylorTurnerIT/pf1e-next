@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure an opulent mansion several stories tall.
     value: >-
       <p>This spell creates a towering mansion. While casting the spell, you
       hold an image of the mansion and its desired appearance in your mind. The

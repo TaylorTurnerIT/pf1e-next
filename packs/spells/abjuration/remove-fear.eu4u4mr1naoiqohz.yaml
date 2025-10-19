@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Suppresses fear or gives +4 on saves against fear for one subject + one
+      per four levels.
     value: >-
       <p>You instill courage in the subject, granting it a +4 morale bonus
       against fear effects for 10 minutes. If the subject is under the influence

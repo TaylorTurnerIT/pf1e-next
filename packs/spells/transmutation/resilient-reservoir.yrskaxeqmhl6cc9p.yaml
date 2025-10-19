@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Store hit point damage as magical energy.
     value: >-
       <p>This spell creates a magical well of retribution that a caster can
       unleash with blinding speed.  Upon casting this spell, damage from melee

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your touch corrodes iron and alloys.
     value: >-
       <p>Any iron or iron alloy item you touch crumbles into rust. If the item
       is so large that it cannot fit within a 3-foot radius, a 3-footradius

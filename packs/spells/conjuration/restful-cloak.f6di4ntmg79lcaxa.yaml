@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchanted cloak functions as a tent
     value: >-
       <p>A cloak you are wearing transforms into a canvas tent large enough to
       hold four Medium creatures, firmly pitched in a flat area adjacent to you

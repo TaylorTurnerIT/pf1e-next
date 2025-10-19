@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse a good target with holy energy.
     value: >-
       <p>The target creature's innate goodness infuses its body with holy
       energy. While this energy does not directly empower the target, it can

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies cured 2d6 damage.
     value: >-
       <p>You must have a bardic performance in effect to cast this
       spell.</p><p>With a flourish, you immediately end your bardic performance,

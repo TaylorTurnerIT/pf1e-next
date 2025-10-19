@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain DR 5/piercing and +4 to CMD against disarm attempts.
     value: >-
       <p>You coat your body with a resinous substance, protecting you from
       attacks and binding weapons that strike you. You gain DR 5/piercing, as

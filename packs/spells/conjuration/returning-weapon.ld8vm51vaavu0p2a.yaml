@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants a weapon the returning special weapon quality.
     value: >-
       <p>For the duration of the spell, the target weapon acts as if it had the
       <i>returning</i> weapon special ability (see page 471 of the <i>Core</i>

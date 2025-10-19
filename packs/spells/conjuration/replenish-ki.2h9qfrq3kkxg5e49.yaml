@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attune the target’s energy to replenish their ki pool.
     value: >-
       <p>You attune the target's internal store of supernatural energy to the
       cosmos, replenishing its ki pool. If you are the target, you regain 2 ki

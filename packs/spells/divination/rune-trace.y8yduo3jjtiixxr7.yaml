@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn information about a magical rune without triggering it
     value: >-
       <p>By immersing yourself fully in the intricacies of a carved or written
       rune of any kind, you can divine the elements of that rune's nature. While

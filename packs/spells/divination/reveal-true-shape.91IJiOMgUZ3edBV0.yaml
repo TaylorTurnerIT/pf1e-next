@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reveal the true form of a magically disguised/transformed creature.
     value: >-
       <p>You reveal the true form of a magically disguised or transformed
       creature, whether the target’s transformation is physical (such as

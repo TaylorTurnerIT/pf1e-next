@@ -27,6 +27,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As rend body III, but more damage and a greater chance of removing a limb
     value: >-
       <p>This functions as per <i>rend body III</i>, but the target takes 1d8
       points of damage per caster level (maximum 20d8), and one of the target's

@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Remove all ongoing radiation effects along with restoring ability damage
+      and drain taken as a result.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.b5apdmp3s5g78uxw]{remove radioactivity},

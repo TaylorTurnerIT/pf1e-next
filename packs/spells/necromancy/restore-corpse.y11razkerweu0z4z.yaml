@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Skeletal corpse grows flesh.
     value: >-
       <p>You grow flesh on a decomposed or skeletonized corpse of a Medium or
       smaller creature, providing it with sufficient flesh that it can be

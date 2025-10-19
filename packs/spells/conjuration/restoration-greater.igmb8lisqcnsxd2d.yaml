@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As restoration, plus restores all levels and ability scores.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.fxz69pwpqt9b6uss]{lesser restoration},

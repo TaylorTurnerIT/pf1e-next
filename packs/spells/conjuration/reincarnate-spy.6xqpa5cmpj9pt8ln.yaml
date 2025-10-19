@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As reincarnate, but creating a body similar to that of a chosen creature,
+      and you secretly keep part of the body.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.3w1ozzzf8hk0gdzm]{reincarnate} except

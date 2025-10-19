@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Forecast the weather for the next 48 hours.
     value: >-
       <p>This spell allows you to forecast the weather at your location for the
       next 48 hours, providing you with advance warning of storms, tornadoes,

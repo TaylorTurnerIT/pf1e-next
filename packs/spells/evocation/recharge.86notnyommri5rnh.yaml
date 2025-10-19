@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Restore charges to a technological item.
     value: >-
       <p>You restore up to 1 charge per level to a battery or half that number
       of charges to a technological item capable of being charged by a battery.

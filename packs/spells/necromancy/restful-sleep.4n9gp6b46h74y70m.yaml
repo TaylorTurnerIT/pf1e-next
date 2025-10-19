@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain more hit points while sleeping.
     value: >-
       <p>You cast this spell immediately prior to resting. While under the
       effects of this spell, you and your allies enjoy a restful night's sleep.

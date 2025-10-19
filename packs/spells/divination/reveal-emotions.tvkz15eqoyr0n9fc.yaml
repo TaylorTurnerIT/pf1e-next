@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an aura to exposes creature's emotional statebare.
     value: >-
       <p>You create an area that draws out a creature's emotion aura
       (<i>Pathfinder RPG Occult Adventures</i> 198). Creatures within this area

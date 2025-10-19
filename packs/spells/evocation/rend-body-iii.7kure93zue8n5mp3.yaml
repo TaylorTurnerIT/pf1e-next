@@ -27,6 +27,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As rend body I, but target is sickened for as long as it bleeds
     value: >-
       <p>This spell functions as per <i>rend body I</i>, but the target takes
       1d8 points of damage per caster level you have (maximum 15d8), and if a

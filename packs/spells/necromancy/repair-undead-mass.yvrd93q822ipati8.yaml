@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Heals undead of 1d8 hp + 1/level; affects 1 undead/level.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.n0o4kqba2111s9ry]{repair undead}, except

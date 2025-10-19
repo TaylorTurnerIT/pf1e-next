@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures can't approach you.
     value: >-
       <p>An invisible, mobile field surrounds you and prevents creatures from
       approaching you. You decide how big the field is at the time of casting

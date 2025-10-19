@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Discern illusory terrain from range.
     value: >-
       <p>You can focus upon a single point within line of sight and discern if
       the terrain or geographic features of that point are illusory. This

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect a creature against radiation
     value: >-
       <p>A creature warded by this spell gains a +4 bonus on saving throws
       against radiation-based effects. In addition, the warded creature is

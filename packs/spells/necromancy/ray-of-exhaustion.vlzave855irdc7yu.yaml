@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ray makes subject exhausted.
     value: >-
       <p>A black ray projects from your pointing finger. You must succeed on a
       ranged touch attack with the ray to strike a target.</p><p>The subject is

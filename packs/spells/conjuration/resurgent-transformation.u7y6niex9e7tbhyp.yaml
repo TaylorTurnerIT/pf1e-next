@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain second wind when close to death.
     value: >-
       <p><i>Resurgent transformation</i> grants you the ability to recover from
       deadly wounds with restored vitality and a will to fight, but at a price.

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant a suit of armor limited animation when its wearer falls unconcious
+      or is killed
     value: >-
       <p>This spell endows a suit of armor with a singular purpose realized only
       after its wearer goes unconscious or is killed; whenever the wearer of a

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As reduce person, but affects 1 humanoid creature/level.
     value: >-
       <p>This spell functions like
       <em>@UUID[Compendium.pf1.spells.2y9e1l6zso9tdg0a]{reduce person}</em>,

@@ -38,6 +38,9 @@ system:
       gains access to rare cantrips only by uncovering their secrets in some
       other way. Some are guarded by jealous mages, while others are lost in
       missing libraries or molder on forgotten scrolls.</p>
+    summary: >-
+      Bolster the subject’s CMD vs. trips and Acrobatics checks to remain
+      standing.
     value: >-
       <p>This spell strengthens the subject's connection to the ground below,
       bolstering its defense against combat maneuvers. It gains a +2 insight

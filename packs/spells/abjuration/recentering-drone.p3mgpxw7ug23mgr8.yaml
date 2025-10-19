@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Emit a calming drone so targets under the effect of negative conditions
+      can suffer a lesser version of them instead.
     value: >-
       <p>You emit a calming subsonic drone that allows the targets to
       temporarily refocus and restore their balance when they're suffering from
