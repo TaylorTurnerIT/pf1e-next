@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain an additional effect while a judgment is active.
     value: >-
       <p>An inquisitor may only cast this spell while she has a judgment active.
       When she does cast this spell, it causes one or more of the following

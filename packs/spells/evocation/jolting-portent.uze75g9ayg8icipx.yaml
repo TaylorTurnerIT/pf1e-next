@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You inflict a vengeful fate on a creature, dealing electricity damage each
+      time it attacks or casts a spell.
     value: >-
       <p>The creature you designate is surrounded by a glowing red aura of
       vengeful fate. Once per round when the target makes an attack or casts a

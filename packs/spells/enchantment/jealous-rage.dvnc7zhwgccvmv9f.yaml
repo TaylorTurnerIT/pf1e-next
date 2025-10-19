@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fill the target with a sense of entitled self-importance.
     value: >-
       <p>You fill the target with a sense of entitled self-importance, making
       the subject unable to bear the indignity of another creature getting

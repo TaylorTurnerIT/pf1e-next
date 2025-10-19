@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create evil-seeking tendrils from tall grass and weeds.
     value: >-
       <p>The scholars of the Magaambya claim that Old-Mage Jatembe developed
       this spell to help eradicate the lost city of Ird, although such claims

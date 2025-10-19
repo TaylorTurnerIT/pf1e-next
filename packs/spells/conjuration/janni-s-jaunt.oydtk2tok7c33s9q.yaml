@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As plane shift, but only works on willing creatures and only transports to
+      the Inner Planes
     value: >-
       <p>This spell functions as per <i>plane shift</i>, but with the following
       exceptions. First, you are able to transport only willing creatures.

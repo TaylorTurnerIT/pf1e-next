@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take on the appearance and some qualities of a ja noi oni.
     value: >-
       <p>You gain some of the appearance and qualities of the ja noi, oni who
       take hobgoblin form. Your skin turns a fiery red color and you gain fast

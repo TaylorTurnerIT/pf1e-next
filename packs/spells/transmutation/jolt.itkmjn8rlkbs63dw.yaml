@@ -38,6 +38,7 @@ system:
       gains access to rare cantrips only by uncovering their secrets in some
       other way. Some are guarded by jealous mages, while others are lost in
       missing libraries or molder on forgotten scrolls.</p>
+    summary: Deal 1d3 electricity with a ranged touch attack.
     value: >-
       <p>You cause a spark of electricity to strike the target with a successful
       ranged touch attack. The spell deals 1d3 points of electricity damage.</p>

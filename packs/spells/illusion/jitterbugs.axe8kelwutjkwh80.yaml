@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Force a creature to become jittery, taking a penalty on Dexterity-related
+      checks and being unable to delay, ready, or take a total defense action.
     value: >-
       <p>You cause the target to perceive itself as being covered in creeping,
       crawling, stinging bugs. This causes the target to become jittery and

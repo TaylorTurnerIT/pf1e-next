@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Restores a petitioner to its mortal life
     value: >-
       <p>This powerful, elaborate, and risky spell undoes Pharasma's judgment,
       returning a willing petitioner to its mortal life. This spell must be cast
