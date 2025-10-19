@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/heighten-spell.jpg
 name: Heighten Spell
 system:
   description:
+    summary: Treat spell as a higher level
     value: >-
       <i>You can cast spells as if they were a higher
       level.</i><p><strong>Benefits</strong>: A heightened spell has a higher

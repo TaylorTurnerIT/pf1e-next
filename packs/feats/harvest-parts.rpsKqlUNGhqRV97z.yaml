@@ -6,6 +6,7 @@ img: icons/commodities/claws/claw-bear-brown-grey.webp
 name: Harvest Parts
 system:
   description:
+    summary: Harvest parts from a creature to be used for crafting
     value: >-
       <p>You can extract the choicest parts from a monster’s carcass to use as
       resources when crafting items.</p><p><strong>Prerequisites</strong>: Craft

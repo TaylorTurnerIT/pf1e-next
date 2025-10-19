@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/emerald_03.jpg
 name: Hurricane Punch
 system:
   description:
+    summary: Bull rush a creature you strike multiple times
     value: >-
       <p><em>Your fast strikes hit with the force of a hurricane, pushing your
       foes away.</em></p><p><strong>Prerequisites</strong>: Str 13,

@@ -6,6 +6,7 @@ img: icons/commodities/biological/wing-green.webp
 name: Hover
 system:
   description:
+    summary: Hover without needing to make a Fly check.
     value: >-
       <p><em>This creature can hover in place with ease and can kick up clouds
       of dust and debris.</em></p><p><strong>Prerequisites</strong>: Fly

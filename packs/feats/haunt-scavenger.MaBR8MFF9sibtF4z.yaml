@@ -6,6 +6,7 @@ img: icons/magic/death/undead-ghost-scream-teal.webp
 name: Haunt Scavenger
 system:
   description:
+    summary: Syphon ectoplasm from haunts to use in crafting magic items
     value: >-
       <p><em>You can use spiritual essence to craft magic
       items.</em></p><p><strong>Prerequisites</strong>: Any one item creation
