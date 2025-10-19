@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Any coin a creature touches turns into a copper piece
     value: >-
       <p>You temporarily curse a creature so its touch lessens the value of
       coins it touches. While under the effects of this curse, whenever the

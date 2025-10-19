@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Add to your ki pool when you critically hit.
     value: >-
       <p>You place your spirit in a receptive state so when you confirm a
       critical hit against a living enemy or reduce a living enemy to 0 or fewer

@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As knock, but affecting multiple targets
     value: >-
       <p>Also known as "unshackle," this spell functions as
       @UUID[Compendium.pf1.spells.Item.2o9tacbz7tbrlhvv]{knock}, but works on

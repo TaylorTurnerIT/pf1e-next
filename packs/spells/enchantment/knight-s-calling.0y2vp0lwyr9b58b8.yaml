@@ -29,6 +29,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Forces target to move toward you and fight you.
     value: >-
       <p>You compel an enemy to come and fight you. On its turn, the target
       moves its speed toward you, avoiding any other dangers along its path

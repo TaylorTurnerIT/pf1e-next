@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Doubles normal weapon's threat range.
     value: >-
       <p>This spell makes a weapon magically <i>keen</i>, improving its ability
       to deal telling blows. This transmutation doubles the threat range of the

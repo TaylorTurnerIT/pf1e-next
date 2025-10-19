@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Channels the force of an enemy's attack back into its weapon.
     value: >-
       <p>This spell converts the momentum and force from melee attacks made
       against the target of the spell, reflecting them back upon the attacker's

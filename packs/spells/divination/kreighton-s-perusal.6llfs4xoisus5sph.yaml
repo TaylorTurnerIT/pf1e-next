@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a brief understanding from a book as if you had read it for 1 hour.
     value: >-
       <p>You gain a brief but incomplete understanding of one book's contents,
       equivalent to having skimmed its pages for 1 hour. This insight is not

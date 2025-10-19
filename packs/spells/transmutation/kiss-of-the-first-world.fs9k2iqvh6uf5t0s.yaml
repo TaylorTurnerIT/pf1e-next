@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue a creature with raw energy from the First World.
     value: >-
       <p>This spell-a favorite of fey spellcasters-is traditionally bestowed
       with a kiss, though all that's really required to gift someone with a

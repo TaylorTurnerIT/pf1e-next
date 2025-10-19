@@ -27,6 +27,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Arrow deals damage as your unarmed strike.
     value: >-
       <p>You imbue an arrow with your power and throw it at a target up to 100
       feet away. Make a ranged attack roll. If it hits, the target takes damage

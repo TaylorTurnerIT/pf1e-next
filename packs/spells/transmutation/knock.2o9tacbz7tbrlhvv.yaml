@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Opens locked or magically sealed door.
     value: >-
       <p><i>Knock</i> opens stuck, barred, or locked doors, as well as those
       subject to <i>hold portal or arcane lock</i>. When you complete the

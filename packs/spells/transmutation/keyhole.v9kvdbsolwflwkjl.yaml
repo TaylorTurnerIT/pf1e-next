@@ -28,6 +28,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Create a keyhole in any door or enlarge an existing keyhole
     value: >-
       <p>By touching a single door, gate, or other portal, you create a keyhole
       where none existed before or double the size of an existing keyhole. A

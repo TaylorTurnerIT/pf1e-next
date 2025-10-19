@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Imbue someone with a curse that causes them to sink quickly in water and
+      suffer a -10 penalty to Swim checks.
     value: >-
       <p>You invest a target with cursed elemental energy, causing nearby bodies
       of water to roil when the target draw nears and tendrils of water to drag

@@ -32,6 +32,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Subject gains +2 Perception, low-light vision.
     value: >-
       <p>The subject gains a +2 competence bonus on Perception checks and gains
       low-light vision. Subjects that have low-light vision double the distance

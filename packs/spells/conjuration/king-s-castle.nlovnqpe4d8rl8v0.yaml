@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instantly switch places with a single ally.
     value: >-
       <p>This spell allows you to switch places with an ally. When you cast this
       spell, choose a single ally within range. You teleport to your ally's

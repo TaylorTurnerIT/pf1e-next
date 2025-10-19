@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You discern north.
     value: >-
       <p>When you cast this spell, you instantly know the direction of north
       from your current position. The spell is effective in any environment in

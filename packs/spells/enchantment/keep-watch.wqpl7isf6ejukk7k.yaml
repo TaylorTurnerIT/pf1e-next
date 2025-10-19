@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow creatures to stand watch without fatigue throughout the night.
     value: >-
       <p>This spell enables the subjects to stand watch or keep vigil throughout
       the night without any ill effects. The subjects suffer no fatigue and gain

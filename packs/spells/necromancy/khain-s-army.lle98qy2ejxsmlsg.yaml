@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a small squad of ghouls led by a ghast, charged with necromantic
+      energy.
     value: >-
       <p>Originally created by the priest-king of Nemret Noktoria, the ghoul
       Kortash Khain, for use by his minions to bolster their forces in battles

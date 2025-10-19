@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target uses your Knowledge (nobility) ranks.
     value: >-
       <p>You impart your knowledge of nobility and peerage to the target,
       allowing her to recognize members of noble households, differentiate one
