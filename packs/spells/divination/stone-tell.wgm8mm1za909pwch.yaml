@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Talk to natural or worked stone.
     value: >-
       <p>You gain the ability to speak with stones, which relate to you who or
       what has touched them as well as revealing what is covered or concealed

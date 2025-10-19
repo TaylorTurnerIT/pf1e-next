@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As shadow enchantment, except with higher level enchantments.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.bzspv3l841ceq2tu]{shadow enchantment},

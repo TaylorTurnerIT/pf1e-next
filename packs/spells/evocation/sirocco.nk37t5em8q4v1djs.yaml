@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Hot wind does 4d6 damage, fatigues those damaged, and knocks creatures
+      prone.
     value: >-
       <p>A blast of furnace-hot wind blasts downward, inflicting 4d6 fire damage
       +1 point per caster level to all creatures in the area and knocking them

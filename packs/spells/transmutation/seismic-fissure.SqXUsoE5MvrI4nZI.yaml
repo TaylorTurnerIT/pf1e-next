@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a massive fissure in the earth
     value: >-
       <p>With a thrust of tectonic energy, you split the earth. Each creature
       standing in the area where the fissure opens must succeed at a Reflex

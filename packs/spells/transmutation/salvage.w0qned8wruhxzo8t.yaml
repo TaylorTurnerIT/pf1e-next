@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Pull together the remains of a shipwreck and reform it into a working
+      vessel.
     value: >-
       <p>An invisible force pulls together the remains of a
       shipwreck.</p><p>Bits of hull, tattered sails, broken masts, and smashed

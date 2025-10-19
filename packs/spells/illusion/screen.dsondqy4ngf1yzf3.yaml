@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Illusion hides area from vision and scrying.
     value: >-
       <p>This spell creates a powerful protection from scrying and observation.
       When casting the spell, you dictate what will and will not be observed in

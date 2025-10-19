@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a creature into a biography of their life.
     value: >-
       <p>Hermea's benevolent Council of Enlightenment uses this spell to
       humanely preserve their society's greatest minds from the ravages of time,

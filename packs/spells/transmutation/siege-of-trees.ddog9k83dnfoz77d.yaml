@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transforms Large trees into arboreal catapults of the same size.
     value: >-
       <p>You imbue inanimate plants with limited mobility and a semblance of
       life. Each plant targeted acts as a light catapult (see page 162) until

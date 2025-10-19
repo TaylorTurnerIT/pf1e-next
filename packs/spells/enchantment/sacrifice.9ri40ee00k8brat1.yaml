@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a sacrifice to aid conjuring and commanding a planar creature.
     value: >-
       <p>You make a sacrifice to aid in conjuring and commanding a creature
       called with planar ally, planar binding, or a similar spell. A sacrifice

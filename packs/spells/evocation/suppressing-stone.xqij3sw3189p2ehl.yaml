@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse arcane power into an ioun stone to protect you from mental attacks.
     value: >-
       <p>You infuse arcane power into the focus <i>ioun stone</i>, which must be
       currently floating around your head. If the <i>ioun stone</i> ever ceases

@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As summon giant ally I, except you can summon an ash or cloud giant (or
+      greater quantities of previous giants).
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.d52bcya77s9kcoes], except you can summon

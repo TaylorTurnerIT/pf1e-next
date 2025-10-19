@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change an object into a venemous creature.
     value: >-
       <p>When you make an undulating gesture using your hand, the target item
       changes slightly in shape and appearance to resemble a cross between its

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature becomes invisible in sunlight
     value: >-
       <p>A touched creature becomes invisible (as per invisibility) as long as
       it is in direct sunlight (or bright light shed by a <i>daylight</i>

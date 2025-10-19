@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected saddle has reduced penalties for actions requiring focus
     value: >-
       <p>A saddle affected by this spell becomes more comfortable to sit in, and
       the magic stabilizes any shaking motion caused by riding at a high speed.

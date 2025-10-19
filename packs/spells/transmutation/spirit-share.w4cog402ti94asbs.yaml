@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant beneficial liquids with a touch
     value: >-
       <p>This spell was first created as a minor parlor trick, but adventuring
       Caydenites have repurposed and improved on it for use on their travels.

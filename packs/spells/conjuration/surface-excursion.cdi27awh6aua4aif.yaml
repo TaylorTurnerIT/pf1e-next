@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily teleport yourself and others to the surface
     value: >-
       <p>You instantly transport yourself and touched allies onto the nearest
       sky-facing surface directly above you. The destination surface may be

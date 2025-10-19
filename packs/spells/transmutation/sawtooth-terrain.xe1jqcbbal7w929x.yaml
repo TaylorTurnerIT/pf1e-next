@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause giant mantis limbs to sprout from the ground, damaging and cripping
+      creatures
     value: >-
       <p>This spell targets an area of earth, metal, stone, or wood, causing
       long, serrated blades to shoot out from random points within the area of

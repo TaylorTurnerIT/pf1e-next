@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A shield of force protects you until you dismiss it in an explosion of
+      electricity.
     value: >-
       <p>This spell creates an invisible <i>shield</i> similar to but not as
       strong as the <i>shield</i> spell. This <i>shield</i> hovers in front of

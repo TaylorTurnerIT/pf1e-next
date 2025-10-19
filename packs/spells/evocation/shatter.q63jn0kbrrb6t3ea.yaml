@@ -53,6 +53,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sonic vibration damages objects or crystalline creatures.
     value: >-
       <p><i>Shatter</i> creates a loud, ringing noise that breaks brittle,
       nonmagical objects; sunders a single solid, nonmagical object; or damages

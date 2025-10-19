@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a shadowy aura of doubt fueled by a foe’s own inner flaws.
     value: >-
       <p>You create a shadowy aura of doubt fueled by a foe's own inner flaws.
       Targets perceive all illumination as if it were one light level darker, to

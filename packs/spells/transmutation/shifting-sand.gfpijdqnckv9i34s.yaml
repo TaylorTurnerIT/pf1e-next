@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creates difficult terrain and erases tracks, can carry along some
+      creatures and objects.
     value: >-
       <p>You cause an earthen or sandy surface to shift and churn within the
       area. The <i>shifting sand</i> obliterates tracks and is considered

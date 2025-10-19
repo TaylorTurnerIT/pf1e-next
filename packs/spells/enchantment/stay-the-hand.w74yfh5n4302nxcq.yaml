@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject cannot attack with melee weapon.
     value: >-
       <p>You cause a creature's arm to waver and prevent it from striking
       another creature. You can cast this spell when the target is about to make

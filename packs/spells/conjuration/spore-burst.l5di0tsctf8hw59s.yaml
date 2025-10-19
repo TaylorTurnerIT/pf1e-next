@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Allow a plant creature to sprout poisonous spores, deadly to non-plants
+      (excluding the caster).
     value: >-
       <p>You cause a willing plant creature's body to sprout small, puffy
       mushrooms that remain for 1 round per caster level or until the creature

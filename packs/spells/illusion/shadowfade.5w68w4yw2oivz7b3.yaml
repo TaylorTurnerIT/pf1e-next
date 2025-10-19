@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Become invisibile to creatures using darkvision
     value: >-
       <p>In areas of darkness, the target of <i>shadowfade</i> is invisible to
       creatures using darkvision to see. In areas of dim light, the target gains

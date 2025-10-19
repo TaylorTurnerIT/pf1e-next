@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Plant an idea in the mind of the subject.
     value: >-
       <p>You plant an idea, concept, or suspicion in the mind of the subject.
       The target genuinely believes that the idea is his own, but is not

@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target gains a 25% chance to treat critical hits and sneak attacks as
+      normal hits.
     value: >-
       <p>You create a magical barrier that protects a target's vital areas. When
       the target is struck by a critical hit or a sneak attack, there is a 25%

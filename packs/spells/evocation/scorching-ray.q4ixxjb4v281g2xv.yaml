@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ranged touch attack deals 4d6 fire damage, + 1 ray/four levels (max 3).
     value: >-
       <p>You blast your enemies with a searing beam of fire. You may fire one
       ray, plus one additional ray for every four levels beyond 3rd (to a

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Opponents can't attack you, and you can't attack.
     value: >-
       <p>Any opponent attempting to directly attack the warded creature, even
       with a targeted spell, must attempt a Will save. If the save succeeds, the

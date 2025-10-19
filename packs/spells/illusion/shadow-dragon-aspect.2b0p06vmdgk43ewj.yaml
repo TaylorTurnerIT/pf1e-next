@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shroud yourself in a shadowy illusion of a dragon.
     value: >-
       <p>You wreathe yourself in the quasi-real form of a dragon. You gain two
       claw attacks (1d6 plus caster level slashing damage) and a bite attack

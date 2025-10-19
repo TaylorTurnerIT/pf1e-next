@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected creatures have their vision impaired
     value: >-
       <p>With a dark incantation and a gesture of your hand over your eyes, you
       cause a shroud of <i>darkness</i> to descend upon the targets of this

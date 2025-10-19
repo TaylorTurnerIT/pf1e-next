@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect yourself against ingested poison, then spit it out in a cone.
     value: >-
       <p>A special gland grows on the inside of your throat, which absorbs any
       poisons that you ingest, and can be used to expel them in a toxic spray.

@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As black tentacles, except creating a decapitated snake to grapple your
+      enemies.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.wralcmyi4tdcai24]{black tentacles},

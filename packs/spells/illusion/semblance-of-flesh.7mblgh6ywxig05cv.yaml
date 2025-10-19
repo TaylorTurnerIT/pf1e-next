@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise a construct as a creature of flesh.
     value: >-
       <p>You make the target construct appear to be a living creature of flesh
       and bone, regardless of its actual materials. You can make it seem 1 foot

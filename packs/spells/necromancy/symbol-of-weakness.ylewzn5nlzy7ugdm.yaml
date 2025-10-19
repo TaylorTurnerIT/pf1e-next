@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Triggered rune weakens nearby creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.g0x2fnktg1553wv1]{symbol of death},

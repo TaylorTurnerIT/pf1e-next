@@ -60,6 +60,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blinds all within 10 ft., deals 6d6 damage.
     value: >-
       <p><i>Sunburst</i> causes a globe of searing radiance to explode silently
       from a point you select. All creatures in the globe are blinded and take

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate and possess your own skin as if it were a separate creature.
     value: >-
       <p>You cause your own skin to peel off your body and animate as a magical
       creature you control. You may project your consciousness to your animated

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targets are covered in mud that blinds them and acts like slow.
     value: >-
       <p>You coat the targets in thick, sticky mud. The mud acts as a
       <i>slow</i> spell and also blinds the targets. A creature can use a

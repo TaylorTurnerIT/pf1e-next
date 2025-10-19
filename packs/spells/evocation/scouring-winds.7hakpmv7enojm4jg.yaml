@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Winds block vision and deal 3d6 damage per round.
     value: >-
       <p>This spell brings forth a windstorm of stinging sand that blocks all
       vision. You can move the storm up to 30 feet each round as a move action.

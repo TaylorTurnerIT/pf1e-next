@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harden earth and stone, impeding burrowing creatures
     value: >-
       <p>Stone, dirt, and other types of earth within the area become more
       tightly packed. Burrowing creature (including those using <em>earth

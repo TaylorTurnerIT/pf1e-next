@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As summon monster, except to summon a coloxus, omox demon, or 1d3
+      kalavakus demons.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it allows you

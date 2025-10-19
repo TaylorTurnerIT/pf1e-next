@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Immediately clad a number of targets in armor.
     value: >-
       <p>With a sweep of your hand, you select a number of targets and the same
       number of suits of armor. The targets of this spell are immediately clad

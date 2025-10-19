@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As shadow transmutation, but it mimics greater polymorph instead of
+      polymorph.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.iv56csqwu1no7ht8]{shadow transmutation},

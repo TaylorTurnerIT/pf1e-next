@@ -24,6 +24,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Increase the natural heat of your body, transferring it to weapons and
+      armor.
     value: >-
       <p>You increase the natural heat within your body, transferring it to your
       weapons and armor. As a swift action, you may grant one of your natural or

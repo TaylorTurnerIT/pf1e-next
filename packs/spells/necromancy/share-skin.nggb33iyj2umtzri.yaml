@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Possess the body of an animal
     value: >-
       <p>You can possess an animal’s body in a manner that functions like
       @UUID[Compendium.pf1.spells.Item.8ai7fslz4zu8xe9s]{magic jar}, except as

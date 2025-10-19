@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Deal 1d6 points of damage per level and stagger target for 1 minute.
     value: >-
       <p>You cause the target's mind to unleash a vast overflowing torrent of
       information throughout the target's body, causing the target's synapses to

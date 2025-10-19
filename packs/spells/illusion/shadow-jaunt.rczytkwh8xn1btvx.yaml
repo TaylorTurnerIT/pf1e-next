@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport, leaving an illusion of yourself in the space you left
     value: >-
       <p>You instantly travel between shadows to a point within range, though
       line of sight is not necessary. You leave a shadowy image of yourself in

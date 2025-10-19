@@ -25,6 +25,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Change someone into a gaseous cloud of hot ash and smoke, dealing fire
+      damage to those they move through.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.mqdoexj35atgqafn]{gaseous form}, except

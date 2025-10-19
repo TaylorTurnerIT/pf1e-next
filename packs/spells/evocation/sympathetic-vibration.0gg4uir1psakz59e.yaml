@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 2d10 damage/round to freestanding structure.
     value: >-
       <p>By attuning yourself to a freestanding structure, you can create a
       damaging vibration within it. Once it begins, the vibration deals 2d10

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your unarmed strikes are lethal.
     value: >-
       <p>This spell transforms your hands into living stone. While this spell is
       in effect, your unarmed strikes do not provoke attacks of opportunity and

@@ -25,6 +25,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Treat your normal AC as your touch AC against the next touch attack that
+      targets you.
     value: >-
       <p>Brilliant draconic iconography matching your draconic heritage (or a
       kind of dragon whose alignment matches your own) surrounds you. Any touch

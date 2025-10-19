@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Steal the breath from a creature’s lungs.
     value: >-
       <p>You pull the breath from a creature's lungs, dealing damage and leaving
       it unable to speak, use breath weapons, or cast spells with verbal

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Easily transfer a soul from one receptacle to another, or capture
+      vulnerable souls that aren't bound to mortal flesh.
     value: >-
       <p>This spell functions like the spell completion option of <i>trap the
       soul</i>, except it works only on bodiless souls (such as incorporeal

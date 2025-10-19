@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Temporarily change a target into an animal, humanoid, or monstrous
+      humanoid
     value: >-
       <p>You change the target into an animal (as per <i>beast shape</i> I),
       humanoid (as per <i>alter</i> self), or monstrous humanoid (as per

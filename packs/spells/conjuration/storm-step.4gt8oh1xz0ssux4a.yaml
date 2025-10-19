@@ -32,6 +32,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Use lightning to quickly travel a short distance, harming all in your
+      path.
     value: >-
       <p>You are able to harness the power of the storm to transport yourself a
       short distance, by taking the form of a furious, sizzling bolt of

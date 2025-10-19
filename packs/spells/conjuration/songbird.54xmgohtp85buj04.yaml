@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Conjure music from a good-aligned plane
     value: >-
       <p>You conjure uplifting music from the wilds of Elysium, Heaven, or
       Nirvana to bolster other musical activities.  If you cast <i>songbird</i>

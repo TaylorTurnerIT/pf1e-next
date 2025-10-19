@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport straight downwards
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.i616z7l5a9omg68k]{spiral ascent}, except

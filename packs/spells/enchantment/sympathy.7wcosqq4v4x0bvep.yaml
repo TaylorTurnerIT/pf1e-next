@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Object or location attracts certain creatures.
     value: >-
       <p>You cause an object or location to emanate magical vibrations that
       attract either a specific kind of intelligent creature or creatures of a

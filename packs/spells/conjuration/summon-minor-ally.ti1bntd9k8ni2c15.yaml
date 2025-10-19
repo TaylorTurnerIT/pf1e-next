@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon 1d3 Tiny animals.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.0jwi6xovzukorxok], except you can summon

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is distracted by its sense of self.
     value: >-
       <p>You cause your target to become overwhelmed by its own importance,
       talents, and attractiveness. The target cannot help but look at itself in

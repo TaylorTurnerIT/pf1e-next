@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: One creature/level suffocates to death.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ggt7q1ds0fvxxjgx]{suffocation} except as

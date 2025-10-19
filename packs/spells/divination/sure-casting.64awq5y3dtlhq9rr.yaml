@@ -25,6 +25,9 @@ system:
     focus: true
     verbal: true
   description:
+    summary: >-
+      Treat your CL as 5 higher for the purposes of bypassing SR with the next
+      spell you cast
     value: >-
       <p>You gain temporary insight into your enemies' magical
       defenses.</p><p>When you next cast a spell before the end of the next

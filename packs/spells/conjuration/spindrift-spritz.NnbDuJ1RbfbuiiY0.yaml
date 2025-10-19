@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target can roll twice and take the better result when making a saving
+      throw against gaining minor conditions
     value: >-
       <p>You can cast this spell only as a response to a target attempting a
       saving throw against an effect that would cause the fatigued, shaken,

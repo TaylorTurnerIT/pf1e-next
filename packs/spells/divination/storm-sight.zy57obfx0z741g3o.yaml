@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Spread your senses through a storm, learning about other creatures
+      affected by the weather
     value: >-
       <p>You step into any magical or naturally occurring storm and commune
       directly with the power of the wind and rain. This spell allows the

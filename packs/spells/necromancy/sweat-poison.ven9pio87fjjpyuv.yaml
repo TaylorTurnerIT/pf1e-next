@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Secrete a poison from your skin
     value: >-
       <p>Glands along your neck, back, or wrists swell and exude a viscous
       injury poison (<i>save</i> Fort DC 14; <i>frequency</i> 1/round for 4

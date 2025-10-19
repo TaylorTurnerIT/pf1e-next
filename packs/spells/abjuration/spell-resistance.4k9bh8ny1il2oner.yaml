@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains SR 12 + level.
     value: <p>The target gains spell resistance equal to 12 + your caster level.</p>
   learnedAt:
     bloodline:

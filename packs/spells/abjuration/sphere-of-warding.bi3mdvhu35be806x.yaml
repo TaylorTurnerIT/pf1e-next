@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a sphere of energy to dispossess incorporeal creatures of stolen
+      bodies.
     value: >-
       <p>You create a luminescent sphere of orbiting energy that harms
       incorporeal creatures and dispossesses them of any stolen bodies. An

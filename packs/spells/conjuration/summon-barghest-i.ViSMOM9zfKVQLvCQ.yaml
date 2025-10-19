@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a barghest to serve you
     value: >-
       <p>This spell summons a barghest from the Abyssal realm of Basalfeyst to
       serve the caster, functioning similarly to

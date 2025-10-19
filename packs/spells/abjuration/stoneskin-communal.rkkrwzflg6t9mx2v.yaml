@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As stoneskin, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.knyako6zopc1chrv]{stoneskin}, except you

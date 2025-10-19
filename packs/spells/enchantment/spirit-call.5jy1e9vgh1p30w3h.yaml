@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase the power of spells related to your spirit/domain.
     value: >-
       <p>You call out to nature spirits associated with your spirit (not your
       wandering spirit) if you are a shaman, or your domain if you are a druid,

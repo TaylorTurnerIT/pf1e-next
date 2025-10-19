@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reflect 1d4+6 spell levels back at caster.
     value: >-
       <p>Spells and spell-like effects targeted on you are turned back upon the
       original caster. The abjuration turns only spells that have you as a

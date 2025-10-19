@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stuns 3 creatures for 1 round.
     value: >-
       <p>You must have a bardic performance in effect to cast this
       spell.</p><p>With a flourish, you immediately end your bardic performance,

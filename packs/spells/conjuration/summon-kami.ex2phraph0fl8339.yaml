@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As summon nature’s ally V, except you can summon one kodama, 1d3 fukujin,
+      or 1d4+1 shikigami.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.lt5o1ui5tpyamcz4], except you can summon

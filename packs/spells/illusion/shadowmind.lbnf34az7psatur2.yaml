@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a target to see more darkness around them.
     value: >-
       <p>You dim your targets' perceptions of light and shadow, convincing them
       the space they occupy is dark. Each creature that fails its save perceives

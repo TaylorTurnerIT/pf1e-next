@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Store images within a gem.
     value: >-
       <p>Kreighton Shaine researched this spell from the fragmentary notes of a
       Vudrani ascetic recorded in a strange tome, and rumors credit him with no

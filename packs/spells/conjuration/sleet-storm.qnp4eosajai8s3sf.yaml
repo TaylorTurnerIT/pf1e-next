@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hampers vision and movement.
     value: >-
       <p>Driving sleet blocks all sight (even darkvision) within it and causes
       the ground in the area to be icy. A creature can walk within or through

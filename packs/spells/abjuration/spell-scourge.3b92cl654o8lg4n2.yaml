@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a whip that can lash spells from the minds of enemy spellcasters.
     value: >-
       <p>A whip of cracking magical might appears in your hand, allowing you
       lash spells from the mind of enemy spellcasters. With a lash of

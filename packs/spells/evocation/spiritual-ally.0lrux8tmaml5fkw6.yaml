@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a divine ally to aid you.
     value: >-
       <p>An ally made of pure force appears in a single 5-foot square within
       range. The ally takes the form of a servant of your god.</p><p>The

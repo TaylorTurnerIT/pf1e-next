@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon giant eagles as mounts or battle companions
     value: >-
       <p>You summon 1d4+1 giant eagles to serve as you designate. The summoned
       birds can fight if you wish, but can also serve as mounts.</p>

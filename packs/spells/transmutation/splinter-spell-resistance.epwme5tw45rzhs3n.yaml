@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an aura around a target weapon to weaken a foe’s magical defenses.
     value: >-
       <p>You create an aura around the target weapon that weakens a foe's
       magical defenses. The first time each round the weapon damages a creature

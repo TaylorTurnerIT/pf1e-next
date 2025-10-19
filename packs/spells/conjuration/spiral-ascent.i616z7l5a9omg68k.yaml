@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport straight upwards
     value: >-
       <p>You transform yourself into a helical beam of divine energy that
       instantly transports you upward to a spot within range. The destination

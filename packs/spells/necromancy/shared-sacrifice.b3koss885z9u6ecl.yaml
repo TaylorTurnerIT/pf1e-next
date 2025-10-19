@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a link to the target and direct pain and damage through it.
     value: >-
       <p>You create a link to a target and can direct pain and damage through
       this link. You take only half damage from effects and attacks that deal

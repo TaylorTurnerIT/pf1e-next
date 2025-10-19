@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase the DC of Climb checks in the area
     value: >-
       <p>You coat all walls and ceilings within the spell’s area with a slick
       substance. The DC of all

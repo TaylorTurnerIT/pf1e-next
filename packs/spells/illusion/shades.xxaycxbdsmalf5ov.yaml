@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As shadow conjuration, but up to 8th level and 80% real.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.ed7fvzc2p4m6n7a2]{shadow conjuration},

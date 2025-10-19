@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is invisible to sight and scrying; renders creature comatose.
     value: >-
       <p>When cast, this spell prevents divination spells from detecting or
       locating the target and also renders the affected target invisible (as the

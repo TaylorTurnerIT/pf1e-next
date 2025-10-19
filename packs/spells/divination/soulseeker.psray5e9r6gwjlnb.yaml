@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Determine a soul's location
     value: >-
       <p>You identify the stage of a given soul's judgment, or determine its
       fate post-judgment. You must either unambiguously identify  the soul you

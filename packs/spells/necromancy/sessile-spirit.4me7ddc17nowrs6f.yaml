@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a spirit inhabiting a creature or an object to go dormant.
     value: >-
       <p>You reach into the target creature and cause that spirits within to
       become dormant and inactive. If the target is a medium with a spirit

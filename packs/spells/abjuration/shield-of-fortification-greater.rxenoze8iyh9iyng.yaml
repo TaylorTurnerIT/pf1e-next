@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target gains a 50% chance to treat critical hits and sneak attacks as
+      normal hits.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.qc7vnye0x975gxdf]{Shield of

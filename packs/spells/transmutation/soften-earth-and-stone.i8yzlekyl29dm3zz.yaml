@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns stone to clay, or dirt to sand or mud.
     value: >-
       <p>When this spell is cast, all natural, undressed earth or stone in the
       spell's area is softened. Wet earth becomes thick mud, dry earth becomes

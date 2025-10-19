@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Flying discus deals bludgeoning or slashing damage.
     value: >-
       <p>You create a stone discus, which flies at an enemy. You can create one
       discus, plus one additional discus at 7th and 11th caster levels. For each

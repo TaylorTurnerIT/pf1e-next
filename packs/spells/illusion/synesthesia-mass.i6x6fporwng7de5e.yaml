@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As synesthesia, but affecting multiple creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.zk334ykycwiwb0gn]{synesthesia}, except as

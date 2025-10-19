@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create swords and propel them towards your target.
     value: >-
       <p>You create floating swords of the type used as the material component
       for this spell (such as a rapier or scimitar) and magically propel them at

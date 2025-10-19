@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 2d6 damage to all creatures in area.
     value: >-
       <p>A rain of dirt, gravel, and small pebbles fills the area, dealing 2d6
       points of bludgeoning damage to every creature in the area. This damage

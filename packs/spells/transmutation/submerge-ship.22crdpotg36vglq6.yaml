@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn a ship into a submarine.
     value: >-
       <p>When this spell is cast upon a vessel, the ship is surrounded by a
       protective bubble of constantly replenishing, breathable air and sinks

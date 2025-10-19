@@ -31,6 +31,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Target gains the ability to speak and understand a regional human
+      language.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.m1rmcpcaixcpz9ib]{tongues}, except the

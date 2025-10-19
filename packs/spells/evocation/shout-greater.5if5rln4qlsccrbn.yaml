@@ -62,6 +62,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Devastating yell deals 10d6 sonic damage; stuns creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48]{shout}, except that the

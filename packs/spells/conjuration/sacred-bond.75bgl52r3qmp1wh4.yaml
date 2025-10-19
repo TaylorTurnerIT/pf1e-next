@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cast touch healing spells from a distance.
     value: >-
       <p>To use this spell, you first touch the intended recipient, creating a
       sympathetic field of healing energies between you.</p><p>Once the spell

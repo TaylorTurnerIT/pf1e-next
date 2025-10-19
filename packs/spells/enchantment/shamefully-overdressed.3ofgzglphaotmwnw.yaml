@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force target to remove equipment.
     value: >-
       <p>The target sees its own attire as hopelessly out of fashion,
       ostentatious, and embarrassing, and is filled with a compulsion  to strip

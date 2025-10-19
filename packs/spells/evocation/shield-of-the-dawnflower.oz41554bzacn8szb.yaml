@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a protective shield of sunlight.
     value: >-
       <p>You create a disk of sunlight on one arm. Any creature that strikes you
       with a melee attack deals normal damage, but also takes 1d6 points of fire

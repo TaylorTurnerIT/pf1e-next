@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow all weapons in the area to bypass a specific type of fiendish DR.
     value: >-
       <p>This spell originated among the armies of Heaven. Choose a specific
       subtype of evil outsider when you cast this spell, such as daemon, demon,

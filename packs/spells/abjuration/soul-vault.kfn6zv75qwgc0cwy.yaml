@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect your soul from harmful effects after death
     value: >-
       <p>This spell protects the target's soul by briefly enveloping the target
       in an ethereal vault. The target gains a +4 bonus on saving throws against

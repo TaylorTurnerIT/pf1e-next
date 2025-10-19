@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Curse a creature, giving it light blindness and making it susceptible to
+      light spells
     value: >-
       <p>You alter a creature so the touch of the sun is hostile to it. The
       cursed creature gains <i>light</i> blindness and is blinded for 1 round if

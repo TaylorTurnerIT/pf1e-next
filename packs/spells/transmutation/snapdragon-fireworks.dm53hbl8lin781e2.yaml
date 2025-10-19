@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create 1 dragon firework/level.
     value: >-
       <p>A favorite display at halfling midsummer festivals, this spell lets you
       create fireworks in the shape of tiny dragons.</p><p>Once per round, as a

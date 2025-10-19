@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hold an extended conversation with a soul
     value: >-
       <p>You commune with the soul of a dead creature. To cast this spell, you
       must be at the soul's place of death or be in the soul's presence, whether

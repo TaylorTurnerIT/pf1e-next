@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As confusion, but only affects constructs.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confusion}, except that

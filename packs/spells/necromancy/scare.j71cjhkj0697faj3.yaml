@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Panics creatures of less than 6 HD.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.9tww9fc9049h6iqc]{cause fear}, except

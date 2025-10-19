@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summons one musical instrument.
     value: >-
       <p>This spell summons one handheld musical instrument of your choice. This
       instrument appears in your hands or at your feet (your choice). The

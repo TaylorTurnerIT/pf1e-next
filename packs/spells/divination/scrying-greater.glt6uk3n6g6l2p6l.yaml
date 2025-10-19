@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As scrying, but faster and longer.
     value: >-
       <p>This spell functions like
       <em>@UUID[Compendium.pf1.spells.g66w32kdup1f43bp]{scrying},</em> except as

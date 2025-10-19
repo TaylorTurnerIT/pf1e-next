@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Storm rains acid, lightning, and hail.
     value: >-
       <p>You create a huge black storm cloud in the air. Each creature under the
       cloud must succeed on a Fortitude save or be deafened for 1d4 x 10

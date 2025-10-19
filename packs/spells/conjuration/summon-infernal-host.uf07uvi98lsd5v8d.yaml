@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon host devils.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.hd7ukybisvv7j5r6], save that it can only

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect against a corruption's progression.
     value: >-
       <p>You ward the target to slow the advancement of its corruption. The
       target receives a +2 circumstance bonus on saving throws against the

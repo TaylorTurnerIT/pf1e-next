@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates disembodied glowing hand to deliver touch attacks.
     value: >-
       <p>A ghostly hand shaped from your life force materializes and moves as
       you desire, allowing you to deliver low-level, touch range spells at a

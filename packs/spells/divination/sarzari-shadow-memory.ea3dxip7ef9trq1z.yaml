@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn information to aid you in assassinating a creature
     value: >-
       <p>While casting this spell, you slowly destroy a piece of art bearing
       your victim's likeness and beseech Achaekek to grant you access to the

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shadows search for a creature or object in range
     value: >-
       <p>Strands of shadow probe an area, searching for a creature or object you
       specify by shape, size, or texture. Each round, the shadows attempt a

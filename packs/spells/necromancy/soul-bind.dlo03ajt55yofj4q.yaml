@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Traps newly dead soul to prevent resurrection.
     value: >-
       <p>You draw the soul from a newly dead body and imprison it in a black
       sapphire gem. The subject must have been dead no more than 1 round per

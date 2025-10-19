@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Puts 4 HD of creatures into magical slumber.
     value: >-
       <p>A <i>sleep</i> spell causes a magical slumber to come upon 4 HD of
       creatures. Creatures with the fewest HD are affected first. Among

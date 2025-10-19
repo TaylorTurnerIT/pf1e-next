@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bonus damage for moving on mount.
     value: >-
       <p>You and your mount form a perfect synergy that endows both of you with
       advantages based upon how far you travel each round. For every 5 feet your

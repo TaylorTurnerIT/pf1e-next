@@ -25,6 +25,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Convince yourself that something is an illusion, granting you the ability
+      to ignore its actual presence.
     value: >-
       <p>Choose one object, creature, or force you can see within long range
       (400 ft. + 40 ft./level). You alter your perceptions to become convinced

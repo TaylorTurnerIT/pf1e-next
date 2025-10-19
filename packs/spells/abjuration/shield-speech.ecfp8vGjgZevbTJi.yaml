@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Speak freely to one creature within 10 feet without being overheard.
     value: >-
       <p>You can securely communicate with one creature within range. So long as
       your target remains within 10 feet of you, you and it can speak freely to

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target quickly suffocates to death.
     value: >-
       <p>This spell extracts the air from the target's lungs, causing swift
       suffocation. The target can attempt to resist this spell's effects with a

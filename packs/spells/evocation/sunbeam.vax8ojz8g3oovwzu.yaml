@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Beam blinds and deals 4d6 damage.
     value: >-
       <p>For the duration of this spell, you can use a standard action to evoke
       a dazzling beam of intense light each round. You can call forth one beam

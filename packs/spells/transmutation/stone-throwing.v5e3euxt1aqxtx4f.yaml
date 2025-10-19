@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant the subject the rock throwing and rock catching abilities.
     value: >-
       <p>The subject gains the rock throwing and rock catching abilities
       (<i>Pathfinder RPG Bestiary</i> 303). It can use these abilities with any

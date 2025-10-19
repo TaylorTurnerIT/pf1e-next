@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon helpful petitioners to aid in construction and labor.
     value: >-
       <p><em>Summon laborers</em> summons one humanoid petitioner per caster
       level. These petitioners hail from one plane of your choice and perform

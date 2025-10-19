@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Five burning wings grant you flight and protect you from fire.
     value: >-
       <p>You gain five burning wings that grant a fly speed equal to the number
       of wings x 10 (average maneuverability) for an initial fly speed of 50

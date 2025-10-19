@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a large whirlwind of sand, blinding and hampering the ability to
+      speak of those within.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.xX5Xwkv4hrdbRZV3]{sand whirlwind} except as

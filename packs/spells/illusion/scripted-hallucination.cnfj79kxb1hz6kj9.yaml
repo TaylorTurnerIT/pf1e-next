@@ -32,6 +32,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As complex hallucination, but without concentration.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.u2vipq48algenijz]{audiovisual hallucination},

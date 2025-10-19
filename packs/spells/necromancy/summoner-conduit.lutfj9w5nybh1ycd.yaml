@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: The target takes damage whenever its summoned creature does.
     value: >-
       <p>You exploit the invisible, mystic connection between the target
       creature and its summoner to harm that summoner. Whenever the target's

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a grisly sentinel from the severed head of a humanoid or monstrous
+      humanoid.
     value: >-
       <p>You restore the senses to the severed head of a humanoid or monstrous
       humanoid killed within the past 24 hours, creating a grisly sentinel. The

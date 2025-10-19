@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Curse food or drink to gain afamilar connection to the creature
     value: >-
       <p>You mix a malign spirit into a piece of food, a drink, or some other
       item to be consumed (including alchemical items, potions, elixirs, or

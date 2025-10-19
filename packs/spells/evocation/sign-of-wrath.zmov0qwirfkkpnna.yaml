@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a giant symbol of wrath to forcibly repulse all nearby creatures.
     value: >-
       <p>A giant, glowing symbol of wrath appears below you, forcibly repulsing
       all nearby creatures. All creatures within the area of effect take 1d6

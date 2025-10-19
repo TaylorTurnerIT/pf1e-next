@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon touched bursts into flames.
     value: >-
       <p>The target weapon ignites into flame that does not hurt the weapon or
       the wielder, but damages those hit by the weapon. When the weapon's

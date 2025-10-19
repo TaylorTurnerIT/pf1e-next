@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants DR 10/adamantine.
     value: >-
       <p>The warded creature gains resistance to blows, cuts, stabs, and
       slashes. The subject gains DR 10/adamantine. It ignores the first 10

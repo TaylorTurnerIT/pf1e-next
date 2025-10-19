@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Compels subject to follow stated course of action.
     value: >-
       <p>You influence the actions of the target creature by suggesting a course
       of activity (limited to a sentence or two). The <i>suggestion</i> must be

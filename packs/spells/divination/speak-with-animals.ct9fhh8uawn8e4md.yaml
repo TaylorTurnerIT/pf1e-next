@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You can communicate with animals.
     value: >-
       <p>You can ask questions of and receive answers from animals, but the
       spell doesn't make them any more friendly than normal. Wary and cunning

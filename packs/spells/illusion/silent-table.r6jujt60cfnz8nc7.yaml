@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Give yourself privacy by muffling sound leaving the area.
     value: >-
       <p>You protect an area against casual eavesdropping. Sounds and sonic
       effects that originate inside the area are muffled for anyone outside the

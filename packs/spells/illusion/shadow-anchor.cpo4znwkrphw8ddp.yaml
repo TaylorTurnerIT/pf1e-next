@@ -30,6 +30,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Tether a creature to its shadow, preventing it from moving too far.
     value: >-
       <p>The target's shadow becomes a flexible tether to its current square.
       The creature can move up to 5 feet from that square without penalty.

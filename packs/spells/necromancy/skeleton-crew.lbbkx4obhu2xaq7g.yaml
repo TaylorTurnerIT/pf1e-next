@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn corpses into obedient skeleton crew.
     value: >-
       <p>This spell turns corpses into skeletons (<i>Pathfinder RPG Bestiary</i>
       250) that act as crew and obey your commands to the extent of their

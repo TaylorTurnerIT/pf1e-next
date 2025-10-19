@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Discover some spells the target has prepared.
     value: >-
       <p>You immediately discover some of the spells that the target knows or
       has prepared. The number of spells revealed to you is equal to your caster

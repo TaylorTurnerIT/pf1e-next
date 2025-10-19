@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wave boosts creature's speed.
     value: >-
       <p>You create a low-cresting wave of water that carries the target along
       the surface of water or the ground. When moving across level ground, the

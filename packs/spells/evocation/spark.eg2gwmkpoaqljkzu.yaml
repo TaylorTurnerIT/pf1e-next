@@ -27,6 +27,7 @@ system:
   components:
     value: V or S
   description:
+    summary: Ignites flammable objects.
     value: >-
       <p>You can make an unattended Fine flammable object catch on fire. This
       works as if you were using flint and steel except that you can use

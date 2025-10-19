@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Gain a bond with 1 creature/3 levels for 24 hours. End bond to send a
+      message as Sending
     value: >-
       <p>You heighten your awareness of up to one willing creature or object per
       3 caster levels, each of which must be within 30 feet of you during the

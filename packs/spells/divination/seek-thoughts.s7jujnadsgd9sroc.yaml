@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detects thinking creatures' thoughts.
     value: >-
       <p>Similar to <i>detect thoughts</i>, <i>seek thoughts</i> allows you to
       sift through the surface thoughts of those around you. You may scan for

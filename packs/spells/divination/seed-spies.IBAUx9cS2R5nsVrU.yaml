@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a group of wafting seeds with magical intellect that can spy for
+      you.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.25bv1s6jwr8imm1o]{insect spies}, except it

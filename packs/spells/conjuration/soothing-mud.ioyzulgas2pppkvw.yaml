@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create restorative mud that heals hit point and ability damage
     value: >-
       <p>You create an area of healing mud. Water, earth, sand, and dust thicken
       into a wet mud. The mud functions as difficult terrain and does not sink

@@ -31,6 +31,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Enhance the sight of all creatures near you.
     value: >-
       <p>You open the minds of all creatures near you and enhance their sensory
       receptors. All living creatures other than you in the area gain a +5 bonus

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Obscure the appearance of all creatures within the shifting shadows.
     value: >-
       <p>Waves of shifting shadows obscure the appearance of all creatures
       caught within the emanation, making it harder to tell friends from foes.

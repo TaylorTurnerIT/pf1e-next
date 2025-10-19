@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a spectral saluqi, an undead canine, that can assist you in
+      fighting spirits.
     value: >-
       <p>This spell creates a spectral saluqi, an undead canine resembling an
       oversized hound with black fur, a gray ruff and tail, and milky gray eyes.

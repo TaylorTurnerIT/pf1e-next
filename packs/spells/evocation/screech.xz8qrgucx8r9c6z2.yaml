@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Foes provoke attacks of opportunity.
     value: >-
       <p>You emit a shrill, piercing shriek, startling those around you into
       dropping their guard. Enemies in the area must make a successful saving

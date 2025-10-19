@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a bonus on Charisma-based skills towards those who find you
+      attractive.
     value: >-
       <p>You gain a bonus on Charisma-based skill checks equal to 1 + 1 for
       every 4 caster levels you possess (to a maximum of +5), but only when

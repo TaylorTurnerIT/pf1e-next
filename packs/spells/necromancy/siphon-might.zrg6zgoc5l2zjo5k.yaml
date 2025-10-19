@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Drain strength from a creature and transfer it to another.
     value: >-
       <p>You drain the might of the target and transfer that power to another
       creature. The subject takes a penalty to Strength equal to 1d6 + 1 per 2

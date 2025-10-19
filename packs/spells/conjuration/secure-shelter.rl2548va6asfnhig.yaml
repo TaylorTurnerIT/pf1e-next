@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates sturdy cottage.
     value: >-
       <p>You conjure a sturdy cottage or lodge made of material that is common
       in the area where the spell is cast. The floor is level, clean, and dry.

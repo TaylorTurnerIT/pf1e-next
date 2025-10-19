@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Imbue yourself with disease, inflicting others with it when you strike
+      them.
     value: >-
       <p>You are imbued with disease, and any creature you strike with a melee
       attack must make a Fortitude save or be sickened for 1 minute. Creatures

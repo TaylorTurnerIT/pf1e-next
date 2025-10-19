@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates new sounds or changes existing ones into new sounds.
     value: >-
       <p>You can change the sounds that creatures or objects make. You can
       create sounds where none exist, deaden sounds, or transform sounds into

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Suppress the effects of primal magic.
     value: >-
       <p>Nexian wizards first created this spell while researching the nature of
       the Mana Wastes, hoping to create small zones within the magic-starved

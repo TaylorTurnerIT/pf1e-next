@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Possess the body of any creature.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.nggb33iyj2umtzri]{share skin}, except as

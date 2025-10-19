@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Take a negative level to grant another creature of the same gender a bonus
+      on their casting ability.
     value: >-
       <p>Ithuna Vardsdottir claims to have unearthed this ancient prayer in a
       ruined temple of Desna, though Pathfinders have reported the use of

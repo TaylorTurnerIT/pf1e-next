@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Step into shadow to travel rapidly.
     value: >-
       <p>To use the <i>shadow walk</i> spell, you must be in an area of dim
       light. You and any creature you touch are then transported along a coiling

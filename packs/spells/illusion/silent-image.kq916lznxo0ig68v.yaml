@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates minor illusion of your design.
     value: >-
       <p>This spell creates the visual illusion of an object, creature, or
       force, as visualized by you. The illusion does not create sound, smell,

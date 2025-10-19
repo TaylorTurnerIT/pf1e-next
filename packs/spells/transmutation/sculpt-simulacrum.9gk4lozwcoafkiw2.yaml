@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Alter a simulacrum's appearance.
     value: >-
       <p>You create cosmetic changes to a simulacrum, similar to
       @UUID[Compendium.pf1.spells.Item.oj36nfak6jc2s5ky]{disguise self}, except

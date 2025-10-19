@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a quasi-real masterwork weapon.
     value: >-
       <p>Drawing upon the Plane of Shadow, you shape a quasi-real masterwork
       melee weapon of a type you are proficient with. You may use this weapon to

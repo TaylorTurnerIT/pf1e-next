@@ -32,6 +32,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: As suggestion, affects subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.zqj5qzyl46af27v0]{suggestion}, except

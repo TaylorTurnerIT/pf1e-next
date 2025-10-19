@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As siege of trees, but can transform Huge and Gargantuan trees into
+      arboreal catapults of the same size.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.ddog9k83dnfoz77d]{Siege of Trees},
       but you can affect larger-sized plants. Each plant acts as a catapult of

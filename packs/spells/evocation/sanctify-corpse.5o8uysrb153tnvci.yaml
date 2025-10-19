@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent a corpse from becoming an undead.
     value: >-
       <p>This spell blesses a corpse with positive energy, preventing it from
       being turned into an undead creature. Attempts to raise the corpse as an

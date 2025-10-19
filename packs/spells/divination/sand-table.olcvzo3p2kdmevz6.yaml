@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a model of the surrounding land and the creatures nearby
     value: >-
       <p><i>Sand table</i> allows you to create a scale model of the battlefield
       surrounding your position, showing numbers of troops, their relative

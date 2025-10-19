@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Targets temporarily stop drowning
     value: >-
       <p>The affected creatures immediately—though temporarily—stop drowning and
       cannot suffocate or drown while this spell is in effect. A target that had

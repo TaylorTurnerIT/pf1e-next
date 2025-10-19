@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase creatures' combat effectiveness when they under a fear effect.
     value: >-
       <p>You make the affected subjects ready for battle despite their fear. If
       a target is suffering from a fear effect of any kind, he gains a +2 morale

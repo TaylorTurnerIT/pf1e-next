@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use Spell Absorption with higher level spells.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.tbl88ce6qfvcemqz]{spell absorption}, save

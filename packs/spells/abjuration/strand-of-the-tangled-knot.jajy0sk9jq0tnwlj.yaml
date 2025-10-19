@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Next attack against you takes -10 penalty
     value: >-
       <p>You mimic tugging at the Green Mother's legendary Tangled Knot to
       subtly alter your fate. The next single attack made against you takes a

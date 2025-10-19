@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ray deals 1d8/two levels damage (more against undead).
     value: >-
       <p>Focusing divine power like a ray of the sun, you project a blast of
       light from your open palm. You must succeed on a ranged touch attack to

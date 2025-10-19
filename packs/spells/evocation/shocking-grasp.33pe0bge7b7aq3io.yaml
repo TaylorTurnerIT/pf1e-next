@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch delivers 1d6/level electricity damage (max 5d6).
     value: >-
       <p>Your successful melee touch attack deals 1d6 points of electricity
       damage per caster level (maximum 5d6). When delivering the jolt, you gain

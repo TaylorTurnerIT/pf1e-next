@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Pick an alignment; in your sight, creatures and items with that alignment
+      emit a ghostly radiance.
     value: >-
       <p>When you cast this spell, select a single alignment (such as lawful
       good or chaotic evil). Creatures of that alignment glow with a ghostly

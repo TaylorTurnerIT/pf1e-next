@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sanctify an area with holy power.
     value: >-
       <p>This spell sanctifies an area with heavenly power. The DC to resist
       spells or spell-like abilities with the good descriptor or channeled

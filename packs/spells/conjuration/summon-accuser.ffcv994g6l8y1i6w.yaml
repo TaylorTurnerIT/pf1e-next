@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon an accuser devil to do your bidding.
     value: >-
       <p>This spell summons a single accuser devil from Hell to do the
       spellcaster's bidding, similar to how <em>summon monster</em> spells

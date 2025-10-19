@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchanted cape stiffens and can bear weight
     value: >-
       <p>Your cape, cloak, or shawl stiffens and maintains its shape even if
       removed. A <i>sculpted cape</i> has hardness 2 and a number of hit points

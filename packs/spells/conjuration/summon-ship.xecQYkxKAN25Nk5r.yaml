@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a ship out of extradimensional materials
     value: >-
       <p>When you cast this spell, you must hold out a miniature model of the
       ship you intend to create. The spell assembles a ship from raw materials

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Haunt answers one question/2 levels.
     value: >-
       <p>You stir a haunt (<i>Pathfinder RPG GameMastery Guide</i> 242) to a
       limited sense of awareness and consciousness, allowing it to answer

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflict touch spell upon creature that attacks you.
     value: >-
       <p>Choose a single touch range spell of 4th level or lower with a casting
       time of 1 standard action or less. As part of the action of casting

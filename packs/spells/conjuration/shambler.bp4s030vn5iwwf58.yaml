@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates 1d4+2 shambling mounds to fight for you.
     value: >-
       <p>The <i>shambler</i> spell creates 1d4+2 shambling mounds with the
       advanced template (see the <i>Pathfinder RPG Bestiary</i>). The creatures

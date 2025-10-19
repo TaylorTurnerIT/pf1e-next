@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise a creature's tracks as though made by a different creature
     value: >-
       <p>This spell can affect any creatures with which you interacted in the
       last 24 hours. You alter the trails left by the chosen creatures, making

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Aura grants +2 or higher deflection bonus.
     value: >-
       <p>This spell creates a shimmering, magical field around the target that
       averts and deflects attacks. The spell grants the subject a +2 deflection

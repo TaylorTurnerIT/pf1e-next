@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Forge a contract to grant someone spellcasting abilities.
     value: >-
       <p>This spell functions exactly like <i>imbue with spell ability</i>,
       except that you can imbue the target with any spell you have prepared

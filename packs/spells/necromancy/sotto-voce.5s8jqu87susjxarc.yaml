@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Use your dry, rasping whisper to fill a creature with dread.
     value: >-
       <p>Your dry, rasping whisper fills a living creature of 4 or fewer Hit
       Dice with unnatural dread. The affected creature must make a Will save or

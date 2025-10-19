@@ -25,6 +25,9 @@ system:
     focus: true
     somatic: true
   description:
+    summary: >-
+      Transmit a hidden message that you are a worshipper of Sarenrae to the
+      target.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.msaqovkgfxi6q8s8]{message}, except the
       only information you can transmit is that you are a worshiper of Sarenrae.

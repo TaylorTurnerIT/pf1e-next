@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Symbol creates stormwinds and lightning when triggered
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{symbol of death}, except

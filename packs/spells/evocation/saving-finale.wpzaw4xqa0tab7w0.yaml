@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject rerolls failed saving throw.
     value: >-
       <p>You must have a bardic performance in effect to cast this spell. With a
       flourish, you can immediately end your bardic performance when a creature

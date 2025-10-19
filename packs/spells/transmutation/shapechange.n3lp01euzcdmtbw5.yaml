@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Transforms you into certain creatures, and you can change forms once per
+      round.
     value: >-
       <p>This spell allows you to take the form of a wide variety of creatures.
       This spell can function as <i>alter self, beast form IV, elemental body

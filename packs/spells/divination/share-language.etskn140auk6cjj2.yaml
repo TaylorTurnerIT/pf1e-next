@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject understands chosen language.
     value: >-
       <p>You can share your facility for one particular language with another
       creature. For 24 hours the target can read, understand, and communicate to

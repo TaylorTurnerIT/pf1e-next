@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Slough off a target's skin.
     value: >-
       <p>The target takes 1d4 points of Constitution damage each round as its
       skin loosens and splits. Once it has taken 5 or more points of

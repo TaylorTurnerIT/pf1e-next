@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a magic booby trap.
     value: >-
       <p>This spell enables you to make a <i>snare</i> that functions as a magic
       trap. The <i>snare</i> can be made from any supple vine, a thong, or a

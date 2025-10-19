@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a thick stone slab from the ground to shield you from attacks.
     value: >-
       <p>A 1-inch-thick slab of stone springs up from the ground, interposing
       itself between you and an opponent of your choice. The <i>stone shield</i>

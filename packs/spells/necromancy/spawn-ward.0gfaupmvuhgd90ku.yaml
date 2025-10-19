@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Protect the target from energy drain, blood drain, and being made into
+      undead spawn.
     value: >-
       <p>The target becomes resistant to the effects of energy drain and blood
       drain attacks made by undead creatures, and cannot be made into undead

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent the target from communicating and cause it to act randomly.
     value: >-
       <p>You scramble the synaptic connections of your target, causing it to
       lose the ability to coherently communicate and to take unintended actions

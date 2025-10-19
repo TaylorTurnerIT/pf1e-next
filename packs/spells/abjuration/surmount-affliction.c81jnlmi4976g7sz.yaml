@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily suppress one condition.
     value: >-
       <p>You temporarily overcome one harmful condition. This does not end the
       effect causing the condition; it just suspends that condition's effect for

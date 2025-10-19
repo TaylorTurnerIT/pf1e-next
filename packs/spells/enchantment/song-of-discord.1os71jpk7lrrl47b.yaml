@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Forces targets to attack each other.
     value: >-
       <p>This spell causes those within the area to turn on each other rather
       than attack their foes. Each affected creature has a 50% chance to attack

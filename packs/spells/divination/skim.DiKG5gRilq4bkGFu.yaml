@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read four times faster than normal
     value: >-
       <p>This spell allows you to read written material in a quarter of the time
       it would normally take to read it. If you use this spell in conjunction

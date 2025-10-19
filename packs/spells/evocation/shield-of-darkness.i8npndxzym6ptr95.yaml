@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Shield yourself with darkness, granting yourself total concealment.
     value: >-
       <p>You shield yourself with darkness, reducing the illumination level in
       your space to magical darkness and granting you total concealment. Your

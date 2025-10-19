@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a froghemoth.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.x6y3kyvxf8s31jhy], except you summon a

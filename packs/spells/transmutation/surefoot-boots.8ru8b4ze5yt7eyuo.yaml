@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Enchanted boots let you treat Acrobatics checks to balance as though you
+      rolled a 20
     value: >-
       <p>You touch your boots, shoes, or other footwear and imbue them with the
       ability to find purchase on even the most treacherous ground. While the

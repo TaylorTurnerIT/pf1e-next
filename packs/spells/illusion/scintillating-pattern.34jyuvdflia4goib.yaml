@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Twisting colors confuse, stun, or render unconscious.
     value: >-
       <p>A twisting pattern of coruscating colors weaves through the air,
       affecting creatures within. The spell affects a total number of HD of

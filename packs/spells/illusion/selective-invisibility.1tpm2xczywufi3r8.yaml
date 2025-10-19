@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow one creature to see you while invisible.
     value: >-
       <p>Upon casting this spell, you turn invisible, as per the
       <i>invisibility</i> spell, and you choose a second target. That creature

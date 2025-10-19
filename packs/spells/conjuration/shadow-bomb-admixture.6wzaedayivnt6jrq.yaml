@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Empowers bombs you throw to cover the target with a shadowy substance that
+      grants it concealment and limits its vision.
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of all

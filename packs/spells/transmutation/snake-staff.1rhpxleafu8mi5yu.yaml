@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transforms wood into snakes to fight for you.
     value: >-
       <p>With a long hissing whisper, you transform ordinary pieces of wood into
       various sorts of snakes that immediately attack your foes.</p><p>As long

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a secret extradimensional hideaway.
     value: >-
       <p>When this spell is cast on a natural, unworked surface, it creates an
       extradimensional underground space large enough to comfortably hold two

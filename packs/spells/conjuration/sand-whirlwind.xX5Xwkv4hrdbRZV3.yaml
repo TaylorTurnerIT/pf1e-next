@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a whirling cloud of sand around someone, making it harder for them
+      to speak.
     value: >-
       <p>A whirling cloud of sand strikes the target, blinding it and hampering
       its ability to speak. To speak while affected by the spell, the target

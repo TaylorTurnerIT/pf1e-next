@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Nauseating vapors, 1 round/level.
     value: >-
       <p><i>Stinking cloud</i> creates a bank of fog like that created by <i>fog
       cloud</i>, except that the vapors are nauseating. Living creatures in the

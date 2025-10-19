@@ -36,6 +36,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a bright silver light that is harmful to those vulnerable to
+      silver.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{daylight}, except the
       object touched sheds bright silvery light in a 20-foot radius. In addition

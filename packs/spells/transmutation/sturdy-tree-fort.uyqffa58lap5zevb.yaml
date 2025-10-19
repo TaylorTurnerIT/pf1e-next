@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a tree that supports a defensive fort within its branches
     value: >-
       <p>You cause a large tree to grow in the 5-foot square you touch. The tree
       has 1 foot of thickness for every 4 caster levels you have, and it can

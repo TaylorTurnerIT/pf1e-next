@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As song of discord, except creatures always attack others and get a bonus
+      to Strength
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.1os71jpk7lrrl47b]{song of discord} except that

@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Amplify the mythic powers of the target creatures, bolstering them with
+      healing energy.
     value: >-
       <p>The rulers of Azlant are thought to have used this spell to amplify the
       mythic power of themselves and their most gifted lieutenants. You amplify

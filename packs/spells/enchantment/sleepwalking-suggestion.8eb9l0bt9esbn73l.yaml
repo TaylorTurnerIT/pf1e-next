@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a creature to perform a suggested action while sleeping.
     value: >-
       <p>You compel the target creature to rise from its sleep as if
       sleepwalking and perform a course of activity (limited to a sentence or

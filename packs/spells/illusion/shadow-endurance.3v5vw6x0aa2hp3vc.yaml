@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure protective wisps of darkness made from shadow.
     value: >-
       <p>You conjure protective wisps of darkness made from shadow. If you are
       reduced below 0 hit points or rendered unconscious, <i>shadow

@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Use material from the Shadow Plane to create an illusory version of an
+      enchantment spell.
     value: >-
       <p>You use material from the Shadow Plane to cast a quasi-real, illusory
       version of a psychic, sorcerer, or wizard enchantment spell of 2nd level

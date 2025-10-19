@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Monitors condition, position of allies.
     value: >-
       <p>When you need to keep track of comrades who may get separated,
       <i>status</i> allows you to mentally monitor their relative positions and

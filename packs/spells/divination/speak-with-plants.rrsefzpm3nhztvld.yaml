@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You can talk to plants and plant creatures.
     value: >-
       <p>You can communicate with normal plants and plant creatures, and can ask
       questions of and receive answers from them. A normal plant's sense of its

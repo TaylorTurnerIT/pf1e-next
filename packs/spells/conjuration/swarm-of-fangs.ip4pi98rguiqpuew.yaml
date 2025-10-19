@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a swarm of animated, flying teeth.
     value: >-
       <p>You summon a swarm consisting of thousands of animate, flying teeth in
       a 10-foot-by-10-foot cube. These fangs attack all creatures within the

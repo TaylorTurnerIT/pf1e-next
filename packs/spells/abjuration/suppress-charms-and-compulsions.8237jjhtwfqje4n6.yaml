@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Either grant a bonus to saves against, or suppress, charm and compulsion
+      spells
     value: >-
       <p>You bolster the subject's sense of willpower and self-worth when you
       cast this spell. As you cast it, you must decide if you want to grant a

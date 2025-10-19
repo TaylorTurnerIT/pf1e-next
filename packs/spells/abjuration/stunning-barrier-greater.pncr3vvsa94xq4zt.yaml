@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Magical field grants a +2 bonus to AC and on saves, and stuns multiple
+      creatures attacking you.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.7vzu76eg8om0gpf0]{stunning barrier},

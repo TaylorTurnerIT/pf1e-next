@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain bonuses on identifying and resisting spells associated with your
+      spirits.
     value: >-
       <p>You gain greater sensitivity to magic associated with your primary
       spirit and your wandering spirits (any spells on the spirit magic spell

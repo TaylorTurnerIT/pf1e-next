@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a greater barghest or 1d3 normal barghest
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.ViSMOM9zfKVQLvCQ], save that it can summon 1

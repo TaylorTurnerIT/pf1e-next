@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Scatter a rolling blast of rough rock and dirt throughout the area.
     value: >-
       <p>A roiling blast of rough rock and dirt scatters along the ground in the
       area, dealing 1d6 points of slashing damage per 2 caster levels (maximum

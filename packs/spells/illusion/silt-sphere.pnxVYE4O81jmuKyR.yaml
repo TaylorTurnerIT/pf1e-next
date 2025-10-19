@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Illusory silt hides creatures while underwater
     value: >-
       <p>This spell generates an illusory silt cloud that drifts around you and
       moves with you. The cloud provides total concealment to creatures within

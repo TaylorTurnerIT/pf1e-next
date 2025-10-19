@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer a magical effect from another creature to yourself.
     value: >-
       <p>This spell attempts to transfer a magical effect from a creature you
       touch to yourself. When you touch the creature, <i>siphon magic</i>

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent the target from using hero points.
     value: >-
       <p>You curse the target, preventing it from drawing upon the powers of
       destiny. The target is shaken and cannot use hero points for the duration

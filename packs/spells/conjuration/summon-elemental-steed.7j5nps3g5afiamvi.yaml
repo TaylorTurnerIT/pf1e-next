@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a mighty chariot with a greater elemental bound to serve it.
     value: >-
       <p>You summon a greater elemental (air, earth, fire, or water) bound in
       the form of a mighty chariot that moves at your command and can carry up

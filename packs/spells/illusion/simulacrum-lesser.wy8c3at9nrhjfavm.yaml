@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a double of a weak creature.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.bvsi2gzhq49mmt2f]{simulacrum}, except you

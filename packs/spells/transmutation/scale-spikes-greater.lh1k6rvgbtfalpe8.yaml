@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As scale spikes, except with a higher enhancement bonus.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.pq9cw2n3i359oj1f]{scale spikes}, except

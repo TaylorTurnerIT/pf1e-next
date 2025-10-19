@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As scorching ray, but once per round and works underwater
     value: >-
       <p>For the duration of the spell, you can fire three rays of steam once
       per round as a standard action (and you also fire three such rays as part

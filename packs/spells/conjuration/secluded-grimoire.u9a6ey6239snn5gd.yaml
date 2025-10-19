@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Safeguard your spellbook on the Ethereal Plane
     value: >-
       <p>This spell sends a spellbook into a random but safe location on the
       Ethereal Plane, where it remains indefinitely. When you cast this spell,

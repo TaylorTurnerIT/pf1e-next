@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Peaceful feelings harm those attempting violence.
     value: >-
       <p>You fill the targets' minds with feelings of tranquility. Those
       attempting to commit violence become stricken with wracking pain and take

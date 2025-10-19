@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Erase a creature's memory about a single topic.
     value: >-
       <p><i>Sequester thoughts</i> allows you to erase a creature's memory of
       either an event lasting not more than 1 minute per caster level or all of

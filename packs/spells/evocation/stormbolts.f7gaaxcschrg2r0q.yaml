@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d8 damage/level (max 20d8) to targets.
     value: >-
       <p>When you cast this spell, lightning spills forth from your body in all
       directions. The bolts do not harm natural vegetation or creatures in the

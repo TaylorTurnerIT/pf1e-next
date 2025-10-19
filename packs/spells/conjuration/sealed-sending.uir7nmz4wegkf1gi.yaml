@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send a message scroll to any location you have previously been
     value: >-
       <p>You create a scroll bearing a message in any language you can speak,
       with a maximum length of 50 words. The scroll magically appears anywhere

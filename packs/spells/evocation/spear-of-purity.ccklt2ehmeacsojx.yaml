@@ -62,6 +62,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harm and possibly blind evil creatures.
     value: >-
       <p>You hurl a pure white or golden spear of light from your holy symbol,
       affecting any one target within range as a ranged touch attack.  An evil

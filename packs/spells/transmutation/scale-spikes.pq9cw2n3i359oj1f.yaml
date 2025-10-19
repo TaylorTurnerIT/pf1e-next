@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a target’s scales with jagged spikes.
     value: >-
       <p>When the target is affected by this spell, its scales grow jagged
       spikes. These spikes act like <i>+1 armor spikes</i>. The subject is

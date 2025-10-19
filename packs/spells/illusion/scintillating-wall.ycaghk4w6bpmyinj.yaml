@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a wall that fascinates creatures that attempt to move through it
     value: >-
       <p>You create a vibrant wall of hypnotic light and color. The wall does
       not impede movement or line of sight in any way. Creatures moving through

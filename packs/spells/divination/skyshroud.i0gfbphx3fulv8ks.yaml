@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Unobstructed view of the sky from underground
     value: >-
       <p>The caster designates the area of a hemisphere within the spell's
       range. If a solid object would block the creation of the hemisphere (such

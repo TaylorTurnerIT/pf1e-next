@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: See area as though examining it.
     value: >-
       <p>You examine an area at range as if you were searching for fine details
       with the Perception skill. Make a Perception check with a -5 penalty,

@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Extract a half-formed parasitic clone from the target, causing it to
+      siphon blood and distract its host.
     value: >-
       <p>By touching a living target, you cause a half-formed, parasitic clone
       of the target to burst from its midsection. The twin dangles from the

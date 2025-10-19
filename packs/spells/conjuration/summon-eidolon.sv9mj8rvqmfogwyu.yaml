@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instantly summons your eidolon for duration of spell.
     value: >-
       <p>You open a rift between dimensions that summons your
       eidolon.</p><p>Treat this as if you had summoned your eidolon normally,

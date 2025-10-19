@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon 1d3 esobok psychopomps or 1d4+1 nosoi psychopomps.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except that it summons

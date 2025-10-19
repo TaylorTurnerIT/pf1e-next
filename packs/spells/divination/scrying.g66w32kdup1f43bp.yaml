@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Spies on subject from a distance.
     value: >-
       <p>You can observe a creature at any distance. If the subject succeeds on
       a Will save, the spell fails. The difficulty of the save depends on how

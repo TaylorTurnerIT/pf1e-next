@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a cone of damaging sound at will.
     value: >-
       <p>Up to three times during this spell's duration, you can emit a cone of
       powerful sound as a standard action. The first cone deals 4d4 points of

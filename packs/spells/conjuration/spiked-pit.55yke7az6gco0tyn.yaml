@@ -42,6 +42,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As create pit, but filled with spikes.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.8w67l6dzzsi6oz5f]{create pit}, except

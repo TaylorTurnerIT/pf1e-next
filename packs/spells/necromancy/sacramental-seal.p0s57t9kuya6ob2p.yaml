@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Seal a creature away inside the spell's focus
     value: >-
       <p>You trap the target in an object decorated with the holy symbols of
       your god or faith. While trapped in the object, the creature can't take

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure a herd of aurochs to trample your enemies.
     value: >-
       <p>You conjure a herd of aurochs or similar herd animal that immediately
       stampedes in the direction you indicate. The herd takes up a

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As steal years, but steal a greater amount of years and for longer.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.h4n6jfsc64csekxh]{steal years}, except

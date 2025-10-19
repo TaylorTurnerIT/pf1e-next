@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Temporarily become a shadow.
     value: >-
       <p>With this spell, you infuse your life force and psyche into your
       shadow, giving it independent life and movement as if it were an undead

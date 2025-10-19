@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As shadow evocation, but up to 7th level and 60% real.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.2q48ogrz3840xwi7]{shadow evocation},

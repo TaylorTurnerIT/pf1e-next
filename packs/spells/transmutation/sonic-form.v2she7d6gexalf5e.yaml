@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn yourself into a creature of semisolid sound.
     value: >-
       <p>Upon casting this spell, you keep your relative shape, but you and your
       equipment are transformed into semisolid sound. While in this sonic form,

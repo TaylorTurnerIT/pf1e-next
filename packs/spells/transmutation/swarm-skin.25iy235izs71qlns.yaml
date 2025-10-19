@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turns your body into a swarm of vermin.
     value: >-
       <p>You convert all of your soft tissue into swarms of insects or other
       creatures and send them off to do your bidding, leaving nothing but your

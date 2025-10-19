@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a falling creature hit the ground harder.
     value: >-
       <p>This spell must be cast on a creature as it falls, either from a height
       or after being knocked prone or tripped. The magic of this spell causes

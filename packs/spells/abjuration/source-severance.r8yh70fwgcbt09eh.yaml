@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As antimagic field, except suppress only a specific type of spellcasting
+      (arcane or divine).
     value: >-
       <p>You create an invisible barrier that surrounds you and moves with you,
       inhibiting one category of magic. When you cast this spell, choose either

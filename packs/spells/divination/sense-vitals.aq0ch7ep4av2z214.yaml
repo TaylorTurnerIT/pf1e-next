@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain the ability to sneak attack.
     value: >-
       <p>This spell makes your eyes shine blood red and allows you to see the
       vital areas and weak points of creatures within 30 feet of you as a warm

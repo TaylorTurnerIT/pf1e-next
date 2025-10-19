@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon an erodaemon.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it summons a

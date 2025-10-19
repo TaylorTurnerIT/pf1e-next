@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Causes creature to move while asleep.
     value: >-
       <p>You compel an unconscious or sleeping creature to rise and move in a
       half-awake state. The target creature staggers about if led or guided, but

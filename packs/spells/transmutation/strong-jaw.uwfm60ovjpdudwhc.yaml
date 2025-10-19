@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Natural attacks damage as two sizes bigger.
     value: >-
       <p>Laying a hand upon an allied creature's jaw, claws, tentacles, or other
       natural weapons, you enhance the power of that creature's natural attacks.

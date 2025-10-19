@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Convert some lethal damage to nonlethal damage, causing massive scarring
     value: >-
       <p>Your touch causes a single creature's skin to produce fibrous tissue
       that sutures the creature's wounds, rapidly closing them and leaving

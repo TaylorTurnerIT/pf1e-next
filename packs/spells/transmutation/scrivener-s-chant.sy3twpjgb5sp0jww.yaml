@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue a quill to rapidly transcribe words from one page to another.
     value: >-
       <p>This spell imbues a quill with animate energy and rapidly transcribes
       words from one page to another. The quill copies a written work at the

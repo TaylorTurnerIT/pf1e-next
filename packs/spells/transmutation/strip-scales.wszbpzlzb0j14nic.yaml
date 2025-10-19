@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the target’s natural armor.
     value: >-
       <p>You reduce the target's racial natural armor bonus by 1 point per 3
       caster levels.</p>

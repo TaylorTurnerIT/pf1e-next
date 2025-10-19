@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Heal a small amount of hit points, only usable at less than 1/4 hp
     value: >-
       <p>You can cast this spell only when you have fewer than one-quarter of
       your total hit points. With a gasping utterance, you summon invigorating

@@ -24,6 +24,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      +5 Perception (+10 vs ethereal or invisible) for 24 hours, discharge to
+      temporarily gain x-ray vision
     value: >-
       <p>You attune your mind and your sight to the hidden world of spirits. You
       gain a +5 circumstance bonus on Perception checks; this circumstance bonus

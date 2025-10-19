@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a dying creature to stabilize.
     value: >-
       <p>Upon casting this spell, you target a living creature that has -1 or
       fewer hit points. That creature is automatically stabilized and does not

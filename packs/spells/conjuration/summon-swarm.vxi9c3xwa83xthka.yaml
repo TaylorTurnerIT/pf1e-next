@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summons swarm of bats, rats, or spiders.
     value: >-
       <p>You summon a swarm of bats, rats, or spiders (your choice), which
       attacks all other creatures within its area. (You may summon the swarm so

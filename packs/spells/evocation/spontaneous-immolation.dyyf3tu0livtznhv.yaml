@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes 3d6 points of fire damage and catches on fire.
     value: >-
       <p>You point your finger at a creature, causing it to spontaneously burst
       into flame. The target takes 3d6 points of fire damage and catches on fire

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures in area take 1d8 damage, may also be slowed.
     value: >-
       <p>Rocky ground, stone floors, and similar surfaces shape themselves into
       long, sharp points that blend into the background.</p><p><i>Spike

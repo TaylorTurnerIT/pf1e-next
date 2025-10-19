@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch attack deals 2d6 damage and staggers target.
     value: >-
       <p>This spell covers your hand with a writhing black aura. As part of
       casting the spell, you can make a melee touch attack that deals 2d6 points

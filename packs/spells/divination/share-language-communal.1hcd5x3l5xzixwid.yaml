@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As share language, but you may divide the duration among creatures
+      touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.etskn140auk6cjj2]{share language}, except

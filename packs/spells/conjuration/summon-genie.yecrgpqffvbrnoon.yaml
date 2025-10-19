@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lesser summon genie, except summon one djinni or 1d3 jann.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.9ueps4vao672p3iu], except you can summon

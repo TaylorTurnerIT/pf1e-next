@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Observe the night sky as if it were a clear and unobstructed night.
     value: >-
       <p>You can observe the night sky and all of its celestial bodies as if it
       were a clear night, regardless of weather conditions that would otherwise

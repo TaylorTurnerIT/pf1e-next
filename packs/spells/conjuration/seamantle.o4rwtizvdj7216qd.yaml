@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sheathes you in protective water.
     value: >-
       <p>You sheathe yourself within a churning column of pure elemental water
       up to 30 feet high that fills your space. You gain a swim speed equal to

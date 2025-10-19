@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Permanently drive water out of a region to create a desert
     value: >-
       <p>You cause all areas of water to which you have line of effect to recede
       as if you had cast <i>control water</i>. Exposed water that enters the

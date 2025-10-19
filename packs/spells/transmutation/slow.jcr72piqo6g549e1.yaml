@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      One subject/level takes only one action/round, –1 to AC, Reflex saves, and
+      attack rolls.
     value: >-
       <p>An affected creature moves and attacks at a drastically <i>slowed</i>
       rate. Creatures affected by this spell are staggered and can take only a

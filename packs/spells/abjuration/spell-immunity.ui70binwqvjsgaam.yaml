@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is immune to one spell per 4 levels.
     value: >-
       <p>The warded creature is immune to the effects of one specified spell for
       every four levels you have. The spells must be of 4th level or lower. The

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call the Spawn of Rovagug.
     value: >-
       <p>Having attained the highest and most profane form of magical
       achievement in the Great Destroyer's service, you are able to call forth

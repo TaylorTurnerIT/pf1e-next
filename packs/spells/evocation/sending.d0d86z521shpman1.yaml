@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Delivers short message anywhere, instantly.
     value: >-
       <p>You contact a particular creature with which you are familiar and send
       a short message of 25 words or less to the subject. The subject recognizes

@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target gains the croaking spellblight.
     value: >-
       <p>The target's throat constricts, giving it the caster croak spellblight
       (see page 95).</p>

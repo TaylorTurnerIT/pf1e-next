@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your hair animates and grapples.
     value: >-
       <p>Your hair animates and extends to grapple and constrict an opponent.
       Make a grapple check against the target using your caster level as the

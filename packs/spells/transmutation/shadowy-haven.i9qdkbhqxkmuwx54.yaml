@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a hidden room to conceal you on the edge of the Plane of Shadow.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.hrlql4cdfkppfblb]{rope trick}, except the

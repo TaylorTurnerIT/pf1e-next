@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target immediately adjusts to the surrounding pressure
     value: >-
       <p>You instantly stabilize the target's pressure, causing it to adjust to
       its current pressure all at once. This doesn't help it readjust to future

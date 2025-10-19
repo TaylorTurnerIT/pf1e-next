@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your mount adapts to an aquatic environment
     value: >-
       <p>The target adapts to life in the water, gaining piscine scales that
       cover its body and growing fins in place of feet. It gains the aquatic

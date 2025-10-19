@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As nondetection, but damages those who cast divination spells on the
+      warded creature/item.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.awia42zci8nufpfl]{nondetection}, except

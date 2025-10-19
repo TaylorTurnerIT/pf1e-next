@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allow the target to swim through the air.
     value: >-
       <p>This spell grants the target the ability to swim through the
       air.</p><p>If the target has a swim speed, it can move through the air at

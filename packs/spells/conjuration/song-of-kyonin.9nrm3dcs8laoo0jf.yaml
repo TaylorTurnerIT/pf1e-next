@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance your bardic performance to grant fast healing to three creatures.
     value: >-
       <p>Certain elven bards of Kyonin are known for the restorative power of
       their performances-mostly as a result of this spell. You must have a

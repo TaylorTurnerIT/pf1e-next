@@ -24,6 +24,7 @@ system:
     focus: true
     verbal: true
   description:
+    summary: Deal damage to another creature by harming yourself.
     value: >-
       <p>You infuse a dagger with necromantic energy, then plunge the dagger
       into your own body. You take 1d6 points of negative energy damage plus 1d6

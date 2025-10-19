@@ -30,6 +30,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Weaken a creature to your divinations and enchantments
     value: >-
       <p>You leave a magical trace in the mind of a creature with an attitude of
       at least indifferent toward you. The target takes a cumulative -2 penalty

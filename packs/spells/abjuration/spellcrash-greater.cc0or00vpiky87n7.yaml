@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target loses a 7th-level prepared spell or spell slot.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.6d4s6bh9ndvwnlvn]{lesser spellcrash},

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Restores petrified creature.
     value: >-
       <p>This spell restores a petrified creature to its normal state, restoring
       life and goods. The creature must make a DC 15 Fortitude save to survive

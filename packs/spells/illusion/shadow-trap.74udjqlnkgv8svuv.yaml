@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Pin someone’s target, causing them to become stuck.
     value: >-
       <p>You pin the target's shadow to its current location, causing the target
       to become entangled and preventing it from moving farther than 5 feet from

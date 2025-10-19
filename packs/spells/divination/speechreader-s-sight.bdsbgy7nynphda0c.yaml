@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Read lips from a distance
     value: >-
       <p>If a creature within 100 feet that you can see is speaking a language
       you understand, you can read its lips with perfect accuracy. Reading lips

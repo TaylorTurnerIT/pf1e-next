@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Communicate freely with a group of nearby people without anyone else being
+      able to overhear.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.ecfp8vGjgZevbTJi]{shield speech}, except all

@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As beast shape II, but you may only assume the form of an animal type
+      identical to your companion or familiar.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.774kmgcb7ygviht0]{beast shape II}, but

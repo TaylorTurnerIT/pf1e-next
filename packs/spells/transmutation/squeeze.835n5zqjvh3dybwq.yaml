@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Increase the target’s flexibility, allowing it to move through tight
+      spaces and squeeze with ease.
     value: >-
       <p>The target becomes flexible regardless of its actual size and mass. It
       can move through areas at least half its size with no penalty for

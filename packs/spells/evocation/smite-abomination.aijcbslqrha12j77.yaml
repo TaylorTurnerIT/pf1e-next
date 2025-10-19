@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Emulate a paladin’s power to smite undead.
     value: >-
       <p>Drawing upon positive energy, you emulate some of a paladin's power to
       smite undead. Choose one undead creature as your target.</p><p>Your melee

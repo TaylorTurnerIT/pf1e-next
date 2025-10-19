@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As summon monster, except to summon a brimorak, incubus, thoxel demon, 1d3
+      schir demons, or 1d4+1 vermlek demons.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except it allows you

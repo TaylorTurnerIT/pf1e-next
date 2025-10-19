@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take more damage from opponents, but force them to become demoralized.
     value: >-
       <p>While subject to this spell, anytime you are dealt damage, your
       attacker must roll damage for the attack twice and take the higher result,

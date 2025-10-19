@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant your animal companion astonishing agility
     value: >-
       <p>Your animal companion moves with astonishing agility and speed until
       the end of its turn. It can move at full speed while using Acrobatics, and

@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Sundered item explodes, dealing 1d6 damage to adjacent creatures.
     value: >-
       <p>You channel power into a melee weapon. If the weapon's wielder destroys
       an item with a successful sunder combat maneuver, she can release the

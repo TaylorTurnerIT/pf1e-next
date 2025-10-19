@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Determine mental disturbances in nearby creatures
     value: >-
       <p>You can sense the presence of mental disturbance in creatures within
       range, focusing your detection on one creature each round. If the target

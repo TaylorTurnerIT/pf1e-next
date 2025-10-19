@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Predatory animals must successfully save or attack the target.
     value: >-
       <p>The target exudes a strong odor that most predators recognize as the
       scent of helpless prey. The closest 1d4+1 predatory creatures within 30

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Small hole trips creatures.
     value: >-
       <p>You create a shallow extradimensional hole perfectly sized to trip
       anyone who steps within it. This hole occupies a single 5-foot square with

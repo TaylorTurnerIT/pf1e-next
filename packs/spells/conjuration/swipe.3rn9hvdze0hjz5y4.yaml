@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Attempt to magically wrest an item from the target.
     value: >-
       <p>By flicking a finger in the appropriate direction and proclaiming
       ownership, you attempt to magically wrest an item from the target's grip

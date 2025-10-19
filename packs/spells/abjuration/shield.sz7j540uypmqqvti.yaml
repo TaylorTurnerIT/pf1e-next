@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Invisible disc gives +4 to AC, blocks magic missiles.
     value: >-
       <p><i>Shield</i> creates an invisible <i>shield</i> of force that hovers
       in front of you. It negates <i>magic missile</i> attacks directed at you.

@@ -56,6 +56,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch attack deals 12d6 + 1 per level.
     value: >-
       <p>You can attempt to slay any one living creature. When you cast this
       spell, your hand seethes with eerie dark fire. You must succeed on a melee

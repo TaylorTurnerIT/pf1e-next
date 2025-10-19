@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Look through solid rock as if it were glass.
     value: >-
       <p>You gain the ability to see through solid rock as if it were
       transparent glass. You may see through 1 foot of stone per caster level.

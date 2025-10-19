@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Prevent a creature from transferring life force to or from others.
     value: >-
       <p>You seal the life force within the target, preventing it from sharing
       its vitality with others. Affected creatures can't transfer damage to or

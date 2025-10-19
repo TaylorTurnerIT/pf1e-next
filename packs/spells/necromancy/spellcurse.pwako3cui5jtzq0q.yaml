@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes 1d6 damage for each spell affecting it
     value: >-
       <p>You disrupt any spell energy affecting your target, causing that energy
       to crackle with power and harm the target. The target takes 1d6 points of

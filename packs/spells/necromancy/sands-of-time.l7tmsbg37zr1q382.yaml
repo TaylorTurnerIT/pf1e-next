@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target temporarily ages.
     value: >-
       <p>You temporarily age the target, immediately advancing it to the next
       age category. The target immediately takes the age penalties to Strength,

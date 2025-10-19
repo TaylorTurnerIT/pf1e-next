@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn your shield into a storm of shards that attack adjacent creatures
     value: >-
       <p>This defensive spell must be cast on a shield you are currently
       wielding, and fractures the shield into two shards, plus one additional

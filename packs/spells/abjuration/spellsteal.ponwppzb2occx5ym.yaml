@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a discordant blast of energy to disrupt a target’s hold on magic
+      and transfer it to you.
     value: >-
       <p>You create a discordant blast of energy that disrupts the target's
       available magic and transfers knowledge of that magic to you.  If the

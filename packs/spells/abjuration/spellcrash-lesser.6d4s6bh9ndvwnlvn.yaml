@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target loses a 3rd-level prepared spell or spell slot.
     value: >-
       <p>You create a discordant blast of energy that disrupts the target's
       available magic each round at the start of its turn.  If the target

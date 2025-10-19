@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create an area of darkness that strengthens shadow spells and attracts
+      kytons
     value: >-
       <p>Using a slashing motion with the spell's focus as part of the casting
       of <i>shadow invasion</i>, you cut open a rift to the Plane of Shadow that

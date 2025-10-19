@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ensare a creature with a silver cord, allowing you to predict its actions
+      and keep you close together.
     value: >-
       <p>When you cast this spell, you make a ranged touch attack against a
       single opponent within 30 feet. If you hit, a thin silver strand extends

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a target sound as if elsewhere.
     value: >-
       <p>You cause the target to sound as if it is elsewhere within range,
       including its movements, speech, and all other sounds. As long as you

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Triggered rune kills nearby creatures.
     value: >-
       <p>This spell allows you to scribe a potent rune of power upon a
       surface.</p><p>When triggered, a <i>symbol of death</i> kills one or more

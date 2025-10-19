@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creature moves at half speed, takes penalties, and has trouble casting
+      spells.
     value: >-
       <p>You overstimulate the senses of the affected creature, causing its
       senses to interfere with another. While a creature is under the effects of

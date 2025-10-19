@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 1d8 sonic damage and may stun subjects.
     value: >-
       <p>You blast an area with a tremendous cacophony. Every creature in the
       area takes 1d8 points of sonic damage and must succeed on a Fortitude save

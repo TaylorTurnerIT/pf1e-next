@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause spells cast within an area to trigger primal magic effects.
     value: >-
       <p>This potent spell invokes the same sort of magical devastation that
       created the Mana Wastes so long ago- albeit on a much more localized (and

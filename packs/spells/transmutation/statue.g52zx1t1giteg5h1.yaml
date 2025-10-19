@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject can become a statue at will.
     value: >-
       <p>A <i>statue</i> spell turns the subject to solid stone, along with any
       garments and equipment worn or carried. In <i>statue</i> form, the subject

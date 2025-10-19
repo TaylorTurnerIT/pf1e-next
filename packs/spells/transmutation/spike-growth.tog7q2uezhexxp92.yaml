@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures in area take 1d4 damage, may be slowed.
     value: >-
       <p>Any ground-covering vegetation in the spell's area becomes very hard
       and sharply pointed without changing its appearance.</p><p>In areas of

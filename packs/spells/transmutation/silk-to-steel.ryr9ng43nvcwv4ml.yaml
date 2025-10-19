@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a scarf as a shield or whip.
     value: >-
       <p>You imbue an ordinary scarf (or similar piece of clothing) with the
       strength of steel without altering its weight or flexibility.</p><p>Each

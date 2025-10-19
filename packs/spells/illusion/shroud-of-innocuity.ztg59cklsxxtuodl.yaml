@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise creatures as ordinary
     value: >-
       <p>All affected creatures are veiled with a commonplace appearance. This
       appearance varies based on the viewer, but is always an ordinary member of

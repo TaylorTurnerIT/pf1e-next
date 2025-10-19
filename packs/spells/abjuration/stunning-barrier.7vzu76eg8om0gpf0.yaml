@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Magical field grants a +1 bonus to AC and on saves, and stuns one creature
+      attacking you.
     value: >-
       <p>You are closely surrounded by a barely visible magical field.</p><p>The
       field provides a +1 deflection bonus to AC and a +1 resistance bonus on

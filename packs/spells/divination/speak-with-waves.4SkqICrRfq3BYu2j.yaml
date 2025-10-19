@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As stone tell, but speaking with standing or flowing water
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.wgm8mm1za909pwch]{stone tell} but allows

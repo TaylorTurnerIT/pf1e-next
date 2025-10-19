@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Corpse answers one question/two levels.
     value: >-
       <p>You grant the semblance of life to a corpse, allowing it to answer
       questions. You may ask one question per two caster levels. The corpse's

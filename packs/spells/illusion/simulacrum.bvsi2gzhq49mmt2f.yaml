@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates partially real double of a creature.
     value: >-
       <p><i>Simulacrum</i> creates an illusory duplicate of any creature. The
       duplicate creature is partially real and formed from ice or snow. It

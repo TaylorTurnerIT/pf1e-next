@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Give a weapon ghost touch and another ability tied to an emotion.
     value: >-
       <p>You focus emotional energy and weave it into a shroud of hardened
       ectoplasm around the weapon you touch, infusing it with a ghostly glow and

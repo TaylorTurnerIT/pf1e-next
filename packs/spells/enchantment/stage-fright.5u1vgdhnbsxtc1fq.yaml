@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Give the target a -4 penalty on ability checks, skill checks, and any
+      checks requiring concentration.
     value: >-
       <p>You fill your targets with the sudden fear of failure. A creature that
       fails its saving throw takes a -4 penalty on ability checks, skill checks,

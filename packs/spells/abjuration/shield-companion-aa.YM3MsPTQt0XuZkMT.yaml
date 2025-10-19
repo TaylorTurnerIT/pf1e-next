@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As shield other, but affects the caster’s animal companion or familiar.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{shield other} but affects

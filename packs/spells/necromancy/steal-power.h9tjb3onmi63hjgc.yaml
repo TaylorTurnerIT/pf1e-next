@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sap mythic power from another creature.
     value: >-
       <p>You sap the power from a mythic creature, using it to restore your own.
       The target loses 1d4 uses of mythic power. If you have the ability to

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As magic aura, but affects all similar objects in a 5-foot radius
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.l01ajd0m4xgwq3fd]{magic aura}, except it

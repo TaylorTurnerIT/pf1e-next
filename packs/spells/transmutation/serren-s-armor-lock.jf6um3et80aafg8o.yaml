@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause the joints of an enemy's armor to stiffen and wrap around the
+      wearer.
     value: >-
       <p>Upon pointing at an armored foe, you cause all of the joints of the
       target's armor to stiffen as otherworldly chains wrap around the target.

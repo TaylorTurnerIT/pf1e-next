@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ammunition in the targeted firearm is less likely to misfire.
     value: >-
       <p>Ammunition currently loaded in the target firearm is less prone to
       misfire. Decrease the misfire range by 1 + 1 per five caster levels

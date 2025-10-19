@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon 1d4+1 cacodaemons.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.qieqx88wbae5wgpx], except it summons [[/r

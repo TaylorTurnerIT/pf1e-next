@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Use a counterspelled spell's energy in order to regain the use of your own
+      spells.
     value: >-
       <p>If you successfully counterspell a 3rd-level or lower level spell
       (through either <i>dispel magic</i> or normal means) while <i>spell

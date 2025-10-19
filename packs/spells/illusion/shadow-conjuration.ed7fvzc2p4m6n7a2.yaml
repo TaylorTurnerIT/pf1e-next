@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mimics conjuration below 4th level, but only 20% real.
     value: >-
       <p>You use material from the Plane of Shadow to shape quasi-real illusions
       of one or more creatures, objects, or forces. <i>Shadow conjuration</i>

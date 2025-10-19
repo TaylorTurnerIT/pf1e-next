@@ -77,6 +77,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon manacles onto a target creature
     value: >-
       <p>You summon a set of Small or Medium masterwork restraints into being.
       When you cast this spell, you can choose whether the restraints are

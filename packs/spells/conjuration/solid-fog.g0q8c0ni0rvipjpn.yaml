@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Blocks vision and slows movement.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.g33euis7yi9pwddy]{fog cloud}, but in

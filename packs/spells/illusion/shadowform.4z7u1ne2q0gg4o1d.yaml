@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Replace the target’s body with mystic shadow material, causing them to
+      take less damage from attacks.
     value: >-
       <p>You replace the target's body with mystic shadow material drawn from
       the Shadow Plane, rendering the target's physical form only quasi-real.

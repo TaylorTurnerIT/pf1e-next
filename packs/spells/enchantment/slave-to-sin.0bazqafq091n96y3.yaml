@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Draw out a creatures inner sin
     value: >-
       <p>This spell allows you to reach into an evil creature's mind to expose
       and exploit its susceptibility to whichever of the seven so-called "deadly

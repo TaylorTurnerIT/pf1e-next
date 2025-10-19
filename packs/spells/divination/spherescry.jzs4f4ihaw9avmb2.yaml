@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Scry through a sphere of annihilation.
     value: >-
       <p>This spell allows remote viewing through spheres that have previously
       consumed some portion of the spellcaster's body: a single digit of a

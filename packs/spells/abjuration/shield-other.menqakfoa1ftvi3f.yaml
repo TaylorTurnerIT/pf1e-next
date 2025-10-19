@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You take half of subject's damage.
     value: >-
       <p>This spell wards the subject and creates a mystic connection between
       you and the subject so that some of its wounds are transferred to you. The

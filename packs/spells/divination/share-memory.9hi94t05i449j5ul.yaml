@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Share one memory with the target.
     value: >-
       <p>You momentarily link your mind with the target and share a single
       memory of no longer than 1 minute. You can show the target one of your

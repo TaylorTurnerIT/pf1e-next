@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily steal youth and vitality from the target.
     value: >-
       <p>You temporarily drain youth and vitality from the target and channel it
       into yourself. If the target fails its Fortitude save, it physically ages

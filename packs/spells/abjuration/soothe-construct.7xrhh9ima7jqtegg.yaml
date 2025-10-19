@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the berserk chance of a construct.
     value: >-
       <p>You soothe the elemental spirit of a targeted construct, reducing its
       chance of going berserk by 1d4% per four caster levels (maximum 5d4%). If

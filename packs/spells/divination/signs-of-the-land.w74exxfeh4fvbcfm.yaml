@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn up to three details about the surrounding territory
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]{commune with nature}

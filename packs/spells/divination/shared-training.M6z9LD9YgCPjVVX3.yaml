@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Share your teamwork feats with allies
     value: >-
       <p>Select one teamwork feat you have. You can grant this feat to allies
       within range for the duration of the spell. Allies do not need to meet the

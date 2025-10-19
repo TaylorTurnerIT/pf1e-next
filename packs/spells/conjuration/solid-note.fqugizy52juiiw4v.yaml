@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Creates tangible music note.
     value: >-
       <p>You give temporary physical form to a single musical note and can hang
       it, suspended, wherever you wish within range, allowing you to use it as

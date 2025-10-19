@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As mirror image, but the duplicates emit electrical damage when destroyed.
     value: >-
       <p>This spell works like
       @UUID[Compendium.pf1.spells.Item.4jsss37x0pplib8f]{mirror image}, except

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a mobile area of bright light while also suppressing light
+      surrounding it.
     value: >-
       <p>You create a mobile area of bright light centered on one target while
       simultaneously suppressing other light sources surrounding it. The light

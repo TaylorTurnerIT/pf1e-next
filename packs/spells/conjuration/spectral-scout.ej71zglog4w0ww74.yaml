@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a spectral animal to scout for you.
     value: >-
       <p>You summon a spectral creature in the shape of the Tiny or smaller
       animal of your choice, which always appears in your square. The creature

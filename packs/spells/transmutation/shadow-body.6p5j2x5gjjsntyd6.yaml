@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn your body into a living shadow.
     value: >-
       <p>You exchange the crude matter of your material body with the
       insubstantial essence of the Plane of Shadow, becoming a living shadow

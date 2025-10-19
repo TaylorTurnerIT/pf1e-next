@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Restrain a creautre's arms and grant it a second saving throw against
+      certain magic.
     value: >-
       <p>You cause a <i>straitjacket</i> to spring into existence to restrain
       the target creature. You attempt a combat maneuver against the target's

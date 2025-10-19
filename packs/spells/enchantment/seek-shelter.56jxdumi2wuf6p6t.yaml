@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weak creatures are compelled to seek shelter
     value: >-
       <p>You send an empathic urge to seek safety both as fast as possible and
       in an orderly fashion, and to remain in such secure locations for the

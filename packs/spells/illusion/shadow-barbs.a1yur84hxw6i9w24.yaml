@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a vicious spiked chain enshrouded in shadow.
     value: >-
       <p>This spell, developed originally by priests of Zon-Kuthon in Nidal's
       early years, has recently crossed the boundary between divine and arcane

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cudgel or quarterstaff becomes +1 weapon (2d6 damage) for 1 min./level.
     value: >-
       <p>Your own nonmagical club or quarterstaff becomes a weapon with a +1
       enhancement bonus on attack and damage rolls. A quarterstaff gains this

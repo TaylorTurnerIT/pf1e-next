@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Conjure your ancestors' spirits to help you in combat.
     value: >-
       <p>You call the spirits of two ancestors to manifest in the mortal world
       and attack your enemies. Each appears as a transparent image of a

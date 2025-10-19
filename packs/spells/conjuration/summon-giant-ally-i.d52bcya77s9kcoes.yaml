@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a giant ally (cave, hill, marsh, river, slag, stone, or wood).
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.jktwukpp2lhxvs0a], except its casting

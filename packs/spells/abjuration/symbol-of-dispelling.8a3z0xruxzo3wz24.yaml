@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Dispel all magical effects within range of this symbol.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.g0x2fnktg1553wv1]{symbol of death},

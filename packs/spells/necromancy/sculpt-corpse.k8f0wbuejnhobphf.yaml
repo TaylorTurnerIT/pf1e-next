@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes corpse look like another creature.
     value: >-
       <p>With a clammy caress and a word to the powers lurking beyond death, you
       can reshape a dead body look like another creature or even a specific

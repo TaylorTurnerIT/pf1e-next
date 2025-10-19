@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants ability to walk on walls and ceilings.
     value: >-
       <p>The subject can climb and travel on vertical surfaces or even traverse
       ceilings as well as a spider does. The affected creature must have its

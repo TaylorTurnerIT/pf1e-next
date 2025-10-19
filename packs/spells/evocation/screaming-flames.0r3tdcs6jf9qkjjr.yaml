@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send forth a wave a flames screaming with the agony of the damned
     value: >-
       <p>A sheer wall of flame appears and rushes away from you. Tendrils of
       fire reach out of it, shaped into skulls screaming in agony. When the wall

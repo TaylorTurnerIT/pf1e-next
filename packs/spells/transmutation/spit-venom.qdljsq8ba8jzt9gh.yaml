@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Spit blinding black adder venom.
     value: >-
       <p>You spit a stream of venom at a target using a ranged touch attack. If
       the venom hits, it causes blindness for 1 round. The target must also save

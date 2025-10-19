@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a single vanth psychopomp.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.kyo0kwhw2jhuztju], except that it summons

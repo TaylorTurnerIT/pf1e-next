@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As spider climb, but you may divide the duration among creatures touched.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom]{spider climb}, except

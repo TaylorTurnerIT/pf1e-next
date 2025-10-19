@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Perceive the world around your familiar.
     value: >-
       <p>Spending a moment in meditation and conjuring an image of the creature
       to mind, you reshape your link with your familiar, causing it to functions

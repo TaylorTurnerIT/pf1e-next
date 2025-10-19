@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As sun's disdain, but targeting multiple creatures
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.synnc5y9jy9ngn1h]{sun's disdain}, except

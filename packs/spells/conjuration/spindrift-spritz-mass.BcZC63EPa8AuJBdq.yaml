@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As spindrift spritz, but affecting 1 creature/level
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.NnbDuJ1RbfbuiiY0]{spindrift spritz}, except as

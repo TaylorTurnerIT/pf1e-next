@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make concentrating difficult for a creautre, forcing a save to perform
+      standard or full-round actions
     value: >-
       <p>You overload the target creature's senses, making it difficult for the
       target to concentrate. For the duration of the effect, the target must

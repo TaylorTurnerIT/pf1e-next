@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue targets with a fraction of your mythic nature.
     value: >-
       <p>You imbue the targets with a fraction of your mythic nature. They count
       as mythic creatures for the purpose of path abilities, spells, and other

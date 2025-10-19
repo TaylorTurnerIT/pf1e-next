@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an area of electricity that dazes all those within.
     value: >-
       <p>You create a dazzling flash of electricity that fills the target area.
       Sheet lightning inflicts 1 point of electricity damage to all creatures

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Shadowy duplicate starts a bardic performance.
     value: >-
       <p>You conjure up a quasi-real phantom singer that is visible as a
       shifting, shadowy duplicate of yourself. The singer follows you

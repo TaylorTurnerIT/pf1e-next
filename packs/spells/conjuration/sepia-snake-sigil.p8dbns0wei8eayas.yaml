@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a snake-shaped text symbol that immobilizes reader.
     value: >-
       <p>You cause a small symbol to appear in the text of a written
       work.</p><p>The text containing the symbol must be at least 25 words

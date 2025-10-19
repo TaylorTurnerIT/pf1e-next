@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Claws of shadow deal slashing damage and Strength damage
     value: >-
       <p>You summon a pair of claws over your hands formed from semi-real
       material. This grants you two primary claw attacks dealing 1d4 points of

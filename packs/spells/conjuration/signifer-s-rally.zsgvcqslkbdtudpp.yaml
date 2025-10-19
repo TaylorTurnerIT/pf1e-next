@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleport allies to your location.
     value: >-
       <p>You <i>teleport</i> up to one ally per five caster levels to your
       location.</p><p>You determine which allies you want to <i>teleport</i> at

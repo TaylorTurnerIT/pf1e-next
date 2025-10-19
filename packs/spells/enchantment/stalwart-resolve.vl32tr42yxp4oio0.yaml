@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore the effects of ability damage and penalties to one score.
     value: >-
       <p><i>Stalwart resolve</i> was originally created to temporarily aid those
       suffering from certain afflictions. The recipient of <i>stalwart

@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: As sealed life, plus death ward and immunity to soul transference.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.4rcae3wehy2juylt]{sealed life}, except it

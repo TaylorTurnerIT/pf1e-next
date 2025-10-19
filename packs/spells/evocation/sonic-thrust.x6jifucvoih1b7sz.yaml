@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Sound moves targets away from you.
     value: >-
       <p>You produce a sweeping rush of sound that can hurl creatures or objects
       away from you, like the violent thrust version of <i>telekinesis</i>. You

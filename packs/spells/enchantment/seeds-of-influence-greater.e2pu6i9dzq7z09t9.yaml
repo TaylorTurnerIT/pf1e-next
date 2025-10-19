@@ -30,6 +30,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      As seeds of influence, but have a chance to dispel protective magic before
+      it takes effect
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.5sltdv83psx6wodr]{Seeds of Influence},

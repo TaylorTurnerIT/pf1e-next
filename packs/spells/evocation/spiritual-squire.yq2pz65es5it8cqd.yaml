@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an ally out of force to assist you in combat
     value: >-
       <p>This spell causes an ally made of pure force to appear in a single
       5-foot square within range. The ally takes the form of a servant of your

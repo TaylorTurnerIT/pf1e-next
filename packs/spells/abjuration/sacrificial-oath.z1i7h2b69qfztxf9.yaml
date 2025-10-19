@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take damage for an ally for many rounds.
     value: >-
       <p>You create a powerful bond between yourself and a single creature.
       Until the end of the spell's duration, each time the target is hit with an

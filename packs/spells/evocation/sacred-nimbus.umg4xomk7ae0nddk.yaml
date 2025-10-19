@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Holy energy damages evil creatures that attack you and protects you from
+      good attacks
     value: >-
       <p>You are surrounded by a nimbus of golden light shaped like your god's
       holy symbol or a symbol of your faith. Any evil creature striking you with

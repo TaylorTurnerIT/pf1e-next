@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Alter a creature’s body with energy from the Shadow Plane, altering its
+      form to match a shadow creature.
     value: >-
       <p>You suffuse one subject's body with energy from the Shadow Plane,
       altering its form to match a creature from the Shadow Plane. Shadow

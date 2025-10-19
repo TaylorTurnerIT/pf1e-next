@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect your tribe's banner with a sanctuary-like effect.
     value: >-
       <p>This spell is used to protect one of a tribe's most valuable
       possessions: its tribal banner. Any creature (other than a member of the
