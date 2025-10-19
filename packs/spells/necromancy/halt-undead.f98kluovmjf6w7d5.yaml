@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Immobilizes undead for 1 round/level.
     value: >-
       <p>This spell renders as many as three undead creatures immobile. A
       nonintelligent undead creature gets no saving throw; an intelligent undead

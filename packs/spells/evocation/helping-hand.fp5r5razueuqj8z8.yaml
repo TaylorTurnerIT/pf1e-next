@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ghostly hand leads subject to you.
     value: >-
       <p>You create the ghostly image of a hand, which you can send to find a
       creature within 5 miles. The hand then beckons to that creature and leads

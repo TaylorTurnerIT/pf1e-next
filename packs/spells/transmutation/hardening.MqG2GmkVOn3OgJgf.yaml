@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase the hardness of materials.
     value: >-
       <p>This spell increases the hardness of materials by 1 point per 2 caster
       levels. The <em>hardening</em> spell does not in any way affect resistance

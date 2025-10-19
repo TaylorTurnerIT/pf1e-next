@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform the target into a "harmless" animal.
     value: >-
       <p>You transform the target into a harmless animal of the same approximate
       body type. The form assumed must be one considered unobtrusive by local

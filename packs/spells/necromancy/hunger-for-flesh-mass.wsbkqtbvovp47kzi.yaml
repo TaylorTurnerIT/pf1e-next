@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give creatures bite attacks and a hunger for their own kind's flesh.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.lvp3fa556jb5kusd]{Hunger for Flesh},

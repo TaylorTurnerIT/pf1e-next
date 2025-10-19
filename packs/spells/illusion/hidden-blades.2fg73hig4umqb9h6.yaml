@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Turn weapon or ammunition invisible
     value: >-
       <p>You render a target weapon or up to 50 pieces of ammunition invisible,
       granting the wielder a +20 bonus on Sleight of Hand checks made to conceal

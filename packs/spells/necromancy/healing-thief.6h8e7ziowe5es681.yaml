@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You siphon half of all magical healing that the targeted creature
+      receives.
     value: >-
       <p>With this spell you can steal the healing of the target creature. You
       must succeed at a melee touch attack to strike the target. If you do,

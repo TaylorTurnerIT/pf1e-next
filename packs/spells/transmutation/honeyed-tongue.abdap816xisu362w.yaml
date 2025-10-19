@@ -26,6 +26,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Roll 2 dice when using Diplomacy, take higher roll.
     value: >-
       <p>This spell augments your diplomacies. While under the effects of spell,
       you roll two dice each time you make a Diplomacy check to change a

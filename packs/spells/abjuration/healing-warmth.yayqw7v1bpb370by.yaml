@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain protection from fire, use absorbed energy to heal others.
     value: >-
       <p>This spell grants you temporary immunity to fire damage as
       <i>protection from energy</i>. As a standard action, you may sacrifice 12

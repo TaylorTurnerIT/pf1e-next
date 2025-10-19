@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +4 to AC, +4 resistance, and SR 25 against evil spells.
     value: >-
       <p>A brilliant divine radiance surrounds the subjects, protecting them
       from attacks, granting them resistance to spells cast by evil creatures,

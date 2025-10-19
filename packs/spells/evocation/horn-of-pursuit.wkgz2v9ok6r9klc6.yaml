@@ -23,6 +23,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Create three notes heard miles away.
     value: >-
       <p>You create the sound of a large hunting horn, blowing up to three notes
       as loud as a roaring dragon. These notes can be heard up to 2 miles away

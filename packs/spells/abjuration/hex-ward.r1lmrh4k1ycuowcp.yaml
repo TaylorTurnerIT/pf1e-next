@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains +4 on saves against witch hexes.
     value: >-
       <p>You give the target a +4 resistance bonus on saving throws against
       witch hexes.</p>

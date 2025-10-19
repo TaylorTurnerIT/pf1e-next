@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant target a +2 enhancement bonus to an ability score.
     value: >-
       <p>The target shares in humanity's great potential as encouraged by
       Aroden. The target chooses one ability score and gains a +2 enhancement

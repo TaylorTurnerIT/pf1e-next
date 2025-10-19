@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As halfling vengeance, but affecting 1 creature/level
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.2js46u3c4e2oxvyl]{halfling vengeance},

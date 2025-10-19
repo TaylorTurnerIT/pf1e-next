@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As hold person, but all within 30 ft.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.78kwl5t99j9e8tzh]{hold person}, except as

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Release a wave of energy to repair objects and constructs.
     value: >-
       <p>Upon striking a piece of solid ground with the spell's focus or a holy
       symbol, you let out a wave of energy that repairs items within its burst.

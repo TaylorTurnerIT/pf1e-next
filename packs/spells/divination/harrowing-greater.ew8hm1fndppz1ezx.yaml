@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As harrowing, except affect an entire group of creatures and allow them
+      some measure of control over their destiny.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.hpdynlxhfnop2wm4]{Harrowing}, except it can

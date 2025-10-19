@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Imbue a creature with the strength and toughness of the greatest megafauna
+      of the tundra.
     value: >-
       <p>The target creature becomes stronger, hardier, and imbued with the
       courage of the greatest megafauna of the tundra. The spell grants a +8

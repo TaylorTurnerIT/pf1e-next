@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Lend your shield's protection to another.
     value: >-
       <p>You gain the ability to magically project the defense of your shield to
       protect another creature at a distance. As a swift action, you designate

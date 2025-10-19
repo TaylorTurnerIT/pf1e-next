@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fascinates 2d4 HD of creatures.
     value: >-
       <p>Your gestures and droning incantation fascinate nearby creatures,
       causing them to stop and stare blankly at you.</p><p>In addition, you can

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes metal so hot it damages those who touch it.
     value: >-
       <p><i>Heat metal</i> causes metal objects to become
       red-hot.</p><p>Unattended, nonmagical metal gets no saving throw. Magical

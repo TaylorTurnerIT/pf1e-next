@@ -66,6 +66,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harms and possibly blinds evil creatures (1d8 damage/2 levels).
     value: >-
       <p>You draw down holy power to smite your enemies. Only evil and neutral
       creatures are harmed by the spell; good creatures are

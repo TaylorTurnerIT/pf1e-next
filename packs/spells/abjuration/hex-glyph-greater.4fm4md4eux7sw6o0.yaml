@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inscription casts your hex or major hex on those who pass it.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.yuftnxwtc9du93ho]{Hex Glyph}, except you can

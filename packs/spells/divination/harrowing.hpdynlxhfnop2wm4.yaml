@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use a Harrow deck to predict the future.
     value: >-
       <p>You use a Harrow deck to tell a fortune for yourself or someone else.
       If you cast <i>harrowing</i> on another creature, you must remain adjacent

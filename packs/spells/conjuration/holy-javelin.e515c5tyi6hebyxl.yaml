@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deal ongoing damage to evil creatures and apply penalties
     value: >-
       <p>You create a shimmering javelin of holy energy to hurl at an enemy as a
       ranged touched attack. The javelin deals 1d6 points of damage to an evil

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Slow creatures hit by your bombs.
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of all

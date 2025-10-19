@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make water heavier and harder to swim through.
     value: >-
       <p>You cause a volume of water to become heavier than
       normal.</p><p>Swimming in or through such water requires a Swim check with

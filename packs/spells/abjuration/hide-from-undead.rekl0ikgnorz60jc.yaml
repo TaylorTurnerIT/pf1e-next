@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Undead can't perceive one subject/level.
     value: >-
       <p>Undead cannot see, hear, or smell creatures warded by this
       spell.</p><p>Even extraordinary or supernatural sensory capabilities, such

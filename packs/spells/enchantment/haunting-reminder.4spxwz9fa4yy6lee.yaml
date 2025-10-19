@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: After Intimidating a creature, make it afraid of your retribution
     value: >-
       <p>As part of casting this spell, you can attempt a single Intimidate
       check to make the target act friendly to you. If you succeed, the target

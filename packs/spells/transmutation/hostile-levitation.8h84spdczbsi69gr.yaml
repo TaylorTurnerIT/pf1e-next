@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Levitates the targeted creature up off the ground.
     value: >-
       <p>You levitate the target a few inches off the ground, removing solid
       footing and halving the target's speed. The target also takes a -4 penalty

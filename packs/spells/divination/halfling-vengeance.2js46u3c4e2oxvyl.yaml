@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grant a Small creature the ability to make debilitating blows with daggers
+      and slings
     value: >-
       <p>You grant the touched target the ability to ascertain the weaknesses of
       foes. The target deals an additional 1d6 points of precision damage on

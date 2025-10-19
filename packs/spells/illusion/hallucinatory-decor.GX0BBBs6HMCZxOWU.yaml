@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change the appearance of a structure to suit your tastes
     value: >-
       <p>You transform the decor of a courtyard, structure, or other edifice to
       meet your highest standards and personal tastes. Objects and architectural

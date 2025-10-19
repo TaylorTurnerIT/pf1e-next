@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As affecting more creatures and involving more requests
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.3ntxp3zun1j9mf0m]{Hypnotism}, except it

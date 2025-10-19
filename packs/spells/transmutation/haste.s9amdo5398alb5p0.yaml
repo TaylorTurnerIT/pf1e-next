@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      One creature/level moves faster, receives +1 on attack rolls, AC, and
+      Reflex saves.
     value: >-
       <p>The transmuted creatures move and act more quickly than normal. This
       extra <i>speed</i> has several effects.</p><p>When making a full attack

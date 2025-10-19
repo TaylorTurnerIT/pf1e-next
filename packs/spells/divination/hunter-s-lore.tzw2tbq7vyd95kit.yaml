@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make untrained Knowledge checks to identify monsters, and take 20 on
+      Knowledge checks you are already trained in.
     value: >-
       <p>Inquisitors and rangers alike learned long ago that knowledge of an
       enemy grants power over that enemy. This spell was created so that almost

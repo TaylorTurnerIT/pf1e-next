@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Fill an enemy’s head with waking dreams, slowing it down.
     value: >-
       <p>You fill an enemy's head with waking dreams, a reminder of the
       pleasures, delights, and terrors to be found in the dream world. While in

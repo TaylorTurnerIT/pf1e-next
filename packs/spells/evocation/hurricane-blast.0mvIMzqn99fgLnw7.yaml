@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a severe blast of air bursting out from you.
     value: >-
       <p>This spell creates a severe blast of air (approximately 50 mph) that
       originates from you, affecting all creatures in the burst.</p>

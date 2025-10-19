@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform a ropelike object into a retracting grapple.
     value: >-
       <p>You cause the target rope to shrink and reshape itself into an arrow,
       bolt, or similar piece of ammunition, which you can shoot at any Medium or

@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Holy flames damage evil creatures and heal good creatures
     value: >-
       <p>You unleash a blast of holy flames that washes over all creatures in
       the area in a glorious display of divine power. This deals damage to evil

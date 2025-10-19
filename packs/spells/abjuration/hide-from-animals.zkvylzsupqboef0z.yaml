@@ -30,6 +30,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Animals can't perceive one subject/level.
     value: >-
       <p>Animals cannot sense the warded creatures. Even extraordinary or
       supernatural sensory capabilities, such as blindsense, blindsight, scent,

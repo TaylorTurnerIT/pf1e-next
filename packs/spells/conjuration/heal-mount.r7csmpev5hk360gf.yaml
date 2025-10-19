@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As heal on horse or other special mount.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.4re1j2w8wkvsvnsi]{heal}, but it affects

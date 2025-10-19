@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent creatures from noticing your presence.
     value: >-
       <p>You prevent the targets from having conscious awareness of your
       presence. You make yourself completely un<i>detect</i>able to the subjects

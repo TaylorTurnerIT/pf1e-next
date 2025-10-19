@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause an explosive burst of growth in a single plant.
     value: >-
       <p>You cause an explosive burst of growth in a single plant, causing it to
       grow through a cycle of flower, fruit, or grain production as appropriate.

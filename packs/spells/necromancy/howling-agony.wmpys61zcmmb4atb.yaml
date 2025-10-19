@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Screaming pain limits the target's actions.
     value: >-
       <p>You send wracking pains through the targets' bodies. Because of the
       pain, affected creatures take a -2 penalty to AC, attacks, melee damage

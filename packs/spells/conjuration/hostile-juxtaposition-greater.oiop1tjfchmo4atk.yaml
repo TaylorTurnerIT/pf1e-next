@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You may target one creature for every four of your caster levels.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.s0uh1psyg0cfd9e6]{Hostile Juxtaposition},

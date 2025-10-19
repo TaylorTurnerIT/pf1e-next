@@ -57,6 +57,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inscription casts your hex on those who pass it.
     value: >-
       <p>This spell functions like the spell glyph version of <i>Glyph of
       Warding</i>, except you can store a hex you know (but not a major hex or a

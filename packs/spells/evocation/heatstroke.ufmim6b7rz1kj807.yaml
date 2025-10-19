@@ -38,6 +38,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fire a ray to give someone heatstroke, dealing 1d4 nonleathal damage and
+      inducing exhaustion.
     value: >-
       <p>A wavering red ray projects from your finger. You must succeed on a
       ranged touch attack with the ray to hit your target.</p><p>The ray

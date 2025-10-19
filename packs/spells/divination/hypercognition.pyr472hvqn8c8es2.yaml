@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Rapidly recall everything you know about a subject.
     value: >-
       <p>You rapidly catalog and collate all available data on a person, place,
       thing, or event, calling to mind scraps of memory and assembling clues in

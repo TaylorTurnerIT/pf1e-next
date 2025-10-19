@@ -63,6 +63,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 1d6/level damage within 30 ft.
     value: >-
       <p>This spell evaporates moisture from the body of each subject living
       creature, causing flesh to wither and crack and crumble to dust. This

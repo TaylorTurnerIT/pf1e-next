@@ -29,6 +29,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Fascinates (2d4 + level) HD of creatures.
     value: >-
       <p>A twisting pattern of subtle, shifting colors weaves through the air,
       fascinating creatures within it. Roll 2d4 and add your caster level

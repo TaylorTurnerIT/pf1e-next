@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prevent all nearby creatures from attacking others.
     value: >-
       <p>Each time a subject of this spell attempts to attack another creature
       or object, or otherwise perform an aggressive or damaging action toward a

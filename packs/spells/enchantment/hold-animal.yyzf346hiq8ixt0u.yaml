@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Paralyzes one animal for 1 round/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.78kwl5t99j9e8tzh]{hold person}, except

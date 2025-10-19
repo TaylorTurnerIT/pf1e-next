@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Remove one piece of information from your memory and turn it into a
+      magical tattoo
     value: >-
       <p>This subtle but useful spell allows you to safeguard important
       knowledge-even from yourself. While casting this spell, you recite one

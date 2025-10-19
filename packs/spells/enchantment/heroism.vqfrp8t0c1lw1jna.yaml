@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives +2 on attack rolls, saves, skill checks.
     value: >-
       <p>This spell imbues a single creature with great bravery and morale in
       battle. The target gains a +2 morale bonus on attack rolls, saves, and

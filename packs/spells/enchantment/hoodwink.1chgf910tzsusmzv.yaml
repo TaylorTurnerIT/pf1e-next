@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Distort all of the targets senses
     value: >-
       <p>You befuddle the targets' senses, preventing the targets from clearly
       perceiving their surroundings. Instead, <em>hoodwink</em>ed creatures see

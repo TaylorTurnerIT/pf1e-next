@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make targets become deathly afraid of water.
     value: >-
       <p>Targets in the area must succeed at a Will save or become deathly
       afraid of drowning. If the target is swimming or otherwise submerged in

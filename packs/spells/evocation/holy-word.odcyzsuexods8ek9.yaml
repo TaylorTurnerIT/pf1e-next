@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Kills, paralyzes, blinds, or deafens nongood subjects.
     value: >-
       <p>Any nongood creature within the area of a <i>holy word</i> spell
       suffers the following ill effects.</p> <table

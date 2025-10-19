@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce creature's speed
     value: >-
       <p>This spell disrupts the method a target uses for movement. Creatures
       under the effects of this spell move at half their base speed (rounded

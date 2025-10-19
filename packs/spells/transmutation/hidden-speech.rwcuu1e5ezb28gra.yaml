@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain +10 on Bluff to send secret messages.
     value: >-
       <p>You greatly enhance the ability of the subjects to communicate hidden
       messages to each other. Each target gains a +10 competence bonus on Bluff

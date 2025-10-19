@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a spear to be especially deadly against a certain creature type
     value: >-
       <p>Choose one creature type (and subtype, if applicable) from the ranger's
       favored enemy list. When you cast this spell, the targeted spear hums with

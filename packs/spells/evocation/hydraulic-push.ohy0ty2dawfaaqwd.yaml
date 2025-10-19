@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wave of water bull rushes an enemy.
     value: >-
       <p>You call forth a quick blast of water that knocks over and soaks one
       creature or square. You can use this blast of water to make a bull rush

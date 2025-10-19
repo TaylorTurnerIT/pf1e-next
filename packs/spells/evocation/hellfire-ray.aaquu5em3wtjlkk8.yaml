@@ -41,6 +41,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Damn creatures to Hell with a blast of pure hellfire.
     value: >-
       <p>A blast of hellfire blazes from your hands. You can fire one ray, plus
       one additional ray for every 4 caster levels beyond 11th (to a maximum of

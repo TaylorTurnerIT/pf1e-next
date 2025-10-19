@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures are shaken and take Wis damage.
     value: >-
       <p>An illusion of misty vapor inhabited by shadowy shapes arises around
       you. It is stationary. The illusory mist obscures all sight, including

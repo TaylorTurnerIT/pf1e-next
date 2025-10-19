@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Place a willing subject into a cataleptic state.
     value: >-
       <p>You place a willing subject into a cataleptic state. It remains aware
       of its surroundings but is paralyzed, appearing dead unless observers make

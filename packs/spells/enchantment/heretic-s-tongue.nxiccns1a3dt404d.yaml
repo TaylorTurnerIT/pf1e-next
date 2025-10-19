@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fill the target’s mind with blasphemous thoughts, blocking them from some
+      magical abilities temporarily.
     value: >-
       <p>You fill your target's mind with blasphemous knowledge. If the target
       fails its saving throw, it cannot cast spells or use spell-like abilities

@@ -35,6 +35,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create an area of massive darkness filled with unseen chewing teeth and
+      ravenous maws.
     value: >-
       <p>This spell creates an area of intense blackness, as <i>deeper
       darkness</i>, but filled with unseen chewing teeth and ravenous maws. Any

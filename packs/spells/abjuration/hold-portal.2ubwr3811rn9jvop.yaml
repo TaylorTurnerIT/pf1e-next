@@ -25,6 +25,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Holds door shut.
     value: >-
       <p>This spell magically holds shut a door, gate, window, or shutter of
       wood, metal, or stone. The magic affects the portal just as if it were

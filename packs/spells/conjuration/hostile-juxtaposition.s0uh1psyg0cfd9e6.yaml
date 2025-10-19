@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You create a dimensional link with a targeted creature, and switch spots
+      with it.
     value: >-
       <p>You create a dimensional link to the target creature. When attacked or
       the subject of a spell that deals damage to you, you can spend an

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant creatures the benefits of favored enemy and favored terrain.
     value: >-
       <p>When casting this spell, you designate a type or type and subtype of
       creature (using the ranger's favored enemy categories; <i>Pathfinder RPG

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Makes one type of terrain appear like another (field as forest, or the
+      like).
     value: >-
       <p>You make natural terrain look, sound, and smell like some other sort of
       natural terrain. Structures, equipment, and creatures within the area are

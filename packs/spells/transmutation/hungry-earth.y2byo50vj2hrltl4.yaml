@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchant the ground to pull creatures beneath the surface.
     value: >-
       <p>The ground attempts to pull creatures beneath its surface as if hungry
       for the flesh of mortals.  Immediately, and at the beginning of each of

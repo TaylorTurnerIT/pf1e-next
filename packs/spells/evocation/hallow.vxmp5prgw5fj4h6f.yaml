@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Designates location as holy.
     value: >-
       <p><i>Hallow</i> makes a particular site, building, or structure a holy
       site.</p><p>This has four major effects.</p><p>First, the site is warded

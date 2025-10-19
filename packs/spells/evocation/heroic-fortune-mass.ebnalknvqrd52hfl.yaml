@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As heroic fortune, but with multiple people.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.b8h35mj2mzvhbqux]{heroic fortune}, except

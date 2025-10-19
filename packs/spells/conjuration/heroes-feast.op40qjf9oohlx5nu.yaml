@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Food for one creature/level cures and grants combat bonuses.
     value: >-
       <p>You bring forth a great feast, including a magnificent table, chairs,
       service, and food and drink. The feast takes 1 hour to consume, and the

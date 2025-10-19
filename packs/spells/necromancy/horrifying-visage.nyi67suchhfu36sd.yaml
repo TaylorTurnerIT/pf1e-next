@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause creatures to gain a phobia
     value: >-
       <p>You channel residual feelings of terror into the minds of creatures
       within the area, causing those fears to manifest when confronted with a

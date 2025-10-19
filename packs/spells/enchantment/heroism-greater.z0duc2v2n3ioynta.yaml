@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gives +4 bonus on attack rolls, saves, skill checks; immunity to fear;
+      temporary hp.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}<em>,</em> except

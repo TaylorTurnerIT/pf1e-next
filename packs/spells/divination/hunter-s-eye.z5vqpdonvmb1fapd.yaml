@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: +20 on Perception checks to locate a target.
     value: >-
       <p>Sharpening your perceptive abilities and tuning them against
       obfuscating effects, hunter's eye greatly enhances your senses against the

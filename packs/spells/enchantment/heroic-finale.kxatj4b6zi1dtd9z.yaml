@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject within range of your bardic performance can take an action.
     value: >-
       <p>You must have a bardic performance in effect to cast this spell. With a
       flourish, you immediately end the performance, and one creature within

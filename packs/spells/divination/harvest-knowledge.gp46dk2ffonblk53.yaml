@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Sift through a creatures memories and make Knowledge checks with their
+      modifier
     value: >-
       <p>You touch a creature and temporarily absorb its knowledge for yourself.
       If the target fails its saving throw, you can sort through its lore and

@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Grants a number of creatures bonuses on attacks and damage, temporary hit
+      points, and immunity to fear and charm effects.
     value: >-
       <p>Using worlds of ancient power, you bestow heroic powers on all
       creatures subject to this spell. They gain a +4 morale bonus on attack and

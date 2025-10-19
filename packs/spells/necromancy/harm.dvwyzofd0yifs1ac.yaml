@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 10 points/level damage to target.
     value: >-
       <p><em>Harm</em> charges a subject with negative energy that deals 10
       points of damage per caster level (to a maximum of 150 points at 15th

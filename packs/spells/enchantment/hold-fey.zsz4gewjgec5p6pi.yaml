@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As hold person, but targets fey
     value: >-
       <p>This spell functions as per <i>hold person</i>, except it affects a fey
       instead of a humanoid.</p>

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Give a creature a bite attack and a hunger for its own kind's flesh.
     value: >-
       <p>Your target's belly distends and its front teeth grow longer and
       sharper. The creature ravenously craves the flesh of its own kind, gaining

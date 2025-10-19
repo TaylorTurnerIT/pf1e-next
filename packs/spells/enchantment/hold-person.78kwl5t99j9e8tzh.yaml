@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Paralyzes one humanoid for 1 round/level.
     value: >-
       <p>The subject becomes paralyzed and freezes in place. It is aware and
       breathes normally but cannot take any actions, even speech. Each round on

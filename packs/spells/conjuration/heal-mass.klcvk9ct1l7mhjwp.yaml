@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As heal, but affects 1 subject/level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{heal}, except as noted

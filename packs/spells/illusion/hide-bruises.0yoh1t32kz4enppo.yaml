@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Disguise a creature's injuries, making them more difficult to heal
     value: >-
       <p>The target's wounds to seem to disappear. A creature attempting a Heal
       check to tell the severity of the target's injuries takes a -10 penalty on

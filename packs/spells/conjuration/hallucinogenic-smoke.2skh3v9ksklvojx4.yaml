@@ -29,6 +29,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Exhale a cone of smoke which disorients those caught inside. It has a side
+      effect of improving the effects of augury when cast within.
     value: >-
       <p>Dark gray smoke seeps from your eyes, ears, and mouth for the spell's
       duration, though the smoke doesn't significantly hamper your vision. Upon

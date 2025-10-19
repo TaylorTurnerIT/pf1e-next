@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create wall or javelins of frozen holy water.
     value: >-
       <p>This spell creates a large mass of frozen holy water that can be used
       for one of two effects.</p><p><i>Holy Ice</i> Wall: This functions like

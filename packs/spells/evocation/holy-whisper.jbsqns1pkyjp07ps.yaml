@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Whisper sickens evil creatures, gives good creatures bonuses.
     value: >-
       <p>You whisper a single word in the primordial language of good that is
       anathema to the minions of evil and strengthens the resolve of good

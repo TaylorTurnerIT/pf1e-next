@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Return a creature to its home plane
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.k3zn13pbr5tr9zac]{dismissal}, except as

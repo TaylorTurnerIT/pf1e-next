@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Treat enemies as favored for 1 round/level.
     value: >-
       <p>With a single primal howl, you strike fear in your
       opponents.</p><p>Until the end of the spell's duration, you treat those

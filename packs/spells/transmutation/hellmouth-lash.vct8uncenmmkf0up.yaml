@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform your tongue into a whip made out of energy.
     value: >-
       <p>Upon casting this spell, your tongue transforms into an energy whip
       weapon that can deal acid, electricity, or fire damage. You choose what

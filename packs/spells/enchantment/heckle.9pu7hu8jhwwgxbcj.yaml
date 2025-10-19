@@ -30,6 +30,10 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Shift the target’s attitude one step more hostile towards you and everyone
+      else nearby. This also penalizes his attacks, saves, and certain skill
+      checks.
     value: >-
       <p>You badger and nitpick the subject of your spell until its mood sours.
       The target's attitude shifts one category toward hostile regarding you and

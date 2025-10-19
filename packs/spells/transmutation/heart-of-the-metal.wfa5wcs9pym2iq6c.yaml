@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enable weapons to overcome DR like adamantine, cold iron, or silver.
     value: >-
       <p>You lend the nature of adamantine, cold iron, or silver to the targeted
       weapons, depending on which component you used, with the following

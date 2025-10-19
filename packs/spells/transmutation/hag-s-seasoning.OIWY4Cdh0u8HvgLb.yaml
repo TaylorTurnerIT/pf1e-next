@@ -25,6 +25,9 @@ system:
     material: true
     somatic: true
   description:
+    summary: >-
+      Curse a target with a supernatually delicious scent, attracting
+      animalistic monsters.
     value: >-
       <p>You render the affected creature supernaturally delicious, making it
       the preferred target for animalistic monsters, as well as biting insects,

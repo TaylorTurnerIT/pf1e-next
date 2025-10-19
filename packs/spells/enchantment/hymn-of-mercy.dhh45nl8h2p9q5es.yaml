@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As touch of mercy, except affecting an area.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.45rrwvrr14hv2r4f]{Touch of Mercy}, except

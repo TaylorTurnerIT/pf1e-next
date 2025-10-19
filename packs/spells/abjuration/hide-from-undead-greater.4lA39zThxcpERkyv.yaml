@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As per hide from undead, but doesn't automatically end due to combat
+      actions
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.rekl0ikgnorz60jc]{Hide from Undead}, except

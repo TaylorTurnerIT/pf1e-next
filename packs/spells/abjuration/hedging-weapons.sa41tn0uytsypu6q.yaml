@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Floating weapons protect you and make ranged attacks
     value: >-
       <p>A weapon made from divine force appears and floats near you. This
       weapon takes the shape of your deity's favored weapon (if you have no

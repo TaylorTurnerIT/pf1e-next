@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Quicken a soul's journey to judgement-hampering ressurection or weakening
+      undead foes
     value: >-
       <p>This potent curse weighs upon the target's soul, hastening a living
       creature's journey to the Boneyard upon death or weakening an undead

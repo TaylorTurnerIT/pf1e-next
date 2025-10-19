@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbued holy symbol serves as a conduit for healing magic
     value: >-
       <p>You imbue one touched holy symbol per 3 caster levels with a connection
       to your own divine power, turning the touched holy symbols into tokens of

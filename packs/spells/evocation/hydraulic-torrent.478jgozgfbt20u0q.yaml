@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates torrent of water that bull rushes any creature in its path.
     value: >-
       <p>You call forth a powerful stream of water that batters all creatures
       and obstacles in its path until it strikes something it cannot push past.

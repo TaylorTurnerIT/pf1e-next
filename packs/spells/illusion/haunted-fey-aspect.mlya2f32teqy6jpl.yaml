@@ -25,6 +25,7 @@ system:
   components:
     somatic: true
   description:
+    summary: You surround yourself with disturbing illusions.
     value: >-
       <p>You surround yourself with disturbing illusions, making you look and
       sound like a bizarre, insane fey creature. You gain DR 1/cold iron against

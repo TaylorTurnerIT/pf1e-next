@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures 10 points/level damage, all diseases and mental conditions.
     value: >-
       <p><em>Heal</em> enables you to channel positive energy into a creature to
       wipe away injury and afflictions. It immediately ends any and all of the

@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Assemble a sturdy raft and oars from driftwood, reeds, and other river
+      debris.
     value: >-
       <p>This spell assembles a sturdy raft and oars from driftwood, reeds, and
       other river detritus. The smallest raft created by the spell is roughly 5

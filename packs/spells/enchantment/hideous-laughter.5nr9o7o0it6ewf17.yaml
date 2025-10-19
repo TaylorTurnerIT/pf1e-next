@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject loses actions for 1 round/ level.
     value: >-
       <p>This spell afflicts the subject with uncontrollable laughter. It
       collapses into gales of manic laughter, falling prone. The subject can

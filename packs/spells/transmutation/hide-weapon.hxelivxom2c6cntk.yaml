@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hide a weapon within your own arm.
     value: >-
       <p>Upon casting this spell, a light or one-handed melee weapon in your
       hand melds with your flesh, accompanied by a disgusting sucking sound. The

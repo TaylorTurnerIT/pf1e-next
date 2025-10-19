@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hides all traces of your campsite.
     value: >-
       <p>You make the area around a campsite appear to be a thicket of untouched
       and forbidding foliage, or some other unwelcoming feature matching the

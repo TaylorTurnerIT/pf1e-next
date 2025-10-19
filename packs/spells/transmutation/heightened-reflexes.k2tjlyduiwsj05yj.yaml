@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Each ally in area gains a +10 bonus on one Reflex save.
     value: >-
       <p>You grant each of your allies within the area a +10 competence bonus on
       a single Reflex saving throw. Each ally must decide whether to use the

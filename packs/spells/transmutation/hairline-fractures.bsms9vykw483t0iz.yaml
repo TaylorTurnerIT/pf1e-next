@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create hairline fractures in earth and stone.
     value: >-
       <p>With a single touch, you create temporary hairline fractures in a piece
       of stone or a creature with the earth subtype. If you cast this spell on a

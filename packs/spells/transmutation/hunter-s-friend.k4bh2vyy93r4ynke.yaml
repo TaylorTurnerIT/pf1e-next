@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Share some of your class abilities with your animal companion.
     value: >-
       <p>Your animal companion works in perfect harmony with your mastery of
       nature. You share one of the following class abilities with your companion

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Provide a heroism effect that you can reverse at any time
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}, except that you

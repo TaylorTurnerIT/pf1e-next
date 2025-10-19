@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target’s weapons deal damage as if they were smaller.
     value: >-
       <p>All melee and natural attacks from the target deal damage as if the
       target were one size category smaller than it actually is. While the

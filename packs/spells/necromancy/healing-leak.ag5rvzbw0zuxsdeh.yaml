@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Touched target only gains and grants half the benefits from magical
+      healing
     value: >-
       <p>Whenever the target is affected by a spell or effect that heals hit
       point damage through the use of positive or negative energy, it regains

@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Allows the use of lay on hands while falling unconscious.
     value: >-
       <p>The instant before you are reduced to 0 or fewer hit points, you can
       expend a use of your lay on hands ability to heal yourself as if you had
