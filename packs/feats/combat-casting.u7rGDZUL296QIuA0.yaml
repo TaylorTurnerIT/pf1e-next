@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/combat-casting.jpg
 name: Combat Casting
 system:
   description:
+    summary: +4 bonus on concentration checks for casting defensively
     value: >-
       <i>You are adept at spellcasting when threatened or
       distracted.</i><p><strong>Benefits</strong>: You get a +4 bonus on

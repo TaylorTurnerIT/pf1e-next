@@ -11,6 +11,7 @@ system:
         Unarmed opponents are flat-footed against any attacks you make with an
         improvised melee weapon.
   description:
+    summary: No penalties for improvised melee weapons
     value: >-
       <p><em>Foes are surprised by your skilled use of unorthodox and improvised
       weapons.</em></p><p><strong>Benefits</strong>: You do not suffer any

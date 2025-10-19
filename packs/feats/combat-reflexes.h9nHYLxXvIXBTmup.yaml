@@ -18,6 +18,7 @@ system:
       text: '[[@item.uses.value]] AoO available.'
   description:
     instructions: <p>Spend 1 charge after use. Charges tracks total AoOs.</p>
+    summary: Make additional attacks of opportunity
     value: >-
       <p><em>You can make additional attacks of
       opportunity.</em></p><p><strong>Benefits</strong>: You may make a number

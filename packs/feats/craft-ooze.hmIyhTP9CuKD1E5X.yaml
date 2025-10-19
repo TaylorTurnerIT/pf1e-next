@@ -6,6 +6,7 @@ img: icons/creatures/slimes/slime-bubble-green.webp
 name: Craft Ooze
 system:
   description:
+    summary: You can use alchemy to create dangerous ooze creatures
     value: >-
       <p><em>You can use alchemy to create dangerous ooze
       creatures.</em></p><p><strong>Prerequisites</strong>:

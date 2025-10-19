@@ -6,6 +6,7 @@ img: systems/pf1/icons/races/android.png
 name: Craft Construct
 system:
   description:
+    summary: Learn how to craft constructs.
     value: >-
       <p><em>You can create construct creatures like
       golems.</em></p><p><strong>Prerequisites</strong>: Caster level 5th,

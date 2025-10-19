@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/weapon_38.jpg
 name: Craft Technological Arms and Armor
 system:
   description:
+    summary: Create technological weapons and armor
     value: >-
       <p><em>You can build technological weapons and
       armor.</em></p><p><strong>Prerequisites</strong>:

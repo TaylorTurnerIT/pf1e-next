@@ -6,6 +6,7 @@ img: icons/commodities/tech/wire-red.webp
 name: Craft Technological Item
 system:
   description:
+    summary: Create technological items
     value: >-
       <p><em>You can craft technological gear and
       items.</em></p><p><strong>Prerequisites</strong>:

@@ -9,6 +9,7 @@ system:
     - target: effect
       text: Apply two effects to your critical hits.
   description:
+    summary: Apply two effects to your critical hits
     value: >-
       <p><em>Your critical hits cause two additional
       effects.</em></p><p><strong>Prerequisites</strong>:

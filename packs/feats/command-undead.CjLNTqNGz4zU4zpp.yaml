@@ -28,6 +28,7 @@ system:
         type: will
   description:
     instructions: <p>Link this feat to Channel Energy charges.</p>
+    summary: Channel energy can be used to control undead
     value: >-
       <p><em>Using foul powers of necromancy, you can command undead creatures,
       making them into your servants.</em><p><strong>Prerequisites</strong>:

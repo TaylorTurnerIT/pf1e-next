@@ -6,6 +6,7 @@ img: icons/magic/control/voodoo-doll-pain-damage-green.webp
 name: Craft Poppet
 system:
   description:
+    summary: Create poppets
     value: >-
       <p><em>Some construct builders learn their art by creating
       poppets.</em></p><p><strong>Prerequisites</strong>: Caster level

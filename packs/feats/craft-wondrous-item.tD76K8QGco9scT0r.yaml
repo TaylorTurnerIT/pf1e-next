@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/craft-wondrous-items.jpg
 name: Craft Wondrous Item
 system:
   description:
+    summary: Create magic wondrous items
     value: >-
       <i>You can create wondrous items, a type of magic
       item.</i><p><strong>Prerequisites</strong>: Caster level

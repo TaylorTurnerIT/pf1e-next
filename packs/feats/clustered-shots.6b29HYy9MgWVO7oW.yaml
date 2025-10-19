@@ -11,6 +11,7 @@ system:
         Total the damage from all ranged hits to the same enemy before applying
         that opponent's damage reduction.
   description:
+    summary: Total damage from full-round ranged attacks before applying D
     value: >-
       <p><em>You take a moment to carefully aim your shots, causing them all to
       strike nearly the same spot.</em></p><p><strong>Prerequisites</strong>:

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/craft-rod.jpg
 name: Craft Rod
 system:
   description:
+    summary: Create magic rods
     value: >-
       <i>You can create magic rods.</i><p><strong>Prerequisites</strong>: Caster
       level 9th.</p><p><strong>Benefits</strong>: You can create magic rods.

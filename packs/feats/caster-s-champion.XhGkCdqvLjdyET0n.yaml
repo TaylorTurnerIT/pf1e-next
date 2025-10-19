@@ -18,6 +18,7 @@ system:
       range:
         units: personal
   description:
+    summary: 3/day, use allies' magic to gain a bonus to damage rolls for 1 round
     value: >-
       <p><em>You draw upon the power of an allied arcane spellcaster to enhance
       your weapons with magical energy.</em></p><p><b>Benefit</b>: Three times

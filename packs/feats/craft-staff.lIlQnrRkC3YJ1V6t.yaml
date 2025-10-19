@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/craft-staff.jpg
 name: Craft Staff
 system:
   description:
+    summary: Create magic staves
     value: >-
       <i>You can create magic staves.</i><p><strong>Prerequisites</strong>:
       Caster level 11th.</p><p><strong>Benefits</strong>: You can create any

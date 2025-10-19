@@ -6,6 +6,7 @@ img: icons/consumables/plants/sprout-glowing-roots-green.webp
 name: Cultivate Magic Plants
 system:
   description:
+    summary: Grow magical plants
     value: >-
       <p><em>You combine a natural green thumb and knowledge of magic in order
       to grow magic plants.</em></p><p><strong>Prerequisites</strong>:

@@ -11,6 +11,7 @@ system:
       target: critConfirm
       type: circumstance
   description:
+    summary: +4 bonus on attack rolls made to confirm critical hits
     value: >-
       <p><em>You are trained in the art of causing
       pain.</em></p><p><strong>Prerequisites</strong>: Base attack bonus

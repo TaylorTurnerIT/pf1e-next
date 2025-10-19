@@ -51,6 +51,7 @@ system:
         value: Living creature hit
   description:
     instructions: <p>Link this feat to Channel Energy charges.</p>
+    summary: Channel energy through your attack
     value: >-
       <p><em>You can channel your divine energy through a melee weapon you
       wield.</em></p><p><strong>Prerequisites</strong>: Channel energy class

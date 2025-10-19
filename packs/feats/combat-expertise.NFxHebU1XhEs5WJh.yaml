@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/combat-expertise.jpg
 name: Combat Expertise
 system:
   description:
+    summary: Trade attack bonus for AC bonus
     value: >-
       <i>You can increase your defense at the expense of your
       accuracy.</i><p><strong>Prerequisites</strong>: Int

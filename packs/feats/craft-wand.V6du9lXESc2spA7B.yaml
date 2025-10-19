@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/craft-wand.jpg
 name: Craft Wand
 system:
   description:
+    summary: Create magic wands
     value: >-
       <i>You can create magic wands.</i><p><strong>Prerequisites</strong>:
       Caster level 5th.</p><p><strong>Benefits</strong>: You can create a wand

@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/craft-magic-arms-and-armor.jpg
 name: Craft Magic Arms and Armor
 system:
   description:
+    summary: Create magic armors, shields, and weapons
     value: >-
       <i>You can create magic armor, shields, and
       weapons.</i><p><strong>Prerequisites</strong>: Caster level

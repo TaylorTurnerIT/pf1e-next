@@ -6,6 +6,7 @@ img: icons/commodities/materials/powder-teal.webp
 name: Craft Pharmaceutical
 system:
   description:
+    summary: Create pharmaceutical items
     value: >-
       <p><em>You can craft pharmaceuticals.</em></p><p><strong>Prerequisites:
       </strong>@UUID[Compendium.pf1.feats.Item.1foaZv9wfqZVrZ90]{Technologist},

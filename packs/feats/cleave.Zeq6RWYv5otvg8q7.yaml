@@ -17,6 +17,7 @@ system:
         effect:
           - '[[-2]] penalty to your Armor Class until your next turn.'
   description:
+    summary: Make an additional attack if the first one hits
     value: >-
       <p><em>You can strike two adjacent foes with a single
       swing.</em></p><p><strong>Prerequisites</strong>: Str 13,

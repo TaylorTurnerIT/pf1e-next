@@ -6,6 +6,7 @@ img: icons/equipment/finger/ring-ball-purple.webp
 name: Craft Shadow Piercing
 system:
   description:
+    summary: Learn to craft magical piercings infused with shadow
     value: >-
       <p><em>You can craft magical piercings infused with the power of
       shadow.</em></p><p><strong>Prerequisites</strong>: Craft (jewelry) 5

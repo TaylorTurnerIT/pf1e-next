@@ -11,6 +11,7 @@ system:
         If the target drops to 0 or less hit points, once per round, you can
         make another attack against an opponent in reach.
   description:
+    summary: Make additional attack if opponent is knocked out.
     value: >-
       <p><em>When you strike down an opponent, you can continue your swing into
       another target.</em></p><p><strong>Prerequisites</strong>: Str 13, Cleave,

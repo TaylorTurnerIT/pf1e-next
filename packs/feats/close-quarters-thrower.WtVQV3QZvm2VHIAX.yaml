@@ -11,6 +11,7 @@ system:
         Does not provoke AoO with chosen thrown weapon when attacking while
         threatened.
   description:
+    summary: Attacks with selected weapons do not provoke attacks of opportunity
     value: >-
       <p><em>You are agile enough to avoid melee attacks while throwing weapons
       or bombs.</em></p><p><strong>Prerequisites</strong>: Dex 13, Dodge, Weapon

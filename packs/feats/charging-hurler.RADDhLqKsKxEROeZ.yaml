@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Charging Hurler
 system:
   description:
+    summary: May use charge rules to make thrown weapon attack
     value: >-
       <p><em>You know how to use your momentum to enhance your thrown weapon
       attacks.</em></p><p><strong>Prerequisites</strong>: Point-Blank

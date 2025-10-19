@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
 name: Crossbow Mastery
 system:
   description:
+    summary: Reload crossbow as free action and make full attacks
     value: >-
       <p><em>You can load crossbows with blinding speed and even fire them in
       melee with little fear of

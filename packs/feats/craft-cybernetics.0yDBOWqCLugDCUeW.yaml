@@ -6,6 +6,7 @@ img: icons/equipment/hand/gauntlet-cuffed-steel-grey.webp
 name: Craft Cybernetics
 system:
   description:
+    summary: Create and install cybertech
     value: >-
       <p><em>You can build cyberware and install it in a creature's
       body.</em></p><p><strong>Prerequisites</strong>:

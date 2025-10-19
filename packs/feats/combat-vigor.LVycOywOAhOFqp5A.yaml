@@ -22,6 +22,7 @@ system:
       range:
         units: personal
   description:
+    summary: Gain a vigor pool and heal yourself without magic
     value: >-
       <p><em>You can quickly recuperate from devastating attacks without divine
       assistance.</em></p><p><b>Prerequisites</b>: Con 13.</p><p><b>Benefit</b>:
