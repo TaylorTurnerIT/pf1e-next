@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cursed object highlights creatures that attempt to take it.
     value: >-
       <p>You place an invisible ward upon an object that is triggered the first
       time a creature tries to move the object from its current location. The

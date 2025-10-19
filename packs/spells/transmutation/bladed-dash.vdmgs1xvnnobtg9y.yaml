@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Make a magically-powered charge attack.
     value: >-
       <p>Both Quantium and Jalmeray claim that this spell was born in their
       arcane universities. Regardless of the spell's origin, it quickly spread

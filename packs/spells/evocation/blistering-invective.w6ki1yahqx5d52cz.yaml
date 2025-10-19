@@ -36,6 +36,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make an Intimidate check against all foes within 30 feet; those
+      demoralized also take fire damage.
     value: >-
       <p>You unleash an insulting tirade so vicious and spiteful that enemies
       who hear it are physically scorched by your fury. When you cast this

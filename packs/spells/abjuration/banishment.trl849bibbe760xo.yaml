@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Banishes 2 HD/level of extraplanar creatures.
     value: >-
       <p>A <i>banishment</i> spell is a more powerful version of the
       <i>dismissal</i> spell. It enables you to force extraplanar creatures out

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Curse a creature to weaken the DCs of its abilities and deal minimum
+      damage with its attacks
     value: >-
       <p>As a way to befuddle your target, you fill its mind with all manner of
       swirling images as well as baffling and incoherent thoughts, making the

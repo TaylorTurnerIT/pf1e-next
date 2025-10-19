@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Place an even greater curse on the subject.
     value: >-
       <p>You place a curse on the subject. Choose one of the
       following.</p><ul><li>-12 penalty to an ability score, or -6 penalty to

@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use your own blood in order to create valuable material components.
     value: >-
       <p>You cast <i>blood money</i> just before casting another spell. As part
       of this spell's casting, you must cut one of your hands, releasing a

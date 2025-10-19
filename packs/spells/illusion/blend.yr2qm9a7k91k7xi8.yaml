@@ -24,6 +24,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      Change the color of yourself to match your surroundings and gain a bonus
+      to Stealth.
     value: >-
       <p>You draw upon your elven link to the wilderness to change the
       coloration of yourself and your equipment to match that of your

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cures 5d8 damage + 1/level and restores life to recently slain creatures.
     value: >-
       <p>This spell cures 5d8 points of damage + 1 point per caster level
       (maximum +25).</p><p>Unlike other spells that heal damage, <i>Breath of

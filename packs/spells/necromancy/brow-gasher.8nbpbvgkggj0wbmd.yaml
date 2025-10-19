@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Slashing weapon deals bleed damage to an opponent's head.
     value: >-
       <p>You imbue a slashing melee weapon with the ability to deal a gruesome
       head wound. When the target weapon hits a living creature, in addition to

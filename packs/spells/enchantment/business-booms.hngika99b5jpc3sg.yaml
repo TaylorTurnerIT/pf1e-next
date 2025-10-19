@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      (Downtime Spell) Promote your business with magic and increase the amount
+      of activity it receives.
     value: >-
       <p>You may cast this spell immediately prior to spending 1 day of downtime
       to promote a business (see page 85 of <i>Ultimate</i> Campaign). The spell

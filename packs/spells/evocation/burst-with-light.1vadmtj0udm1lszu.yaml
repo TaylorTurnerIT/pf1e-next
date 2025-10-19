@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fill the target with powerful and damaging light.
     value: >-
       <p>The target becomes filled with intense magical light, taking 2d6 points
       of damage as the light bursts from its wounds and orifices (if the target

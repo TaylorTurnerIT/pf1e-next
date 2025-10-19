@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fire blinding rays of sunlight to blind enemies and damage those with
+      sensitivity to light.
     value: >-
       <p>You blast your enemies with blinding rays of sunlight. You may fire one
       ray, plus one additional ray for every four levels beyond 3rd (to a

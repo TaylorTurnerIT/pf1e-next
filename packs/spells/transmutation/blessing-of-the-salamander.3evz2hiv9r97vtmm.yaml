@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gets fast healing 2, fire resistance 10, +2 CMD.
     value: >-
       <p>When you cast this on a creature, its skin turns slick and clammy and
       it is able to regenerate damage each round. While under the effects of the

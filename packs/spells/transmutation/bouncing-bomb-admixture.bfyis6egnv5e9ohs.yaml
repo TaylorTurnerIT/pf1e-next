@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deal direct damage to one creature who would have recieved splash damage
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of the

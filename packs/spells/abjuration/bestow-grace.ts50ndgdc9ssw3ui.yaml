@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains bonus on saving throws equal to Cha modifier.
     value: >-
       <p>With this spell you can bestow your divine grace on another good
       creature for a short amount of time, infusing that creature with a portion

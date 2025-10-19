@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Take best of two d20 rolls.
     value: >-
       <p>You open a link between your mind and the subject's mind, giving advice
       and encouragement for as long as the spell is in effect. Each time the

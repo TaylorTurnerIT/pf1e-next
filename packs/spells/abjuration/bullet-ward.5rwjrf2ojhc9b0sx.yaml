@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Adamantine bullets intercept firearm attacks.
     value: >-
       <p>You toss several adamantine bullets into the air, which then hover
       protectively nearby and intercept firearm attacks targeting you. The

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Temporarily gain the effects of a corrupted creature's manifestations
     value: >-
       <p>You touch a creature with at least one manifestation from a corruption
       (see page 14). You temporarily gain any stains and gifts that corruption

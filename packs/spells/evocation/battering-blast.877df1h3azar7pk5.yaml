@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hurl a fist sized ball of force to damage your enemy and knock them back.
     value: >-
       <p>You hurl a fist-sized ball of force resembling a sphere of spikes to
       ram a designated creature or object. You must succeed on a ranged touch

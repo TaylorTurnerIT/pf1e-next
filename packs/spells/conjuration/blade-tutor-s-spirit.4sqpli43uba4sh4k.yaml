@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a spirit to help your more reckless attacks.
     value: >-
       <p>You summon an insubstantial spirit of force that resembles a cloudy
       vapor hovering around your fists or any melee weapons you wield. The

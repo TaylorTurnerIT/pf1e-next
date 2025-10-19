@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause yourself and enemies to bleed.
     value: >-
       <p>You cut yourself with the dagger, dealing yourself 1d6 points of bleed
       damage. So long as you keep taking this bleed damage, your targets each

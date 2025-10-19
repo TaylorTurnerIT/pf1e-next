@@ -24,6 +24,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Exist in two places at once.
     value: >-
       <p>The spell creates an identical copy of you, along with everything you
       wear and carry, anywhere you choose within range; you exist in two places

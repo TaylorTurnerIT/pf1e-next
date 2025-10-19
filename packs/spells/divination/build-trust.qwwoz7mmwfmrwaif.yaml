@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain various bonuses when interacting with the target.
     value: >-
       <p>You get a sense of the best way to interact with the target in order to
       encourage positive regard and fellowship toward you. You gain a +2

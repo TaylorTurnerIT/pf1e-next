@@ -38,6 +38,7 @@ system:
       gains access to rare cantrips only by uncovering their secrets in some
       other way. Some are guarded by jealous mages, while others are lost in
       missing libraries or molder on forgotten scrolls.</p>
+    summary: Create a light wind.
     value: >-
       <p>You create a light wind that blows against the target, from a direction
       of your choice. The breeze grants the subject a +2 bonus on saves against

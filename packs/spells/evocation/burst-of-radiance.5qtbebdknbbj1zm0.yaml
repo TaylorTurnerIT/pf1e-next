@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fill the area with a blinding light.
     value: >-
       <p>This spell fills the area with a brilliant flash of shimmering light.
       Creatures in the area are blinded for 1d4 rounds, or dazzled for 1d4

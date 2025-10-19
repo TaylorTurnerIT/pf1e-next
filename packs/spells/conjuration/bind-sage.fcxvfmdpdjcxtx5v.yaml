@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a caulborn to answer questions
     value: >-
       <p>This variant of
       @UUID[Compendium.pf1.spells.Item.qf4bqjgeff1q4hjt]{planar binding} is

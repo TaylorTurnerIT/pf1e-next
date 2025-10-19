@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As bear's endurance, affects 1 subject/level.
     value: >-
       <p><em>Mass bear's endurance</em> works like
       @UUID[Compendium.pf1.spells.Item.usdv1eqvibmxun6x]{bear's endurance},

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhanced weapon gets free bull rush attempts on attacks.
     value: >-
       <p>You imbue a weapon with the power to drive foes back. The first time
       each round the weapon strikes a creature, the weapon attempts a free bull

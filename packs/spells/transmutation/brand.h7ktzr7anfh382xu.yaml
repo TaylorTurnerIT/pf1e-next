@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates permanent brand on target creature.
     value: >-
       <p><i>Brand</i> etches an indelible rune or mark of no more than 6
       characters onto a creature, inflicting 1 point of damage. The mark may be

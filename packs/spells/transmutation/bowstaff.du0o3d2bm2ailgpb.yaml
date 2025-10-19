@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: A shortbow may double as a club, or a longbow as a quarterstaff.
     value: >-
       <p>The bow that is touched takes on the rigidity and toughness of forged
       steel, allowing it to be used as a melee weapon. The spell allows a

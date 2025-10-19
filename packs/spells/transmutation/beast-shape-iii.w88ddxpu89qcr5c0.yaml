@@ -29,6 +29,9 @@ system:
     instructions: >-
       <p>Create a <strong>Buff</strong> with corresponding modifiers depending
       on the size of the animal.</p>
+    summary: >-
+      You take the form of a Diminutive or Huge animal, or Small or Medium
+      magical beast.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.774kmgcb7ygviht0]{beast shape II}, except

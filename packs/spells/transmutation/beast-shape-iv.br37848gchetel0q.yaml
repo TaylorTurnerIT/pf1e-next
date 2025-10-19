@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You take the form of a Diminutive to Huge animal or a Tiny to Large
+      magical beast.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.w88ddxpu89qcr5c0]{beast shape III} except

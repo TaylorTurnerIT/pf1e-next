@@ -23,6 +23,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a +8 bonus to Int, Wis, or Cha for one roll, then be dazed for 1
+      round.
     value: >-
       <p>You plumb the depths of your mind for insight, leaving you momentarily
       frazzled. When you are about to make a d20 roll based on Intelligence,

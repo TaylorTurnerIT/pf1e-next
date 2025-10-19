@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As daylight, but lasts longer and can dispel darkness effects
     value: >-
       <p>This trademark spell of the Lantern Bearers functions as
       <i>daylight</i>, except it lasts longer. In addition, as a swift action

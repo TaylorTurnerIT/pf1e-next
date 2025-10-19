@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Strike down creatures who thought you were their friend
     value: >-
       <p>You unleash divine power to smite those who wrongly trusted you. The
       power takes the form of a yellow-and-black bolt of energy that makes the

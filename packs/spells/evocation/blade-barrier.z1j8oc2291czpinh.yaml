@@ -37,6 +37,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wall of blades deals 1d6/level damage.
     value: >-
       <p>An immobile, vertical curtain of whirling blades shaped of pure force
       springs into existence. Any creature passing through the wall takes 1d6

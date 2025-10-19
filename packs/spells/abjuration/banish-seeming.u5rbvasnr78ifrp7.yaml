@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Dispels touched illusion or a creature's change in form.
     value: >-
       <p>With a melee touch attack you can dispel an illusion or return a
       creature to its natural form. This functions as

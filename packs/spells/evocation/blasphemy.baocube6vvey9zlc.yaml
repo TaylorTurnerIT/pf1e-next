@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Kills, paralyzes, weakens, or dazes nonevil subjects.
     value: >-
       <p>Any nonevil creature within the area of a <i>blasphemy</i> spell
       suffers the following ill effects. </p><table

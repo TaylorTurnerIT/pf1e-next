@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Momentarily control a living or undead creature's skeleton.
     value: >-
       <p>By using a bone fetish like a marionette, you take control of a target
       creature's skeleton. This has a variety of effects depending on whether

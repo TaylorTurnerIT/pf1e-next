@@ -23,6 +23,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      As Bladed Dash, except allowing you to make an attack against every
+      creature you pass through during the dash.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.vdmgs1xvnnobtg9y]{bladed dash}, save that you

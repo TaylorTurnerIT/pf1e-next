@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants +2 (or higher) enhancement to natural armor.
     value: >-
       <p><i>Barkskin</i> toughens a creature's skin. The effect grants a +2
       enhancement bonus to the creature's existing natural armor bonus. This

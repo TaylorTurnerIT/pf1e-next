@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As gust of wind, treat creatures in the area as smaller than they are for
+      the effects of the wind
     value: >-
       <p>With a spiraling gesture of your hand and a forceful exhalation, you
       create a brief but fierce (90 mph) blast of wind. This spell functions as

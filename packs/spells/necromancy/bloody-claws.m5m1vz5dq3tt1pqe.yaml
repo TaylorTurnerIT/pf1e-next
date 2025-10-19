@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives creature the ability to deal bleed damage with natural attacks.
     value: >-
       <p>You give a creature the ability to deal bleed damage when making
       natural attacks so long as the attack deals slashing or piercing damage.

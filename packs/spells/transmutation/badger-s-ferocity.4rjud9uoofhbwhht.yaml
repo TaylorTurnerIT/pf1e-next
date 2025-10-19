@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapons are keen while you concentrate.
     value: >-
       <p>This functions like
       @UUID[Compendium.pf1.spells.Item.bbrkkjmgo5kof6gn]{keen edge}, except it

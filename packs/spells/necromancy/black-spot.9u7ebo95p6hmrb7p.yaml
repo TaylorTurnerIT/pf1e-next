@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflict a specific and feared pirate curse onto your target.
     value: >-
       <p>The <i>black spot</i> is a specific and feared pirate curse. An
       intangible, illusory <i>black spot</i> manifests above the target's head

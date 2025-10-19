@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your blood hardens when you are wounded, increasing your AC.
     value: >-
       <p>Your blood becomes as hard as iron upon contact with air.</p><p>Each
       time you take at least 5 points of piercing or slashing damage, your armor

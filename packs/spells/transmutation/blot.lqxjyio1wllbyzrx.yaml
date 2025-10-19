@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Destroy all writing within an area.
     value: >-
       <p>This spell reduces all types of writing and other recognizable symbols
       found on any sort of surface within range into illegible smears. It

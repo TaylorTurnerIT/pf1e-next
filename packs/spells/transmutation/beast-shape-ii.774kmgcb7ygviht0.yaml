@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You take the form and some of the powers of a Tiny or Large animal.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.tjdfluulncmqacc3]{beast shape I}, except

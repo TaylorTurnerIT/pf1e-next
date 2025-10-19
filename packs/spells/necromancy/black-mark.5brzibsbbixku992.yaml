@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Mark someone which makes them afraid of water and turns aquatic creatures
+      against them.
     value: >-
       <p>You mark the target with a black marking on its skin; the mark's exact
       appearance determined by you, but can be no larger than your hand. The

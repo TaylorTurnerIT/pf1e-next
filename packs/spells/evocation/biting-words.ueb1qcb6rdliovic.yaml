@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deal 1d6+Str or Cha to target by speaking at it
     value: >-
       <p>Your voice becomes suffused with magic so that you can harm your
       opponents with but a word. As a standard action, you can target one

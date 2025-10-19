@@ -72,6 +72,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Flying balls of lightning deal 3d6 electricity damage each.
     value: >-
       <p>You create two globes of lightning that fly in whichever direction you
       indicate. For every 4 caster levels above 7th, you create an additional

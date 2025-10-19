@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain ferocity, bonus hit points, and +4 vs. mind-affecting effects.
     value: >-
       <p>You are transformed into a single-minded force of destruction. You gain
       the ferocity monster special ability, a number of temporary hit points

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Reduce the hardness of objects within the area.
     value: >-
       <p>This spell weakens the bonds of existence, and reduces the hardness of
       any nonmagical surface within its area of effect by 2 per caster level.

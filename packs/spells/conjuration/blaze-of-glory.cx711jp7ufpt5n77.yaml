@@ -31,6 +31,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Last stand cures good creatures, hurts evil.
     value: >-
       <p>You fall unconscious but also unleash a spectacular wave of holy energy
       that heartens and heals your allies while leaving your opponents daunted

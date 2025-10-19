@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives allies a choice of benefits.
     value: >-
       <p>With this blessing, you call your allies to move forth and empower them
       to conquer and become victorious. Each round for the duration of this

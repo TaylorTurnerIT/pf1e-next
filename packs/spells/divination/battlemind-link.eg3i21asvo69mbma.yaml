@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You and an ally gain attack and AC bonuses.
     value: >-
       <p>You fuse your thoughts with an ally's, allowing the two of you to fight
       in tandem, perfectly coordinated. You and the ally each roll initiative in

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transforms subject into harmless animal.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.w88ddxpu89qcr5c0]{beast shape III},
       except that you change the subject into a Small or smaller animal of no

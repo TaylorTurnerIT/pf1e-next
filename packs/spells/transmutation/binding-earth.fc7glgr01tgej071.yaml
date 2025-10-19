@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Areas of earth and stone attempt to drag the target of this spell down.
     value: >-
       <p>If the target of this spell fails its Fortitude save, areas of earth
       and stone floor act as a snapping quagmire that pulls the target down and

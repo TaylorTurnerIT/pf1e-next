@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Brand a target with a mark that allows you to track it
     value: >-
       <p>This spell etches the symbol of an eye or a lawful institution on the
       target, dealing 1d6 points of damage. The mark can be placed on any

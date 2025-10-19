@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants a +2 bonus on saves vs. fear and death.
     value: >-
       <p>With this prayer you provide long-lasting succor to a wounded creature.
       For as long as the effect lasts, the target receives a +2 morale bonus on

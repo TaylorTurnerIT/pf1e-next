@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an enormous beanstalk that leads into the clouds.
     value: >-
       <p>When casting this spell, you must plant the material components in
       soil. When you do, at the end of casting, a large beanstalk rises up from

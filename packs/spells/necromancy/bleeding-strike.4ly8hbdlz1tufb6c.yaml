@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance a weapon to deal bleed damage with its attack.
     value: >-
       <p>You imbue a slashing melee weapon with the ability to create a bleeding
       wound. As a free action when the weapon hits a living creature, the

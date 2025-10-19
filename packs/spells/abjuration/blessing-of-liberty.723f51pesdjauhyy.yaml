@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      +1-3 luck bonus to CMD and saves vs. spells/traps that would impede your
+      movement; can end the spell early to gain a boost to speed.
     value: >-
       <p>You imbue yourself with the blessings of liberty. You gain a +1 luck
       bonus per 6 caster levels (minimum +1, maximum +3) to  your CMD and on

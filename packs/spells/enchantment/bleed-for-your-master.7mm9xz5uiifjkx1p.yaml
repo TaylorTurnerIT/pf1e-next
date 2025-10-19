@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compel a companion to take damage for you
     value: >-
       <p>When you would be hit by an attack that requires an attack roll, or
       when you are within an area of effect that allows you to attempt a Reflex

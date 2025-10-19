@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cause a stabilized creature to resume dying.
     value: >-
       <p>You cause a living creature that is below 0 hit points but stabilized
       to resume dying. Upon casting this spell, you target a living creature

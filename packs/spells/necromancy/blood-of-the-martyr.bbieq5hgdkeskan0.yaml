@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause someone to bleed from every orifice; drinking this blood will heal
+      your wounds.
     value: >-
       <p>You cause the target to bleed from every orifice, and her organs and
       blood become suffused with positive energy. If the subject fails her

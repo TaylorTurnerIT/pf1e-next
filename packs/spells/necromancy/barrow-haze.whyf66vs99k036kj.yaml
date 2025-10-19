@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fog obscures the vision of others and extends the range of your hexes.
     value: >-
       <p><i>Barrow haze</i> creates a bank of fog similar to that created by
       <i>fog cloud</i>, except that the vapors are black and they have a

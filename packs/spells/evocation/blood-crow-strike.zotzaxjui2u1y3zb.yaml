@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Unarmed strikes create crows that deal fire and negative energy damage.
     value: >-
       <p>Your unarmed strikes release blasts of energy in the form of bolts of
       fire or glowing red crows, which fly instantaneously to strike your

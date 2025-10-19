@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Brand a target with a mark that cripples its movement
     value: >-
       <p>This spell etches a symbol of chains, a particular prison, or a lawful
       institution on the target, dealing 1d6 points of damage. The mark can be

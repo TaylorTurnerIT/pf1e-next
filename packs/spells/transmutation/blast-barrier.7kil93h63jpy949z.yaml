@@ -55,6 +55,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a rippling but unstable wall from the earth.
     value: >-
       <p>Originally used by the winter witches on the field of battle in the
       early days of Irrisen, blast barrier has entered the oral traditions of

@@ -71,6 +71,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hellish chains attack and cause a target to become shaken
     value: >-
       <p>You summon a chain from another realm, causing it to burst out from the
       ground and strike a target within the spell's range. You can have the

@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As blessing of luck and resolve but with multiple creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.m8nue3zocbg7c5o1]{Blessing of Luck and

@@ -25,6 +25,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Speak normally while in animal form.
     value: >-
       <p>When you're in the form of an animal (such as when you are using wild
       shape or are affected by a polymorph effect), you can speak normally,

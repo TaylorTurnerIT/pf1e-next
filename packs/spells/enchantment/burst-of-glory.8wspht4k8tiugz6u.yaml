@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase your allie’s attack rolls, saves against fear, and hit points.
     value: >-
       <p>Allies in the area of this spell at the time of casting gain a +1
       sacred bonus on attack rolls and saves against fear effects, plus 1

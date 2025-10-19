@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Break all nearby objects.
     value: >-
       <p>You release a burst of destructive energy. Each Medium or smaller
       object in the area gains the broken condition unless it succeeds at a

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains paladin abilities for 1 round/level.
     value: >-
       <p>You channel the power of good and law into the target, temporarily
       giving it powers similar to those of a paladin.</p><p>The target gains the

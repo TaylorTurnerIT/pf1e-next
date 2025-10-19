@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tentacles grapple all creatures within a 20-ft. spread.
     value: >-
       <p>This spell causes a field of rubbery <i>black tentacles</i> to appear,
       burrowing up from the floor and reaching for any creature in the

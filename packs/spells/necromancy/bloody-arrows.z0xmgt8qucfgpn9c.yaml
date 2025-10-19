@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance ranged weaponry to deal bleed damage.
     value: >-
       <p>Whenever this spell's target hits a creature with a ranged weapon that
       successfully deals piercing or slashing damage, the struck creature takes

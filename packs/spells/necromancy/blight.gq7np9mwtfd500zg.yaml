@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Withers one plant or deals 1d6/level damage to plant creature.
     value: >-
       <p>This spell withers a single plant of any size. An affected plant
       creature takes 1d6 points of damage per level (maximum 15d6) and may

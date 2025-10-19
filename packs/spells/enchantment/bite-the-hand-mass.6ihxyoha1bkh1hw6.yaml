@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As Bite the Hand but with multiple creatures.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.i8kzwa73sjjd07v4]{bite the hand}, except

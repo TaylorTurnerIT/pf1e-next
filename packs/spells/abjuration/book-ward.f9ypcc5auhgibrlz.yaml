@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protect a book from fire, acid, and water.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk]{protection from
       energy}, except as noted above and that the spell only protects against

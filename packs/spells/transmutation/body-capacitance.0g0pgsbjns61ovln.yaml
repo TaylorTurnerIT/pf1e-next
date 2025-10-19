@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Store electricity attacks used against you and release the energy as a
+      touch attack.
     value: >-
       <p>If you take electricity damage while this spell is active, some of the
       energy is stored on your skin, as with holding the charge on a touch

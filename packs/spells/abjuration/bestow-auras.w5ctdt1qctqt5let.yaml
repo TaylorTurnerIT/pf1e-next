@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer your paladin or antipaladin auras to another creature.
     value: >-
       <p>You transfer one or more of your paladin or antipaladin auras (such as
       aura of courage and aura of resolve) to another creature. You retain the

@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Boil the blood of your enemies, dealing constitution damage and causing
+      fatigue.
     value: >-
       <p>The temperature of the target creature's blood (or other similar body
       fluid) begins to rise over the next 3 rounds during the caster's turn.

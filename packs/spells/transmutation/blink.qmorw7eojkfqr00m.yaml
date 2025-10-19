@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You randomly vanish and reappear for 1 round per level.
     value: >-
       <p>You "blink" quickly back and forth between the Material Plane and the
       Ethereal Plane and look as though you're winking in and out of reality at

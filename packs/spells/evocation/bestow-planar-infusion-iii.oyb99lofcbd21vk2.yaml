@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants the target the benefits of a greater planar infusion
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.Item.kwcyqu98kejbap7d]{bestow planar infusion

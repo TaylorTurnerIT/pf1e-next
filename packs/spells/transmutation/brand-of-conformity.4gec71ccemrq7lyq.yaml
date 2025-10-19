@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Brand a target with a mark that takes away its languages
     value: >-
       <p>This spell etches the symbol of a nation, organization, or order on the
       target, dealing 1 point of damage. The mark can be placed on any exposed

@@ -27,6 +27,7 @@ system:
   components:
     verbal: true
   description:
+    summary: 1d6 damage/level (max 5d6) to restraints.
     value: >-
       <p>You blast your restraints with divine wrath, dealing 1d6 points of
       damage per caster level to the target object (maximum 5d6), ignoring

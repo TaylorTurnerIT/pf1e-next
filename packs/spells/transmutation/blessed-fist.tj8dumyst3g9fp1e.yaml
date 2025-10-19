@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target doesn’t provoke attacks of opportunity with unarmed strikes.
     value: >-
       <p>The target is considered to be armed even when unarmed, so it doesn't
       provoke attacks of opportunity when it attacks foes with unarmed strikes.

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Protect yourself against a mind-affecting effect and redirect it to a
+      nearby creature
     value: >-
       <p>Developed due to Arazni's fear that her stolen organs might be used to
       <i>control</i> her, this spell reflects any attempts to steal your free

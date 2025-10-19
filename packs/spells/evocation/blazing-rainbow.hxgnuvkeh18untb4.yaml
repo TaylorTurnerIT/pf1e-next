@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create bow with brilliant energy arrows or a bridge that helps allies and
+      hinders opponents.
     value: >-
       <p>You create a spectrum of multicolored solid light that can be used for
       one of two effects.</p><p><i>Bow</i>: The spell creates a longbow or

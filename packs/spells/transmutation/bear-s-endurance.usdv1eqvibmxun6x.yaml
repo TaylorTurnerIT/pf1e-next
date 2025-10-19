@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject gains +4 to Con for 1 min./level.
     value: >-
       <p>The affected creature gains greater vitality and stamina. The spell
       grants the subject a +4 enhancement bonus to Constitution, which adds the

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grants a creature proficiency in a single weapon for short period of time.
     value: >-
       <p>You bestow the subject with the ability to use a single type of weapon
       he is not proficient in as if he were proficient with that weapon. The

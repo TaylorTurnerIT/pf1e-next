@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Make a metal item become red hot, forcing those holding it to drop it or
+      risk searing their hand.
     value: >-
       <p>This spell causes a metal object to instantly become red hot. A
       creature holding the item may attempt a Reflex save to drop it and take no

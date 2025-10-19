@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Transmute the subject’s flesh into rubber, helping to protect against
+      falls and grapples.
     value: >-
       <p>The target's flesh becomes flexible and rubbery. It gains a +2
       circumstance bonus on grapple combat maneuver checks and Escape Artist

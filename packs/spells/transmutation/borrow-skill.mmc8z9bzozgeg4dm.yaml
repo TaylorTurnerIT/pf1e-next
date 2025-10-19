@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Make a skill check using another's ranks.
     value: >-
       <p>You borrow one of the target's known skills. After touching the
       subject, you can make a single check with the chosen skill using the

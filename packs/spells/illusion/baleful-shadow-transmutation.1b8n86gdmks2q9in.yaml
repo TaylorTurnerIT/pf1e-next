@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Mutate someone’s shadow and trick the creature into believing they’ve
+      transformed.
     value: >-
       <p>You infuse a target's shadow with energies from the Shadow Plane,
       shaping the shadow into one that appears to belong to a different

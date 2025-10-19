@@ -34,6 +34,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Create a field of hot sand that creates difficult terrain and minor fire
+      damage
     value: >-
       <p>You cause sheets of hot sand to spread over the ground in the area of
       effect. This layer of sand is 1 foot deep and constantly shifts and

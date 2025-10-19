@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Change the appearance of a creature to better blend in with its
+      surroundings.
     value: >-
       <p>This spell changes the appearance of the affected creature so that it
       better blends in with its surroundings. As chosen by you, the affected

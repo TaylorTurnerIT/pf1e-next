@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Animate an animal sculpture to be your temporary familiar.
     value: >-
       <p>After casting this spell, you pour a few drops of your blood and saliva
       into the mouth of the animal sculpture material component, temporarily

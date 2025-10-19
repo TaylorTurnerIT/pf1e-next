@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Targets easily float on water.
     value: >-
       <p>The affected targets become incredibly buoyant, floating naturally on
       any water at least 1 foot deep.</p><p>An affected creature that

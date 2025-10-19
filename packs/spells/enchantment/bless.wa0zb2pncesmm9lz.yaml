@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Allies gain +1 on attack rolls and saves against fear.
     value: >-
       <p><i>Bless</i> fills your allies with courage. Each ally gains a +1
       morale bonus on attack rolls and on saving throws against fear

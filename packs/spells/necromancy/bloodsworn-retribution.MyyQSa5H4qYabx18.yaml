@@ -29,6 +29,9 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Dranngvit</strong>.
       Further details can be found in @Source[PZO9408].</p>
+    summary: >-
+      Swear an oath, damaging yourself to gain a bonus to things relating to
+      that oath.
     value: >-
       <p>When you cast this spell, you cut yourself and swear an oath of
       retribution on your own blood. You decide how much damage you want to take

@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain a pool of luck that can be used to add a luck bonus to any d20 rolls,
+      which can turn a failure into a success
     value: >-
       <p>For the spell's duration, the caster gains a reservoir of luck with a
       total number of points equal to 1 point per 2 caster levels. During the

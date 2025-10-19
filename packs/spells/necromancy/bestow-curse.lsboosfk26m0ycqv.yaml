@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      –6 to an ability score; –4 on attack rolls, saves, and checks; or 50%
+      chance of losing each action.
     value: >-
       <p>You place a curse on the subject. Choose one of the
       following.</p><ul><li>-6 decrease to an ability score (minimum

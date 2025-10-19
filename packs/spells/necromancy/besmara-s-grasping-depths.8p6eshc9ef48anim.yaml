@@ -44,6 +44,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use the restless dead to down your targets
     value: >-
       <p>You call upon the restless souls of those who died at sea. This spell
       can be cast only on an area of deep water. When a creature enters the

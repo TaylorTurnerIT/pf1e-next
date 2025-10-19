@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create writhing tentacles from your chest.
     value: >-
       <p>You smear a handful of your own blood across your chest, causing one
       writhing tentacle per caster level to burst forth. You can direct these

@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create fractures and splinters in the bones/carapace of a creature.
     value: >-
       <p>The target's bones (or exoskeleton) splinter, dealing 1d6 points of
       damage per caster level (maximum 15d6) to the target, which is also

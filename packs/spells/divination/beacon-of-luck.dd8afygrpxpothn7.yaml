@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Send out a burst of luck to allies around you.
     value: >-
       <p>You send out a burst of luck with a 30-foot radius centered around you.
       While the <i>Beacon of Luck</i> is in effect, you gain a +2 sacred bonus

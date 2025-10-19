@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflict 1d6 fire damage to creature by looking at it.
     value: >-
       <p>Your eyes burn like hot coals, allowing you to set objects or foes
       alight with a glance.</p><p>As a standard action as long as this spell's

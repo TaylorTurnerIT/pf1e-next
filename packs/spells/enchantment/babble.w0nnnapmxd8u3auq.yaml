@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target becomes nauseated and causes nearby creatures to become fascinated.
     value: >-
       <p>This spell causes the target to break into a fit of bizarre,
       uncontrollable babbling. The target also becomes nauseated. If the target

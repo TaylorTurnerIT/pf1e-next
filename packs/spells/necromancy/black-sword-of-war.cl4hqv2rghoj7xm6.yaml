@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchant a weapon to deal extra bleed damage.
     value: >-
       <p>The target weapon turns a glossy black color and deals bleed damage if
       it deals hit point damage to a creature. The amount of bleed damage is

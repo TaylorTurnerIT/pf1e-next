@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cone deals 1d4 per level and panics creatures.
     value: >-
       <p>You create a cone of spectral energy resembling screaming elven ghosts
       that deals 1d4 points of damage per caster level (maximum 15d4); a

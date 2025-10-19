@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant the target a bonus on a skill check and consider them trained.
     value: >-
       <p>When casting this spell, choose a single skill that you have at least
       one rank in. The target gains a +2 insight bonus on skill checks with this

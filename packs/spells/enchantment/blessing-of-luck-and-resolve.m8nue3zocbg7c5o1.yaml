@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase resistance against fear.
     value: >-
       <p>A favored blessing of halfling clerics, this spell grants its target a
       +2 morale bonus on saving throws against fear effects. If the target has

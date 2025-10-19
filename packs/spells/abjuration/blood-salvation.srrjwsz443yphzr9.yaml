@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Become immune to any damaging area spells you cast.
     value: >-
       <p>While under the effect of this spell, you're immune to any damaging
       area spells you cast. You can dismiss this spell as an immediate action

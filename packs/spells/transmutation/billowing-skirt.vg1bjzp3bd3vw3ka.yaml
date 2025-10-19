@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchanted skirt slows your fall and allows you to hover
     value: >-
       <p>A skirt, kilt, or gown you are wearing enables you to control your
       falls through the air. A creature wearing the enchanted item of clothing

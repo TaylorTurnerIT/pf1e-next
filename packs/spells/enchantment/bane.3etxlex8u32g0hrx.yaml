@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enemies take –1 on attack rolls and saves against fear.
     value: >-
       <p><i>Bane</i> fills your enemies with fear and doubt. Each affected
       creature takes a -1 penalty on attack rolls and a -1 penalty on saving

@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fire one ray per round to daze living creatures.
     value: >-
       <p>You can fire one ray per round that dazes one living creature for 1d3
       rounds.</p>

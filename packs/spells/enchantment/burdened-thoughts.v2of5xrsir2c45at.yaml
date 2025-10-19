@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force heavy encumberance onto a creature.
     value: >-
       <p>You fill a creature's mind with the realization of its earthly weight
       and responsibilities. Disheartened and wearied by these thoughts, the

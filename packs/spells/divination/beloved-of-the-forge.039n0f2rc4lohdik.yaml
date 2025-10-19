@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain an innate sense of the direction to your home or last-used crafting
+      area.
     value: >-
       <p>You gain an innate sense of the direction to your home or to the place
       where you last attempted a Craft check, whichever you choose when you cast

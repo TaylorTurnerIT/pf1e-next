@@ -29,6 +29,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Attacks miss subject 20% of the time.
     value: >-
       <p>The subject's outline appears blurred, shifting, and wavering. This
       distortion grants the subject concealment (20% miss chance).</p><p>A

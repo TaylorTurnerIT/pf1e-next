@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Ability score drain from the Bleaching doesn’t affect your ability score
+      modifiers.
     value: >-
       <p>Ability score drain from the Bleaching doesn't affect your ability
       score modifiers while you're affected by this spell. This spell does not

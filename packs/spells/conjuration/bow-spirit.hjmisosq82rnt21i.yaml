@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Summons an invisible spirit that fires your arrows for you as a swift
+      action.
     value: >-
       <p>A <i>bow spirit</i> is a shapeless force that hovers about you, taking
       ammunition from your quiver and firing it. For as long as the <i>bow

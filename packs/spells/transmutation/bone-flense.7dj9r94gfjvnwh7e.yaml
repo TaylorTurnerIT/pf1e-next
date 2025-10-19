@@ -28,6 +28,9 @@ system:
   components:
     focus: true
   description:
+    summary: >-
+      Cause a target's bones to erupt in sharp, jagged spurs, inflicting bleed
+      and sickened
     value: >-
       <p>Choose a creature that you can see. When that creature is struck by a
       weapon wielded by a member of the Red Mantis, a sawtooth sabre, or by the

@@ -33,6 +33,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Inspire a number of creatures into a rage, increaing their strength but
+      lowering their AC.
     value: >-
       <p>The targets of this spell become angrier as they fight, the pain of
       their wounds fueling their strength. An affected creature gains a

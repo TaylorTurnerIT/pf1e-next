@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an invisible snare to trap weapons.
     value: >-
       <p>This spell creates an invisible magic field that does not stop weapons
       (whether manufactured or natural) from moving toward you, but impedes

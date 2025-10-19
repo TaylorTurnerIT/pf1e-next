@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1d4/level fire damage (max 5d4).
     value: >-
       <p>A cone of searing flame shoots from your fingertips. Any creature in
       the area of the flames takes 1d4 points of fire damage per caster level

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Take extra swift actions at the cost of Con damage.
     value: >-
       <p>A creation of the archmage Nex, this spell allows you to reach ahead in
       time and draw alacrity from the future at the expense of your own health.

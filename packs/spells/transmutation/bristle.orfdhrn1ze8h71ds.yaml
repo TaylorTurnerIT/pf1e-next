@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Trade natural armor bonus for a bonus on attacks with natural weapons.
     value: >-
       <p>You give a creature the ability to redirect a portion of its innate
       toughness away from its own defense and toward the amount of damage it

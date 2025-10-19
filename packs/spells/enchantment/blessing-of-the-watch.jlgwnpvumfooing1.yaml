@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Functions as bless, except lasts for 1 hour/level but only in the caster’s
+      home city.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]{bless}, except as

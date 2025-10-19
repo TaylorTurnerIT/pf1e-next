@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject immediately accepts an offered item and uses it.
     value: >-
       <p>You offer an object to an adjacent creature, and entice it into using
       or consuming the proffered item. If the target fails its Will save, it

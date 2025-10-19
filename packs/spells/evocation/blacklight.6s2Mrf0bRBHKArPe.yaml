@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an area of total darkness.
     value: >-
       <p>You create an area of total darkness. The darkness is impenetrable even
       to darkvision, but you can see normally within it. Creatures outside the

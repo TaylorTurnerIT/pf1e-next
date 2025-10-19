@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance those with a blood frenzy.
     value: >-
       <p>As part of the casting of this spell, you must deal 1 point of piercing
       or slashing damage to yourself to release your blood. This causes you to

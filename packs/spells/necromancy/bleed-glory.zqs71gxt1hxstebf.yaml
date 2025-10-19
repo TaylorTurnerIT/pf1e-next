@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase the cost to use mythic power.
     value: >-
       <p>The mythic power cost for all path abilities, feats, spells, and other
       effects used by the target increases by 1.</p>

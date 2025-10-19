@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Makes subject blinded or deafened.
     value: >-
       <p>You call upon the powers of unlife to render the subject blinded or
       deafened, as you choose.</p>

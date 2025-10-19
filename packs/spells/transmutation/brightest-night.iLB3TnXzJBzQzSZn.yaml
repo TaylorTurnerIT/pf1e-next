@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant improved low-light vision to several creatures
     value: >-
       <p>You grant low-light vision to the affected creatures. Creatures that
       already have low-light vision have their existing lowlight vision enhanced

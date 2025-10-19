@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target takes a -20 penalty on its next attack roll or check.
     value: >-
       <p>The target takes a -20 penalty on its next attack roll or check that
       requires a d20 roll. The action must be one deliberately taken by the

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives an object the broken condition.
     value: >-
       <p>You can attempt to break or at least damage any one Medium or smaller
       object within range. If the target fails its Fortitude saving throw, it

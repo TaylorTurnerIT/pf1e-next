@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Gain armor spikes which provide +1 natural armor and a +2 damage with
+      natural weapons.
     value: >-
       <p>The bones of your targets' joints grow thick and sharp, protruding
       painfully through the skin at the knuckles, elbows, shoulders, spine, and

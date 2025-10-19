@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bonded weapon gains ghost touch.
     value: >-
       <p>You strengthen the bond between your fiendish boon weapon and its
       unholy spirit. The weapon gains the <i>ghost touch</i> property.</p><p>You

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Utilizes an array of techniques to imprison a creature.
     value: >-
       <p>A <i>binding</i> spell creates a magical restraint to hold a creature.
       The target gets an initial saving throw only if its Hit Dice equal at

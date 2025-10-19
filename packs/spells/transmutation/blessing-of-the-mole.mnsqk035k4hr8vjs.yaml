@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: 1 ally/level gains darkvision and a +2 Stealth bonus.
     value: >-
       <p>The targets gain darkvision 30 feet and a +2 competence bonus on
       Stealth checks.</p>

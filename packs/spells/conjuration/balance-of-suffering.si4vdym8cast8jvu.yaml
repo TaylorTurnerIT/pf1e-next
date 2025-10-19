@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Steal lifeforce from one creature and imbue it into another
     value: >-
       <p>You borrow life force from a living creature and infuse it into another
       living creature, potentially wreaking destruction on the former and

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon strikes true against evil foes.
     value: >-
       <p>This transmutation makes a weapon strike true against evil foes. The
       weapon is treated as having a +1 enhancement bonus for the purpose of

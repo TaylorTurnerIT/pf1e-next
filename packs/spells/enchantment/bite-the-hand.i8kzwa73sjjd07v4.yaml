@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compel a summoned creature to attack its summoner.
     value: >-
       <p>With a short command and a wave of the hand, you compel the target
       creature to attack the being who summoned it, to the best of its ability.

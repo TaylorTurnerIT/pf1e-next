@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives caster the scent special ability.
     value: >-
       <p>You gain the scent special quality, including the ability to track by
       scent. You receive a +8 competence bonus on Perception checks involving

@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Become more intimidating with black eyes that weep blood and turn your
+      teeth into jagged fangs.
     value: >-
       <p>Your eyes turn black and weep blood, and your teeth become jagged
       fangs. You gain a bite attack (1d3 points of damage if you are Small, 1d4

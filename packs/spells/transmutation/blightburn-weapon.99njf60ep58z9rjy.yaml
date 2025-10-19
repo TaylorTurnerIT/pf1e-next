@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform a weapon into pure blightburn.
     value: >-
       <p>You transform the target weapon into pure blightburn. The weapon
       functions as normal, but any creature that touches it, or that it strikes,

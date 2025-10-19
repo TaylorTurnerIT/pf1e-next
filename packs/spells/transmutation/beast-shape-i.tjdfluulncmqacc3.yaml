@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You take the form and some of the powers of a Small or Medium animal.
     value: >-
       <p>When you cast this spell, you can assume the form of any Small or
       Medium creature of the animal type. If the form you assume has any of the

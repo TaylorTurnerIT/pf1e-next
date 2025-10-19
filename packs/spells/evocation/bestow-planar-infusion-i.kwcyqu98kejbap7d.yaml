@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grant the target the effects of a planar infusion
     value: >-
       <p>This spell draws upon the latent planar energy of the caster's
       surroundings, allowing her to temporarily infuse a creature with the

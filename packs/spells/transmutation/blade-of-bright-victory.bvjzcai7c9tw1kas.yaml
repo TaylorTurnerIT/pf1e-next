@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Bonded weapon gains ghost touch.
     value: >-
       <p>You strengthen the bond between your divine bond weapon and its
       celestial spirit. The weapon gains the <i>ghost touch</i> property. You

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn about a creature with its blood.
     value: >-
       <p>You learn the answers to a specific set of questions about a creature
       so long as you have access to at least one drop of its blood. You can cast

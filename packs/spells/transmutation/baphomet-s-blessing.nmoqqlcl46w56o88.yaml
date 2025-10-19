@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Transmute the target’s head into that of a bull.
     value: >-
       <p>You change the target's head into that of a bull. The creature's
       Intelligence becomes 2, and it gains a gore melee attack that it can use

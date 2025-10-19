@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Frees subjects from enchantments, transmutations, and curses.
     value: >-
       <p>This spell frees victims from enchantments, transmutations, and curses.
       <i>Break enchantment</i> can reverse even an instantaneous effect. For

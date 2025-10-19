@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a luxurious feast for two creatures/level.
     value: >-
       <p>You conjure a beautiful and delicious feast with hors d'oeuvres, four
       courses worth of food, and plentiful drink. The food appears on ornate

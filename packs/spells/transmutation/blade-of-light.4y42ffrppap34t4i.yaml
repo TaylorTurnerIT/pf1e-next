@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue a weapon with sunlight, making it bane to the undead
     value: >-
       <p>This spell infuses a weapon with pure sunlight (the weapon need not be
       a bladed weapon). A weapon enhanced by this spell sheds light as if

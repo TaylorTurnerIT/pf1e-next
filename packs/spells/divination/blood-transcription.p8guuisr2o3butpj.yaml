@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Learn a spell from the target's blood.
     value: >-
       <p>By consuming 1 pint of blood from a spellcaster killed within the last
       24 hours, you can attempt to learn a spell that spellcaster knew. Select

@@ -24,6 +24,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Increases thrown weapon range; +1 attack.
     value: >-
       <p>This extract allows you to throw weapons farther and more accurately.
       While this extract is in effect, increase the range of any thrown weapon

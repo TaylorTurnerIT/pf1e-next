@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected creatures don't count as allies for any purpose
     value: >-
       <p>An overwhelming feeling of loss overcomes the targets, and their
       allies' words sound bleak and hollow. Regardless of actual allegiances,

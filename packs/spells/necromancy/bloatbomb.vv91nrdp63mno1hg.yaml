@@ -54,6 +54,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Kill a weak creature and turn its corpse into an explosive trap.
     value: >-
       <p>The target creature dies if it fails a Fortitude saving throw and its
       Hit Dice are no more than half your caster level.</p><p>If it dies, its

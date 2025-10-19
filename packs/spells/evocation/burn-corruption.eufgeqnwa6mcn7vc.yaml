@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Scour the life in an area, especially Abyssal life.
     value: >-
       <p>This spell fills the area with violet flames that scour an area clean
       of life-especially of the corrupted life of the Abyss.  Creatures (and

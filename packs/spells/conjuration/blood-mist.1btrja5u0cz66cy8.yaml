@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Mist causes Wisdom damage and rage.
     value: >-
       <p>This spell summons forth a misty cloud of rust-red toxic algae. Any
       creature within the mist is coated by it, turning the creature the same

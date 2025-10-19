@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Change one creature to look and act like another.
     value: >-
       <p>Upon casting this spell, choose a primary target and a secondary
       target, both of which must be within range. If the primary target fails or

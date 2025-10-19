@@ -23,6 +23,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Retry attack or check, but do worse on next two.
     value: >-
       <p>When you make a d20 roll, you may choose to immediately cast this spell
       to reroll that die before success or failure is known, keeping the more

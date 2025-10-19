@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Absorb power by devouring a humanoid corpse.
     value: >-
       <p>The target gains the ability to absorb power from devouring a humanoid
       corpse. To use this ability, the target must feed on the corpse of one

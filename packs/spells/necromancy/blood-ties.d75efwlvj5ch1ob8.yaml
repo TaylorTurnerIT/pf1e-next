@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: When a target is harmed, so is the target's relative.
     value: >-
       <p>One of the targets of this spell must be a hostage-a bound, pinned, or
       helpless creature within your reach (though the spell doesn't end if the

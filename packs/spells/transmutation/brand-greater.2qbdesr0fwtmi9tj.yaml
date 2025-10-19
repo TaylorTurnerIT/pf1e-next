@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As brand, but brand glows when near your holy symbol.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.h7ktzr7anfh382xu]{brand}, except that it

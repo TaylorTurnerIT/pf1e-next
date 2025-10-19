@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targets take fire damage; orcs get +2 Strength.
     value: >-
       <p>The blood of the targeted creatures begins to boil. If a target fails
       its save, it takes 1 point of fire damage per round. This spell has no

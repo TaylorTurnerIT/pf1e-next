@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Fire a ray of positive energy, doing extra damage to negative energy
+      creatures.
     value: >-
       <p>You fire a ray of positive energy. A creature struck takes varying
       damage, depending on its nature and home plane of existence. Neutral

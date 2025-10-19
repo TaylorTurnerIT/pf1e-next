@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target gains a burrow speed of 15.
     value: >-
       <p>The subject can <i>burrow</i> at a speed of 15 feet (or 10 feet if it
       wears medium or heavy armor, or if it carries a medium or heavy load)

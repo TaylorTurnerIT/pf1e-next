@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You and allies escape an emergency by teleporting to safety.
     value: >-
       <p>You whisk yourself and willing allies out of a tight jam, or instantly
       transfer yourselves to another location to achieve greater strategic
