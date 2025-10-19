@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/exotic-weapon-proficiency.jpg
 name: Exotic Weapon Proficiency
 system:
   description:
+    summary: No penalty on attacks made with one exotic weapon
     value: >-
       <i>Choose one type of exotic weapon, such as the spiked chain or whip. You
       understand how to use that type of exotic weapon in combat, and can

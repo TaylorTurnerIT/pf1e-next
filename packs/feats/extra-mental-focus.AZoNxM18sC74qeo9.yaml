@@ -6,6 +6,7 @@ img: icons/sundries/scrolls/scroll-bound-sealed-red-green.webp
 name: Extra Mental Focus
 system:
   description:
+    summary: Gain 2 additional points of mental focus
     value: >-
       <p><em>You possess increased mental
       focus.</em></p><p><strong>Prerequisites</strong>:

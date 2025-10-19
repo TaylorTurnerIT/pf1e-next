@@ -6,6 +6,7 @@ img: icons/creatures/eyes/human-single-blue.webp
 name: Extra Discovery
 system:
   description:
+    summary: Gain one additional discovery
     value: >-
       <p><em>You have made a new alchemical
       discovery.</em></p><p><strong>Prerequisites</strong>:

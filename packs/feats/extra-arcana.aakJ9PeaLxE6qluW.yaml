@@ -6,6 +6,7 @@ img: icons/magic/symbols/runes-star-magenta.webp
 name: Extra Arcana
 system:
   description:
+    summary: Gain an additional magus arcana
     value: >-
       <p><em>You have unlocked the secret of a new magus
       arcana.</em></p><p><strong>Prerequisites</strong>:

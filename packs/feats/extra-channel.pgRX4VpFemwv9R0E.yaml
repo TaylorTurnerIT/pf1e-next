@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/extra-channel.jpg
 name: Extra Channel
 system:
   description:
+    summary: Channel energy two additional times per day
     value: >-
       <p><em>You can channel divine energy more
       often.</em><p><strong>Prerequisites</strong>: Channel energy class

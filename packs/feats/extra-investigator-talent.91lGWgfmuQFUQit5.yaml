@@ -6,6 +6,7 @@ img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Extra Investigator Talent
 system:
   description:
+    summary: Gain an additional investigator talent
     value: >-
       <p><em>You learn a new way to use your training and
       inspiration.</em></p><p><strong>Prerequisites</strong>:

@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Add a conditional modifier to the selected spell-like ability to raise
       the DC by 2.</p>
+    summary: Gain more uses of a spell-like ability as an empowered version.
     value: >-
       <p><em>One of this creature's spell-like abilities is particularly potent
       and powerful.</em></p><p><strong>Prerequisites</strong>: Spell-like

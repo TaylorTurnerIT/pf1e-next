@@ -6,6 +6,7 @@ img: icons/creatures/claws/claw-straight-brown.webp
 name: Extra Feature
 system:
   description:
+    summary: Gain extra features when you change shape
     value: >-
       <p>You are an exceptional
       shapechanger.</p><p><strong>Prerequisites</strong>: Con 13,

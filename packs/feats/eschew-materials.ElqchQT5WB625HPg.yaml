@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/schew-materials.jpg
 name: Eschew Materials
 system:
   description:
+    summary: Cast spells without material components
     value: >-
       <i>You can cast many spells without needing to utilize minor material
       components.</i><p><strong>Benefits</strong>: You can cast any spell with a

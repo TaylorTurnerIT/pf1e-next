@@ -12,6 +12,7 @@ system:
         Target is shaken for rounds equal to damage. Critical hit frightens
         target for [[1]] round in addition.
   description:
+    summary: Demoralize opponent as free action when you inflict nonlethal damage
     value: >-
       <p><em>You are skilled at causing fear in those you
       brutalize.</em></p><p><strong>Prerequisites</strong>: Intimidate 1

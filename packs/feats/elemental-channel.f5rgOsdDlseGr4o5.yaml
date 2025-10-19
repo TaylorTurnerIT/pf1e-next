@@ -33,6 +33,7 @@ system:
       target:
         value: Outsiders of chosen elemental subtype
   description:
+    summary: Channel energy can harm or heal elementals
     value: >-
       <p><em>Choose one elemental subtype, such as air, earth, fire, or water.
       You can channel your divine energy to harm or heal outsiders that possess

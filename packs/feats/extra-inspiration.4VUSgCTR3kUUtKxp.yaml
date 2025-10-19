@@ -6,6 +6,7 @@ img: icons/magic/light/orb-lightbulb-gray.webp
 name: Extra Inspiration
 system:
   description:
+    summary: Gain three uses of inspiration
     value: >-
       <p><em>You are more able to draw upon inspiration than
       most.</em></p><p><strong>Prerequisites</strong>:

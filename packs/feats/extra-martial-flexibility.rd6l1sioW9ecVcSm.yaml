@@ -6,6 +6,7 @@ img: icons/weapons/axes/axe-broad-chipped-glow-yellow.webp
 name: Extra Martial Flexibility
 system:
   description:
+    summary: Gain three uses of martial flexibility
     value: >-
       <p><em>You are extremely versatile in a
       fight.</em></p><p><strong>Prerequisites</strong>:

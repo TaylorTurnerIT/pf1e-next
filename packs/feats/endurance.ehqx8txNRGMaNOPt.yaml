@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/endurance.png
 name: Endurance
 system:
   description:
+    summary: +4 bonus on checks to avoid nonlethal damage
     value: >-
       <i>Harsh conditions or long exertions do not easily tire
       you.</i><p><strong>Benefits</strong>: You gain a +4 bonus on the following

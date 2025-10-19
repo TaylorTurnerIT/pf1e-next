@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Add additional charges to Performance feature Maximum Usage Formula
       manually.</p>
+    summary: Use bardic performance for 6 additional rounds per day
     value: >-
       <p><em>You can use your bardic performance ability more often than
       normal.</em></p><p><strong>Prerequisites</strong>:

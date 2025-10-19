@@ -6,6 +6,7 @@ img: icons/magic/symbols/runes-star-blue.webp
 name: Extra Arcane Pool
 system:
   description:
+    summary: Arcane pool increases by 2
     value: >-
       <p><em>You have learned how to draw more power from your arcane
       pool.</em></p><p><strong>Prerequisites</strong>:

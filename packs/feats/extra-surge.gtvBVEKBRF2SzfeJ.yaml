@@ -6,6 +6,7 @@ img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Extra Surge
 system:
   description:
+    summary: Use nanite surge an extra time per day
     value: >-
       <p><em>You can use your nanite surge ability more often than
       normal.</em></p><p><strong>Prerequisites</strong>: Con 13, nanite surge

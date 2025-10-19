@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/extra-rage.jpg
 name: Extra Rage
 system:
   description:
+    summary: Use rage for 6 additional rounds per day
     value: >-
       <p><em>You can use your rage ability more than
       normal.</em><p><strong>Prerequisites</strong>: Rage class

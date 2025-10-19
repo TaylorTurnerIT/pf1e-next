@@ -6,6 +6,7 @@ img: icons/environment/traps/spike-skull-white-brown.webp
 name: Extra Rogue Talent
 system:
   description:
+    summary: Gain one additional rogue talent
     value: >-
       <p><em>Through constant practice, you have learned how to perform a
       special trick.</em></p><p><strong>Prerequisite</strong>:

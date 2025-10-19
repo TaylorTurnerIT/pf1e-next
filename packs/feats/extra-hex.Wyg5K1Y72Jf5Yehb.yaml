@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/affliction_11.jpg
 name: Extra Hex
 system:
   description:
+    summary: Gain one additional hex
     value: >-
       <p><em>You have learned the secrets of a new
       hex.</em></p><p><strong>Prerequisites</strong>:

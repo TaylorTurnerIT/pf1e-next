@@ -6,6 +6,7 @@ img: systems/pf1/icons/skills/ice_12.jpg
 name: Extra Mesmerist Tricks
 system:
   description:
+    summary: Implant two additional tricks per day
     value: >-
       <p><em>You can use your mesmerist tricks more
       often.</em></p><p><strong>Prerequisites</strong>:

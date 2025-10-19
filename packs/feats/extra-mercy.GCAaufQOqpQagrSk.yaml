@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/extra-mercy.jpg
 name: Extra Mercy
 system:
   description:
+    summary: Your lay on hands benefits from one additional mercy
     value: >-
       <p><em>Your lay on hands ability adds an additional
       mercy.</em></p><p><strong>Prerequisites</strong>:

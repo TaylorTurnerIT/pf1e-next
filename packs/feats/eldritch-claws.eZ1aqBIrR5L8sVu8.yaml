@@ -7,6 +7,7 @@ name: Eldritch Claws
 system:
   description:
     instructions: <p>Set magic and silver properties in natural attacks.</p>
+    summary: Natural weapons treated as magic and silver
     value: >-
       <p><em>Who needs magic weapons? Eldritch tricks are no match for your
       bestial ferocity.</em></p><p><strong>Prerequisites</strong>: Str 15,

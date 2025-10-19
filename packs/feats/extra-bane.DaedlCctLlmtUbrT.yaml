@@ -6,6 +6,7 @@ img: icons/skills/melee/strike-axe-red.webp
 name: Extra Bane
 system:
   description:
+    summary: May use bane ability 3 additional times per day
     value: >-
       <p><em>You can use your bane ability more often than
       normal.</em></p><p><strong>Prerequisites</strong>:

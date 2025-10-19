@@ -6,6 +6,7 @@ img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
 name: Extra Reservoir
 system:
   description:
+    summary: Gain 3 more points in your arcane reservoir
     value: >-
       <p><em>Your reservoir of arcane energy is greater than
       others’.</em></p><p><strong>Prerequisites</strong>: Arcane reservoir class

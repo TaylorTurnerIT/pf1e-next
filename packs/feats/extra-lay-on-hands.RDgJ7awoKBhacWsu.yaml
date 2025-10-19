@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/extra-lay-on-hands.jpg
 name: Extra Lay On Hands
 system:
   description:
+    summary: Use lay on hands two additional times per day
     value: >-
       <p><em>You can use your lay on hands ability more
       often.</em></p><p><strong>Prerequisites</strong>:

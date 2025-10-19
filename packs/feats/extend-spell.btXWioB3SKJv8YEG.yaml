@@ -7,6 +7,7 @@ name: Extend Spell
 system:
   description:
     instructions: <p>Create copies of spells and adjust them.</p>
+    summary: Double spell duration
     value: >-
       <p><em>You can make your spells last twice as
       long.</em><p><strong>Benefits</strong>: An extended spell lasts twice as

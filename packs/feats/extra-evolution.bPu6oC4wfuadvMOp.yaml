@@ -6,6 +6,7 @@ img: icons/magic/control/buff-flight-wings-runes-purple-orange.webp
 name: Extra Evolution
 system:
   description:
+    summary: Eidolon adds 1 point to its evolution pool
     value: >-
       <p>Your eidolon has more evolutions.</p><p><strong>Prerequisites</strong>:
       @UUID[Compendium.pf1.class-abilities.Item.YmWKyC6bPUqHf9iQ]{Eidolon} class

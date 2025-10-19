@@ -6,6 +6,7 @@ img: systems/pf1/icons/feats/enlarge-spell.jpg
 name: Enlarge Spell
 system:
   description:
+    summary: Double spell range
     value: >-
       <p><em>You can increase the range of your
       spells.</em></p><p><strong>Benefits</strong>: You can alter a spell with a

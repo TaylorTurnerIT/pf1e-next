@@ -6,6 +6,7 @@ img: icons/magic/control/debuff-chains-ropes-purple.webp
 name: Extra Amplification
 system:
   description:
+    summary: Gain one additional phrenic amplification
     value: >-
       <p><em>You are a master at manipulating your mental energies to produce
       amplified effects.</em></p><p><strong>Prerequisites</strong>:

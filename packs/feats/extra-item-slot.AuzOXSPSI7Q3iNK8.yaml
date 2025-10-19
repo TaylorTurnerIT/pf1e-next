@@ -6,6 +6,7 @@ img: icons/equipment/back/mantle-collared-leather.webp
 name: Extra Item Slot
 system:
   description:
+    summary: Learn to wear other magical items
     value: >-
       <p><em>You are able to wear magic items more easily than other creatures
       of your kind.</em></p><p><strong>Prerequisites</strong>: Non-humanoid body

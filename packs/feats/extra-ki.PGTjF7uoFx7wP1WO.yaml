@@ -9,6 +9,7 @@ system:
     instructions: >-
       <p>Add additional charges to Ki Pool feature Maximum Usage Formula
       manually.</p>
+    summary: Increase your ki pool by 2 points
     value: >-
       <p><em>You can use your ki pool more times per day than
       most.</em></p><p><strong>Prerequisites</strong>: Ki pool class

@@ -6,6 +6,7 @@ img: icons/weapons/thrown/dagger-ringed-steel.webp
 name: Extra Ninja Trick
 system:
   description:
+    summary: Gain an additional ninja trick
     value: >-
       <p><em>You have honed your shadowy skills further than
       most.</em></p><p><strong>Prerequisites</strong>:

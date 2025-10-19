@@ -6,6 +6,7 @@ img: icons/creatures/eyes/humanoid-single-blue.webp
 name: Extra Revelation
 system:
   description:
+    summary: Gain one additional revelation
     value: >-
       <p><em>You have discovered a new aspect of your
       mystery.</em></p><p><strong>Prerequisites</strong>:
