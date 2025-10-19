@@ -30,6 +30,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Force the target to believe nothing in its hoard is missing or disturbed.
     value: >-
       <p>The spell forces the target to believe that nothing in its hoard is
       missing or has been disturbed. This spell fools all the senses, convincing

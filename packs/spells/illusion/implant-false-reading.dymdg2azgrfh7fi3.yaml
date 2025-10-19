@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instill false psychic impressions into an object.
     value: >-
       <p>You implant a false psychometric reading into an object, imbuing the
       item with misleading information that might be learned from the <i>object

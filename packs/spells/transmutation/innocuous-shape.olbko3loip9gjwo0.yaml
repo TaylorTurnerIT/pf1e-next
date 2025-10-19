@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creatures actions are seen as innocent
     value: >-
       <p>This spell transforms a creature into a Medium or smaller animal or
       humanoid of no more than 1 Hit Die. If you use this spell to cause the

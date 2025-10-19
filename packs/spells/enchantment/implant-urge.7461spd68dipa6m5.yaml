@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Implant a subconscious goal into a creature
     value: >-
       <p>You make the target unconsciously desire a goal you define when you
       cast this spell. The DC of any Diplomacy check to ask the target to act in

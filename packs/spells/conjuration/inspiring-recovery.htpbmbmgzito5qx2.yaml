@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Healing can restore the dead to life and restore your allies vigor
     value: >-
       <p>You can heal a creature, harm an undead creature, or call upon a very
       recently dead creature to fight beyond death's reach. The target creature

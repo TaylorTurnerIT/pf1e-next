@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Turn creatures skeleton into sharp iron, increased effect against
+      creatures vulnerable to cold iron
     value: >-
       <p>You launch an ingot of iron at the target. If you succeed at a ranged
       touch attack, the target's skeleton or exoskeleton turns into jagged

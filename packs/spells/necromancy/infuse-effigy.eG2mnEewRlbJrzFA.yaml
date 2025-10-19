@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse an effigy with a powerful curse.
     value: >-
       <p>This spell infuses an effigy with a powerful curse that targets a
       specific type of creature associated in some way with the effigy itself.

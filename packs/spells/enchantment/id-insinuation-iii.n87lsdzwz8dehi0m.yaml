@@ -29,6 +29,9 @@ system:
   components:
     somatic: true
   description:
+    summary: >-
+      As id insinuation I, but affects three creatures and has a stronger
+      confusion effect.
     value: >-
       <p>This functions as @UUID[Compendium.pf1.spells.Item.fa3oswb6t4drz74g]{id
       insinuation I}, except as noted above. In addition, on the first 2 rounds

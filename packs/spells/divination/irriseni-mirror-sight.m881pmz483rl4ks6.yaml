@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Look through a mirror and see out of another mirror.
     value: >-
       <p>This spell lets you look into a mirror near you and see an image that
       is reflected in another specific mirror (chosen by you) or an individual

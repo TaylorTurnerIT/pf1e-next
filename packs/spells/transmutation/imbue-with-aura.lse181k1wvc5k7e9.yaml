@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target emulates your cleric aura.
     value: >-
       <p>You infuse another creature with your divine aura, causing the target
       to radiate an aura identical to your own clerical aura. The target's

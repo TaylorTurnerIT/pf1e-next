@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Impart a portion of your intellect and personality into a magical item.
     value: >-
       <p>This spell grants the target magic item temporary intelligence by
       siphoning off a tiny portion of your own mind to infuse the object. Only

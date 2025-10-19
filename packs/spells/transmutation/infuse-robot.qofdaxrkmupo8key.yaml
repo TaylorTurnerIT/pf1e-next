@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform a robot into a magical construct.
     value: >-
       <p>If the targeted robot fails its Will saving throw, it transforms into a
       magical construct made of wood, stone, flesh, or bone. The robot's

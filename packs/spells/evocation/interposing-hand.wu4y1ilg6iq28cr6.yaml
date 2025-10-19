@@ -40,6 +40,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hand provides cover against 1 opponent.
     value: >-
       <p><i>Interposing hand</i> creates a Large magic hand that appears between
       you and one opponent. This floating, disembodied hand then moves to remain

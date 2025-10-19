@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Masterwork ice dagger deals +1 cold damage.
     value: >-
       <p>You create a masterwork dagger out of ice. The dagger deals 1 point of
       cold damage in addition to normal dagger damage.</p><p>If the dagger

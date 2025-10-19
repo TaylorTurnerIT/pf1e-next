@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Interfere with the target's ability to speak.
     value: >-
       <p>This minor curse interferes with the target’s ability to speak. On a
       failed save, the target has difficulty stringing words together. Only with

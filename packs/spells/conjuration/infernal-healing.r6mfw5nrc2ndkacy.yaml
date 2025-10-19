@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Give someone fast healing 1 for a minute, at the cost of a temporary evil
+      alignment.
     value: >-
       <p>You anoint a wounded creature with devil's blood or unholy water,
       giving it fast healing 1. This ability cannot repair damage caused by

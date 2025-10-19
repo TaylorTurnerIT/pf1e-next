@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Humanoid becomes friendly to all other creatures.
     value: >-
       <p>You cause the target to become extremely amiable. The target treats all
       other living creatures as if it were friendly toward them. Any overtly

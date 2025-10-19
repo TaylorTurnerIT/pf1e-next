@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As alarm, but reacting only to invisible creatures.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.nee6cxpoekp3aklq]{alarm}, except it is

@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a thick suit of ice armor.
     value: >-
       <p>You create a suit of armor made of ice. While cold to the touch, it
       does not harm the wearer, especially if worn over normal clothing (though

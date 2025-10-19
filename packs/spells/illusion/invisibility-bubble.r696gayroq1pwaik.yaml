@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As invisibility, but altered to work better underwater
     value: >-
       <p>A glamered bubble surrounds the target's space, rendering her
       completely invisible underwater by hiding both the target and any water

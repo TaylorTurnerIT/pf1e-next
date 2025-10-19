@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As instant summons, but for multiple objects and creatures.
     value: >-
       <p>This spell functions as @UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm],
       except that you can target multiple objects. You must use a separate

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As invisibility, but subject can attack and stay invisible.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}<em>,</em>

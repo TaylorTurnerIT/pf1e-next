@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature's limb shrivels
     value: >-
       <p>You curse a creature so one set of its limbs (typically its arms, legs,
       or wings) shrivels in size. <i>Arms</i>: The creature counts as one size

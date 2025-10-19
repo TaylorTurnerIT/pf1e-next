@@ -39,6 +39,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hail deals 5d6 damage in cylinder 40 ft. across.
     value: >-
       <p>Great magical hailstones pound down upon casting this spell, dealing
       3d6 points of bludgeoning damage and 2d6 points of cold damage to every

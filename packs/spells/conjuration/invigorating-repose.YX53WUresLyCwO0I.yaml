@@ -30,6 +30,7 @@ system:
       <p>In order to prepare this spell, the caster must spend an hour
       performing a ritual in which he beseeches <strong>Magrim</strong>. Further
       details can be found in @Source[PZO9408].</p>
+    summary: Enhance your spells that bring the dead back to life.
     value: >-
       <p>This spell enhances your spells that bring the dead back to life. If
       you cast @UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{raise dead}, the

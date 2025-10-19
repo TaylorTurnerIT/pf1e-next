@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Temporarily relieves fatigue or exhaustion.
     value: >-
       <p>This spell banishes feelings of weariness. For the duration, the
       subject takes no penalties from the fatigued or exhausted conditions. The

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use magic beetles as spies.
     value: >-
       <p>You summon one or more glossy black beetles, which have a measure of
       intelligence and make for excellent spies. When they are in your presence,

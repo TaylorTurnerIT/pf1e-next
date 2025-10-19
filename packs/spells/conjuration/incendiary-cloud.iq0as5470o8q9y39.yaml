@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Cloud deals 6d6 fire damage/round.
     value: >-
       <p>An <i>incendiary cloud</i> spell creates a cloud of roiling smoke shot
       through with white-hot embers. The smoke obscures all sight as a <i>fog

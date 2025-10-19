@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target rolls twice for checks and attacks and uses worst roll.
     value: >-
       <p>You afflict the target with bad luck. On the next d20 roll the target
       makes, it must roll twice and take the less favorable result. For every

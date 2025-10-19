@@ -60,6 +60,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touch attack, 4d8 damage + 1/level (max +20).
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.qooag8g9dxck4lik]{inflict light wounds},

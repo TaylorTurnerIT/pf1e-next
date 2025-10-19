@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your body becomes living ice.
     value: >-
       <p>Your form transmutes into living ice, granting you several abilities.
       You gain the cold subtype and damage reduction 5/ magic. You are immune to

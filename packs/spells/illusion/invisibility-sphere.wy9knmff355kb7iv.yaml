@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes everyone within 10 feet invisible.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]{invisibility}, except

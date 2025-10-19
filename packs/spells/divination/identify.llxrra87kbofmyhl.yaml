@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gives +10 bonus to identify magic items.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.uqh87jz757r2cb7r]{detect magic}, except

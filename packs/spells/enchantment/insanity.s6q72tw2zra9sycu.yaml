@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject suffers continuous confusion.
     value: >-
       <p>The affected creature suffers from a continuous <i>confusion</i>
       effect, as the spell.</p><p><i>Remove curse</i> does not remove

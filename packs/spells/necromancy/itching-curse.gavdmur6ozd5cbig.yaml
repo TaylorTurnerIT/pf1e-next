@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Creature takes -1 penalty to attack, saves, skill checks, and ability
+      checks
     value: >-
       <p>You curse the target with a distracting, unbearable itch. Unless the
       target scratches as a move action, it takes a -1 penalty on attack rolls,

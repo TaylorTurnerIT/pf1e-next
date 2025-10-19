@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As icy prison, but it affects 1 creature/level.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.jjjy56tcyfq8wa9g]{icy prison}, except as

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Ignore divine focus components of your spells.
     value: >-
       <p>For the duration of this spell, you may ignore any divine focus
       components of your spells, allowing you to cast such spells without

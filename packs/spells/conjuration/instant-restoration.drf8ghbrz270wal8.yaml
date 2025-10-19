@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Channel planar energy into a summoned creature to heal it; can be done
+      immediately when the creature drops to 0 or fewer hit points.
     value: >-
       <p><i>Instant restoration</i> channels planar energy into a summoned
       creature. This spell can be cast as an immediate action when a summoned

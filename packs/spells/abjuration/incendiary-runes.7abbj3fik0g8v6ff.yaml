@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As explosive runes, except it creates a small surge of flames instead of
+      an explosion of force.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.o4ywdvsm1oty8blq]{explosive runes},

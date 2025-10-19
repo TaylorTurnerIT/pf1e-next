@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase a trap’s effectiveness.
     value: >-
       <p>When this spell is cast upon a trap, it improves one specific element
       of the trap chosen at the time of casting. The caster can improve the trap

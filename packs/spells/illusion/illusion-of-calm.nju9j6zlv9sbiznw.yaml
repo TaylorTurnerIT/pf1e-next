@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You appear to be standing still, even when you take some actions.
     value: >-
       <p>When casting this spell, you create an illusory double that takes the
       same space of you. That double makes it look like you are standing still,

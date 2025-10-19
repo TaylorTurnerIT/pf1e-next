@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As invisibility, but affects all in range.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]{invisibility}, except

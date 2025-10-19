@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a bearded devil to preform a Hellknight initiation
     value: >-
       <p>This spell summons a bearded devil, causing it to appear where you
       designate. The area within a 50-foot radius of where the devil appears is

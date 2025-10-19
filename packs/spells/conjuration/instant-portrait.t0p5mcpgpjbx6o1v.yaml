@@ -23,6 +23,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a portrait of a creature on the touched surface
     value: >-
       <p>You touch a surface and produce a painted portrait of either yourself
       or a creature you can see without needing to attempt a Craft (painting)

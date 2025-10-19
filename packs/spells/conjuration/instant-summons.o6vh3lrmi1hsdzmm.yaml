@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Prepared object appears in your hand.
     value: >-
       <p>You call some nonliving item directly to your hand from virtually any
       location.</p><p>First, you must place your <i>arcane mark</i> on the item.

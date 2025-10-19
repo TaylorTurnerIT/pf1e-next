@@ -35,6 +35,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As per detect magic, except affecting a creature you touch
     value: >-
       <p>This spell infuses a spark of magical energy into the veins of the
       target, allowing it to feel the presence of magic the way one might feel

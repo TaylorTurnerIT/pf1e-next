@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Provide a short-term replica of an object.
     value: >-
       <p>You create an illusory duplicate of the target item. If you hold the
       charge on this spell, you can deliver it while touching an object you

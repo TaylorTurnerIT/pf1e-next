@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Distort geometry inside
     value: >-
       <p>You cause the surrounding area to appear to distort. The angles and
       corners of the area subtly twist and contort, creating unnatural and

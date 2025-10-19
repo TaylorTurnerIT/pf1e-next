@@ -29,6 +29,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: As inveigle person, but affects any living creature
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.pgxpdq6q7783u5oo]{inveigle person} except

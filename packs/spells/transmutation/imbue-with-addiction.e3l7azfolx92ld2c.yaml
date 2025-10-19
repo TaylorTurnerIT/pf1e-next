@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target becomes addicted to a drug.
     value: >-
       <p>The target immediately becomes addicted to the drug used as the
       material component during the casting of the spell. If the target was ever

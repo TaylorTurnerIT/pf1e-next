@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your body becomes living iron.
     value: >-
       <p>This spell transforms your body into living iron, which grants you
       several powerful resistances and abilities. You gain damage reduction

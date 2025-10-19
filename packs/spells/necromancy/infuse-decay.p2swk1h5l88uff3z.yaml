@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Imbue a corporeal undead's natural attacks with dangerous spells
     value: >-
       <p>This spell functions as per <i>imbue with spell ability</i>, except it
       can only target corporeal undead creatures, and can only transfer touch

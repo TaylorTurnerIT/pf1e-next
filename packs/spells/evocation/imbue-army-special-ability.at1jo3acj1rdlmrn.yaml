@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: (Mass Combat Spell) Imbue an army with a special ability.
     value: >-
       <p>You imbue the target with an army special ability (see page 242 of
       <i>Ultimate</i> Campaign) possessed by the army's commander. The army is

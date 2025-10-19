@@ -38,6 +38,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As invisibility bubble, but affecting all creatures within range
     value: >-
       <p>This functions as per
       @UUID[Compendium.pf1.spells.Item.r696gayroq1pwaik]{invisibility bubble},

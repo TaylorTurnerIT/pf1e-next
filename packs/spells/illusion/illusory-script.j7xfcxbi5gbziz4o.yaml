@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Only select creatures can read text.
     value: >-
       <p>You write instructions or other information on parchment, paper, or any
       suitable writing material. The <i>illusory script</i> appears to be some

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Amplify the targets emotions
     value: >-
       <p>A sense of euphoria suffuses the target, amplifying all sensations,
       good or bad. The target creature gains a +2 competence bonus on Diplomacy,

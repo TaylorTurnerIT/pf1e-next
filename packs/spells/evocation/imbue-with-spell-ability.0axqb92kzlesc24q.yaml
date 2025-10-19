@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer spells to subject.
     value: >-
       <p>You transfer some of your currently prepared spells, and the ability to
       cast them, to another creature. Only a creature with an Intelligence score

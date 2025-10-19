@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfer a hex to someone else, allowing them to make use of it.
     value: >-
       <p>You transfer a single hex you know to the target, and give that target
       the ability to use the hex. The transferred hex's variable characteristics

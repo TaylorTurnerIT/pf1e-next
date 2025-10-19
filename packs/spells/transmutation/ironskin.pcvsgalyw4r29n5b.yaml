@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Harden your skin into iron.
     value: >-
       <p>Your skin hardens and takes on the color and texture of rough iron. You
       gain a +4 enhancement bonus to your existing natural armor bonus (if you

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain a bonus on your next attack; if it hits, attempt a free bull rush.
     value: >-
       <p>You channel the power of righteousness into your weapon arm, allowing
       you to strike with great force. Your next melee attack (if made before the

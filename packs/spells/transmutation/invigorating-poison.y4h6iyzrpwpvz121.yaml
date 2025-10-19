@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform the negative effects of a poison into positive ones.
     value: >-
       <p>The body of the target creature gains a metabolic response that allows
       it to benefit from normally deadly toxins. When a poison would cause

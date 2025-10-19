@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target answers questions or suffers pain.
     value: >-
       <p>You question the target, backed up by the threat of magical pain. You
       may ask one question per two caster levels. The target can either answer

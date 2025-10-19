@@ -26,6 +26,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As intellect fortress I, plus reduce the damage of mind-affecting effects.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.twthnjx7cnvfzez2]{intellect fortress I},

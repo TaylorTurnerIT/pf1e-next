@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Thick ice holds and damages the target.
     value: >-
       <p>You trap the target in solid ice 1 inch thick per caster level. If the
       creature fails its save, it is helpless, but can still breathe (the ice

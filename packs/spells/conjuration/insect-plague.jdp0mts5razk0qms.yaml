@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wasp swarms attack creatures.
     value: >-
       <p>You summon a number of swarms of wasps (one per three levels, to a
       maximum of six swarms at 18th level, see the <i>Pathfinder RPG

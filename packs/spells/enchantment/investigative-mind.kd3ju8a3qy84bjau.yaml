@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Roll twice and take the higher roll when using certain mental skills.
     value: >-
       <p>Your mind is able to correlate information effectively. When attempting
       an Appraise, Knowledge, Linguistics, or Spellcraft check, you can roll

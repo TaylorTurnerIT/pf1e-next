@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Gain +10 on Bluff checks to seem innocent.
     value: >-
       <p>You surround yourself with an aura of innocence and trustworthiness.
       You gain a +10 competence bonus on Bluff skill checks to convince others

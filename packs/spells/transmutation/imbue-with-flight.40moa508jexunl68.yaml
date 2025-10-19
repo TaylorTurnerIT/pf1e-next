@@ -31,6 +31,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Grant creatures the ability to fly at your command.
     value: >-
       <p>You grant a touched Large or smaller object the ability to fly at a
       speed of 40 feet with average maneuverability. It can ascend at half speed

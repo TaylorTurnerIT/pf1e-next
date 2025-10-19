@@ -40,6 +40,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Grapple incorporeal creatures and deal damage equal to 1d8 + Int.
     value: >-
       <p>You summon ghostly chains to bind incorporeal creatures. The chains'
       CMB is equal to your caster level + your Intelligence modifier. Roll only

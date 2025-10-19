@@ -24,6 +24,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Create insects to scout an area for you.
     value: >-
       <p>A favorite in the creaking courts of Ustalav, <i>insect scouts</i>
       summons one or more vermin to investigate a single location or building

@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Make a creature invisible and silent to their allies.
     value: >-
       <p>You cause the target to become invisible and silent, but only to his
       allies. Any creature with an attitude of indifferent or worse toward the

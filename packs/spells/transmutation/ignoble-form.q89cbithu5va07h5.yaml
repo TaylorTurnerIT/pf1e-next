@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform the target into a half-elf form.
     value: >-
       <p>The target takes on the form of a half-elf from the surface world. Its
       skin, hair, and eyes change to match a specific human ethnicity. You can

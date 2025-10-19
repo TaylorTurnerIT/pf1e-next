@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As infernal healing, except using fast healing 4.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.r6mfw5nrc2ndkacy]{Infernal Healing},
       except the target gains fast healing 4 and the target detects as an evil

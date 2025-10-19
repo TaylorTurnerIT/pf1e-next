@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Entombs subject beneath the earth.
     value: >-
       <p>When you cast <i>imprisonment</i> and touch a creature, it is entombed
       in a state of suspended animation (see the <i>temporal stasis</i> spell)

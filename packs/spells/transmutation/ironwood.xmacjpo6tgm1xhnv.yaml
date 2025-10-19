@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Magic wood is as strong as steel.
     value: >-
       <p><i>Ironwood</i> is a magical substance created by druids from normal
       wood. While remaining natural wood in almost every way, <i>ironwood</i> is

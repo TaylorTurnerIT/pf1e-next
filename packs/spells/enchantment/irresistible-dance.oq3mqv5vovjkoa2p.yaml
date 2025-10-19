@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Forces subject to dance.
     value: >-
       <p>The subject feels an undeniable urge to dance and begins doing so,
       complete with foot shuffling and tapping. The spell effect makes it

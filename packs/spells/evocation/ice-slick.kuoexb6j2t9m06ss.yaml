@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Coat an area with thin ice, dealing cold damage and causing creatures to
+      fall prone.
     value: >-
       <p>You create a blast of intense cold, coating all solid surfaces in the
       area with a thin coating of ice. Any creature in the area when the spell

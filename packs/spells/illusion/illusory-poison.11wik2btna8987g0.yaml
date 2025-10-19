@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a phantasmal poison on a weapon.
     value: >-
       <p>You create a phantasm of an oily green phantasmal poison on the target
       weapon. The first creature hit by the poisoned weapon must make a Will

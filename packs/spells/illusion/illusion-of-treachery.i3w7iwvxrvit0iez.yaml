@@ -30,6 +30,7 @@ system:
     focus: true
     somatic: true
   description:
+    summary: Make it seem like another is responsible for your attacks.
     value: >-
       <p>You create an illusion that takes the same space as a foe and mimics
       its movements perfectly. Whenever you cast a spell or throw a weapon, the

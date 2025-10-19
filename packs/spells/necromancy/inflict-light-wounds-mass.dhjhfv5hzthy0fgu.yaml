@@ -36,6 +36,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Deals 1d8 damage + 1/level, affects 1 subject/level.
     value: >-
       <p>Negative energy spreads out in all directions from the point of origin,
       dealing 1d8 points of damage + 1 point per caster level (maximum +25) to

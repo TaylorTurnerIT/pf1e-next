@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Touched creature doesn't bleed
     value: >-
       <p>Bleed effects on the target immediately end when this spell is cast,
       and no blood flows out when the target is damaged by a slashing or

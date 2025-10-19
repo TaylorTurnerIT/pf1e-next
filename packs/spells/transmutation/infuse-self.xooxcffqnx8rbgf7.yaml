@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Assume the form of a native outsider
     value: >-
       <p>When you cast this spell, you assume the form of a native outsider from
       the following list: aasimar, aphorite (see page 224), duskwalker (see page

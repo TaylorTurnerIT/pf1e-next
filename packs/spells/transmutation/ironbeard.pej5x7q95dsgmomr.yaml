@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a brushy beard of stiff iron to use as defense and a weapon.
     value: >-
       <p>This spell causes a brushy beard of stiff iron to erupt from the face
       of a willing target. The <i>ironbeard</i> grants a +1 armor bonus to AC,

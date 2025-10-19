@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As telempathic projection, except the effects remain dormant.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.2s198jpks0pvimjf]{telempathic

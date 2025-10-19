@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weapon exudes divine fury, granting a bonus on Intimidate checks.
     value: >-
       <p>You cause a weapon to exude a palpable aura of divine fury. While
       wielding this weapon, a creature gains a +2 morale bonus on Intimidate

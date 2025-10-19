@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Hurl a spike of cold iron at a foe
     value: >-
       <p>This spell creates a 1-foot-long spike of cold iron that you fling at
       your target as a ranged touch attack. The stake is treated as a magic and

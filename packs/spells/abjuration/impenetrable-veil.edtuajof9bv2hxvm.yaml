@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Target can use stealth to hide from blindsight and blindsense as well as
+      divination magic
     value: >-
       <p>You enchant the target so it is nearly impossible to detect by both
       magical and mundane means, granting it the following benefits. The target

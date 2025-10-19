@@ -30,6 +30,9 @@ system:
     focus: true
     somatic: true
   description:
+    summary: >-
+      Make it seem like another is responsible for your attacks while concealing
+      your own actions.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.i3w7iwvxrvit0iez]{Illusion of Treachery}

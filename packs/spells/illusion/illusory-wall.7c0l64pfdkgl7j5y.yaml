@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Wall, floor, or ceiling looks real, but anything can pass through.
     value: >-
       <p>This spell creates the illusion of a wall, floor, ceiling, or similar
       surface. It appears absolutely real when viewed, but physical objects can

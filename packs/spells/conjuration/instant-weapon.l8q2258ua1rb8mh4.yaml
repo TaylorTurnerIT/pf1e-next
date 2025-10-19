@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon a melee weapon to wield.
     value: >-
       <p>You create a melee weapon sized appropriately for you from opaque
       force. You are considered proficient with this weapon, which acts in all

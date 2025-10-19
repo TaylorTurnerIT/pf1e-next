@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Use magic beetles as spies and also share their senses.
     value: >-
       <p>As @UUID[Compendium.pf1.spells.25bv1s6jwr8imm1o]{Insect Spies}, but you
       can also borrow the senses of the summoned insects. As a move action, you

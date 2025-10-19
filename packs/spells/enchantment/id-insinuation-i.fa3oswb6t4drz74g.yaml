@@ -29,6 +29,7 @@ system:
   components:
     somatic: true
   description:
+    summary: Confuse one creature for the duration of your concentration + 1 round.
     value: >-
       <p>By invading the mind of a creature with your psychic presence, you can
       isolate parts of its mind, preventing the target from functioning in a

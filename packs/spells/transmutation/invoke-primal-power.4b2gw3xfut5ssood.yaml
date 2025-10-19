@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Amplify the power of your wildshaped form at the cost of duration
     value: >-
       <p>This spell must be cast as you activate wild shape to assume the form
       of an animal of at least Large size. When you assume the animal form, it

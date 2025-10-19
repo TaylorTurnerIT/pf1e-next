@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stabilize an area of primal magic
     value: >-
       <p>This spell creates an area of stabilizing magical energy that emanates
       from you. Any creature within this area that fails a concentration check

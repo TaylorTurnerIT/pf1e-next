@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As interrogation, except with more pain and more questions.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.mgliu7tgbwazm3w1]{Interrogation}, except you

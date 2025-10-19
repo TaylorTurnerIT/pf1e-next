@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      As imbue with spell ability, except you transfer your elemental assault
+      ability to the target.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.0axqb92kzlesc24q]{imbue with spell

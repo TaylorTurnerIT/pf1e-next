@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse yourself with the powers of your deity's planar realm
     value: >-
       <p>By holding aloft a holy symbol and calling your deity's name, you take
       on an aspect of that divinity. When you cast this spell, choose a domain

@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Flood an area with dangerous radiation.
     value: >-
       <p>The spell's area of effect floods with dangerous radiation. The
       strength of the radiation you create depends on your caster level, as

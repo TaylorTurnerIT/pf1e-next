@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Inflict 10 damage/level to one creature/round.
     value: >-
       <p>This spell causes a destructive resonance in a corporeal creature's
       body. Each round you concentrate (including the first), you can cause one

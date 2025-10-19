@@ -30,6 +30,7 @@ system:
   components:
     verbal: true
   description:
+    summary: As invigorate, but multiple creatures.
     value: >-
       <p>This spell works as
       @UUID[Compendium.pf1.spells.Item.9d9rk0olitnscems]{invigorate}, except it

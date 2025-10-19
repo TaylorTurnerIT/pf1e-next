@@ -67,6 +67,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Force a number of giant spears of ice from the ground.
     value: >-
       <p>Favored by the spellcasters of Irrisen, this potent spell can disrupt
       spellcasters, topple enemies, and break even seemingly unstoppable

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create an illusion of an ever-changing maze of glass.
     value: >-
       <p>This spell creates the illusion of a translucent, ever-changing maze of
       glass in the target area. Creatures in the area who believe the maze to be

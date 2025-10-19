@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject is invisible for 1 min./level or until it attacks.
     value: >-
       <p>The creature or object touched becomes invisible. If the recipient is a
       creature carrying gear, that vanishes, too. If you cast the spell on

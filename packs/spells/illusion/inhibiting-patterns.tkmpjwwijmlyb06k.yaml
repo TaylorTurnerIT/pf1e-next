@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create illusory pillars that block movement
     value: >-
       <p>You create one or more vibrant pillars of kaleidoscopic color that rise
       out from the ground. A creature attempting to move through one of the

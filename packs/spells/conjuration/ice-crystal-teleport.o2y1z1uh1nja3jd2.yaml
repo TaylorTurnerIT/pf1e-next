@@ -28,6 +28,7 @@ system:
   components:
     verbal: true
   description:
+    summary: Target is frozen, then teleported.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.ptqu8gtrujxsvwy1]{teleport}, except you

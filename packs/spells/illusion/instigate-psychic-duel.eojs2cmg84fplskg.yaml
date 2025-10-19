@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Start a psychic duel between yourself and another creature.
     value: >-
       <p>You begin a psychic duel (see page 202) with a creature. This psychic
       duel takes place on a binary mindscape (see page 235) that includes only

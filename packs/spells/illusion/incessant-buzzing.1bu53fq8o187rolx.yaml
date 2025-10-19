@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Summon illusory wasps to distract creatures
     value: >-
       <p>You summon an illusory swarm of angry wasps that fills a
       10-foot-diameter sphere. You can summon it so that it shares an area with

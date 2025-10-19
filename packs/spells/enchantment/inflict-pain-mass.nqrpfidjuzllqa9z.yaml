@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As inflict pain, but affecting one creature per level.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.c8pgzp2xc1l1upbs]{inflict pain} except as

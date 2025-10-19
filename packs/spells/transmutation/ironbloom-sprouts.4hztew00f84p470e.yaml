@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transform mushrooms into magical ironbloom mushrooms.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.k4whhwm1dsz2upkm]{goodberry}, except as
