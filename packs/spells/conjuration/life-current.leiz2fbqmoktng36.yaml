@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Infuse a current with positive energy, healing all living creatures within
     value: >-
       <p>You infuse the current with positive energy. At the start of their turn
       when the current moves them, living creatures in the current's area heal

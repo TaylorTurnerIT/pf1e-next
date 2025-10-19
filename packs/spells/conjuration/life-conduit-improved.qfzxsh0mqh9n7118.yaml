@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transfers 2d6 hit points to your eidolon as a swift action.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.xcjp1creu2nn3vjj]{life conduit}, except you

@@ -30,6 +30,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Inspire yourself or a lover into a rage against someone who wronged you.
     value: >-
       <p>You inspire yourself or a lover to a vengeful <i>rage</i> against a
       chosen enemy, who must be a creature that has wronged you in some way. If

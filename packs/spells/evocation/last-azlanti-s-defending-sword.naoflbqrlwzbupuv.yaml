@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a blade like mage’s sword that focuses more on defense.
     value: >-
       <p>You create a sword of force that functions as mage's sword except as
       described here. The sword does not receive the additional +3 enhancement

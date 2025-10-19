@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Permanently turn someone into a crazed criminal.
     value: >-
       <p>You unleash the basest instincts of iniquity in the target and cause
       them to become his overriding reason for being. The target neither gains

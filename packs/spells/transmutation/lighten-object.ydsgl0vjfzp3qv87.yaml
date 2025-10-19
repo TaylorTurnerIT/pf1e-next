@@ -29,6 +29,9 @@ system:
     material: true
     verbal: true
   description:
+    summary: >-
+      Decrease the target’s weight by half or reduce the armor check penalty of
+      armor.
     value: >-
       <p>The target's weight decreases by half. If this spell is cast on armor,
       the armor's armor check penalty decreases by 1, though its categorization

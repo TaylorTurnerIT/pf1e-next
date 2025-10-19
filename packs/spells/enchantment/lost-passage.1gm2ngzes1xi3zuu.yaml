@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enchant an area to confuse those who travel within it.
     value: >-
       <p>Creatures in the area of this spell are subject to a subtle enchantment
       that confounds their senses of direction, interferes with recognizing

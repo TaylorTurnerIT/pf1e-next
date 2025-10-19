@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Paralyze an enemy from the neck down.
     value: >-
       <p>You create a dark whip-shaped field of energy that wraps around an
       enemy's neck, leaving everything except his head paralyzed until you let

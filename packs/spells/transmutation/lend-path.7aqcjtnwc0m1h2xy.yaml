@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Temporarily transfer one of your mythic path abilities to another
+      creature.
     value: >-
       <p>You temporarily transfer one of your mythic path abilities to another
       creature, which can use it as if it were part of the creature's own path.

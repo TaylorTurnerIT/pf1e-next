@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      A single target is deafened until the condition is removed, and is
+      confused for 1 round.
     value: >-
       <p>You call down a thunderous boom upon your enemy. The target becomes
       deafened until the condition is removed, and is confused for 1 round.

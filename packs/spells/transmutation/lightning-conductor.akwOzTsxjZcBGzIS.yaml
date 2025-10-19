@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Absorb electricity damage and discharge it with a touch, weapon, or ray
     value: >-
       <p>You become capable of absorbing electricity with your body. For the
       duration, you absorb all electricity damage dealt to you until you have

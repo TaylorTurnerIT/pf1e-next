@@ -30,6 +30,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target cannot leave a lasting impression on other creatures
     value: >-
       <p>You inflict a powerful curse on a touched creature that causes others
       to quickly forget positive aspects of their interactions with the target.

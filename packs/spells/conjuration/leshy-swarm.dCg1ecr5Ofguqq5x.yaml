@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Call for a leshy swarm to aid you.
     value: >-
       <p>You call out to nearby nature spirits and grant them temporary plant
       bodies. These creatures are similar to leshys, except they are Tiny and

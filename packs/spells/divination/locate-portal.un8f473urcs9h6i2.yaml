@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Detect portals within range
     value: >-
       <p>When this spell is active, you feel a mental pull in the direction of
       any active or operable portal leading to another plane within range of the

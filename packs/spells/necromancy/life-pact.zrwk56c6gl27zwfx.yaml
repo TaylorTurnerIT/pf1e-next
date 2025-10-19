@@ -34,6 +34,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Affected creatures automatically donate hp to stabilize fallen ally.
     value: >-
       <p>You bind the life forces of the targets into a mystical pact. If any
       target is reduced to fewer than 0 hit points, that target automatically

@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As lost passage, except covering a much larger area.
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.1gm2ngzes1xi3zuu]{lost passage} (see

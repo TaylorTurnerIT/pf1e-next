@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As longstrider, plus the speeds of other movement modes increase.
     value: >-
       <p>This functions as
       @UUID[Compendium.pf1.spells.hosf489xyoexmp57]{Longstrider}, except it

@@ -24,6 +24,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Teleports a friend out of a grapple.
     value: >-
       <p>With a powerful prayer, you call upon the servants of your god to whisk
       a friend out of a grapple. The target loses the grappled and pinned

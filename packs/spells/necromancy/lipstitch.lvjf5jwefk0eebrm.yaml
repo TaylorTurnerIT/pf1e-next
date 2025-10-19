@@ -28,6 +28,7 @@ system:
     material: true
     somatic: true
   description:
+    summary: Sew the target's lips together.
     value: >-
       <p>A rare spell without verbal components, <i>lipstitch</i> sews the
       target's lips tightly together if it fails a saving throw, such that no

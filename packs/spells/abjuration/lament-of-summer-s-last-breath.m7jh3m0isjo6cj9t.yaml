@@ -30,6 +30,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Wrap the target in a mantle of summery air; this also harms creatures with
+      the cold subtype.
     value: >-
       <p>You wrap the target in a mantle of summery air, within which the
       ambient temperature never falls below 70 degrees Fahrenheit. Creatures

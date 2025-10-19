@@ -32,6 +32,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Determine from a distance the quality of a lock and whether it is open,
+      closed, or jammed.
     value: >-
       <p>The target can observe for 1 full round a lock that he is aware of (or
       object that includes a lock, such as a chest or door) that is within 60

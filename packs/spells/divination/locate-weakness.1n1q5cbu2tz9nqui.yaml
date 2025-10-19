@@ -27,6 +27,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You roll damage twice when you roll damage for a critical hit and take the
+      best damage.
     value: >-
       <p>You can sense your foes' weak points, granting you greater damage with
       critical hits. Whenever you score a critical hit, roll the attack's damage

@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Subject moves up and down at your direction.
     value: >-
       <p><i>Levitate</i> allows you to move yourself, another creature, or an
       object up and down as you wish. A creature must be willing to be

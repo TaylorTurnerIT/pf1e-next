@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Instantly learn about the geography of the surrounding area.
     value: >-
       <p>In a flash of recognition, you learn about the geography of your
       surroundings within a radius of 1 mile per 2 caster levels (minimum 1

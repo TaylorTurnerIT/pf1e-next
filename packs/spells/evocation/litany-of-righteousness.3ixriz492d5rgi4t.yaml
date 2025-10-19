@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: A single evil creature takes more damage from creatures with a good aura.
     value: >-
       <p>Calling down a litany of anathema, you make an evil more susceptible to
       the attacks of good creatures. If the target is evil, it takes double

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Senses direction toward object (specific or type).
     value: >-
       <p>You sense the direction of a well-known or clearly visualized
       object.</p><p>You can search for general items, in which case you locate

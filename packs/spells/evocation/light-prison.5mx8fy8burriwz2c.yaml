@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Surround a creature with a light prison, damaging and blinding it if it
+      attempts to escape.
     value: >-
       <p>Rays of light burst forth from your outstretched hand, encircling each
       target's space with a cage of light. If a target fails its Reflex save, it

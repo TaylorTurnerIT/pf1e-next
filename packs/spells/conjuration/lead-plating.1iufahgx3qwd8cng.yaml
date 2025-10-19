@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enclose the target in a thin sheath of lead.
     value: >-
       <p>You enclose the target in a thin sheath of lead. This doesn't restrict
       the target's movement or functionality, but protects it from the effects

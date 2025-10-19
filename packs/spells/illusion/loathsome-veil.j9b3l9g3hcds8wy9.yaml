@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Nauseates and/or sickens weak creatures.
     value: >-
       <p>This spell creates a transparent veil of shifting, multicolored strands
       of light that form into endlessly varied and alien patterns. One side of

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Stagger a creautre with a list of their faults
     value: >-
       <p>You point out your target’s faults and failures, staggering the target
       for 1 round. While subject to this spell, the target cannot be the target

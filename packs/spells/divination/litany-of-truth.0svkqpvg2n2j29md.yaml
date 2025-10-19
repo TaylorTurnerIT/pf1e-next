@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Illusions affecting the target are stripped away for 1 round
     value: >-
       <p>With a tirade against deceit, you strip the target of any illusions
       cloaking it. Any illusion spells or effects affecting the target are

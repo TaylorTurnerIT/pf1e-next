@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Find a nearby magical portal
     value: >-
       <p>You sense the direction of the nearest <i>teleportation circle</i>
       (permanent or with a remaining duration), <i>gate</i> spell, or other

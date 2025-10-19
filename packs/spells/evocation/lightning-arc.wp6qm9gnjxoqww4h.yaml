@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Targets in a line take 1d6 electricity/level.
     value: >-
       <p>You generate an arc of lightning between two targets. The lightning
       deals 1d6 points of electricity damage per caster level (maximum 15d6) to

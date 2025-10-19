@@ -30,6 +30,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Allow those with affinity to negative energy to gain healing from positive
+      energy.
     value: >-
       <p>When cast on a creature with negative energy affinity, the target is
       able to convert channeled positive energy into temporary hit points. When

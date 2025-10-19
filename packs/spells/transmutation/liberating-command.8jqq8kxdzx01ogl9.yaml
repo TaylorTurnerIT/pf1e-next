@@ -27,6 +27,9 @@ system:
   components:
     verbal: true
   description:
+    summary: >-
+      Target makes an Escape Artist check as an immediate action and gains a
+      bonus on it.
     value: >-
       <p>If the target is bound, grappled, or otherwise restrained, he may make
       an Escape Artist check to escape as an immediate action. He gains a

@@ -26,6 +26,7 @@ system:
     material: true
     verbal: true
   description:
+    summary: Object shines like a torch.
     value: >-
       <p>This spell causes a touched object to glow like a torch, shedding
       normal light in a 20-foot radius from the point touched, and increasing

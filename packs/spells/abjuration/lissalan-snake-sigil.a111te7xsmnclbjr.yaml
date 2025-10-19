@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As sepia snake sigil, except using the Thassilonian schools of magic.
     value: >-
       <p>There are seven variants of this spell, one for each of the
       Thassilonian schools of magic. Each functions like

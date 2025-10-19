@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Dispel light and revert lycanthropes.
     value: >-
       <p>You conjure a tremendous area of shadow to obscure moonlight within the
       area, creating something akin to a lunar eclipse. The light level is

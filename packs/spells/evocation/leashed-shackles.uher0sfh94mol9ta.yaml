@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Target is restricted to a specific location.
     value: >-
       <p>You create shackles of force that attach to the target's limbs. You
       designate an object or location within 30 feet of the target for the

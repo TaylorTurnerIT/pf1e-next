@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You can see invisible creatures and objects within 30 feet of you.
     value: >-
       <p>This litany reveals the unseen to you. You can see invisible creatures
       and objects within 30 feet.  While subject to this spell, the target

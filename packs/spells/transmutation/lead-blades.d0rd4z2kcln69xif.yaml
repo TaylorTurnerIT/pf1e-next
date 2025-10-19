@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Melee weapons damage as if one size bigger.
     value: >-
       <p><i>Lead blades</i> increases the momentum and density of your melee
       weapons just as they strike a foe. All melee weapons you are carrying when

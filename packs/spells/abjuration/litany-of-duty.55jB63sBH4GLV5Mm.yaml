@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Reroll a failed save against an effect that would force you to take an
+      action against your will
     value: >-
       <p>You repeat a mantra or phrase that reminds you of your duty. You can
       immediately reroll a failed saving throw against a spell that would force

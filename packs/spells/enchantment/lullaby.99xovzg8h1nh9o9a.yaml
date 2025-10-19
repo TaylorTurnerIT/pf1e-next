@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Makes subject drowsy
     value: >-
       <p>Any creature within the area that fails a Will save becomes drowsy and
       inattentive, taking a -5 penalty on Perception checks and a -2 penalty on

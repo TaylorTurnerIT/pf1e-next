@@ -31,6 +31,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Increase the target’s size by one category, granting bonuses to Strength,
+      Con, natural armor, damage reduction, and more.
     value: >-
       <p>You call upon the primordial power of ancient megafauna to boost the
       size of your target. Because of its connection to living creatures of the

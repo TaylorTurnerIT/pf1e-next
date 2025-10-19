@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Increase your attacks of opportunity per round.
     value: >-
       <p>You create a glowing crimson line around the area. Against creatures in
       the area, you can attempt a number of additional attacks of opportunity

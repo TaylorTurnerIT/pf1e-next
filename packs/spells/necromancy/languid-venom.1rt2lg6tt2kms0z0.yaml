@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Delay a poison's onset and hide its presence.
     value: >-
       <p>You greatly extend the time it takes for the poison you touch to take
       effect, giving that poison an onset time up to 1 hour per caster level.

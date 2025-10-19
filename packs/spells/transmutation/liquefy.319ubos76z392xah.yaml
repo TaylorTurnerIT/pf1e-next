@@ -31,6 +31,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Transmute an object into a liquid version of itself.
     value: >-
       <p>The object you target becomes a liquid version of itself and drips or
       runs like a thin oil until it pools on any flat surface. If the item has

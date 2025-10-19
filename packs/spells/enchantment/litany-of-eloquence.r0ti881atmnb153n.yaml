@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Fascinates a single creature for 1 round.
     value: >-
       <p>Your litany is a fascinating diatribe of grace, causing your target to
       do nothing but listen. The target is fascinated. As usual, obvious danger

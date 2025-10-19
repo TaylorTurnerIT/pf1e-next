@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Protects creatures from sustained environmental effects.
     value: >-
       <p>You surround the touched creatures with a constant and moveable 1-inch
       shell of tolerable living conditions. This shell enables the subjects to

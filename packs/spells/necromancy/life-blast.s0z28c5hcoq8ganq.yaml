@@ -32,6 +32,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Drain life from local vegetation to launch a blast of positive energy
     value: >-
       <p>This spell must be cast in an area with vegetation or it has no effect.
       When you cast this spell, you draw the life force from the surrounding

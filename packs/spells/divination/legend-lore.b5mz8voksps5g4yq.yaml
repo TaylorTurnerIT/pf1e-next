@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Lets you learn tales about a person, place, or thing.
     value: >-
       <p><i>Legend lore</i> brings to your mind legends about an important
       person, place, or thing. If the person or thing is at hand, or if you are

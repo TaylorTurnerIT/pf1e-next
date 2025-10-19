@@ -28,6 +28,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Empowers bombs you throw with a ward that deals lightning damage each time
+      those damaged by the bomb move more than 5 feet.
     value: >-
       <p>Upon drinking an extract created with this formula, you make a
       significant change to your magical reserve that modifies the nature of all

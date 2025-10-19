@@ -30,6 +30,7 @@ system:
     divineFocus: 1
     verbal: true
   description:
+    summary: Ally gains the benefit of one judgment.
     value: >-
       <p>You create a conduit of divine knowledge and outrage between you and an
       ally. That ally gains the benefit of one of your active judgments (as do

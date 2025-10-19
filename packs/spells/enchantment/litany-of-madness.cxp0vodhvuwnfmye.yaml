@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: A single target is confused for at least 1 round.
     value: >-
       <p>This litany is a sermon of madness. The target is confused. At the
       start of each of its turns, it can make a Will saving throw against the

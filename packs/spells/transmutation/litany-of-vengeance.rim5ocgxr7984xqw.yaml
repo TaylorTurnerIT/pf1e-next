@@ -25,6 +25,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Allies attacking the target of the spell gain a +5 bonus on damage rolls
+      for 1 round.
     value: >-
       <p>This litany causes your enemy to feel the pain of blows more sharply.
       Anyone who hits the target with an attack gains a +5 sacred or profane

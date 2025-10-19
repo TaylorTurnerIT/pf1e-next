@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: You gain two additional attacks of opportunity for 1 round.
     value: >-
       <p>With this litany, you become more aware of your opponents. You can make
       two additional attacks of opportunity this round. Furthermore, you gain a

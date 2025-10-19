@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Tweak tiny variables in a creature’s immediate future.
     value: >-
       <p>You are able to tweak tiny variables affecting a creature's immediate
       future in order to grant the target a Bit of Luck at the right time. Roll

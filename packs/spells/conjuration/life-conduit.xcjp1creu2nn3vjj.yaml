@@ -26,6 +26,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      You are bound even tighter to your eidolon than normal, and may share hit
+      points with it through your life link ability.
     value: >-
       <p>You utilize <i>life conduit</i> to share hit points with your eidolon.
       While this spell is active, you can spend a swift action to transfer 1d6

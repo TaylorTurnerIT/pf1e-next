@@ -28,6 +28,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Indicates direction to known creature.
     value: >-
       <p>This spell functions like
       @UUID[Compendium.pf1.spells.Item.tcnirpnzjdaym1fd]{locate object}, except

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Compels the target to look only at you for the duration of the spell.
     value: >-
       <p>You compel the target to look at you and only you for the spell's
       duration or until the spell is discharged. While staring at you, the

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Oak becomes treant guardian.
     value: >-
       <p>This spell turns an oak tree into a protector or guardian. The spell
       can only be cast on a single tree at a time; while <i>liveoak</i> is in

@@ -33,6 +33,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Create a cackling lash of unholy lightning.
     value: >-
       <p>You create a crackling lash of unholy lightning that flickers and
       flashes in your hand like a whip, shifting color in response to your mood

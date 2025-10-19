@@ -26,6 +26,7 @@ system:
     divineFocus: 1
     somatic: true
   description:
+    summary: Ward yourself with positive energy so any attacking undead take damage.
     value: >-
       <p>You surround yourself with a positive energy field that damages undead
       opponents. Each time an undead creature damages you with a melee attack,

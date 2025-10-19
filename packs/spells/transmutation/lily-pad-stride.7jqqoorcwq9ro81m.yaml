@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Walk across water on moving lily pads.
     value: >-
       <p>Your every footstep creates aquatic plants capable of supporting your
       weight and that of any creature of your size or smaller that is following

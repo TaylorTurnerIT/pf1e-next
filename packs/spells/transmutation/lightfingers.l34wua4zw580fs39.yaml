@@ -24,6 +24,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Cause target to drop one small object, or perform a disarm or steal combat
+      maneuver.
     value: >-
       <p>A flutter of subtle, telekinetic force causes your target to drop a
       single nonmagical carried item weighing no more than 1 pound per caster

@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: As Aroden’s defending sword, but with multiple swords
     value: >-
       <p>This spell functions as
       @UUID[Compendium.pf1.spells.Item.naoflbqrlwzbupuv]{Aroden's defending

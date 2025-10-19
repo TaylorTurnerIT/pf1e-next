@@ -27,6 +27,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Share information with all targets of the spell in the blink of an eye.
     value: >-
       <p>This spell helps build community and ensure a shared vision for the
       future. When any of the affected creatures succeeds at a Knowledge check

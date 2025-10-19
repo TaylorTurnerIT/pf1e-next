@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Your arms lengthen, giving you extra reach.
     value: >-
       <p>Your arms temporarily grow in length, increasing your reach with those
       limbs by 5 feet.</p>

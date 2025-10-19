@@ -25,6 +25,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creates a soaring beacon of light.
     value: >-
       <p>You create a glorious beam of brilliant radiance that acts as a <i>+1
       holy lance</i> suitable for your size. You must have a free hand when

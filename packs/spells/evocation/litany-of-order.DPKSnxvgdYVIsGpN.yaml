@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Weaken chaotic creatures against the attacks of lawful creatures
     value: >-
       <p>By shouting a forceful litany of strictures, you make a chaotic
       creature more susceptible to the attacks of lawful creatures. If the

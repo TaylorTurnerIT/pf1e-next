@@ -29,6 +29,9 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: >-
+      Illuminate all undead creatures in the area and make them more vulnerable
+      to positive energy.
     value: >-
       <p>With this spell, you create shafts of blue light that illuminate all
       undead creatures in the area. Affected undead take a -20 penalty on all

@@ -29,6 +29,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Creature takes bleed damage from piercing and slashing weapons
     value: >-
       <p>Followers of Arazni have made use of this litany since her days as a
       crusader and herald. Each time the target creature takes piercing or

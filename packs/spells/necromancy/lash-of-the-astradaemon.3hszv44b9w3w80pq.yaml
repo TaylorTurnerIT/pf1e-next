@@ -26,6 +26,7 @@ system:
     somatic: true
     verbal: true
   description:
+    summary: Enhance your hands into fearsome claws that inflict negative levels.
     value: >-
       <p>You draw on the essence of astradaemons to cause one of your hands to
       elongate and sprout fearsome translucent claws that radiate a cold
