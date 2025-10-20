@@ -67,24 +67,46 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
       }
     }
 
-    /** @type {ActorPF} */
-    const actor = this.actor ?? game.user.character;
-    let speed = actor?.system.attributes?.speed?.land?.unhindered ?? 30;
+    const isArmor = this.subtype === "armor";
+    const isShield = this.subtype === "shield";
 
-    if (this.system.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
-      speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
-    else if (this.system.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
-      speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+    let speed;
+
+    if (isArmor) {
+      /** @type {ActorPF} */
+      const actor = this.actor ?? game.user.character;
+      speed = actor?.system.attributes?.speed?.land?.unhindered ?? 30;
+
+      if (this.system.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
+        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+      else if (this.system.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
+        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+    }
+
+    const isIdentified = !this.showUnidentifiedData;
+
+    let acBonus = armor.value ?? 0;
+    if (isIdentified) acBonus += armor.enh ?? 0;
 
     context.armor = {
-      bonus: (armor.value ?? 0) + (armor.enh ?? 0),
-      maxdex: armor.dex,
-      maxdexActive: Number.isNumeric(armor.dex),
+      bonus: acBonus,
+      maxDex: armor.dex,
+      maxDexActive: Number.isNumeric(armor.dex),
       acp: -Math.max(0, (armor.acp ?? 0) + (masterwork ? -1 : 0)),
       speed: pf1.utils.convertDistance(speed)[0],
-      asf: system.spellFailure ?? 0,
-      unit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
     };
+
+    context.asf = system.spellFailure ?? 0;
+
+    context.isArmor = isArmor;
+    context.isShield = isShield;
+    context.isArmorLike = isArmor || isShield;
+    context.unit = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+
+    // Clear armor data if nothing was added
+    if (!context.armor.bonus && !context.armor.maxDexActive && !context.armor.acp && !context.isArmorLike) {
+      delete context.armor;
+    }
 
     return context;
   }
