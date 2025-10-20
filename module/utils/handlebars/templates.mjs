@@ -88,7 +88,7 @@ const templatePaths = /** @type {const} */ ([
   // Item description headers
   "systems/pf1/templates/items/headers/spell-header.hbs",
   "systems/pf1/templates/items/headers/attack-header.hbs",
-  "systems/pf1/templates/items/headers/armor-header.hbs",
+  "systems/pf1/templates/items/headers/equipment-header.hbs",
   "systems/pf1/templates/items/headers/effect-header.hbs",
   "systems/pf1/templates/items/headers/implant-header.hbs",
   "systems/pf1/templates/items/headers/template-header.hbs",

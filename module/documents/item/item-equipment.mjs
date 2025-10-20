@@ -108,6 +108,17 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
       delete context.armor;
     }
 
+    if (isIdentified && this.system.cl > 0) {
+      const school = this.system.school || this.defaultSchool;
+      const strength = this.auraStrength;
+      context.aura = {
+        cl: this.system.cl,
+        school: pf1.config.spellSchools[school] || school,
+        strength,
+        label: pf1.config.auraStrengths[strength],
+      };
+    }
+
     return context;
   }
 
@@ -124,7 +135,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     isolated = false,
   } = {}) {
     const headerContent = header
-      ? renderCachedTemplate("systems/pf1/templates/items/headers/armor-header.hbs", {
+      ? renderCachedTemplate("systems/pf1/templates/items/headers/equipment-header.hbs", {
           ...data,
           ...(await this.getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,

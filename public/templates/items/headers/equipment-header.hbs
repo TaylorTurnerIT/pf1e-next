@@ -1,4 +1,14 @@
 <header class="statistics">
+  {{#with aura}}
+  <div class="aura">
+    <label>{{localize "PF1.Aura.Single"}}</label>
+    <span class="strength">{{label}}</span>
+    <span class="school">{{school}}</span>
+    <label>{{localize "PF1.CasterLevelAbbr"}}</label>
+    <span class="cl">{{cl}}</span>
+  </div>
+  {{/with}}
+
   {{#with armor}}
   <div class="armor">
     <div class="armor-bonus detail"><label>{{localize "PF1.ArmorBonus"}}</label> <span class="value">{{numberFormat bonus sign=true}}</span></div>
