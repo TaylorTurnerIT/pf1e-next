@@ -31,6 +31,10 @@ system:
     - swm
     - umd
   description:
+    summary: >-
+      The magus blends both the mage’s arts and the warrior’s arms with
+      devastating results, slicing apart foes and blasting them with eldritch
+      flames.
     value: >-
       <p>There are those who spend their lives poring over ancient tomes and
       texts, unlocking the power of magic, and there are those who spend their

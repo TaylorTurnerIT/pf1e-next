@@ -28,6 +28,9 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Whether riding on the wind as a falcon or hiding in some fetid bog waiting
+      to strike, the shifter is a true master of the wild.
     value: >-
       <p>Whether riding on the wind as a falcon or hiding in some fetid bog
       waiting to strike, the shifter is a true master of the wild. Both a

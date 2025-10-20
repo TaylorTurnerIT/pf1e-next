@@ -48,6 +48,9 @@ system:
     - ste
     - umd
   description:
+    summary: >-
+      The bard uses skill and spell alike to bolster his allies, confound his
+      enemies, and build upon his fame.
     value: >-
       <p>Untold wonders and secrets exist for those skillful enough to discover
       them. Through cleverness, talent, and magic, these cunning few unravel the

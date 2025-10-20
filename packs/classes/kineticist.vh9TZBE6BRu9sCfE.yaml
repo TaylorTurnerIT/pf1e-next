@@ -20,6 +20,11 @@ system:
     - ste
     - umd
   description:
+    summary: >-
+      With a connection to the elements, a kineticist can bring forth energy in
+      the form of kinetic blasts. Instead of casting psychic spells, the
+      kineticist uses unique psychic spell-like abilities called wild talents to
+      manipulate elemental energy and matter.
     value: >-
       <p>Kineticists are living channels for elemental matter and energy,
       manipulating the world around them by drawing upon inner reserves from

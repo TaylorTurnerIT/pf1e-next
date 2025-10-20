@@ -39,6 +39,12 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      Attuned to the spirits of the dead, a spiritualist forms a bond with a
+      phantom – a returned spirit that has unfinished business but did not
+      become undead. This spectral ally can alternate between forms, emerging
+      from the safety of the spiritualist’s mind to take on an incorporeal form
+      or an ectoplasmic body.
     value: >-
       <p>Becoming a spiritualist is not a calling—it’s a phenomenon.</p><p>When
       a creature dies, its spirit flees its body and begins the next stage of

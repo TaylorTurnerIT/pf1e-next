@@ -25,6 +25,9 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      The barbarian is a brutal berserker from beyond the edge of civilized
+      lands.
     value: >-
       <p>For some heroes, the rage that lives within them can’t be contained.
       Whether this fury is a product of heritage or of nature, these adventurers

@@ -34,6 +34,9 @@ system:
     - sen
     - spl
   description:
+    summary: >-
+      The paladin is the knight in shining armor, a devoted follower of law and
+      good.
     value: >-
       <p>Through a select, worthy few shines the power of the divine. Called
       paladins, these noble souls dedicate their swords and lives to the battle

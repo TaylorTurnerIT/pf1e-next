@@ -37,6 +37,11 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Combining the natural skills and animal mastery of the druid and the
+      ranger, the hunter teams up with a devoted animal ally to confront the
+      enemies of the wilds. Players who want an animal companion to be their
+      character’s focus should consider this class.
     value: >-
       <p>Hunters are warriors of the wilds that have forged close bonds with
       trusted animal companions. They focus their tactics on fighting alongside

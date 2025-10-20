@@ -32,6 +32,11 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Blending the wrath of the barbarian with the innate magic of the sorcerer,
+      the bloodrager taps into his rage to create brutal magical effects.
+      Players who enjoy eldritch savagery and want their magic to support them
+      in combat should consider this class.
     value: >-
       <p>While many ferocious combatants can tap into a deep reservoir of buried
       rage, bloodragers have an intrinsic power that seethes within. Like

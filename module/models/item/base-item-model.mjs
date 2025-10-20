@@ -24,6 +24,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         {
           value: new fields.HTMLField({ ...optionalString }),
           instructions: new fields.HTMLField({ ...optionalString }),
+          summary: new fields.StringField({ ...optionalString }),
         },
         { ...optionalObject }
       ),

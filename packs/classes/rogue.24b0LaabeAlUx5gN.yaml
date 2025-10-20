@@ -33,6 +33,9 @@ system:
     - swm
     - umd
   description:
+    summary: >-
+      The rogue is a thief and a scout, an opportunist capable of delivering
+      brutal strikes against unwary foes.
     value: >-
       <p>Life is an endless adventure for those who live by their wits. Ever
       just one step ahead of danger, rogues bank on their cunning, skill, and

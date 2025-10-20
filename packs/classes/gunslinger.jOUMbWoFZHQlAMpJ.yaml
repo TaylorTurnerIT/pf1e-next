@@ -27,6 +27,9 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      A rare warrior who forgoes blades and bows in favor of the mysterious art
+      of black powder.
     value: >-
       <p>For a renegade few, battle sounds different than it does for the
       typical fighter. The clash of steel and the sizzle of spell energy are

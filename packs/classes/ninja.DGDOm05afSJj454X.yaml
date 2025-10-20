@@ -33,6 +33,10 @@ system:
     - swm
     - umd
   description:
+    summary: >-
+      The ninja is an alternate class version of the rogue, one whose mystical
+      powers augment keenly honed reflexes to make the ninja a deadly spy and
+      assassin.
     value: >-
       <p>When the wealthy and the powerful need an enemy eliminated quietly and
       without fail, they call upon the ninja. When a general needs to sabotage

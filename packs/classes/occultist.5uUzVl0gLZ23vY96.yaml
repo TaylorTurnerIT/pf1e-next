@@ -39,6 +39,10 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      To make use of his powers, an occultist channels psychic energy into a
+      varied collection of antiques and mementos with storied pasts. Every type
+      of implement allows him to use a different school of magic.
     value: >-
       <p>The occultist focuses on the world around him, grounded in the powers
       that flow throughout his environment. He studies the magic that infuses

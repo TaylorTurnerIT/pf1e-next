@@ -41,6 +41,10 @@ system:
     - ste
     - umd
   description:
+    summary: >-
+      A mesmerist’s piercing stare lets him insinuate himself into other
+      people’s minds. A master of enchantment and illusion, the mesmerist
+      controls and influences the behavior of others.
     value: >-
       <p>Experts at charm and deceit, mesmerists compel others to heed their
       words and bend to their will. Psychic powers, primarily those of

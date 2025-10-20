@@ -25,6 +25,10 @@ system:
     - sen
     - swm
   description:
+    summary: >-
+      Mounted upon his mighty steed, the cavalier is a brave warrior, using his
+      wit, charm, and strength at arms to rally his companions and achieve his
+      goals.
     value: >-
       <p>While many warriors strive to perfect their art, spending all of their
       time honing their skill at martial arms, others spend as much effort

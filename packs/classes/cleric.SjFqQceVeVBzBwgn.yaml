@@ -32,6 +32,9 @@ system:
     - sen
     - spl
   description:
+    summary: >-
+      A devout follower of a deity, the cleric can heal wounds, raise the dead,
+      and call down the wrath of the gods.
     value: >-
       <p>In faith and the miracles of the divine, many find a greater purpose.
       Called to serve powers beyond most mortal understanding, all priests

@@ -36,6 +36,10 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      By contacting spirits in places of power, the medium allows the
+      personalities of legendary heroes to overcome his own, vastly changing his
+      abilities and spells. He holds seances to benefit himself and his allies.
     value: >-
       <p>Mediums channel spirits into themselves, using their own bodies as
       vessels for astral entities spawned from myths and legends. A medium

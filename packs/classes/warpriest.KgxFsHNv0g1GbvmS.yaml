@@ -36,6 +36,10 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Adding a fighter’s physical might to the force of a cleric’s convictions,
+      the warpriest strikes against enemies of his faith. Players who want to
+      play a battle-hardened divine champion should consider this class.
     value: >-
       <p>Capable of calling upon the power of the gods in the form of blessings
       and spells, warpriests blend divine magic with martial skill. They are

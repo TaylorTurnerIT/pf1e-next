@@ -28,6 +28,10 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      Lurking on the fringe of civilization, the witch makes a powerful
+      connection with a patron that grants her strange and mysterious powers
+      through a special familiar.
     value: >-
       <p>Some gain power through study, some through devotion, others through
       blood, but the witch gains power from her communion with the unknown.

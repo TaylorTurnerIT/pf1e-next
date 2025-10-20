@@ -26,6 +26,9 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Brave and stalwart, the fighter is a master of all manner of arms and
+      armor.
     value: >-
       <p><strong>Role</strong>: Fighters excel at combat—defeating their
       enemies, controlling the flow of battle, and surviving such sorties

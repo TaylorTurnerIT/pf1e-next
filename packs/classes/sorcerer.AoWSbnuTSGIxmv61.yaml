@@ -26,6 +26,9 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      The spellcasting sorcerer is born with aninnate knack for magic and has
+      strange, eldritch powers.
     value: >-
       <p>Scions of innately magical bloodlines, the chosen of deities, the spawn
       of monsters, pawns of fate and destiny, or simply flukes of fickle magic,

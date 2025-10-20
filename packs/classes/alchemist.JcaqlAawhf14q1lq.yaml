@@ -32,6 +32,9 @@ system:
     - sur
     - umd
   description:
+    summary: >-
+      The alchemist is the master of alchemy, using extracts to grant him great
+      power, mutagens to enhance his form, and bombs to destroy his enemies.
     value: >-
       <p>Whether secreted away in a smoky basement laboratory or gleefully
       experimenting in a well-respected school of magic, the alchemist is often

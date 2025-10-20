@@ -35,6 +35,9 @@ system:
     - spl
     - ste
   description:
+    summary: >-
+      Although it is a rare occurrence, paladins do sometimes stray from the
+      path of righteousness.
     value: >-
       <p>Although it is a rare occurrence, paladins do sometimes stray from the
       path of righteousness. Most of these wayward holy warriors seek out

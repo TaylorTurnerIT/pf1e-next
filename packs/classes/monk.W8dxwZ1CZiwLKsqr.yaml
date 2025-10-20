@@ -25,6 +25,9 @@ system:
     - ste
     - swm
   description:
+    summary: >-
+      A student of martial arts, the monk trains his body to be his greatest
+      weapon and defense.
     value: >-
       <p>For the truly exemplary, martial skill transcends the battlefield—it is
       a lifestyle, a doctrine, a state of mind. These warrior-artists search out

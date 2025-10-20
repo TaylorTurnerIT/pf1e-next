@@ -25,6 +25,9 @@ system:
     - ste
     - swm
   description:
+    summary: >-
+      A student of martial arts, the monk trains his body to be his greatest
+      weapon and defense.
     value: >-
       <p>Physical and mental perfection — that is the life goal of every monk.
       For these skilled warriors, martial prowess and mental clarity are one and

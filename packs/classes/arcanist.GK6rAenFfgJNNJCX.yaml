@@ -34,6 +34,10 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      A melding of sorcerer and wizard, the arcanist is an arcane tinkerer and
+      spell-twister, reshaping magic to her whims. Players who like options and
+      variety in their spellcasting should consider this class.
     value: >-
       <p>Some spellcasters seek the secrets of magic, pursuing the power to make
       the impossible possible. Others are born with magic in their blood,

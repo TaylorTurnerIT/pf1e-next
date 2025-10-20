@@ -30,6 +30,9 @@ system:
     - sen
     - spl
   description:
+    summary: >-
+      Drawing upon divine mysteries, the oracle channels divine power through
+      her body and soul, but at a terrible price.
     value: >-
       <p>Although the gods work through many agents, perhaps none is more
       mysterious than the oracle. These divine vessels are granted power without

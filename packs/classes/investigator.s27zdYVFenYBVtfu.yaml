@@ -49,6 +49,11 @@ system:
     - ste
     - umd
   description:
+    summary: >-
+      Mixing the alchemist’s arcane insight with the shrewdness of a rogue, the
+      investigator uses his knowledge and a wide range of talents to overcome
+      any conundrum. Players who enjoy clever characters who are always prepared
+      should consider this class.
     value: >-
       <p>Whether on the trail of a fugitive, a long-lost treasure trove, or a
       criminal mastermind, investigators are motivated by an intense curiosity

@@ -37,6 +37,10 @@ system:
     - spl
     - umd
   description:
+    summary: >-
+      Bonded to a mysterious creature called an eidolon, the summoner focuses
+      his power on strengthing that connection and enhancing his strange,
+      otherworldy companion.
     value: >-
       <p>There are those who take a different path when pursuing the arcane
       arts, reaching across the boundaries of the world to the far-flung planes

@@ -37,6 +37,9 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      A tracker and hunter, the ranger is a creature of the wild and of tracking
+      down his favored foes.
     value: >-
       <p>For those who relish the thrill of the hunt, there are only predators
       and prey. Be they scouts, trackers, or bounty hunters, rangers share much

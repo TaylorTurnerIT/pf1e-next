@@ -15,4 +15,14 @@ export class ClassBrowser extends CompendiumBrowser {
     filters.common.SourceFilter,
     filters.common.TagFilter,
   ];
+
+  /** @override */
+  static _prepareIndexing() {
+    super._prepareIndexing();
+
+    const summaryPath = "system.description.summary";
+    if (!CONFIG.Item.compendiumIndexFields.includes(summaryPath)) {
+      CONFIG.Item.compendiumIndexFields.push(summaryPath);
+    }
+  }
 }

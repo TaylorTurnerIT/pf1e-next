@@ -33,6 +33,9 @@ system:
     - pro
     - spl
   description:
+    summary: >-
+      The wizard masters magic through constant study that gives him incredible
+      magical power.
     value: >-
       <p>Beyond the veil of the mundane hide the secrets of absolute power. The
       works of beings beyond mortals, the legends of realms where gods and

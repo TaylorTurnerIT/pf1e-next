@@ -33,6 +33,9 @@ system:
     - swm
     - umd
   description:
+    summary: >-
+      The rogue is a thief and a scout, an opportunist capable of delivering
+      brutal strikes against unwary foes.
     value: >-
       <p>Thief, sneak, charmer, diplomat—all of these and more describe the
       rogue. When not skulking in the shadows, disarming traps, and stealing

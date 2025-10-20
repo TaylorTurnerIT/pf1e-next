@@ -26,6 +26,11 @@ system:
     - sen
     - swm
   description:
+    summary: >-
+      Unifying two of the game’s greatest pugilists, the fighter and the monk,
+      the brawler forgoes mysticism and spiritual training to focus on raw
+      physical mastery. Players who want to take on their opponents in fierce
+      hand-to-hand combat should consider this class.
     value: >-
       <p>Deadly even with nothing in her hands, a brawler eschews using the
       fighter’s heavy armor and the monk’s mysticism, focusing instead on

@@ -31,6 +31,10 @@ system:
     - sur
     - swm
   description:
+    summary: >-
+      Deft stalkers of the most dangerous prey, slayers merge the ranger’s
+      combat training with the rogue’s crippling attacks. Players who seek to
+      deal death from the shadows should consider this class.
     value: >-
       <p>Skilled at tracking down targets, slayers are consummate hunters,
       living for the chase and the deadly stroke that brings it to a close.

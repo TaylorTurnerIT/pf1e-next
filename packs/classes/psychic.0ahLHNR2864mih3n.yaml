@@ -37,6 +37,11 @@ system:
     - sen
     - spl
   description:
+    summary: >-
+      With her incredibly potent mind, the psychic can cast spells that are more
+      powerful than those of members of any other occult class. She accesses
+      these spells through a specific discipline, and can bend and amplify
+      psychic spells as she casts them.
     value: >-
       <p>Within the mind of any sentient being lies power to rival that of the
       greatest magical artifact or holy site. By accessing these staggering

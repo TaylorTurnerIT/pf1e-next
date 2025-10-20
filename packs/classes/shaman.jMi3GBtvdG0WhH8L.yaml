@@ -32,6 +32,10 @@ system:
     - spl
     - sur
   description:
+    summary: >-
+      The occult mysteries of the oracle and witch combine in the shaman, an
+      enigmatic spirit-speaker who calls upon powers from beyond. Players who
+      seek new routes to eerie divine powers should consider this class.
     value: >-
       <p>While some heroes speak to gods or consort with otherworldly muses,
       shamans commune with the spirits of the world and the energies that exist

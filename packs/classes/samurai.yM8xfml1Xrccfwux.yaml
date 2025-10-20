@@ -25,6 +25,10 @@ system:
     - sen
     - swm
   description:
+    summary: >-
+      The samurai is an alternate class version of the cavalier, a disciplined
+      warrior whose skill is matched only by his impeccable sense of honor and
+      ironhard resolve.
     value: >-
       <p>Few warriors are more dedicated to honor and the code of the warrior
       than the samurai. Trained from an early age in the art of war and sworn to

@@ -29,6 +29,11 @@ system:
     - slt
     - swm
   description:
+    summary: >-
+      Bringing together the martial mastery of the fighter and the style of the
+      gunslinger, the swashbuckler uses fast weapons and bewildering melee
+      skills to lay her opponents low. Players who enjoy quick, daring
+      combatants should consider this class.
     value: >-
       <p>Whereas many warriors brave battle encased in suits of armor and
       wielding large and powerful weapons, swashbucklers rely on speed, agility,
