@@ -1787,7 +1787,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const { for: subject, wheelStep, min, max } = target.dataset;
     if (!wheelStep || !subject) return;
 
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
     const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
 
@@ -1828,7 +1828,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const updateTarget = target.dataset.for;
     delete this.#PENDING.leave[updateTarget];
 
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
 
     const value = parseInt(isInput ? target.value : target.textContent);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
@@ -2040,7 +2040,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     /** @type {pf1.components.ItemAction} */
     const action = this.item.actions.get(id);
 
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
     let value;
     if (isInput) value = target.value;
     else value = target.textContent;

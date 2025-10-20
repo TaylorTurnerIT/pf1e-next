@@ -1362,7 +1362,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const { for: subject, wheelStep, min, max } = target.dataset;
     if (!wheelStep || !subject) return;
 
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
     const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
 
@@ -1403,7 +1403,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const updateTarget = target.dataset.for;
     delete this.#PENDING.leave[updateTarget];
 
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
 
     const value = parseInt(isInput ? target.value : target.textContent);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
@@ -2885,7 +2885,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @throws {Error}
    */
   _commitSpanTextInputValue(event, target, newValue) {
-    const isInput = target.tagName === "INPUT";
+    const isInput = target instanceof HTMLInputElement;
 
     let value,
       str = target.value;

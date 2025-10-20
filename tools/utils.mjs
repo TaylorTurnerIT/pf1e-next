@@ -134,10 +134,10 @@ export function unsetProperty(obj, path, recursive = true) {
  * @returns {boolean} Whether the object is empty
  */
 export function isEmpty(object) {
+  if (object === undefined || object === null) return true;
   if (Array.isArray(object)) return object.length === 0;
-  else if (object instanceof Object) return Object.keys(object).length === 0;
-  else if (object === undefined || object === null) return true;
-  else return false;
+  if (typeof object === "object") return Object.keys(object).length === 0;
+  return false;
 }
 
 /**
@@ -148,9 +148,10 @@ export function isEmpty(object) {
  * @returns {boolean} - Has content
  */
 export function isDefined(value) {
+  if (value === undefined || value === null) return false;
   if (Array.isArray(value)) return value.length > 0;
-  else if (value instanceof Object) return Object.keys(value).length > 0;
-  else return !!value;
+  if (typeof value === "object") return Object.keys(value).length > 0;
+  return !!value;
 }
 
 /**
@@ -175,8 +176,18 @@ export function diffObject(original, other) {
     // If the two objects are identical, return false
     if (original === other) return [false, null];
 
+    // One is undefined
+    if (original === undefined || other === undefined) {
+      return [true, null];
+    }
+
+    // One is null
+    if (original === null || other === null) {
+      return [true, null];
+    }
+
     // If either object is not an object, compare the values directly
-    if (!(original instanceof Object) || !(other instanceof Object)) {
+    if (typeof original !== "object" || typeof other !== "object") {
       return [original !== other, other];
     }
 
@@ -210,7 +221,7 @@ export function diffObject(original, other) {
   }
 
   // Ensure both objects are objects
-  if (!(original instanceof Object) || !(other instanceof Object)) {
+  if (typeof original !== "object" || typeof other !== "object") {
     throw new TypeError("Both arguments must be objects");
   }
 

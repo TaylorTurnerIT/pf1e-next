@@ -684,8 +684,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     // Store caret position for search input
     if (state.focus) {
-      const focus = priorElement.querySelector(":focus");
-      if (focus?.tagName === "INPUT" && focus.type === "search") {
+      /** @type {HTMLElement} */
+      const focus = document.activeElement;
+      if (focus instanceof HTMLInputElement && focus.type === "search") {
         state.focusRange = [focus.selectionStart, focus.selectionEnd];
       }
     }
@@ -704,7 +705,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // Restore caret position for search input
     if (state.focus && state.focusRange?.length == 2) {
       const newFocus = newElement.querySelector(state.focus);
-      if (newFocus?.tagName === "INPUT" && newFocus.type === "search") {
+      if (newFocus instanceof HTMLInputElement && newFocus.type === "search") {
         const [start, end] = state.focusRange;
         newFocus.setSelectionRange(start, end);
       }

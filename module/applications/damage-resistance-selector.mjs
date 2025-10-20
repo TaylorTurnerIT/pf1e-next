@@ -123,22 +123,35 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
   /* -------------------------------------------- */
 
-  /**
-   * @inheritdoc
-   */
+  /** @override */
   _preSyncPartState(partId, newElement, priorElement, state) {
     super._preSyncPartState(partId, newElement, priorElement, state);
 
     // Preserve cursor position if valid input is focused
-    if (partId === "form") {
-      // Focused input selector
-      const focus = priorElement.querySelector("input:focus");
-      if (focus?.name) state.cursorInput = `${focus.tagName}[name="${focus.name}"]`;
+    if (partId !== "form") return;
 
-      if (state.cursorInput) {
-        // Caret position within the focused field
-        state.cursorPos = focus.selectionStart;
-      }
+    if (!state.focus) return;
+
+    // Focused input selector
+    const focus = document.activeElement;
+    if (focus instanceof HTMLInputElement && focus.name) {
+      state.cursorInput = `${focus.tagName}[name="${focus.name}"]`;
+
+      // Caret position within the focused field
+      state.cursorPos = focus.selectionStart;
+    }
+  }
+
+  /** @override */
+  _syncPartState(partId, newElement, priorElement, state) {
+    super._syncPartState(partId, newElement, priorElement, state);
+
+    if (partId !== "form") return;
+
+    // Restore cursor position if we have it saved
+    if (state.cursorInput) {
+      const input = newElement.querySelector(state.cursorInput);
+      input?.setSelectionRange(state.cursorPos, state.cursorPos);
     }
   }
 
@@ -164,23 +177,6 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     return rv;
-  }
-
-  /**
-   * @inheritDoc
-   */
-  _syncPartState(partId, newElement, priorElement, state) {
-    super._syncPartState(partId, newElement, priorElement, state);
-
-    // Restore cursor position if we have it saved
-    if (partId === "form" && state.cursorInput) {
-      const input = newElement.querySelector(state.cursorInput);
-
-      if (input) {
-        input.setSelectionRange(state.cursorPos, state.cursorPos);
-        input.focus();
-      }
-    }
   }
 
   /* -------------------------------------------- */

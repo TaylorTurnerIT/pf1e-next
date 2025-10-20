@@ -437,7 +437,7 @@ export class ItemActionSheet extends FormApplication {
   _onClick(event, target) {
     // <input> handle
 
-    if (target.tagName === "INPUT") {
+    if (target instanceof HTMLInputElement) {
       // Select the whole text on click
       if (target.classList.contains("select-on-click")) {
         target.select();

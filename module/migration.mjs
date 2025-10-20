@@ -1797,7 +1797,7 @@ function _migrateItemArrayTypes(ent, updateData) {
   // {0: "foo", 1: "faa"} to ["foo", "faa"]
   const contextNotes = ent.system.contextNotes;
   if (contextNotes != null && !Array.isArray(contextNotes)) {
-    if (contextNotes instanceof Object) updateData["system.contextNotes"] = Object.values(contextNotes);
+    if (typeof contextNotes === "object") updateData["system.contextNotes"] = Object.values(contextNotes);
     else updateData["system.contextNotes"] = [];
   }
 }

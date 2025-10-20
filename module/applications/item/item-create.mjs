@@ -258,7 +258,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     super._onChangeForm(formConfig, event);
 
     // HACK: Don't re-render on input changes, we have no reactive elements for them.
-    if (event.target.tagName === "INPUT") return;
+    if (event.target instanceof HTMLInputElement) return;
 
     this.render({ parts: ["form"] });
   }
