@@ -67,7 +67,10 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
       }
     }
 
-    let speed = 30;
+    /** @type {ActorPF} */
+    const actor = this.actor ?? game.user.character;
+    let speed = actor?.system.attributes?.speed?.land?.unhindered ?? 30;
+
     if (this.system.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
       speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
     else if (this.system.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
