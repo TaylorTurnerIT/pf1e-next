@@ -88,12 +88,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /** @override */
   static migrateData(source) {
-    // Context notes
-    // @since ???
-    if (source.contextNotes && !Array.isArray(source.contextNotes) && typeof source.contextNotes === "object") {
-      source.contextNotes = Object.values(source.contextNotes);
-    }
-
     // Flags
     // @since ???
     if (source.flags) {

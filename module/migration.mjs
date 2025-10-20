@@ -1787,12 +1787,14 @@ function _migrateActorHPAbility(ent, updateData) {
   }
 }
 
+// @since 0.77.9
 function _migrateItemArrayTypes(ent, updateData) {
   const conditionals = ent.system.conditionals;
   if (conditionals != null && !Array.isArray(conditionals)) {
     updateData["system.conditionals"] = [];
   }
 
+  // {0: "foo", 1: "faa"} to ["foo", "faa"]
   const contextNotes = ent.system.contextNotes;
   if (contextNotes != null && !Array.isArray(contextNotes)) {
     if (contextNotes instanceof Object) updateData["system.contextNotes"] = Object.values(contextNotes);
