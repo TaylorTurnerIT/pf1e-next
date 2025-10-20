@@ -21,6 +21,12 @@
     {{/if}}
   </div>
 
+  {{#if @root.labels.isSiege}}
+  <div class="siege">
+    <div class="category detail"><label>{{localize "PF1.Category"}}</label> <span class="value">{{@root.labels.childType}}{{#if @root.labels.size}} ({{@root.labels.size}}){{/if}}</span></div>
+  </div>
+  {{/if}}
+
   {{#if ammo.enabled}}
   <div class="ammo">
     {{#if ammo.misfire}}

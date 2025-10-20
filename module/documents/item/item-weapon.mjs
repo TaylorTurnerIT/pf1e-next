@@ -98,6 +98,10 @@ export class ItemWeaponPF extends ItemPhysicalPF {
       labels.weaponSpecials = pf1.utils.i18n.join(specials);
     }
 
+    // Add siege flag and size
+    labels.isSiege = this.system.subType === "siege";
+    labels.size = pf1.config.actorSizes[this.system.size];
+
     return labels;
   }
 
