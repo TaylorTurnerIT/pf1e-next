@@ -1,5 +1,6 @@
 {{#each entries}}
-<li class="directory-item draggable {{#if __hidden}}hidden{{/if}}" data-uuid="{{uuid}}">
+<li class="directory-item draggable {{#if __hidden}}hidden{{/if}}" data-uuid="{{uuid}}"
+  {{#if system.description.summary}}data-tooltip-text="{{system.description.summary}}"{{/if}}>
   <img class="profile" src="{{img}}" loading="lazy">
   <div class="entry-details">
     <h4 class="entry-name"><a>{{name}}</a></h4>
@@ -7,11 +8,11 @@
       <i class="fa-solid {{__packTypeIcon}}" data-tooltip aria-label="{{__packTypeLabel}}"></i>
       {{localize __packLabel}}
     </span>
+    {{#if system.description.summary}}
+    <p class="entry-summary">
+      {{system.description.summary}}
+    </p>
+    {{/if}}
   </div>
-  {{#if system.description.summary}}
-  <p class="entry-summary">
-    {{system.description.summary}}
-  </p>
-  {{/if}}
 </li>
 {{/each}}
