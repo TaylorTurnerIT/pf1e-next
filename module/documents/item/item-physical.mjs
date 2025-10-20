@@ -516,6 +516,11 @@ export class ItemPhysicalPF extends ItemPF {
     if (itemData.identified === true) labels.identified = checkYes;
     else labels.identified = checkNo;
 
+    // Remove activation with no actions
+    if (this.actions.size === 0) {
+      delete labels.activation;
+    }
+
     return labels;
   }
 
