@@ -13,7 +13,6 @@ if (import.meta.env.DEV) {
 import "@root/hmr.mjs";
 import "@root/patch-core.mjs";
 import "@root/compendium-directory.mjs";
-import "@root/chatlog.mjs";
 
 // Import Modules
 import { moduleToObject } from "@root/utils/internal.mjs";
