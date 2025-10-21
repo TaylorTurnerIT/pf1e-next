@@ -36,6 +36,7 @@ const PACKAGE_TYPE = "system";
 
 if (process.argv[1] === __filename) {
   yargs(hideBin(process.argv))
+    .strict()
     .demandCommand(1, 1)
     .command({
       command: "dist",
