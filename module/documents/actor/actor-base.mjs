@@ -687,8 +687,7 @@ export class ActorBasePF extends Actor {
 
     // TODO: When disabling, consider if the condition is granted by something else and thus don't touch it here?
     const condition = pf1.registry.conditions.get(statusId);
-    // TODO: Move condition handling API from ActorPF to ActorBasePF
-    if (condition && this.setCondition) {
+    if (condition) {
       let aeData = active;
       const isActive = this.statuses.has(statusId); // Get current state
       if (overlay && !isActive) aeData = { flags: { core: { overlay: true } } };
