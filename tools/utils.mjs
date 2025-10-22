@@ -178,12 +178,12 @@ export function diffObject(original, other) {
 
     // One is undefined
     if (original === undefined || other === undefined) {
-      return [true, null];
+      return [true, other];
     }
 
     // One is null
     if (original === null || other === null) {
-      return [true, null];
+      return [true, other];
     }
 
     // If either object is not an object, compare the values directly
