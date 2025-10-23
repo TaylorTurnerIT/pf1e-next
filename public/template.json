@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["equipment", "spell", "feat", "buff", "attack", "container"],
+    "types": ["equipment", "spell", "feat", "attack", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -902,30 +902,6 @@
           "addon": []
         }
       }
-    },
-    "buff": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "traits",
-        "action",
-        "resource",
-        "links",
-        "tagged",
-        "flags",
-        "scriptCalls"
-      ],
-      "subType": "temp",
-      "active": false,
-      "level": 0,
-      "duration": {
-        "value": null,
-        "units": "",
-        "end": ""
-      },
-      "conditions": [],
-      "hideFromToken": false
     },
     "equipment": {
       "templates": [

@@ -341,6 +341,14 @@
           "description.instructions",
           "contextNotes.*.text"
         ]
+      },
+      "buff": {
+        "htmlFields": [
+          "description.value",
+          "description.unidentified",
+          "description.instructions",
+          "contextNotes.*.text"
+        ]
       }
     },
     "ActiveEffect": {
