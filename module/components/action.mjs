@@ -2419,9 +2419,16 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     if (source.damage) {
-      if (source.damage.parts?.length == 0) delete source.damage.parts;
-      if (source.damage.critParts?.length == 0) delete source.damage.critParts;
-      if (source.damage.nonCritParts?.length == 0) delete source.damage.nonCritParts;
+      for (const partId of ["parts", "critParts", "nonCritParts"]) {
+        if (source.damage[partId]?.length) {
+          for (const part of source.damage[partId]) {
+            pf1.models.action.DamagePartModel.pruneData(part);
+          }
+        } else {
+          delete source.damage[partId];
+        }
+      }
+
       if (Object.keys(source.damage).length == 0) delete source.damage;
     }
 

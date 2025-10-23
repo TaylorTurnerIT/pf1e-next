@@ -7,6 +7,20 @@ export function actions() {
   };
 }
 
+export function notes() {
+  // TODO: Convert to notes.effect and notes.footer
+  return {
+    effectNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
+      required: false,
+      initial: undefined,
+    }),
+    attackNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
+      required: false,
+      initial: undefined,
+    }),
+  };
+}
+
 export function resource() {
   return {
     uses: new fields.SchemaField(

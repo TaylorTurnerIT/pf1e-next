@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["weapon", "equipment", "spell", "feat", "buff", "attack", "implant", "container"],
+    "types": ["weapon", "equipment", "spell", "feat", "buff", "attack", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -1100,42 +1100,6 @@
       "weaponGroups": [],
       "properties": {},
       "showInQuickbar": true
-    },
-    "implant": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "traits",
-        "resource",
-        "links",
-        "flags",
-        "scriptCalls",
-        "tagged",
-        "action",
-        "physical"
-      ],
-      "subType": "",
-      "implant": null,
-      "install": null,
-      "implanted": false,
-      "slot": "none",
-      "quantity": 1,
-      "weight": {
-        "value": 0
-      },
-      "price": 0,
-      "size": "med",
-      "resizing": false,
-      "timeworn": false,
-      "artifact": false,
-      "cursed": false,
-      "carried": true,
-      "cl": 0,
-      "aura": {
-        "custom": false,
-        "school": ""
-      }
     },
     "container": {
       "templates": [

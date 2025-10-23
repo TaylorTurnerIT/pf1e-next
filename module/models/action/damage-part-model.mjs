@@ -1,14 +1,23 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+import { PreparedModel } from "@models/abstract/prepared-model.mjs";
 
 import { FormulaField } from "@datafields/formula-field.mjs";
 
-export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel) {
+export class DamagePartModel extends CompactingMixin(PreparedModel) {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
       formula: new FormulaField(),
-      types: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
+      types: new fields.SetField(new fields.StringField({ blank: false, nullable: false }), {
+        required: false,
+        initial: undefined,
+      }),
     };
+  }
+
+  /** @inheritDoc */
+  prepareData() {
+    this.types ??= [];
   }
 
   static migrateData(source) {
@@ -33,12 +42,12 @@ export class DamagePartModel extends CompactingMixin(foundry.abstract.DataModel)
   /**
    * Prune data
    *
-   * @param {object} data - Damage part data
+   * @param {object} source - Damage part data
    */
-  static pruneData(data) {
-    if (!data.formula) delete data.formula;
-    data.types = data.types?.map((t) => t.trim()).filter((t) => !!t);
-    if (!data.types?.length) delete data.types;
+  static pruneData(source) {
+    if (!source.formula) delete source.formula;
+    source.types = source.types?.map((t) => t.trim()).filter((t) => !!t);
+    if (!source.types?.length) delete source.types;
   }
 
   /**

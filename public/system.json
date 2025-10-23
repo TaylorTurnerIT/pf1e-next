@@ -310,6 +310,14 @@
       "race": {
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       },
+      "implant": {
+        "htmlFields": [
+          "description.value",
+          "description.unidentified",
+          "description.instructions",
+          "contextNotes.*.text"
+        ]
+      },
       "consumable": {
         "htmlFields": [
           "description.value",

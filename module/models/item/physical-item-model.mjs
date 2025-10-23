@@ -8,6 +8,7 @@ export class PhysicalItemModel extends BaseItemModel {
 
     const schema = {
       ...super.defineSchema(),
+      ...pf1.models.item.factory.notes(),
       // Durability
       hp: new fields.SchemaField({
         base: new fields.NumberField({ integer: true, min: 0, required: false }),
@@ -15,7 +16,7 @@ export class PhysicalItemModel extends BaseItemModel {
       broken: new fields.BooleanField({ ...optional }),
       hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
       //  Physical qualities
-      quantity: new fields.NumberField({ integer: true, min: 0, initial: 1, ...optional }),
+      quantity: new fields.NumberField({ integer: true, min: 0, initial: 1, required: false }),
       weight: new fields.SchemaField(
         {
           value: new fields.NumberField({ min: 0 }),
@@ -87,6 +88,11 @@ export class PhysicalItemModel extends BaseItemModel {
   /** @inheritDoc */
   static pruneData(source) {
     super.pruneData(source);
+
+    if (!source.price) delete source.price;
+
+    if (!source.effectNotes?.length) delete source.effectNotes;
+    if (!source.attackNotes?.length) delete source.attackNotes;
 
     if (source.aura) {
       if (!source.aura.custom) delete source.aura.custom;
