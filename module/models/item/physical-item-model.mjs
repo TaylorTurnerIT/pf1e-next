@@ -128,6 +128,7 @@ export class PhysicalItemModel extends BaseItemModel {
 
     if (source.weight) {
       if (!source.weight.value) delete source.weight.value;
+
       if (foundry.utils.isEmpty(source.weight)) delete source.weight;
     }
   }

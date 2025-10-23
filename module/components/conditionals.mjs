@@ -27,7 +27,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     return {
       _id: new IDField(),
       name: new fields.StringField(),
-      default: new fields.BooleanField({ initial: false }),
+      default: new fields.BooleanField({ required: false, initial: undefined }),
       modifiers: new fields.ArrayField(new fields.EmbeddedDataField(ItemConditionalModifier)),
     };
   }
@@ -84,6 +84,8 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * @internal
    */
   prepareData() {
+    this.default ??= false;
+
     this._prepareModifiers();
   }
 
@@ -223,6 +225,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    */
   static pruneData(data) {
     if (!data.default) delete data.default;
+
     if (data.modifiers?.length > 0) {
       for (const m of data.modifiers) {
         ItemConditionalModifier.pruneData(m);
@@ -236,7 +239,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 /**
  * Individual modifier in a conditional bundle.
  */
-export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(foundry.abstract.DataModel)) {
+export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**
    * Metadata mimicking Foundry documents
    *
@@ -256,10 +259,17 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       formula: new FormulaField(),
       target: new fields.StringField(), // modifier on what?
       subTarget: new fields.StringField(), // which attack is this targeting?
-      type: new fields.StringField({ initial: "untyped" }), // Bonus type
-      damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
-      critical: new fields.StringField({ initial: undefined }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
+      type: new fields.StringField({ required: false, initial: undefined }), // Bonus type
+      damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false }), {
+        required: false,
+        initial: undefined,
+      }),
+      critical: new fields.StringField({ required: false, initial: undefined }), // Does this target normal or critical confirm? or which kind of damage is this in relation to crits?
     };
+  }
+
+  prepareData() {
+    this.type ??= "untyped";
   }
 
   /**

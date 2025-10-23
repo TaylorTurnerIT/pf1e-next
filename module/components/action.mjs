@@ -2471,7 +2471,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
-    if (source.conditionals?.length === 0) delete source.conditionals;
+    if (source.conditionals?.length) {
+      for (const cond of source.conditionals) {
+        pf1.components.ItemConditional.pruneData(cond);
+      }
+    } else {
+      delete source.conditionals;
+    }
 
     if (source.ammo) {
       if (!source.ammo?.type) delete source.ammo.type;

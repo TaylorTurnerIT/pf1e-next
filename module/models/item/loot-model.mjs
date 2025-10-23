@@ -10,6 +10,7 @@ export class LootModel extends PhysicalItemModel {
       ...super.defineSchema(),
       extraType: new fields.StringField({ ...optional }),
       abundant: new fields.BooleanField({ ...optional }),
+      recoverChance: new fields.NumberField({ min: 0, max: 100, nullable: true, ...optional }),
       ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
@@ -23,10 +24,13 @@ export class LootModel extends PhysicalItemModel {
 
     this.subType ||= "misc";
     this.abundant ??= false;
+    this.recoverChance ??= null;
     this.actions ??= [];
   }
 
   migrateParentData(source) {
+    super.migrateParentData(source);
+
     const abundant = source.flags?.pf1?.abundant;
     if (abundant !== undefined) {
       source.system ??= {};
@@ -41,5 +45,7 @@ export class LootModel extends PhysicalItemModel {
 
     if (!source.abundant) delete source.abundant;
     if (!source.extraType) delete source.extraType;
+    if (source.recoverChance === 50) delete source.recoverChance;
+    if (source.recoverChance === null) delete source.recoverChance;
   }
 }

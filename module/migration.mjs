@@ -1176,7 +1176,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateFlagsArrayToObject(itemData, updateData);
     _migrateItemSpellDescription(itemData, updateData);
     _migrateSpellDivineFocus(itemData, updateData);
-    _migrateWeaponCategories(itemData, updateData);
     _migrateArmorCategories(itemData, updateData);
     _migrateArmorMaxDex(itemData, updateData);
     _migrateArmorACP(itemData, updateData);
@@ -1823,65 +1822,6 @@ function _migrateSpellDivineFocus(item, updateData) {
   if (typeof df === "boolean") updateData["system.components.divineFocus"] = Number(df);
 }
 
-function _migrateWeaponCategories(ent, updateData) {
-  if (ent.type !== "weapon") return;
-
-  // Change category
-  const type = ent.system.weaponType;
-  switch (type) {
-    case "misc":
-      updateData["system.subType"] = "misc";
-      updateData["system.weaponSubtype"] = "other";
-      break;
-    case "splash":
-      updateData["system.subType"] = "misc";
-      updateData["system.weaponSubtype"] = "splash";
-      break;
-    case "improv":
-      updateData["system.subType"] = "misc";
-      updateData["system.weaponSubtype"] = "other";
-      updateData["system.properties.imp"] = true;
-      break;
-    // No default
-  }
-
-  if (type) {
-    updateData["system.-=weaponType"] = null;
-  }
-
-  const changeProp = ["simple", "martial", "exotic"].includes(type);
-  if (changeProp && ent.system.weaponSubtype == null) {
-    updateData["system.weaponSubtype"] = "1h";
-  }
-
-  // Change light property
-  const lgt = foundry.utils.getProperty(ent.system, "properties.lgt");
-  if (lgt != null) {
-    updateData["system.properties.-=lgt"] = null;
-    if (lgt === true && changeProp) {
-      updateData["system.weaponSubtype"] = "light";
-    }
-  }
-
-  // Change two-handed property
-  const two = foundry.utils.getProperty(ent.system, "properties.two");
-  if (two != null) {
-    updateData["system.properties.-=two"] = null;
-    if (two === true && changeProp) {
-      updateData["system.weaponSubtype"] = "2h";
-    }
-  }
-
-  // Change melee property
-  const melee = foundry.utils.getProperty(ent.system, "weaponData.isMelee");
-  if (melee != null) {
-    updateData["system.weaponData.-=isMelee"] = null;
-    if (melee === false && changeProp) {
-      updateData["system.weaponSubtype"] = "ranged";
-    }
-  }
-}
-
 function _migrateArmorCategories(ent, updateData) {
   if (ent.type !== "equipment") return;
 
@@ -2066,17 +2006,6 @@ function _migrateItemDurability(itemData, updateData) {
 }
 
 function _migrateItemSize(ent, updateData) {
-  // Convert custom sizing in weapons
-  if (ent.type === "weapon") {
-    const wdSize = ent.system.weaponData?.size;
-    if (wdSize) {
-      // Move old
-      updateData["system.size"] = wdSize;
-      updateData["system.weaponData.-=size"] = null;
-      return;
-    }
-  }
-
   const oldSize = ent.system.size;
   if (["spell", "class", "buff", "feat"].includes(ent.type)) {
     // Remove size from abstract items

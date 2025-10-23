@@ -36,3 +36,41 @@ export function resource() {
     ),
   };
 }
+
+export function ammo() {
+  return {
+    ammo: new fields.SchemaField(
+      {
+        type: new fields.StringField({ required: false, initial: undefined }),
+        capacity: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
+        misfire: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
+        explode: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
+      },
+      { required: false, initial: undefined }
+    ),
+  };
+}
+
+export function material() {
+  return {
+    material: new fields.SchemaField(
+      {
+        base: new fields.SchemaField(
+          {
+            value: new fields.StringField({ required: false, initial: undefined }),
+            custom: new fields.BooleanField({ required: false, initial: undefined }),
+          },
+          { required: false, initial: undefined }
+        ),
+        normal: new fields.SchemaField(
+          {
+            value: new fields.StringField({ required: false, initial: undefined }),
+            custom: new fields.BooleanField({ required: false, initial: undefined }),
+          },
+          { required: false, initial: undefined }
+        ),
+      },
+      { required: false, initial: undefined }
+    ),
+  };
+}
