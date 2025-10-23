@@ -1111,7 +1111,10 @@ export class ItemPF extends ItemBasePF {
     const actions = this.system.actions ?? [];
 
     const prior = this.actions;
+
+    /** @type {Collection<pf1.components.ItemAction>} */
     const collection = new Collection();
+
     for (const actionData of actions) {
       /** @type {pf1.components.ItemAction} */
       let action = null;
@@ -1124,7 +1127,6 @@ export class ItemPF extends ItemBasePF {
       collection.set(action.id, action);
     }
 
-    /** @type {Collection<pf1.components.ItemAction>} */
     this.actions = collection;
 
     for (const action of prior ?? []) {

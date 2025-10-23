@@ -290,3 +290,9 @@ interface LabelObject {
   label: string;
   source?: string;
 }
+
+declare module "./item-pf.mjs" {
+  interface ItemPF {
+    actions: Collection<ItemAction>;
+  }
+}
