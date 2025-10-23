@@ -1,10 +1,11 @@
 import { PreparedModel } from "@models/abstract/prepared-model.mjs";
+import { CompactingMixin } from "../models/mixins/compacting-mixin.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Script Call
  */
-export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
+export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedModel)) {
   /** @type {string} */
   get documentName() {
     return this.constructor.documentName;
@@ -29,6 +30,9 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
 
   static defineSchema() {
     const fields = foundry.data.fields;
+
+    const optional = { required: false, initiall: undefined };
+
     return {
       _id: new fields.StringField({
         required: true,
@@ -37,18 +41,12 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
         initial: () => foundry.utils.randomID(8),
       }),
       name: new fields.StringField({ required: true, initial: () => game.i18n.localize("PF1.ScriptCalls.NewName") }),
-      img: new fields.FilePathField({ required: false, blank: false, categories: ["IMAGE"] }),
-      type: new fields.StringField({
-        required: true,
-        blank: false,
-        nullable: false,
-        initial: "script",
-        choices: ["script", "macro"],
-      }),
+      img: new fields.FilePathField({ ...optional, blank: false, categories: ["IMAGE"] }),
+      type: new fields.StringField({ ...optional, blank: false, nullable: false, choices: ["script", "macro"] }),
       value: new fields.StringField({ required: true, nullable: false, blank: true }),
       category: new fields.StringField({ required: false }),
-      hidden: new fields.BooleanField({ initial: false, required: false }),
-      priority: new fields.NumberField({ initial: 0, required: true, integer: true }),
+      hidden: new fields.BooleanField({ ...optional }),
+      priority: new fields.NumberField({ ...optional, integer: true }),
     };
   }
 
@@ -77,6 +75,10 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
   }
 
   prepareData() {
+    this.priority ??= 0;
+    this.hidden ??= false;
+    this.type ??= "script";
+
     if (this.type === "macro") {
       const macro = fromUuidSync(this.value);
       this.name = macro?.name || `${game.i18n.localize("PF1.Unknown")} (${game.i18n.localize("DOCUMENT.Macro")})`;
@@ -209,5 +211,12 @@ export class ItemScriptCall extends ReplaceableSourceMixin(PreparedModel) {
 
     // Create temporary macro for handling execution context and other utility
     return scm.execute({ item, actor, token, shared, action, ...extraParams });
+  }
+
+  /** @inheritDoc */
+  static pruneData(source) {
+    if (!source.img) delete source.img;
+    if (!source.priority) delete source.priority;
+    if (source.type === "script") delete source.type;
   }
 }

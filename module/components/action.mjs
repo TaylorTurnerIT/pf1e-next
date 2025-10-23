@@ -67,143 +67,207 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /** @override */
   static defineSchema() {
-    const fields = foundry.data.fields;
+    const { fields } = foundry.data;
     const blankToNull = { nullable: true, blank: false };
-    const optionalString = { required: false, blank: false, initial: undefined };
+    const optional = { required: false, initial: undefined };
+    const optionalString = { ...optional, blank: false };
 
     return {
       ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
-      img: new fields.FilePathField({ categories: ["IMAGE"] }),
-      description: new fields.HTMLField(),
-      tag: new fields.StringField({ blank: false, nullable: true }), // TODO: slug field
+      img: new fields.FilePathField({ categories: ["IMAGE"], ...optional }),
+      description: new fields.HTMLField({ ...optional }),
+      tag: new fields.StringField({ blank: false, nullable: true, ...optional }), // TODO: slug field
       activation: new fields.SchemaField({
-        cost: new fields.NumberField({ initial: 1, nullable: true, min: 1, integer: true }),
+        cost: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }),
         type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes
         unchained: new fields.SchemaField({
-          cost: new fields.NumberField({ initial: 1, nullable: true, min: 1, integer: true }),
+          cost: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }),
           type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes_unchained
         }),
       }),
-      duration: new fields.SchemaField({
-        value: new fields.StringField({ ...optionalString }),
-        units: new fields.StringField({ ...optionalString }),
-        dismiss: new fields.BooleanField({ initial: false }),
-        concentration: new fields.BooleanField({ initial: false }),
-      }),
+      duration: new fields.SchemaField(
+        {
+          value: new fields.StringField({ ...optionalString }),
+          units: new fields.StringField({ ...optionalString }),
+          dismiss: new fields.BooleanField({ ...optional }),
+          concentration: new fields.BooleanField({ ...optional }),
+        },
+        { ...optional }
+      ),
       // Refactor into just .target string?
-      target: new fields.SchemaField({
-        value: new fields.StringField({ ...optionalString }),
-      }),
-      range: new fields.SchemaField({
-        value: new fields.StringField({ ...blankToNull }),
-        units: new fields.StringField({ ...blankToNull }),
-        maxIncrements: new fields.NumberField({ integer: true, nullable: false, initial: 1 }),
-        minValue: new fields.StringField({ ...blankToNull }),
-        minUnits: new fields.StringField({ ...blankToNull }),
-      }),
-      uses: new fields.SchemaField({
-        autoDeductChargesCost: new fields.StringField({ ...optionalString }), // TODO: rename to cost
-        perAttack: new fields.BooleanField({ initial: false }),
-        self: new fields.SchemaField({
-          value: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: 0 }),
-          maxFormula: new FormulaField(),
-          per: new fields.StringField({ ...optionalString }),
-        }),
-        spellPointCost: new FormulaField(),
-      }),
-      measureTemplate: new fields.SchemaField({
-        type: new fields.StringField({ ...optionalString }),
-        size: new FormulaField(),
-        count: new FormulaField(),
-        color: new fields.ColorField(),
-        texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
-      }),
+      target: new fields.SchemaField(
+        {
+          value: new fields.StringField({ ...optionalString }),
+        },
+        { ...optional }
+      ),
+      range: new fields.SchemaField(
+        {
+          value: new fields.StringField({ ...optional, ...blankToNull }),
+          units: new fields.StringField({ ...blankToNull }),
+          maxIncrements: new fields.NumberField({ ...optional, integer: true, nullable: false }),
+          minValue: new fields.StringField({ ...optional, ...blankToNull }),
+          minUnits: new fields.StringField({ ...optional, ...blankToNull }),
+        },
+        { ...optional }
+      ),
+      uses: new fields.SchemaField(
+        {
+          autoDeductChargesCost: new fields.StringField({ ...optionalString }), // TODO: rename to cost
+          perAttack: new fields.BooleanField({ ...optional }),
+          self: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: false }),
+              maxFormula: new FormulaField(),
+              per: new fields.StringField({ ...optionalString }),
+            },
+            { ...optional }
+          ),
+          spellPointCost: new FormulaField(),
+        },
+        { ...optional }
+      ),
+      measureTemplate: new fields.SchemaField(
+        {
+          type: new fields.StringField({ ...optionalString }),
+          size: new FormulaField(),
+          count: new FormulaField(),
+          color: new fields.ColorField({ ...optional }),
+          texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"], ...optional }),
+        },
+        { ...optional }
+      ),
       bab: new FormulaField(),
       attackName: new fields.StringField({ ...optionalString }),
-      actionType: new fields.StringField({ initial: "other" }), // pf1.config.itemActionTypes
+      actionType: new fields.StringField({ ...optional }), // pf1.config.itemActionTypes
       maneuverType: new fields.StringField({
         label: "PF1.CombatManeuver",
+        required: false,
         initial: undefined,
         blank: true,
       }),
       attackBonus: new FormulaField(),
       critConfirmBonus: new FormulaField(),
-      damage: new fields.SchemaField({
-        parts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
-        critParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
-        nonCritParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel)),
-      }),
-      extraAttacks: new fields.SchemaField({
-        type: new fields.StringField({ ...optionalString }), // pf1.config.extraAttacks
-        manual: new fields.ArrayField(new fields.EmbeddedDataField(ExtraAttackModel)),
-        formula: new fields.SchemaField({
-          count: new FormulaField(),
-          bonus: new FormulaField(),
-          label: new fields.StringField({ ...optionalString }),
-        }),
-      }),
-      ability: new fields.SchemaField({
-        attack: new fields.StringField({ ...optionalString }), // ability key
-        damage: new fields.StringField({ ...optionalString }), // ability key
-        max: new fields.NumberField({ integer: true, nullable: true }),
-        damageMult: new fields.NumberField({ initial: null }),
-        critRange: new fields.NumberField({ initial: 20, nullable: true, min: 0, integer: true }), // null => 0
-        critMult: new fields.NumberField({ initial: 2, nullable: true, min: 1, integer: true }), // null => 1
-      }),
-      save: new fields.SchemaField({
-        dc: new FormulaField(),
-        type: new fields.StringField({ ...optionalString }), // pf1.config.savingThrows
-        description: new fields.StringField(),
-        harmless: new fields.BooleanField({ initial: false }),
-      }),
-      notes: new fields.SchemaField({
-        effect: new fields.ArrayField(new fields.StringField()),
-        footer: new fields.ArrayField(new fields.StringField()),
-      }),
-      soundEffect: new fields.FilePathField({ categories: ["AUDIO"] }),
-      powerAttack: new fields.SchemaField({
-        multiplier: new fields.NumberField({ min: 0, initial: null, nullable: true }),
-        damageBonus: new fields.NumberField({ min: 0, initial: 2, integer: true }),
-        critMultiplier: new fields.NumberField({ min: 1, initial: 1, integer: true }),
-      }),
-      naturalAttack: new fields.SchemaField({
-        primary: new fields.BooleanField({ initial: true }),
-        secondary: new fields.SchemaField({
-          attackBonus: new FormulaField(),
-          damageMult: new fields.NumberField({ initial: 0.5, positive: true }),
-        }),
-      }),
+      damage: new fields.SchemaField(
+        {
+          parts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel), { ...optional }),
+          critParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel), { ...optional }),
+          nonCritParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel), { ...optional }),
+        },
+        { ...optional }
+      ),
+      extraAttacks: new fields.SchemaField(
+        {
+          type: new fields.StringField({ ...optionalString }), // pf1.config.extraAttacks
+          manual: new fields.ArrayField(new fields.EmbeddedDataField(ExtraAttackModel), { ...optional }),
+          formula: new fields.SchemaField(
+            {
+              count: new FormulaField(),
+              bonus: new FormulaField(),
+              label: new fields.StringField({ ...optionalString }),
+            },
+            { ...optional }
+          ),
+        },
+        { ...optional }
+      ),
+      ability: new fields.SchemaField(
+        {
+          attack: new fields.StringField({ ...optionalString }), // ability key
+          damage: new fields.StringField({ ...optionalString }), // ability key
+          max: new fields.NumberField({ ...optional, integer: true, nullable: true }),
+          damageMult: new fields.NumberField({ ...optional }),
+          critRange: new fields.NumberField({ ...optional, nullable: true, min: 0, integer: true }), // null => 0
+          critMult: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }), // null => 1
+        },
+        { ...optional }
+      ),
+      save: new fields.SchemaField(
+        {
+          dc: new FormulaField(),
+          type: new fields.StringField({ ...optionalString }), // pf1.config.savingThrows
+          description: new fields.StringField({ ...optional }),
+          harmless: new fields.BooleanField({ ...optional }),
+        },
+        { ...optional }
+      ),
+      notes: new fields.SchemaField(
+        {
+          effect: new fields.ArrayField(new fields.StringField(), { ...optional }),
+          footer: new fields.ArrayField(new fields.StringField(), { ...optional }),
+        },
+        { ...optional }
+      ),
+      soundEffect: new fields.FilePathField({ categories: ["AUDIO"], ...optional }),
+      powerAttack: new fields.SchemaField(
+        {
+          multiplier: new fields.NumberField({ ...optional, min: 0, nullable: true }),
+          damageBonus: new fields.NumberField({ ...optional, min: 0, integer: true }),
+          critMultiplier: new fields.NumberField({ ...optional, min: 1, integer: true }),
+        },
+        { ...optional }
+      ),
+      naturalAttack: new fields.SchemaField(
+        {
+          primary: new fields.BooleanField({ ...optional }),
+          secondary: new fields.SchemaField(
+            {
+              attackBonus: new FormulaField(),
+              damageMult: new fields.NumberField({ ...optional, positive: true }),
+            },
+            { ...optional }
+          ),
+        },
+        { ...optional }
+      ),
       held: new fields.StringField({ ...optionalString }),
-      nonlethal: new fields.BooleanField({ initial: false }),
-      splash: new fields.BooleanField({ initial: false }),
-      touch: new fields.BooleanField({ initial: false }),
-      alwaysUsable: new fields.BooleanField({ initial: false }),
-      ammo: new fields.SchemaField({
-        type: new fields.StringField({ initial: undefined }), // pf1.config.ammoTypes
-        cost: new fields.NumberField({ integer: true, min: 0, initial: undefined }),
-        misfire: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
-      }),
-      effect: new fields.StringField(),
+      nonlethal: new fields.BooleanField({ ...optional }),
+      splash: new fields.BooleanField({ ...optional }),
+      touch: new fields.BooleanField({ ...optional }),
+      alwaysUsable: new fields.BooleanField({ ...optional }),
+      ammo: new fields.SchemaField(
+        {
+          type: new fields.StringField({ ...optional }), // pf1.config.ammoTypes
+          cost: new fields.NumberField({ ...optional, integer: true, min: 0 }),
+          misfire: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: true }),
+        },
+        { ...optional }
+      ),
+      effect: new fields.StringField({ ...optional }),
       area: new fields.StringField({ ...optionalString }),
-      conditionals: new fields.ArrayField(new fields.ObjectField()), // TODO
-      enh: new fields.SchemaField({
-        value: new fields.NumberField({ integer: true, min: 0, initial: null, nullable: true }),
+      conditionals: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemConditional), {
+        ...optional,
       }),
-      material: new fields.SchemaField({
-        normal: new fields.SchemaField({
-          value: new fields.StringField(),
-          custom: new fields.BooleanField({ initial: false }),
-        }),
-        addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false })),
-      }),
+      enh: new fields.SchemaField(
+        {
+          value: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: true }),
+        },
+        { ...optional }
+      ),
+      material: new fields.SchemaField(
+        {
+          normal: new fields.SchemaField(
+            {
+              value: new fields.StringField(),
+              custom: new fields.BooleanField({ ...optional }),
+            },
+            { ...optional }
+          ),
+          addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false })),
+        },
+        { ...optional }
+      ),
       // Trinary alignments to allow inheriting from item and to explicitly disabling alignments
-      alignments: new fields.SchemaField({
-        lawful: new fields.BooleanField({ nullable: true, initial: null }),
-        chaotic: new fields.BooleanField({ nullable: true, initial: null }),
-        good: new fields.BooleanField({ nullable: true, initial: null }),
-        evil: new fields.BooleanField({ nullable: true, initial: null }),
-      }),
-      flags: new fields.ObjectField(),
+      alignments: new fields.SchemaField(
+        {
+          lawful: new fields.BooleanField({ ...optional, nullable: true }),
+          chaotic: new fields.BooleanField({ ...optional, nullable: true }),
+          good: new fields.BooleanField({ ...optional, nullable: true }),
+          evil: new fields.BooleanField({ ...optional, nullable: true }),
+        },
+        { ...optional }
+      ),
+      flags: new fields.ObjectField({ ...optional }),
     };
   }
 
@@ -269,8 +333,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       source.naturalAttack.primary = source.naturalAttack?.primaryAttack;
     }
     source.notes ??= {};
-    if (source.effectNotes && !source.notes.effect) source.notes.effect = source.effectNotes;
-    if (source.attackNotes && !source.notes.footer) source.notes.footer = source.attackNotes;
+    if (source.effectNotes && !source.notes.effect?.length) source.notes.effect = source.effectNotes;
+    if (source.attackNotes && !source.notes.footer?.length) source.notes.footer = source.attackNotes;
 
     if (source.range?.units === "none") delete source.range.units;
 
@@ -361,20 +425,72 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @internal
    */
   prepareData() {
+    // Initialize data
+    this.actionType ||= "other";
+    this.activation.cost ??= 1;
+    this.activation.unchained.cost ??= 1;
+    this.duration ??= {};
+    this.duration.dismiss ??= false;
+    this.duration.concentration ??= false;
+    this.uses ??= {};
+    this.uses.perAttack ??= false;
+    this.uses.self ??= {};
+    this.uses.self.value ??= 0;
+    this.ability ??= {};
+    if (this.ability.critRange === undefined) {
+      this.ability.critRange ??= 20; // null = 0
+    }
+    if (this.ability.critMult === undefined) {
+      this.ability.critMult ??= 2; // null = 1
+    }
+    this.target ??= {};
+    this.range ??= {};
+    this.range.maxIncrements ??= 1;
+    this.measureTemplate ??= {};
+    this.damage ??= {};
+    this.damage.parts ??= [];
+    this.damage.critParts ??= [];
+    this.damage.nonCritParts ??= [];
+    this.extraAttacks ??= {};
+    this.save ??= {};
+    this.notes ??= {};
+    this.notes.effect ??= [];
+    this.notes.footer ??= [];
+    this.powerAttack ??= {};
+    this.powerAttack.multiplier ??= null;
+    this.powerAttack.damageBonus ??= 2;
+    this.powerAttack.critMultiplier ??= 1;
+    this.naturalAttack ??= {};
+    this.naturalAttack.primary ??= true;
+    this.naturalAttack.secondary ??= {};
+    this.naturalAttack.secondary.damageMult ??= 0.5;
+    this.nonlethal ??= false;
+    this.splash ??= false;
+    this.touch ??= false;
+    this.ammo ??= {};
+    this.ammo.misfire ??= null;
+    this.enh ??= {};
+    this.enh.value ??= null;
+    this.material ??= {};
+    this.material.normal ??= {};
+    this.material.normal.custom ??= false;
+    this.alignments ??= {};
+    this.alignments.lawful ??= null;
+    this.alignments.chaotic ??= null;
+    this.alignments.good ??= null;
+    this.alignments.evil ??= null;
+    this.flags ??= {};
+
+    const item = this.item;
+    if (!item?.system) return; // Item has not been prepared yet
+
     // Default action type to other if undefined.
     // Optimally this would be in constructor only, but item action handling can cause that to be lost
     this.actionType ||= "other";
 
-    this.img ||= this.item?.img || this.constructor.FALLBACK_IMAGE;
+    this.img ||= item?.img || this.constructor.FALLBACK_IMAGE;
 
     this.tag ||= pf1.utils.createTag(this.name);
-
-    // Prepare ammo
-    const ammoType = this.ammo?.type;
-    this.ammo.type = ammoType === "none" ? null : ammoType || this.item?.system.ammo?.type || null;
-
-    if (this.ammo.type) this.ammo.cost ??= 1;
-    else this.ammo.cost = 0; // Force zero if no type defined
 
     // Override activation
     if (game.settings.get("pf1", "unchainedActionEconomy")) {
@@ -383,15 +499,23 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     this._prepareConditionals();
 
-    // Nothing more if there's no parent. Temporary Action?
-    if (!this.item) return;
+    // Prepare ammo
+    const ammoType = this.ammo?.type;
+    if (ammoType === "none") {
+      this.ammo.type = null;
+    } else {
+      this.ammo.type = ammoType || item.system.ammo?.type || null;
+    }
+
+    if (this.ammo.type) this.ammo.cost ??= 1;
+    else this.ammo.cost = 0; // Force zero if no type defined
 
     const rollData = this.getRollData();
 
-    if (this.item.type === "spell") {
+    if (item.type === "spell") {
       // Early transform key ability reference to spellbook ability
       // TODO: Support key ability via class-association
-      const keyAbility = this.item.spellbook?.ability;
+      const keyAbility = item.spellbook?.ability;
       if (keyAbility) {
         if (this.ability?.damage === "_key") {
           this.ability.damage = keyAbility;
@@ -418,13 +542,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     // Remove enhancement bonus override, if wrong type
-    if (this.enh?.value != null && !["weapon", "attack"].includes(this.item.type)) {
+    if (this.enh?.value != null && !["weapon", "attack"].includes(item.type)) {
       this.enh.value = null;
     }
 
     // Initialize default damageMult if missing (for things that can't inherit it from item)
     if (!Number.isFinite(this.ability?.damageMult)) {
-      let canHold = this.item.isPhysical || this.item.isQuasiPhysical || false;
+      let canHold = item.isPhysical || item.isQuasiPhysical || false;
       if (!this.hasAttack) canHold = false;
       if (!canHold) this.ability.damageMult = 1;
     }
@@ -496,7 +620,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {ItemPF|undefined}
    */
   get item() {
-    return this.parent;
+    const parent = this.parent;
+    if (parent instanceof Item) return parent;
+    else return parent?.parent; // Parent of TypeDataModel
   }
 
   /**
@@ -1056,8 +1182,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   _prepareConditionals() {
     const conditionals = this._conditionals;
 
+    const source = this._source.conditionals ?? [];
+
     const excess = new Set(conditionals.keys());
-    for (const condData of this._source.conditionals) {
+    for (const condData of source) {
       /** @type {pf1.components.ItemConditional} */
       let conditional = conditionals.get(condData._id);
       if (conditional) {
@@ -2188,145 +2316,171 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * Prune data
    *
    * @internal
-   * @param {object} data - Raw data (e.g. product of {@link toObject()})
+   * @param {object} source - Raw data (e.g. product of {@link toObject()})
    */
-  static pruneData(data) {
+  static pruneData(source) {
     // Aggressive data size reduction
 
-    if (!data.img) delete data.img;
-    if (!data.tag) delete data.tag;
-    if (!data.bab) delete data.bab;
-    if (data.enh?.value === null) delete data.enh.value;
-    if (foundry.utils.isEmpty(data.enh)) delete data.enh;
-    if (!data.attackName) delete data.attackName;
-    if (!data.attackBonus) delete data.attackBonus;
-    if (!data.critConfirmBonus) delete data.critConfirmBonus;
-    if (!data.measureTemplate?.type) delete data.measureTemplate;
-    if (!data.extraAttacks?.type) delete data.extraAttacks;
-    if (data.extraAttacks) {
-      if (!data.extraAttacks.formula) delete data.extraAttacks.formula;
-      if (!data.extraAttacks.count) delete data.extraAttacks.count;
-      if (!data.extraAttacks.label) delete data.extraAttacks.label;
-      if (data.extraAttacks.manual?.length == 0) delete data.extraAttacks.manual;
+    if (!source.img) delete source.img;
+    if (!source.tag) delete source.tag;
+    if (!source.bab) delete source.bab;
+
+    if (source.actionType === "other") delete source.actionType;
+
+    if (source.activation) {
+      if (source.activation.cost === 1) delete source.activation.cost;
+      if (source.activation.unchained) {
+        if (source.activation.unchained.cost === 1) delete source.activation.cost;
+        if (foundry.utils.isEmpty(source.activation.unchained)) delete source.activation.unchained;
+      }
+      if (foundry.utils.isEmpty(source.activation)) delete source.activation;
     }
-    if (data.save && !data.save.type) {
+
+    if (source.enh) {
+      if (source.enh.value === null) delete source.enh.value;
+      if (foundry.utils.isEmpty(source.enh)) delete source.enh;
+    }
+
+    if (!source.attackName) delete source.attackName;
+    if (!source.attackBonus) delete source.attackBonus;
+    if (!source.critConfirmBonus) delete source.critConfirmBonus;
+    if (!source.measureTemplate?.type) delete source.measureTemplate;
+    if (!source.extraAttacks?.type) delete source.extraAttacks;
+    if (source.extraAttacks) {
+      if (!source.extraAttacks.formula) delete source.extraAttacks.formula;
+      if (!source.extraAttacks.count) delete source.extraAttacks.count;
+      if (!source.extraAttacks.label) delete source.extraAttacks.label;
+      if (!source.extraAttacks.manual?.length) delete source.extraAttacks.manual;
+    }
+    if (source.save && !source.save.type) {
       // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
-      if (!data.save.description) delete data.save.description;
+      if (!source.save.description) delete source.save.description;
       // RAW preserving harmless=true here is pointless if there's no save.
-      if (data.save.harmless === false) delete data.save.harmless;
-      if (data.save.harmless !== true && !data.save.description) delete data.save;
+      if (source.save.harmless === false) delete source.save.harmless;
+      if (source.save.harmless !== true && !source.save.description) delete source.save;
       else {
-        delete data.save.type;
-        delete data.save.dc;
+        delete source.save.type;
+        delete source.save.dc;
       }
     }
-    if (!data.held) delete data.held;
-    if (!data.duration?.units) delete data.duration;
-    if (data.duration?.dismiss === false) delete data.duration.dismiss;
-    if (data.duration?.concentration === false) delete data.duration.concentration;
-    if (!data.target?.value) delete data.target;
-    if (!data.uses?.self?.per) delete data.uses?.self;
-    if (!(data.uses?.spellPointCost?.length > 0)) delete data.uses?.spellPointCost;
-    if (!data.uses?.autoDeductChargesCost) delete data.uses?.autoDeductChargesCost;
-    if (data.uses?.perAttack === false) delete data.uses.perAttack;
-    if (foundry.utils.isEmpty(data.uses)) delete data.uses;
+    if (!source.held) delete source.held;
+    if (!source.duration?.units) delete source.duration;
+    if (source.duration?.dismiss === false) delete source.duration.dismiss;
+    if (source.duration?.concentration === false) delete source.duration.concentration;
+    if (!source.target?.value) delete source.target;
+    if (!source.uses?.self?.per) delete source.uses?.self;
+    if (!(source.uses?.spellPointCost?.length > 0)) delete source.uses?.spellPointCost;
+    if (!source.uses?.autoDeductChargesCost) delete source.uses?.autoDeductChargesCost;
+    if (source.uses?.perAttack === false) delete source.uses.perAttack;
+    if (foundry.utils.isEmpty(source.uses)) delete source.uses;
 
-    if (!data.ability?.damage) {
-      delete data.ability?.damage;
-      delete data.ability?.damageMult;
-      delete data.ability?.max;
+    if (!source.ability?.damage) {
+      delete source.ability?.damage;
+      delete source.ability?.damageMult;
+      delete source.ability?.max;
     }
-    if (["other", "save", "spellSave", "heal"].includes(data.actionType || "other")) {
-      delete data.ability?.attack;
-      delete data.ability?.critMult;
-      delete data.ability?.critRange;
+    if (["other", "save", "spellSave", "heal"].includes(source.actionType || "other")) {
+      delete source.ability?.attack;
+      delete source.ability?.critMult;
+      delete source.ability?.critRange;
     }
-    if (data.ability?.critMult <= 0) data.ability.critMult = 1;
-    if (data.ability?.critRange <= 0) {
-      delete data.ability?.critMult;
-      data.ability.critRange = null;
+    if (source.ability?.critMult <= 0) source.ability.critMult = 1;
+    if (source.ability?.critRange <= 0) {
+      delete source.ability?.critMult;
+      source.ability.critRange = null;
     }
-    if (!data.ability?.attack) delete data.ability?.attack;
-    if (data.ability?.damageMult === null) delete data.ability?.damageMult;
-    if (data.ability?.max === null) delete data.ability.max;
-    if (foundry.utils.isEmpty(data.ability)) delete data.ability;
+    if (!source.ability?.attack) delete source.ability?.attack;
+    if (source.ability?.damageMult === null) delete source.ability?.damageMult;
+    if (source.ability?.max === null) delete source.ability.max;
+    if (foundry.utils.isEmpty(source.ability)) delete source.ability;
 
     // Delete default power attack values
-    if (data.powerAttack?.multiplier === null) delete data.powerAttack?.multiplier;
-    if (data.powerAttack?.damageBonus === 2 || data.powerAttack?.damageBonus === null)
-      delete data.powerAttack?.damageBonus;
-    const canCrit = data.ability?.critRange > 0 && data.ability?.critMult > 1;
-    if (!canCrit || data.powerAttack?.critMultiplier === 1 || data.powerAttack?.critMultiplier === null)
-      delete data.powerAttack?.critMultiplier;
-    if (foundry.utils.isEmpty(data.powerAttack)) delete data.powerAttack;
+    if (source.powerAttack?.multiplier === null) delete source.powerAttack?.multiplier;
+    if (source.powerAttack?.damageBonus === 2 || source.powerAttack?.damageBonus === null)
+      delete source.powerAttack?.damageBonus;
+    const canCrit = source.ability?.critRange > 0 && source.ability?.critMult > 1;
+    if (!canCrit || source.powerAttack?.critMultiplier === 1 || source.powerAttack?.critMultiplier === null)
+      delete source.powerAttack?.critMultiplier;
+    if (foundry.utils.isEmpty(source.powerAttack)) delete source.powerAttack;
 
-    if (!data.area) delete data.area;
-    if (!data.effect) delete data.effect;
-    if (data.notes?.effect) {
-      if (data.notes.effect.length === 0) delete data.notes.effect;
+    if (!source.area) delete source.area;
+    if (!source.effect) delete source.effect;
+    if (source.notes) {
+      if (!source.notes.effect?.length) delete source.notes.effect;
+      if (!source.notes.footer?.length) delete source.notes.footer;
     }
-    if (data.notes?.footer) {
-      if (data.notes.footer.length === 0) delete data.notes.footer;
-    }
-    if (foundry.utils.isEmpty(data.notes)) delete data.notes;
+    if (foundry.utils.isEmpty(source.notes)) delete source.notes;
 
-    if (data.range?.units) {
-      if (!data.range?.minUnits) delete data.range?.minValue;
-      if (data.range?.maxIncrements === 1) delete data.range?.maxIncrements;
+    if (source.range?.units) {
+      if (!source.range?.minUnits) delete source.range?.minValue;
+      if (source.range?.maxIncrements === 1) delete source.range?.maxIncrements;
     } else {
-      delete data.range;
+      delete source.range;
     }
 
-    if (data.damage) {
-      if (data.damage.parts?.length == 0) delete data.damage.parts;
-      if (data.damage.critParts?.length == 0) delete data.damage.critParts;
-      if (data.damage.nonCritParts?.length == 0) delete data.damage.nonCritParts;
-      if (Object.keys(data.damage).length == 0) delete data.damage;
+    if (source.damage) {
+      if (source.damage.parts?.length == 0) delete source.damage.parts;
+      if (source.damage.critParts?.length == 0) delete source.damage.critParts;
+      if (source.damage.nonCritParts?.length == 0) delete source.damage.nonCritParts;
+      if (Object.keys(source.damage).length == 0) delete source.damage;
     }
 
-    if (data.material) {
-      if (!data.material.normal?.value && !data.material.normal?.custom) delete data.material?.normal;
-      if (!(data.material.addon?.length > 0)) delete data.material?.addon;
-      if (Object.keys(data.material).length == 0) delete data.material;
+    if (source.material) {
+      if (!source.material.normal?.value && !source.material.normal?.custom) delete source.material?.normal;
+      if (!(source.material.addon?.length > 0)) delete source.material?.addon;
+      if (Object.keys(source.material).length == 0) delete source.material;
     }
 
-    // Diff based cleanup (don't do this for everything, to avoid defaults changing causing problems)
-    const defaults = this.schema.getInitialValue();
-    const diff = foundry.utils.diffObject(defaults, data);
-    if (!diff.naturalAttack) delete data.naturalAttack;
-    if (!diff.alignments) delete data.alignments;
+    if (source.naturalAttack) {
+      if (source.naturalAttack.primary === true) delete source.naturalAttack.primary;
+      if (source.naturalAttack.secondary) {
+        if (source.naturalAttack.secondary.damageMult === 0.5) delete source.naturalAttack.secondary.damageMult;
+        if (foundry.utils.isEmpty(source.naturalAttack)) delete source.naturalAttack;
+      }
+      if (foundry.utils.isEmpty(source.naturalAttack)) delete source.naturalAttack;
+    }
+
+    if (source.alignments) {
+      for (const [key, value] of Object.entries(source.alignments)) {
+        if (value === null) delete source.alignments[key];
+      }
+      if (foundry.utils.isEmpty(source.alignments)) delete source.alignments;
+    }
 
     // Prune child models
     // HACK: .toObject() only clones _source and thus never calls .toObject() on the child models
-    if (data.damage) {
-      for (const parts of Object.values(data.damage)) {
+    if (source.damage) {
+      for (const parts of Object.values(source.damage)) {
+        if (!parts?.length) continue;
         for (const part of parts) {
           DamagePartModel.pruneData(part);
         }
       }
     }
 
-    if (data.extraAttacks?.manual?.length) {
-      for (const exAtk of data.extraAttacks.manual) {
+    if (source.extraAttacks?.manual?.length) {
+      for (const exAtk of source.extraAttacks.manual) {
         ExtraAttackModel.pruneData(exAtk);
       }
     }
 
-    if (data.conditionals?.length === 0) delete data.conditionals;
+    if (source.conditionals?.length === 0) delete source.conditionals;
 
-    if (!data.ammo?.type) delete data.ammo.type;
-    if (data.ammo?.misfire === null) delete data.ammo.misfire;
-    if (data.ammo?.cost === null || data.ammo?.cost === undefined) delete data.ammo?.cost;
-    if (foundry.utils.isEmpty(data.ammo)) delete data.ammo;
+    if (source.ammo) {
+      if (!source.ammo?.type) delete source.ammo.type;
+      if (source.ammo?.misfire === null) delete source.ammo.misfire;
+      if (source.ammo?.cost === null || source.ammo?.cost === undefined) delete source.ammo?.cost;
+      if (foundry.utils.isEmpty(source.ammo)) delete source.ammo;
+    }
 
-    if (!data.soundEffect) delete data.soundEffect;
-    if (!data.description) delete data.description;
+    if (!source.soundEffect) delete source.soundEffect;
+    if (!source.description) delete source.description;
 
-    if (!data.splash) delete data.splash;
-    if (!data.touch) delete data.touch;
-    if (!data.nonlethal) delete data.nonlethal;
+    if (!source.splash) delete source.splash;
+    if (!source.touch) delete source.touch;
+    if (!source.nonlethal) delete source.nonlethal;
 
-    if (foundry.utils.isEmpty(data.flags)) delete data.flags;
+    if (foundry.utils.isEmpty(source.flags)) delete source.flags;
   }
 
   /** @type {WeakRef<pf1.applications.component.ItemActionSheet>} */

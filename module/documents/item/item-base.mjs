@@ -122,6 +122,13 @@ export class ItemBasePF extends Item {
     return name;
   }
 
+  /** @override */
+  static migrateData(source) {
+    const model = CONFIG.Item.dataModels[source.type];
+    model?.migrateParentData?.(source);
+    return super.migrateData(source);
+  }
+
   /**
    * On-Create Operation
    *

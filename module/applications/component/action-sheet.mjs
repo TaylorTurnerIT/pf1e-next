@@ -125,13 +125,16 @@ export class ItemActionSheet extends FormApplication {
 
     const editable = this.isEditable;
 
+    const source = action.toObject(true, false); // Source data
+
     const context = {
       config: pf1.config,
       editable,
       cssClass: editable ? "editable" : "locked",
       user: game.user,
       action, // Derived data
-      data: action.toObject(true, false), // Source data
+      data: source,
+      source,
       fields: action.schema.fields,
       item,
       actor,
@@ -145,8 +148,9 @@ export class ItemActionSheet extends FormApplication {
     };
 
     // HACK: Fix ammo type pre-selection when undefined: selectOptions does not like undefined
-    if (context.data.ammo?.type === undefined) {
-      foundry.utils.setProperty(context.data, "ammo.type", "");
+    if (source.ammo?.type === undefined) {
+      source.ammo ??= {};
+      source.ammo.type = "";
     }
 
     // Action Details

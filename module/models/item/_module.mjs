@@ -4,3 +4,4 @@ export * from "./class-model.mjs";
 export * from "./race-model.mjs";
 
 export * from "./physical-item-model.mjs";
+export * from "./loot-model.mjs";

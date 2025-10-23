@@ -65,7 +65,10 @@ export class PhysicalItemModel extends BaseItemModel {
     this.timeworn ??= false;
     this.artifact ??= false;
     this.cursed ??= false;
-    this.identified ??= false;
+    this.identified ??= true;
+
+    this.equipped ??= true;
+    this.carried ??= true;
 
     this.unidentified ??= {};
 
@@ -96,10 +99,10 @@ export class PhysicalItemModel extends BaseItemModel {
     if (!source.cursed) delete source.cursed;
     if (!source.broken) delete source.broken;
 
-    if (!source.equipped) delete source.equipped;
-    if (!source.carried) delete source.carried;
+    if (source.equipped) delete source.equipped;
+    if (source.carried) delete source.carried;
 
-    if (!source.identified) delete source.identified;
+    if (source.identified) delete source.identified;
     if (!source.size || source.size === "med") delete source.size;
     if (!source.resizing) delete source.resizing;
     if (!source.hardness) delete source.hardness;

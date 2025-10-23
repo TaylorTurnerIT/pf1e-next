@@ -173,8 +173,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /** @inheritDoc */
   static pruneData(source) {
-    if (!source) return;
-
     // Identifier
     if (!source.tag) delete source.tag;
     // Tags
@@ -185,6 +183,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       for (const ch of source.changes) pf1.components.ItemChange.pruneData(ch);
     } else {
       delete source.changes;
+    }
+
+    // Actions
+    if (source.actions?.length) {
+      for (const act of source.actions) pf1.components.ItemAction.pruneData(act);
+    } else {
+      delete source.actions;
     }
 
     // Context notes
@@ -257,6 +262,30 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (!source.di?.length) delete source.di;
     if (!source.ci?.length) delete source.ci;
     if (!source.dv?.length) delete source.dv;
+
+    if (!source.actions?.length) delete source.actions;
+
+    if (source.uses) {
+      if (source.uses.source) {
+        delete source.uses.value;
+        delete source.uses.maxFormula;
+        delete source.uses.rechargeFormula;
+        delete source.uses.autoDeductChargesCost;
+      } else {
+        delete source.uses.source;
+
+        if (source.uses.value === null) delete source.uses.value;
+        if (!source.uses.per) delete source.uses.per;
+        if (!source.uses.maxFormula) {
+          delete source.uses.maxFormula;
+          delete source.uses.value;
+        }
+        if (!source.uses.rechargeFormula) delete source.uses.rechargeFormula;
+        if (!source.uses.autoDeductChargesCost) delete source.uses.autoDeductChargesCost;
+      }
+
+      if (foundry.utils.isEmpty(source.uses)) delete source.uses;
+    }
   }
 
   /** @override */

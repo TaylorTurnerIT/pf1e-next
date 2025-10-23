@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["weapon", "equipment", "consumable", "loot", "spell", "feat", "buff", "attack", "implant", "container"],
+    "types": ["weapon", "equipment", "consumable", "spell", "feat", "buff", "attack", "implant", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -1026,25 +1026,6 @@
         "charges": []
       },
       "disabled": false
-    },
-    "loot": {
-      "templates": [
-        "description",
-        "action",
-        "physical",
-        "fragile",
-        "resource",
-        "changes",
-        "contextNotes",
-        "traits",
-        "links",
-        "tagged",
-        "flags",
-        "scriptCalls"
-      ],
-      "subType": "misc",
-      "extraType": "",
-      "abundant": false
     },
     "spell": {
       "templates": ["description", "action", "links", "flags", "scriptCalls", "materials"],

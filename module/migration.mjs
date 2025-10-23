@@ -1167,69 +1167,70 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     if (item) updateData["==system"] = item.toObject().system;
     else updateData["==system"] = new model(itemData.system).toObject();
     model.pruneData(updateData["==system"]);
-    return updateData;
   }
+  // template.json driven items
+  else {
+    itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
 
-  itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
+    _migrateItemArrayTypes(itemData, updateData);
+    _migrateFlagsArrayToObject(itemData, updateData);
+    _migrateItemSpellDescription(itemData, updateData);
+    _migrateSpellDivineFocus(itemData, updateData);
+    _migrateWeaponCategories(itemData, updateData);
+    _migrateArmorCategories(itemData, updateData);
+    _migrateArmorMaxDex(itemData, updateData);
+    _migrateArmorACP(itemData, updateData);
+    _migrateItemSize(itemData, updateData);
+    _migrateItemFeatAbilityTypes(itemData, updateData);
+    _migrateClassLevels(itemData, updateData);
+    _migrateSavingThrowTypes(itemData, updateData);
+    _migrateCR(itemData, updateData);
+    _migrateItemChanges(itemData, updateData);
+    _migrateItemChangeFlags(itemData, updateData);
+    _migrateItemContextNotes(itemData, updateData);
+    _migrateEquipmentSize(itemData, updateData);
+    _migrateSpellCosts(itemData, updateData);
+    _migrateSpellPreparation(itemData, updateData, { item });
+    await _migrateItemLinks(itemData, updateData, { item, actor });
+    _migrateItemProficiencies(itemData, updateData);
+    _migrateScriptCalls(itemData, updateData);
+    _migrateItemActionToActions(itemData, updateData, { item, actor });
+    _migrateItemChargeCost(itemData, updateData);
+    _migrateItemLimitedUses(itemData, updateData);
+    _migrateItemUsesCleanup(itemData, updateData);
+    _migrateItemWeight(itemData, updateData);
+    _migrateItemHealth(itemData, updateData);
+    _migrateContainerReduction(itemData, updateData);
+    _migrateContainerPrice(itemData, updateData);
+    _migrateItemType(itemData, updateData);
+    _migrateItemLearnedAt(itemData, updateData);
+    _migrateItemTuples(itemData, updateData);
+    _migrateEquipmentCategories(itemData, updateData);
+    _migrateSpellDescriptors(itemData, updateData);
+    _migrateItemTraits(itemData, updateData);
+    _migrateItemMaterials(itemData, updateData);
+    _migrateSpellSubschool(itemData, updateData);
+    _migrateItemDefaultAmmo(itemData, updateData);
+    _migrateItemDurability(itemData, updateData);
+    _migrateItemHeld(itemData, updateData);
+    _migrateItemClassSkills(itemData, updateData);
+    _migrateItemUnusedData(itemData, updateData);
+    _migrateItemDRandER(itemData, updateData);
 
-  _migrateItemFlags(itemData, updateData);
-  _migrateItemArrayTypes(itemData, updateData);
-  _migrateFlagsArrayToObject(itemData, updateData);
-  _migrateItemSpellDescription(itemData, updateData);
-  _migrateSpellDivineFocus(itemData, updateData);
-  _migrateWeaponCategories(itemData, updateData);
-  _migrateArmorCategories(itemData, updateData);
-  _migrateArmorMaxDex(itemData, updateData);
-  _migrateArmorACP(itemData, updateData);
-  _migrateItemSize(itemData, updateData);
-  _migrateItemFeatAbilityTypes(itemData, updateData);
-  _migrateClassLevels(itemData, updateData);
-  _migrateSavingThrowTypes(itemData, updateData);
-  _migrateCR(itemData, updateData);
-  _migrateItemChanges(itemData, updateData);
-  _migrateItemChangeFlags(itemData, updateData);
-  _migrateItemContextNotes(itemData, updateData);
-  _migrateEquipmentSize(itemData, updateData);
-  _migrateSpellCosts(itemData, updateData);
-  _migrateSpellPreparation(itemData, updateData, { item });
-  _migrateLootEquip(itemData, updateData);
-  await _migrateItemLinks(itemData, updateData, { item, actor });
-  _migrateItemProficiencies(itemData, updateData);
-  _migrateScriptCalls(itemData, updateData);
-  _migrateItemActionToActions(itemData, updateData, { item, actor });
-  _migrateItemChargeCost(itemData, updateData);
-  _migrateItemLimitedUses(itemData, updateData);
-  _migrateItemUsesCleanup(itemData, updateData);
-  _migrateItemWeight(itemData, updateData);
-  _migrateItemHealth(itemData, updateData);
-  _migrateContainerReduction(itemData, updateData);
-  _migrateContainerPrice(itemData, updateData);
-  _migrateItemType(itemData, updateData);
-  _migrateItemLearnedAt(itemData, updateData);
-  _migrateItemTuples(itemData, updateData);
-  _migrateEquipmentCategories(itemData, updateData);
-  _migrateSpellDescriptors(itemData, updateData);
-  _migrateItemTraits(itemData, updateData);
-  _migrateItemMaterials(itemData, updateData);
-  _migrateSpellSubschool(itemData, updateData);
-  _migrateItemDefaultAmmo(itemData, updateData);
-  _migrateItemDurability(itemData, updateData);
-  _migrateItemHeld(itemData, updateData);
-  _migrateItemClassSkills(itemData, updateData);
-  _migrateItemUnusedData(itemData, updateData);
-  _migrateItemDRandER(itemData, updateData);
+    // Migrate action data
+    const alreadyHasActions = Array.isArray(itemData.system.actions) && itemData.system.actions.length > 0;
+    const itemActionData = alreadyHasActions ? itemData.system.actions : updateData["system.actions"];
+    if (Array.isArray(itemActionData)) {
+      const newActionData = itemActionData.map((action) =>
+        migrateItemActionData(action, updateData, { itemData, item })
+      );
 
-  // Migrate action data
-  const alreadyHasActions = Array.isArray(itemData.system.actions) && itemData.system.actions.length > 0;
-  const itemActionData = alreadyHasActions ? itemData.system.actions : updateData["system.actions"];
-  if (Array.isArray(itemActionData)) {
-    const newActionData = itemActionData.map((action) => migrateItemActionData(action, updateData, { itemData, item }));
-
-    const additions = foundry.utils.diffObject(itemActionData, newActionData);
-    const deletions = foundry.utils.diffObject(newActionData, itemActionData);
-    // Update only if something changed. Bi-directional testing for detecting deletions.
-    if (!foundry.utils.isEmpty(additions) || !foundry.utils.isEmpty(deletions)) {
-      updateData["system.actions"] = newActionData;
+      const additions = foundry.utils.diffObject(itemActionData, newActionData);
+      const deletions = foundry.utils.diffObject(newActionData, itemActionData);
+      // Update only if something changed. Bi-directional testing for detecting deletions.
+      if (!foundry.utils.isEmpty(additions) || !foundry.utils.isEmpty(deletions)) {
+        updateData["system.actions"] = newActionData;
+      }
     }
   }
 
@@ -2349,15 +2350,6 @@ function _migrateSpellPreparation(itemData, updateData, { item = null } = {}) {
       );
     }
     updateData["system.preparation.-=preparedAmount"] = null;
-  }
-}
-
-function _migrateLootEquip(ent, updateData) {
-  if (ent.type !== "loot") return;
-  if (ent.system.equipped === undefined) return;
-
-  if (typeof ent.system.equipped !== "boolean") {
-    updateData["system.equipped"] = false;
   }
 }
 
@@ -3644,22 +3636,6 @@ function _migrateItemType(ent, updateData) {
   if (oldType === undefined) return;
   updateData["system.subType"] = oldType;
   updateData[`system.-=${type}Type`] = null;
-}
-
-/**
- * @param {object} itemData
- * @param {object} updateData
- * @since PF1 v10
- */
-function _migrateItemFlags(itemData, updateData) {
-  if (!itemData.flags?.pf1) return;
-
-  if (itemData.flags.pf1.abundant !== undefined) {
-    if (itemData.system.abundant === undefined) {
-      updateData["system.abundant"] = Boolean(itemData.flags.pf1.abundant);
-    }
-    updateData["flags.pf1.-=abundant"] = null;
-  }
 }
 
 function _migrateItemMaterials(itemData, updateData) {
