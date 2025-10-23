@@ -173,6 +173,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /** @inheritDoc */
   static pruneData(source) {
+    if (source.description) {
+      if (!source.description.summary) delete source.description.summary;
+      if (!source.description.value) delete source.description.value;
+      if (!source.description.instructions) delete source.description.instructions;
+    }
+
     // Identifier
     if (!source.tag) delete source.tag;
     // Tags

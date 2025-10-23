@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["weapon", "equipment", "consumable", "spell", "feat", "buff", "attack", "implant", "container"],
+    "types": ["weapon", "equipment", "spell", "feat", "buff", "attack", "implant", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -926,27 +926,6 @@
       },
       "conditions": [],
       "hideFromToken": false
-    },
-    "consumable": {
-      "templates": [
-        "description",
-        "physical",
-        "fragile",
-        "resource",
-        "action",
-        "links",
-        "tagged",
-        "flags",
-        "scriptCalls"
-      ],
-      "subType": "potion",
-      "uses": {
-        "pricePerUse": 0
-      },
-      "links": {
-        "charges": []
-      },
-      "showInQuickbar": false
     },
     "equipment": {
       "templates": [

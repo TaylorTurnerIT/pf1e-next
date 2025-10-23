@@ -171,6 +171,7 @@ Hooks.once("init", function () {
   CONFIG.Item.dataModels.class = models.item.ClassModel;
   CONFIG.Item.dataModels.race = models.item.RaceModel;
   CONFIG.Item.dataModels.loot = models.item.LootModel;
+  CONFIG.Item.dataModels.consumable = models.item.ConsumableModel;
 
   // Set document default types
   CONFIG.Actor.defaultType = "character";

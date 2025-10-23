@@ -5,3 +5,4 @@ export * from "./race-model.mjs";
 
 export * from "./physical-item-model.mjs";
 export * from "./loot-model.mjs";
+export * from "./consumable-model.mjs";
