@@ -191,13 +191,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       delete source.changes;
     }
 
-    // Actions
-    if (source.actions?.length) {
-      for (const act of source.actions) pf1.components.ItemAction.pruneData(act);
-    } else {
-      delete source.actions;
-    }
-
     // Context notes
     if (!source.contextNotes?.length) delete source.contextNotes;
     //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));

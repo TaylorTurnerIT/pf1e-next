@@ -1,26 +1,5 @@
 const { fields } = foundry.data;
 
-export function actions() {
-  return {
-    // TODO: Convert to TOF
-    actions: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemAction), { required: false }),
-  };
-}
-
-export function notes() {
-  // TODO: Convert to notes.effect and notes.footer
-  return {
-    effectNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
-      required: false,
-      initial: undefined,
-    }),
-    attackNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
-      required: false,
-      initial: undefined,
-    }),
-  };
-}
-
 export function resource() {
   return {
     uses: new fields.SchemaField(

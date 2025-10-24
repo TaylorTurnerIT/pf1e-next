@@ -1115,7 +1115,10 @@ export class ItemPF extends ItemBasePF {
     /** @type {Collection<pf1.components.ItemAction>} */
     const collection = new Collection();
 
-    for (const actionData of actions) {
+    for (let actionData of actions) {
+      // HACK: This may not be safe way to get the data
+      if (actionData instanceof pf1.components.ItemAction) actionData = actionData._source;
+
       /** @type {pf1.components.ItemAction} */
       let action = null;
       if (prior && prior.has(actionData._id)) {

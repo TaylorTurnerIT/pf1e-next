@@ -8,8 +8,6 @@ export class ConsumableModel extends PhysicalItemModel {
 
     const schema = {
       ...super.defineSchema(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -23,7 +21,6 @@ export class ConsumableModel extends PhysicalItemModel {
     super.prepareBaseData();
 
     this.subType ||= "potion";
-    this.actions ??= [];
   }
 
   /** @inheritDoc */

@@ -1,6 +1,6 @@
-import { BaseItemModel } from "./base-item-model.mjs";
+import { ActionItemModel } from "./action-item-model.mjs";
 
-export class PhysicalItemModel extends BaseItemModel {
+export class PhysicalItemModel extends ActionItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -8,7 +8,6 @@ export class PhysicalItemModel extends BaseItemModel {
 
     const schema = {
       ...super.defineSchema(),
-      ...pf1.models.item.factory.notes(),
       // Durability
       hp: new fields.SchemaField(
         {
@@ -98,9 +97,6 @@ export class PhysicalItemModel extends BaseItemModel {
     if (source.quantity === 1) delete source.quantity;
 
     if (!source.price) delete source.price;
-
-    if (!source.effectNotes?.length) delete source.effectNotes;
-    if (!source.attackNotes?.length) delete source.attackNotes;
 
     if (source.aura) {
       if (!source.aura.custom) delete source.aura.custom;

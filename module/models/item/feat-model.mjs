@@ -1,6 +1,6 @@
-import { BaseItemModel } from "./base-item-model.mjs";
+import { ActionItemModel } from "./action-item-model.mjs";
 
-export class FeatModel extends BaseItemModel {
+export class FeatModel extends ActionItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -25,12 +25,8 @@ export class FeatModel extends BaseItemModel {
       summons: new fields.BooleanField({ ...optional }),
       disabled: new fields.BooleanField({ ...optional }),
       class: new fields.StringField({ ...optional }), // Associated class
-      ...pf1.models.item.factory.notes(),
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      showInCombat: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -49,8 +45,6 @@ export class FeatModel extends BaseItemModel {
     this.simple ??= false;
     this.summons ??= false;
     this.disabled ??= false;
-
-    this.actions ??= [];
   }
 
   /** @inheritDoc */

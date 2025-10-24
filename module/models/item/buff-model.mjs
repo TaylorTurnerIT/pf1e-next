@@ -1,6 +1,6 @@
-import { BaseItemModel } from "./base-item-model.mjs";
+import { ActionItemModel } from "./action-item-model.mjs";
 
-export class BuffModel extends BaseItemModel {
+export class BuffModel extends ActionItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -20,8 +20,6 @@ export class BuffModel extends BaseItemModel {
       ),
       conditions: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       hideFromToken: new fields.BooleanField({ ...optional }),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -40,8 +38,6 @@ export class BuffModel extends BaseItemModel {
 
     this.duration ??= {};
     this.duration.end ??= "turnEnd";
-
-    this.actions ??= [];
   }
 
   /** @inheritDoc */

@@ -25,8 +25,6 @@ export class EquipmentModel extends PhysicalItemModel {
       ),
       spellFailure: new fields.NumberField({ integer: true, min: 0, max: 100, ...optional }),
       ...pf1.models.item.factory.ammo(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -44,8 +42,6 @@ export class EquipmentModel extends PhysicalItemModel {
     this.equipmentSubtype ??= "lightArmor";
 
     this.armor ??= {};
-
-    this.actions ??= [];
   }
 
   static migrateData(source) {

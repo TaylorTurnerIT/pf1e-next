@@ -1,6 +1,6 @@
-import { BaseItemModel } from "./base-item-model.mjs";
+import { ActionItemModel } from "./action-item-model.mjs";
 
-export class AttackModel extends BaseItemModel {
+export class AttackModel extends ActionItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -26,9 +26,6 @@ export class AttackModel extends BaseItemModel {
       class: new fields.StringField({ ...optional }), // Associated class
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
-      ...pf1.models.item.factory.notes(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -46,8 +43,6 @@ export class AttackModel extends BaseItemModel {
     this.held ??= "1h";
     this.masterworkq ??= false;
     this.enh ??= null;
-
-    this.actions ??= [];
   }
 
   /** @inheritDoc */
@@ -65,8 +60,6 @@ export class AttackModel extends BaseItemModel {
       if (!source.weapon.type) delete source.weapon.type;
     }
     if (foundry.utils.isEmpty(source.weapon)) delete source.weapon;
-
-    if (source.showInQuickbar === false) delete source.showInQuickbar;
 
     if (!source.baseTypes?.length) delete source.baseTypes;
     if (!source.weaponGroups?.length) delete source.weaponGroups;

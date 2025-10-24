@@ -19,9 +19,6 @@ export class WeaponModel extends PhysicalItemModel {
       properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
-      showInCombat: new fields.BooleanField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -38,8 +35,6 @@ export class WeaponModel extends PhysicalItemModel {
     this.weaponSubtype ??= "light";
     this.hands ??= 1;
     this.held ??= "1h";
-
-    this.actions ??= [];
   }
 
   /** @inheritDoc */

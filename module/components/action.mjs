@@ -2346,6 +2346,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!source.critConfirmBonus) delete source.critConfirmBonus;
     if (!source.measureTemplate?.type) delete source.measureTemplate;
     if (!source.extraAttacks?.type) delete source.extraAttacks;
+
     if (source.extraAttacks) {
       if (!source.extraAttacks.formula) delete source.extraAttacks.formula;
       if (!source.extraAttacks.count) delete source.extraAttacks.count;
@@ -2418,20 +2419,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       delete source.range;
     }
 
-    if (source.damage) {
-      for (const partId of ["parts", "critParts", "nonCritParts"]) {
-        if (source.damage[partId]?.length) {
-          for (const part of source.damage[partId]) {
-            pf1.models.action.DamagePartModel.pruneData(part);
-          }
-        } else {
-          delete source.damage[partId];
-        }
-      }
-
-      if (Object.keys(source.damage).length == 0) delete source.damage;
-    }
-
     if (source.material) {
       if (!source.material.normal?.value && !source.material.normal?.custom) delete source.material?.normal;
       if (!(source.material.addon?.length > 0)) delete source.material?.addon;
@@ -2457,12 +2444,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Prune child models
     // HACK: .toObject() only clones _source and thus never calls .toObject() on the child models
     if (source.damage) {
-      for (const parts of Object.values(source.damage)) {
-        if (!parts?.length) continue;
-        for (const part of parts) {
-          DamagePartModel.pruneData(part);
+      for (const [partId, parts] of Object.entries(source.damage)) {
+        if (parts?.length) {
+          for (const part of parts) {
+            pf1.models.action.DamagePartModel.pruneData(part);
+          }
+        } else {
+          delete source.damage[partId];
         }
       }
+
+      if (Object.keys(source.damage).length == 0) delete source.damage;
     }
 
     if (source.extraAttacks?.manual?.length) {

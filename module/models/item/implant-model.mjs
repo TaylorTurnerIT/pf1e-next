@@ -13,7 +13,6 @@ export class ImplantModel extends PhysicalItemModel {
       install: new fields.NumberField({ min: 0, integer: true, ...optional }), // Install DC
       implanted: new fields.BooleanField({ ...optional }),
       slot: new fields.StringField({ ...optional }),
-      ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -28,8 +27,6 @@ export class ImplantModel extends PhysicalItemModel {
     super.prepareBaseData();
 
     this.implanted ??= false;
-
-    this.actions ??= [];
   }
 
   /** @inheritDoc */
