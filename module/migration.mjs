@@ -965,9 +965,8 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
     model.pruneData(updateData["==system"]);
     return updateData;
   }
-
   // Skip actor types with data models
-  if (!CONFIG.Item.dataModels[actorData.type]) {
+  else {
     migrateActorSystemData(actorData, updateData, token, actor);
   }
 
@@ -3007,8 +3006,6 @@ function _migrateActorHP(ent, updateData) {
 
 function _migrateActorSenses(ent, updateData, token) {
   const oldSenses = ent.system.traits?.senses;
-
-  if (!oldSenses) return;
 
   if (typeof oldSenses === "string") {
     const tokenData = token ?? ent.prototypeToken;

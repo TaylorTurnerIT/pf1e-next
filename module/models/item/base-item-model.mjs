@@ -153,6 +153,31 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }
       source.changeFlags = [...flags];
     }
+
+    // Traits
+    // Convert {value:string[], custom:string} into string[]
+    const keys = [
+      "armorProf",
+      "descriptors",
+      "subschool",
+      "languages",
+      "weaponGroups",
+      "weaponProf",
+      "creatureTypes",
+      "creatureSubtypes",
+      "conditions",
+    ];
+
+    for (const key of keys) {
+      const trait = source[key];
+      if (!trait) continue; // Missing
+      if (Array.isArray(trait)) continue;
+
+      const selections = pf1.migrations._migrateAnyTrait(trait);
+      if (selections) source[key] = selections;
+    }
+
+    return super.migrateData(source);
   }
 
   /**
