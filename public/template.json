@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["equipment", "spell", "feat", "attack", "container"],
+    "types": ["equipment", "spell", "feat", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -1025,30 +1025,6 @@
       "showInQuickbar": false,
       "domain": false,
       "slotCost": 1
-    },
-    "attack": {
-      "templates": [
-        "description",
-        "action",
-        "links",
-        "tagged",
-        "flags",
-        "resource",
-        "scriptCalls",
-        "enhancable",
-        "hasAttack",
-        "ammo",
-        "materials"
-      ],
-      "subType": "",
-      "baseTypes": [],
-      "broken": false,
-      "links": {
-        "charges": []
-      },
-      "weaponGroups": [],
-      "properties": {},
-      "showInQuickbar": true
     },
     "container": {
       "templates": [

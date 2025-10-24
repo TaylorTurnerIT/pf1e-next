@@ -310,6 +310,9 @@
       "race": {
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       },
+      "attack": {
+        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+      },
       "weapon": {
         "htmlFields": [
           "description.value",
@@ -343,12 +346,7 @@
         ]
       },
       "buff": {
-        "htmlFields": [
-          "description.value",
-          "description.unidentified",
-          "description.instructions",
-          "contextNotes.*.text"
-        ]
+        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       }
     },
     "ActiveEffect": {

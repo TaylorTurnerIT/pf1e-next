@@ -170,6 +170,7 @@ Hooks.once("init", function () {
 
   CONFIG.Item.dataModels.class = models.item.ClassModel;
   CONFIG.Item.dataModels.race = models.item.RaceModel;
+  CONFIG.Item.dataModels.attack = models.item.AttackModel;
   CONFIG.Item.dataModels.loot = models.item.LootModel;
   CONFIG.Item.dataModels.weapon = models.item.WeaponModel;
   CONFIG.Item.dataModels.implant = models.item.ImplantModel;

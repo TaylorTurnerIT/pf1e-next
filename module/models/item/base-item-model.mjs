@@ -307,6 +307,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }
       if (foundry.utils.isEmpty(source.material.normal)) delete source.material.normal;
     }
+
+    if (source.ammo) {
+      if (foundry.utils.isEmpty(source.ammo)) delete source.ammo;
+    }
   }
 
   /** @override */
