@@ -93,7 +93,7 @@ export class ItemSpellPF extends ItemPF {
     const prep = changed.system.preparation;
     if (!prep) return;
 
-    const current = this.system.preparation;
+    const current = this.system.preparation ?? {};
     const max = prep.max ?? current.max ?? 0;
     const left = prep.value ?? current.value ?? 0;
 
@@ -105,10 +105,6 @@ export class ItemSpellPF extends ItemPF {
         prep.max = left;
       }
     }
-
-    // TODO: Remove following once DataModel is implemented with relevant constraints
-    if (prep.max < 0) prep.max = 0;
-    if (prep.value < 0) prep.value = 0;
   }
 
   /** @inheritDoc */

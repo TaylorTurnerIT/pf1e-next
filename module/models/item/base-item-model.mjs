@@ -84,6 +84,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { ...optionalObject }
       ),
+      config: new fields.SchemaField(
+        {
+          chatSummary: new fields.BooleanField({ ...optional }),
+        },
+        { ...optional }
+      ),
     };
   }
 
@@ -327,6 +333,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (source.ammo) {
       if (foundry.utils.isEmpty(source.ammo)) delete source.ammo;
+    }
+
+    if (source.config) {
+      if (source.config.chatSummary === false) delete source.config.chatSummary;
+      if (foundry.utils.isEmpty(source.config)) delete source.config;
     }
   }
 

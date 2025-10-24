@@ -277,6 +277,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       tag: this.item._source.system.tag,
     };
 
+    context.labels.standardCurrency = game.i18n.localize(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
+
     context.source = context.data; // TODO: Refactor all .data to .source
 
     // Item type identifiers

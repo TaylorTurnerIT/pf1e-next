@@ -1568,4 +1568,10 @@ export class BaseCharacterPF extends ActorPF {
       h: this.system.traits?.hardness,
     };
   }
+
+  static migrateData(source) {
+    pf1.migrations._preMigrateActorData(source);
+
+    return super.migrateData(source);
+  }
 }

@@ -168,17 +168,20 @@ Hooks.once("init", function () {
     implant: documents.item.ItemImplantPF,
   };
 
-  CONFIG.Item.dataModels.class = models.item.ClassModel;
-  CONFIG.Item.dataModels.race = models.item.RaceModel;
-  CONFIG.Item.dataModels.feat = models.item.FeatModel;
-  CONFIG.Item.dataModels.attack = models.item.AttackModel;
-  CONFIG.Item.dataModels.loot = models.item.LootModel;
-  CONFIG.Item.dataModels.weapon = models.item.WeaponModel;
-  CONFIG.Item.dataModels.equipment = models.item.EquipmentModel;
-  CONFIG.Item.dataModels.implant = models.item.ImplantModel;
-  CONFIG.Item.dataModels.consumable = models.item.ConsumableModel;
-  CONFIG.Item.dataModels.container = models.item.ContainerModel;
-  CONFIG.Item.dataModels.buff = models.item.BuffModel;
+  Object.assign(CONFIG.Item.dataModels, {
+    class: models.item.ClassModel,
+    race: models.item.RaceModel,
+    feat: models.item.FeatModel,
+    attack: models.item.AttackModel,
+    spell: models.item.SpellModel,
+    loot: models.item.LootModel,
+    weapon: models.item.WeaponModel,
+    equipment: models.item.EquipmentModel,
+    implant: models.item.ImplantModel,
+    consumable: models.item.ConsumableModel,
+    container: models.item.ContainerModel,
+    buff: models.item.BuffModel,
+  });
 
   // Set document default types
   CONFIG.Actor.defaultType = "character";

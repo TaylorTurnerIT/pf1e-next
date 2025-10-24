@@ -311,16 +311,20 @@
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       },
       "feat": {
-        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+        "htmlFields": ["description.value", "description.instructions", "actions.*.description", "contextNotes.*.text"]
       },
       "attack": {
-        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+        "htmlFields": ["description.value", "description.instructions", "actions.*.description", "contextNotes.*.text"]
+      },
+      "spell": {
+        "htmlFields": ["description.value", "description.instructions", "actions.*.description", "contextNotes.*.text"]
       },
       "weapon": {
         "htmlFields": [
           "description.value",
           "description.unidentified",
           "description.instructions",
+          "actions.*.description",
           "contextNotes.*.text"
         ]
       },
@@ -329,6 +333,7 @@
           "description.value",
           "description.unidentified",
           "description.instructions",
+          "actions.*.description",
           "contextNotes.*.text"
         ]
       },
@@ -337,6 +342,7 @@
           "description.value",
           "description.unidentified",
           "description.instructions",
+          "actions.*.description",
           "contextNotes.*.text"
         ]
       },
@@ -345,6 +351,7 @@
           "description.value",
           "description.unidentified",
           "description.instructions",
+          "actions.*.description",
           "contextNotes.*.text"
         ]
       },
@@ -353,6 +360,7 @@
           "description.value",
           "description.unidentified",
           "description.instructions",
+          "actions.*.description",
           "contextNotes.*.text"
         ]
       },
@@ -365,7 +373,7 @@
         ]
       },
       "buff": {
-        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+        "htmlFields": ["description.value", "description.instructions", "actions.*.description", "contextNotes.*.text"]
       }
     },
     "ActiveEffect": {

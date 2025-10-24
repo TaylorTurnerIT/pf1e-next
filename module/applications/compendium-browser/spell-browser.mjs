@@ -60,7 +60,7 @@ export class SpellBrowser extends CompendiumBrowser {
 
       const prop = foundry.utils.getProperty(result.system, systemPath) ?? [];
 
-      const values = prop
+      const values = [...prop]
         .flatMap((c) =>
           c?.split(splitExp).map((type) => {
             /** @type {string} */

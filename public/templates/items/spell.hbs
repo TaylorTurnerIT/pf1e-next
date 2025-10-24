@@ -288,6 +288,7 @@
         <label>{{localize "PF1.SpellComponents.Type.material.Value"}}</label>
         <div class="form-fields">
           <input class="material-value" type="number" name="system.materials.gpValue" value="{{system.materials.gpValue}}" placeholder="0" min="0">
+          <span class="unit">{{@root.labels.standardCurrency}}</span>
         </div>
       </div>
       {{/if}}
@@ -310,13 +311,13 @@
         <div class="form-fields">
           <label>{{localize "PF1.CastsLeft"}}</label>
           <div class="form-fields">
-            <input type="text" name="system.preparation.value" value="{{system.preparation.value}}" data-dtype="Number">
+            <input type="number" name="system.preparation.value" value="{{system.preparation.value}}" min="0" max="{{system.preparation.max}}" placeholder="0">
           </div>
         </div>
         <div class="form-fields">
           <label>{{localize "PF1.SpellPrepPrepared"}}</label>
           <div class="form-fields">
-            <input type="text" name="system.preparation.max" value="{{system.preparation.max}}" data-dtype="Number">
+            <input type="number" name="system.preparation.max" value="{{system.preparation.max}}" min="0" placeholder="0">
           </div>
         </div>
       </div>
@@ -383,13 +384,6 @@
 
       {{!-- Advanced --}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
-
-      <div class="form-group stacked summary">
-        <label class="checkbox">
-          <input type="checkbox" name="system.description.chatSummary" {{checked system.description.chatSummary}}>
-          {{localize "PF1.SummaryChatReplacement"}}
-        </label>
-      </div>
 
       {{! Tags }}
       {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}

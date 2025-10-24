@@ -332,9 +332,15 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (source.naturalAttack?.primaryAttack !== undefined && source.naturalAttack?.primary === undefined) {
       source.naturalAttack.primary = source.naturalAttack?.primaryAttack;
     }
-    source.notes ??= {};
-    if (source.effectNotes && !source.notes.effect?.length) source.notes.effect = source.effectNotes;
-    if (source.attackNotes && !source.notes.footer?.length) source.notes.footer = source.attackNotes;
+
+    if (source.effectNotes && !source.notes.effect?.length) {
+      source.notes ??= {};
+      source.notes.effect = source.effectNotes;
+    }
+    if (source.attackNotes && !source.notes.footer?.length) {
+      source.notes ??= {};
+      source.notes.footer = source.attackNotes;
+    }
 
     if (source.range?.units === "none") delete source.range.units;
 

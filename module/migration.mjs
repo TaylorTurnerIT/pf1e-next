@@ -1156,6 +1156,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   // Ignore module types
   if (!game.system.documentTypes.Item[itemData.type]) return {};
 
+  actor ??= item?.actor;
+
   const updateData = {};
 
   itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
@@ -1179,16 +1181,12 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
     _migrateItemArrayTypes(itemData, updateData);
     _migrateFlagsArrayToObject(itemData, updateData);
-    _migrateItemSpellDescription(itemData, updateData);
-    _migrateSpellDivineFocus(itemData, updateData);
-    _migrateItemSize(itemData, updateData);
     _migrateClassLevels(itemData, updateData);
     _migrateSavingThrowTypes(itemData, updateData);
     _migrateCR(itemData, updateData);
     _migrateItemChanges(itemData, updateData);
     _migrateItemChangeFlags(itemData, updateData);
     _migrateItemContextNotes(itemData, updateData);
-    _migrateSpellCosts(itemData, updateData);
     _migrateSpellPreparation(itemData, updateData, { item });
     await _migrateItemLinks(itemData, updateData, { item, actor });
     _migrateItemProficiencies(itemData, updateData);
@@ -1199,10 +1197,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateItemType(itemData, updateData);
     _migrateItemLearnedAt(itemData, updateData);
     _migrateItemTuples(itemData, updateData);
-    _migrateSpellDescriptors(itemData, updateData);
     _migrateItemTraits(itemData, updateData);
     _migrateItemMaterials(itemData, updateData);
-    _migrateSpellSubschool(itemData, updateData);
     _migrateItemDefaultAmmo(itemData, updateData);
     _migrateItemDurability(itemData, updateData);
     _migrateItemHeld(itemData, updateData);
@@ -1226,6 +1222,12 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     }
   }
 
+  // Actor dependent migrations
+  // Also apply to datamodels
+  if (actor) {
+    _migrateSpellPreparation(itemData, updateData, { item, actor });
+  }
+
   if (itemData.type === "container") {
     await migrateContainer(itemData, { updateData, item });
   }
@@ -1239,6 +1241,78 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   // Return the migrated update data
   return updateData;
+}
+
+/**
+ * Called from Actor.migrateData()
+ *
+ * @internal
+ * @param {object} source
+ * @since PF1 vNEXT
+ */
+export function _preMigrateActorData(source) {
+  _migrateActorSpells(source);
+}
+
+/**
+ * Migrate actor spells
+ *
+ * Called by {@link _preMigrateActorData}
+ *
+ * @param {object} source
+ */
+function _migrateActorSpells(source) {
+  if (foundry.utils.isNewerVersion(source.flags.pf1.migration, "11.8")) return;
+
+  const spells = source.items?.filter((i) => i.type === "spell") ?? [];
+
+  for (const spell of spells) {
+    _migrateSpellPreparation(spell, source);
+  }
+}
+
+/**
+ * Migrate spell preparation
+ *
+ * Added with PF1 v10
+ *
+ * @param {object} itemData
+ * @param {object} updateData
+ * @param {object} context
+ * @param {Item} [context.item=null]
+ * @param actorData
+ */
+function _migrateSpellPreparation(itemData, actorData) {
+  if (itemData.type !== "spell") return;
+  if (!itemData.system?.preparation) return;
+
+  const spellbook = actorData.system.attributes?.spells?.spellbooks?.[itemData.spellbook];
+  if (!spellbook) return;
+
+  const prepMode = spellbook?.spellPreparationMode || "prepared";
+  const usesSpellPoints = spellbook?.spellPoints?.useSystem ?? false;
+  const isPrepared = usesSpellPoints ? false : prepMode === "prepared";
+
+  const prep = itemData.system.preparation;
+  if (prep.maxAmount !== undefined) {
+    if (!(prep.max > 0)) {
+      // Migrate even older non number max amount
+      if (typeof prep.maxAmount !== "number") prep.maxAmount = 0;
+      prep.max = prep.maxAmount ?? 0;
+    }
+  }
+
+  if (prep.spontaneousPrepared !== undefined) {
+    if (!(prep.value > 0) && !isPrepared) {
+      prep.value = prep.spontaneousPrepared ? 1 : 0;
+    }
+  }
+
+  if (prep.preparedAmount !== undefined) {
+    if (!(prep.value > 0) && isPrepared) {
+      prep.value = Math.max(prep.preparedAmount, prep.value || 0);
+    }
+  }
 }
 
 /**
@@ -1796,85 +1870,6 @@ function _migrateItemArrayTypes(ent, updateData) {
   }
 }
 
-// Migrates the weird .shortDescription back to .description.value
-// Added with PF1 v10
-function _migrateItemSpellDescription(itemData, updateData) {
-  if (itemData.type !== "spell") return;
-
-  if (itemData.system.shortDescription) {
-    updateData["system.-=shortDescription"] = null;
-
-    // If description.value exists, it's the older oversized pre-rendered version that is unwanted
-    updateData["system.description.value"] = itemData.system.shortDescription;
-  }
-}
-
-function _migrateSpellDivineFocus(item, updateData) {
-  if (item.type !== "spell") return;
-
-  const df = foundry.utils.getProperty(item.system, "components.divineFocus");
-  if (typeof df === "boolean") updateData["system.components.divineFocus"] = Number(df);
-}
-
-function _migrateSpellDescriptors(item, updateData) {
-  if (item.type !== "spell" || item.system.types === undefined) return;
-
-  const descriptors = item.system.types
-    .split(",")
-    .flatMap((x) => x.split(";"))
-    .filter(Boolean)
-    .map((x) => x.trim());
-
-  const value = [];
-  const custom = [];
-  const entries = Object.entries(pf1.config.spellDescriptors);
-  for (const desc of descriptors) {
-    const exists = entries.find(
-      ([k, v]) => desc.toLowerCase() === k.toLowerCase() || desc.toLowerCase() === v.toLowerCase()
-    );
-    if (exists) {
-      value.push(exists[0]);
-    } else {
-      custom.push(desc);
-    }
-  }
-
-  updateData["system.-=types"] = null;
-  updateData["system.descriptors.value"] = value;
-  updateData["system.descriptors.custom"] = custom.join("; ");
-}
-
-function _migrateSpellSubschool(item, updateData) {
-  if (item.type !== "spell" || item.system.subschool === undefined || typeof item.system.subschool !== "string") return;
-
-  // Split current custom string into options
-  const customSubschools = item.system.subschool
-    .split(",")
-    .flatMap((x) => x.split(";"))
-    .map((x) => x.trim())
-    .filter(Boolean);
-
-  // Attempt to parse custom entries
-  const values = [];
-  const entries = Object.entries(pf1.config.spellSubschools);
-  ssLoop: for (const subschool of customSubschools) {
-    for (const [ssId, ssLabel] of entries) {
-      if (subschool in pf1.config.spellSubschools) {
-        values.push(ssId);
-        continue ssLoop;
-      }
-      const re = new RegExp(ssLabel, "i");
-      if (re.test(subschool)) {
-        values.push(ssId);
-        continue ssLoop;
-      }
-    }
-    values.push(subschool);
-  }
-
-  updateData["system.subschool"] = values;
-}
-
 function _migrateItemDefaultAmmo(itemData, updateData) {
   const ammoId = itemData.flags?.pf1?.defaultAmmo;
   if (ammoId === undefined) return;
@@ -1903,21 +1898,6 @@ function _migrateItemDurability(itemData, updateData) {
       updateData["system.hp.offset"] = max > 0 ? value - max : 0;
     }
     updateData["system.hp.-=value"] = null;
-  }
-}
-
-function _migrateItemSize(ent, updateData) {
-  const oldSize = ent.system.size;
-  if (["spell", "class", "buff", "feat"].includes(ent.type)) {
-    // Remove size from abstract items
-    if (oldSize !== undefined) {
-      updateData["system.-=size"] = null;
-    }
-  } else {
-    // Add default size to everything else if not present
-    if (oldSize === undefined) {
-      updateData["system.size"] = "med";
-    }
   }
 }
 
@@ -2044,72 +2024,6 @@ function _migrateItemChangeFlags(item, updateData) {
   }
 
   updateData["system.changeFlags"] = [...newFlags];
-}
-
-function _migrateSpellCosts(ent, updateData) {
-  if (ent.type !== "spell") return;
-
-  const spellPointCost = foundry.utils.getProperty(ent.system, "spellPoints.cost");
-  if (spellPointCost == null) {
-    updateData["system.spellPoints.cost"] = "1 + @sl";
-  }
-
-  const slotCost = ent.system.slotCost;
-  if (slotCost == null) {
-    updateData["system.slotCost"] = 1;
-  }
-
-  const autoDeduct = ent.system.preparation?.autoDeductCharges;
-  if (autoDeduct !== undefined) {
-    if (autoDeduct === false) {
-      updateData["system.uses.autoDeductChargesCost"] = "0";
-    }
-    updateData["system.preparation.-=autoDeductCharges"] = null;
-  }
-}
-
-/**
- * Migrate spell preparation
- *
- * Added with PF1 v10
- *
- * @param {object} itemData
- * @param {object} updateData
- * @param {object} context
- * @param {Item} [context.item=null]
- */
-function _migrateSpellPreparation(itemData, updateData, { item = null } = {}) {
-  if (itemData.type !== "spell") return;
-
-  const spellbook = item?.spellbook;
-  const prepMode = spellbook?.spellPreparationMode || "prepared";
-  const usesSpellPoints = spellbook?.spellPoints?.useSystem ?? false;
-  const isPrepared = usesSpellPoints ? false : prepMode === "prepared";
-
-  const prep = itemData.system.preparation ?? {};
-  if (prep.maxAmount !== undefined) {
-    if (!(prep.max > 0)) {
-      // Migrate even older non number max amount
-      if (typeof prep.maxAmount !== "number") prep.maxAmount = 0;
-      updateData["system.preparation.max"] = prep.maxAmount ?? 0;
-    }
-    updateData["system.preparation.-=maxAmount"] = null;
-  }
-  if (prep.spontaneousPrepared !== undefined) {
-    if (!(prep.value > 0) && !isPrepared) {
-      updateData["system.preparation.value"] = prep.spontaneousPrepared ? 1 : 0;
-    }
-    updateData["system.preparation.-=spontaneousPrepared"] = null;
-  }
-  if (prep.preparedAmount !== undefined) {
-    if (!(prep.value > 0) && isPrepared) {
-      updateData["system.preparation.value"] = Math.max(
-        prep.preparedAmount,
-        updateData["system.preparation.value"] || 0
-      );
-    }
-    updateData["system.preparation.-=preparedAmount"] = null;
-  }
 }
 
 const _migrateItemLinks = async function (itemData, updateData, { item, actor }) {
