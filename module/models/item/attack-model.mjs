@@ -31,6 +31,8 @@ export class AttackModel extends ActionItemModel {
 
     delete schema.tag; // No tag for attacks
 
+    delete schema.showInCombat; // Attacks always show in combat tab
+
     return schema;
   }
 

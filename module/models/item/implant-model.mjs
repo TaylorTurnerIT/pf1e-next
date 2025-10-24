@@ -8,7 +8,6 @@ export class ImplantModel extends PhysicalItemModel {
 
     const schema = {
       ...super.defineSchema(),
-      showInQuickbar: new fields.BooleanField({ ...optional }),
       implant: new fields.NumberField({ min: 0, integer: true, ...optional }), // Implant cost
       install: new fields.NumberField({ min: 0, integer: true, ...optional }), // Install DC
       implanted: new fields.BooleanField({ ...optional }),
