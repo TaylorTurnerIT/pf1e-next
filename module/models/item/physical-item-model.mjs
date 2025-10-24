@@ -10,13 +10,16 @@ export class PhysicalItemModel extends BaseItemModel {
       ...super.defineSchema(),
       ...pf1.models.item.factory.notes(),
       // Durability
-      hp: new fields.SchemaField({
-        base: new fields.NumberField({ integer: true, min: 0, required: false }),
-      }),
+      hp: new fields.SchemaField(
+        {
+          base: new fields.NumberField({ integer: true, min: 0, ...optional }),
+        },
+        { ...optional }
+      ),
       broken: new fields.BooleanField({ ...optional }),
       hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
       //  Physical qualities
-      quantity: new fields.NumberField({ integer: true, min: 0, initial: 1, required: false }),
+      quantity: new fields.NumberField({ integer: true, min: 0, initial: undefined, required: false }),
       weight: new fields.SchemaField(
         {
           value: new fields.NumberField({ min: 0 }),
@@ -60,6 +63,8 @@ export class PhysicalItemModel extends BaseItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
+    this.quantity ??= 1; // TODO: Set actual initial value to 1
+
     this.size ??= "med";
     this.resizing ??= false;
 
@@ -77,6 +82,7 @@ export class PhysicalItemModel extends BaseItemModel {
     this.aura ??= {};
     this.aura.custom ??= false;
 
+    this.hp ??= {};
     this.hp.base ??= 0;
     this.hp.max ??= this.hp.base;
     this.hp.value ??= this.hp.max;
@@ -88,6 +94,8 @@ export class PhysicalItemModel extends BaseItemModel {
   /** @inheritDoc */
   static pruneData(source) {
     super.pruneData(source);
+
+    if (source.quantity === 1) delete source.quantity;
 
     if (!source.price) delete source.price;
 
@@ -124,6 +132,10 @@ export class PhysicalItemModel extends BaseItemModel {
       if (!source.unidentified.name) delete source.unidentified.name;
       if (!source.unidentified.price) delete source.unidentified.price;
       if (foundry.utils.isEmpty(source.unidentified)) delete source.unidentified;
+    }
+
+    if (source.hp) {
+      if (foundry.utils.isEmpty(source.hp)) delete source.hp;
     }
 
     if (source.weight) {

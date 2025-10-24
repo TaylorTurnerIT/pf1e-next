@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["equipment", "spell", "feat", "container"],
+    "types": ["spell", "container"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -902,52 +902,6 @@
           "addon": []
         }
       }
-    },
-    "equipment": {
-      "templates": [
-        "description",
-        "physical",
-        "fragile",
-        "changes",
-        "contextNotes",
-        "traits",
-        "action",
-        "resource",
-        "links",
-        "tagged",
-        "flags",
-        "scriptCalls",
-        "enhancable",
-        "hasAttack",
-        "ammo"
-      ],
-      "subType": "armor",
-      "slot": "slotless",
-      "equipmentSubtype": "lightArmor",
-      "hands": 0,
-      "baseTypes": [],
-      "armor": {
-        "value": 0,
-        "dex": null,
-        "acp": 0,
-        "enh": 0,
-        "material": {
-          "base": {
-            "value": "",
-            "custom": false
-          },
-          "normal": {
-            "value": "",
-            "custom": false
-          },
-          "addon": []
-        }
-      },
-      "spellFailure": 0,
-      "links": {
-        "charges": []
-      },
-      "showInQuickbar": false
     },
     "spell": {
       "templates": ["description", "action", "links", "flags", "scriptCalls", "materials"],

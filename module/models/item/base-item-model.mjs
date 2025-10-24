@@ -276,7 +276,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         delete source.uses.value;
         delete source.uses.maxFormula;
         delete source.uses.rechargeFormula;
-        delete source.uses.autoDeductChargesCost;
       } else {
         delete source.uses.source;
 

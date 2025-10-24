@@ -9,14 +9,18 @@ export class WeaponModel extends PhysicalItemModel {
     const schema = {
       ...super.defineSchema(),
       weaponSubtype: new fields.StringField({ ...optional }),
+      proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
+      masterwork: new fields.BooleanField({ ...optional }),
+      enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
       held: new fields.StringField({ ...optional }),
-      hands: new fields.NumberField({ ...optional }),
+      hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       weaponGroups: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       showInQuickbar: new fields.BooleanField({ ...optional }),
+      showInCombat: new fields.BooleanField({ ...optional }),
       ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
@@ -43,6 +47,9 @@ export class WeaponModel extends PhysicalItemModel {
     super.pruneData(source);
 
     if (source.showInQuickbar === false) delete source.showInQuickbar;
+    if (source.showInCombat === false) delete source.showInCombat;
+
+    if (!source.enh) delete source.enh;
 
     if (!source.held) delete source.held;
     else if (source.held === "1h") delete source.held;
@@ -61,6 +68,8 @@ export class WeaponModel extends PhysicalItemModel {
 
   static migrateData(source) {
     super.migrateData(source);
+
+    if (source.proficient === false) delete source.proficient;
 
     // Convert old weaponData
     if (source.weaponData) {

@@ -18,16 +18,18 @@ export class FeatModel extends BaseItemModel {
         },
         { ...optional }
       ),
-      crOffset: new fields.NumberField({ ...optional, integer: true }),
+      crOffset: new pf1.models.fields.FormulaField(),
       inherited: new fields.BooleanField({ ...optional }),
       acquired: new fields.BooleanField({ ...optional }),
       simple: new fields.BooleanField({ ...optional }),
       summons: new fields.BooleanField({ ...optional }),
       disabled: new fields.BooleanField({ ...optional }),
+      class: new fields.StringField({ ...optional }), // Associated class
       ...pf1.models.item.factory.notes(),
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       showInQuickbar: new fields.BooleanField({ ...optional }),
+      showInCombat: new fields.BooleanField({ ...optional }),
       ...pf1.models.item.factory.actions(),
       ...pf1.models.item.factory.resource(),
     };
@@ -56,6 +58,7 @@ export class FeatModel extends BaseItemModel {
     super.pruneData(source);
 
     if (source.showInQuickbar === false) delete source.showInQuickbar;
+    if (source.showInCombat === false) delete source.showInCombat;
 
     if (!source.traitType) delete source.traitType;
     if (!source.traitCategory) delete source.traitCategory;
@@ -71,5 +74,7 @@ export class FeatModel extends BaseItemModel {
     if (source.simple === false) delete source.simple;
     if (source.summons === false) delete source.summons;
     if (source.disabled === false) delete source.disabled;
+
+    if (!source.class) delete source.class;
   }
 }

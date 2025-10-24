@@ -1,5 +1,5 @@
 {
-  "message": "⚠️ Class, Race, Feat, Implant, Weapon, Consumable, Loot & Buff item data models implemented, causing some small changes in data structures.",
+  "message": "⚠️ Class, Race, Feat, Implant, Weapon, Equipment, Consumable, Loot & Buff item data models implemented, causing some small changes in data structures.",
   "type": "API",
   "issue": ""
 }

@@ -23,6 +23,7 @@ export class AttackModel extends BaseItemModel {
       baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       weaponGroups: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
+      class: new fields.StringField({ ...optional }), // Associated class
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.notes(),
@@ -75,5 +76,7 @@ export class AttackModel extends BaseItemModel {
         if (value !== true) delete source.properties[key];
       }
     }
+
+    if (!source.class) delete source.class;
   }
 }

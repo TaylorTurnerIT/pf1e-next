@@ -324,6 +324,14 @@
           "contextNotes.*.text"
         ]
       },
+      "equipment": {
+        "htmlFields": [
+          "description.value",
+          "description.unidentified",
+          "description.instructions",
+          "contextNotes.*.text"
+        ]
+      },
       "implant": {
         "htmlFields": [
           "description.value",

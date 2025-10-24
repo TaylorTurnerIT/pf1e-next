@@ -42,6 +42,7 @@ export function ammo() {
     ammo: new fields.SchemaField(
       {
         type: new fields.StringField({ required: false, initial: undefined }),
+        default: new fields.DocumentIdField({ required: false, initial: undefined }),
         capacity: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
         misfire: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
         explode: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),

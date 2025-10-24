@@ -1176,9 +1176,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateFlagsArrayToObject(itemData, updateData);
     _migrateItemSpellDescription(itemData, updateData);
     _migrateSpellDivineFocus(itemData, updateData);
-    _migrateArmorCategories(itemData, updateData);
-    _migrateArmorMaxDex(itemData, updateData);
-    _migrateArmorACP(itemData, updateData);
     _migrateItemSize(itemData, updateData);
     _migrateClassLevels(itemData, updateData);
     _migrateSavingThrowTypes(itemData, updateData);
@@ -1186,7 +1183,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateItemChanges(itemData, updateData);
     _migrateItemChangeFlags(itemData, updateData);
     _migrateItemContextNotes(itemData, updateData);
-    _migrateEquipmentSize(itemData, updateData);
     _migrateSpellCosts(itemData, updateData);
     _migrateSpellPreparation(itemData, updateData, { item });
     await _migrateItemLinks(itemData, updateData, { item, actor });
@@ -1203,7 +1199,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateItemType(itemData, updateData);
     _migrateItemLearnedAt(itemData, updateData);
     _migrateItemTuples(itemData, updateData);
-    _migrateEquipmentCategories(itemData, updateData);
     _migrateSpellDescriptors(itemData, updateData);
     _migrateItemTraits(itemData, updateData);
     _migrateItemMaterials(itemData, updateData);
@@ -1821,99 +1816,6 @@ function _migrateSpellDivineFocus(item, updateData) {
   if (typeof df === "boolean") updateData["system.components.divineFocus"] = Number(df);
 }
 
-function _migrateArmorCategories(ent, updateData) {
-  if (ent.type !== "equipment") return;
-
-  const oldType = ent.system.armor?.type;
-  if (oldType == undefined) return;
-
-  switch (oldType) {
-    case "clothing":
-      updateData["system.subType"] = "clothing";
-      updateData["system.slot"] = "clothing";
-      updateData["system.equipmentSubtype"] = "";
-      break;
-    case "shield":
-      updateData["system.subType"] = "shield";
-      updateData["system.equipmentSubtype"] = "lightShield";
-      break;
-    case "misc":
-      updateData["system.subType"] = "wondrous";
-      if (!ent.system.slot) {
-        updateData["system.slot"] = "slotless";
-      }
-      updateData["system.equipmentSubtype"] = "";
-      break;
-    case "light":
-    case "medium":
-    case "heavy":
-      updateData["system.subType"] = "armor";
-      updateData["system.equipmentSubtype"] = `${oldType}Armor`;
-      break;
-  }
-
-  updateData["system.armor.-=type"] = null;
-}
-
-/**
- * Convert string armor max dex to number.
- *
- * Introduced with PF1 v10
- *
- * @param item
- * @param updateData
- */
-function _migrateArmorMaxDex(item, updateData) {
-  if (item.type !== "equipment") return;
-
-  let maxDex = item.system.armor?.dex;
-  // Skip valid states
-  if (maxDex === undefined || maxDex === null) return;
-  if (typeof maxDex === "number") return;
-
-  // Convert string to number
-  maxDex = parseInt(maxDex);
-  if (Number.isInteger(maxDex)) {
-    updateData["system.armor.dex"] = maxDex;
-  }
-  // Assume corrupt value otherwise
-  else {
-    updateData["system.armor.-=dex"] = null;
-  }
-}
-
-// Introduced with PF1 v11.4
-function _migrateArmorACP(item, updateData) {
-  const acp = parseInt(item.system.armor?.acp ?? 0);
-
-  // Fix negative ACP
-  if (acp < 0) {
-    updateData["system.armor.acp"] = Math.floor(Math.abs(acp));
-  }
-}
-
-function _migrateEquipmentCategories(item, updateData) {
-  if (item.type !== "equipment") return;
-
-  const subtype = updateData["system.subType"] ?? item.system.subType;
-  if (subtype !== "misc") return;
-
-  switch (item.system.equipmentSubtype) {
-    case "wondrous":
-      updateData["system.subType"] = "wondrous";
-      updateData["system.-=equipmentSubtype"] = null;
-      break;
-    case "clothing":
-      updateData["system.subType"] = "clothing";
-      updateData["system.-=equipmentSubtype"] = null;
-      break;
-    case "other":
-      updateData["system.subType"] = "other";
-      updateData["system.-=equipmentSubtype"] = null;
-      break;
-  }
-}
-
 function _migrateSpellDescriptors(item, updateData) {
   if (item.type !== "spell" || item.system.types === undefined) return;
 
@@ -2142,15 +2044,6 @@ function _migrateItemChangeFlags(item, updateData) {
   }
 
   updateData["system.changeFlags"] = [...newFlags];
-}
-
-function _migrateEquipmentSize(ent, updateData) {
-  if (ent.type !== "equipment") return;
-
-  const size = ent.system.size;
-  if (!size) {
-    updateData["system.size"] = "med";
-  }
 }
 
 // Migrate .weight number to .weight.value
