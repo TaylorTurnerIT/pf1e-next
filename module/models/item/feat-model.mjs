@@ -1,0 +1,75 @@
+import { BaseItemModel } from "./base-item-model.mjs";
+
+export class FeatModel extends BaseItemModel {
+  static defineSchema() {
+    const fields = foundry.data.fields;
+
+    const optional = { required: false, initial: undefined };
+
+    const schema = {
+      ...super.defineSchema(),
+      traitType: new fields.StringField({ ...optional }),
+      traitCategory: new fields.StringField({ ...optional }),
+      racePoints: new fields.NumberField({ ...optional, min: 0, integer: true, nullable: true }),
+      abilityType: new fields.StringField({ ...optional }),
+      associations: new fields.SchemaField(
+        {
+          classes: new fields.ArrayField(new fields.StringField({ blank: false }), { ...optional }),
+        },
+        { ...optional }
+      ),
+      crOffset: new fields.NumberField({ ...optional, integer: true }),
+      inherited: new fields.BooleanField({ ...optional }),
+      acquired: new fields.BooleanField({ ...optional }),
+      simple: new fields.BooleanField({ ...optional }),
+      summons: new fields.BooleanField({ ...optional }),
+      disabled: new fields.BooleanField({ ...optional }),
+      ...pf1.models.item.factory.notes(),
+      ...pf1.models.item.factory.material(),
+      ...pf1.models.item.factory.ammo(),
+      showInQuickbar: new fields.BooleanField({ ...optional }),
+      ...pf1.models.item.factory.actions(),
+      ...pf1.models.item.factory.resource(),
+    };
+
+    return schema;
+  }
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.subType ??= "feat";
+    this.abilityType ??= "na";
+
+    this.inherited ??= false;
+    this.acquired ??= false;
+    this.simple ??= false;
+    this.summons ??= false;
+    this.disabled ??= false;
+
+    this.actions ??= [];
+  }
+
+  /** @inheritDoc */
+  static pruneData(source) {
+    super.pruneData(source);
+
+    if (source.showInQuickbar === false) delete source.showInQuickbar;
+
+    if (!source.traitType) delete source.traitType;
+    if (!source.traitCategory) delete source.traitCategory;
+    if (!source.racePoints) delete source.racePoints;
+    if (source.abilityType === "na") delete source.abilityType;
+    if (source.associations) {
+      if (!source.associations.classes?.length) delete source.associations.classes;
+      if (foundry.utils.isEmpty(source.associations)) delete source.associations;
+    }
+    if (!source.crOffset) delete source.crOffset;
+    if (source.inherited === false) delete source.inherited;
+    if (source.acquired === false) delete source.acquired;
+    if (source.simple === false) delete source.simple;
+    if (source.summons === false) delete source.summons;
+    if (source.disabled === false) delete source.disabled;
+  }
+}

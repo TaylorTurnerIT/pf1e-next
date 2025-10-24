@@ -5,6 +5,8 @@ import "./base-item-model.mjs";
 export * from "./class-model.mjs";
 export * from "./race-model.mjs";
 
+export * from "./feat-model.mjs";
+
 export * from "./physical-item-model.mjs";
 export * from "./weapon-model.mjs";
 export * from "./implant-model.mjs";

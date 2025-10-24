@@ -310,6 +310,9 @@
       "race": {
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       },
+      "feat": {
+        "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
+      },
       "attack": {
         "htmlFields": ["description.value", "description.instructions", "contextNotes.*.text"]
       },

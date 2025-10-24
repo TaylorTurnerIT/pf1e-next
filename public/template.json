@@ -949,39 +949,6 @@
       },
       "showInQuickbar": false
     },
-    "feat": {
-      "templates": [
-        "description",
-        "action",
-        "resource",
-        "changes",
-        "contextNotes",
-        "traits",
-        "links",
-        "tagged",
-        "proficiencies",
-        "flags",
-        "scriptCalls"
-      ],
-      "subType": "feat",
-      "traitType": "",
-      "traitCategory": "",
-      "racePoints": null,
-      "abilityType": "na",
-      "associations": {
-        "classes": []
-      },
-      "showInQuickbar": false,
-      "crOffset": "",
-      "inherited": false,
-      "acquired": false,
-      "simple": false,
-      "summons": false,
-      "links": {
-        "charges": []
-      },
-      "disabled": false
-    },
     "spell": {
       "templates": ["description", "action", "links", "flags", "scriptCalls", "materials"],
       "learnedAt": {

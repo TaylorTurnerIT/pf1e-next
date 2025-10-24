@@ -1180,7 +1180,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateArmorMaxDex(itemData, updateData);
     _migrateArmorACP(itemData, updateData);
     _migrateItemSize(itemData, updateData);
-    _migrateItemFeatAbilityTypes(itemData, updateData);
     _migrateClassLevels(itemData, updateData);
     _migrateSavingThrowTypes(itemData, updateData);
     _migrateCR(itemData, updateData);
@@ -2017,17 +2016,6 @@ function _migrateItemSize(ent, updateData) {
     if (oldSize === undefined) {
       updateData["system.size"] = "med";
     }
-  }
-}
-
-function _migrateItemFeatAbilityTypes(itemData, updateData) {
-  if (itemData.type !== "feat") return;
-
-  const type = itemData.system.abilityType;
-  // Convert "none" and other invalid values (e.g. null or "n/a") to "na"
-  // Added with PF1 v10
-  if (pf1.config.abilityTypes[type] === undefined) {
-    updateData["system.abilityType"] = "na";
   }
 }
 
