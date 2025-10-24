@@ -364,7 +364,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
 
     // Add to the end of the list of old items
-    const sort = Math.max(...oldItems.map((i) => i.sort || 0)) + CONST.SORT_INTEGER_DENSITY;
+    const sort = oldItems.length ? Math.max(...oldItems.map((i) => i.sort || 0)) + CONST.SORT_INTEGER_DENSITY : 0;
     newItem.updateSource({ sort });
 
     return this.item.createContainerContent(newItem.toObject(), { renderSheet: true });

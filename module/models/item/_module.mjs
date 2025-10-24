@@ -14,6 +14,7 @@ export * from "./equipment-model.mjs";
 export * from "./implant-model.mjs";
 export * from "./loot-model.mjs";
 export * from "./consumable-model.mjs";
+export * from "./container-model.mjs";
 
 export * from "./buff-model.mjs";
 

@@ -177,6 +177,7 @@ Hooks.once("init", function () {
   CONFIG.Item.dataModels.equipment = models.item.EquipmentModel;
   CONFIG.Item.dataModels.implant = models.item.ImplantModel;
   CONFIG.Item.dataModels.consumable = models.item.ConsumableModel;
+  CONFIG.Item.dataModels.container = models.item.ContainerModel;
   CONFIG.Item.dataModels.buff = models.item.BuffModel;
 
   // Set document default types

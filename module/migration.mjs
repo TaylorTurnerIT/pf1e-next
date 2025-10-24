@@ -1158,14 +1158,20 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   const updateData = {};
 
+  itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
+
   // Handle datamodels
+  /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[itemData.type];
   const isModel = !!model;
   if (isModel) {
-    if (!prune) return {};
-    if (item) updateData["==system"] = item.toObject().system;
-    else updateData["==system"] = new model(itemData.system).toObject();
-    model.pruneData(updateData["==system"]);
+    if (prune) {
+      if (item) updateData["==system"] = item.toObject().system;
+      else updateData["==system"] = new model(itemData.system).toObject();
+      model.pruneData(updateData["==system"]);
+      // Re-assign reference
+      itemData.system = updateData["==system"];
+    }
   }
   // template.json driven items
   else {
@@ -1190,11 +1196,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateItemActionToActions(itemData, updateData, { item, actor });
     _migrateItemChargeCost(itemData, updateData);
     _migrateItemLimitedUses(itemData, updateData);
-    _migrateItemUsesCleanup(itemData, updateData);
-    _migrateItemWeight(itemData, updateData);
-    _migrateItemHealth(itemData, updateData);
-    _migrateContainerReduction(itemData, updateData);
-    _migrateContainerPrice(itemData, updateData);
     _migrateItemType(itemData, updateData);
     _migrateItemLearnedAt(itemData, updateData);
     _migrateItemTuples(itemData, updateData);
@@ -1216,7 +1217,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
       const newActionData = itemActionData.map((action) =>
         migrateItemActionData(action, updateData, { itemData, item })
       );
-
       const additions = foundry.utils.diffObject(itemActionData, newActionData);
       const deletions = foundry.utils.diffObject(newActionData, itemActionData);
       // Update only if something changed. Bi-directional testing for detecting deletions.
@@ -1226,68 +1226,9 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     }
   }
 
-  // Migrate container .inventoryItems array to .items map
-  // Introduced with PF1 v10
-  if (Array.isArray(itemData.system?.inventoryItems)) {
-    updateData["system.items"] = {};
-    for (const sitem of itemData.system.inventoryItems) {
-      sitem._id ||= foundry.utils.randomID(16);
-
-      // Deal with corrupt items or v9 or older items
-      sitem.system ??= {};
-      try {
-        if ("data" in sitem) {
-          sitem.system = foundry.utils.mergeObject(sitem.data, sitem.system, { inplace: false });
-          delete sitem.data;
-        }
-
-        // Apply Foundry's own migrations in case this is outdated
-        const subItem = await Item.fromImport(sitem, { strict: false });
-
-        const itemUpdateData = await migrateItemData(subItem.toObject(), actor, { _depth: _depth + 1 });
-        subItem.updateSource(itemUpdateData);
-
-        updateData["system.items"][sitem._id] = subItem.toObject();
-      } catch {
-        console.error("Failed to migrate container content:", { item: sitem, parent: item, actor });
-      }
-    }
-
-    updateData["system.-=inventoryItems"] = null;
+  if (itemData.type === "container") {
+    await migrateContainer(itemData, { updateData, item });
   }
-
-  // Migrate container items
-  const migrateContainerItems = async (items) => {
-    if (!items) return;
-
-    for (const [itemId, itemData] of Object.entries(items)) {
-      try {
-        const hadData = Object.hasOwn(itemData, "data");
-
-        // Apply Foundry's migration and basic validation
-        const subItem = await Item.fromImport(itemData, { strict: false });
-
-        // Migrate
-        const subUpdate = await migrateItemData(subItem.toObject(), actor, { item: subItem, _depth: _depth + 1 });
-
-        // Had .data instead of .system
-        if (hadData) {
-          updateData["system.items"] ??= {};
-          subItem.updateSource(subUpdate);
-          updateData["system.items"][`==${itemId}`] = subItem.toObject();
-        }
-        // Normal update
-        else if (!foundry.utils.isEmpty(subUpdate)) {
-          updateData["system.items"] ??= {};
-          updateData["system.items"][itemId] = subUpdate;
-        }
-      } catch (err) {
-        console.error("PF1 | Migration | Error", err, item);
-      }
-    }
-  };
-
-  await migrateContainerItems(itemData.system.items);
 
   await _migrateItemDataActiveEffects(itemData, updateData);
 
@@ -1297,6 +1238,66 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   }
 
   // Return the migrated update data
+  return updateData;
+}
+
+/**
+ * Migrate Container Item
+ *
+ * @param {object} itemData - Item data
+ * @param {object} options - Additional options
+ * @param {pf1.documents.item.ItemContainerPF} options.item - Item document
+ * @param {number} [options._depth] - Internal tracker
+ * @param {object} [options.updateData] - Update data
+ * @returns {object} - Update data
+ */
+export async function migrateContainer(itemData, { updateData, item, _depth = 0 } = {}) {
+  if (itemData.type !== "container") return;
+
+  const oldItems = itemData.flags?.pf1?.pendingMigration?.inventoryItems;
+  if (!oldItems) return;
+
+  // Migrate container .inventoryItems array to .items map
+  // Introduced with PF1 v10
+  if (!Array.isArray(oldItems)) return;
+
+  const actor = item?.actor;
+
+  const items = {};
+
+  for (const rawOldItem of oldItems) {
+    // Deal with corrupt items or v9 or older items
+    rawOldItem._id ||= foundry.utils.randomID(16);
+
+    try {
+      // Apply Foundry's own migrations in case this is outdated
+      const oldItem = await Item.fromImport(rawOldItem, { strict: false });
+
+      // System migration
+      const newData = oldItem.toObject();
+      const itemUpdateData = await migrateItemData(oldItem.toObject(), actor, { _depth: 0 });
+      foundry.utils.mergeObject(newData, itemUpdateData, { performDeletions: true });
+
+      items[newData._id] = newData;
+    } catch {
+      console.error("Failed to migrate container content:", { item: rawOldItem, parent: item, actor });
+    }
+  }
+
+  updateData ??= {};
+  updateData["flags.pf1.-=pendingMigration"] = null;
+  updateData["system.items"] = items;
+
+  if (_depth == 0) {
+    if (updateData["==system"]) {
+      updateData["==system"].items = updateData["system.items"];
+    } else {
+      updateData["system.==items"] = updateData["system.items"];
+    }
+
+    delete updateData["system.items"];
+  }
+
   return updateData;
 }
 
@@ -2045,57 +2046,6 @@ function _migrateItemChangeFlags(item, updateData) {
   updateData["system.changeFlags"] = [...newFlags];
 }
 
-// Migrate .weight number to .weight.value
-// Migrate .baseWeight that was briefly introduced in 0.81
-function _migrateItemWeight(ent, updateData) {
-  const baseWeight = ent.system.baseWeight,
-    weight = ent.system.weight;
-
-  // Skip items of inappropriate type
-  const isPhysical = CONFIG.Item.documentClasses[ent.type]?.isPhysical;
-  if (!isPhysical) {
-    if (weight !== undefined) {
-      // Ensure inappropriate items don't have spurious weight, which breaks data prep
-      updateData["system.-=weight"] = null;
-    }
-    return;
-  }
-
-  if (Number.isFinite(weight)) {
-    updateData["system.weight.value"] = weight;
-  } else if (weight == null || typeof weight !== "object") {
-    // Convert any other values to just 0 weight, e.g. null
-    updateData["system.weight.value"] = 0;
-  }
-
-  // If baseWeight exists and looks reasonable, use it for base weight instead
-  if (baseWeight !== undefined) {
-    if (Number.isFinite(baseWeight) && baseWeight > 0) {
-      updateData["system.weight.value"] = baseWeight;
-    }
-    updateData["system.-=baseWeight"] = null;
-  }
-}
-
-function _migrateItemHealth(item, updateData) {
-  const isPhysical = CONFIG.Item.documentClasses[item.type]?.isPhysical;
-
-  const hp = item.system.hp;
-  if (isPhysical) {
-    if (hp) {
-      // Fix invalid data type
-      if (typeof hp.max === "string") updateData["system.hp.max"] = parseInt(hp.max);
-      if (typeof hp.value === "string") updateData["system.hp.value"] = parseInt(hp.value);
-    } else {
-      // Restore missing HP data
-      updateData["system.hp.value"] = 10;
-      updateData["system.hp.max"] = 10;
-    }
-  } else if (item.type !== "class" && hp !== undefined) {
-    updateData["system.-=hp"] = null;
-  }
-}
-
 function _migrateSpellCosts(ent, updateData) {
   if (ent.type !== "spell") return;
 
@@ -2637,18 +2587,6 @@ function _migrateItemLimitedUses(itemData, updateData) {
       updateData["system.uses.per"] = "charges";
       updateData["system.uses.maxFormula"] = "1";
     }
-  }
-}
-
-function _migrateItemUsesCleanup(itemData, updateData) {
-  const uses = itemData.system?.uses;
-  if (!uses) return;
-
-  if (uses.source) {
-    updateData["system.uses.-=value"] = null;
-    updateData["system.uses.-=maxFormula"] = null;
-    updateData["system.uses.-=per"] = null;
-    updateData["system.uses.-=rechargeFormula"] = null;
   }
 }
 
@@ -3413,28 +3351,6 @@ function _Action_ConvertDamageType(damageTypeString) {
   }
 
   return result;
-}
-
-function _migrateContainerPrice(item, updateData) {
-  if (item.type !== "container") return;
-
-  // .basePrice was merged into .price with PF1 v9
-  if (item.system.basePrice !== undefined) {
-    updateData["system.price"] = item.system.basePrice;
-    updateData["system.-=basePrice"] = null;
-  }
-  if (item.system.unidentified?.basePrice !== undefined) {
-    updateData["system.unidentified.price"] = item.system.unidentified.basePrice;
-    updateData["system.unidentified.-=basePrice"] = null;
-  }
-}
-
-function _migrateContainerReduction(item, updateData) {
-  if (item.type !== "container") return;
-  if (item.system.weightReduction === undefined) return;
-
-  updateData["system.weight.reduction.percent"] = item.system.weightReduction;
-  updateData["system.-=weightReduction"] = null;
 }
 
 function _migrateItemType(ent, updateData) {

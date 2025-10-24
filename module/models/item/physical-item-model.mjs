@@ -59,6 +59,38 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @override */
+  static migrateData(source) {
+    super.migrateData(source);
+
+    // Migrate .weight number to .weight.value
+    const baseWeight = source.baseWeight,
+      weight = source.weight;
+    if (Number.isFinite(weight)) {
+      source.weight = {};
+      source.weight.value = weight;
+    } else if (weight == null || typeof weight !== "object") {
+      // Convert any other values to just 0 weight, e.g. null
+      source.weight = {};
+      source.weight.value = 0;
+    }
+
+    // If baseWeight exists and looks reasonable, use it for base weight instead
+    // .baseWeight was briefly introduced in 0.81
+    if (baseWeight !== undefined) {
+      if (Number.isFinite(baseWeight) && baseWeight > 0) {
+        source.weight ??= {};
+        source.weight.value ??= baseWeight;
+      }
+    }
+
+    if (source.hp) {
+      // Fix invalid data type
+      if (typeof source.hp.max === "string") source.hp.max = parseInt(source.hp.max);
+      if (typeof source.hp.value === "string") source.hp.value = parseInt(source.hp.value);
+    }
+  }
+
+  /** @override */
   prepareBaseData() {
     super.prepareBaseData();
 

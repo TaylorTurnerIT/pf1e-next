@@ -757,7 +757,7 @@
     }
   },
   "Item": {
-    "types": ["spell", "container"],
+    "types": ["spell"],
     "htmlFields": [
       "description.value",
       "description.unidentified",
@@ -854,24 +854,6 @@
           "children": []
         }
       },
-      "inventory": {
-        "items": {},
-        "maxWeight": null,
-        "weight": {
-          "value": 0,
-          "reduction": {
-            "value": 0,
-            "percent": null
-          }
-        },
-        "sellMultiplier": 0.5,
-        "currency": {
-          "pp": 0,
-          "gp": 0,
-          "sp": 0,
-          "cp": 0
-        }
-      },
       "tagged": {
         "tag": ""
       },
@@ -946,20 +928,6 @@
       "showInQuickbar": false,
       "domain": false,
       "slotCost": 1
-    },
-    "container": {
-      "templates": [
-        "description",
-        "changes",
-        "contextNotes",
-        "traits",
-        "physical",
-        "fragile",
-        "inventory",
-        "tagged",
-        "flags"
-      ],
-      "items": {}
     }
   }
 }
