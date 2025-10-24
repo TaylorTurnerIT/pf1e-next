@@ -1187,7 +1187,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateItemChanges(itemData, updateData);
     _migrateItemChangeFlags(itemData, updateData);
     _migrateItemContextNotes(itemData, updateData);
-    _migrateSpellPreparation(itemData, updateData, { item });
     await _migrateItemLinks(itemData, updateData, { item, actor });
     _migrateItemProficiencies(itemData, updateData);
     _migrateScriptCalls(itemData, updateData);
@@ -1220,12 +1219,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
         updateData["system.actions"] = newActionData;
       }
     }
-  }
-
-  // Actor dependent migrations
-  // Also apply to datamodels
-  if (actor) {
-    _migrateSpellPreparation(itemData, updateData, { item, actor });
   }
 
   if (itemData.type === "container") {
@@ -1262,7 +1255,8 @@ export function _preMigrateActorData(source) {
  * @param {object} source
  */
 function _migrateActorSpells(source) {
-  if (foundry.utils.isNewerVersion(source.flags.pf1.migration, "11.8")) return;
+  if (!source._id) return;
+  if (foundry.utils.isNewerVersion(source.flags?.pf1?.migration || "0", "11.8")) return;
 
   const spells = source.items?.filter((i) => i.type === "spell") ?? [];
 
