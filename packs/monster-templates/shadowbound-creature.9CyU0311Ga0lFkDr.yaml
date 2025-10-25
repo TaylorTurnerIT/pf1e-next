@@ -17,14 +17,15 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>A shadowbound creature has lost its
-      color and capacity for joy and pleasure. Quick Rules: darkvision 120 ft.;
-      +1 to AC; +2 on rolls based on Con; +2 hp/HD; light blindness; can’t gain
-      morale bonuses; regretful gaze (shaken 1 round, 30 ft., Will save negates,
-      DC = 10 + 1/2 HD + Cha modifier); after taking 3 points of damage per HD
-      in a single attack, gain a +2 profane bonus on attack rolls, damage rolls,
-      saving throws, and skill checks for 1 round.<p><b>Rebuild Rules:</b></p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>A shadowbound creature has
+      lost its color and capacity for joy and pleasure. Quick Rules: darkvision
+      120 ft.; +1 to AC; +2 on rolls based on Con; +2 hp/HD; light blindness;
+      can’t gain morale bonuses; regretful gaze (shaken 1 round, 30 ft., Will
+      save negates, DC = 10 + 1/2 HD + Cha modifier); after taking 3 points of
+      damage per HD in a single attack, gain a +2 profane bonus on attack rolls,
+      damage rolls, saving throws, and skill checks for 1
+      round.</p><p><b>Rebuild Rules:</b></p>
 
       <p><b>Senses</b> darkvision 120 ft.;</p>
 

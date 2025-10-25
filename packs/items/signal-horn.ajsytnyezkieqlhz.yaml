@@ -5,7 +5,6 @@ _stats:
 img: systems/pf1/icons/items/inventory/monster-horn.jpg
 name: Signal horn
 system:
-  cl: null
   description:
     value: >-
       <p>Sounding a horn requires a DC 10 <em>Perform</em> (wind instruments)

@@ -8,15 +8,15 @@ system:
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> Yes - Requires the feat Versatile Summon
-      Monster or Versatile Summon Nature's Ally<p>Chthonic creatures are native
-      denizens of the Elemental Planes of Earth. They produce acid, which they
-      use to help them burrow quickly through the dense rock of their homes.
-      This template can be applied only to a non-outsider that has none of the
-      following subtypes: air, cold, earth, fire, or water. A chthonic
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Versatile
+      Summon Monster or Versatile Summon Nature's Ally</p><p>Chthonic creatures
+      are native denizens of the Elemental Planes of Earth. They produce acid,
+      which they use to help them burrow quickly through the dense rock of their
+      homes. This template can be applied only to a non-outsider that has none
+      of the following subtypes: air, cold, earth, fire, or water. A chthonic
       creature’s CR increases by 1 only if the base creature has 5 or more
-      HD.<p><b>Rebuild Rules:</b> Type The creature gains the earth subtype;
+      HD.</p><p><b>Rebuild Rules:</b> Type The creature gains the earth subtype;
       Senses gains darkvision 60 ft.; Defensive Abilities gains DR and
       resistance to acid as noted on the table below; Speed gains a burrow speed
       equal to half its highest speed (its tunnels always collapse behind it,

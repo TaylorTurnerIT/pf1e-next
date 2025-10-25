@@ -1160,7 +1160,6 @@ items:
       price: 2
       properties:
         fin: true
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -1236,7 +1235,6 @@ items:
         base:
           value: wood
       price: 35
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -1577,6 +1575,7 @@ items:
           Charm: 1
         subDomain:
           Slavery: 1
+      level: 1
       preparation:
         max: 1
         value: 1
@@ -1645,6 +1644,7 @@ items:
           psychic: 1
           sorcerer: 1
           wizard: 1
+      level: 1
       materials:
         value: red, yellow, and blue powder or colored sand
       preparation:
@@ -1726,6 +1726,7 @@ items:
           summoner: 1
           summonerUnchained: 1
           wizard: 1
+      level: 1
       materials:
         value: butter
       preparation:
@@ -1804,6 +1805,7 @@ items:
           wizard: 1
         subDomain:
           Night: 1
+      level: 1
       materials:
         value: fine sand, rose petals, or a live cricket
       preparation:
@@ -2068,6 +2070,7 @@ items:
           psychic: 2
           ranger: 1
           skald: 3
+      level: 1
       preparation:
         max: 1
         value: 1
@@ -2328,7 +2331,6 @@ items:
           hidden: false
           img: icons/svg/dice-target.svg
           name: Absorb damage
-          type: script
           value: |-
             const cost = await pf1.utils.dialog.getNumber({
               title: "Damage absorbed",

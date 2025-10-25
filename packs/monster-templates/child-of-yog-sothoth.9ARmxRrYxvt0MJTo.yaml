@@ -37,53 +37,54 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Creatures born of mortal flesh
-      infused with the essence of the outer god Yog-Sothoth, these deviant
-      children are often tasked with preparing the world for further incursions
-      from other dimensions or agents of the Elder Mythos. Traditionally, the
-      process of creating a child of Yog-Sothoth involves a blasphemous ritual
-      that uses a mortal creature (typically a human) as an incubator. For the
-      purpose of this ritual, gender is irrelevant. Giving birth to a child of
-      Yog-Sothoth is always fatal. In most cases, the ritual results in the
-      birth of twins—one a child of Yog-Sothoth, which can pass for a time as a
-      member of the race of the creature in which it incubated, and one that
-      cannot. Those twins that inherit a monstrous appearance take more after
-      the Outer God itself in form, and are known as the spawn of Yog-Sothoth
-      (Pathfinder RPG Bestiary 4 251).<p>"Child of Yog-Sothoth" is an inherited
-      template that can be added to any living corporeal creature (referred to
-      hereafter as the base creature), but typically, humanoids and animals are
-      those chosen by the cult of Yog-Sothoth to carry the Outer God’s gifts. A
-      child of Yog-Sothoth retains all of the base creature’s statistics and
-      special abilities, except as listed below.<p><b>Challenge Rating:</b> Base
-      creature’s CR + 1.<p><b>Alignment:</b> Any chaotic. The vast majority of
-      the children of Yog-Sothoth are chaotic evil. While a good-aligned child
-      of Yog-Sothoth is theoretically possible, such a creature would be
-      significantly unusual in that it would need to have been separated at an
-      early age from the cult that caused its creation, and allowed to mature
-      with the strong guidance of a good-aligned mentor or parental
-      figure.<p><b>Type:</b> The creature’s type changes to aberration
-      (augmented). Do not recalculate its base attack bonus, saves, or skill
-      ranks.<p><b>Senses:</b> The creature gains all-around vision and low-light
-      vision.<p><b>Armor Class:</b> A child of Yog-Sothoth has either a +1
-      natural armor bonus for every 2 Hit Dice it has or the base creature’s
-      natural armor bonus, whichever of the two leads to a higher
-      result.<p><b>Hit Dice:</b> Change the creature’s racial Hit Dice to d8s.
-      All Hit Dice derived from class levels remain unchanged.<p><b>Defensive
-      Abilities:</b> A child of Yog-Sothoth gains cold resistance 10 and fire
-      resistance 10. It has spell resistance equal to its CR + 11, and has a +4
-      racial bonus on saving throws against mind-affecting effects. A child of
-      Yog-Sothoth is immune to disease and poison.<p><b>Attacks:</b> While the
-      abdominal tentacles of a child of Yog-Sothoth are merely unsightly sensory
-      organs, the sucker-shaped mouth at the tip of its tail is a primary attack
-      that the child can use as long as it is not concealing its features (see
-      Special Qualities below). A hit with the tail deals bite damage as normal
-      for a creature of the child’s size (1d6 points of damage for a Medium
-      child).<p><b>Special Attacks:</b> A child of Yog-Sothoth gains the
-      following special attacks.<p><em>Blood Drain (Ex): </em>A child of
+      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
+      Template</b> No<br /><b>Usable with Summons</b> No</p><p>Creatures born of
+      mortal flesh infused with the essence of the outer god Yog-Sothoth, these
+      deviant children are often tasked with preparing the world for further
+      incursions from other dimensions or agents of the Elder Mythos.
+      Traditionally, the process of creating a child of Yog-Sothoth involves a
+      blasphemous ritual that uses a mortal creature (typically a human) as an
+      incubator. For the purpose of this ritual, gender is irrelevant. Giving
+      birth to a child of Yog-Sothoth is always fatal. In most cases, the ritual
+      results in the birth of twins—one a child of Yog-Sothoth, which can pass
+      for a time as a member of the race of the creature in which it incubated,
+      and one that cannot. Those twins that inherit a monstrous appearance take
+      more after the Outer God itself in form, and are known as the spawn of
+      Yog-Sothoth (Pathfinder RPG Bestiary 4 251).</p><p>"Child of Yog-Sothoth"
+      is an inherited template that can be added to any living corporeal
+      creature (referred to hereafter as the base creature), but typically,
+      humanoids and animals are those chosen by the cult of Yog-Sothoth to carry
+      the Outer God’s gifts. A child of Yog-Sothoth retains all of the base
+      creature’s statistics and special abilities, except as listed
+      below.</p><p><b>Challenge Rating:</b> Base creature’s CR +
+      1.</p><p><b>Alignment:</b> Any chaotic. The vast majority of the children
+      of Yog-Sothoth are chaotic evil. While a good-aligned child of Yog-Sothoth
+      is theoretically possible, such a creature would be significantly unusual
+      in that it would need to have been separated at an early age from the cult
+      that caused its creation, and allowed to mature with the strong guidance
+      of a good-aligned mentor or parental figure.</p><p><b>Type:</b> The
+      creature’s type changes to aberration (augmented). Do not recalculate its
+      base attack bonus, saves, or skill ranks.</p><p><b>Senses:</b> The
+      creature gains all-around vision and low-light vision.</p><p><b>Armor
+      Class:</b> A child of Yog-Sothoth has either a +1 natural armor bonus for
+      every 2 Hit Dice it has or the base creature’s natural armor bonus,
+      whichever of the two leads to a higher result.</p><p><b>Hit Dice:</b>
+      Change the creature’s racial Hit Dice to d8s. All Hit Dice derived from
+      class levels remain unchanged.</p><p><b>Defensive Abilities:</b> A child
+      of Yog-Sothoth gains cold resistance 10 and fire resistance 10. It has
+      spell resistance equal to its CR + 11, and has a +4 racial bonus on saving
+      throws against mind-affecting effects. A child of Yog-Sothoth is immune to
+      disease and poison.</p><p><b>Attacks:</b> While the abdominal tentacles of
+      a child of Yog-Sothoth are merely unsightly sensory organs, the
+      sucker-shaped mouth at the tip of its tail is a primary attack that the
+      child can use as long as it is not concealing its features (see Special
+      Qualities below). A hit with the tail deals bite damage as normal for a
+      creature of the child’s size (1d6 points of damage for a Medium
+      child).</p><p><b>Special Attacks:</b> A child of Yog-Sothoth gains the
+      following special attacks.</p><p><em>Blood Drain (Ex): </em>A child of
       Yog-Sothoth can drain blood from a grappled or helpless foe via its tail
       mouth, dealing 1d2 points of Constitution damage per round it does
-      so.<p><b>Spell-Like Abilities:</b> A child of Yog-Sothoth gains the
+      so.</p><p><b>Spell-Like Abilities:</b> A child of Yog-Sothoth gains the
       following spell-like abilities (the save DCs of these abilities are
       calculated using the child’s Intelligence score as a result of its magic
       savant special quality, and its caster level equals its Hit Dice): 3/day
@@ -93,7 +94,7 @@ system:
       Yog-Sothoth with 9 Hit Dice adds contact entity III to its 1/week
       spell-like abilities. A child of Yog-Sothoth with 13 Hit Dice adds contact
       entity IV to its 1/week spell-like abilities. A child of Yog-Sothoth with
-      17 Hit Dice adds gate to its 1/week spell-like abilities.<p><em>Stench
+      17 Hit Dice adds gate to its 1/week spell-like abilities.</p><p><em>Stench
       (Su):</em> A child of Yog-Sothoth always exudes an unpleasant scent. As a
       swift action, the child can intensify this scent, causing it to become
       truly nauseating. All living creatures within 30 feet must succeed at a
@@ -102,31 +103,31 @@ system:
       exude this nauseating stench for a number of rounds per day equal to its
       total Hit Dice, but these rounds need not be consecutive. Each round the
       child wishes to maintain the stench, it must use a swift action to do so.
-      The stench is a poison effect.<p><b>Special Qualities:</b> A child of
-      Yog-Sothoth gains the following special quality.<p><b>Conceal
+      The stench is a poison effect.</p><p><b>Special Qualities:</b> A child of
+      Yog-Sothoth gains the following special quality.</p><p><b>Conceal
       Features:</b> A child of Yog-Sothoth gains a +8 racial bonus on checks to
       disguise itself as a typical member of the base creature’s species
       (although it always appears as a particularly sizable member of that race)
       if it takes the time to don clothing or armor to hide its monstrous
       qualities. When it does so, it loses access to all-around vision and can’t
-      make its tail attack.<p><b>Magic Savant:</b> A child of Yog-Sothoth’s
+      make its tail attack.</p><p><b>Magic Savant:</b> A child of Yog-Sothoth’s
       intrinsic understanding of magic allows it to modify the concentration
       checks and save DCs of its racial spell-like abilities (whether from the
       base creature or from this template) that are normally affected by
       Charisma to be modified instead by the child’s Intelligence modifier. This
       doesn’t affect actual spellcasting ability, such as that granted by
-      sorcerer levels.<p><b>Weaknesses:</b> A child of Yog-Sothoth gains the
-      following weakness.<p><b>Loathed:</b> Children of Yog-Sothoth are loathed
-      by animals and psychopomps. Both types of creatures gain a +4 bonus on
-      Perception checks and Sense Motive checks against a child of Yog-Sothoth,
-      and receive a +2 morale bonus on attack rolls and weapon damage rolls
-      against such targets.<p><b>Ability Scores:</b> Str +2, Con +4, Int +4, Cha
-      –2.<p><b>Feats:</b> A child of Yog-Sothoth gains Toughness as a bonus
-      feat.<p><b>Skills:</b> A child of Yog-Sothoth gains a +8 racial bonus on
-      Disguise checks to appear as a typical specimen of the base creature when
-      it is using its conceal features ability. All Knowledge skills and
-      Spellcraft are class skills for a child of Yog-Sothoth; a child of
-      Yog-Sothoth gains a +4 racial bonus on Knowledge (arcana) and Spellcraft
-      checks.</p>
+      sorcerer levels.</p><p><b>Weaknesses:</b> A child of Yog-Sothoth gains the
+      following weakness.</p><p><b>Loathed:</b> Children of Yog-Sothoth are
+      loathed by animals and psychopomps. Both types of creatures gain a +4
+      bonus on Perception checks and Sense Motive checks against a child of
+      Yog-Sothoth, and receive a +2 morale bonus on attack rolls and weapon
+      damage rolls against such targets.</p><p><b>Ability Scores:</b> Str +2,
+      Con +4, Int +4, Cha –2.</p><p><b>Feats:</b> A child of Yog-Sothoth gains
+      Toughness as a bonus feat.</p><p><b>Skills:</b> A child of Yog-Sothoth
+      gains a +8 racial bonus on Disguise checks to appear as a typical specimen
+      of the base creature when it is using its conceal features ability. All
+      Knowledge skills and Spellcraft are class skills for a child of
+      Yog-Sothoth; a child of Yog-Sothoth gains a +4 racial bonus on Knowledge
+      (arcana) and Spellcraft checks.</p>
   subType: template
 type: feat

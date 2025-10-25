@@ -38,7 +38,6 @@ system:
       attack, with damage based on the blighted fey's size (1d4 for a Medium
       fey), except the attack is resolved as a thrown ranged attack instead of a
       melee attack. Thorn throw is always a primary attack.</p>
-  held: null
   sources:
     - id: PZO1137
       pages: '47'

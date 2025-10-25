@@ -121,7 +121,6 @@ system:
     dis: true
     mnk: true
   resizing: true
-  showInQuickbar: false
   sources:
     - id: PZO9054
       pages: '60'

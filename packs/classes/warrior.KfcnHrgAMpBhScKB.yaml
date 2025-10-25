@@ -22,8 +22,7 @@ system:
     - pro
     - rid
     - swm
-  description:
-    value: ''
+  description: {}
   hd: 10
   hp: 10
   level: 1

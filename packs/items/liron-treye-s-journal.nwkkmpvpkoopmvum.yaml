@@ -7,13 +7,13 @@ name: Liron Treye's Journal
 system:
   description:
     value: >-
-      <p><strong>Category</strong> Dungeon Guide<strong><br>Accuracy</strong>
-      +6<br><strong>Associated Skill</strong> <em>Knowledge</em> (religion) (DC
-      25)</p><h3>Description</h3><p>This long-lost tome contains the detailed
-      accounts of the mysterious and terrible things found when exploring a
-      haunted burial ground centuries ago.</p><h3>Skill Bonuses</h3><ul><li>See
-      through a <em>vampire</em> or <em>dhampir's</em> disguise
-      (<em>Perception</em> +4)</li></ul>
+      <p><strong>Category</strong> Dungeon Guide<strong><br />Accuracy</strong>
+      +6<br /><strong>Associated Skill</strong> <em>Knowledge</em> (religion)
+      (DC 25)</p><h3>Description</h3><p>This long-lost tome contains the
+      detailed accounts of the mysterious and terrible things found when
+      exploring a haunted burial ground centuries ago.</p><h3>Skill
+      Bonuses</h3><ul><li>See through a <em>vampire</em> or <em>dhampir's</em>
+      disguise (<em>Perception</em> +4)</li></ul>
   equipped: false
   hp:
     base: 10

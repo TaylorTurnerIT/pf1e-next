@@ -34,7 +34,6 @@ system:
       lord's Hit Dice + the shadow lord's Charisma modifier. On a critical hit,
       the shadow lord's touch attack also deals 1 point of Constitution damage
       (also negated by the saving throw).</p>
-  held: null
   sources:
     - id: PZO1127
       pages: '239'

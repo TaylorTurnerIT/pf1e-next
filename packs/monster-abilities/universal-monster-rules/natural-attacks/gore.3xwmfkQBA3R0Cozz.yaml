@@ -32,11 +32,10 @@ system:
     value: >-
       <p>A primary natural weapon with your horn, antlers, or similar
       appendage.</p><p>It deals piercing damage.</p><p>This is typical bite
-      attack, your particular one may vary from this.</p><hr><p>For general
+      attack, your particular one may vary from this.</p><hr /><p>For general
       rules on natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
-  held: null
   proficient: true
   subType: natural
   weaponGroups:

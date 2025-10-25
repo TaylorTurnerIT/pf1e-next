@@ -39,35 +39,36 @@ system:
       the creature.</p><p>Adjust the <strong>traits</strong> based on the home
       plane.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Petitioners are the souls of mortals
-      brought to the Outer Planes after death in order to experience their
-      ultimate punishment, reward, or fate. A petitioner retains fragments of
-      its memories from life, and its appearance depends not only upon the shape
-      it held in life but also upon the nature of the Outer Plane to which it
-      has come. The stat block detailed above presents a typical petitioner
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Petitioners are the souls of
+      mortals brought to the Outer Planes after death in order to experience
+      their ultimate punishment, reward, or fate. A petitioner retains fragments
+      of its memories from life, and its appearance depends not only upon the
+      shape it held in life but also upon the nature of the Outer Plane to which
+      it has come. The stat block detailed above presents a typical petitioner
       formed from the soul of an average human—it does not include any of the
       plane-specific abilities or features a petitioner gains, and should be
       modified as appropriate depending on the plane to which the petitioner is
-      assigned.<p>Creatures who die, become petitioners, and then return to life
-      retain no memories of the time they spent as petitioners in the afterlife.
-      A petitioner who dies is gone forever—its "life force" has either returned
-      to the Positive Energy Plane or, in some cases, provided the energy to
-      trigger the creation of another outsider. Petitioners who please a deity
-      or another powerful outsider can be granted rewards—the most common such
-      reward manifests as a transformation into a different outsider, such as an
-      archon, azata, demon, or devil, depending upon the petitioner’s alignment.
-      In rare cases, a creature can retain its personality from life all the way
-      through its existence as a petitioner and into its third "life" as an
-      outsider, although such events are rare indeed.<p>"Petitioner" is an
-      acquired template that can be added to any creature whose soul migrates to
-      one of the Outer Planes following its death (henceforth referred to as the
-      base creature). The petitioner uses all of the base creature’s statistics
-      and abilities except as noted below.<p><b>CR:</b> A petitioner’s CR is 1.
-      In some cases, at the GM’s discretion, particularly large or unusual
-      petitioners with higher than normal ability scores may begin with a higher
-      CR; compare the petitioner’s statistics to the values on Table 1–1 on page
-      293 to help determine an unusual petitioner’s starting CR.</p>
+      assigned.</p><p>Creatures who die, become petitioners, and then return to
+      life retain no memories of the time they spent as petitioners in the
+      afterlife. A petitioner who dies is gone forever—its "life force" has
+      either returned to the Positive Energy Plane or, in some cases, provided
+      the energy to trigger the creation of another outsider. Petitioners who
+      please a deity or another powerful outsider can be granted rewards—the
+      most common such reward manifests as a transformation into a different
+      outsider, such as an archon, azata, demon, or devil, depending upon the
+      petitioner’s alignment. In rare cases, a creature can retain its
+      personality from life all the way through its existence as a petitioner
+      and into its third "life" as an outsider, although such events are rare
+      indeed.</p><p>"Petitioner" is an acquired template that can be added to
+      any creature whose soul migrates to one of the Outer Planes following its
+      death (henceforth referred to as the base creature). The petitioner uses
+      all of the base creature’s statistics and abilities except as noted
+      below.</p><p><b>CR:</b> A petitioner’s CR is 1. In some cases, at the GM’s
+      discretion, particularly large or unusual petitioners with higher than
+      normal ability scores may begin with a higher CR; compare the petitioner’s
+      statistics to the values on Table 1–1 on page 293 to help determine an
+      unusual petitioner’s starting CR.</p>
 
       <p><b>Alignment:</b> A petitioner’s alignment is identical to that of its
       home plane.</p>
@@ -116,8 +117,8 @@ system:
       <h2>Petitioner Traits</h2>
 
       <p>A petitioner gains additional traits based on its home
-      plane.<p><b>Abaddon (Neutral Evil):</b> The "hunted" have bodies that are
-      identical to what they had in life—these petitioners are doomed to be
+      plane.</p><p><b>Abaddon (Neutral Evil):</b> The "hunted" have bodies that
+      are identical to what they had in life—these petitioners are doomed to be
       stalked and eventually consumed by the daemons that lust for souls. A
       hunted that survives long enough eventually warps and twists into a
       daemon. The hunted gain DR 5/— and fast healing 1 so that they provide a

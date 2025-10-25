@@ -31,8 +31,6 @@ system:
       hidden: false
       img: null
       name: Add Temporary Hit Points
-      priority: 0
-      type: script
       value: |-
         if (state) {
           const tempHP = item.system.level || 0;

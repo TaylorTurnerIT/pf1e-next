@@ -10,7 +10,7 @@ system:
     value: >-
       <p>A huge open-air canopy, plus stakes, poles, and ropes. A pavilion holds
       10 creatures and takes 90 minutes to assemble. Pavilion tents are large
-      enough to accommodate a small fire in the center.</p><hr><p>Two Small
+      enough to accommodate a small fire in the center.</p><hr /><p>Two Small
       creatures count as a Medium creature, and one Large creature counts as two
       Medium creatures. Packing up a tent takes half as long as assembling
       it.</p>

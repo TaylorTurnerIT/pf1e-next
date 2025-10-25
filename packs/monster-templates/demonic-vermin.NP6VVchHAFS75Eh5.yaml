@@ -21,8 +21,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Deskari’s influence upon the
+      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Deskari’s influence upon the
       Worldwound’s verminous life cannot be ignored for long by visitors to this
       tainted land. While some giant vermin have resisted Deskari’s influence,
       most have succumbed to it. Such creatures are almost always encountered
@@ -32,20 +32,20 @@ system:
       demonic features. In many ways, these demonic vermin are no longer true
       denizens of the Material Plane—they are, after a fact, what happens when
       the chaos and evil of the Abyss infuse a mindless creature. They are the
-      unholy spawn of vermin—and mortal sins.<p>Countless variations of demonic
-      vermin exist in the forbidding wasteland that is the Worldwound. When a
-      nest of similar monsters is encountered, they all typically share the same
-      demonic powers and traits, but another nest of the same species could
-      exhibit entirely different abilities, depending on the nature of the
+      unholy spawn of vermin—and mortal sins.</p><p>Countless variations of
+      demonic vermin exist in the forbidding wasteland that is the Worldwound.
+      When a nest of similar monsters is encountered, they all typically share
+      the same demonic powers and traits, but another nest of the same species
+      could exhibit entirely different abilities, depending on the nature of the
       Abyssal energies that have corrupted and transformed them. Uncorrupted
       giant vermin that wander into or are otherwise brought into the Worldwound
       do not immediately fall victim to this vile transformation, but several
       months of exposure can, at the GM’s whim, cause such creatures to
       spontaneously transform into one of these hideous
-      monstrosities.<p>"Demonic vermin" is an inherited or acquired template
+      monstrosities.</p><p>"Demonic vermin" is an inherited or acquired template
       that can be added to any vermin (hereafter referred to as the base
       creature). A demonic vermin retains all the base creature’s statistics and
-      special abilities except as noted here.<p><b>CR:</b> Same as the base
+      special abilities except as noted here.</p><p><b>CR:</b> Same as the base
       creature +1.</p>
 
       <p><b>Alignment:</b> Chaotic evil.</p>
@@ -111,7 +111,7 @@ system:
       spell-like abilities, depending on its Hit Dice. Each ability is usable
       once per day. Caster level equals the creature’s CR.</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -169,11 +169,11 @@ system:
 
       </table>
 
-      <hr>
+      <hr />
 
-      <p><br><b>Abilities:</b> Str +4, Con +2. A demonic vermin’s Intelligence
+      <p><br /><b>Abilities:</b> Str +4, Con +2. A demonic vermin’s Intelligence
       becomes 10 and its Charisma becomes 15 (unless the base creature has
-      higher values, in which case they remain unchanged).<br>Feats: A demonic
+      higher values, in which case they remain unchanged).<br />Feats: A demonic
       vermin gains feats as appropriate for its Hit Dice, and gains Toughness as
       a bonus feat.</p>
 

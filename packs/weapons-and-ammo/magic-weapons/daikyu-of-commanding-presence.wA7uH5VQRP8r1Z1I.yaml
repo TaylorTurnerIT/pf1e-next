@@ -116,7 +116,6 @@ system:
     base:
       value: wood
   price: 26000
-  showInQuickbar: false
   sources:
     - id: PZO9053
       pages: '60'

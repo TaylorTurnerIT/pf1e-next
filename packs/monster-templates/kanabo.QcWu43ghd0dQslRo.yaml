@@ -37,28 +37,28 @@ system:
   crOffset: 1 + if(gte(@attributes.hd.total, 11), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Within Kaoling, those oni that take
-      the form of hobgoblins—known as ja noi—are treated as honored champions.
-      While ja noi have an overwhelming need to engage in regular battle and
-      command troops, and can be dangerous if too much time passes between
-      fights, this drive is easily met by Kaoling’s regular military operations,
-      and most hobgoblin soldiers are only too willing to fight at a ja noi’s
-      command. While other oni are respected for their size and strength, they
-      are generally treated as valued allies rather than members of Kaoling
-      society. Ja noi, by contrast, are embraced as revered cousins, and closely
-      integrated into Kaoling communities.<p>Though rare, sometimes such close
-      association leads to children being born with one ja noi and one hobgoblin
-      parent. These half-ja noi offspring are known as kanabo, a term that can
-      also be used to refer to an iron club or translated as meaning "the
-      strongest," which is how the hobgoblins of Kaoling view the oni-kin among
-      them. Kanabo inherit much of their oni parent’s vitality, mystic power,
-      and cunning, but lack the ja noi drive to fight even when no foe is
-      present.<p>Kanabo is an inherited template that can be added to a living,
-      corporeal humanoid of the goblinoid subtype. A kanabo uses all the base
-      creature’s statistics and special abilities except as noted
-      here.<p><b>CR:</b> HD 10 or less, as base creature + 1; HD 11 or more, as
-      base creature + 2.</p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
+      Template</b> No<br /><b>Usable with Summons</b> No</p><p>Within Kaoling,
+      those oni that take the form of hobgoblins—known as ja noi—are treated as
+      honored champions. While ja noi have an overwhelming need to engage in
+      regular battle and command troops, and can be dangerous if too much time
+      passes between fights, this drive is easily met by Kaoling’s regular
+      military operations, and most hobgoblin soldiers are only too willing to
+      fight at a ja noi’s command. While other oni are respected for their size
+      and strength, they are generally treated as valued allies rather than
+      members of Kaoling society. Ja noi, by contrast, are embraced as revered
+      cousins, and closely integrated into Kaoling communities.</p><p>Though
+      rare, sometimes such close association leads to children being born with
+      one ja noi and one hobgoblin parent. These half-ja noi offspring are known
+      as kanabo, a term that can also be used to refer to an iron club or
+      translated as meaning "the strongest," which is how the hobgoblins of
+      Kaoling view the oni-kin among them. Kanabo inherit much of their oni
+      parent’s vitality, mystic power, and cunning, but lack the ja noi drive to
+      fight even when no foe is present.</p><p>Kanabo is an inherited template
+      that can be added to a living, corporeal humanoid of the goblinoid
+      subtype. A kanabo uses all the base creature’s statistics and special
+      abilities except as noted here.</p><p><b>CR:</b> HD 10 or less, as base
+      creature + 1; HD 11 or more, as base creature + 2.</p>
 
       <p><b>Alignment:</b> Lawful evil.</p>
 
@@ -76,7 +76,7 @@ system:
       level equals the creature’s HD (or the CL of the base creature’s
       spell-like abilities, whichever is higher).</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -127,9 +127,9 @@ system:
 
       </table>
 
-      <hr>
+      <hr />
 
-      <p><br><b>Abilities:</b> A kanabo gains a +4 bonus to Strength and
+      <p><br /><b>Abilities:</b> A kanabo gains a +4 bonus to Strength and
       Constitution, and a +2 bonus to Dexterity, Intelligence, Wisdom, and
       Charisma.</p>
 

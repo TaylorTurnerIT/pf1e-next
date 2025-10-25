@@ -43,10 +43,11 @@ system:
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired</p>
 
-      <p><b>Simple Template</b> Yes<br><b>Usable with Summons</b>
-      No<p>Degenerate creatures are weaker than their ordinary
-      cousins.<p><b>Quick Rules:</b> -2 on all rolls (including damage rolls)
-      and to special ability DCs; -2 to AC and CMD; -2 hp/HD.<p><b>Rebuild
-      Rules:</b> Ability Scores -4 to all ability scores (minimum 1).</p>
+      <p><b>Simple Template</b> Yes<br /><b>Usable with Summons</b>
+      No</p><p>Degenerate creatures are weaker than their ordinary
+      cousins.</p><p><b>Quick Rules:</b> -2 on all rolls (including damage
+      rolls) and to special ability DCs; -2 to AC and CMD; -2
+      hp/HD.</p><p><b>Rebuild Rules:</b> Ability Scores -4 to all ability scores
+      (minimum 1).</p>
   subType: template
 type: feat

@@ -20,10 +20,7 @@ system:
       range:
         units: ft
         value: '60'
-  armor:
-    acp: null
-    enh: null
-    value: null
+  armor: {}
   aura:
     school: con
   changes:
@@ -74,7 +71,6 @@ system:
       pages: '216'
     - id: PZO9054
       pages: '60'
-  spellFailure: null
   subType: wondrous
   unidentified:
     name: Blue Silk Kimono

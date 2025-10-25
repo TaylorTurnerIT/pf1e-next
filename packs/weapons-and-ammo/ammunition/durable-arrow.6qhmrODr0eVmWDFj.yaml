@@ -27,9 +27,8 @@ system:
 
       <h3>Alchemical Recipe</h3>
 
-      <p><b>Recipe</b> (1 cold iron + 1 myrrh)/exposure; <b>Craft</b>
-      25<br><b>Time</b> 1 hour; <b>Tools</b> -; <b>Type</b> alchemical
-      weapon</p>
+      <p><b>Recipe</b> (1 cold iron + 1 myrrh)/exposure; <b>Craft</b> 25<br
+      /><b>Time</b> 1 hour; <b>Tools</b> -; <b>Type</b> alchemical weapon</p>
   equipped: false
   extraType: arrow
   hardness: 5

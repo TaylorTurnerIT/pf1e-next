@@ -21,37 +21,37 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> Yes<p>This creature stares with cold,
-      black eyes, its bluish-green skin slick with moisture and stinking of
-      brine and the muck of the tidal flats. Its hands and feet are webbed, and
-      its facial features are blunted by the smooth, frog-like skin that covers
-      them. It makes no sound as it marches out of the shallows, water and
-      seaweed streaming from its unkempt hair and barnacle-encrusted armor. It
-      merely approaches with cold menace, sword raised and sharp beneath a
-      crusting of salt.<p>During the troubled times following Andoran’s break
-      with Cheliax, Chelish necromancers created the sea-sworn to fill the need
-      for ruthless and overpowering marines who would serve the navy tirelessly.
-      "Volunteered" by their captains, these sailors and warriors were forced to
-      undergo hideous rites culminating in their dying and being reborn as
-      undead monstrosities uniquely suited to making war at sea. Powerful
-      swimmers without the need to breathe or eat, and nearly impossible to
-      destroy in their natural element, these crack teams were the bane of
-      Andoren ships, with just a handful of the fast-healing horrors capable of
-      overrunning the mightiest frigates. Concerned that such effective troops
-      might reach too far, the Chelish government ordered them anchored to their
-      role with the "curse of the sea-sworn," rendering them incapable of
-      abandoning their ships or the sea. As further protection, the Chelish
-      leaders frequently placed geas spells on the sea-sworn leaders, tasking
-      them with policing their own and making sure that the undead sailors never
-      strove to become more than what they were intended as: cold, heartless
-      tools of Chelish ambition.
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> Yes</p><p>This creature stares with
+      cold, black eyes, its bluish-green skin slick with moisture and stinking
+      of brine and the muck of the tidal flats. Its hands and feet are webbed,
+      and its facial features are blunted by the smooth, frog-like skin that
+      covers them. It makes no sound as it marches out of the shallows, water
+      and seaweed streaming from its unkempt hair and barnacle-encrusted armor.
+      It merely approaches with cold menace, sword raised and sharp beneath a
+      crusting of salt.</p><p>During the troubled times following Andoran’s
+      break with Cheliax, Chelish necromancers created the sea-sworn to fill the
+      need for ruthless and overpowering marines who would serve the navy
+      tirelessly. "Volunteered" by their captains, these sailors and warriors
+      were forced to undergo hideous rites culminating in their dying and being
+      reborn as undead monstrosities uniquely suited to making war at sea.
+      Powerful swimmers without the need to breathe or eat, and nearly
+      impossible to destroy in their natural element, these crack teams were the
+      bane of Andoren ships, with just a handful of the fast-healing horrors
+      capable of overrunning the mightiest frigates. Concerned that such
+      effective troops might reach too far, the Chelish government ordered them
+      anchored to their role with the "curse of the sea-sworn," rendering them
+      incapable of abandoning their ships or the sea. As further protection, the
+      Chelish leaders frequently placed geas spells on the sea-sworn leaders,
+      tasking them with policing their own and making sure that the undead
+      sailors never strove to become more than what they were intended as: cold,
+      heartless tools of Chelish ambition.
 
-      <h2>Creating a Sea-Sworn</h2>
+      </p><h2>Creating a Sea-Sworn</h2>
 
       <p>"Sea-sworn" is an acquired template that can be added to any corporeal
       creature that does not possess the aquatic sub-type. A sea-sworn uses all
-      of the base creature’s statistics except as noted here.<p><b>Size and
+      of the base creature’s statistics except as noted here.</p><p><b>Size and
       Type:</b> The creature’s type changes to undead and it gains the augmented
       and aquatic sub-types. It retains any other subtypes except alignment
       subtypes. Do not recalculate base attack bonus, saves, or skill points.
@@ -126,7 +126,7 @@ system:
 
       <p><b>Alignment:</b> Usually neutral evil.</p>
 
-      <hr>
+      <hr />
 
       <table>
 

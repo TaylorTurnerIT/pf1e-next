@@ -28,10 +28,7 @@ system:
         units: ft
         value: '10'
       touch: true
-  armor:
-    acp: null
-    enh: null
-    value: null
+  armor: {}
   aura:
     custom: true
     school: conjuration and transmutation
@@ -59,7 +56,6 @@ system:
   sources:
     - id: PZO9050
       pages: '60'
-  spellFailure: null
   subType: wondrous
   unidentified:
     name: Hollowed Eggshell with Glyphs

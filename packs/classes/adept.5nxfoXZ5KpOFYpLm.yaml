@@ -31,8 +31,7 @@ system:
     - pro
     - spl
     - sur
-  description:
-    value: ''
+  description: {}
   hd: 6
   hp: 6
   level: 1

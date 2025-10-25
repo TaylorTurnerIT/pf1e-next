@@ -25,19 +25,19 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>Vampiric creatures have been
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>Vampiric creatures have been
       transformed into vampires, and they don’t have to be humanoids. At your
       discretion, a vampiric creature might have the create spawn ability and
       could create spawn of its own creature type in addition to humanoid spawn.
       Non-humanoid vampiric creatures likely have unusual "coffins" that befit
-      their nature.<p><b>Quick Rules:</b> Counts as undead; darkvision 60 ft.;
-      +1 to AC; +1 on rolls based on Str, Dex, and Cha; undead immunities; fast
-      healing 1* (this includes the ability to escape to its coffin in gaseous
-      form at 0 hp); vampire weaknesses*; slam attack that deals 1d6 points of
-      damage (for Medium creatures) plus energy drain; blood drain*; energy
-      drain (1 level, DC = 10 + 1/2 HD + Charisma modifier); gaseous form*,
-      shadowless*, spider climb*.<p><b>Rebuild Rules:</b></p>
+      their nature.</p><p><b>Quick Rules:</b> Counts as undead; darkvision 60
+      ft.; +1 to AC; +1 on rolls based on Str, Dex, and Cha; undead immunities;
+      fast healing 1* (this includes the ability to escape to its coffin in
+      gaseous form at 0 hp); vampire weaknesses*; slam attack that deals 1d6
+      points of damage (for Medium creatures) plus energy drain; blood drain*;
+      energy drain (1 level, DC = 10 + 1/2 HD + Charisma modifier); gaseous
+      form*, shadowless*, spider climb*.</p><p><b>Rebuild Rules:</b></p>
 
       <p><b>Type</b> change to undead;</p>
 

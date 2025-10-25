@@ -102,7 +102,6 @@ system:
   price: 67500
   properties:
     brc: true
-  showInQuickbar: false
   sources:
     - id: PZO9054
       pages: '60'

@@ -9,7 +9,7 @@ system:
   description:
     value: >-
       <p>A small tent holds one Medium creature and takes 20 minutes to
-      assemble.</p><hr><p>Two Small creatures count as a Medium creature.
+      assemble.</p><hr /><p>Two Small creatures count as a Medium creature.
       Packing up a tent takes half as long as assembling it.</p>
   equipped: false
   hp:

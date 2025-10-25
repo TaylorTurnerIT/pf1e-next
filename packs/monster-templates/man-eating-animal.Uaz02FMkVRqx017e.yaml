@@ -35,12 +35,12 @@ system:
     1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Scholars will explain that though
-      many animals fight to defend their territory and their young, only a few
-      apex predators hunt humanoids for food. Yet any villager across the Inner
-      Sea region can recount tales about maneating beasts that once lurked in
-      the local wilderness (and might still). Any sort of animal can become a
+      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Scholars will explain that
+      though many animals fight to defend their territory and their young, only
+      a few apex predators hunt humanoids for food. Yet any villager across the
+      Inner Sea region can recount tales about maneating beasts that once lurked
+      in the local wilderness (and might still). Any sort of animal can become a
       man-eater, from known predators to seemingly harmless herbivores. Though
       the creatures and locations may change, certain elements remain the same
       in tales of man-eating animals. Having tasted human flesh, these animals
@@ -49,7 +49,7 @@ system:
       no longer frightened by human presence like their kin. Yet they are also
       canny, employing tactics no mere animal could conceive. Man-eaters appear
       able to understand human speech, and some of the more fanciful stories
-      even claim the animals can speak.<p>A man-eating animal can be
+      even claim the animals can speak.</p><p>A man-eating animal can be
       distinguished from its common relatives by its carnivorous teeth, enlarged
       jaws, and the glint of intelligence in its eyes.</p>
 
@@ -66,12 +66,12 @@ system:
       Baphomet). Man-eating animals can also result from botched summonings and
       incomplete exorcisms. A fiendish spark set loose might inhabit an animal’s
       form so that the foul spirit can continue to spread
-      suffering.<p>Man-eating animals are no longer part of the natural ecology.
-      They hunt almost ceaselessly, preferring intelligent prey above all else.
-      They rarely die of natural causes, almost always meeting their ends in
-      bloody conflict. These creatures can and do mate with members of their
-      original species. In cases of multiple births, only one of the litter
-      inherits this corruption, and it soon devours its siblings.</p>
+      suffering.</p><p>Man-eating animals are no longer part of the natural
+      ecology. They hunt almost ceaselessly, preferring intelligent prey above
+      all else. They rarely die of natural causes, almost always meeting their
+      ends in bloody conflict. These creatures can and do mate with members of
+      their original species. In cases of multiple births, only one of the
+      litter inherits this corruption, and it soon devours its siblings.</p>
 
       <h1>Habitat &amp; Society</h1>
 
@@ -81,30 +81,30 @@ system:
       the blasted landscape of the Worldwound, where they nearly outnumber their
       natural counterparts. In Kyonin, maneaters have been born to otherwise
       normal animals, a sign to the elves that Tanglebriar’s corruption is
-      expanding.<p>Man-eating animals, especially large bovines such as aurochs
-      and bison, are sacred to the followers of Baphomet, demon lord of beasts.
-      Away from civilized lands, cults of Baphomet raise small herds of these
-      carnivorous cattle, feeding them on corpses when live victims are
+      expanding.</p><p>Man-eating animals, especially large bovines such as
+      aurochs and bison, are sacred to the followers of Baphomet, demon lord of
+      beasts. Away from civilized lands, cults of Baphomet raise small herds of
+      these carnivorous cattle, feeding them on corpses when live victims are
       unavailable. Man-eating animals serve as guards and pets for dark cultists
       and the demons they worship. Though too intelligent and willful to be
       trained like normal animals, man-eaters gladly serve those who encourage
       their bloodlust. A dissatisfied man-eater, however, is likely to turn on
       its so-called master the second its master displays a moment of
-      weakness.<p>With their rudimentary intelligence, man-eating animals are
-      able to understand the guttural tongue of the Abyss, and to learn common
-      words in the language of those they hunt. Many take advantage of hunters
-      who assume they are dumb animals.<p>Man-eaters’ combination of animal
-      instinct and demonic cunning allows them to more easily hunt their
+      weakness.</p><p>With their rudimentary intelligence, man-eating animals
+      are able to understand the guttural tongue of the Abyss, and to learn
+      common words in the language of those they hunt. Many take advantage of
+      hunters who assume they are dumb animals.</p><p>Man-eaters’ combination of
+      animal instinct and demonic cunning allows them to more easily hunt their
       preferred prey: humanoids. Man-eating animals are known to track victims
       over long distances, their enhanced senses and great endurance allowing
       them to continue the chase long after their prey becomes fatigued. An
       innate sense of direction sometimes allows a man-eater to anticipate (or
       overhear) its victim’s destination and reach it before the creature. Even
       latched gates and animal traps prove ineffective against the man-eater’s
-      cunning.<p>"Man-Eating" is an inherited or acquired template that can be
-      added to a creature of the animal type. A maneating animal uses all the
+      cunning.</p><p>"Man-Eating" is an inherited or acquired template that can
+      be added to a creature of the animal type. A maneating animal uses all the
       base creature’s statistics and special abilities except as noted
-      here.<p><b>CR:</b> HD 4 or fewer, as base creature + 1; HD 5 to 10, as
+      here.</p><p><b>CR:</b> HD 4 or fewer, as base creature + 1; HD 5 to 10, as
       base creature + 2; HD 11 or more, as base creature + 3.</p>
 
       <p><b>Alignment:</b> Chaotic evil.</p>

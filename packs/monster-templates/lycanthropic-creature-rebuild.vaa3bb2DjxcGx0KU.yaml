@@ -25,9 +25,9 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>Lycanthropic creatures can act as
-      simpler variants of any sort of lycanthrope in hybrid form, but the
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>Lycanthropic creatures can
+      act as simpler variants of any sort of lycanthrope in hybrid form, but the
       default is for a werewolf-like creature, so if the base lycanthrope has
       different features, adjust the creature accordingly (for instance, a
       wereshark can swim). This simple template reflects the creature’s hybrid
@@ -36,16 +36,16 @@ system:
       low-light vision, and scent. Lycanthropic creatures don’t have to be
       humanoids, and at your discretion, a lycanthropic creature can afflict
       creatures of its own type with lycanthropy, in addition to
-      humanoids.<p><b>Quick Rules:</b> +1 to AC; DR 5/silver; +1 on rolls based
-      on Str, Dex, and Con; +1 hp/HD; bite attack that deals 1d6 points of
+      humanoids.</p><p><b>Quick Rules:</b> +1 to AC; DR 5/silver; +1 on rolls
+      based on Str, Dex, and Con; +1 hp/HD; bite attack that deals 1d6 points of
       damage (for Medium creatures) plus curse of lycanthropy*; change shape
       (normal or hybrid form; polymorph); lycanthropic empathy* (as appropriate
-      for the lycanthrope).<p><b>Rebuild Rules:</b> Type gain the shapechanger
-      subtype; DR 5/ silver; Senses low-light vision, scent; AC natural armor
-      bonus increases by 1; Melee bite attack that deals 1d6 points of damage
-      (for Medium creatures) plus curse of lycanthropy*; Special Attacks curse
-      of lycanthropy*; Special Qualities change shape (normal or hybrid form;
-      polymorph), lycanthropic empathy* (as appropriate for the lycanthrope);
-      Ability Scores +2 Str, +2 Dex, +2 Con.</p>
+      for the lycanthrope).</p><p><b>Rebuild Rules:</b> Type gain the
+      shapechanger subtype; DR 5/ silver; Senses low-light vision, scent; AC
+      natural armor bonus increases by 1; Melee bite attack that deals 1d6
+      points of damage (for Medium creatures) plus curse of lycanthropy*;
+      Special Attacks curse of lycanthropy*; Special Qualities change shape
+      (normal or hybrid form; polymorph), lycanthropic empathy* (as appropriate
+      for the lycanthrope); Ability Scores +2 Str, +2 Dex, +2 Con.</p>
   subType: template
 type: feat

@@ -98,7 +98,6 @@ system:
     dis: true
     fin: true
     mnk: true
-  showInQuickbar: false
   sources:
     - id: PZO9054
       pages: '61'

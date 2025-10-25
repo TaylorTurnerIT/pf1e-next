@@ -117,7 +117,6 @@ system:
     mnk: true
     rch: true
     trp: true
-  showInQuickbar: false
   sources:
     - id: PZO9049
       pages: '60'

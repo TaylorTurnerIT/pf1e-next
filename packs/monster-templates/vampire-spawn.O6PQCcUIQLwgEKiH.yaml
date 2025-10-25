@@ -25,13 +25,13 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>The following template can be used
-      to create unique vampire spawn with class levels.<p>"Vampire spawn" is an
-      acquired template that can be added to any living creature with 4 or more
-      Hit Dice (referred to hereafter as the base creature). A vampire spawn
-      uses the base creature’s stats and abilities except as noted
-      here.<p><b>CR:</b> Same as the base creature + 1.</p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>The following template can be
+      used to create unique vampire spawn with class levels.</p><p>"Vampire
+      spawn" is an acquired template that can be added to any living creature
+      with 4 or more Hit Dice (referred to hereafter as the base creature). A
+      vampire spawn uses the base creature’s stats and abilities except as noted
+      here.</p><p><b>CR:</b> Same as the base creature + 1.</p>
 
       <p><b>Alignment:</b> Any evil.</p>
 
@@ -52,21 +52,21 @@ system:
       healing 2.</p>
 
       <p><b>Weaknesses:</b> A vampire spawn has the same weaknesses of the
-      vampire that created it.<p><em>Resurrection Vulnerability (Su): </em>A
+      vampire that created it.</p><p><em>Resurrection Vulnerability (Su): </em>A
       raise dead or similar spell cast on a vampire spawn destroys it (Will
       negates). Using the spell in this way does not require a material
-      component.<p><b>Melee:</b> A vampire spawn gains a slam attack if the base
-      creature didn’t have one. Damage for the slam depends on the vampire
+      component.</p><p><b>Melee:</b> A vampire spawn gains a slam attack if the
+      base creature didn’t have one. Damage for the slam depends on the vampire
       spawn’s size (see Bestiary 301).</p>
 
       <p><b>Special Attacks:</b> A vampire spawn gains a vampire’s blood drain
       and dominate special attacks. The vampire who created the spawn can
       influence a spawn’s dominated creature as if she had dominated it
-      herself.<p><em>Energy Drain (Su): </em>A creature hit by a vampire spawn’s
-      slam (or other natural weapon) gains 1 negative level. This ability only
-      triggers only once per round.<p><b>Special Qualities:</b> A vampire spawn
-      gains the gaseous form, shadowless, and spider climb abilities of a
-      vampire.</p>
+      herself.</p><p><em>Energy Drain (Su): </em>A creature hit by a vampire
+      spawn’s slam (or other natural weapon) gains 1 negative level. This
+      ability only triggers only once per round.</p><p><b>Special Qualities:</b>
+      A vampire spawn gains the gaseous form, shadowless, and spider climb
+      abilities of a vampire.</p>
 
       <p><b>Ability Scores:</b> Cha +2.</p>
 

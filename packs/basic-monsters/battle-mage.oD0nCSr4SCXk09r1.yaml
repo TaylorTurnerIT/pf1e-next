@@ -699,7 +699,6 @@ items:
       price: 320
       properties:
         fin: true
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -775,7 +774,6 @@ items:
         base:
           value: wood
       price: 375
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 143, 147
@@ -1783,6 +1781,7 @@ items:
           psychic: 1
           sorcerer: 1
           wizard: 1
+      level: 1
       preparation:
         max: 1
         value: 1
@@ -1845,6 +1844,7 @@ items:
           wizard: 1
         subDomain:
           Defense: 1
+      level: 1
       preparation:
         max: 1
         value: 1
@@ -1909,6 +1909,7 @@ items:
           occultist: 1
           sorcerer: 1
           wizard: 1
+      level: 1
       preparation:
         max: 1
         value: 1

@@ -34,11 +34,10 @@ system:
     value: >-
       <p>A secondary natural attack where you crush with a pincer.</p><p>It
       deals bludgeoning damage.</p><p>This is a <em>typical</em> pincer attack,
-      your particular one may vary from this.</p><hr><p>For general rules on
+      your particular one may vary from this.</p><hr /><p>For general rules on
       natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
-  held: null
   proficient: true
   subType: natural
   weaponGroups:

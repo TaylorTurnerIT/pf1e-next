@@ -13,6 +13,7 @@ system:
       _id: 3Eg7R91R6UajA6vM
       _stats:
         compendiumSource: Compendium.pf1.items.Item.jwVHSbHYArXOtGKv
+        coreVersion: '13.350'
       img: icons/tools/fasteners/pin-spiked.webp
       name: Piton
       system:
@@ -45,6 +46,7 @@ system:
       _id: 776QkBj1GwxFHVOD
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -82,6 +84,7 @@ system:
       _id: 8oU6C8ClTyu7MOfJ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
+        coreVersion: '13.350'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -109,6 +112,7 @@ system:
       _id: CB05TBB1RkfWjcws
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
+        coreVersion: '13.350'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -140,6 +144,7 @@ system:
       _id: FVChpJsQSIvrSYfS
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yGrLgCtNMMV9cUvt
+        coreVersion: '13.350'
       img: icons/weapons/thrown/ball-spiked.webp
       name: Caltrops
       system:
@@ -216,6 +221,7 @@ system:
       _id: J12YMwc4zuYzwywV
       _stats:
         compendiumSource: Compendium.pf1.items.Item.nbbqukzwghrixhyl
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/brush-bowl.jpg
       name: Chalk
       system:
@@ -248,6 +254,7 @@ system:
       _id: JyiLdcbgyyWe0UwX
       _stats:
         compendiumSource: Compendium.pf1.items.Item.urnyegqxtbxjyokm
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/lockpick.jpg
       name: Thieves' Tools, common
       system:
@@ -274,6 +281,7 @@ system:
       _id: QhSbbYUL1LxMdVwF
       _stats:
         compendiumSource: Compendium.pf1.items.Item.qlmtnppwxkubqyhp
+        coreVersion: '13.350'
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -298,6 +306,7 @@ system:
       _id: SBJJDLQPeows7zSH
       _stats:
         compendiumSource: Compendium.pf1.items.Item.gjtuklwkrbqykmdk
+        coreVersion: '13.350'
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror
       system:
@@ -323,6 +332,7 @@ system:
       _id: YTn4Ii6e4fNs0hsg
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -360,6 +370,7 @@ system:
       _id: iCIKGWg88EQYPD4p
       _stats:
         compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
+        coreVersion: '13.350'
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -375,6 +386,7 @@ system:
             _id: 75V6g53wDWtG50uT
             _stats:
               compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
+              coreVersion: '13.350'
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -392,6 +404,7 @@ system:
             _id: B5gFNbiUqEKlkI3d
             _stats:
               compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
+              coreVersion: '13.350'
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -409,6 +422,7 @@ system:
             _id: G0t7OoDwQXQgSuli
             _stats:
               compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
+              coreVersion: '13.350'
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -428,6 +442,7 @@ system:
             _id: HrXDTu0yJArUbpYe
             _stats:
               compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
+              coreVersion: '13.350'
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -445,6 +460,7 @@ system:
             _id: ssTkq1uXfAO6KeFH
             _stats:
               compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
+              coreVersion: '13.350'
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -461,6 +477,7 @@ system:
             _id: wPKymHrQQpgJ2oYO
             _stats:
               compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
+              coreVersion: '13.350'
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -483,6 +500,7 @@ system:
       _id: tC8lKa4VlMBWvoqI
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -580,6 +598,7 @@ system:
       _id: tmFcVs5gcMTgPayX
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -610,6 +629,7 @@ system:
       _id: u12blM9kbuCwv6Dj
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -638,6 +658,7 @@ system:
       _id: xpOCy3RdXsuEGg8s
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
+        coreVersion: '13.350'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -659,6 +680,7 @@ system:
       _id: yc1bDWrhmhavykVZ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -680,6 +702,7 @@ system:
       _id: z1wXAmWaJk0H4dd1
       _stats:
         compendiumSource: Compendium.pf1.items.Item.gnynrdudvahpbxkz
+        coreVersion: '13.350'
       img: icons/equipment/neck/necklace-simple-hook-stone.webp
       name: Grappling hook, common
       system:

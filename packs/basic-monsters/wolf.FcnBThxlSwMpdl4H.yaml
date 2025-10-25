@@ -164,7 +164,6 @@ items:
           Attacks} (UMR).</p>
       effectNotes:
         - plus @Use[Trip;as=auto]
-      held: null
       proficient: true
       subType: natural
       weaponGroups:

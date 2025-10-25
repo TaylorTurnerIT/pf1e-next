@@ -8,12 +8,12 @@ system:
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> Yes - Requires the feat Versatile Summon
-      Monster or Versatile Summon Nature's Ally<p>Primordial creatures are
-      magical precursors or echoes of creatures from the Material Plane. A
-      primordial creature’s CR increases by 1 only if the base creature has 5 or
-      more HD.<p><b>Rebuild Rules:</b> </p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Versatile
+      Summon Monster or Versatile Summon Nature's Ally</p><p>Primordial
+      creatures are magical precursors or echoes of creatures from the Material
+      Plane. A primordial creature’s CR increases by 1 only if the base creature
+      has 5 or more HD.</p><p><b>Rebuild Rules:</b> </p>
 
       <p><b>Defensive Abilities</b> gains DR as noted on the table below; SR
       gains SR equal to its new CR + 6;</p>
@@ -31,7 +31,7 @@ system:
       The DCs of any saves against these abilities are equal to 10 + the
       primordial creature’s Charisma bonus + spell level.</p>
 
-      <hr>
+      <hr />
 
       <table>
 

@@ -12,15 +12,15 @@ system:
       type: untyped
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Sun-baked zombies most often rise
-      near pyramids and other burial sites in hot deserts, where latent
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Sun-baked zombies most often
+      rise near pyramids and other burial sites in hot deserts, where latent
       necromantic energy lingers from countless arcane rituals and restless
       spirits. As such, sunbaked zombies are primarily found among the dunes of
       Osirion and the other nations that make up northern Garund. Typically
       animated in isolation, sunbaked zombies rarely form hordes like normal
       zombies, but when entire caravans fall to thirst and the desert sun, all
-      of its members might rise as these terrible undead.<p>When one
+      of its members might rise as these terrible undead.</p><p>When one
       intentionally raises a sunbaked zombie using animate dead, the body to be
       raised must be left out in the sun’s rays for a full 12 hours and must be
       salted every hour during this time to hasten its desiccation. Spell
@@ -29,12 +29,12 @@ system:
       Casting the animating spell at night always fails; the sun must be out and
       directly beating down on the corpse. Without the intense magical focus of
       a spell, it takes many days for the corpse to absorb enough sun and
-      necromantic energy to rise spontaneously.<p>"Sunbaked zombie" is an
+      necromantic energy to rise spontaneously.</p><p>"Sunbaked zombie" is an
       acquired template that can be added to any corporeal creature (other than
-      undead), referred to hereafter as the base creature.<p><b>CR:</b> This
+      undead), referred to hereafter as the base creature.</p><p><b>CR:</b> This
       depends on the creature’s new total number of Hit Dice, as follows.</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -164,13 +164,13 @@ system:
 
       </table>
 
-      <p><br><b>Alignment:</b> Always neutral evil.<p><b>Type:</b> The
+      <p><br /><b>Alignment:</b> Always neutral evil.</p><p><b>Type:</b> The
       creature’s type changes to undead. It retains any subtypes except for
       alignment subtypes (such as good) and subtypes that indicate kind (such as
-      giant). It does not gain the augmented subtype.<p><b>Armor Class</b>: The
-      natural armor bonus is based on the creature’s size.</p>
+      giant). It does not gain the augmented subtype.</p><p><b>Armor Class</b>:
+      The natural armor bonus is based on the creature’s size.</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -244,13 +244,13 @@ system:
 
       </table>
 
-      <p><br><b>Hit Dice:</b> Drop Hit Dice gained from class levels (to a
+      <p><br /><b>Hit Dice:</b> Drop Hit Dice gained from class levels (to a
       minimum of 1) and change racial HD to d8s. Sunbaked zombies gain
       additional HD as noted on the following table. Sunbaked zombies use their
       Charisma modifiers to determine bonus hit points (instead of
       Constitution).</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -316,28 +316,28 @@ system:
 
       </table>
 
-      <p><br><b>Saves:</b> A sunbaked zombie’s base save bonuses are Fort +1/3
-      HD, Ref +1/3 HD, and Will +1/2 HD + 2.<p><b>Defensive Abilities:</b> A
+      <p><br /><b>Saves:</b> A sunbaked zombie’s base save bonuses are Fort +1/3
+      HD, Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><b>Defensive Abilities:</b> A
       sunbaked zombie loses the base creature’s defensive abilities and gains DR
       5/slashing and resist fire 10 (or immunity to fire if it has 11 HD or
       more), as well as all of the standard immunities and traits granted by the
-      undead type.<p><b>Speed:</b> Winged sunbaked zombies can still fly, but
-      their maneuverability drops to clumsy. If the base creature flew
+      undead type.</p><p><b>Speed:</b> Winged sunbaked zombies can still fly,
+      but their maneuverability drops to clumsy. If the base creature flew
       magically, so can the sunbaked zombie. Retain all other movement
-      types.<p><b>Attacks:</b> A sunbaked zombie retains all natural weapons,
-      manufactured weapon attacks, and weapon proficiencies of the base
+      types.</p><p><b>Attacks:</b> A sunbaked zombie retains all natural
+      weapons, manufactured weapon attacks, and weapon proficiencies of the base
       creature. It also gains a slam attack that deals damage based on the
       sunbaked zombie’s size, but as if it were one size category larger than
-      its actual size (Pathfinder RPG Bestiary 301–302).<p><b>Special
+      its actual size (Pathfinder RPG Bestiary 301–302).</p><p><b>Special
       Attacks:</b> A sunbaked zombie retains none of the base creature’s special
-      attacks, but gains the following.<p><em>Death Throes (Su): </em>When a
+      attacks, but gains the following.</p><p><em>Death Throes (Su): </em>When a
       sunbaked zombie is destroyed, its body explodes in a burst of stale dust.
       Adjacent creatures must succeed at a Fortitude save or be staggered for
       1d4+1 rounds. The DC is equal to 10 + 1/2 the sunbaked zombie’s Hit Dice +
       the sunbaked zombie’s Cha modifier. Creatures that don’t breathe are
-      immune to this effect.<p><em>Fiery Gaze (Su):</em> A sunbaked zombie’s eye
-      sockets flicker with a small flame that gives light equivalent to that of
-      a candle. As a standard action, a sunbaked zombie can direct its gaze
+      immune to this effect.</p><p><em>Fiery Gaze (Su):</em> A sunbaked zombie’s
+      eye sockets flicker with a small flame that gives light equivalent to that
+      of a candle. As a standard action, a sunbaked zombie can direct its gaze
       against a single creature within 30 feet of it. A creature targeted must
       succeed at a Fortitude save or take 1d6 points of fire damage. If the
       sunbaked zombie has 5 or more Hit Dice, its fiery gaze deals 2d6 points of
@@ -349,12 +349,12 @@ system:
       Flammable items worn by a creature must also save or take the same damage
       as the creature. If a creature is already on fire, it suffers no
       additional effects from a fiery gaze. The save DC is
-      Charisma-based.<p><b>Abilities:</b> Str +2. A sunbaked zombie has no Con
-      or Int score, and its Wis and Cha become 10.<p><b>BAB:</b> A sunbaked
-      zombie’s base attack bonus is equal to 3/4 of its Hit
-      Dice.<p><b>Skills:</b> A sunbaked zombie has no skill
-      ranks.<p><b>Feats:</b> A sunbaked zombie loses all feats possessed by the
-      base creature and gains Toughness as a bonus feat.<p><b>Special
+      Charisma-based.</p><p><b>Abilities:</b> Str +2. A sunbaked zombie has no
+      Con or Int score, and its Wis and Cha become 10.</p><p><b>BAB:</b> A
+      sunbaked zombie’s base attack bonus is equal to 3/4 of its Hit
+      Dice.</p><p><b>Skills:</b> A sunbaked zombie has no skill
+      ranks.</p><p><b>Feats:</b> A sunbaked zombie loses all feats possessed by
+      the base creature and gains Toughness as a bonus feat.</p><p><b>Special
       Qualities:</b> A sunbaked zombie loses most special qualities of the base
       creature. It retains any extraordinary special qualities that improve its
       melee or ranged attacks.</p>

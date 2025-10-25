@@ -17,7 +17,6 @@ system:
     value: 6
   baseTypes:
     - Chainmail
-  cl: null
   description:
     unidentified: >-
       <p>This extremely light

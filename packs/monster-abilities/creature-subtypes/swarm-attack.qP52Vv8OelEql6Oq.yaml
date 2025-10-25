@@ -44,7 +44,6 @@ system:
       save.</p>
   effectNotes:
     - plus @Use[Distraction]
-  held: null
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf

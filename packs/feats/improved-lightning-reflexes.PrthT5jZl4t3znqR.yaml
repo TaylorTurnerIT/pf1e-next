@@ -20,7 +20,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Reroll reflex
-      type: script
       value: actor.rollSavingThrow("ref");
   sources:
     - id: PZO1110

@@ -30,14 +30,14 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>Creatures with the giant template
-      are larger and stronger than their normal-sized kin. This template cannot
-      be applied to creatures that are Colossal.<p><b>Quick Rules:</b> +2 to all
-      rolls based on Str or Con, +2 hp/ HD, –1 penalty on all rolls based on
-      Dex.<p><b>Rebuild Rules</b>: Size increase by one category; AC increase
-      natural armor by +3; Attacks increase dice rolled by 1 step; Ability
-      Scores +4 size bonus to Str and Con, –2 Dex.</p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>Creatures with the giant
+      template are larger and stronger than their normal-sized kin. This
+      template cannot be applied to creatures that are Colossal.</p><p><b>Quick
+      Rules:</b> +2 to all rolls based on Str or Con, +2 hp/ HD, –1 penalty on
+      all rolls based on Dex.</p><p><b>Rebuild Rules</b>: Size increase by one
+      category; AC increase natural armor by +3; Attacks increase dice rolled by
+      1 step; Ability Scores +4 size bonus to Str and Con, –2 Dex.</p>
   simple: true
   sources:
     - id: PZO1112

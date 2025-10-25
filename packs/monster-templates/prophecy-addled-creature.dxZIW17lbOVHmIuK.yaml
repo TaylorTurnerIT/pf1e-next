@@ -17,12 +17,12 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Prophecy-addled creatures receive
-      powerful oracular insights, but they cannot easily distinguish between
-      these flashes of mystical insight and reality. A prophecy-addled
-      creature’s quick and rebuild rules are the same.<p><b>Rebuild Rules:</b>
-      </p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Prophecy-addled creatures
+      receive powerful oracular insights, but they cannot easily distinguish
+      between these flashes of mystical insight and reality. A prophecy-addled
+      creature’s quick and rebuild rules are the same.</p><p><b>Rebuild
+      Rules:</b> </p>
 
       <p><b>AC</b> increase insight bonus by +2;</p>
 

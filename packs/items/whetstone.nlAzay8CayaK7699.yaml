@@ -7,7 +7,7 @@ name: Whetstone
 system:
   description:
     value: >-
-      <p>Price 2 cp; Weight 1 lb.<br>Category Adventuring Gear</p>
+      <p>Price 2 cp; Weight 1 lb.<br />Category Adventuring Gear</p>
 
       <h3>Description</h3>
 

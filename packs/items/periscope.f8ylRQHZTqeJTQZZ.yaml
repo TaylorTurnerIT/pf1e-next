@@ -7,7 +7,7 @@ name: Periscope
 system:
   description:
     value: >-
-      <p>Price 20 gp; Weight 4 lbs.<br>Category Adventuring Gear</p>
+      <p>Price 20 gp; Weight 4 lbs.<br />Category Adventuring Gear</p>
 
       <h3>Description</h3>
 

@@ -21,12 +21,12 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> Yes<p>"Winter fey" is an inherited
-      template that can be added to any fey creature without the fire subtype,
-      referred to hereafter as the base creature. A winter fey uses all the base
-      creature’s statistics and special abilities except as noted
-      here.<p><b>CR:</b> As base creature +1.</p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
+      Template</b> No<br /><b>Usable with Summons</b> Yes</p><p>"Winter fey" is
+      an inherited template that can be added to any fey creature without the
+      fire subtype, referred to hereafter as the base creature. A winter fey
+      uses all the base creature’s statistics and special abilities except as
+      noted here.</p><p><b>CR:</b> As base creature +1.</p>
 
       <p><b>Alignment:</b> Any evil.</p>
 

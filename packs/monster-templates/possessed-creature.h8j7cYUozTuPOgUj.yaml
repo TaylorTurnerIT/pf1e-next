@@ -17,19 +17,19 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>While there are rules in Pathfinder
-      RPG Occult Adventures for when a creature is possessed and totally
-      controlled by a specific spell, sometimes a creature is possessed by a
-      vague entity (hereafter called a spirit) that acts as a second personality
-      within the creature’s mind, sharing control and providing the creature
-      some symbiotic benefits.<p><b>Quick Rules:</b> +2 on rolls based on Cha;
-      +4 on Will saves; after failing a save against a mind-affecting effect,
-      reroll the save, but the spirit takes control if the second save succeeds;
-      always acts on the surprise round.<p><b>Rebuild Rules:</b> Defensive
-      Abilities +4 on Will saves; after failing a save against a mind-affecting
-      effect, reroll the save, but the spirit takes control if the second save
-      succeeds; Special Qualities always acts on the surprise round; Ability
-      Scores +4 Cha.</p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>While there are rules in
+      Pathfinder RPG Occult Adventures for when a creature is possessed and
+      totally controlled by a specific spell, sometimes a creature is possessed
+      by a vague entity (hereafter called a spirit) that acts as a second
+      personality within the creature’s mind, sharing control and providing the
+      creature some symbiotic benefits.</p><p><b>Quick Rules:</b> +2 on rolls
+      based on Cha; +4 on Will saves; after failing a save against a
+      mind-affecting effect, reroll the save, but the spirit takes control if
+      the second save succeeds; always acts on the surprise
+      round.</p><p><b>Rebuild Rules:</b> Defensive Abilities +4 on Will saves;
+      after failing a save against a mind-affecting effect, reroll the save, but
+      the spirit takes control if the second save succeeds; Special Qualities
+      always acts on the surprise round; Ability Scores +4 Cha.</p>
   subType: template
 type: feat

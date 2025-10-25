@@ -14,8 +14,7 @@ system:
       <p>Grants DR/Evil as per
       @UUID[Compendium.pf1.spells.Item.dq65gtj0phmasj87].</p>
   dr:
-    - formula: ''
-      types:
+    - types:
         - evil
   duration:
     end: initiative

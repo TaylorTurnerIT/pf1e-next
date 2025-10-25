@@ -18,8 +18,8 @@ system:
       available).</p><p>Climbing in or out of a hanging tent is a <em>full-round
       action</em> that requires a DC 10 <em>Climb</em> check. Failure indicates
       another attempt must be made, while failure by 5 or more indicates the
-      camper has fallen from the tent.</p><hr><p>Two Small creatures count as a
-      Medium creature. Packing up a tent takes half as long as assembling
+      camper has fallen from the tent.</p><hr /><p>Two Small creatures count as
+      a Medium creature. Packing up a tent takes half as long as assembling
       it.</p>
   equipped: false
   hp:

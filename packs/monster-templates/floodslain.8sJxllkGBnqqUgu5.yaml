@@ -29,13 +29,13 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Collectively known as "the
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Collectively known as "the
       after-storm" by Belkzen natives, floodslain are victims of flash floods
       that have risen as undead. They’re creatures of panic and despair, driven
       by anger, fear, and a yearning to drag others into the waters. Long after
       the floodwaters recede, floodslain continue spreading the miserable death
-      that claimed them.<p>Floodslain are similar in appearance to their
+      that claimed them.</p><p>Floodslain are similar in appearance to their
       original living forms, and are recognizable even in their waterlogged
       state. Many were gruesomely damaged by the floods that took their lives,
       though, their bodies battered and broken by rushing water and debris. The
@@ -50,18 +50,18 @@ system:
       and relentlessly follow those who flee. Targets who escape often draw the
       attention of yet more floodslain, eventually leading the undead to their
       homes. In great numbers, floodslain can slaughter small
-      settlements.<p>While many find the possibility of undead born from purely
-      natural disasters to be disturbing in and of itself, theories from druids
-      and scholars in Lastwall hold even more chilling implications. Given that
-      floodslain are most common in eastern Belkzen yet are little known outside
-      that region, it is suspected that the floodwater itself was cursed even
-      before falling as snow, perhaps by the dark influence of Gallowspire. If
-      the Whispering Tyrant’s insidious reach could extend so far using only
-      passing clouds, the crusaders of Lastwall might be facing a threat even
-      more dire than they realize.<p>"Floodslain" is an acquired template that
-      can be added to any non-aquatic living creature. A floodslain uses the
-      base creature’s stats and abilities except as noted here.<p><b>CR:</b>
-      Same as base creature + 1.</p>
+      settlements.</p><p>While many find the possibility of undead born from
+      purely natural disasters to be disturbing in and of itself, theories from
+      druids and scholars in Lastwall hold even more chilling implications.
+      Given that floodslain are most common in eastern Belkzen yet are little
+      known outside that region, it is suspected that the floodwater itself was
+      cursed even before falling as snow, perhaps by the dark influence of
+      Gallowspire. If the Whispering Tyrant’s insidious reach could extend so
+      far using only passing clouds, the crusaders of Lastwall might be facing a
+      threat even more dire than they realize.</p><p>"Floodslain" is an acquired
+      template that can be added to any non-aquatic living creature. A
+      floodslain uses the base creature’s stats and abilities except as noted
+      here.</p><p><b>CR:</b> Same as base creature + 1.</p>
 
       <p><b>Alignment:</b> Chaotic evil.</p>
 
@@ -89,7 +89,7 @@ system:
 
       <p><b>Special Attacks:</b> Floodslain creatures gain several special
       attacks. The save DCs are equal to 10 + 1/2 the base creature’s HD + its
-      Charisma modifier unless otherwise noted.<p><em>Crashing Waters (Su):
+      Charisma modifier unless otherwise noted.</p><p><em>Crashing Waters (Su):
       </em>Once per day, a floodslain creature can instinctively summon a
       spectral echo of the rushing waters that created it. This mass of phantom
       water slams the floodslain creature from behind, carrying it forward at up
@@ -102,31 +102,30 @@ system:
 
       <p><em>Create Spawn (Su): </em>Any creature killed by a floodslain
       creature rises as a floodslain creature if it’s left immersed in water for
-      24 hours. These spawn aren’t under the control of their
-      creators.<br>Drowning Touch (Su): The slam attack of a floodslain creature
-      partially fills a living victim’s lungs with water. The victim must
-      succeed at a Fortitude saving throw in order to cough up this water or
-      become fatigued for 1d4 rounds. A fatigued creature that fails this save
-      becomes exhausted instead. An exhausted creature that fails this save is
-      staggered and falls to 0 hp. A creature at 0 hp that fails this save drops
-      to –1 hp and begins dying. A creature killed in this fashion appears to
-      have drowned.</p>
+      24 hours. These spawn aren’t under the control of their creators.<br
+      />Drowning Touch (Su): The slam attack of a floodslain creature partially
+      fills a living victim’s lungs with water. The victim must succeed at a
+      Fortitude saving throw in order to cough up this water or become fatigued
+      for 1d4 rounds. A fatigued creature that fails this save becomes exhausted
+      instead. An exhausted creature that fails this save is staggered and falls
+      to 0 hp. A creature at 0 hp that fails this save drops to –1 hp and begins
+      dying. A creature killed in this fashion appears to have drowned.</p>
 
       <p><em>Panic (Su): </em>The dead eyes of a floodslain creature are frozen
       with shock and fear. The floodslain creature can induce fear in a living
       victim as a standard action. Targets must succeed at a Will saving throw
       or become shaken for 1d6 rounds. A creature can be affected by the same
-      floodslain creature’s panic attack only once every 24 hours.<p><b>Special
-      Qualities:</b> A floodslain creature gains the following special
-      quality.<p><em>Flash Flood (Su): </em>A floodslain creature is constantly
-      surrounded by an echo of the disaster that originally took its life. Water
-      streams from the floodslain creature’s body, forming a 30-foot-radius pool
-      that renders the ground in that area slick and muddy and increases the DCs
-      of Acrobatics checks made in the area by 5.<p><b>Ability Scores:</b> Str
-      +2, Dex –2, Int +0, Wis +2, Cha +2 (minimum 14). Waterlogged and ruined,
-      floodslain creatures are driven to cling to life by maddened fear and
-      confusion. As undead, floodslain creatures have no Constitution
-      scores.</p>
+      floodslain creature’s panic attack only once every 24
+      hours.</p><p><b>Special Qualities:</b> A floodslain creature gains the
+      following special quality.</p><p><em>Flash Flood (Su): </em>A floodslain
+      creature is constantly surrounded by an echo of the disaster that
+      originally took its life. Water streams from the floodslain creature’s
+      body, forming a 30-foot-radius pool that renders the ground in that area
+      slick and muddy and increases the DCs of Acrobatics checks made in the
+      area by 5.</p><p><b>Ability Scores:</b> Str +2, Dex –2, Int +0, Wis +2,
+      Cha +2 (minimum 14). Waterlogged and ruined, floodslain creatures are
+      driven to cling to life by maddened fear and confusion. As undead,
+      floodslain creatures have no Constitution scores.</p>
 
       <p><b>Feats:</b> Floodslain creatures gain Toughness as a bonus feat.</p>
   subType: template

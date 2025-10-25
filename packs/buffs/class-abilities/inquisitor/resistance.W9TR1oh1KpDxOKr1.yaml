@@ -7,7 +7,9 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-red.webp
 name: Resistance
 system:
   description:
-    instructions: <p>Set item level to class level. Change energy type before activation.</p>
+    instructions: >-
+      <p>Set item level to class level. Change energy type before
+      activation.</p>
     value: >-
       <p>Grants ER [[(1 + floor(@item.level / 3)) * 2]] against one energy type
       as per

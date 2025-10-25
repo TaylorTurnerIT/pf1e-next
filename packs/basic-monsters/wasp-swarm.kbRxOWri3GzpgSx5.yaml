@@ -179,7 +179,6 @@ items:
           a DC 20 Will save.</p>
       effectNotes:
         - plus @Use[Poison] and @Use[Distraction]
-      held: null
       sources:
         - id: PZO1112
           pages: '313'

@@ -7,7 +7,7 @@ name: Chain
 system:
   description:
     value: >-
-      <p>Price 30 gp; Weight 2 lbs.<br>Category Adventuring Gear</p>
+      <p>Price 30 gp; Weight 2 lbs.<br />Category Adventuring Gear</p>
 
       <h3>Description</h3>
 

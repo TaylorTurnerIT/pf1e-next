@@ -9,13 +9,13 @@ system:
     summary: Channel energy two additional times per day
     value: >-
       <p><em>You can channel divine energy more
-      often.</em><p><strong>Prerequisites</strong>: Channel energy class
-      feature.<p><strong>Benefits</strong>: You can channel energy two
-      additional times per day.<p><strong>Special</strong>: If a paladin with
-      the ability to channel positive energy takes this feat, she can use lay on
-      hands four additional times per day, but only to channel positive energy.
-      If a warpriest with the ability to channel energy takes this feat, he
-      gains four additional uses of fervor per day, but can use them only to
+      often.</em></p><p><strong>Prerequisites</strong>: Channel energy class
+      feature.</p><p><strong>Benefits</strong>: You can channel energy two
+      additional times per day.</p><p><strong>Special</strong>: If a paladin
+      with the ability to channel positive energy takes this feat, she can use
+      lay on hands four additional times per day, but only to channel positive
+      energy. If a warpriest with the ability to channel energy takes this feat,
+      he gains four additional uses of fervor per day, but can use them only to
       channel energy.</p><p><b>Usage</b>: add additional charges to respective
       feature Maximum Usage Formula manually.</p>
   sources:

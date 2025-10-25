@@ -169,7 +169,6 @@ items:
         base:
           value: steel
       price: 15
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: '142'

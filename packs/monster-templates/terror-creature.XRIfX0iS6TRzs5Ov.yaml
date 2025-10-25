@@ -8,12 +8,12 @@ system:
   crOffset: '0'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> Yes<p>Creatures with the terror template
-      are warped by prolonged contact with the Negative Energy Plane. They are
-      terrifying to behold and have developed special resistances and attacks. A
-      terror creature’s quick and rebuild rules are the same.<p><b>Rebuild
-      Rules:</b></p>
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> Yes</p><p>Creatures with the terror
+      template are warped by prolonged contact with the Negative Energy Plane.
+      They are terrifying to behold and have developed special resistances and
+      attacks. A terror creature’s quick and rebuild rules are the
+      same.</p><p><b>Rebuild Rules:</b></p>
 
       <p><b>Alignment</b> changes to NE;</p>
 

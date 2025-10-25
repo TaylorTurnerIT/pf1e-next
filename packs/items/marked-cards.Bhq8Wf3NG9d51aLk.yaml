@@ -7,7 +7,7 @@ name: Marked cards
 system:
   description:
     value: >-
-      <p>Price 1 gp; Weight 1 lb.<br>Category Entertainment</p>
+      <p>Price 1 gp; Weight 1 lb.<br />Category Entertainment</p>
 
       <h3>Description</h3>
 

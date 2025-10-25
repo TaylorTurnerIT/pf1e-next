@@ -82,7 +82,6 @@ system:
   price: 400
   properties:
     mnk: true
-  showInQuickbar: false
   sources:
     - id: PZO9050
       pages: '60'

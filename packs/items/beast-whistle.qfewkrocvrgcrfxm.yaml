@@ -5,7 +5,6 @@ _stats:
 img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Beast Whistle
 system:
-  cl: null
   description:
     value: >-
       <p>This small wooden whistle emits a high-pitched sound like that of a

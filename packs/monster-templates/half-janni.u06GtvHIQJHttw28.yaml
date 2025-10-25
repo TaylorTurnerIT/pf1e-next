@@ -34,40 +34,40 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> Yes<p>Jann are the kind of genie closest
-      to humans in interests and temperament, and are drawn to mingle with
-      mortals. Sometimes these associations result in the birth of halfjanni
-      children. Beautiful and exotic, the elemental power that resides in these
-      half-jann mixes with the unique potential of the human parent, sometimes
-      rivaling or even exceeding that of their genie parent.<p>Half-jann often
-      seek to sequester themselves on the edge of Keleshite civilizations,
-      capable of observing their human kin without getting deeply involved in
-      mortal affairs. Like their genie ancestors, however, the half-jann are
-      fascinated by true humans, and often take them as mates, leading to
-      generations of suli-jann (see below).<p>No matter their human ancestry,
-      half-jann are lovely to look upon, possessing deeply tanned bronze skin
-      and intense eyes that sometimes seem to be swirling pools of elemental
-      power.
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> Yes</p><p>Jann are the kind of genie
+      closest to humans in interests and temperament, and are drawn to mingle
+      with mortals. Sometimes these associations result in the birth of
+      halfjanni children. Beautiful and exotic, the elemental power that resides
+      in these half-jann mixes with the unique potential of the human parent,
+      sometimes rivaling or even exceeding that of their genie
+      parent.</p><p>Half-jann often seek to sequester themselves on the edge of
+      Keleshite civilizations, capable of observing their human kin without
+      getting deeply involved in mortal affairs. Like their genie ancestors,
+      however, the half-jann are fascinated by true humans, and often take them
+      as mates, leading to generations of suli-jann (see below).</p><p>No matter
+      their human ancestry, half-jann are lovely to look upon, possessing deeply
+      tanned bronze skin and intense eyes that sometimes seem to be swirling
+      pools of elemental power.
 
-      <h2>Creating a Half-Janni</h2>
+      </p><h2>Creating a Half-Janni</h2>
 
       <p>"Half-janni" is an inherited template that can be added to any human
-      (referred to hereafter as the "base creature").<p>A half-janni uses all
-      the base creature’s statistics and special abilities except as noted
-      here.<p><b>Size and Type:</b> The creature’s type changes to outsider
+      (referred to hereafter as the "base creature").</p><p>A half-janni uses
+      all the base creature’s statistics and special abilities except as noted
+      here.</p><p><b>Size and Type:</b> The creature’s type changes to outsider
       (augmented humanoid, human, native). Do not recalculate the base
       creature’s Hit Dice, base attack bonus, or saves. Size is
-      unchanged.<p><b>Speed:</b> A half-janni gains the ability to fly, with a
-      speed of 20 feet (good maneuverability).<p><b>Armor Class:</b> The
+      unchanged.</p><p><b>Speed:</b> A half-janni gains the ability to fly, with
+      a speed of 20 feet (good maneuverability).</p><p><b>Armor Class:</b> The
       half-janni’s natural armor improves by +1 (this stacks with any natural
-      armor bonus the base creature has).<p><b>Spell-Like Abilities:</b> A
+      armor bonus the base creature has).</p><p><b>Spell-Like Abilities:</b> A
       half-janni with an Intelligence or Wisdom score of 8 or higher has
       spell-like abilities, depending on its level, as indicated on the table
-      below. The abilities are cumulative.<p>Caster level equals the creature’s
-      level, and the save DC is Charisma-based.</p>
+      below. The abilities are cumulative.</p><p>Caster level equals the
+      creature’s level, and the save DC is Charisma-based.</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -126,7 +126,7 @@ system:
 
       </table>
 
-      <hr>
+      <hr />
 
       <p><b>Special Qualities:</b> A half-janni has all the special qualities of
       the base creature, plus the following special qualities.</p>
@@ -142,7 +142,7 @@ system:
       </ul>
 
       <p><b>Abilities:</b> Increase from the base creature as follows: Str +2,
-      Dex +2, Int +2, Wis +4, Cha +4<p><b>Challenge Rating:</b> Same as base
+      Dex +2, Int +2, Wis +4, Cha +4</p><p><b>Challenge Rating:</b> Same as base
       creature +2</p>
   subType: template
   summons: true

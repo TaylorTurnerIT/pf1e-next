@@ -97,7 +97,6 @@ system:
   price: 10302
   properties:
     fin: true
-  showInQuickbar: false
   sources:
     - id: PZO9050
       pages: '60'

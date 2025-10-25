@@ -373,7 +373,6 @@ items:
       price: 20
       properties:
         fin: true
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -438,7 +437,6 @@ items:
       properties:
         fin: true
         nnl: true
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: '142'
@@ -521,7 +519,6 @@ items:
         base:
           value: wood
       price: 100
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 143, 147

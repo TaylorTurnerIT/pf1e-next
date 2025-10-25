@@ -7,7 +7,7 @@ name: Footprint book
 system:
   description:
     value: >-
-      <p>Price 50 gp; Weight 3 lbs.<br>Category Tools</p>
+      <p>Price 50 gp; Weight 3 lbs.<br />Category Tools</p>
 
       <h3>Description</h3>
 

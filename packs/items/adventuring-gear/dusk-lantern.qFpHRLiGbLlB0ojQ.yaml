@@ -44,7 +44,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Turn on light
-      type: script
       value: |-
         if (!token) return;
         if (action.tag !== "ignite") return;
@@ -56,7 +55,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Turn off light
-      type: script
       value: |-
         if (!token) return;
         if (action.tag !== "extinguish") return;

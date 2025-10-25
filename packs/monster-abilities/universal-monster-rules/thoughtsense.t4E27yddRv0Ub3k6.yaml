@@ -20,8 +20,8 @@ system:
       functions similarly to blindsight. <a>Nondetection</a>, <a>mind blank</a>,
       and similar effects can block thoughtsense. Thoughtsense can distinguish
       between sentient (Intelligence 3 or greater) and nonsentient (Intelligence
-      1&ndash;2) creatures, but otherwise provides no information about the
-      creatures it detects.</p><p><em>Format</em>: thoughtsense 60
+      1–2) creatures, but otherwise provides no information about the creatures
+      it detects.</p><p><em>Format</em>: thoughtsense 60
       ft.</p><p><em>Location</em>: Senses.</p>
   sources:
     - id: PZO1133

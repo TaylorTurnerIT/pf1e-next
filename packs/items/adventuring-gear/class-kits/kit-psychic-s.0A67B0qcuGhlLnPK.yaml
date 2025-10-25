@@ -13,6 +13,7 @@ system:
       _id: 1yrz5fBludeDIVzZ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -110,6 +111,7 @@ system:
       _id: 3yFpwBoyniD4HS8C
       _stats:
         compendiumSource: Compendium.pf1.items.Item.tPIf3G5a6QZAnM4F
+        coreVersion: '13.350'
       img: icons/commodities/gems/gem-rough-pendeloque-blue.webp
       name: Prismatic Crystal
       system:
@@ -137,6 +139,7 @@ system:
       _id: D71orxRee1KxA44X
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
+        coreVersion: '13.350'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -158,6 +161,7 @@ system:
       _id: DoJpwVrx5tEhViAH
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -188,6 +192,7 @@ system:
       _id: IwhhoRHT4Rdrppxn
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -225,6 +230,7 @@ system:
       _id: Ke1AVurKAnNLRkH8
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -253,6 +259,7 @@ system:
       _id: qn4toCmwIjHn6xnh
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
+        coreVersion: '13.350'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -284,6 +291,7 @@ system:
       _id: wqO8CPWPykVGlAEX
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:

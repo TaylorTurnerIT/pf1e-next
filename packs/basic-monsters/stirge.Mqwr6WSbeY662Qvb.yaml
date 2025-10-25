@@ -124,7 +124,6 @@ items:
             effect:
               - '@Use[Attach;as=auto]'
           touch: true
-      held: null
       subType: natural
     type: attack
   - _id: UwmDYgwda6BGsH7B

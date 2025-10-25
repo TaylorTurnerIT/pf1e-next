@@ -47,10 +47,7 @@ system:
           maxFormula: '3'
           per: day
           value: 3
-  armor:
-    acp: null
-    enh: null
-    value: null
+  armor: {}
   aura:
     school: trs
   baseTypes:
@@ -87,7 +84,6 @@ system:
       pages: '234'
     - id: PZO9051
       pages: '62'
-  spellFailure: null
   subType: wondrous
   unidentified:
     name: Climbing Claws

@@ -78,7 +78,6 @@ system:
     base:
       value: steel
   price: 18540
-  showInQuickbar: false
   size: lg
   sources:
     - id: PZO9050

@@ -17,13 +17,13 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      Yes<br><b>Usable with Summons</b> No<p>A promethean creature has had some
-      of its body replaced by golem parts.<p><b>Quick Rules:</b> +4 to AC; +2 on
-      rolls based on Str; slam attack that deals 1d6 points of damage (for
-      Medium creatures); +4 on saving throws vs. poison and disease; immune to
-      emotion effects except those that produce rage, hatred, or anger;
-      automatically stabilize when below 0 hp.<p><b>Rebuild Rules:</b> AC
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      Yes<br /><b>Usable with Summons</b> No</p><p>A promethean creature has had
+      some of its body replaced by golem parts.</p><p><b>Quick Rules:</b> +4 to
+      AC; +2 on rolls based on Str; slam attack that deals 1d6 points of damage
+      (for Medium creatures); +4 on saving throws vs. poison and disease; immune
+      to emotion effects except those that produce rage, hatred, or anger;
+      automatically stabilize when below 0 hp.</p><p><b>Rebuild Rules:</b> AC
       natural armor bonus increases by 4; Defensive Abilities +4 on saving
       throws vs. poison and disease, immune to emotion effects except those that
       produce rage, hatred, or anger; automatically stabilize when below 0 hp;

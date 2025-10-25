@@ -31,11 +31,10 @@ system:
   description:
     value: >-
       <p>A primary natural weapon attack where you slam with a part of your
-      body.</p><p>It deals bludgeoning damage.</p><hr><p>For general rules on
+      body.</p><p>It deals bludgeoning damage.</p><hr /><p>For general rules on
       natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
-  held: null
   proficient: true
   subType: natural
   weaponGroups:

@@ -10,11 +10,11 @@ system:
     value: >-
       <p><em>You are trained in the use of basic
       weapons.</em></p><p><strong>Benefits</strong>: You make attack rolls with
-      simple weapons without penalty.<p><strong>Normal</strong>: When using a
-      weapon with which you are not proficient, you take a -4 penalty on attack
-      rolls.</p><p><strong>Special</strong>: All characters except for druids,
-      monks, and wizards are automatically proficient with all simple weapons.
-      They need not select this feat.</p>
+      simple weapons without penalty.</p><p><strong>Normal</strong>: When using
+      a weapon with which you are not proficient, you take a -4 penalty on
+      attack rolls.</p><p><strong>Special</strong>: All characters except for
+      druids, monks, and wizards are automatically proficient with all simple
+      weapons. They need not select this feat.</p>
   sources:
     - id: PZO1110
       pages: 116, 133

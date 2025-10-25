@@ -33,7 +33,6 @@ system:
         value: '10'
   baseTypes:
     - Shuriken
-  cl: null
   description:
     unidentified: >-
       <p>A shuriken is a small piece of metal with sharpened edges, designed for

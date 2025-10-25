@@ -76,7 +76,6 @@ system:
       natural weapon that replaces one claw or slam attack, if the creature has
       any). A lich armed with a weapon uses its weapons normally, and can use
       its touch attack as a secondary natural weapon.</p>
-  held: null
   sources:
     - id: PZO1112
       pages: '189'

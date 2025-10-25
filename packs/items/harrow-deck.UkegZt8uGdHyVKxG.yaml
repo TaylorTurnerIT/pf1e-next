@@ -7,7 +7,7 @@ name: Harrow deck
 system:
   description:
     value: >-
-      <p>Price 100 gp; Weight —<br>Category Entertainment</p>
+      <p>Price 100 gp; Weight —<br />Category Entertainment</p>
 
       <h3>Description</h3>
 

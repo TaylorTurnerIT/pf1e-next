@@ -101,7 +101,6 @@ system:
   properties:
     dea: true
     fin: true
-  showInQuickbar: false
   sources:
     - id: PZO9049
       pages: '61'

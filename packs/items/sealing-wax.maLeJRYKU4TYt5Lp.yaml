@@ -7,7 +7,7 @@ name: Sealing wax
 system:
   description:
     value: >-
-      <p>Price 1 gp; Weight 1 lb.<br>Category Adventuring Gear</p>
+      <p>Price 1 gp; Weight 1 lb.<br />Category Adventuring Gear</p>
 
       <h3>Description</h3>
 

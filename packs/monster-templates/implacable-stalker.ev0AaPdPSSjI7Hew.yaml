@@ -32,66 +32,67 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>Implacable stalkers embody murderous
-      predation. They not only revel in hunting down and killing their victims
-      in gory, brutal fashion, but they draw supernatural strength and power
-      from their victims’ fear and terror. They look similar to other creatures
-      of their kind, but are often covered in gruesome scars and exude an aura
-      of menace.<p>"Implacable stalker" is an acquired template that can be
-      added to any creature with an Intelligence score of 3 or higher. Most
-      implacable stalkers are humanoids, monstrous humanoids, or outsiders. An
-      implacable stalker uses the base creature’s stats and abilities except as
-      noted here.<p><b>Challenge Rating:</b> Base creature’s CR +
-      2.<p><b>Alignment:</b> Any evil.<p><b>Senses:</b> An implacable stalker
-      gains the following.<p><em>Sense Fear (Su):</em> An implacable stalker is
-      able to sense the fear of nearby living creatures. This functions
-      similarly to blindsight, with a range of 120 feet, except it only allows
-      the implacable stalker to detect creatures that are currently experiencing
-      any level of fear ranging from spooked to horrified (see page 10).
-      Additionally, this ability allows the implacable stalker to detect such
-      creatures even through solid barriers, but 1 foot of stone, 1 inch of
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>Implacable stalkers embody
+      murderous predation. They not only revel in hunting down and killing their
+      victims in gory, brutal fashion, but they draw supernatural strength and
+      power from their victims’ fear and terror. They look similar to other
+      creatures of their kind, but are often covered in gruesome scars and exude
+      an aura of menace.</p><p>"Implacable stalker" is an acquired template that
+      can be added to any creature with an Intelligence score of 3 or higher.
+      Most implacable stalkers are humanoids, monstrous humanoids, or outsiders.
+      An implacable stalker uses the base creature’s stats and abilities except
+      as noted here.</p><p><b>Challenge Rating:</b> Base creature’s CR +
+      2.</p><p><b>Alignment:</b> Any evil.</p><p><b>Senses:</b> An implacable
+      stalker gains the following.</p><p><em>Sense Fear (Su):</em> An implacable
+      stalker is able to sense the fear of nearby living creatures. This
+      functions similarly to blindsight, with a range of 120 feet, except it
+      only allows the implacable stalker to detect creatures that are currently
+      experiencing any level of fear ranging from spooked to horrified (see page
+      10). Additionally, this ability allows the implacable stalker to detect
+      such creatures even through solid barriers, but 1 foot of stone, 1 inch of
       common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks
-      it.<p><b>Armor Class:</b> Natural armor bonus increases by
-      6.<p><b>Defensive Abilities:</b> An implacable stalker gains DR 5/—, and
-      resistance to acid, cold, electricity, fire, and sonic 10. The implacable
-      stalker also gains the following defensive ability.<p><em>Terrifying
-      Inevitability (Su):</em> An implacable stalker is even more difficult to
-      kill when in the presence of fear. As long as the implacable stalker is
-      able to see or hear a creature currently experiencing any level of fear
-      ranging from spooked to horrified (see page 10), it gains fast healing
-      equal to its Hit Dice, its damage reduction increases to 10/—, and it
-      gains spell resistance equal to 16 + its CR.<p><b>Speed:</b> An implacable
-      stalker’s base land speed is reduced by 10 feet if its base speed is 20
-      feet or higher.<p><b>Special Attacks:</b> An implacable stalker gains the
-      following special attacks.<p><em>Fear Aura (Su): </em>Creatures that have
-      at least 5 fewer Hit Dice than the implacable stalker must succeed at a
-      Will save or become frightened for 1 minute if they come within 60 feet of
-      it. Even if they succeed at their saves, they gain the shaken condition
-      for as long as they remain within 60 feet of the implacable stalker, and
-      for 1 round thereafter. All other creatures within this radius must
-      succeed at a Will save or become shaken for as long as they remain within
-      60 feet of the implacable stalker, and for 1 round thereafter. A creature
-      that successfully saves cannot be affected again by the same implacable
+      it.</p><p><b>Armor Class:</b> Natural armor bonus increases by
+      6.</p><p><b>Defensive Abilities:</b> An implacable stalker gains DR 5/—,
+      and resistance to acid, cold, electricity, fire, and sonic 10. The
+      implacable stalker also gains the following defensive
+      ability.</p><p><em>Terrifying Inevitability (Su):</em> An implacable
+      stalker is even more difficult to kill when in the presence of fear. As
+      long as the implacable stalker is able to see or hear a creature currently
+      experiencing any level of fear ranging from spooked to horrified (see page
+      10), it gains fast healing equal to its Hit Dice, its damage reduction
+      increases to 10/—, and it gains spell resistance equal to 16 + its
+      CR.</p><p><b>Speed:</b> An implacable stalker’s base land speed is reduced
+      by 10 feet if its base speed is 20 feet or higher.</p><p><b>Special
+      Attacks:</b> An implacable stalker gains the following special
+      attacks.</p><p><em>Fear Aura (Su): </em>Creatures that have at least 5
+      fewer Hit Dice than the implacable stalker must succeed at a Will save or
+      become frightened for 1 minute if they come within 60 feet of it. Even if
+      they succeed at their saves, they gain the shaken condition for as long as
+      they remain within 60 feet of the implacable stalker, and for 1 round
+      thereafter. All other creatures within this radius must succeed at a Will
+      save or become shaken for as long as they remain within 60 feet of the
+      implacable stalker, and for 1 round thereafter. A creature that
+      successfully saves cannot be affected again by the same implacable
       stalker’s aura until the creature has left the aura and reentered it. This
-      is a mind-affecting fear effect.<p><em>Gory Display (Ex):</em> Whenever an
-      implacable stalker kills a sentient living creature, as a swift action, it
-      can revel in the kill, shredding its victim’s corpse in a gruesome display
-      of power. If it does, it chooses one of the following benefits: gain a +4
-      morale bonus to Strength and Dexterity for 1 minute, regain a single use
-      of a spell-like ability that it can normally use three or more times per
-      day, or immediately heal a number of hit points equal to its Hit
-      Dice.<p>Alternatively, instead of any of these benefits, the implacable
-      stalker can cause a single creature within 60 feet to become more
-      vulnerable to fear. Creatures affected in this way lose any immunity to
-      fear they may have. If the creature did not possess immunity to fear, it
-      takes a –4 penalty on saving throws to resist fear effects, and all
+      is a mind-affecting fear effect.</p><p><em>Gory Display (Ex):</em>
+      Whenever an implacable stalker kills a sentient living creature, as a
+      swift action, it can revel in the kill, shredding its victim’s corpse in a
+      gruesome display of power. If it does, it chooses one of the following
+      benefits: gain a +4 morale bonus to Strength and Dexterity for 1 minute,
+      regain a single use of a spell-like ability that it can normally use three
+      or more times per day, or immediately heal a number of hit points equal to
+      its Hit Dice.</p><p>Alternatively, instead of any of these benefits, the
+      implacable stalker can cause a single creature within 60 feet to become
+      more vulnerable to fear. Creatures affected in this way lose any immunity
+      to fear they may have. If the creature did not possess immunity to fear,
+      it takes a –4 penalty on saving throws to resist fear effects, and all
       Intimidate checks attempted against it receive a +4 circumstance bonus.
       These effects last for 10 minutes. Finally, if the creature is currently
       immune to the implacable stalker’s fear aura because it succeeded at a
-      previous saving throw, it loses that immunity.<p><b>Special Qualities:</b>
-      An implacable stalker gains the following special
-      qualities.<p><em>Nightmare Resurrection (Su):</em> When an implacable
+      previous saving throw, it loses that immunity.</p><p><b>Special
+      Qualities:</b> An implacable stalker gains the following special
+      qualities.</p><p><em>Nightmare Resurrection (Su):</em> When an implacable
       stalker dies, it creates a psychic imprint on the mind of each intelligent
       creature within 60 feet that witnessed its death. Each week, such
       creatures are subject to a nightmare effect (DC = 10 + 1/2 the implacable
@@ -116,11 +117,12 @@ system:
       40 feet, any shaken, frightened, or panicked creature it arrives adjacent
       to is denied its Dexterity bonus to AC against the implacable stalker’s
       attacks until the beginning of the implacable stalker’s next
-      turn.<p><b>Ability Scores:</b> Strength +4, Constitution +6 (if the
+      turn.</p><p><b>Ability Scores:</b> Strength +4, Constitution +6 (if the
       implacable stalker is an undead creature, it gains Charisma +6,
-      instead).<p><b>Skills:</b> Implacable stalkers gain a +8 racial bonus on
-      Intimidate checks, and a +6 racial bonus on Stealth checks and Survival
-      checks to follow tracks.<p><b>Feats:</b> Implacable stalkers gain Diehard,
-      Endurance, Intimidating Prowess, and Toughness as bonus feats.</p>
+      instead).</p><p><b>Skills:</b> Implacable stalkers gain a +8 racial bonus
+      on Intimidate checks, and a +6 racial bonus on Stealth checks and Survival
+      checks to follow tracks.</p><p><b>Feats:</b> Implacable stalkers gain
+      Diehard, Endurance, Intimidating Prowess, and Toughness as bonus
+      feats.</p>
   subType: template
 type: feat

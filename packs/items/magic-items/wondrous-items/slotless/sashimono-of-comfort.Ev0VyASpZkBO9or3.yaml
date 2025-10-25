@@ -6,10 +6,7 @@ folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/flags/banner-purple.webp
 name: Sashimono of Comfort
 system:
-  armor:
-    acp: null
-    enh: null
-    value: null
+  armor: {}
   aura:
     school: abj
   cl: 1
@@ -47,7 +44,6 @@ system:
   sources:
     - id: PZO9051
       pages: '62'
-  spellFailure: null
   subType: wondrous
   unidentified:
     name: Purple Sashimono

@@ -8,12 +8,12 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> Yes<p>Creatures with the shadow creature
-      template dwell on the Shadow Plane, only rarely venturing onto other,
-      brighter planes, and can be summoned by shadow callers. A shadow
-      creature's CR increases by +1. A shadow creature's quick and rebuild rules
-      are the same.<p><b>Rebuild Rules:</b></p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
+      Template</b> No<br /><b>Usable with Summons</b> Yes</p><p>Creatures with
+      the shadow creature template dwell on the Shadow Plane, only rarely
+      venturing onto other, brighter planes, and can be summoned by shadow
+      callers. A shadow creature's CR increases by +1. A shadow creature's quick
+      and rebuild rules are the same.</p><p><b>Rebuild Rules:</b></p>
 
       <p><b>Senses</b> gains darkvision 60 ft. and low-light vision;</p>
 
@@ -25,7 +25,7 @@ system:
       shadows, giving it concealment (20% miss chance). A shadow creature can
       suspend or resume this ability as a free action.</p>
 
-      <hr>
+      <hr />
 
       <table>
 

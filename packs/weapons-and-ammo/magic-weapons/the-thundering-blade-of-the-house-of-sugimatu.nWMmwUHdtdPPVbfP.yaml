@@ -112,7 +112,6 @@ system:
   price: 28415
   properties:
     rch: true
-  showInQuickbar: false
   sources:
     - id: PZO9052
       pages: '61'

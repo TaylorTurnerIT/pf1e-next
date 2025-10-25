@@ -38,10 +38,7 @@ system:
           maxFormula: '1'
           per: day
           value: 1
-  armor:
-    acp: null
-    enh: null
-    value: null
+  armor: {}
   aura:
     school: evo
   cl: 6
@@ -65,7 +62,6 @@ system:
   sources:
     - id: PZO9051
       pages: '63'
-  spellFailure: null
   subType: wondrous
   unidentified:
     name: Terra-Cotta Talisman

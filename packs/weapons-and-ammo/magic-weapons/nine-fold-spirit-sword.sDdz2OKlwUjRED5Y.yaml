@@ -152,7 +152,6 @@ system:
   price: 28800
   properties:
     mnk: true
-  showInQuickbar: false
   sources:
     - id: PZO9051
       pages: '62'

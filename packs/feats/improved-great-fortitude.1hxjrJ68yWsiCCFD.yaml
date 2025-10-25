@@ -20,7 +20,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Reroll fortitude
-      type: script
       value: actor.rollSavingThrow("fort");
   sources:
     - id: PZO1110

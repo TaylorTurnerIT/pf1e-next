@@ -32,8 +32,6 @@ system:
       hidden: false
       img: null
       name: Use
-      priority: 0
-      type: script
       value: actor.rollSkill("blf", { skipDialog:true });
   sources:
     - id: PZO1134

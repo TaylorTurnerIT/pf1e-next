@@ -37,10 +37,10 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
-      No<br><b>Usable with Summons</b> No<p>When druids are faced with threats
-      to the natural world, they are steadfast and, at times, relentless in
-      their defense of the land. Even in the face of overwhelming odds—an
+      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
+      No<br /><b>Usable with Summons</b> No</p><p>When druids are faced with
+      threats to the natural world, they are steadfast and, at times, relentless
+      in their defense of the land. Even in the face of overwhelming odds—an
       incursion of demons from the Abyss, a creeping plague of necromantic
       corruption, an unstoppable blight of magical radiation, or a similar
       supernatural threat to the natural world—some sects of druids refuse to
@@ -53,28 +53,29 @@ system:
       regard as cowards. Siabraes do not form spontaneously; they arise only as
       the result of the horrific <a
       href="https://aonprd.com/OccultRituals.aspx?ItemName=Welcome%20the%20Blighted%20Soul">Welcome
-      the Blighted Soul</a> ritual.<p>"Siabrae" is an acquired template that can
-      be added to any druid who successfully performs the <a
+      the Blighted Soul</a> ritual.</p><p>"Siabrae" is an acquired template that
+      can be added to any druid who successfully performs the <a
       href="https://aonprd.com/OccultRituals.aspx?ItemName=Welome%20the%20Blighted%20Soul">welcome
       the blighted soul</a> ritual (hereafter referred to as the base creature).
       A siabrae can’t have the <a
       href="https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Druid%20Blight%20Druid">blight
       druid</a> archetype. A siabrae retains all the base creature’s statistics
-      and special abilities except as noted here.<p><b>CR:</b> Base creature’s
-      CR + 2.<p><b>Alignment:</b> Neutral evil.<p><b>Type:</b> The creature’s
-      type changes to undead with the earth subtype. Do not recalculate BAB,
-      saves, or skill ranks.<p><b>Senses:</b> A siabrae gains darkvision and
-      tremorsense, both with a range of 60 feet.<p><b>Armor Class:</b> A siabrae
-      has a +10 natural armor bonus or the creature’s normal bonus, whichever is
-      better.<p><b>Hit Dice:</b> Change the creature’s racial Hit Dice to d8s.
-      All Hit Dice derived from class levels are unchanged. As an undead, a
+      and special abilities except as noted here.</p><p><b>CR:</b> Base
+      creature’s CR + 2.</p><p><b>Alignment:</b> Neutral
+      evil.</p><p><b>Type:</b> The creature’s type changes to undead with the
+      earth subtype. Do not recalculate BAB, saves, or skill
+      ranks.</p><p><b>Senses:</b> A siabrae gains darkvision and tremorsense,
+      both with a range of 60 feet.</p><p><b>Armor Class:</b> A siabrae has a
+      +10 natural armor bonus or the creature’s normal bonus, whichever is
+      better.</p><p><b>Hit Dice:</b> Change the creature’s racial Hit Dice to
+      d8s. All Hit Dice derived from class levels are unchanged. As an undead, a
       siabrae uses its Charisma modifier to determine its bonus hit points
-      (rather than using its Constitution modifier).<p><b>Defensive
+      (rather than using its Constitution modifier).</p><p><b>Defensive
       Abilities:</b> In addition to all the abilities granted by its <a
       href="https://aonprd.com/UMR.aspx?ItemName=Undead%20Traits">undead
       traits</a>, a siabrae gains channel resistance +4, DR 10/ adamantine and
       bludgeoning, and immunity to fire. A siabrae also gains the following
-      defensive ability.<p><em>Blighted Rebirth (Su):</em> When a siabrae is
+      defensive ability.</p><p><em>Blighted Rebirth (Su):</em> When a siabrae is
       destroyed, it can attempt a DC 20 Fortitude save in order to avoid this
       end. The siabrae automatically succeeds at this saving throw if it is in
       contact with blighted or diseased terrain. On a successful save, the
@@ -83,11 +84,11 @@ system:
       1d10 miles (this new location must contain a mass of unworked stone large
       enough for the siabrae’s body to form within). This process takes 1d10
       days, after which the siabrae emerges from the stone with a peal of
-      thunder, though without any of its gear.<p><b>Speed:</b> A siabrae gains a
-      burrow speed equal to its land speed, as well as the <a
+      thunder, though without any of its gear.</p><p><b>Speed:</b> A siabrae
+      gains a burrow speed equal to its land speed, as well as the <a
       href="https://aonprd.com/UMR.aspx?ItemName=Earth%20Glide">earth glide</a>
-      ability.<p><b>Attacks:</b> A siabrae grows a pair of stony antlers from
-      its skull, granting it a <a
+      ability.</p><p><b>Attacks:</b> A siabrae grows a pair of stony antlers
+      from its skull, granting it a <a
       href="https://aonprd.com/UMR.aspx?ItemName=Natural%20Attack">gore attack
       that deals damage based on the siabrae’s size</a>, but as if it were one
       size category larger than its actual size. This gore attack is always a
@@ -97,7 +98,7 @@ system:
       constantly replenish themselves as these shards break off. A creature
       damaged by a siabrae’s gore attack must succeed at a Fortitude save (DC =
       10 + 1/2 the siabrae’s HD + the siabrae’s Charisma modifier) or turn to
-      stone permanently.<p><b>Special Attacks and Abilities:</b> A siabrae
+      stone permanently.</p><p><b>Special Attacks and Abilities:</b> A siabrae
       retains all the special attacks and abilities of the base creature. If it
       had the ability to use <a
       href="https://aonprd.com/ClassDisplay.aspx?ItemName=Druid">wild shape</a>,
@@ -106,13 +107,13 @@ system:
       any creature it summons appears diseased, malnourished, or even in an
       advanced state of decay, although these are cosmetic effects; they do not
       impact actual game statistics. In addition, a siabrae gains the following
-      special attacks.<p><em>Blight Mastery (Su):</em> Any of a siabrae’s spells
-      or effects that would normally be restricted to affecting animals can also
-      affect undead animals.<p><em>Blightbond (Ex):</em> A siabrae has an unholy
-      bond with the blighted earth. It loses any animal companion or access to
-      domains it had from its druidic nature bond ability. In place of nature
-      bond, the siabrae’s close ties to the blighted landscape grant it one of
-      the following cleric domains: <a
+      special attacks.</p><p><em>Blight Mastery (Su):</em> Any of a siabrae’s
+      spells or effects that would normally be restricted to affecting animals
+      can also affect undead animals.</p><p><em>Blightbond (Ex):</em> A siabrae
+      has an unholy bond with the blighted earth. It loses any animal companion
+      or access to domains it had from its druidic nature bond ability. In place
+      of nature bond, the siabrae’s close ties to the blighted landscape grant
+      it one of the following cleric domains: <a
       href="https://aonprd.com/DomainDisplay.aspx?ItemName=Animal">Animal</a>,
       <a href="https://aonprd.com/DomainDisplay.aspx?ItemName=Death">Death</a>,
       <a
@@ -123,7 +124,7 @@ system:
       or <a
       href="https://aonprd.com/DomainDisplay.aspx?ItemName=Repose">Repose</a>.
       The blightbond ability otherwise functions the same as nature
-      bond.<p><b>Ability Scores:</b> Str +2, Wis +2, Cha +2. Being undead, a
+      bond.</p><p><b>Ability Scores:</b> Str +2, Wis +2, Cha +2. Being undead, a
       siabrae has no Constitution score.</p>
 
       <p><b>Skills:</b> A siabrae gains a +8 racial bonus on Perception, Sense

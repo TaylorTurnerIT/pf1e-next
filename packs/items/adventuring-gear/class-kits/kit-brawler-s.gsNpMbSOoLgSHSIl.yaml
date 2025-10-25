@@ -13,6 +13,7 @@ system:
       _id: 72WQloAVgsJK42Bz
       _stats:
         compendiumSource: Compendium.pf1.items.Item.qlmtnppwxkubqyhp
+        coreVersion: '13.350'
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -37,6 +38,7 @@ system:
       _id: Mk4QRQ9EqxSfBRMz
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -74,6 +76,7 @@ system:
       _id: Tv4HP27NcPhcVfzO
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -95,6 +98,7 @@ system:
       _id: cfLxyksKPQLkGVoK
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
+        coreVersion: '13.350'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -126,6 +130,7 @@ system:
       _id: h2sDQqtQES1s4WrU
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -163,6 +168,7 @@ system:
       _id: idYddpHLqQsIHkcJ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -260,6 +266,7 @@ system:
       _id: pkiJgmbdcTwvth4q
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -290,6 +297,7 @@ system:
       _id: sxEP8JZ59R1ii9Ng
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
+        coreVersion: '13.350'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -311,6 +319,7 @@ system:
       _id: yppBstDRjIRPT9WJ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
+        coreVersion: '13.350'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:

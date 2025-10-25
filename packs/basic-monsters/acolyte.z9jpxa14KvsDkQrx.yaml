@@ -617,7 +617,6 @@ items:
           value: steel
       price: 1
       quantity: 2
-      showInQuickbar: false
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -1323,6 +1322,7 @@ items:
         subDomain:
           Leadership: 1
           Resolve: 1
+      level: 1
       preparation:
         max: 1
         value: 1
@@ -1402,13 +1402,14 @@ items:
           Devil: 1
           Toil: 1
           Tyranny: 1
+      level: 1
       preparation:
         max: 1
         value: 1
       school: enc
       sources:
         - id: PZO1110
-          pages: 256
+          pages: '256'
       spellbook: primary
       subschool:
         - compulsion
@@ -1506,6 +1507,7 @@ items:
           witch: 1
         domain:
           Healing: 1
+      level: 1
       preparation:
         max: 1
         value: 1

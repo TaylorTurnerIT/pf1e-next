@@ -757,7 +757,6 @@ items:
         base:
           value: wood
       price: 35
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -884,7 +883,6 @@ items:
       properties:
         fin: true
       quantity: 2
-      showInQuickbar: false
       size: sm
       sources:
         - id: PZO1110
@@ -992,6 +990,7 @@ items:
           witch: 1
         domain:
           Healing: 1
+      level: 1
       school: con
       sources:
         - id: PZO1110
@@ -1080,6 +1079,7 @@ items:
           Strength: 1
         subDomain:
           Growth: 1
+      level: 1
       materials:
         value: powdered iron
       school: trs
@@ -1527,6 +1527,7 @@ items:
           Luck: 1
         subDomain:
           Fist: 1
+      level: 1
       materials:
         focus: small wooden replica of an archery target
       preparation:
@@ -1589,6 +1590,7 @@ items:
           oracle: 1
           paladin: 1
           warpriest: 1
+      level: 1
       preparation:
         max: 1
         value: 1

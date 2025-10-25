@@ -58,7 +58,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Roll d100
-      type: script
       value: new Roll("1d100").toMessage();
   sources:
     - id: PZO92102

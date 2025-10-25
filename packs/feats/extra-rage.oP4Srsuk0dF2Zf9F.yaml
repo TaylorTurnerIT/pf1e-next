@@ -9,11 +9,11 @@ system:
     summary: Use rage for 6 additional rounds per day
     value: >-
       <p><em>You can use your rage ability more than
-      normal.</em><p><strong>Prerequisites</strong>: Rage class
-      feature.<p><strong>Benefits</strong>: You can rage for 6 additional rounds
-      per day.<p><strong>Special</strong>: You can gain Extra Rage multiple
-      times. Its effects stack.</p><p><b>Usage</b>: add additional charges to
-      Rage feature Maximum Usage Formula manually.</p>
+      normal.</em></p><p><strong>Prerequisites</strong>: Rage class
+      feature.</p><p><strong>Benefits</strong>: You can rage for 6 additional
+      rounds per day.</p><p><strong>Special</strong>: You can gain Extra Rage
+      multiple times. Its effects stack.</p><p><b>Usage</b>: add additional
+      charges to Rage feature Maximum Usage Formula manually.</p>
   sources:
     - id: PZO1110
       pages: 115, 124
