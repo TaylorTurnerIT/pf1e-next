@@ -70,7 +70,6 @@ system:
   uses:
     maxFormula: '10'
     per: charges
-    pricePerUse: '0'
     value: 10
   weight:
     value: 7

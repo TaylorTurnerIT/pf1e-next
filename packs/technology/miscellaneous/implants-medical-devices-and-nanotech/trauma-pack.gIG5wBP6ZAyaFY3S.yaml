@@ -36,8 +36,8 @@ system:
     - _id: fVsC4UU1pk9g41X2
       category: use
       hidden: false
+      img: null
       name: Use
-      type: script
       value: |-
         const target = game.user.targets.first();
         const healMsg = await actor.rollSkill("hea");
@@ -57,7 +57,6 @@ system:
   uses:
     maxFormula: '5'
     per: charges
-    pricePerUse: '0'
     value: 5
   weight:
     value: 5

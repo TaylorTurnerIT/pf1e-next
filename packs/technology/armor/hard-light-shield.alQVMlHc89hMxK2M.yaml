@@ -42,7 +42,6 @@ system:
       uses:
         autoDeductChargesCost: '0'
   armor:
-    acp: null
     value: 2
   description:
     value: >-

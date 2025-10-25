@@ -36,8 +36,8 @@ system:
     - _id: K937Pth3E6MZKlf9
       category: use
       hidden: false
+      img: null
       name: Use
-      type: script
       value: |-
         /* Configuration */
         /** The DC the check has to meet for anything to happen */
@@ -76,7 +76,6 @@ system:
   uses:
     maxFormula: '5'
     per: charges
-    pricePerUse: '0'
     value: 5
   weight:
     value: 5
