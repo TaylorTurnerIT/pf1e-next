@@ -42,3 +42,46 @@ Hooks.on("renderApplicationV2", (app, html) => {
     }
   }
 });
+
+/**
+ * HACK: Forced pruning of items in system packs
+ */
+Hooks.on("updateItem", (item, changes, context, userId) => {
+  if (game.user.id !== userId) return;
+  if (context.diff === false || context.recursive === false) return;
+  if (changes["==system"] !== undefined) return; // Avoid update loops
+
+  const pack = game.packs.get(item.pack);
+  if (pack?.metadata.packageType !== "system") return;
+
+  pruneDocument(item);
+});
+
+/**
+ * HACK: Forced pruning of items in system packs on create
+ * To primarily handle moved items.
+ */
+Hooks.on("createItem", (item, context, userId) => {
+  if (game.user.id !== userId) return;
+
+  const pack = game.packs.get(item.pack);
+  if (pack?.metadata.packageType !== "system") return;
+
+  pruneDocument(item);
+});
+
+function pruneDocument(doc) {
+  console.debug("PF1 | Pruning %s", doc.name);
+
+  const model = CONFIG[doc.documentName].dataModels[doc.type];
+  if (!model) {
+    console.error("PF1 | Pruning cancelled, no datamodel for %s", doc.name, doc);
+    return;
+  }
+  const updateData = doc.toObject().system;
+  model.pruneData(updateData);
+
+  doc.update({ "==system": updateData }).then(() => {
+    console.debug("PF1 | Done pruning %s", doc.name);
+  });
+}
