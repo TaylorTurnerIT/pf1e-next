@@ -52,9 +52,8 @@ system:
   level: 2
   school: con
   sources:
-    - date: '2011-05-01'
-      name: GameMastery Condition Cards
-      pages: ''
+    - release: '2011-05-01'
+      title: GameMastery Condition Cards
       url: http://paizo.com/products/btpy8x9f?GameMastery-Condition-Cards
   subschool:
     - healing
