@@ -1,0 +1,43 @@
+_id: J197dkOWtvbSpgjF
+_key: '!items!J197dkOWtvbSpgjF'
+_stats:
+  coreVersion: '13.350'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Danger Ward (Fortitude)
+system:
+  actions:
+    - _id: 6kvl9vaKVNein6eF
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: minute
+        value: '1'
+      name: Reroll Fortitude
+      range:
+        units: ft
+        value: '30'
+  description:
+    value: >-
+      <p>Allows rerolling a fortitude save with a +4 competence bonus as per
+      @UUID[Compendium.pf1.class-abilities.Item.15IlbKFhTTuXwPU6].</p>
+  duration:
+    end: initiative
+    units: minute
+    value: '1'
+  scriptCalls:
+    - _id: t8Dsuo66
+      category: postUse
+      hidden: false
+      img: null
+      name: Reroll Fortitude
+      priority: 0
+      type: script
+      value: 'actor.rollSavingThrow("fort", { skipDialog: true, bonus: 4 });'
+  sources:
+    - id: PZO1115
+      pages: '64'
+  subType: feat
+type: buff

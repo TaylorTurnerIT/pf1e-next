@@ -16,7 +16,11 @@ system:
       a melee attack, and that target is at least two size categories larger
       than the cavalier, he gains a bonus on damage rolls equal to 1/2 his
       cavalier level. This damage is multiplied on a critical hit.</p>
+  sources:
+    - id: PZO1121
+      pages: '64'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Paw
 type: feat

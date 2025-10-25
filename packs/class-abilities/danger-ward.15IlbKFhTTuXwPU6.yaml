@@ -37,10 +37,19 @@ system:
       immediate action, but must take the results of the reroll even if it is
       worse. He can use this ability up to three times per day, once for each
       type of saving throw.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.J197dkOWtvbSpgjF
+      - uuid: Compendium.pf1.buffs.Item.zbwheXCZgoOYOYNm
+      - uuid: Compendium.pf1.buffs.Item.QkPDtDGeFcWZe6i9
+  sources:
+    - id: PZO1121
+      pages: '64'
   subType: classFeat
   tag: dangerWard
   tags:
     - Order Ability
+    - Order of the Paw
   uses:
     maxFormula: '3'
     per: day

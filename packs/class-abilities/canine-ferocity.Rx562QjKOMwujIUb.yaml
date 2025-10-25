@@ -25,7 +25,11 @@ system:
       a bite attack in place of a hoof attack), or
       @UUID[Compendium.pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for
       the feat selected.</p>
+  sources:
+    - id: PZO1121
+      pages: '64'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Paw
 type: feat

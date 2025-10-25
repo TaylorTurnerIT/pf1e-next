@@ -1,0 +1,43 @@
+_id: zbwheXCZgoOYOYNm
+_key: '!items!zbwheXCZgoOYOYNm'
+_stats:
+  coreVersion: '13.350'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Danger Ward (Reflex)
+system:
+  actions:
+    - _id: TmLGxIKT0MR7o3eF
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: minute
+        value: '1'
+      name: Reroll Reflex
+      range:
+        units: ft
+        value: '30'
+  description:
+    value: >-
+      <p>Allows rerolling a reflex save with a +4 competence bonus as per
+      @UUID[Compendium.pf1.class-abilities.Item.15IlbKFhTTuXwPU6].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  scriptCalls:
+    - _id: t8Dsuo66
+      category: postUse
+      hidden: false
+      img: null
+      name: Reroll Reflex
+      priority: 0
+      type: script
+      value: 'actor.rollSavingThrow("ref", { skipDialog: true, bonus: 4 });'
+  sources:
+    - id: PZO1115
+      pages: '64'
+  subType: feat
+type: buff
