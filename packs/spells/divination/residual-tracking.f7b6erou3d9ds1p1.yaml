@@ -38,6 +38,7 @@ system:
       hunter: 1
       occultist: 2
       ranger: 1
+  level: 1
   materials:
     value: a bit of plaster
   school: div

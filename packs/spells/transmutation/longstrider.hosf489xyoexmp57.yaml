@@ -38,6 +38,7 @@ system:
       ranger: 1
     domain:
       Travel: 1
+  level: 1
   materials:
     value: a pinch of dirt
   school: trs

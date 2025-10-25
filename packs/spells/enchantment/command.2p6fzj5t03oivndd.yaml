@@ -66,10 +66,11 @@ system:
       Devil: 1
       Toil: 1
       Tyranny: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1110
-      pages: 256
+      pages: '256'
   subschool:
     - compulsion
 type: spell

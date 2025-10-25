@@ -108,5 +108,5 @@ system:
   school: evo
   sources:
     - id: PZO1110
-      pages: 251
+      pages: '251'
 type: spell

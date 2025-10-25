@@ -54,6 +54,7 @@ system:
   learnedAt:
     class:
       inquisitor: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1138

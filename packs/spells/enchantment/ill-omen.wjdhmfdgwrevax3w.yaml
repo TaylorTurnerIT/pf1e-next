@@ -46,6 +46,7 @@ system:
       mesmerist: 1
       psychic: 1
       witch: 1
+  level: 1
   materials:
     value: hair from a black cat
   school: enc

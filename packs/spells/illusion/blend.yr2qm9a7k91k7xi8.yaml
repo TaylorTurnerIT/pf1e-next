@@ -51,6 +51,7 @@ system:
       sorcerer: 1
       witch: 1
       wizard: 1
+  level: 1
   school: ill
   sources:
     - id: PZO1121

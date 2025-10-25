@@ -40,6 +40,7 @@ system:
       arcanist: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1129

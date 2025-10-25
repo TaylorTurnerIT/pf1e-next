@@ -55,6 +55,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     value: 1 drop of blood from a good outsider or 1 dose of holy water
   school: con

@@ -66,6 +66,7 @@ system:
     subDomain:
       Daemon: 1
       Fear: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1110

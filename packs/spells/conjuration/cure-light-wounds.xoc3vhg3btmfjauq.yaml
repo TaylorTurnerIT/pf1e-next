@@ -90,6 +90,7 @@ system:
       witch: 1
     domain:
       Healing: 1
+  level: 1
   school: con
   sources:
     - id: PZO1110

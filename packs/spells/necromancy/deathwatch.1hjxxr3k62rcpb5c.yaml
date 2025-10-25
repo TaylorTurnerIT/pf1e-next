@@ -46,6 +46,7 @@ system:
       warpriest: 1
     domain:
       Repose: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1110

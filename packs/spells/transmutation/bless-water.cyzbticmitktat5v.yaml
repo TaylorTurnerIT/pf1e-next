@@ -43,6 +43,7 @@ system:
       warpriest: 1
     subDomain:
       Divine: 2
+  level: 1
   materials:
     gpValue: 25
     value: 5 pounds of powdered silver worth 25 gp

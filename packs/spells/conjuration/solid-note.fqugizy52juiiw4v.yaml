@@ -48,6 +48,7 @@ system:
     class:
       bard: 1
       skald: 1
+  level: 1
   school: con
   sources:
     - id: PZO1115

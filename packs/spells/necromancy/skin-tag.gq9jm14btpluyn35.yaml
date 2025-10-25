@@ -64,6 +64,7 @@ system:
       sorcerer: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     gpValue: 25
     value: beverage or food item, plus special reagents worth 25 gp

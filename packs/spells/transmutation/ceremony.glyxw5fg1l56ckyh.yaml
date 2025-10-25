@@ -186,6 +186,7 @@ system:
       cleric: 1
       oracle: 1
       warpriest: 1
+  level: 1
   school: trs
   sources:
     - id: PZO9433

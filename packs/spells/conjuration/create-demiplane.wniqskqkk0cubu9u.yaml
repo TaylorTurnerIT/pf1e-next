@@ -99,7 +99,7 @@ system:
   school: con
   sources:
     - id: PZO1117
-      pages: 214
+      pages: '214'
   sr: false
   subschool:
     - creation

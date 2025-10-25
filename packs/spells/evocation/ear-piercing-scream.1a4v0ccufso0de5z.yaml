@@ -54,6 +54,7 @@ system:
       sorcerer: 1
       witch: 1
       wizard: 1
+  level: 1
   school: evo
   sources:
     - id: PZO1117

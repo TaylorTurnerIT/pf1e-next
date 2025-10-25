@@ -43,6 +43,7 @@ system:
       Nobility: 1
     subDomain:
       Archon: 1
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.3czZB6whbQo9WhxR

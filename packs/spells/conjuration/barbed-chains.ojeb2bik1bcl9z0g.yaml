@@ -100,6 +100,7 @@ system:
       summoner: 1
       summonerUnchained: 1
       warpriest: 1
+  level: 1
   materials:
     value: a length of chain doused with fresh blood
   school: con

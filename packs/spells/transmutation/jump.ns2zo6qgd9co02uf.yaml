@@ -55,6 +55,7 @@ system:
       Vermin: 1
     subDomain:
       Competition: 1
+  level: 1
   materials:
     value: a grasshopper's hind leg
   school: trs

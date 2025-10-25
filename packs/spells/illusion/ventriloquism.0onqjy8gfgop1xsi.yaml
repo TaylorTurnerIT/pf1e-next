@@ -50,6 +50,7 @@ system:
       summoner: 1
       summonerUnchained: 1
       wizard: 1
+  level: 1
   materials:
     focus: parchment rolled into cone
   school: ill

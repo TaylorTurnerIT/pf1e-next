@@ -40,6 +40,7 @@ system:
       oracle: 1
       warpriest: 1
       witch: 1
+  level: 1
   school: div
   sources:
     - id: PZO1121

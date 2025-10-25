@@ -96,7 +96,7 @@ system:
   school: ill
   sources:
     - id: PZO1110
-      pages: 301
+      pages: '301'
   subschool:
     - glamer
 type: spell

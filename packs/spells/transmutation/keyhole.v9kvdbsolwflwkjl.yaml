@@ -52,6 +52,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   school: trs
   sources:
     - id: PZO90143

@@ -35,11 +35,11 @@ system:
       Type</i>: You gain vulnerability to the energy type that matches the die's
       result for the duration of the spell. You take half again as much damage
       (+50%) from that energy type, regardless of whether you successfully saved
-      against the damaging spell or effect.</p><p></li><li> <i>Magic School</i>:
-      For the spell's duration, you cast all spells from the school that matches
-      the die's result at +1 caster level.</p><p></li><li> <i>d20 Roll Type</i>:
-      You receive a +2 luck bonus on the d20 roll that matches the die's result
-      for the duration of the spell.</li></ul>
+      against the damaging spell or effect.<p></p><p></p></li><li> <i>Magic
+      School</i>: For the spell's duration, you cast all spells from the school
+      that matches the die's result at +1 caster level.<p></p><p></p></li><li>
+      <i>d20 Roll Type</i>: You receive a +2 luck bonus on the d20 roll that
+      matches the die's result for the duration of the spell.</li></ul>
   learnedAt:
     class:
       cleric: 3

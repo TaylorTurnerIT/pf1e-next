@@ -41,6 +41,7 @@ system:
       wizard: 1
     subDomain:
       Fortifications: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1110

@@ -61,6 +61,7 @@ system:
       shaman: 1
     domain:
       Plant: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1110

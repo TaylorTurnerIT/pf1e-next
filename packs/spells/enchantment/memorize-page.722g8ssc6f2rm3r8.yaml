@@ -63,6 +63,7 @@ system:
       sorcerer: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     focus: the page to be memorized
   school: enc

@@ -52,6 +52,7 @@ system:
       wizard: 1
     subDomain:
       Imagination: 1
+  level: 1
   materials:
     focus: a bit of fleece
   school: ill

@@ -45,6 +45,7 @@ system:
       occultist: 2
       paladin: 1
       ranger: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1118

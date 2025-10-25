@@ -41,6 +41,7 @@ system:
       druid: 1
       hunter: 1
       witch: 1
+  level: 1
   school: con
   sources:
     - id: PZO1129

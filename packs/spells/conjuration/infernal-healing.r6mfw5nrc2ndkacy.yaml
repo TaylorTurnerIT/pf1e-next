@@ -56,6 +56,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     value: 1 drop of devil blood or 1 dose of unholy water
   school: con

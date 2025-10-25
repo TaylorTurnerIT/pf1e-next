@@ -48,6 +48,7 @@ system:
       investigator: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   materials:
     value: a bit of hair, a fingernail, or a similar portion of a creature
   school: div

@@ -40,6 +40,7 @@ system:
       druid: 1
       hunter: 1
       shaman: 1
+  level: 1
   school: enc
   sources:
     - id: PZO9451

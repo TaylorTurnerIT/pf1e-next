@@ -43,6 +43,7 @@ system:
       skald: 1
       warpriest: 1
       witch: 1
+  level: 1
   materials:
     focus: a set of marked sticks or bones worth at least 25 gp
   school: div

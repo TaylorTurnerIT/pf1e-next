@@ -60,6 +60,7 @@ system:
       skald: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: ill
   sources:
     - id: PZO1132

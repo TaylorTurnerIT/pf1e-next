@@ -41,6 +41,7 @@ system:
       summonerUnchained: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     value: a bit of horse hair
   school: con

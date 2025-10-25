@@ -39,6 +39,7 @@ system:
       skald: 1
       warpriest: 1
       witch: 1
+  level: 1
   materials:
     value: a tiny mirror
   school: div

@@ -38,6 +38,7 @@ system:
       mesmerist: 1
       psychic: 1
       spiritualist: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1132

@@ -57,6 +57,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     value: a small bladder filled with air
   school: con

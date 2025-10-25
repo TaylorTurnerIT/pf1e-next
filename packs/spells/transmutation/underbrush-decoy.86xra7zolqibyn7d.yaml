@@ -42,6 +42,7 @@ system:
       hunter: 1
       ranger: 1
       shaman: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1134

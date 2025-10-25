@@ -52,6 +52,7 @@ system:
       sorcerer: 1
       warpriest: 1
       wizard: 1
+  level: 1
   school: div
   sources:
     - id: PZO9435

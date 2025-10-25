@@ -326,6 +326,7 @@ system:
       all Charisma-based skill and ability checks against creatures that could
       be sexually attracted to you. This boon lasts for 1 day per caster level
       (8 days for a typical satyr).</p>
+  level: 1
   school: trs
   sources:
     - id: PZO90119

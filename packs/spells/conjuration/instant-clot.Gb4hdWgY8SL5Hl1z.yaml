@@ -55,6 +55,7 @@ system:
       skald: 1
       warpriest: 1
       witch: 1
+  level: 1
   school: con
   sources:
     - id: PZO9482

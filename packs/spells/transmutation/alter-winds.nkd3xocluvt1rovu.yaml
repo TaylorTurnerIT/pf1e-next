@@ -53,6 +53,7 @@ system:
       sorcerer: 1
       spiritualist: 1
       wizard: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1115

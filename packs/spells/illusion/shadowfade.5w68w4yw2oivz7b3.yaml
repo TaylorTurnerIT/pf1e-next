@@ -51,6 +51,7 @@ system:
       summoner: 1
       summonerUnchained: 1
       wizard: 1
+  level: 1
   materials:
     value: a blindfold
   school: ill

@@ -46,6 +46,7 @@ system:
       occultist: 1
       psychic: 1
       witch: 1
+  level: 1
   materials:
     value: a piece of gauze
   school: ill

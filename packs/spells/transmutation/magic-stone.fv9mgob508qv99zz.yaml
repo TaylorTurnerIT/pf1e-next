@@ -52,6 +52,7 @@ system:
     domain:
       Earth: 1
       Ruins: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1110

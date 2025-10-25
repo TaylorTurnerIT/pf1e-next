@@ -59,6 +59,7 @@ system:
       sorcerer: 1
       warpriest: 1
       wizard: 1
+  level: 1
   materials:
     gpValue: 25
     value: pinch of powdered gemstones worth 25 gp

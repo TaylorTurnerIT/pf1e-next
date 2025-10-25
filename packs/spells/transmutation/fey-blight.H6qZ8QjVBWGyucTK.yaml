@@ -331,6 +331,7 @@ system:
   descriptors:
     - curse
     - ruse
+  level: 1
   school: trs
   sources:
     - id: PZO90119

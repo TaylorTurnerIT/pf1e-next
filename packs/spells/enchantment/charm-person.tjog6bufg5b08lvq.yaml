@@ -64,6 +64,7 @@ system:
       Charm: 1
     subDomain:
       Slavery: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1110

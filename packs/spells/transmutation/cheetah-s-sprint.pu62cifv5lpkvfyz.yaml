@@ -39,6 +39,7 @@ system:
       ranger: 1
       shaman: 1
       witch: 1
+  level: 1
   school: trs
   sources:
     - id: PZO9456

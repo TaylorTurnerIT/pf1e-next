@@ -40,6 +40,7 @@ system:
       hunter: 1
       inquisitor: 1
       ranger: 1
+  level: 1
   materials:
     value: a hard biscuit
   school: trs

@@ -45,6 +45,7 @@ system:
       investigator: 1
       occultist: 1
       ranger: 1
+  level: 1
   materials:
     value: a hawk's feather
   school: trs

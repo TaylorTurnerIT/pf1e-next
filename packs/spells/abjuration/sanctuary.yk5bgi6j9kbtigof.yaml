@@ -54,6 +54,7 @@ system:
     subDomain:
       Aeon: 1
       Freedom: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1110

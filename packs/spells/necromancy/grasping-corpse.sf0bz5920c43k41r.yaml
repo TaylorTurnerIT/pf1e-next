@@ -55,6 +55,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     gpValue: 1
     value: pinch of powdered onyx worth 1 gp

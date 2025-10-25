@@ -38,6 +38,7 @@ system:
       druid: 1
       hunter: 1
       ranger: 1
+  level: 1
   school: con
   sources:
     - id: PZO1117

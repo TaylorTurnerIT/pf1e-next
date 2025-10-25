@@ -48,6 +48,7 @@ system:
       sorcerer: 1
       summoner: 1
       wizard: 1
+  level: 1
   materials:
     focus: a magnetized nail or nugget of ore
   school: div

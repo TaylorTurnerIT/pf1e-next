@@ -49,6 +49,7 @@ system:
       oracle: 1
       paladin: 2
       warpriest: 1
+  level: 1
   school: enc
   sources:
     - id: PZO9267

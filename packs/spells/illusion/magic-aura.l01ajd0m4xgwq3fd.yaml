@@ -55,6 +55,7 @@ system:
       wizard: 1
     subDomain:
       Arcane: 1
+  level: 1
   materials:
     focus: >-
       a small square of silk that must be passed over the object that receives

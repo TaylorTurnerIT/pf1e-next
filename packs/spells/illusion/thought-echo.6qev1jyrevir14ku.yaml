@@ -47,6 +47,7 @@ system:
     class:
       mesmerist: 1
       psychic: 1
+  level: 1
   school: ill
   sources:
     - id: PZO1132

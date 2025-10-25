@@ -66,9 +66,9 @@ system:
   level: 3
   school: con
   sources:
-    - release: '2013-10-23'
+    - publisher: Dynamite Entertainment
+      release: '2013-10-23'
       title: 'Pathfinder Comics #10'
-      publisher: Dynamite Entertainment
       url: https://paizo.com/products/btpy915f
   subschool:
     - calling

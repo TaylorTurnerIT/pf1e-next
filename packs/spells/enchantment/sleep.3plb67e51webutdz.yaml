@@ -62,6 +62,7 @@ system:
       wizard: 1
     subDomain:
       Night: 1
+  level: 1
   materials:
     value: fine sand, rose petals, or a live cricket
   school: enc

@@ -51,6 +51,7 @@ system:
       mesmerist: 1
       psychic: 1
       witch: 1
+  level: 1
   materials:
     focus: a gold dragon scale
   school: enc

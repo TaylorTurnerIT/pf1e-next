@@ -76,5 +76,5 @@ system:
   school: trs
   sources:
     - id: PZO1118
-      pages: 228
+      pages: '228'
 type: spell

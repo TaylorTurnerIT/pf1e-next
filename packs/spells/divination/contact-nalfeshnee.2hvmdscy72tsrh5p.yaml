@@ -28,7 +28,6 @@ system:
     somatic: true
     verbal: true
   description:
-    summary: ''
     value: >-
       <p>When you cast this spell, you fall into a trance and become helpless as
       long as you continue concentrating. Choose any one Knowledge skill other

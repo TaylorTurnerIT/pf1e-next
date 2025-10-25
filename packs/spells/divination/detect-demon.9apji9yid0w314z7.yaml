@@ -77,6 +77,7 @@ system:
       oracle: 1
       paladin: 1
       warpriest: 1
+  level: 1
   school: div
   sources:
     - id: PZO9437

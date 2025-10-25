@@ -56,6 +56,7 @@ system:
       hunter: 1
       mesmerist: 1
       ranger: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1115

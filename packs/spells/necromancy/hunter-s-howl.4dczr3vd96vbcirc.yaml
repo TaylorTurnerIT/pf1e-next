@@ -49,6 +49,7 @@ system:
     class:
       hunter: 1
       ranger: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1115

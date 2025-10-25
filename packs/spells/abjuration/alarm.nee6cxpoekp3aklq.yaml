@@ -71,6 +71,7 @@ system:
     subDomain:
       Ambush: 1
       Home: 1
+  level: 1
   materials:
     focus: a tiny bell and a piece of very fine silver wire
   school: abj

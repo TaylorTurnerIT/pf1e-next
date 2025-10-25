@@ -47,6 +47,7 @@ system:
       sorcerer: 1
       warpriest: 1
       wizard: 1
+  level: 1
   materials:
     focus: armor worn
   school: con

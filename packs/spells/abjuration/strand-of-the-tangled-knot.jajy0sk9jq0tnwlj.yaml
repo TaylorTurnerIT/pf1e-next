@@ -42,6 +42,7 @@ system:
       shaman: 1
       warpriest: 1
       witch: 1
+  level: 1
   materials:
     value: a small knot of twine
   school: abj

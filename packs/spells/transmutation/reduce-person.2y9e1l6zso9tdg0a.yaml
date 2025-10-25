@@ -69,6 +69,7 @@ system:
       summonerUnchained: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     value: a pinch of powdered iron
   school: trs

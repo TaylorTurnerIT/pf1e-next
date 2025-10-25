@@ -59,6 +59,7 @@ system:
       spiritualist: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     focus: a copper piece
   school: div

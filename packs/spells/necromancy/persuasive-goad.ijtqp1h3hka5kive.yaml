@@ -45,6 +45,7 @@ system:
   learnedAt:
     class:
       inquisitor: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1117

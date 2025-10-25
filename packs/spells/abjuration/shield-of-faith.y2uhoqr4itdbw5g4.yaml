@@ -47,6 +47,7 @@ system:
       Glory: 1
     subDomain:
       Agathion: 1
+  level: 1
   materials:
     value: parchment with a holy text written on it
   school: abj

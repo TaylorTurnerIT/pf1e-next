@@ -39,6 +39,7 @@ system:
       antipaladin: 1
       inquisitor: 1
       paladin: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1118

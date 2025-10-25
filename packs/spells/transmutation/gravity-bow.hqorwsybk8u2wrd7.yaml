@@ -46,6 +46,7 @@ system:
       ranger: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1115

@@ -59,6 +59,7 @@ system:
       skald: 1
       spiritualist: 1
       witch: 1
+  level: 1
   materials:
     focus: a conch shell
   school: ill

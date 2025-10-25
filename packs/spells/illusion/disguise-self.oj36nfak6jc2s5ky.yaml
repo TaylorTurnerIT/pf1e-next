@@ -58,6 +58,7 @@ system:
       wizard: 1
     domain:
       Trickery: 1
+  level: 1
   school: ill
   sources:
     - id: PZO1110

@@ -39,6 +39,7 @@ system:
     class:
       druid: 1
       hunter: 1
+  level: 1
   school: nec
   sources:
     - id: PZO9221

@@ -77,6 +77,7 @@ system:
       spiritualist: 1
       warpriest: 1
       witch: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1110

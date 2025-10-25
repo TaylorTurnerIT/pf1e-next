@@ -54,6 +54,7 @@ system:
       hunter: 1
       occultist: 1
       ranger: 1
+  level: 1
   school: div
   sources:
     - id: PZO1110

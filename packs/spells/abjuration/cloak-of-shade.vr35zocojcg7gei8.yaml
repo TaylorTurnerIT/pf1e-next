@@ -48,6 +48,7 @@ system:
       druid: 1
       hunter: 1
       ranger: 1
+  level: 1
   materials:
     value: a leaf from a shade tree
   school: abj

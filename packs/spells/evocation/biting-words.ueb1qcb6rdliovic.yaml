@@ -53,6 +53,7 @@ system:
       bard: 1
       bloodrager: 1
       skald: 1
+  level: 1
   school: evo
   sources:
     - id: PZO9468

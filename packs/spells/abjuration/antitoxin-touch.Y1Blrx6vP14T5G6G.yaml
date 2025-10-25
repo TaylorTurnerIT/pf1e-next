@@ -47,6 +47,7 @@ system:
       ranger: 1
       shaman: 1
       witch: 1
+  level: 1
   materials:
     value: a small drop of antitoxin
   school: abj

@@ -52,6 +52,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     focus: liquid to be shared
   school: trs

@@ -38,6 +38,7 @@ system:
   learnedAt:
     class:
       paladin: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1117

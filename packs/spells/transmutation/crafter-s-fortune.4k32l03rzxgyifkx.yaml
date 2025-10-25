@@ -46,6 +46,7 @@ system:
       wizard: 1
     subDomain:
       Industry: 1
+  level: 1
   materials:
     focus: a tool
   school: trs

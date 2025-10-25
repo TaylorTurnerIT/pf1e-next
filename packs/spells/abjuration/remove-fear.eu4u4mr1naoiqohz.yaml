@@ -58,6 +58,7 @@ system:
       Liberation: 1
     subDomain:
       Loyalty: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1110

@@ -62,6 +62,7 @@ system:
       Chaos: 1
     subDomain:
       Purity: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1110

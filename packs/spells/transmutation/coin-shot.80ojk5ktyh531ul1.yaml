@@ -142,6 +142,7 @@ system:
         type: custom
       img: icons/commodities/currency/coins-engraved-copper.webp
       material:
+        addon: []
         normal:
           value: adamantine
       name: Throw Platinum Coins
@@ -194,6 +195,7 @@ system:
       skald: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: trs
   sources:
     - id: PZO9460

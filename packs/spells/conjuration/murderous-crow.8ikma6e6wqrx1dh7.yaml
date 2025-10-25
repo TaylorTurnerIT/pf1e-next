@@ -53,6 +53,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   materials:
     focus: a crow's feather
   school: con

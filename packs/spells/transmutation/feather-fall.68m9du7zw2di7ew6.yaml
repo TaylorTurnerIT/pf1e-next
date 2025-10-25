@@ -65,6 +65,7 @@ system:
       Void: 1
     subDomain:
       Feather: 2
+  level: 1
   school: trs
   sources:
     - id: PZO1110

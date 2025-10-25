@@ -43,6 +43,7 @@ system:
       magus: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: abj
   sources:
     - id: PZO1129

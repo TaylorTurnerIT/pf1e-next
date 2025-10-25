@@ -65,6 +65,7 @@ system:
       oracle: 1
       skald: 1
       warpriest: 1
+  level: 1
   materials:
     focus: a magic wand
   school: trs

@@ -51,6 +51,7 @@ system:
       wizard: 1
     subDomain:
       Defense: 1
+  level: 1
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.olTpyao476hOEzzm

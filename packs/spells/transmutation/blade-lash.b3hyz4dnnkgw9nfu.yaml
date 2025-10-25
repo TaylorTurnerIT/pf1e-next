@@ -34,6 +34,7 @@ system:
     class:
       bloodrager: 1
       magus: 1
+  level: 1
   school: trs
   sources:
     - id: PZO1129

@@ -42,6 +42,7 @@ system:
       magus: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: con
   sources:
     - id: PZO9468

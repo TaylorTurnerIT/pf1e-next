@@ -52,6 +52,7 @@ system:
       Madness: 1
     subDomain:
       Protean: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1110

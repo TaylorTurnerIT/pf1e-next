@@ -54,6 +54,7 @@ system:
       wizard: 1
     subDomain:
       Rivers: 1
+  level: 1
   school: evo
   sources:
     - id: PZO1115

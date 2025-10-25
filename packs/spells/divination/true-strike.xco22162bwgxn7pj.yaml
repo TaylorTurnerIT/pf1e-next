@@ -50,6 +50,7 @@ system:
       Luck: 1
     subDomain:
       Fist: 1
+  level: 1
   materials:
     focus: small wooden replica of an archery target
   school: div

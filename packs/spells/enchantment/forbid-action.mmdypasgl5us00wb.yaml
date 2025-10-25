@@ -63,6 +63,7 @@ system:
       warpriest: 1
     subDomain:
       Legislation: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1117

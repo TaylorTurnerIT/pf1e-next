@@ -50,6 +50,7 @@ system:
       warpriest: 1
     subDomain:
       Demon: 1
+  level: 1
   school: nec
   sources:
     - id: PZO1110

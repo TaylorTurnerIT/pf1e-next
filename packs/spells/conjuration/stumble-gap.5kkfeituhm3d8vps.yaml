@@ -45,6 +45,7 @@ system:
       arcanist: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   materials:
     focus: miniature shovel costing 10 gp
   school: con

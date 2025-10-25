@@ -51,6 +51,7 @@ system:
       investigator: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   materials:
     value: a fish scale
   school: trs

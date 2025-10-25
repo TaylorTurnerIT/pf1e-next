@@ -78,6 +78,7 @@ system:
       Strength: 1
     subDomain:
       Growth: 1
+  level: 1
   materials:
     value: powdered iron
   school: trs

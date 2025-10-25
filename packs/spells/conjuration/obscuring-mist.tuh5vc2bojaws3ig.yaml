@@ -62,6 +62,7 @@ system:
       Darkness: 1
       Water: 1
       Weather: 1
+  level: 1
   school: con
   sources:
     - id: PZO1110

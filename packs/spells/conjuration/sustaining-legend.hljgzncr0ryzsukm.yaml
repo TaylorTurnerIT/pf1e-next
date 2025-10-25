@@ -46,13 +46,14 @@ system:
       +25). In addition, the creature benefits from one of the following
       additional effects.</p><ul><li> Remove any one of the following
       conditions: dazzled, fatigued, shaken, sickened, or
-      staggered.</p><p></li><li> Reduce the dazed or stunned condition to
-      staggered.</p><p></li><li> Reduce the exhausted condition to
-      fatigued.</p><p></li><li> Reduce the frightened condition to shaken, or
-      the panicked condition to frightened.</p><p></li><li> Reduce the nauseated
-      condition to sickened.</li></ul><p>A target can benefit from the effects
-      of <i>sustaining legend</i> only once per round, even if the target
-      expends multiple uses of mythic power during that time.</p>
+      staggered.<p></p><p></p></li><li> Reduce the dazed or stunned condition to
+      staggered.<p></p><p></p></li><li> Reduce the exhausted condition to
+      fatigued.<p></p><p></p></li><li> Reduce the frightened condition to
+      shaken, or the panicked condition to frightened.<p></p><p></p></li><li>
+      Reduce the nauseated condition to sickened.</li></ul><p>A target can
+      benefit from the effects of <i>sustaining legend</i> only once per round,
+      even if the target expends multiple uses of mythic power during that
+      time.</p>
   learnedAt:
     class:
       bard: 5

@@ -65,6 +65,7 @@ system:
       Knowledge: 1
     subDomain:
       Language: 1
+  level: 1
   materials:
     value: pinch of soot and salt
   school: div

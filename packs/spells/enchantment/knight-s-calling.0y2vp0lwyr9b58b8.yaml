@@ -42,6 +42,7 @@ system:
   learnedAt:
     class:
       paladin: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1115

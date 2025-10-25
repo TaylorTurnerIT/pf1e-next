@@ -87,6 +87,7 @@ system:
       shaman: 1
     domain:
       Fire: 2
+  level: 1
   school: evo
   sources:
     - id: PZO1110

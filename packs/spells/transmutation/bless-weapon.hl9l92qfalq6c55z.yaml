@@ -45,6 +45,7 @@ system:
       paladin: 1
     domain:
       Glory: 2
+  level: 1
   school: trs
   sources:
     - id: PZO1110

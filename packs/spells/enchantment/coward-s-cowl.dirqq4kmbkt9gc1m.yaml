@@ -61,6 +61,7 @@ system:
       warpriest: 1
       witch: 1
       wizard: 1
+  level: 1
   school: enc
   sources:
     - id: PZO9464

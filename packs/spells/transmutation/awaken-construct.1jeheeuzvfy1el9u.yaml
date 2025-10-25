@@ -62,7 +62,6 @@ system:
       wizard: 7
   level: 7
   materials:
-    gpValue: null
     value: herbs and oils worth 2,000 gp per HD of target
   school: trs
   sources:

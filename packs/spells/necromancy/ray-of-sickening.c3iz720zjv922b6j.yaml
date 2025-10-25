@@ -54,6 +54,7 @@ system:
       wizard: 1
     subDomain:
       Plague: 1
+  level: 1
   materials:
     value: a drop of sweat
   school: nec

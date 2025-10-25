@@ -48,6 +48,7 @@ system:
     class:
       summoner: 1
       summonerUnchained: 1
+  level: 1
   materials:
     value: a broken chain
   school: trs

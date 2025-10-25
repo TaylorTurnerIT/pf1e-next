@@ -47,6 +47,7 @@ system:
       magus: 1
       ranger: 1
       skald: 1
+  level: 1
   school: trs
   sources:
     - id: PZO9237

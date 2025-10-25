@@ -53,6 +53,7 @@ system:
       wizard: 1
     subDomain:
       Innuendo: 1
+  level: 1
   school: enc
   sources:
     - id: PZO1121

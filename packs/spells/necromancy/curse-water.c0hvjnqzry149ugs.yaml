@@ -42,6 +42,7 @@ system:
       inquisitor: 1
       oracle: 1
       warpriest: 1
+  level: 1
   materials:
     gpValue: 25
     value: 5 lbs. of powdered silver worth 25 gp

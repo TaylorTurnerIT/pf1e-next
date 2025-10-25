@@ -57,6 +57,7 @@ system:
       hunter: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   materials:
     value: tiny shovel
   school: trs

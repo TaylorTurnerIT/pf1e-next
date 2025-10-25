@@ -53,6 +53,7 @@ system:
       ranger: 1
       sorcerer: 1
       wizard: 1
+  level: 1
   school: enc
   sources:
     - id: PZO9426

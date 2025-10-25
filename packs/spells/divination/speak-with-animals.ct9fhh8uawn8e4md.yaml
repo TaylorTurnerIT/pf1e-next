@@ -40,6 +40,7 @@ system:
       psychic: 2
       ranger: 1
       skald: 3
+  level: 1
   school: div
   sources:
     - id: PZO1110

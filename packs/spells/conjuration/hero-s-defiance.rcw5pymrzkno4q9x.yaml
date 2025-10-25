@@ -34,6 +34,7 @@ system:
   learnedAt:
     class:
       paladin: 1
+  level: 1
   school: con
   sources:
     - id: PZO1115

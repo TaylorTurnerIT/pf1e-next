@@ -42,6 +42,7 @@ system:
   learnedAt:
     class:
       inquisitor: 1
+  level: 1
   materials:
     value: a thorny vine
   school: enc

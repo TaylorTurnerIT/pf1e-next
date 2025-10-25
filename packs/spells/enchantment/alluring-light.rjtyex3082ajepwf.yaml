@@ -57,6 +57,7 @@ system:
       bard: 1
       skald: 1
       witch: 1
+  level: 1
   school: enc
   sources:
     - id: PZO90134

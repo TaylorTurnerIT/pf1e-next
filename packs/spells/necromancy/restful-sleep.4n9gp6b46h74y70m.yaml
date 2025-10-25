@@ -52,6 +52,7 @@ system:
     class:
       bard: 1
       skald: 1
+  level: 1
   materials:
     value: a pinch of sand
   school: nec
