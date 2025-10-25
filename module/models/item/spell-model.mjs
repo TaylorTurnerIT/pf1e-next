@@ -46,7 +46,7 @@ export class SpellModel extends ActionItemModel {
       level: new fields.NumberField({ min: 0, integer: true, nullable: false, initial: 1, required: true }),
       clOffset: new fields.NumberField({ integer: true, ...optional }),
       slOffset: new fields.NumberField({ integer: true, ...optional }),
-      school: new fields.StringField({ blank: false, required: true }),
+      school: new fields.StringField({ blank: false, required: true, initial: "uni" }),
       subschool: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       descriptors: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       components: new fields.SchemaField({
