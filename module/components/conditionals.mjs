@@ -270,6 +270,18 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
 
   prepareData() {
     this.type ??= "untyped";
+
+    // Initialize defaults for attack and damage modifiers if not present
+    switch (this.target) {
+      case "damage":
+        this.subTarget ??= "allDamage";
+        this.critical ??= "normal";
+        break;
+      case "attack":
+        this.subTarget ??= "allAttack";
+        this.critical ??= "normal";
+        break;
+    }
   }
 
   /**
@@ -317,16 +329,6 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
         source.target = source.subTarget;
         source.subTarget = undefined;
       }
-    }
-
-    // Initialize defaults for attack and damage modifiers if not present
-    if (source.target === "damage") {
-      if (!source.subTarget) source.subTarget = "allDamage";
-      if (!source.critical) source.critical = "normal";
-    }
-    if (source.target === "attack") {
-      if (!source.subTarget) source.subTarget = "allAttack";
-      if (!source.critical) source.critical = "normal";
     }
 
     return super.migrateData(source);
@@ -434,32 +436,32 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
 
   /**
    * @internal
-   * @param {object} data
+   * @param {object} source
    */
-  static pruneData(data) {
-    if (!data.type) delete data.type;
-    if (!data.formula) delete data.formula;
-    if (!data.critical || data.critical === "normal") delete data.critical;
-    if (!data.target) delete data.target;
-    if (!data.subTarget) delete data.subTarget;
+  static pruneData(source) {
+    if (!source.type) delete source.type;
+    if (!source.formula) delete source.formula;
+    if (!source.critical || source.critical === "normal") delete source.critical;
+    if (!source.target) delete source.target;
+    if (!source.subTarget) delete source.subTarget;
 
-    if (!["attack", "damage"].includes(data.target)) {
-      delete data.critical;
+    if (!["attack", "damage"].includes(source.target)) {
+      delete source.critical;
     }
 
     // Damage type is only meaningful with damage target
-    if (data.target === "damage") {
-      if (data.damageType?.length) {
-        data.damageType = [...new Set(data.damageType)].filter((t) => !!t);
+    if (source.target === "damage") {
+      if (source.damageType?.length) {
+        source.damageType = [...new Set(source.damageType)].filter((t) => !!t);
       }
-      if (!(data.damageType?.length > 0)) delete data.damageType;
+      if (!(source.damageType?.length > 0)) delete source.damageType;
     } else {
-      delete data.damageType;
+      delete source.damageType;
     }
 
     // These don't use bonus typing
-    if (["damage", "size", "charges", "critMult", "cl", "sl"].includes(data.target)) {
-      delete data.type;
+    if (["damage", "size", "charges", "critMult", "cl", "sl"].includes(source.target)) {
+      delete source.type;
     }
   }
 }
