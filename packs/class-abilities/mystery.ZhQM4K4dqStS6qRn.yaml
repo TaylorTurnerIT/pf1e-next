@@ -19,9 +19,10 @@ system:
       rivers, and lakes, be they benign or malevolent. Regardless of its source,
       the mystery manifests in a number of ways as the oracle gains levels. An
       oracle must pick one mystery upon taking her first level of oracle. Once
-      made, this choice cannot be changed.<p>At 2nd level, and every two levels
-      thereafter, an oracle learns an additional spell derived from her mystery.
-      These spells are in addition to the number of spells given on Table 2–6.
-      They cannot be exchanged for different spells at higher levels.</p>
+      made, this choice cannot be changed.</p><p>At 2nd level, and every two
+      levels thereafter, an oracle learns an additional spell derived from her
+      mystery. These spells are in addition to the number of spells given on
+      Table 2–6. They cannot be exchanged for different spells at higher
+      levels.</p>
   subType: classFeat
 type: feat

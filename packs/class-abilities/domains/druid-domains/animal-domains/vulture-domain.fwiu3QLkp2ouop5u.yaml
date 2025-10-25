@@ -30,8 +30,6 @@ system:
       results.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.1hjxxr3k62rcpb5c]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.d8yy4njnr25hacek]</p></li><li><p>3rd—
       @UUID[Compendium.pf1.spells.Item.k0k8gvqyy3rd5gke]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.e0rlki4hwu76l5ya]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.3a162m66toj22fpa]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.thh46ghi51lrl3cl]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.7toeli7vcq5a7tv1]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.lun2gymejsmkjg4g]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9436
       pages: '25'

@@ -30,9 +30,9 @@ system:
       1 minute. These fangs grant a bite attack that deals 1d4 points of damage
       (for a Medium warpriest, 1d3 if Small). A successful bite also afflicts
       the opponent with a debilitating venom. The poison’s save DC is equal to
-      10 + 1/2 your warpriest level + your Constitution modifier.<p><b>Serpent
-      Venom (Ex)</b>: <em>Bite</em>—injury; save Fort negates;<em>
-      frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2 Con;
+      10 + 1/2 your warpriest level + your Constitution
+      modifier.</p><p><b>Serpent Venom (Ex)</b>: <em>Bite</em>—injury; save Fort
+      negates;<em> frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2 Con;
       <em>cure</em> 1 save.</p>
   sources:
     - id: PZO9451

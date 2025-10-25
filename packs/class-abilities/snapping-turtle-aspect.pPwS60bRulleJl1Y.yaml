@@ -13,11 +13,11 @@ system:
       <p><em>Long-lived and resilient, turtles embody wisdom and endurance in
       many cultures. Those who take this aspect gain profound insight as well as
       remarkable resilience. A snapping turtle’s alternate attack is bite (B, P,
-      S).</em><p><b>Minor Form:</b> You gain a +2 enhancement bonus to
+      S).</em></p><p><b>Minor Form:</b> You gain a +2 enhancement bonus to
       Wisdom.</p>
 
       <p>At 8th level, this bonus increases to +4, and at 15th level, it
-      increases to +6.<p><b>Major Form:</b> Your shape changes to that of a
+      increases to +6.</p><p><b>Major Form:</b> Your shape changes to that of a
       Large <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Giant%20Snapping%20Turtle">giant
       snapping turtle</a>. While in this form, you gain low-light vision, scent
@@ -28,7 +28,7 @@ system:
       to your CMD against bull rush, drag, overrun, reposition, and trip
       attempts.</p>
 
-      <p>At 15th level, you gain DR 5/silver.<p><b>Alternate Natural
+      <p>At 15th level, you gain DR 5/silver.</p><p><b>Alternate Natural
       Attacks:</b> Bite (B, P, S)</p>
   subType: classFeat
   tags:

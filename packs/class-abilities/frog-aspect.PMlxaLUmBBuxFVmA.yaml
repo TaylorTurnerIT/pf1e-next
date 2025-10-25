@@ -12,13 +12,13 @@ system:
     value: >-
       <p><em>The aspect of the frog grants great mobility in leaping through the
       air and swimming in water, as well surprising tactics in
-      combat.</em><p><b>Minor Form:</b> You gain a +4 competence bonus on
+      combat.</em></p><p><b>Minor Form:</b> You gain a +4 competence bonus on
       Acrobatics checks when jumping and on Swim checks.</p>
 
       <p>These bonuses increase to +6 at 8th level and +8 at 15th
-      level.<p><b>Major Form:</b> Your shape changes to that of a Large frog (as
-      per the giant frog but with a space of 10 feet; Bestiary 135). While in
-      this form, you gain a base speed of 30 feet, a swim speed of 30 feet,
+      level.</p><p><b>Major Form:</b> Your shape changes to that of a Large frog
+      (as per the giant frog but with a space of 10 feet; Bestiary 135). While
+      in this form, you gain a base speed of 30 feet, a swim speed of 30 feet,
       lowlight vision, scent (30 feet), a bite attack (1d6 damage) with the grab
       ability, and the ability to treat all jumps as if you had a running
       start.</p>
@@ -28,10 +28,10 @@ system:
       <p>At 15th level, your swim speed increases to 60 feet. In addition, the
       reach of your tongue attack increases to 30 feet, and your tongue attack
       deals bludgeoning damage equal to the damage dealt by your shifter
-      claws.<p><em>Tongue (Ex):</em> Your tongue is a primary natural attack
+      claws.</p><p><em>Tongue (Ex):</em> Your tongue is a primary natural attack
       with a reach of 15 feet. Your tongue deals no damage on a hit, but can be
       used to grab. You do not gain the grappled condition while using your
-      tongue in this manner.<p><b>Alternate Natural Attacks:</b> Bite (B, P,
+      tongue in this manner.</p><p><b>Alternate Natural Attacks:</b> Bite (B, P,
       S)</p>
   sources:
     - id: PZO1140

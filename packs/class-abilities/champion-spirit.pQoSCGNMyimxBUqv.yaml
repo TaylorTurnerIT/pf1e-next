@@ -12,7 +12,7 @@ system:
     value: >-
       <p><em>A champion spirit is a paragon of skill at arms.</em>
 
-      <p><b>Spirit Bonus:</b> When you channel a champion, your spirit bonus
+      </p><p><b>Spirit Bonus:</b> When you channel a champion, your spirit bonus
       applies on attack rolls, non-spell damage rolls, Strength checks,
       Strength-based skill checks, and Fortitude saves.</p>
 

@@ -24,12 +24,12 @@ system:
       spiritualist’s class level as the caster level. When the spiritualist
       calls the phantom in this way, the phantom appears adjacent to the
       spiritualist (or as close as possible, if all adjacent spaces are
-      occupied).<p>When the spiritualist uses this ability to call the phantom
-      back to her consciousness, she can activate bonded manifestation as part
-      of that action, but doing so costs 1 extra round of bonded
-      manifestation.<p>The spiritualist can use this ability once per day at 6th
-      level, plus one additional time per day for every 4 spiritualist levels
-      she possesses beyond 6th.</p>
+      occupied).</p><p>When the spiritualist uses this ability to call the
+      phantom back to her consciousness, she can activate bonded manifestation
+      as part of that action, but doing so costs 1 extra round of bonded
+      manifestation.</p><p>The spiritualist can use this ability once per day at
+      6th level, plus one additional time per day for every 4 spiritualist
+      levels she possesses beyond 6th.</p>
   subType: classFeat
   tag: phantomRecall
   uses:

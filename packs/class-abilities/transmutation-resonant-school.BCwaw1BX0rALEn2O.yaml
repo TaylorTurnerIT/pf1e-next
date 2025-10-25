@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p><em>Transmutation implements can alter the properties of both objects
-      and creatures.</em><p><b>Implements:</b> Belt, boots, sandals, vest,
+      and creatures.</em></p><p><b>Implements:</b> Belt, boots, sandals, vest,
       weapon.</p>
   subType: classFeat
 type: feat

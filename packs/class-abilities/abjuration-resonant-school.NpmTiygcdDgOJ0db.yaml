@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p><em>Abjuration implements are objects associated with protection and
-      wards.</em><p><b>Implements:</b> Amulet, armor, bell, bracers, brooch,
+      wards.</em></p><p><b>Implements:</b> Amulet, armor, bell, bracers, brooch,
       cloak, holy symbol, shield.</p>
   subType: classFeat
 type: feat

@@ -14,7 +14,7 @@ system:
       <p>You gain resist acid 5. This resistance increases to 10 at 5th level
       and 20 at 11th level.</p><p>At 17th level, you gain immunity to acid.</p>
   eres:
-    - formula: '5 * (1 + gte(@item.unlevel, 5) + if(gte(@item.unlevel, 11), 2)) '
+    - formula: 5 * (1 + gte(@item.unlevel, 5) + if(gte(@item.unlevel, 11), 2))
       types:
         - acid
   subType: classFeat

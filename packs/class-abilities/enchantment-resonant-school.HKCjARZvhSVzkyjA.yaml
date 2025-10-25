@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p><em>Enchantment implements allow the occultist to befuddle the mind and
-      charm his foes.</em><p><b>Implements:</b> Censer, crown, helm, musical
+      charm his foes.</em></p><p><b>Implements:</b> Censer, crown, helm, musical
       instrument, necklace.</p>
   subType: classFeat
 type: feat

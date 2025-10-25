@@ -29,8 +29,6 @@ system:
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.ngcx59msygjom4h2]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.vxi9c3xwa83xthka]</p></li><li><p>3rd—
       @UUID[Compendium.pf1.spells.Item.uus00fo4fn7yro0w]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.j8fufy7sr3bty5du]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.jdp0mts5razk0qms]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.25iy235izs71qlns]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.f828mjoo5afszqnk]8th—@UUID[Compendium.pf1.spells.Item.d41l3wsdq6ch53ul]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.x6y3kyvxf8s31jhy]
       (1d3 purple worms only).</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO1140
       pages: '46'

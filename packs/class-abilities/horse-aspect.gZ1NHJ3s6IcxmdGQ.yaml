@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p><em>The aspect of the horse grants speed and maneuverability. A horse’s
-      alternate attack is hoof (B).</em><p><b>Minor Form:</b> You gain the
+      alternate attack is hoof (B).</em></p><p><b>Minor Form:</b> You gain the
       @UUID[Compendium.pf1.feats.ehqx8txNRGMaNOPt]{Endurance} feat as well as an
       enhancement bonus of +5 feet to your base speed.</p>
 
@@ -21,7 +21,7 @@ system:
       instead can run at 6 times your base speed when using the Run feat.</p>
 
       <p>At 15th level, your enhancement bonus to your base speed increases to
-      +15.<p><b>Major Form:</b> Your shape changes to that of a <a
+      +15.</p><p><b>Major Form:</b> Your shape changes to that of a <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Horse">horse</a>.
       While in this form, you gain a base speed of 50 feet, low-light vision,
       scent (30 feet), and the ability to move before and after an attack, as if
@@ -35,8 +35,8 @@ system:
 
       <p>At 15th level, you gain
       @UUID[Compendium.pf1.feats.go4xOiSUP8R1QJ5N]{Improved Overrun} as a bonus
-      feat, even if you do not meet the prerequisites.<p><b>Alternate Natural
-      Attacks:</b> Hoof (B)</p>
+      feat, even if you do not meet the prerequisites.</p><p><b>Alternate
+      Natural Attacks:</b> Hoof (B)</p>
   subType: classFeat
   tags:
     - Shifter Aspect

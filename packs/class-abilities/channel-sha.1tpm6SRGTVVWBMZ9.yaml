@@ -69,7 +69,6 @@ system:
 
       <p>The shaman can use this ability a number of times per day equal to 1 +
       her Charisma modifier.</p>
-  sources: []
   subType: classFeat
   tag: channelSha
   uses:

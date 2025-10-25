@@ -26,10 +26,10 @@ system:
       adds half her Wisdom bonus to her AC (minimum 0). In addition, the shifter
       gains a +1 bonus to her AC and CMD at 4th level. This bonus increases by 1
       for every 4 shifter levels thereafter (up to a maximum of +5 at 20th
-      level).<p>These bonuses to AC apply even against touch attacks and when
-      the shifter is flatfooted. She loses these bonuses when she is immobilized
-      or helpless. These bonuses do not stack with the monk AC bonus class
-      feature.</p>
+      level).</p><p>These bonuses to AC apply even against touch attacks and
+      when the shifter is flatfooted. She loses these bonuses when she is
+      immobilized or helpless. These bonuses do not stack with the monk AC bonus
+      class feature.</p>
   sources:
     - id: PZO1140
       pages: '27'

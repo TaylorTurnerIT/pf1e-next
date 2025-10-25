@@ -30,7 +30,7 @@ system:
   description:
     value: >-
       <p><b>Element(s)</b> universal; <b>Type</b> form infusion; <b>Level</b> 1;
-      <b>Burn</b> 1<br><b>Associated Blasts</b> any<br><b>Saving Throw</b>
+      <b>Burn</b> 1<br /><b>Associated Blasts</b> any<br /><b>Saving Throw</b>
       none</p>
 
       <p>You form a weapon using your kinetic abilities. You create a non-reach,

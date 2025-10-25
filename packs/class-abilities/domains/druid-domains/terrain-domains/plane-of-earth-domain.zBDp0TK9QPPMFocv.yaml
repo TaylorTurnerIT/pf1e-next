@@ -32,8 +32,6 @@ system:
       familiar.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.879sdozw7ca7ci9k]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.ba8ur1roqmqxn0j5]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.v8cj29iz2ok4z694]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.evoz9r9n186nsjf0]</p></li><li><p>5th—
       @UUID[Compendium.pf1.spells.Item.ujo3w551azr3kran]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.kuaup99425ovuou0]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.a1jn7g374wcrb9mz]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.oeemcnfjod9zd7my]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.o8jhvddxgunzx94i]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9295
       pages: '6'

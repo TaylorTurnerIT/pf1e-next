@@ -35,8 +35,6 @@ system:
       modifier.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.3v1k7qnzd13s5dj3]</p></li><li><p>2nd—
       @UUID[Compendium.pf1.spells.Item.i8yzlekyl29dm3zz]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.bzecy8fqnpq7d06o]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.fhary5oz1t4uhc2l]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.bdyr9oebse6haser]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.0gg4uir1psakz59e]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.sxyiwj0z95piv96i]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.a5gcbpwfhu4hh5ic]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.8aba4z8vx3rn5l28]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO1140
       pages: '46'

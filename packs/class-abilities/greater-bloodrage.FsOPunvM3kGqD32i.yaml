@@ -19,8 +19,8 @@ system:
       personal. If the spell’s duration is greater than 1 round, it instead
       lasts for the duration of the bloodrage. This use consumes a bloodrager
       spell slot, as if he had cast the spell; he must have the spell slot
-      available to take advantage of this effect.<p>Greater bloodrage counts as
-      the barbarian’s greater rage ability for the purposes of feat
+      available to take advantage of this effect.</p><p>Greater bloodrage counts
+      as the barbarian’s greater rage ability for the purposes of feat
       prerequisites, feat abilities, magic item abilities, and spell
       effects.</p>
   sources:

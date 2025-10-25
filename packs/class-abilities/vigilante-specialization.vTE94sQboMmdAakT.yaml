@@ -12,10 +12,10 @@ system:
   description:
     value: >-
       <p>At 1st level, a vigilante must choose to be either an avenger or a
-      stalker.<p>An <b>avenger</b> gains a base attack bonus equal to his
+      stalker.</p><p>An <b>avenger</b> gains a base attack bonus equal to his
       vigilante level instead of using those listed on Table 1–1. He adds this
       value to any other base attack bonus gained from other classes or racial
-      Hit Dice as normal.<p>A <b>stalker</b> gains an ability called hidden
+      Hit Dice as normal.</p><p>A <b>stalker</b> gains an ability called hidden
       strike, which allows him to deal an extra 1d8 points of precision damage
       on melee attacks (or ranged attacks from within 30 feet) against foes who
       are unaware of his presence, who consider him an ally, or who are made
@@ -25,11 +25,12 @@ system:
       is flanking or that is denied its Dexterity bonus to AC, but in these
       cases, the damage dice are reduced to d4s. A stalker can deal hidden
       strike damage against targets with concealment (but not total
-      concealment).<p>Once this choice is made, it can’t be changed. While many
-      vigilante talents are usable by both specializations, some are unique to
-      each specialization. A stalker vigilante can apply only one talent marked
-      with an asterisk (*) to a given hidden strike, and only when that hidden
-      strike is dealt against a foe that is unaware of the stalker vigilante’s
-      presence (or who considers him an ally), unless otherwise noted.</p>
+      concealment).</p><p>Once this choice is made, it can’t be changed. While
+      many vigilante talents are usable by both specializations, some are unique
+      to each specialization. A stalker vigilante can apply only one talent
+      marked with an asterisk (*) to a given hidden strike, and only when that
+      hidden strike is dealt against a foe that is unaware of the stalker
+      vigilante’s presence (or who considers him an ally), unless otherwise
+      noted.</p>
   subType: classFeat
 type: feat

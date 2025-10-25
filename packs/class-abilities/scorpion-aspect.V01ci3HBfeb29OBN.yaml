@@ -11,11 +11,11 @@ system:
   description:
     value: >-
       <p><em>The aspect of the scorpion invokes a hidden menace with a poisonous
-      sting.</em><p><b>Minor Form:</b> You gain a +2 competence bonus on Stealth
-      checks and grapple combat maneuver checks.</p>
+      sting.</em></p><p><b>Minor Form:</b> You gain a +2 competence bonus on
+      Stealth checks and grapple combat maneuver checks.</p>
 
       <p>This bonus increases to +4 at 8th level and +6 at 15th
-      level.<p><b>Major Form:</b> Your shape changes to that of a <a
+      level.</p><p><b>Major Form:</b> Your shape changes to that of a <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Giant%20Scorpion">giant
       scorpion</a>. While in this form, you gain darkvision with a range of 60
       feet, <a
@@ -29,10 +29,10 @@ system:
 
       <p>At 15th level, when you make an attack of opportunity with your sting
       attack or maintain a grapple and deal damage with your sting attack, that
-      attack also applies the following poison.<p><em>Poison (Ex):</em>
+      attack also applies the following poison.</p><p><em>Poison (Ex):</em>
       Sting—injury; save Fort DC = 10 + half your shifter level + your
       Constitution modifier; frequency 1/ round for 6 rounds; effect 1d3
-      Strength damage; cure 2 consecutive saves.<p><b>Alternate Natural
+      Strength damage; cure 2 consecutive saves.</p><p><b>Alternate Natural
       Attacks:</b> Pincers (B), sting (P)</p>
   subType: classFeat
   tags:

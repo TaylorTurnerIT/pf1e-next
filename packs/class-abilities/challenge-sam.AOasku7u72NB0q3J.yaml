@@ -24,11 +24,12 @@ system:
       his challenge. This extra damage is equal to the samurai's level. The
       samurai can use this ability once per day at 1st level, plus one
       additional time per day for every three levels beyond 1st, to a maximum of
-      seven times per day at 19th level.<p>Challenging a foe requires much of
-      the samurai's concentration. The samurai takes a –2 penalty to his Armor
-      Class, except against attacks made by the target of his challenge.<p>The
-      challenge remains in effect until the target is dead or unconscious, or
-      until the combat ends. Each samurai's challenge also includes another
-      effect, which is listed in the section describing the samurai's order.</p>
+      seven times per day at 19th level.</p><p>Challenging a foe requires much
+      of the samurai's concentration. The samurai takes a –2 penalty to his
+      Armor Class, except against attacks made by the target of his
+      challenge.</p><p>The challenge remains in effect until the target is dead
+      or unconscious, or until the combat ends. Each samurai's challenge also
+      includes another effect, which is listed in the section describing the
+      samurai's order.</p>
   subType: classFeat
 type: feat

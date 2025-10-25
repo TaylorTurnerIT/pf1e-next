@@ -21,8 +21,8 @@ system:
       immunity, and cannot cast spells with the cold or water descriptors. If
       you select water, you gain vulnerability to fire, cannot benefit from any
       fire resistance or immunity, and cannot cast spells with the fire
-      descriptor.<p>As you advance in level, add the following spells to your
-      oracle spells known based on your chosen element.</p>
+      descriptor.</p><p>As you advance in level, add the following spells to
+      your oracle spells known based on your chosen element.</p>
 
       <p>At 1st level, add @UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning
       Hands} (fire), @UUID[Compendium.pf1.spells.ik9u3eel5vfwrtb5]{Grease}

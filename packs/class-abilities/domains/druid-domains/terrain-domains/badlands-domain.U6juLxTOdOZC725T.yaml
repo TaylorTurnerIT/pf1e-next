@@ -30,8 +30,6 @@ system:
       geyser (8th); sirocco (12th), scouring winds (15th). Each spell-like
       ability is usable once per day.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.vr35zocojcg7gei8]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.23pgt0f34obki95q]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.fe8jy0h1l3su2322]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.hfyycpn0wdimx1n9]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.ive4f1t2funreg5v]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.x619lrcykmmwts0f]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.9wl8ijy6argdvz5f]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.a5gcbpwfhu4hh5ic]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.n4e35m6qu9nmkhgm]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9436
       pages: '24'

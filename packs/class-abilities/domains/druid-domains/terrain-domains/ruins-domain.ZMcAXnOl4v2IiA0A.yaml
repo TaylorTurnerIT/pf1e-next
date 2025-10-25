@@ -32,8 +32,6 @@ system:
       speed is not reduced by difficult terrain unless the terrain has been
       magically manipulated to impede motion.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.fv9mgob508qv99zz]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.gqtg9ruv8kkd0knf]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.dkv9v4verb82fmpx]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.fhary5oz1t4uhc2l]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.wgm8mm1za909pwch]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.g52zx1t1giteg5h1]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.a5gcbpwfhu4hh5ic]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.o8jhvddxgunzx94i]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9283
       pages: '35'

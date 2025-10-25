@@ -19,7 +19,7 @@ system:
       of negative hit points equal to or greater than their Constitution score.
       In addition, due to its tie to its summoner, an eidolon can touch and
       attack creatures warded by protection from evil and similar effects that
-      prevent contact with summoned creatures.<p>A summoner can summon his
+      prevent contact with summoned creatures.</p><p>A summoner can summon his
       eidolon in a ritual that takes 1 minute to perform. When summoned in this
       way, the eidolon hit points are unchanged from the last time it was
       summoned. The only exception to this is if the eidolon was slain, in which
@@ -29,7 +29,7 @@ system:
       cannot be summoned again until the following day. The eidolon cannot be
       sent back to its home plane by means of dispel magic, but spells such as
       dismissal and banishment work normally. If the summoner is unconscious,
-      asleep, or killed, his eidolon is immediately banished.<p>The eidolon
+      asleep, or killed, his eidolon is immediately banished.</p><p>The eidolon
       takes a form shaped by the summoner’s desires. The eidolon’s Hit Dice,
       saving throws, skills, feats, and abilities are tied to the summoner’s
       class level and increase as the summoner gains levels. In addition, each
@@ -37,14 +37,15 @@ system:
       level, that can be used to give the eidolon different abilities and
       powers. Whenever the summoner gains a level, he must decide how these
       points are spent, and they are set until he gains another level of
-      summoner.<p>The eidolon’s physical appearance is up to the summoner, but
-      it always appears as some sort of fantastical creature. This control is
-      not fine enough to make the eidolon appear like a specific creature. The
-      eidolon also bears a glowing rune that is identical to a rune that appears
-      on the summoner’s forehead as long as the eidolon is summoned. While this
-      rune can be hidden through mundane means, it cannot be concealed through
-      magic that changes appearance, such as alter self or polymorph (although
-      invisibility does conceal it as long as the spell lasts).</p>
+      summoner.</p><p>The eidolon’s physical appearance is up to the summoner,
+      but it always appears as some sort of fantastical creature. This control
+      is not fine enough to make the eidolon appear like a specific creature.
+      The eidolon also bears a glowing rune that is identical to a rune that
+      appears on the summoner’s forehead as long as the eidolon is summoned.
+      While this rune can be hidden through mundane means, it cannot be
+      concealed through magic that changes appearance, such as alter self or
+      polymorph (although invisibility does conceal it as long as the spell
+      lasts).</p>
   sources:
     - id: PZO1115
       pages: '54'

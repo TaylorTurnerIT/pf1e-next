@@ -31,7 +31,7 @@ system:
       1 (to a maximum of +5 at 19th level). The warpriest can use this ability a
       number of minutes per day equal to his warpriest level. This duration must
       be used in 1-minute increments, but they don’t need to be
-      consecutive.<p>These bonuses stack with any existing bonuses the armor
+      consecutive.</p><p>These bonuses stack with any existing bonuses the armor
       might have, to a maximum of +5. The warpriest can enhance armor any of the
       following armor special abilities: energy resistance (normal, improved,
       and greater), fortification (heavy, light, or moderate), glamered, and
@@ -41,15 +41,16 @@ system:
       glamered counts as a +1 bonus, energy resistance counts as +2, improved
       energy resistance counts as +4, and greater energy resistance counts as
       +5. Duplicate abilities do not stack. The armor must have at least a +1
-      enhancement bonus before any other special abilities can be added.<p>The
-      enhancement bonus and armor special abilities are determined the first
-      time the ability is used each day and cannot be changed until the next
-      day. These bonuses apply only while the warpriest is wearing the armor,
-      and end immediately if the armor is removed or leaves the warpriest’s
-      possession. This ability can be ended as a free action at the start of the
-      warpriest’s turn. This ability cannot be applied to a shield.<p>When the
-      warpriest uses this ability, he can also use his sacred weapon ability as
-      a free action by expending one use of his fervor.</p>
+      enhancement bonus before any other special abilities can be
+      added.</p><p>The enhancement bonus and armor special abilities are
+      determined the first time the ability is used each day and cannot be
+      changed until the next day. These bonuses apply only while the warpriest
+      is wearing the armor, and end immediately if the armor is removed or
+      leaves the warpriest’s possession. This ability can be ended as a free
+      action at the start of the warpriest’s turn. This ability cannot be
+      applied to a shield.</p><p>When the warpriest uses this ability, he can
+      also use his sacred weapon ability as a free action by expending one use
+      of his fervor.</p>
   subType: classFeat
   tag: sacredArmor
   uses:

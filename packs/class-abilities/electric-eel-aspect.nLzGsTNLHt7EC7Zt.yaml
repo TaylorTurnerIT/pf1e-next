@@ -12,12 +12,12 @@ system:
     value: >-
       <p><em>The aspect of the electric eel imparts the ability to charge
       attacks with electricity and to slip effortlessly out of
-      danger.</em><p><b>Minor Form:</b> Your attacks deal 1 point of electricity
-      damage in addition to their normal damage.</p>
+      danger.</em></p><p><b>Minor Form:</b> Your attacks deal 1 point of
+      electricity damage in addition to their normal damage.</p>
 
       <p>This additional electricity damage increases to 1d3 at 8th level and
-      1d6 at 15th level.<p><b>Major Form:</b> Your shape changes to that of an
-      <a
+      1d6 at 15th level.</p><p><b>Major Form:</b> Your shape changes to that of
+      an <a
       href="https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Electric%20Eel">electric
       eel</a>. While in this form, you gain a swim speed of 30 feet, low-light
       vision, electricity resistance 5, a bite attack (1d6), and a tail attack
@@ -29,8 +29,9 @@ system:
 
       <p>At 15th level, on a critical hit with your tail attack, the creature
       struck must succeed at a Fortitude save (DC = 10 + half your shifter level
-      + your Constitution modifier) or be stunned for 1d4 rounds.<p><b>Alternate
-      Natural Attacks:</b> Bite (B, P, S), tail slap (B)</p>
+      + your Constitution modifier) or be stunned for 1d4
+      rounds.</p><p><b>Alternate Natural Attacks:</b> Bite (B, P, S), tail slap
+      (B)</p>
   subType: classFeat
   tags:
     - Shifter Aspect

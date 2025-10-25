@@ -36,7 +36,7 @@ system:
       apply to alchemical items, bombs, or other weapons that only deal energy
       damage.</p>
 
-      <hr>
+      <hr />
 
       <table>
 
@@ -106,38 +106,38 @@ system:
 
       </table>
 
-      <hr>
+      <hr />
 
-      <p><br>At 4th level, the warpriest gains the ability to enhance one of his
-      sacred weapons with divine power as a swift action. This power grants the
-      weapon a +1 enhancement bonus. For every 4 levels beyond 4th, this bonus
-      increases by 1 (to a maximum of +5 at 20th level). If the warpriest has
-      more than one sacred weapon, he can enhance another on the following round
-      by using another swift action. The warpriest can use this ability a number
-      of rounds per day equal to his warpriest level, but these rounds need not
-      be consecutive.<p>These bonuses stack with any existing bonuses the weapon
-      might have, to a maximum of +5. The warpriest can enhance a weapon with
-      any of the following weapon special abilities: brilliant energy,
-      defending, disruption, flaming, frost, keen, and shock. In addition, if
-      the warpriest is chaotic, he can add anarchic and vicious. If he is evil,
-      he can add mighty cleaving and unholy. If he is good, he can add ghost
-      touch and holy. If he is lawful, he can add axiomatic and merciful. If he
-      is neutral (with no other alignment components), he can add spell storing
-      and thundering. Adding any of these special abilities replaces an amount
-      of bonus equal to the special ability’s base cost (see Table 15–9 on page
-      469 of the Core Rulebook). Duplicate abilities do not stack. The weapon
-      must have at least a +1 enhancement bonus before any other special
-      abilities can be added.<p>If multiple weapons are enhanced, each one
-      consumes rounds of use individually. The enhancement bonus and special
-      abilities are determined the first time the ability is used each day, and
-      cannot be changed until the next day. These bonuses do not apply if
-      another creature is wielding the weapon, but they continue to be in effect
-      if the weapon otherwise leaves the warpriest’s possession (such as if the
-      weapon is thrown). This ability can be ended as a free action at the start
-      of the warpriest’s turn (that round does not count against the total
-      duration, unless the ability is resumed during the same round). If the
-      warpriest uses this ability on a double weapon, the effects apply to only
-      one end of the weapon.</p>
+      <p><br />At 4th level, the warpriest gains the ability to enhance one of
+      his sacred weapons with divine power as a swift action. This power grants
+      the weapon a +1 enhancement bonus. For every 4 levels beyond 4th, this
+      bonus increases by 1 (to a maximum of +5 at 20th level). If the warpriest
+      has more than one sacred weapon, he can enhance another on the following
+      round by using another swift action. The warpriest can use this ability a
+      number of rounds per day equal to his warpriest level, but these rounds
+      need not be consecutive.</p><p>These bonuses stack with any existing
+      bonuses the weapon might have, to a maximum of +5. The warpriest can
+      enhance a weapon with any of the following weapon special abilities:
+      brilliant energy, defending, disruption, flaming, frost, keen, and shock.
+      In addition, if the warpriest is chaotic, he can add anarchic and vicious.
+      If he is evil, he can add mighty cleaving and unholy. If he is good, he
+      can add ghost touch and holy. If he is lawful, he can add axiomatic and
+      merciful. If he is neutral (with no other alignment components), he can
+      add spell storing and thundering. Adding any of these special abilities
+      replaces an amount of bonus equal to the special ability’s base cost (see
+      Table 15–9 on page 469 of the Core Rulebook). Duplicate abilities do not
+      stack. The weapon must have at least a +1 enhancement bonus before any
+      other special abilities can be added.</p><p>If multiple weapons are
+      enhanced, each one consumes rounds of use individually. The enhancement
+      bonus and special abilities are determined the first time the ability is
+      used each day, and cannot be changed until the next day. These bonuses do
+      not apply if another creature is wielding the weapon, but they continue to
+      be in effect if the weapon otherwise leaves the warpriest’s possession
+      (such as if the weapon is thrown). This ability can be ended as a free
+      action at the start of the warpriest’s turn (that round does not count
+      against the total duration, unless the ability is resumed during the same
+      round). If the warpriest uses this ability on a double weapon, the effects
+      apply to only one end of the weapon.</p>
   subType: classFeat
   tag: sacredWeapon
   uses:

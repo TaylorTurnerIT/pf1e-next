@@ -33,21 +33,21 @@ system:
       that gained from bear’s endurance, do not increase the total number of
       rounds that a barbarian can rage per day. A barbarian can enter a rage as
       a free action. The total number of rounds of rage per day is renewed after
-      resting for 8 hours, although these hours need not be consecutive.<p>While
-      in a rage, a barbarian gains a +2 bonus on melee attack rolls, melee
-      damage rolls, thrown weapon damage rolls, and Will saving throws. In
-      addition, she takes a –2 penalty to Armor Class. She also gains 2
-      temporary hit points per Hit Die. These temporary hit points are lost
-      first when a character takes damage, disappear when the rage ends, and are
-      not replenished if the barbarian enters a rage again within 1 minute of
-      her previous rage. While in a rage, a barbarian cannot use any Charisma-,
-      Dexterity-, or Intelligence-based skill (except Acrobatics, Fly,
-      Intimidate, and Ride) or any ability that requires patience or
-      concentration (such as spellcasting).<p>A barbarian can end her rage as a
-      free action, and is fatigued for 1 minute after a rage ends. A barbarian
-      can’t enter a new rage while fatigued or exhausted, but can otherwise
-      enter a rage multiple times per day. If a barbarian falls unconscious, her
-      rage immediately ends.</p>
+      resting for 8 hours, although these hours need not be
+      consecutive.</p><p>While in a rage, a barbarian gains a +2 bonus on melee
+      attack rolls, melee damage rolls, thrown weapon damage rolls, and Will
+      saving throws. In addition, she takes a –2 penalty to Armor Class. She
+      also gains 2 temporary hit points per Hit Die. These temporary hit points
+      are lost first when a character takes damage, disappear when the rage
+      ends, and are not replenished if the barbarian enters a rage again within
+      1 minute of her previous rage. While in a rage, a barbarian cannot use any
+      Charisma-, Dexterity-, or Intelligence-based skill (except Acrobatics,
+      Fly, Intimidate, and Ride) or any ability that requires patience or
+      concentration (such as spellcasting).</p><p>A barbarian can end her rage
+      as a free action, and is fatigued for 1 minute after a rage ends. A
+      barbarian can’t enter a new rage while fatigued or exhausted, but can
+      otherwise enter a rage multiple times per day. If a barbarian falls
+      unconscious, her rage immediately ends.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.ciAO4KwMonUzAGY0

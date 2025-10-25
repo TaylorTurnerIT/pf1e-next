@@ -18,13 +18,13 @@ system:
       undead (such as Command Undead, hold undead, and searing light) affect the
       eidolon as if it were undead. The eidolon gains a +2 bonus on saves
       against disease, exhaustion, fatigue, paralysis, poison, sleep effects,
-      and stunning.<p>At 7th level, this bonus on saves can be increased to +4
-      by spending 2 additional evolution points.</p>
+      and stunning.</p><p>At 7th level, this bonus on saves can be increased to
+      +4 by spending 2 additional evolution points.</p>
 
       <p>At 12th level, this protection can be increased to immunity against
       these attacks by spending 2 additional evolution points (the summoner must
       pay for the 7th-level upgrade before paying for this 12th-level
-      upgrade).<p>Although the eidolon appears undead, it is still an
+      upgrade).</p><p>Although the eidolon appears undead, it is still an
       outsider.</p>
   subType: classFeat
 type: feat

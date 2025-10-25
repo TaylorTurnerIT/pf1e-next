@@ -37,8 +37,6 @@ system:
       This is a mind-affecting fear effect.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.6zv90r375b5ha994]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.ug4qh4cuh5f9ralf]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.nnocwsre2mckj58a]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.f6wct15mty88kmvc]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.k6nfhf1wvik082wu]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.sdgsmjq3a6eikzok]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.d41l3wsdq6ch53ul]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.njd4stcb9xbhlivb]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.gbyk3kokpifgj1vr]
       (haunted forest only).</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9297
       pages: '45'

@@ -39,8 +39,6 @@ system:
       stacks with other classes that grant a familiar.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.ba8ur1roqmqxn0j5]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.7d6sv5ecvi7kho3m]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.evoz9r9n186nsjf0]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.wqvy12w1xgk6l9b0]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.kuaup99425ovuou0]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.m6nj8x0gd1cugw6g]</p></li><li><p>8th—
       @UUID[Compendium.pf1.spells.Item.j2y1uga5fwg8deqq]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.lun2gymejsmkjg4g]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9295
       pages: '6'

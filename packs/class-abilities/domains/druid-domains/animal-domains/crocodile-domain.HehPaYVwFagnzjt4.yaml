@@ -30,8 +30,6 @@ system:
       damage increases by +1d6 for every 5 druid levels you possess beyond 6th,
       to a maximum of +3d6 at 16th level.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.ts50hpvkdgerfp1a]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.nsnub8y72ri0hw7i]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.g2obld7y0lpyztes]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.uwfm60ovjpdudwhc]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.b5mz8voksps5g4yq]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.14chms7xurvi85x9]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.klcvk9ct1l7mhjwp]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.3fbrrckyfagfzyop]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9436
       pages: '24'

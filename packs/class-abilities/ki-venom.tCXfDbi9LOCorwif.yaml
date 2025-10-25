@@ -30,13 +30,13 @@ system:
       Charisma damage, or spend 1 ki point to increase the number of saves
       required to cure the poison by 1.</p>
 
-      <hr>
+      <hr />
 
       <h3><b>Ki Venom</b></h3>
 
       <p><b>Type</b> poison, injury; <b>Save</b> Fortitude DC = 10 + 1/2 the
-      ninja’s level + her Charisma modifier<br><b>Frequency</b> 1/round for
-      rounds equal to the ninja’s Charisma modifier.<br><b>Effect</b> 1d4
+      ninja’s level + her Charisma modifier<br /><b>Frequency</b> 1/round for
+      rounds equal to the ninja’s Charisma modifier.<br /><b>Effect</b> 1d4
       ability damage (see above); <b>Cure</b> 1 save</p>
   subType: classFeat
 type: feat

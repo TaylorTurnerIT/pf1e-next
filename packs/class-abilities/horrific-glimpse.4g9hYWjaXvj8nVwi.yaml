@@ -34,14 +34,14 @@ system:
       provided by the horrific glimpse, be they true answers, ignorance, lies,
       or random answers, are considered equal to those of a greater deity if the
       questions being asked concern the Material Plane, but they are equal to
-      those of a demigod if the questions posed concern any other plane.<p>Also
-      once per day (but only after first using this ability as per contact other
-      plane), the shaman can reveal a fragment of this horrific vision to
-      another creature, as per &gt;phantasmal killer, except that the target
-      takes 1d4+1 points of Wisdom damage regardless of the results of any of
-      its saving throws. The body of a creature slain by this effect is always
-      hideously mutilated and savaged, making spells like speak with dead
-      useless.</p>
+      those of a demigod if the questions posed concern any other
+      plane.</p><p>Also once per day (but only after first using this ability as
+      per contact other plane), the shaman can reveal a fragment of this
+      horrific vision to another creature, as per &gt;phantasmal killer, except
+      that the target takes 1d4+1 points of Wisdom damage regardless of the
+      results of any of its saving throws. The body of a creature slain by this
+      effect is always hideously mutilated and savaged, making spells like speak
+      with dead useless.</p>
   subType: classFeat
   tag: horrificGlimpse
   uses:

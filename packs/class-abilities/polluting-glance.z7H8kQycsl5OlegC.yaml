@@ -37,7 +37,7 @@ system:
       within 30 feet and change its contents into polluted water as per her
       pollute water hex (see above). The number of polluting glance hexes the
       witch can have active at one time is equal to her Intelligence bonus
-      (minimum 1).<p>The witch must have the
+      (minimum 1).</p><p>The witch must have the
       @UUID[Compendium.pf1.class-abilities.nABWxNooWLiFt6gk]{pollute water hex}
       to select this hex.</p>
   subType: classFeat

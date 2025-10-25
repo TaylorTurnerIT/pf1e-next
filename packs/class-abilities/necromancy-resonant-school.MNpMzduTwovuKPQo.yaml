@@ -11,7 +11,7 @@ system:
   description:
     value: >-
       <p><em>Implements that draw power from necromancy can control undead and
-      harm the living.</em><p><b>Implements:</b> Bone, coin, doll, drum, robe,
-      skull.</p>
+      harm the living.</em></p><p><b>Implements:</b> Bone, coin, doll, drum,
+      robe, skull.</p>
   subType: classFeat
 type: feat

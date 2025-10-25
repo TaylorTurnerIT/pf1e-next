@@ -34,8 +34,6 @@ system:
       hidden: false
       img: null
       name: Engineering check
-      priority: 0
-      type: script
       value: actor.rollSkill("ken", { skipDialog:true });
   sources:
     - id: PZO9451

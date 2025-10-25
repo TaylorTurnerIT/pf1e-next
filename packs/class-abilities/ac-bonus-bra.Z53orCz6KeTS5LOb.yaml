@@ -26,8 +26,8 @@ system:
     value: >-
       <p>At 4th level, when a brawler wears light or no armor, she gains a +1
       dodge bonus to AC and CMD. This bonus increases by 1 at 9th, 13th, and
-      18th levels.<p>These bonuses to AC apply against touch attacks. She loses
-      these bonuses while immobilized or helpless, wearing medium or heavy
+      18th levels.</p><p>These bonuses to AC apply against touch attacks. She
+      loses these bonuses while immobilized or helpless, wearing medium or heavy
       armor, or carrying a medium or heavy load.</p>
   subType: classFeat
 type: feat

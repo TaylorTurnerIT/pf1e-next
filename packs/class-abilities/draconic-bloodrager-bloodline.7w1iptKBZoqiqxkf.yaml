@@ -12,7 +12,7 @@ system:
     value: >-
       <p><em>At some point in your family’s history, a dragon interbred with
       your bloodline. Now, the sublime monster’s ancient power fuels your
-      bloodrage.</em><p><b>Bonus Feats:</b></p>
+      bloodrage.</em></p><p><b>Bonus Feats:</b></p>
 
       <ul>
 
@@ -52,7 +52,7 @@ system:
       powers deal damage and grant resistances based on your dragon type, as
       noted below.</p>
 
-      <hr>
+      <hr />
 
       <table>
 

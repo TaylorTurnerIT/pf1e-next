@@ -26,17 +26,17 @@ system:
       domain. If a warpriest isn’t devoted to a particular deity, he still
       selects two blessings to represent his spiritual inclinations and
       abilities, subject to GM approval. The restriction on alignment domains
-      still applies.<p>Each blessing grants a minor power at 1st level and a
+      still applies.</p><p>Each blessing grants a minor power at 1st level and a
       major power at 10th level. A warpriest can call upon the power of his
       blessings a number of times per day (in any combination) equal to 3 + 1/2
       his warpriest level (to a maximum of 13 times per day at 20th level). Each
       time he calls upon any one of his blessings, it counts against his daily
       limit. The save DC for these blessings is equal to 10 + 1/2 the
-      warpriest’s level + the warpriest’s Wisdom modifier.<p>If a warpriest also
-      has levels in a class that grants cleric domains, the blessings chosen
-      must match the domains selected by that class. Subject to GM discretion,
-      the warpriest can change his former blessings or domains to make them
-      conform.</p>
+      warpriest’s level + the warpriest’s Wisdom modifier.</p><p>If a warpriest
+      also has levels in a class that grants cleric domains, the blessings
+      chosen must match the domains selected by that class. Subject to GM
+      discretion, the warpriest can change his former blessings or domains to
+      make them conform.</p>
   subType: classFeat
   tag: blessings
   uses:

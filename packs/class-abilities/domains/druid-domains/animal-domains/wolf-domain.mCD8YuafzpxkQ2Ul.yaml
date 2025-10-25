@@ -35,8 +35,6 @@ system:
       Shapes} (canines
       only)</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.6jz03m4lryndt0kd]{Phantasmal
       Revenge}</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.kdzx88z16gs8l392]{Freedom}</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO1117
       pages: '36'

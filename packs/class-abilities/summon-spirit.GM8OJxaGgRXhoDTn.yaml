@@ -48,7 +48,6 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Bargain Negative Level Adjust
-      type: script
       value: |-
         const tag = shared.attackData.action.tag;
         const nl = actor.system.attributes.energyDrain || 0;

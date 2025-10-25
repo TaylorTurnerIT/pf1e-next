@@ -21,18 +21,18 @@ system:
       Her grit goes up or down throughout the day, but usually cannot go higher
       than her Wisdom modifier (minimum 1), though some feats and magic items
       may affect this maximum. A gunslinger spends grit to accomplish deeds (see
-      below), and regains grit in the following ways.<p><em>Critical Hit with a
-      Firearm: </em>Each time the gunslinger confirms a critical hit with a
-      firearm attack while in the heat of combat, she regains 1 grit point.
+      below), and regains grit in the following ways.</p><p><em>Critical Hit
+      with a Firearm: </em>Each time the gunslinger confirms a critical hit with
+      a firearm attack while in the heat of combat, she regains 1 grit point.
       Confirming a critical hit on a helpless or unaware creature or on a
       creature that has fewer Hit Dice than half the gunslinger's character
-      level does not restore grit.<p><em>Killing Blow with a Firearm:</em> When
-      the gunslinger reduces a creature to 0 or fewer hit points with a firearm
-      attack while in the heat of combat, she regains 1 grit point. Destroying
-      an unattended object, reducing a helpless or unaware creature to 0 or
-      fewer hit points, or reducing a creature that has fewer Hit Dice than half
-      the gunslinger's character level to 0 or fewer hit points does not restore
-      any grit.</p>
+      level does not restore grit.</p><p><em>Killing Blow with a Firearm:</em>
+      When the gunslinger reduces a creature to 0 or fewer hit points with a
+      firearm attack while in the heat of combat, she regains 1 grit point.
+      Destroying an unattended object, reducing a helpless or unaware creature
+      to 0 or fewer hit points, or reducing a creature that has fewer Hit Dice
+      than half the gunslinger's character level to 0 or fewer hit points does
+      not restore any grit.</p>
   subType: classFeat
   tag: grit
   uses:

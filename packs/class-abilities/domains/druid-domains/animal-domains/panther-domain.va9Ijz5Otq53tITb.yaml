@@ -26,8 +26,6 @@ system:
       bonus on Stealth skill checks and initiative checks for every 4 druid
       levels you possess, to a maximum bonus of +10 at 20th level.</p><h3>Domain
       Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.xco22162bwgxn7pj]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.Item.jdsvncnna6oy189a]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.Item.2mh7g81k30bv7b5m]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.icjrw9y6pa1uatlz]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.Item.446vcsetq4ny904e]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.Item.jbqo4o2b2tmdz7wv]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.Item.y3hqzfv3busmvhlc]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.Item.jg3p4t3dv1a7nqvo]</p></li></ul>
-  links:
-    supplements: []
   sources:
     - id: PZO9436
       pages: '25'

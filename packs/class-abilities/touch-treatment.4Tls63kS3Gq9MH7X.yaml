@@ -45,11 +45,11 @@ system:
       sickened.</p>
 
       <p>At 10th level, he can remove any condition on the minor, moderate, or
-      greater conditions list.<p><em>Greater Conditions</em>: Cowering,
-      nauseated, panicked, stunned.<p>A 14th level, the mesmerist can instead
-      expend one use of touch treatment to replicate the effects of break
-      enchantment. This targets only one creature the mesmerist is touching and
-      follows all other restrictions of touch treatment.</p>
+      greater conditions list.</p><p><em>Greater Conditions</em>: Cowering,
+      nauseated, panicked, stunned.</p><p>A 14th level, the mesmerist can
+      instead expend one use of touch treatment to replicate the effects of
+      break enchantment. This targets only one creature the mesmerist is
+      touching and follows all other restrictions of touch treatment.</p>
   subType: classFeat
   tag: touchTreatment
   uses:

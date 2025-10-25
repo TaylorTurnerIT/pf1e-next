@@ -33,13 +33,13 @@ system:
       a good creature with levels of cleric or paladin, the bonus to damage on
       the first successful attack increases to 2 points of damage per level the
       antipaladin possesses. Regardless of the target, smite good attacks
-      automatically bypass any DR the creature might possess.<p>In addition,
+      automatically bypass any DR the creature might possess.</p><p>In addition,
       while smite good is in effect, the antipaladin gains a deflection bonus
       equal to his Charisma modifier (if any) to his AC against attacks made by
       the target of the smite. If the antipaladin targets a creature that is not
-      good, the smite is wasted with no effect.<p>The smite good effect remains
-      until the target of the smite is dead or the next time the antipaladin
-      rests and regains his uses of this ability.</p>
+      good, the smite is wasted with no effect.</p><p>The smite good effect
+      remains until the target of the smite is dead or the next time the
+      antipaladin rests and regains his uses of this ability.</p>
 
       <p>At 4th level, and at every three levels thereafter, the antipaladin may
       smite good one additional time per day, as indicated on Table 2–13, to a

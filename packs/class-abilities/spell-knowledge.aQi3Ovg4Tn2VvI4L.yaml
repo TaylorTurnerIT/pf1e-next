@@ -18,9 +18,9 @@ system:
       than the spell’s level. Your caster level is equal to your alchemist
       level, and your save DCs and concentration checks are Intelligence-based.
       You’re considered to have this spell on your spell list for purposes of
-      prerequisites, spell completion items, and spell trigger items.<p>You may
-      select this discovery more than once. Each time, it grants you access to
-      another spell from the sorcerer/wizard spell list.</p>
+      prerequisites, spell completion items, and spell trigger items.</p><p>You
+      may select this discovery more than once. Each time, it grants you access
+      to another spell from the sorcerer/wizard spell list.</p>
   subType: classFeat
   tags:
     - Alchemist Discovery

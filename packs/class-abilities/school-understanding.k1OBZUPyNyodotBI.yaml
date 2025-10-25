@@ -34,11 +34,11 @@ system:
       rounds equal to her Charisma modifier (minimum 1). During this time, she
       also gains use of the other ability gained at 1st level for her selected
       school. She does not gain any other abilities when using this exploit in
-      this way, such as those gained at 8th level.<p>If the arcanist already has
-      an arcane school (or gains one later), taking this exploit instead allows
-      her arcanist levels to stack with the levels of the class that granted the
-      arcane school when determining the powers and abilities of her arcane
-      school.</p>
+      this way, such as those gained at 8th level.</p><p>If the arcanist already
+      has an arcane school (or gains one later), taking this exploit instead
+      allows her arcanist levels to stack with the levels of the class that
+      granted the arcane school when determining the powers and abilities of her
+      arcane school.</p>
   subType: classFeat
   tag: schoolUnderstanding
   tags:

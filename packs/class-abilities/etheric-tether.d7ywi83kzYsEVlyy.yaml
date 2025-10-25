@@ -18,10 +18,10 @@ system:
       spiritualist can sacrifice any number of her hit points without using an
       action. Each hit point sacrificed in this way prevents 1 point of damage
       dealt to the phantom. This can prevent the phantom from being sent back to
-      the Ethereal Plane.<p>This tether is limited. When the phantom is fully
-      manifested, it and the spiritualist must remain within 50 feet of one
-      another for the phantom’s manifestation to stay stable with little to no
-      concentration on the part of the spiritualist. The spiritualist can
+      the Ethereal Plane.</p><p>This tether is limited. When the phantom is
+      fully manifested, it and the spiritualist must remain within 50 feet of
+      one another for the phantom’s manifestation to stay stable with little to
+      no concentration on the part of the spiritualist. The spiritualist can
       stretch the limited tether, but only when the phantom is in ectoplasmic
       form. When a spiritualist starts her turn and her ectoplasmic phantom is
       more than 50 feet away from her (but closer than 100 feet), the
@@ -33,11 +33,11 @@ system:
       50 feet that the phantom is from the spiritualist (maximum spell level
       6th). If the tether is interrupted or the check fails, the phantom
       immediately snaps back into the consciousness of its spiritualist
-      master.<p>If the ectoplasmic phantom is ever more than 100 feet away from
-      its spiritualist, or the incorporeal phantom is ever 50 feet away from the
-      spiritualist or outside of line of effect from the spiritualist for more
-      than 1 round per spiritualist level the spiritualist possesses, the tether
-      is automatically broken; the phantom immediately returns to the Ethereal
-      Plane and can’t be summoned from that plane for 24 hours.</p>
+      master.</p><p>If the ectoplasmic phantom is ever more than 100 feet away
+      from its spiritualist, or the incorporeal phantom is ever 50 feet away
+      from the spiritualist or outside of line of effect from the spiritualist
+      for more than 1 round per spiritualist level the spiritualist possesses,
+      the tether is automatically broken; the phantom immediately returns to the
+      Ethereal Plane and can’t be summoned from that plane for 24 hours.</p>
   subType: classFeat
 type: feat

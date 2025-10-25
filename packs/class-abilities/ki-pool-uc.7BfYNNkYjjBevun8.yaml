@@ -34,15 +34,16 @@ system:
 
       <p>At 16th level, his unarmed attacks are treated as adamantine weapons
       for the purpose of overcoming damage reduction and bypassing
-      hardness.<p>By spending 1 point from his ki pool as a swift action, a monk
-      can make one additional unarmed strike at his highest attack bonus when
-      making a flurry of blows attack. This bonus attack stacks with all bonus
-      attacks gained from flurry of blows, as well as those from haste and
+      hardness.</p><p>By spending 1 point from his ki pool as a swift action, a
+      monk can make one additional unarmed strike at his highest attack bonus
+      when making a flurry of blows attack. This bonus attack stacks with all
+      bonus attacks gained from flurry of blows, as well as those from haste and
       similar effects.</p>
 
       <p>A monk gains additional powers that consume points from his ki pool as
-      he gains levels.<p>The ki pool is replenished each morning after 8 hours
-      of rest or meditation; these hours do not need to be consecutive.</p>
+      he gains levels.</p><p>The ki pool is replenished each morning after 8
+      hours of rest or meditation; these hours do not need to be
+      consecutive.</p>
   sources:
     - id: PZO1131
       pages: '15'
