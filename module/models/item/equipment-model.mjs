@@ -11,6 +11,7 @@ export class EquipmentModel extends PhysicalItemModel {
       slot: new fields.StringField({ ...optional }),
       equipmentSubtype: new fields.StringField({ ...optional }),
       masterwork: new fields.BooleanField({ ...optional }),
+      proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       armor: new fields.SchemaField(
@@ -116,7 +117,33 @@ export class EquipmentModel extends PhysicalItemModel {
 
     if (source.showInQuickbar === false) delete source.showInQuickbar;
 
+    if (source.masterwork === false) delete source.masterwork;
+    if (source.proficient === false) delete source.proficient;
+
+    if (!source.spellFailure) delete source.spellFailure;
+
     if (source.armor) {
+      if (!source.armor.value) delete source.armor.value;
+      if (source.armor.dex === null) delete source.armor.dex;
+      if (!source.armor.acp) delete source.armor.acp;
+      if (!source.armor.enh) delete source.armor.enh;
+
+      // Material
+      if (source.armor.material) {
+        if (source.armor.material.base) {
+          if (source.armor.material.base.custom !== true) delete source.armor.material.base.custom;
+          if (!source.armor.material.base.value) delete source.armor.material.base.value;
+        }
+        if (foundry.utils.isEmpty(source.armor.material.base)) delete source.armor.material.base;
+
+        if (source.armor.material.normal) {
+          if (source.armor.material.normal.custom !== true) delete source.armor.material.normal.custom;
+          if (!source.armor.material.normal.value) delete source.armor.material.normal.value;
+        }
+        if (foundry.utils.isEmpty(source.armor.material.normal)) delete source.armor.material.normal;
+        if (foundry.utils.isEmpty(source.armor.material)) delete source.armor.material;
+      }
+
       if (foundry.utils.isEmpty(source.armor)) delete source.armor;
     }
   }

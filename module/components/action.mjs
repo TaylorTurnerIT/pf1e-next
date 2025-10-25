@@ -312,7 +312,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     // Added with v10
-    source.actionType ||= "other";
     source.area ||= source.spellArea;
 
     // Migrate unlimited to empty selection, as the two are identical in meaning
@@ -2325,8 +2324,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} source - Raw data (e.g. product of {@link toObject()})
    */
   static pruneData(source) {
-    // Aggressive data size reduction
-
     if (!source.img) delete source.img;
     if (!source.tag) delete source.tag;
     if (!source.bab) delete source.bab;

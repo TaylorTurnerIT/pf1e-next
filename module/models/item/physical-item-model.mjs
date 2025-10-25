@@ -21,7 +21,7 @@ export class PhysicalItemModel extends ActionItemModel {
       quantity: new fields.NumberField({ integer: true, min: 0, initial: undefined, required: false }),
       weight: new fields.SchemaField(
         {
-          value: new fields.NumberField({ min: 0 }),
+          value: new fields.NumberField({ min: 0 }, { ...optional }),
         },
         { ...optional }
       ),
@@ -65,13 +65,15 @@ export class PhysicalItemModel extends ActionItemModel {
     // Migrate .weight number to .weight.value
     const baseWeight = source.baseWeight,
       weight = source.weight;
-    if (Number.isFinite(weight)) {
-      source.weight = {};
-      source.weight.value = weight;
-    } else if (weight == null || typeof weight !== "object") {
-      // Convert any other values to just 0 weight, e.g. null
-      source.weight = {};
-      source.weight.value = 0;
+    if (weight !== undefined) {
+      if (Number.isFinite(weight)) {
+        source.weight = {};
+        source.weight.value = weight;
+      } else if (weight == null || typeof weight !== "object") {
+        // Convert any other values to just 0 weight, e.g. null
+        source.weight = {};
+        source.weight.value = 0;
+      }
     }
 
     // If baseWeight exists and looks reasonable, use it for base weight instead
@@ -112,6 +114,9 @@ export class PhysicalItemModel extends ActionItemModel {
     this.cl ??= null;
     this.aura ??= {};
     this.aura.custom ??= false;
+
+    this.weight ??= {};
+    this.weight.value ??= 0;
 
     this.hp ??= {};
     this.hp.base ??= 0;
