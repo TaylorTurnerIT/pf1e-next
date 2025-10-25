@@ -348,6 +348,7 @@ export class D20RollPF extends RollPF {
      */
     const subjectToRegistryKey = {
       concentration: "concentration",
+      ability: "abilityChecks",
     };
 
     const [category] = Object.keys(subject);
@@ -392,6 +393,8 @@ export class D20RollPF extends RollPF {
 
     const hasDC = Number.isFinite(options.dc);
     const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
+
+    const action = options.action ?? this.options.action;
 
     const templateData = {
       check: true,
@@ -500,7 +503,7 @@ export class D20RollPF extends RollPF {
         if (!actionEl) return;
 
         // If action was given, set the DC to the action's base DC
-        if (options.action) {
+        if (action) {
           changeActionPlaceholder(actionEl, dcEl);
         }
 

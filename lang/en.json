@@ -229,6 +229,37 @@
     "HelpSellMultiplierN": "Sale Rate",
     "HelpSellMultiplier": "The rate at which goods sell.<br>Default is 0.5.<br>Trade goods always sell at full price (1.0).",
 
+    "AbilityActions": {
+      "str": {
+        "breakDoor": {
+          "Label": "Break door"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Drowning"
+        },
+        "forcedMarch": {
+          "Label": "Forced March"
+        },
+        "stabilize": {
+          "Label": "Stabilize"
+        },
+        "starvation": {
+          "Label": "Starvation"
+        },
+        "suffocation": {
+          "Label": "Suffocation"
+        },
+        "run": {
+          "Label": "Run"
+        },
+        "thirst": {
+          "Label": "Thirst"
+        }
+      }
+    },
+
     "AbilityStr": "Strength",
     "AbilityDex": "Dexterity",
     "AbilityCon": "Constitution",

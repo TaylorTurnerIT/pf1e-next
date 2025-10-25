@@ -339,6 +339,7 @@ Hooks.once("init", function () {
     ["skillActions", registry.SkillActions],
     ["combatManeuvers", registry.CombatManeuvers],
     ["concentration", registry.Concentration],
+    ["abilityChecks", registry.AbilityChecks],
   ]);
 
   for (const [registryName, registryClass] of registries) {

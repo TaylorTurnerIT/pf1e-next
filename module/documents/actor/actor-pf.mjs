@@ -2906,6 +2906,8 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties },
       properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      actions: pf1.registry.abilityChecks.getAbility(abilityId),
+      action: options.action,
     };
 
     if (Hooks.call("pf1PreActorRollAbility", this, rollOptions, abilityId) === false) return;
