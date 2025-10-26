@@ -141,12 +141,16 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
         const data = foundry.utils.getProperty(entry, this.constructor.indexField);
         if (Array.isArray(data)) {
           if (data.length === 0) return [];
-          else return data;
+          return data;
+        }
+        if (data instanceof Set) {
+          if (data.size === 0) return [];
+          return [...data];
         }
         if (typeof data === "object" && data !== null) {
           const keys = Object.keys(data);
           if (keys.length === 0) return [];
-          else return keys;
+          return keys;
         }
         if (data == null) return [];
         if (typeof data === "string" && data.trim() === "") return [];
@@ -217,6 +221,8 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
     if (Array.isArray(data)) {
       return activeChoices[testMethod]((choice) => data.includes(choice.key));
+    } else if (data instanceof Set) {
+      return activeChoices[testMethod]((choice) => data.has(choice.key));
     } else if (typeof data === "object" && data !== null) {
       return activeChoices[testMethod]((choice) => choice.key in data && data[choice.key] !== false);
     } else {
