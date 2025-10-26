@@ -205,6 +205,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
+      templates: ["systems/pf1/templates/apps/compendium-browser/entries.hbs"],
       scrollable: [".filter-container", ".directory-list"],
     },
   };
@@ -290,16 +291,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
     const result = isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
 
-    if (!isDocument) {
-      // Add default `system` data for the entry's type, as pruned compendium data omits default values
-      result.system = foundry.utils.mergeObject(game.model[this.documentName][entry.type], result.system, {
-        inplace: false,
-      });
+    /** @type {foundry.abstract.TypeDataModel} */
+    const model = CONFIG[this.documentName].dataModels[entry.type];
 
-      // Apply datamodel if it exists to get default values when missing
-      const modelCls = CONFIG[this.documentName].dataModels[entry.type];
-      if (modelCls) result.system = new modelCls(foundry.utils.deepClone(result.system));
-    }
+    // Apply datamodel cleanup to get default values when missing
+    if (model) result.system = model.cleanData(result.system);
 
     // Add `pack` related fields to allow filtering by pack and label display
     result.__pack = pack.collection;
