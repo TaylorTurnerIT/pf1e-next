@@ -95,7 +95,9 @@ export class SpellModel extends ActionItemModel {
       clCheck: new fields.BooleanField({ ...optional }),
     };
 
-    delete schema.tag; // No tag for spells
+    // Spells don't have the following
+    delete schema.subType;
+    delete schema.tag;
 
     return schema;
   }

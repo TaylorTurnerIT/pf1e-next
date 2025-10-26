@@ -7,7 +7,7 @@ export class BuffModel extends ActionItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "temp" }),
       active: new fields.BooleanField({ ...optional }),
       level: new fields.NumberField({ integer: true, ...optional }),
       duration: new fields.SchemaField(

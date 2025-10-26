@@ -7,8 +7,8 @@ export class WeaponModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
-      weaponSubtype: new fields.StringField({ ...optional }),
+      ...super.defineSchema({ subType: "simple" }),
+      weaponSubtype: new fields.StringField({ initial: "light" }),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       masterwork: new fields.BooleanField({ ...optional }),
       enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),

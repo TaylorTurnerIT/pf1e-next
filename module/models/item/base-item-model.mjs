@@ -6,7 +6,7 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  * Datamodel expressing common elements to all items.
  */
 export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
-  static defineSchema() {
+  static defineSchema(initialData = {}) {
     const fields = foundry.data.fields;
 
     const optional = { required: false };
@@ -19,7 +19,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return {
       // Common
       tag: new fields.StringField({ ...optionalString }),
-      subType: new fields.StringField({ ...nonEmpty, initial: undefined }),
+      subType: new fields.StringField({ ...nonEmpty, initial: initialData.subType }),
       description: new fields.SchemaField(
         {
           value: new fields.HTMLField({ ...optionalString }),

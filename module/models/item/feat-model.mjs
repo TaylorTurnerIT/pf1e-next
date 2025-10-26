@@ -7,7 +7,7 @@ export class FeatModel extends ActionItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "feat" }),
       traitType: new fields.StringField({ ...optional }),
       traitCategory: new fields.StringField({ ...optional }),
       racePoints: new fields.NumberField({ ...optional, min: 0, integer: true, nullable: true }),

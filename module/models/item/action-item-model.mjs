@@ -4,13 +4,13 @@ import { BaseItemModel } from "./base-item-model.mjs";
  * Basic Item model with actions and related data
  */
 export class ActionItemModel extends BaseItemModel {
-  static defineSchema() {
+  static defineSchema(initialData) {
     const fields = foundry.data.fields;
 
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema(initialData),
       showInQuickbar: new fields.BooleanField({ ...optional }),
       showInCombat: new fields.BooleanField({ ...optional }),
       // TODO: Convert to notes.effect and notes.footer

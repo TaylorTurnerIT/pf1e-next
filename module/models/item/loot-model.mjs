@@ -7,7 +7,7 @@ export class LootModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "misc" }),
       extraType: new fields.StringField({ ...optional }),
       abundant: new fields.BooleanField({ ...optional }),
       recoverChance: new fields.NumberField({ min: 0, max: 100, nullable: true, ...optional }),

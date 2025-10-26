@@ -7,9 +7,9 @@ export class EquipmentModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
-      slot: new fields.StringField({ ...optional }),
-      equipmentSubtype: new fields.StringField({ ...optional }),
+      ...super.defineSchema({ subType: "armor" }),
+      slot: new fields.StringField({ initial: "slotless" }),
+      equipmentSubtype: new fields.StringField({ initial: "lightArmor" }),
       masterwork: new fields.BooleanField({ ...optional }),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),

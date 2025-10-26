@@ -1,13 +1,13 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class PhysicalItemModel extends ActionItemModel {
-  static defineSchema() {
+  static defineSchema(initialData) {
     const fields = foundry.data.fields;
 
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema(initialData),
       // Durability
       hp: new fields.SchemaField(
         {
