@@ -905,10 +905,6 @@ export class ItemPF extends ItemBasePF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    if (Array.isArray(this.system.changeFlags)) {
-      this.system.changeFlags = new Set(this.system.changeFlags);
-    }
-
     this._prepareIdentifier();
     this._prepareTraits();
 
