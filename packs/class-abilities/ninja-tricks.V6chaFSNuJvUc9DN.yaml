@@ -18,5 +18,8 @@ system:
       once.</p><p>Tricks marked with an asterisk (*) add effects to a ninja’s
       sneak attack. Only one of these tricks can be applied to an individual
       attack and the decision must be made before the attack is made.</p>
+  sources:
+    - id: PZO1118
+      pages: '14'
   subType: classFeat
 type: feat

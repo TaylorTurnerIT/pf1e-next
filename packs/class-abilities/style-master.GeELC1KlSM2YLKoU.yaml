@@ -8,10 +8,18 @@ system:
   associations:
     classes:
       - Ninja
+  changes:
+    - _id: gsidqBP3
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>A ninja who selects this ninja trick gains a style feat that she
       qualifies for as a bonus feat.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick
