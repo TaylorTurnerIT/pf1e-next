@@ -1,4 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
+import { getSourceInfo } from "./utils/apply-changes.mjs";
 
 /** @import { MovementType, Defenses, MovementInfo, SourceInfoGroup, ItemTypesMap } from "./actor-base"; */
 
@@ -275,6 +276,40 @@ export class ActorBasePF extends Actor {
       writable: false,
       configurable: true,
     });
+  }
+
+  _prepareChangeFlags() {
+    this.changeFlags.immuneToMorale = this.system.traits?.ci?.total?.has("moraleEffects") || false;
+
+    // Parse change flags
+    for (const i of this.items) {
+      if (!i.isActive || !i.hasChanges || !i.system.changeFlags?.length) continue;
+
+      for (const k of i.system.changeFlags) {
+        this.changeFlags[k] = true;
+
+        if (k !== "loseDexToAC") continue;
+
+        for (const k2 of ["normal", "touch"]) {
+          getSourceInfo(this.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
+            new pf1.components.SourceInfo({
+              value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
+              name: i.name,
+              type: i.type,
+              negative: true,
+            })
+          );
+        }
+        getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").negative.push(
+          new pf1.components.SourceInfo({
+            value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
+            name: i.name,
+            type: i.type,
+            negative: true,
+          })
+        );
+      }
+    }
   }
 
   /**
@@ -760,6 +795,8 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
     });
+
+    this._prepareChangeFlags();
 
     this.itemFlags.boolean = Object.create(null);
     this.itemFlags.dictionary = Object.create(null);

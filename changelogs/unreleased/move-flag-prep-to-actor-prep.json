@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Actor Change flag preparation was moved from applyChanges to `ActorBasePF#_prepareChangeFlags`",
+  "type": "API",
+  "issue": ""
+}

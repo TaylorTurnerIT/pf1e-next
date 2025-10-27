@@ -1103,6 +1103,7 @@ export class ActorPF extends ActorBasePF {
     // Set base ability modifier
     for (const ablKey of Object.keys(abilities)) {
       const abl = abilities[ablKey];
+
       const penalty = abl.penalty || 0;
       const damage = abl.damage || 0;
       abl.baseMod = pf1.utils.getAbilityModifier(abl.base, { penalty, damage });

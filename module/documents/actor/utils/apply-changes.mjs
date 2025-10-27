@@ -25,42 +25,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
   // Organize changes by priority
   changes.sort((a, b) => _sortChanges(a, b));
 
-  // TODO: Move to actor data prep
-  if (actor.system.traits?.ci?.total?.has("moraleEffects")) {
-    actor.changeFlags.immuneToMorale = true;
-  }
-
-  // Get items with change flags
-  const chflagItems = actor.items.filter((i) => i.isActive && i.hasChanges && i.system.changeFlags?.size);
-
-  // Parse change flags
-  for (const i of chflagItems) {
-    for (const k of i.system.changeFlags) {
-      actor.changeFlags[k] = true;
-
-      if (k !== "loseDexToAC") continue;
-
-      for (const k2 of ["normal", "touch"]) {
-        getSourceInfo(actor.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
-          new pf1.components.SourceInfo({
-            value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
-            name: i.name,
-            type: i.type,
-            negative: true,
-          })
-        );
-      }
-      getSourceInfo(actor.sourceInfo, "system.attributes.cmd.total").negative.push(
-        new pf1.components.SourceInfo({
-          value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
-          name: i.name,
-          type: i.type,
-          negative: true,
-        })
-      );
-    }
-  }
-
   if (!simple) actor.refreshDerivedData();
 
   // Determine continuous changes
