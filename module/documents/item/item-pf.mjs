@@ -2069,7 +2069,7 @@ export class ItemPF extends ItemBasePF {
 
     if (!actor) pf1.utils.rollData.addStatic(result);
 
-    result.item = foundry.utils.deepClone(this.system);
+    result.item = pf1.utils.deepClone(this.system);
 
     // Add @class
     const classTag = result.item.class;
