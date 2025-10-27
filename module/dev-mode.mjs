@@ -10,7 +10,7 @@ console.debug(
   "color:unset"
 );
 
-const actionBuiltIns = new Set(["tab", "close"]);
+const actionBuiltIns = new Set(["tab", "close", "toggleControls"]);
 
 Hooks.on("renderApplication", (app, html) => {
   if (html.find) html = html[0]; // jQuery
