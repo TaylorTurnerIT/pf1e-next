@@ -994,9 +994,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
     context.descriptionHTML = {
-      identified: null,
-      unidentified: null,
+      identified: noDesc,
+      unidentified: noDesc,
       footer: null,
       header: null,
     };
@@ -1007,8 +1009,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       relativeTo: this.actor,
       evaluate: false,
     };
-
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
     // Main descriptions
     const pIdentDesc = context.showIdentified
