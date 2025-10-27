@@ -48,6 +48,7 @@ system:
       pages: '105'
     - id: PZO1131
       pages: '122'
+  subType: feat
   tags:
     - Combat
     - Critical

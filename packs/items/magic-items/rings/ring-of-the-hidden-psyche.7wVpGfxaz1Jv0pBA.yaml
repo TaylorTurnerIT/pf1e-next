@@ -36,6 +36,7 @@ system:
       save.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge Ring,
       greater possession*, magic aura, object possession*, wish;
       <strong>Cost</strong> 80,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 160000

@@ -19,10 +19,12 @@ system:
       additional benefit) over heavier armor, these robes consist of several
       layers of cloth and an outer layer of silk intricately woven with gold
       brocade designs and covered with metal studs.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 5
   price: 30
   slot: armor
+  subType: armor
   weight:
     value: 4
 type: equipment

@@ -58,6 +58,8 @@ system:
   sources:
     - id: PZO9549
       pages: '13'
+  subType: simple
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

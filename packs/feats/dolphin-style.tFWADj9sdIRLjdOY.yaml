@@ -27,6 +27,7 @@ system:
   sources:
     - id: PZO92102
       pages: '58'
+  subType: feat
   tags:
     - Combat
     - Style

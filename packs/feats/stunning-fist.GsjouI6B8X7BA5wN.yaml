@@ -31,6 +31,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 135
+  subType: feat
   tags:
     - Combat
     - Unarmed

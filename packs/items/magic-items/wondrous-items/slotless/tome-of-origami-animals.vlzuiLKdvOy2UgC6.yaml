@@ -65,9 +65,11 @@ system:
       created, though most have 2d20+10 intact pages when
       found.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, animate objects; <strong>Cost</strong> 6,750 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 13500
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '265'

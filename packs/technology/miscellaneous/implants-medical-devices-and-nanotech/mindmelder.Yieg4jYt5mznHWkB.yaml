@@ -36,6 +36,7 @@ system:
       <strong>Cost</strong> 15,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab<sup>TG</sup></p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 30000

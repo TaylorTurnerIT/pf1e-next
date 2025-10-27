@@ -21,6 +21,7 @@ system:
       protection. It is typically worn by those not intending to face lethal
       combat or those who wish their maneuverability to be impacted as little as
       possible.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 5
   price: 5
@@ -29,6 +30,7 @@ system:
     - id: PZO1110
       pages: '151'
   spellFailure: 5
+  subType: armor
   weight:
     value: 10
 type: equipment

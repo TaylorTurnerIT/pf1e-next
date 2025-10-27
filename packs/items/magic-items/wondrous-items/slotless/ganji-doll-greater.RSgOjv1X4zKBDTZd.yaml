@@ -88,9 +88,11 @@ system:
       Wondrous Item, bestow cure, locate creature, suggestion, and a piece of
       the body of the humanoid to be affected; <strong>Cost</strong> 18,000
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 36000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '258'

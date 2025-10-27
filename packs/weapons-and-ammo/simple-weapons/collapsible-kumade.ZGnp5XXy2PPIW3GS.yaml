@@ -54,6 +54,7 @@ system:
   sources:
     - id: PZO9455
       pages: '19'
+  subType: simple
   weaponGroups:
     - axes
   weaponSubtype: 2h

@@ -37,6 +37,7 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.xsecnbuvc3rbrefu]{invisibility purge};
       <strong>Cost</strong> 15,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 30000
@@ -63,6 +64,7 @@ system:
 
         const light = new foundry.data.LightData().toObject();
         token.document.update({ light });
+  slot: slotless
   sources:
     - id: PZO1123
       pages: '307'

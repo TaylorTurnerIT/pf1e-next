@@ -22,6 +22,7 @@ system:
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.d4oubr5bdoo8w1ev]{eagle's splendor};
       <strong>Cost</strong> 2,250 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4500

@@ -29,6 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{bear's endurance},
       @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
       <strong>Cost</strong> 45,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 90000

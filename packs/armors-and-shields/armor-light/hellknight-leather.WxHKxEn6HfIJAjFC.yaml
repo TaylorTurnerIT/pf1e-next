@@ -23,12 +23,14 @@ system:
       designed to look like a skull— either a human’s or that of some aquatic
       creature. Hellknight leather’s statistics are identical to those of
       studded leather, except it costs 5 gp more and weighs 5 pounds more.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
   price: 30
   slot: armor
   spellFailure: 15
+  subType: armor
   weight:
     value: 25
 type: equipment

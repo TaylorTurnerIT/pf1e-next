@@ -60,6 +60,7 @@ system:
     - Catfolk
   weaponGroups:
     - bladesLight
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

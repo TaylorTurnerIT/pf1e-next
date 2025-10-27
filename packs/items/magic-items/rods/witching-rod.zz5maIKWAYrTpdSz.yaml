@@ -79,9 +79,11 @@ system:
       day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, control water, speak with dead, stone shape;
       <strong>Cost</strong> 16,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 31000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: 254-255

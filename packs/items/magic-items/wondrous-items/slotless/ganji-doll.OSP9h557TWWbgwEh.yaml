@@ -77,9 +77,11 @@ system:
       manner.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, bestow curse, and a piece of the body of the humanoid to be
       affected; <strong>Cost</strong> 8,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 16000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '258'

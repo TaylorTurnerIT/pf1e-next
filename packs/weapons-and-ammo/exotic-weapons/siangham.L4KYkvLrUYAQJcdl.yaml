@@ -54,6 +54,7 @@ system:
   subType: exotic
   weaponGroups:
     - monk
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

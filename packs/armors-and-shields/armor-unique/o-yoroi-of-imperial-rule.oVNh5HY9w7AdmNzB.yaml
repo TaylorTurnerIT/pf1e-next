@@ -97,6 +97,7 @@ system:
     - id: PZO9054
       pages: '60'
   spellFailure: 35
+  subType: armor
   unidentified:
     name: O-Yoroi
     price: 1700

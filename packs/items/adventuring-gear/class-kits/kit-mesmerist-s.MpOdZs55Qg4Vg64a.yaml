@@ -127,6 +127,7 @@ system:
             entertaining. While the outfit looks whimsical, its practical design
             lets you tumble, dance, walk a tightrope, or just run (if the
             audience turns ugly).</p>
+        equipmentSubtype: lightArmor
         hp:
           base: 10
         price: 3

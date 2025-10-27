@@ -33,6 +33,7 @@ system:
   sources:
     - id: PZO1112
       pages: '316'
+  subType: feat
   tags:
     - General
   uses:

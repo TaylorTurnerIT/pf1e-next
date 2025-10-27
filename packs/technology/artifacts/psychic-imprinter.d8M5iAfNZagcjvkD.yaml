@@ -37,6 +37,7 @@ system:
       or <em>wish</em> spell, or divine intervention.</p><p>Stored memories can
       be transferred between neurocams and psychic imprinters without consuming
       charges from either device.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   slot: head

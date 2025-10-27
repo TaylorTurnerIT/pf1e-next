@@ -25,12 +25,14 @@ system:
       requiring the usual 1 minute it would take to remove it. The armor must be
       repaired as though it had taken 8 points of damage before it can be used
       again; a broken hide shirt grants no bonus to Armor Class.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
   price: 20
   slot: armor
   spellFailure: 15
+  subType: armor
   weight:
     value: 18
 type: equipment

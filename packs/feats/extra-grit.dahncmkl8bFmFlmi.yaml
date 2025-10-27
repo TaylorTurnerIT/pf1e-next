@@ -23,6 +23,7 @@ system:
   sources:
     - id: PZO1118
       pages: '100'
+  subType: feat
   tags:
     - Grit
 type: feat

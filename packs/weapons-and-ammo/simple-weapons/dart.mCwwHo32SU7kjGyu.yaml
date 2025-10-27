@@ -50,6 +50,7 @@ system:
       pages: '142'
     - id: PZO9452
       pages: '0'
+  subType: simple
   uses:
     per: single
   weaponGroups:

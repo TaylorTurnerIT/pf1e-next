@@ -35,6 +35,7 @@ system:
       points, he automatically heals @Heal[4d8+7;dual;card] hit
       points.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, cure critical wounds; <strong>Cost</strong> 1,200 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 2400

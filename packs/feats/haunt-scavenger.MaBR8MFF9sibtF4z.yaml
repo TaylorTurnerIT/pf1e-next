@@ -49,6 +49,7 @@ system:
   sources:
     - id: PZO9471
       pages: '30'
+  subType: feat
   tags:
     - General
     - Item Creation

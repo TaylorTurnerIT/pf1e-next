@@ -31,6 +31,7 @@ system:
   sources:
     - id: PZO1115
       pages: '151'
+  subType: feat
   tags:
     - General
 type: feat

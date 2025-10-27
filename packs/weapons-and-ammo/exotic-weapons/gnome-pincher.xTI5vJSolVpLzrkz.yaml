@@ -57,6 +57,7 @@ system:
     - Gnomish
   weaponGroups:
     - flails
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

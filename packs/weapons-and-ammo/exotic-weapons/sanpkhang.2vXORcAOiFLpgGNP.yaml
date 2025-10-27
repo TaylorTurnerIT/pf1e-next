@@ -58,6 +58,7 @@ system:
   weaponGroups:
     - bladesLight
     - monk
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

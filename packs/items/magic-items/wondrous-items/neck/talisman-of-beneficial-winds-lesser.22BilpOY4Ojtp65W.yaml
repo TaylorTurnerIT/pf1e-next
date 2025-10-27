@@ -35,6 +35,7 @@ system:
       affected by
       @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, feather fall; <strong>Cost</strong> 25 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 50

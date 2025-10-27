@@ -57,6 +57,7 @@ system:
   subType: exotic
   weaponGroups:
     - flails
+  weaponSubtype: light
   weight:
     value: 5
 type: weapon

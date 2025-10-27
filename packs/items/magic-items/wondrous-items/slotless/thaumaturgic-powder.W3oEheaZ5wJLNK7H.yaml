@@ -34,9 +34,11 @@ system:
       Charisma check.</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, Extend Spell, dimensional anchor, magic circle
       against evil; <strong>Cost</strong> 2,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '264'

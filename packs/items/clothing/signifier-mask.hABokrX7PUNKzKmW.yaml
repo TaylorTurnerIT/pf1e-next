@@ -32,6 +32,7 @@ system:
       slot. Additionally, when a character takes levels in the Hellknight
       signifer prestige class, this mask grants the benefits and capabilities of
       the signifer mask class feature.</p>
+  equipmentSubtype: lightArmor
   price: 75
   slot: head
   sources:

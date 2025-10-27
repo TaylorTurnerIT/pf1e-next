@@ -49,6 +49,7 @@ system:
       check or a Charisma check to avoid the Intelligence and Charisma
       decrease.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, contact other plane; <strong>Cost</strong> 13,750 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 27500

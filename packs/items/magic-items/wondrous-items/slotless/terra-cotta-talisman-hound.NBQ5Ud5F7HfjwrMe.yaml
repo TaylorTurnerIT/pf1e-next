@@ -57,8 +57,10 @@ system:
       hound}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, borrow fortune, mage's faithful hound;
       <strong>Cost</strong> 11,000 gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   price: 22000
+  slot: slotless
   sources:
     - id: PZO9051
       pages: '63'

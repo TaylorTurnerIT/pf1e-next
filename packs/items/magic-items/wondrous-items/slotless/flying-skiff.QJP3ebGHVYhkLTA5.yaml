@@ -65,9 +65,11 @@ system:
       Craft Wondrous Item, intellect fortress III*, mental barrier III*,
       overland flight, plane shift, thought shield III*, tower of iron will II*;
       <strong>Cost</strong> 90,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 180000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '257'

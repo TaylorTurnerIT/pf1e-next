@@ -24,6 +24,7 @@ system:
   sources:
     - id: PZO1110
       pages: 113, 114
+  subType: feat
   tags:
     - General
 type: feat

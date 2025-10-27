@@ -30,6 +30,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's
       caster level must be at least three times the cloak's bonus;
       <strong>Cost</strong> 4,500 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 9000

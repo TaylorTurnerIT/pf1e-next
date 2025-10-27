@@ -158,6 +158,7 @@ items:
       sources:
         - id: PZO1110
           pages: 114, 122
+      subType: feat
       tags:
         - Combat
         - Defensive
@@ -186,6 +187,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 131
+      subType: feat
       tags:
         - Combat
     type: feat
@@ -215,6 +217,7 @@ items:
           vital spots. The rigidity caused by the additional metal does,
           however, result in less mobility than is afforded by a suit of normal
           leather armor.</p>
+      equipmentSubtype: lightArmor
       hardness: 2
       hp:
         base: 15
@@ -224,6 +227,7 @@ items:
         - id: PZO1110
           pages: 151, 153
       spellFailure: 15
+      subType: armor
       weight:
         value: 20
     type: equipment
@@ -445,6 +449,7 @@ items:
       subType: martial
       weaponGroups:
         - close
+      weaponSubtype: light
       weight:
         value: 2
     type: weapon

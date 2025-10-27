@@ -31,9 +31,11 @@ system:
       is using this ability before the roll is
       made.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, divine favor; <strong>Cost</strong> 3,400 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 6800
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '260'

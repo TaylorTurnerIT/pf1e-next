@@ -82,6 +82,7 @@ system:
     - axes
     - thrown
     - tribal
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

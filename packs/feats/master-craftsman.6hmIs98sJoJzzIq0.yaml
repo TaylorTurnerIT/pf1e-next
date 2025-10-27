@@ -26,6 +26,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 130
+  subType: feat
   tags:
     - General
     - Skill

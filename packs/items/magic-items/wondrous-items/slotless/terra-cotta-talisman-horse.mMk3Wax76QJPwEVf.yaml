@@ -57,8 +57,10 @@ system:
       steed}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, borrow fortune, phantom steed; <strong>Cost</strong> 6,500
       gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   price: 13000
+  slot: slotless
   sources:
     - id: PZO9051
       pages: '63'

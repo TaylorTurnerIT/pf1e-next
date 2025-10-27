@@ -84,6 +84,7 @@ system:
     - bladesLight
     - monk
     - thrown
+  weaponSubtype: light
   weight:
     value: 3
 type: weapon

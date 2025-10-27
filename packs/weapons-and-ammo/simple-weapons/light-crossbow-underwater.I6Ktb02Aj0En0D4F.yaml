@@ -53,6 +53,7 @@ system:
   sources:
     - id: PZO9452
       pages: '0'
+  subType: simple
   tags:
     - Underwater
   weaponGroups:

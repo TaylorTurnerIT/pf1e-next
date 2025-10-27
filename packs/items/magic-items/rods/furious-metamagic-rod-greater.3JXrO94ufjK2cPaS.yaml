@@ -20,9 +20,11 @@ system:
       that channel her anger as though using the Furious Spell
       feat.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Rod,
       Furious Spell; <strong>Cost</strong> 22,250 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 24500
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '253'

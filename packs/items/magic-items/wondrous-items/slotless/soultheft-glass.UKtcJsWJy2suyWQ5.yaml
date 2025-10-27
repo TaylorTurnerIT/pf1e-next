@@ -54,9 +54,11 @@ system:
       levels.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, call spirit*, enervation; <strong>Cost</strong> 16,500
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 33000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '262'

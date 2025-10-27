@@ -29,6 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.usdv1eqvibmxun6x]{bear's endurance},
       @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bull's strength};
       <strong>Cost</strong> 20,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 40000

@@ -21,11 +21,13 @@ system:
       treated silk harvested from giant spiders or other arachnid creatures. If
       you have the drow’s weapon familiarity racial trait, you treat the
       spider-silk bodysuit’s maximum Dexterity bonus as 2 higher.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 15
   price: 850
   slot: armor
   spellFailure: 10
+  subType: armor
   weight:
     value: 4
 type: equipment

@@ -488,6 +488,7 @@ items:
       sources:
         - id: PZO1110
           pages: 117, 133
+      subType: feat
       tags:
         - General
         - Item Creation
@@ -1166,12 +1167,14 @@ items:
           pages: 142, 146
         - id: PZO1123
           pages: '17'
+      subType: simple
       uses:
         per: single
       weaponGroups:
         - bladesLight
         - thrown
         - tribal
+      weaponSubtype: light
       weight:
         value: 1
     type: weapon
@@ -1241,6 +1244,7 @@ items:
           pages: 142, 145
         - id: PZO9452
           pages: '0'
+      subType: simple
       weaponGroups:
         - crossbows
       weaponSubtype: ranged
@@ -1371,6 +1375,7 @@ items:
       sources:
         - id: PZO1110
           pages: 114, 122
+      subType: feat
       tags:
         - Combat
         - Defensive
@@ -2321,6 +2326,7 @@ items:
           absorb up to 101 points of damage from
           @UUID[Compendium.pf1.spells.Item.49yc9dpr4kvgki2s]{magic missiles}
           before it melts and becomes useless.</p>
+      equipmentSubtype: lightArmor
       hp:
         base: 10
       identified: false

@@ -20,6 +20,7 @@ system:
       4th that she is capable of
       casting.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge
       Ring, limited wish; <strong>Cost</strong> 25,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 50000

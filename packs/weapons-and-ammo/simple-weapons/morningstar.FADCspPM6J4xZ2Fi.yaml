@@ -46,6 +46,7 @@ system:
       pages: 142, 147
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - flails
   weaponSubtype: 1h

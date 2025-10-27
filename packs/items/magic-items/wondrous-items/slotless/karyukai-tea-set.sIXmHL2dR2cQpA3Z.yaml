@@ -49,10 +49,12 @@ system:
       heroism.</li></ul><h3>Construction</h3><p><strong>Requierments</strong>
       Craft Wondrous Item, greater heroism, heroes' feast, heroism;
       <strong>Cost</strong> 19,080 gp</p>
+  equipmentSubtype: lightArmor
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.jcwfjt5FwoJcMlyL
   price: 38160
+  slot: slotless
   sources:
     - id: PZO9053
       pages: '60'

@@ -38,6 +38,7 @@ system:
     - id: PZO1110
       pages: '464'
   spellFailure: 20
+  subType: armor
   tags:
     - Elf
   unidentified:

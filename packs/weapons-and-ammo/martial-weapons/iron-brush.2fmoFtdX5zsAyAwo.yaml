@@ -53,4 +53,5 @@ system:
   subType: martial
   weaponGroups:
     - close
+  weaponSubtype: light
 type: weapon

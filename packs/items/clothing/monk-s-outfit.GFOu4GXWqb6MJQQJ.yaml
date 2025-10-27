@@ -19,6 +19,7 @@ system:
       maximum mobility, and it's made of high-quality fabric. You can conceal
       small weapons in pockets hidden in the folds, and the sashes are strong
       enough to serve as short ropes.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 5

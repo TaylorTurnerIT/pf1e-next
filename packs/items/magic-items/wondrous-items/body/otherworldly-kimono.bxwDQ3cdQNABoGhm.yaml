@@ -60,6 +60,7 @@ system:
       released.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, Heighten Spell, maze, resistance; <strong>Cost</strong>
       33,500 gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   links:
     supplements:

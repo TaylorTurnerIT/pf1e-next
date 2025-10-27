@@ -17,6 +17,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 131
+  subType: feat
   tags:
     - Combat
     - Mount

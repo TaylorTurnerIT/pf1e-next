@@ -80,12 +80,14 @@ system:
   sources:
     - id: PZO9085
       pages: '60'
+  subType: simple
   uses:
     maxFormula: '10'
     per: charges
     value: 10
   weaponGroups:
     - hammers
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

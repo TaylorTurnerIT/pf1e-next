@@ -47,6 +47,7 @@ system:
       pages: 142, 147
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - hammers
   weaponSubtype: 1h

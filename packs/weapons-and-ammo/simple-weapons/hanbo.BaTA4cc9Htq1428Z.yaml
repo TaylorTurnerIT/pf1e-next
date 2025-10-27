@@ -49,9 +49,11 @@ system:
   sources:
     - id: PZO9410
       pages: '3'
+  subType: simple
   weaponGroups:
     - hammers
     - monk
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

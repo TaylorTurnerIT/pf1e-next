@@ -44,6 +44,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
       @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom};
       <strong>Cost</strong> 5,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 10000

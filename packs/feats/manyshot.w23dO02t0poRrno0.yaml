@@ -22,6 +22,7 @@ system:
   sources:
     - id: PZO1110
       pages: 116, 130
+  subType: feat
   tags:
     - Combat
     - Ranged

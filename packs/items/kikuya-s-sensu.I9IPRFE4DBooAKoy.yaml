@@ -132,9 +132,11 @@ system:
       once per day.</p><h3>Construction</h3><p><strong>Requierments</strong>
       Craft Wondrous Item, calm emotions, cat's grace, forceful hand, whispering
       wind; <strong>Cost</strong> 15,420 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 2
   price: 30840
+  slot: slotless
   sources:
     - id: PZO9052
   subType: wondrous

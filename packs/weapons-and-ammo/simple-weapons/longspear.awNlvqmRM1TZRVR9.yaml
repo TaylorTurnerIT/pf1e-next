@@ -51,6 +51,7 @@ system:
       pages: 142, 147
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - spears
   weaponSubtype: 2h

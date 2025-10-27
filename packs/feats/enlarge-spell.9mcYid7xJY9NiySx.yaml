@@ -20,6 +20,7 @@ system:
   sources:
     - id: PZO1110
       pages: 117, 123-124
+  subType: feat
   tags:
     - Metamagic
 type: feat

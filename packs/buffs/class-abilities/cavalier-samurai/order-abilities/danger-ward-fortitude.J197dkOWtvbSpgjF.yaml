@@ -33,8 +33,6 @@ system:
       hidden: false
       img: null
       name: Reroll Fortitude
-      priority: 0
-      type: script
       value: 'actor.rollSavingThrow("fort", { skipDialog: true, bonus: 4 });'
   sources:
     - id: PZO1115

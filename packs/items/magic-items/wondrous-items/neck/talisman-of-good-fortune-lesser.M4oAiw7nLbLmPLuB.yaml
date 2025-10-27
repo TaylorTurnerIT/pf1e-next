@@ -36,6 +36,7 @@ system:
       immediately roll again and take the new result
       instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, good hope; <strong>Cost</strong> 840 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 1680

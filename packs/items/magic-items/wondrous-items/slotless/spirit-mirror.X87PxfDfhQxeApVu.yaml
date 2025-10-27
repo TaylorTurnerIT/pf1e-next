@@ -32,9 +32,11 @@ system:
       manifests as a random incorporeal undead and attacks the mirror's
       user.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, call spirit; <strong>Cost</strong> 9,450 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 18900
+  slot: slotless
   sources:
     - id: PZO1132
       pages: 262-263

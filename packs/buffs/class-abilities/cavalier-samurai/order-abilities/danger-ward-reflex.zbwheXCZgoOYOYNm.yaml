@@ -33,8 +33,6 @@ system:
       hidden: false
       img: null
       name: Reroll Reflex
-      priority: 0
-      type: script
       value: 'actor.rollSavingThrow("ref", { skipDialog: true, bonus: 4 });'
   sources:
     - id: PZO1115

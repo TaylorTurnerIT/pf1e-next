@@ -26,6 +26,7 @@ system:
   sources:
     - id: PZO9462
       pages: '12'
+  subType: feat
   tags:
     - General
     - Item Creation

@@ -41,8 +41,10 @@ system:
       bolstered robot gains a +2 circumstance bonus on attack rolls, weapon
       damage rolls, and Will saving throws. The AI can target an aggregate under
       its control with this effect.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
+  slot: slotless
   sources:
     - id: PZO9089
       pages: '63'

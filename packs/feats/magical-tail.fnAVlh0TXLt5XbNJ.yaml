@@ -30,6 +30,7 @@ system:
   sources:
     - id: PZO1121
       pages: '193'
+  subType: feat
   tags:
     - General
     - Kitsune

@@ -68,6 +68,7 @@ system:
   sources:
     - id: PZO1121
       pages: '135'
+  subType: misc
   tags:
     - Kobold
   uses:

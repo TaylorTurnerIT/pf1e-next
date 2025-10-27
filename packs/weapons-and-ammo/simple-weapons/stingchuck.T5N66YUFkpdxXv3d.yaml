@@ -53,6 +53,7 @@ system:
   sources:
     - id: PZO9410
       pages: '5'
+  subType: simple
   uses:
     per: single
   weaponGroups:

@@ -55,6 +55,7 @@ system:
   subType: exotic
   weaponGroups:
     - axes
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

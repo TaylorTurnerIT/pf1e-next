@@ -20,9 +20,11 @@ system:
       emotion components as though using the Logical Spell
       feat.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Rod,
       Logical Spell; <strong>Cost</strong> 1,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 3000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '254'

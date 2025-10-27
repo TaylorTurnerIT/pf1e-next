@@ -48,6 +48,7 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.9fdte3s6lnanf9rg]{summon nature's ally
       II}; <strong>Cost</strong> 2,750 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4500
@@ -59,6 +60,7 @@ system:
       img: icons/svg/dice-target.svg
       name: Roll d100
       value: new Roll("1d100").toMessage();
+  slot: slotless
   sources:
     - id: PZO92102
       pages: '62'

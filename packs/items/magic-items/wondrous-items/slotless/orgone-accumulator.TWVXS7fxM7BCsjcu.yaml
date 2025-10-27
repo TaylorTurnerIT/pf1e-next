@@ -43,9 +43,11 @@ system:
       point.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, lesser restoration, remove blindness/ deafness,
       restoration; <strong>Cost</strong> 24,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 48000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '261'

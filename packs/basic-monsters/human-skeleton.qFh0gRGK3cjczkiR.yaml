@@ -271,6 +271,7 @@ items:
       sources:
         - id: PZO1110
           pages: 115, 127
+      subType: feat
       tags:
         - Combat
     type: feat
@@ -296,6 +297,7 @@ items:
         value: >-
           <p>Covering the torso, this shirt is made up of thousands of
           interlocking metal rings.</p>
+      equipmentSubtype: lightArmor
       hardness: 10
       hp:
         base: 20
@@ -305,6 +307,7 @@ items:
         - id: PZO1110
           pages: 150, 151
       spellFailure: 20
+      subType: armor
       weight:
         value: 25
     type: equipment

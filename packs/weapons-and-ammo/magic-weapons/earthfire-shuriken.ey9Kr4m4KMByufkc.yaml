@@ -85,12 +85,14 @@ system:
   sources:
     - id: PZO9050
       pages: '60'
+  subType: simple
   unidentified:
     name: Shuriken with Vulcano Image
     price: 1
   weaponGroups:
     - monk
     - thrown
+  weaponSubtype: light
   weight:
     value: 0.5
 type: weapon

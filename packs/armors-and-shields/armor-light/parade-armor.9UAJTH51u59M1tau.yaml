@@ -27,12 +27,14 @@ system:
       you gain a +2 circumstance bonus on Diplomacy and Intimidate checks to
       influence a person from that country. Depending on the country, parade
       armor may be crafted from leather, metal, or a mixture of both.</p>
+  equipmentSubtype: lightArmor
   hardness: 10
   hp:
     base: 15
   price: 25
   slot: armor
   spellFailure: 15
+  subType: armor
   weight:
     value: 20
 type: equipment

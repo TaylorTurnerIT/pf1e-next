@@ -20,9 +20,11 @@ system:
       nightmares as though using the Traumatic Spell
       feat.</p><h3>Construction</h3><p><strong>Requirements</strong>Craft Rod,
       Traumatic Spell; <strong>Cost</strong> 16,250 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 32500
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '254'

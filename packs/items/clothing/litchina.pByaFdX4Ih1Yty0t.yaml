@@ -27,6 +27,7 @@ system:
       A magically enhanced litchina can count as occupying either the head,
       headband, or eyes slot (determined at the time of item creation). A
       standard litchina costs 100 gp and weighs 2 pounds.</p>
+  equipmentSubtype: lightArmor
   price: 100
   slot: clothing
   sources:

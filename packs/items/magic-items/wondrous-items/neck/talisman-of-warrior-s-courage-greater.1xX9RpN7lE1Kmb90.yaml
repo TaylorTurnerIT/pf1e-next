@@ -27,6 +27,7 @@ system:
       or panicked condition, he gains the @Condition[shaken;as=auto] condition
       instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, remove fear; <strong>Cost</strong> 2,250 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4500

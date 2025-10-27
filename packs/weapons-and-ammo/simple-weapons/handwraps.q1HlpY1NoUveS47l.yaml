@@ -51,4 +51,6 @@ system:
   sources:
     - id: PZO9493
       pages: '30'
+  subType: simple
+  weaponSubtype: light
 type: weapon

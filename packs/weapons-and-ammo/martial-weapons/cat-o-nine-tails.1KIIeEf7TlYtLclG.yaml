@@ -53,6 +53,7 @@ system:
   subType: martial
   weaponGroups:
     - flails
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

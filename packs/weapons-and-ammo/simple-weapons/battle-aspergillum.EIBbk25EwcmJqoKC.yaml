@@ -59,8 +59,10 @@ system:
   sources:
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - hammers
+  weaponSubtype: light
   weight:
     value: 4
 type: weapon

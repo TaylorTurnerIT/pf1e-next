@@ -13,6 +13,7 @@ system:
       action, as is retrieving or storing an item from the hollow when the boot
       is in hand. Adding an item to or removing one from the boot while it is
       worn is a full-round action.</p>
+  equipmentSubtype: lightArmor
   price: 10
   slot: clothing
   sources:

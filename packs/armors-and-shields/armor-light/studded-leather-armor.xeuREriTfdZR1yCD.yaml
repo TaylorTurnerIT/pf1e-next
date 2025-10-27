@@ -23,6 +23,7 @@ system:
       they help catch lethal edges and channel them away from vital spots. The
       rigidity caused by the additional metal does, however, result in less
       mobility than is afforded by a suit of normal leather armor.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
@@ -32,6 +33,7 @@ system:
     - id: PZO1110
       pages: 151, 153
   spellFailure: 15
+  subType: armor
   weight:
     value: 20
 type: equipment

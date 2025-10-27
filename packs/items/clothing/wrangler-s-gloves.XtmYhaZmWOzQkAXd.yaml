@@ -32,6 +32,7 @@ system:
       attack. The thick gloves restrict your movement, imposing a -2 penalty on
       precision-based skill checks that involve your hands (such as using
       Disable Device to pick a lock)</p>
+  equipmentSubtype: lightArmor
   price: 20
   slot: hands
   sources:

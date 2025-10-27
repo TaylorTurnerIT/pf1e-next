@@ -21,9 +21,11 @@ system:
       class feature).</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Rod, creator must be a 10th-level kineticist; <strong>Cost</strong>
       12,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 25000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '254'

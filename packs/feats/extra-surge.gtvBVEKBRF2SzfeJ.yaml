@@ -18,6 +18,7 @@ system:
       pages: '72'
     - id: PZO9449
       pages: '7'
+  subType: feat
   tags:
     - General
     - Android

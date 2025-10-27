@@ -46,6 +46,7 @@ system:
   sources:
     - id: PZO1121
       pages: '197'
+  subType: feat
   tags:
     - Combat
     - Nagaji

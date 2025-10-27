@@ -28,6 +28,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.lvzq2mwkqmozolpl] for 3
       rounds.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, freedom of movement; <strong>Cost</strong> 4,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 9000

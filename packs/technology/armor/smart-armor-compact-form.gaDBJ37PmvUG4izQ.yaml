@@ -39,6 +39,7 @@ system:
       <strong>Cost</strong> 1,400
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 16500
@@ -47,6 +48,7 @@ system:
     - id: PZO9272
       pages: '30'
   spellFailure: 25
+  subType: armor
   uses:
     maxFormula: '60'
     per: charges

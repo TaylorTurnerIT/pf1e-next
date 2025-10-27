@@ -41,9 +41,11 @@ system:
       effectiveness.</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, dimensional anchor, ghostbane dirge;
       <strong>Cost</strong> 700 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 1400
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '259'

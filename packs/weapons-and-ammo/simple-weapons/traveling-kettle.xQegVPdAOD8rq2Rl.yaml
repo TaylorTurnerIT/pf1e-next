@@ -51,8 +51,10 @@ system:
   sources:
     - id: PZO9493
       pages: '30'
+  subType: simple
   weaponGroups:
     - monk
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

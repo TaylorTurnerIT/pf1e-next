@@ -54,8 +54,10 @@ system:
       pages: '142'
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - bladesLight
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

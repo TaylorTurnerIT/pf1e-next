@@ -78,6 +78,7 @@ system:
   weaponGroups:
     - hammers
     - thrown
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

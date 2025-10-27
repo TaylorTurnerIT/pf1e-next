@@ -17,4 +17,5 @@ system:
       conditions, must still be met for the effect to continue. If you begin a
       new bardic performance during this time, the effects of the previous
       performance immediately cease.</p>
+  subType: feat
 type: feat

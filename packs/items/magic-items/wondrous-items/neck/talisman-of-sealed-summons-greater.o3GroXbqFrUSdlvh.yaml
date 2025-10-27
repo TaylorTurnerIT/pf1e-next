@@ -30,6 +30,7 @@ system:
       much less common.</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, protection from evil; <strong>Cost</strong> 2,250
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4500

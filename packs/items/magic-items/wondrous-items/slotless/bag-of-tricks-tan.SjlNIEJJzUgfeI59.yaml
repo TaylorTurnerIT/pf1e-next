@@ -52,6 +52,7 @@ system:
       24, 19);font-family:Signika,
       sans-serif;font-size:13px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial">Cost</strong>
       8,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 16000
@@ -63,6 +64,7 @@ system:
       img: icons/svg/dice-target.svg
       name: Roll d100
       value: new Roll("1d100").toMessage();
+  slot: slotless
   sources:
     - id: PZO1123
       pages: '282'

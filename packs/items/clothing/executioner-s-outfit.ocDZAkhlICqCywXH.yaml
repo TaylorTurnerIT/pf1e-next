@@ -21,6 +21,7 @@ system:
       bear the symbol of the government or law-enforcing institution the wearer
       serves, while others are left ragged and stained to appear all the more
       threatening.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 5

@@ -75,10 +75,12 @@ system:
   sources:
     - id: PZO9452
       pages: '18'
+  subType: simple
   uses:
     per: single
   weaponGroups:
     - thrown
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

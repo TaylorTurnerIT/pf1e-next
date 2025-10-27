@@ -47,6 +47,7 @@ system:
       without the expenditure of any ki points and regardless of the surrounding
       light level.</p><h3>Construction</h3><p><strong>Requierments</strong>
       Craft Wondrous Item, invisibility; <strong>Cost</strong> 6,000 gp</p>
+  equipmentSubtype: lightArmor
   price: 12000
   slot: body
   sources:

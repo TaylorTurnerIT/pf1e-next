@@ -15,6 +15,7 @@ system:
   sources:
     - id: PZO1110
       pages: 114, 119
+  subType: feat
   tags:
     - General
     - Magic

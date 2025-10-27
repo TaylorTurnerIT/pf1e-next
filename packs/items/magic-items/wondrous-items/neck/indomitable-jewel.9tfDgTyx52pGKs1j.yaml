@@ -25,6 +25,7 @@ system:
       effects.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, freedom of movement, thought shield I;
       <strong>Cost</strong> 6,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 12000

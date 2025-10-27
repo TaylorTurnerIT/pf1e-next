@@ -22,6 +22,7 @@ system:
 
       <p>As this outfit does not cost 10 gp or less, player characters can not
       choose this outfit for free when first beginning play.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 150

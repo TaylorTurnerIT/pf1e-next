@@ -68,6 +68,7 @@ system:
     value: 10
   weaponGroups:
     - flails
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

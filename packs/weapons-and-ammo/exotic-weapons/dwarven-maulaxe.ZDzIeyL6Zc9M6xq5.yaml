@@ -55,6 +55,7 @@ system:
   weaponGroups:
     - axes
     - hammers
+  weaponSubtype: light
   weight:
     value: 5
 type: weapon

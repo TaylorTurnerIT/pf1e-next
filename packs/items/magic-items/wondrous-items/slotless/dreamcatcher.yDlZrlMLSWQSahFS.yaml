@@ -24,9 +24,11 @@ system:
       he takes during this time is reduced by 1 point (to a minimum of 0
       points).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, resistance; <strong>Cost</strong> 1,400 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 2800
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '257'

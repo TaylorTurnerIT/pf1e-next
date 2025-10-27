@@ -38,6 +38,7 @@ system:
       pages: '170'
     - id: PZO1131
       pages: '132'
+  subType: feat
   tags:
     - Combat
     - Movement

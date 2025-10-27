@@ -39,6 +39,7 @@ system:
       benefits and drawbacks until it is donned
       again.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, mind blank; <strong>Cost</strong> 7,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 15000

@@ -39,6 +39,7 @@ system:
       <strong>Cost</strong> 9,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, military lab</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:

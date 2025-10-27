@@ -29,8 +29,10 @@ system:
       weather).</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, creator must have 5 ranks in Survival, find the path;
       <strong>Cost</strong> 1,500 gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   price: 3000
+  slot: slotless
   sources:
     - id: PZO9051
       pages: '62'

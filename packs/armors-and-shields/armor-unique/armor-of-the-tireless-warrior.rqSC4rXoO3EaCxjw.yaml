@@ -74,6 +74,7 @@ system:
       return.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Magic Arms and Armor, invigorate, rage, waves of fatigue;
       <strong>Cost</strong> 12,450 gp</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   masterwork: true
   price: 25900
@@ -82,6 +83,7 @@ system:
     - id: PZO9053
       pages: '60'
   spellFailure: 10
+  subType: armor
   unidentified:
     name: Horsehide Leather Armor
     price: 10

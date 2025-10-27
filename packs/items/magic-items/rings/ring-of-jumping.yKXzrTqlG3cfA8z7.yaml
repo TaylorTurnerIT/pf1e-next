@@ -19,6 +19,7 @@ system:
       jumps.</p><h3>Construction</h3><p><strong>Requirements</strong>
       @UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
       have 5 ranks in Acrobatics; <strong>Costs</strong> 1,250 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 2500

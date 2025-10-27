@@ -30,6 +30,7 @@ system:
   sources:
     - id: PZO9090
       pages: '71'
+  subType: feat
   tags:
     - General
 type: feat

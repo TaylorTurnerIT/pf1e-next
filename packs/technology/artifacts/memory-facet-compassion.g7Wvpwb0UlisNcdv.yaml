@@ -52,8 +52,10 @@ system:
       and weapon damage rolls while controlling a robot and making attacks
       against a creature the AI has witnessed harming one of its bonded
       creatures within the last hour.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
+  slot: slotless
   sources:
     - id: PZO9088
       pages: '62'

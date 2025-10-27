@@ -23,6 +23,7 @@ system:
       the same action used to acquire it. You can try to hide this object by
       attempting a Sleight of Hand check with a -20 penalty, opposed by the
       Perception check results of all opponents.</p>
+  subType: feat
   tags:
     - Combat
 type: feat

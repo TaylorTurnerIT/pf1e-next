@@ -32,6 +32,7 @@ system:
     - id: PZO1110
       pages: 151, 153
   spellFailure: 40
+  subType: armor
   weight:
     value: 45
 type: equipment

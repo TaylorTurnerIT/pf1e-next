@@ -31,6 +31,7 @@ system:
   sources:
     - id: PZO1131
       pages: '85'
+  subType: feat
   tags:
     - Skill Unlock
 type: feat

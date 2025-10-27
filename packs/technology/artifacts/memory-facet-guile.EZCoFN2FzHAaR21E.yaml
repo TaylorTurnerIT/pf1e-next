@@ -36,12 +36,14 @@ system:
       controlling a robot, it gains Improved Feint and Greater Improved Feint as
       bonus feats; it does not need to meet the prerequisites for those
       feats.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8
       - uuid: Compendium.pf1.feats.Item.tocde3sKG1O3GKgd
+  slot: slotless
   sources:
     - id: PZO9089
       pages: '63'

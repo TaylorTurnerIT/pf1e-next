@@ -19,6 +19,7 @@ system:
   sources:
     - id: PZO1117
       pages: '149'
+  subType: feat
   tags:
     - General
 type: feat

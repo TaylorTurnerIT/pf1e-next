@@ -54,6 +54,7 @@ system:
   sources:
     - id: PZO9489
       pages: '11'
+  subType: simple
   weaponSubtype: 1h
   weight:
     value: 2

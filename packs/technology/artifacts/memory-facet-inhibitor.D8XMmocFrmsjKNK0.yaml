@@ -50,8 +50,10 @@ system:
       Charisma by 4 and imposes a -4 penalty on all skill checks, saving throws,
       initiative checks, and attack rolls. The effects of multiple inhibitor
       facets do not stack.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
+  slot: slotless
   sources:
     - id: PZO9086
       pages: '62'

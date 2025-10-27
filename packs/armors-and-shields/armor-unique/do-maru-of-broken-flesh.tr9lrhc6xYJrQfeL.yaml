@@ -70,6 +70,7 @@ system:
     - id: PZO9052
       pages: '60'
   spellFailure: 25
+  subType: armor
   unidentified:
     name: Do-Maru
     price: 200

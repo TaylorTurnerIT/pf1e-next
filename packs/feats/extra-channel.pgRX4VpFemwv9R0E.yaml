@@ -21,6 +21,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 123-124
+  subType: feat
   tags:
     - Channeling
 type: feat

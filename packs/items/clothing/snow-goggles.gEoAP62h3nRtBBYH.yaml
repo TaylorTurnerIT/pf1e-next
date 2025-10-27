@@ -20,6 +20,7 @@ system:
       place with leather straps, work as
       @UUID[Compendium.pf1.items.Item.dxoaodiakqybbbyc]{smoked goggles}. In
       addition, they provide immunity to polar mirages.</p>
+  equipmentSubtype: lightArmor
   price: 12
   slot: eyes
   sources:

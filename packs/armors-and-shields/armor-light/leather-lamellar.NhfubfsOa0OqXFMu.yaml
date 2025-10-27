@@ -24,12 +24,14 @@ system:
       crafted into various shapes, including partial pieces such as
       breastplates, greaves, or even entire coats. The properties of specific
       suits and pieces of lamellar armor are determined by their material.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 20
   price: 60
   slot: armor
   spellFailure: 20
+  subType: armor
   weight:
     value: 25
 type: equipment

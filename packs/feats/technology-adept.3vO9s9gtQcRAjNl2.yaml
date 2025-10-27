@@ -20,6 +20,7 @@ system:
   sources:
     - id: PZO9272
       pages: '7'
+  subType: feat
   tags:
     - Combat
 type: feat

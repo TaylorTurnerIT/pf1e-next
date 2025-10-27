@@ -54,6 +54,7 @@ system:
   subType: martial
   weaponGroups:
     - close
+  weaponSubtype: light
   weight:
     value: 5
 type: weapon

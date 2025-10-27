@@ -274,6 +274,7 @@ system:
     - id: PZO9272
       pages: '61'
   spellFailure: 60
+  subType: armor
   uses:
     maxFormula: '100'
     per: charges

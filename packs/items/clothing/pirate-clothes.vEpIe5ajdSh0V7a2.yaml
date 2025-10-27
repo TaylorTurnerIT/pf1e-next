@@ -16,7 +16,9 @@ system:
       silk done up with brass buttons, tall leather boots, ruffled collars, and
       plumed hats. Sailors in warmer climates may instead go shirtless and wear
       nothing but loose pantaloons.</p>
+  equipmentSubtype: lightArmor
   price: 0.1
+  slot: slotless
   sources:
     - id: PZO9422
       pages: '21'

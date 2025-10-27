@@ -12,6 +12,7 @@ system:
       include a robe or cloak embroidered with a religion's holy symbol, as well
       as a number of extravagant accessories, such as fine jewelry, long sashes,
       tall hats, and other appropriate attire.</p>
+  equipmentSubtype: lightArmor
   price: 100
   slot: clothing
   sources:

@@ -33,6 +33,7 @@ system:
   sources:
     - id: PZO1118
       pages: '118'
+  subType: feat
   tags:
     - Combat
     - Teamwork

@@ -42,8 +42,10 @@ system:
       the
       @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI's}
       CR as the effective caster level.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
+  slot: slotless
   sources:
     - id: PZO9090
       pages: '61'

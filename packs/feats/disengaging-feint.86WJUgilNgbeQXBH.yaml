@@ -42,6 +42,7 @@ system:
       pages: '117'
     - id: PZO1118
       pages: '96'
+  subType: feat
   tags:
     - Combat
     - Combat Trick

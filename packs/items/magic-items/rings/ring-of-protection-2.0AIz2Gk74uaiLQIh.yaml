@@ -29,6 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4]{shield of faith},
       caster must be of a level at least three times higher than the bonus of
       the ring; <strong>Cost</strong> 4,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 8000

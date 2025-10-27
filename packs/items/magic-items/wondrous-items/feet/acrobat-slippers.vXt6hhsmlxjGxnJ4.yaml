@@ -35,6 +35,7 @@ system:
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
       <strong>Cost</strong> 1,500 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 3000

@@ -26,6 +26,7 @@ system:
       or hot weather. This does not stack with any bonuses gained from the
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV]{Survival}
       skill.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 8

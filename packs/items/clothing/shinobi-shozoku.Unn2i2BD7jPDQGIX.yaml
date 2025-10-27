@@ -13,7 +13,9 @@ system:
       checks. Wearing armor with a base armor bonus higher than +1 negates this
       bonus, as does additional heavy clothing or equipment worn under the
       shinobi shozoku (at the GM's discretion).</p>
+  equipmentSubtype: lightArmor
   price: 50
+  slot: slotless
   sources:
     - id: PZO9481
       pages: '28'

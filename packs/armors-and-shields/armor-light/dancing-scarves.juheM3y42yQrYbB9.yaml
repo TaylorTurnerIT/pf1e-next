@@ -25,10 +25,12 @@ system:
       enhancements (such as light fortification) apply whether or not you are
       moving. In addition, Varisian dancing scarves provide a +2 circumstance
       bonus on Bluff checks made to feint in combat.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 150
   slot: armor
+  subType: armor
   weight:
     value: 8
 type: equipment

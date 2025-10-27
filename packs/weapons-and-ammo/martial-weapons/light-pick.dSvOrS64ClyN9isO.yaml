@@ -53,6 +53,7 @@ system:
   subType: martial
   weaponGroups:
     - axes
+  weaponSubtype: light
   weight:
     value: 3
 type: weapon

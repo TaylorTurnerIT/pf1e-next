@@ -15,6 +15,7 @@ system:
       for retrieving an item). Placing an item in the sheath is a full-round
       action that provokes attacks of opportunity. You can wear only one wrist
       sheath per arm that you have.</p>
+  equipmentSubtype: lightArmor
   price: 10
   slot: clothing
   sources:

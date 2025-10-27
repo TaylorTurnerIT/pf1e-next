@@ -76,6 +76,7 @@ system:
       weapon, claws of the ice bear function as spiked
       gauntlets.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, spider climb; <strong>Cost</strong> 750 gp</p>
+  equipmentSubtype: lightArmor
   hands: 2
   price: 1300
   slot: hands

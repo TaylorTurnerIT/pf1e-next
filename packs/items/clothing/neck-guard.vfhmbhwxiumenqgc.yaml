@@ -18,10 +18,12 @@ system:
       wearer's throat. Unlike most armor bonuses, the neck guard's +1 bonus
       stacks with the <em>armor bonus</em> of light or medium <em>armor</em>,
       but it provides no additional bonus when worn with heavy armor.</p>
+  equipmentSubtype: lightArmor
   equipped: false
   hp:
     base: 10
   price: 10
+  slot: slotless
   sources:
     - id: PZO1121
       pages: '99'

@@ -59,6 +59,7 @@ system:
       pages: 142, 145
     - id: PZO9452
       pages: '0'
+  subType: simple
   weaponGroups:
     - crossbows
   weaponSubtype: ranged

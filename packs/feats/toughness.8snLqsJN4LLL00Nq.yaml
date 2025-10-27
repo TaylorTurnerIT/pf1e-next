@@ -21,6 +21,7 @@ system:
   sources:
     - id: PZO1110
       pages: 116, 135
+  subType: feat
   tags:
     - General
     - Defensive

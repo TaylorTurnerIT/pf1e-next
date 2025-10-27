@@ -20,9 +20,11 @@ system:
       enemies shaken as though using the Fearsom Spell
       feat.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Rod,
       Fearsome Spell; <strong>Cost</strong> 36,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 73000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '253'

@@ -24,6 +24,7 @@ system:
   sources:
     - id: PZO9486
       pages: '26'
+  subType: feat
   tags:
     - Item Creation
 type: feat

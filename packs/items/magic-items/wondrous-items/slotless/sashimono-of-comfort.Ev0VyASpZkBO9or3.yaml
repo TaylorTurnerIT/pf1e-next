@@ -36,11 +36,13 @@ system:
       castings of endure elements to work
       normally.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, endure elements; <strong>Cost</strong> 1,200 gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.N9I7rqVRxAi96UBn
   price: 2400
+  slot: slotless
   sources:
     - id: PZO9051
       pages: '62'

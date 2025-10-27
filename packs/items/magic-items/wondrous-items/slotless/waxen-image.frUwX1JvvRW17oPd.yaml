@@ -64,9 +64,11 @@ system:
       A waxen image can be used only once, and melts as soon as it's
       used.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, bestow curse; <strong>Cost</strong> 500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 500
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '265'

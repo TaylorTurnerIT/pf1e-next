@@ -21,6 +21,7 @@ system:
       pages: '160'
     - id: PZO1129
       pages: '147'
+  subType: feat
   tags:
     - General
 type: feat

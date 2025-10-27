@@ -53,6 +53,7 @@ system:
     - id: PZO9449
       pages: '9'
   subType: exotic
+  weaponSubtype: light
   weight:
     value: 3
 type: weapon

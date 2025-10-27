@@ -25,6 +25,7 @@ system:
   sources:
     - id: PZO9459
       pages: '14'
+  subType: feat
   tags:
     - Combat
 type: feat

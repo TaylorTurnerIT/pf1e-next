@@ -60,6 +60,7 @@ system:
   sources:
     - id: PZO1141
       pages: '26'
+  subType: feat
   tags:
     - Combat
     - Conduit

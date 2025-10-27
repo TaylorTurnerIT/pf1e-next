@@ -55,9 +55,11 @@ system:
       @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, overland flight, plane shift; <strong>Cost</strong>
       40,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 80000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: 257-258

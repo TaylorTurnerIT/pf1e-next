@@ -25,10 +25,12 @@ system:
       believable than others (a Small creature in an orc mask may be able to
       pass as an <em>orc</em> child, but a Medium creature in a goblin mask at
       best looks like a deformed <em>hobgoblin</em>).</p>
+  equipmentSubtype: lightArmor
   equipped: false
   hp:
     base: 10
   price: 5
+  slot: slotless
   sources:
     - id: PZO1123
       pages: '89'

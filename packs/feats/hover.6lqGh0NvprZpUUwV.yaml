@@ -26,6 +26,7 @@ system:
   sources:
     - id: PZO1112
       pages: '315'
+  subType: feat
   tags:
     - Monster
 type: feat

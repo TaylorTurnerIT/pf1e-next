@@ -25,7 +25,9 @@ system:
       eyes. It grants the wearer a +2 circumstance bonus on saves against
       light-based effects that would dazzle or blind him for 8 hours. A
       container of kohl holds 10 applications.</p>
+  equipmentSubtype: lightArmor
   price: 10
+  slot: slotless
   sources:
     - id: PZO1138
       pages: '15'

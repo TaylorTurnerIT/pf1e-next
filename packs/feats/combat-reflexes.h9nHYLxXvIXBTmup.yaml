@@ -36,6 +36,7 @@ system:
   sources:
     - id: PZO1110
       pages: 114, 119-120
+  subType: feat
   tag: combatReflexes
   tags:
     - Combat

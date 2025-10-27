@@ -18,6 +18,7 @@ system:
   sources:
     - id: PZO9439
       pages: '7'
+  subType: feat
   tags:
     - General
     - Skinwalker

@@ -48,6 +48,7 @@ system:
   sources:
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - close
     - hammers

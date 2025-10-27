@@ -37,9 +37,11 @@ system:
       device can be used up to 3 times per
       day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, blood biography; <strong>Cost</strong> 6,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 12000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '263'

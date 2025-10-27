@@ -42,6 +42,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of
       life}.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, breath of life; <strong>Cost</strong> 1,700 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 3500

@@ -54,6 +54,7 @@ system:
     - bladesHeavy
     - bladesLight
     - close
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

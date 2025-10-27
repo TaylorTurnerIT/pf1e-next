@@ -37,6 +37,7 @@ system:
   sources:
     - id: PZO9475
       pages: '14'
+  subType: feat
   tags:
     - Combat
   uses:

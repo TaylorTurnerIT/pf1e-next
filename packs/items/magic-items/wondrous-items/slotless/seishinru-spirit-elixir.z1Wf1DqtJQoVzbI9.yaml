@@ -44,10 +44,12 @@ system:
       effects.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, breath of life, brilliant inspiration;
       <strong>Cost</strong> 2,750 gp</p>
+  equipmentSubtype: lightArmor
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.FzUOIQgvjpzeNnnt
   price: 5500
+  slot: slotless
   sources:
     - id: PZO9054
       pages: '61'

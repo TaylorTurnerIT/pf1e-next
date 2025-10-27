@@ -32,7 +32,9 @@ system:
       Potion, Craft Wondrous Item, create water, cure moderate wounds, enlarge
       person, heroism, lesser restoration, rage, reduce person;
       <strong>Cost</strong> 2,000 gp</p>
+  equipmentSubtype: lightArmor
   price: 4000
+  slot: slotless
   sources:
     - id: PZO9052
       pages: '60'

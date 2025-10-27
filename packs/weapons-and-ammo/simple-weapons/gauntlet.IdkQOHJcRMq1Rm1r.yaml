@@ -53,8 +53,10 @@ system:
       pages: 142, 146
     - id: PZO1123
       pages: '17'
+  subType: simple
   weaponGroups:
     - close
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

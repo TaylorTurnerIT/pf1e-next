@@ -25,6 +25,7 @@ system:
   sources:
     - id: PZO9430
       pages: '15'
+  subType: misc
   weight:
     value: 2
 type: loot

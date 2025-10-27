@@ -44,9 +44,11 @@ system:
       protection burns for 1 hour. Either way, the candle is expended after one
       use.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, antilife shell; <strong>Cost</strong> 750 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 1500
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '256'

@@ -25,11 +25,13 @@ system:
       the armor’s weight category (from light to medium and from medium to
       heavy). Adding an armored kilt to heavy armor does not provide an armor
       bonus increase.</p>
+  equipmentSubtype: lightArmor
   hardness: 10
   hp:
     base: 5
   price: 20
   slot: armor
+  subType: armor
   weight:
     value: 10
 type: equipment

@@ -19,6 +19,7 @@ system:
       <p>Druidic elves use alchemical compounds to treat special leaves used in
       crafting armor for their warriors. Leaf armor is always of masterwork
       quality.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
@@ -26,6 +27,7 @@ system:
   price: 500
   slot: armor
   spellFailure: 15
+  subType: armor
   weight:
     value: 20
 type: equipment

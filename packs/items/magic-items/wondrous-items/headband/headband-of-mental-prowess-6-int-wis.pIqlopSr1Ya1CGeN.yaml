@@ -46,6 +46,7 @@ system:
       @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{fox's cunning},
       @UUID[Compendium.pf1.spells.b9ggsagifzk4fwut]{owl's wisdom};
       <strong>Cost</strong> 45,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 90000

@@ -38,9 +38,11 @@ system:
       DC 33; <strong>Cost</strong> 10,000 gp
       </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 20000
+  slot: slotless
   sources:
     - id: PZO9272
       pages: '53'

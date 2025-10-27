@@ -21,6 +21,7 @@ system:
       grants 10 points of
       resistance.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge
       Ring, resist energy; <strong>Cost</strong> 6,000 gp</p>
+  equipmentSubtype: lightArmor
   eres:
     - formula: '10'
       types:

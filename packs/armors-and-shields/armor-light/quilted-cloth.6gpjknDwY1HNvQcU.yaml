@@ -22,11 +22,13 @@ system:
       they tend to become snagged in these layers and fail to harm you. Wearing
       quilted cloth armor gives you DR 3/— against attacks of this kind. The
       special layers of the armor have no effect on other kinds of weapons.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 5
   price: 100
   slot: armor
   spellFailure: 10
+  subType: armor
   weight:
     value: 15
 type: equipment

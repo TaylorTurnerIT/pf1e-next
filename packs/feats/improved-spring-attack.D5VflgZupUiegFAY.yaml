@@ -39,6 +39,7 @@ system:
   sources:
     - id: PZO1140
       pages: '114'
+  subType: feat
   tags:
     - Combat
     - Offensive

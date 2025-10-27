@@ -27,11 +27,13 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.JournalEntry.rZv6gghP92T1cEDy.JournalEntryPage.rBQLN2IKx8quRrOw]{AI's}
       ability to utilize logic. It grants a +6 bonus to the AI's Intelligence
       score and grants Combat Expertise as a bonus feat.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.NFxHebU1XhEs5WJh
+  slot: slotless
   sources:
     - id: PZO9090
       pages: '61'

@@ -25,6 +25,7 @@ system:
       immediately affected by
       @UUID[Compendium.pf1.spells.Item.ja1p1uuf8fp6fiox].</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, anticipate peril; <strong>Cost</strong> 3,750 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 7500

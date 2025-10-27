@@ -622,6 +622,7 @@ items:
           pages: 142, 148
         - id: PZO1123
           pages: '17'
+      subType: simple
       uses:
         per: single
       weaponGroups:
@@ -718,6 +719,7 @@ items:
       sources:
         - id: PZO1110
           pages: 115, 123-124
+      subType: feat
       tags:
         - Channeling
     type: feat
@@ -742,6 +744,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 133-134
+      subType: feat
       tags:
         - Channeling
     type: feat
@@ -813,6 +816,7 @@ items:
         - id: PZO1110
           pages: '151'
       spellFailure: 25
+      subType: armor
       weight:
         value: 30
     type: equipment

@@ -54,6 +54,7 @@ system:
   sources:
     - id: PZO9481
       pages: '9'
+  subType: simple
   weaponGroups:
     - hammers
   weaponSubtype: 2h

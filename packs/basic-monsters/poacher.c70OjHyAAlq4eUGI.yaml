@@ -601,6 +601,7 @@ items:
       sources:
         - id: PZO1110
           pages: 115, 122
+      subType: feat
       tags:
         - General
     type: feat
@@ -669,6 +670,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 136
+      subType: feat
       tags:
         - Combat
         - Weapon
@@ -696,6 +698,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 128
+      subType: feat
       tags:
         - Combat
         - Offensive
@@ -725,6 +728,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 131-132
+      subType: feat
       tags:
         - Combat
         - Weapon
@@ -751,6 +755,7 @@ items:
       sources:
         - id: PZO1110
           pages: 117, 136
+      subType: feat
       tags:
         - Combat
         - Weapon
@@ -983,6 +988,7 @@ items:
           vital spots. The rigidity caused by the additional metal does,
           however, result in less mobility than is afforded by a suit of normal
           leather armor.</p>
+      equipmentSubtype: lightArmor
       hardness: 2
       hp:
         base: 15
@@ -993,6 +999,7 @@ items:
         - id: PZO1110
           pages: 151, 153
       spellFailure: 15
+      subType: armor
       weight:
         value: 20
     type: equipment
@@ -1061,6 +1068,7 @@ items:
           pages: 142, 145
         - id: PZO9452
           pages: '0'
+      subType: simple
       weaponGroups:
         - crossbows
       weaponSubtype: ranged
@@ -1163,6 +1171,7 @@ items:
       weaponGroups:
         - axes
         - tribal
+      weaponSubtype: light
       weight:
         value: 3
     type: weapon

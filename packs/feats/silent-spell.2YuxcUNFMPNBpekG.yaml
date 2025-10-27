@@ -17,6 +17,7 @@ system:
   sources:
     - id: PZO1110
       pages: 117, 133
+  subType: feat
   tags:
     - Metamagic
     - Magic

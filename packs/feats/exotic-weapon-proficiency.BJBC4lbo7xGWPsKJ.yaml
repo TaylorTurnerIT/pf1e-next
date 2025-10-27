@@ -21,6 +21,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 123
+  subType: feat
   tags:
     - Combat
     - Proficiency

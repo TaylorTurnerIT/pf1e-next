@@ -37,6 +37,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, protection from arrows; <strong>Cost</strong> 300
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 600

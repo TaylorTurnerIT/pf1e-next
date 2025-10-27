@@ -20,11 +20,13 @@ system:
       through it that cover vital areas. A reinforced tunic's armor bonus is
       increased by 2 against attack rolls made to confirm critical hits against
       the wearer.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 5
   price: 1
   slot: armor
   spellFailure: 5
+  subType: armor
   weight:
     value: 5
 type: equipment

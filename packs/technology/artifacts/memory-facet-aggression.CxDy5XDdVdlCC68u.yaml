@@ -32,12 +32,14 @@ system:
       offensive protocols, imparting a +2 bonus on all attack rolls and weapon
       damage rolls, and granting Deadly Aim and Power Attack as bonus feats when
       the AI is controlling a robot.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.K4FEFu94JKOP2l51
       - uuid: Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq
+  slot: slotless
   sources:
     - id: PZO9086
       pages: '62'

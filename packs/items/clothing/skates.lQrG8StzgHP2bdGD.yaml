@@ -34,6 +34,7 @@ system:
       skates are doubled, and the wearer takes a -4 penalty on combat maneuver
       checks to bull rush, drag, or trip, and to CMD against these maneuvers.
       Donning or removing skates takes 1 minute.</p>
+  equipmentSubtype: lightArmor
   price: 10
   slot: feet
   sources:

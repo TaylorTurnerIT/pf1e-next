@@ -38,6 +38,7 @@ system:
       types are much less
       common.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, protection from energy; <strong>Cost</strong> 625 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 1250

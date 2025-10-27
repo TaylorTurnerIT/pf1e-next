@@ -13,6 +13,7 @@ system:
       been, and often the performer uses them to recall specific stories from
       his repertoire. When a <em>bard</em> retires or dies, he often bequeaths
       his cloak to a young entertainer he mentored or admired.</p>
+  equipmentSubtype: lightArmor
   equipped: false
   hp:
     base: 10

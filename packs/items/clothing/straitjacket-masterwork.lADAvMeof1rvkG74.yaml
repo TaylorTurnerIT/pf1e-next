@@ -23,9 +23,11 @@ system:
       straitjacket gains the grappled condition, except it is able to move.
       Escaping from the masterwork straitjacket requires a successful DC 30
       Escape Artist check.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 50
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '250'

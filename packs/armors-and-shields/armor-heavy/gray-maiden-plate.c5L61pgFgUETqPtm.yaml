@@ -29,6 +29,7 @@ system:
   price: 1500
   slot: armor
   spellFailure: 35
+  subType: armor
   weight:
     value: 50
 type: equipment

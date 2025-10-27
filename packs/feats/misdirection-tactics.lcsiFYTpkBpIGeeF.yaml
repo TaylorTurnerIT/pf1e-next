@@ -36,6 +36,7 @@ system:
   sources:
     - id: PZO1134
       pages: '87'
+  subType: feat
   tags:
     - Combat
 type: feat

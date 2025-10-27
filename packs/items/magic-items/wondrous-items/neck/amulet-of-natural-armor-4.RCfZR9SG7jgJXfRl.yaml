@@ -31,6 +31,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's
       caster level must be at least three times the amulet's bonus;
       <strong>Cost</strong> 16,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 32000

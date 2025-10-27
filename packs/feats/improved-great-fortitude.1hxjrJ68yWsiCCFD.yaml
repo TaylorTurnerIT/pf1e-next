@@ -24,6 +24,7 @@ system:
   sources:
     - id: PZO1110
       pages: 115, 127
+  subType: feat
   tag: improvedGreatFortitude
   tags:
     - General

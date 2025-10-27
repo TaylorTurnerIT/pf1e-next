@@ -46,8 +46,10 @@ system:
       ripping away an attached temporal accelerator causes 1d8 points of
       Intelligence damage to the wearer, in additional to ending the effects of
       the device if active at the time.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
+  slot: slotless
   sources:
     - id: PZO9272
       pages: '62'

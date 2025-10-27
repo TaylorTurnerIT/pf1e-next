@@ -19,6 +19,7 @@ system:
       damage or suffer other negative effects. When the sponges dry, wearers
       must submerge themselves in water or resaturate the suit, or else they
       suffer the consequences of being on dry land.</p>
+  equipmentSubtype: lightArmor
   price: 30
   slot: clothing
   sources:

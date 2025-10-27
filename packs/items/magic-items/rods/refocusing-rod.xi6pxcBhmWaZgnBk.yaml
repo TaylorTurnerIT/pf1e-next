@@ -38,9 +38,11 @@ system:
       two users.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Rod, creator must be a 10th-level occultist; <strong>Cost</strong> 2,500
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 5000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '254'

@@ -12,7 +12,9 @@ system:
       silk-lined cloaks, and ruffled blouses. While such garments usually offers
       no benefit beyond fashion, a silksworn occultist must wear several such
       garments of suitable quality to access her magic.</p>
+  equipmentSubtype: lightArmor
   price: 10
+  slot: slotless
   sources:
     - id: PZO9476
       pages: '28'

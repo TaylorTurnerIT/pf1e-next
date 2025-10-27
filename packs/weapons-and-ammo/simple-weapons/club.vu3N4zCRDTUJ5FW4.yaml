@@ -69,6 +69,7 @@ system:
       pages: '142'
     - id: PZO1123
       pages: '17'
+  subType: simple
   uses:
     per: single
   weaponGroups:

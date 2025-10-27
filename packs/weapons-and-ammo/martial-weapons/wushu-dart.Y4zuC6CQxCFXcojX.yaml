@@ -78,4 +78,5 @@ system:
     - close
     - monk
     - thrown
+  weaponSubtype: light
 type: weapon

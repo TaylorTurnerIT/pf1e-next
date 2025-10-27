@@ -56,8 +56,10 @@ system:
   sources:
     - id: PZO9422
       pages: '19'
+  subType: simple
   weaponGroups:
     - bladesLight
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

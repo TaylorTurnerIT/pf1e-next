@@ -109,6 +109,7 @@ system:
     name: Beautiful Wakizashi
   weaponGroups:
     - bladesLight
+  weaponSubtype: light
   weight:
     value: 2
 type: weapon

@@ -19,6 +19,7 @@ system:
   sources:
     - id: PZO1110
       pages: 117, 125
+  subType: feat
   tags:
     - Combat
     - Weapon

@@ -167,6 +167,7 @@ items:
       sources:
         - id: PZO1110
           pages: 115, 127
+      subType: feat
       tags:
         - Combat
     type: feat
@@ -193,6 +194,7 @@ items:
           stitched together. Although not as sturdy as metal armor, the
           flexibility it allows wearers makes it among the most widely used
           types of armor.</p>
+      equipmentSubtype: lightArmor
       hardness: 2
       hp:
         base: 10
@@ -203,6 +205,7 @@ items:
         - id: PZO1110
           pages: '151'
       spellFailure: 10
+      subType: armor
       weight:
         value: 15
     type: equipment
@@ -328,6 +331,7 @@ items:
       subType: martial
       weaponGroups:
         - bladesLight
+      weaponSubtype: light
       weight:
         value: 2
     type: weapon

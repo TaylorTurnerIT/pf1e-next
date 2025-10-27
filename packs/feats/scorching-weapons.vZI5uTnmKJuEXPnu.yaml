@@ -41,6 +41,7 @@ system:
       pages: '130'
     - id: PZO1121
       pages: '130'
+  subType: feat
   tags:
     - Combat
     - Ifrit

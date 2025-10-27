@@ -33,12 +33,14 @@ system:
       incredibly swift decisions. The facet grants a +2 bonus on all Reflex
       saving throws and Initiative checks, as well as granting Dodge and
       Mobility as bonus feats when the AI is in an aggregate.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
       - uuid: Compendium.pf1.feats.Item.R7L4SlGRlnThqFrP
+  slot: slotless
   sources:
     - id: PZO9090
       pages: '61'

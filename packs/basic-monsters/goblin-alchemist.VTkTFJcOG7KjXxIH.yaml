@@ -639,6 +639,7 @@ items:
       sources:
         - id: PZO1110
           pages: 117, 119
+      subType: feat
       tags:
         - General
         - Item Creation
@@ -665,6 +666,7 @@ items:
       sources:
         - id: PZO1110
           pages: '135'
+      subType: feat
       tags:
         - Combat
         - Offensive
@@ -693,6 +695,7 @@ items:
       sources:
         - id: PZO1110
           pages: 116, 135
+      subType: feat
       tags:
         - General
         - Defensive
@@ -763,6 +766,7 @@ items:
           pages: 142, 145
         - id: PZO9452
           pages: '0'
+      subType: simple
       weaponGroups:
         - crossbows
       weaponSubtype: ranged
@@ -889,12 +893,14 @@ items:
           pages: 142, 146
         - id: PZO1123
           pages: '17'
+      subType: simple
       uses:
         per: single
       weaponGroups:
         - bladesLight
         - thrown
         - tribal
+      weaponSubtype: light
       weight:
         value: 1
     type: weapon
@@ -1111,6 +1117,7 @@ items:
           stitched together. Although not as sturdy as metal armor, the
           flexibility it allows wearers makes it among the most widely used
           types of armor.</p>
+      equipmentSubtype: lightArmor
       hardness: 2
       hp:
         base: 10
@@ -1121,6 +1128,7 @@ items:
         - id: PZO1110
           pages: '151'
       spellFailure: 10
+      subType: armor
       weight:
         value: 15
     type: equipment

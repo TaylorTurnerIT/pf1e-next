@@ -26,7 +26,9 @@ system:
       circumstance bonus on Diplomacy checks, as well as on Disguise checks made
       to appear as a geisha, noble, or other high standing member of Minkai
       society.</p>
+  equipmentSubtype: lightArmor
   price: 200
+  slot: slotless
   sources:
     - id: PZO9481
       pages: '28'

@@ -36,6 +36,7 @@ system:
       creator's caster level must be at least three times the amulet's bonus,
       plus any requirements of the melee weapon special abilities;
       <strong>Cost</strong> 2,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 4000

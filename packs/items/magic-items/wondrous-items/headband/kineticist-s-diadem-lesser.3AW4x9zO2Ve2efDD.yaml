@@ -30,6 +30,7 @@ system:
       and kinetic whip.</p><h3>Construction</h3><p><strong>Requirements</strong>
       Craft Wondrous Item, creator must be a 10th-level kineticist with access
       to the appropriate element; <strong>Cost</strong> 9,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 18000

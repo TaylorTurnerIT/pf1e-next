@@ -55,6 +55,7 @@ system:
   subType: exotic
   tags:
     - D&D 3.5
+  weaponSubtype: light
   weight:
     value: 3
 type: weapon

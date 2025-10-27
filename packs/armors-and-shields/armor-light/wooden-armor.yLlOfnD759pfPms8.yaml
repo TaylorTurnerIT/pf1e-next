@@ -21,12 +21,14 @@ system:
       vital areas. Though not as effective as metal armor, it offers better
       protection than leather alone. Unlike metal armor, the wood is slightly
       buoyant, and the armor check penalty for swimming in this armor is 0.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
   price: 20
   slot: armor
   spellFailure: 15
+  subType: armor
   weight:
     value: 25
 type: equipment

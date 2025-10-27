@@ -45,9 +45,11 @@ system:
       penalty on its saving throw equal to the number of users beyond the
       first.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, call spirit*; <strong>Cost</strong> 10,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 20000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: 260-261

@@ -48,6 +48,7 @@ system:
       wearer.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, antimagic field, mage armor or shield of faith, creator
       must be of same alignment as robe; <strong>Cost</strong> 37,500 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 75000

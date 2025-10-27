@@ -59,6 +59,7 @@ system:
   subType: martial
   weaponGroups:
     - bladesLight
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

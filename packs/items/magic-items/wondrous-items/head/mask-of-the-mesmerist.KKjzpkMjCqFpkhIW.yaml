@@ -33,6 +33,7 @@ system:
       time.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, aversion, focused scrutiny; <strong>Cost</strong> 12,500
       GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 25000

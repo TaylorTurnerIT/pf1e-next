@@ -66,6 +66,7 @@ system:
   weaponGroups:
     - axes
     - close
+  weaponSubtype: light
   weight:
     value: 5
 type: weapon

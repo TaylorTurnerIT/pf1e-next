@@ -23,6 +23,7 @@ system:
   sources:
     - id: PZO1121
       pages: '137'
+  subType: feat
   tags:
     - Combat Trick
     - Kobold

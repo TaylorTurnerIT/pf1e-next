@@ -86,8 +86,10 @@ system:
       Wondrous Item, divination, legend lore, scrying, creator must have 10
       ranks in the Perform (string instruments) skill; <strong>Cost</strong>
       24,075 gp</p>
+  equipmentSubtype: lightArmor
   masterwork: true
   price: 46575
+  slot: slotless
   sources:
     - id: PZO9053
       pages: '60'

@@ -57,8 +57,10 @@ system:
       ally}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, borrow fortune, spiritual ally; <strong>Cost</strong> 8,000
       gp</p>
+  equipmentSubtype: lightArmor
   hands: null
   price: 16000
+  slot: slotless
   sources:
     - id: PZO9051
       pages: '63'

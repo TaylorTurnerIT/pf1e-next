@@ -309,6 +309,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9]{light},
       @UUID[Compendium.pf1.spells.Item.m84969gni5iu4bdt]{lightning bolt};
       <strong>Cost</strong> 25,000 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 50000

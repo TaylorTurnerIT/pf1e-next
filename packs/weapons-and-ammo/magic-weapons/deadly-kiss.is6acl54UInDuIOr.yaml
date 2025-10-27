@@ -100,6 +100,7 @@ system:
   sources:
     - id: PZO9050
       pages: '60'
+  subType: simple
   unidentified:
     name: Blue Metal Dagger
     price: 2
@@ -107,6 +108,7 @@ system:
     - bladesLight
     - thrown
     - tribal
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

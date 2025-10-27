@@ -20,6 +20,7 @@ system:
   sources:
     - id: PZO1129
       pages: '147'
+  subType: feat
   tags:
     - Panache
 type: feat

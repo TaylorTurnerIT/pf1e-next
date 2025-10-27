@@ -26,4 +26,5 @@ system:
   sources:
     - id: PZO1110
       pages: '184'
+  subType: temp
 type: buff

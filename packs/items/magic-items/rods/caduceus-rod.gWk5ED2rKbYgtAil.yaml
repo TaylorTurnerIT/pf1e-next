@@ -127,9 +127,11 @@ system:
       Rod, breath of life, deep slumber, heroism, universal formula, creator
       must have at least 10 ranks in Craft (alchemy); <strong>Cost</strong>
       71,000 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 142000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '253'

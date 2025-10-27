@@ -56,4 +56,5 @@ system:
   weaponGroups:
     - close
     - monk
+  weaponSubtype: light
 type: weapon

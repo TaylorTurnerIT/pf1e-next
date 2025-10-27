@@ -28,6 +28,7 @@ system:
       @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{beast shape II},
       @UUID[Compendium.pf1.spells.o8ds5jtvf0hf92dw]{guidance}, creator must be
       an elf; <strong>Cost</strong> 4,750 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 8500

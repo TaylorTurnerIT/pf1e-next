@@ -65,6 +65,7 @@ system:
       @UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic Arms and
       Armor}, @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confusion};
       <strong>Price</strong> 7,675 gp</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 15
@@ -76,6 +77,7 @@ system:
     - id: PZO1115
       pages: '283'
   spellFailure: 15
+  subType: armor
   unidentified:
     name: Studded Leather Armor
     price: 25

@@ -51,12 +51,14 @@ system:
       ability to repair 3d8+15 points of damage to any robot it can touch
       (including itself) as a full-round action at will, but only once per day
       for any given robot.</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk
       - uuid: Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf
+  slot: slotless
   sources:
     - id: PZO9088
       pages: '62'

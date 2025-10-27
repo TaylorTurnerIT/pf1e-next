@@ -46,6 +46,7 @@ system:
       Most iron masks have locks; add the cost of the desired lock to the price
       of the mask. Masterwork masks also often feature frightening or demeaning
       sculpted visages.</p>
+  equipmentSubtype: lightArmor
   hardness: 10
   hp:
     base: 30

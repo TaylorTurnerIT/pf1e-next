@@ -19,9 +19,11 @@ system:
       being fully
       consumed.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, heal; <strong>Cost</strong> 400 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 800
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '263'

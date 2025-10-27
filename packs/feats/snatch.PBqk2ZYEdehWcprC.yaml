@@ -23,6 +23,7 @@ system:
       travels 1d6 x 10 feet, and takes 1d6 points of damage per 10 feet
       traveled. If the creature flings a snatched opponent while flying, the
       opponent takes this amount or falling damage, whichever is greater.</p>
+  subType: feat
   tags:
     - Monster
 type: feat

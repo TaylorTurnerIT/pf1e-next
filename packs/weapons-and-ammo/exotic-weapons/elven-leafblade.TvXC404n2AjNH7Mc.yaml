@@ -60,6 +60,7 @@ system:
   subType: exotic
   tags:
     - Elf
+  weaponSubtype: light
   weight:
     value: 3
 type: weapon

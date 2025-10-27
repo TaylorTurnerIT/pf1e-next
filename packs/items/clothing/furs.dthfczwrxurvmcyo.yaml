@@ -20,6 +20,7 @@ system:
   hp:
     base: 10
   price: 12
+  slot: slotless
   sources:
     - id: PZO1115
       pages: '185'

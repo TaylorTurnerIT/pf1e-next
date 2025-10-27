@@ -23,6 +23,7 @@ system:
   sources:
     - id: PZO1132
       pages: '133'
+  subType: feat
   tags:
     - General
 type: feat

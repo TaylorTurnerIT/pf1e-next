@@ -20,12 +20,14 @@ system:
       as leather armor with armor spikes. The vines must be watered with at
       least 1 gallon of water each day or they wither and die, turning the armor
       into normal leather armor.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 10
   price: 50
   slot: armor
   spellFailure: 10
+  subType: armor
   weight:
     value: 15
 type: equipment

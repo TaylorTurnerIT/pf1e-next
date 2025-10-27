@@ -93,6 +93,7 @@ system:
     - id: PZO9051
       pages: '62'
   spellFailure: 30
+  subType: armor
   unidentified:
     name: Ancient Four-Mirror Armor
   weight:

@@ -35,9 +35,11 @@ system:
       hours.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, anti-incorporeal shell, magic circle against evil;
       <strong>Cost</strong> 700 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 1400
+  slot: slotless
   sources:
     - id: PZO1132
       pages: 258-259

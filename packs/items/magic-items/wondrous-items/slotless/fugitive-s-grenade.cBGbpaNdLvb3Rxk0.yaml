@@ -53,6 +53,7 @@ system:
   equipmentSubtype: ''
   hands: null
   price: 750
+  slot: slotless
   sources:
     - id: PZO9050
       pages: '60'

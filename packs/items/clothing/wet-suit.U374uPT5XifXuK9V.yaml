@@ -11,7 +11,9 @@ system:
       <p>This relatively aquadynamic wet suit is designed for surface-dwellers
       exploring the deeps, with waterproof pockets to help keep important items
       dry.</p>
+  equipmentSubtype: lightArmor
   price: 8
+  slot: slotless
   sources:
     - id: PZO92102
       pages: '57'

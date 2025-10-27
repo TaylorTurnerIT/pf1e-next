@@ -25,6 +25,7 @@ system:
       checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}, creator
       must be an elf; <strong>Cost</strong> 1,250 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 2500

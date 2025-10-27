@@ -78,12 +78,14 @@ system:
       pages: 142, 146
     - id: PZO1123
       pages: '17'
+  subType: simple
   uses:
     per: single
   weaponGroups:
     - bladesLight
     - thrown
     - tribal
+  weaponSubtype: light
   weight:
     value: 1
 type: weapon

@@ -54,6 +54,7 @@ system:
       <strong>Cost</strong> 18,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, cybernetics lab</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 36000

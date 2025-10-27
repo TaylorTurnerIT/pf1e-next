@@ -51,7 +51,9 @@ system:
       helpless while the head is
       unattached.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
       Wondrous Item, detect magic, polymorph; <strong>Cost</strong> 1,375 gp</p>
+  equipmentSubtype: lightArmor
   price: 2750
+  slot: slotless
   sources:
     - id: PZO9053
       pages: '83'

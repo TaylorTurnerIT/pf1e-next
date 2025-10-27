@@ -27,6 +27,7 @@ system:
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.6kmkxepwgsbta6ui]{clairaudience/clairvoyance};
       <strong>Cost</strong> 1,250 gp</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 2500

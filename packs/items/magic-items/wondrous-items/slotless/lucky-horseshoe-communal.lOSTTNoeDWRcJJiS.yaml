@@ -37,9 +37,11 @@ system:
       required to gain the communal lucky horseshoe's benefit for the next
       day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
       Wondrous Item, divine favor, hallow; <strong>Cost</strong> 7,500 GP</p>
+  equipmentSubtype: lightArmor
   hp:
     base: 10
   price: 15000
+  slot: slotless
   sources:
     - id: PZO1132
       pages: '260'

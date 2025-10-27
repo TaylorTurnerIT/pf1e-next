@@ -15,6 +15,7 @@ system:
       that fail their checks to cast spells defensively provoke attacks of
       opportunity from you.</p><p><strong>Normal</strong>: Enemies that fail to
       cast spells defensively do not provoke attacks of opportunity.</p>
+  subType: feat
   tags:
     - Combat
     - Magic

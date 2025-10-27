@@ -19,12 +19,14 @@ system:
       <p>This armor consists of a light breastplate and shoulder guards made
       from lacquered leather plates bound together and fitted over a silk
       shirt.</p>
+  equipmentSubtype: lightArmor
   hardness: 2
   hp:
     base: 10
   price: 15
   slot: armor
   spellFailure: 5
+  subType: armor
   weight:
     value: 8
 type: equipment
