@@ -64,7 +64,7 @@
       <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
     </div>
     {{/unless}}
-    <ol class="directory-list scrollable">
+    <ol class="directory-list scrollable" data-style="{{displayStyle}}">
       {{#if loading}}
         <li class="compendium-loading flexcol">
           <i class="fa-solid fa-spinner fa-spin fa-fw" inert></i>

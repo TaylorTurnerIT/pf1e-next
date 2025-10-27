@@ -1419,6 +1419,10 @@
         "asc": "Ascending",
         "desc": "Descending",
         "relevance": "Relevance"
+      },
+      "DisplayStyle": {
+        "grid": "Grid View",
+        "list": "List View"
       }
     },
     "CompendiumBrowserTitle": "Compendium Browser: {type}",

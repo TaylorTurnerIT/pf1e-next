@@ -185,12 +185,28 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     window: {
       icon: "fa-solid fa-atlas",
       resizable: true,
+      controls: [
+        {
+          action: "changeDisplayModeGrid",
+          icon: "fa-solid fa-grip-vertical",
+          label: "PF1.CompendiumBrowser.DisplayStyle.grid",
+          visible: () => game.settings.get("pf1", "compendiumDisplayStyle") !== "grid",
+        },
+        {
+          action: "changeDisplayModeList",
+          icon: "fa-solid fa-list",
+          label: "PF1.CompendiumBrowser.DisplayStyle.list",
+          visible: () => game.settings.get("pf1", "compendiumDisplayStyle") !== "list",
+        },
+      ],
     },
     actions: {
       reloadPacks: this._onReloadPacks,
       resetFilters: this._onClearAllFilters,
       clearFilter: this._onClearFilter,
       changeSortDirection: this._onChangeSortDirection,
+      changeDisplayModeGrid: this._onChangeDisplayModeGrid,
+      changeDisplayModeList: this._onChangeDisplayModeList,
     },
   };
 
@@ -665,6 +681,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       context.loadingInfo = this._loadingInfo;
     }
 
+    context.displayStyle = game.settings.get("pf1", "compendiumDisplayStyle");
+
     return context;
   }
 
@@ -819,6 +837,26 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /* -------------------------------------------- */
 
   /**
+   * Set display mode to grid
+   */
+  static _onChangeDisplayModeGrid() {
+    game.settings.set("pf1", "compendiumDisplayStyle", "grid");
+    this.render({ window: { controls: true } });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Set display mode to list
+   */
+  static _onChangeDisplayModeList() {
+    game.settings.set("pf1", "compendiumDisplayStyle", "list");
+    this.render({ window: { controls: true } });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Flip the current sort direction.
    *
    * @protected
@@ -829,6 +867,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.sort.direction = this.sort.direction === "asc" ? "desc" : "asc";
     this.render();
   }
+
   /**
    * Clear singular filter
    *

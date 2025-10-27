@@ -728,6 +728,16 @@ export function registerSystemSettings() {
     type: Boolean,
   });
 
+  game.settings.register("pf1", "compendiumDisplayStyle", {
+    scope: "client",
+    default: "grid",
+    type: String,
+    choices: {
+      grid: "PF1.CompendiumBrowser.DisplayStyle.grid",
+      list: "PF1.CompendiumBrowser.DisplayStyle.list",
+    },
+  });
+
   // Define setting cache
   Object.defineProperty(pf1, "settings", {
     value: {
