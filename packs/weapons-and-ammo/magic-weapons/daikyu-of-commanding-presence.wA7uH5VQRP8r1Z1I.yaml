@@ -120,9 +120,12 @@ system:
     - id: PZO9053
       pages: '60'
   subType: martial
+  tags:
+    - Eastern
   unidentified:
     name: Laminated Bamboo Longbow
     price: 100
+  uses: {}
   weaponGroups:
     - bows
   weaponSubtype: ranged

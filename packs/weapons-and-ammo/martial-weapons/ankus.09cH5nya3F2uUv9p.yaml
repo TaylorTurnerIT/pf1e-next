@@ -29,6 +29,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Ankus
   description:
@@ -40,6 +41,7 @@ system:
   hardness: 5
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -51,6 +53,7 @@ system:
     - id: PZO9455
       pages: '19'
   subType: martial
+  uses: {}
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 1h

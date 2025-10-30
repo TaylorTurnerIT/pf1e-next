@@ -44,6 +44,7 @@ system:
         units: inst
       img: icons/skills/wounds/injury-pain-body-orange.webp
       name: Blood geas
+  ammo: {}
   aura:
     school: nec
   baseTypes:
@@ -83,8 +84,11 @@ system:
     - id: PZO9050
       pages: '60'
   subType: exotic
+  tags:
+    - Eastern
   unidentified:
     name: Large Tetsubo
+  uses: {}
   weaponGroups:
     - hammers
   weaponSubtype: 2h

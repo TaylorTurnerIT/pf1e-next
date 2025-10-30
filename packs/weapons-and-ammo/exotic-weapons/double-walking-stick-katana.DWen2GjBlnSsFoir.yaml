@@ -30,6 +30,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Double Walking Stick Katana
     - Quarterstaff
@@ -45,6 +46,7 @@ system:
   held: 2h
   hp:
     base: 10
+  masterwork: false
   material:
     base:
       value: steel
@@ -52,7 +54,12 @@ system:
   sources:
     - id: PZO1123
       pages: '20'
+    - id: PZO1118
+      pages: '131'
   subType: exotic
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - bladesHeavy
     - double

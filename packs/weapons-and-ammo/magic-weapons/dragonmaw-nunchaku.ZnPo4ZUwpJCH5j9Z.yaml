@@ -95,6 +95,7 @@ system:
           maxFormula: '1'
           per: day
           value: 1
+  ammo: {}
   aura:
     school: evo
   baseTypes:
@@ -143,9 +144,12 @@ system:
     - id: PZO9053
       pages: '60'
   subType: exotic
+  tags:
+    - Eastern
   unidentified:
     name: Decorated Nunchaku with Dragon Motif
     price: 2
+  uses: {}
   weaponGroups:
     - flails
     - monk

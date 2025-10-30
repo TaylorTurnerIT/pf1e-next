@@ -29,6 +29,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Tonfa
   description:
@@ -39,6 +40,7 @@ system:
   hardness: 10
   hp:
     base: 2
+  masterwork: false
   material:
     base:
       value: steel
@@ -48,9 +50,14 @@ system:
     fin: true
     mnk: true
   sources:
+    - id: PZO1118
+      pages: '130'
     - id: PZO1123
       pages: '18'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - close
     - monk

@@ -57,6 +57,7 @@ system:
           maxFormula: '1'
           per: day
           value: 1
+  ammo: {}
   aura:
     school: nec
   baseTypes:
@@ -102,8 +103,11 @@ system:
     - id: PZO9054
       pages: '61'
   subType: exotic
+  tags:
+    - Eastern
   unidentified:
     name: Adorned Sai with Grinning Skulls
+  uses: {}
   weaponGroups:
     - monk
   weaponSubtype: light

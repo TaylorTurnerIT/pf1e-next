@@ -30,6 +30,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Longsword
   description:
@@ -37,6 +38,7 @@ system:
   hardness: 10
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -47,6 +49,9 @@ system:
     - id: PZO1123
       pages: '18'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 1h

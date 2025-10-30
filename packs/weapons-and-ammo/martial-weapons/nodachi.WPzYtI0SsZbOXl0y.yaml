@@ -31,6 +31,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Nodachi
   description:
@@ -44,6 +45,7 @@ system:
   held: 2h
   hp:
     base: 10
+  masterwork: false
   material:
     base:
       value: steel
@@ -53,7 +55,12 @@ system:
   sources:
     - id: PZO1123
       pages: '19'
+    - id: PZO1118
+      pages: '133'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - bladesHeavy
     - polearms

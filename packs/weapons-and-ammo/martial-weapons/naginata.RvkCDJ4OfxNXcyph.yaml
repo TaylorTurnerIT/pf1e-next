@@ -30,6 +30,7 @@ system:
       range:
         units: reach
         value: '0'
+  ammo: {}
   baseTypes:
     - Naginata
   description:
@@ -42,6 +43,7 @@ system:
   held: 2h
   hp:
     base: 10
+  masterwork: false
   material:
     base:
       value: steel
@@ -49,9 +51,14 @@ system:
   properties:
     rch: true
   sources:
+    - id: PZO1118
+      pages: '133'
     - id: PZO1123
       pages: '19'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - polearms
   weaponSubtype: 2h

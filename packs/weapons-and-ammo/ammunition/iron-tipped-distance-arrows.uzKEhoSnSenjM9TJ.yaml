@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.350'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
-name: Distance Arrow (Iron-tipped)
+name: Iron-tipped distance arrows
 system:
   description:
     unidentified: >-
@@ -26,6 +26,8 @@ system:
     - id: PZO1118
       pages: '130'
   subType: ammo
+  tags:
+    - Eastern
   unidentified:
     price: 0.05
   weight:

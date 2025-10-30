@@ -31,6 +31,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+  ammo: {}
   baseTypes:
     - Shuriken
   description:
@@ -43,6 +44,7 @@ system:
   hardness: 10
   hp:
     base: 1
+  masterwork: false
   material:
     base:
       value: steel
@@ -55,7 +57,11 @@ system:
       pages: 143, 148
     - id: PZO9452
       pages: '33'
+    - id: PZO1123
+      pages: '21'
   subType: exotic
+  tags:
+    - Eastern
   unidentified:
     price: 0.2
   uses:

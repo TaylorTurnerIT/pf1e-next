@@ -66,6 +66,7 @@ system:
           maxFormula: '3'
           per: day
           value: 3
+  ammo: {}
   aura:
     school: evo
   baseTypes:
@@ -106,8 +107,11 @@ system:
     - id: PZO9054
       pages: '60'
   subType: martial
+  tags:
+    - Eastern
   unidentified:
     name: Exquisite Nodachi
+  uses: {}
   weaponGroups:
     - bladesHeavy
     - polearms

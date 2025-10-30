@@ -51,6 +51,7 @@ system:
   hardness: 5
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: wood
@@ -61,6 +62,9 @@ system:
     - id: PZO9452
       pages: '0'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - bows
   weaponSubtype: ranged

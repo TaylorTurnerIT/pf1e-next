@@ -29,6 +29,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+  ammo: {}
   baseTypes:
     - Rope Dart
   description:
@@ -41,6 +42,7 @@ system:
   hardness: 5
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -52,7 +54,13 @@ system:
   sources:
     - id: PZO9452
       pages: '33'
+    - id: PZO1123
+      pages: '21'
+    - id: PZO1118
+      pages: '133'
   subType: exotic
+  tags:
+    - Eastern
   uses:
     per: single
   weaponGroups:

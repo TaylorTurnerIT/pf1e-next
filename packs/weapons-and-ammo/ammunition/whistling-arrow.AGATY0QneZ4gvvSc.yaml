@@ -23,7 +23,13 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
+    - id: PZO9410
+      pages: '2'
+    - id: PZO1118
+      pages: '130'
   subType: ammo
+  tags:
+    - Eastern
   unidentified:
     price: 0.1
   weight:

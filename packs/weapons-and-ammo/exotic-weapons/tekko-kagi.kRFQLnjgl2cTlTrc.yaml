@@ -29,6 +29,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Tekko-Kagi
   description:
@@ -43,6 +44,7 @@ system:
   hardness: 10
   hp:
     base: 2
+  masterwork: false
   material:
     base:
       value: steel
@@ -54,7 +56,12 @@ system:
   sources:
     - id: PZO1123
       pages: '20'
+    - id: PZO1118
+      pages: '134'
   subType: exotic
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - close
   weaponSubtype: light

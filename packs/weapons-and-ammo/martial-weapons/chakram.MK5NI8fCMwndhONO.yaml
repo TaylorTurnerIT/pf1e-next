@@ -57,6 +57,7 @@ system:
         type: ref
       uses:
         autoDeductChargesCost: '0'
+  ammo: {}
   baseTypes:
     - Chakram
   description:
@@ -70,6 +71,7 @@ system:
   hardness: 5
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -78,6 +80,8 @@ system:
     - id: PZO9452
       pages: '0'
   subType: martial
+  tags:
+    - Eastern
   uses:
     per: single
   weaponGroups:

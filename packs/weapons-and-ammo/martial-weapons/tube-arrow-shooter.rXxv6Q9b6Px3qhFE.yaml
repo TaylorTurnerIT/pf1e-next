@@ -45,6 +45,7 @@ system:
   hardness: 5
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -52,7 +53,14 @@ system:
   sources:
     - id: PZO9452
       pages: '0'
+    - id: PZO1123
+      pages: '19'
+    - id: PZO1118
+      pages: '134'
   subType: martial
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - crossbows
   weaponSubtype: ranged

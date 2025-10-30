@@ -30,6 +30,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Collapsible Kumade
   description:
@@ -45,6 +46,7 @@ system:
   held: 2h
   hp:
     base: 10
+  masterwork: false
   material:
     base:
       value: steel
@@ -55,6 +57,9 @@ system:
     - id: PZO9455
       pages: '19'
   subType: simple
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - axes
   weaponSubtype: 2h

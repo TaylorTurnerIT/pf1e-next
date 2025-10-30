@@ -54,6 +54,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+  ammo: {}
   baseTypes:
     - Kunai
   description:
@@ -66,6 +67,7 @@ system:
   hardness: 10
   hp:
     base: 2
+  masterwork: false
   material:
     base:
       value: steel
@@ -76,6 +78,8 @@ system:
     - id: PZO9452
       pages: '18'
   subType: simple
+  tags:
+    - Eastern
   uses:
     per: single
   weaponGroups:

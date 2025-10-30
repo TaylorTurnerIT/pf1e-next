@@ -30,6 +30,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Nine-Section Whip
   description:
@@ -42,6 +43,7 @@ system:
   hardness: 10
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -54,7 +56,12 @@ system:
   sources:
     - id: PZO1123
       pages: '20'
+    - id: PZO1118
+      pages: '133'
   subType: exotic
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - flails
     - monk

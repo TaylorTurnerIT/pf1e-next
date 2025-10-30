@@ -52,6 +52,7 @@ system:
         dc: '15'
         description: Reflex prevent burning condition
         type: ref
+  ammo: {}
   aura:
     custom: true
     school: evocation [fire]
@@ -86,9 +87,12 @@ system:
     - id: PZO9050
       pages: '60'
   subType: simple
+  tags:
+    - Eastern
   unidentified:
     name: Shuriken with Vulcano Image
     price: 1
+  uses: {}
   weaponGroups:
     - monk
     - thrown

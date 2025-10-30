@@ -73,6 +73,7 @@ system:
         dc: 10 + 4[Spell Level] + 2[Spellcasting Ability]
         description: Fortitude partial or Reflex negates (object); see text
         type: fort
+  ammo: {}
   aura:
     school: evo
   baseTypes:
@@ -112,13 +113,17 @@ system:
   price: 28415
   properties:
     rch: true
+  size: fine
   sources:
     - id: PZO9052
       pages: '61'
   subType: martial
+  tags:
+    - Eastern
   unidentified:
     name: Naginata
     price: 35
+  uses: {}
   weaponGroups:
     - polearms
   weaponSubtype: 2h

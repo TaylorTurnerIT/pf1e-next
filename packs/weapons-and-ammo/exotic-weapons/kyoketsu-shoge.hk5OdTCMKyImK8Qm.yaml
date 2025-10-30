@@ -30,6 +30,7 @@ system:
       range:
         units: reach
         value: '20'
+  ammo: {}
   baseTypes:
     - Kyoketsu Shoge
   description:
@@ -45,6 +46,7 @@ system:
   held: 2h
   hp:
     base: 10
+  masterwork: false
   material:
     base:
       value: steel
@@ -57,7 +59,12 @@ system:
   sources:
     - id: PZO1123
       pages: '21'
+    - id: PZO1118
+      pages: '132'
   subType: exotic
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - flails
     - monk

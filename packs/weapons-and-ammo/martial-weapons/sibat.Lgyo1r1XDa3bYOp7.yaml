@@ -56,6 +56,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+  ammo: {}
   baseTypes:
     - Sibat
   description:
@@ -66,6 +67,7 @@ system:
   hardness: 10
   hp:
     base: 5
+  masterwork: false
   material:
     base:
       value: steel
@@ -75,7 +77,13 @@ system:
   sources:
     - id: PZO9452
       pages: '0'
+    - id: PZO1118
+      pages: '134'
+    - id: PZO1123
+      pages: '18'
   subType: martial
+  tags:
+    - Eastern
   uses:
     per: single
   weaponGroups:

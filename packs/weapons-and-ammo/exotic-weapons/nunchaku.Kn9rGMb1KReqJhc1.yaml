@@ -29,6 +29,7 @@ system:
       range:
         units: melee
         value: '0'
+  ammo: {}
   baseTypes:
     - Nunchaku
   description:
@@ -38,6 +39,7 @@ system:
   hardness: 10
   hp:
     base: 2
+  masterwork: false
   material:
     base:
       value: steel
@@ -52,6 +54,9 @@ system:
     - id: PZO1123
       pages: '20'
   subType: exotic
+  tags:
+    - Eastern
+  uses: {}
   weaponGroups:
     - flails
     - monk
