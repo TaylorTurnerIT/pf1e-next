@@ -23,7 +23,15 @@ system:
     base: 5
   price: 3
   slot: armor
+  sources:
+    - id: PZO1123
+      pages: '9'
+    - id: PZO1118
+      pages: '128'
   subType: armor
+  tags:
+    - Eastern
+  uses: {}
   weight:
     value: 1
 type: equipment

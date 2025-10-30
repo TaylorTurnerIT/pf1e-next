@@ -98,12 +98,15 @@ system:
       pages: '60'
   spellFailure: 35
   subType: armor
+  tags:
+    - Eastern
   unidentified:
     name: O-Yoroi
     price: 1700
   uses:
     maxFormula: '15'
     per: charges
+    pricePerUse: null
     value: 0
   weight:
     value: 45

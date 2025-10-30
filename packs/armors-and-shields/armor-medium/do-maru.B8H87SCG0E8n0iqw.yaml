@@ -35,6 +35,9 @@ system:
       pages: '128'
   spellFailure: 25
   subType: armor
+  tags:
+    - Eastern
+  uses: {}
   weight:
     value: 30
 type: equipment

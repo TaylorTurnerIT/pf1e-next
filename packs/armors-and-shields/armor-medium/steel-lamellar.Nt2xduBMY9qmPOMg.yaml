@@ -30,8 +30,16 @@ system:
     base: 30
   price: 150
   slot: armor
+  sources:
+    - id: PZO1118
+      pages: '128'
+    - id: PZO1123
+      pages: '9'
   spellFailure: 25
   subType: armor
+  tags:
+    - Eastern
+  uses: {}
   weight:
     value: 35
 type: equipment

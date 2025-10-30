@@ -71,6 +71,8 @@ system:
       pages: '60'
   spellFailure: 25
   subType: armor
+  tags:
+    - Eastern
   unidentified:
     name: Do-Maru
     price: 200
