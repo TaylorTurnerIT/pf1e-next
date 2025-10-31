@@ -657,7 +657,7 @@ export class ItemSpellPF extends ItemPF {
         hardness: 0,
         hp: { value: 1, max: 1 },
         actions: origData.system.actions,
-        sources: origData.system.sources,
+        sources: origData.system.sources ?? [],
       },
     };
 
@@ -790,9 +790,9 @@ export class ItemSpellPF extends ItemPF {
     /** @type {ItemSpellPF} */
     const spell = new Item.implementation(origData);
     spell.reset();
+    const embedUuid = origData.uuid ?? origData._stats?.compendiumSource ?? itemData._stats?.compendiumSource;
     // TODO: Make range and duration appear as inline rolls that scale on item CL?
-    const desc = await spell.getDescription({ charcard: false, header: true, body: true, rollData });
-    itemData.system.description.value = this._replaceConsumableConversionString(desc, rollData);
+    itemData.system.description.value = `<p>@Embed[${embedUuid} header=true cite=false caption=false]</p>`;
 
     // Create and return synthetic item data
     return new ItemPF(foundry.utils.expandObject(itemData)).toObject();

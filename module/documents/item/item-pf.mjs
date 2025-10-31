@@ -2786,12 +2786,13 @@ export class ItemPF extends ItemBasePF {
       links = options.links,
       rolls = options.rolls,
       embeds = options.embeds,
+      header = config.header ?? false,
     } = config;
 
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header: false, identified: !this.showUnidentifiedData });
+    const content = await this.getDescription({ header, identified: !this.showUnidentifiedData });
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
 
     return template.content;
