@@ -2332,12 +2332,16 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     if (source.activation) {
       if (source.activation.cost === 1) delete source.activation.cost;
+      if (source.activation.cost === null) delete source.activation.cost;
       if (source.activation.unchained) {
         if (source.activation.unchained.cost === 1) delete source.activation.cost;
+        if (source.activation.unchained.cost === null) delete source.activation.unchained.cost;
         if (foundry.utils.isEmpty(source.activation.unchained)) delete source.activation.unchained;
       }
       if (foundry.utils.isEmpty(source.activation)) delete source.activation;
     }
+
+    if (!source.maneuverType) delete source.maneuverType;
 
     if (source.enh) {
       if (source.enh.value === null) delete source.enh.value;
@@ -2487,6 +2491,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!source.splash) delete source.splash;
     if (!source.touch) delete source.touch;
     if (!source.nonlethal) delete source.nonlethal;
+
+    if (source.alwaysUsable === false) delete source.alwaysUsable;
 
     if (foundry.utils.isEmpty(source.flags)) delete source.flags;
   }

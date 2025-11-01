@@ -22,8 +22,6 @@ export class WeaponModel extends PhysicalItemModel {
       ...pf1.models.item.factory.resource(),
     };
 
-    schema.uses.fields.pricePerUse = new fields.NumberField({ ...optional, min: 0 });
-
     return schema;
   }
 

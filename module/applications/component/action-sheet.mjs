@@ -240,10 +240,11 @@ export class ItemActionSheet extends FormApplication {
     if (context.canUseAmmo) {
       context.choices.ammoTypes = {
         none: game.i18n.localize("PF1.None"),
-        "": game.i18n.format("PF1.InheritAs", { inherited: pf1.config.ammoTypes[context.inheritedAmmoType] }),
+        "": game.i18n.format("PF1.InheritAs", {
+          inherited: pf1.config.ammoTypes[context.inheritedAmmoType] || game.i18n.localize("PF1.None"),
+        }),
         ...pf1.config.ammoTypes,
       };
-      if (!context.inheritedAmmoType) delete context.choices.ammoTypes[""];
     }
 
     // Add distance units

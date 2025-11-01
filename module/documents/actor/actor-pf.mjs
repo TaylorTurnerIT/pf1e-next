@@ -826,7 +826,7 @@ export class ActorPF extends ActorBasePF {
         for (const spell of bookInfo.level[spellLevel]?.spells ?? []) {
           const { preparation, atWill, domain } = spell.system;
           if (atWill) continue;
-          if (preparation.value <= 0) continue;
+          if (preparation?.value <= 0) continue;
 
           const slotCost = spell.slotCost;
           if (domain && domainRemaining > 0) domainRemaining -= slotCost;

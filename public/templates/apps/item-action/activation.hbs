@@ -3,11 +3,11 @@
   <label>{{localize "PF1.ActivationTime"}}</label>
   <div class="form-fields">
     <input name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.cost"
-    {{#if costlessActivation}}
+      {{#if costlessActivation}}
       type="hidden" data-dtype="Number" value="1"
-    {{else}}
+      {{else}}
       type="number" placeholder="1" min="1" step="1" value="{{@root.activation.cost}}"
-    {{/if}}>
+      {{/if}}>
     <select name="activation{{#if unchainedActionEconomy}}.unchained{{/if}}.type">
       {{selectOptions @root.choices.abilityActivationTypes selected=@root.action.activation.type}}
     </select>
