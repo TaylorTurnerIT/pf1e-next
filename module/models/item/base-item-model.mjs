@@ -350,16 +350,16 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this.links.supplements ??= [];
     this.classSkills ??= new Set();
 
-    this.tags ??= [];
+    this.tags ??= new Set();
     this.sources ??= [];
     this.contextNotes ??= [];
     this.scriptCalls ??= [];
     this.changes ??= [];
-    this.languages ??= [];
-    this.weaponProf ??= [];
-    this.armorProf ??= [];
-    this.creatureTypes ??= [];
-    this.creatureSubtypes ??= [];
+    this.languages ??= new Set();
+    this.weaponProf ??= new Set();
+    this.armorProf ??= new Set();
+    this.creatureTypes ??= new Set();
+    this.creatureSubtypes ??= new Set();
 
     this.changeFlags ??= new Set();
   }

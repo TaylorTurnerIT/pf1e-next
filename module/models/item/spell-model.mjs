@@ -187,6 +187,8 @@ export class SpellModel extends ActionItemModel {
     this.sr ??= true;
     this.domain ??= false;
 
+    this.preparation ??= {};
+
     this.subschool ??= new Set();
     this.descriptors ??= new Set();
   }

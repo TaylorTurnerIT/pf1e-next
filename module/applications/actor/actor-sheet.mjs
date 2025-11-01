@@ -4287,9 +4287,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const book = spellbookSections[bookId];
       const spellbookSpells = spells.filter((obj) => obj.spellbook === bookId);
       book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
-      book.prepared = spellbookSpells.filter(
-        (obj) => obj.preparation.mode === "prepared" && obj.preparation.prepared
-      ).length;
       book.rollData = context.rollData.spells[bookId];
       book.classId = spellbook.class;
       book.class = context.rollData.classes[spellbook.class];
