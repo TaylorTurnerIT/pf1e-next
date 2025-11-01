@@ -123,7 +123,6 @@ system:
   unidentified:
     name: Naginata
     price: 35
-  uses: {}
   weaponGroups:
     - polearms
   weaponSubtype: 2h

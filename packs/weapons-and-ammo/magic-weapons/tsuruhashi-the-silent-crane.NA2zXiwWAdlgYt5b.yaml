@@ -107,7 +107,6 @@ system:
     - Eastern
   unidentified:
     name: Adorned Sai with Grinning Skulls
-  uses: {}
   weaponGroups:
     - monk
   weaponSubtype: light

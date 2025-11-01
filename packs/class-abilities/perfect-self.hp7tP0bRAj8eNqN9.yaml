@@ -13,7 +13,6 @@ system:
         unchained:
           cost: 10
           type: minute
-      alwaysUsable: false
       ammo:
         type: none
       duration:

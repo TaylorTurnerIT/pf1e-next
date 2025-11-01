@@ -37,7 +37,6 @@ system:
       pages: '128'
   spellFailure: 40
   subType: armor
-  uses: {}
   weight:
     value: 45
 type: equipment

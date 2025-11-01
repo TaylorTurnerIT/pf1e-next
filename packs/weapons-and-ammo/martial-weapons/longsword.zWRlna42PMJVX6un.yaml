@@ -51,7 +51,6 @@ system:
   subType: martial
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 1h

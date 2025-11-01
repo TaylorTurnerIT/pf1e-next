@@ -86,7 +86,6 @@ system:
   subType: exotic
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - double
     - flails

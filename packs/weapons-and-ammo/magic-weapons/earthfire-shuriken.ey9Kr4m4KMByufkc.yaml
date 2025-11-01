@@ -92,7 +92,6 @@ system:
   unidentified:
     name: Shuriken with Vulcano Image
     price: 1
-  uses: {}
   weaponGroups:
     - monk
     - thrown

@@ -165,7 +165,6 @@ system:
   uses:
     maxFormula: '9'
     per: charges
-    pricePerUse: null
     value: 9
   weaponGroups:
     - bladesHeavy

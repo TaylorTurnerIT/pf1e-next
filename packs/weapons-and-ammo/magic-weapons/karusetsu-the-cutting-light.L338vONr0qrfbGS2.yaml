@@ -111,7 +111,6 @@ system:
     - Eastern
   unidentified:
     name: Exquisite Nodachi
-  uses: {}
   weaponGroups:
     - bladesHeavy
     - polearms

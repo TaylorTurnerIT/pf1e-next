@@ -39,7 +39,6 @@ system:
   subType: armor
   tags:
     - Eastern
-  uses: {}
   weight:
     value: 50
 type: equipment

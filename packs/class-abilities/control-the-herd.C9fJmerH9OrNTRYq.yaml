@@ -9,12 +9,9 @@ system:
   actions:
     - _id: 8J0drOPL0bqIkZsU
       activation:
-        cost: null
         type: move
         unchained:
-          cost: null
           type: action
-      alwaysUsable: false
       ammo:
         type: none
       duration:
@@ -25,12 +22,10 @@ system:
         value: up to [[@class.level]] animals
     - _id: I8THbbiPRGY9JQcS
       activation:
-        cost: null
         type: full
         unchained:
           cost: 3
           type: action
-      alwaysUsable: false
       ammo:
         type: none
       duration:

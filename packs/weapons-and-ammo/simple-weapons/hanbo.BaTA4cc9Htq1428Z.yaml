@@ -54,7 +54,6 @@ system:
   subType: simple
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - hammers
     - monk

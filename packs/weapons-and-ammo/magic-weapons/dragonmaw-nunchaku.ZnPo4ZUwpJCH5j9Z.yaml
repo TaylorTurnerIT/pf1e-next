@@ -149,7 +149,6 @@ system:
   unidentified:
     name: Decorated Nunchaku with Dragon Motif
     price: 2
-  uses: {}
   weaponGroups:
     - flails
     - monk

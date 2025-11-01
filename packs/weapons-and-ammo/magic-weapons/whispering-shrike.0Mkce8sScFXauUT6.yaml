@@ -110,7 +110,6 @@ system:
     - Eastern
   unidentified:
     name: Beautiful Wakizashi
-  uses: {}
   weaponGroups:
     - bladesLight
   weaponSubtype: light

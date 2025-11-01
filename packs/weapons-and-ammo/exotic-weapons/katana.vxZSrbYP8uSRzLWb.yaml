@@ -60,7 +60,6 @@ system:
   subType: exotic
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 1h

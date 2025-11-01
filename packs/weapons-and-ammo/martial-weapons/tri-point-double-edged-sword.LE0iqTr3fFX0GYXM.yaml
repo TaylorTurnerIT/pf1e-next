@@ -59,7 +59,6 @@ system:
   subType: martial
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - monk
   weaponSubtype: 2h

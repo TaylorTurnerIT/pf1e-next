@@ -125,7 +125,6 @@ system:
   unidentified:
     name: Laminated Bamboo Longbow
     price: 100
-  uses: {}
   weaponGroups:
     - bows
   weaponSubtype: ranged

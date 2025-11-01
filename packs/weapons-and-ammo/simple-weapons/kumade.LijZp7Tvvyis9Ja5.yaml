@@ -57,7 +57,6 @@ system:
   subType: simple
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - axes
   weaponSubtype: 2h

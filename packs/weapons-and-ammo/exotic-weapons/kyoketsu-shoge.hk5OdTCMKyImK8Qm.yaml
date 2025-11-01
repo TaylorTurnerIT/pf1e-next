@@ -64,7 +64,6 @@ system:
   subType: exotic
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - flails
     - monk

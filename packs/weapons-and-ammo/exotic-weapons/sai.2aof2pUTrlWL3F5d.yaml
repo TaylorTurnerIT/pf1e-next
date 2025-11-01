@@ -63,7 +63,6 @@ system:
   subType: exotic
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - monk
   weaponSubtype: light

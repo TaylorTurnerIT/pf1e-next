@@ -65,7 +65,6 @@ system:
   subType: martial
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - bladesLight
     - monk

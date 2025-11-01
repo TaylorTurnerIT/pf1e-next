@@ -9,12 +9,9 @@ system:
   actions:
     - _id: jafzi4n3b7qdca3l
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
-      alwaysUsable: false
       ammo:
         type: none
       name: Use

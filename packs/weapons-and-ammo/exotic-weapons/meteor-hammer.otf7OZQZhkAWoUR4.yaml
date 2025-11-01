@@ -67,7 +67,6 @@ system:
   subType: exotic
   tags:
     - Eastern
-  uses: {}
   weaponGroups:
     - flails
   weaponSubtype: 2h

@@ -130,7 +130,6 @@ system:
     - Eastern
   unidentified:
     name: Sansetsukon
-  uses: {}
   weaponGroups:
     - flails
     - monk
