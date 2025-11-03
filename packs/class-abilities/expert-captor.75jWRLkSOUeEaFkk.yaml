@@ -18,7 +18,11 @@ system:
       his combat maneuver check to do so. When determining the DC to escape
       bonds secured by the cavalier, the cavalier’s Combat Maneuver Bonus
       increases by 1/2 his cavalier level.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Penitent
 type: feat

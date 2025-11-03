@@ -9,9 +9,14 @@ system:
   actions:
     - _id: jafzi4n3b7qdca3l
       activation:
+        cost: null
         type: free
         unchained:
+          cost: null
           type: free
+      alwaysUsable: false
+      ammo:
+        type: none
       name: Use
   associations:
     classes:
@@ -23,7 +28,15 @@ system:
       that deals lethal damage and would bring the creature’s hit points below
       0, the cavalier can, as a free action, change the type of damage dealt to
       nonlethal damage. The cavalier can use this ability once per round.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Penitent
+  uses:
+    maxFormula: '1'
+    per: round
+    value: 1
 type: feat
