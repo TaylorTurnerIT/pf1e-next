@@ -9,13 +9,14 @@ system:
   associations:
     classes:
       - Monk
+      - Monk (Unchained)
   contextNotes:
     - target: allSavingThrows
       text: +[[2]] Bonus on saving throws against enchantment spells and effects
   description:
     value: >-
-      <p>A monk of 3rd level or higher gains a +2 bonus on <em>saving
-      throws</em> against <em>enchantment</em> spells and effects.</p>
+      <p>The monk gains a +2 bonus on <em>saving throws</em> against
+      <em>enchantment</em> spells and effects.</p>
   sources:
     - id: PZO1110
       pages: '59'

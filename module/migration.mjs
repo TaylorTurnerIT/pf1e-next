@@ -26,6 +26,8 @@ export const moved = /** @type {const} */ ({
   "Compendium.pf1.class-abilities.Item.AmsnoKelAxLttUbj": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
   // Trap Sense (V11)
   "Compendium.pf1.class-abilities.Item.KbhRBQE5ZyYedJo6": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
+  // Still Mind (V12)
+  "Compendium.pf1.class-abilities.Item.TTn7hey3SfqaTsLr": "Compendium.pf1.class-abilities.Item.8VUae7CIgCidvSfg",
 });
 
 export const compendiumRenames = /** @type {const}*/ ({

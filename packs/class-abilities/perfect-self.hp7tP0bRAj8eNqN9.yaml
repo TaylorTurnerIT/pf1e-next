@@ -3,12 +3,31 @@ _key: '!items!hp7tP0bRAj8eNqN9'
 _stats:
   coreVersion: '13.350'
 img: systems/pf1/icons/skills/violet_03.jpg
-name: Perfect Self (UC)
+name: Perfect Self
 system:
+  actions:
+    - _id: Qqrpo4gzfpFUSmVR
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      name: Regain Ki
+      range:
+        units: personal
   associations:
     classes:
       - Monk (Unchained)
+  creatureTypes:
+    - outsider
   description:
+    instructions: <p>Remove Humanoid creature Type from race.</p>
     value: >-
       <p>At 20th level, a monk becomes a magical creature. He is forevermore
       treated as an outsider rather than a humanoid (or whatever his original
@@ -21,8 +40,15 @@ system:
       During this time, the monk can take no actions, but he does regain ki at
       the rate of 1 point per 10 minutes spent at calm. He cannot use this
       ability to gain an amount of ki in excess of his maximum.</p>
+  dr:
+    - formula: '10'
+      types:
+        - chaotic
   sources:
     - id: PZO1131
       pages: '19'
   subType: classFeat
+  uses:
+    autoDeductChargesCost: '-1'
+    source: kiPool
 type: feat
