@@ -1750,6 +1750,7 @@
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
       "InvalidContentLinkDrop": "Could not create content link from drop data.",
+      "InvalidTextDrop": "No valid content in drop data.",
       "NoGiftTargets": "No valid targets to give something to.",
       "InsufficientCharges": "There's insufficient charges left in {name}",
       "InsufficientPreparation": "{name} has not been prepared or is not known.",

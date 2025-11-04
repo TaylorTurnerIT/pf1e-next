@@ -2271,7 +2271,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    */
   async _onItemDrop(event, srcDoc, dropData) {
     const item = this.item;
-    if (event.currentTarget.matches("div.uses-source")) {
+
+    // Link charges
+    if (event.target.closest(".uses-source")) {
       // If the dropped item isn't on the same actor, abort
       if (!srcDoc || srcDoc.actor !== item.actor) return;
       if (srcDoc.system.tag === item.system.tag) return; // Same item
@@ -2286,8 +2288,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
       // Add as resource parent
       await item.update({ "system.uses.source": srcDoc.system.tag });
-    } else {
-      // Add drop handler to link tabs
+    }
+    // Links handler
+    else {
       const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
       if (linksTab) this._onLinksDrop(event, dropData);
     }
@@ -2306,8 +2309,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
     const { type, uuid } = dropData;
 
-    // Droped into a text box or textarea
-    if (event.target.matches("textarea,input[type='text']") && !event.currentTarget.matches(".uses-source")) {
+    // Dropped into a text box or textarea
+    // Special case for charge link field
+    if (event.target.matches("textarea,input[type='text']") && event.target.name !== "system.uses.source") {
       return this._onTextDrop(event, dropData);
     }
 
@@ -2468,18 +2472,33 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   async _onTextDrop(event, dropData) {
     if (!dropData) return;
 
-    const elem = event.currentTarget;
+    const elem = event.target;
     if (elem.disabled || elem.readOnly) return;
 
     event.preventDefault();
     event.stopPropagation();
 
-    const link = await CONFIG.ux.TextEditor.getContentLink(dropData, { relativeTo: this.actor });
-    if (!link) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
+    let text;
 
-    // Insert link
+    // Assume plain text if drop data is empty or misses some required common data
+    if (foundry.utils.isEmpty(dropData) || !dropData.type || !dropData.uuid) {
+      text = event.dataTransfer.getData("text");
+      if (!text) return void ui.notifications.warn("PF1.Error.InvalidTextDrop", { localize: true });
+    } else {
+      text = await CONFIG.ux.TextEditor.getContentLink(dropData, { relativeTo: this.actor });
+      if (!text) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
+    }
+
+    // Insert text
     // TODO: Replace painted text if any
-    elem.value = elem.value ? elem.value + "\n" + link : link;
+    // TODO: Insert at cursor position
+    if (elem instanceof HTMLTextAreaElement) {
+      elem.value = elem.value ? elem.value + "\n" + text : text;
+    }
+    // Regular input
+    else {
+      elem.value = elem.value + text;
+    }
 
     return this._onSubmit(event); // Save
   }
