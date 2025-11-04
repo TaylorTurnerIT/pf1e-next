@@ -76,6 +76,7 @@
       </div>
 
       {{!-- Slot --}}
+      {{#if slots}}
       <div class="form-group">
         <label>{{localize "PF1.Slot"}}</label>
         <div class="form-fields">
@@ -84,6 +85,7 @@
           </select>
         </div>
       </div>
+      {{/if}}
 
       {{!-- Equipment Size --}}
       {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}

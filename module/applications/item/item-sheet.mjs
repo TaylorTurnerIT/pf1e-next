@@ -1014,16 +1014,18 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const pIdentDesc = context.showIdentified
       ? await this.item
           .getDescription({ rollData, header: false, footer: false, body: true, isolated })
-          .then((desc) => (desc ? CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions) : Promise.resolve()))
-          .then((html) => (context.descriptionHTML.identified = html || noDesc))
+          .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
+          .then((html) => {
+            context.descriptionHTML.identified = html || noDesc;
+          })
       : null;
 
     const unidentDesc = system.description?.unidentified;
 
     const pUnidentDesc = unidentDesc
-      ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions).then(
-          (html) => (context.descriptionHTML.unidentified = html || noDesc)
-        )
+      ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions).then((html) => {
+          context.descriptionHTML.unidentified = html || noDesc;
+        })
       : null;
 
     // Instructions

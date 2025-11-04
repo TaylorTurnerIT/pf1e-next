@@ -160,7 +160,14 @@ export class ItemAttackPF extends ItemPF {
         })
       : "";
 
-    const bodyContent = body ? this.system.description.value : "";
+    let bodyContent = "";
+    if (body) {
+      bodyContent = this.system.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+    }
 
     return headerContent + bodyContent;
   }

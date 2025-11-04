@@ -342,6 +342,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   prepareBaseData() {
     // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
     this.description ??= {};
+    this.description.value ??= "";
+    this.description.instructions ??= "";
+    this.description.summary ??= "";
     this.flags ??= {};
     this.links ??= {};
     this.links.children ??= [];

@@ -123,8 +123,6 @@ export class PhysicalItemModel extends ActionItemModel {
     this.hp.max ??= this.hp.base;
     this.hp.value ??= this.hp.max;
 
-    this.description ??= {};
-    this.description.value ??= "";
     this.description.unidentified ??= "";
 
     this.broken ??= false;

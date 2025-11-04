@@ -681,8 +681,8 @@ export class ItemPF extends ItemBasePF {
     identified = false,
   } = {}) {
     if (body) {
-      if (identified) return this._source.system.description?.value || "";
-      return this.system.description?.value || "";
+      if (identified) return this._source.system.description?.value;
+      return this.system.description?.value;
     }
     return "";
   }

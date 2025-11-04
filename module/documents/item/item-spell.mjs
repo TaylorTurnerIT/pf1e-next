@@ -869,8 +869,11 @@ export class ItemSpellPF extends ItemPF {
   } = {}) {
     let bodyContent = "";
     if (body) {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
-      bodyContent = this.system.description.value || noDesc;
+      bodyContent = this.system.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
     }
 
     let headerContent = "";
