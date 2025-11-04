@@ -2150,6 +2150,7 @@ export class ItemPF extends ItemBasePF {
       // Use slow matching method to ensure old style links aren't ignored
       const ti = await fromUuid(link.uuid, { relative: this.actor });
 
+      // Duplicate
       if (ti === item) {
         if (type === "supplements" && options.interactive) {
           const templateData = {

@@ -42,7 +42,7 @@
 
         {{#each ../fields}}
         <td class="extra-field">
-          <input type="text" data-dtype="{{type}}" value="{{lookup .. @key}}" name="system.links.{{../id}}.{{../index}}.{{@key}}">
+          <input type="text" data-dtype="{{type}}" value="{{lookup .. @key}}" name="system.links.{{../../id}}.{{../index}}.{{@key}}">
         </td>
         {{/each}}
 
