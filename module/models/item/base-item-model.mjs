@@ -35,7 +35,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
       // Changes tab
       changes: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemChange), { required: false }),
-      // TODO: Convert to SetField once all items are models
       changeFlags: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
       contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
         required: false,
@@ -53,10 +52,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
       // ER/DR
       ...pf1.models.item.factory.resistances(),
-      // TODO: Convert to SetField once all items are models
-      di: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
-      dv: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
-      ci: new fields.ArrayField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
+      di: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
+      dv: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
+      ci: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
 
       // Advanced tab
       flags: new fields.SchemaField(

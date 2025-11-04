@@ -188,7 +188,7 @@ export class ItemAttackPF extends ItemPF {
     }
 
     // Add weapon groups
-    if (this.system.weaponGroups?.base?.length) {
+    if (this.system.weaponGroups?.base?.size) {
       const groups = this.system.weaponGroups.names;
       labels.weaponGroups = pf1.utils.i18n.join(groups);
     }

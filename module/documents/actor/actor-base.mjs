@@ -283,7 +283,7 @@ export class ActorBasePF extends Actor {
 
     // Parse change flags
     for (const i of this.items) {
-      if (!i.isActive || !i.hasChanges || !i.system.changeFlags?.length) continue;
+      if (!i.isActive || !i.hasChanges || !i.system.changeFlags?.size) continue;
 
       for (const k of i.system.changeFlags) {
         this.changeFlags[k] = true;

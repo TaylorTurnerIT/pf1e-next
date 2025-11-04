@@ -83,7 +83,7 @@ export class ItemWeaponPF extends ItemPhysicalPF {
       .map(([id]) => pf1.config.weaponProperties[id] || id);
 
     // Add weapon groups
-    if (this.system.weaponGroups?.base?.length) {
+    if (this.system.weaponGroups?.base?.size) {
       const groups = this.system.weaponGroups.names;
       labels.weaponGroups = pf1.utils.i18n.join(groups);
     }
