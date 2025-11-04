@@ -6,6 +6,39 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Control the Herd
 system:
   abilityType: ex
+  actions:
+    - _id: 8J0drOPL0bqIkZsU
+      activation:
+        cost: null
+        type: move
+        unchained:
+          cost: null
+          type: action
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      name: Command Herd
+      tag: command
+      target:
+        value: up to [[@class.level]] animals
+    - _id: I8THbbiPRGY9JQcS
+      activation:
+        cost: null
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      name: Push Herd (Trick unknown)
+      tag: push
+      target:
+        value: up to [[@class.level]] animals
   associations:
     classes:
       - Cavalier
@@ -23,7 +56,23 @@ system:
       categories smaller than he is. Using this ability requires a move action,
       though if the cavalier is pushing any animal as described above, it
       requires a full-round action.</p>
+  scriptCalls:
+    - _id: emrgHFil
+      category: postUse
+      hidden: false
+      img: null
+      name: Roll Handle Animals
+      value: |-
+        if (action.tag === "command") {
+          actor.rollSkill("han", {skipDialog: true, action: "command"});} 
+        else if (action.tag === "push") {
+          actor.rollSkill("han", {skipDialog: true, action: "push"});
+        }
+  sources:
+    - id: PZO9489
+      pages: '31'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Reins
 type: feat

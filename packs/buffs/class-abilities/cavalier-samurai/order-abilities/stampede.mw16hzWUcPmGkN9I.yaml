@@ -1,0 +1,34 @@
+_id: mw16hzWUcPmGkN9I
+_key: '!items!mw16hzWUcPmGkN9I'
+_stats:
+  coreVersion: '13.350'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Stampede
+system:
+  changes:
+    - _id: OxJfodeS
+      formula: '4'
+      target: ac
+      type: untyped
+    - _id: T3n1vx7O
+      formula: '@item.level'
+      target: damage
+      type: untyped
+  description:
+    instructions: <p>Set item level to class level.</p>
+    value: >-
+      <p>Grants +[[4]] bonus to ac AC per
+      @UUID[Compendium.pf1.class-abilities.Item.EAVNzT8lSiOIgTJx].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  eres:
+    - formula: floor((@item.level - 4) / 4) * 5
+  level: 15
+  sources:
+    - id: PZO9489
+      pages: '31'
+  subType: feat
+type: buff

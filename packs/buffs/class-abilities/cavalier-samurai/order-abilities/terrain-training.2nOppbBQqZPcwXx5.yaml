@@ -35,7 +35,6 @@ system:
     end: initiative
     units: round
     value: '4'
-  level: null
   sources:
     - id: PZO9426
       pages: '24'

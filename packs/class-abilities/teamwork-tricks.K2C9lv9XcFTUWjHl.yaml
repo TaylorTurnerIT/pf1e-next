@@ -6,6 +6,20 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Teamwork Tricks
 system:
   abilityType: ex
+  actions:
+    - _id: 8n9XQNJFBEHDYaQM
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      name: Use
   associations:
     classes:
       - Cavalier
@@ -18,7 +32,11 @@ system:
       control the herd ability are considered to know any tasks or tricks the
       cavalier’s mount knows, in addition to any tasks or tricks they already
       know.</p>
+  sources:
+    - id: PZO9489
+      pages: '31'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Reins
 type: feat

@@ -9,11 +9,18 @@ system:
   actions:
     - _id: r0jsjzjufp0mjn37
       activation:
+        cost: null
         type: standard
         unchained:
           cost: 2
           type: action
+      alwaysUsable: false
+      ammo:
+        type: none
       name: Use
+      range:
+        units: ft
+        value: '60'
   associations:
     classes:
       - Cavalier
@@ -30,7 +37,11 @@ system:
       creatures attack whatever targets the cavalier directs them to unless
       commanded otherwise by a bonded master (in the case of a familiar or
       animal companion).</p>
+  sources:
+    - id: PZO9489
+      pages: '31'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Reins
 type: feat
