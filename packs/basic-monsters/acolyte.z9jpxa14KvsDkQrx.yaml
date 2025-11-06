@@ -1767,6 +1767,7 @@ system:
           ability: wis
           arcaneSpellFailure: false
           class: cleric
+          domainSlotValue: 1
           inUse: true
           kind: divine
           noAbilityLimit: false

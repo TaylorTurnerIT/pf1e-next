@@ -284,7 +284,7 @@ export class ItemClassPF extends ItemPF {
     // Class skills
     context.classSkills = [...system.classSkills]
       .map((key) => {
-        const skill = this.actor?.getSkillInfo(key) ?? { name: pf1.config.skills[key] || key };
+        const skill = this.actor?.getSkillInfo(key) ?? { name: pf1.config.skills[key]?.label || key };
         return {
           ...skill,
           key,

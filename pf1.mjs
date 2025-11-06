@@ -148,9 +148,14 @@ Hooks.once("init", function () {
     trap: documents.actor.ActorTrapPF,
     vehicle: documents.actor.ActorVehiclePF,
   };
-  CONFIG.Actor.dataModels.haunt = models.actor.HauntModel;
-  CONFIG.Actor.dataModels.trap = models.actor.TrapModel;
-  CONFIG.Actor.dataModels.vehicle = models.actor.VehicleModel;
+
+  Object.assign(CONFIG.Actor.dataModels, {
+    character: models.actor.CharacterModel,
+    npc: models.actor.NPCModel,
+    haunt: models.actor.HauntModel,
+    trap: models.actor.TrapModel,
+    vehicle: models.actor.VehicleModel,
+  });
 
   CONFIG.Item.documentClass = ItemPFProxy;
   CONFIG.Item.documentClasses = {
@@ -491,7 +496,6 @@ Hooks.once("i18nInit", function () {
     "distanceUnits",
     "itemActionTypes",
     "senses",
-    "skills",
     "timePeriods",
     "timePeriodsShort",
     "durationEndEvents",
@@ -633,8 +637,9 @@ Hooks.once("i18nInit", function () {
     pf1.config[o] = doLocalize(pf1.config[o], o);
   }
 
-  // Localize buff targets
+  // Localize labels ({label})
   const localizeLabels = [
+    "skills",
     "buffTargets",
     "buffTargetCategories",
     "contextNoteTargets",

@@ -14,7 +14,14 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
             text: new fields.StringField({ required: false, blank: false }),
             source: new fields.StringField({ required: false, blank: false }),
           })
-        )
+        ),
+        {
+          validateKey: (key) => {
+            if (!/^[a-z]{3,}$/i.test(key)) {
+              throw new Error("Notes key can only have latin a-z letters.");
+            }
+          },
+        }
       ),
       config: new fields.ObjectField(), // Details about the message use scenario
     };

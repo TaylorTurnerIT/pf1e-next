@@ -148,5 +148,16 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
     if (source.details?.cr?.base !== undefined && source.details?.cr?.offset === undefined) {
       source.details.cr.offset = pf1.utils.CR.getStep(source.details.cr.base || 0);
     }
+
+    return super.migrateData(source);
+  }
+
+  /**
+   * Get challenge rating.
+   *
+   * @returns {number} - CR
+   */
+  getCR() {
+    return this.system.details?.cr?.total ?? 0;
   }
 }

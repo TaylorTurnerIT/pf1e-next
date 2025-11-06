@@ -141,6 +141,25 @@ export function isEmpty(object) {
 }
 
 /**
+ * Remove empty objects
+ *
+ * @param {object} object - Object to cull
+ */
+export function cullEmpty(object) {
+  if (object === null) return;
+  if (Array.isArray(object)) return;
+  if (typeof object !== "object") return;
+
+  for (const [key, value] of Object.entries(object)) {
+    if (value === null) continue;
+    cullEmpty(value);
+    if (isEmpty(value)) {
+      delete object[key];
+    }
+  }
+}
+
+/**
  * Determine whether value has content and isn't falsy.
  *
  * @param {*} value - Anything

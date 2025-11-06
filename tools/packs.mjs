@@ -14,6 +14,7 @@ import {
   getChangeDefaultData,
   getTokenDefaultData,
   addMissingItemData,
+  getCharacterDefaultData,
 } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
@@ -56,7 +57,6 @@ const TEMPLATE_ACTOR_EXCEPTION_PATHS = { Item: ["class"] };
  */
 const TEMPLATE_ENFORCED_CLEARING = { Item: [] };
 
-const templateData = loadDocumentTemplates();
 const manifest = loadManifest();
 
 /**
@@ -163,38 +163,6 @@ function isWriteLocked(packpath) {
     }
     return true;
   }
-}
-
-/**
- * Loads the document templates file.
- *
- * @returns {object} The document templates object, merged with their respective templates.
- */
-function loadDocumentTemplates() {
-  const templates = readJSONSync("public/template.json");
-
-  for (const [documentName, doc] of Object.entries(templates)) {
-    const isItem = documentName === "Item";
-
-    delete doc.types;
-
-    for (const [type, template] of Object.entries(doc)) {
-      if (type === "templates") continue;
-
-      if (template.templates) {
-        for (const templateId of template.templates) {
-          doc[type] = utils.mergeObject(template, doc.templates?.[templateId] ?? {});
-        }
-      }
-      delete template.templates;
-
-      if (isItem) addMissingItemData(type, doc[type]);
-    }
-
-    delete doc.templates;
-  }
-
-  return templates;
 }
 
 /**
@@ -514,6 +482,45 @@ function sanitizeActor(entry) {
   for (const key of Object.keys(entry)) {
     if (!allowedCoreFields.has(key)) delete entry[key];
   }
+
+  // Remove skills structure if it has nothing with ranks
+  if (!Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
+    delete entry.system.skills;
+  }
+
+  // Remove empty spell levels data
+  const books = entry.system.attributes?.spells?.spellbooks ?? {};
+  for (const [bookId, book] of Object.entries(books)) {
+    const levels = Object.values(book.levels ?? {});
+    if (!levels.some((lvl) => !utils.isEmpty(lvl))) {
+      delete book.levels;
+    }
+  }
+
+  const saves = entry.system.attributes?.savingThrows;
+  if (saves) {
+    if (saves.fort?.ability === "con") delete saves.fort;
+    if (saves.ref?.ability === "dex") delete saves.ref;
+    if (saves.will?.ability === "wis") delete saves.will;
+    if (utils.isEmpty(saves)) delete entry.system.attributes?.savingThrows;
+  }
+
+  // Clear fully default HP info
+  for (const id of ["hp", "vigor", "wounds"]) {
+    const hp = entry.system.attributes[id];
+    if (Object.values(hp).every((v) => v === 0)) {
+      delete entry.system.attributes[id];
+    }
+  }
+
+  // Remove default values
+  const defaults = utils.flattenObject(getCharacterDefaultData());
+  for (const [path, defaultValue] of Object.entries(defaults)) {
+    const value = utils.getProperty(entry.system, path);
+    if (value === defaultValue) utils.unsetProperty(entry.system, path);
+  }
+
+  utils.cullEmpty(entry);
 }
 
 function sanitizeAction(action) {
@@ -658,40 +665,27 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Remove folders anyway if null or document is in actor
   if (entry.folder === null || childDocument) delete entry.folder;
 
-  // Adhere to template data
-  if (templateData) {
-    const systemData = entry.system;
-    const template = templateData[documentType]?.[entry.type];
-    if (systemData && template) {
-      entry.system = enforceTemplate(systemData, template, {
-        documentName: documentType,
-        type: entry.type,
-        childDocument,
-      });
-    }
-
-    switch (documentType) {
-      case "Actor":
-        if (entry.items?.length > 0) {
-          // Treat embedded items like normal items for sanitization
-          entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
+  switch (documentType) {
+    case "Actor":
+      if (entry.items?.length > 0) {
+        // Treat embedded items like normal items for sanitization
+        entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
+      }
+      if (entry.prototypeToken) {
+        entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", {
+          childDocument: true,
+          parent: entry,
+        });
+      }
+      break;
+    case "Item":
+      if (entry.system.items && Object.keys(entry.system.items).length > 0) {
+        // Treat embedded items like normal items for sanitization
+        for (const [itemId, itemData] of Object.entries(entry.system.items)) {
+          entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
         }
-        if (entry.prototypeToken) {
-          entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", {
-            childDocument: true,
-            parent: entry,
-          });
-        }
-        break;
-      case "Item":
-        if (entry.system.items && Object.keys(entry.system.items).length > 0) {
-          // Treat embedded items like normal items for sanitization
-          for (const [itemId, itemData] of Object.entries(entry.system.items)) {
-            entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
-          }
-        }
-        break;
-    }
+      }
+      break;
   }
 
   if (["Actor", "Item"].includes(documentType) && entry.effects?.length > 0) {

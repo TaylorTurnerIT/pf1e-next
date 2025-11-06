@@ -562,22 +562,26 @@ export function getChangeFlat(actor, target, modifierType, value) {
     case "bonusSkillRanks":
       result.push("system.details.skills.bonus");
       break;
-    case "concentration":
-      result.push(
-        "system.attributes.spells.spellbooks.primary.concentration.total",
-        "system.attributes.spells.spellbooks.secondary.concentration.total",
-        "system.attributes.spells.spellbooks.tertiary.concentration.total",
-        "system.attributes.spells.spellbooks.spelllike.concentration.total"
-      );
+    case "concentration": {
+      const books = actor.system.attributes?.spells?.spellbooks;
+      const bookIds = Object.keys(actor.system._source.attributes?.spells?.spellbooks ?? {});
+      for (const bookId of bookIds) {
+        const book = books[bookId];
+        if (!book) continue;
+        result.push(`system.attributes.spells.spellbooks.${bookId}.concentration.total`);
+      }
       break;
-    case "cl":
-      result.push(
-        "system.attributes.spells.spellbooks.primary.cl.total",
-        "system.attributes.spells.spellbooks.secondary.cl.total",
-        "system.attributes.spells.spellbooks.tertiary.cl.total",
-        "system.attributes.spells.spellbooks.spelllike.cl.total"
-      );
+    }
+    case "cl": {
+      const books = actor.system.attributes?.spells?.spellbooks;
+      const bookIds = Object.keys(actor.system._source.attributes?.spells?.spellbooks ?? {});
+      for (const bookId of bookIds) {
+        const book = books[bookId];
+        if (!book) continue;
+        result.push(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
+      }
       break;
+    }
     case "dc":
       result.push(`system.attributes.spells.school.all.dc`);
       break;

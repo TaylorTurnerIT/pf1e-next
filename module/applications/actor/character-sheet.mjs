@@ -44,7 +44,7 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
     context.disableExperience = xpSettings.disable;
     context.showXpBar = !xpSettings.disable;
     if (!xpSettings.disable) {
-      context.minimumExperience = this.actor.getLevelExp(
+      context.minimumExperience = this.actor.system.getLevelExp(
         Math.max(0, (this.actor.system.details.level.value ?? 0) - 1),
         {
           rollData: context.rollData,

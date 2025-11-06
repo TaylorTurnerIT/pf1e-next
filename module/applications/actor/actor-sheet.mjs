@@ -418,17 +418,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Saving Throws
     for (const [a, savingThrow] of Object.entries(context.system.attributes.savingThrows)) {
-      savingThrow.label = pf1.config.savingThrows[a];
+      savingThrow.label = pf1.config.savingThrows[a].label;
     }
 
     // Update skill labels
     for (const [skillId, skill] of Object.entries(context.system.skills ?? {})) {
+      const sklConfig = pf1.config.skills[skillId];
+
       skill.key = skillId;
       skill.path = skillId;
       skill.skillId = skillId;
-      skill.label = pf1.config.skills[skillId] || skill.name;
-      skill.arbitrary = pf1.config.arbitrarySkills.has(skillId);
-      skill.compendiumEntry = pf1.config.skillCompendiumEntries[skillId] || skill.journal || null;
+      skill.label = sklConfig?.label || skill.name || skillId;
+      skill.arbitrary = sklConfig?.subskills ?? false;
+      skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
       skill.untrained = skill.rt === true && !(skill.rank > 0);
 
       if (skill.subSkills != null) {
@@ -799,7 +801,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           break;
 
         case "custom":
-          if (value.length > 0) {
+          if (value?.length > 0) {
             const values = value
               .split(pf1.const.re.traitSeparator)
               .map((c) => c.trim())
@@ -852,8 +854,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     if (book.autoSpellLevelCalculation) {
       const cl = book.cl.autoSpellLevelTotal;
 
-      const castsPerDay =
-        pf1.config.casterProgression.castsPerDay[book.spellPreparationMode]?.[book.casterType]?.[cl - 1];
+      const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];
       // Check against undefined protects against bad CL modifications.
       max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
     } else {
@@ -864,7 +865,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Reduce spells to the nested spellbook structure
     const spellbook = [];
     for (let level = 0; level < 10; level++) {
-      const spellLevel = book.spells?.[`spell${level}`];
+      const spellLevel = book.levels[level];
       if (!spellLevel) {
         console.error(`Bad data for spell level ${level} in spellbook "${bookKey}" for actor "${this.actor.name}"`);
         continue;
@@ -4277,15 +4278,21 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     let hasASF = false;
     let hasSpellbooks = false;
     const spellbookSections = {};
+    const spellbooksIds = Object.keys(this.actor.system._source.attributes?.spells?.spellbooks ?? {});
     const spellbooks = context.system.attributes.spells.spellbooks;
-    for (const [bookId, spellbook] of Object.entries(spellbooks)) {
+    for (const bookId of spellbooksIds) {
+      const spellbook = spellbooks[bookId];
+
       // Required for spellbook selection in settings
       spellbookSections[bookId] = { ...spellbook };
+
       // The rest are unnecessary processing if spellbook is not enabled
       if (!spellbook.inUse) continue;
+
       hasSpellbooks = true;
       const book = spellbookSections[bookId];
       const spellbookSpells = spells.filter((obj) => obj.spellbook === bookId);
+      // Level sections
       book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
       book.rollData = context.rollData.spells[bookId];
       book.classId = spellbook.class;

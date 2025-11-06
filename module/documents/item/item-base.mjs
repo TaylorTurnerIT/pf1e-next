@@ -519,6 +519,14 @@ export class ItemBasePF extends Item {
     throw new Error(`Item type ${this.type} does not support ItemBasePF#setActive`);
   }
 
+  prepareDependentData() {
+    if (this.actions) {
+      for (const action of this.actions) {
+        action.prepareDependentData();
+      }
+    }
+  }
+
   getRollData(options) {
     return this.system.getRollData?.(options) ?? this.system;
   }

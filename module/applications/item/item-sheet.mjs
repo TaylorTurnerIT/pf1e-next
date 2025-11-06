@@ -656,7 +656,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Add skill list to items that support them
     if (system.classSkills) {
       context.classSkills = [...system.classSkills]
-        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s] || s)
+        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s]?.label || s)
         .sort((a, b) => collator.compare(a, b));
     }
 

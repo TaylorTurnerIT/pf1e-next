@@ -1,5 +1,36 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
+/**
+ * Validates key to be slug-like
+ *
+ * @param {string} key
+ */
+function isSlug(key) {
+  return pf1.utils.createTag(key, { camelCase: true }) === key;
+}
+
+/**
+ * Validates key to be a slug
+ *
+ * @param {string} key
+ */
+function validateSlug(key) {
+  if (!isSlug(key)) {
+    throw new Error("Class ID must be a basic slug");
+  }
+}
+
+/**
+ * Validates key to be safe alphanumerical
+ *
+ * @param {*} key
+ */
+function validateKey(key) {
+  if (!/^[a-z][a-z0-9\s]+$/i.test(key)) {
+    throw new Error("Key must not contain special characters");
+  }
+}
+
 export class SpellModel extends ActionItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -14,30 +45,35 @@ export class SpellModel extends ActionItemModel {
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
+              validateKey,
             }
           ),
           domain: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
+              validateKey,
             }
           ),
           subDomain: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
+              validateKey,
             }
           ),
           elementalSchool: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
+              validateKey,
             }
           ),
           bloodline: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
+              validateKey,
             }
           ),
         },
@@ -191,6 +227,10 @@ export class SpellModel extends ActionItemModel {
 
     this.subschool ??= new Set();
     this.descriptors ??= new Set();
+
+    this.preparation ??= {};
+    this.preparation.value ??= 0;
+    this.preparation.max ??= 0;
   }
 
   /** @inheritDoc */

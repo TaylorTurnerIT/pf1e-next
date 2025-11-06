@@ -450,7 +450,7 @@ export function onSkill(event, target) {
   if (!skill) throw new Error("No skill key defined");
 
   if (info) {
-    const journal = pf1.config.skillCompendiumEntries[skill];
+    const journal = pf1.config.skills[skill]?.journal;
     if (!journal) throw new Error(`Journal entry not found for skill "${skill}"`);
     return void pf1.utils.openJournal(journal);
   }
@@ -991,12 +991,12 @@ export const enrichers = [
       }
 
       const a = createElement({ click: true, handler: "skill", options });
-      let name = pf1.config.skills[skill] ?? skill;
+      let name = pf1.config.skills[skill]?.label ?? skill;
       a.dataset.skill = skill;
       if (action) a.dataset.action = action;
 
       if (a.dataset.info) {
-        const compendium = pf1.config.skillCompendiumEntries[skill];
+        const compendium = pf1.config.skills[skill]?.journal;
         if (!compendium) return;
         setIcon(a, "fa-solid fa-book");
       } else {

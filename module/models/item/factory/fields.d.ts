@@ -25,18 +25,3 @@ export type ResourceData = {
   rechargeFormula?: string;
   source?: string;
 };
-
-export type ResistanceEntry = {
-  /**
-   * Types
-   */
-  types?: Array<string>;
-  /**
-   * Formula
-   */
-  formula?: string;
-  /**
-   * Evaluated value
-   */
-  value?: number;
-};

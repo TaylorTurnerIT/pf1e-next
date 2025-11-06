@@ -143,5 +143,21 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
 
     // Clean up the Details
     delete source.details;
+
+    return super.migrateData(source);
+  }
+
+  /**
+   * Get challenge rating.
+   *
+   * @returns {number} - CR
+   */
+  getCR() {
+    return this.cr?.total ?? 0;
+  }
+
+  /** @inheritDoc */
+  getMovement(_type) {
+    return { speed: 0, run: false, step: false };
   }
 }

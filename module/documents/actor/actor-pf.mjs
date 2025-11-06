@@ -7,7 +7,7 @@ import {
   getHighestChanges,
 } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { Spellbook, SpellRanges, SpellbookMode, SpellbookSlots } from "@actor/utils/spellbook.mjs";
+import { Spellbook, SpellRanges, SpellbookSlots } from "@actor/utils/spellbook.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
 import { Resource } from "@actor/components/resource.mjs";
 
@@ -271,22 +271,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {boolean} Whether the actor is proficient with that item.
    */
   hasArmorProficiency(item) {
-    // Check for item type
-    if (item.type !== "equipment" || !item.system.isArmor) return true;
-
-    /** @type {TraitData} */
-    const aprof = this.system.traits?.armorProf;
-    if (!aprof) return false;
-
-    // Base proficiency
-    if (aprof.total.has(item.baseArmorProficiency)) return true;
-
-    // Base types with custom proficiencies
-    if (aprof.custom.size == 0) return false;
-
-    /** @type {string[]} */
-    const baseTypes = item.system.baseTypes ?? [];
-    return baseTypes.some((type) => aprof.custom.has(type));
+    this.system.hasArmorProficiency?.(item) ?? true;
   }
 
   /**
@@ -299,33 +284,15 @@ export class ActorPF extends ActorBasePF {
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
    */
-  hasWeaponProficiency(item, { override = true } = {}) {
-    if (override && item.system.proficient) return true; // Explicitly marked as proficient
-
-    /** @type {TraitData} */
-    const wprof = this.system.traits?.weaponProf;
-    if (!wprof) return false;
-
-    // Match basic proficiencies, e.g. simple and martial (only present on weapons)
-    // TODO: Make the item identify it's own weapon type
-    let category;
-    if (item.type === "weapon") {
-      category = item.subType;
-    } else if (item.type === "attack") {
-      category = item.subType === "weapon" ? item.system.weapon?.category : null;
-    }
-    if (wprof.standard.has(category)) return true;
-
-    // Match base types
-    if (wprof.custom.size == 0) return false;
-    const baseTypes = item.system.baseTypes ?? [];
-    return baseTypes.some((type) => wprof.custom.has(type));
+  hasWeaponProficiency(item, options) {
+    this.system.hasWeaponProficiency?.(item, options) ?? true;
   }
 
   /**
    * Update specific spellbook.
    *
    * @internal
+   * @todo Move to SpellbookModel
    * @param {string} bookId Spellbook identifier
    * @param {object} [rollData] Roll data instance
    * @param {object} cache Pre-calculated data for re-use from _generateSpellbookCache
@@ -338,11 +305,10 @@ export class ActorPF extends ActorBasePF {
       return;
     }
 
-    // Set spellbook label
-    book.label = book.name || game.i18n.localize(`PF1.SpellBook${bookId.capitalize()}`);
-
     // Do not process spellbooks that are not in use
     if (!book.inUse) return;
+
+    const { isSpontaneous, isPrepared, isHybrid, isPure } = book;
 
     // Init some values
     const domainSlots = book.domainSlotValue || 0;
@@ -350,41 +316,20 @@ export class ActorPF extends ActorBasePF {
     const levels = new Map();
     // Prepare base data
     for (let level = 0; level < 10; level++) {
-      const levelData = book.spells[`spell${level}`];
+      const levelData = book.levels[level];
       if (!levelData) continue;
       levels.set(level, levelData);
-
-      levelData.casts = { unused: 0, max: NaN };
-      levelData.known = { unused: 0, max: NaN };
-      levelData.preparation = { unused: 0, max: NaN, domain: 0 };
-      levelData.domain = { unused: 0, max: domainSlots };
-      levelData.slots = { used: 0, max: NaN }; // Unused?
     }
-
-    const mode = new SpellbookMode(book);
 
     // Casts per day table
     /** @type {number[][]} */
-    let castsPerDayTables = pf1.config.casterProgression.castsPerDay[mode.raw] ?? {};
+    let castsPerDayTables = pf1.config.casterProgression.castsPerDay[book.mode] ?? {};
 
-    // Set caster type to sane default if configuration not found.
-    let casterType = book.casterType;
-    if (!castsPerDayTables[casterType]) {
-      const keys = Object.keys(castsPerDayTables);
-      book.casterType = casterType = keys[0];
-      console.debug(
-        `Actor ${this.name} [${this.uuid}] has invalid caster type in spellbook "${bookId}", auto-corrected to "${casterType}"`
-      );
-    }
-
-    castsPerDayTables = castsPerDayTables[casterType];
-
-    book.isSchool = book.kind !== "divine";
-    book.hasProgressionChoices = Object.keys(castsPerDayTables).length > 1;
+    castsPerDayTables = castsPerDayTables[book.casterType];
 
     // Prepared spells and known spells table
     /** @type {number[][]} */
-    const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[mode.raw]?.[casterType];
+    const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[book.mode]?.[book.casterType];
 
     // Use custom name if present
     if (book.name) book.label = book.name;
@@ -449,7 +394,7 @@ export class ActorPF extends ActorBasePF {
 
       // Set auto spell level calculation offset
       if (book.autoSpellLevelCalculation) {
-        const autoFormula = book.cl.autoSpellLevelCalculationFormula || "0";
+        const autoFormula = book.cl.offsetFormula || "0";
         const autoBonus = RollPF.safeRollSync(autoFormula, rollData).total ?? 0;
         const autoTotal = Math.clamp(classLevelTotal + autoBonus, 1, 20);
         book.cl.autoSpellLevelTotal = autoTotal;
@@ -515,7 +460,7 @@ export class ActorPF extends ActorBasePF {
 
       // Bonus formula
       const concFormula = book.concentrationFormula;
-      const formulaRoll = concFormula.length
+      const formulaRoll = concFormula?.length
         ? RollPF.safeRollSync(concFormula, rollData, undefined, undefined, { minimize: true })
         : { total: 0, isDeterministic: true };
       const rollBonus = formulaRoll.isDeterministic ? formulaRoll.total : 0;
@@ -523,7 +468,6 @@ export class ActorPF extends ActorBasePF {
       // Add it all up
       const classAbilityMod = actorData.abilities[book.ability]?.mod ?? 0;
       const concentration = clTotal + classAbilityMod + rollBonus;
-      book.concentration.total ||= 0; // Init
 
       // Set source info
       setSourceInfoByName(
@@ -568,16 +512,6 @@ export class ActorPF extends ActorBasePF {
     if (useAuto) book.spellPoints.useSystem = false;
     // Turn off bonus slots from ability score without auto slots
     else book.autoSpellLevels = false;
-
-    // Set base "spontaneous" based on spell prep mode when using auto slots or spell points
-    const isSpontaneous = mode.isSemiSpontaneous;
-    const isPrepared = mode.isPrepared;
-    const isPure = isSpontaneous != isPrepared;
-    const isHybrid = !isPure;
-    book.spontaneous = isSpontaneous;
-    book.prepared = isPrepared;
-    book.pure = isPure;
-    book.hybrid = isHybrid;
 
     // Invalid caster type
     if (!castsPerDayTables) {
@@ -697,6 +631,7 @@ export class ActorPF extends ActorBasePF {
     else {
       for (let level = book.hasCantrips ? 0 : 1; level < 10; level++) {
         const levelData = levels.get(level);
+        if (!levelData) continue;
 
         let base = levelData.base;
         if (Number.isNaN(base) || base === null) {
@@ -725,6 +660,8 @@ export class ActorPF extends ActorBasePF {
 
     for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
       const levelData = levels.get(spellLevel);
+      if (!levelData) continue;
+
       levelData.value ||= 0; // HACK: Set spontaneous remaining casts to something sane. This shouldn't be necessary
 
       // Insufficient ability score for the level
@@ -1054,6 +991,8 @@ export class ActorPF extends ActorBasePF {
     }
 
     this._finalizeProtectionsAndWeaknesses();
+
+    this._finalizeItems();
   }
 
   /**
@@ -1142,12 +1081,18 @@ export class ActorPF extends ActorBasePF {
     const skills = actorData.skills;
 
     // Mark background skills
-    for (const skillId of pf1.config.backgroundSkills) {
+    for (const [skillId, sklConfig] of Object.entries(pf1.config.skills)) {
+      if (!sklConfig.background) continue;
+
       const skill = skills[skillId];
-      if (!skill) continue;
+      if (!skill) continue; // Standard skill not on actor
 
       skill.background = true;
-      for (const subSkill of Object.values(skill.subSkills ?? {})) subSkill.background = true;
+      if (skill.subSkills) {
+        for (const subSkill of Object.values(skill.subSkills)) {
+          subSkill.background = true;
+        }
+      }
     }
 
     // Combine AC types
@@ -1562,16 +1507,10 @@ export class ActorPF extends ActorBasePF {
       "ac.shield.base": 0,
       "ac.shield.enh": 0,
       "ac.shield.misc": 0,
-      "attributes.sr.total": 0,
       "attributes.init.bonus": 0,
-      "attributes.init.total": this.system.attributes.init.value ?? 0,
       "attributes.cmb.bonus": 0,
       "attributes.cmb.total": 0,
       "attributes.cmb.value": 0,
-      "attributes.hp.max": this.system.attributes.hp.base ?? 0,
-      "attributes.vigor.max": this.system.attributes.vigor.base ?? 0,
-      "attributes.wounds.max": this.system.attributes.wounds.base ?? 0,
-      "attributes.wounds.threshold": 0,
       "attributes.attack.general": 0,
       "attributes.attack.melee": 0,
       "attributes.attack.natural": 0,
@@ -1594,44 +1533,6 @@ export class ActorPF extends ActorBasePF {
       "attributes.woundThresholds.mod": 0,
       "attributes.woundThresholds.penaltyBase": 0,
       "attributes.woundThresholds.penalty": 0,
-      "abilities.str.checkMod": 0,
-      "abilities.str.total": 0,
-      "abilities.str.undrained": 0,
-      "abilities.dex.checkMod": 0,
-      "abilities.dex.total": 0,
-      "abilities.dex.undrained": 0,
-      "abilities.con.checkMod": 0,
-      "abilities.con.total": 0,
-      "abilities.con.undrained": 0,
-      "abilities.int.checkMod": 0,
-      "abilities.int.total": 0,
-      "abilities.int.undrained": 0,
-      "abilities.wis.checkMod": 0,
-      "abilities.wis.total": 0,
-      "abilities.wis.undrained": 0,
-      "abilities.cha.checkMod": 0,
-      "abilities.cha.total": 0,
-      "abilities.cha.undrained": 0,
-      "attributes.spells.spellbooks.primary.concentration.total": 0,
-      "attributes.spells.spellbooks.secondary.concentration.total": 0,
-      "attributes.spells.spellbooks.tertiary.concentration.total": 0,
-      "attributes.spells.spellbooks.spelllike.concentration.total": 0,
-      "attributes.spells.spellbooks.primary.cl.total": 0,
-      "attributes.spells.spellbooks.secondary.cl.total": 0,
-      "attributes.spells.spellbooks.tertiary.cl.total": 0,
-      "attributes.spells.spellbooks.spelllike.cl.total": 0,
-      "details.carryCapacity.bonus.total": 0,
-      "details.carryCapacity.multiplier.total": 0,
-      "details.feats.bonus": 0,
-      "details.skills.bonus": 0,
-      "attributes.speed.land.add": 0,
-      "attributes.speed.swim.add": 0,
-      "attributes.speed.fly.add": 0,
-      "attributes.speed.climb.add": 0,
-      "attributes.speed.burrow.add": 0,
-      "attributes.savingThrows.fort.total": this.system.attributes.savingThrows.fort.base ?? 0,
-      "attributes.savingThrows.ref.total": this.system.attributes.savingThrows.ref.base ?? 0,
-      "attributes.savingThrows.will.total": this.system.attributes.savingThrows.will.base ?? 0,
     };
 
     // Determine skill keys
@@ -1767,72 +1668,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /* -------------------------------------------- */
-
-  /* -------------------------------------------- */
-  /*  Socket Listeners and Handlers
-  /* -------------------------------------------- */
-
-  /**
-   * @internal
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
-  async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
-    if (!changed.system) return; // No system updates.
-    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
-
-    const oldData = this.system;
-
-    // Offset HP values
-    const attributes = changed.system.attributes;
-    if (attributes) {
-      for (const key of ["hp", "wounds", "vigor"]) {
-        const hp = attributes[key];
-        if (!hp) continue;
-        if (hp.value !== undefined && hp.offset === undefined) {
-          const max = hp.max ?? oldData.attributes[key]?.max ?? 0;
-          hp.offset = hp.value - max;
-        }
-        // Do not ever keep .value
-        delete hp.value;
-      }
-
-      // Convert excess vigor damage to wounds
-      const vigor = attributes.vigor;
-      if (vigor?.offset < 0) {
-        const maxVigor = oldData.attributes.vigor.max;
-        const excessVigorDamage = -(maxVigor + vigor.offset);
-        if (excessVigorDamage > 0) {
-          attributes.wounds ??= {};
-          attributes.wounds.offset ??= oldData.attributes?.wounds?.offset ?? 0;
-          attributes.wounds.offset -= excessVigorDamage;
-          vigor.offset = -maxVigor;
-        }
-      }
-    }
-
-    // Never allow updates to the new conditions location
-    if ("conditions" in changed.system) {
-      delete changed.system.conditions;
-    }
-
-    this._detectHealthChange(changed, context);
-  }
-
-  /**
-   * Detect Health Changes
-   *
-   * Builds data for post-update handling of deltas, stored in `context.pf1.deltas`.
-   *
-   * @internal
-   * @abstract
-   * @param {object} changed
-   * @param {object} context
-   */
-  _detectHealthChange(changed, context) {}
 
   /**
    * Synchronize actor and token vision
@@ -2135,7 +1970,7 @@ export class ActorPF extends ActorBasePF {
         inUse: true,
         kind: casting.spells,
         class: casting.class,
-        spellPreparationMode: casting.type,
+        mode: casting.type,
         casterType: casting.progression,
         ability: casting.ability,
         psychic: casting.spells === "psychic",
@@ -2187,8 +2022,10 @@ export class ActorPF extends ActorBasePF {
 
     if (!skill) return null;
 
-    skill.journal ||= pf1.config.skillCompendiumEntries[isSubSkill ? mainSkillId : skillId];
-    skill.name ||= pf1.config.skills[skillId] || skillId;
+    const sklConfig = pf1.config.skills[mainSkillId];
+
+    skill.journal ||= sklConfig?.journal;
+    skill.name ||= sklConfig?.label || skillId;
     skill.id = skillId;
 
     if (isSubSkill) {
@@ -2306,7 +2143,7 @@ export class ActorPF extends ActorBasePF {
       flavor: game.i18n.format("PF1.Check", { type: skl.fullName }),
       chatTemplateData: { properties },
       properties,
-      compendium: { entry: pf1.config.skillCompendiumEntries[skillId] ?? skl.journal, type: "JournalEntry" },
+      compendium: { entry: pf1.config.skills[skillId]?.journal ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
       actions: skl.actions,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
@@ -3895,7 +3732,7 @@ export class ActorPF extends ActorBasePF {
     // Return cached data, if applicable
     const skipRefresh = !options.refresh && cache && options.cache;
 
-    const result = { ...(skipRefresh ? cache : foundry.utils.deepClone(this.system)) };
+    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this.system)) };
 
     pf1.utils.rollData.addStatic(result);
 
@@ -3975,6 +3812,8 @@ export class ActorPF extends ActorBasePF {
     // Add spellbook info
     result.spells = result.attributes.spells.spellbooks;
     for (const book of Object.values(result.spells)) {
+      if (book.inUse !== true) continue;
+
       book.abilityMod = result.abilities[book.ability]?.mod ?? 0;
       // Add alias
       if (book.class && book.class !== "_hd") result.spells[book.class] ??= book;

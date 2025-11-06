@@ -2408,20 +2408,20 @@ export class ItemPF extends ItemBasePF {
     // Add specific skills
     if (target === "skill") {
       if (this.actor) {
-        const actorSkills = foundry.utils.mergeObject(pf1.config.skills, this.actor.system.skills, { inplace: false });
-        for (const [s, skl] of Object.entries(actorSkills)) {
+        const skills = this.actor.allSkills;
+        for (const skillId of skills) {
+          const skl = this.actor.getSkillInfo(skillId);
           if (skl.subSkills) {
-            for (const [s2, skl2] of Object.entries(skl.subSkills)) {
-              result[`skill.${s}.${s2}`] = `${pf1.config.skills[s]} (${skl2.name})`;
+            for (const [subSklId, subSkl] of Object.entries(skl.subSkills)) {
+              result[`skill.${skillId}.${subSklId}`] = `${skl.name} (${subSkl.name})`;
             }
           } else {
-            if (skl.custom) result[`skill.${s}`] = skl.name;
-            else result[`skill.${s}`] = pf1.config.skills[s];
+            result[`skill.${skillId}`] = skl.name || pf1.config.skills[skillId]?.label || skillId;
           }
         }
       } else {
-        for (const [s, skl] of Object.entries(pf1.config.skills)) {
-          result[`skill.${s}`] = skl;
+        for (const [sklId, skl] of Object.entries(pf1.config.skills)) {
+          result[`skill.${sklId}`] = skl.label;
         }
       }
     }

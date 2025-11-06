@@ -26,9 +26,19 @@ export class ContainerModel extends PhysicalItemModel {
         },
         { ...optional }
       ),
-      currency: new fields.TypedObjectField(new fields.NumberField({ integer: true, min: 0 }), {
-        ...optional,
-      }),
+      currency: new fields.TypedObjectField(
+        new fields.NumberField({ integer: true, min: 0 }),
+        {
+          ...optional,
+        },
+        {
+          validateKey: (key) => {
+            if (!/^[a-z]{2,}$/i.test(key)) {
+              throw new Error("Currency ID must be latin a-z only");
+            }
+          },
+        }
+      ),
     };
 
     // Containers do not have actions or related data

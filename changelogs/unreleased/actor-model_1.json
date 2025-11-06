@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.config.skillCompendiumEntries`, `pf1.config.arbitrarySkills` and `pf1.config.backgroundSkills` merged into `pf1.config.skills`",
+  "type": "API",
+  "issue": ""
+}

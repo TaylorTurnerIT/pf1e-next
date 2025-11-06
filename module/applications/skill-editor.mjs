@@ -52,7 +52,7 @@ export class SkillEditor extends DocumentSheet {
 
   /** @type {string} */
   get skillName() {
-    return this.isStaticSkill ? pf1.config.skills[this.skillId] : this.skill.name;
+    return this.isStaticSkill ? pf1.config.skills[this.skillId].label : this.skill.name;
   }
 
   /** @type {string} */

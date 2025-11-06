@@ -227,15 +227,6 @@ export class ActorHauntPF extends ActorPF {
   }
 
   /**
-   * Get challenge rating.
-   *
-   * @returns {number} - CR
-   */
-  getCR() {
-    return this.system.details?.cr?.total ?? 0;
-  }
-
-  /**
    * Haunts do not adjust size automatically
    *
    * @override

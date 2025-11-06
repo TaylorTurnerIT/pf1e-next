@@ -515,8 +515,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (this.ammo.type) this.ammo.cost ??= 1;
     else this.ammo.cost = 0; // Force zero if no type defined
 
-    const rollData = this.getRollData();
-
     if (item.type === "spell") {
       // Early transform key ability reference to spellbook ability
       // TODO: Support key ability via class-association
@@ -539,13 +537,6 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       this.ability.attack = this._defaultAttackAbility;
     }
 
-    // Prepare max personal charges
-    if (this.uses.self?.per) {
-      const maxFormula = this.uses.self.per === "single" ? "1" : this.uses.self.maxFormula;
-      const maxUses = RollPF.safeRollSync(maxFormula, rollData).total ?? 0;
-      this.uses.self.max = maxUses;
-    }
-
     // Remove enhancement bonus override, if wrong type
     if (this.enh?.value != null && !["weapon", "attack"].includes(item.type)) {
       this.enh.value = null;
@@ -556,6 +547,20 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       let canHold = item.isPhysical || item.isQuasiPhysical || false;
       if (!this.hasAttack) canHold = false;
       if (!canHold) this.ability.damageMult = 1;
+    }
+  }
+
+  /**
+   * Prepare data dependent on parent document readiness.
+   */
+  prepareDependentData() {
+    const rollData = this.getRollData();
+
+    // Prepare max personal charges
+    if (this.uses.self?.per) {
+      const maxFormula = this.uses.self.per === "single" ? "1" : this.uses.self.maxFormula;
+      const maxUses = RollPF.safeRollSync(maxFormula, rollData).total ?? 0;
+      this.uses.self.max = maxUses;
     }
   }
 
@@ -983,7 +988,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const spellbook = this.item.spellbook;
       if (spellbook) {
         /** @type {string} */
-        let formula = spellbook.baseDCFormula;
+        let formula = spellbook.baseDCFormula || "10 + @sl + @ablMod";
 
         /** @type {object} - Item action "data" */
         const data = rollData.action;

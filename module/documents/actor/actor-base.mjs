@@ -802,6 +802,12 @@ export class ActorBasePF extends Actor {
     this.itemFlags.dictionary = Object.create(null);
   }
 
+  _finalizeItems() {
+    for (const item of this.items) {
+      item.prepareDependentData();
+    }
+  }
+
   /** @override */
   getRollData(options) {
     return this.system.getRollData?.(options) ?? this.system;
@@ -1077,5 +1083,18 @@ export class ActorBasePF extends Actor {
    */
   getDefenses() {
     return this.system.getDefenses?.();
+  }
+
+  /**
+   * Get challenge rating.
+   * Applies CR offset modifications from templates.
+   *
+   * @internal
+   * @deprecated
+   * @param {object} [options] - Additional options
+   * @returns {number} - CR
+   */
+  getCR(options) {
+    this.system.getCR?.(options);
   }
 }

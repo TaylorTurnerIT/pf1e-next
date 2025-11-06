@@ -194,3 +194,65 @@ export function addMissingItemData(type, data = {}) {
 
   return data;
 }
+
+export function getCharacterDefaultData() {
+  return {
+    attributes: {
+      ac: {
+        normal: {
+          ability: "dex",
+        },
+        touch: {
+          ability: "dex",
+        },
+      },
+      attack: {
+        meleeAbility: "str",
+        rangedAbility: "dex",
+      },
+      cmbAbility: "str",
+      cmd: {
+        dexAbility: "dex",
+        strAbility: "str",
+      },
+      hpAbility: "con",
+      init: {
+        ability: "dex",
+      },
+      sr: {
+        formula: "",
+      },
+      acNotes: "",
+      cmdNotes: "",
+      srNotes: "",
+      saveNotes: "",
+    },
+    traits: {
+      aura: {
+        custom: "",
+      },
+      fastHealing: "",
+      regen: "",
+      cres: "",
+      bonusFeatFormula: "",
+      bonusSkillRankFormula: "",
+      hardness: null,
+      carryCapacity: {
+        bonus: {
+          user: 0,
+        },
+        multiplier: {
+          base: 1,
+          user: 0,
+        },
+      },
+    },
+    details: {
+      age: "",
+      deity: "",
+      gender: "",
+      height: "",
+      weight: "",
+    },
+  };
+}

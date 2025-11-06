@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ActorCharacterPF.getLevelExp()` is deprecated in favor of `CharacterModel.getLevelExp()`",
+  "type": "API",
+  "issue": ""
+}

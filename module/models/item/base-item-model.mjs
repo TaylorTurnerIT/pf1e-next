@@ -51,7 +51,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       creatureSubtypes: new fields.SetField(new fields.StringField(), { required: false }),
 
       // ER/DR
-      ...pf1.models.item.factory.resistances(),
+      ...pf1.models.fields.factory.resistances(),
       di: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
       dv: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
       ci: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities

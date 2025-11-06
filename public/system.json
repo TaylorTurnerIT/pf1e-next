@@ -293,6 +293,12 @@
   "secondaryTokenAttribute": null,
   "documentTypes": {
     "Actor": {
+      "character": {
+        "htmlFields": ["details.notes.value", "details.biography.value"]
+      },
+      "npc": {
+        "htmlFields": ["details.notes.value", "details.biography.value"]
+      },
       "vehicle": {
         "htmlFields": ["details.description", "details.notes"]
       },

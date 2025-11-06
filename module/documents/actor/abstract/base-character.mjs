@@ -55,8 +55,8 @@ export class BaseCharacterPF extends ActorPF {
     if (books) {
       const cbooks = this.system.attributes?.spells?.spellbooks;
       for (const [bookId, bookData] of Object.entries(books)) {
-        const prepMode = bookData.spellPreparationMode;
-        if (prepMode !== cbooks[bookId].spellPreparationMode) {
+        const prepMode = bookData.mode;
+        if (prepMode !== cbooks[bookId].mode) {
           const prog = bookData.casterType || cbooks[bookId].casterType;
           const progs = pf1.config.casterProgression.castsPerDay[prepMode] ?? {};
           // Reset invalid progression to first choice
@@ -87,59 +87,6 @@ export class BaseCharacterPF extends ActorPF {
       if (race?.system.size) {
         if (this.system.traits.size?.base !== race.system.size) this.update({ "system.traits.size": race.system.size });
       }
-    }
-  }
-
-  /** @inheritDoc */
-  _detectHealthChange(changed, context) {
-    super._detectHealthChange(changed, context);
-
-    const deltas = context.pf1?.deltas ?? {};
-
-    const hpData = changed.system?.attributes;
-
-    if (hpData) {
-      const oldHpData = this.system.attributes;
-
-      for (const type of ["hp", "wounds", "vigor"]) {
-        const hp = hpData[type];
-        if (!hp) continue;
-        for (const key of ["offset", "temp", "nonlethal"]) {
-          if (hp[key] === undefined) continue;
-          const diff = hp[key] - (oldHpData?.[type]?.[key] || 0);
-          if (diff && Number.isFinite(diff)) {
-            deltas[type] ??= Object.create(null);
-            deltas[type][key] = diff;
-          }
-        }
-      }
-    }
-
-    const abilities = changed.system.abilities;
-    if (abilities) {
-      const oldAblData = this.system.abilities;
-      for (const [ablKey, ablData] of Object.entries(abilities)) {
-        for (const key of ["damage", "drain", "userPenalty"]) {
-          if (ablData[key] === undefined) continue;
-          const diff = ablData[key] - (oldAblData?.[ablKey]?.[key] ?? 0);
-          if (diff && Number.isFinite(diff)) {
-            deltas[ablKey] ??= Object.create(null);
-            deltas[ablKey][key] = diff;
-          }
-        }
-      }
-    }
-
-    if (changed.system.attributes?.energyDrain !== undefined) {
-      const diff = changed.system.attributes?.energyDrain - this.system.attributes.energyDrain;
-      if (diff && Number.isFinite(diff)) {
-        deltas.energyDrain = diff;
-      }
-    }
-
-    if (Object.keys(deltas).length > 0) {
-      context.pf1 ??= Object.create(null);
-      context.pf1.deltas = deltas;
     }
   }
 
@@ -494,6 +441,7 @@ export class BaseCharacterPF extends ActorPF {
 
     this._calculateMaxHealth(allClasses, changes);
 
+    /** @type {pf1.models.actor.BaseCharacterModel} */
     const system = this.system;
 
     // Apply ability drain
@@ -563,7 +511,8 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Add Constitution to HP
-    const hpAbility = system.attributes.hpAbility;
+    /** @type {keyof typeof pf1.config.abilities} */
+    const hpAbility = system._source.attributes?.hpAbility;
     if (hpAbility) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1442,7 +1391,6 @@ export class BaseCharacterPF extends ActorPF {
         console.error(this.name, "actor trait", traitKey, "is missing");
         continue;
       }
-      if (trait.value) continue;
 
       /** @type {Array<ParsedResistanceEntry>} */
       const entries = trait.map((e) => {

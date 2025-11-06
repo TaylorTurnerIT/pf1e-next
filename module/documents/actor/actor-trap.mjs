@@ -160,9 +160,9 @@ export class ActorTrapPF extends ActorPF {
       ...options,
       parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.SkillPer")}]`],
       rollData,
-      flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per }),
+      flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per.label }),
       // chatTemplateData: { properties: props },
-      compendium: { entry: pf1.config.skillCompendiumEntries.per, type: "JournalEntry" },
+      compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
       subject: { skill: "per" },
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       messageData: {
@@ -174,21 +174,6 @@ export class ActorTrapPF extends ActorPF {
     };
 
     await pf1.dice.d20Roll(rollOptions);
-  }
-
-  /**
-   * Get challenge rating.
-   *
-   * @returns {number} - CR
-   */
-  getCR() {
-    return this.system.cr?.total ?? 0;
-  }
-
-  /** @inheritDoc */
-  // eslint-disable-next-line no-unused-vars
-  getMovement(type) {
-    return { speed: 0, run: false, step: false };
   }
 
   /**

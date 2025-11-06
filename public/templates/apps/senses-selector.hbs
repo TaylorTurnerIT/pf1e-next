@@ -15,7 +15,7 @@
   </div>
 
   {{!-- Low Light vision --}}
-  <div class="form-group">
+  <div class="form-group slim">
     <label for="senses-ll-enabled-{{actor.id}}">{{localize "TOKEN.VisionLowLight"}}</label>
     <div class="form-fields">
       <input id="senses-ll-enabled-{{actor.id}}" type="checkbox" name="system.traits.senses.ll.enabled" {{checked senses.ll.enabled}}>
@@ -27,9 +27,9 @@
     <label>{{localize "TOKEN.VisionLowLightMultiplier"}}</label>
     <div class="form-fields">
       <label for="senses-ll-multiplier-dim-{{actor.id}}" class="header">{{localize "LIGHT.FIELDS.dim.label"}}</label>
-      <input id="senses-ll-multiplier-dim-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.dim" value="{{senses.ll.multiplier.dim}}" min="0" placeholder="2">
+      <input id="senses-ll-multiplier-dim-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.dim" value="{{senses.ll.multiplier.dim}}" min="2" step="1" placeholder="2">
       <label for="senses-ll-multiplier-bright-{{actor.id}}" class="header">{{localize "LIGHT.FIELDS.bright.label"}}</label>
-      <input id="senses-ll-multiplier-bright-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.bright" value="{{senses.ll.multiplier.bright}}" min="0" placeholder="2">
+      <input id="senses-ll-multiplier-bright-{{actor.id}}" type="number" name="system.traits.senses.ll.multiplier.bright" value="{{senses.ll.multiplier.bright}}" min="2" step="1" placeholder="2">
     </div>
   </div>
 
@@ -74,7 +74,7 @@
   </div>
 
   {{!-- See invisibility --}}
-  <div class="form-group">
+  <div class="form-group slim">
     <label for="senses-see-invis-{{actor.id}}">{{localize "PF1.Sense.seeInvis"}}</label>
     <div class="form-fields">
       <input id="senses-see-invis-{{actor.id}}" type="checkbox" name="system.traits.senses.si" {{checked senses.si}}>

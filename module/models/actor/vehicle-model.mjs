@@ -209,6 +209,8 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
     if (typeof source.details?.notes?.value === "string") {
       source.details.notes = source.details.notes.value;
     }
+
+    return super.migrateData(source);
   }
 
   /**
@@ -217,6 +219,18 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
   getDefenses() {
     return {
       h: this.attributes.hardness.total || 0,
+    };
+  }
+
+  /** @inheritDoc */
+  // eslint-disable-next-line no-unused-vars
+  getMovement(type) {
+    // TODO: Adhere to type
+
+    return {
+      speed: this.system.details?.currentSpeed ?? 0,
+      run: false,
+      step: false,
     };
   }
 }

@@ -49,7 +49,7 @@ export class ItemSpellPF extends ItemPF {
     // Prepare if undefined
     if (!Number.isFinite(data?.system?.preparation?.value) || override) {
       // Only spontaneous casters auto-prepare new spells
-      if (item.spellbook?.spellPreparationMode === "spontaneous") {
+      if (item.spellbook?.mode === "spontaneous") {
         foundry.utils.setProperty(item._source, "system.preparation.value", 1);
         foundry.utils.setProperty(item._source, "system.preparation.max", 1);
       }
@@ -288,7 +288,7 @@ export class ItemSpellPF extends ItemPF {
   // eslint-disable-next-line no-unused-vars
   async recharge({ value, period = "day", exact = false, maximize = true, commit = true, rollData, context } = {}) {
     const spellbook = this.spellbook,
-      mode = spellbook?.spellPreparationMode || "prepared";
+      mode = spellbook?.mode || "prepared";
 
     // Can not recharge non-prepared spellbooks
     if (mode !== "prepared") return;
@@ -388,8 +388,9 @@ export class ItemSpellPF extends ItemPF {
       }
     } else if (isSpontaneous) {
       if (prepared > 0) {
-        if (max) return Math.max(spellbook.spells?.[`spell${spellLevel}`]?.max || 0, prepared);
-        return spellbook.spells?.[`spell${spellLevel}`]?.value || 0;
+        const levelData = spellbook.levels[spellLevel];
+        if (max) return Math.max(levelData?.max || 0, prepared);
+        return levelData?.value || 0;
       }
     } else {
       if (max) return maxPrepared;
