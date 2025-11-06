@@ -354,14 +354,14 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       }),
       currency: new fields.TypedObjectField(new fields.NumberField({ integer: true, min: 0 }), {
         validateKey: (key) => {
-          if (!/^[a-z][a-z0-9]{2,}$/i.test(key)) {
+          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
             throw new Error("Currency ID can only have alphanumeric symbols.");
           }
         },
       }),
       altCurrency: new fields.TypedObjectField(new fields.NumberField({ integer: true, min: 0 }), {
         validateKey: (key) => {
-          if (!/^[a-z][a-z0-9]{2,}$/i.test(key)) {
+          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
             throw new Error("Currency ID can only have alphanumeric symbols.");
           }
         },
