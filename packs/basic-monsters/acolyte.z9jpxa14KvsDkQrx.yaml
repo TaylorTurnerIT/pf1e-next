@@ -1749,6 +1749,12 @@ system:
       value: 14
     con:
       value: 13
+    dex:
+      value: 10
+    int:
+      value: 10
+    str:
+      value: 10
     wis:
       value: 15
   attributes:
@@ -1766,12 +1772,17 @@ system:
         primary:
           ability: wis
           arcaneSpellFailure: false
+          autoSpellLevelCalculation: true
+          autoSpellLevels: true
+          casterType: high
           class: cleric
           domainSlotValue: 1
+          hasCantrips: true
           inUse: true
           kind: divine
+          mode: prepared
           noAbilityLimit: false
-          spellPreparationMode: prepared
+          psychic: false
   details:
     alignment: ln
     biography:
@@ -1796,6 +1807,8 @@ system:
         <p><strong>Source</strong> <em>GameMastery Guide pg.
         304</em></p><p><strong>Original name</strong> <em>Temple
         (Acolyte)</em></p>
+    xp:
+      value: 0
   skills:
     dip:
       rank: 1
@@ -1805,4 +1818,8 @@ system:
       rank: 1
     sen:
       rank: 1
+  traits:
+    ageCategory: adult
+    size: med
+    stature: tall
 type: npc

@@ -554,6 +554,8 @@ system:
       value: 9
     str:
       value: 13
+    wis:
+      value: 10
   attributes:
     speed:
       burrow:
@@ -591,11 +593,16 @@ system:
       offset: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 222</em></p>
+    xp:
+      value: 0
   skills:
     int:
       rank: 1
   traits:
+    ageCategory: adult
     senses:
       dv:
         value: 60
+    size: med
+    stature: tall
 type: npc

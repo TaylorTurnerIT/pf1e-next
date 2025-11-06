@@ -1436,6 +1436,8 @@ system:
       value: 14
     dex:
       value: 12
+    int:
+      value: 10
     str:
       value: 15
     wis:
@@ -1455,16 +1457,19 @@ system:
         primary:
           ability: wis
           arcaneSpellFailure: false
+          autoSpellLevelCalculation: true
+          autoSpellLevels: true
           casterType: low
           cl:
-            autoSpellLevelCalculationFormula: '-3'
+            offsetFormula: '-3'
           class: ranger
           domainSlotValue: 0
           hasCantrips: false
           inUse: true
           kind: divine
+          mode: prepared
           noAbilityLimit: false
-          spellPreparationMode: prepared
+          psychic: false
   currency:
     gp: 63
   details:
@@ -1485,6 +1490,8 @@ system:
         sneaks close, then charges into melee. If his target is more powerful
         than expected, he retreats and drinks his potion of
         @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull’s strength}.</p>
+    xp:
+      value: 0
   skills:
     clm:
       rank: 3
@@ -1502,4 +1509,8 @@ system:
       rank: 3
     sur:
       rank: 3
+  traits:
+    ageCategory: adult
+    size: med
+    stature: tall
 type: npc

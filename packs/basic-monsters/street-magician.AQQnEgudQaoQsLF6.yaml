@@ -2482,6 +2482,8 @@ prototypeToken:
     src: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 system:
   abilities:
+    cha:
+      value: 10
     con:
       value: 12
     dex:
@@ -2507,24 +2509,38 @@ system:
     spells:
       spellbooks:
         primary:
+          ability: int
+          arcaneSpellFailure: true
+          autoSpellLevelCalculation: true
+          autoSpellLevels: true
+          casterType: high
           class: wizard
+          domainSlotValue: 0
+          hasCantrips: true
           inUse: true
           kind: arcane
+          mode: prepared
           noAbilityLimit: false
-          spellPreparationMode: prepared
+          psychic: false
         spelllike:
+          ability: int
+          arcaneSpellFailure: true
           autoSpellLevelCalculation: false
+          autoSpellLevels: true
           casterType: low
+          class: ''
           domainSlotValue: null
+          hasCantrips: true
           inUse: true
           kind: arcane
-          noAbilityLimit: false
-          spellPreparationMode: prepared
-          spells:
-            spell0:
+          levels:
+            '0':
               base: 3
-            spell1:
+            '1':
               base: 1
+          mode: prepared
+          noAbilityLimit: false
+          psychic: false
   currency:
     gp: 67
   details:
@@ -2544,6 +2560,8 @@ system:
         @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu]{invisibility}</em>.</p><h2>Opposition
         Schools</h2><p>@UUID[Compendium.pf1.class-abilities.Item.3j7RxplJSeXVt0X1]{Abjuration},
         @UUID[Compendium.pf1.class-abilities.Item.ZuFI7iaKeWv3n5pA]{necromancy}.</p>
+    xp:
+      value: 0
   skills:
     blf:
       rank: 2
@@ -2560,6 +2578,7 @@ system:
     spl:
       rank: 1
   traits:
+    ageCategory: adult
     languages:
       - dwarven
       - halfling
@@ -2567,4 +2586,5 @@ system:
       ll:
         enabled: true
     size: sm
+    stature: tall
 type: npc

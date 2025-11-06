@@ -323,6 +323,7 @@ system:
       land:
         base: 50
   details:
+    alignment: tn
     biography:
       value: >-
         <p>Wandering alone or in packs, wolves sit at the top of the food chain.
@@ -339,16 +340,20 @@ system:
       offset: 6
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 278</em></p>
+    xp:
+      value: 0
   skills:
     per:
       rank: 1
     ste:
       rank: 1
   traits:
+    ageCategory: adult
     senses:
       ll:
         enabled: true
       sc:
         value: 30
+    size: med
     stature: long
 type: npc

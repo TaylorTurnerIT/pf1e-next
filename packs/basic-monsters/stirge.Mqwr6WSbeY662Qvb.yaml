@@ -275,6 +275,8 @@ system:
   abilities:
     cha:
       value: 6
+    con:
+      value: 10
     dex:
       value: 19
     int:
@@ -291,6 +293,7 @@ system:
       land:
         base: 10
   details:
+    alignment: tn
     biography:
       value: >-
         <p>Stirges are vicious, blood-drinking swamp pests that prey on wild
@@ -312,10 +315,13 @@ system:
       offset: 5
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 260</em></p>
+    xp:
+      value: 0
   skills:
     ste:
       rank: 1
   traits:
+    ageCategory: adult
     senses:
       dv:
         value: 60
@@ -324,4 +330,5 @@ system:
       sc:
         value: 30
     size: tiny
+    stature: tall
 type: npc

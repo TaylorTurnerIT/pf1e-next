@@ -302,12 +302,18 @@ prototypeToken:
     src: systems/pf1/icons/skills/shadow_04.jpg
 system:
   abilities:
+    cha:
+      value: 10
     con:
       value: null
+    dex:
+      value: 10
     int:
       value: null
     str:
       value: 17
+    wis:
+      value: 10
   attributes:
     naturalAC: 2
   details:
@@ -334,7 +340,10 @@ system:
       offset: 5
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 288</em></p>
+    xp:
+      value: 0
   traits:
+    ageCategory: adult
     ci:
       - deathEffects
       - disease
@@ -355,4 +364,6 @@ system:
     senses:
       dv:
         value: 60
+    size: med
+    stature: tall
 type: npc

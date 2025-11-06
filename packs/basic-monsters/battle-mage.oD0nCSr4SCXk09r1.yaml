@@ -2368,6 +2368,8 @@ system:
       value: 15
     str:
       value: 12
+    wis:
+      value: 10
   attributes:
     speed:
       burrow:
@@ -2381,12 +2383,19 @@ system:
     spells:
       spellbooks:
         primary:
+          ability: int
+          arcaneSpellFailure: true
+          autoSpellLevelCalculation: true
+          autoSpellLevels: true
+          casterType: high
           class: wizard
           domainSlotValue: null
+          hasCantrips: true
           inUse: true
           kind: arcane
+          mode: prepared
           noAbilityLimit: false
-          spellPreparationMode: prepared
+          psychic: false
   currency:
     gp: 113
   details:
@@ -2413,6 +2422,8 @@ system:
         mist}.</p><p><strong>Base Statistics</strong> Without
         @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh]{mage armor}, the
         wizard's statistics are AC 12, touch 12, flat-footed 10.</p>
+    xp:
+      value: 0
   skills:
     acr:
       rank: 2
@@ -2429,6 +2440,7 @@ system:
     ste:
       rank: 2
   traits:
+    ageCategory: adult
     ci:
       - sleep
     languages:
@@ -2438,4 +2450,6 @@ system:
     senses:
       ll:
         enabled: true
+    size: med
+    stature: tall
 type: npc

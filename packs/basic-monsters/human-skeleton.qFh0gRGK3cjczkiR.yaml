@@ -431,6 +431,8 @@ prototypeToken:
     src: systems/pf1/icons/skills/red_28.jpg
 system:
   abilities:
+    cha:
+      value: 10
     con:
       value: null
     dex:
@@ -439,6 +441,8 @@ system:
       value: null
     str:
       value: 15
+    wis:
+      value: 10
   attributes:
     naturalAC: 2
   details:
@@ -454,7 +458,10 @@ system:
       offset: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 250</em></p>
+    xp:
+      value: 0
   traits:
+    ageCategory: adult
     ci:
       - deathEffects
       - disease
@@ -475,4 +482,6 @@ system:
     senses:
       dv:
         value: 60
+    size: med
+    stature: tall
 type: npc

@@ -447,6 +447,8 @@ system:
       value: null
     dex:
       value: 15
+    int:
+      value: 10
     str:
       value: 8
     wis:
@@ -460,6 +462,7 @@ system:
       land:
         base: 20
   details:
+    alignment: tn
     biography:
       value: >-
         <p>A homunculus is a miniature servant created by a spellcaster from his
@@ -487,12 +490,15 @@ system:
       offset: 6
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 176</em></p>
+    xp:
+      value: 0
   skills:
     per:
       rank: 2
     ste:
       rank: 2
   traits:
+    ageCategory: adult
     ci:
       - deathEffects
       - disease
@@ -516,4 +522,5 @@ system:
       ll:
         enabled: true
     size: tiny
+    stature: tall
 type: npc

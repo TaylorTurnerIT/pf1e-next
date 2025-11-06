@@ -1771,6 +1771,8 @@ system:
       value: 15
     str:
       value: 13
+    wis:
+      value: 10
   attributes:
     speed:
       burrow:
@@ -1784,15 +1786,19 @@ system:
     spells:
       spellbooks:
         primary:
+          ability: int
           arcaneSpellFailure: false
+          autoSpellLevelCalculation: true
+          autoSpellLevels: true
           casterType: med
           class: alchemist
           domainSlotValue: 0
           hasCantrips: false
           inUse: true
           kind: alchemy
+          mode: prepared
           noAbilityLimit: false
-          spellPreparationMode: prepared
+          psychic: false
   currency:
     gp: 55
   details:
@@ -1803,13 +1809,14 @@ system:
       value: >-
         <p>This NPC is homebrew as an example of an NPC with PC Class
         Levels.</p>
+    xp:
+      value: 0
   skills:
     crf:
       subSkills:
         alchemy:
           ability: int
           acp: false
-          background: true
           name: Alchemy
           rank: 1
           rt: false
@@ -1826,6 +1833,7 @@ system:
     sen:
       rank: 1
   traits:
+    ageCategory: adult
     languages:
       - common
       - orc
@@ -1833,4 +1841,5 @@ system:
       dv:
         value: 60
     size: sm
+    stature: tall
 type: npc

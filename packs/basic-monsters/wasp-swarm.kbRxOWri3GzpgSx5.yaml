@@ -322,6 +322,8 @@ system:
   abilities:
     cha:
       value: 9
+    con:
+      value: 10
     dex:
       value: 13
     int:
@@ -338,11 +340,15 @@ system:
       land:
         base: 5
   details:
+    alignment: tn
     cr:
       offset: 8
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 275</em></p>
+    xp:
+      value: 0
   traits:
+    ageCategory: adult
     ci:
       - mindAffecting
       - Staggered

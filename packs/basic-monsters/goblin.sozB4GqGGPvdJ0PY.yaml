@@ -576,6 +576,8 @@ system:
       value: 12
     dex:
       value: 11
+    int:
+      value: 10
     str:
       value: 13
     wis:
@@ -619,14 +621,18 @@ system:
       offset: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 156</em></p>
+    xp:
+      value: 0
   skills:
     rid:
       rank: 1
     swm:
       rank: 1
   traits:
+    ageCategory: adult
     senses:
       dv:
         value: 60
     size: sm
+    stature: tall
 type: npc

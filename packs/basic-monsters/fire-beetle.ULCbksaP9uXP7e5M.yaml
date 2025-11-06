@@ -188,6 +188,10 @@ system:
       value: 11
     int:
       value: null
+    str:
+      value: 10
+    wis:
+      value: 10
   attributes:
     cmdNotes: 17 vs. trip
     naturalAC: 1
@@ -197,6 +201,7 @@ system:
         base: 30
         maneuverability: poor
   details:
+    alignment: tn
     biography:
       value: >-
         <p>Although nocturnal, the fire beetle lacks darkvision—it relies on its
@@ -206,11 +211,15 @@ system:
       offset: 4
     notes:
       value: <p><strong>Source</strong> <em>Pathfinder RPG Bestiary pg. 33</em></p>
+    xp:
+      value: 0
   traits:
+    ageCategory: adult
     ci:
       - mindAffecting
     senses:
       ll:
         enabled: true
     size: sm
+    stature: tall
 type: npc

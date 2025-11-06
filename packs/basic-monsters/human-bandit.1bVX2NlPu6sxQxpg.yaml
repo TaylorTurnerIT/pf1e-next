@@ -707,6 +707,8 @@ system:
       value: 11
     dex:
       value: 12
+    int:
+      value: 10
     str:
       value: 13
     wis:
@@ -749,6 +751,8 @@ system:
         <p><strong>Source</strong> <em>GameMastery Guide pg.
         258</em></p><p><strong>Original name</strong> <em>Brigand
         (Bandit)</em></p>
+    xp:
+      value: 0
   skills:
     clm:
       rank: 2
@@ -760,4 +764,8 @@ system:
       rank: 2
     ste:
       rank: 2
+  traits:
+    ageCategory: adult
+    size: med
+    stature: tall
 type: npc
