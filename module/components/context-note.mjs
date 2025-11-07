@@ -8,6 +8,12 @@ export class ContextNote extends foundry.abstract.DataModel {
   }
 
   static migrateData(source) {
+    // Tuple to object
+    // Since ???
+    if (Array.isArray(source)) {
+      source = { text: source[0], target: source[1], subTarget: source[2] };
+    }
+
     if (source.subTarget) {
       // Transfer a special tuple format target
       if (source.target === "spell" && source.subTarget === "effect") {
@@ -16,6 +22,14 @@ export class ContextNote extends foundry.abstract.DataModel {
       // Otherwise transfer subtarget to target
       else {
         source.target = source.subTarget;
+      }
+    }
+
+    if (source.target) {
+      // Replace targets with .subSkills. for ones without
+      // @since PF1 v10
+      if (/^skill\..+\.subSkills\..+$/.test(source.target)) {
+        source.target = source.target.replace(".subSkills.", ".");
       }
     }
 

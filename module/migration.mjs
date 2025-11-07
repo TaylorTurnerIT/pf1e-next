@@ -1195,6 +1195,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
 
+  let systemUpdate = {};
+
   // Handle datamodels
   /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[itemData.type];
@@ -1206,58 +1208,40 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
       model.pruneData(updateData["==system"]);
       // Re-assign reference
       itemData.system = updateData["==system"];
+      systemUpdate = updateData["==system"];
+    } else {
+      updateData.system = {};
+      systemUpdate = updateData.system;
     }
   }
-  // template.json driven items
-  else {
-    itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
 
-    _migrateItemArrayTypes(itemData, updateData);
-    _migrateClassLevels(itemData, updateData);
-    _migrateSavingThrowTypes(itemData, updateData);
-    _migrateCR(itemData, updateData);
-    _migrateItemChanges(itemData, updateData);
-    _migrateItemChangeFlags(itemData, updateData);
-    _migrateItemContextNotes(itemData, updateData);
-    await _migrateItemLinks(itemData, updateData, { item, actor });
-    _migrateItemProficiencies(itemData, updateData);
-    _migrateScriptCalls(itemData, updateData);
-    _migrateItemActionToActions(itemData, updateData, { item, actor });
-    _migrateItemChargeCost(itemData, updateData);
-    _migrateItemLimitedUses(itemData, updateData);
-    _migrateItemType(itemData, updateData);
-    _migrateItemLearnedAt(itemData, updateData);
-    _migrateItemTuples(itemData, updateData);
-    _migrateItemTraits(itemData, updateData);
-    _migrateItemMaterials(itemData, updateData);
-    _migrateItemDefaultAmmo(itemData, updateData);
-    _migrateItemDurability(itemData, updateData);
-    _migrateItemHeld(itemData, updateData);
-    _migrateItemClassSkills(itemData, updateData);
-    _migrateItemUnusedData(itemData, updateData);
-    _migrateItemDRandER(itemData, updateData);
-
-    // Migrate action data
-    const alreadyHasActions = Array.isArray(itemData.system.actions) && itemData.system.actions.length > 0;
-    const itemActionData = alreadyHasActions ? itemData.system.actions : updateData["system.actions"];
-    if (Array.isArray(itemActionData)) {
-      const newActionData = itemActionData.map((action) =>
-        migrateItemActionData(action, updateData, { itemData, item })
-      );
-      const additions = foundry.utils.diffObject(itemActionData, newActionData);
-      const deletions = foundry.utils.diffObject(newActionData, itemActionData);
-      // Update only if something changed. Bi-directional testing for detecting deletions.
-      if (!foundry.utils.isEmpty(additions) || !foundry.utils.isEmpty(deletions)) {
-        updateData["system.actions"] = newActionData;
-      }
-    }
-  }
+  _migrateSavingThrowTypes(itemData, systemUpdate);
+  await _migrateItemLinks(itemData, systemUpdate, { item, actor });
+  _migrateItemLimitedUses(itemData, systemUpdate);
+  _migrateItemMaterials(itemData, systemUpdate);
+  _migrateItemDefaultAmmo(itemData, systemUpdate);
 
   if (itemData.type === "container") {
     await migrateContainer(itemData, { updateData, item });
   }
 
   await _migrateItemDataActiveEffects(itemData, updateData);
+
+  // Migrate actions
+  if (itemData.system.actions?.length) {
+    const state = { itemData, item, updated: false };
+
+    const newActions = [];
+    for (const actionData of itemData.system.actions) {
+      const newData = migrateItemActionData(actionData, state);
+      pf1.components.ItemAction.pruneData(newData);
+      newActions.push(newData);
+    }
+
+    if (state.updated) {
+      systemUpdate.actions = newActions;
+    }
+  }
 
   // Record migrated version
   if (marker && !foundry.utils.isEmpty(updateData)) {
@@ -1402,13 +1386,14 @@ export async function migrateContainer(itemData, { updateData, item, _depth = 0 
 }
 
 // Added with PF1 v10
-function _migrateActionLimitedUses(action, itemData) {
+function _migrateActionLimitedUses(action, itemData, options) {
   // Only physical items can be single use
   const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
   if (!isPhysical) {
     if (action.uses?.self?.per === "single") {
       action.uses.self.per = "charges";
       action.uses.self.maxFormula = "1";
+      options.updated = true;
     }
   }
 }
@@ -1417,30 +1402,21 @@ function _migrateActionLimitedUses(action, itemData) {
  * Migrates a single action within an item.
  *
  * @param {object} actionData - The action's data, which also serves as the update data to pass on.
- * @param {object} updateData - Item update data
  * @param {object} [options] - Additional options
  * @param {Item} [options.item=null] - Parent item document this action is in.
  * @param {object} options.itemData - Parent item data
  * @returns {object} The resulting action data.
  */
-export function migrateItemActionData(actionData, updateData, { itemData, item = null } = {}) {
-  actionData = foundry.utils.deepClone(actionData);
+export function migrateItemActionData(actionData, options) {
+  const { itemData, item = null } = options;
+  options.action = item?.actions?.get(actionData._id);
 
-  const action = item?.actions?.get(actionData._id);
+  _migrateActionLimitedUses(actionData, itemData, options);
+  _migrateActionExtraAttacks(actionData, itemData, options);
+  _migrateActionDuration(actionData, itemData, options);
+  _migrateActionMaterials(actionData, itemData, options);
 
-  // Migrations that must be done before datamodel cleans the needed data out
-  _migrateActionDamageType(actionData, itemData);
-  _migrateActionLimitedUses(actionData, itemData);
-  _migrateActionExtraAttacks(actionData, itemData);
-  _migrateActionAmmunitionUsage(actionData, itemData, updateData);
-  _migrateActionDuration(actionData, itemData);
-  _migrateActionMaterials(actionData, itemData);
-
-  actionData = new pf1.components.ItemAction(actionData, { strict: false }).toObject(true, true);
-
-  _migrateActionConditionals(actionData, itemData, { action });
-
-  // Return the migrated update data
+  // Migrated update data
   return actionData;
 }
 
@@ -1626,21 +1602,6 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
 
 /* --- ITEM MIGRATIONS --- */
 
-// @since 0.77.9
-function _migrateItemArrayTypes(ent, updateData) {
-  const conditionals = ent.system.conditionals;
-  if (conditionals != null && !Array.isArray(conditionals)) {
-    updateData["system.conditionals"] = [];
-  }
-
-  // {0: "foo", 1: "faa"} to ["foo", "faa"]
-  const contextNotes = ent.system.contextNotes;
-  if (contextNotes != null && !Array.isArray(contextNotes)) {
-    if (typeof contextNotes === "object") updateData["system.contextNotes"] = Object.values(contextNotes);
-    else updateData["system.contextNotes"] = [];
-  }
-}
-
 function _migrateItemDefaultAmmo(itemData, updateData) {
   const ammoId = itemData.flags?.pf1?.defaultAmmo;
   if (ammoId === undefined) return;
@@ -1651,150 +1612,15 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
   updateData["flags.pf1.-=defaultAmmo"] = null;
 }
 
-function _migrateItemDurability(itemData, updateData) {
-  const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
-  if (!isPhysical) return;
-
-  const max = itemData.system?.hp?.max;
-  if (max !== undefined) {
-    if (itemData.system?.hp?.base === undefined) {
-      updateData["system.hp.base"] = Number(max ?? 10);
-    }
-    updateData["system.hp.-=max"] = null;
-  }
-  const value = itemData.system?.hp?.value;
-  if (value !== undefined) {
-    if (itemData.system?.hp?.offset === undefined) {
-      // Attempt to provide offset from old data
-      updateData["system.hp.offset"] = max > 0 ? value - max : 0;
-    }
-    updateData["system.hp.-=value"] = null;
-  }
-}
-
-function _migrateClassLevels(ent, updateData) {
-  const level = ent.system.levels;
-  if (typeof level === "number" && ent.system.level == null) {
-    updateData["system.level"] = level;
-    updateData["system.-=levels"] = null;
-  }
-}
-
 function _migrateSavingThrowTypes(ent, updateData) {
-  if (
-    foundry.utils.getProperty(ent.system, "save.type") == null &&
-    typeof foundry.utils.getProperty(ent.system, "save.description") === "string"
-  ) {
-    const desc = foundry.utils.getProperty(ent.system, "save.description");
-    if (/REF/i.test(desc)) updateData["system.save.type"] = "ref";
-    else if (/FORT/i.test(desc)) updateData["system.save.type"] = "fort";
-    else if (/WILL/i.test(desc)) updateData["system.save.type"] = "will";
+  if (!ent.system?.save) return;
+
+  if (!ent.system.save.type && ent.system.save.description?.length) {
+    const desc = ent.system.save.description;
+    if (/REF/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "ref");
+    else if (/FORT/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "fort");
+    else if (/WILL/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "will");
   }
-}
-
-function _migrateCR(ent, updateData) {
-  // Migrate CR offset
-  const crOffset = ent.system.crOffset;
-  if (typeof crOffset === "number") {
-    updateData["system.crOffset"] = crOffset.toString();
-  }
-}
-
-function _migrateItemChanges(itemData, updateData) {
-  // Migrate changes
-  const changes = itemData.system.changes;
-  if (!changes?.length) return;
-
-  let updated = false;
-
-  const newChanges = [];
-  for (const c of changes) {
-    const cd = foundry.utils.deepClone(c); // Avoid mutating source data so diff works properly
-    const nc = pf1.components.ItemChange.migrateData(cd);
-    const newC = nc ?? cd;
-    updated ||= Array.isArray(c) || !foundry.utils.isEmpty(foundry.utils.diffObject(c, newC));
-    newChanges.push(newC);
-  }
-
-  // Alter the changes list, but only if changes actually occurred
-  if (updated) {
-    updateData["system.changes"] = newChanges;
-  }
-}
-
-function _migrateItemContextNotes(itemData, updateData) {
-  // Migrate context notes
-  const oldNotes = itemData.system.contextNotes;
-  if (Array.isArray(oldNotes) && oldNotes?.length > 0) {
-    const newNotes = [];
-
-    for (const oldNote of oldNotes) {
-      let newNote = foundry.utils.deepClone(oldNote);
-
-      // Transform old tuple.
-      if (Array.isArray(oldNote)) {
-        newNote = { text: oldNote[0], target: oldNote[1], subTarget: oldNote[2] };
-      }
-
-      newNote = new pf1.components.ContextNote(newNote).toObject();
-
-      newNotes.push(newNote);
-    }
-
-    // Alter the context note list, but only if changes actually occurred. Bidirectional to detect deletions.
-    if (
-      !foundry.utils.isEmpty(foundry.utils.diffObject(oldNotes, newNotes)) ||
-      !foundry.utils.isEmpty(foundry.utils.diffObject(newNotes, oldNotes))
-    ) {
-      updateData["system.contextNotes"] = newNotes;
-    }
-  }
-
-  const notes = updateData["system.contextNotes"] ?? oldNotes ?? [];
-  let updateNotes = false;
-  const newNotes = [];
-  for (const note of notes) {
-    const newNote = { ...note };
-    // Replace targets with .subSkills. for ones without
-    // @since PF1 v10
-    if (/^skill\..+\.subSkills\..+$/.test(note.target)) {
-      newNote.target = note.target.replace(".subSkills.", ".");
-      updateNotes = true;
-    }
-    newNotes.push(newNote);
-  }
-  if (updateNotes) {
-    updateData["system.contextNotes"] = newNotes;
-  }
-}
-
-function _migrateItemChangeFlags(item, updateData) {
-  const flags = item.system?.changeFlags;
-  if (!flags) return;
-
-  // Already correct shape
-  if (Array.isArray(flags)) {
-    // Check for duplicates just in case
-    const pruned = new Set(flags);
-    if (flags.length !== pruned.size) {
-      updateData["system.changeFlags"] = [...pruned];
-    }
-    return;
-  }
-
-  const newFlags = new Set();
-  for (const [key, enabled] of Object.entries(flags)) {
-    if (!enabled) continue;
-    newFlags.add(key);
-  }
-
-  // Dwarf-like encumbrance to distinct no medium/heavy encumbrance
-  if (newFlags.has("noEncumbrance")) {
-    newFlags.add("noMediumEncumbrance");
-    newFlags.add("noHeavyEncumbrance");
-  }
-
-  updateData["system.changeFlags"] = [...newFlags];
 }
 
 const _migrateItemLinks = async function (itemData, updateData, { item, actor }) {
@@ -1885,221 +1711,19 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
     }
 
     if (updated) {
-      updateData[`system.links.${linkType}`] = links.filter((i) => i._delete !== true);
+      foundry.utils.setProperty(
+        updateData,
+        `links.${linkType}`,
+        links.filter((i) => i._delete !== true)
+      );
     }
   }
 };
 
-function _migrateItemProficiencies(item, updateData) {
-  // Added with PF1 v10
-  // Migrate sim/mar to simple/martial
-  const wprofmap = {
-    sim: "simple",
-    mar: "martial",
-  };
-
-  const oldKeys = Object.keys(wprofmap);
-  if (item.system.weaponProf?.value?.some((p) => oldKeys.includes(p))) {
-    const nwprof = item.system.weaponProf.value.map((p) => wprofmap[p] || p);
-    updateData["system.weaponProf.value"] = nwprof;
-  }
-}
-
-/**
- * @remarks
- * - Exposed in API solely to provide for system tests.
- * @internal
- * @param {object} itemData
- * @param {object} updateData
- * @param {object} [options]
- * @param {ItemPF} [options.item]
- * @param {ActorPF} [options.actor]
- */
-export function _migrateItemActionToActions(itemData, updateData, { actor, item } = {}) {
-  const hasOldAction =
-    !!itemData.system.actionType || !!itemData.system.activation?.type || !!itemData.system.measureTemplate;
-
-  // Cleanup old data
-  if (itemData.system.actionType !== undefined) updateData["system.-=actionType"] = null;
-  if (itemData.system.activation !== undefined) updateData["system.-=activation"] = null;
-  if (itemData.system.measureTemplate !== undefined) updateData["system.-=measureTemplate"] = null;
-
-  // Already has actions
-  if (itemData.system.actions?.length) return;
-
-  // Proceed with old action cleanup
-
-  // The following is very blunt force migration that includes lots of bad data that shouldn't be incldued
-  if (!hasOldAction) return;
-
-  // Transfer data to an action
-  const actionData = {};
-  for (const k of Object.keys(itemData.system)) {
-    actionData[k] = itemData.system[k];
-  }
-
-  // Transfer name and image
-  if (["weapon", "attack"].includes(itemData.type)) {
-    actionData.name = game.i18n.localize("PF1.Attack");
-  } else {
-    actionData.name = game.i18n.localize("PF1.Use");
-  }
-
-  // Clear description
-  delete actionData.description;
-
-  // Add spell data
-  // Make sure it has an activation type
-  actionData.activation ??= {};
-  actionData.activation.type ||= "standard";
-  actionData.activation.unchained ??= {};
-  actionData.activation.unchained.type ||= "action";
-  actionData.activation.unchained.cost ??= 2;
-
-  if (itemData.type === "spell") {
-    // Transfer spell duration
-    actionData.duration ??= {};
-    actionData.duration.value = itemData.system.spellDuration;
-
-    // Transfer spell point cost
-    if (actor) {
-      const spellbookKey = itemData.system.spellbook;
-      const spellbook = actor.system.attributes?.spells?.spellbooks?.[spellbookKey];
-      if (spellbook.spellPoints?.useSystem) {
-        const oldSpellPointCostFormula = itemData.system.spellPoints?.cost;
-        if (oldSpellPointCostFormula) actionData.uses.autoDeductChargesCost = oldSpellPointCostFormula;
-      }
-    }
-  }
-
-  // Fix power attack multiplier being non-number
-  const paMult = actionData.powerAttack?.multiplier;
-  if (typeof paMult === "string") {
-    if (paMult === "") delete actionData.powerAttack.multiplier;
-    else actionData.powerAttack.multiplier = parseInt(paMult);
-  }
-
-  // Clean out old attack and effect notes
-  for (const k of ["attackNotes", "effectNotes"]) {
-    if (itemData.system[k] !== undefined) updateData[`system.-=${k}`] = null;
-    const value = actionData[k];
-    if (typeof value !== "string") continue;
-
-    if (value.length > 0) {
-      actionData[k] = value.trim().split(/[\n\r]/);
-    } else {
-      delete actionData[k];
-    }
-  }
-
-  updateData["system.actions"] = [new pf1.components.ItemAction(actionData).toObject()];
-}
-
-function _migrateScriptCalls(item, updateData) {
-  if (!(item.system.scriptCalls?.length > 0)) return;
-  let updated = false;
-
-  // Clear out unused name and image for linked macros.
-  const scripts = foundry.utils.deepClone(item.system.scriptCalls);
-  for (const script of scripts) {
-    if (script.type !== "macro") continue;
-
-    if (script.name || script.img) {
-      script.name = "";
-      script.img = "";
-      updated = true;
-    }
-  }
-
-  if (updated) {
-    updateData["system.scriptCalls"] = scripts;
-  }
-}
-
-/**
- * Convert tuple learnedAt values into key:value pairs directly in the object.
- *
- * @param item
- * @param updateData
- */
-function _migrateItemLearnedAt(item, updateData) {
-  const learnedAt = item.system.learnedAt ?? {};
-  for (const [category, value] of Object.entries(learnedAt)) {
-    if (!Array.isArray(value)) continue;
-
-    const learned = {};
-    for (const [classId, level] of value) {
-      // Skip invalid entries
-      if (typeof classId !== "string" || classId.length === 0) continue;
-      // Split combined entries and transform them to object format
-      for (let clsId of classId.split("/")) {
-        clsId = clsId.trim().replace(".", "-"); // Sanitize
-        if (clsId) learned[clsId] = level;
-      }
-      return learned;
-    }
-
-    updateData[`system.learnedAt.${category}`] = learned;
-  }
-}
-
-/**
- * Migrate action..
- * - ... usesAmmo boolean away
- * - ... ammoType to item.system.ammo.type
- *
- * @param {object} action - Action data
- * @param {object} itemData - Parent item data
- * @param {object} updateData - Item update data
- */
-function _migrateActionAmmunitionUsage(action, itemData, updateData) {
-  if (action.usesAmmo === false) {
-    delete action.ammoType;
-  }
-  if (action.usesAmmo === true) {
-    if (!itemData.system.ammo?.type && !updateData["system.ammo.type"]) {
-      updateData["system.ammo.type"] = action.ammoType;
-      action.ammoType = ""; // Inherit from item
-    }
-
-    // Same as base item
-    if (itemData.system.ammo?.type == action.ammoType) delete action.ammoType;
-  }
-
-  // Migrate .ammoType to .ammo.type
-  if (action.ammoType) {
-    action.ammo ??= {};
-    action.ammo.type = action.ammoType;
-  }
-  delete action.ammoType;
-
-  // Delete empty ammo type (inherited)
-  if (action.ammo && !action.ammo.type) {
-    delete action.ammo.type;
-  }
-
-  // Uses ammo is no longer used
-  delete action.usesAmmo;
-}
-
 // Action duration
 // Added with PF1 v10
-function _migrateActionDuration(action, itemData) {
+function _migrateActionDuration(action, itemData, options) {
   action.duration ??= {};
-
-  // Something has caused "null" string durations for some people, this clears it.
-  if (action.duration.value === "null") action.duration.value = "";
-
-  // Swap units to "special" if undefined and formula exists
-  if (!action.duration.units && !!action.duration.value) {
-    action.duration.units = "spec";
-  }
-
-  // Swap "instantaneous" formula to instantaneous unit
-  if (action.duration.value === "instantaneous") {
-    delete action.duration.value;
-    action.duration.units = "inst";
-  }
 
   // Convert easy special values to actual duration info
   if (action.duration.units === "spec") {
@@ -2142,16 +1766,21 @@ function _migrateActionDuration(action, itemData) {
         action.duration.units = "seeText";
         break;
     }
+
+    if (action.duration.units !== "spec") {
+      options.updated = true;
+    }
   }
 }
 
-function _migrateActionMaterials(action, itemData) {
+function _migrateActionMaterials(action, itemData, options) {
   let addons = action.material?.addon;
   if (addons) {
     // Since PF1 v10.5
     if (addons.some((ma) => !!materialChanges[ma])) {
       action.material.addon = action.material.addon.map((ma) => materialChanges[ma] || ma);
       addons = action.material.addon; // Ensure following code gets updated addons
+      options.updated = true;
     }
 
     // Convert Throneglass into non-addon material
@@ -2160,12 +1789,16 @@ function _migrateActionMaterials(action, itemData) {
     if (addons.includes(tg)) {
       action.material.addon = action.material.addon.filter((ma) => ma !== tg);
       action.material.normal.value ||= tg;
+      options.updated = true;
     }
   }
 
   // Since PF1 v10.5
   const newMat = materialChanges[action.material?.normal?.value];
-  if (newMat) action.material.normal.value = newMat;
+  if (newMat) {
+    action.material.normal.value = newMat;
+    options.updated = true;
+  }
 }
 
 /**
@@ -2173,34 +1806,10 @@ function _migrateActionMaterials(action, itemData) {
  *
  * @param {object} action
  * @param {object} itemData
+ * @param options
  */
-function _migrateActionExtraAttacks(action, itemData) {
-  // Convert tuples into objects
-  if (action.attackParts?.length) {
-    const parts = action.attackParts ?? [];
-    if (parts.some((p) => Array.isArray(p))) {
-      action.attackParts = parts.map((part) => (Array.isArray(part) ? { formula: part[0], name: part[1] } : part));
-    }
-
-    // Ensure formulas are strings
-    for (const part of action.attackParts) part.formula = `${part.formula}`;
-  }
-
-  // Unify extra attacks structure
-  action.extraAttacks ??= {};
-
-  if (action.attackParts !== undefined) {
-    action.extraAttacks.manual = action.attackParts ?? [];
-    delete action.attackParts;
-  }
-
-  if (action.formulaicAttacks !== undefined) {
-    action.extraAttacks.formula ??= {};
-    action.extraAttacks.formula.count = action.formulaicAttacks?.count?.formula || "";
-    action.extraAttacks.formula.bonus = action.formulaicAttacks?.bonus?.formula || "";
-    action.extraAttacks.formula.label = action.formulaicAttacks?.label || "";
-    delete action.formulaicAttacks;
-  }
+function _migrateActionExtraAttacks(action, itemData, options) {
+  if (!action.extraAttacks) return;
 
   if (!action.extraAttacks.type) {
     // Convert existing formulas to standard options
@@ -2218,144 +1827,29 @@ function _migrateActionExtraAttacks(action, itemData) {
       } else {
         delete action.extraAttacks.manual;
       }
+      options.updated = true;
     } else {
       if (action.extraAttacks.formula?.count?.length || action.extraAttacks.manual?.length) {
         action.extraAttacks.type = "custom";
+        options.updated = true;
       }
     }
-
-    // Delete unused data
-    if (!action.extraAttacks.formula?.count) delete action.extraAttacks?.formula?.count;
-    if (!action.extraAttacks.formula?.bonus) delete action.extraAttacks?.formula?.bonus;
-    if (!action.extraAttacks.formula?.label) delete action.extraAttacks?.formula?.label;
-    if (!action.extraAttacks.manual?.length) delete action.extraAttacks?.manual;
-  }
-
-  if (foundry.utils.isEmpty(action.extraAttacks.formula)) {
-    delete action.extraAttacks.formula;
   }
 }
 
-function _migrateItemChargeCost(item, updateData) {
-  const toggle = item.system.uses?.autoDeductCharges;
-  if (toggle !== undefined) {
-    // Mimic old setting by setting cost to 0
-    if (toggle === false) {
-      updateData["system.uses.autoDeductChargesCost"] = "0";
-    }
-    updateData["system.uses.-=autoDeductCharges"] = null;
-  }
-  // Special handling for cantrips if the above didn't match
-  else if (item.system.level === 0 && item.system.uses?.autoDeductChargesCost === undefined) {
-    const defaultAction = item.system.actions?.[0];
-    // Check for presence of obsoleted autoDeductCharges in first action
-    if (
-      defaultAction?.uses?.autoDeductCharges === true &&
-      updateData["system.uses.autoDeductChargesCost"] === undefined
-    ) {
-      updateData["system.uses.autoDeductChargesCost"] = "0";
-    }
-  }
-}
-
-// Added with PF1 v10
+/**
+ * @param itemData
+ * @param updateData
+ * @since PF1 v10
+ */
 function _migrateItemLimitedUses(itemData, updateData) {
-  // Migrate unlimited to empty selection, as the two are identical in meaning
-  if (itemData.system.uses?.per === "unlimited") {
-    updateData["system.uses.per"] = "";
-  }
-
   // Only physical items have single use, convert use cases to 1 charge
   const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
   if (!isPhysical) {
     if (itemData.system.uses?.per === "single") {
-      updateData["system.uses.per"] = "charges";
-      updateData["system.uses.maxFormula"] = "1";
+      foundry.utils.setProperty(updateData, "uses.per", "charges");
+      foundry.utils.setProperty(updateData, "uses.maxFormula", "1");
     }
-  }
-}
-
-/**
- * @param {object} action - Action data
- * @param {object} itemData - Parent item data
- */
-function _migrateActionDamageType(action, itemData) {
-  if (!action.damage) return;
-
-  // Determine data paths using damage types
-  const damageGroupPaths = ["parts", "critParts", "nonCritParts"];
-  for (const damageGroupKey of damageGroupPaths) {
-    if (!action.damage[damageGroupKey]) continue;
-
-    // v9 migration of array damage format
-    action.damage[damageGroupKey] = action.damage[damageGroupKey].map((part) => {
-      if (Array.isArray(part)) {
-        const [formula, type] = part;
-        return { formula, type };
-      }
-      return part;
-    });
-
-    // Other old data format changes
-    const damageGroup = action.damage[damageGroupKey];
-    for (const damagePart of damageGroup) {
-      const damageType = damagePart.type;
-      if (!damageType) continue;
-
-      // Convert damage types
-      if (typeof damageType === "string") {
-        damagePart.types = _Action_ConvertDamageType(damageType);
-        if (damagePart.types.length === 0) damagePart.types = damageType.split(";");
-        delete damagePart.type;
-      }
-      // Move existing array
-      else if (Array.isArray(damageType)) {
-        damagePart.types = damageType;
-        delete damagePart.type;
-      }
-    }
-  }
-}
-
-/**
- * @param {object} actionData - Action data
- * @param {object} itemData - Parent item data
- * @param {object} options
- * @param {pf1.components.ItemAction} [options.action]
- */
-function _migrateActionConditionals(actionData, itemData, { action } = {}) {
-  for (const conditional of actionData.conditionals ?? []) {
-    // Create conditional ID
-    conditional._id ??= foundry.utils.randomID(16);
-
-    conditional.modifiers ??= [];
-    if (!Array.isArray(conditional.modifiers)) {
-      conditional.modifiers = Object.values(conditional.modifiers);
-    }
-
-    for (const modifier of conditional.modifiers) {
-      // Ensure ID is present
-      modifier._id ??= foundry.utils.randomID(16);
-
-      // Convert modifier damage type
-      if (modifier.target === "damage" && !modifier.damageType?.length && modifier.type) {
-        modifier.damageType = _Action_ConvertDamageType(modifier.type);
-        if (modifier.damageType.length === 0) modifier.damageType = modifier.type.split(";");
-        modifier.type = "";
-      }
-    }
-
-    // Handle most modifications and pruning through datamodel
-    conditional.modifiers = conditional.modifiers.map((m) =>
-      new pf1.components.ItemConditionalModifier(m).toObject(true, true)
-    );
-  }
-
-  // Filter through the datamodel
-  if (actionData.conditionals?.length) {
-    actionData.conditionals = actionData.conditionals.map((c) =>
-      new pf1.components.ItemConditional(c, { strict: false }).toObject(true, true)
-    );
   }
 }
 
@@ -2415,32 +1909,6 @@ export function _migrateAnyTrait(trait) {
   }
 
   return [...all];
-}
-
-/**
- * @param itemData
- * @param updateData
- */
-function _migrateItemTraits(itemData, updateData) {
-  const keys = [
-    "armorProf",
-    "descriptors",
-    "subschool",
-    "languages",
-    "weaponGroups",
-    "weaponProf",
-    "creatureTypes",
-    "creatureSubtypes",
-    "conditions",
-  ];
-
-  for (const key of keys) {
-    const trait = itemData.system?.[key];
-    if (!trait) continue; // Missing
-
-    const selections = _migrateAnyTrait(trait);
-    if (selections) updateData[`system.${key}`] = selections;
-  }
 }
 
 /**
@@ -2545,80 +2013,6 @@ function _migrateActorFlags(actorData, updateData) {
   }
 }
 
-function _Action_ConvertDamageType(damageTypeString) {
-  const separator = /(?:\s*\/\s*|\s+and\s+|\s+or\s+)/i;
-  const damageTypeList = [
-    {
-      tests: ["b", "blunt", "bludgeoning"],
-      result: "bludgeoning",
-    },
-    {
-      tests: ["p", "pierce", "piercing"],
-      result: "piercing",
-    },
-    {
-      tests: ["s", "slash", "slashing"],
-      result: "slashing",
-    },
-    {
-      tests: ["f", "fire"],
-      result: "fire",
-    },
-    {
-      tests: ["cold", "c"],
-      result: "cold",
-    },
-    {
-      tests: ["e", "electric", "electricity", "electrical"],
-      result: "electric",
-    },
-    {
-      tests: ["a", "acid"],
-      result: "acid",
-    },
-    {
-      tests: ["sonic"],
-      result: "sonic",
-    },
-    {
-      tests: ["force"],
-      result: "force",
-    },
-    {
-      tests: ["neg", "negative"],
-      result: "negative",
-    },
-    {
-      tests: ["pos", "positive"],
-      result: "positive",
-    },
-    {
-      tests: ["u", "untyped", "untype"],
-      result: "untyped",
-    },
-  ];
-
-  const damageTypes = new Set(damageTypeString.split(separator).map((o) => o.toLowerCase()));
-  const result = [];
-  for (const damageTest of damageTypeList) {
-    for (const testString of damageTest.tests) {
-      if (damageTypes.has(testString)) {
-        result.push(damageTest.result);
-      }
-    }
-  }
-
-  return result;
-}
-
-function _migrateItemType(ent, updateData) {
-  const type = ent.type;
-  const oldType = ent.system[`${type}Type`];
-  if (oldType === undefined) return;
-  updateData["system.subType"] = oldType;
-  updateData[`system.-=${type}Type`] = null;
-}
-
 function _migrateItemMaterials(itemData, updateData) {
   for (const materialPath of ["material", "armor.material"]) {
     const material = foundry.utils.getProperty(itemData.system, materialPath);
@@ -2627,18 +2021,12 @@ function _migrateItemMaterials(itemData, updateData) {
     // Convert incorrect material addon data
     const tg = "throneglass";
     // Weapon
-    if (material?.addon) {
-      let addon = material.addon;
-      if (!Array.isArray(addon)) {
-        updateData[`system.${material}.addon`] = Object.entries(addon)
-          .filter(([_, chosen]) => chosen)
-          .map(([key]) => key);
-        addon = updateData[`system.${materialPath}.addon`];
-      }
+    let addons = material.addon;
+    if (addons?.length) {
       // Convert Throneglass into main material
       // Since PF1 v10.3
-      if (addon.includes(tg)) {
-        updateData[`system.${materialPath}.addon`] = addon.filter((ma) => ma !== tg);
+      if (addons.includes(tg)) {
+        updateData[`system.${materialPath}.addon`] = addons.filter((ma) => ma !== tg);
         if (!itemData.system.material?.normal?.value) {
           updateData[`system.${materialPath}.normal.value`] = tg;
         }
@@ -2647,230 +2035,19 @@ function _migrateItemMaterials(itemData, updateData) {
 
     // Convert material IDs
     // Since PF1 v10.5
-    const addons = updateData[`system.${materialPath}.addon`] ?? material?.addon ?? [];
+    addons = updateData[`system.${materialPath}.addon`] ?? material.addon ?? [];
     if (addons?.some((ma) => !!materialChanges[ma])) {
-      updateData[`system.${materialPath}.addon`] = addons.map((ma) => materialChanges[ma] ?? ma);
+      foundry.utils.setProperty(
+        updateData,
+        `${materialPath}.addon`,
+        addons.map((ma) => materialChanges[ma] ?? ma)
+      );
     }
 
     const newMat = materialChanges[material?.normal?.value];
-    if (newMat) updateData[`system.${materialPath}.normal.value`] = newMat;
-  }
-}
-
-/**
- * Migrate item held option.
- *
- * @param {object} itemData
- * @param {object} updateData
- * @since PF1 v11
- */
-function _migrateItemHeld(itemData, updateData) {
-  if (itemData.system.held === "normal") {
-    updateData["system.held"] = "1h";
-  }
-}
-
-/**
- * Removes data that the system has added to items that is now unused with no new location.
- *
- * @param item
- * @param updateData
- */
-function _migrateItemUnusedData(item, updateData) {
-  // .priceUnits was never used, removal added with PF1 v9
-  if (item.system.priceUnits !== undefined) {
-    updateData["system.-=priceUnits"] = null;
-  }
-
-  // .description.chat was never used
-  if (item.system.description?.chat !== undefined) {
-    updateData["system.description.-=chat"] = null;
-  }
-
-  // .identifiedName was made obsolete with PF1 v9
-  if (item.system.identifiedName !== undefined) {
-    updateData["system.-=identifiedName"] = null;
-  }
-
-  // Creating items in containers added typeName for no reason (in 0.82.5 and older)
-  if (item.system.typeName !== undefined) {
-    updateData["system.-=typeName"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.weaponData !== undefined) {
-    updateData["system.-=weaponData"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.range !== undefined) {
-    updateData["system.-=range"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.primaryAttack !== undefined) {
-    updateData["system.-=primaryAttack"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.activation !== undefined) {
-    updateData["system.-=activation"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.unchainedAction !== undefined) {
-    updateData["system.-=unchainedAction"] = null;
-  }
-
-  // Data not used since 0.81.0
-  if (item.system.measureTemplate !== undefined) {
-    updateData["system.-=measureTemplate"] = null;
-  }
-
-  // useCustomTag not used since PF1 v10
-  if (item.system.useCustomTag !== undefined) {
-    updateData["system.-=useCustomTag"] = null;
-    if (item.system.useCustomTag === false && item.system.tag !== undefined) {
-      updateData["system.-=tag"] = null;
+    if (newMat) {
+      foundry.utils.setProperty(updateData, `${materialPath}.normal.value`, newMat);
     }
-  }
-
-  // ammoType seems to have never been actually used, but it was stored in items
-  if (item.system.ammoType !== undefined) {
-    updateData["system.-=ammoType"] = null;
-    // Move it anyway just in case, if missing
-    if (!item.system.ammo?.type && item.system.ammoType) {
-      updateData["system.ammo.type"] = item.system.ammoType;
-    }
-  }
-}
-
-/**
- * Migrate item class skills from object map to trait selector array.
- *
- * @param {object} itemData - Item data
- * @param {object} updateData - Update data
- * @since PF1 vNEXT
- */
-function _migrateItemClassSkills(itemData, updateData) {
-  if (!itemData.system.classSkills) return;
-  if (Array.isArray(itemData.system.classSkills)) return;
-
-  const newSkills = Object.entries(itemData.system.classSkills)
-    .filter(([_, v]) => v)
-    .map(([k]) => k);
-
-  if (newSkills.length > 0) {
-    updateData["system.classSkills"] = newSkills;
-  } else {
-    updateData["system.-=classSkills"] = null;
-  }
-}
-
-/**
- * @param {*} ent
- * @param {*} updateData
- * @todo This is temporary. Remove before PF1 vNEXT
- */
-function _migrateItemDRandER(ent, updateData) {
-  const oldDR = ent.system.dr;
-  const oldER = ent.system.eres;
-
-  // Transform string format trait
-  const transformStringRes = (res) => {
-    if (!res) return [];
-    if (Array.isArray(res)) return res;
-
-    return res
-      .split(pf1.const.re.traitSeparator)
-      .filter((t) => t?.trim().length)
-      .map((entry) => {
-        const re = /(?<value>\d+)/.exec(entry);
-        const amount = parseInt(re?.groups.value || "0");
-        const type = entry.replace(/\d+\s*\/?/, "").trim();
-
-        return {
-          types: [type],
-          formula: `${amount}`,
-        };
-      });
-  };
-
-  const transformArrayRes = (res) => {
-    if (!res?.length) return [];
-
-    return res.map((e) => {
-      const isAND = e.operator === false;
-      if (isAND && e.types?.length > 1) {
-        return ({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
-      } else {
-        delete e.operator; // Not used anymore
-        e.formula ??= `${e.amount}`; // Ensure formula is set
-        delete e.amount; // Remove amount, not used anymore
-        return e;
-      }
-    });
-  };
-
-  // Clear empty types
-  const cleanTypes = (res) => {
-    for (const r of res) {
-      if (r.types?.length) {
-        r.types = r.types?.filter((t) => !!t);
-        if (r.types.length === 0) delete r.types;
-      }
-    }
-    return res;
-  };
-  let newDR;
-  if (oldDR === undefined) {
-    // NOP
-  } else if (typeof oldDR === "string") {
-    newDR = transformStringRes(oldDR);
-  } else if (Array.isArray(oldDR)) {
-    /** @todo This is temporary. Remove before PF1 vNEXT */
-    if (oldDR.some((dr) => dr.amount !== undefined || dr.formula === undefined)) {
-      newDR = transformArrayRes(oldDR);
-    }
-  } else {
-    let customDR = transformStringRes(oldDR.custom);
-    customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula.length > 0);
-
-    const valueDR = transformArrayRes(oldDR.value);
-
-    newDR = [...valueDR, ...customDR];
-  }
-
-  let newER;
-  if (oldER === undefined) {
-    // NOP
-  } else if (typeof oldER === "string") {
-    newER = transformStringRes(oldER);
-  } else if (Array.isArray(oldER)) {
-    /** @todo This is temporary. Remove before PF1 vNEXT */
-    if (oldER.some((er) => er.amount !== undefined || er.formula === undefined)) {
-      newER = transformArrayRes(oldER);
-    }
-  } else {
-    let customER = transformStringRes(oldER.custom);
-    customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula?.length);
-
-    const valueER = transformArrayRes(oldER.value);
-
-    newER = [...valueER, ...customER];
-  }
-
-  // Common finalization and cleanup
-  if (newDR) {
-    updateData["system.dr"] = cleanTypes(newDR)
-      // Scrap DR with zero amount
-      .filter((e) => e.formula);
-  }
-
-  if (newER) {
-    updateData["system.eres"] = cleanTypes(newER)
-      // Scrap ER that doesn't do anything or has no types
-      .filter((e) => e.formula && e.types[0]);
   }
 }
 
@@ -2898,30 +2075,6 @@ const _migrateActorActiveEffects = async (actorData, updateData, actor) => {
 
   if (effects.length > 0) updateData.effects = effects;
 };
-
-/**
- * Flatten item tuple arrays
- * Since PF1 v9
- *
- * @param item
- * @param updateData
- */
-function _migrateItemTuples(item, updateData) {
-  // Tags
-  if (item.system.tags?.length) {
-    if (typeof item.system.tags[0] !== "string") {
-      updateData["system.tags"] = item.system.tags.flat();
-    }
-  }
-
-  // Feat class associations
-  const classAssociations = item.system.associations?.classes;
-  if (classAssociations?.length) {
-    if (typeof classAssociations[0] !== "string") {
-      updateData["system.associations.classes"] = classAssociations.flat();
-    }
-  }
-}
 
 /**
  * Migrate Active Effect data
@@ -3000,12 +2153,17 @@ export function migrateRollData(roll, inplace = false) {
   // Delve deeper into the roll object
   for (const term of roll.terms ?? []) {
     // _number used in Die terms
-    if (typeof term._number === "object" && "class" in term._number && "terms" in term._number) {
+    if (
+      term._number !== null &&
+      typeof term._number === "object" &&
+      "class" in term._number &&
+      "terms" in term._number
+    ) {
       const updatedRoll = migrateRollData(term._number, true);
       if (updatedRoll) updated = true;
     }
     // roll used in parenthetical terms
-    if (typeof term.roll === "object" && "class" in term.roll && "terms" in term.roll) {
+    if (term.roll !== null && typeof term.roll === "object" && "class" in term.roll && "terms" in term.roll) {
       const updatedRoll = migrateRollData(term.roll, true);
       if (updatedRoll) updated = true;
     }
@@ -3099,19 +2257,54 @@ export function migrateMessageData(cmData) {
     }
   }
 
-  // TODO: System rolls
-  /*
-  if (cmData.system?.rolls) {
-    for (const atk of cmData.system.rolls.attacks ?? []) {
-      const updateData = migrateRollJson(atk.attack); // D20RollPF
-      if (atk.damage) {
-        for (const dmg of atk.damage) {
-          const updateData = migrateRollJson(dmg); // DamageRoll
+  // TODO: Move .system?.rolls?.attacks to .rolls
+  if (cmData.system?.rolls?.attacks?.length) {
+    let updated = false;
+    const attacks = foundry.utils.deepClone(cmData.system.rolls.attacks);
+
+    for (const atk of attacks) {
+      if (atk.attack) {
+        const updateData = migrateRollData(atk.attack); // D20RollPF
+        if (updateData) {
+          atk.attack = updateData;
+          updated = true;
+        }
+      }
+
+      const damages = atk.damage ?? [];
+      for (const [i, dmg] of damages.entries()) {
+        const updateData = migrateRollData(dmg); // DamageRoll
+        if (updateData) {
+          damages[i] = updateData;
+          updated = true;
         }
       }
     }
+
+    if (updated) {
+      foundry.utils.setProperty(updateData, "system.rolls.attacks", attacks);
+    }
   }
-  */
+
+  // Migrate inline rolls
+  if (cmData.content?.length && cmData.content.includes("inline-roll inline-result")) {
+    const html = document.createElement("div");
+    html.innerHTML = cmData.content;
+    let updated = false;
+    for (const inlineRoll of html.querySelectorAll(".inline-roll.inline-result")) {
+      if (inlineRoll.dataset.roll?.length) continue;
+
+      const json = JSON.parse(decodeURIComponent(inlineRoll.dataset.roll));
+      const newRoll = migrateRollData(json);
+      if (newRoll) {
+        inlineRoll.dataset.roll = encodeURIComponent(JSON.stringify(newRoll));
+        updated = true;
+      }
+    }
+    if (updated) {
+      updateData.content = html.innerHTML;
+    }
+  }
 
   return updateData;
 }

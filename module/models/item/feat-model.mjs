@@ -33,6 +33,19 @@ export class FeatModel extends ActionItemModel {
     return schema;
   }
 
+  static migrateData(source) {
+    // Remove tuples
+    // @since PF1 v9
+    const classAssociations = source.associations?.classes;
+    if (classAssociations?.length) {
+      if (typeof classAssociations[0] !== "string") {
+        source.associations.classes = classAssociations.flat();
+      }
+    }
+
+    return super.migrateData(source);
+  }
+
   /** @override */
   prepareBaseData() {
     super.prepareBaseData();

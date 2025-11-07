@@ -712,7 +712,15 @@ Hooks.once("ready", async function () {
     const options = {};
     // Omit dialog for new worlds with presumably nothing to migrate
     if (PREVIOUS_MIGRATION_VERSION === "0.0.0") options.dialog = false;
-    else console.debug("PF1 | Migration |", PREVIOUS_MIGRATION_VERSION, "to", game.system.version);
+    else {
+      // Abort for unsupported legacy versions
+      if (foundry.utils.isNewerVersion("0.82.5", PREVIOUS_MIGRATION_VERSION)) {
+        return void ui.notifications.error(`Migration from PF1 ${PREVIOUS_MIGRATION_VERSION} NOT supported!`, {
+          permanent: true,
+        });
+      }
+      console.debug("PF1 | Migration |", PREVIOUS_MIGRATION_VERSION, "to", game.system.version);
+    }
 
     // Use lack of actors and items as soft block against new world migration
     if (game.actors.size > 0 || game.items.size > 0) {

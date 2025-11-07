@@ -452,7 +452,7 @@ export class ItemPF extends ItemBasePF {
    * @returns {string} Charge formula
    */
   getDefaultChargeFormula() {
-    return this.system.uses?.autoDeductChargesCost || "1";
+    return this.system.uses?.cost || "1";
   }
 
   /**

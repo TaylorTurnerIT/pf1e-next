@@ -93,6 +93,12 @@ export class ClassModel extends BaseItemModel {
   static migrateData(source) {
     super.migrateData(source);
 
+    // .levels to .level
+    // Since 2022-08-02
+    if (typeof source.levels === "number") {
+      source.level ??= source.levels;
+    }
+
     if (source.level < 0) source.level = 0;
 
     // @since Aug 2022 (0.81.3)

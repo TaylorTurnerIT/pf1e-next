@@ -92,6 +92,22 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /** @override */
   static migrateData(source) {
+    // Subtype
+    // @since 2022-12-21
+    // Abandoned migration as it depends on document type
+
+    // Replace complicated custom tag definition
+    // @since ???
+    if (source.useCustomTag === false) {
+      source.tag = undefined;
+    }
+
+    // @since ???
+    if (source.ammoType?.length) {
+      source.ammo ??= {};
+      source.ammo.type ??= source.ammoType;
+    }
+
     // Flags
     // @since ???
     if (source.flags) {
@@ -113,8 +129,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }
     }
 
-    // @since PF1 v9
     // Flatten tuple tags
+    // @since PF1 v9
     if (source.tags?.length) {
       if (typeof source.tags[0] !== "string") {
         source.tags = source.tags.flat();
@@ -131,15 +147,21 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (update) source[key] = update;
     }
 
-    // @since ??
-    // Dwarf-like encumbrance to distinct no medium/heavy encumbrance
-    if (source.changeFlags) {
-      if (source.changeFlags.noEncumbrance) {
-        source.changeFlags.noMediumEncumbrance ??= true;
-        source.changeFlags.noHeavyEncumbrance ??= true;
+    // Added with PF1 v10
+    // Migrate sim/mar to simple/martial
+    if (source.weaponProf?.length) {
+      const wprofmap = {
+        sim: "simple",
+        mar: "martial",
+      };
+
+      const oldKeys = new Set(Object.keys(wprofmap));
+      if (source.weaponProf.some((p) => oldKeys.has(p))) {
+        source.weaponProf = source.weaponProf.map((p) => wprofmap[p] || p);
       }
     }
 
+    // Class skills Record<string,boolean> to Set<string>
     // @since PF1 vNEXT
     if (typeof source.classSkills === "object" && !Array.isArray(source.classSkills)) {
       source.classSkills = Object.entries(source.classSkills)
@@ -147,14 +169,29 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         .map(([k]) => k);
     }
 
-    // @since PF1 vNEXT
-    if (source.changeFlags && !Array.isArray(source.changeFlags)) {
-      const flags = new Set();
-      for (const [k, v] of Object.entries(source.changeFlags)) {
-        if (!v) continue;
-        flags.add(k);
+    // Change flags
+    if (source.changeFlags) {
+      // Record<string,boolean> to Set<string>
+      // @since PF1 vNEXT
+      if (source.changeFlags && !Array.isArray(source.changeFlags)) {
+        const flags = new Set();
+        for (const [k, v] of Object.entries(source.changeFlags)) {
+          if (v === true) flags.add(k);
+        }
+        source.changeFlags = [...flags];
       }
-      source.changeFlags = [...flags];
+
+      // Dwarf-like encumbrance to distinct flags
+      // @since 2023-11-15
+      if (source.changeFlags?.length) {
+        const flags = new Set(source.changeFlags);
+        if (flags.has("noEncumbrance")) {
+          flags.delete("noEncumbrance");
+          flags.add("noMediumEncumbrance");
+          flags.add("noHeavyEncumbrance");
+          source.changeFlags = [...flags];
+        }
+      }
     }
 
     // Traits
@@ -178,6 +215,30 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
       const selections = pf1.migrations._migrateAnyTrait(trait);
       if (selections) source[key] = selections;
+    }
+
+    if (source.uses) {
+      // Migrate unlimited to empty selection, as the two are identical in meaning
+      // Added with PF1 v10
+      if (source.uses.per === "unlimited") {
+        source.uses.per = "";
+      }
+
+      // @since ???
+      const toggle = source.uses.autoDeductCharges;
+      if (toggle === false) {
+        source.uses.cost ??= "0";
+      }
+
+      // Added with PF1 vNEXT
+      if (source.uses.autoDeductChargesCost !== undefined) {
+        source.uses.cost ??= source.uses.autoDeductChargesCost;
+      }
+    }
+
+    // @since v11
+    if (source.held === "normal") {
+      source.held = "1h";
     }
 
     return super.migrateData(source);
@@ -307,7 +368,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           delete source.uses.value;
         }
         if (!source.uses.rechargeFormula) delete source.uses.rechargeFormula;
-        if (!source.uses.autoDeductChargesCost) delete source.uses.autoDeductChargesCost;
+        if (!source.uses.cost?.length) delete source.uses.cost;
       }
 
       if (foundry.utils.isEmpty(source.uses)) delete source.uses;

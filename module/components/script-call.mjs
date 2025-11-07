@@ -51,7 +51,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
   }
 
   static migrateData(source) {
-    if (source.type == "macro") {
+    if (source.type === "macro") {
       source.name = "";
       source.img = "";
     }

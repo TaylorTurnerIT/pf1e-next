@@ -509,6 +509,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     }
 
     // DR & ER to complex object
+    // Converts { custom:"", value:[{amount,operator,types}] } to [{formula,types}]
     // Since PF1 vNEXT
     if (source.traits) {
       // Transform string format trait
@@ -534,21 +535,20 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       const transformArrayRes = (res) => {
         if (!res?.length) return [];
 
-        return res.map((e) => {
+        const newRes = [];
+        for (const e of res) {
+          const { amount, types } = e;
           const isAND = e.operator === false;
           if (isAND && e.types?.length > 1) {
-            return ({ formula: `${e.amount}`, types: [e.types[0]] }, { formula: `${e.amount}`, types: [e.types[1]] });
+            newRes.push({ formula: `${amount}`, types: [types[0]] }, { formula: `${e.amount}`, types: [types[1]] });
           } else {
-            delete e.operator; // Not used anymore
-            e.formula ??= `${e.amount}`; // Ensure formula is set
-            delete e.amount; // Remove amount, not used anymore
-            return e;
+            newRes.push({ formula: `${amount}`, types });
           }
-        });
+        }
+        return newRes;
       };
 
       // Clear empty types
-
       const cleanTypes = (res) => {
         for (const r of res) {
           if (r.types?.length) {

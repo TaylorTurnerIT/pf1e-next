@@ -113,7 +113,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       ),
       uses: new fields.SchemaField(
         {
-          autoDeductChargesCost: new fields.StringField({ ...optionalString }), // TODO: rename to cost
+          cost: new fields.StringField({ ...optionalString }),
           perAttack: new fields.BooleanField({ ...optional }),
           self: new fields.SchemaField(
             {
@@ -275,6 +275,34 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   static migrateData(source) {
     if (typeof source !== "object") return;
 
+    if (source.ammoType) {
+      source.ammo ??= {};
+      source.ammo.type ??= source.ammoType;
+    }
+    if (source.usesAmmo === false) {
+      source.ammo ??= {};
+      source.ammo.type ??= "none";
+    }
+
+    if (source.attackParts?.length) {
+      const parts = source.attackParts;
+
+      // Replace attack part tuples with objects
+      if (parts.some((p) => Array.isArray(p))) {
+        source.attackParts = parts.map((part) => (Array.isArray(part) ? { formula: part[0], name: part[1] } : part));
+      }
+
+      source.extraAttacks ??= {};
+      source.extraAttacks.manual ??= source.attackParts;
+    }
+
+    if (source.formulaicAttacks) {
+      source.extraAttacks.formula ??= {};
+      source.extraAttacks.formula.count = source.formulaicAttacks?.count?.formula;
+      source.extraAttacks.formula.bonus = source.formulaicAttacks?.bonus?.formula;
+      source.extraAttacks.formula.label = source.formulaicAttacks?.label;
+    }
+
     source.activation ??= {};
     source.activation.unchained ??= {};
 
@@ -305,10 +333,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
 
-    if (source.uses?.autoDeductCharges === false) {
-      source.uses.autoDeductChargesCost = "0";
-    } else if (source.uses?.autoDeductCharges === true) {
-      source.uses.autoDeductChargesCost = "1";
+    if (source.uses) {
+      if (source.uses.autoDeductCharges === false) {
+        source.uses.cost = "0";
+      } else if (source.uses.autoDeductCharges === true) {
+        source.uses.cost = "1";
+      }
     }
 
     // Added with v10
@@ -325,7 +355,24 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       mt.texture ||= mt.customTexture;
     }
 
-    // Added with v11
+    // Action duration
+    // @since v10
+    if (source.duration) {
+      if (source.duration.value === "null") {
+        source.duration.value = "";
+      }
+
+      if (source.duration.units === "" && source.duration.value?.length) {
+        source.duration.units = "spec";
+      }
+
+      if (source.duration.value === "instantaneous") {
+        source.duration.value = "";
+        source.duration.units = "inst";
+      }
+    }
+
+    // @since v11
     if (source.range?.maxIncrements === null || source.range?.maxIncrements < 1) source.range.maxIncrements = 1;
     if (source.spellEffect && !source.effect) source.effect = source.spellEffect;
     if (source.naturalAttack?.primaryAttack !== undefined && source.naturalAttack?.primary === undefined) {
@@ -344,6 +391,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (source.range?.units === "none") delete source.range.units;
 
     if (source.ability?.critMult <= 0) source.ability.critMult = 1;
+
+    if (source.uses) {
+      if (source.uses.autoDeductChargesCost !== undefined) {
+        source.uses.cost ??= source.uses.autoDeductChargesCost;
+      }
+    }
 
     return super.migrateData(source);
   }
@@ -748,7 +801,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const isSpell = this.item.type === "spell";
     const isSpellpointSpell = isSpell && this.item.useSpellPoints();
 
-    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.autoDeductChargesCost;
+    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
       formula = this.item.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
@@ -783,7 +836,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const isSpell = this.item.type === "spell";
     const isSpellpointSpell = isSpell && this.item.useSpellPoints();
 
-    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.autoDeductChargesCost;
+    let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
       formula = this.item.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
@@ -2377,13 +2430,16 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
     }
     if (!source.held) delete source.held;
-    if (!source.duration?.units) delete source.duration;
-    if (source.duration?.dismiss === false) delete source.duration.dismiss;
-    if (source.duration?.concentration === false) delete source.duration.concentration;
+    if (source.duration) {
+      if (!source.duration?.units) delete source.duration;
+      if (source.duration?.dismiss === false) delete source.duration.dismiss;
+      if (source.duration?.concentration === false) delete source.duration.concentration;
+      if (foundry.utils.isEmpty(source.duration)) delete source.duration;
+    }
     if (!source.target?.value) delete source.target;
     if (!source.uses?.self?.per) delete source.uses?.self;
     if (!(source.uses?.spellPointCost?.length > 0)) delete source.uses?.spellPointCost;
-    if (!source.uses?.autoDeductChargesCost) delete source.uses?.autoDeductChargesCost;
+    if (!source.uses?.cost?.length) delete source.uses?.cost;
     if (source.uses?.perAttack === false) delete source.uses.perAttack;
     if (foundry.utils.isEmpty(source.uses)) delete source.uses;
 

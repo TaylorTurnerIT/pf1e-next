@@ -331,6 +331,13 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       }
     }
 
+    if (source.target === "damage") {
+      if (source.type?.includes(";")) {
+        source.damageType = source.type.split(";");
+        source.type = "";
+      }
+    }
+
     return super.migrateData(source);
   }
 

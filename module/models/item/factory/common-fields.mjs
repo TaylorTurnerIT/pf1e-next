@@ -6,7 +6,7 @@ export function resource() {
       {
         value: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
         per: new fields.StringField({ required: false }),
-        autoDeductChargesCost: new pf1.models.fields.FormulaField(),
+        cost: new pf1.models.fields.FormulaField(),
         maxFormula: new pf1.models.fields.FormulaField(),
         rechargeFormula: new pf1.models.fields.FormulaField(),
         source: new fields.StringField({ required: false }),

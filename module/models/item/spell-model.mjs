@@ -113,7 +113,7 @@ export class SpellModel extends ActionItemModel {
       ),
       uses: new fields.SchemaField(
         {
-          autoDeductChargesCost: new pf1.models.fields.FormulaField({ ...optional }),
+          cost: new pf1.models.fields.FormulaField({ ...optional }),
         },
         { ...optional }
       ),
@@ -139,6 +139,25 @@ export class SpellModel extends ActionItemModel {
   }
 
   static migrateData(source) {
+    // Since 2023-01-05
+    if (source.uses) {
+      const toggle = source.uses.autoDeductCharges;
+      if (toggle !== undefined) {
+        // Mimic old setting by setting cost to 0
+        if (toggle === false) {
+          source.uses.cost ??= "0";
+        }
+      }
+      // Special handling for cantrips if the above didn't match
+      else if (source.level === 0) {
+        const defaultAction = source.actions?.[0];
+        // Check for presence of obsoleted autoDeductCharges in first action
+        if (defaultAction?.uses?.cost === true) {
+          source.uses.cost ??= "0";
+        }
+      }
+    }
+
     // Migrates the weird .shortDescription back to .description.value
     // Added with PF1 v10
     if (source.shortDescription?.length) {
@@ -204,11 +223,9 @@ export class SpellModel extends ActionItemModel {
 
     // .preparation.autoDeductCharges:bool to .uses.autoDeductChargesCost:number
     // @since ??
-    if (source.uses) {
-      const autoDeduct = source.preparation?.autoDeductCharges;
-      if (autoDeduct === false) {
-        source.uses.autoDeductChargesCost ??= "0";
-      }
+    if (source.preparation?.autoDeductCharges === false) {
+      source.uses ??= {};
+      source.uses.cost ??= "0";
     }
 
     return super.migrateData(source);
@@ -281,7 +298,23 @@ export class SpellModel extends ActionItemModel {
 
     if (source.learnedAt) {
       for (const [key, entries] of Object.entries(source.learnedAt)) {
-        if (foundry.utils.isEmpty(entries)) delete source.learnedAt[key];
+        // Convert tuple to record
+        if (Array.isArray(entries)) {
+          const learned = {};
+          for (const [classId, level] of entries) {
+            // Skip invalid entries
+            if (typeof classId !== "string" || !classId?.length) continue;
+
+            // Split combined entries and transform them to object format
+            for (let clsId of classId.split("/")) {
+              clsId = clsId.trim().replace(".", "-"); // Sanitize
+              if (clsId) learned[clsId] = level;
+            }
+          }
+          source.learnedAt[key] = learned;
+        }
+
+        if (foundry.utils.isEmpty(source.learnedAt[key])) delete source.learnedAt[key];
       }
       if (foundry.utils.isEmpty(source.learnedAt)) delete source.learnedAt;
     }

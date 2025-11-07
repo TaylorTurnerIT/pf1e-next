@@ -197,7 +197,7 @@ export class CharacterModel extends BaseCharacterModel {
     if (item.type !== "equipment" || !item.system.isArmor) return true;
 
     /** @type {TraitData} */
-    const aprof = this.system.traits?.armorProf;
+    const aprof = this.traits?.armorProf;
     if (!aprof) return false;
 
     // Base proficiency
@@ -216,7 +216,7 @@ export class CharacterModel extends BaseCharacterModel {
     if (override && item.system.proficient) return true; // Explicitly marked as proficient
 
     /** @type {TraitData} */
-    const wprof = this.system.traits?.weaponProf;
+    const wprof = this.traits?.weaponProf;
     if (!wprof) return false;
 
     // Match basic proficiencies, e.g. simple and martial (only present on weapons)

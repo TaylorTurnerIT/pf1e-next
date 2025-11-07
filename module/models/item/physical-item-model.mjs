@@ -62,6 +62,16 @@ export class PhysicalItemModel extends ActionItemModel {
   static migrateData(source) {
     super.migrateData(source);
 
+    // Since 2024-10-30
+    if (source.hp.max > 0) {
+      // Max to derived
+      source.hp.base ??= source.hp.max;
+      // Health to offset
+      if (source.hp.value) {
+        source.hp.offset ??= source.hp.value - source.hp.max;
+      }
+    }
+
     // Migrate .weight number to .weight.value
     const baseWeight = source.baseWeight,
       weight = source.weight;
@@ -82,6 +92,16 @@ export class PhysicalItemModel extends ActionItemModel {
       if (Number.isFinite(baseWeight) && baseWeight > 0) {
         source.weight ??= {};
         source.weight.value ??= baseWeight;
+      }
+    }
+
+    if (source.material) {
+      const addon = source.material.addon;
+      // Convert record to array
+      if (addon && !Array.isArray(source.material.addon)) {
+        source.material.addon = Object.entries(addon)
+          .filter(([_, chosen]) => chosen)
+          .map(([key]) => key);
       }
     }
 

@@ -35,7 +35,7 @@ export function getActionDefaultData() {
       minUnits: "",
     },
     uses: {
-      autoDeductChargesCost: "",
+      cost: "",
       perAttack: false,
       self: {
         value: 0,
