@@ -556,7 +556,7 @@ export class D20RollPF extends RollPF {
     else delete this.options.action;
 
     // d20 override
-    if (formData.d20?.length) {
+    if (formData.d20?.length || Number.isFinite(formData.d20)) {
       const baseDice = this.constructor.parse(`${formData.d20}`, this.data);
       // d20 override is plain number, will be converted to die later
       if (baseDice[0] instanceof foundry.dice.terms.NumericTerm) {
