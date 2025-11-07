@@ -2587,10 +2587,12 @@
     "CreateSpellbook": "Create Spellbook",
     "Active": "Active",
     "SpellBook": "Spellbook",
-    "SpellBookPrimary": "Primary",
-    "SpellBookSecondary": "Secondary",
-    "SpellBookTertiary": "Tertiary",
-    "SpellBookSpelllike": "Spell-like",
+    "Spellbooks": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary",
+      "spelllike": "Spell-like"
+    },
     "SpellLevel": "Spell Level",
     "SpellSchool": "Spell School",
     "SpellResistance": "Spell Resistance",

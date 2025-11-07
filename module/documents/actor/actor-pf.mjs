@@ -305,6 +305,22 @@ export class ActorPF extends ActorBasePF {
       return;
     }
 
+    // Use custom name if present
+    if (book.name) book.label = book.name;
+    // Get name from class if selected
+    else if (book.class) {
+      if (book.class === "_hd") book.label = book.name || game.i18n.localize("PF1.Spellbooks.spelllike");
+      else {
+        const bookClassId = this.classes[book.class]?._id;
+        const bookClass = this.items.get(bookClassId);
+        if (bookClass) book.label = bookClass.name;
+      }
+    } else {
+      const i18nKey = `PF1.Spellbooks.${bookId}`;
+      if (game.i18n.has(i18nKey)) book.label = game.i18n.localize(i18nKey);
+      else book.label = game.i18n.localize("PF1.Undefined");
+    }
+
     // Do not process spellbooks that are not in use
     if (!book.inUse) return;
 
@@ -330,18 +346,6 @@ export class ActorPF extends ActorBasePF {
     // Prepared spells and known spells table
     /** @type {number[][]} */
     const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[book.mode]?.[book.casterType];
-
-    // Use custom name if present
-    if (book.name) book.label = book.name;
-    // Get name from class if selected
-    else if (book.class) {
-      if (book.class === "_hd") book.label = book.name || game.i18n.localize("PF1.SpellBookSpelllike");
-      else {
-        const bookClassId = this.classes[book.class]?._id;
-        const bookClass = this.items.get(bookClassId);
-        if (bookClass) book.label = bookClass.name;
-      }
-    }
 
     rollData ??= this.getRollData({ refresh: true });
     cache ??= this._generateSpellbookCache();
