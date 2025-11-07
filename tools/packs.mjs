@@ -520,6 +520,13 @@ function sanitizeActor(entry) {
     if (value === defaultValue) utils.unsetProperty(entry.system, path);
   }
 
+  // Delete unused spellbooks
+  for (const [bookId, book] of Object.entries(entry.system.spells)) {
+    if (book.inUse !== true) {
+      delete entry.system.spells[bookId];
+    }
+  }
+
   utils.cullEmpty(entry);
 }
 
