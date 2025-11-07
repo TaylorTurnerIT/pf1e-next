@@ -63,12 +63,14 @@ export class PhysicalItemModel extends ActionItemModel {
     super.migrateData(source);
 
     // Since 2024-10-30
-    if (source.hp.max > 0) {
-      // Max to derived
-      source.hp.base ??= source.hp.max;
-      // Health to offset
-      if (source.hp.value) {
-        source.hp.offset ??= source.hp.value - source.hp.max;
+    if (source.hp) {
+      if (source.hp.max > 0) {
+        // Max to derived
+        source.hp.base ??= source.hp.max;
+        // Health to offset
+        if (source.hp.value) {
+          source.hp.offset ??= source.hp.value - source.hp.max;
+        }
       }
     }
 
