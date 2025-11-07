@@ -39,7 +39,7 @@ export class ItemSpellPF extends ItemPF {
     // Assign level if undefined
     if (!Number.isFinite(data?.system?.level) || override) {
       const book = item.system.spellbook;
-      const cls = item.actor.system.attributes?.spells?.spellbooks?.[book]?.class;
+      const cls = item.actor.system.spells?.[book]?.class;
       const level = item.system.learnedAt?.class?.[cls];
       if (Number.isFinite(level)) {
         foundry.utils.setProperty(item._source, "system.level", Math.clamp(level, 0, 9));
@@ -202,16 +202,16 @@ export class ItemSpellPF extends ItemPF {
     if (this.useSpellPoints()) {
       const curUses = this.getSpellUses();
       const updateData = {};
-      updateData[`system.attributes.spells.spellbooks.${spellbookKey}.spellPoints.value`] = curUses + value;
+      updateData[`system.spells.${spellbookKey}.spellPoints.value`] = curUses + value;
       await this.actor.update(updateData);
       return this;
     } else {
       const newCharges = isSpontaneous
-        ? Math.max(0, (spellbook.spells?.[`spell${spellLevel}`]?.value || 0) + value)
+        ? Math.max(0, (spellbook.levels?.[spellLevel]?.value || 0) + value)
         : Math.max(0, (this.system.preparation?.value || 0) + value);
 
       if (isSpontaneous) {
-        const key = `system.attributes.spells.spellbooks.${spellbookKey}.spells.spell${spellLevel}.value`;
+        const key = `system.spells.${spellbookKey}.levels.${spellLevel}.value`;
         const actorUpdateData = {};
         actorUpdateData[key] = newCharges;
         await this.actor.update(actorUpdateData);
@@ -360,7 +360,7 @@ export class ItemSpellPF extends ItemPF {
    */
   get spellbook() {
     const bookId = this.system.spellbook;
-    return this.actor?.system.attributes?.spells.spellbooks[bookId];
+    return this.actor?.system.spells[bookId];
   }
 
   /**

@@ -1048,9 +1048,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         if (data.save.dc) formula += ` + ${data.save.dc}`;
 
         /** @type {number} */
-        const dcSchoolBonus = rollData.attributes.spells?.school?.[this.item.system.school]?.dc ?? 0;
+        const dcSchoolBonus = rollData.magic?.school?.[this.item.system.school]?.dc ?? 0;
         /** @type {number} */
-        const universalDCBonus = rollData.attributes?.spells?.school?.all?.dc ?? 0;
+        const universalDCBonus = rollData.magic?.school?.all?.dc ?? 0;
 
         return RollPF.safeRollSync(formula, rollData).total + dcBonus + dcSchoolBonus + universalDCBonus;
       } else {
@@ -1213,7 +1213,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (item?.type === "spell") {
       // Add per school CL bonus
       // TODO: Move to item roll data generation?
-      result.cl += result.attributes?.spells?.school?.[item.system.school]?.cl ?? 0;
+      result.cl += result.magic?.school?.[item.system.school]?.cl ?? 0;
     }
 
     // Determine size bonus

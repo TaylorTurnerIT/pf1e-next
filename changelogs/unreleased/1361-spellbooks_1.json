@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `system.attributes.spells.spellbooks` moved to `system.spells`",
+  "type": "API",
+  "issue": "1361"
+}

@@ -84,9 +84,7 @@ export function registerWoundThresholdsTests() {
         expect(actor.system.attributes.hd.total, "HD of 5").to.equal(5);
         expect(actor.system.abilities.int.total, "Int total of 16").to.equal(16);
         expect(actor.system.abilities.int.mod, "Int mod of 3").to.equal(3);
-        expect(actor.system.attributes.spells.spellbooks.primary.class, "Primary spellbook is for Wizard").to.equal(
-          "wizard"
-        );
+        expect(actor.system.spells.primary.class, "Primary spellbook is for Wizard").to.equal("wizard");
 
         console.log(actor);
       });
@@ -130,7 +128,7 @@ export function registerWoundThresholdsTests() {
           expect(actor.system.attributes.savingThrows.ref.total).to.equal(3);
         });
         it("Caster Level of 5", function () {
-          expect(actor.system.attributes.spells.spellbooks.primary.cl.total).to.equal(5);
+          expect(actor.system.spells.primary.cl.total).to.equal(5);
         });
       });
 
@@ -180,7 +178,7 @@ export function registerWoundThresholdsTests() {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(3 + critMod);
           });
           it("Caster Level of 5 down to 2", function () {
-            expect(actor.system.attributes.spells.spellbooks.primary.cl.total).to.equal(5 + critMod);
+            expect(actor.system.spells.primary.cl.total).to.equal(5 + critMod);
           });
         });
       });

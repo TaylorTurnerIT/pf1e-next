@@ -563,27 +563,27 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.details.skills.bonus");
       break;
     case "concentration": {
-      const books = actor.system.attributes?.spells?.spellbooks;
-      const bookIds = Object.keys(actor.system._source.attributes?.spells?.spellbooks ?? {});
+      const books = actor.system.spells;
+      const bookIds = Object.keys(actor.system._source.spells ?? {});
       for (const bookId of bookIds) {
         const book = books[bookId];
         if (!book) continue;
-        result.push(`system.attributes.spells.spellbooks.${bookId}.concentration.total`);
+        result.push(`system.spells.${bookId}.concentration.total`);
       }
       break;
     }
     case "cl": {
-      const books = actor.system.attributes?.spells?.spellbooks;
-      const bookIds = Object.keys(actor.system._source.attributes?.spells?.spellbooks ?? {});
+      const books = actor.system.spells;
+      const bookIds = Object.keys(actor.system._source.spells ?? {});
       for (const bookId of bookIds) {
         const book = books[bookId];
         if (!book) continue;
-        result.push(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
+        result.push(`system.spells.${bookId}.cl.total`);
       }
       break;
     }
     case "dc":
-      result.push(`system.attributes.spells.school.all.dc`);
+      result.push(`system.magic.school.all.dc`);
       break;
     case "senselv":
       result.push("system.traits.senses.lv.total");
@@ -623,7 +623,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       // Format: dc.school.ID
       if (parts[0] === "school") {
         const schoolId = parts[1];
-        if (schoolId) result.push(`system.attributes.spells.school.${schoolId}.dc`);
+        if (schoolId) result.push(`system.magic.school.${schoolId}.dc`);
       }
       break;
     case "cl":
@@ -631,20 +631,20 @@ export function getChangeFlat(actor, target, modifierType, value) {
       // Format: cl.school.ID
       if (parts[0] === "school") {
         const schoolId = parts[1];
-        if (schoolId) result.push(`system.attributes.spells.school.${schoolId}.cl`);
+        if (schoolId) result.push(`system.magic.school.${schoolId}.cl`);
       }
       // Per book caster level target
       // Format: cl.book.ID
       else if (parts[0] === "book") {
         const bookId = parts[1];
-        if (bookId) result.push(`system.attributes.spells.spellbooks.${bookId}.cl.bonus`);
+        if (bookId) result.push(`system.spells.${bookId}.cl.bonus`);
       }
       break;
     case "concn": {
       // Per book concentration target
       // Format: concn.ID
       const bookId = parts[0];
-      if (bookId) result.push(`system.attributes.spells.spellbooks.${bookId}.concentration.total`);
+      if (bookId) result.push(`system.spells.${bookId}.concentration.total`);
       break;
     }
     case "skill": {

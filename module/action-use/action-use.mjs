@@ -1308,10 +1308,7 @@ export class ActionUse {
     if (this.item.type === "spell" && actor) {
       // Spell failure
       if (actor.spellFailure > 0 && this.item.system.components.somatic) {
-        const spellbook = foundry.utils.getProperty(
-          actor.system,
-          `attributes.spells.spellbooks.${this.item.system.spellbook}`
-        );
+        const spellbook = actor.system.spells?.[this.item.system.spellbook];
         if (spellbook && spellbook.arcaneSpellFailure) {
           const roll = await RollPF.safeRoll("1d100");
           this.shared.templateData.spellFailureRate = actor.spellFailure;

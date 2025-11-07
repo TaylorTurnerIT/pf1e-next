@@ -174,7 +174,7 @@ export const registerSpellSlotTests = () => {
 
           describe("exotic domain slots", async function () {
             before(async () => {
-              await actor.update({ "system.attributes.spells.spellbooks.secondary.domainSlotValue": 1 });
+              await actor.update({ "system.spells.secondary.domainSlotValue": 1 });
 
               rollData = actor.getRollData();
               spellbook = rollData.spells?.secondary;
@@ -266,7 +266,7 @@ export const registerSpellSlotTests = () => {
 
           describe("exotic domain slots", async function () {
             before(async () => {
-              await actor.update({ "system.attributes.spells.spellbooks.tertiary.domainSlotValue": 1 });
+              await actor.update({ "system.spells.tertiary.domainSlotValue": 1 });
 
               rollData = actor.getRollData();
               spellbook = rollData.spells?.tertiary;

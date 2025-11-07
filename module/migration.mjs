@@ -1296,7 +1296,7 @@ function _migrateSpellPreparation(itemData, actorData) {
   if (itemData.type !== "spell") return;
   if (!itemData.system?.preparation) return;
 
-  const spellbook = actorData.system.attributes?.spells?.spellbooks?.[itemData.spellbook];
+  const spellbook = actorData.system.spells?.[itemData.spellbook];
   if (!spellbook) return;
 
   const prepMode = spellbook?.mode || "prepared";

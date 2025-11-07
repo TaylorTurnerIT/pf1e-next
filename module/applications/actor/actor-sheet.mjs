@@ -294,7 +294,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       config: pf1.config,
       isGM: game.user.isGM,
       race: this.actor.race?.toObject(),
-      usesAnySpellbook: Object.values(this.actor.system.attributes.spells.spellbooks).some((book) => book.inUse),
+      usesAnySpellbook: Object.values(this.actor.system.spells).some((book) => book.inUse),
       sourceData: {},
       skillsLocked: this._skillsLocked,
       units: {
@@ -767,7 +767,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   _prepareHiddenElements() {
     // Hide spellbook info
-    const spellbooks = this.actor.system.attributes?.spells?.spellbooks ?? {};
+    const spellbooks = this.actor.system.spells ?? {};
     for (const k of Object.keys(spellbooks)) {
       const key = `spellbook-info_${k}`;
       if (this._hiddenElems[key] == null) this._hiddenElems[key] = true;
@@ -846,7 +846,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @returns {object} - Spellbook data
    */
   _prepareSpellbook(data, spells, bookKey) {
-    const book = this.actor.system.attributes?.spells?.spellbooks?.[bookKey];
+    const book = this.actor.system.spells?.[bookKey];
     if (!book) return;
 
     const min = book.hasCantrips ? 0 : 1;
@@ -2555,7 +2555,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       }
       case "spellbook": {
         const [bookId, target, subTarget] = detail.split(".");
-        const spellbook = system.attributes?.spells?.spellbooks?.[bookId];
+        const spellbook = system.spells?.[bookId];
         switch (target) {
           case "class": {
             paths.push(
@@ -2570,7 +2570,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             if (cls) paths.push({ path: "@class.level", value: cls.level });
 
             sources.push({
-              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.spells.${bookId}.cl.total`),
             });
             break;
           }
@@ -2594,7 +2594,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
               value: spellbook.cl?.total,
             });
             sources.push({
-              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`),
+              sources: actor.getSourceDetails(`system.spells.${bookId}.cl.total`),
               untyped: true,
             });
             notes = await getNotes(`spell.cl.${bookId}`);
@@ -2605,7 +2605,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
               value: spellbook.concentration?.total,
             });
             sources.push({
-              sources: actor.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`),
+              sources: actor.getSourceDetails(`system.spells.${bookId}.concentration.total`),
               untyped: true,
             });
             notes = await getNotes(`spell.concentration.${bookId}`);
@@ -3275,7 +3275,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       filters.level = target.dataset.level;
       const bookId = target.closest("[data-group][data-tab]")?.dataset.tab;
       if (bookId) {
-        const clsId = this.actor.system.attributes?.spells?.spellbooks?.[bookId]?.class;
+        const clsId = this.actor.system.spells?.[bookId]?.class;
         if (clsId && clsId !== "_hd") {
           filters.class = clsId;
         }
@@ -4278,8 +4278,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     let hasASF = false;
     let hasSpellbooks = false;
     const spellbookSections = {};
-    const spellbooksIds = Object.keys(this.actor.system._source.attributes?.spells?.spellbooks ?? {});
-    const spellbooks = context.system.attributes.spells.spellbooks;
+    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
+    const spellbooks = context.system.spells;
     for (const bookId of spellbooksIds) {
       const spellbook = spellbooks[bookId];
 
@@ -4884,7 +4884,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
       // Import spell as consumable
       if (itemData.type === "spell" && this.currentPrimaryTab !== "spellbook") {
-        const spells = this.actor.system.attributes?.spells?.spellbooks ?? {};
+        const spells = this.actor.system.spells ?? {};
         const spellType = spells[this.currentSpellbookKey]?.kind || "arcane";
 
         const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {

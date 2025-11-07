@@ -300,14 +300,14 @@ export class ItemBasePF extends Item {
           const tag = item.system.tag;
           if (!tag || !item.system.casting?.type) continue;
 
-          const books = actor.system.attributes.spells.spellbooks ?? {};
+          const books = actor.system.spells ?? {};
           const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
           if (usedBook === undefined) continue;
 
           const [bookId, book] = usedBook;
           if (!book.inUse) continue;
 
-          const p = actor.update({ [`system.attributes.spells.spellbooks.${bookId}.inUse`]: false });
+          const p = actor.update({ [`system.spells.${bookId}.inUse`]: false });
           promises.push(p);
           break;
         }

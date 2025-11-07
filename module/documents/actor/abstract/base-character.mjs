@@ -51,9 +51,9 @@ export class BaseCharacterPF extends ActorPF {
     }
 
     // Adjust spellbook data
-    const books = changed.system.attributes?.spells?.spellbooks;
+    const books = changed.system.spells;
     if (books) {
-      const cbooks = this.system.attributes?.spells?.spellbooks;
+      const cbooks = this.system.spells;
       for (const [bookId, bookData] of Object.entries(books)) {
         const prepMode = bookData.mode;
         if (prepMode !== cbooks[bookId].mode) {

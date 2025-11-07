@@ -160,26 +160,21 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
             { ...optional }
           ),
         }),
-        spells: new fields.SchemaField(
-          {
-            spellbooks: new fields.TypedObjectField(new fields.EmbeddedDataField(SpellbookModel), {
-              initial: () => {
-                return {
-                  primary: {},
-                  secondary: {},
-                  tertiary: {},
-                  spelllike: {},
-                };
-              },
-              validateKey: (key) => {
-                if (!/^[a-z][a-z0-9]+$/i.test(key)) {
-                  throw new Error("Spellbook ID can only have alphanumeric symbols.");
-                }
-              },
-            }),
-          },
-          { ...optional }
-        ),
+      }),
+      spells: new fields.TypedObjectField(new fields.EmbeddedDataField(SpellbookModel), {
+        initial: () => {
+          return {
+            primary: {},
+            secondary: {},
+            tertiary: {},
+            spelllike: {},
+          };
+        },
+        validateKey: (key) => {
+          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
+            throw new Error("Spellbook ID can only have alphanumeric symbols.");
+          }
+        },
       }),
       details: new fields.SchemaField({
         notes: new fields.SchemaField({
@@ -617,6 +612,12 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       }
     }
 
+    // Move .attributes.spells.spellbooks to .spells
+    // @since PF1 vNEXT
+    if (source.attributes?.spells?.spellbooks) {
+      source.spells ??= source.attributes?.spells?.spellbooks;
+    }
+
     return super.migrateData(source);
   }
 
@@ -729,6 +730,19 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     this.attributes.init.ability ??= "dex";
 
     this._prepareBooks();
+
+    // Deprecations
+
+    this.attributes.spells ??= {};
+    Object.defineProperty(this.attributes.spells, "spellbooks", {
+      get: () => {
+        foundry.utils.logCompatibilityWarning('"attributes.spells.spellbooks" is deprecated in favor of "spells"', {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return this.spells;
+      },
+    });
   }
 
   _initializeBaseValues() {
@@ -753,8 +767,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     this.attributes.speed.fly.base ??= 0;
     this.attributes.speed.fly.maneuverability ??= "average";
 
-    this.attributes.spells ??= {};
-    this.attributes.spells.spellbooks ??= {};
+    this.spells ??= {};
 
     this.attributes.sr ??= {};
     this.attributes.sr.total = 0;
@@ -837,7 +850,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
    * @internal
    */
   _prepareBooks() {
-    const books = this.attributes?.spells?.spellbooks;
+    const books = this.spells;
     if (!books) return;
 
     for (const [key, book] of Object.entries(books)) {
@@ -860,7 +873,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
    */
 
   _finalizeBooks() {
-    const books = this.attributes?.spells?.spellbooks;
+    const books = this.spells;
     if (!books) return;
 
     for (const book of Object.values(books)) {
@@ -894,8 +907,8 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
         }
       }
 
-      if (source.attributes.spells?.spellbooks) {
-        for (const [bookId, book] of Object.entries(source.attributes.spells.spellbooks)) {
+      if (source.spells) {
+        for (const [bookId, book] of Object.entries(source.spells)) {
           pf1.models.actor.components.SpellbookModel.pruneData(book);
         }
       }

@@ -31,7 +31,7 @@ export class Spellbook {
   constructor(bookKey, actor) {
     this.key = bookKey;
     this.actor = actor;
-    this.data = actor.system.attributes.spells.spellbooks[bookKey];
+    this.data = actor.system.spells[bookKey];
   }
 
   /**

@@ -544,7 +544,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   _generateName() {
     const doc = this.document;
     if (doc instanceof Actor) {
-      const getBookLabel = (bookId) => doc.system.attributes?.spells?.spellbooks?.[bookId]?.label;
+      const getBookLabel = (bookId) => doc.system.spells?.[bookId]?.label;
 
       switch (this.options.type) {
         case "abilityScore": {

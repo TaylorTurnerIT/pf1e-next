@@ -760,7 +760,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       let spellbook = null;
       if (actor) {
         const bookId = system.spellbook;
-        spellbook = actorData?.attributes.spells?.spellbooks[bookId];
+        spellbook = actorData?.spells[bookId];
       }
 
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
@@ -773,7 +773,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         context.standardSlots = true;
       }
       context.isAtWill = system.atWill;
-      context.spellbooks = actorData?.attributes.spells.spellbooks ?? {};
+      context.spellbooks = actorData?.spells ?? {};
       context.spellbookChoices = Object.fromEntries(
         Object.entries(context.spellbooks)
           .filter(([_, { inUse }]) => inUse)

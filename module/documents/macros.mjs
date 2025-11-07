@@ -192,7 +192,7 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
   const actor = fromUuidSync(uuid);
   if (!actor) return;
 
-  const getBookLabel = (bookId) => actor.system.attributes?.spells?.spellbooks?.[bookId]?.label;
+  const getBookLabel = (bookId) => actor.system.spells?.[bookId]?.label;
 
   let name,
     img,

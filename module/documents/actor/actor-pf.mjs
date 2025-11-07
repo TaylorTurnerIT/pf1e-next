@@ -117,7 +117,7 @@ export class ActorPF extends ActorBasePF {
   get _spellbookTargets() {
     const spellTargets = [];
     // Add caster level and concentration to targets
-    for (const [bookId, bookData] of Object.entries(this._source.system.attributes?.spells?.spellbooks ?? {})) {
+    for (const [bookId, bookData] of Object.entries(this._source.system.spells ?? {})) {
       if (bookData.inUse) {
         spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`);
       }
@@ -299,7 +299,7 @@ export class ActorPF extends ActorBasePF {
    */
   _updateSpellBook(bookId, rollData, cache) {
     const actorData = this.system;
-    const book = actorData.attributes?.spells?.spellbooks?.[bookId];
+    const book = actorData.spells?.[bookId];
     if (!book) {
       console.error(`Spellbook data not found for "${bookId} on actor`, this);
       return;
@@ -365,7 +365,7 @@ export class ActorPF extends ActorBasePF {
     // Set CL
     let clTotal = 0;
     {
-      const key = `system.attributes.spells.spellbooks.${bookId}.cl.total`;
+      const key = `system.spells.${bookId}.cl.total`;
       const formula = book.cl.formula || "0";
       let classLevelTotal = 0;
 
@@ -472,21 +472,21 @@ export class ActorPF extends ActorBasePF {
       // Set source info
       setSourceInfoByName(
         this.sourceInfo,
-        `system.attributes.spells.spellbooks.${bookId}.concentration.total`,
+        `system.spells.${bookId}.concentration.total`,
         game.i18n.localize("PF1.CasterLevel"),
         clTotal,
         false
       );
       setSourceInfoByName(
         this.sourceInfo,
-        `system.attributes.spells.spellbooks.${bookId}.concentration.total`,
+        `system.spells.${bookId}.concentration.total`,
         game.i18n.localize("PF1.SpellcastingAbility"),
         classAbilityMod,
         false
       );
       setSourceInfoByName(
         this.sourceInfo,
-        `system.attributes.spells.spellbooks.${bookId}.concentration.total`,
+        `system.spells.${bookId}.concentration.total`,
         game.i18n.localize("PF1.ByBonus"),
         formulaRoll.isDeterministic ? formulaRoll.total : formulaRoll.formula,
         false
@@ -839,7 +839,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {{spells:ItemSpellPF[], books:Record<string,Spellbook>}} Spellbook cache
    */
   _generateSpellbookCache() {
-    const bookKeys = new Set(Object.keys(this.system.attributes.spells.spellbooks));
+    const bookKeys = new Set(Object.keys(this.system.spells));
 
     const allSpells = this.itemTypes.spell;
 
@@ -878,7 +878,7 @@ export class ActorPF extends ActorBasePF {
     rollData ??= this.getRollData({ refresh: true });
     cache ??= this._generateSpellbookCache();
 
-    const spellbooks = this.system.attributes.spells.spellbooks;
+    const spellbooks = this.system.spells;
 
     // Set spellbook info
     for (const bookKey of Object.keys(spellbooks)) {
@@ -1937,7 +1937,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<this>} - Promise to updated document
    */
   createSpellbook(casting = {}, { commit = true } = {}) {
-    const books = this.system.attributes.spells.spellbooks ?? {};
+    const books = this.system.spells ?? {};
 
     const oldBook = casting.class
       ? Object.entries(books).find(([_, book]) => !!book.class && book.class === casting.class)
@@ -1966,7 +1966,7 @@ export class ActorPF extends ActorBasePF {
     if (casting.offset !== 0) casting.offset = `${casting.offset}`;
 
     const updateData = {
-      [`system.attributes.spells.spellbooks.${bookId}`]: {
+      [`system.spells.${bookId}`]: {
         inUse: true,
         kind: casting.spells,
         class: casting.class,
@@ -2309,14 +2309,14 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollCL(bookId, options = {}) {
-    const spellbook = this.system.attributes.spells.spellbooks[bookId];
+    const spellbook = this.system.spells[bookId];
     const rollData = options.rollData ?? this.getRollData();
     rollData.cl = spellbook.cl.total;
 
     // Set up roll parts
     const parts = [];
 
-    const sources = this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.cl.total`);
+    const sources = this.getSourceDetails(`system.spells.${bookId}.cl.total`);
     sources.reverse();
 
     for (const src of sources) {
@@ -2368,7 +2368,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollConcentration(bookId, options = {}) {
-    const spellbook = this.system.attributes.spells.spellbooks[bookId];
+    const spellbook = this.system.spells[bookId];
     const rollData = options.rollData ?? this.getRollData();
     rollData.cl = spellbook.cl.total;
     rollData.mod = this.system.abilities[spellbook.ability]?.mod ?? 0;
@@ -2389,7 +2389,7 @@ export class ActorPF extends ActorBasePF {
       s.reverse();
       for (const d of s) describePart(d.value, d.name, -10);
     };
-    srcDetails(this.getSourceDetails(`system.attributes.spells.spellbooks.${bookId}.concentration.total`));
+    srcDetails(this.getSourceDetails(`system.spells.${bookId}.concentration.total`));
 
     // Add contextual concentration string
     const notes = await this.getContextNotesParsed(`spell.concentration.${bookId}`, { rollData });
@@ -3427,7 +3427,7 @@ export class ActorPF extends ActorBasePF {
             }
 
             /** @type {string} */
-            const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.concentrationNotes;
+            const spellbookNotes = this.system.spells?.[bookId]?.concentrationNotes;
             if (spellbookNotes?.length) {
               result.push({ notes: formatTextNotes(spellbookNotes), item: null });
             }
@@ -3445,7 +3445,7 @@ export class ActorPF extends ActorBasePF {
             }
 
             /** @type {string} */
-            const spellbookNotes = this.system.attributes?.spells?.spellbooks?.[bookId]?.clNotes;
+            const spellbookNotes = this.system.spells?.[bookId]?.clNotes;
             if (spellbookNotes?.length) {
               result.push({ notes: formatTextNotes(spellbookNotes), item: null });
             }
@@ -3810,7 +3810,6 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Add spellbook info
-    result.spells = result.attributes.spells.spellbooks;
     for (const book of Object.values(result.spells)) {
       if (book.inUse !== true) continue;
 
@@ -4079,7 +4078,7 @@ export class ActorPF extends ActorBasePF {
     rollData ??= this.getRollData();
 
     // Update spellbooks
-    for (const [bookId, spellbook] of Object.entries(actorData.attributes.spells.spellbooks)) {
+    for (const [bookId, spellbook] of Object.entries(actorData.spells)) {
       if (!spellbook.inUse) continue;
 
       // Restore spellbooks using spell points
@@ -4097,12 +4096,12 @@ export class ActorPF extends ActorBasePF {
           if (restoreRoll.err) console.error(restoreRoll.err, spellbook.spellPoints.restoreFormula);
           else restorePoints = Math.min(spellbook.spellPoints.value + restoreRoll.total, spellbook.spellPoints.max);
         }
-        updateData[`system.attributes.spells.spellbooks.${bookId}.spellPoints.value`] = restorePoints;
+        updateData[`system.spells.${bookId}.spellPoints.value`] = restorePoints;
       }
       // Restore spell slots
       else {
         for (let level = 0; level < 10; level++) {
-          updateData[`system.attributes.spells.spellbooks.${bookId}.spells.spell${level}.value`] =
+          updateData[`system.spells.${bookId}.spells.spell${level}.value`] =
             spellbook.spells[`spell${level}`]?.max ?? 0;
         }
       }
