@@ -15,7 +15,7 @@ system:
           type: action
       name: Use
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Monk (Unchained)

@@ -46,7 +46,7 @@ system:
         units: reach
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
     - _id: wrIgu1Lyhz64OlSZ
       ability:
@@ -63,7 +63,7 @@ system:
         units: reach
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     somatic: true

@@ -55,7 +55,7 @@ system:
         description: Will partial; see text
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     focus: true

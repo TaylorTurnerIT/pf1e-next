@@ -27,7 +27,7 @@ system:
       target:
         value: self
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Monk (Unchained)
@@ -38,6 +38,6 @@ system:
       equal to 1d8 + his monk level.</p>
   subType: classFeat
   uses:
-    autoDeductChargesCost: '2'
+    cost: '2'
     source: kiPool
 type: feat

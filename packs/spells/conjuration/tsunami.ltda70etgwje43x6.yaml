@@ -38,7 +38,7 @@ system:
         description: Fortitude halfes
         type: fort
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
     - _id: sz7EGH6lEwUz0Xwn
       ability:

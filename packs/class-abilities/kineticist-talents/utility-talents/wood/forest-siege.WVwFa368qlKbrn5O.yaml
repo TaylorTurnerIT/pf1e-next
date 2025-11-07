@@ -19,7 +19,7 @@ system:
         units: seeText
       name: Concentate
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: JrpkrmJSJAqfAWum
       activation:
         type: standard

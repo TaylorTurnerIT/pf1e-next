@@ -16,7 +16,7 @@ system:
           type: minute
       name: Use
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Psychic

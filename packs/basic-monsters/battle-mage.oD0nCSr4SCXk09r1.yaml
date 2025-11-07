@@ -1996,7 +1996,7 @@ items:
       subschool:
         - compulsion
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: 6sZaSAGhsH8Aidkg
     _key: '!actors.items!oD0nCSr4SCXk09r1.6sZaSAGhsH8Aidkg'
@@ -2106,7 +2106,7 @@ items:
       spellbook: primary
       sr: false
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: e3XjMnLJmnyXnfwD
     _key: '!actors.items!oD0nCSr4SCXk09r1.e3XjMnLJmnyXnfwD'
@@ -2188,7 +2188,7 @@ items:
       spellbook: primary
       sr: false
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: aRBzL92ko3JRBF7v
     _key: '!actors.items!oD0nCSr4SCXk09r1.aRBzL92ko3JRBF7v'
@@ -2263,7 +2263,7 @@ items:
           pages: '334'
       spellbook: primary
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: zbCahkewQNR1mSBW
     _key: '!actors.items!oD0nCSr4SCXk09r1.zbCahkewQNR1mSBW'
@@ -2380,22 +2380,6 @@ system:
         base: null
       swim:
         base: null
-    spells:
-      spellbooks:
-        primary:
-          ability: int
-          arcaneSpellFailure: true
-          autoSpellLevelCalculation: true
-          autoSpellLevels: true
-          casterType: high
-          class: wizard
-          domainSlotValue: null
-          hasCantrips: true
-          inUse: true
-          kind: arcane
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
   currency:
     gp: 113
   details:
@@ -2439,6 +2423,21 @@ system:
       rank: 3
     ste:
       rank: 2
+  spells:
+    primary:
+      ability: int
+      arcaneSpellFailure: true
+      autoSpellLevelCalculation: true
+      autoSpellLevels: true
+      casterType: high
+      class: wizard
+      domainSlotValue: null
+      hasCantrips: true
+      inUse: true
+      kind: arcane
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
   traits:
     ageCategory: adult
     ci:

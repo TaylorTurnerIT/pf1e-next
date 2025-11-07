@@ -642,7 +642,7 @@ items:
       tags:
         - Ranger Combat Style
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
     type: feat
   - _id: mpaldKBQamjvjs5b
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'
@@ -1452,24 +1452,6 @@ system:
         base: null
       swim:
         base: null
-    spells:
-      spellbooks:
-        primary:
-          ability: wis
-          arcaneSpellFailure: false
-          autoSpellLevelCalculation: true
-          autoSpellLevels: true
-          casterType: low
-          cl:
-            offsetFormula: '-3'
-          class: ranger
-          domainSlotValue: 0
-          hasCantrips: false
-          inUse: true
-          kind: divine
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
   currency:
     gp: 63
   details:
@@ -1509,6 +1491,23 @@ system:
       rank: 3
     sur:
       rank: 3
+  spells:
+    primary:
+      ability: wis
+      arcaneSpellFailure: false
+      autoSpellLevelCalculation: true
+      autoSpellLevels: true
+      casterType: low
+      cl:
+        offsetFormula: '-3'
+      class: ranger
+      domainSlotValue: 0
+      hasCantrips: false
+      inUse: true
+      kind: divine
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
   traits:
     ageCategory: adult
     size: med

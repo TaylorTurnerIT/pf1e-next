@@ -42,7 +42,7 @@ system:
         units: melee
         value: '30'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: VFi14OCARRO0N8pp
       ability:
         attack: dex
@@ -75,7 +75,7 @@ system:
         value: '30'
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: kvgcoaatZjTLWS0N
       ability:
         attack: dex
@@ -104,7 +104,7 @@ system:
         units: melee
         value: '30'
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
         perAttack: true
     - _id: 4HYc8MWvHDoiTwvl
       ability:
@@ -138,7 +138,7 @@ system:
         value: '30'
       touch: true
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
         perAttack: true
   associations:
     classes:

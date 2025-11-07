@@ -63,7 +63,7 @@ system:
         description: Reflex see text
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   baseTypes:
     - Hurlbat
   description:

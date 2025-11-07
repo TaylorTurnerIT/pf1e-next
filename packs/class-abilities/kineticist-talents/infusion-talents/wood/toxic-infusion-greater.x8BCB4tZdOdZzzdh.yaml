@@ -25,7 +25,7 @@ system:
         description: Fortitude negates
         type: fort
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Kineticist

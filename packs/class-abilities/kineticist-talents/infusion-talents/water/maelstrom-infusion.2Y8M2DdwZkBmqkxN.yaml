@@ -26,7 +26,7 @@ system:
         description: Reflex partial
         type: ref
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Kineticist

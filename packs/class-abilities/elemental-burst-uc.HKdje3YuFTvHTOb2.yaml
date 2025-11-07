@@ -29,7 +29,7 @@ system:
       target:
         value: 30-ft. cone
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Monk (Unchained)

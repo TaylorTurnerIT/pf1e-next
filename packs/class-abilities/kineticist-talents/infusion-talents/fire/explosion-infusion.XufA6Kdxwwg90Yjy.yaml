@@ -26,7 +26,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
     - _id: bGHVfB5oVsagz6Eg
       actionType: spellsave
       activation:
@@ -45,7 +45,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
     - _id: PZUEZzUtIMEDwnQJ
       actionType: spellsave
       activation:
@@ -64,7 +64,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
     - _id: flrqMBw7BuWKbVNX
       actionType: spellsave
       activation:
@@ -83,7 +83,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Kineticist

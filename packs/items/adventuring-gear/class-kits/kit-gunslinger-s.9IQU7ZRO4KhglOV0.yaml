@@ -168,7 +168,7 @@ system:
               type: standard
             name: Attack
             uses:
-              autoDeductChargesCost: '0'
+              cost: '0'
           - _id: shc8HOmsOaDPbFKX
             activation:
               type: nonaction

@@ -15,7 +15,7 @@ system:
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Use
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Barbarian (Unchained)

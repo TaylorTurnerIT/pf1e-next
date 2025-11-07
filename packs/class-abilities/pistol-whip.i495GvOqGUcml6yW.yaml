@@ -27,5 +27,5 @@ system:
   tags:
     - Gunslinger Deed
   uses:
-    autoDeductChargesCost: '1'
+    cost: '1'
 type: feat

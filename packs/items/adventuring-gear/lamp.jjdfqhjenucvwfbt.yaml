@@ -25,7 +25,7 @@ system:
       name: Extinguish
       tag: extinguish
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   description:
     value: >-
       <p>A common lamp illuminates a small area, providing normal light in a

@@ -37,7 +37,7 @@ system:
         units: ft
         value: '30'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

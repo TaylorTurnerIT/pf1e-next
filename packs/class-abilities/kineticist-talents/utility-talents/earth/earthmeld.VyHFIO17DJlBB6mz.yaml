@@ -21,7 +21,7 @@ system:
       target:
         value: one willing ally
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: iAw6A0vfkiwkIQkh
       activation:
         type: standard

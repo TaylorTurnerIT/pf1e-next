@@ -50,7 +50,7 @@ system:
           - '@Action[Damage on Save]'
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     somatic: true

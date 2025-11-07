@@ -54,7 +54,7 @@ system:
     name: Glowing Silverdisk
     price: 10
   uses:
-    autoDeductChargesCost: '10'
+    cost: '10'
     maxFormula: '10'
     per: charges
     value: 10

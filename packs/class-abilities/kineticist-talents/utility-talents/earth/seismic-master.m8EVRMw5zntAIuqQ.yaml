@@ -27,7 +27,7 @@ system:
         description: see text
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

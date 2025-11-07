@@ -20,7 +20,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Kineticist

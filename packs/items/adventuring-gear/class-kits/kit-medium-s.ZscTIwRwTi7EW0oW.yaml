@@ -180,7 +180,7 @@ system:
             name: Ignite
             tag: ignite
             uses:
-              autoDeductChargesCost: '1'
+              cost: '1'
           - _id: jhOeLTBf4RwThzDe
             activation:
               type: nonaction

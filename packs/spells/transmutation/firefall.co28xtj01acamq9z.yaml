@@ -58,7 +58,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     material: true

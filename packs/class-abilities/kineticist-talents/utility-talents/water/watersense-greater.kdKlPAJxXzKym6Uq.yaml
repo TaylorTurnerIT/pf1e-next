@@ -19,7 +19,7 @@ system:
         value: '@class.level'
       name: Location
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: vQgMoHMtsV2UsFNe
       actionType: spellsave
       activation:
@@ -35,7 +35,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

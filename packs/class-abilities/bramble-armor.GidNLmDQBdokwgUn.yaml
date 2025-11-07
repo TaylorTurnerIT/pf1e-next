@@ -38,7 +38,7 @@ system:
           foes striking you with an unarmed strike or a melee weapon without
           reach
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Cleric

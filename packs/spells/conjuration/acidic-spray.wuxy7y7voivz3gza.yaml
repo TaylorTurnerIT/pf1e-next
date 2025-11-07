@@ -50,7 +50,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     material: true

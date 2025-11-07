@@ -31,7 +31,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: Z92A1uAlWLcahjyY
       actionType: save
       activation:
@@ -44,7 +44,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
     - _id: wkiNFVfkOF7T2t3t
       actionType: save
       activation:
@@ -57,7 +57,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
     - _id: 0aH227riSFLLXklH
       actionType: save
       activation:
@@ -70,7 +70,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '5'
+        cost: '5'
     - _id: 4pxsK7IPmm9HzFja
       actionType: save
       activation:
@@ -83,7 +83,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '6'
+        cost: '6'
     - _id: KJ9EQCtJgVH7jjyW
       actionType: save
       activation:
@@ -96,7 +96,7 @@ system:
         description: Fortitude partial
         type: fort
       uses:
-        autoDeductChargesCost: '7'
+        cost: '7'
   associations:
     classes:
       - Kineticist

@@ -52,7 +52,7 @@ system:
           type: nonaction
       name: Bull Rush
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

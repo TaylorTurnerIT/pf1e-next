@@ -23,7 +23,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
     - _id: RURzllqrfuGfWV1k
       actionType: save
       activation:
@@ -39,7 +39,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: J2mJH79q70eyjBal
       actionType: save
       activation:
@@ -55,7 +55,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

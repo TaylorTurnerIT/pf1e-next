@@ -21,7 +21,7 @@ system:
         units: ft
         value: '120'
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Kineticist

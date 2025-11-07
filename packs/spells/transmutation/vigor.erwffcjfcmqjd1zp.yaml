@@ -49,5 +49,5 @@ system:
     - id: PZO9413
       pages: '28'
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

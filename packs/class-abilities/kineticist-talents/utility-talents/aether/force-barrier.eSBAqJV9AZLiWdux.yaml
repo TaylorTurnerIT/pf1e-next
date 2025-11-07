@@ -16,7 +16,7 @@ system:
           type: action
       name: Initial Use
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: 0QjnC6m3CbDvMvVn
       activation:
         type: nonaction

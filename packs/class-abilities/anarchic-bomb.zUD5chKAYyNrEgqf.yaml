@@ -67,7 +67,7 @@ system:
       target:
         value: Lawful creatures hit directly
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

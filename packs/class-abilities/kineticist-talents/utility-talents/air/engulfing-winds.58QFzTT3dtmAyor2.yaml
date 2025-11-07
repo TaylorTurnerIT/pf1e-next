@@ -24,7 +24,7 @@ system:
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: 5DHsOO10tt0PoSef
       activation:
         type: standard

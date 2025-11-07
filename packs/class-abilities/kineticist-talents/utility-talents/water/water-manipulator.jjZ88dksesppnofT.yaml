@@ -19,7 +19,7 @@ system:
         units: perm
       name: Water
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: aMC44uQogIUlavf4
       activation:
         type: nonaction
@@ -35,7 +35,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: mQFwMjn4oFVmAWeS
       activation:
         type: nonaction
@@ -50,7 +50,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
   associations:
     classes:
       - Kineticist

@@ -23,7 +23,7 @@ system:
       target:
         value: Alchemical glue
       uses:
-        autoDeductChargesCost: '20'
+        cost: '20'
     - _id: uNv9xBcTcr1x7pn0
       activation:
         type: standard

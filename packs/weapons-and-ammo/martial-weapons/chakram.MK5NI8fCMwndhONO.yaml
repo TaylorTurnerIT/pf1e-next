@@ -56,7 +56,7 @@ system:
         description: Reflex see text
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   ammo: {}
   baseTypes:
     - Chakram

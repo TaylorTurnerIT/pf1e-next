@@ -43,7 +43,7 @@ system:
         units: melee
         value: '0'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: MqWP1UUQyXDwAL8W
       actionType: save
       activation:
@@ -59,7 +59,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: a6bil4u9oCgb5dKu
       actionType: save
       activation:
@@ -75,7 +75,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: fg1smIeojTjxgMP1
       activation:
         type: swift
@@ -96,7 +96,7 @@ system:
       img: icons/skills/melee/blade-tip-energy-green.webp
       name: Activate Banish (2 Charges)
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: 2aJBlbXPyVEMHIaX
       activation:
         type: swift
@@ -108,7 +108,7 @@ system:
       img: icons/skills/melee/blade-tip-energy-green.webp
       name: Activate destroy Undead (3 Charges)
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
   ammo: {}
   aura:
     school: con

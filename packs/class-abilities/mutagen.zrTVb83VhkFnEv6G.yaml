@@ -30,7 +30,7 @@ system:
           type: hour
       name: Brew
       uses:
-        autoDeductChargesCost: '-1'
+        cost: '-1'
   associations:
     classes:
       - Alchemist

@@ -40,7 +40,7 @@ system:
         value: '120'
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
     - _id: nBZ475gd3ehmtQna
       ability:
@@ -58,7 +58,7 @@ system:
       name: Melee
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     somatic: true

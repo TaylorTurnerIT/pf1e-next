@@ -42,7 +42,7 @@ system:
     - Order Ability
     - Order of the Dragon
   uses:
-    autoDeductChargesCost: '1'
+    cost: '1'
     maxFormula: '1'
     per: charges
     value: 1

@@ -20,7 +20,7 @@ system:
       target:
         value: one creature
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: jxab1yx647kb2we3
       activation:
         type: standard
@@ -34,7 +34,7 @@ system:
       target:
         value: a number of creatures or objects up to your CON modifier
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

@@ -19,7 +19,7 @@ system:
       range:
         units: personal
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: 5MKCXuYpe1ESgT5X
       activation:
         type: swift

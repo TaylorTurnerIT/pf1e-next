@@ -36,7 +36,7 @@ system:
       target:
         value: 20-ft. radius burst
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: I5WS8OUAbcM7Zf4k
       actionType: spellsave
       activation:
@@ -67,7 +67,7 @@ system:
       target:
         value: 20-ft. radius burst
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: Wy97VJRaXhLqHrXG
       actionType: spellsave
       activation:
@@ -98,7 +98,7 @@ system:
       target:
         value: 20-ft. radius burst
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: XYDlzdnXIthajMFQ
       actionType: spellsave
       activation:
@@ -129,7 +129,7 @@ system:
       target:
         value: 20-ft. radius burst
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Occultist

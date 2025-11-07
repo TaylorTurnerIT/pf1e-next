@@ -29,7 +29,7 @@ system:
         harmless: true
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

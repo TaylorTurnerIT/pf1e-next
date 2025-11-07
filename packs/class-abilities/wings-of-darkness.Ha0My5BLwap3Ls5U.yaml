@@ -35,7 +35,7 @@ system:
       target:
         value: you
       uses:
-        autoDeductChargesCost: '@item.uses.max'
+        cost: '@item.uses.max'
   associations:
     classes:
       - Oracle

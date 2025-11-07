@@ -24,7 +24,7 @@ system:
         units: inst
       name: Use on attack
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: 22JN9wo6JryqvLX2
       activation:
         type: immediate
@@ -34,7 +34,7 @@ system:
         units: inst
       name: Use on saving throw
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Investigator

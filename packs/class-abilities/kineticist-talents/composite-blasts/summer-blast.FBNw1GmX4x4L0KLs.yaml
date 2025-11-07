@@ -43,7 +43,7 @@ system:
         units: ft
         value: '30'
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: KrShjmnX6p9kpuYA
       ability:
         attack: dex
@@ -79,7 +79,7 @@ system:
         units: ft
         value: '30'
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: 502KBVxG8hGuNtJv
       ability:
         attack: dex
@@ -115,7 +115,7 @@ system:
         units: ft
         value: '30'
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Kineticist

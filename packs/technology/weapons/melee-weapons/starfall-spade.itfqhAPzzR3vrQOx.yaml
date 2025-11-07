@@ -58,7 +58,7 @@ system:
         value: '40'
       touch: true
       uses:
-        autoDeductChargesCost: '10'
+        cost: '10'
   aura:
     school: evo
   baseTypes:

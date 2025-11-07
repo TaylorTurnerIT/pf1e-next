@@ -58,7 +58,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '10'
+        cost: '10'
   baseTypes:
     - Beam cannon (laser cannon)
   description:

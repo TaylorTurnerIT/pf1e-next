@@ -57,5 +57,5 @@ system:
   subschool:
     - glamer
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

@@ -17,7 +17,7 @@ system:
         units: inst
       name: Activate
       uses:
-        autoDeductChargesCost: '10'
+        cost: '10'
     - _id: YUpVnx3TEdcMh4wU
       activation:
         type: minute
@@ -27,7 +27,7 @@ system:
         units: inst
       name: Link to target
       uses:
-        autoDeductChargesCost: '10'
+        cost: '10'
   artifact: true
   description:
     value: >-

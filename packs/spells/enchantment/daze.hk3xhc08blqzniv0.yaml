@@ -67,5 +67,5 @@ system:
   subschool:
     - compulsion
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

@@ -48,6 +48,6 @@ system:
       pages: '19'
   subType: classFeat
   uses:
-    autoDeductChargesCost: '-1'
+    cost: '-1'
     source: kiPool
 type: feat

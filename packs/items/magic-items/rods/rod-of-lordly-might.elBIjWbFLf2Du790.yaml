@@ -30,7 +30,7 @@ system:
         value: one humanoid creature
       touch: true
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
         self:
           maxFormula: '1'
           per: day

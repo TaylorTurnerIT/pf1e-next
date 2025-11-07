@@ -20,7 +20,7 @@ system:
       target:
         value: one container
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: Mwb5GWSOKy4fI54x
       activation:
         type: standard
@@ -70,7 +70,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: AjNS0fyCyxHsE58F
       ability:
         damage: con
@@ -109,7 +109,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

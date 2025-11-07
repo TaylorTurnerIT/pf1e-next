@@ -21,7 +21,7 @@ system:
       target:
         value: one ally
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Monk (Unchained)

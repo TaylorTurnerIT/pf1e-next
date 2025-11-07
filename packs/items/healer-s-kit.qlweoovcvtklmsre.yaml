@@ -13,7 +13,7 @@ system:
           type: hour
       name: Treat Deadly Wounds
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   changes:
     - _id: LN3UE5on
       formula: '2'

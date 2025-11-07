@@ -31,5 +31,5 @@ system:
   tags:
     - Ranger Combat Style
   uses:
-    autoDeductChargesCost: '1'
+    cost: '1'
 type: feat

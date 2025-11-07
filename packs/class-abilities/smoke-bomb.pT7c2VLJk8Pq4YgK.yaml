@@ -61,7 +61,7 @@ system:
         type: circle
       name: Fog Cloud
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

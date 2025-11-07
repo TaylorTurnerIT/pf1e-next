@@ -71,7 +71,7 @@ system:
         description: Fortitude negates; see text
         type: fort
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

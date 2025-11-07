@@ -37,7 +37,7 @@ system:
         units: touch
       touch: true
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Warpriest

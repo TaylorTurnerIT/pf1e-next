@@ -23,7 +23,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
     - _id: VHUHhE7Ih8INvkOR
       actionType: spellsave
       activation:
@@ -39,7 +39,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
   associations:
     classes:
       - Kineticist

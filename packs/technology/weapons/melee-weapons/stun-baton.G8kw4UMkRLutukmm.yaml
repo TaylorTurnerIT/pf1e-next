@@ -31,7 +31,7 @@ system:
         value: '5'
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: XyunErwMddvDhIpL
       ability:
         attack: _default
@@ -55,7 +55,7 @@ system:
         units: melee
         value: '5'
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
     - _id: votdDCkHt3OEvIAn
       activation:
         type: swift
@@ -65,7 +65,7 @@ system:
       range:
         units: personal
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   baseTypes:
     - Sap
   description:

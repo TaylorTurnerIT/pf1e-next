@@ -18,7 +18,7 @@ system:
         value: '1'
       name: Chew
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: 8IYJdCyAvCw4pOTz
       activation:
         type: standard
@@ -42,7 +42,7 @@ system:
         description: Reflex half and not blinded
         type: ref
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
   description:
     value: >-
       <p>A kobold who chews and swallows this alchemically treated piece of coal

@@ -23,7 +23,7 @@ system:
         description: Reflex halves
         type: ref
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Kineticist

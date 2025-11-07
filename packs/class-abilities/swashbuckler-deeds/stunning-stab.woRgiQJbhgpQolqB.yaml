@@ -40,6 +40,6 @@ system:
   tags:
     - Swashbuckler Deed
   uses:
-    autoDeductChargesCost: '2'
+    cost: '2'
     source: panache
 type: feat

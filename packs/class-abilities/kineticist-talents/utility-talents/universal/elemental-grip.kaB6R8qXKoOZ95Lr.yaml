@@ -34,7 +34,7 @@ system:
       target:
         value: creature with matching element subtype
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: GqwMWoXaWFxuYJlN
       activation:
         type: standard

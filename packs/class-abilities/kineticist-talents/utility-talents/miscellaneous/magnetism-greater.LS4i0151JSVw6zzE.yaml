@@ -16,7 +16,7 @@ system:
           type: action
       name: 1 Round
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: WLn1pHSQ5TAcouhU
       activation:
         type: standard

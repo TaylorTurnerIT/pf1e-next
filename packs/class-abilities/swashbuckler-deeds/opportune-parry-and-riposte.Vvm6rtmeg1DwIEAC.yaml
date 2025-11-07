@@ -28,7 +28,7 @@ system:
       range:
         units: melee
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Swashbuckler

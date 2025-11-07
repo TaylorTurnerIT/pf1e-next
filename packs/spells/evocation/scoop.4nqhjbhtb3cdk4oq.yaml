@@ -57,5 +57,5 @@ system:
   tags:
     - Rare Cantrip
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

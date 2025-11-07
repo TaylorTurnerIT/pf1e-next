@@ -44,7 +44,7 @@ system:
         units: ft
         value: '20'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
     - _id: 1UT7OWfYPIuuWTAX
       actionType: spellsave
@@ -62,7 +62,7 @@ system:
         description: Reflex half
         type: ref
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   attackNotes:
     - '-4 penalty to the save for creatures wearing metal armor.'

@@ -56,7 +56,7 @@ system:
         value: one living creature
       touch: true
       uses:
-        autoDeductChargesCost: '5'
+        cost: '5'
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

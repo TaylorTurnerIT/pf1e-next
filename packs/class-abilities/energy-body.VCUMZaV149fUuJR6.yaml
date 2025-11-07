@@ -35,7 +35,7 @@ system:
       target:
         value: Undead creature attacking in melee
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: HCdeuwgzvgf9cd8N
       actionType: heal
       activation:
@@ -51,7 +51,7 @@ system:
       range:
         units: personal
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: rNziQ7AaS3jh8MCK
       actionType: heal
       activation:
@@ -74,7 +74,7 @@ system:
           type: free
       name: Return to normal form
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Oracle

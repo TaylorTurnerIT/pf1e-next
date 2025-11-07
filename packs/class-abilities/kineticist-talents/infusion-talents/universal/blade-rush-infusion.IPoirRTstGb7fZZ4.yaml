@@ -15,7 +15,7 @@ system:
           type: nonaction
       name: Blade
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: j2QX6XvtFWGouymd
       activation:
         type: nonaction
@@ -23,7 +23,7 @@ system:
           type: nonaction
       name: Whip
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
   associations:
     classes:
       - Kineticist

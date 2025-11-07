@@ -46,7 +46,7 @@ system:
         type: circle
       name: Continious Damage
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     material: true

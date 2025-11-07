@@ -27,7 +27,7 @@ system:
             If the creature is wearing shoes or other footwear, it gets a +2
             armor bonus to AC.
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: FbzhZuexuXZwf7h0
       activation:
         type: move

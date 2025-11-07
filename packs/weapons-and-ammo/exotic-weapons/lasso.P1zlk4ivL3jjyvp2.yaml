@@ -36,7 +36,7 @@ system:
       range:
         units: touch
       uses:
-        autoDeductChargesCost: '-1'
+        cost: '-1'
   baseTypes:
     - Lasso
   description:

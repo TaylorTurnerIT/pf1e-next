@@ -31,7 +31,7 @@ system:
         units: melee
         value: '20'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: iCyLF9l3HUr7JsmP
       ability:
         attack: _default

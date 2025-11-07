@@ -18,7 +18,7 @@ system:
           type: nonaction
       name: Melee
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: gLGK1Du7mHSaHD4Y
       ability:
         attack: con
@@ -29,7 +29,7 @@ system:
           type: nonaction
       name: Ranged
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Kineticist

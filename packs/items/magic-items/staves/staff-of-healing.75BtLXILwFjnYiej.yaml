@@ -78,7 +78,7 @@ system:
       target:
         value: creature touched
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: WoKem5DGGT5YaGTU
       actionType: heal
       activation:
@@ -100,7 +100,7 @@ system:
       target:
         value: creature touched
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
   aura:
     school: con
   cl: 8

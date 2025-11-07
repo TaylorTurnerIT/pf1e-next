@@ -21,7 +21,7 @@ system:
           type: nonaction
       name: Magical fires, extra burn
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: YxEjfEMZwhE4BwD9
       activation:
         type: nonaction

@@ -16,7 +16,7 @@ system:
       img: systems/pf1/icons/items/inventory/bomb.jpg
       name: Prepare
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: yZRauLAT006X1QPd
       ability:
         damage: int
@@ -53,7 +53,7 @@ system:
         type: ref
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

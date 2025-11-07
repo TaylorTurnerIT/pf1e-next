@@ -51,7 +51,7 @@ system:
   unidentified:
     name: Iron Jingasa
   uses:
-    autoDeductChargesCost: '1'
+    cost: '1'
     maxFormula: '1'
     per: charges
     value: 1

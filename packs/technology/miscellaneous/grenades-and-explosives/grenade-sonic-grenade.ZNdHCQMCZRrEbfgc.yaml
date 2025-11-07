@@ -16,7 +16,7 @@ system:
         units: inst
       name: Prime
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         self:
           per: single
           value: 1
@@ -64,7 +64,7 @@ system:
         type: ref
       splash: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-

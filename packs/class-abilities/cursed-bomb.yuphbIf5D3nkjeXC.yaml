@@ -68,7 +68,7 @@ system:
         description: Will negates
         type: will
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

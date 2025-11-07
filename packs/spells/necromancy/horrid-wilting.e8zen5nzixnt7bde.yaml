@@ -55,7 +55,7 @@ system:
       target:
         value: living creatures, no two of which can be more than 60 ft. apart
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     divineFocus: 2

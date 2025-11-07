@@ -28,7 +28,7 @@ system:
       pages: '117'
   subType: misc
   uses:
-    autoDeductChargesCost: 1d4 + 1
+    cost: 1d4 + 1
     maxFormula: '5'
     per: round
     rechargeFormula: '@item.uses.value + 1'

@@ -20,7 +20,7 @@ system:
         type: rect
       name: Glue large area
       uses:
-        autoDeductChargesCost: '20'
+        cost: '20'
     - _id: mIMS126CbypVuCi6
       activation:
         type: standard

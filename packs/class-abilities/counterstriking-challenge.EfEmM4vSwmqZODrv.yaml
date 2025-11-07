@@ -14,7 +14,7 @@ system:
           type: nonaction
       name: Activate
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
     - _id: AexhYSICuqdJcb0q
       activation:
         type: nonaction
@@ -53,7 +53,7 @@ system:
     - Order Ability
     - Order of the Hero
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: '1'
     per: day
     value: 1

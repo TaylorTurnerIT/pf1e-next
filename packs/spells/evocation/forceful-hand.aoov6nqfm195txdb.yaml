@@ -39,7 +39,7 @@ system:
       target:
         value: One Creature
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
     - _id: qDDvUpC9EetA2u5m
       activation:
@@ -52,7 +52,7 @@ system:
       target:
         value: One Creature
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     focus: true

@@ -16,7 +16,7 @@ system:
         units: inst
       name: Use
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Monk (Unchained)
@@ -31,6 +31,6 @@ system:
       <p>A monk must be at least 8th level before selecting this ki power.</p>
   subType: classFeat
   uses:
-    autoDeductChargesCost: '2'
+    cost: '2'
     source: kiPool
 type: feat

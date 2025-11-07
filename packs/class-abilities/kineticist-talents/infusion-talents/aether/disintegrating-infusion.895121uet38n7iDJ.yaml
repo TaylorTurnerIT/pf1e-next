@@ -20,7 +20,7 @@ system:
         description: Fortitude partial; see text
         type: fort
       uses:
-        autoDeductChargesCost: '4'
+        cost: '4'
   associations:
     classes:
       - Kineticist

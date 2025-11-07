@@ -62,7 +62,7 @@ system:
       target:
         value: Creatures in bomb radius
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

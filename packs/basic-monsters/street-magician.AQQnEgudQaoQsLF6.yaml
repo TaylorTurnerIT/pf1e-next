@@ -1117,7 +1117,7 @@ items:
             units: melee
             value: '10'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
@@ -1893,7 +1893,7 @@ items:
       spellbook: primary
       sr: false
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: olKGN6UwKscAYBbt
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
@@ -1971,7 +1971,7 @@ items:
       subschool:
         - figment
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: u8lOmOgKhhZjrDSU
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
@@ -2032,7 +2032,7 @@ items:
       spellbook: primary
       sr: false
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: pkIQxJG5UvQXnTvZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
@@ -2361,7 +2361,7 @@ items:
       unidentified:
         name: Brooch
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         maxFormula: '101'
         per: charges
         value: 10
@@ -2399,7 +2399,7 @@ items:
             units: melee
             value: '10'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: PvvVVbG8L99Ragbw
           ability:
             attack: dex
@@ -2506,41 +2506,6 @@ system:
         base: 20
       swim:
         base: null
-    spells:
-      spellbooks:
-        primary:
-          ability: int
-          arcaneSpellFailure: true
-          autoSpellLevelCalculation: true
-          autoSpellLevels: true
-          casterType: high
-          class: wizard
-          domainSlotValue: 0
-          hasCantrips: true
-          inUse: true
-          kind: arcane
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
-        spelllike:
-          ability: int
-          arcaneSpellFailure: true
-          autoSpellLevelCalculation: false
-          autoSpellLevels: true
-          casterType: low
-          class: ''
-          domainSlotValue: null
-          hasCantrips: true
-          inUse: true
-          kind: arcane
-          levels:
-            '0':
-              base: 3
-            '1':
-              base: 1
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
   currency:
     gp: 67
   details:
@@ -2577,6 +2542,40 @@ system:
       rank: 1
     spl:
       rank: 1
+  spells:
+    primary:
+      ability: int
+      arcaneSpellFailure: true
+      autoSpellLevelCalculation: true
+      autoSpellLevels: true
+      casterType: high
+      class: wizard
+      domainSlotValue: 0
+      hasCantrips: true
+      inUse: true
+      kind: arcane
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
+    spelllike:
+      ability: int
+      arcaneSpellFailure: true
+      autoSpellLevelCalculation: false
+      autoSpellLevels: true
+      casterType: low
+      class: ''
+      domainSlotValue: null
+      hasCantrips: true
+      inUse: true
+      kind: arcane
+      levels:
+        '0':
+          base: 3
+        '1':
+          base: 1
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
   traits:
     ageCategory: adult
     languages:

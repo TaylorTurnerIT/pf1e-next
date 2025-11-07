@@ -45,7 +45,7 @@ system:
               - acid
       name: Followup Damage
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     somatic: true

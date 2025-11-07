@@ -22,7 +22,7 @@ system:
           type: action
       name: Medium
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: X8nJupMAPkvqzcUq
       activation:
         type: full
@@ -31,7 +31,7 @@ system:
           type: action
       name: Large
       uses:
-        autoDeductChargesCost: '3'
+        cost: '3'
   aura:
     school: trs
   cl: 12

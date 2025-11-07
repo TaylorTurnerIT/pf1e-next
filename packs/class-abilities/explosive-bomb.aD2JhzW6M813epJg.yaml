@@ -57,7 +57,7 @@ system:
       img: icons/magic/fire/flame-burning-creature-skeleton.webp
       name: Burning Damage
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

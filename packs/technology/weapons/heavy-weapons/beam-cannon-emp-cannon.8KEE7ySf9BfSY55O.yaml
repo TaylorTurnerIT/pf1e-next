@@ -71,7 +71,7 @@ system:
       target:
         value: Robots, Androids or creatures with cybernetics
       uses:
-        autoDeductChargesCost: '10'
+        cost: '10'
   baseTypes:
     - Beam cannon (EMP cannon)
   description:

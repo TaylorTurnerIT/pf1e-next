@@ -19,7 +19,7 @@ system:
         description: Fortitude negates
         type: fort
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: 90n1fsfwJkTeXtVV
       actionType: spellsave
       activation:
@@ -32,7 +32,7 @@ system:
         description: Fortitude Negates
         type: fort
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

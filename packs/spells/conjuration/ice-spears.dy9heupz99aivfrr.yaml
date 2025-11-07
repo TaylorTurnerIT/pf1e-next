@@ -60,7 +60,7 @@ system:
             Each additional ice spear beyond the first that strikes a single foe
             grants a +10 bonus on this combat maneuver check.
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     material: true

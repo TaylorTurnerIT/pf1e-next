@@ -36,7 +36,7 @@ system:
       pages: '51'
   subType: gear
   uses:
-    autoDeductChargesCost: '10'
+    cost: '10'
     maxFormula: '10'
     per: charges
     value: 10

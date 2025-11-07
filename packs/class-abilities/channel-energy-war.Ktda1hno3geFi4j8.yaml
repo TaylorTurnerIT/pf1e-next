@@ -31,7 +31,7 @@ system:
       target:
         value: self; affects living
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: nH9Ayb4TpXhHbTbX
       actionType: save
       activation:
@@ -61,7 +61,7 @@ system:
       target:
         value: Undead
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: TYB35i85zyq8Jpdz
       actionType: heal
       activation:
@@ -87,7 +87,7 @@ system:
       target:
         value: self; affects living
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: Bf0ru9RH4a5EVnqU
       actionType: save
       activation:
@@ -117,7 +117,7 @@ system:
       target:
         value: Living Creatures
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Warpriest

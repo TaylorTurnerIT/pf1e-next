@@ -42,7 +42,7 @@ system:
         value: '30'
       touch: true
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Kineticist

@@ -60,7 +60,7 @@ system:
   unidentified:
     name: Brooch
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: '101'
     per: charges
     value: 101

@@ -41,7 +41,7 @@ system:
       pages: '48'
   subType: gear
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: '20'
     per: charges
     value: 20

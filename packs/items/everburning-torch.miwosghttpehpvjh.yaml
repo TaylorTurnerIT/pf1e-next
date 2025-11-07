@@ -26,7 +26,7 @@ system:
         type: standard
       name: Attack
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   description:
     value: >-
       <p>This otherwise normal torch has a

@@ -69,7 +69,7 @@ system:
       pages: '21'
   subType: heavy
   uses:
-    autoDeductChargesCost: '5'
+    cost: '5'
     maxFormula: '20'
     per: charges
     value: 20

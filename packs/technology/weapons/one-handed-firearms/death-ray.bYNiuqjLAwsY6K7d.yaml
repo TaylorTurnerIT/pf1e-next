@@ -79,7 +79,7 @@ system:
       pages: '21'
   subType: exotic
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: '10'
     per: charges
     value: 10

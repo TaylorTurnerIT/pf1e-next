@@ -21,7 +21,7 @@ system:
       target:
         value: self
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: dDh63ohiqSRntQVc
       activation:
         type: free

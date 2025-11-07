@@ -19,7 +19,7 @@ system:
         units: seeText
       name: Concentrate
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: DLxA8jZV2HrWBR7z
       activation:
         type: standard

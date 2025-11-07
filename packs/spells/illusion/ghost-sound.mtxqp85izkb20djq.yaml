@@ -70,5 +70,5 @@ system:
   subschool:
     - figment
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

@@ -99,7 +99,7 @@ system:
         description: Fortitude negates discharge
         type: fort
       uses:
-        autoDeductChargesCost: '1'
+        cost: '1'
   aura:
     school: abj
   baseTypes:
@@ -151,7 +151,7 @@ system:
       pages: '20'
   subType: exotic
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: '10'
     per: charges
     value: 10

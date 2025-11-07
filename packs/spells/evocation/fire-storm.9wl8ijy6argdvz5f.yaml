@@ -40,7 +40,7 @@ system:
               - fire
       name: Caught Fire
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         spellPointCost: '0'
   components:
     somatic: true

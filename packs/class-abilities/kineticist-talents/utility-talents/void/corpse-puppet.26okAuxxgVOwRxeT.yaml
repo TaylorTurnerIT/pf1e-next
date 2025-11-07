@@ -16,7 +16,7 @@ system:
           type: action
       name: Guided
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: dp1YWVxW95uChAo0
       activation:
         type: standard

@@ -19,7 +19,7 @@ system:
           type: nonaction
       name: Prepare flask with fuse
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: QpAmPfIGw1c7lJuL
       ability:
         attack: dex

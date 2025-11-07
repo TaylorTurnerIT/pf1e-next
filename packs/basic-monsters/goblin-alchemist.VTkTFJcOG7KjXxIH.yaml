@@ -500,7 +500,7 @@ items:
               type: hour
           name: Brew
           uses:
-            autoDeductChargesCost: '-1'
+            cost: '-1'
       associations:
         classes:
           - Alchemist
@@ -842,7 +842,7 @@ items:
             units: melee
             value: '10'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
@@ -1675,7 +1675,7 @@ items:
             units: melee
             value: '10'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: Th9REp02iXkb2L1h
           ability:
             attack: dex
@@ -1783,22 +1783,6 @@ system:
         base: null
       swim:
         base: null
-    spells:
-      spellbooks:
-        primary:
-          ability: int
-          arcaneSpellFailure: false
-          autoSpellLevelCalculation: true
-          autoSpellLevels: true
-          casterType: med
-          class: alchemist
-          domainSlotValue: 0
-          hasCantrips: false
-          inUse: true
-          kind: alchemy
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
   currency:
     gp: 55
   details:
@@ -1832,6 +1816,21 @@ system:
       rank: 1
     sen:
       rank: 1
+  spells:
+    primary:
+      ability: int
+      arcaneSpellFailure: false
+      autoSpellLevelCalculation: true
+      autoSpellLevels: true
+      casterType: med
+      class: alchemist
+      domainSlotValue: 0
+      hasCantrips: false
+      inUse: true
+      kind: alchemy
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
   traits:
     ageCategory: adult
     languages:

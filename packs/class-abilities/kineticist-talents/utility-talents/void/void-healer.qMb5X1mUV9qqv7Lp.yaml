@@ -88,7 +88,7 @@ system:
       target:
         value: creature touched
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: N1xQyL8BwCUAw7pv
       actionType: heal
       activation:
@@ -117,7 +117,7 @@ system:
       target:
         value: creature touched
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

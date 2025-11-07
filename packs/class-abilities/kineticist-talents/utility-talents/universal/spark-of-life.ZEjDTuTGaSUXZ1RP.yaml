@@ -16,7 +16,7 @@ system:
           type: action
       name: Guided
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: jKstNH1nsGAsKPex
       activation:
         type: standard

@@ -25,7 +25,7 @@ system:
       pages: '327'
   subType: spell
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
     maxFormula: min(120, @item.level * 10)
     per: charges
 type: buff

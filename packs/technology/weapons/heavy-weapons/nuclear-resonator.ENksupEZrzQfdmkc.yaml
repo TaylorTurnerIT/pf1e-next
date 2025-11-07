@@ -15,7 +15,7 @@ system:
           type: action
       name: Activate / Deactivate
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: vnlh89v8086hzpbs
       ability:
         attack: _default
@@ -58,7 +58,7 @@ system:
               - sonic
       name: Secondary Damage
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: l0aqe9zYN7xtjnil
       activation:
         type: nonaction
@@ -71,7 +71,7 @@ system:
               - sonic
       name: Secondary Damage (Diff. Creature Type)
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   baseTypes:
     - Nuclear resonator
   description:
@@ -123,7 +123,7 @@ system:
       pages: '21'
   subType: heavy
   uses:
-    autoDeductChargesCost: '5'
+    cost: '5'
     maxFormula: '20'
     per: charges
     value: 20

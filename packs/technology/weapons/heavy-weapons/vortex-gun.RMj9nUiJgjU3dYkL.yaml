@@ -80,7 +80,7 @@ system:
       pages: '21'
   subType: heavy
   uses:
-    autoDeductChargesCost: '10'
+    cost: '10'
     maxFormula: '30'
     per: charges
     value: 30

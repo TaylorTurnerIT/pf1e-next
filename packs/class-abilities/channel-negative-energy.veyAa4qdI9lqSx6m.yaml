@@ -35,7 +35,7 @@ system:
       target:
         value: Living creatures
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: LxtNP9UMpEO80Oq3
       actionType: heal
       activation:
@@ -61,7 +61,7 @@ system:
       target:
         value: Undead
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Antipaladin

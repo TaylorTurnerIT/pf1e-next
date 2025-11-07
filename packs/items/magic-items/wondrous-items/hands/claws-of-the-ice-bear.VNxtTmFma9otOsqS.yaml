@@ -30,7 +30,7 @@ system:
         units: melee
         value: '0'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: MNsXX7oQuvSszaKB
       activation:
         type: nonaction

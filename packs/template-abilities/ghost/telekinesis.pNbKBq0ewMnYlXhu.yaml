@@ -79,7 +79,7 @@ system:
   tags:
     - Ghost
   uses:
-    autoDeductChargesCost: 1d4
+    cost: 1d4
     maxFormula: '4'
     per: round
     rechargeFormula: '@item.uses.value + 1'

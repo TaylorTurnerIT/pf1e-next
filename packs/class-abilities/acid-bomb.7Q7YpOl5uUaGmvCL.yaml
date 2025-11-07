@@ -58,7 +58,7 @@ system:
       img: icons/magic/acid/dissolve-arm-flesh.webp
       name: Continuous damage
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

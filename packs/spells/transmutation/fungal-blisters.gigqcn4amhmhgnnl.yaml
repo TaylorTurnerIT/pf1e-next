@@ -45,7 +45,7 @@ system:
         description: Fortitude negates
         type: fort
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
         self:
           per: charges
         spellPointCost: '0'

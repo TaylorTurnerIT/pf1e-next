@@ -56,7 +56,7 @@ system:
         units: ft
         value: '15'
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   baseTypes:
     - Hunga Munga
   description:

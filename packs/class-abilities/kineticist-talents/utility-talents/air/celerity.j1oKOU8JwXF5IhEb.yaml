@@ -32,7 +32,7 @@ system:
       target:
         value: 1 ally per level
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: gOtWDSw1qkLJDxAZ
       actionType: spellsave
       activation:

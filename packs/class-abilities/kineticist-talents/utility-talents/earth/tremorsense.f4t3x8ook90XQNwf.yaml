@@ -22,7 +22,7 @@ system:
       target:
         value: self
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: o8ful7lto0i6crbh
       activation:
         type: move

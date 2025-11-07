@@ -47,7 +47,7 @@ system:
       splash: true
       touch: true
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: 3vW0zmzN8OVkNe27
       activation:
         type: swift
@@ -85,7 +85,7 @@ system:
         units: melee
       touch: true
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Alchemist

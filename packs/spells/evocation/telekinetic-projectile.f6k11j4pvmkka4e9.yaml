@@ -52,5 +52,5 @@ system:
       pages: '188'
   sr: false
   uses:
-    autoDeductChargesCost: '0'
+    cost: '0'
 type: spell

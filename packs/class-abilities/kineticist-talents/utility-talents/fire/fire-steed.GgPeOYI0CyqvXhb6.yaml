@@ -19,7 +19,7 @@ system:
         value: '1'
       name: 1 Round
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: ml5dnc0j8qr4lz5b
       activation:
         type: standard

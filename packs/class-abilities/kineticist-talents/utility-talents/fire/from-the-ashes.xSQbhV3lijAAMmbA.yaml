@@ -19,7 +19,7 @@ system:
       target:
         value: self
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
     - _id: EO7BkuPJtUvaPcgs
       actionType: heal
       activation:
@@ -33,7 +33,7 @@ system:
               - untyped
       name: Healing
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   associations:
     classes:
       - Kineticist

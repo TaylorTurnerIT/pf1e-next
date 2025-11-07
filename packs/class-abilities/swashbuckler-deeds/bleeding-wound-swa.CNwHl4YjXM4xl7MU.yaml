@@ -21,7 +21,7 @@ system:
           type: free
       name: Bleed attribute damage
       uses:
-        autoDeductChargesCost: '2'
+        cost: '2'
   associations:
     classes:
       - Swashbuckler

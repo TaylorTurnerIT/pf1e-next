@@ -40,7 +40,7 @@ system:
       range:
         units: melee
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
   armor:
     value: 2
   description:

@@ -19,7 +19,7 @@ system:
         units: seeText
       name: Concentration
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     - _id: Mi6fmdpHJvUjdA22
       activation:
         cost: 10

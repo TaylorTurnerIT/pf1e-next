@@ -578,7 +578,7 @@ items:
             units: melee
             value: '20'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: hJ2VecOQMqls0xFH
           ability:
             attack: _default
@@ -664,7 +664,7 @@ items:
             units: melee
             value: '20'
           uses:
-            autoDeductChargesCost: '0'
+            cost: '0'
         - _id: j0bgNmU0rv74l2tt
           ability:
             attack: dex
@@ -868,7 +868,7 @@ items:
               type: hour
           name: Treat Deadly Wounds
           uses:
-            autoDeductChargesCost: '2'
+            cost: '2'
       changes:
         - _id: jnlQC9LZ
           formula: '2'
@@ -1586,7 +1586,7 @@ items:
           pages: '292'
       spellbook: primary
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: TXh3PopUCzzuH3HS
     _key: '!actors.items!z9jpxa14KvsDkQrx.TXh3PopUCzzuH3HS'
@@ -1661,7 +1661,7 @@ items:
           pages: '334'
       spellbook: primary
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: WwpHsY8aqcgwwcln
     _key: '!actors.items!z9jpxa14KvsDkQrx.WwpHsY8aqcgwwcln'
@@ -1717,7 +1717,7 @@ items:
           pages: '365'
       spellbook: primary
       uses:
-        autoDeductChargesCost: '0'
+        cost: '0'
     type: spell
   - _id: oSgGXwQx9uNBL32k
     _key: '!actors.items!z9jpxa14KvsDkQrx.oSgGXwQx9uNBL32k'
@@ -1767,22 +1767,6 @@ system:
         base: null
       swim:
         base: null
-    spells:
-      spellbooks:
-        primary:
-          ability: wis
-          arcaneSpellFailure: false
-          autoSpellLevelCalculation: true
-          autoSpellLevels: true
-          casterType: high
-          class: cleric
-          domainSlotValue: 1
-          hasCantrips: true
-          inUse: true
-          kind: divine
-          mode: prepared
-          noAbilityLimit: false
-          psychic: false
   details:
     alignment: ln
     biography:
@@ -1818,6 +1802,21 @@ system:
       rank: 1
     sen:
       rank: 1
+  spells:
+    primary:
+      ability: wis
+      arcaneSpellFailure: false
+      autoSpellLevelCalculation: true
+      autoSpellLevels: true
+      casterType: high
+      class: cleric
+      domainSlotValue: 1
+      hasCantrips: true
+      inUse: true
+      kind: divine
+      mode: prepared
+      noAbilityLimit: false
+      psychic: false
   traits:
     ageCategory: adult
     size: med
