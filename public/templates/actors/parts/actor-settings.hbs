@@ -8,7 +8,7 @@
     <div class="flexrow">
       {{#each spellbookData}}
       <label class="checkbox">
-        <input type="checkbox" {{checked inUse}} name="system.attributes.spells.spellbooks.{{@key}}.inUse">
+        <input type="checkbox" {{checked inUse}} name="system.spells.{{@key}}.inUse">
         {{label}}
       </label>
       {{/each}}

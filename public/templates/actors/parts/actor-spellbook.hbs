@@ -54,30 +54,30 @@
     <div class="form-group spellcasting-bonus-formulas">
       <h3>{{localize "PF1.BonusFormula"}}</h3>
       <div class="form-fields">
-        <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.concentrationFormula"
+        <input class="formula" type="text" name="system.spells.{{bookId}}.concentrationFormula"
           value="{{spellbook.concentrationFormula}}" placeholder="{{localize "PF1.ConcentrationBonusFormula"}}">
       </div>
     </div>
     <div class="form-group spellcasting-bonus-formulas">
       <h3>{{localize "PF1.BonusFormula"}}</h3>
       <div class="form-fields">
-        <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.cl.formula"
+        <input class="formula" type="text" name="system.spells.{{bookId}}.cl.formula"
           value="{{spellbook.cl.formula}}" placeholder="{{localize "PF1.CasterLevelBonusFormula"}}">
       </div>
     </div>
     {{! Notes }}
     <div class="flexrow spellcasting-notes">
-      <textarea name="system.attributes.spells.spellbooks.{{bookId}}.concentrationNotes" placeholder="{{localize "PF1.ConcentrationNotes"}}">{{spellbook.concentrationNotes}}</textarea>
+      <textarea name="system.spells.{{bookId}}.concentrationNotes" placeholder="{{localize "PF1.ConcentrationNotes"}}">{{spellbook.concentrationNotes}}</textarea>
     </div>
     <div class="flexrow spellcasting-notes">
-      <textarea name="system.attributes.spells.spellbooks.{{bookId}}.clNotes" placeholder="{{localize "PF1.CasterLevelNotes"}}">{{spellbook.clNotes}}</textarea>
+      <textarea name="system.spells.{{bookId}}.clNotes" placeholder="{{localize "PF1.CasterLevelNotes"}}">{{spellbook.clNotes}}</textarea>
     </div>
 
     <div class="spell-settings">
         <div class="form-group spellcasting-class" data-tooltip-extended="spellbook.{{bookId}}.class">
           <h3>{{localize "PF1.SpellcastingClass"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.class">
+            <select name="system.spells.{{bookId}}.class">
               <option value="">{{localize "PF1.None"}}</option>
               {{selectOptions @root.classList selected=spellbook.classId}}
             </select>
@@ -87,7 +87,7 @@
         <div class="form-group spellcasting-ability" data-tooltip-extended="spellbook.{{bookId}}.ability">
           <h3>{{localize "PF1.SpellcastingAbility"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.ability">
+            <select name="system.spells.{{bookId}}.ability">
               {{selectOptions @root.config.abilities selected=spellbook.ability}}
             </select>
           </div>
@@ -96,7 +96,7 @@
         <div class="form-group spellcasting-kind">
           <h3>{{localize "PF1.Spellcasting.Type.Label"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.kind">
+            <select name="system.spells.{{bookId}}.kind">
               {{selectOptions @root.config.spellcasting.spells selected=spellbook.kind blank=(localize "PF1.NonApplicable")}}
             </select>
           </div>
@@ -105,7 +105,7 @@
         <div class="form-group formulas">
           <h3>{{localize "PF1.BaseDCFormula"}}</h3>
           <div class="form-fields">
-            <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.baseDCFormula"
+            <input class="formula" type="text" name="system.spells.{{bookId}}.baseDCFormula"
               value="{{spellbook.baseDCFormula}}" placeholder="10 + @sl + @ablMod">
           </div>
         </div>
@@ -113,7 +113,7 @@
         <div class="form-group spell-slot-ability-bonus">
           <h3>{{localize "PF1.SpellSlotAbilityBonus"}}</h3>
           <div class="form-fields">
-            <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.spellSlotAbilityBonusFormula"
+            <input class="formula" type="text" name="system.spells.{{bookId}}.spellSlotAbilityBonusFormula"
               value="{{spellbook.spellSlotAbilityBonusFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
         </div>
@@ -121,7 +121,7 @@
         <div class="form-group alt-name">
           <h3>{{localize "PF1.SpellbookName"}}</h3>
           <div class="form-fields">
-            <input type="text" name="system.attributes.spells.spellbooks.{{bookId}}.name"
+            <input type="text" name="system.spells.{{bookId}}.name"
               value="{{spellbook.name}}" placeholder="{{spellbook.label}}">
           </div>
         </div>
@@ -130,7 +130,7 @@
           <h3>{{localize "PF1.DomainSlotValue"}}</h3>
           <div class="form-fields">
             <input type="number" min="0" step="1"
-              name="system.attributes.spells.spellbooks.{{bookId}}.domainSlotValue" placeholder="0"
+              name="system.spells.{{bookId}}.domainSlotValue" placeholder="0"
               value="{{spellbook.domainSlotValue}}" data-tooltip="PF1.DomainSlotValueDesc">
           </div>
         </div>
@@ -139,14 +139,14 @@
         <div class="form-group spell-points">
           <h3>{{localize "PF1.SpellPoints"}}</h3>
           <div class="form-fields">
-            <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.spellPoints.maxFormula"
+            <input class="formula" type="text" name="system.spells.{{bookId}}.spellPoints.maxFormula"
             value="{{spellbook.spellPoints.maxFormula}}" placeholder="{{localize "PF1.MaxFormula"}}" data-tooltip="PF1.MaxFormula">
           </div>
         </div>
         <div class="form-group spell-points-rest">
           <h3>└ {{localize "PF1.RestoredOnRest"}}</h3>
           <div class="form-fields">
-            <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.spellPoints.restoreFormula"
+            <input class="formula" type="text" name="system.spells.{{bookId}}.spellPoints.restoreFormula"
               value="{{spellbook.spellPoints.restoreFormula}}" placeholder="{{localize "PF1.SpellPointsMax"}}" data-tooltip="PF1.Formula">
           </div>
         </div>
@@ -159,7 +159,7 @@
         <div class="form-group">
           <h3>{{localize "PF1.AutoSpellClassLevelOffset.Formula"}}</h3>
           <div class="form-fields">
-            <input class="formula" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.cl.offsetFormula"
+            <input class="formula" type="text" name="system.spells.{{bookId}}.cl.offsetFormula"
               value="{{spellbook.cl.offsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
         </div>
@@ -168,43 +168,43 @@
 
     <div class="spell-settings">
         <label class="checkbox">
-          <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.arcaneSpellFailure"
+          <input type="checkbox" name="system.spells.{{bookId}}.arcaneSpellFailure"
             {{checked spellbook.arcaneSpellFailure}}> {{localize "PF1.ArcaneSpellFailure"}}
         </label>
         <div class="flexrow stacked autoslots">
           <label class="checkbox">
-            <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.autoSpellLevelCalculation"
+            <input type="checkbox" name="system.spells.{{bookId}}.autoSpellLevelCalculation"
               {{checked spellbook.autoSpellLevelCalculation}}> {{localize "PF1.AutoCalculateSpellSlots"}}
           </label>
           <label class="checkbox" {{#if (not spellbook.autoSpellLevelCalculation)}}data-tooltip="PF1.RequiresAutoSlots"{{/if}}>
-            <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.autoSpellLevels"
+            <input type="checkbox" name="system.spells.{{bookId}}.autoSpellLevels"
               {{disabled (not spellbook.autoSpellLevelCalculation)}}
               {{checked spellbook.autoSpellLevels}}> {{localize "PF1.AutomaticSpellSlots"}}
           </label>
         </div>
         <label class="checkbox">
-          <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.psychic"
+          <input type="checkbox" name="system.spells.{{bookId}}.psychic"
            {{checked spellbook.psychic}}> {{localize "PF1.Psychic"}}
         </label>
         <label class="checkbox" {{#if spellbook.autoSpellLevelCalculation}}data-tooltip="PF1.AutoSlotIncompatible"{{/if}}>
-          <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.spellPoints.useSystem"
+          <input type="checkbox" name="system.spells.{{bookId}}.spellPoints.useSystem"
             {{disabled spellbook.autoSpellLevelCalculation}}
             {{checked spellbook.spellPoints.useSystem}}> {{localize "PF1.UseSpellPoints"}}
         </label>
         <div class="flexrow stacked special">
           <label class="checkbox">
-            <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.hasCantrips"
+            <input type="checkbox" name="system.spells.{{bookId}}.hasCantrips"
               {{checked spellbook.hasCantrips}}> {{localize "PF1.HasCantrips"}}
           </label>
           <label class="checkbox">
-            <input type="checkbox" name="system.attributes.spells.spellbooks.{{bookId}}.noAbilityLimit"
+            <input type="checkbox" name="system.spells.{{bookId}}.noAbilityLimit"
               {{checked spellbook.noAbilityLimit}}> {{localize "PF1.NoCastingAbilityLimit"}}
           </label>
         </div>
         <div class="form-group">
           <h3>{{localize "PF1.Preparation"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.mode">
+            <select name="system.spells.{{bookId}}.mode">
               {{selectOptions @root.choices.casterPreparation selected=spellbook.mode}}
             </select>
           </div>
@@ -212,7 +212,7 @@
         <div class="form-group" data-tooltip="PF1.Spellcasting.Progression.Hint">
           <h3>{{localize "PF1.Spellcasting.Progression.Label"}}</h3>
           <div class="form-fields">
-            <select name="system.attributes.spells.spellbooks.{{bookId}}.casterType" {{disabled (not hasProgressionChoices)}}>
+            <select name="system.spells.{{bookId}}.casterType" {{disabled (not hasProgressionChoices)}}>
               {{#each @root.choices.casterProgression}}
               <option value="{{@key}}" {{#if (eq ../spellbook.casterType @key)}}selected{{/if}}>{{this}}</option>
               {{/each}}
@@ -233,73 +233,73 @@
 
           <h3>{{localize "PF1.All"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.preparedAllOffsetFormula" value="{{spellbook.preparedAllOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.castPerDayAllOffsetFormula" value="{{spellbook.castPerDayAllOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.preparedAllOffsetFormula" value="{{spellbook.preparedAllOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.castPerDayAllOffsetFormula" value="{{spellbook.castPerDayAllOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           {{#if spellbook.hasCantrips}}
           <h3>{{localize "PF1.SpellLevels.0"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.0.preparedOffsetFormula" value="{{spellbook.levels.0.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.0.castPerDayOffsetFormula" value="{{spellbook.levels.0.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.0.preparedOffsetFormula" value="{{spellbook.levels.0.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.0.castPerDayOffsetFormula" value="{{spellbook.levels.0.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
           {{/if}}
 
           <h3>{{localize "PF1.SpellLevels.1"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.1.preparedOffsetFormula" value="{{spellbook.levels.1.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.1.castPerDayOffsetFormula" value="{{spellbook.levels.1.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.1.preparedOffsetFormula" value="{{spellbook.levels.1.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.1.castPerDayOffsetFormula" value="{{spellbook.levels.1.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.2"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.2.preparedOffsetFormula" value="{{spellbook.levels.2.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.2.castPerDayOffsetFormula" value="{{spellbook.levels.2.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.2.preparedOffsetFormula" value="{{spellbook.levels.2.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.2.castPerDayOffsetFormula" value="{{spellbook.levels.2.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.3"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.3.preparedOffsetFormula" value="{{spellbook.levels.3.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.3.castPerDayOffsetFormula" value="{{spellbook.levels.3.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.3.preparedOffsetFormula" value="{{spellbook.levels.3.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.3.castPerDayOffsetFormula" value="{{spellbook.levels.3.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.4"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.4.preparedOffsetFormula" value="{{spellbook.levels.4.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.4.castPerDayOffsetFormula" value="{{spellbook.levels.4.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.4.preparedOffsetFormula" value="{{spellbook.levels.4.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.4.castPerDayOffsetFormula" value="{{spellbook.levels.4.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           {{#if (or (eq spellbook.casterType "med") (eq spellbook.casterType "high"))}}
           <h3>{{localize "PF1.SpellLevels.5"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.5.preparedOffsetFormula" value="{{spellbook.levels.5.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.5.castPerDayOffsetFormula" value="{{spellbook.levels.5.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.5.preparedOffsetFormula" value="{{spellbook.levels.5.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.5.castPerDayOffsetFormula" value="{{spellbook.levels.5.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.6"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.6.preparedOffsetFormula" value="{{spellbook.levels.6.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.6.castPerDayOffsetFormula" value="{{spellbook.levels.6.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.6.preparedOffsetFormula" value="{{spellbook.levels.6.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.6.castPerDayOffsetFormula" value="{{spellbook.levels.6.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
           {{/if}}
 
           {{#if (eq spellbook.casterType "high")}}
           <h3>{{localize "PF1.SpellLevels.7"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.7.preparedOffsetFormula" value="{{spellbook.levels.7.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.7.castPerDayOffsetFormula" value="{{spellbook.levels.7.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.7.preparedOffsetFormula" value="{{spellbook.levels.7.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.7.castPerDayOffsetFormula" value="{{spellbook.levels.7.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.8"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.8.preparedOffsetFormula" value="{{spellbook.levels.8.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.8.castPerDayOffsetFormula" value="{{spellbook.levels.8.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.8.preparedOffsetFormula" value="{{spellbook.levels.8.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.8.castPerDayOffsetFormula" value="{{spellbook.levels.8.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
           <h3>{{localize "PF1.SpellLevels.9"}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.9.preparedOffsetFormula" value="{{spellbook.levels.9.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.attributes.spells.spellbooks.{{bookId}}.levels.9.castPerDayOffsetFormula" value="{{spellbook.levels.9.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.9.preparedOffsetFormula" value="{{spellbook.levels.9.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.9.castPerDayOffsetFormula" value="{{spellbook.levels.9.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
           {{/if}}
 
@@ -316,7 +316,7 @@
 {{#if spellbook.spellPoints.useSystem}}
 <div class="spell-points-current" data-tooltip-extended="spellbook.{{bookId}}.spellPoints">
   <h3>{{localize "PF1.SpellPoints"}}</h3>
-  <span class="value text-box direct allow-relative wheel-adjust" name="system.attributes.spells.spellbooks.{{bookId}}.spellPoints.value"
+  <span class="value text-box direct allow-relative wheel-adjust" name="system.spells.{{bookId}}.spellPoints.value"
     data-dtype="Number">{{spellbook.spellPoints.value}}</span>
   <span class="sep"> / </span>
   <span class="max">{{spellbook.spellPoints.max}}</span>
@@ -343,14 +343,14 @@
         {{#unless (and (eq level 0) ../spellbook.autoSpellLevelCalculation)}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
           data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
-          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{level}}.value"{{/if}}>
+          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.spells.{{../bookId}}.spells.spell{{level}}.value"{{/if}}>
             {{uses}}
           </span>
         </div>
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip="PF1.SpellsTotalEachDay">
-          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.attributes.spells.spellbooks.{{../bookId}}.spells.spell{{level}}.base">{{slots.max}}</span>
+          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.spells.spell{{level}}.base">{{slots.max}}</span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}
