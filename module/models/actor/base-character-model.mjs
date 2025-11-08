@@ -640,7 +640,6 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       for (const key of ["hp", "wounds", "vigor"]) {
         const hp = attributes[key];
         if (hp?.value === undefined) continue;
-        console.log(key, foundry.utils.deepClone(hp));
         if (hp.offset === undefined) {
           const max = hp.max ?? this.attributes[key]?.max ?? 0;
           hp.offset = hp.value - max;

@@ -262,9 +262,8 @@ async function extractPacks(packNames = [], options = {}) {
         },
       };
     }),
-    // Exit on error is set to false to avoid number of lines doubling
     // Collect errors is set to false to save resources on things that aren't handled
-    { concurrent: true, exitOnError: false, collectErrors: false }
+    { concurrent: true, exitOnError: true, collectErrors: false }
   );
   return tasks.run();
 }
@@ -484,32 +483,38 @@ function sanitizeActor(entry) {
   }
 
   // Remove skills structure if it has nothing with ranks
-  if (!Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
-    delete entry.system.skills;
-  }
-
-  // Remove empty spell levels data
-  const books = entry.system.spells ?? {};
-  for (const [bookId, book] of Object.entries(books)) {
-    const levels = Object.values(book.levels ?? {});
-    if (!levels.some((lvl) => !utils.isEmpty(lvl))) {
-      delete book.levels;
+  if (entry.system.skills) {
+    if (!Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
+      delete entry.system.skills;
     }
   }
 
-  const saves = entry.system.attributes?.savingThrows;
-  if (saves) {
-    if (saves.fort?.ability === "con") delete saves.fort;
-    if (saves.ref?.ability === "dex") delete saves.ref;
-    if (saves.will?.ability === "wis") delete saves.will;
-    if (utils.isEmpty(saves)) delete entry.system.attributes?.savingThrows;
+  // Remove empty spell levels data
+  if (entry.system.spells) {
+    for (const [bookId, book] of Object.entries(entry.system.spells)) {
+      const levels = Object.values(book.levels ?? {});
+      if (!levels.some((lvl) => !utils.isEmpty(lvl))) {
+        delete book.levels;
+      }
+    }
   }
 
-  // Clear fully default HP info
-  for (const id of ["hp", "vigor", "wounds"]) {
-    const hp = entry.system.attributes[id];
-    if (Object.values(hp).every((v) => v === 0)) {
-      delete entry.system.attributes[id];
+  if (entry.system.attributes) {
+    const saves = entry.system.attributes.savingThrows;
+    if (saves) {
+      if (saves.fort?.ability === "con") delete saves.fort;
+      if (saves.ref?.ability === "dex") delete saves.ref;
+      if (saves.will?.ability === "wis") delete saves.will;
+      if (utils.isEmpty(saves)) delete entry.system.attributes?.savingThrows;
+    }
+
+    // Clear fully default HP info
+    for (const id of ["hp", "vigor", "wounds"]) {
+      const hp = entry.system.attributes[id];
+      if (hp === undefined) continue;
+      if (Object.values(hp).every((v) => v === 0)) {
+        delete entry.system.attributes[id];
+      }
     }
   }
 
@@ -521,9 +526,12 @@ function sanitizeActor(entry) {
   }
 
   // Delete unused spellbooks
-  for (const [bookId, book] of Object.entries(entry.system.spells)) {
-    if (book.inUse !== true) {
-      delete entry.system.spells[bookId];
+  if (entry.system.books) {
+    for (const [bookId, book] of Object.entries(entry.system.spells)) {
+      if (!book) continue;
+      if (book.inUse !== true) {
+        delete entry.system.spells[bookId];
+      }
     }
   }
 
