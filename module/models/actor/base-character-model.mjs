@@ -170,6 +170,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
             spelllike: {},
           };
         },
+        required: false,
         validateKey: (key) => {
           if (!/^[a-z][a-z0-9]+$/i.test(key)) {
             throw new Error("Spellbook ID can only have alphanumeric symbols.");
@@ -614,8 +615,9 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
 
     // Move .attributes.spells.spellbooks to .spells
     // @since PF1 vNEXT
+    // BUG: This causes bad state until `==` update is run since server doesn't know any of this.
     if (source.attributes?.spells?.spellbooks) {
-      source.spells ??= source.attributes?.spells?.spellbooks;
+      source.spells = source.attributes?.spells?.spellbooks;
     }
 
     return super.migrateData(source);
@@ -689,7 +691,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
 
     const abilities = changed.system.abilities;
     if (abilities) {
-      const oldAblData = this.system.abilities;
+      const oldAblData = this.abilities;
       for (const [ablKey, ablData] of Object.entries(abilities)) {
         for (const key of ["damage", "drain", "userPenalty"]) {
           if (ablData[key] === undefined) continue;
@@ -703,7 +705,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     }
 
     if (changed.system.attributes?.energyDrain !== undefined) {
-      const diff = changed.system.attributes?.energyDrain - this.system.attributes.energyDrain;
+      const diff = changed.system.attributes?.energyDrain - this.attributes.energyDrain;
       if (diff && Number.isFinite(diff)) {
         deltas.energyDrain = diff;
       }

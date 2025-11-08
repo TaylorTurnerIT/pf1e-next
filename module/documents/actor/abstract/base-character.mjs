@@ -55,6 +55,8 @@ export class BaseCharacterPF extends ActorPF {
     if (books) {
       const cbooks = this.system.spells;
       for (const [bookId, bookData] of Object.entries(books)) {
+        if (bookId.startsWith("-=") || bookId.startsWith("==")) continue;
+
         const prepMode = bookData.mode;
         if (prepMode !== cbooks[bookId].mode) {
           const prog = bookData.casterType || cbooks[bookId].casterType;
