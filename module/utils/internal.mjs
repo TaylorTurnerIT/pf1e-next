@@ -102,7 +102,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
       buffTargets[s] = { label: skill.fullName, category: "skill", valid: allowSkills };
     }
   } else {
-    for (const [key, label] of Object.entries(pf1.config.skills)) {
+    for (const [key, { label }] of Object.entries(pf1.config.skills)) {
       buffTargets[`skill.${key}`] = { label, category: "skill", valid: allowSkills };
     }
   }
