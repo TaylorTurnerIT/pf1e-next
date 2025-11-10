@@ -35,7 +35,7 @@ export class CharacterModel extends BaseCharacterModel {
     }
 
     if (!foundry.utils.isEmpty(tokenUpdate)) {
-      this.prototypeToken.updateSource(tokenUpdate);
+      this.parent.prototypeToken.updateSource(tokenUpdate);
     }
   }
 
