@@ -194,7 +194,12 @@ export class Actions {
     const cm = Actions._getMessage(target);
 
     let asNonlethal;
+    // Entire attack is nonlethal
     if (cm.system.config?.nonlethal) asNonlethal = true;
+
+    // Damage instance is nonlethal (e.g. minimum damage rule)
+    const tags = new Set(target.dataset.tags?.split(";") ?? []);
+    if (tags.has("nonlethal")) asNonlethal = true;
 
     const value = parseInt(target.dataset.value);
     if (isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });

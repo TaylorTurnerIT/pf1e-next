@@ -275,7 +275,7 @@ export class ChatAttack {
     }
 
     // Handle minimum damage rule
-    if (totalDamage < 1) {
+    if (!this.isHealing && totalDamage < 1) {
       totalDamage = 1;
       flavor = game.i18n.localize("PF1.Nonlethal");
       this.nonlethal = true;

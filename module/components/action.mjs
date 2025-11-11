@@ -532,6 +532,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.material ??= {};
     this.material.normal ??= {};
     this.material.normal.custom ??= false;
+    this.material.addon ??= new Set();
     this.alignments ??= {};
     this.alignments.lawful ??= null;
     this.alignments.chaotic ??= null;
@@ -1949,11 +1950,13 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       // Skip empty formulas instead of erroring on them
       if (formula.length == 0) continue;
       let roll;
+      const damageOpts = {
+        damageType: part.damageType,
+        type: part.type,
+        attack: aIndex,
+      };
       try {
-        roll = await new DamageRoll(formula, rollData, {
-          damageType: part.damageType,
-          type: part.type,
-        }).evaluate();
+        roll = await new DamageRoll(formula, rollData, damageOpts).evaluate();
         // Add to result
         rolls.push(roll);
       } catch (err) {
