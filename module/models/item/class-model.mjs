@@ -255,10 +255,10 @@ export class ClassModel extends BaseItemModel {
       ? pf1.config.classFractionalSavingThrowFormulas
       : pf1.config.classSavingThrowFormulas;
 
-    for (const save of Object.keys(pf1.config.savingThrows)) {
+    for (const saveId of Object.keys(pf1.config.savingThrows)) {
       const classType = this.subType || "base";
       let formula;
-      const saveData = this.savingThrows[save];
+      const saveData = this.savingThrows[saveId];
       const saveType = saveData.value;
       if (saveType === "custom") {
         formula = saveData.custom || "0";

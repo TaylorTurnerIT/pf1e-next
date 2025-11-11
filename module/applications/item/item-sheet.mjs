@@ -814,7 +814,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.isMythicPath = system.subType === "mythic";
 
       for (const [a, s] of Object.entries(system.savingThrows)) {
-        s.label = pf1.config.savingThrows[a];
+        const saveCfg = pf1.config.savingThrows[a];
+        s.label = saveCfg.label;
+        s.default = saveCfg.ability;
       }
 
       for (const [a, s] of Object.entries(system.fc)) {

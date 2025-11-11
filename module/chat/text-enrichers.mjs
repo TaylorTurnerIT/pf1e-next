@@ -931,7 +931,7 @@ export const enrichers = [
 
       // TODO: Support formula for DC?
 
-      const name = pf1.config.savingThrows[save];
+      const name = pf1.config.savingThrows[save]?.label;
 
       if (label) {
         a.append(label);

@@ -1263,11 +1263,11 @@ export class ActionUse {
         dc: this.shared.saveDC,
         type: this.shared.save,
         label: game.i18n.format("PF1.SavingThrowButtonLabel", {
-          type: pf1.config.savingThrows[this.shared.save],
+          type: pf1.config.savingThrows[this.shared.save]?.label,
           dc: this.shared.saveDC.toString(),
         }),
         gmSensitiveLabel: game.i18n.format("PF1.SavingThrowButtonLabelGMSensitive", {
-          save: pf1.config.savingThrows[this.shared.save],
+          save: pf1.config.savingThrows[this.shared.save]?.label,
         }),
       },
     });

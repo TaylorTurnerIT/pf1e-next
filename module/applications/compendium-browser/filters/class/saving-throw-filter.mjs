@@ -11,7 +11,7 @@ export class ClassSavingThrowFilter extends CheckboxFilter {
   static autoSort = false; // Causes illogical order (e.g. Custom, Good, Poor, None)
 
   static get label() {
-    return pf1.config.savingThrows[this.savingThrow] ?? "";
+    return pf1.config.savingThrows[this.savingThrow]?.label ?? this.savingThrow;
   }
   static get indexField() {
     return `system.savingThrows.${this.savingThrow}.value`;

@@ -418,7 +418,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Saving Throws
     for (const [a, savingThrow] of Object.entries(context.system.attributes.savingThrows)) {
-      savingThrow.label = pf1.config.savingThrows[a].label;
+      savingThrow.label = pf1.config.savingThrows[a]?.label;
     }
 
     // Update skill labels

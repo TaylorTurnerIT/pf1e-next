@@ -473,7 +473,7 @@ export class ActorVehiclePF extends ActorPF {
     ];
 
     if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
-    const label = pf1.config.savingThrows[savingThrowId];
+    const label = pf1.config.savingThrows[savingThrowId]?.label;
 
     const token = options.token ?? this.token;
 

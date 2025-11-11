@@ -2637,7 +2637,7 @@ export class ActorPF extends ActorBasePF {
 
     const properties = this.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
     if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
-    const label = pf1.config.savingThrows[savingThrowId];
+    const label = pf1.config.savingThrows[savingThrowId]?.label;
 
     const token = options.token ?? this.token;
 

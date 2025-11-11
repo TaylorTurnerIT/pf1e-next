@@ -1498,7 +1498,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const totalDC = rollData.dc + (rollData.dcBonus ?? 0);
       labels.save = game.i18n.format("PF1.DCThreshold", { threshold: totalDC });
       labels.saveDC = totalDC;
-      labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type];
+      labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type]?.label;
     } else {
       labels.saveType = game.i18n.localize("PF1.No").toLocaleLowerCase();
     }
