@@ -11,8 +11,6 @@ export class ClassModel extends BaseItemModel {
     const optionalObject = { ...optional };
     const optionalArray = { ...optional };
 
-    const nonEmpty = { nullable: false, blank: false };
-
     const { FormulaField } = pf1.models.fields;
 
     const schema = {
@@ -201,6 +199,7 @@ export class ClassModel extends BaseItemModel {
     // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
 
     this.subType ||= "base";
+    this.hp ??= 0;
     this.description ??= {};
     this.fc ??= {};
     this.fc.alt ??= {};
