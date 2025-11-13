@@ -3,7 +3,7 @@ _key: '!items!0eJ9MA8iVuOG8VJi'
 _stats:
   coreVersion: '13.350'
 img: systems/pf1/icons/skills/yellow_08.jpg
-name: Style Strikes (UC)
+name: Style Strikes
 system:
   abilityType: ex
   associations:
@@ -22,5 +22,13 @@ system:
 
       <p>At 15th level, he can designate up to two of his unarmed strikes each
       round as a style strike, and each one can be a different type.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
+  tag: styleStrikes
+  uses:
+    maxFormula: ceil(@class.level / 14)
+    per: round
+    value: 0
 type: feat

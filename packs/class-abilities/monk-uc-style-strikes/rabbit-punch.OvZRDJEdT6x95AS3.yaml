@@ -2,14 +2,35 @@ _id: OvZRDJEdT6x95AS3
 _key: '!items!OvZRDJEdT6x95AS3'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Rabbit Punch
 system:
   abilityType: ex
+  actions:
+    - _id: o23cFDyUUaS2u7P7
+      ability:
+        damage: _default
+        damageMult: 0.5
+      activation:
+        cost: null
+        type: attack
+        unchained:
+          cost: null
+          type: attack
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: melee
   associations:
     classes:
       - Monk (Unchained)
   description:
+    instructions: <p>Add conditional modifier to your Flurry of Blows.</p>
     value: >-
       <p>The monk gives a sharp blow to the back of a foe’s head. The critical
       threat range and critical multiplier of this strike increase by 1, and the
@@ -26,4 +47,6 @@ system:
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

@@ -2,10 +2,57 @@ _id: yHfC1PJibVa1TcYQ
 _key: '!items!yHfC1PJibVa1TcYQ'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Head-Butt
 system:
   abilityType: ex
+  actions:
+    - _id: kYU4sxNAcXhFYyBS
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      held: 1h
+      maneuverType: ''
+      name: Same or smaller size
+      range:
+        units: melee
+      target:
+        value: One creature of same or smaller size
+    - _id: 44NFdENIifZUbNIE
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      attackBonus: '-8'
+      duration:
+        units: inst
+      held: 1h
+      maneuverType: ''
+      name: Larger Size
+      range:
+        units: melee
+      target:
+        value: One creature of larger size
   associations:
     classes:
       - Monk (Unchained)
@@ -27,4 +74,6 @@ system:
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

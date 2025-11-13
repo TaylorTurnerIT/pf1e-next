@@ -43,9 +43,9 @@ system:
       img: icons/svg/dice-target.svg
       name: Roll twice keep highest
       value: |-
-        if (shared.attackData.action.tag === "diplomacy") {
+        if (action.tag === "diplomacy") {
         actor.rollSkill("dip", {dice: "2d20kh"});
-        } else if (shared.attackData.action.tag === "intimidate") {
+        } else if (action.tag === "intimidate") {
         actor.rollSkill("int", {dice: "2d20kh"});
         }
   sources:

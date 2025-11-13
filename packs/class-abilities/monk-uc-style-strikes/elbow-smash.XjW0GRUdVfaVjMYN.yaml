@@ -1,0 +1,61 @@
+_id: XjW0GRUdVfaVjMYN
+_key: '!items!XjW0GRUdVfaVjMYN'
+_stats:
+  coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
+img: systems/pf1/icons/skills/yellow_08.jpg
+name: Elbow Smash
+system:
+  abilityType: ex
+  actions:
+    - _id: VwTZZ4BV9ApVRQAw
+      ability:
+        attack: _default
+        critRange: null
+        damage: _default
+      actionType: mwak
+      activation:
+        cost: null
+        type: attack
+        unchained:
+          cost: null
+          type: attack
+      alwaysUsable: false
+      ammo:
+        type: none
+      attackBonus: '-5'
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - nonlethal
+              - bludgeoning
+      duration:
+        units: inst
+      held: 1h
+      name: Use
+      nonlethal: true
+      range:
+        units: melee
+  associations:
+    classes:
+      - Monk (Unchained)
+  description:
+    value: >-
+      <p>The monk follows up a punch with a strike from his elbow. If the attack
+      hits, the monk can make an additional attack using the same attack bonus
+      as the punch at a –5 penalty. If this second attack hits, it deals damage
+      as normal, but all of the damage is nonlethal.</p>
+
+      <p>The monk must attack with a fist to use this style strike.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
+  subType: classFeat
+  tags:
+    - Style Strike
+  uses:
+    source: styleStrikes
+type: feat

@@ -2,10 +2,23 @@ _id: mkrQUtrBgUgV7G2Y
 _key: '!items!mkrQUtrBgUgV7G2Y'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Throat Crush
 system:
   abilityType: ex
+  actions:
+    - _id: gwMFfIHyw7zdF1Fd
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      name: Use
   associations:
     classes:
       - Monk (Unchained)
@@ -22,4 +35,6 @@ system:
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

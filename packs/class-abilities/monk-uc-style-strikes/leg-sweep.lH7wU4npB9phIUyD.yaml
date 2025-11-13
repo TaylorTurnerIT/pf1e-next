@@ -2,10 +2,32 @@ _id: lH7wU4npB9phIUyD
 _key: '!items!lH7wU4npB9phIUyD'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Leg Sweep
 system:
   abilityType: ex
+  actions:
+    - _id: TK2fxTbeziFMlN3Q
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        cost: null
+        type: free
+        unchained:
+          cost: null
+          type: free
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      held: 1h
+      maneuverType: trip
+      name: Trip
+      range:
+        units: melee
   associations:
     classes:
       - Monk (Unchained)
@@ -24,4 +46,6 @@ system:
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

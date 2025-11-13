@@ -2,10 +2,30 @@ _id: HhyKCR44xtxPvTgl
 _key: '!items!HhyKCR44xtxPvTgl'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Hammerblow
 system:
   abilityType: ex
+  actions:
+    - _id: r6ul3OR7c27Qq6bS
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: >-
+              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
+              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+            types:
+              - bludgeoning
+      name: Use
   associations:
     classes:
       - Monk (Unchained)
@@ -25,4 +45,6 @@ system:
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

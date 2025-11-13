@@ -2,10 +2,23 @@ _id: BjYCnQAOGPsT7Y4P
 _key: '!items!BjYCnQAOGPsT7Y4P'
 _stats:
   coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Defensive Spin
 system:
   abilityType: ex
+  actions:
+    - _id: olTOR98ZpZmi4N7R
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      name: Use
   associations:
     classes:
       - Monk (Unchained)
@@ -17,10 +30,15 @@ system:
       with itself.</p>
 
       <p>The monk must attack with a fist to use this style strike.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.v2wXYyeGNskUVr6C
   sources:
     - id: PZO1131
       pages: '18'
   subType: classFeat
   tags:
     - Style Strike
+  uses:
+    source: styleStrikes
 type: feat

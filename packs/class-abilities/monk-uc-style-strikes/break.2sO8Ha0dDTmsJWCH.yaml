@@ -1,0 +1,78 @@
+_id: 2sO8Ha0dDTmsJWCH
+_key: '!items!2sO8Ha0dDTmsJWCH'
+_stats:
+  coreVersion: '13.350'
+folder: S4YLi8CtxgKUoihV
+img: systems/pf1/icons/skills/yellow_08.jpg
+name: Break
+system:
+  abilityType: ex
+  actions:
+    - _id: UuyN11rccy8eukvF
+      ability:
+        attack: _default
+      actionType: mcman
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      held: 1h
+      maneuverType: grapple
+      name: Via Grapple
+      notes:
+        effect:
+          - Add dealt damage as bonus for grapple roll.
+      range:
+        units: melee
+    - _id: moWvawAcozgiUwAd
+      activation:
+        cost: null
+        type: nonaction
+        unchained:
+          cost: null
+          type: nonaction
+      alwaysUsable: false
+      ammo:
+        type: none
+      duration:
+        units: inst
+      maneuverType: grapple
+      name: Via Escape Artist
+      notes:
+        effect:
+          - Add dealt damage as bonus for escape artist roll.
+      range:
+        units: melee
+      tag: escapeArtist
+  associations:
+    classes:
+      - Monk (Unchained)
+  description:
+    value: >-
+      <p>The monk combines a writhing twist with a violent strike against a foe
+      that is grappling him. If the monk’s attack is successful, he can attempt
+      a grapple combat maneuver check or Escape Artist check as a free action to
+      escape a grapple, adding the strike’s damage as a bonus on his check.</p>
+  scriptCalls:
+    - _id: jRe87J2A
+      category: postUse
+      hidden: false
+      img: null
+      name: Roll Escape Artist
+      value: if (action.tag === "escapeArtist"){actor.rollSkill('esc')};
+  sources:
+    - id: PZO9493
+      pages: '7'
+  subType: classFeat
+  tags:
+    - Style Strike
+  uses:
+    source: styleStrikes
+type: feat
