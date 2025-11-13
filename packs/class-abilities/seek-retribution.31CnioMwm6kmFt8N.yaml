@@ -33,7 +33,18 @@ system:
       himself a competence bonus equal to his Charisma modifier on all attack
       rolls, weapon damage rolls, and opposed checks against the oathbreaking
       creature. These bonuses last for 1 round per level.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.DRHyuCVDE4XW5Ayl
+  sources:
+    - id: PZO9443
+      pages: '22'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Scales
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

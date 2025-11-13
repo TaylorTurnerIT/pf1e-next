@@ -10,6 +10,16 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: fXpkYMRt
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+  contextNotes:
+    - target: cmd
+      text: >-
+        +[[floor((@class.level+2) / 4)]] against enemies trying to tumble
+        through squares he threatens
   description:
     value: >-
       <p>At 2nd level, the cavalier receives
@@ -19,7 +29,14 @@ system:
       bonus to his CMD against attempts to tumble through squares he threatens.
       At 6th level, and every 4 levels thereafter, this bonus increases by an
       additional +1.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.Mz8ZG6nqW3NKFZhK
+  sources:
+    - id: PZO9443
+      pages: '22'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Scales
 type: feat
