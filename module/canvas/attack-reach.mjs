@@ -710,7 +710,7 @@ const _onPointerEnter = (event) => {
 
   const { scene: sceneId, token: tokenId } = msg.speaker;
   const actor = ChatMessage.implementation.getSpeakerActor(msg.speaker);
-  const token = actor.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId);
+  const token = actor?.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId);
 
   if (!token) return void console.debug("PF1 | Origin token not found for range highlight.");
 
