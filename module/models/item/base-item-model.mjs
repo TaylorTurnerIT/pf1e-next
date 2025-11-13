@@ -423,6 +423,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this.creatureTypes ??= new Set();
     this.creatureSubtypes ??= new Set();
 
+    if ("material" in this.schema.fields) {
+      this.material ??= {};
+      this.material.normal ??= {};
+      this.material.normal.custom ??= false;
+      this.material.addon ??= new Set();
+    }
+
     this.changeFlags ??= new Set();
   }
 

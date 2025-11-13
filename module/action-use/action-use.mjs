@@ -1418,37 +1418,14 @@ export class ActionUse {
     if (this.shared.touch) properties.push(game.i18n.localize("PF1.TouchAttackShort"));
 
     // Add info for material
-    let materialKey = null;
-    let materialAddons = null;
-    const normalMaterialAction = this.action.material?.normal.value;
-    const normalMaterialItem = this.item.system.material?.normal.value;
-    const baseMaterialItem = this.item.system.material?.base?.value;
-    const addonMaterialAction = this.action.material?.addon;
-    const addonMaterialItem = this.item.system.material?.addon;
-
-    // Check the action data first, then the normal material, then the base material
-    if (normalMaterialAction && normalMaterialAction.length > 0) materialKey = normalMaterialAction;
-    else if (normalMaterialItem && normalMaterialItem.length > 0) materialKey = normalMaterialItem;
-    else materialKey = baseMaterialItem;
-
+    const materialKey = this.action.normalMaterial;
     if (materialKey) {
-      properties.push(pf1.registry.materials.get(materialKey.toLowerCase())?.name ?? materialKey.capitalize());
+      properties.push(pf1.registry.materials.get(materialKey)?.name ?? materialKey);
     }
 
-    // Check for addon materials; prefer action data, then item data
-    if (addonMaterialAction && addonMaterialAction.length > 0) materialAddons = addonMaterialAction;
-    else if (addonMaterialItem && addonMaterialItem.length > 0) materialAddons = addonMaterialItem;
-
-    if (materialAddons) {
-      const materialAddonNames = materialAddons
-        .map((addon) => {
-          if (!addon) return null;
-          const addonName = pf1.registry.materials.get(addon.toLowerCase())?.name ?? addon.capitalize();
-          return addonName;
-        })
-        .filter((addon) => !!addon);
-
-      if (materialAddonNames.length > 0) properties.push(...materialAddonNames);
+    const materialAddons = this.action.addonMaterial;
+    if (materialAddons?.size) {
+      properties.push(...materialAddons.map((addon) => pf1.registry.materials.get(addon)?.name ?? addon));
     }
 
     // Add info for alignments

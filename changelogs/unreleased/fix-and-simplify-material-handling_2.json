@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ItemPF#addonMaterial` now returns a Set instead of an Array.",
+  "type": "API",
+  "issue": ""
+}

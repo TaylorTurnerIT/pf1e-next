@@ -41,6 +41,11 @@ export class EquipmentModel extends PhysicalItemModel {
     this.equipmentSubtype ??= "lightArmor";
 
     this.armor ??= {};
+
+    this.armor.material ??= {};
+    this.armor.material.normal ??= {};
+    this.armor.material.normal.custom ??= false;
+    this.armor.material.addon ??= new Set();
   }
 
   static migrateData(source) {

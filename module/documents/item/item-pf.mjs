@@ -318,11 +318,10 @@ export class ItemPF extends ItemBasePF {
   /**
    * The item's material addons.
    *
-   * @type {string[]}
+   * @type {Set<string>}
    */
   get addonMaterial() {
-    const addons = this.system.armor?.material?.addon || this.system.material?.addon || [];
-    return addons.filter((o) => !!o);
+    return this.system.armor?.material?.addon || this.system.material?.addon || new Set();
   }
 
   /**

@@ -489,6 +489,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Addon materials
     for (const addon of action.addonMaterial) {
       materials.add(addon);
+      /** @type {pf1.registry.Material} */
       const am = pf1.registry.materials.get(addon);
       if (am?.treatedAs) materials.add(am.treatedAs);
     }

@@ -1774,7 +1774,9 @@ function _migrateActionDuration(action, itemData, options) {
 }
 
 function _migrateActionMaterials(action, itemData, options) {
-  let addons = action.material?.addon;
+  if (!action.material) return;
+
+  let addons = action.material.addon;
   if (addons) {
     // Since PF1 v10.5
     if (addons.some((ma) => !!materialChanges[ma])) {
@@ -1788,14 +1790,16 @@ function _migrateActionMaterials(action, itemData, options) {
     const tg = "throneglass";
     if (addons.includes(tg)) {
       action.material.addon = action.material.addon.filter((ma) => ma !== tg);
+      action.material.normal ??= {};
       action.material.normal.value ||= tg;
       options.updated = true;
     }
   }
 
   // Since PF1 v10.5
-  const newMat = materialChanges[action.material?.normal?.value];
+  const newMat = materialChanges[action.material.normal?.value];
   if (newMat) {
+    action.material.normal ??= {};
     action.material.normal.value = newMat;
     options.updated = true;
   }
