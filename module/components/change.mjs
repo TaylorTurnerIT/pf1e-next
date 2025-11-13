@@ -382,16 +382,17 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const parent = this.document;
     rollData ??= parent ? parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
 
-    const overrides = actor.changeOverrides;
+    const allOverrides = actor.changeOverrides;
+
     for (const t of targets) {
       const operator = this.operator;
-      const override = overrides[t]?.[operator];
+      const overrideGroup = allOverrides[t]?.[operator];
 
       // HACK: Data prep change application creates overrides; only changes meant for manual comparison lack them,
       // and those do not have to be applied to the actor.
       // This hack enables calling applyChange on Changes that are not meant to be applied, but require a call to
       // determine effective operator and/or value.
-      if (!override) continue;
+      if (!overrideGroup) continue;
 
       let value = 0;
       if (this.formula) {
@@ -414,10 +415,12 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
       if (!t) continue;
 
-      const prior = override[this.type];
+      const current = overrideGroup[this.type];
 
       switch (operator) {
         case "add": {
+          if (value === 0) break;
+
           let base = foundry.utils.getProperty(actor, t);
 
           // Don't change non-existing ability scores
@@ -427,28 +430,28 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           }
 
           // Deferred formula
+          // TODO: Replace this type check with something else
           if (typeof value === "string") break;
 
-          if (typeof base === "number") {
-            // Skip positive dodge modifiers if lose dex to AC is in effect
-            if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
+          // Skip positive dodge modifiers if lose dex to AC is in effect
+          if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
 
-            if (pf1.config.stackingBonusTypes.has(this.type)) {
-              // Add stacking bonus
-              foundry.utils.setProperty(actor, t, base + value);
-              override[this.type] = (prior ?? 0) + value;
-            } else {
-              // Use higher value only
-              const diff = prior ? Math.max(0, value - (prior ?? 0)) : value;
-              foundry.utils.setProperty(actor, t, base + diff);
-              override[this.type] = Math.max(prior ?? 0, value);
-            }
+          if (pf1.config.stackingBonusTypes.has(this.type)) {
+            // Add stacking bonus
+            foundry.utils.setProperty(actor, t, base + value);
+            current.value ??= 0;
+            current.value += value;
+          } else {
+            // Use higher value only
+            const diff = current.value === null ? value : Math.max(0, value - (current.value ?? 0));
+            foundry.utils.setProperty(actor, t, base + diff);
+            current.value = Math.max(current.value ?? 0, value);
           }
           break;
         }
         case "set":
           foundry.utils.setProperty(actor, t, value);
-          override[this.type] = value;
+          current.value = value;
           break;
       }
 

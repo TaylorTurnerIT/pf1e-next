@@ -253,8 +253,8 @@ export class ActorBasePF extends Actor {
       };
 
       for (const k of bonusTypes) {
-        result.add[k] = null;
-        result.set[k] = null;
+        result.add[k] = { value: null, sources: [] };
+        result.set[k] = { value: null, sources: [] };
       }
 
       return result;
