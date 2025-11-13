@@ -1,0 +1,5 @@
+{
+  "message": "Token movement action type now defaults to smart choices when not explicitly chosen.",
+  "type": "Changelog",
+  "issue": ""
+}

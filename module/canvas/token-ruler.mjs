@@ -1,24 +1,19 @@
 export class TokenRulerPF extends CONFIG.Token.rulerClass {
-  //    static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
+  //static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
 
   /** @override */
-  /*
-  _getWaypointLabelContext(waypoints) {
-    const data = super._getWaypointLabelContext(waypoints);
+  _getWaypointLabelContext(waypoint, state) {
+    const context = super._getWaypointLabelContext(waypoint, state);
 
-    const tokenDoc = this.token.document;
-    const actor = tokenDoc?.actor;
-    if (!actor) return data;
-
-    const scale = this.token.scene.grid.distance;
-
-    for (const wpd of data) {
-      this.applyWaypointSpeedData(wpd.waypoint, wpd.waypoint.measurement.cost / scale);
+    // Display distance for forced movement
+    if (context && waypoint.action === "forced") {
+      const dist = waypoint.measurement.backward.distance;
+      //context.distance.delta = `${dist}`; // Unused
+      context.cost.delta = `${dist}`;
     }
 
-    return data;
+    return context;
   }
-  */
 
   /**
    * @experimental
@@ -89,19 +84,34 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
     // TODO: Fall back to default if scene config is weird
     // return super._getGridHighlightStyle(waypoint, offset);
 
+    // Calculate actual movement
+    // Reducing forced movement from total movement
+    const totalCost = waypoint.measurement.cost;
+    let actualCost = totalCost;
+    let wp = waypoint;
+    while (wp) {
+      if (wp.action === "forced") actualCost -= wp.cost;
+      wp = wp.previous;
+    }
+
+    // Special cases
+    switch (waypoint.action) {
+      case "forced":
+        return pf1.config.tokenRuler.grid.forced;
+    }
+
     const move = this.getMovement(waypoint.action);
     if (!move) return super._getGridHighlightStyle(waypoint, offset);
 
-    const totalCost = waypoint.measurement.cost;
-    const scale = this.token.scene.grid.distance;
-    const scaledCost = totalCost / scale;
-
-    if (totalCost == 0) {
+    if (actualCost == 0) {
       // TODO: Detect immobility by other means than lacking move speed
-      if (move.speed == 0) return pf1.config.tokenRuler.grid.immobile;
+      // Anything that moves without being able to move uses forced movement
+      if (move.speed == 0) return pf1.config.tokenRuler.grid.forced;
       return pf1.config.tokenRuler.grid.start;
     }
 
+    const scale = this.token.scene.grid.distance;
+    const scaledCost = actualCost / scale;
     this.applyWaypointSpeedData(waypoint, scaledCost);
 
     const factor = scaledCost <= 1 && move.speed > 0 && move.step ? 0 : waypoint.speed.factor;

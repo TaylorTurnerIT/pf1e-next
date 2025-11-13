@@ -372,13 +372,20 @@ Hooks.once("init", function () {
   // Register token ruler
   CONFIG.Token.rulerClass = pf1.canvas.TokenRulerPF;
 
-  const baseMovementCost = (cost) => cost;
+  const baseMovementCost = () => (cost) => cost;
 
   // Movement action details
   // Foundry defaults climb, crawl and jump to use double movement
   CONFIG.Token.movement.actions.climb.getCostFunction = baseMovementCost;
   CONFIG.Token.movement.actions.crawl.getCostFunction = baseMovementCost;
   CONFIG.Token.movement.actions.jump.getCostFunction = baseMovementCost;
+  CONFIG.Token.movement.actions.forced = {
+    icon: "fa-solid fa-wind",
+    label: "TOKEN.MOVEMENT.ACTIONS.forced.label",
+    getCostFunction: () => (_cost) => 0,
+    deriveTerrainDifficulty: () => 1,
+  };
+  CONFIG.Token.movement.actions.blink.getCostFunction = () => (_cost) => 0;
 
   calendar.register();
 

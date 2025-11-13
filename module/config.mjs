@@ -4306,7 +4306,7 @@ export const featCount = true;
  */
 export const tokenRuler = /** @type {const} */ ({
   grid: {
-    immobile: { color: 0xff0000 }, // Immobile
+    forced: { color: 0x00ffff, alpha: 0.2 }, // Forced movement
     start: { color: 0x00ff00, alpha: 0.2 }, // Start square
     step: { color: 0x00aa00 }, // 5-foot step
     move: { color: 0x009900 }, // Single move
@@ -4321,6 +4321,9 @@ export const tokenRuler = /** @type {const} */ ({
       max: 5,
       run: true,
       step: true,
+    },
+    forced: {
+      free: true,
     },
     // Special configuration for using swim skill instead of natural swim speed
     swimSkill: {
@@ -4342,6 +4345,10 @@ export const tokenRuler = /** @type {const} */ ({
       step: false,
     },
   },
+  /**
+   * Autoreset movement type when using any of these types.
+   */
+  autoReset: new Set(["forced", "blink"]),
 });
 
 /**

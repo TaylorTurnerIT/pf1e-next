@@ -3926,7 +3926,15 @@
 
   "TOKEN": {
     "VisionLowLight": "Low-light Vision",
-    "VisionLowLightMultiplier": "Low-light Multiplier"
+    "VisionLowLightMultiplier": "Low-light Multiplier",
+
+    "MOVEMENT": {
+      "ACTIONS": {
+        "forced": {
+          "label": "Forced"
+        }
+      }
+    }
   },
 
   "TYPES": {

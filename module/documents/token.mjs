@@ -283,4 +283,88 @@ export class TokenDocumentPF extends TokenDocument {
 
     return movement;
   }
+
+  /**
+   *  @override
+   * @param {object} movement - Movement info
+   * @param {object} context - Update operation
+   * @param {User} user - Triggering user
+   */
+  _onUpdateMovement(movement, context, user) {
+    super._onUpdateMovement(movement, context, user);
+
+    if (!this.actor) return;
+    if (!user.isSelf) return;
+    if (movement.pending?.waypoins?.length) return; // Pending movements still
+
+    // Ruler is off, assume keyboard movement or programmatic movement, ergo no auto-reset
+    if (movement.showRuler === false) return;
+
+    // Reset movement action if it was forced movement
+    if (pf1.config.tokenRuler.autoReset.has(this.movementAction)) {
+      let action = null;
+      for (let i = this.movementHistory.length - 1; i >= 0; i--) {
+        const waypoint = this.movementHistory[i];
+        if (!pf1.config.tokenRuler.autoReset.has(waypoint.action)) {
+          action = waypoint.action;
+          break;
+        }
+      }
+
+      console.debug(`PF1 | Resetting forced movement to ${action ?? "default"}`);
+      this.update({ movementAction: action });
+    }
+  }
+
+  /**
+   * @internal
+   * @experimental
+   * @todo - Record this info in conditions registry.
+   */
+  static MOVEMENT_DISABLING_CONDITIONS = new Set([
+    "stunned",
+    "petrified",
+    "sleeping",
+    "paralyzed",
+    "unconscious",
+    "helpless",
+  ]);
+
+  /**
+   * @todo
+   * - Query actor itself for what it should do.
+   * @override
+   */
+  _inferMovementAction() {
+    if (!this.actor) return super._inferMovementAction();
+
+    const statuses = this.actor.statuses;
+    const immobile = statuses.intersects(this.constructor.MOVEMENT_DISABLING_CONDITIONS);
+    if (immobile) return super._inferMovementAction();
+
+    if (statuses.has("prone")) return "crawl";
+    if (statuses.has("burrow")) return "burrow";
+    if (statuses.has("fly")) return "fly";
+    if (statuses.has("swim")) return "swim";
+
+    if (!["character", "npc"].includes(this.actor.type)) return super._inferMovementAction();
+
+    // Otherwise get best movement
+    // BUG: This can result in swim speed being picked on land
+    // BUG: This does not support all actor types
+    const movement = Object.entries(this.actor.system.attributes?.speed ?? {})
+      .map(([type, info]) => ({
+        type,
+        speed: info?.total ?? 0,
+      }))
+      .sort((a, b) => b.speed - a.speed);
+
+    const fastest = movement[0];
+    if (fastest) {
+      if (fastest.type === "land") return "walk";
+      return fastest.type;
+    }
+
+    return super._inferMovementAction();
+  }
 }
