@@ -114,6 +114,6 @@ system:
   subType: classFeat
   tag: inspiration
   uses:
-    maxFormula: '@abilities.int.mod + floor(@class.unlevel / 2)'
+    maxFormula: max(1, @abilities.int.mod + floor(@class.unlevel / 2))
     per: day
 type: feat
