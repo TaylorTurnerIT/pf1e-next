@@ -6,6 +6,13 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Keeper
 system:
   abilityType: ex
+  actions:
+    - _id: gYJaT4dra9LEtapj
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
   associations:
     classes:
       - Cavalier
@@ -18,7 +25,15 @@ system:
       chooses a secret, he gains a +2 morale bonus on saving throws and opposed
       checks to resist revealing information about his charge. He gains these
       bonuses until he picks a new object, location, or secret to protect.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Seal
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

@@ -10,12 +10,9 @@ system:
   actions:
     - _id: a7RfY1dkwlbjbDyX
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
-      alwaysUsable: false
       ammo:
         type: none
       name: Use

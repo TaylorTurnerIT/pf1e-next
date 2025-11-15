@@ -13,12 +13,9 @@ system:
         attack: _default
       actionType: mcman
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
-      alwaysUsable: false
       ammo:
         type: none
       duration:
@@ -33,12 +30,9 @@ system:
         units: melee
     - _id: moWvawAcozgiUwAd
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
-      alwaysUsable: false
       ammo:
         type: none
       duration:

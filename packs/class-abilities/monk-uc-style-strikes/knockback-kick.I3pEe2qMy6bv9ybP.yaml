@@ -13,18 +13,14 @@ system:
         attack: _default
       actionType: mcman
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
-      alwaysUsable: false
       ammo:
         type: none
       duration:
         units: inst
       held: 1h
-      maneuverType: ''
       name: Use
       range:
         units: melee

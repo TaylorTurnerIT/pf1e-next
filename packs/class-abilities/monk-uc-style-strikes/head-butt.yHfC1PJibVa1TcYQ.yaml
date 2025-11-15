@@ -13,18 +13,14 @@ system:
         attack: _default
       actionType: mcman
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
-      alwaysUsable: false
       ammo:
         type: none
       duration:
         units: inst
       held: 1h
-      maneuverType: ''
       name: Same or smaller size
       range:
         units: melee
@@ -35,19 +31,15 @@ system:
         attack: _default
       actionType: mcman
       activation:
-        cost: null
         type: nonaction
         unchained:
-          cost: null
           type: nonaction
-      alwaysUsable: false
       ammo:
         type: none
       attackBonus: '-8'
       duration:
         units: inst
       held: 1h
-      maneuverType: ''
       name: Larger Size
       range:
         units: melee

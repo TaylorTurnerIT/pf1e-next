@@ -13,12 +13,9 @@ system:
         attack: _default
       actionType: mcman
       activation:
-        cost: null
         type: free
         unchained:
-          cost: null
           type: free
-      alwaysUsable: false
       ammo:
         type: none
       duration:

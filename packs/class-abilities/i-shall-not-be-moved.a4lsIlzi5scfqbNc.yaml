@@ -10,13 +10,22 @@ system:
     classes:
       - Cavalier
       - Samurai
+  contextNotes:
+    - target: cmd
+      text: >-
+        +2 dodge to resist bull rush, overrun, reposition, and trip when not
+        moving more than 5 feet.
   description:
     value: >-
       <p>At 8th level, the cavalier can draw on his dedication to overcome
       physical weakness. Whenever the cavalier does not move more than a 5-foot
       step, he receives a +2 dodge bonus to his CMD to resist bull rush,
       overrun, reposition, and trip combat maneuvers until his next turn.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Seal
 type: feat

@@ -15,12 +15,9 @@ system:
         damage: _default
       actionType: mwak
       activation:
-        cost: null
         type: attack
         unchained:
-          cost: null
           type: attack
-      alwaysUsable: false
       ammo:
         type: none
       attackBonus: '-5'

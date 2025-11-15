@@ -26,7 +26,11 @@ system:
       normal, and the cavalier may attempt a bull rush against the target. The
       cavalier gains a bonus on the bull rush combat maneuver check equal to
       half the amount of damage dealt on the initial attack.</p>
+  sources:
+    - id: PZO1118
+      pages: '34'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Seal
 type: feat
