@@ -14,6 +14,7 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/actors/parts/actor-level.hbs",
   "systems/pf1/templates/actors/parts/actor-traits.hbs",
   "systems/pf1/templates/actors/parts/actor-inventory.hbs",
+  "systems/pf1/templates/actors/parts/actor-currency.hbs",
   "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
   "systems/pf1/templates/actors/parts/actor-features.hbs",
   "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs",

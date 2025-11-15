@@ -111,3 +111,45 @@ export function convert(cp, target, { pad = true } = {}) {
 
   return currencies;
 }
+
+/**
+ * Cache for {@link types()}
+ *
+ * @internal
+ */
+let _typesCache;
+
+/**
+ * Generate mapping of currency types, ordered with highest valued to lowest.
+ *
+ * @returns {Record<string, {label:string,rate:number}>}
+ */
+export function types() {
+  if (_typesCache) {
+    const rv = {};
+    for (const [id, info] of Object.entries(_typesCache)) {
+      rv[id] = { ...info };
+    }
+    return rv;
+  }
+
+  // Show whether the actor has currency
+  const types = {};
+
+  const rates = Object.entries(pf1.config.currency.rate);
+  if (!(pf1.config.currency.base in pf1.config.currency.rate)) {
+    rates.push([pf1.config.currency.base, 1]);
+  }
+  rates.sort((a, b) => b[1] - a[1]);
+
+  for (const [currencyId, rate] of rates) {
+    types[currencyId] = {
+      label: pf1.config.currencies[currencyId] ?? currencyId,
+      rate,
+    };
+  }
+
+  _typesCache = types;
+
+  return types;
+}

@@ -277,7 +277,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       tag: this.item._source.system.tag,
     };
 
+    // Currency
     context.labels.standardCurrency = game.i18n.localize(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
+
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = this.item.system.currency[cid];
+      context.hasCurrency ||= cdata.value > 0;
+    }
 
     context.source = context.data; // TODO: Refactor all .data to .source
 
@@ -1253,6 +1260,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     formData = foundry.utils.expandObject(formData);
 
     const oldData = this.item.toObject();
+    /**
+     * System data in form data
+     *
+     * @type {pf1.models.item.BaseItemModel}
+     */
     const system = formData.system;
     const links = system.links;
 
@@ -1344,10 +1356,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       // Avoids value drift caused by displayed value not agreeing with base value
 
       // Change currencies with relative values
-      const relativeKeys = ["currency.pp", "currency.gp", "currency.sp", "currency.cp", "quantity"];
-      for (const key of relativeKeys) {
-        relativeInput(key, { min: 0 });
+      if (typeof system.currency === "object") {
+        for (const currencyId of Object.keys(formData.system.currency)) {
+          relativeInput(`currency.${currencyId}`, { min: 0 });
+        }
       }
+      relativeInput("quantity", { min: 0 });
 
       const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
 

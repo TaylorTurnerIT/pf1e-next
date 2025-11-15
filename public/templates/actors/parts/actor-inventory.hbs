@@ -1,28 +1,5 @@
 <header>
-  <div class='currencies'>
-    <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}} weighted">
-      <h3>{{localize "PF1.Currency.Label"}}</h3>
-      {{#each system.currency}}
-      <li class="denomination currency-{{@key}}" data-denomination="{{@key}}">
-        <label>{{lookup @root.config.currencies k}}</label>
-        <span class="text-box direct allow-relative" name="system.currency.{{@key}}" data-dtype="Number">{{#if this}}{{this}}{{/if}}</span>
-        <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
-      </li>
-      {{/each}}
-    </ol>
-    {{#if isCharacter}}
-    <ol class="currency flexrow{{#if hasAltCurrency}} has-currency{{/if}} weightless">
-      <h3>{{localize "PF1.Currency.Weightless"}}</h3>
-      {{#each system.altCurrency}}
-      <li class="denomination currency-{{@key}} alt-currency" data-denomination="{{@key}}">
-        <label>{{lookup @root.config.currencies @key}}</label>
-        <span class="text-box direct allow-relative" name="system.altCurrency.{{@key}}" data-dtype="Number">{{#if this}}{{this}}{{/if}}</span>
-        <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="altCurrency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
-      </li>
-      {{/each}}
-    </ol>
-    {{/if}}
-  </div>
+  {{> "systems/pf1/templates/actors/parts/actor-currency.hbs"}}
 </header>
 
 {{!-- Inventory Navigation --}}

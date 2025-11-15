@@ -342,9 +342,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       }
     }
 
-    // Show whether the item has currency
-    context.hasCurrency = Object.values(this.actor.system.currency).some((o) => o > 0);
-    context.hasAltCurrency = Object.values(this.actor.system.altCurrency).some((o) => o > 0);
+    // Currency
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = this.actor.system.currency?.[cid];
+      cdata.alt = this.actor.system.altCurrency?.[cid];
+      context.hasCurrency ||= cdata.value > 0;
+      context.hasAltCurrency ||= cdata.alt > 0;
+    }
 
     // Enrich descriptions
     const enrichHTMLOptions = {
