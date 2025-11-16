@@ -30,6 +30,4 @@ system:
   subType: classFeat
   tags:
     - Ranger Combat Style
-  uses:
-    cost: '1'
 type: feat

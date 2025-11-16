@@ -29,7 +29,6 @@ system:
       range:
         units: melee
         value: '10'
-  ammo: {}
   baseTypes:
     - Iron Brush
   description:

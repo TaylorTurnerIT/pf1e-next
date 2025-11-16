@@ -30,7 +30,6 @@ system:
       range:
         units: reach
         value: '0'
-  ammo: {}
   baseTypes:
     - Tri-Point Double-Edged Sword
   description:

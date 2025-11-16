@@ -641,8 +641,6 @@ items:
       subType: classFeat
       tags:
         - Ranger Combat Style
-      uses:
-        cost: '1'
     type: feat
   - _id: mpaldKBQamjvjs5b
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'

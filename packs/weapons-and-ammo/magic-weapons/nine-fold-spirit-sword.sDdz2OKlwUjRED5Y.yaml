@@ -109,7 +109,6 @@ system:
       name: Activate destroy Undead (3 Charges)
       uses:
         cost: '3'
-  ammo: {}
   aura:
     school: con
   baseTypes:

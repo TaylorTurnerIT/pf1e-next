@@ -44,7 +44,6 @@ system:
         units: inst
       img: icons/skills/wounds/injury-pain-body-orange.webp
       name: Blood geas
-  ammo: {}
   aura:
     school: nec
   baseTypes:

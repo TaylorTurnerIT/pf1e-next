@@ -73,7 +73,6 @@ system:
         dc: 10 + 4[Spell Level] + 2[Spellcasting Ability]
         description: Fortitude partial or Reflex negates (object); see text
         type: fort
-  ammo: {}
   aura:
     school: evo
   baseTypes:

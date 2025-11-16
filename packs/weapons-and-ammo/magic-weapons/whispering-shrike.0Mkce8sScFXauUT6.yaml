@@ -62,7 +62,6 @@ system:
           maxFormula: '1'
           per: day
           value: 1
-  ammo: {}
   aura:
     school: abj
   baseTypes:

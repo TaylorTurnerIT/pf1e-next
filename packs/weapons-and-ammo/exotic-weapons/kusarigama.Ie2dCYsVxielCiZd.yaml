@@ -51,7 +51,6 @@ system:
       range:
         units: reach
       tag: dancingWasp
-  ammo: {}
   baseTypes:
     - Kusarigama
   description:

@@ -56,7 +56,6 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-  ammo: {}
   baseTypes:
     - Sibat
   description:

@@ -30,7 +30,6 @@ system:
       range:
         units: reach
         value: '20'
-  ammo: {}
   baseTypes:
     - Kyoketsu Shoge
   description:

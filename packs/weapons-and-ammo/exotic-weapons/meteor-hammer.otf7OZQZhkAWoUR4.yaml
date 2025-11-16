@@ -29,7 +29,6 @@ system:
       range:
         units: reach
         value: '0'
-  ammo: {}
   baseTypes:
     - Meteor Hammer
   description:

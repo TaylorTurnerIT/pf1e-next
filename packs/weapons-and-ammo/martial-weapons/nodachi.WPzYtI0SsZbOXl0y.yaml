@@ -31,7 +31,6 @@ system:
       range:
         units: melee
         value: '0'
-  ammo: {}
   baseTypes:
     - Nodachi
   description:

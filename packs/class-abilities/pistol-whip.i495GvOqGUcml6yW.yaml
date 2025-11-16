@@ -26,6 +26,4 @@ system:
   subType: classFeat
   tags:
     - Gunslinger Deed
-  uses:
-    cost: '1'
 type: feat

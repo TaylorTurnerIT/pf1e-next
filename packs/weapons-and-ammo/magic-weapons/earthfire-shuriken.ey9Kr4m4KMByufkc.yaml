@@ -52,7 +52,6 @@ system:
         dc: '15'
         description: Reflex prevent burning condition
         type: ref
-  ammo: {}
   aura:
     custom: true
     school: evocation [fire]

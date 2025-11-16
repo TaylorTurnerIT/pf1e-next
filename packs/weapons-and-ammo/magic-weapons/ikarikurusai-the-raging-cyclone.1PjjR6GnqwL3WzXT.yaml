@@ -69,7 +69,6 @@ system:
         type: ref
       target:
         value: two creatures or objects which must be no more than 60 ft. apart
-  ammo: {}
   aura:
     school: evo
   baseTypes:
