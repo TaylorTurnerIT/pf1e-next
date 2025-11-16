@@ -47,7 +47,6 @@ system:
   held: 2h
   hp:
     base: 10
-  masterwork: false
   material:
     base:
       value: steel

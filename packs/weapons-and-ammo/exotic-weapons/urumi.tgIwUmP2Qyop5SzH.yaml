@@ -44,7 +44,6 @@ system:
   hardness: 10
   hp:
     base: 5
-  masterwork: false
   material:
     base:
       value: steel
