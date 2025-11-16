@@ -49,8 +49,6 @@ export class AttackModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.proficient === false) delete source.proficient;
     if (source.broken === false) delete source.broken;
     if (source.masterwork === false) delete source.masterwork;
@@ -73,5 +71,7 @@ export class AttackModel extends ActionItemModel {
     }
 
     if (!source.class) delete source.class;
+
+    super.pruneData(source);
   }
 }

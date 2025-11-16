@@ -112,8 +112,6 @@ export class ContainerModel extends PhysicalItemModel {
       }
     }
 
-    super.pruneData(source);
-
     if (source.currency) {
       for (const [type, value] of Object.entries(source.currency)) {
         if (!value) delete source.currency[type];
@@ -122,5 +120,7 @@ export class ContainerModel extends PhysicalItemModel {
     }
 
     if (foundry.utils.isEmpty(source.items)) delete source.items;
+
+    super.pruneData(source);
   }
 }

@@ -155,8 +155,6 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.quantity === 1) delete source.quantity;
 
     if (!source.price) delete source.price;
@@ -202,5 +200,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
       if (foundry.utils.isEmpty(source.weight)) delete source.weight;
     }
+
+    super.pruneData(source);
   }
 }

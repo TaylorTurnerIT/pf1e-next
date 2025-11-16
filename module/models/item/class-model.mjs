@@ -140,8 +140,6 @@ export class ClassModel extends BaseItemModel {
   static pruneData(source) {
     if (!source) return;
 
-    super.pruneData(source);
-
     if (!(source.babFormula?.length > 0)) delete source.babFormula;
     if (source.bab !== "custom") delete source.babFormula;
     if (!(source.customHD?.length > 0)) delete source.customHD;
@@ -192,6 +190,8 @@ export class ClassModel extends BaseItemModel {
     }
 
     if (!(source.hp > 0)) delete source.hp;
+
+    super.pruneData(source);
   }
 
   /** @override */

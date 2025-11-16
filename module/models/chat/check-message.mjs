@@ -14,10 +14,10 @@ export class CheckMessageModel extends BaseMessageModel {
     };
   }
 
-  static pruneData(data) {
-    super.pruneData(data);
+  static pruneData(source) {
+    if (typeof source.dc !== "number") delete source.dc;
+    if (!source.journal) delete source.journal;
 
-    if (typeof data.dc !== "number") delete data.dc;
-    if (!data.journal) delete data.journal;
+    super.pruneData(source);
   }
 }

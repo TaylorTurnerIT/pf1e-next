@@ -62,8 +62,6 @@ export class FeatModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (source.showInCombat === false) delete source.showInCombat;
 
@@ -83,5 +81,7 @@ export class FeatModel extends ActionItemModel {
     if (source.disabled === false) delete source.disabled;
 
     if (!source.class) delete source.class;
+
+    super.pruneData(source);
   }
 }

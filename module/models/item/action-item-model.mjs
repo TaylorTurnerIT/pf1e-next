@@ -38,8 +38,6 @@ export class ActionItemModel extends BaseItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (source.showInCombat === false) delete source.showInCombat;
 
@@ -54,5 +52,7 @@ export class ActionItemModel extends BaseItemModel {
 
     if (!source.effectNotes?.length) delete source.effectNotes;
     if (!source.attackNotes?.length) delete source.attackNotes;
+
+    super.pruneData(source);
   }
 }

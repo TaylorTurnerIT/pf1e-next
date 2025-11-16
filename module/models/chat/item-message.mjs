@@ -32,19 +32,19 @@ export class ItemMessageModel extends BaseMessageModel {
     return super.migrateData(source);
   }
 
-  static pruneData(data) {
-    super.pruneData(data);
+  static pruneData(source) {
+    if (!source.actor) delete source.actor;
+    if (!source.template) delete source.template;
 
-    if (!data.actor) delete data.actor;
-    if (!data.template) delete data.template;
+    if (source.item) {
+      if (!source.item.id) delete source.item.id;
+      if (source.item.identified) delete source.item.identified;
+      if (!source.item.description) delete source.item.description;
+      if (!source.item.name) delete source.item.name;
 
-    if (data.item) {
-      if (!data.item.id) delete data.item.id;
-      if (data.item.identified) delete data.item.identified;
-      if (!data.item.description) delete data.item.description;
-      if (!data.item.name) delete data.item.name;
-
-      if (foundry.utils.isEmpty(data.item)) delete data.item;
+      if (foundry.utils.isEmpty(source.item)) delete source.item;
     }
+
+    super.pruneData(source);
   }
 }

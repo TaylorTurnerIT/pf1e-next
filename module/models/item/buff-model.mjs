@@ -42,8 +42,6 @@ export class BuffModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
 
     if (source.active === false) delete source.active;
@@ -51,5 +49,7 @@ export class BuffModel extends ActionItemModel {
     if (source.hideFromToken === false) delete source.hideFromToken;
 
     if (!source.conditions?.length) delete source.conditions;
+
+    super.pruneData(source);
   }
 }

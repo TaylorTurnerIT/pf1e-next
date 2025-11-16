@@ -118,8 +118,6 @@ export class EquipmentModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
 
     if (source.masterwork === false) delete source.masterwork;
@@ -151,5 +149,7 @@ export class EquipmentModel extends PhysicalItemModel {
 
       if (foundry.utils.isEmpty(source.armor)) delete source.armor;
     }
+
+    super.pruneData(source);
   }
 }

@@ -39,11 +39,11 @@ export class LootModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (!source.abundant) delete source.abundant;
     if (!source.extraType) delete source.extraType;
     if (source.recoverChance === 50) delete source.recoverChance;
     if (source.recoverChance === null) delete source.recoverChance;
+
+    super.pruneData(source);
   }
 }

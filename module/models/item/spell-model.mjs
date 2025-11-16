@@ -252,8 +252,6 @@ export class SpellModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (!source.spellbook) delete source.spellbook;
     if (source.domain === false) delete source.domain;
 
@@ -325,5 +323,7 @@ export class SpellModel extends ActionItemModel {
     }
 
     if (source.clCheck === false) delete source.clCheck;
+
+    super.pruneData(source);
   }
 }

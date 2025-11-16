@@ -32,12 +32,12 @@ export class ImplantModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (!source.implant) delete source.implant;
     if (source.install === null) delete source.install;
     if (source.implanted === false) delete source.implanted;
     if (!source.slot) delete source.slot;
+
+    super.pruneData(source);
   }
 }

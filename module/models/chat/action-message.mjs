@@ -50,38 +50,38 @@ export class ActionMessageModel extends ItemMessageModel {
     return super.migrateData(source);
   }
 
-  static pruneData(data) {
-    super.pruneData(data);
-
-    if (data.rolls) {
-      if (data.rolls.attacks?.length > 0) {
-        for (const atk of data.rolls.attacks) {
+  static pruneData(source) {
+    if (source.rolls) {
+      if (source.rolls.attacks?.length > 0) {
+        for (const atk of source.rolls.attacks) {
           if (!atk.critConfirm) delete atk.critConfirm;
           if (!atk.critDamage?.length) delete atk.critDamage;
           if (!atk.damage?.length) delete atk.damage;
         }
       } else {
-        delete data.rolls.attacks;
+        delete source.rolls.attacks;
       }
 
-      if (foundry.utils.isEmpty(data.rolls)) delete data.rolls;
+      if (foundry.utils.isEmpty(source.rolls)) delete source.rolls;
     }
 
-    if (!data.targets?.length) delete data.targets;
+    if (!source.targets?.length) delete source.targets;
 
-    if (data.config?.nonlethal === false) delete data.config?.nonlethal;
-    if (!Number.isFinite(data.config?.sl)) delete data.config?.sl;
-    if (!Number.isFinite(data.config?.cl)) delete data.config?.cl;
+    if (source.config?.nonlethal === false) delete source.config?.nonlethal;
+    if (!Number.isFinite(source.config?.sl)) delete source.config?.sl;
+    if (!Number.isFinite(source.config?.cl)) delete source.config?.cl;
 
-    if (data.action) {
-      if (!data.action.id) delete data.action.id;
-      if (!data.action.description) delete data.action.description;
-      if (!data.action.name) delete data.action.name;
-      if (!Number.isFinite(data.action.dc)) delete data.action.dc;
+    if (source.action) {
+      if (!source.action.id) delete source.action.id;
+      if (!source.action.description) delete source.action.description;
+      if (!source.action.name) delete source.action.name;
+      if (!Number.isFinite(source.action.dc)) delete source.action.dc;
 
-      if (foundry.utils.isEmpty(data.action)) delete data.action;
+      if (foundry.utils.isEmpty(source.action)) delete source.action;
     }
 
-    if (data.save?.dc === undefined) delete data.save;
+    if (source.save?.dc === undefined) delete source.save;
+
+    super.pruneData(source);
   }
 }
