@@ -19,6 +19,35 @@
   <p class="hint">{{localize "PF1.TemplateSizeFormulaHint"}}</p>
 </div>
 
+{{!-- Template Area Type --}}
+<div class="form-group area-expansion no-logic">
+  <label>{{localize "PF1.Area.Label"}}</label>
+  <div class="form-fields">
+    <select name="measureTemplate.area">
+      {{selectOptions @root.choices.areaExpansion selected=data.measureTemplate.area blank=(localize "PF1.NonApplicable")}}
+    </select>
+  </div>
+</div>
+
+{{!-- Template Area Origin --}}
+<div class="form-group area-origin no-logic">
+  <label>{{localize "PF1.Area.Origin.Label"}}</label>
+  <div class="form-fields">
+    <label class="checkbox">
+      {{localize "PF1.Area.Origin.self"}}
+      {{formInput fields.measureTemplate.fields.origin.fields.self value=data.measureTemplate.origin.self}}
+    </label>
+    <label class="checkbox">
+      <input type="radio" name="measureTemplate.origin.center" data-dtype="Boolean" value="true" {{checked data.measureTemplate.origin.center}}>
+      {{localize "PF1.Area.Origin.center"}}
+    </label>
+    <label class="checkbox">
+      <input type="radio" name="measureTemplate.origin.center" data-dtype="Boolean" value="" {{checked (not data.measureTemplate.origin.center)}}>
+      {{localize "PF1.Area.Origin.intersection"}}
+    </label>
+  </div>
+</div>
+
 {{!-- Template Count --}}
 <div class="form-group">
   <label>{{localize "PF1.TemplateCountFormula"}}</label>
@@ -42,3 +71,7 @@
   </div>
 </div>
 {{/if}}
+
+<div>
+  <p class="hint">* {{localize "PF1.Info.NotFunctioning"}}</p>
+</div>

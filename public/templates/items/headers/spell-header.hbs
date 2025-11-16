@@ -24,7 +24,7 @@
   <div class="effects">
     {{#if labels.range}}<label>{{localize "PF1.Range"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
     {{#if labels.targets}}<label>{{localize "PF1.Target"}}</label> <span class="value">{{{labels.targets}}}</span><br>{{/if}}
-    {{#if labels.area}}<label>{{localize "PF1.Area"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
+    {{#if labels.area}}<label>{{localize "PF1.Area.Label"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
     {{#if labels.effect}}<label>{{localize "PF1.Effect"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
     {{#if labels.duration}}<strong>{{localize "PF1.Duration"}}</strong> <span class="value"{{#if labels.durationFormula}} data-tooltip aria-label="{{localize "PF1.Formula"}}: {{labels.durationFormula}}"{{/if}}>{{#if variableDuration}}≈{{/if}}{{{labels.duration}}}</span><br>{{/if}}
     {{#if labels.useDCandSR}}

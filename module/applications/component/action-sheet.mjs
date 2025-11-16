@@ -144,6 +144,7 @@ export class ItemActionSheet extends FormApplication {
       rollData: action.getRollData(),
       choices: {
         measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
+        areaExpansion: pf1.config.areaExpansion,
       },
     };
 

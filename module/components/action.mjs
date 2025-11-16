@@ -131,6 +131,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         {
           type: new fields.StringField({ ...optionalString }),
           size: new FormulaField(),
+          area: new fields.StringField({ ...optionalString }),
+          origin: new fields.SchemaField(
+            {
+              self: new fields.BooleanField({ required: true, initial: false }),
+              center: new fields.BooleanField({ required: true, initial: false }),
+            },
+            { ...optional }
+          ),
           count: new FormulaField(),
           color: new fields.ColorField({ ...optional }),
           texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"], ...optional }),

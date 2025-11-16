@@ -110,6 +110,15 @@
         }
       }
     }
+
+    .form-group.no-logic {
+      // We add an * to the end of the instant first label to indicate that it has no logic
+      > label:first-child::after {
+        content: "*";
+        margin-left: 4px;
+        font-weight: normal;
+      }
+    }
   }
 
   // Disabled Fields

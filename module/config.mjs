@@ -1630,6 +1630,15 @@ export const measureUnitsShort = /** @type {const} */ ({
 });
 
 /**
+ * Area Expansion
+ */
+export const areaExpansion = /** @type {const} */ ({
+  burst: "PF1.Area.Expansion.burst",
+  emanation: "PF1.Area.Expansion.emanation",
+  spread: "PF1.Area.Expansion.spread",
+});
+
+/**
  * Speed Units
  */
 export const speedUnits = /** @type {const} */ ({

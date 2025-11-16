@@ -548,6 +548,7 @@ Hooks.once("i18nInit", function () {
     "creatureSubtypes",
     "measureUnits",
     "measureUnitsShort",
+    "areaExpansion",
     "speedUnits",
     "speedUnitsShort",
     "weightUnitsShort",

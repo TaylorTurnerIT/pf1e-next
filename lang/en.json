@@ -2600,7 +2600,6 @@
     "Subschool": "Subschool",
     "TypePlural": "Types",
     "SpellEffectExample": "e.g. one glob of acid",
-    "Area": "Area",
     "Melee": "Melee",
     "MeleeWeapon": "Melee Weapon",
     "MeleeSpell": "Melee Spell",
@@ -2880,6 +2879,20 @@
     "Masterwork": "Masterwork",
     "ClassSkills": "Class Skills",
     "MeasureTemplate": "Measure Template",
+    "Area": {
+      "Label": "Area",
+      "Expansion": {
+        "burst": "Burst",
+        "emanation": "Emanation",
+        "spread": "Spread"
+      },
+      "Origin": {
+        "Label": "Origin",
+        "self": "Self",
+        "intersection": "Grid Intersection",
+        "center": "Square Center"
+      }
+    },
     "TemplateType": "Template Type",
     "TemplateSizeFormula": "Size Formula (ft)",
     "TemplateSizeFormulaHint": "Defines cone's & ray's distance, circle's radius, and rectangle's side.",
