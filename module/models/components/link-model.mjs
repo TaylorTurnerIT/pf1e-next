@@ -30,6 +30,8 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
     // Moved content
     const moved = pf1.migrations.moved[source.uuid];
     if (moved) source.uuid = moved;
+
+    return super.migrateData(source);
   }
 
   /** @inheritDoc */

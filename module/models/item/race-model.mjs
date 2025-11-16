@@ -24,7 +24,7 @@ export class RaceModel extends BaseItemModel {
   }
 
   static migrateData(source) {
-    super.migrateData(source);
+    source = super.migrateData(source);
 
     // Creature type to array
     // "humanoid" -> ["humanoid"]
@@ -54,6 +54,8 @@ export class RaceModel extends BaseItemModel {
       }
       source.creatureSubtypes = subtypes;
     }
+
+    return source;
   }
 
   /** @inheritDoc */

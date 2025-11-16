@@ -397,6 +397,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (source.config.chatSummary === false) delete source.config.chatSummary;
       if (foundry.utils.isEmpty(source.config)) delete source.config;
     }
+
+    if (source.masterwork === false) delete source.masterwork;
   }
 
   /** @override */

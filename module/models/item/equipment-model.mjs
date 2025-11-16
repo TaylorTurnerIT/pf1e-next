@@ -49,7 +49,7 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   static migrateData(source) {
-    super.migrateData(source);
+    source = super.migrateData(source);
 
     if (source.armor) {
       const oldType = source.armor.type;
@@ -112,6 +112,8 @@ export class EquipmentModel extends PhysicalItemModel {
         source.armor.acp = Math.floor(Math.abs(source.armor.acp));
       }
     }
+
+    return source;
   }
 
   /** @inheritDoc */

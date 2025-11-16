@@ -54,7 +54,7 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   static migrateData(source) {
-    super.migrateData(source);
+    source = super.migrateData(source);
 
     // .weightReduction to .weight.reduction.percent
     if (source.weightReduction !== undefined) {
@@ -69,6 +69,8 @@ export class ContainerModel extends PhysicalItemModel {
       source.unidentified ??= {};
       source.unidentified.price ??= source.unidentified?.basePrice;
     }
+
+    return source;
   }
 
   static migrateParentData(source) {

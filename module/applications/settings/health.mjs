@@ -138,6 +138,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       source.npc.continuous ??= true;
       delete source.continuous;
     }
+
+    return super.migrateData(source);
   }
 
   static get woundThresholdOptions() {

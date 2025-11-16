@@ -37,8 +37,6 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    super.pruneData(source);
-
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (source.showInCombat === false) delete source.showInCombat;
 
@@ -57,10 +55,12 @@ export class WeaponModel extends PhysicalItemModel {
         if (value !== true) delete source.properties[key];
       }
     }
+
+    super.pruneData(source);
   }
 
   static migrateData(source) {
-    super.migrateData(source);
+    source = super.migrateData(source);
 
     if (source.proficient === false) delete source.proficient;
 
@@ -104,5 +104,7 @@ export class WeaponModel extends PhysicalItemModel {
         }
       }
     }
+
+    return source;
   }
 }

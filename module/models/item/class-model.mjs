@@ -89,8 +89,6 @@ export class ClassModel extends BaseItemModel {
   }
 
   static migrateData(source) {
-    super.migrateData(source);
-
     // .levels to .level
     // Since 2022-08-02
     if (typeof source.levels === "number") {
@@ -118,6 +116,8 @@ export class ClassModel extends BaseItemModel {
     if (source.casting?.domainSlots !== undefined) {
       source.casting.domain ??= source.casting.domainSlots;
     }
+
+    return super.migrateData(source);
   }
 
   /**

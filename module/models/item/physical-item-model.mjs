@@ -60,7 +60,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /** @override */
   static migrateData(source) {
-    super.migrateData(source);
+    source = super.migrateData(source);
 
     // Since 2024-10-30
     if (source.hp) {
@@ -112,6 +112,8 @@ export class PhysicalItemModel extends ActionItemModel {
       if (typeof source.hp.max === "string") source.hp.max = parseInt(source.hp.max);
       if (typeof source.hp.value === "string") source.hp.value = parseInt(source.hp.value);
     }
+
+    return source;
   }
 
   /** @override */
