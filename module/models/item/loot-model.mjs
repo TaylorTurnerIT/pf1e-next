@@ -44,6 +44,16 @@ export class LootModel extends PhysicalItemModel {
     if (source.recoverChance === 50) delete source.recoverChance;
     if (source.recoverChance === null) delete source.recoverChance;
 
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
     super.pruneData(source);
   }
 }

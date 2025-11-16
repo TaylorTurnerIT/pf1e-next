@@ -50,6 +50,16 @@ export class BuffModel extends ActionItemModel {
 
     if (!source.conditions?.length) delete source.conditions;
 
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
     super.pruneData(source);
   }
 }

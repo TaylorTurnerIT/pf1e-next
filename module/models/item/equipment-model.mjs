@@ -150,6 +150,16 @@ export class EquipmentModel extends PhysicalItemModel {
       if (foundry.utils.isEmpty(source.armor)) delete source.armor;
     }
 
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
     super.pruneData(source);
   }
 }

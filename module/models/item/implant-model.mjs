@@ -38,6 +38,16 @@ export class ImplantModel extends PhysicalItemModel {
     if (source.implanted === false) delete source.implanted;
     if (!source.slot) delete source.slot;
 
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
     super.pruneData(source);
   }
 }

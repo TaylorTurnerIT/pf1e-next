@@ -358,7 +358,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         delete source.uses.value;
         delete source.uses.maxFormula;
         delete source.uses.rechargeFormula;
-      } else {
+      } else if (source.uses.per) {
         delete source.uses.source;
 
         if (source.uses.value === null) delete source.uses.value;
@@ -369,6 +369,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         }
         if (!source.uses.rechargeFormula) delete source.uses.rechargeFormula;
         if (!source.uses.cost?.length) delete source.uses.cost;
+      } else {
+        // Can not clean this instance since spells depend on it
       }
 
       if (foundry.utils.isEmpty(source.uses)) delete source.uses;
@@ -390,6 +392,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     if (source.ammo) {
+      // Delete undefined data blocking deletion of the empty object
+      for (const [key, value] of Object.entries(source.ammo)) {
+        if (value === undefined) delete source.ammo[key];
+      }
       if (foundry.utils.isEmpty(source.ammo)) delete source.ammo;
     }
 

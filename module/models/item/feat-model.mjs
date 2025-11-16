@@ -82,6 +82,16 @@ export class FeatModel extends ActionItemModel {
 
     if (!source.class) delete source.class;
 
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
     super.pruneData(source);
   }
 }
