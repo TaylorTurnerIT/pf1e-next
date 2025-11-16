@@ -53,13 +53,16 @@ export class BaseCharacterPF extends ActorPF {
     // Adjust spellbook data
     const books = changed.system.spells;
     if (books) {
-      const cbooks = this.system.spells;
+      const oldBooks = this.system.spells;
       for (const [bookId, bookData] of Object.entries(books)) {
         if (bookId.startsWith("-=") || bookId.startsWith("==")) continue;
+        const oldBook = oldBooks[bookId];
+        if (!oldBook) continue;
 
         const prepMode = bookData.mode;
-        if (prepMode !== cbooks[bookId].mode) {
-          const prog = bookData.casterType || cbooks[bookId].casterType;
+        // Mode swap
+        if (prepMode !== oldBook.mode) {
+          const prog = bookData.casterType || oldBook.casterType;
           const progs = pf1.config.casterProgression.castsPerDay[prepMode] ?? {};
           // Reset invalid progression to first choice
           if (!progs[prog]) bookData.casterType = Object.keys(progs)[0];

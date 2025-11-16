@@ -139,6 +139,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
+  #hooks = [];
+
   /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -146,7 +148,11 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     const migrationButtons = this.element.querySelectorAll("button[data-action='migrate']");
 
     // React to external migration to minimal degree
-    if (pf1.migrations.isMigrating) {
+
+    const isMigrating = pf1.migrations.check().need;
+
+    // Disable things if it seems like GM might be running migration
+    if (isMigrating && !game.user.isActiveGM) {
       this.migrating.world = true;
       this.migrating.modules = true;
       for (const button of migrationButtons) {
@@ -154,13 +160,22 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
         button.classList.add("active");
       }
 
-      Hooks.once("pf1MigrationFinished", () => {
+      const hid = Hooks.once("pf1MigrationFinished", () => {
         for (const button of migrationButtons) {
           button.disabled = false;
           this.migrating.world = false;
           this.migrating.modules = false;
         }
       });
+      this.#hooks.push(["pf1MigrationFinished", hid]);
+    }
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+
+    for (const [event, hookId] of this.#hooks) {
+      Hooks.off(event, hookId);
     }
   }
 

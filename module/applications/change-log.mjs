@@ -85,8 +85,9 @@ class MDFetch {
         const verRe = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)/);
         if (!verRe) return;
 
-        const sv = pf1.utils.SemanticVersion.fromString(verRe.groups.version);
-        version = sv.toString();
+        const sv = verRe.groups.version;
+        const [major, minor, patch] = sv.split(".").map((n) => parseInt(n));
+        version = sv;
 
         let date;
         const dateRe = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
@@ -98,9 +99,9 @@ class MDFetch {
         this.#version = {
           version: {
             raw: sv,
-            major: sv.major,
-            minor: sv.minor,
-            patch: sv.patch,
+            major,
+            minor,
+            patch,
             label: version,
           },
           date: {

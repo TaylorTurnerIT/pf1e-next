@@ -3,6 +3,23 @@ import { MigrationState } from "./migration/migration-state.mjs";
 
 export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
+export * as mitigation from "./migration/mitigation.mjs";
+
+/**
+ * If coming from older versions than the key, client must commit soft migrations for defined documents.
+ *
+ * These are merged together if jumping versions.
+ */
+const MUST_COMMIT = /** @type {const} */ ({
+  11.5: { Actor: ["trap", "haunt", "vehicle"] },
+  "12.0": { Actor: ["character", "npc"] },
+});
+
+/**
+ * Migration from versions older than this not supported.
+ */
+const SUPPORTED_MINIMUM_VERSION = "0.82.5";
+
 const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"]);
 
 export const UPDATE_CHUNK_SIZE = 50;
@@ -77,15 +94,13 @@ const contextMarker = () => ({ pf1: { action: "migration" } });
  *
  * @type {boolean}
  */
-// As the `pf1` global does not use this ES module but a cloned copy, this value
-// only exists for the documentation. Always use `pf1.migrations.isMigrating` instead!
 export let isMigrating = false; // eslint-disable-line prefer-const -- pf1.migrations.isMigrating is changed at runtime
 
 /**
  * Test if provided document has been migrated to current version.
  *
  * @remarks
- * - This only tests migration flag. If the document has been updated with outdated data since, this will return false positive.
+ * - This only tests migration flag.
  *
  * @param {foundry.abstract.Document} doc - Any document to test
  * @returns {boolean} - Migration matches current version
@@ -93,8 +108,7 @@ export let isMigrating = false; // eslint-disable-line prefer-const -- pf1.migra
 export function isMigrated(doc) {
   const migration = doc.flags?.pf1?.migration; // No getFlag() to support pack index entries
   if (migration) {
-    const v = pf1.utils.SemanticVersion.fromString(migration);
-    return !v.isLowerThan(pf1.utils.SemanticVersion.fromString(game.system.version));
+    return !foundry.utils.isNewerVersion(game.system.version, migration);
   }
   return false;
 }
@@ -156,16 +170,17 @@ export async function migrateWorld({
   state,
   dialog = {},
 } = {}) {
-  const isGM = game.user.isGM;
+  const activeGM = game.users.activeGM;
+  const isActiveGM = activeGM?.isSelf ?? false;
+
+  const { need: needMigration } = check();
 
   // Deny migration if migration is in progress and there's an active GM,
   // otherwise assume it's an error and allow migration to start anew.
   // Don't check for the setting to avoid migration state getting stuck, only trust the in-memory state
-  if (pf1.migrations.isMigrating && game.users.activeGM) {
+  if (needMigration && activeGM && !isActiveGM) {
     return void ui.notifications.error(game.i18n.localize("PF1.Migration.InProgress"));
   }
-
-  if (isGM) await game.settings.set("pf1", "migrating", true);
 
   pf1.migrations.isMigrating = true;
   Hooks.callAll("pf1MigrationStarted", { scope: "world" });
@@ -183,7 +198,7 @@ export async function migrateWorld({
   });
   console.log("PF1 | Migration | Starting...");
 
-  if (isGM) {
+  if (isActiveGM) {
     await _migrateWorldSettings();
   }
 
@@ -208,7 +223,7 @@ export async function migrateWorld({
   let packMigration = Promise.resolve(),
     chatMigration = Promise.resolve();
 
-  if (isGM) {
+  if (isActiveGM) {
     // Migrate chat messages
     chatMigration = migrateMessages({ state, fast, noHooks: true });
 
@@ -239,11 +254,9 @@ export async function migrateWorld({
   ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
   console.log("PF1 | Migration | Completed!");
 
-  if (isGM) {
+  if (isActiveGM) {
     // Set the migration as complete
     await game.settings.set("pf1", "systemMigrationVersion", game.system.version);
-
-    await game.settings.set("pf1", "migrating", false);
   }
 
   state.finish();
@@ -1624,9 +1637,13 @@ function _migrateSavingThrowTypes(ent, updateData) {
 }
 
 const _migrateItemLinks = async function (itemData, updateData, { item, actor }) {
-  const linkData = itemData.system.links ?? {};
+  const linkData = itemData.system.links;
+  if (!linkData) return;
+
   for (const [linkType, oldLinks] of Object.entries(linkData)) {
     let updated = false;
+    if (!oldLinks) continue;
+
     const links = foundry.utils.deepClone(oldLinks);
     for (const link of links) {
       const type = link.dataType;
@@ -2419,4 +2436,146 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
   if (localState) state.finish();
 
   if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
+}
+
+/**
+ * Consolidate Datamodel
+ *
+ * Commits document data to ensure it is the truth. This removes hidden old data and prunes other excess data.
+ *
+ * @param {Item|Actor} doc - Document to consolidate data for.
+ * @returns {Promise<Item|Actor|undefined>} - Result of update() call.
+ */
+export async function consolidate(doc) {
+  if (!(doc instanceof Item || doc instanceof Actor)) throw new Error("doc must be Item or Actor");
+
+  const updateData = {
+    "==system": doc.system.toObject(),
+  };
+
+  if (doc instanceof Actor) {
+    updateData.items = doc.items.map((item) => ({
+      _id: item.id,
+      "==system": item.system.toObject(),
+    }));
+  }
+
+  return doc.update(updateData);
+}
+
+/**
+ * Commit fragile datamodel migrations to prevent data corruption.
+ *
+ * @param {object} [options] - Options
+ * @param {boolean} [options.force] - Force mitigation pass
+ */
+export async function mitigateDataCorruption({ force = false } = {}) {
+  if (force !== true) {
+    const { need, from } = check();
+    if (!need) {
+      console.debug("PF1 | World already migrated to version %s", game.system.version);
+      return;
+    }
+
+    // Block player interactions if active GM is present
+    const { activeGM } = game.users;
+    if (activeGM && !activeGM?.isSelf) {
+      console.debug("PF1 | Migration needed with GM present. Waiting for GM to finish migrating...");
+      const app = pf1.migrations.mitigation.UserInteractionBlocker.init({
+        text: game.i18n.localize("PF1.Migration.InProgressGM"),
+      });
+
+      // Check version again just in case before blocking
+      if (game.settings.get("pf1", "systemMigrationVersion") !== game.system.version) {
+        // Unblocking is handled by the setting onChange
+        app.block();
+        await app.promise;
+      }
+      return;
+    }
+  }
+
+  pf1.migrations.isMigrating = true;
+
+  const previousVersion = game.settings.get("pf1", "systemMigrationVersion");
+
+  // Collect types that must be forcibly re-committed
+  const types = {};
+  if (force !== true) {
+    for (const [v, docs] of Object.entries(MUST_COMMIT)) {
+      if (foundry.utils.isNewerVersion(v, previousVersion)) {
+        for (const [docName, types] of Object.entries(docs)) {
+          types[docName] ??= [];
+          types[docName].push(...types);
+        }
+      }
+    }
+  }
+
+  console.debug("PF1 | Mitigating fragile Foundry migrations.");
+
+  await pf1.migrations.mitigation.consolidateAll({ force, types });
+
+  pf1.migrations.isMigrating = false;
+
+  console.debug("PF1 | Done preventing potential data corruption.");
+}
+
+/**
+ * Check for Migration Need
+ *
+ * @returns {{need:boolean,version:string}}
+ */
+export function check() {
+  let previousMigration = game.settings.get("pf1", "systemMigrationVersion");
+
+  // Ensure version has at least 2 parts in all cases
+  const parts = previousMigration.split(".");
+  if (parts.length < 2) parts.push("0");
+  previousMigration = parts.join(".");
+
+  return {
+    need: Object.keys(MUST_COMMIT).some((v) => foundry.utils.isNewerVersion(v, previousMigration)),
+    from: previousMigration,
+  };
+}
+
+/**
+ * Start/Wait for Migration
+ *
+ * Automatically called during world launch if there is need for it.
+ *
+ * @internal
+ * @returns {Promise<void>}
+ */
+export async function autoMigrate() {
+  const { from, need } = check();
+  if (need !== true) {
+    console.debug("PF1 | Auto-migration already completed for version %s", game.system.version);
+    return;
+  }
+
+  // Inform users who aren't running migration
+  const activeGM = game.users.activeGM;
+  if (activeGM && !activeGM.isSelf) {
+    // TODO: Block user interactions until migration is complete
+    ui.notifications.warn("PF1.Migration.InProgressGM", { localize: true, permanent: true });
+    return;
+  }
+
+  const options = {};
+  // Omit dialog for new worlds with presumably nothing to migrate
+  if (from === "0.0.0") options.dialog = false;
+  else {
+    // Abort for unsupported legacy versions
+    if (foundry.utils.isNewerVersion(SUPPORTED_MINIMUM_VERSION, from)) {
+      return void ui.notifications.error("PF1.Migration.Unsupported", { format: { version: from }, permanent: true });
+    }
+
+    console.debug("PF1 | Migration |", from, "to", game.system.version);
+  }
+
+  await pf1.migrations.migrateWorld(options);
+
+  // TODO: Reload clients
 }

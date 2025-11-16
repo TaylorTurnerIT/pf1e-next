@@ -3113,7 +3113,12 @@
     "Migration": {
       "Start": "Applying PF1 System Migration for version {version}. Please stand by.",
       "InProgress": "PF1 System Migration is in progress. Please wait for it to finish.",
+      "InProgressGM": "PF1 System Migration is being performed by the GM. Please wait for it to finish.",
+      "Unsupported": "Migration from PF1 {version} is NOT supported!",
       "End": "PF1 System Migration to version {version} completed!",
+      "Mitigation": {
+        "InProgress": "Please wait. Consolidating data to avoid data corruption..."
+      },
       "Scene": {
         "Tokens": "Migrating scene: <b>{scene}</b> [{count} tokens]"
       },

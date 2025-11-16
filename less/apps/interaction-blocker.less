@@ -1,0 +1,58 @@
+dialog.pf1-interaction-blocker {
+  margin: 0;
+  min-width: 320px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0;
+
+  background: var(--pf1-sheet-background);
+  color: var(--color-text-primary);
+
+  box-shadow: 0 0 30px black;
+
+  user-select: none;
+
+  header {
+    font-size: var(--font-size-18);
+  }
+
+  // Padding adjustments to allow smooth closing animation
+  padding: 0;
+  > :is(header, section) {
+    padding: 1rem;
+  }
+  > section {
+    padding-top: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: min-content min-content 1fr min-content;
+    gap: 0.3rem;
+  }
+
+  .category {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+
+    label {
+      white-space: nowrap;
+    }
+  }
+
+  .collection-progress {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .current-entry {
+    flex: 1;
+  }
+}

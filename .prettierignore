@@ -1,12 +1,7 @@
 node_modules/
 
 # Potential foundry files
-foundry.js
-common/
-client/
-
-# Random modules
-module/utils/semver.mjs
+foundry/
 
 # Uncheckable files
 *.hbs

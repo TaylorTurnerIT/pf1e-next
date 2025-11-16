@@ -372,13 +372,6 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
   }
 
   static migrateData(source) {
-    // HACK: Temporary. Remove before PF1 vNEXT is out
-    if (source.abilities) {
-      for (const id of Object.keys(pf1.config.abilities)) {
-        source.abilities[id] ??= { value: 10 };
-      }
-    }
-
     // Boolean & Dictionary flags
     if (source.flags) {
       // TODO: Convert bFlags to Set
@@ -617,7 +610,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     // @since PF1 vNEXT
     // BUG: This causes bad state until `==` update is run since server doesn't know any of this.
     if (source.attributes?.spells?.spellbooks) {
-      source.spells = source.attributes?.spells?.spellbooks;
+      source.spells ??= source.attributes?.spells?.spellbooks;
     }
 
     return super.migrateData(source);

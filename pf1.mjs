@@ -17,7 +17,6 @@ import "@root/compendium-directory.mjs";
 // Import Modules
 import { moduleToObject } from "@root/utils/internal.mjs";
 import { initializeSocket } from "@root/socket.mjs";
-import { SemanticVersion } from "@root/utils/semver.mjs";
 import * as chatUtils from "@root/utils/chat.mjs";
 import { initializeModuleIntegration } from "@root/modules.mjs";
 import { ActorPFProxy } from "@actor/actor-proxy.mjs";
@@ -701,64 +700,22 @@ Hooks.once("setup", () => {
  * Once the entire VTT framework is initialized, check to see if we should perform a data migration
  */
 Hooks.once("ready", async function () {
-  // Migrate data
-  const NEEDS_MIGRATION_VERSION = "11.5";
-  let PREVIOUS_MIGRATION_VERSION = game.settings.get("pf1", "systemMigrationVersion");
-  if (typeof PREVIOUS_MIGRATION_VERSION === "number") {
-    PREVIOUS_MIGRATION_VERSION = PREVIOUS_MIGRATION_VERSION.toString() + ".0";
-  } else if (
-    typeof PREVIOUS_MIGRATION_VERSION === "string" &&
-    /^([0-9]+)\.([0-9]+)$/.test(PREVIOUS_MIGRATION_VERSION)
-  ) {
-    PREVIOUS_MIGRATION_VERSION = `${PREVIOUS_MIGRATION_VERSION}.0`;
-  }
-  const needMigration = SemanticVersion.fromString(NEEDS_MIGRATION_VERSION).isHigherThan(
-    SemanticVersion.fromString(PREVIOUS_MIGRATION_VERSION)
-  );
-
-  if (needMigration) {
-    const options = {};
-    // Omit dialog for new worlds with presumably nothing to migrate
-    if (PREVIOUS_MIGRATION_VERSION === "0.0.0") options.dialog = false;
-    else {
-      // Abort for unsupported legacy versions
-      if (foundry.utils.isNewerVersion("0.82.5", PREVIOUS_MIGRATION_VERSION)) {
-        return void ui.notifications.error(`Migration from PF1 ${PREVIOUS_MIGRATION_VERSION} NOT supported!`, {
-          permanent: true,
-        });
-      }
-      console.debug("PF1 | Migration |", PREVIOUS_MIGRATION_VERSION, "to", game.system.version);
-    }
-
-    // Use lack of actors and items as soft block against new world migration
-    if (game.actors.size > 0 || game.items.size > 0) {
-      await pf1.migrations.migrateWorld(options);
-    } else {
-      if (game.user.isGM) {
-        // Set the migration as complete
-        await game.settings.set("pf1", "systemMigrationVersion", game.system.version);
-      }
-    }
-  }
-
-  // Inform users who aren't running migration
-  if (!game.user.isGM && game.settings.get("pf1", "migrating")) {
-    ui.notifications.warn("PF1.Migration.InProgress", { localize: true });
-  }
-
   // Populate `pf1.applications.compendiums`
   pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers();
+
+  await pf1.migrations.mitigateDataCorruption();
+
+  const { need: needMigration } = pf1.migrations.check();
+  if (needMigration) await pf1.migrations.autoMigrate();
 
   // Show changelog
   if (!game.settings.get("pf1", "dontShowChangelog")) {
     const v = game.settings.get("pf1", "changelogVersion");
-    const changelogVersion = SemanticVersion.fromString(v);
-    const curVersion = SemanticVersion.fromString(game.system.version);
 
-    if (curVersion.isHigherThan(changelogVersion)) {
+    if (foundry.utils.isNewerVersion(game.system.version, v)) {
       const app = new pf1.applications.ChangeLog({ lastVersion: true });
       app.render(true);
-      game.settings.set("pf1", "changelogVersion", curVersion.toString());
+      game.settings.set("pf1", "changelogVersion", game.system.version);
     }
   }
 

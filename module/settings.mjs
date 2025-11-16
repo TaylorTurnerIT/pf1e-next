@@ -74,15 +74,12 @@ export function registerSystemSettings() {
     config: false,
     type: String,
     default: "0.0.0",
-  });
-
-  // Migration is in progress
-  game.settings.register("pf1", "migrating", {
-    scope: "world",
-    config: false,
-    type: Boolean,
-    default: false,
-    onChange: (value) => (pf1.migrations.isMigrating = value),
+    onChange: (value) => {
+      // Remove interaction blocker if updated to current version
+      if (value === game.system.version) {
+        foundry.applications.instances.get("pf1-interaction-blocker")?.close({ force: true });
+      }
+    },
   });
 
   /**

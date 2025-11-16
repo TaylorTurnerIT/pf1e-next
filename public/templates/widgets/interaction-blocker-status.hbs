@@ -1,0 +1,30 @@
+<section class="status">
+  <ul>
+    {{#each state}}
+    <li class="category category-{{@key}}" data-category="{{@key}}">
+      {{#if done}}
+      <i class="fa-solid fa-check fa-fw" inert></i>
+      {{else}}
+      <i class="fa-solid fa-hourglass-half fa-fw" inert></i>
+      {{/if}}
+
+      <label>
+        {{label}}
+      </label>
+
+      <span class="current-entry">
+        {{#unless done}}
+        {{current}}
+        {{/unless}}
+      </span>
+
+      {{#with collection}}
+      <span class="collection-progress">
+        {{#if value}}{{value}} /{{/if}}
+        {{max}}
+      </span>
+      {{/with}}
+    </li>
+    {{/each}}
+  </ul>
+</section>
