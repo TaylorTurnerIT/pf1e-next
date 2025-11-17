@@ -33,8 +33,8 @@
     "AccessibilityFontSizeHint": "Changez la taille de police sur certains aspects du jeu (comme les jets d'attaque envoyés dans le chat)",
     "OnMouse": "Souris sur",
     "Sheet": {
-      "PC": "Personnage-joueur (PJ)",
-      "NPC": "Personnage-non-joueur (PNJ)",
+      "PC": "Personnage Joueur (PJ)",
+      "NPC": "Personnage Non Joueur (PNJ)",
       "NPCLite": "PNJ (Léger)",
       "NPCLoot": "Butin",
       "Item": "Objet générique",
@@ -91,7 +91,11 @@
         "None": {
           "Label": "Aucun",
           "Desc": "Vous ne gagnez rien, car cette classe ne peut pas être une classe de prédilection ou vous n'avez sélectionné aucun bonus."
-        }
+        },
+        "hp": "Vous gagnez un point de vie supplémentaire.",
+        "alt": "Vous gagnez un bonus selon la combinaison entre votre classe et race.",
+        "none": "Vous ne gagnez aucun bonus parce que cette classe ne peut pas être de prédilection, ou vous n'avez rien choisi.",
+        "skill": "Vous gagnez un point de compétence supplémentaire."
       },
       "AbilityScore": {
         "Label": "Valeurs de caractéristique",
@@ -122,7 +126,7 @@
         },
         "AbilityScore": {
           "Header": "Accroissement de caractéristique",
-          "Gain": "{abl}: +{value}"
+          "Gain": "{abl}: {value}"
         },
         "Extra": {
           "Header": "Extra",
@@ -226,6 +230,9 @@
         "gp": "PO",
         "sp": "PA",
         "cp": "PC"
+      },
+      "Convert": {
+        "NoChange": "La conversion n'a eu aucun effet sur la trésorerie."
       }
     },
     "BuffTarAC": "CA",
@@ -257,7 +264,7 @@
     "BuffTarAllSkills": "Toutes les compétences",
     "BuffTarAllAbilityChecks": "Tous les tests de carac",
     "BuffTarAllSpeeds": "Toutes les vitesses",
-    "BuffTarMeleeAttack": "Jets d'attaque au corps-à-corps",
+    "BuffTarMeleeAttack": "Jets d'Attaque au Corps-à-Corps",
     "BuffTarRangedAttack": "Jets d'Attaque à Distance",
     "BuffTarSpells": "Sorts",
     "SkillAcr": "Acrobaties",
@@ -433,6 +440,26 @@
       "Implant": {
         "Name": "Implant",
         "Info": "Exécuté après que l'objet ait été implémenté ou désimplanté. Inclut la variable booléenne <code>implanted</code>."
+      },
+      "Errors": {
+        "InvalidCategory": "Catégorie Invalide",
+        "InvalidJS": "Javascript Invalide",
+        "NoMacroEdit": "Vous n'avez pas les permissions pour éditer le code de la macro liée, ou elle se trouve dans compendium verrouillé."
+      },
+      "MacroHint": "Vous éditez d'une macro liée. Les valeurs ci-dessus altèrent les données de l'objet. Modifier le script ci-dessous modifie la macro source.",
+      "Category": "Catégorie",
+      "SelectCategory": "Sélectionnez une Catégorie",
+      "Title": "Appels d'un Script",
+      "Label": "Appel d'un Script",
+      "MacroOrigin": "Macro d'origine",
+      "Delete": {
+        "Title": "Supprimer l'appel de script : {script}",
+        "Confirm": "Êtes vous sûr de vouloir supprimer cet appel de script de {item} ?"
+      },
+      "Control": {
+        "Create": "Créer un appel de script",
+        "Delete": "Supprimer un appel de script",
+        "Edit": "Éditer un appel de script"
       }
     },
     "Abundant": "Abondance",
@@ -463,7 +490,7 @@
     "Changes": "Changements",
     "ClassAbilities": "Capacités de classe",
     "Conditionals": "Modificateurs conditionnels",
-    "ConImm": "Immunités aux états",
+    "ConImm": "Immunités aux états et effets",
     "ConRes": "Résistances aux états",
     "Copy": "Copie",
     "Critical": "Critique",
@@ -513,7 +540,10 @@
     "Senses": "Sens",
     "Save": "Jets de sauvegarde",
     "Size": "Taille",
-    "Resizing": "Taille (modifiée)",
+    "Resizing": {
+      "Label": "Redimensionner",
+      "Hint": "Cet objet prend la taille de son propriétaire."
+    },
     "Special": "Spéciale",
     "Spells": "Sorts",
     "Stature": "Stature",
@@ -696,7 +726,33 @@
     "ElementalSchool": "École élémentaire",
     "Bloodline": "Lignage",
     "ConcentrationCheck": "Test de concentration",
-    "Concentration": "Concentration",
+    "Concentration": {
+      "Label": "Concentration",
+      "Check": {
+        "Label": "Test de Concentration",
+        "damage": {
+          "Label": "Blessé(e)"
+        },
+        "spell": {
+          "Label": "Ciblé(e) par un sort"
+        },
+        "grappled": {
+          "Label": "Lutte ou immobilisation"
+        },
+        "motion": {
+          "Label": "Mouvements violents"
+        },
+        "weather": {
+          "Label": "Intempéries"
+        },
+        "defensive": {
+          "Label": "Incantation sur la défensive"
+        },
+        "entangled": {
+          "Label": "Enchevêtrement"
+        }
+      }
+    },
     "ConcentrationBonusFormula": "Formule de Bonus à la concentration",
     "ConcentrationNotes": "Notes sur la Concentration",
     "SpellLevelOffset": "Niveau de sort compensé",
@@ -1031,6 +1087,14 @@
         "ID": "ID",
         "UUID": "UUID",
         "Message": "Message"
+      },
+      "Compendium": {
+        "Progress": "Migration du compendium <b>{pack}</b> [{count} document(s)]",
+        "Server": "Migration côté serveur : <b>{pack}</b> [{count} document(s)]",
+        "Fetching": "Récupération du contenu compendium : <b>{pack}</b> [{count} document(s)]"
+      },
+      "Scene": {
+        "Tokens": "Migration de scène : <b>{scene}</b> [{count} tokens]"
       }
     },
     "Application": {
@@ -1077,7 +1141,11 @@
         "Resisted": "Contre",
         "CombinationType": "Opérateur",
         "CombinationOr": "ou",
-        "CombinationAnd": "et"
+        "CombinationAnd": "et",
+        "NoResistanceEntries": "Aucune entrée de résistance.",
+        "ResistancePlaceholder": "Saisir une entrée de résistance",
+        "ResistanceHint": "Types de dégât neutralisant cette résistance",
+        "ResistanceCustom": "Type Personnalisé"
       },
       "PartyRest": {
         "Watches": {
@@ -1217,6 +1285,15 @@
           "DisableHint": "Désactive les fonctionnalités de suivi de l'expérience dans le système, telles que les barres d'expérience, la détection de gain de niveau, les seuils de XP, etc.",
           "Distributor": "Ouvrir le distributeur d'XP",
           "DistributorHint": "Ouvrir le distributeur d'XP lorsqu'un combat se termine, sauf si la touche Maj est maintenue lors de la confirmation de la fin du combat."
+        },
+        "ResetConfirm": "Remettre {title} à ses valeurs par défaut, sauvegarder pour confirmer.",
+        "Sources": {
+          "Button": "Configurer les Sources",
+          "Title": "Configuration des Sources",
+          "Hint": "Configure le filtrage par défaut des sources pour le navigateur de compendiums.",
+          "Reset": "Sauvegarder les changements pour valider la réinitialisation.",
+          "ToggleAll": "Tout Basculer",
+          "ToggleHint": "Si aucun filtre n'est défini, toutes les sources sont permises par défaut."
         }
       },
       "Damage": {
@@ -1234,7 +1311,10 @@
         "Latest": "Dernière",
         "Major": "Majeure",
         "Legacy": "Légacy",
-        "Title": "Notes de Mise à Jour"
+        "Title": "Notes de Mise à Jour",
+        "Loading": "Chargement...",
+        "Version": "Version {version}",
+        "Progress": "Téléchargement des notes de mise à jour ; {received} of {total} kB"
       },
       "CurrencyTransfer": {
         "Send": "Transférer des Pièces",
@@ -1259,7 +1339,9 @@
         "Owner": "Propriétaire",
         "UnownedActors": "Autre",
         "OwnedActors": "En possession",
-        "MinimumPermissionLevel": "Le minimum de permission requis est Limité."
+        "MinimumPermissionLevel": "Le minimum de permission requis est Limité.",
+        "InSceneActors": "Dans la Scène",
+        "PlayerActors": "Personnages Joueurs"
       },
       "GetNumber": {
         "Title": "Saisir un nombre",
@@ -1284,6 +1366,60 @@
         "Title": "Sélecteur d'objet",
         "Items": "Objets",
         "Quantity": "Quantité"
+      },
+      "MaterialSelector": {
+        "Title": "Matériaux : {item}",
+        "Label": "Sélection de Matériel",
+        "TitleOverride": "Substitution de matériel : {item} ({action})"
+      },
+      "ActionUse": {
+        "PlacingTemplateXOfY": "Pose du modèle {current} sur {total}. Maj + clic pour interrompre.",
+        "TemplatePlacementAborted": "Pose du modèle interrompu. L'action a été annulée.",
+        "TemplatePlacementCountIsZeroOrNegative": "Le nombre de pose du modèle est égal ou inférieur à zéro. L'action a été annulée.",
+        "NoAmmo": "Aucun",
+        "SetAllAmmo": "Toutes les attaques sont configurées pour utiliser {ammo}",
+        "SetDefaultAmmo": "La munition par défaut de {item} est maintenant {ammo}",
+        "ClearDefaultAmmo": "{item} n'a plus de munition par défaut"
+      },
+      "MacroWizard": {
+        "Title": "Assistant Macro",
+        "ActionName": "{item} ({action})",
+        "Type": {
+          "use": "Utiliser",
+          "card": "Afficher la Note",
+          "sheet": "Ouvrir la Fiche",
+          "roll": "Lancement de Dé",
+          "toggle": "Bascule"
+        },
+        "Name": {
+          "use": "Utiliser {name}",
+          "card": "Afficher la Carte de {name}",
+          "sheet": "Ouvrir la Fiche de {name}",
+          "toggle": "Activer {name}",
+          "skill": "Jet de {skill}",
+          "defenses": "Afficher les Défenses",
+          "cmb": "Jet de Bonus de Manœuvre Offensive",
+          "cl": "Jet de Niveau de Lanceur de Sort ({book})",
+          "concentration": "Jet de Concentration ({book})",
+          "bab": "Jet de BBA",
+          "save": "Jet de Sauvegarde de {type}",
+          "initiative": "Jet d'Initiative",
+          "ability": "Jet de {ability}",
+          "meleeAttack": "Jet d'Attaque au Corps-à-Corps",
+          "rangedAttack": "Jet d'Attaque à Distance"
+        },
+        "Options": {
+          "SkipDialog": "Passer la menu de dialogue",
+          "AnyActor": "Générique (n'importe quel acteur)",
+          "SelectedTokens": "Tous Sélectionnés"
+        }
+      },
+      "CreateConsumable": {
+        "WandChargesHint": "Nombre de charges restantes. Baguettes seulement.",
+        "PotionHint": "50 × (Niv. sort, min .5) × NLS + Coût Matériel",
+        "WandHint": "750 × (Niv. sort, min .5) × NLS + (Coût Matériel × Utilisations)",
+        "ScrollHint": "25 × (Niv. Sort, min .5) × NLS + Coût Matériel",
+        "ScribeHint": "(Niv. sort² × 10), min 5"
       }
     },
     "Dialog": {
@@ -1295,6 +1431,10 @@
       "VehicleSave": {
         "Title": "Sélectionner le type de jet de sauvegarde",
         "Message": "Sélectionner le type de jet de sauvegarde à effectuer."
+      },
+      "DuplicateLink": {
+        "Title": "Lien Dupliqué",
+        "Confirm": "Êtes vous sûr d'inclure un lien dupliqué ?"
       }
     },
     "Info": {
@@ -1362,7 +1502,20 @@
       "HidePack": "Masquer dans le navigateur de compendium",
       "ReloadPacks": "Recharger les comp.",
       "ClearFilters": "Effacer les filtres",
-      "ActiveFilters": "Filtres actifs<br><br>Cliquer pour les réinitialiser"
+      "ActiveFilters": "Filtres actifs<br><br>Cliquer pour les réinitialiser",
+      "NoResults": "Aucun résultat trouvé.",
+      "PackType": {
+        "world": "Contenu du Monde",
+        "system": "Contenu du Système",
+        "module": "Contenu du module : {moduleName}"
+      },
+      "IncludeWorld": "Inclure le Contenu du Monde",
+      "SearchRelevance": "Pertinence de la Recherche",
+      "SortDirection": {
+        "asc": "Croissant",
+        "desc": "Décroissant",
+        "relevance": "Pertinence"
+      }
     },
     "BaseSetup": "Configuration de base",
     "UtilityFunctions": "Fonctions utilitaires",
@@ -1377,7 +1530,7 @@
     "InitiativeCheck": "{name} : Test d'Initiative",
     "BaseTypes": {
       "Label": "Types d'Équipement de Base",
-      "Description": "Pour les capacités qui ont un effet sur des types spécifiques, comme Arme de Prédilection."
+      "Description": "<p>Pour les capacités qui ont un effet sur des types spécifiques, comme Arme de Prédilection ou Maniement d'une arme exotique, ou lorsque le nom d'un objet diffère de sa base.<p>Par exemple, la Lame du Destin a comme base \"Dague\"."
     },
     "RollInitiativeMacroName": "{actor} : Lance Initiative",
     "RollAbilityMacroName": "{actor } : Lance {ability}",
@@ -1427,7 +1580,10 @@
       "dazzled": "Ébloui",
       "dead": "Mort",
       "deaf": "Assourdi",
-      "curse": "Effets de Malédiction"
+      "curse": "Effets de Malédiction",
+      "burning": "En feu",
+      "charm": "Charme",
+      "compulsion": "Effets de Coercition"
     },
     "Distance": {
       "mi": "Miles",
@@ -1444,7 +1600,11 @@
       "mShort": "m",
       "km": "Kilomètres",
       "kmShort": "km",
-      "medium": "Moyenne"
+      "medium": "Moyenne",
+      "in": "Pouces",
+      "inShort": "pouce",
+      "cm": "Centimètres",
+      "cmShort": "cm"
     },
     "Subtypes": {
       "Item": {
@@ -1708,7 +1868,9 @@
       "seeInvis": "Détection d'invisibilité",
       "seeInDark": "Vision dans les ténèbres",
       "scent": "Odorat",
-      "lifesense": "Perception de la vie"
+      "lifesense": "Perception de la vie",
+      "thoughtsense": "Perception des Pensées",
+      "vision": "Vision"
     },
     "SpellDescriptors": {
       "curse": "malédiction",
@@ -1745,11 +1907,11 @@
       "rcman": "Manœuvre offensive à distance",
       "save": "Jet de Sauvegarde",
       "spellSave": "Jet de Sauvegarde (Sort)",
-      "mwak": "Attaque avec une arme au corps à corps",
-      "rwak": "Attaque avec une arme à distance",
-      "twak": "Attaque avec une arme de jet",
-      "msak": "Attaque de sort au corps à corps",
-      "rsak": "Attaque de sort à distance",
+      "mwak": "Attaque avec une Arme au Corps-à-Corps",
+      "rwak": "Attaque avec une Arme à Distance",
+      "twak": "Attaque avec une Arme de Jet",
+      "msak": "Attaque de Sort au Corps-à-Corps",
+      "rsak": "Attaque de Sort à Distance",
       "heal": "Soin",
       "other": "Autre"
     },
@@ -1868,7 +2030,7 @@
       "Sunder": "Destruction",
       "Fragile": "Fragile",
       "Brace": "Réception",
-      "Special": "Spéciale",
+      "Special": "Spécial",
       "Thrown": "Arme de Jet",
       "Trip": "Croc-en-jambe"
     },
@@ -2080,6 +2242,76 @@
       },
       "nonaction": {
         "Single": "Aucun"
+      },
+      "Label": "Activation",
+      "Types": {
+        "passive": {
+          "Single": "Passif",
+          "Plural": "Passif"
+        },
+        "free": {
+          "Single": "Libre",
+          "Plural": "Actions libres"
+        },
+        "swift": {
+          "Single": "Rapide",
+          "Plural": "Actions Rapides"
+        },
+        "immediate": {
+          "Single": "Immédiate",
+          "Plural": "Actions Immédiates"
+        },
+        "move": {
+          "Single": "Mouvement",
+          "Plural": "Actions de Mouvement"
+        },
+        "standard": {
+          "Single": "Simple",
+          "Plural": "Actions Simples"
+        },
+        "fullRound": {
+          "Single": "Complexe",
+          "Plural": "Actions Complexes"
+        },
+        "attack": {
+          "Single": "Attaque",
+          "Plural": "Actions d'Attaque"
+        },
+        "round": {
+          "Single": "Round",
+          "Plural": "Rounds"
+        },
+        "minute": {
+          "Single": "Minute",
+          "Plural": "Minutes"
+        },
+        "hour": {
+          "Single": "Heure",
+          "Plural": "Heures"
+        },
+        "special": {
+          "Single": "Spécial",
+          "Plural": "Spéciaux"
+        },
+        "nonaction": {
+          "Single": "Aucune action"
+        },
+        "aoo": {
+          "Single": "Attaque d'Opportunité",
+          "Plural": "Attaques d'Opportunité"
+        },
+        "reaction": {
+          "Single": "Réaction",
+          "Plural": "Réactions"
+        },
+        "action": {
+          "Single": "Action",
+          "Plural": "Actions"
+        },
+        "act": {
+          "Single": "Acte",
+          "Plural": "Actes"
+        }
       }
     },
     "RacePoints": "Points de Race",
@@ -2142,6 +2374,22 @@
         "hp": "Points de Vie",
         "skill": "Compétences",
         "alt": "Alternatif"
+      },
+      "Label": {
+        "one": "Bonus de Classe de Prédilection",
+        "many": "Bonus de Classe de Prédilection"
+      },
+      "hp": {
+        "one": "Point de Vie",
+        "many": "Points de Vie"
+      },
+      "skill": {
+        "one": "Compétence",
+        "many": "Compétences"
+      },
+      "alt": {
+        "one": "Alternatif",
+        "many": "Alternatifs"
       }
     },
     "EffectNotesHint": "Notes affichées pour chaque instance, par exemple pour chaque attaque individuelle concernant ses effets.",
@@ -2160,7 +2408,7 @@
       "DisallowedActionType": "Acteur \"{name}\" n'est pas autorisé à effectuer ce type d'action.",
       "NoFormula": "{name} n'a pas de formule !",
       "TooManyConditionSources": "Trop de sources de condition à modifier.",
-      "NoDefenseCard": "Impossible d'afficher des informations de défense. L'acteur n'est pas compatible ?",
+      "NoDefenseCard": "Impossible d'afficher les notes de défense. L'acteur n'est pas compatible ?",
       "NoSave": "Impossible de lancer un jet de sauvegarde. L'acteur n'est pas compatible ?",
       "ItemNoOwner": "Cet objet n'a aucun propriétaire",
       "NoFreeSpellbooks": "Pas de grimoire restant",
@@ -2199,7 +2447,7 @@
       "InvalidItemSheetDrop": "Butin de type \"{type}\" non valide.",
       "ImmuneToCondition": "{name} est immunisé à l'état {condition}.",
       "CannotCreateChargeLink": "Impossible de faire hériter les charges de {source} à {target}, car {target} partage déjà ses charges.",
-      "CannotCreateChargeLink2": "Impossible de faire hériter les charges de {source} à {target}, car {target} hérite déjà de {deeptarget}",
+      "CannotCreateChargeLink2": "Impossible de faire hériter les charges de {source} à {target}, car {source} hérite déjà de {deeptarget}",
       "LinkOwnerMismatch": "Impossible de créer un lien sur un objet avec un propriétaire différent.",
       "LinkOnlyUnowned": "Impossible de créer un lien entre des objets qui vous appartient.",
       "LinkOnlyCompendium": "Impossible de lier des objets qui ne sont pas dans un compendiums.",
@@ -2215,7 +2463,11 @@
       "NoDiceAllowedInFormula": "Aucun lancer de dé n'est autorisé dans la formule '{formula}' pour {context}",
       "InsufficientAmmunition": "Vous n'avez pas assez de minution de type {type}",
       "MissingAmmunition": "Munitions associées à l'attaque introuvables.",
-      "ConditionalRoll": "Erreur lors du lancement de la formule conditionnelle n° {number} pour la condition {name}"
+      "ConditionalRoll": "Erreur lors du lancement de la formule conditionnelle n° {number} pour la condition {name}",
+      "SameSourceCopy": "Copier depuis la même source n'est pas autorisé.",
+      "SortIntoItself": "L'élément ne peut pas se trier lui même.",
+      "InvalidSort": "Impossible de déterminer la position de tri.",
+      "CannotSelfLink": "Impossible de lier un objet à lui même."
     },
     "FootnotesHint": "Notes affichées uniquement en bas de la vignette de chat.",
     "CLSchoolNotes": "Notes NLS ({school})",
@@ -2289,7 +2541,12 @@
       "vegepygmy": "Végépygmée",
       "vishkanya": "Vishkanya",
       "vudrani": "Vudrani",
-      "yaddithian": "Yaddithian"
+      "yaddithian": "Yaddithian",
+      "elderthing": "Chose Très Ancienne",
+      "grioth": "Grioth",
+      "migo": "Mi-Go",
+      "shae": "Shaé",
+      "yithian": "Yithien"
     },
     "SkillJournalHint": "Glissez-déposez un journal ou une page de journal ici pour créer un lien.",
     "Footnotes": "Notes de bas de page",
@@ -2433,7 +2690,8 @@
         "Label": "Tranchant"
       },
       "cold": {
-        "Label": "Froid"
+        "Label": "Froid",
+        "Abbr": "Fr"
       },
       "force": {
         "Label": "Force"
@@ -2449,10 +2707,12 @@
         "Label": "Contondant"
       },
       "fire": {
-        "Label": "Feu"
+        "Label": "Feu",
+        "Abbr": "Fe"
       },
       "electricity": {
-        "Label": "Electricité"
+        "Label": "Electricité",
+        "Abbr": "E"
       },
       "sonic": {
         "Label": "Son"
@@ -2551,7 +2811,7 @@
         "magic": "Magique",
         "epic": "Épique"
       },
-      "NormalOverride": "Substitution de matériau",
+      "NormalOverride": "Substitution de Matériel",
       "Addon": "Complément",
       "Normal": "Matériau",
       "AddonOverride": "Substitution de complément"
@@ -2680,7 +2940,8 @@
         "Touch": "Contact",
         "Visual": "Visuel",
         "Spell": "Sort",
-        "Timed": "Chronomètre"
+        "Timed": "Chronomètre",
+        "Manual": "Manuel"
       },
       "Types": {
         "Magic": "Magique",
@@ -2746,7 +3007,8 @@
       "Base": "Base : {value}",
       "Stack": "Pile : {value}",
       "Contents": "Contenu : {value}",
-      "Total": "Total : {value}"
+      "Total": "Total : {value}",
+      "PerItem": "Par objet : {value}"
     },
     "Splash": "Aspersion",
     "JoinAnd": "et",
@@ -2799,7 +3061,11 @@
         "Override": "Outrepasser le test"
       },
       "Bonus": "Bonus de Test",
-      "BonusHint": "ex : 1d6[Inspiration] + 2[Aide] + 1"
+      "BonusHint": "ex : 1d6[Inspiration] + 2[Aide] + 1",
+      "Action": {
+        "Label": "Action",
+        "Plain": "Normal"
+      }
     },
     "AbilityBonus": "Bonus de Caractéristique",
     "BaseFormula": "Formule de Base",
@@ -2856,10 +3122,15 @@
       "DelEntryDesc": "Êtes vous sûr de supprimer \"{entry}\" ?",
       "Pages": "p. {pages}",
       "Errors": {
-        "DuplicateID": "Une source avec le même ID existe déjà."
+        "DuplicateID": "Une source avec le même ID existe déjà.",
+        "InvalidFormat": "Format non valide",
+        "InvalidSource": "ID de la source introuvable dans le registre."
       },
       "Title": "Source du contenu : {name}",
-      "DateFormat": "YYYY-MM-DD"
+      "DateFormat": "YYYY-MM-DD",
+      "Warnings": {
+        "UnorderedPages": "Les pages ne sont pas ordonnées."
+      }
     },
     "SelectSpecific": "Sélectionner {specifier}",
     "AddBaseInstance": "Ajouter une instance de base",
@@ -3020,7 +3291,7 @@
         },
         "ItemsDetails": {
           "Title": "Détails de l'objet et options",
-          "Content": "Vous pouvez survoler chacune des icônes dans l'en-tête de chaque groupe (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...) pour obtenir plus d'informations sur leur signification."
+          "Content": "Vous pouvez survoler chacune des icônes dans l'en-tête de chaque groupe (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-magnifying-glass'></i>, ...) pour obtenir plus d'informations sur leur signification."
         },
         "FeaturesTab": {
           "Content": "Ici se trouve ce qui concerne les dons ou les aptitudes accordés par une classe, la race, les dés de vie ou d'autres effets.<br><br>Comme précédemment, vous trouverez le filtre en haut ainsi que les options <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> et <i class='fas fa-copy'></i>.<br><br>Vous pouvez également survoler les icônes pour obtenir des informations.",
@@ -3160,13 +3431,16 @@
         "ObscureInlineRollsHint": "Masquer les bonus et détails des jets aux joueurs qui n'ont pas au point la permission Observateur.",
         "ObscureSaveDCsHint": "Masquer les valeurs de DD aux joueurs dans le chat.",
         "AutoCollapse": "Réduit les objets dans le Chat",
-        "AutoCollapseHint": "Réduire automatiquement les description d'objet dans le Chat",
+        "AutoCollapseHint": "Réduire automatiquement les descriptions d'objet dans le chat.",
         "HideButtons": "Masquer les vignettes dans le chat",
         "NoTargets": "Désactiver les cibles d'attaque",
         "NoTargetsHint": "Désactiver l'affichage des acteurs ciblés dans les vignettes d'attaque dans le Chat.",
         "ClearTargets": "Réinitialiser toutes les cibles après une attaque",
         "ClearTargetsHint": "Détermine si les tokens ciblés ne sont plus ciblés après qu'un jet d'attaque soit effectué.",
-        "ObscureSaveDCs": "Masquer DDs"
+        "ObscureSaveDCs": "Masquer DDs",
+        "AutoCollapseExpanded": "Tout Garder",
+        "AutoCollapseCompacted": "Garder l'En-Tête",
+        "AutoCollapseCollapsed": "Tout Réduire"
       },
       "OverlandVariantL": "Variante du calcul de la vitesse sur de longue distance avec le système métrique.",
       "DragRulerUseElevationName": "Utiliser l'élévation pour déterminer le type de mouvement",
@@ -3206,9 +3480,11 @@
       "AsCard": "Générer une Vignette de Chat",
       "Roll": "Lancer",
       "Health": {
-        "Heal": "Soigne {value} {NL}",
-        "Damage": "Inflige {value} {NL}",
-        "NL": "NL"
+        "Heal": "Soigne {value} {mod}",
+        "Damage": "Inflige {value} {mod}",
+        "NL": "NL",
+        "Wounds": "(Bléssures)",
+        "Format": "{value} {mod}"
       },
       "Subject": "Sujet : {name}",
       "Direct": "Appliquer directement",
@@ -3221,7 +3497,9 @@
         "Self": "Personnelle",
         "Blind": "Cachée"
       },
-      "FocusReference": "Naviguer vers le Message Référencé"
+      "FocusReference": "Naviguer vers le Message Référencé",
+      "SummaryReplacement": "Afficher uniquement le résumé dans le chat",
+      "SummaryReplacementHint": "Afficher uniquement le résumé dans le chat quand une action est utilisée, et non la description entière."
     },
     "PACKS": {
       "companion-features": "Aptitudes de compagnon",
@@ -3312,7 +3590,501 @@
           "Name": "Mercantdi"
         }
       }
-    }
+    },
+    "NonHumanoid": {
+      "Label": "Non-Humanoïde",
+      "Hint": "Les armures et les boucliers pour les créatures non-humanoïde ont un coût différent."
+    },
+    "GrantedProtectionsWeaknesses": "Protections et Faiblesses Accordées",
+    "SpellCastingEmbeddedClass": "Les sorts sont configurés dans l'onglet Sorts lorsque la classe a déjà été ajoutée au caractère. Ceci ne couvre seulement la configuration initiale lorsque la classe est ajoutée à un caractère.",
+    "Speed": {
+      "kmh": "Kilomètre par heure",
+      "kmhShort": "km/h",
+      "mph": "Mille par heure",
+      "mphShort": "mph"
+    },
+    "AC": {
+      "Armor": {
+        "Short": "Armure"
+      },
+      "Shield": {
+        "Short": "Bouclier"
+      },
+      "Natural": {
+        "Short": "Naturelle"
+      }
+    },
+    "CombatManeuvers": {
+      "bullRush": "Bousculade",
+      "dirtyTrick": "Sale Coup",
+      "disarm": "Désarmement",
+      "drag": "Entraînement",
+      "grapple": "Lutte",
+      "overrun": "Renversement",
+      "reposition": "Repositionnement",
+      "steal": "Subtilisation",
+      "sunder": "Destruction",
+      "trip": "Croc-en-jambe"
+    },
+    "GrantedTraits": "Traits Accordés",
+    "AlwaysUsable": "Toujours Utilisable",
+    "CombatManeuver": "Manœuvres Offensives",
+    "SkillKnowledgeAll": "Connaissances",
+    "SkillActions": {
+      "acr": {
+        "passThreatened": {
+          "Label": "Traverser une zone contrôlée par un ennemi"
+        },
+        "roughTerrain": {
+          "Label": "Déplacement sur terrain difficile"
+        },
+        "catchFall": {
+          "Label": "Éviter les chutes"
+        },
+        "passThrough": {
+          "Label": "Traverser l’espace occupé par un ennemi"
+        },
+        "longJump": {
+          "Label": "Saut en longueur"
+        },
+        "highJump": {
+          "Label": "Saut en hauteur"
+        },
+        "deliberateFall": {
+          "Label": "Chute délibérée"
+        }
+      },
+      "apr": {
+        "itemValue": {
+          "Label": "Déterminer la valeur de l'objet"
+        },
+        "mostValuable": {
+          "Label": "Déterminer l'objet le plus précieux"
+        }
+      },
+      "blf": {
+        "fool": {
+          "Label": "Duper quelqu'un"
+        },
+        "feint": {
+          "Label": "Feinte"
+        },
+        "simpleMessage": {
+          "Label": "Transmettre un message secret (simple)"
+        },
+        "complexMessage": {
+          "Label": "Transmettre un message secret (complexe)"
+        }
+      },
+      "clm": {
+        "fabricateHolds": {
+          "Label": "Créer ses propres prises"
+        },
+        "catchOther": {
+          "Label": "Stopper la chute d’une autre personne"
+        },
+        "catchFall": {
+          "Label": "Stopper"
+        }
+      },
+      "dip": {
+        "changeAttitude": {
+          "Label": "Changer l'attitude initial"
+        },
+        "makeRequest": {
+          "Label": "Faire une requête"
+        },
+        "gatherKnowledge": {
+          "Label": "Récolter des informations"
+        }
+      },
+      "dev": {
+        "rig": {
+          "Label": "Saboter"
+        }
+      },
+      "dis": {
+        "create": {
+          "Label": "Créer un déguisement"
+        }
+      },
+      "esc": {
+        "ropes": {
+          "Label": "Cordes"
+        },
+        "tightSpace": {
+          "Label": "Traverser un conduit étroit"
+        },
+        "grappler": {
+          "Label": "Se libérer d'une lutte"
+        }
+      },
+      "fly": {
+        "slow": {
+          "Label": "Se déplacer sur une distance inférieure à la moitié de sa vitesse et rester en vol"
+        },
+        "attacked": {
+          "Label": "Attaqué en vol"
+        },
+        "collision": {
+          "Label": "Collision en vol"
+        },
+        "softFall": {
+          "Label": "Eviter les dégâts de chute"
+        },
+        "turn180": {
+          "Label": "Virer à 180°"
+        },
+        "fly45": {
+          "Label": "Voler vers le haut selon un angle de plus de 45º"
+        },
+        "turn45": {
+          "Label": "Virer à plus de 45º"
+        },
+        "hover": {
+          "Label": "Vol stationnaire"
+        }
+      },
+      "hea": {
+        "poison": {
+          "Label": "Soigner un empoisonnement"
+        },
+        "firstAid": {
+          "Label": "Premiers secours"
+        },
+        "longTerm": {
+          "Label": "Soins suivis"
+        },
+        "spikes": {
+          "Label": "Soigner une blessure de chausse-trappes de croissance d'épines ou de pierres acérées"
+        },
+        "deadly": {
+          "Label": "Soigner des blessures mortelles"
+        },
+        "disease": {
+          "Label": "Soigner une maladie"
+        }
+      },
+      "kge": {
+        "region": {
+          "Label": "Connaître les caractéristiques géographiques d’une région"
+        },
+        "ethnicity": {
+          "Label": "Reconnaître l’ethnie ou l’accent d’une créature"
+        },
+        "nearest": {
+          "Label": "Connaître l’emplacement du lieu d’habitation ou du site important le plus proche d’un endroit donné"
+        }
+      },
+      "kno": {
+        "rulers": {
+          "Label": "Connaître les dirigeants actuels et leurs blasons"
+        },
+        "etiquette": {
+          "Label": "Connaître les règles de l’étiquette"
+        },
+        "succession": {
+          "Label": "Connaître les prétendants au trône"
+        }
+      },
+      "knowledge": {
+        "answerTough": {
+          "Label": "Répondre à une question difficile"
+        },
+        "answerEasy": {
+          "Label": "Répondre à une question facile"
+        },
+        "answerBasic": {
+          "Label": "Répondre à une question basique"
+        },
+        "identifyMonster": {
+          "Label": "Identifier un monstre"
+        },
+        "library": {
+          "Label": "Utiliser une bibliothèque"
+        }
+      },
+      "rid": {
+        "spurMount": {
+          "Label": "Éperonner sa monture"
+        },
+        "kneeGuiding": {
+          "Label": "Guider sa monture avec les genoux"
+        },
+        "staySaddle": {
+          "Label": "Rester en selle"
+        },
+        "attack": {
+          "Label": "Combattre sur une monture entraînée pour le combat"
+        },
+        "cover": {
+          "Label": "Utiliser sa monture pour s’abriter"
+        },
+        "softFall": {
+          "Label": "Amortir sa chute"
+        },
+        "leap": {
+          "Label": "Sauter un obstacle"
+        },
+        "battleControl": {
+          "Label": "Contrôler sa monture au combat"
+        },
+        "fastMount": {
+          "Label": "Monter en selle ou descendre de selle rapidement"
+        }
+      },
+      "kar": {
+        "spellMaterial": {
+          "Label": "Identifier un sort lancé en utilisant une composante matérielle"
+        },
+        "identifyAura": {
+          "Label": "Identifier les auras magiques avec un sort de détection de la magie"
+        },
+        "identifySpell": {
+          "Label": "Identifier un effet de sort déjà actif"
+        },
+        "material": {
+          "Label": "Reconnaître des matériaux créés par magie"
+        },
+        "identifyTargeted": {
+          "Label": "Identifier un sort ayant pris le personnage pour cible"
+        }
+      },
+      "ken": {
+        "hazard": {
+          "Label": "Reconnaître une construction dangereuse"
+        },
+        "style": {
+          "Label": "Déterminer le style ou l’âge d’un édifice"
+        },
+        "weakness": {
+          "Label": "Déterminer les points faibles d’un édifice"
+        }
+      },
+      "sen": {
+        "discernMessage": {
+          "Label": "Intercepter un message secret"
+        },
+        "hunch": {
+          "Label": "Pressentiment"
+        },
+        "senseEnchantment": {
+          "Label": "Perception d’enchantement"
+        }
+      },
+      "lin": {
+        "createForgery": {
+          "Label": "Créer un faux"
+        },
+        "decipher": {
+          "Label": "Décrypter un message"
+        },
+        "detectForgery": {
+          "Label": "Détecter un faux"
+        }
+      },
+      "slt": {
+        "steal": {
+          "Label": "Dérober un petit objet à une personne"
+        },
+        "palmObject": {
+          "Label": "Se saisir discrètement d’un objet de la taille d’une pièce de monnaie"
+        },
+        "hideObject": {
+          "Label": "Cacher sur sa personne un objet de taille réduite"
+        },
+        "entertain": {
+          "Label": "Distraire une audience"
+        }
+      },
+      "klo": {
+        "localKnowledge": {
+          "Label": "Connaître les lois, les dirigeants et les endroits populaires de la région"
+        },
+        "commonRumor": {
+          "Label": "Connaître une rumeur assez répandue ou une tradition locale"
+        },
+        "secret": {
+          "Label": "Connaître une organisation secrète, ses dirigeants et savoir comment les rencontrer"
+        }
+      },
+      "pro": {
+        "answerBasic": {
+          "Label": "Répondre à une question basique"
+        },
+        "earnIncome": {
+          "Label": "Gagner de l'argent"
+        },
+        "answerComplex": {
+          "Label": "Répondre à une question complexe"
+        }
+      },
+      "spl": {
+        "identifyProperties": {
+          "Label": "Identifier les propriétés d’un objet magique en utilisant le sort de détection de la magie"
+        },
+        "identifySpell": {
+          "Label": "Identifier un sort lorsqu’il est lancé"
+        },
+        "learnSpell": {
+          "Label": "Apprendre un sort à partir d’un grimoire ou d’un parchemin"
+        },
+        "prepareBorrowed": {
+          "Label": "Préparer un sort à partir d’un grimoire emprunté"
+        },
+        "decipherScroll": {
+          "Label": "Déchiffrer un parchemin"
+        },
+        "craft": {
+          "Label": "Fabriquer un objet magique"
+        }
+      },
+      "han": {
+        "command": {
+          "Label": "Ordre"
+        },
+        "push": {
+          "Label": "Pousser"
+        },
+        "teachTrick": {
+          "Label": "Enseigner un tour"
+        },
+        "train": {
+          "Label": "Enseigner une fonction"
+        },
+        "rearWild": {
+          "Label": "Élever un animal sauvage"
+        }
+      },
+      "int": {
+        "force": {
+          "Label": "Forcer à se montrer amical"
+        },
+        "demoralize": {
+          "Label": "Démoraliser"
+        }
+      },
+      "kdu": {
+        "hazard": {
+          "Label": "Identifier un danger souterrain"
+        },
+        "material": {
+          "Label": "Identifier un minerai, une roche ou un métal"
+        },
+        "slope": {
+          "Label": "Déterminer l’inclinaison d’une pente"
+        },
+        "depth": {
+          "Label": "Déterminer la profondeur à laquelle le personnage se trouve (sous terre)"
+        }
+      },
+      "khi": {
+        "date": {
+          "Label": "Connaître un événement récent ou un événement historique important"
+        }
+      },
+      "kna": {
+        "hazard": {
+          "Label": "Identifier un danger naturel"
+        }
+      },
+      "kpl": {
+        "identifyCurrent": {
+          "Label": "Reconnaître le plan sur lequel le personnage se trouve"
+        },
+        "creatureOrigin": {
+          "Label": "Identifier l’origine d’une créature provenant d’un autre plan"
+        }
+      },
+      "per": {
+        "search": {
+          "Label": "Rechercher"
+        },
+        "tastePotion": {
+          "Label": "Identifier les effets d’une potion en la goûtant"
+        }
+      },
+      "prf": {
+        "earnIncome": {
+          "Label": "Gagner de l'argent"
+        }
+      },
+      "ste": {
+        "sniping": {
+          "Label": "Tir embusqué"
+        },
+        "diversion": {
+          "Label": "Créer une diversion pour se cacher"
+        }
+      },
+      "sur": {
+        "subsist": {
+          "Label": "Survie en milieu sauvage"
+        },
+        "wayfind": {
+          "Label": "Éviter de se perdre"
+        },
+        "avoidHazard": {
+          "Label": "Éviter les dangers naturels"
+        },
+        "predictWeather": {
+          "Label": "Prédire les conditions climatiques"
+        },
+        "resistWeather": {
+          "Label": "Obtenir un bonus aux jets de Vigueur contre les rigueurs du climat"
+        },
+        "track": {
+          "Label": "Pistage"
+        }
+      },
+      "umd": {
+        "activateBlindly": {
+          "Label": "Activer un objet par chance"
+        },
+        "decipherSpell": {
+          "Label": "Déchiffrer un sort écrit"
+        },
+        "useScroll": {
+          "Label": "Utiliser un parchemin"
+        },
+        "useTrigger": {
+          "Label": "Utiliser un objet à potentiel magique"
+        },
+        "emulateClass": {
+          "Label": "Simuler une aptitude de classe"
+        },
+        "emulateAbility": {
+          "Label": "Simuler une valeur de caractéristique"
+        },
+        "emulateRace": {
+          "Label": "Simuler une race"
+        },
+        "emulateAlignment": {
+          "Label": "Simuler un alignement"
+        }
+      }
+    },
+    "NaturalVision": "Vision Naturelle",
+    "ActionUsage": "Activation",
+    "ArmorBonus": "Bonus d'Armure",
+    "SpecialPlural": "Spéciaux",
+    "WeightMult": "Multiplicateur de Poids",
+    "MaxDexBonusShort": "Bonus Max à la Dex",
+    "ActorType": "Type d'Acteur",
+    "RangeMinFormat": "{distance} {units} min.",
+    "StartingAttack": "Attaque Initiale",
+    "ActivationTime": "Temps d'Activation",
+    "TemplateCountFormula": "Formule de Quantité",
+    "TemplateCountFormulaHint": "Définit le nombre de modèles à créer.",
+    "OtherSource": "Obtenu d'une autre source.",
+    "CompendiumEntry": "Entrée de Compendium",
+    "ChargeSourceHint": "Un objet lié fournissant des charges à cet objet. Si une source est présente, elle gère tout ce qui concerne les utilisations de cet objet, sauf la formule de coût par charge.",
+    "ResourceTooltip": "Sélectionner l'objet de ressource parent",
+    "ResourcePlaceholder": "Identifiant / Étiquette de la Ressource",
+    "NoSummary": "Aucun sommaire.",
+    "RangeIncrement": "Facteur de Portée",
+    "RangePenalty": "Malus de Portée",
+    "Inherited": "Héréditaire"
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
@@ -3343,6 +4115,7 @@
     }
   },
   "EFFECT": {
-    "StatusSwim": "Nager"
+    "StatusSwim": "Nager",
+    "StatusClimb": "En Escalade"
   }
 }
