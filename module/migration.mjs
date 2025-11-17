@@ -2555,6 +2555,11 @@ export async function autoMigrate() {
     return;
   }
 
+  if (import.meta.env.DEV) {
+    console.debug("PF1 | Auto-migrate disabled for development builds.");
+    return;
+  }
+
   // Inform users who aren't running migration
   const activeGM = game.users.activeGM;
   if (activeGM && !activeGM.isSelf) {
