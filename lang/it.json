@@ -1180,7 +1180,12 @@
       "Implant": {
         "Name": "Impiantato",
         "Info": "Chiamato quando l'elemento è stato impiantato o non impiantato. Ha la variabile booleana extra <code>implanted</code>."
-      }
+      },
+      "Errors": {
+        "InvalidCategory": "Categoria non valida"
+      },
+      "Category": "Categoria",
+      "SelectCategory": "Seleziona Categoria"
     },
     "Help": {
       "Label": "Documentazione",
@@ -1306,7 +1311,8 @@
       "exhausted": "Esausto",
       "fatigued": "Affaticato",
       "fear": "Paura",
-      "curse": "Effetti Maledizione"
+      "curse": "Effetti Maledizione",
+      "burning": "Bruciante"
     },
     "AbilityPenalty": "Penalità Abilità",
     "ActionTypes": {
@@ -2602,7 +2608,8 @@
         "Spell": "Incantesimo",
         "Timed": "A Tempo",
         "Touch": "Contatto",
-        "Visual": "Visivo"
+        "Visual": "Visivo",
+        "Manual": "Manuale"
       },
       "Types": {
         "Magic": "Magica",
@@ -3350,7 +3357,23 @@
     },
     "Check": "Prova {type}",
     "NonHumanoid": "Non Umanoide",
-    "GrantedProtectionsWeaknesses": "Protezioni e debolezze concesse"
+    "GrantedProtectionsWeaknesses": "Protezioni e debolezze concesse",
+    "CombatManeuvers": {
+      "drag": "Trascinare",
+      "disarm": "Disarmo",
+      "grapple": "Afferrare",
+      "overrun": "Oltrepassare",
+      "reposition": "Riposizionare",
+      "steal": "Rubare",
+      "sunder": "Spaccare",
+      "trip": "Sgambetto"
+    },
+    "Speed": {
+      "mphShort": "mph",
+      "kmh": "Chilometri orari",
+      "kmhShort": "km/h",
+      "mph": "Miglia orarie"
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
