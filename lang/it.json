@@ -1024,7 +1024,9 @@
         "OwnedActors": "Posseduto",
         "UnownedActors": "Altro",
         "NoUnownedActors": "Non hai il permesso di vedere alcun attore.",
-        "MinimumPermissionLevel": "Il livello minimo di autorizzazione richiesto è Limitato."
+        "MinimumPermissionLevel": "Il livello minimo di autorizzazione richiesto è Limitato.",
+        "PlayerActors": "Personaggi Giocanti",
+        "InSceneActors": "In Scena"
       },
       "GetNumber": {
         "Title": "Inserire il numero",
@@ -1057,6 +1059,11 @@
         "DualHeal": "Doppia cura",
         "DualHealHint": "Cura sia la salute normale che quella non letale.",
         "AsWounds": "Come Ferite"
+      },
+      "MaterialSelector": {
+        "TitleOverride": "Sostituzioni Materiale: {item} ({action})",
+        "Label": "Selettore Materiale",
+        "Title": "Materiali: {item}"
       }
     },
     "Bright": "Intensa",
@@ -1647,7 +1654,11 @@
       "miShort": "mi",
       "m": "Metri",
       "km": "Chilometri",
-      "kmShort": "km"
+      "kmShort": "km",
+      "in": "Pollici",
+      "inShort": "in",
+      "cm": "Centimetri",
+      "cmShort": "cm"
     },
     "Containers": {
       "Contents": {
@@ -2378,7 +2389,8 @@
       "Total": "Totale: {value}",
       "Contents": "Contenuto: {value}",
       "Base": "Base: {value}",
-      "Stack": "Pila: {value}"
+      "Stack": "Pila: {value}",
+      "PerItem": "Per oggetto: {value}"
     },
     "Precision": "Precisione",
     "Tiebreaker": "Spareggio",
@@ -3203,9 +3215,11 @@
     },
     "EnrichedText": {
       "Health": {
-        "Heal": "Cura {value} {NL}",
-        "Damage": "Danno {value} {NL}",
-        "NL": "NL"
+        "Heal": "Cura {value} {mod}",
+        "Damage": "Danno {value} {mod}",
+        "NL": "NL",
+        "Wounds": "(Ferite)",
+        "Format": "{value} {mod}"
       },
       "Add": "Aggiungi {value}",
       "Remove": "Rimuovi {value}",
@@ -3334,7 +3348,9 @@
         }
       }
     },
-    "Check": "Prova {type}"
+    "Check": "Prova {type}",
+    "NonHumanoid": "Non Umanoide",
+    "GrantedProtectionsWeaknesses": "Protezioni e debolezze concesse"
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
