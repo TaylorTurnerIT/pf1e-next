@@ -174,7 +174,11 @@
         "None": {
           "Label": "Keine",
           "Desc": "Du bekommst nichts, entweder weil deine Klasse keine Boni erhält oder du keinen Bonus gewählt hast."
-        }
+        },
+        "hp": "Du erhältst einen einzelnen Trefferpunkt.",
+        "skill": "Du erhältst einen einzelnen Fertigkeitspunkt.",
+        "alt": "Du erhältst etwas Spezifisches für deine Klassen- und Volkskombination.",
+        "none": "Du erhältst nichts, entweder weil diese Klasse keinen FCB haben kann oder weil du keinen Bonus gewählt hast."
       },
       "AbilityScore": {
         "Label": "Attributswert",
@@ -206,7 +210,7 @@
         },
         "AbilityScore": {
           "Header": "Attributswerterhöhung",
-          "Gain": "{abl}: +{value}"
+          "Gain": "{abl}: {value}"
         },
         "Extra": {
           "Header": "Extra",
@@ -509,7 +513,22 @@
       "Implant": {
         "Name": "Implantation",
         "Info": "Wird aufgerufen, wenn ein Gegenstand implantiert oder entfernt wird. hat die zusätzliche boolische Variable <code>implanted</code>."
-      }
+      },
+      "Category": "Kategorie",
+      "Title": "Skriptaufrufe",
+      "Label": "Skriptaufruf",
+      "MacroOrigin": "Ursprungsmakro",
+      "MacroHint": "Du bearbeitest ein verknüpftes Makro. Nur die obigen Werte verändern die objektspezifischen Informationen. Das Bearbeiten des Codes unten verändert die ursprüngliche Makro.",
+      "Errors": {
+        "NoMacroEdit": "Dir fehlen die Berechtigungen, um den Code des verknüpften Makros zu bearbeiten, oder es befindet sich in einem gesperrten Kompendium.",
+        "InvalidCategory": "Falsche Kategorie",
+        "InvalidJS": "Ungültiges JavaScript"
+      },
+      "Delete": {
+        "Confirm": "Bist du sicher, dass du diesen Skriptaufruf von {item} löschen möchtest?",
+        "Title": "Lösche Skriptaufruf: {script}"
+      },
+      "SelectCategory": "Kategorie Auswählen"
     },
     "Abundant": "Reichlich",
     "AbundantDesc": "Entferne nie diese Munition nach Benutzung.",
@@ -1039,6 +1058,11 @@
         "ID": "ID",
         "Message": "Nachricht",
         "UUID": "UUID"
+      },
+      "Compendium": {
+        "Progress": "Kompendium wird migriert: <b>{pack}</b> [{count} Dokument(e)]",
+        "Server": "Serverseitige Migration wird aufgerufen: <b>{pack}</b> \\[{count} Dokument(e)]",
+        "Fetching": "Kompendiuminhalt wird abgerufen: <b>{pack}</b> \\[{count} Dokument(e)]"
       }
     },
     "Application": {
@@ -1154,7 +1178,9 @@
         "Title": "Akteurenauswahl",
         "MinimumPermissionLevel": "Beschränkte Rechte werden mindestens benötigt.",
         "You": "Du",
-        "Owner": "Eigentümer"
+        "Owner": "Eigentümer",
+        "PlayerActors": "Spielercharakter",
+        "InSceneActors": "In Szene"
       },
       "ChangeEditor": {
         "Operator": {
@@ -1265,8 +1291,8 @@
             "PCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Spielercharakteren.",
             "PC": "Verletzungsstufen für SCs (Spielercharaktere)",
             "NPCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Nicht-Spieler-Charakteren.",
-            "Label": "Wundschwellen",
-            "Hint": "Verwende das optionale Regelwerk „Wundschwellen“ für diesen Akteurstyp."
+            "Label": "Verletzungsstufen",
+            "Hint": "Verwende das optionale Regelwerk „Verletzungsstufen“ für diesen Akteurstyp."
           },
           "TabBase": "Basis",
           "TabVariant": "Optionale Regeln",
@@ -1326,7 +1352,16 @@
           "DisableHint": "Deaktiviert Funktionen zur Erfahrungsverfolgung im System, wie z. B. Erfahrungsbalken, Stufenaufstiegs-Erkennung, XP-Schwellenwerte usw.",
           "Distributor": "Öffne EP Verteiler",
           "DistributorHint": "Öffnet den EP Verteiler am Ende des Kampfes, es sei den Shift wird gedrückt wenn der Kampf beendet wird"
-        }
+        },
+        "Sources": {
+          "Button": "Quellen konfigurieren",
+          "Hint": "Standardquellenfilterung für den Kompendiumbrowser konfigurieren.",
+          "Reset": "Änderungen speichern, um das Zurücksetzen zu bestätigen.",
+          "ToggleAll": "Alle umschalten",
+          "ToggleHint": "Ohne Standardfilter sind alle Quellen standardmäßig erlaubt.",
+          "Title": "Quellkonfiguration"
+        },
+        "ResetConfirm": "{title} auf Standardwerte zurücksetzen, zum Bestätigen speichern."
       },
       "DocumentSelector": {
         "Title": "Dokumentauswahl",
@@ -1340,6 +1375,11 @@
         "ApplyHeal": "Heilung auf {targets} Ziel(e) angewendet.",
         "AsWounds": "Als Wunden",
         "DualHeal": "Duale Heilung"
+      },
+      "MaterialSelector": {
+        "Title": "Materialien: {item}",
+        "TitleOverride": "Materialüberschreibungen: {item} ({action})",
+        "Label": "Materialauswahl"
       }
     },
     "Dialog": {
@@ -1351,6 +1391,10 @@
       "VehicleSave": {
         "Message": "Wähle die Art des Rettungswurfs, der durchgeführt werden soll.",
         "Title": "Wähle den Rettungswurf-Typ aus"
+      },
+      "DuplicateLink": {
+        "Title": "Link duplizieren",
+        "Confirm": "Bist du sicher, dass du einen doppelten Link einfügen möchtest?"
       }
     },
     "Info": {
@@ -1541,7 +1585,8 @@
         "Touch": "Berührung",
         "Visual": "Visuell",
         "ElectricEyes": "Sensorauge",
-        "Genetic": "Genetischer Sensor"
+        "Genetic": "Genetischer Sensor",
+        "Manual": "Manuell"
       },
       "Types": {
         "Magic": "Magie",
@@ -2203,7 +2248,10 @@
         "sp": "{value} SM",
         "cp": "{value} KM"
       },
-      "Label": "Geld"
+      "Label": "Geld",
+      "Convert": {
+        "NoChange": "Die Umwandlung führte zu keiner Änderung der Währungen."
+      }
     },
     "NoDescription": "Keine Beschreibung.",
     "SpellResistanceAbbr": "ZR",
@@ -2560,9 +2608,11 @@
         "NoActors": "Kein valider Akteur gefunden."
       },
       "Health": {
-        "Heal": "Heile {value} {NL}",
-        "Damage": "Schaden {value} {NL}",
-        "NL": "NT"
+        "Heal": "Heile {value} {mod}",
+        "Damage": "Schaden {value} {mod}",
+        "NL": "NT",
+        "Wounds": "(Wunden)",
+        "Format": "{value} {mod}"
       },
       "AsCard": "Chatkarte erstellen",
       "Direct": "Direkt anwenden",
@@ -2572,7 +2622,8 @@
       "Stack": "Stapel: {value}",
       "Contents": "Inhalt: {value}",
       "Total": "Gesamt: {value}",
-      "Base": "Basis: {value}"
+      "Base": "Basis: {value}",
+      "PerItem": "Pro Gegenstand: {value}"
     },
     "WeaponGroup": {
       "axes": "Äxte",
@@ -2617,7 +2668,7 @@
       "stunned": "Betäubt",
       "nauseated": "Übelkeit",
       "dazed": "Benommen",
-      "sleep": "Schlaf",
+      "sleep": "Schlafend",
       "cowering": "Kauernd",
       "squeezing": "Durchzwängen",
       "deathEffects": "Todeseffekte",
@@ -2634,7 +2685,11 @@
       "dying": "Sterbend",
       "stable": "Stabilisiert",
       "unconscious": "Bewusstlos",
-      "moraleEffects": "Moral Effekt"
+      "moraleEffects": "Moral Effekt",
+      "curse": "Flucheffekte",
+      "burning": "Brennend",
+      "charm": "Bezauberungseffekte",
+      "compulsion": "Zwangseffekte"
     },
     "Alignments": {
       "c": "Chaotisch",
@@ -2677,7 +2732,11 @@
       "mShort": "m",
       "km": "Kilometer",
       "kmShort": "km",
-      "ft": "Fuß"
+      "ft": "Fuß",
+      "in": "Zoll",
+      "inShort": "in",
+      "cm": "Zentimeter",
+      "cmShort": "cm"
     },
     "Sense": {
       "blindsight": "Blindsicht",
@@ -2689,7 +2748,9 @@
       "blindsense": "Blindgespür",
       "scent": "Geruchssinn",
       "trueseeing": "Wahrer Blick",
-      "lifesense": "Lebensgespür"
+      "lifesense": "Lebensgespür",
+      "thoughtsense": "Gedankengespür",
+      "vision": "Sicht"
     },
     "BuffTarSpellEffect": "Zaubereffekt",
     "Language": {
@@ -2821,7 +2882,7 @@
       "Flurry": "Schlaghagel (Grundregelwerk)",
       "UnFlurry": "Schlaghagel (Alternativregeln)",
       "FlurryFlavor": "Schlaghagel",
-      "FlurryAttack": "Schlaghagel #[0}"
+      "FlurryAttack": "Schlaghagel #{0}"
     },
     "Standard": "Standard",
     "Manual": "Manuell",
@@ -2981,7 +3042,10 @@
       "LinkOwnerMismatch": "Kann keine Verknüpfung mit Gegenstand eines anderen Besitzers erstellen.",
       "NoMultiLink": "Kann den selben Gegenstand nicht mehrfach verknüpfen.",
       "NoConditionalTargetOptions": "Keine bedingten Zieloptionen verfügbar.",
-      "NoActorSelected": "Kein(e) Akteur(e) für die Aktion ausgewählt."
+      "NoActorSelected": "Kein(e) Akteur(e) für die Aktion ausgewählt.",
+      "SameSourceCopy": "Kopieren aus gleicher Quelle nicht erlaubt.",
+      "SortIntoItself": "Kann sich nicht selbst zuordnen.",
+      "InvalidSort": "Kann Sortierposition nicht bestimmen."
     },
     "NaturalArmor": "Natürliche Rüstung",
     "ModifierOnly": "Nur Modifikator",
@@ -3350,7 +3414,7 @@
         },
         "AbilityScoresSection": {
           "Title": "Attributswerte",
-          "Content": "Der Attributswert <em>Gesamt</em> ist bearbeitbar, ebenso wie <em>Schaden</em>, <em>Entzug</em> und <em>Malus</em>.<br>Die <em>Modifikatoren</em>, <em>RK-Malus <small>(Rüstungsmalus)</small></em> und <em>ZMF <small>(Zauberpatzerchance)</small></em> werden automatisch berechnet."
+          "Content": "Der Attributswert-<em>Gesamt</em> ist bearbeitbar, aber er ändert den Basiswert. <em>Schaden</em>, <em>Entzug</em> und <em>Malus</em> können hier ebenfalls angepasst werden."
         },
         "TraitsSection": {
           "Title": "Merkmale",
@@ -3536,6 +3600,67 @@
         }
       },
       "Label": "Golarischer Kalender"
+    },
+    "NonHumanoid": "Nicht-Humanoide",
+    "SpellCastingEmbeddedClass": "Zauberwirken wird im Zauber-Tab konfiguriert, nachdem eine Klasse einem Charakter hinzugefügt wurde. Dies betrifft nur die Ersteinrichtung, wenn die Klasse dem Charakter hinzugefügt wird.",
+    "AlwaysUsable": "Immer einsetzbar",
+    "AC": {
+      "Armor": {
+        "Short": "Rüstung"
+      },
+      "Shield": {
+        "Short": "Schild"
+      },
+      "Natural": {
+        "Short": "Natürlich"
+      }
+    },
+    "Speed": {
+      "kmh": "Kilometer pro Stunde",
+      "mph": "Meilen pro Stunde",
+      "kmhShort": "km/h",
+      "mphShort": "mph"
+    },
+    "GrantedTraits": "Verliehene Merkmale",
+    "CombatManeuvers": {
+      "bullRush": "Ansturm",
+      "dirtyTrick": "Schmutziger Trick",
+      "disarm": "Entwaffnen",
+      "drag": "Zerren",
+      "grapple": "Ringkampf",
+      "overrun": "Überrennen",
+      "reposition": "Versetzen",
+      "steal": "Entreissen",
+      "sunder": "Gegenstand Zerschmettern",
+      "trip": "Zu Fall bringen"
+    },
+    "CombatManeuver": "Kampfmanöver",
+    "NaturalVision": "Natürliche Sicht",
+    "SkillKnowledgeAll": "Wissen",
+    "SkillActions": {
+      "acr": {
+        "catchFall": {
+          "Label": "Sturz / zu Fall bringen vermeiden"
+        },
+        "passThreatened": {
+          "Label": "Bewegung durch ein bedrohtes Feld"
+        },
+        "passThrough": {
+          "Label": "Bewegung durch ein von einem Feind besetztes Feld"
+        },
+        "longJump": {
+          "Label": "Weitsprung"
+        },
+        "highJump": {
+          "Label": "Hochsprung"
+        },
+        "roughTerrain": {
+          "Label": "Bewegung in unwegsamen Gelände"
+        },
+        "deliberateFall": {
+          "Label": "Absichtlicher Sturz"
+        }
+      }
     }
   },
   "TOKEN": {
