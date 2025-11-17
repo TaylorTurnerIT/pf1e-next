@@ -2359,8 +2359,8 @@
       },
       "Weapon": {
         "LabelPlural": "Formations aux Armes",
-        "simple": "Armes Courantes",
-        "martial": "Armes de Guerre",
+        "simple": "Armes courantes",
+        "martial": "Armes de guerre",
         "firearm": "Armes à Feu",
         "siege": "Armes de Siège",
         "heavy": "Armes Lourdes"
@@ -3138,7 +3138,7 @@
     "AddNonMultInstance": "Ajouter une instance non multiplicative",
     "NoOverride": "Pas de Substitution",
     "Finish": "Terminer",
-    "Quickbar": "Bar d'accès rapide",
+    "Quickbar": "Barre d'accès rapide",
     "QuickbarHint": "Afficher dans le HUD du token et dans les actions rapides.",
     "QuickCombat": "Onglet de Combat",
     "QuickCombatHint": "Inclure également cet objet dans l'onglet de combat.",
