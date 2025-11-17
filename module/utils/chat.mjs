@@ -182,11 +182,11 @@ export function alterAmmoRecovery(cm, html) {
     const atkData = recoveryData[attackIndex];
     if (!atkData) continue;
 
-    for (const ammoEl of html.querySelectorAll(".chat-attack .ammo[data-ammo-id]")) {
+    for (const ammoEl of atkEl.querySelectorAll(".ammo[data-ammo-id]")) {
       const ammoId = ammoEl.dataset.ammoId;
       const ammoData = atkData[ammoId];
       if (!ammoData) continue;
-      const { recovered } = atkData;
+      const { recovered } = ammoData;
       if (recovered === undefined) continue;
       // TODO: Disable button & track proper quantities
       // TODO: Mark partial recovery
