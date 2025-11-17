@@ -32,7 +32,7 @@
         },
         "AbilityScore": {
           "Header": "Aumento de puntuación de habilidad",
-          "Gain": "{abl}: +{value}"
+          "Gain": "{abl}: {value}"
         }
       },
       "Summary": {
@@ -80,7 +80,11 @@
         "None": {
           "Label": "Ninguno",
           "Desc": "No obtendrás ninguna bonificación de clase favorita para este nivel."
-        }
+        },
+        "hp": "Obtienes un único punto de golpe.",
+        "skill": "Obtienes un único rango de habilidad para gastar donde quieras.",
+        "alt": "Obtienes algo específico para tu combinación de clase y raza.",
+        "none": "No obtienes nada porque esta clase no puede tener Bonif. Clase Fav. o porque no has elegido ninguna bonificación."
       },
       "AbilityScore": {
         "PointsLeft": "Puntos restantes: {value}",
@@ -181,6 +185,9 @@
         "gp": "{value} po",
         "sp": "{value} pp",
         "cp": "{value} pc"
+      },
+      "Convert": {
+        "NoChange": "La conversión no ha supuesto ningún cambio en las divisas."
       }
     },
     "BuffTarAC": "CA",
@@ -361,6 +368,26 @@
       "Implant": {
         "Name": "Implante",
         "Info": "Se llama cuando el objeto se implanta o quita. Tiene la variable extra <code>implanted</code>."
+      },
+      "Category": "Categoría",
+      "SelectCategory": "Selecciona categoría",
+      "Title": "Llamadas de Script",
+      "Label": "Llamada de Script",
+      "Delete": {
+        "Title": "Borrar llamada de Script: {script}",
+        "Confirm": "¿Estás seguro de que quieres eliminar esta llamada de script de {item}?"
+      },
+      "Errors": {
+        "InvalidJS": "JavaScript inválido",
+        "NoMacroEdit": "Careces de permisos para editar el código de la macro vinculada, o está en compendio bloqueado.",
+        "InvalidCategory": "Categoría inválida"
+      },
+      "MacroOrigin": "Macro de origen",
+      "MacroHint": "Estás editando el macro vinculada. Sólo los valores de arriba alteran la información específica del elemento. Editar el código de abajo edita el macro original.",
+      "Control": {
+        "Create": "Crear una llamada de Script",
+        "Delete": "Borrar una llamada de Script",
+        "Edit": "Editar una llamada de Script"
       }
     },
     "AddClass": "Agregar Clase",
@@ -388,7 +415,7 @@
     "Changes": "Cambios",
     "ClassAbilities": "Habilidades de Clase",
     "Conditionals": "Modificadores Condicionales",
-    "ConImm": "Inmunidades a Estados",
+    "ConImm": "Inmunidades a Estados y Efectos",
     "ConRes": "Resistencias a Estados",
     "Critical": "Crítico",
     "CriticalConfirmation": "Confirmación del Crítico",
@@ -540,7 +567,20 @@
     "TypePlural": "Tipos",
     "SpellTypesExample": "Ej. Ácido, Maligno",
     "SpellEffectExample": "Ej. Un globo de ácido",
-    "Area": "Área",
+    "Area": {
+      "Label": "Área",
+      "Expansion": {
+        "burst": "Explosión",
+        "emanation": "Emanación",
+        "spread": "Expansión"
+      },
+      "Origin": {
+        "Label": "Origen",
+        "self": "De ti",
+        "intersection": "Intersección de casillas",
+        "center": "Centro de la casilla"
+      }
+    },
     "Melee": "Cuerpo a Cuerpo",
     "MeleeWeapon": "Arma Cuerpo a Cuerpo",
     "MeleeSpell": "Conjuro Cuerpo a Cuerpo",
@@ -633,7 +673,33 @@
     "ElementalSchool": "Escuela Elemental",
     "Bloodline": "Linaje",
     "ConcentrationCheck": "Prueba de Concentración",
-    "Concentration": "Concentración",
+    "Concentration": {
+      "Label": "Concentración",
+      "Check": {
+        "Label": "Prueba de concentración",
+        "damage": {
+          "Label": "Herido/a"
+        },
+        "spell": {
+          "Label": "Afectado por un conjuro"
+        },
+        "grappled": {
+          "Label": "Apresado/a o sujeto/a"
+        },
+        "motion": {
+          "Label": "Movimiento intenso"
+        },
+        "weather": {
+          "Label": "Clima violento"
+        },
+        "defensive": {
+          "Label": "Lanzar a la defensiva"
+        },
+        "entangled": {
+          "Label": "Enmarañado/a"
+        }
+      }
+    },
     "ConcentrationBonusFormula": "Fórmula de Bonus a la Concentración",
     "ConcentrationNotes": "Notas de Concentración",
     "SpellLevelOffset": "Niveles de Conjuro Adicionales",
@@ -707,13 +773,16 @@
         "Abbr": "Cor"
       },
       "cold": {
-        "Label": "Frío"
+        "Label": "Frío",
+        "Abbr": "Frío"
       },
       "fire": {
-        "Label": "Fuego"
+        "Label": "Fuego",
+        "Abbr": "F"
       },
       "electricity": {
-        "Label": "Electricidad"
+        "Label": "Electricidad",
+        "Abbr": "Elect."
       },
       "sonic": {
         "Label": "Sónico"
@@ -968,7 +1037,7 @@
         "Modules": "Módulos",
         "System": "Sistema",
         "Actors": "Actores",
-        "Items": "Objetos",
+        "Items": "Directorio de objetos",
         "Scenes": "Escenas",
         "Packs": "Compendios",
         "Chat": "Mensajes de chat"
@@ -977,6 +1046,19 @@
         "ID": "ID",
         "UUID": "UUID",
         "Message": "Mensaje"
+      },
+      "Compendium": {
+        "Progress": "Migrando compendio: <b>{pack}</b> [{count} documento(s)]",
+        "Server": "Llamando a la migración del lado del servidor: <b>{pack}</b> [{count} documento(s)]",
+        "Fetching": "Obtención del contenido del compendio: <b>{pack}</b> [{count} documento(s)]"
+      },
+      "Scene": {
+        "Tokens": "Migrando escena: <b>{scene}</b> [{count} fichas (tokens)]"
+      },
+      "InProgressGM": "La migración del sistema PF1 está siendo realizada por el DJ. Por favor, espere a que termine.",
+      "Unsupported": "¡NO se admite la migración desde PF1 {version}!",
+      "Mitigation": {
+        "InProgress": "Por favor, espere. Consolidando datos para prevenir su corrupción..."
       }
     },
     "Application": {
@@ -1018,7 +1100,11 @@
         "Bypassed": "anulado por",
         "Resisted": "Contra",
         "CombinationType": "Operador",
-        "ERTitle": "Selección de resistencia de energía"
+        "ERTitle": "Selección de resistencia de energía",
+        "ResistancePlaceholder": "Introducir entrada de resistencia",
+        "ResistanceHint": "Tipos de daño individuales que no se ven afectados por esta reducción",
+        "NoResistanceEntries": "Sin entradas de resistencia.",
+        "ResistanceCustom": "Tipo personalizado"
       },
       "TraitSelector": {
         "CustomHint": "Puede separar entradas distintas con punto y coma (;). Pulsar Backspace dos veces cuando la caja de texto esté vacía borra la última entrada.",
@@ -1125,7 +1211,9 @@
         "NoUnownedActors": "No tienes permiso para ver ninguno de estos actores.",
         "MinimumPermissionLevel": "El permiso mínimo requerido es Limitado.",
         "Owner": "Propietario/a",
-        "You": "Tú"
+        "You": "Tú",
+        "PlayerActors": "Personajes jugador",
+        "InSceneActors": "En la escena"
       },
       "Changelog": {
         "Title": "Registro de cambios",
@@ -1133,7 +1221,10 @@
         "OpenInBrowser": "Abrir en el navegador",
         "Latest": "Últimos cambios",
         "Major": "Mayor",
-        "Legacy": "Heredado (Legacy)"
+        "Legacy": "Heredado (Legacy)",
+        "Version": "Versión {version}",
+        "Progress": "Descarga y análisis del registro de cambios; {received} de {total} kB",
+        "Loading": "Cargando..."
       },
       "Settings": {
         "Performance": {
@@ -1233,7 +1324,16 @@
           "Hint": "Modifica los módulos para los que el sistema añade funciones especiales."
         },
         "Player": "Jugador",
-        "World": "Mundo"
+        "World": "Mundo",
+        "Sources": {
+          "Title": "Configuración de fuentes",
+          "Button": "Configurar fuentes",
+          "Hint": "Configura el filtrado de fuentes por defecto para el CompendiumBrowser.",
+          "Reset": "Guardar los cambios y confirmar la restauración.",
+          "ToggleAll": "Alternar todo",
+          "ToggleHint": "Sin filtros por defecto, todas las fuentes están permitidas por defecto."
+        },
+        "ResetConfirm": "Restablecer {title} a los valores por defecto, guardar para confirmar."
       },
       "Damage": {
         "Instances": "Instancias",
@@ -1250,9 +1350,9 @@
           "Label": "Vigila",
           "PerShift": "Horas por turno",
           "Length": "Duración de la vigilancia",
-          "NoneHint": "Nadie vigila.",
+          "NoneHint": "Nadie monta guardia.",
           "Solo": "Solo",
-          "SoloHint": "Una persona sola vigila.",
+          "SoloHint": "Una sola persona monta guardia a la vez.",
           "Duo": "Dúo",
           "DuoHint": "Dos personas vigilan simultáneamente.<br>Requiere al menos 4 personas."
         },
@@ -1263,6 +1363,60 @@
       "DocumentSelector": {
         "Title": "Selector de documentos",
         "None": "Ninguno"
+      },
+      "MaterialSelector": {
+        "Label": "Selector de material",
+        "Title": "Materiales: {item}",
+        "TitleOverride": "Sobreescritura de material: {item} ({action})"
+      },
+      "ActionUse": {
+        "PlacingTemplateXOfY": "Colocando plantilla {current} de {total}. Mantén pulsada la tecla Mayús y haz clic para finalizar la colocación.",
+        "TemplatePlacementCountIsZeroOrNegative": "El recuento de colocación de plantillas es cero o negativo. La acción se ha cancelado.",
+        "TemplatePlacementAborted": "Colocación de plantilla abortada. La acción se ha cancelado.",
+        "NoAmmo": "Ninguna",
+        "SetAllAmmo": "Todos los ataques configurados para usar {ammo}",
+        "SetDefaultAmmo": "Munición por defecto establecida en {ammo} para {item}",
+        "ClearDefaultAmmo": "Munición por defecto eliminada de {item}"
+      },
+      "MacroWizard": {
+        "Name": {
+          "cl": "Tirar nivel de lanzador ({book})",
+          "concentration": "Tirar concentración ({book})",
+          "bab": "Tirar At. Base",
+          "save": "Tirar salvación de {type}",
+          "initiative": "Tirar iniciativa",
+          "ability": "Tirar {ability}",
+          "meleeAttack": "Tirar ataque cuerpo a cuerpo",
+          "rangedAttack": "Tirar ataque a distancia",
+          "use": "Usar {name}",
+          "card": "Mostrar tarjeta de {name}",
+          "sheet": "Abrir ficha de {name}",
+          "toggle": "Conmutar {name}",
+          "skill": "Tirar {skill}",
+          "defenses": "Mostrar defensas",
+          "cmb": "Tirar bonificador de maniobras de combate"
+        },
+        "Options": {
+          "SkipDialog": "Saltar diálogo",
+          "AnyActor": "Genérico (cualquier actor)",
+          "SelectedTokens": "Todos los seleccionados"
+        },
+        "Title": "Asistente de macros",
+        "ActionName": "{item} ({action})",
+        "Type": {
+          "use": "Usar",
+          "card": "Mostrar tarjeta",
+          "sheet": "Abrir ficha",
+          "roll": "Tirar",
+          "toggle": "Conmutar"
+        }
+      },
+      "CreateConsumable": {
+        "WandChargesHint": "Cargas restantes. Para varitas solo.",
+        "PotionHint": "50 × (Nivel de conjuro, mín .5) × NL + Coste material",
+        "WandHint": "750 × (Nivel conj., mín .5) × NL + (Coste material × Usos)",
+        "ScrollHint": "25 × (Nivel conj., mín .5) × NL + Coste material",
+        "ScribeHint": "(Nivel conj.² × 10), mín .5"
       }
     },
     "Info": {
@@ -1378,6 +1532,10 @@
       "VehicleSave": {
         "Title": "Seleccione el tipo de salvación",
         "Message": "Seleccione el tipo de salvación que desea realizar."
+      },
+      "DuplicateLink": {
+        "Title": "Enlace duplicado",
+        "Confirm": "¿Estás seguro de que quieres incluir un enlace duplicado?"
       }
     },
     "Identifier": "Identificador",
@@ -1399,7 +1557,7 @@
     "UsesAmmo": "Usa munución",
     "BaseTypes": {
       "Label": "Tipos de equipamiento base",
-      "Description": "Para las características que funcionan en un tipo específico, como la Soltura con un arma o la competencia específica con un arma (como la competencia con armas exóticas), o cuando el nombre del artículo se desvía de su base.<p>Por ejemplo, la Espada del destino tiene el tipo base de Daga."
+      "Description": "<p>Para las características que funcionan en un tipo específico, como la Soltura con un arma o la competencia específica con un arma (como la competencia con armas exóticas), o cuando el nombre del artículo se desvía de su base.<p>Por ejemplo, la Espada del destino tiene el tipo base de Daga."
     },
     "WeaponGroups": "Grupos de Armas",
     "SplitItem": "Artículo dividido",
@@ -1451,7 +1609,24 @@
       "ShowPack": "Mostrar en navegadores de compendio",
       "ClearFilters": "Restaurar filtros",
       "ReloadPacks": "Recargar comp.",
-      "ActiveFilters": "Filtros activos<br><br>Click para limpiar"
+      "ActiveFilters": "Filtros activos<br><br>Click para limpiar",
+      "PackType": {
+        "world": "Contenido del mundo",
+        "system": "Contenido del sistema",
+        "module": "Contenido del módulo: {moduleName}"
+      },
+      "NoResults": "No se han encontrado resultados.",
+      "SearchRelevance": "Relevancia de la búsqueda",
+      "SortDirection": {
+        "asc": "Ascendente",
+        "desc": "Descendente",
+        "relevance": "Relevancia"
+      },
+      "IncludeWorld": "Incluir contenido del mundo",
+      "DisplayStyle": {
+        "grid": "Vista de cuadrícula",
+        "list": "Vista de lista"
+      }
     },
     "CompendiumBrowserTitle": "Navegadores de Compendio: {type}",
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
@@ -1493,7 +1668,10 @@
     "Psychic": "Psiquico",
     "AbundantDesc": "Nunca elimines esta munición cuando la usas.",
     "AddEntry": "Añadir entrada",
-    "Resizing": "Cambiar el tamaño",
+    "Resizing": {
+      "Label": "Redimensionar",
+      "Hint": "El objeto cambia de tamaño para adaptarse al tamaño de la criatura."
+    },
     "Tiebreaker": "Desempate",
     "SpellBookPrimary": "Primario",
     "RollInitiativeMacroName": "{actor}: Tira iniciativa",
@@ -1545,7 +1723,7 @@
           "Time": "Tiempo de rearme",
           "Type": "Tipo de rearme"
         },
-        "Bypass": "Omitir tipo",
+        "Bypass": "Tipo de desactivación",
         "Trigger": {
           "Period": "Periodo de disparador",
           "Range": "Rango de disparador",
@@ -1556,7 +1734,7 @@
         "Technology": "¿Es una trampa tecnológica?"
       },
       "Labels": {
-        "Bypass": "Omitir",
+        "Bypass": "Desactivación",
         "DisableDeviceDC": "CD de Inutilizar mecanismo",
         "EffectsDetails": "Efectos",
         "PerceptionDC": "CD de Percepción",
@@ -1573,12 +1751,12 @@
         "Repair": "Reparar"
       },
       "Triggers": {
-        "Location": "Localización",
+        "Location": "Posición",
         "Proximity": "Proximidad",
         "Sound": "Sonido",
         "Spell": "Conjuro",
-        "Timed": "Cronometrada",
-        "Touch": "Toque",
+        "Timed": "Temporal",
+        "Touch": "Contacto",
         "Visual": "Visual",
         "ElectricEyes": "Ojos eléctricos",
         "Genetic": "Genética",
@@ -1663,7 +1841,7 @@
     "WoundLevel": {
       "healthy": "Saludable",
       "grazed": "Golpeado",
-      "wounded": "Herido",
+      "wounded": "Estado herido",
       "critical": "Crítico"
     },
     "ModifierOnly": "Solo en el modificador",
@@ -1742,7 +1920,10 @@
       "stable": "Estable",
       "unconscious": "Inconsciente",
       "moraleEffects": "Efectos de moral",
-      "curse": "Efectos de maldición"
+      "curse": "Efectos de maldición",
+      "burning": "Ardiendo",
+      "charm": "Efectos de hechizar",
+      "compulsion": "Efectos de compulsión"
     },
     "ActionTypes": {
       "mwak": "Ataque con Arma Cuerpo a Cuerpo",
@@ -1803,13 +1984,17 @@
       "m": "Metros",
       "mShort": "m",
       "km": "Kilómetros",
-      "kmShort": "km"
+      "kmShort": "km",
+      "in": "Pulgadas",
+      "inShort": "en",
+      "cm": "Centímetros",
+      "cmShort": "cm"
     },
     "Containers": {
       "Contents": {
         "Label": "Contenido",
         "Weight": "Peso",
-        "Value": "Valor",
+        "Value": "Valor del contenido",
         "SellValue": "Valor de venta del contenido",
         "Take": "Sacar del contenedor"
       },
@@ -2085,7 +2270,9 @@
       "seeInvis": "Ver lo invisible",
       "seeInDark": "Ver en la oscuridad",
       "scent": "Olfato",
-      "lifesense": "Sentido de la vida"
+      "lifesense": "Sentido de la vida",
+      "vision": "Visión",
+      "thoughtsense": "Sentido del pensamiento"
     },
     "BuffTarReach": "Alcance natural",
     "BuffTarNaturalAttack": "Tiradas de ataques naturales",
@@ -2266,6 +2453,76 @@
       "action": {
         "Single": "Acción",
         "Plural": "Acciones"
+      },
+      "Label": "Activación",
+      "Types": {
+        "passive": {
+          "Single": "Pasiva",
+          "Plural": "Pasivas"
+        },
+        "free": {
+          "Single": "Gratuita",
+          "Plural": "Acciones gratuitas"
+        },
+        "swift": {
+          "Single": "Rápida",
+          "Plural": "Acciones rápidas"
+        },
+        "immediate": {
+          "Single": "Inmediata",
+          "Plural": "Acciones inmediatas"
+        },
+        "move": {
+          "Single": "Movimiento",
+          "Plural": "Acciones de movimiento"
+        },
+        "standard": {
+          "Single": "Estándar",
+          "Plural": "Acciones estándar"
+        },
+        "fullRound": {
+          "Single": "Asalto completo",
+          "Plural": "Acciones de asalto completo"
+        },
+        "attack": {
+          "Single": "Ataque",
+          "Plural": "Acciones de ataque"
+        },
+        "round": {
+          "Single": "Asalto",
+          "Plural": "Asaltos"
+        },
+        "minute": {
+          "Single": "Minuto",
+          "Plural": "Minutos"
+        },
+        "hour": {
+          "Single": "Hora",
+          "Plural": "Horas"
+        },
+        "special": {
+          "Single": "Especial",
+          "Plural": "Especiales"
+        },
+        "nonaction": {
+          "Single": "Sin acción"
+        },
+        "aoo": {
+          "Single": "Ataque de oportunidad",
+          "Plural": "Ataques de oportunidad"
+        },
+        "reaction": {
+          "Single": "Reacción",
+          "Plural": "Reacciones"
+        },
+        "action": {
+          "Single": "Acción",
+          "Plural": "Acciones"
+        },
+        "act": {
+          "Single": "Acción",
+          "Plural": "Acciones"
+        }
       }
     },
     "SpellSchools": {
@@ -2297,6 +2554,22 @@
         "hp": "Puntos de golpe",
         "skill": "Rangos de habilidad",
         "alt": "Alternativos"
+      },
+      "Label": {
+        "one": "Bonificación de clase favorita",
+        "many": "Bonificaciones de clase favorita"
+      },
+      "hp": {
+        "one": "Punto de Golpe",
+        "many": "Puntos de Golpe"
+      },
+      "skill": {
+        "one": "Habilidad",
+        "many": "Habilidades"
+      },
+      "alt": {
+        "one": "Alternativo",
+        "many": "Alternativos"
       }
     },
     "InventoryEquipment": "Equipamiento",
@@ -2345,7 +2618,8 @@
       "DisallowedActionType": "El actor \"{name}\" no puede realizar este tipo de acción.",
       "NoDefenseCard": "Error al intentar mostrar la tarjeta de defensas. ¿Puede ser que el actor no tenga soporte?",
       "NoSave": "Error al realizar una tirada de salvación. ¿Puede ser que el actor no tenga soporte para esta?",
-      "UUIDNotFound": "UUID \"{uuid}\" no resolvió nada relevante."
+      "UUIDNotFound": "UUID \"{uuid}\" no resolvió nada relevante.",
+      "InvalidTextDrop": "No hay contenido válido en los datos de envío."
     },
     "Warning": {
       "NoSizeDie": "No se pudo determinar el dado del tamaño apropiado para {formula}, estandarizando la tirada a {fallback}",
@@ -2359,7 +2633,7 @@
       "NoActionInItem": "El item \"{item}\" no posee la acción \"{action}\"",
       "InvalidUUID": "UUID Invalido \"{uuid}\"",
       "CannotCreateChargeLink": "No se pudo hacer que {target} heredara las Cargas de {source} porque {target} ya está compartiendo sus cargas.",
-      "CannotCreateChargeLink2": "No se pudo hacer que {target} heredara Cargas de {source} porque {target} ya está heredand de {deeptarget}",
+      "CannotCreateChargeLink2": "No se pudo hacer que {target} heredara Cargas de {source} porque {source} ya está heredando de {deeptarget}",
       "NoCombatantFound": "No se encontró un combatiente",
       "FormulaMustBeDeterministic": "La fórmula debe ser determinista (sin dados ni ningún elemento aleatorio).",
       "InvalidInput": "Valor inválido",
@@ -2371,9 +2645,13 @@
       "LinkOnlyCompendium": "No se pueden vincular objetos fuera de los compendios.",
       "NoMultiLink": "No se puede vincular el mismo artículo varias veces.",
       "FormulaMustBeSimple": "La fórmula debe ser simple (sin variables, tiradas de dados u otros elementos no matemáticos).",
-      "NoConditionalTargetOptions": "No hay opciones de objetivo condicional disponibles."
+      "NoConditionalTargetOptions": "No hay opciones de objetivo condicional disponibles.",
+      "SortIntoItself": "No se puede ordenar dentro de sí mismo.",
+      "InvalidSort": "No se puede determinar la posición de orden.",
+      "SameSourceCopy": "No se permite copiar desde la misma fuente.",
+      "CannotSelfLink": "No puedes enlazar un elemento a sí mismo."
     },
-    "Footnotes": "Notas",
+    "Footnotes": "Notas a pie de página",
     "FootnotesHint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
     "EffectNotesHint": "Notas que se reflejan en cada instacia, por ejemplo: en cada ataque individual hablando de los efectos de este.",
     "SkillJournalHint": "Arrastra y suelta los diarios o las páginas del diario aquí para enlazarlos.",
@@ -2445,7 +2723,12 @@
       "vudrani": "Vudrano",
       "yaddithian": "Yaddithiano",
       "ib": "Ib",
-      "kuru": "Kuru"
+      "kuru": "Kuru",
+      "elderthing": "Antiguo",
+      "grioth": "Grioth",
+      "migo": "Mi-Go",
+      "shae": "Shae",
+      "yithian": "Yithiano"
     },
     "CreatureTypes": {
       "aberration": "Aberración",
@@ -2679,7 +2962,8 @@
       "Base": "Base: {value}",
       "Stack": "Pila: {value}",
       "Contents": "Contenido: {value}",
-      "Total": "Total: {value}"
+      "Total": "Total: {value}",
+      "PerItem": "Por objeto: {value}"
     },
     "Splash": "Dispersión",
     "SpellResistanceAbbr": "RC",
@@ -2712,7 +2996,11 @@
         "OverrideHint": "ej: 2d20kl"
       },
       "Bonus": "Bonificador a la tirada",
-      "BonusHint": "ej: 1d6[Inspiración] + 2[Auxilio divino] + 1"
+      "BonusHint": "ej: 1d6[Inspiración] + 2[Auxilio divino] + 1",
+      "Action": {
+        "Label": "Acción",
+        "Plain": "Plana"
+      }
     },
     "AbilityBonus": "Bonificador de característica",
     "MaxAbilityHint": "El bonificador de característica máximo permitido. El límite se aplica antes que el multiplicador. Sin límite es indefinido.",
@@ -2801,7 +3089,12 @@
         "PublisherHint": "ej: Paizo"
       },
       "Errors": {
-        "DuplicateID": "Una fuente con el mismo ID ya existe."
+        "DuplicateID": "Una fuente con el mismo ID ya existe.",
+        "InvalidFormat": "Formato inválido",
+        "InvalidSource": "ID de fuente no encontrado en el Registry."
+      },
+      "Warnings": {
+        "UnorderedPages": "Las páginas están desordenadas."
       }
     },
     "EnrichedText": {
@@ -2826,7 +3119,9 @@
       "Health": {
         "Heal": "Sanar {value} {NL}",
         "Damage": "Daño {value} {NL}",
-        "NL": "NL"
+        "NL": "NL",
+        "Format": "{value} {mod}",
+        "Wounds": "(Heridas)"
       },
       "Direct": "Aplicar directamente",
       "AsCard": "Generar tarjeta de chat",
@@ -2839,7 +3134,9 @@
         "Self": "Personal",
         "Blind": "Oculta"
       },
-      "FocusReference": "Desplazarse al mensaje referenciado"
+      "FocusReference": "Desplazarse al mensaje referenciado",
+      "SummaryReplacement": "Mostrar solo el resumen en el chat",
+      "SummaryReplacementHint": "Mostrar solo un resumen en el chat cuando se utiliza la acción, en lugar de la descripción completa."
     },
     "SETTINGS": {
       "DiagonalRule": {
@@ -2906,8 +3203,8 @@
       "HideTokenConditionsH": "Si deberían ocultarse los íconos de Buff del Token",
       "CoreEffectsN": "Estados de la ficha (token) por defecto",
       "CoreEffectsH": "Muestra solo los Estados de PF1 en las fichas (tokens) (Desactivado) o los íconos base de Foundry también (Activado)",
-      "UnchainedActionEconomyN": "Economía de Acciones de Unchained",
-      "UnchainedActionEconomyH": "Si deseas usar las reglas de Economía de Acciones de Unchained.",
+      "UnchainedActionEconomyN": "Economía de acciones revisada",
+      "UnchainedActionEconomyH": "Si deseas usar las reglas de Economía de acciones de revisada de Pathfinder Unchained.",
       "Cybertech": "Cibertecnología",
       "CybertechHint": "Habilita funciones de cibertecnología incluso sin cibertecnología instalada, como la visualización de la capacidad de implantación.",
       "CriticalConfirm": "Tiradas de confirmación de crítico",
@@ -2936,13 +3233,16 @@
         "ObscureSaveDCs": "Ocultar CDs",
         "ObscureSaveDCsHint": "Oculte los valores de CD de los mensajes de chat de los jugadores.",
         "AutoCollapse": "Contraer mensajes de Objetos",
-        "AutoCollapseHint": "Contraer automáticamente las descripciones de los mensajes de Objetos en el Chat",
+        "AutoCollapseHint": "Contraer automáticamente las descripciones de los mensajes de Objetos en el Chat.",
         "HideButtons": "Ocultar botones en los mensajes del Chat",
         "HideButtonsHint": "Oculta los botones en los mensajes del chat, como los de las Tiradas de Ataque.",
         "NoTargets": "Desactivar ataques a objetivos",
         "NoTargetsHint": "Evita que los actores marcados como objetivos aparezcan en los mensajes del chat.",
         "ClearTargets": "Borrar objetivos después del ataque",
-        "ClearTargetsHint": "Elimina todos los objetivos después de la tirada de ataque."
+        "ClearTargetsHint": "Elimina todos los objetivos después de la tirada de ataque.",
+        "AutoCollapseExpanded": "Mantener todo",
+        "AutoCollapseCompacted": "Mantener cabecera",
+        "AutoCollapseCollapsed": "Contraer todo"
       },
       "TokenTooltip": {
         "Label": "Tooltip del Token",
@@ -3244,7 +3544,7 @@
     "Template": {
       "Inherited": "Heredada",
       "Simple": "Simple",
-      "UsableWithSummons": "Se puede utilizar con convocaciones",
+      "UsableWithSummons": "Permitida con invocaciones",
       "Acquired": "Adquirida"
     },
     "Tours": {
@@ -3349,7 +3649,7 @@
         },
         "ItemsDetails": {
           "Title": "Detalles y opciones del artículo",
-          "Content": "Puede pasar el ratón por encima de cada uno de los iconos de la cabecera del grupo (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-quill-ink'></i>, ...) para obtener más información sobre su significado."
+          "Content": "Puede pasar el ratón por encima de cada uno de los iconos de la cabecera del grupo (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-magnifying-glass'></i>, ...) para obtener más información sobre su significado."
         },
         "FeaturesTab": {
           "Title": "Pestaña de dotes y habilidades de clase",
@@ -3523,11 +3823,548 @@
           "Name": "Kuthona"
         }
       }
+    },
+    "NonHumanoid": {
+      "Label": "No humanoide",
+      "Hint": "Las armaduras y escudos para criaturas no humanoides tienen costes diferentes."
+    },
+    "GrantedProtectionsWeaknesses": "Protecciones y debilidades concedidas",
+    "AC": {
+      "Armor": {
+        "Short": "Armadura"
+      },
+      "Shield": {
+        "Short": "Escudo"
+      },
+      "Natural": {
+        "Short": "Natural"
+      }
+    },
+    "SpellCastingEmbeddedClass": "El lanzamiento de conjuros se configura en la pestaña Conjuros cuando ya se ha añadido la clase a un personaje. Esto solo cubre la configuración inicial cuando se añade la clase a un personaje.",
+    "AlwaysUsable": "Siempre usable",
+    "Speed": {
+      "mph": "Millas por hora",
+      "mphShort": "mph",
+      "kmh": "Kilómetros por hora",
+      "kmhShort": "km/h"
+    },
+    "GrantedTraits": "Rasgos otorgados",
+    "CombatManeuvers": {
+      "dirtyTrick": "Truco sucio",
+      "disarm": "Desarme",
+      "drag": "Arrastre",
+      "grapple": "Presa",
+      "overrun": "Arrollar",
+      "reposition": "Reposicionar",
+      "bullRush": "Embestida",
+      "trip": "Derribo",
+      "steal": "Sustraer",
+      "sunder": "Romper"
+    },
+    "CombatManeuver": "Maniobra de combate",
+    "TemplateCountFormula": "Fórmula de conteo",
+    "TemplateCountFormulaHint": "Define cuántas plantillas se deben crear.",
+    "SkillKnowledgeAll": "Saberes",
+    "SkillActions": {
+      "acr": {
+        "catchFall": {
+          "Label": "Evitar caer/quedar tumbado"
+        },
+        "passThrough": {
+          "Label": "Moverse a través del espacio de un enemigo"
+        },
+        "longJump": {
+          "Label": "Salto de longitud"
+        },
+        "highJump": {
+          "Label": "Salto de altitud"
+        },
+        "deliberateFall": {
+          "Label": "Caer deliberadamente"
+        },
+        "roughTerrain": {
+          "Label": "Moverse por terreno complicado"
+        },
+        "passThreatened": {
+          "Label": "Moverse a través de una casilla amenzada"
+        }
+      },
+      "apr": {
+        "itemValue": {
+          "Label": "Determinar el valor de un objeto"
+        },
+        "mostValuable": {
+          "Label": "Determinar el objeto más valioso"
+        }
+      },
+      "blf": {
+        "fool": {
+          "Label": "Enredar a alguien"
+        },
+        "feint": {
+          "Label": "Fintar"
+        },
+        "simpleMessage": {
+          "Label": "Transmitir mensaje secreto (simple)"
+        },
+        "complexMessage": {
+          "Label": "Transmitir mensaje secreto (complejo)"
+        }
+      },
+      "clm": {
+        "fabricateHolds": {
+          "Label": "Fabricar asideros y puntos de apoyo"
+        },
+        "catchOther": {
+          "Label": "Frenar caída de personaje"
+        },
+        "catchFall": {
+          "Label": "Frenar caída propia"
+        }
+      },
+      "dip": {
+        "changeAttitude": {
+          "Label": "Cambiar la actitud inicial"
+        },
+        "makeRequest": {
+          "Label": "Hacer petición"
+        },
+        "gatherKnowledge": {
+          "Label": "Reunir información"
+        }
+      },
+      "dev": {
+        "rig": {
+          "Label": "Amañar"
+        }
+      },
+      "dis": {
+        "create": {
+          "Label": "Fabricar disfraz"
+        }
+      },
+      "esc": {
+        "ropes": {
+          "Label": "Cuerdas"
+        },
+        "tightSpace": {
+          "Label": "Pasar por un espacio reducido"
+        },
+        "grappler": {
+          "Label": "Escapar una presa o sujeción"
+        }
+      },
+      "fly": {
+        "slow": {
+          "Label": "Moverse menos de la mitad de la velocidad y seguir en vuelo"
+        },
+        "hover": {
+          "Label": "Flotar"
+        },
+        "turn45": {
+          "Label": "Giro de más de 45º"
+        },
+        "turn180": {
+          "Label": "Giro de 180º"
+        },
+        "fly45": {
+          "Label": "Ascensión en un ángulo mayor de 45º"
+        },
+        "attacked": {
+          "Label": "Atacado mientras vuelas"
+        },
+        "collision": {
+          "Label": "Colisión en vuelo"
+        },
+        "softFall": {
+          "Label": "Evitar daño por caída"
+        }
+      },
+      "han": {
+        "command": {
+          "Label": "Dirigir"
+        },
+        "push": {
+          "Label": "'Empujar'"
+        },
+        "teachTrick": {
+          "Label": "Enseñar un truco"
+        },
+        "train": {
+          "Label": "Entrenar para un propósito general"
+        },
+        "rearWild": {
+          "Label": "Criar un animal salvaje"
+        }
+      },
+      "hea": {
+        "firstAid": {
+          "Label": "Primeros auxilios"
+        },
+        "longTerm": {
+          "Label": "Cuidados prolongados"
+        },
+        "deadly": {
+          "Label": "Tratar heridas mortales"
+        },
+        "poison": {
+          "Label": "Tratar veneno"
+        },
+        "disease": {
+          "Label": "Tratar enfermedad"
+        },
+        "spikes": {
+          "Label": "Tratar heridas de abrojos o espinas"
+        }
+      },
+      "int": {
+        "force": {
+          "Label": "Obligar a actuar de forma amistosa"
+        },
+        "demoralize": {
+          "Label": "Desmoralizar"
+        }
+      },
+      "knowledge": {
+        "answerEasy": {
+          "Label": "Responder una preguntar fácil"
+        },
+        "answerTough": {
+          "Label": "Responder una pregunta complicada"
+        },
+        "identifyMonster": {
+          "Label": "Identificar monstruo"
+        },
+        "library": {
+          "Label": "Usar una biblioteca"
+        },
+        "answerBasic": {
+          "Label": "Responder una pregunta básica"
+        }
+      },
+      "kar": {
+        "identifyAura": {
+          "Label": "Identificar un aura"
+        },
+        "identifySpell": {
+          "Label": "Identificar un efecto de conjuro que esté funcionando"
+        },
+        "identifyTargeted": {
+          "Label": "Identificar un conjuro que te tenga como objetivo"
+        },
+        "spellMaterial": {
+          "Label": "Identificar los conjuros lanzados utilizando un componente material"
+        },
+        "material": {
+          "Label": "Identificar materiales fabricados mediante magia"
+        }
+      },
+      "kdu": {
+        "hazard": {
+          "Label": "Identificar peligros subterráneos"
+        },
+        "material": {
+          "Label": "Identificar mineral, piedra, o metal"
+        },
+        "slope": {
+          "Label": "Determinar pendiente"
+        },
+        "depth": {
+          "Label": "Determinar la profundidad bajo tierra"
+        }
+      },
+      "ken": {
+        "hazard": {
+          "Label": "Identificar construcciones en mal estado"
+        },
+        "style": {
+          "Label": "Determinar el estilo o la edad de una estructura"
+        },
+        "weakness": {
+          "Label": "Determinar las debilidades de una estructura"
+        }
+      },
+      "kge": {
+        "region": {
+          "Label": "Reconocer los rasgos del terreno"
+        },
+        "nearest": {
+          "Label": "Saber dónde está la comunidad más cercana o un lugar de interés"
+        },
+        "ethnicity": {
+          "Label": "Identificar la raza o el acento de una criatura"
+        }
+      },
+      "klo": {
+        "localKnowledge": {
+          "Label": "Conocer leyes locales, dirigentes, y sitios populares"
+        },
+        "commonRumor": {
+          "Label": "Conocer un rumor común o una tradición local"
+        },
+        "secret": {
+          "Label": "Conocer organizaciones, dirigentes, y lugares ocultos"
+        }
+      },
+      "kna": {
+        "hazard": {
+          "Label": "Identificar peligro natural"
+        }
+      },
+      "kno": {
+        "rulers": {
+          "Label": "Conocer dirigentes actuales y sus símbolos"
+        },
+        "succession": {
+          "Label": "Conocer la línea sucesoria"
+        },
+        "etiquette": {
+          "Label": "Estar al corriente de la etiqueta adecuada"
+        }
+      },
+      "kpl": {
+        "identifyCurrent": {
+          "Label": "Reconocer el Plano en el que se está"
+        },
+        "creatureOrigin": {
+          "Label": "Identificar el origen planario de una criatura"
+        }
+      },
+      "lin": {
+        "decipher": {
+          "Label": "Descifrar un mensaje"
+        },
+        "detectForgery": {
+          "Label": "Detectar una falsificación"
+        },
+        "createForgery": {
+          "Label": "Crear una falsificación"
+        }
+      },
+      "per": {
+        "search": {
+          "Label": "Buscar"
+        },
+        "tastePotion": {
+          "Label": "Identificar una poción a través del gusto"
+        }
+      },
+      "prf": {
+        "earnIncome": {
+          "Label": "Ganar dinero"
+        }
+      },
+      "pro": {
+        "earnIncome": {
+          "Label": "Ganar dinero"
+        },
+        "answerBasic": {
+          "Label": "Responder una pregunta básica"
+        },
+        "answerComplex": {
+          "Label": "Responder una pregunta compleja"
+        }
+      },
+      "rid": {
+        "kneeGuiding": {
+          "Label": "Guiar con las rodillas"
+        },
+        "staySaddle": {
+          "Label": "Mantenerse en la silla"
+        },
+        "attack": {
+          "Label": "Luchar desde una montura entrenada en combate"
+        },
+        "cover": {
+          "Label": "Cubrirse"
+        },
+        "softFall": {
+          "Label": "Caer en blando"
+        },
+        "leap": {
+          "Label": "Saltar"
+        },
+        "spurMount": {
+          "Label": "Espolear la montura"
+        },
+        "battleControl": {
+          "Label": "Controlar la montura en batalla"
+        },
+        "fastMount": {
+          "Label": "Montar o desmontar rápidamente"
+        }
+      },
+      "sen": {
+        "hunch": {
+          "Label": "Intuir"
+        },
+        "senseEnchantment": {
+          "Label": "Notar encantamiento"
+        },
+        "discernMessage": {
+          "Label": "Discernir mensaje secreto"
+        }
+      },
+      "slt": {
+        "palmObject": {
+          "Label": "Escamotear objeto del tamaño de una moneda"
+        },
+        "steal": {
+          "Label": "Quitarle a una persona un objeto pequeño"
+        },
+        "entertain": {
+          "Label": "Entretener a una audiencia"
+        },
+        "hideObject": {
+          "Label": "Ocultar en tu cuerpo un pequeño objeto"
+        }
+      },
+      "spl": {
+        "identifySpell": {
+          "Label": "Identificar un conjuro siendo lanzado"
+        },
+        "learnSpell": {
+          "Label": "Aprender un conjuro"
+        },
+        "prepareBorrowed": {
+          "Label": "Preparar un conjuro de un libro de conjuros prestado"
+        },
+        "decipherScroll": {
+          "Label": "Descifrar un pergamino"
+        },
+        "craft": {
+          "Label": "Crear un objeto mágico"
+        },
+        "identifyProperties": {
+          "Label": "Identificar las propiedades de un objeto mágico"
+        }
+      },
+      "ste": {
+        "sniping": {
+          "Label": "Francotirador"
+        },
+        "diversion": {
+          "Label": "Crear una distracción para ocultarse"
+        }
+      },
+      "sur": {
+        "subsist": {
+          "Label": "Desenvolverse en las tierras salvajes"
+        },
+        "avoidHazard": {
+          "Label": "Evitar peligros naturales"
+        },
+        "predictWeather": {
+          "Label": "Predecir el tiempo"
+        },
+        "track": {
+          "Label": "Seguir rastros"
+        },
+        "wayfind": {
+          "Label": "Evitar perderse"
+        },
+        "resistWeather": {
+          "Label": "Obtener un bonificador a las salvaciones de Fortaleza contra clima severo"
+        }
+      },
+      "umd": {
+        "activateBlindly": {
+          "Label": "Activar a ciegas"
+        },
+        "useScroll": {
+          "Label": "Utilizar un pergamino"
+        },
+        "useTrigger": {
+          "Label": "Usar un objeto desencadenante de conjuros"
+        },
+        "emulateClass": {
+          "Label": "Emular un rasgo de clase"
+        },
+        "emulateAbility": {
+          "Label": "Emular una puntuación de característica"
+        },
+        "emulateRace": {
+          "Label": "Emular una raza"
+        },
+        "emulateAlignment": {
+          "Label": "Emular un alineamiento"
+        },
+        "decipherSpell": {
+          "Label": "Descifrar un conjuro escrito"
+        }
+      },
+      "khi": {
+        "date": {
+          "Label": "Determinar la fecha aproximada de un acontecimiento específico"
+        }
+      }
+    },
+    "ActorType": "Tipo de actor",
+    "StartingAttack": "Ataque de inicio",
+    "NaturalVision": "Visión natural",
+    "ActivationTime": "Tiempo de activación",
+    "CompendiumEntry": "Entrada de compendio",
+    "SpecialPlural": "Especiales",
+    "ArmorBonus": "Bonificador de armadura",
+    "MaxDexBonusShort": "Bonificador por Des. Máx.",
+    "ActionUsage": "Activación",
+    "OtherSource": "Obtenido de otra fuente.",
+    "WeightMult": "Multiplicador de peso",
+    "RangeMinFormat": "{distance} {units} min.",
+    "ChargeSourceHint": "Un elemento vinculado que proporciona cargas a este elemento. Si está presente, la fuente gestionará todo lo relacionado con los usos de este elemento, excepto la fórmula del coste de la carga.",
+    "ResourceTooltip": "Seleccionar elemento de recurso principal",
+    "ResourcePlaceholder": "Identificador/Etiqueta del recurso",
+    "AbilityActions": {
+      "str": {
+        "breakDoor": {
+          "Label": "Echar abajo una puerta"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Ahogamiento"
+        },
+        "forcedMarch": {
+          "Label": "Marcha forzada"
+        },
+        "stabilize": {
+          "Label": "Estabilizar"
+        },
+        "starvation": {
+          "Label": "Inanición"
+        },
+        "suffocation": {
+          "Label": "Asfixia"
+        },
+        "run": {
+          "Label": "Correr"
+        },
+        "thirst": {
+          "Label": "Sed"
+        }
+      }
+    },
+    "NoSummary": "Sin resumen.",
+    "RangeIncrement": "Incremento de alcance",
+    "RangePenalty": "Penalizador de incremento",
+    "Inherited": "Heredado/a",
+    "Spellbooks": {
+      "primary": "Primario",
+      "secondary": "Secundario",
+      "tertiary": "Terciario",
+      "spelllike": "Aptitudes sortílegas"
     }
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
-    "VisionLowLightMultiplier": "Multiplicador de V. en la Penumbra"
+    "VisionLowLightMultiplier": "Multiplicador de V. en la Penumbra",
+    "MOVEMENT": {
+      "ACTIONS": {
+        "forced": {
+          "label": "Forzado"
+        }
+      }
+    }
   },
   "TYPES": {
     "Actor": {
@@ -3554,6 +4391,7 @@
     }
   },
   "EFFECT": {
-    "StatusSwim": "Nadando"
+    "StatusSwim": "Nadando",
+    "StatusClimb": "Trepando"
   }
 }
