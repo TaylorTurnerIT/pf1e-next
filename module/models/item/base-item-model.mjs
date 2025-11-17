@@ -391,6 +391,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (foundry.utils.isEmpty(source.material.normal)) delete source.material.normal;
     }
 
+    // Alignments
+    if (source.alignmnents) {
+      for (const [key, value] of Object.entries(source.alignmnents)) {
+        if (value !== true) delete source.alignmnents[key];
+      }
+      if (foundry.utils.isEmpty(source.alignmnents)) delete source.alignmnents;
+    }
+
     if (source.ammo) {
       // Delete undefined data blocking deletion of the empty object
       for (const [key, value] of Object.entries(source.ammo)) {
@@ -436,6 +444,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       this.material.normal ??= {};
       this.material.normal.custom ??= false;
       this.material.addon ??= new Set();
+    }
+    if ("alignments" in this.schema.fields) {
+      this.alignmnents ??= {};
     }
 
     this.changeFlags ??= new Set();

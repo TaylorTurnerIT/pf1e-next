@@ -52,5 +52,9 @@ export function material() {
       },
       { required: false, initial: undefined }
     ),
+    alignments: new fields.TypeDataField(new fields.BooleanField({ required: false, initial: undefined }), {
+      required: false,
+      initial: undefined,
+    }),
   };
 }
