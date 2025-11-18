@@ -10,14 +10,10 @@ export default [
   pf1rules.configs.recommended,
   {
     ignores: [
-      "**/node_modules",
+      "**/node_modules/*",
 
       // Potential Foundry files
-      "foundry.js",
-      "foundry/",
-      "common/",
-      "client/",
-      "client-esm/",
+      "foundry/**/*",
 
       // Built files
       "dist/",

@@ -9,6 +9,8 @@
     "strict": true,
     "skipLibCheck": true,
     "paths": {
+      "@client/*": ["./foundry/client/*"],
+      "@common/*": ["./foundry/common/*"],
       "@root/*": ["./module/*"],
       "@actor/*": ["./module/documents/actor/*"],
       "@item/*": ["./module/documents/item/*"],
@@ -23,6 +25,14 @@
     },
     "types": ["@ethaks/fvtt-quench"]
   },
-  "include": ["**/*.mjs", "**/*.js", "foundry", "**/*.d.ts"],
-  "exclude": ["node_modules", "dist", "foundry/node_modules"]
+  "include": [
+    "pf1.mjs",
+    "module/**/*.mjs",
+    "*.js",
+    "foundry/client/client.mjs",
+    "foundry/client/global.d.mts",
+    "foundry/common/primitives/global.d.mts",
+    "**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", "**/node_modules/*"]
 }
