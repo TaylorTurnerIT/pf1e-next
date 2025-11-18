@@ -370,7 +370,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         if (!source.uses.rechargeFormula) delete source.uses.rechargeFormula;
         if (!source.uses.cost?.length) delete source.uses.cost;
       } else {
-        // Can not clean this instance since spells depend on it
+        // Can not clean this instance too much since spells depend on it
+        if (source.uses.cost?.length === 0) delete source.uses.cost;
       }
 
       if (foundry.utils.isEmpty(source.uses)) delete source.uses;
