@@ -2429,16 +2429,21 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (!source.extraAttacks.label) delete source.extraAttacks.label;
       if (!source.extraAttacks.manual?.length) delete source.extraAttacks.manual;
     }
-    if (source.save && !source.save.type) {
-      // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
-      if (!source.save.description) delete source.save.description;
-      // RAW preserving harmless=true here is pointless if there's no save.
+    if (source.save) {
       if (source.save.harmless === false) delete source.save.harmless;
-      if (source.save.harmless !== true && !source.save.description) delete source.save;
-      else {
+      if (source.save.dc?.length === 0) delete source.save.dc;
+      if (source.save.description?.length === 0) delete source.save.description;
+
+      if (!source.save.type) {
         delete source.save.type;
+        delete source.save.harmless;
         delete source.save.dc;
+
+        // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
+        if (!source.save.description) delete source.save;
       }
+
+      if (foundry.utils.isEmpty(source.save)) delete source.save;
     }
     if (!source.held) delete source.held;
     if (source.duration) {
@@ -2507,6 +2512,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (source.naturalAttack) {
       if (source.naturalAttack.primary === true) delete source.naturalAttack.primary;
       if (source.naturalAttack.secondary) {
+        if (source.naturalAttack.secondary.attackBonus?.length === 0) delete source.naturalAttack.secondary.attackBonus;
         if (source.naturalAttack.secondary.damageMult === 0.5) delete source.naturalAttack.secondary.damageMult;
         if (foundry.utils.isEmpty(source.naturalAttack)) delete source.naturalAttack;
       }
