@@ -1,0 +1,5 @@
+{
+  "message": "Duplicate initiative option was visible for unowned actors.",
+  "type": "Bug Fixes",
+  "issue": "4611"
+}

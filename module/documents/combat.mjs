@@ -20,13 +20,20 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
   return combatant.duplicateWithData({ initiative: (combatant.initiative ?? 0) + offset });
 }
 
+/**
+ * Adds extra options to the combat tracker context menu.
+ *
+ * @param {foundry.applications.sidebar.tabs.CombatTracker} html - The combat tracker application
+ * @param {object[]} entries - The context menu entries.
+ */
 function addCombatTrackerContextOptions(html, entries) {
   entries.push({
     name: "PF1.DuplicateInitiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
-    callback: (li) => {
+    callback: (/** @type {HTMLLIElement} */ li) => {
       duplicateCombatantInitiativeDialog(li.dataset.combatantId);
     },
+    condition: (/** @type {HTMLLIElement} */ li) => game.combat.combatants.get(li.dataset.combatantId)?.isOwner,
   });
 }
 
