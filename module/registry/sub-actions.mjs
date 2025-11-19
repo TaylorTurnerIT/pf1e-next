@@ -133,10 +133,12 @@ export class AbilityChecks extends Registry {
    * Returns all actions for the given ability.
    *
    * @param {string} abilityId - The ability to which these actions are associated.
-   * @returns {AbilityAction[]} The sub-actions associated to the ability.
+   * @returns {Record<string, AbilityAction>} The sub-actions associated to the ability.
    */
   getAbility(abilityId) {
-    return this.filter((/** @type {AbilityAction} */ action) => action.abilityId === abilityId);
+    /** @type {AbilityAction[]} */
+    const ablActions = this.filter((/** @type {AbilityAction} */ action) => action.abilityId === abilityId);
+    return Object.fromEntries(ablActions.map((action) => [action.actionId, action]));
   }
 
   /** @inheritDoc */
@@ -404,10 +406,12 @@ export class SkillActions extends Registry {
    * Get the sub-actions associated to a skill.
    *
    * @param {string} skillId - The skill to which these actions are associated.
-   * @returns {SkillAction[]} The sub-actions associated to the skill.
+   * @returns {Record<string, SkillAction>} The sub-actions associated to the skill or the action if specified.
    */
   getSkill(skillId) {
-    return this.filter((/** @type {SkillAction} */ action) => action.skillId === skillId);
+    /** @type {SkillAction[]} */
+    const sklActions = this.filter((/** @type {SkillAction} */ action) => action.skillId === skillId);
+    return Object.fromEntries(sklActions.map((action) => [action.actionId, action]));
   }
 
   /**

@@ -39,6 +39,10 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20
    */
   dc?: number;
   /**
+   * The sub-actions to show in the dialog (dependant on the context)
+   */
+  actions?: pf1.registry.SubAction[];
+  /**
    * The selected sub-action depending on the context.
    */
   action?: string;
@@ -73,10 +77,6 @@ interface D20RollDialogOptions extends Pick<D20RollConstructorOptions, "bonus" |
    * Speaker data
    */
   speaker?: foundry.data.ChatMessageData["_source"]["speaker"];
-  /**
-   * The sub-actions to show in the dialog (dependant on the context)
-   */
-  actions?: pf1.registry.SubAction[];
 }
 
 interface D20RollContext {

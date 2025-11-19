@@ -357,7 +357,7 @@ export class D20RollPF extends RollPF {
     switch (category) {
       case "skill":
         // Support skills with their layered selection (action specific to a skill)
-        return pf1.registry.skillActions.getSkill(key).find((a) => a.selectId === action);
+        return pf1.registry.skillActions.getSkill(key)[action];
       case "core": {
         const regId = subjectToRegistryKey[category];
         return pf1.registry[regId].get(action);

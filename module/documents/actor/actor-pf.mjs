@@ -2039,7 +2039,7 @@ export class ActorPF extends ActorBasePF {
       skill.fullName = skill.name;
     }
 
-    skill.actions = pf1.registry.skillActions.getSkill(skillId);
+    skill.actions = Object.values(pf1.registry.skillActions.getSkill(skillId));
 
     return skill;
   }
@@ -2748,7 +2748,7 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties },
       properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
-      actions: pf1.registry.abilityChecks.getAbility(abilityId),
+      actions: Object.values(pf1.registry.abilityChecks.getAbility(abilityId)),
       action: options.action,
     };
 
