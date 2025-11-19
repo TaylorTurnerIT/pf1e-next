@@ -2470,6 +2470,13 @@ export async function consolidate(doc) {
  * @param {boolean} [options.force] - Force mitigation pass
  */
 export async function mitigateDataCorruption({ force = false } = {}) {
+  if (import.meta.env.DEV) {
+    if (force !== true) {
+      console.debug("PF1 | Data corruption mitigation must be forced for development builds; ignored.");
+      return;
+    }
+  }
+
   if (force !== true) {
     const { need, from } = check();
     if (!need) {
@@ -2503,6 +2510,10 @@ export async function mitigateDataCorruption({ force = false } = {}) {
   const types = {};
   if (force !== true) {
     for (const [v, docs] of Object.entries(MUST_COMMIT)) {
+      if (import.meta.env.DEV) {
+        // DEV: Ignore future versions
+        if (foundry.utils.isNewerVersion(v, game.system.version)) continue;
+      }
       if (foundry.utils.isNewerVersion(v, previousVersion)) {
         for (const [docName, types] of Object.entries(docs)) {
           types[docName] ??= [];
