@@ -5,12 +5,20 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
   _getWaypointLabelContext(waypoint, state) {
     const context = super._getWaypointLabelContext(waypoint, state);
 
+    if (!context) return;
+
     // Display distance for forced movement
-    if (context && waypoint.action === "forced") {
+    if (waypoint.action === "forced") {
       const dist = waypoint.measurement.backward.distance;
       //context.distance.delta = `${dist}`; // Unused
       context.cost.delta = `${dist}`;
     }
+
+    /*
+    if (waypoint.stage === "planned") {
+      // TODO: Add extra info during planning phase.
+    }
+    */
 
     return context;
   }
@@ -101,14 +109,16 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
     }
 
     const move = this.getMovement(waypoint.action);
+    waypoint.pf1 ??= {};
+    waypoint.pf1.move = move;
     if (!move) return super._getGridHighlightStyle(waypoint, offset);
 
-    if (actualCost == 0) {
-      // TODO: Detect immobility by other means than lacking move speed
-      // Anything that moves without being able to move uses forced movement
-      if (move.speed == 0) return pf1.config.tokenRuler.grid.forced;
-      return pf1.config.tokenRuler.grid.start;
-    }
+    // TODO: Detect immobility by other means than lacking move speed
+    // Anything that moves without being able to move uses forced movement
+    if (move.speed == 0) return pf1.config.tokenRuler.grid.forced;
+
+    // Starting square
+    if (waypoint.measurement.distance == 0) return pf1.config.tokenRuler.grid.start;
 
     const scale = this.token.scene.grid.distance;
     const scaledCost = actualCost / scale;

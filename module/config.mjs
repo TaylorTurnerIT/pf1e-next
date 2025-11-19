@@ -4311,6 +4311,7 @@ export const featCount = true;
 /**
  * Token ruler configuration.
  *
+ * @see {@link pf1.canvas.TokenRulerPF}
  * @experimental
  */
 export const tokenRuler = /** @type {const} */ ({
@@ -4325,6 +4326,15 @@ export const tokenRuler = /** @type {const} */ ({
     run2: { color: 0xbb5500 }, // Run feat
     exceed: { color: 0x990000 }, // Exceeding move limits
   },
+  /**
+   * Factors correspond to movement as follows
+   * - 0 = 5-foot step
+   * - 1 = Move
+   * - 2 = Double Move
+   * - 3 = Triple Move (run in heavy armor/load)
+   * - 4 = Run
+   * - 5 = Run with Run feat
+   */
   movement: {
     default: {
       max: 5,
