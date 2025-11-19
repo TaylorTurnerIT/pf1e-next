@@ -22,6 +22,7 @@ system:
         description: see text
       target:
         value: up to one creature per level, all within 30 ft. of each other
+  clCheck: true
   components:
     somatic: true
     verbal: true

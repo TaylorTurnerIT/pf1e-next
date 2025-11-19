@@ -21,6 +21,7 @@ system:
         units: medium
       target:
         value: one door, box, or chest with an area of up to 10 sq. ft./level
+  clCheck: true
   components:
     verbal: true
   description:

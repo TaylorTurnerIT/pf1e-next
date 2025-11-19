@@ -23,6 +23,7 @@ system:
       save:
         description: Will negates
         harmless: true
+        type: will
       target:
         value: one touched creature, or one touched object of up to 10 lbs./level
   components:

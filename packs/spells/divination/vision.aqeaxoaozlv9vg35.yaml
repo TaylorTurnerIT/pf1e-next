@@ -20,6 +20,7 @@ system:
         units: personal
       target:
         value: you
+  clCheck: true
   components:
     focus: true
     material: true

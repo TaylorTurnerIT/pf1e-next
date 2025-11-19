@@ -25,6 +25,7 @@ system:
         type: will
       target:
         value: creature or object touched
+  clCheck: true
   components:
     somatic: true
     verbal: true

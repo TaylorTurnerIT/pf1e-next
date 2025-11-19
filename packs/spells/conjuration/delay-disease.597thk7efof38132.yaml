@@ -26,6 +26,7 @@ system:
         type: fort
       target:
         value: creature touched
+  clCheck: true
   components:
     divineFocus: 1
     somatic: true

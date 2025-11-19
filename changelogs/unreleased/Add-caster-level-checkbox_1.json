@@ -1,0 +1,5 @@
+{
+  "message": "Added default caster level check on spells that require them.",
+  "type": "Compendium",
+  "issue": "4089"
+}

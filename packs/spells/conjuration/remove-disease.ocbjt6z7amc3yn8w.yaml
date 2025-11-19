@@ -8,7 +8,10 @@ name: Remove Disease
 system:
   actions:
     - _id: pcnxa3fuo9suex9v
-      actionType: heal
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
       activation:
         type: standard
         unchained:
@@ -16,7 +19,10 @@ system:
           type: action
       duration:
         units: inst
+      held: 1h
       name: Use
+      naturalAttack:
+        secondary: {}
       range:
         units: touch
       save:
@@ -25,6 +31,8 @@ system:
         type: fort
       target:
         value: creature touched
+      touch: true
+  clCheck: true
   components:
     somatic: true
     verbal: true

@@ -8,7 +8,10 @@ name: Neutralize Poison, Greater
 system:
   actions:
     - _id: gbg4y22e0p713mid
-      actionType: heal
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
       activation:
         type: standard
         unchained:
@@ -18,7 +21,10 @@ system:
         dismiss: true
         units: spec
         value: instantaneous or 1 hour/level
+      held: 1h
       name: Use
+      naturalAttack:
+        secondary: {}
       range:
         units: touch
       save:
@@ -27,6 +33,7 @@ system:
         type: will
       target:
         value: creature or object of up to 1 cu. ft./level touched
+      touch: true
   components:
     divineFocus: 2
     material: true

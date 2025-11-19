@@ -27,6 +27,7 @@ system:
         value: >-
           up to one creature/3 levels, no two of which can be more than 30 ft.
           apart
+  clCheck: true
   components:
     somatic: true
     verbal: true

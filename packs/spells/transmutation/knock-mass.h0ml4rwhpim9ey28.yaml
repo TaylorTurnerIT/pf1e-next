@@ -22,6 +22,7 @@ system:
         value: >-
           one means of closure/level, no two of which can be more than 30 feet
           apart
+  clCheck: true
   components:
     verbal: true
   description:
