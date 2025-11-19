@@ -2436,11 +2436,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
       if (!source.save.type) {
         delete source.save.type;
-        delete source.save.harmless;
         delete source.save.dc;
-
-        // Preserve description even if there's no save (TODO: Maybe cull it anyway?)
-        if (!source.save.description) delete source.save;
       }
 
       if (foundry.utils.isEmpty(source.save)) delete source.save;
