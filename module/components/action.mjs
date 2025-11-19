@@ -2420,7 +2420,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!source.attackName) delete source.attackName;
     if (!source.attackBonus) delete source.attackBonus;
     if (!source.critConfirmBonus) delete source.critConfirmBonus;
-    if (!source.measureTemplate?.type) delete source.measureTemplate;
+    if (source.measureTemplate) {
+      if (source.measureTemplate.count?.length === 0) delete source.measureTemplate.count;
+      if (!source.measureTemplate?.type) delete source.measureTemplate;
+    }
     if (!source.extraAttacks?.type) delete source.extraAttacks;
 
     if (source.extraAttacks) {
