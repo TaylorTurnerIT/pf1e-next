@@ -16,14 +16,48 @@ system:
       area: 20-ft.-radius burst
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
-      name: Use
+      name: Targeted Dispel
       range:
         units: medium
       target:
         value: one spellcaster, creature, or object
+    - _id: MwYQib6xAM4ycwCU
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: 20-ft.-radius burst
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        count: ''
+        origin:
+          center: false
+          self: false
+        size: '20'
+        type: circle
+      name: Area Dispel
+      range:
+        units: medium
+    - _id: kw4qTXXLmEPSXvHm
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Counterspell
+      notes:
+        effect:
+          - +[[4]] on Caster Level check to dispel
+      range:
+        units: medium
+      target:
+        value: one spellcaster
+  clCheck: true
   components:
     somatic: true
     verbal: true
@@ -103,4 +137,6 @@ system:
     - id: PZO1110
       pages: '272'
   sr: false
+  uses:
+    cost: ''
 type: spell

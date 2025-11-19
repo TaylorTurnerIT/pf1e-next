@@ -16,11 +16,25 @@ system:
       area: one spellcaster, creature, or object
       duration:
         units: inst
-      name: Use
+      name: Targeted Dispel
       range:
         units: medium
       target:
         value: one spellcaster, creature, or object
+    - _id: 6339zJpaVghwUGSa
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Counterspell
+      range:
+        units: medium
+      target:
+        value: one spellcaster, creature, or object
+  clCheck: true
   components:
     somatic: true
     verbal: true
@@ -114,4 +128,6 @@ system:
     - id: PZO1110
       pages: '272'
   sr: false
+  uses:
+    cost: ''
 type: spell
