@@ -222,6 +222,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
               ability: skill.ability,
               rt: skill.rt,
             };
+            if (skill.subskills) skills[key].subskills = {};
           }
           return skills;
         },
@@ -723,6 +724,7 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     this.attributes.hpAbility ??= "con";
     this.attributes.init.ability ??= "dex";
 
+    this._prepareSkills();
     this._prepareBooks();
 
     // Deprecations
@@ -835,6 +837,16 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       abl.checkMode = 0;
       abl.total = 0;
       abl.undrained = 0;
+    }
+  }
+
+  /**
+   * Prepare Skills
+   */
+  _prepareSkills() {
+    for (const [sklId, skl] of Object.entries(this.skills)) {
+      skl.custom = !(sklId in pf1.config.skills);
+      skl.hasSubskills = pf1.config.skills[sklId]?.subskills === true;
     }
   }
 

@@ -24,14 +24,18 @@ export class SkillModel extends SkillData {
 
     return {
       ...super.defineSchema(),
-      subSkills: new fields.TypedObjectField(new fields.EmbeddedDataField(SkillData), {
-        ...optional,
-        validateKey: (key) => {
-          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
-            throw new Error("Skill ID can only have alphanumeric symbols.");
-          }
+      subSkills: new fields.TypedObjectField(
+        new fields.EmbeddedDataField(SkillData),
+        {
+          ...optional,
+          validateKey: (key) => {
+            if (!/^[a-z][a-z0-9]+$/i.test(key)) {
+              throw new Error("Skill ID can only have alphanumeric symbols.");
+            }
+          },
         },
-      }),
+        { ...optional }
+      ),
     };
   }
 }

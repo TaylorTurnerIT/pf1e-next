@@ -992,7 +992,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Count used skill ranks
     for (const skl of Object.values(context.rollData.skills)) {
-      if (skl.subSkills != null) {
+      if (context.useBGSkills && skl.background) {
+        skillRanks.bgUsed += skl.rank;
+      } else {
+        skillRanks.used += skl.rank;
+      }
+
+      if ("subSkills" in skl) {
         for (const subSkl of Object.values(skl.subSkills)) {
           if (context.useBGSkills && skl.background) {
             skillRanks.bgUsed += subSkl.rank;
@@ -1000,10 +1006,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             skillRanks.used += subSkl.rank;
           }
         }
-      } else if (context.useBGSkills && skl.background) {
-        skillRanks.bgUsed += skl.rank;
-      } else {
-        skillRanks.used += skl.rank;
       }
     }
 
