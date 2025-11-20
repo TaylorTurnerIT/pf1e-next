@@ -13,7 +13,6 @@ system:
       startling shot deed, the target is flat-footed for an additional
       round.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -22,5 +21,5 @@ system:
   sources:
     - id: PZO9495
       pages: '18'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

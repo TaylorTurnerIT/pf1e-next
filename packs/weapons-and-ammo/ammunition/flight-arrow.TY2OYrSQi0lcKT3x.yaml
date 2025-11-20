@@ -14,7 +14,6 @@ system:
 
       <p>They deal damage as if one size category smaller.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -23,9 +22,9 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: arrow
   unidentified:
     price: 0.1
   weight:
     value: 0.15
-type: loot
+type: ammo

@@ -12,7 +12,6 @@ system:
       with a stabilizing fletching of down or fur. A dart is usually loaded from
       the back end just before firing.</p>
   equipped: false
-  extraType: dart
   hardness: 5
   hp:
     base: 1
@@ -23,7 +22,7 @@ system:
       pages: '142'
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: dart
   weight:
     value: 0.1
-type: loot
+type: ammo

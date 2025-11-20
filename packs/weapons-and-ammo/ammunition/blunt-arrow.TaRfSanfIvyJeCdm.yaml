@@ -14,7 +14,6 @@ system:
       <p>An archer can use a blunt arrow to deal nonlethal damage (at the normal
       -4 attack penalty for using a lethal weapon to deal nonlethal damage).</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -23,9 +22,9 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: arrow
   unidentified:
     price: 0.1
   weight:
     value: 0.15
-type: loot
+type: ammo

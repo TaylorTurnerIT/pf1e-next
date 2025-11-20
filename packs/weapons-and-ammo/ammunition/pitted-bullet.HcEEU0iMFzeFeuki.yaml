@@ -22,7 +22,6 @@ system:
       alchemical cartridge. The listed cost does not include the cost of
       poison.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -31,5 +30,5 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

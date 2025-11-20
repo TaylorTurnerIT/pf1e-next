@@ -14,7 +14,6 @@ system:
       propulsion.</p><p>When fired at a creature, on a hit, the creature must
       succeed at a DC 20 Fortitude saving throw or be knocked prone.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -22,9 +21,9 @@ system:
   sources:
     - id: PZO1118
       pages: '164'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 30
-type: loot
+type: ammo

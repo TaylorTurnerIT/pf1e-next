@@ -12,7 +12,6 @@ system:
       cause them to emit an eerie moan audible within 500 feet of their flight
       path.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 10
   hp:
     base: 1
@@ -20,9 +19,9 @@ system:
   sources:
     - id: PZO9410
       pages: '3'
-  subType: ammo
+  subType: slingBullet
   unidentified:
     price: 0.2
   weight:
     value: 0.5
-type: loot
+type: ammo

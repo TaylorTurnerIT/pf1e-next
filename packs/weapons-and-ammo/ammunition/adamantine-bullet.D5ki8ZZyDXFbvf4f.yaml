@@ -11,7 +11,6 @@ system:
       <p>These expensive bullets are crafted from adamantine. They ignore
       hardness 20 or less when attacking objects.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -19,5 +18,5 @@ system:
   sources:
     - id: PZO1118
       pages: '141'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

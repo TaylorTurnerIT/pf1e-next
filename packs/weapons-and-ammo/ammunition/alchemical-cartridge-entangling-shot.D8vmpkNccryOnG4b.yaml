@@ -26,7 +26,6 @@ system:
       saving throw or become entangled for 2d4 rounds. An entangling shot
       cartridge increases the firearm's misfire value by 2.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -35,5 +34,5 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

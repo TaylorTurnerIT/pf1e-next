@@ -29,7 +29,6 @@ system:
       Flares can be used only to attack single creatures; they do not work as a
       shot for a scatter weapon's cone attack.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -38,5 +37,5 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

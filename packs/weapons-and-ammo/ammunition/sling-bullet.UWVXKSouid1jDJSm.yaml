@@ -12,7 +12,6 @@ system:
       halfling sling staff. Bullets come in a leather pouch that holds 10
       bullets.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 5
   hp:
     base: 1
@@ -23,7 +22,7 @@ system:
       pages: 143, 145
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: slingBullet
   weight:
     value: 0.5
-type: loot
+type: ammo

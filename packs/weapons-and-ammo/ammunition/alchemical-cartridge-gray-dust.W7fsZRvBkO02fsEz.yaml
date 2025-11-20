@@ -25,7 +25,6 @@ system:
       concentration checks to cast spells for 1d4 rounds and cannot cast
       defensively.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -34,5 +33,5 @@ system:
   sources:
     - id: PZO9495
       pages: '18'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

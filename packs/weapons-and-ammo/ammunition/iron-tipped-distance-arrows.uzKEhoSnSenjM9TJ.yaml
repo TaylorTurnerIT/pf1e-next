@@ -16,7 +16,6 @@ system:
       increment (minimum 1 point of damage).</p><p>They are sold in leather
       quivers in quantities of 20.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -25,11 +24,11 @@ system:
   sources:
     - id: PZO1118
       pages: '130'
-  subType: ammo
+  subType: arrow
   tags:
     - Eastern
   unidentified:
     price: 0.05
   weight:
     value: 0.2
-type: loot
+type: ammo

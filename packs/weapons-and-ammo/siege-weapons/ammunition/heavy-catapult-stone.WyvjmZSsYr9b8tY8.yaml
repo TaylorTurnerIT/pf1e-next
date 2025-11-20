@@ -11,7 +11,6 @@ system:
       <p>A heavy stone sized to be used with a
       @UUID[Compendium.pf1.weapons-and-ammo.Item.voIH7Ul2BOwG1k7r]</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -19,9 +18,9 @@ system:
   sources:
     - id: PZO1118
       pages: '160'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 90
-type: loot
+type: ammo

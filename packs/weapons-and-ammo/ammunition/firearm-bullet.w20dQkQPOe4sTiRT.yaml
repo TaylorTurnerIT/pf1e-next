@@ -12,7 +12,6 @@ system:
       bullets typically take the form of small balls of lead or some other
       metal. Thirty bullets weigh half a pound.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -21,7 +20,7 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
+  subType: gunBullet
   weight:
     value: 0.016
-type: loot
+type: ammo

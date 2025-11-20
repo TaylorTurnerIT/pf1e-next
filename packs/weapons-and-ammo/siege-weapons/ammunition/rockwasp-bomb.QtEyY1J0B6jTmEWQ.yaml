@@ -18,7 +18,6 @@ system:
       for 1 minute before dispersing.</p><h3>Mishap</h3><p>On a siege engine
       mishap, the wasps escape before the ammunition is launched.</p>
   equipped: false
-  extraType: siege
   hardness: 10
   hp:
     base: 1
@@ -26,9 +25,9 @@ system:
   sources:
     - id: PZO9276
       pages: '39'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 100
-type: loot
+type: ammo

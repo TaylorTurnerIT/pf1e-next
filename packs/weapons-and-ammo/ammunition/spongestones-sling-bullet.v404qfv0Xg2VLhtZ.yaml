@@ -17,7 +17,6 @@ system:
       to burn in a sling's cup for more than 1d3 rounds gives the sling the
       broken condition.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 5
   hp:
     base: 1
@@ -26,7 +25,7 @@ system:
   sources:
     - id: PZO9415
       pages: '23'
-  subType: ammo
+  subType: slingBullet
   weight:
     value: 0.2
-type: loot
+type: ammo

@@ -16,7 +16,6 @@ system:
       air. They generally aren't hot enough and burn out too quickly to ignite
       combustibles.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 5
   hp:
     base: 1
@@ -25,7 +24,7 @@ system:
   sources:
     - id: PZO9415
       pages: '22'
-  subType: ammo
+  subType: slingBullet
   weight:
     value: 0.2
-type: loot
+type: ammo

@@ -13,7 +13,6 @@ system:
       from a crossbow. When fired, it has a range increment of 30 feet. An
       equivalent item exists for bows.</p>
   equipped: false
-  extraType: bolt
   hp:
     base: 10
   price: 1
@@ -22,7 +21,7 @@ system:
       pages: '56'
     - id: PZO9410
       pages: '19'
-  subType: ammo
+  subType: bolt
   weight:
     value: 0.5
-type: loot
+type: ammo

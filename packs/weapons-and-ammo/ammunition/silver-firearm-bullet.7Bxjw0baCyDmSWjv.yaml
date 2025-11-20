@@ -14,7 +14,6 @@ system:
       shooting a silver bullet takes a -1 penalty on damage rolls (with a
       minimum of 1 point of damage).</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -23,5 +22,5 @@ system:
   sources:
     - id: PZO1118
       pages: '141'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

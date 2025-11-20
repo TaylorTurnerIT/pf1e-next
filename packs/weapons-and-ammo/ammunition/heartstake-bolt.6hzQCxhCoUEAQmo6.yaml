@@ -25,7 +25,6 @@ system:
 
       <p>A heartstake bolt deals normal damage for the crossbow of its type.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -34,7 +33,7 @@ system:
   sources:
     - id: PZO1121
       pages: '99'
-  subType: ammo
+  subType: bolt
   weight:
     value: 0.6
-type: loot
+type: ammo

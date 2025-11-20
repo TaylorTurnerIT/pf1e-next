@@ -13,7 +13,6 @@ system:
       of smoke where it strikes. It otherwise functions like a normal arrow in
       terms of damage, range, and so on.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -21,5 +20,5 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
-  subType: ammo
-type: loot
+  subType: arrow
+type: ammo

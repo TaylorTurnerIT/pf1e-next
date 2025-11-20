@@ -21,7 +21,6 @@ system:
       A weighted bolt can be removed with a successful DC 25 Heal check or a DC
       20 Strength check.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -29,9 +28,9 @@ system:
   sources:
     - id: PZO9434
       pages: '27'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 40
-type: loot
+type: ammo

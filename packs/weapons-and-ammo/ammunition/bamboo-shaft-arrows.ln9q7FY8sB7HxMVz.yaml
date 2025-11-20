@@ -12,7 +12,6 @@ system:
       improvised melee weapon, they deal damage equivalent to that of a spiked
       gauntlet.</p><p>They come in a bamboo tube that holds 10 shafts.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -25,9 +24,9 @@ system:
       pages: '19'
     - id: PZO1118
       pages: '134'
-  subType: ammo
+  subType: arrow
   tags:
     - Eastern
   weight:
     value: 0.05
-type: loot
+type: ammo

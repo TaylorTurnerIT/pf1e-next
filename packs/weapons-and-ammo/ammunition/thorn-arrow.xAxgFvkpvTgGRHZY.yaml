@@ -11,7 +11,6 @@ system:
       <p>These small arrows are tipped with a wicked rose thorn and fletched
       with lacquered rose petals.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -20,9 +19,9 @@ system:
   sources:
     - id: PZO9502
       pages: '31'
-  subType: ammo
+  subType: arrow
   tags:
     - D&D 3.5
   weight:
     value: 0.1
-type: loot
+type: ammo

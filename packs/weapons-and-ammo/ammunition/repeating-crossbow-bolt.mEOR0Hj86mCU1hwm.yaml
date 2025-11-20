@@ -13,7 +13,6 @@ system:
       bolts and sold in increments of 5 instead of 10 (to match the capacity of
       the bolt case).</p>
   equipped: false
-  extraType: repeatingBolt
   hardness: 5
   hp:
     base: 1
@@ -24,9 +23,9 @@ system:
       pages: 143, 145
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: repeatingBolt
   unidentified:
     price: 0.2
   weight:
     value: 0.2
-type: loot
+type: ammo

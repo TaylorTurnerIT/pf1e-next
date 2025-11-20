@@ -21,7 +21,6 @@ system:
       cartridges, but the price and cost are three times greater than the listed
       value.</p>
   equipped: false
-  extraType: dragoonBullet
   hardness: 5
   hp:
     base: 1
@@ -30,5 +29,5 @@ system:
   sources:
     - id: PZO1136
       pages: '57'
-  subType: ammo
-type: loot
+  subType: dragoonBullet
+type: ammo

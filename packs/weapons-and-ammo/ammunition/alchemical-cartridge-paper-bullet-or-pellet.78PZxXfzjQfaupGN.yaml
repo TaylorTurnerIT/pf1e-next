@@ -21,7 +21,6 @@ system:
       entry.</p><p><strong>Paper</strong>: This simple mix of black powder and
       either pellets or a bullet increases the misfire value by 1.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -30,5 +29,5 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

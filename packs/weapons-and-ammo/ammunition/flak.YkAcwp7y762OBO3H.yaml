@@ -17,7 +17,6 @@ system:
       impacts anything before it reaches this altitude, the bomb deals 1d6
       points of bludgeoning damage and fails to explode.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -25,7 +24,7 @@ system:
   sources:
     - id: PZO9434
       pages: '27'
-  subType: ammo
+  subType: siege
   weight:
     value: 30
-type: loot
+type: ammo

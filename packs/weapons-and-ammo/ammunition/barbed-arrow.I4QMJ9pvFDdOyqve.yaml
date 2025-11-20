@@ -14,7 +14,6 @@ system:
       grapple special weapon quality (<em>Pathfinder RPG Ultimate Equipment</em>
       22).</p><p>Barbed bolts exist for crossbows.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -23,7 +22,7 @@ system:
   sources:
     - id: PZO9452
       pages: '19'
-  subType: ammo
+  subType: arrow
   weight:
     value: 0.15
-type: loot
+type: ammo

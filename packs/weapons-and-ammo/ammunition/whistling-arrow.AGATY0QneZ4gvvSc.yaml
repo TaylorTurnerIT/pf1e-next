@@ -14,7 +14,6 @@ system:
 
       <p>They are sold in quantities of 20.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -27,11 +26,11 @@ system:
       pages: '2'
     - id: PZO1118
       pages: '130'
-  subType: ammo
+  subType: arrow
   tags:
     - Eastern
   unidentified:
     price: 0.1
   weight:
     value: 0.15
-type: loot
+type: ammo

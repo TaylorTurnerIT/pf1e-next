@@ -17,7 +17,6 @@ system:
       the bolts' accuracy. Double the range penalties when using a drow poison
       bolt.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -25,7 +24,7 @@ system:
   sources:
     - id: PZO9015
       pages: '18'
-  subType: ammo
+  subType: bolt
   tags:
     - D&D 3.5
-type: loot
+type: ammo

@@ -26,7 +26,6 @@ system:
       on concentration checks to cast spells. This cloud dissipates in 1d6
       rounds in still air. Light wind disperses the cloud in 1 round.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -35,5 +34,5 @@ system:
   sources:
     - id: PZO9495
       pages: '18'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

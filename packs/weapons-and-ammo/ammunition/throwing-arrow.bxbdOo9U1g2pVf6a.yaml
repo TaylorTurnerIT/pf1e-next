@@ -22,9 +22,9 @@ system:
   sources:
     - id: PZO9452
       pages: '19'
-  subType: ammo
+  subType: arrow
   unidentified:
     price: 0.5
   weight:
     value: 0.5
-type: loot
+type: ammo

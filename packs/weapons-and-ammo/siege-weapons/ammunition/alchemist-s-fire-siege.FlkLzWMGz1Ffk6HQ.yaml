@@ -22,7 +22,6 @@ system:
       siege engine (crew leader's choice) were the target square.</p><p>This
       alchemical fire ignores the hardness of wooden objects.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -30,9 +29,9 @@ system:
   sources:
     - id: PZO1118
       pages: '164'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 10
-type: loot
+type: ammo

@@ -19,7 +19,6 @@ system:
       where it fell requires a successful DC 15 Perception check. This
       ammunition can be used in both blowguns and wrist launchers.</p>
   equipped: false
-  extraType: dart
   hardness: 5
   hp:
     base: 1
@@ -28,5 +27,5 @@ system:
   sources:
     - id: PZO1134
       pages: '232'
-  subType: ammo
-type: loot
+  subType: dart
+type: ammo

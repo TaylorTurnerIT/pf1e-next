@@ -14,7 +14,6 @@ system:
       category smaller, but you gain a +1 bonus on attack rolls against
       creatures or objects one or more size categories smaller than you.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -23,9 +22,9 @@ system:
   sources:
     - id: PZO9452
       pages: '19'
-  subType: ammo
+  subType: bolt
   unidentified:
     price: 0.1
   weight:
     value: 0.15
-type: loot
+type: ammo

@@ -13,7 +13,6 @@ system:
       from a bow. When fired, it has a range increment of 30 feet. An equivalent
       item exists for crossbows.</p>
   equipped: false
-  extraType: arrow
   hp:
     base: 10
   price: 1
@@ -22,7 +21,7 @@ system:
       pages: '56'
     - id: PZO9410
       pages: '19'
-  subType: ammo
+  subType: arrow
   weight:
     value: 0.5
-type: loot
+type: ammo

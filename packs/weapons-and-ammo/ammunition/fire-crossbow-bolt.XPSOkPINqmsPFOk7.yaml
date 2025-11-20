@@ -14,7 +14,6 @@ system:
       damage, and the fire burst isn't enough to ignite targets (unless they are
       particularly flammable).</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -22,7 +21,7 @@ system:
   sources:
     - id: PZO9015
       pages: '18'
-  subType: ammo
+  subType: bolt
   tags:
     - D&D 3.5
-type: loot
+type: ammo

@@ -24,7 +24,6 @@ system:
       the misfire value by 1. You can use it only with a scatter weapon's cone
       attack.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -33,5 +32,5 @@ system:
   sources:
     - id: PZO1123
       pages: '41'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

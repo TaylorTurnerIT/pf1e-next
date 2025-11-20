@@ -13,7 +13,6 @@ system:
       clay (a free action) so that it peels off from either the spikes or ridges
       when fired, dealing either piercing or slashing damage.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 5
   hp:
     base: 1
@@ -22,7 +21,7 @@ system:
   sources:
     - id: PZO9415
       pages: '23'
-  subType: ammo
+  subType: slingBullet
   weight:
     value: 0.5
-type: loot
+type: ammo

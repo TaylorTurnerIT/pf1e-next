@@ -17,7 +17,6 @@ system:
       hit, the target must succeed at a DC 15 Reflex save or catch
       fire.</p><p>Incendiary bolts exist for crossbows.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -26,9 +25,9 @@ system:
   sources:
     - id: PZO9452
       pages: '19'
-  subType: ammo
+  subType: bolt
   unidentified:
     price: 2
   weight:
     value: 0.15
-type: loot
+type: ammo

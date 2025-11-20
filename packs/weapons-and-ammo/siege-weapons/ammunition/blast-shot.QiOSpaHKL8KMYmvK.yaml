@@ -19,7 +19,6 @@ system:
       misfire, and a misfire generates the normal effect. It deals its normal
       damage on a hit, but does not ignore the hardness of objects.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -27,9 +26,9 @@ system:
   sources:
     - id: PZO1118
       pages: '164'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 25
-type: loot
+type: ammo

@@ -20,7 +20,6 @@ system:
       Craft (alchemy) check.</p><h3>Construction</h3><p><strong>Craft
       (Alchemy)</strong> DC 25</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -28,5 +27,5 @@ system:
   sources:
     - id: PZO9547
       pages: '13'
-  subType: ammo
-type: loot
+  subType: arrow
+type: ammo

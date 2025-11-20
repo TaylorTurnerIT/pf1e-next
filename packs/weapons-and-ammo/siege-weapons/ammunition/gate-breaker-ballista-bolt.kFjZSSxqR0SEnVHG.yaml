@@ -13,7 +13,6 @@ system:
       castles. When they hit a wooden structure, they have a critical range of
       19-20/x3.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -21,9 +20,9 @@ system:
   sources:
     - id: PZO1118
       pages: '160'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 30
-type: loot
+type: ammo

@@ -12,7 +12,6 @@ system:
       @UUID[Compendium.pf1.weapons-and-ammo.Item.KpRhiq5ILsjXAhRy]{Standard
       Bombard}</p>
   equipped: false
-  extraType: siege
   hardness: 10
   hp:
     base: 10
@@ -20,9 +19,9 @@ system:
   sources:
     - id: PZO1118
       pages: '161'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 30
-type: loot
+type: ammo

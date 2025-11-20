@@ -11,7 +11,6 @@ system:
       <p>This single hard ball is propelled a short distance by black
       powder.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -19,9 +18,9 @@ system:
   sources:
     - id: PZO1118
       pages: '162'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 25
-type: loot
+type: ammo

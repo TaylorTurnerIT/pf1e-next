@@ -33,7 +33,6 @@ system:
       misfire burst size. Firing this cartridge increases the firearm's misfire
       value by 1.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -42,5 +41,5 @@ system:
   sources:
     - id: PZO9486
       pages: '15'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

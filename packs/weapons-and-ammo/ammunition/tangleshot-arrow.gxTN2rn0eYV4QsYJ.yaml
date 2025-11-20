@@ -23,7 +23,6 @@ system:
       <strong>Tools</strong> alchemist's lab; <strong>Type</strong> alchemical
       weapon</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -31,7 +30,7 @@ system:
   sources:
     - id: PZO9445
       pages: '21'
-  subType: ammo
+  subType: arrow
   unidentified:
     price: 20
-type: loot
+type: ammo

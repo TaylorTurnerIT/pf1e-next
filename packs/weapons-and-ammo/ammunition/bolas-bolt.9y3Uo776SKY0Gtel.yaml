@@ -23,7 +23,6 @@ system:
       the attack trips and entangles a target, the creature cannot move from its
       square until it breaks free of the bolas cords.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -31,7 +30,7 @@ system:
   sources:
     - id: PZO1130
       pages: '44'
-  subType: ammo
+  subType: bolt
   weight:
     value: 4
-type: loot
+type: ammo

@@ -17,7 +17,6 @@ system:
 
       <p>A GM might allow a plague bundle to inflict other diseases.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -25,9 +24,9 @@ system:
   sources:
     - id: PZO1118
       pages: '164'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 200
-type: loot
+type: ammo

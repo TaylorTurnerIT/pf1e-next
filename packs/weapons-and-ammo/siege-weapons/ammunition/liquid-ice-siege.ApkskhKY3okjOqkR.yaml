@@ -19,7 +19,6 @@ system:
       dealing its damage to all nearby creatures as if one of the spaces of the
       siege engine (crew leader's choice) were the target square.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -27,9 +26,9 @@ system:
   sources:
     - id: PZO1118
       pages: '164'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 200
-type: loot
+type: ammo

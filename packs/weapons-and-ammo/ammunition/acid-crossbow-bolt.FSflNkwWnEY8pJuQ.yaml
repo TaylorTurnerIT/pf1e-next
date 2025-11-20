@@ -12,7 +12,6 @@ system:
       On a successful hit, they deal normal damage and 1d4 points of additional
       acid damage. Acid bolts do not cause any splash damage.</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -20,9 +19,9 @@ system:
   sources:
     - id: PZO9015
       pages: '18'
-  subType: ammo
+  subType: bolt
   tags:
     - D&D 3.5
   weight:
     value: 0.1
-type: loot
+type: ammo

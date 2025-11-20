@@ -11,7 +11,6 @@ system:
       <p>An atlatl dart is the equivalent of a javelin except it has fletching.
       If thrown without an atlatl, treat it as a javelin.</p>
   equipped: false
-  extraType: dart
   hardness: 5
   hp:
     base: 1
@@ -19,7 +18,7 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: dart
   weight:
     value: 2
-type: loot
+type: ammo

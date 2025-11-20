@@ -19,7 +19,6 @@ system:
       hour; <strong>Tools</strong> -; <strong>Type</strong> alchemical
       weapon</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -27,5 +26,5 @@ system:
   sources:
     - id: PZO9445
       pages: '20'
-  subType: ammo
-type: loot
+  subType: arrow
+type: ammo

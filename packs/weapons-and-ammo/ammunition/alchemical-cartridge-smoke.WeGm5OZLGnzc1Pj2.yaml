@@ -25,7 +25,6 @@ system:
       concealment (20% miss chance). The cloud disperses after 1d4 rounds, or in
       1 round in light wind.</p>
   equipped: false
-  extraType: gunBullet
   hardness: 5
   hp:
     base: 1
@@ -34,5 +33,5 @@ system:
   sources:
     - id: PZO9495
       pages: '18'
-  subType: ammo
-type: loot
+  subType: gunBullet
+type: ammo

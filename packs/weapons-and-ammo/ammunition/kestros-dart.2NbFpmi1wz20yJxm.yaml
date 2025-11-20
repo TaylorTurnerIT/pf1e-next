@@ -15,7 +15,6 @@ system:
       deals damage as a dagger of its size (critical multiplier x2). Kestros
       darts come in a quiver that holds 10 darts.</p>
   equipped: false
-  extraType: dart
   hardness: 5
   hp:
     base: 1
@@ -24,7 +23,7 @@ system:
   sources:
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: dart
   weight:
     value: 0.5
-type: loot
+type: ammo

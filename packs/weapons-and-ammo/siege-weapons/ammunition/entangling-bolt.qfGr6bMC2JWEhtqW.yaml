@@ -18,7 +18,6 @@ system:
       useful only against creatures within one size category of the firing
       ballista.</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -26,9 +25,9 @@ system:
   sources:
     - id: PZO9276
       pages: '39'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 25
-type: loot
+type: ammo

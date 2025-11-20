@@ -14,14 +14,13 @@ system:
       <em>Fortitude</em> save. If the save fails, the target is nauseated for 2
       rounds.</p>
   equipped: false
-  extraType: slingBullet
   hardness: 1
   hp:
     base: 1
   price: 10
-  subType: ammo
+  subType: slingBullet
   unidentified:
     price: 10
   weight:
     value: 0.5
-type: loot
+type: ammo

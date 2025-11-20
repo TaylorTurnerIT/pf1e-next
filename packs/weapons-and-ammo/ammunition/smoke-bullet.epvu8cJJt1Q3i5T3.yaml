@@ -14,7 +14,6 @@ system:
       save fails, the target is nauseated for 2 rounds. A smoke bullets costs
       100 gp.</p>
   equipped: false
-  extraType: arrow
   hardness: 5
   hp:
     base: 1
@@ -23,9 +22,9 @@ system:
   sources:
     - id: PZO1111
       pages: '211'
-  subType: ammo
+  subType: arrow
   tags:
     - D&D 3.5
   unidentified:
     price: 0.5
-type: loot
+type: ammo

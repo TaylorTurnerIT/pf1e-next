@@ -18,7 +18,7 @@ system:
   sources:
     - id: PZO9071
       pages: '64'
-  subType: ammo
+  subType: arrow
   weight:
     value: 9
-type: loot
+type: ammo

@@ -11,7 +11,6 @@ system:
       <p>Shells used by the
       @UUID[Compendium.pf1.weapons-and-ammo.Item.4ZPiCFQ4y1bXrz3l]</p>
   equipped: false
-  extraType: siege
   hardness: 5
   hp:
     base: 1
@@ -19,9 +18,9 @@ system:
   sources:
     - id: PZO9071
       pages: '64'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 6
-type: loot
+type: ammo

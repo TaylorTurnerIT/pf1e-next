@@ -11,7 +11,6 @@ system:
       <p>These balls are used by
       @UUID[Compendium.pf1.weapons-and-ammo.Item.u2LFMx6DOUSMUqCj].</p>
   equipped: false
-  extraType: siege
   hardness: 10
   hp:
     base: 10
@@ -19,9 +18,9 @@ system:
   sources:
     - id: PZO1118
       pages: '161'
-  subType: ammo
+  subType: siege
   tags:
     - Siege Ammunition
   weight:
     value: 50
-type: loot
+type: ammo

@@ -14,7 +14,6 @@ system:
       10 bolts. All crossbows except repeating crossbows use these kinds of
       crossbow bolts, which are sometimes called "quarrels."</p>
   equipped: false
-  extraType: bolt
   hardness: 5
   hp:
     base: 1
@@ -25,9 +24,9 @@ system:
       pages: 142, 145
     - id: PZO1123
       pages: '22'
-  subType: ammo
+  subType: bolt
   unidentified:
     price: 0.1
   weight:
     value: 0.1
-type: loot
+type: ammo
