@@ -353,6 +353,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       context.rangePenaltyPlaceholder = this.getRangePenalty();
     }
 
+    context.isPureRanged = context.isRanged && !context.isThrown;
+    const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
+    const held = this.attributes.held || rollData.action.held || rollData.item.held || "1h";
+    context.held = {
+      inheritable: canHold,
+      configurable: canHold,
+      mult: pf1.config.abilityDamageHeldMultipliers[held] ?? 1,
+    };
+
     return context;
   }
 
