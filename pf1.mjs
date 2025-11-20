@@ -170,6 +170,7 @@ Hooks.once("init", function () {
     spell: documents.item.ItemSpellPF,
     weapon: documents.item.ItemWeaponPF,
     implant: documents.item.ItemImplantPF,
+    ammo: documents.item.ItemAmmunitionPF,
   };
 
   Object.assign(CONFIG.Item.dataModels, {
@@ -185,6 +186,7 @@ Hooks.once("init", function () {
     consumable: models.item.ConsumableModel,
     container: models.item.ContainerModel,
     buff: models.item.BuffModel,
+    ammo: models.item.AmmunitionModel,
   });
 
   // Set document default types
@@ -295,7 +297,20 @@ Hooks.once("init", function () {
 
   Items.registerSheet("pf1", applications.item.ItemSheetPF, {
     label: "PF1.Sheet.Item",
-    types: ["class", "feat", "spell", "consumable", "equipment", "loot", "weapon", "buff", "attack", "race", "implant"],
+    types: [
+      "class",
+      "feat",
+      "spell",
+      "consumable",
+      "equipment",
+      "loot",
+      "weapon",
+      "buff",
+      "attack",
+      "race",
+      "implant",
+      "ammo",
+    ],
     makeDefault: true,
   });
   Items.registerSheet("pf1", applications.item.ItemSheetPF_Container, {

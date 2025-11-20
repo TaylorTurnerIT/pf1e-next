@@ -25,15 +25,6 @@ export class ItemLootPF extends ItemPhysicalPF {
     await super._preUpdate(changed, context, user);
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
-
-    // Reset loot extra type when loot subtype is changed
-    if (
-      changed.system?.subType !== undefined &&
-      changed.system?.subType !== this.system.subType &&
-      changed.system?.extraType === undefined
-    ) {
-      changed.system.extraType = "";
-    }
   }
 
   /** @inheritDoc */
@@ -54,14 +45,5 @@ export class ItemLootPF extends ItemPhysicalPF {
     if (this.system.quantity <= 0) return false;
     if (pf1.config.unequippableLoot.has(this.subType)) return true;
     return this.system.equipped ?? false;
-  }
-
-  /**
-   * Make ammo count inherently as single use.
-   *
-   * @inheritDoc
-   */
-  get isSingleUse() {
-    return this.subType === "ammo" || super.isSingleUse;
   }
 }

@@ -299,6 +299,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const isSpell = item.type === "spell";
     const isImplant = item.type === "implant";
     const isEquipment = item.type === "equipment";
+    const isAmmo = item.type === "ammo";
 
     context.isPhysical = isPhysical;
     context.isWeapon = isWeapon;
@@ -846,12 +847,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.hasSpellType = pf1.const.spellLikeConsumables.has(item.subType);
     }
 
+    if (isAmmo) {
+      context.alignments = this._prepareAlignments();
+    }
+
     // Prepare ammunition
     context.canUseAmmo = !context.isNaturalAttack && item.type !== "spell";
     if (context.canUseAmmo && item.system.ammo?.type) {
       context.defaultAmmo = item.defaultAmmo;
       if (context.defaultAmmo) {
-        context.invalidDefaultAmmo = context.defaultAmmo.system.extraType !== item.system.ammo.type;
+        context.invalidDefaultAmmo = context.defaultAmmo.system.subType !== item.system.ammo.type;
       }
     }
 
@@ -3309,7 +3314,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // This function should never be called without an actor
     if (!this.actor) throw new Error("No actor to find items from.");
 
-    const { type, subType, kind, category, empty, title, name } = target.dataset;
+    const { type, subType, category, empty, title, name } = target.dataset;
 
     const isAmmo = category === "ammo";
     const isCharge = category === "charges";
@@ -3327,7 +3332,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       }
 
       if (isAmmo) {
-        if (kind && item.system.extraType !== kind) return false;
+        if (subType && item.system.subType !== subType) return false;
       }
 
       return true;

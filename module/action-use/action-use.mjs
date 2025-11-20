@@ -403,14 +403,8 @@ export class ActionUse {
     const item = this.item.defaultAmmo;
     if (item && (item.system.quantity || 0) >= ammoCost) return;
 
-    const ammo = this.actor.itemTypes.loot
-      .filter(
-        (i) =>
-          i.subType === "ammo" &&
-          i.system.extraType === ammoType &&
-          i.system.quantity >= ammoCost &&
-          i.system.identified !== false
-      )
+    const ammo = this.actor.itemTypes.ammo
+      .filter((i) => i.system.subType === ammoType && i.system.quantity >= ammoCost && i.system.identified !== false)
       .sort((a, b) => a.system.price - b.system.price);
 
     if (ammo.length === 0) return;
@@ -426,7 +420,7 @@ export class ActionUse {
   getAmmo() {
     const actor = this.actor;
     const ammoCost = this.action.ammo.cost;
-    const availableAmmo = actor.itemTypes.loot.filter((item) => this._filterAmmo(item, ammoCost));
+    const availableAmmo = actor.itemTypes.ammo.filter((item) => this._filterAmmo(item, ammoCost));
 
     const defaultAmmo = this.action.item.defaultAmmo;
 
@@ -449,10 +443,10 @@ export class ActionUse {
    * @returns {boolean} - Whether the provide ammo is valid.
    */
   _filterAmmo(item, ammoCost = 1) {
-    if (!(item.type === "loot" && item.subType === "ammo")) return false;
+    if (item.type !== "ammo") return false;
     if (item.system.quantity < ammoCost) return false;
 
-    const ammoType = item.system.extraType;
+    const ammoType = item.subType;
     if (!ammoType) return true;
 
     return this.action.ammo.type === ammoType;

@@ -738,11 +738,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const ammo = this.ammo.type;
     if (ammo) {
       // Check if actor has any relevant ammo, regardless if they're set to default
-      if (
-        this.actor?.itemTypes.loot.filter(
-          (i) => i.subType === "ammo" && i.system.extraType === ammo && i.system.quantity > 0
-        ).length === 0
-      )
+      if (this.actor?.itemTypes.ammo.filter((i) => i.subType === ammo && i.system.quantity > 0).length === 0)
         return false;
     }
 

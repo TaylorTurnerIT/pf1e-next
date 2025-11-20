@@ -1,0 +1,149 @@
+<form class="{{cssClass}} flexcol" autocomplete="off" data-tooltip-class="pf1">
+  {{!-- Item Sheet Header --}}
+  <header class="sheet-header loot-header flexrow">
+    <img class="profile" src="{{item.img}}" data-edit="img">
+
+    <div class="header-details flexrow">
+      {{> "systems/pf1/templates/items/parts/item-name.hbs"}}
+
+      <ul class="summary">
+      </ul>
+    </div>
+  </header>
+
+  {{!-- Sidebar --}}
+  <section class="sidebar">
+    <header>
+      <h3 class="item-type">{{itemType}}</h3>
+
+      <h4 class="item-subtype">{{labels.subType}}</h4>
+    </header>
+
+    {{#if (and showIdentified (gt system.enh 0))}}
+    <label class="enhancement">
+      <span>{{localize "PF1.Enhancement"}}</span>
+      <span class="value">{{numberFormat system.enh sign=true}}</span>
+    </label>
+    {{/if}}
+
+
+    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs" isActivatable=false}}
+
+    {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+  </section>
+
+  {{!-- Item Sheet Navigation --}}
+  <nav class="sheet-navigation tabs" data-group="primary">
+    <a class="item" data-tab="description">{{ localize "PF1.Description" }}</a>
+    <a class="item" data-tab="details">{{ localize "PF1.Details" }}</a>
+    {{#unless showUnidentifiedData}}
+    <a class="item" data-tab="changes">{{ localize "PF1.Changes" }}</a>
+    {{/unless}}
+    <a class="item" data-tab="links">{{localize "PF1.Links"}}</a>
+    {{#unless showUnidentifiedData}}
+    <a class="item" data-tab="advanced">{{localize "PF1.Advanced"}}</a>
+    {{/unless}}
+  </nav>
+
+  {{!-- Item Sheet Body --}}
+  <section class="primary-body">
+    {{!-- Description Tab --}}
+    {{> "systems/pf1/templates/items/parts/item-description.hbs"}}
+
+    {{!-- Details Tab --}}
+    <div class="tab details" data-group="primary" data-tab="details">
+      {{!-- Ammunition Type --}}
+      <div class="form-group">
+        <label>{{localize "PF1.Type"}}</label>
+        <div class="form-fields">
+          <select name="system.subType">
+            {{selectOptions config.ammoTypes selected=system.subType}}
+          </select>
+        </div>
+      </div>
+
+      {{!-- Item Size --}}
+      {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
+
+      <div class="form-group stacked" data-tooltip="PF1.AbundantDesc">
+        <label class="checkbox">
+          <input type="checkbox" name="system.abundant" {{checked system.abundant}}> {{localize "PF1.Abundant"}}
+        </label>
+      </div>
+
+      {{! Recovery Chance}}
+      {{#unless system.abundant}}
+      <div class="form-group">
+        <label>{{localize "PF1.RecoverChancePercentage"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.recoverChance" placeholder="50" min="0" max="100" value="{{system.recoverChance}}">
+        </div>
+      </div>
+      {{/unless}}
+
+      {{#unless showUnidentifiedData}}
+      {{!-- Enhancement Bonus --}}
+      <div class="form-group" data-tooltip-text="@item.enh : {{system.enh}}">
+        <label>{{localize "PF1.EnhancementBonus"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.enh" value="{{system.enh}}" placeholder="0" min="0" step="1">
+        </div>
+      </div>
+      {{/unless}}
+
+      {{!-- Equipment Status --}}
+      <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
+
+      <div class="form-group stacked">
+        {{#if @root.showIdentifiedData}}
+        <label class="checkbox artifact">
+          <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
+        </label>
+        {{/if}}
+
+        <label class="checkbox timeworn">
+          <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
+        </label>
+      </div>
+
+      {{!-- Material Info and Selector --}}
+      {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+
+      {{!-- Aura --}}
+      {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+
+      {{!-- Alignment Types --}}
+      {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+
+      {{!-- Advanced --}}
+      {{#unless showUnidentifiedData}}
+      <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+      {{! Tags }}
+      {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+      {{! Identifier Tag }}
+      {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+      {{/unless}}
+    </div>
+
+    {{!-- Changes Tab --}}
+    {{#unless showUnidentifiedData}}
+    <div class="tab changes" data-group="primary" data-tab="changes">
+      {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
+    </div>
+    {{/unless}}
+
+    <div class="tab links" data-group="primary" data-tab="links">
+      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
+    </div>
+
+    {{#unless showUnidentifiedData}}
+    <div class="tab advanced" data-group="primary" data-tab="advanced">
+      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
+    </div>
+    {{/unless}}
+  </section>
+</form>

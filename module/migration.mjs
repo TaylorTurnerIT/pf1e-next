@@ -1189,7 +1189,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
 /**
  * Migrate a single Item document to incorporate latest data model changes
  *
- * @param {object} itemData    The item data to derive an update from
+ * @param {ItemData} itemData    The item data to derive an update from
  * @param {Actor} actor - Parent actor document
  * @param {object} [options] - Additional options
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
@@ -1204,10 +1204,12 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   actor ??= item?.actor;
 
+  /** @type {UpdateData} */
   const updateData = {};
 
   itemData = foundry.utils.deepClone(itemData); // Clone data to allow mutating it for easier migration
 
+  /** @type {SystemData} */
   let systemUpdate = {};
 
   // Handle datamodels
@@ -1233,6 +1235,10 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemLimitedUses(itemData, systemUpdate);
   _migrateItemMaterials(itemData, systemUpdate);
   _migrateItemDefaultAmmo(itemData, systemUpdate);
+
+  if (itemData.type === "loot" && itemData.system?.subType === "ammo") {
+    _migrateLootToAmmo(itemData, updateData, systemUpdate);
+  }
 
   if (itemData.type === "container") {
     await migrateContainer(itemData, { updateData, item });
@@ -1260,6 +1266,9 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   if (marker && !foundry.utils.isEmpty(updateData)) {
     updateData["flags.pf1.migration"] = game.system.version;
   }
+
+  // Conform to Foundry expected format
+  conformTypeUpdate(updateData, itemData);
 
   // Return the migrated update data
   return updateData;
@@ -1614,6 +1623,26 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
 }
 
 /* --- ITEM MIGRATIONS --- */
+
+/**
+ * With the integration of a new Document Type "ammo", migrate all items of type "loot"
+ * with subType "ammo" to type "ammo". Move the `extraType` field to `subType`.
+ *
+ * @param {ItemData} itemData
+ * @param {UpdateData} updateData
+ * @param {SystemData} systemData
+ *
+ * @since PF1 vNEXT
+ */
+function _migrateLootToAmmo(itemData, updateData, systemData) {
+  updateData.type = "ammo";
+  systemData.subType = itemData.system?.extraType;
+  const abundant = itemData.flags?.pf1?.abundant;
+  if (abundant !== undefined) {
+    systemData.abundant ??= abundant;
+    foundry.utils.setProperty(updateData, "flags.pf1.-=abundant", null);
+  }
+}
 
 function _migrateItemDefaultAmmo(itemData, updateData) {
   const ammoId = itemData.flags?.pf1?.defaultAmmo;

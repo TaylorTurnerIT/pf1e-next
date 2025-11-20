@@ -1281,7 +1281,6 @@ export const implantSlots = /** @type {const} */ ({
 export const lootTypes = /** @type {const} */ ({
   gear: "PF1.Subtypes.Item.loot.gear.Plural",
   tool: "PF1.Subtypes.Item.loot.tool.Plural",
-  ammo: "PF1.Subtypes.Item.loot.ammo.Plural",
   food: "PF1.Subtypes.Item.loot.food.Plural",
   herb: "PF1.Subtypes.Item.loot.herb.Plural",
   adventuring: "PF1.Subtypes.Item.loot.adventuring.Plural",
@@ -1300,7 +1299,7 @@ export const lootTypes = /** @type {const} */ ({
  * Loot subtypes that should not be equippable.
  */
 export const unequippableLoot = new Set(
-  /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment", "ammo"])
+  /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment"])
 );
 
 /**
@@ -1312,14 +1311,14 @@ export const fullValueGoods = new Set(/** @type {const} */ (["tradeGoods", "trea
  * The subtypes for ammo type loot items
  */
 export const ammoTypes = /** @type {const} */ ({
-  arrow: "PF1.AmmoType.arrow",
-  bolt: "PF1.AmmoType.bolt",
-  repeatingBolt: "PF1.AmmoType.repeatingBolt",
-  slingBullet: "PF1.AmmoType.slingBullet",
-  gunBullet: "PF1.AmmoType.gunBullet",
-  dragoonBullet: "PF1.AmmoType.dragoonBullet",
-  dart: "PF1.AmmoType.dart",
-  siege: "PF1.AmmoType.siege",
+  arrow: "PF1.Subtypes.Item.ammo.arrow.Single",
+  bolt: "PF1.Subtypes.Item.ammo.bolt.Single",
+  repeatingBolt: "PF1.Subtypes.Item.ammo.repeatingBolt.Single",
+  slingBullet: "PF1.Subtypes.Item.ammo.slingBullet.Single",
+  gunBullet: "PF1.Subtypes.Item.ammo.gunBullet.Single",
+  dragoonBullet: "PF1.Subtypes.Item.ammo.dragoonBullet.Single",
+  dart: "PF1.Subtypes.Item.ammo.dart.Single",
+  siege: "PF1.Subtypes.Item.ammo.siege.Single",
 });
 
 /* -------------------------------------------- */
@@ -3812,6 +3811,8 @@ export const traitSelector = /** @type {const} */ ({
  */
 export const defaultIcons = /** @type {const} */ ({
   items: {
+    // TODO (#2107): change to a more appropriate icon
+    ammo: "icons/svg/target.svg",
     attack: "icons/svg/explosion.svg",
     buff: "icons/svg/ice-aura.svg",
     class: "icons/svg/paralysis.svg",
@@ -4081,15 +4082,15 @@ export const sheetSections = /** @type {const} */ ({
       sort: 6_000,
     },
     ammo: {
-      label: "PF1.Subtypes.Item.loot.ammo.Plural",
-      filters: [{ type: "loot", subTypes: ["ammo"] }],
+      label: "PF1.InventoryAmmo",
+      filters: [{ type: "ammo" }],
       interface: {
         create: true,
         actions: false,
-        equip: () => !pf1.config.unequippableLoot.has("ammo"),
+        equip: false,
       },
-      browse: { category: "items", type: "loot", lootType: ["ammo"] },
-      create: { type: "loot", system: { subType: "ammo" } },
+      browse: { category: "items", type: "ammo" },
+      create: { type: "ammo" },
       sort: 8_000,
     },
     misc: {

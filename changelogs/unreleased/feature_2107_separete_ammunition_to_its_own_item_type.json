@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Split ammunition to its own `ammo` item document type.",
+  "type": "API",
+  "issue": "2107"
+}

@@ -147,6 +147,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
         return pf1.config.implantTypes;
       case "container":
         return null;
+      case "ammo":
+        return pf1.config.ammoTypes;
       default:
         return null;
     }

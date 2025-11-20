@@ -38,7 +38,7 @@ const TEMPLATE_EXCEPTION_PATHS = {
 };
 
 /**
- * Same as TEMPLATE_EXCEPTION_PATHS but limited to type.
+ * Same as {@link TEMPLATE_EXCEPTION_PATHS} but limited to type.
  */
 const TEMPLATE_EXCEPTION_PATHS_BY_TYPE = {
   Item: { attack: ["weapon"], loot: ["recoverChance"], container: ["items"], class: ["casting"], spell: ["learnedAt"] },

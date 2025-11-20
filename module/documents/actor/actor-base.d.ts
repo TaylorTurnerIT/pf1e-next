@@ -58,6 +58,10 @@ export type ItemTypesMap = {
    */
   attack: pf1.documents.item.ItemAttackPF[] & ItemTypesExtensions;
   /**
+   * Ammunition
+   */
+  ammo: pf1.documents.item.ItemAmmunitionPF[] & ItemTypesExtensions;
+  /**
    * Buffs
    */
   buff: pf1.documents.item.ItemBuffPF[] & ItemTypesExtensions;

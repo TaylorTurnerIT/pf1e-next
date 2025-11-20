@@ -380,6 +380,9 @@
       },
       "buff": {
         "htmlFields": ["description.value", "description.instructions", "actions.*.description", "contextNotes.*.text"]
+      },
+      "ammo": {
+        "htmlFields": ["description.value", "description.unidentified", "description.instructions"]
       }
     },
     "ActiveEffect": {

@@ -506,6 +506,32 @@
 
     "Subtypes": {
       "Item": {
+        "ammo": {
+          "arrow": {
+            "Single": "Arrow"
+          },
+          "bolt": {
+            "Single": "Bolt"
+          },
+          "repeatingBolt": {
+            "Single": "Bolt (Repeating)"
+          },
+          "slingBullet": {
+            "Single": "Bullet (Sling)"
+          },
+          "gunBullet": {
+            "Single": "Bullet (Firearm)"
+          },
+          "dragoonBullet": {
+            "Single": "Bullet (Dragoon Firearm)"
+          },
+          "dart": {
+            "Single": "Dart"
+          },
+          "siege": {
+            "Single": "Siege"
+          }
+        },
         "class": {
           "base": {
             "Single": "Base Class"
@@ -554,10 +580,6 @@
           "gear": {
             "Single": "Gear",
             "Plural": "Gear"
-          },
-          "ammo": {
-            "Single": "Ammunition",
-            "Plural": "Ammunition"
           },
           "tradeGoods": {
             "Single": "Trade Good",
@@ -745,17 +767,6 @@
           }
         }
       }
-    },
-
-    "AmmoType": {
-      "arrow": "Arrow",
-      "bolt": "Bolt",
-      "repeatingBolt": "Bolt (Repeating)",
-      "slingBullet": "Bullet (Sling)",
-      "gunBullet": "Bullet (Firearm)",
-      "dragoonBullet": "Bullet (Dragoon Firearm)",
-      "dart": "Dart",
-      "siege": "Siege"
     },
 
     "NaturalVision": "Natural Vision",
@@ -1720,6 +1731,7 @@
 
     "InventoryWeapons": "Weapons",
     "InventoryEquipment": "Equipment",
+    "InventoryAmmo": "Ammunition",
     "InventoryConsumables": "Consumables",
     "InventoryContainers": "Containers",
     "InventoryImplants": "Implants",
@@ -3975,7 +3987,8 @@
       "attack": "Attack",
       "race": "Race",
       "implant": "Implant",
-      "container": "Container"
+      "container": "Container",
+      "ammo": "Ammunition"
     }
   },
   "EFFECT": {

@@ -1,6 +1,6 @@
 export {};
 
-declare module "./physical-model.mjs" {
+declare module "./physical-item-model.mjs" {
   interface PhysicalItemModel {
     hp?: {
       base?: number;
