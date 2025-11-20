@@ -27,11 +27,6 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
     return "inventory";
   }
 
-  /** @type {CoinType} */
-  get itemValueDenomination() {
-    return "gp";
-  }
-
   async getData() {
     const context = await super.getData();
 

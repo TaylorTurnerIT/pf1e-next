@@ -738,7 +738,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   _prepareItemForSection(item, section, context) {
     if (section.interface.value) {
       let stack = item.document.getValue({ single: false, recursive: true, sellValue: 1, inLowestDenomination: true });
-      stack /= pf1.config.currency.standardRate;
+      // Convert to standard currency
+      const { rate } = pf1.utils.currency.types()[this.itemValueDenomination];
+      stack /= rate;
+      // Apply precision constraints
       let precision = 2;
       if (stack >= 100) precision = 1;
       else if (stack >= 2_000) precision = 0;
@@ -749,6 +752,15 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         stack,
       };
     }
+  }
+
+  /**
+   * Which currency denomination to use for items
+   *
+   * @type {CoinType}
+   */
+  get itemValueDenomination() {
+    return pf1.config.currency.standard;
   }
 
   /**
