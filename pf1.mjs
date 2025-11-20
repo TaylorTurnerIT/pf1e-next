@@ -186,7 +186,7 @@ Hooks.once("init", function () {
     consumable: models.item.ConsumableModel,
     container: models.item.ContainerModel,
     buff: models.item.BuffModel,
-    ammo: models.item.AmmunitionModel,
+    ammo: models.item.AmmoModel,
   });
 
   // Set document default types

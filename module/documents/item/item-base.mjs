@@ -209,6 +209,15 @@ export class ItemBasePF extends Item {
     await Promise.all(promises);
   }
 
+  _onUpdate(changed, context, user) {
+    super._onUpdate(changed, context, user);
+
+    if (this.flags.pf1?.pendingMigration) {
+      // TODO: Finalize soft migration
+      console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid);
+    }
+  }
+
   /**
    * On-Update Operation
    *

@@ -90,6 +90,16 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     };
   }
 
+  /**
+   * Parent datamodel (item document) migration
+   *
+   * AVOID USING THIS
+   *
+   * @abstract
+   * @param {object} _source - Document source data
+   */
+  static migrateParentData(_source) {}
+
   /** @override */
   static migrateData(source) {
     // Subtype

@@ -74,12 +74,12 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   static migrateParentData(source) {
-    if (!source.system) return;
+    if (!source.type || !source._id || !source.system) return;
 
     if (source.system.inventoryItems?.length) {
       source.flags ??= {};
       source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration ??= {
+      source.flags.pf1.pendingMigration = {
         inventoryItems: source.system.inventoryItems,
       };
     }

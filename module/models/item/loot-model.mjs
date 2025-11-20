@@ -1,25 +1,28 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * Datamodel for `loot` items
+ */
 export class LootModel extends PhysicalItemModel {
   static defineSchema() {
-    const fields = foundry.data.fields;
-
-    const optional = { required: false, initial: undefined };
-
     const schema = {
       ...super.defineSchema({ subType: "misc" }),
-      extraType: new fields.StringField({ ...optional }),
       ...pf1.models.item.factory.resource(),
     };
 
     return schema;
   }
 
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
+  static migrateParentData(source) {
+    if (!source.type || !source._id || !source.system) return;
 
-    this.subType ||= "misc";
+    if (source.system.subType === "ammo") {
+      foundry.utils.setProperty(source, "flags.pf1.pendingMigration", {
+        subType: source.system.extraType,
+        abundant: source.system.abundant ?? source.flags?.pf1?.abundant,
+        recoverChance: source.system.recoverChance,
+      });
+    }
   }
 
   /** @inheritDoc */
@@ -37,5 +40,14 @@ export class LootModel extends PhysicalItemModel {
     }
 
     super.pruneData(source);
+  }
+
+  // DATA PREPARATION
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.subType ||= "misc";
   }
 }

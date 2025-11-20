@@ -1159,13 +1159,17 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
       // Transfer initiative value to system data
       const init = effect.flags?.pf1?.duration?.initiative;
       if (init !== undefined) {
-        if (effect.system?.initiative === undefined) updateData["system.initiative"] = init;
+        if (effect.system?.initiative === undefined) {
+          foundry.utils.setProperty(updateData, "system.initiative", init);
+        }
       }
 
       // End timing
       const endTiminig = effect.flags?.pf1?.duration?.end;
       if (endTiminig !== undefined) {
-        if (!effect.system?.end) updateData["system.end"] = endTiminig;
+        if (!effect.system?.end) {
+          foundry.utils.setProperty(updateData, "system.end", endTiminig);
+        }
       }
 
       updateData["flags.pf1.-=duration"] = null;
@@ -1241,7 +1245,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   }
 
   if (itemData.type === "container") {
-    await migrateContainer(itemData, { updateData, item });
+    await migrateContainer(itemData, { updateData, systemUpdate, item });
   }
 
   await _migrateItemDataActiveEffects(itemData, updateData);
@@ -1355,9 +1359,10 @@ function _migrateSpellPreparation(itemData, actorData) {
  * @param {pf1.documents.item.ItemContainerPF} options.item - Item document
  * @param {number} [options._depth] - Internal tracker
  * @param {object} [options.updateData] - Update data
+ * @param options.systemUpdate
  * @returns {object} - Update data
  */
-export async function migrateContainer(itemData, { updateData, item, _depth = 0 } = {}) {
+export async function migrateContainer(itemData, { updateData, systemUpdate, item, _depth = 0 } = {}) {
   if (itemData.type !== "container") return;
 
   const oldItems = itemData.flags?.pf1?.pendingMigration?.inventoryItems;
@@ -1391,17 +1396,16 @@ export async function migrateContainer(itemData, { updateData, item, _depth = 0 
   }
 
   updateData ??= {};
-  updateData["flags.pf1.-=pendingMigration"] = null;
-  updateData["system.items"] = items;
+  foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null);
 
   if (_depth == 0) {
     if (updateData["==system"]) {
-      updateData["==system"].items = updateData["system.items"];
+      systemUpdate.items = items;
     } else {
-      updateData["system.==items"] = updateData["system.items"];
+      systemUpdate["==items"] = items;
     }
-
-    delete updateData["system.items"];
+  } else {
+    systemUpdate.items = items;
   }
 
   return updateData;
@@ -1636,7 +1640,15 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
  */
 function _migrateLootToAmmo(itemData, updateData, systemData) {
   updateData.type = "ammo";
-  systemData.subType = itemData.system?.extraType;
+
+  const pending = itemData.flags?.pf1?.pendingMigration;
+  if (pending) {
+    systemData.subType = pending.subType;
+    systemData.abundant = pending.abundant;
+    systemData.recoverChance = pending.recoverChance;
+    foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null); // Does nothing, this exists as soft migration
+  }
+
   const abundant = itemData.flags?.pf1?.abundant;
   if (abundant !== undefined) {
     systemData.abundant ??= abundant;
@@ -1649,9 +1661,9 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
   if (ammoId === undefined) return;
 
   if (!itemData.system?.ammo?.default) {
-    updateData["system.ammo.default"] = ammoId;
+    foundry.utils.setProperty(updateData, "system.ammo.default", ammoId);
   }
-  updateData["flags.pf1.-=defaultAmmo"] = null;
+  foundry.utils.setProperty(updateData, "flags.pf1.-=defaultAmmo", null);
 }
 
 function _migrateSavingThrowTypes(ent, updateData) {
@@ -2059,7 +2071,8 @@ function _migrateActorFlags(actorData, updateData) {
   }
 
   if (!foundry.utils.isEmpty(flagUpdates)) {
-    updateData["flags.pf1"] = flagUpdates;
+    updateData.flags ??= {};
+    updateData.flags.pf1 = flagUpdates;
   }
 }
 
@@ -2071,21 +2084,21 @@ function _migrateItemMaterials(itemData, updateData) {
     // Convert incorrect material addon data
     const tg = "throneglass";
     // Weapon
-    let addons = material.addon;
+    let addons = material.addon ?? [];
     if (addons?.length) {
       // Convert Throneglass into main material
       // Since PF1 v10.3
       if (addons.includes(tg)) {
-        updateData[`system.${materialPath}.addon`] = addons.filter((ma) => ma !== tg);
+        addons = addons.filter((ma) => ma !== tg);
+        foundry.utils.setProperty(updateData, `system.${materialPath}.addon`, addons);
         if (!itemData.system.material?.normal?.value) {
-          updateData[`system.${materialPath}.normal.value`] = tg;
+          foundry.utils.setProperty(updateData, `system.${materialPath}.normal.value`, tg);
         }
       }
     }
 
     // Convert material IDs
     // Since PF1 v10.5
-    addons = updateData[`system.${materialPath}.addon`] ?? material.addon ?? [];
     if (addons?.some((ma) => !!materialChanges[ma])) {
       foundry.utils.setProperty(
         updateData,

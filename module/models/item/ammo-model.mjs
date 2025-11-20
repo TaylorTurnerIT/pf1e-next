@@ -1,6 +1,6 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
-export class AmmunitionModel extends PhysicalItemModel {
+export class AmmoModel extends PhysicalItemModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
