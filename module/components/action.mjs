@@ -77,14 +77,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       img: new fields.FilePathField({ categories: ["IMAGE"], ...optional }),
       description: new fields.HTMLField({ ...optional }),
       tag: new fields.StringField({ blank: false, nullable: true, ...optional }), // TODO: slug field
-      activation: new fields.SchemaField({
-        cost: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }),
-        type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes
-        unchained: new fields.SchemaField({
-          cost: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }),
-          type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes_unchained
-        }),
-      }),
+      ...pf1.models.fields.factory.activation(),
       duration: new fields.SchemaField(
         {
           value: new fields.StringField({ ...optionalString }),

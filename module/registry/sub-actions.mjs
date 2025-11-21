@@ -5,32 +5,14 @@ import { Registry, RegistryEntry } from "./base-registry.mjs";
  */
 export class SubAction extends RegistryEntry {
   static defineSchema() {
-    const fields = foundry.data.fields;
+    const { fields } = foundry.data;
+    const optional = { required: false, initial: undefined };
 
     return {
       ...super.defineSchema(),
-      baseDC: new fields.StringField({
-        initial: undefined,
-        required: false,
-        validate: (value) => Roll.validate(value),
-      }),
+      baseDC: new fields.StringField({ ...optional, validate: (value) => Roll.validate(value) }),
       img: new fields.FilePathField({ blank: false, initial: undefined, categories: ["IMAGE"] }),
-      activation: new fields.SchemaField({
-        cost: new fields.NumberField({ initial: undefined, required: false }),
-        type: new fields.StringField({
-          initial: undefined,
-          required: false,
-          choices: () => pf1.config.abilityActivationTypes,
-        }),
-        unchained: new fields.SchemaField({
-          cost: new fields.NumberField({ initial: undefined, required: false }),
-          type: new fields.StringField({
-            initial: undefined,
-            required: false,
-            choices: () => pf1.config.abilityActivationTypes_unchained,
-          }),
-        }),
-      }),
+      ...pf1.models.fields.factory.activation(),
     };
   }
 

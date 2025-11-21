@@ -1,9 +1,9 @@
-import { RegistryEntry } from "./base-registry.mjs";
+import { Activation } from "@models/fields/factory/fields";
 
 export {};
 
 declare module "./sub-actions.mjs" {
-  interface SubAction extends RegistryEntry {
+  interface SubAction extends Activation {
     /**
      * The action ID for the sub-action.
      */
@@ -18,18 +18,6 @@ declare module "./sub-actions.mjs" {
      * The image to show for the ActionUse if any.
      */
     img?: string;
-
-    /**
-     * The activation cost and type.
-     */
-    activation?: {
-      cost?: number;
-      type: AbilityActivationTypes;
-      unchained?: {
-        cost?: number;
-        type: AbilityActivationTypesUnchained;
-      };
-    };
   }
 
   interface AbilityAction extends SubAction {

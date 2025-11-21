@@ -1,20 +1,14 @@
+import { Activation } from "@models/fields/factory/fields";
+
 export {};
 
 declare module "./action.mjs" {
-  interface ItemAction {
+  interface ItemAction extends Activation {
     /** @internal */
     _id: string;
     img?: string;
     description: string;
     tag?: string;
-    activation: {
-      cost: number;
-      type: string;
-      unchained: {
-        cost: number;
-        type: string;
-      };
-    };
     duration: {
       value: string;
       units: string;
