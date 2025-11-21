@@ -6,6 +6,18 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Beautiful Strike
 system:
   abilityType: su
+  actions:
+    - _id: NcV9wmP0EOyT7CLB
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: 10 + @class.level + @abilities.cha.mod
+        description: Will negates charm
+        type: will
   associations:
     classes:
       - Samurai
@@ -19,5 +31,15 @@ system:
       modifier) or be charmed as per
       @UUID[Compendium.pf1.spells.smbkd2yobhshbpqf]{Charm Monster} (caster level
       equals the samurai’s class level).</p>
+  sources:
+    - id: PZO9491
+      pages: '14'
   subType: classFeat
+  tags:
+    - Order Ability
+    - Order of the Songbird
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

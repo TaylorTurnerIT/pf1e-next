@@ -12,6 +12,13 @@ system:
   description:
     value: >-
       <p>At 2nd level, the order of the songbird samurai gains the benefits of
-      the bard’s versatile performance ability with one Perform skill.</p>
+      the bard’s @UUID[Compendium.pf1.class-abilities.Item.HAqAsb5H56C6cZm3]
+      ability with one Perform skill.</p>
+  sources:
+    - id: PZO9491
+      pages: '14'
   subType: classFeat
+  tags:
+    - Order Ability
+    - Order of the Songbird
 type: feat

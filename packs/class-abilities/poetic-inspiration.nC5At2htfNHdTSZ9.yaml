@@ -31,5 +31,14 @@ system:
       can hear the samurai gain a competence bonus equal to her Charisma
       modifier on attack and weapon damage rolls for 1 round. This ability can
       be used once per combat.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.Ql31DWosn4CcGKew
+  sources:
+    - id: PZO9491
+      pages: '14'
   subType: classFeat
+  tags:
+    - Order Ability
+    - Order of the Songbird
 type: feat
