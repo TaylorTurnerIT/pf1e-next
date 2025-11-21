@@ -439,7 +439,6 @@ items:
         price: 0.05
       weight:
         value: 0.15
-    type: loot
     type: ammo
   - _id: IJdOZ2HNcUf3uOE2
     _key: '!actors.items!sozB4GqGGPvdJ0PY.IJdOZ2HNcUf3uOE2'
