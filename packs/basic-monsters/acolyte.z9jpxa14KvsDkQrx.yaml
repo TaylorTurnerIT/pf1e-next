@@ -1794,14 +1794,47 @@ system:
     xp:
       value: 0
   skills:
+    acr: {}
+    apr: {}
+    art: {}
+    blf: {}
+    clm: {}
+    crf: {}
+    dev: {}
     dip:
       rank: 1
+    dis: {}
+    esc: {}
+    fly: {}
+    han: {}
     hea:
       rank: 1
+    int: {}
+    kar: {}
+    kdu: {}
+    ken: {}
+    kge: {}
+    khi: {}
+    klo: {}
+    kna: {}
+    kno: {}
+    kpl: {}
     kre:
       rank: 1
+    lin: {}
+    lor: {}
+    per: {}
+    prf: {}
+    pro: {}
+    rid: {}
     sen:
       rank: 1
+    slt: {}
+    spl: {}
+    ste: {}
+    sur: {}
+    swm: {}
+    umd: {}
   spells:
     primary:
       ability: wis

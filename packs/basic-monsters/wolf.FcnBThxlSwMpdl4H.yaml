@@ -343,10 +343,45 @@ system:
     xp:
       value: 0
   skills:
+    acr: {}
+    apr: {}
+    art: {}
+    blf: {}
+    clm: {}
+    crf: {}
+    dev: {}
+    dip: {}
+    dis: {}
+    esc: {}
+    fly: {}
+    han: {}
+    hea: {}
+    int: {}
+    kar: {}
+    kdu: {}
+    ken: {}
+    kge: {}
+    khi: {}
+    klo: {}
+    kna: {}
+    kno: {}
+    kpl: {}
+    kre: {}
+    lin: {}
+    lor: {}
     per:
       rank: 1
+    prf: {}
+    pro: {}
+    rid: {}
+    sen: {}
+    slt: {}
+    spl: {}
     ste:
       rank: 1
+    sur: {}
+    swm: {}
+    umd: {}
   traits:
     ageCategory: adult
     senses:

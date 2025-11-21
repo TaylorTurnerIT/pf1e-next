@@ -2411,18 +2411,48 @@ system:
   skills:
     acr:
       rank: 2
+    apr: {}
+    art: {}
+    blf: {}
     clm:
       rank: 1
+    crf: {}
+    dev: {}
+    dip: {}
+    dis: {}
+    esc: {}
+    fly: {}
+    han: {}
+    hea: {}
+    int: {}
     kar:
       rank: 3
+    kdu: {}
+    ken: {}
+    kge: {}
     khi:
       rank: 1
+    klo: {}
+    kna: {}
+    kno: {}
+    kpl: {}
+    kre: {}
+    lin: {}
+    lor: {}
     per:
       rank: 3
+    prf: {}
+    pro: {}
+    rid: {}
+    sen: {}
+    slt: {}
     spl:
       rank: 3
     ste:
       rank: 2
+    sur: {}
+    swm: {}
+    umd: {}
   spells:
     primary:
       ability: int

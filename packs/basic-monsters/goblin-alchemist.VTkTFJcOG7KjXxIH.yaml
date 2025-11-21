@@ -1796,6 +1796,11 @@ system:
     xp:
       value: 0
   skills:
+    acr: {}
+    apr: {}
+    art: {}
+    blf: {}
+    clm: {}
     crf:
       subSkills:
         alchemy:
@@ -1806,16 +1811,41 @@ system:
           rt: false
     dev:
       rank: 1
+    dip: {}
+    dis: {}
+    esc: {}
+    fly: {}
+    han: {}
     hea:
       rank: 1
+    int: {}
     kar:
       rank: 1
+    kdu: {}
+    ken: {}
+    kge: {}
+    khi: {}
+    klo: {}
     kna:
       rank: 1
+    kno: {}
+    kpl: {}
+    kre: {}
+    lin: {}
+    lor: {}
     per:
       rank: 1
+    prf: {}
+    pro: {}
+    rid: {}
     sen:
       rank: 1
+    slt: {}
+    spl: {}
+    ste: {}
+    sur: {}
+    swm: {}
+    umd: {}
   spells:
     primary:
       ability: int

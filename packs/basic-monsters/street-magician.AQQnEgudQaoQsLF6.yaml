@@ -2528,20 +2528,50 @@ system:
     xp:
       value: 0
   skills:
+    acr: {}
+    apr: {}
+    art: {}
     blf:
       rank: 2
+    clm: {}
+    crf: {}
+    dev: {}
+    dip: {}
+    dis: {}
+    esc: {}
+    fly: {}
+    han: {}
+    hea: {}
+    int: {}
     kar:
       rank: 1
+    kdu: {}
+    ken: {}
     kge:
       rank: 1
     khi:
       rank: 1
     klo:
       rank: 2
+    kna: {}
+    kno: {}
+    kpl: {}
+    kre: {}
+    lin: {}
+    lor: {}
     per:
       rank: 1
+    prf: {}
+    pro: {}
+    rid: {}
+    sen: {}
+    slt: {}
     spl:
       rank: 1
+    ste: {}
+    sur: {}
+    swm: {}
+    umd: {}
   spells:
     primary:
       ability: int

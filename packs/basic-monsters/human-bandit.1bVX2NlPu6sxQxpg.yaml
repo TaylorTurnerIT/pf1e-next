@@ -754,16 +754,48 @@ system:
     xp:
       value: 0
   skills:
+    acr: {}
+    apr: {}
+    art: {}
+    blf: {}
     clm:
       rank: 2
+    crf: {}
+    dev: {}
+    dip: {}
+    dis: {}
+    esc: {}
+    fly: {}
     han:
       rank: 1
+    hea: {}
     int:
       rank: 1
+    kar: {}
+    kdu: {}
+    ken: {}
+    kge: {}
+    khi: {}
+    klo: {}
+    kna: {}
+    kno: {}
+    kpl: {}
+    kre: {}
+    lin: {}
+    lor: {}
+    per: {}
+    prf: {}
+    pro: {}
     rid:
       rank: 2
+    sen: {}
+    slt: {}
+    spl: {}
     ste:
       rank: 2
+    sur: {}
+    swm: {}
+    umd: {}
   traits:
     ageCategory: adult
     size: med
