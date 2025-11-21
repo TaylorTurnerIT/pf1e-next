@@ -19,7 +19,11 @@ system:
       points gained from this ability from different spells stack, but only to a
       maximum number of temporary hit points equal to the cavalier’s level.
       These temporary hit points last for 10 minutes.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Staff
 type: feat

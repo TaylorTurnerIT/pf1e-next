@@ -17,7 +17,11 @@ system:
       next concentration check, dispel check, or caster level check she makes
       (whichever comes first). At 8th level and every six levels thereafter,
       this bonus increases by an additional +1.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Staff
 type: feat

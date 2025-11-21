@@ -22,7 +22,11 @@ system:
       spell), during the rest of that round he automatically confirms any
       critical hits made against the affected creature while using this
       ability.</p>
+  sources:
+    - id: PZO9426
+      pages: '24'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Staff
 type: feat
