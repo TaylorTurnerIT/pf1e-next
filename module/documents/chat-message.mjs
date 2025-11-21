@@ -217,7 +217,7 @@ export class ChatMessagePF extends ChatMessage {
    */
   _onCreateCheck(user) {
     // Only active GM should proceed due to ownership of reference card
-    if (!game.users.activeGM?.isSelf) return;
+    if (!game.user.isActiveGM) return;
 
     const saveId = this.system.subject?.save;
     if (!saveId) return;

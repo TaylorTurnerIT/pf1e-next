@@ -923,7 +923,7 @@ Hooks.on("controlToken", () => {
  * Called with `updateWorldTime` and `canvasReady` events.
  */
 function expireFromTokens() {
-  if (!game.users.activeGM?.isSelf) return;
+  if (!game.user.isActiveGM) return;
 
   for (const t of canvas.tokens.placeables) {
     if (!t.actor) continue;

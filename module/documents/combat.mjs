@@ -270,7 +270,7 @@ export class CombatPF extends Combat {
     if (context.pf1?.from) {
       const skipped = this._detectSkippedTurns(context.pf1.from, context);
 
-      if (game.users.activeGM?.isSelf) {
+      if (game.user.isActiveGM) {
         this._handleSkippedTurns(skipped, context);
       }
 
@@ -433,7 +433,7 @@ export class CombatPF extends Combat {
    * @param {object} [context] - Update context
    */
   _processInitiative(context = {}) {
-    if (!game.users.activeGM?.isSelf) return;
+    if (!game.user.isActiveGM) return;
 
     const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
     const timeOffset = context.advanceTime ?? 0;

@@ -9,7 +9,7 @@ export function initializeSocket() {
  * @param {string} senderId - User ID
  */
 async function runSocketFunction(msg, senderId) {
-  const isFirstGM = game.users.activeGM?.isSelf;
+  const isFirstGM = game.user.isActiveGM;
   const sender = game.users.get(senderId);
   try {
     switch (msg.eventType) {
