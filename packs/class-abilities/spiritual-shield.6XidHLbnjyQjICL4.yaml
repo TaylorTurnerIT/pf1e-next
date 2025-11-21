@@ -13,6 +13,8 @@ system:
         unchained:
           type: reaction
       name: Use
+      range:
+        units: personal
   associations:
     classes:
       - Cavalier
@@ -24,10 +26,14 @@ system:
       target of his challenge, the cavalier can gain a deflection bonus equal to
       his Charisma modifier to his AC against that attack. The cavalier must
       decide to use this ability before the attack roll.</p>
+  sources:
+    - id: PZO1132
+      pages: '117'
   subType: classFeat
   tag: spiritualShield
   tags:
     - Order Ability
+    - Order of the Shroud
   uses:
     maxFormula: '1'
     per: day

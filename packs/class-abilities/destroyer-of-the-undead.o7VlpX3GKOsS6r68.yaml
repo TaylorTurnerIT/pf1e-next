@@ -16,7 +16,11 @@ system:
       cavalier’s alignment for the purpose of overcoming the damage reduction of
       undead creatures. Against an undead target of his challenge, the cavalier
       automatically overcomes all damage reduction that undead possesses.</p>
+  sources:
+    - id: PZO1132
+      pages: '117'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Shroud
 type: feat

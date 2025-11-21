@@ -21,7 +21,11 @@ system:
       cavalier’s challenge threatens a critical hit against the cavalier, the
       cavalier gains a deflection bonus equal to his Charisma modifier against
       the confirmation roll. This bonus functions as a supernatural ability.</p>
+  sources:
+    - id: PZO1132
+      pages: '117'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Shroud
 type: feat
