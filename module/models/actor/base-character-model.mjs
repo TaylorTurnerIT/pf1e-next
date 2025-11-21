@@ -217,12 +217,8 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
       skills: new fields.TypedObjectField(new fields.EmbeddedDataField(SkillModel), {
         initial: () => {
           const skills = {};
-          for (const [key, skill] of Object.entries(pf1.config.skills)) {
-            skills[key] = {
-              ability: skill.ability,
-              rt: skill.rt,
-            };
-            if (skill.subskills) skills[key].subskills = {};
+          for (const key of Object.keys(pf1.config.skills)) {
+            skills[key] = {};
           }
           return skills;
         },
@@ -847,6 +843,17 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     for (const [sklId, skl] of Object.entries(this.skills)) {
       skl.custom = !(sklId in pf1.config.skills);
       skl.hasSubskills = pf1.config.skills[sklId]?.subskills === true;
+    }
+
+    // Soft add possibly missing configurations
+    for (const [key, config] of Object.entries(pf1.config.skills)) {
+      // But only if they haven't been deleted
+      if (key in this.skills) {
+        const skl = this.skills[key];
+        skl.ability ??= config.ability;
+        skl.rt ??= config.rt;
+        if (config.subskills) skl.subskills = {};
+      }
     }
   }
 
