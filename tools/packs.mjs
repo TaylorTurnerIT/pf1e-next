@@ -20,6 +20,9 @@ import { ViteLoggerPF } from "./vite-logger.mjs";
 
 import { mkdir, readJSONSync } from "./lib.mjs";
 
+import "./shims.mjs";
+import * as systemConfig from "../module/config.mjs";
+
 const logger = new ViteLoggerPF(console);
 const __filename = url.fileURLToPath(import.meta.url);
 const PACK_SRC = "packs";
@@ -482,16 +485,32 @@ function sanitizeActor(entry) {
     if (!allowedCoreFields.has(key)) delete entry[key];
   }
 
-  // Remove skills structure if it has nothing with ranks
   if (entry.system.skills) {
-    if (!Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
+    if (Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
+      // Prune individual skill data
+      for (const [key, skl] of Object.entries(entry.system.skills)) {
+        const cfg = systemConfig.skills[key];
+        if (cfg?.ability == skl.ability) {
+          delete delete skl.ability;
+        }
+        if (cfg?.rt === skl.rt) delete cfg.rt;
+        utils.cullEmpty(skl);
+      }
+    } else {
+      // Remove skills structure if it has nothing with ranks
       delete entry.system.skills;
     }
   }
 
-  // Remove empty spell levels data
   if (entry.system.spells) {
     for (const [bookId, book] of Object.entries(entry.system.spells)) {
+      // Remove unused books
+      if (book.inUse !== true) {
+        delete entry.system.spells[bookId];
+        continue;
+      }
+
+      // Remove empty spell levels data
       const levels = Object.values(book.levels ?? {});
       if (!levels.some((lvl) => !utils.isEmpty(lvl))) {
         delete book.levels;
@@ -535,7 +554,7 @@ function sanitizeActor(entry) {
     }
   }
 
-  utils.cullEmpty(entry);
+  utils.cullEmpty(entry, [["system", "skills"]]);
 }
 
 function sanitizeAction(action) {

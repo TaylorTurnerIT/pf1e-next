@@ -143,16 +143,30 @@ export function isEmpty(object) {
 /**
  * Remove empty objects
  *
+ * @example
+ * Cull entry, with exception for "system.skills"
+ * @param _key
+ * @param _path
+ * ```js
+ * utils.cullEmpty(entry, [["system", "skills"]]);
+ * ```
  * @param {object} object - Object to cull
+ * @param {Array<Array<string>>} exceptions - Array of path tuples
  */
-export function cullEmpty(object) {
+export function cullEmpty(object, exceptions = [], _key = "", _path = []) {
   if (object === null) return;
   if (Array.isArray(object)) return;
   if (typeof object !== "object") return;
 
+  const ignoreKeys = new Set(exceptions.filter((e) => e.length === 1).flat());
+
   for (const [key, value] of Object.entries(object)) {
     if (value === null) continue;
-    cullEmpty(value);
+    if (ignoreKeys.has(key)) continue;
+
+    const se = exceptions.filter((e) => e[0] === key && e.length > 1).map((s) => s.slice(1));
+
+    cullEmpty(value, se, key, [..._path, key]);
     if (isEmpty(value)) {
       delete object[key];
     }
