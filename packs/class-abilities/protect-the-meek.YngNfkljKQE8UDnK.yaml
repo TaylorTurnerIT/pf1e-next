@@ -6,6 +6,13 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Protect the Meek
 system:
   abilityType: ex
+  actions:
+    - _id: CwgFQfGNd8JSJSBP
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Use
   associations:
     classes:
       - Cavalier
@@ -18,7 +25,15 @@ system:
       as normal. The cavalier must end his movement adjacent to an enemy. On his
       next turn, the cavalier is staggered and cannot use this ability again for
       1 round.</p>
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Shield
+  uses:
+    maxFormula: '2'
+    per: round
+    value: 2
 type: feat

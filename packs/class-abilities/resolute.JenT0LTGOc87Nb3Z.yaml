@@ -19,7 +19,11 @@ system:
       damage, ability drain, or energy damage to nonlethal damage. At 6th level,
       and every four levels thereafter, the amount of damage the cavalier can
       convert increases by 1.</p>
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Shield
 type: feat

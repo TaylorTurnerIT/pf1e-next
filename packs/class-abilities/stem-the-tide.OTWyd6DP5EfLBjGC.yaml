@@ -10,6 +10,11 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: bM2SjU48
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>At 8th level, the cavalier receives
@@ -19,7 +24,14 @@ system:
       ability can elect to make a normal attack instead. If the attack hits and
       deals damage, the target must stop moving, just as if the cavalier had
       made a successful combat maneuver check.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.3S01BGUthIbp3Hju
+  sources:
+    - id: PZO1115
+      pages: '36'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Shield
 type: feat
