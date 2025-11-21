@@ -2328,7 +2328,6 @@ export const skills = /** @type {const} */ ({
     label: "PF1.SkillPer",
     ability: "wis",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr",
-    subskills: true,
   },
   prf: {
     label: "PF1.SkillPrf",
