@@ -925,6 +925,32 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
           pf1.models.actor.components.SpellbookModel.pruneData(book);
         }
       }
+
+      if (source.attributes.energyDrain === 0) delete source.attributes.energyDrain;
+      if (source.attributes.naturalAC === null) delete source.attributes.naturalAC;
+      if (source.attributes.quadruped === null) delete source.attributes.quadruped;
+    }
+
+    if (source.details) {
+      if (source.details.bonusFeatFormula?.length === 0) delete source.details.bonusFeatFormula;
+      if (source.details.bonusSkillRankFormula?.length === 0) delete source.details.bonusSkillRankFormula;
+
+      if (source.details.carryCapacity) {
+        if (source.details.carryCapacity.bonus?.user === 0) delete source.details.carryCapacity.bonus.user;
+        if (foundry.utils.isEmpty(source.details.carryCapacity.bonus)) delete source.details.carryCapacity.bonus;
+
+        if (source.details.carryCapacity.multiplier?.base === 1) delete source.details.carryCapacity.multiplier.base;
+        if (source.details.carryCapacity.multiplier?.user === 0) delete source.details.carryCapacity.multiplier.user;
+        if (foundry.utils.isEmpty(source.details.carryCapacity.multiplier))
+          delete source.details.carryCapacity.multiplier;
+
+        if (foundry.utils.isEmpty(source.details.carryCapacity)) delete source.details.carryCapacity;
+      }
+    }
+
+    if (source.config) {
+      if (source.config.noManeuvers === false) delete source.config.noManeuvers;
+      if (foundry.utils.isEmpty(source.config)) delete source.config;
     }
   }
 

@@ -286,6 +286,26 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /** @inheritDoc */
   static pruneData(source) {
-    // TODO
+    if (source.name?.length === 0) delete source.name;
+    if (source.preparedAllOffsetFormula?.length === 0) delete source.preparedAllOffsetFormula;
+    if (source.spellSlotAbilityBonusFormula?.length === 0) delete source.spellSlotAbilityBonusFormula;
+    if (source.noAbilityLimit === false) delete source.noAbilityLimit;
+    if (source.psychic === false) delete source.psychic;
+    if (source.baseDCFormula?.length === 0) delete source.baseDCFormula;
+    if (source.castPerDayAllOffsetFormula?.length === 0) delete source.castPerDayAllOffsetFormula;
+    if (source.cl) {
+      if (source.cl.formula?.length === 0) delete source.cl.formula;
+      if (source.cl.offsetFormula?.length === 0) delete source.cl.offsetFormula;
+    }
+    if (source.clNotes?.length === 0) delete source.clNotes;
+    if (source.concentrationFormula?.length === 0) delete source.concentrationFormula;
+    if (source.concentrationNotes?.length === 0) delete source.concentrationNotes;
+
+    if (source.levels) {
+      for (const levelData of Object.values(source.levels)) {
+        if (levelData.castPerDayOffsetFormula?.length === 0) delete levelData.castPerDayOffsetFormula;
+        if (levelData.preparedOffsetFormula?.length === 0) delete levelData.preparedOffsetFormula;
+      }
+    }
   }
 }
