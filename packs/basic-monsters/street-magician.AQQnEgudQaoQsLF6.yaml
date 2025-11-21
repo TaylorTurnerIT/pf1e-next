@@ -1268,7 +1268,6 @@ items:
           use these kinds of crossbow bolts, which are sometimes called
           "quarrels."</p>
       equipped: false
-      extraType: bolt
       hardness: 5
       hp:
         base: 1
@@ -1280,12 +1279,12 @@ items:
           pages: 142, 145
         - id: PZO1123
           pages: '22'
-      subType: ammo
+      subType: arrow
       unidentified:
         price: 0.1
       weight:
         value: 0.1
-    type: loot
+    type: ammo
   - _id: rApnpZzjsAv83wj5
     _key: '!actors.items!AQQnEgudQaoQsLF6.rApnpZzjsAv83wj5'
     _stats:

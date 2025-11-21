@@ -136,9 +136,6 @@ items:
         - id: PZO1112
           pages: '33'
       subType: misc
-      uses:
-        maxFormula: '1'
-        value: 1
     type: feat
   - _id: p6CcTmUYKQ9l0ozO
     _key: '!actors.items!ULCbksaP9uXP7e5M.p6CcTmUYKQ9l0ozO'
@@ -200,6 +197,8 @@ system:
       fly:
         base: 30
         maneuverability: poor
+      land:
+        base: 30
   details:
     alignment: tn
     biography:

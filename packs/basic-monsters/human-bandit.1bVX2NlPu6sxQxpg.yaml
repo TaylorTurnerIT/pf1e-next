@@ -288,7 +288,6 @@ items:
 
           <p>Arrows come in a leather quiver that holds 20 arrows.</p>
       equipped: false
-      extraType: arrow
       hardness: 5
       hp:
         base: 1
@@ -299,12 +298,12 @@ items:
           pages: 142, 145
         - id: PZO1123
           pages: '22'
-      subType: ammo
+      subType: arrow
       unidentified:
         price: 0.05
       weight:
         value: 0.15
-    type: loot
+    type: ammo
   - _id: XzIywZCzmIa2p2Mk
     _key: '!actors.items!1bVX2NlPu6sxQxpg.XzIywZCzmIa2p2Mk'
     _stats:
@@ -721,6 +720,8 @@ system:
         base: null
       fly:
         base: null
+      land:
+        base: 30
       swim:
         base: null
   details:

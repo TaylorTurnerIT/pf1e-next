@@ -316,6 +316,9 @@ system:
       value: 10
   attributes:
     naturalAC: 2
+    speed:
+      land:
+        base: 30
   details:
     alignment: ne
     biography:
