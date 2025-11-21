@@ -564,6 +564,7 @@ export class ActorPF extends ActorBasePF {
         rollData.sl = spellLevel;
 
         const levelData = levels.get(spellLevel);
+        if (!levelData) continue;
 
         const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
         const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
