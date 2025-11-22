@@ -706,6 +706,14 @@ export class D20RollPF extends RollPF {
       }
     }
 
+    // Add activation cost to notes
+    // TODO (#4435): This is not very usable for module developers, it should be somewhere else (rollData perhaps?)
+    if (this.action?.activation) {
+      // TODO (#4435): Activation cost should be added on the `rollSkill` method instead but it relies on #4615
+      notes.generic ??= [];
+      notes.generic.push({ text: pf1.utils.chat.parseActivationLabel(this.action.activation) });
+    }
+
     if (!foundry.utils.isEmpty(notes)) messageData.system.notes = notes;
 
     // Record compendium entry in roll so roll render has access to it

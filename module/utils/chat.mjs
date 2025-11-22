@@ -317,3 +317,34 @@ export function addTargetCallbacks(cm, html) {
 export function addListeners(cm, html) {
   pf1.canvas.attackReach.addMessageListeners(html);
 }
+
+/**
+ * Parses activation for later use in the chat message.
+ *
+ * @internal
+ * @param {import("@component/action.d.ts").Activation} activation - Activation object.
+ * @returns {string} Activation type string.
+ */
+export function parseActivationLabel(activation) {
+  /** @type {boolean} */
+  const isUnchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
+  const activationTypes = isUnchainedActionEconomy
+    ? pf1.config.abilityActivationTypes_unchained
+    : pf1.config.abilityActivationTypes;
+  const activationTypesPlural = isUnchainedActionEconomy
+    ? pf1.config.abilityActivationTypesPlurals_unchained
+    : pf1.config.abilityActivationTypesPlurals;
+
+  /** @type {string} */
+  const activationType = activation.type || "nonaction";
+  if (activation.type === "special") {
+    return activationTypes.special;
+  } else if (activation.cost > 1 && !!activationTypesPlural[activationType]) {
+    return [activation.cost.toString(), activationTypesPlural[activationType]].filterJoin(" ");
+  } else {
+    return [
+      ["minute", "hour", "action"].includes(activationType) && activation.cost ? activation.cost.toString() : "",
+      activationTypes[activationType],
+    ].filterJoin(" ");
+  }
+}

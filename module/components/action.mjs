@@ -12,6 +12,10 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
+ * @typedef {import('./action.d.ts').Activation} Activation
+ */
+
+/**
  * Action pseudo-document
  */
 export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
@@ -1375,30 +1379,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Activation method
     if (this.activation) {
-      /** @type {object} - Activation data */
+      /** @type {Activation | undefined} */
       const activation = this.activation;
       if (activation) {
-        /** @type {boolean} */
-        const isUnchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
-        const activationTypes = isUnchainedActionEconomy
-          ? pf1.config.abilityActivationTypes_unchained
-          : pf1.config.abilityActivationTypes;
-        const activationTypesPlural = isUnchainedActionEconomy
-          ? pf1.config.abilityActivationTypesPlurals_unchained
-          : pf1.config.abilityActivationTypesPlurals;
-
-        /** @type {string} */
-        const activationType = activation.type || "nonaction";
-        if (activation.type === "special") {
-          labels.activation = activationTypes.special;
-        } else if (activation.cost > 1 && !!activationTypesPlural[activationType]) {
-          labels.activation = [activation.cost.toString(), activationTypesPlural[activationType]].filterJoin(" ");
-        } else {
-          labels.activation = [
-            ["minute", "hour", "action"].includes(activationType) && activation.cost ? activation.cost.toString() : "",
-            activationTypes[activationType],
-          ].filterJoin(" ");
-        }
+        labels.activation = pf1.utils.chat.parseActivationLabel(activation);
       }
     }
 

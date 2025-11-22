@@ -12,7 +12,7 @@ export class SubAction extends RegistryEntry {
       ...super.defineSchema(),
       baseDC: new fields.StringField({ ...optional, validate: (value) => Roll.validate(value) }),
       img: new fields.FilePathField({ blank: false, initial: undefined, categories: ["IMAGE"] }),
-      ...pf1.models.fields.factory.activation(),
+      ...pf1.models.fields.factory.activation({ required: false, initial: undefined }),
     };
   }
 
