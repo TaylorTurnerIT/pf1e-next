@@ -1017,13 +1017,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         skillRanks.used += skl.rank;
       }
 
-      if ("subSkills" in skl) {
-        for (const subSkl of Object.values(skl.subSkills)) {
-          if (context.useBGSkills && skl.background) {
-            skillRanks.bgUsed += subSkl.rank;
-          } else {
-            skillRanks.used += subSkl.rank;
-          }
+      for (const subSkl of Object.values(skl.subSkills ?? {})) {
+        if (context.useBGSkills && skl.background) {
+          skillRanks.bgUsed += subSkl.rank;
+        } else {
+          skillRanks.used += subSkl.rank;
         }
       }
     }
