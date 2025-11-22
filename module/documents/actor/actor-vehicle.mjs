@@ -256,7 +256,7 @@ export class ActorVehiclePF extends ActorPF {
 
   /** @inheritDoc */
   _prepareCombatManeuvers() {
-    for (const maneuver of pf1.registry.combatManeuvers.keys()) {
+    for (const maneuver of pf1.registry.actions.maneuver.keys()) {
       this.system.attributes.cmb[maneuver] = 0;
     }
   }

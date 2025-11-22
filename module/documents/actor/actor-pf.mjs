@@ -2040,7 +2040,7 @@ export class ActorPF extends ActorBasePF {
       skill.fullName = skill.name;
     }
 
-    skill.actions = Object.values(pf1.registry.skillActions.getSkill(skillId));
+    skill.actions = Object.values(pf1.registry.actions.skill.getSkill(skillId));
 
     return skill;
   }
@@ -2252,7 +2252,7 @@ export class ActorPF extends ActorBasePF {
 
     // Adding Combat Maneuvers as item actions
     if (maneuver === true) {
-      const parsedCombatManeuvers = pf1.registry.combatManeuvers.map((combatManeuver) => {
+      const parsedCombatManeuvers = pf1.registry.actions.maneuver.map((combatManeuver) => {
         return new pf1.components.ItemAction({
           ...foundry.utils.deepClone(atkData),
           name: combatManeuver.name,
@@ -2271,8 +2271,8 @@ export class ActorPF extends ActorBasePF {
         }),
         ...parsedCombatManeuvers,
       ];
-    } else if (pf1.registry.combatManeuvers.has(maneuver)) {
-      const maneuverEntry = pf1.registry.combatManeuvers.get(maneuver);
+    } else if (pf1.registry.actions.maneuver.has(maneuver)) {
+      const maneuverEntry = pf1.registry.actions.maneuver.get(maneuver);
       actions = [
         new pf1.components.ItemAction({
           ...foundry.utils.deepClone(atkData),
@@ -2417,7 +2417,7 @@ export class ActorPF extends ActorBasePF {
       flavor: game.i18n.localize("PF1.Concentration.Check.Label"),
       chatTemplateData: { properties },
       properties,
-      actions: pf1.registry.concentration.contents,
+      actions: pf1.registry.actions.concentration.contents,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
@@ -2749,7 +2749,7 @@ export class ActorPF extends ActorBasePF {
       chatTemplateData: { properties },
       properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
-      actions: Object.values(pf1.registry.abilityChecks.getAbility(abilityId)),
+      actions: Object.values(pf1.registry.actions.ability.getAbility(abilityId)),
       action: options.action,
     };
 

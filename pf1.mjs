@@ -43,6 +43,7 @@ import * as migrations from "@root/migration.mjs";
 
 // Other
 import "@root/hotbar.mjs";
+import { initializeRegistries } from "@root/registries.mjs";
 import { settings, registerSystemSettings } from "@root/settings.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
@@ -349,21 +350,7 @@ Hooks.once("init", function () {
   initializeModuleIntegration();
 
   // Initialize registries with initial/built-in data
-  const registries = /** @type {const} */ ([
-    ["damageTypes", registry.DamageTypes],
-    ["materials", registry.Materials],
-    ["scriptCalls", registry.ScriptCalls],
-    ["conditions", registry.Conditions],
-    ["sources", registry.Sources],
-    ["skillActions", registry.SkillActions],
-    ["combatManeuvers", registry.CombatManeuvers],
-    ["concentration", registry.Concentration],
-    ["abilityChecks", registry.AbilityChecks],
-  ]);
-
-  for (const [registryName, registryClass] of registries) {
-    pf1.registry[registryName] = new registryClass();
-  }
+  initializeRegistries();
 
   //Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
@@ -693,7 +680,7 @@ Hooks.once("i18nInit", function () {
   doLocalizeKeys(pf1.config.caster.progression, ["label", "hint"]);
 
   // Localize registry data
-  for (const registry of Object.values(pf1.registry)) {
+  for (const registry of Object.values({ ...pf1.registry, ...pf1.registry.actions })) {
     if (registry instanceof pf1.registry.Registry) registry.localize();
   }
 

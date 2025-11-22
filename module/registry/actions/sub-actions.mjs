@@ -1,4 +1,4 @@
-import { Registry, RegistryEntry } from "./base-registry.mjs";
+import { Registry, RegistryEntry } from "../base-registry.mjs";
 
 /**
  * @experimental
@@ -19,7 +19,7 @@ export class SubAction extends RegistryEntry {
   /**
    * Given the current action and the given data it resolves the base DC for this action.
    *
-   * @param {Record<string, never>} data - The data for formula resolution.
+   * @param {Record<string, any>} data - The data for formula resolution.
    * @returns {Roll | undefined} The resolved DC.
    */
   evaluateDC(data = {}) {
@@ -100,7 +100,7 @@ export class AbilityAction extends SubAction {
 /**
  * The singleton registry of ability checks sub-actions.
  *
- * At runtime this registry is accessible as `pf1.registry.abilityChecks`.
+ * At runtime this registry is accessible as {@link pf1.registry.actions.ability}.
  *
  * @see {@link Registry}
  * @see {@link SubAction}
@@ -124,7 +124,7 @@ export class AbilityChecks extends Registry {
   }
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.AbilityAction[]} */ ([
+  static _defaultData = /** @type {pf1.registry.actions.AbilityAction[]} */ ([
     {
       _id: "str.breakDoor",
     },
@@ -162,7 +162,7 @@ export class AbilityChecks extends Registry {
 /**
  * @type {AbilityChecks}
  */
-export let abilityChecks;
+export let ability;
 
 export class CombatManeuver extends SubAction {
   /** @inheritDoc */
@@ -183,7 +183,7 @@ export class CombatManeuver extends SubAction {
 /**
  * The singleton registry of combat maneuvers sub-actions.
  *
- * At runtime this registry is accessible as `pf1.registry.combatManeuvers`.
+ * At runtime this registry is accessible as {@link pf1.registry.actions.maneuver}.
  *
  * @see {@link Registry}
  * @see {@link SubAction}
@@ -195,7 +195,7 @@ export class CombatManeuvers extends Registry {
   static model = CombatManeuver;
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.CombatManeuver[]} */ ([
+  static _defaultData = /** @type {pf1.registry.actions.CombatManeuver[]} */ ([
     {
       _id: "bullRush",
       img: "systems/pf1/icons/combat-maneuvers/bull-rush.svg",
@@ -311,7 +311,7 @@ export class CombatManeuvers extends Registry {
 /**
  * @type {CombatManeuvers}
  */
-export let combatManeuvers;
+export let maneuver;
 
 /**
  * @experimental
@@ -374,13 +374,13 @@ export class SkillAction extends SubAction {
 /**
  * The singleton registry of Skills sub-actions.
  *
- * At runtime this registry is accessible as `pf1.registry.skillActions`.
+ * At runtime this registry is accessible as {@link pf1.registry.actions.skill}.
  *
  * @see {@link Registry}
  * @see {@link SubAction}
  * @type {Registry<SkillAction>}
  */
-export class SkillActions extends Registry {
+export class Skill extends Registry {
   /** @inheritDoc */
   static model = SkillAction;
 
@@ -437,14 +437,14 @@ export class SkillActions extends Registry {
    * Since all knowledge have these base actions, we create a default data for them.
    *
    * @param {string} skillId - The skill to which these actions are associated.
-   * @returns {pf1.registry.SkillAction[]} The default data generated for the knowledge skill.
+   * @returns {pf1.registry.actions.SkillAction[]} The default data generated for the knowledge skill.
    */
   static createKnowledgeDefaultData(skillId) {
     return this._knowledgeDefaultData.map((data) => ({ ...data, _id: `${skillId}.${data._id}`, action: skillId }));
   }
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.SkillAction[]} */ ([
+  static _defaultData = /** @type {pf1.registry.actions.SkillAction[]} */ ([
     {
       _id: "acr.roughTerrain",
     },
@@ -1134,9 +1134,9 @@ export class SkillActions extends Registry {
 }
 
 /**
- * @type {SkillActions}
+ * @type {Skill}
  */
-export let skillActions;
+export let skill;
 
 export class ConcentrationAction extends SubAction {
   /** @inheritDoc */
@@ -1157,7 +1157,7 @@ export class ConcentrationAction extends SubAction {
 /**
  * The singleton registry of concentration checks.
  *
- * At runtime this registry is accessible as {@link pf1.registry.concentration}.
+ * At runtime this registry is accessible as {@link pf1.registry.actions.concentration}.
  *
  * @see {@link Registry}
  * @see {@link SubAction}
@@ -1168,7 +1168,7 @@ export class Concentration extends Registry {
   /** @inheritDoc */
   static model = ConcentrationAction;
 
-  static _defaultData = /** @type {pf1.registry.ConcentrationAction[]} */ ([
+  static _defaultData = /** @type {pf1.registry.actions.ConcentrationAction[]} */ ([
     { _id: "damage", baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]" },
     { _id: "spell" },
     { _id: "grappled" },

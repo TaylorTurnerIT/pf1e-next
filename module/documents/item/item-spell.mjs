@@ -957,14 +957,14 @@ export class ItemSpellPF extends ItemPF {
   /**
    * Concentration DC
    *
-   * @param {string} type - Type of concentration check. See {@link pf1.registry.Concentration}.
+   * @param {string} type - Type of concentration check. See {@link pf1.registry.actions.Concentration}.
    * @param {object} [options] - Additional options
    * @throws {Error} - If type is invalid
    * @returns {number} - DC
    */
   getConcentrationDC(type = "defensive", options = {}) {
     const level = this.system.level || 0;
-    const check = pf1.registry.concentration.get(type);
+    const check = pf1.registry.actions.concentration.get(type);
     if (!check) {
       throw new Error(`Unrecognized concentration check type: "${type}"`);
     }

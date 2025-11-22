@@ -986,7 +986,7 @@ export const enrichers = [
       if (action) {
         const [mainId] = skill.split(".");
         const actionId = `${mainId}.${action}`;
-        act = pf1.registry.skillActions.get(actionId);
+        act = pf1.registry.actions.skill.get(actionId);
         if (!act) return;
       }
 

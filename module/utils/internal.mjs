@@ -154,7 +154,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
 
   // Append Combat Maneuver targets
   const allowCMB = isValidChangeTarget(pf1.config.buffTargetCategories.combatManeuver, { actor, item }).valid;
-  for (const [key, label] of Object.entries(pf1.registry.combatManeuvers.getLabels())) {
+  for (const [key, label] of Object.entries(pf1.registry.actions.maneuver.getLabels())) {
     buffTargets[`cmb.${key}`] = { label, category: "combatManeuver", valid: allowCMB };
   }
 

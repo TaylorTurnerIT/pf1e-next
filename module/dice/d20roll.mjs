@@ -334,33 +334,34 @@ export class D20RollPF extends RollPF {
   /**
    * The action associated with this roll if any.
    *
-   * @type {pf1.registry.SubAction | void}
+   * @type {pf1.registry.actions.SubAction | void}
    */
   get action() {
     const { subject, action } = this.options;
     if (!subject) return;
     if (!action) return;
 
+    const [category] = Object.keys(subject);
+    const key = subject[category];
+
     /**
-     * Subject to registry key mapping.
+     * Subject to registry key mapping when {@link category} is "core".
      *
      * @type {Record<string, keyof typeof pf1.registry>}
      */
     const subjectToRegistryKey = {
       concentration: "concentration",
-      ability: "abilityChecks",
     };
-
-    const [category] = Object.keys(subject);
-    const key = subject[category];
 
     switch (category) {
       case "skill":
         // Support skills with their layered selection (action specific to a skill)
-        return pf1.registry.skillActions.getSkill(key)[action];
+        return pf1.registry.actions.skill.getSkill(key)[action];
+      case "ability":
+        return pf1.registry.actions.ability.getAbility(key)[action];
       case "core": {
-        const regId = subjectToRegistryKey[category];
-        return pf1.registry[regId].get(action);
+        const regId = subjectToRegistryKey[key];
+        return pf1.registry.actions[regId].get(action);
       }
     }
   }

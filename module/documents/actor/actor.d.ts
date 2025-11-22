@@ -70,7 +70,7 @@ interface SkillInfo extends SkillData {
   /**
    * Actions associated to this skill.
    */
-  actions?: pf1.registry.SkillAction[];
+  actions?: pf1.registry.actions.SkillAction[];
 }
 
 /**
