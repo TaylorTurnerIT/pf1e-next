@@ -205,14 +205,11 @@ export class ActorBasePF extends Actor {
     }
   }
 
-  /**
-   * @internal
-   * @override
-   */
-  applyActiveEffects() {
-    // Apply active effects. Required for conditions in v11 and onward, such as blind and invisible.
-    super.applyActiveEffects();
+  /** @override */
+  prepareEmbeddedDocuments() {
+    super.prepareEmbeddedDocuments();
 
+    // Prepare data for system datamodels to use
     this._prepareItemFlags();
     this._prepareChanges();
 
