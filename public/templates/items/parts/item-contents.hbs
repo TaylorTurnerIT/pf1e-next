@@ -41,13 +41,13 @@
         {{#if ../interface.actions}}
         <div class="item-detail item-actions">
           <div class="item-action">
-            {{#unless showUnidentifiedData}}
+            {{#if showIdentified}}
             {{#if hasAction}}
             <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.UseItem">
               <i class="fa-solid fa-dice-d20" inert></i>
             </a>
             {{/if}}
-            {{/unless}}
+            {{/if}}
           </div>
         </div>
         {{/if}}

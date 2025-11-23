@@ -8,13 +8,13 @@
     <input class="unidentified" name="system.unidentified.name" type="text" value="{{system.unidentified.name}}"
       placeholder="{{localize 'PF1.UnidentifiedName'}}" data-tooltip="PF1.UnidentifiedName">
   </h3>
-  {{else if showUnidentifiedData}}
+  {{else if showIdentified}}
   <h1>
-    <input name="system.unidentified.name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
+    <input name="name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
   </h1>
   {{else}}
   <h1>
-    <input name="name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
+    <input name="system.unidentified.name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
   </h1>
   {{/if}}
 </div>

@@ -431,7 +431,7 @@ export class PhysicalItemModel extends ActionItemModel {
     super.prepareDerivedData();
 
     // Physical items
-    if (this.showUnidentifiedData) {
+    if (this.showIdentified === false) {
       // Set unidentified description for players
       this.description.value = this.description.unidentified;
     }
@@ -572,7 +572,7 @@ export class PhysicalItemModel extends ActionItemModel {
     };
 
     // Increase value by quantity
-    const isIdentified = forceUnidentified ? false : !this.showUnidentifiedData;
+    const isIdentified = forceUnidentified ? false : this.showIdentified;
     const quantity = single ? 1 : this.quantity || 0;
     let result = getActualValue(isIdentified);
     if (quantity > 1) {
@@ -661,7 +661,7 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * Can current user see identified info
+   * Should current user see identified info
    *
    * @type {boolean}
    */

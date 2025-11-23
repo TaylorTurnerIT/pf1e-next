@@ -190,7 +190,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     result.hasAttack = item.hasAttack;
     result.hasDamage = item.hasDamage;
     result.hasAction = item.hasAction || item.isCharged;
-    result.showUnidentifiedData = item.system.showIdentified !== true;
+    result.showIdentified = item.system.showIdentified !== false;
 
     result.hasUses = item.system.uses?.max > 0;
 

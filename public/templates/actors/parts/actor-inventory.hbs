@@ -62,7 +62,7 @@
         {{#if ../interface.actions}}
         <div class="item-detail item-actions">
           <div class="item-action">
-            {{#unless (or showUnidentifiedData disabled)}}
+            {{#unless (or (not showIdentified) disabled)}}
             {{#if hasAction}}
             <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.UseItem">
               <i class="fa-solid fa-dice-d20" inert></i>
@@ -104,15 +104,13 @@
         {{/unless}}
 
         <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
-          {{#unless showUnidentifiedData}}
-          {{#if hasResource}}
+          {{#if (and showIdentified hasResource)}}
           <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
           {{#unless noMaxCharges}}
           <span class="sep"> / </span>
           <span class="max">{{uses.max}}</span>
           {{/unless}}
           {{/if}}
-          {{/unless}}
         </div>
 
         {{#if @root.owner}}

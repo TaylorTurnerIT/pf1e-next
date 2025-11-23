@@ -85,13 +85,13 @@
   <nav class="sheet-navigation tabs" data-group="primary">
     <a class="item" data-tab="description">{{ localize "PF1.Description" }}</a>
     <a class="item" data-tab="details">{{ localize "PF1.Details" }}</a>
-    {{#unless showUnidentifiedData}}
+    {{#if showIdentified}}
     <a class="item" data-tab="changes">{{ localize "PF1.Changes" }}</a>
-    {{/unless}}
+    {{/if}}
     <a class="item" data-tab="links">{{localize "PF1.Links"}}</a>
-    {{#unless showUnidentifiedData}}
+    {{#if showIdentified}}
     <a class="item" data-tab="advanced">{{localize "PF1.Advanced"}}</a>
-    {{/unless}}
+    {{/if}}
   </nav>
 
   {{!-- Item Sheet Body --}}
@@ -168,14 +168,14 @@
       </div>
 
       {{!-- Enhancement Bonus --}}
-      {{#unless showUnidentifiedData}}
+      {{#if showIdentified}}
       <div class="form-group">
         <label>{{localize "PF1.EnhancementBonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.armor.enh" value="{{data.armor.enh}}" min="0" step="1" placeholder="0">
         </div>
       </div>
-      {{/unless}}
+      {{/if}}
 
       {{!-- Dexterity Modifier --}}
       <div class="form-group">
@@ -205,7 +205,7 @@
 
       {{!-- Equipment Status --}}
       <div class="form-group stacked">
-        {{#if @root.showIdentifiedData}}
+        {{#if @root.showIdentified}}
         <label class="checkbox artifact">
           <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
         </label>
@@ -235,7 +235,7 @@
       {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
 
       {{!-- Advanced --}}
-      {{#unless showUnidentifiedData}}
+      {{#if showIdentified}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
       {{! Tags }}
@@ -243,24 +243,24 @@
 
       {{! Identifier Tag }}
       {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
-      {{/unless}}
+      {{/if}}
     </div>
 
     {{!-- Changes Tab --}}
-    {{#unless showUnidentifiedData}}
+    {{#if showIdentified}}
     <div class="tab changes" data-group="primary" data-tab="changes">
       {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
     </div>
-    {{/unless}}
+    {{/if}}
 
     <div class="tab links" data-group="primary" data-tab="links">
       {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
     </div>
 
-    {{#unless showUnidentifiedData}}
+    {{#if showIdentified}}
     <div class="tab advanced" data-group="primary" data-tab="advanced">
       {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
     </div>
-    {{/unless}}
+    {{/if}}
   </section>
 </form>

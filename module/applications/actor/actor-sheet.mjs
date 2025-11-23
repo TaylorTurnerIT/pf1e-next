@@ -678,7 +678,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     result.sort = item.sort;
-    result.showUnidentifiedData = item.system.showIdentified !== true;
+    result.showIdentified = item.system.showIdentified !== false;
     result.name = item.name; // Copy name over from item to handle identified state correctly
 
     result.isEmpty = false;

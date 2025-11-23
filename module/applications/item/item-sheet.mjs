@@ -363,10 +363,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.hasAttack = item.hasAttack;
     context.hasDamage = item.hasDamage;
     context.showBothDescriptions = context.isGM && context.isPhysical;
-    context.showIdentified = context.showUnidentifiedData;
-    context.showUnidentifiedData = !context.showIdentified;
     context.isIdentified = item.system.identified !== false;
-    context.showIdentifiedData = context.showIdentified;
+    context.showIdentified = item.system.showIdentified !== false;
     if (context.showIdentified && context.isPhysical) context.showBothDescriptions = true;
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
@@ -499,14 +497,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             },
           }
         );
-      } else if (context.showUnidentifiedData) {
+      } else if (context.showIdentified) {
         context.descriptionAttributes.push({
           isNumber: true,
           isRelative: true,
-          name: "system.unidentified.price",
-          fakeName: true,
+          name: "system.price",
           label: game.i18n.localize("PF1.Price"),
-          value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
+          value: item.getValue({ sellValue: 1 }),
           decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
@@ -519,9 +516,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         context.descriptionAttributes.push({
           isNumber: true,
           isRelative: true,
-          name: "system.price",
+          name: "system.unidentified.price",
+          fakeName: true,
           label: game.i18n.localize("PF1.Price"),
-          value: item.getValue({ sellValue: 1 }),
+          value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
           decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
@@ -1002,7 +1000,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Content source, fill in from registry
-    if (context.showIdentifiedData) {
+    if (context.showIdentified) {
       this._prepareContentSource(context);
     }
 
