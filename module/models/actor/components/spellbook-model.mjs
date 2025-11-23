@@ -1,6 +1,9 @@
 import { PreparedModel } from "@models/abstract/prepared-model.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+import { RollPF } from "@dice/roll.mjs";
+import { Spellbook, SpellRanges, SpellbookSlots } from "@actor/utils/spellbook.mjs";
 
+import { setSourceInfoByName } from "@actor/utils/apply-changes.mjs";
 export class SpellbookModel extends CompactingMixin(PreparedModel) {
   spontaneous = false;
   prepared = false;
@@ -136,6 +139,31 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     return super.migrateData(source);
   }
 
+  /** @inheritDoc */
+  static pruneData(source) {
+    if (source.name?.length === 0) delete source.name;
+    if (source.preparedAllOffsetFormula?.length === 0) delete source.preparedAllOffsetFormula;
+    if (source.spellSlotAbilityBonusFormula?.length === 0) delete source.spellSlotAbilityBonusFormula;
+    if (source.noAbilityLimit === false) delete source.noAbilityLimit;
+    if (source.psychic === false) delete source.psychic;
+    if (source.baseDCFormula?.length === 0) delete source.baseDCFormula;
+    if (source.castPerDayAllOffsetFormula?.length === 0) delete source.castPerDayAllOffsetFormula;
+    if (source.cl) {
+      if (source.cl.formula?.length === 0) delete source.cl.formula;
+      if (source.cl.offsetFormula?.length === 0) delete source.cl.offsetFormula;
+    }
+    if (source.clNotes?.length === 0) delete source.clNotes;
+    if (source.concentrationFormula?.length === 0) delete source.concentrationFormula;
+    if (source.concentrationNotes?.length === 0) delete source.concentrationNotes;
+
+    if (source.levels) {
+      for (const levelData of Object.values(source.levels)) {
+        if (levelData.castPerDayOffsetFormula?.length === 0) delete levelData.castPerDayOffsetFormula;
+        if (levelData.preparedOffsetFormula?.length === 0) delete levelData.preparedOffsetFormula;
+      }
+    }
+  }
+
   /**
    * @deprecated
    */
@@ -239,11 +267,16 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * Prepare book data
+   * Prepare base data
    *
-   * Called by {@link BaseCharacterModel#prepareBaseData()}
+   * Called by BaseCharacterModel#prepareBaseData()
+   *
+   * @param {string} key - Book ID
    */
-  prepareDependentData() {
+  prepareBaseData(key) {
+    this.id = key;
+
+    // The following can't be done in prepareData() for some reason
     const preparation = pf1.config.caster.type[this.mode];
     this.#spontaneous = preparation.spontaneous ?? false;
     this.#prepared = preparation.prepared ?? false;
@@ -258,19 +291,550 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     this.hybrid = isHybrid;
   }
 
-  finalizeData() {
+  /**
+   * Data dependent on other items
+   */
+  prepareDependentData() {}
+
+  /**
+   * Finalize data
+   *
+   * @internal
+   * @param {object} [rollData] Roll data instance
+   * @param {Spellbook} cache Pre-calculated data for re-use from _generateSpellbookCache
+   */
+  finalizeData(rollData, cache) {
+    /** @type {ActorPF} */
+    const actor = this.parent.parent; // traverse to typemodel and to actor
+
     // Use custom name if present
     if (this.name) this.label = this.name;
     // Get name from class if selected
     else if (this.class) {
-      if (this.class === "_hd") this.label = game.i18n.localize("PF1.SpellBookSpelllike");
-      else {
-        /** @type {ActorPF} */
-        const actor = this.parent.parent;
-        this.label = actor.classes[this.class]?.name;
+      if (this.class === "_hd") this.label = game.i18n.localize("PF1.Spellbooks.spelllike");
+      else this.label = actor.classes[this.class]?.name;
+    } else {
+      const i18nKey = `PF1.Spellbooks.${this.id}`;
+      if (game.i18n.has(i18nKey)) this.label = game.i18n.localize(i18nKey);
+      else this.label = game.i18n.localize("PF1.Undefined");
+    }
+
+    if (!this.label) {
+      const key = `PF1.Spellbooks.${this.id}`;
+      this.label = game.i18n.has(key) ? game.i18n.localize(key) : key;
+    }
+
+    // Do not process spellbooks that are not in use
+    if (!this.inUse) return;
+
+    const { isSpontaneous, isPrepared, isHybrid, isPure } = this;
+
+    // Init some values
+    const domainSlots = this.domainSlotValue || 0;
+
+    const levels = new Map();
+    // Prepare base data
+    for (let level = 0; level < 10; level++) {
+      const levelData = this.levels[level];
+      if (!levelData) continue;
+      levels.set(level, levelData);
+    }
+
+    // Casts per day table
+    /** @type {number[][]} */
+    let castsPerDayTables = pf1.config.casterProgression.castsPerDay[this.mode] ?? {};
+
+    castsPerDayTables = castsPerDayTables[this.casterType];
+
+    // Prepared spells and known spells table
+    /** @type {number[][]} */
+    const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType];
+
+    rollData ??= this.getRollData({ refresh: true });
+    cache ??= this._generateSpellbookCache();
+
+    // Ensure class info is available
+    if (this.class === "_hd") rollData.class = { level: rollData.attributes.hd?.total };
+    else rollData.class = rollData.classes?.[this.class];
+    rollData.cl = this.cl?.total;
+
+    /** @type {Spellbook} */
+    const bookInfo = cache.books[this.id];
+
+    /** @type {AbilityScoreData} */
+    const spellbookAbility = actor.system.abilities[this.ability];
+
+    // Add spell slots based on ability bonus slot formula
+    const spellSlotAbilityScoreBonus = RollPF.safeRollSync(this.spellSlotAbilityBonusFormula || "0", rollData).total,
+      spellSlotAbilityScore = (spellbookAbility?.total ?? 10) + spellSlotAbilityScoreBonus,
+      spellSlotAbilityMod = pf1.utils.getAbilityModifier(spellSlotAbilityScore);
+
+    const sourceInfo = this.parent.parent.sourceInfo;
+
+    // Set CL
+    let clTotal = 0;
+    {
+      const key = `system.spells.${this.id}.cl.total`;
+      const formula = this.cl.formula || "0";
+      let classLevelTotal = 0;
+
+      // Add NPC base
+      if (this.type === "npc") {
+        const value = this.cl.base || 0;
+        classLevelTotal += value;
+        clTotal += value;
+        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.Base"), value);
+      }
+      // Add HD
+      if (this.class === "_hd") {
+        const value = actor.system.attributes.hd.total;
+        classLevelTotal += value;
+        clTotal += value;
+        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.HitDie"), value);
+      }
+      // Add class levels
+      else if (this.class && rollData.class) {
+        const value = rollData.class?.unlevel || 0;
+        classLevelTotal += value;
+        clTotal += value;
+
+        setSourceInfoByName(sourceInfo, key, actor.classes[this.class]?.name, value, true, "class");
+      }
+
+      // Set auto spell level calculation offset
+      if (this.autoSpellLevelCalculation) {
+        const autoFormula = this.cl.offsetFormula || "0";
+        const autoBonus = RollPF.safeRollSync(autoFormula, rollData).total ?? 0;
+        const autoTotal = Math.clamp(classLevelTotal + autoBonus, 1, 20);
+        this.cl.autoSpellLevelTotal = autoTotal;
+
+        clTotal += autoBonus;
+        if (autoBonus !== 0) {
+          setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"), autoBonus);
+        }
+      } else {
+        this.cl.autoSpellLevelTotal = classLevelTotal;
+      }
+
+      // Add from bonus formula
+      const clBonus = RollPF.safeRollSync(formula, rollData).total;
+      clTotal += clBonus;
+      if (clBonus > 0) {
+        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus);
+      } else if (clBonus < 0) {
+        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus, false);
+      }
+
+      // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
+      const penalty = actor.system.attributes?.woundThresholds?.penalty || 0;
+      if (clTotal > 0 && penalty != 0) {
+        // BUG: If CL target affects more than .cl.total this fails to do so
+        // In case CL target of WT has been disabled by users
+        if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
+          const newCL = Math.max(1, clTotal - penalty);
+          this.cl.woundPenalty = clTotal - newCL; // Keep record of how much WT actually reduced this
+          clTotal = newCL;
+        }
+      }
+
+      // Apply negative levels
+      if (rollData.attributes.energyDrain) {
+        clTotal = Math.max(0, clTotal - rollData.attributes.energyDrain);
+        setSourceInfoByName(
+          sourceInfo,
+          key,
+          game.i18n.localize("PF1.NegativeLevels"),
+          -Math.abs(rollData.attributes.energyDrain),
+          false
+        );
+      }
+
+      clTotal += this.cl.total ?? 0;
+      clTotal += this.cl.bonus ?? 0;
+      this.cl.total = clTotal;
+    }
+
+    // Set concentration bonus
+    {
+      // Temp fix for old actors that fail migration
+      if (Number.isFinite(this.concentration)) {
+        console.error(`Bad spellbook concentration value "${this.concentration}" in spellbook "${this.id}"`);
+        this.concentration = {};
+      }
+
+      // Bonus formula
+      const concFormula = this.concentrationFormula;
+      const formulaRoll = concFormula?.length
+        ? RollPF.safeRollSync(concFormula, rollData, undefined, undefined, { minimize: true })
+        : { total: 0, isDeterministic: true };
+      const rollBonus = formulaRoll.isDeterministic ? formulaRoll.total : 0;
+
+      // Add it all up
+      const classAbilityMod = actor.system.abilities[this.ability]?.mod ?? 0;
+      const concentration = clTotal + classAbilityMod + rollBonus;
+
+      // Set source info
+      setSourceInfoByName(
+        sourceInfo,
+        `system.spells.${this.id}.concentration.total`,
+        game.i18n.localize("PF1.CasterLevel"),
+        clTotal,
+        false
+      );
+      setSourceInfoByName(
+        sourceInfo,
+        `system.spells.${this.id}.concentration.total`,
+        game.i18n.localize("PF1.SpellcastingAbility"),
+        classAbilityMod,
+        false
+      );
+      setSourceInfoByName(
+        sourceInfo,
+        `system.spells.${this.id}.concentration.total`,
+        game.i18n.localize("PF1.ByBonus"),
+        formulaRoll.isDeterministic ? formulaRoll.total : formulaRoll.formula,
+        false
+      );
+
+      // Apply value
+      this.concentration ??= {};
+      this.concentration.total += concentration;
+    }
+
+    /**
+     * Get ability bonus slots for level
+     *
+     * @param {number} level
+     * @returns {number} - Bonus slots, always zero for level 0
+     */
+    const getAbilityBonus = (level) => this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
+
+    // Spell slots
+    const useAuto = this.autoSpellLevelCalculation;
+
+    // Turn off spell points with auto slots
+    if (useAuto) this.spellPoints.useSystem = false;
+    // Turn off bonus slots from ability score without auto slots
+    else this.autoSpellLevels = false;
+
+    // Invalid caster type
+    if (!castsPerDayTables) {
+      return void console.error(`Actor ${this.name} [${this.uuid}] has invalid caster type in spellbook "${this.id}"`);
+    }
+
+    // Determine class level
+    let classLevel = this.cl.autoSpellLevelTotal;
+    if (useAuto) classLevel = Math.clamp(classLevel, 1, 20);
+    // Protect against invalid class level bricking actors
+    if (!Number.isSafeInteger(classLevel)) {
+      const msg = `Actor ${this.uuid} has invalid caster class level.`;
+      console.error(msg, classLevel);
+      ui.notifications?.error(msg, { console: false });
+      classLevel = Math.floor(classLevel);
+    }
+
+    // Casts per day table
+    const castsForLevels = castsPerDayTables[classLevel - 1];
+    // Prepared per day table (also known spells overall)
+    const preparedForLevels = preparedForLevelTables[classLevel - 1];
+
+    rollData.ablMod = spellSlotAbilityMod;
+
+    if (useAuto) {
+      let classLevel = Math.clamp(this.cl.autoSpellLevelTotal, 1, 20);
+
+      // Protect against invalid class level bricking actors
+      if (!Number.isSafeInteger(classLevel)) {
+        const msg = `Actor ${this.id} has invalid caster class level.`;
+        console.error(msg, classLevel);
+        ui.notifications?.error(msg, { console: false });
+        classLevel = Math.floor(classLevel);
+      }
+
+      rollData.ablMod = spellSlotAbilityMod;
+
+      const castsModAllLevelsFormula = this.castPerDayAllOffsetFormula || "0";
+      const castsModAllLevels =
+        castsModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total;
+      const prepModAllLevelsFormula = this.preparedAllOffsetFormula || "0";
+      const prepModAllLevels =
+        prepModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
+
+      for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
+        rollData.sl = spellLevel;
+
+        const levelData = levels.get(spellLevel);
+        if (!levelData) continue;
+
+        const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
+        const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
+        const prepOffsetFormula = levelData.preparedOffsetFormula || "0";
+        const prepOffset = prepOffsetFormula == "0" ? 0 : RollPF.safeRollSync(prepOffsetFormula, rollData).total;
+
+        const abilityBonusSlots = getAbilityBonus(spellLevel);
+
+        // Casts
+        let castsPerDay = castsForLevels[spellLevel];
+        // Dealing with cantrips with cantrips not enabled
+        if (!this.hasCantrips && spellLevel == 0) castsPerDay = NaN;
+        levelData.base = castsPerDay || 0;
+
+        const preparedForLevel = preparedForLevels[spellLevel];
+
+        // Infinite casts, not much else to it
+        if (castsPerDay === Infinity) {
+          levelData.max = Infinity;
+        }
+        // Casts
+        else if (Number.isFinite(castsPerDay)) {
+          let maxSlots = castsPerDay + abilityBonusSlots + castsModAllLevels + castsOffset;
+          if (isPrepared) maxSlots += domainSlots; // Prepared and Hybrid get domains as extra casts
+          levelData.max = maxSlots;
+        }
+        // All other cases
+        else {
+          levelData.max = NaN;
+        }
+
+        levelData.casts.max = levelData.max;
+
+        // Preparation
+        if (Number.isFinite(preparedForLevel)) {
+          let prep = preparedForLevel + prepOffset + prepModAllLevels;
+
+          // Add domain slot prep
+          levelData.preparation.domain = spellLevel > 0 ? domainSlots : 0;
+
+          // Add bonus slot from ability score, only pure prepared get this
+          if (!isSpontaneous) {
+            prep += abilityBonusSlots;
+            levelData.max = prep; // Full prepared tracks prepared spells rather than casts
+            if (spellLevel > 0) levelData.max += domainSlots;
+          }
+
+          levelData.preparation.max = prep;
+          levelData.known.max = isPrepared ? Infinity : prep;
+          if (isSpontaneous && spellLevel > 0) {
+            levelData.known.domain = domainSlots;
+          } else {
+            levelData.known.domain = 0;
+          }
+        }
+
+        // Set spells remaining to match max if it's not a number
+        if (!Number.isFinite(levelData.value)) levelData.value = levelData.max;
+
+        // NaN everything if level is invalid
+        if (isNaN(levelData.max)) {
+          levelData.preparation.max = NaN;
+          levelData.domain.max = NaN;
+          levelData.known.max = NaN;
+        }
       }
     }
-    this.label ??= game.i18n.localize(`PF1.SpellBook${this.id.capitalize()}`);
+    // Manual slots
+    else {
+      for (let level = this.hasCantrips ? 0 : 1; level < 10; level++) {
+        const levelData = levels.get(level);
+        if (!levelData) continue;
+
+        let base = levelData.base;
+        if (Number.isNaN(base) || base === null) {
+          levelData.base = null;
+          levelData.max = 0;
+        } else if (this.autoSpellLevels && base >= 0) {
+          base += getAbilityBonus(level);
+          levelData.max = base;
+        } else {
+          levelData.max = base || 0;
+        }
+
+        // TODO: Add option for automatic ability boosting
+
+        if (!Number.isFinite(levelData.value)) {
+          levelData.value = levelData.max;
+        }
+      }
+    }
+
+    const maxLevelByAblScore = (spellbookAbility?.total ?? 0) - 10;
+
+    // Calculate base slots
+    /** @type {Record<number, SpellbookSlots>} */
+    const slots = {};
+
+    for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
+      const levelData = levels.get(spellLevel);
+      if (!levelData) continue;
+
+      levelData.value ||= 0; // HACK: Set spontaneous remaining casts to something sane. This shouldn't be necessary
+
+      // Insufficient ability score for the level
+      if (maxLevelByAblScore < spellLevel && this.noAbilityLimit !== true) {
+        levelData.hasIssues = true;
+        levelData.lowAbilityScore = true;
+      }
+
+      // Skip on the rest if this spell level is invalid
+      if (Number.isNaN(levelData.max)) continue;
+
+      // Base slots
+      const max = useAuto ? (isSpontaneous ? levelData.casts.max : levelData.preparation.max) : levelData.max || 0;
+      slots[spellLevel] = new SpellbookSlots({
+        level: spellLevel,
+        max,
+        domain: this.domainSlotValue,
+      });
+
+      // Slot usage
+      /** @type {pf1.documents.item.ItemSpellPF[]} */
+      const levelSpells = bookInfo.level[spellLevel]?.spells ?? [];
+      const lvlSlots = slots[spellLevel];
+
+      // Occupied slots
+      for (const spell of levelSpells) {
+        /** @type {number} */
+        let prepared;
+        if (isSpontaneous) prepared = spell.system.preparation?.value || 0;
+        else prepared = spell.system.preparation?.max || 0;
+        if (!prepared) continue;
+
+        const slotCost = spell.system.slotCost;
+        const slots = slotCost * prepared;
+
+        if (spell.system.domain) {
+          lvlSlots.domain -= slots;
+        } else {
+          lvlSlots.used += slots;
+        }
+
+        lvlSlots.value -= slots;
+      }
+
+      // True prepared reduce casts by prepared slots, arcanist and sorcerer for example do not
+      if (!isSpontaneous) levelData.value = lvlSlots.value;
+
+      // Add slot statistics
+      if (useAuto) {
+        levelData.slots.max = isSpontaneous ? levelData.casts.max : levelData.preparation.max;
+        if (isHybrid) levelData.slots.max -= levelData.domain.max;
+      } else {
+        levelData.slots.max = levelData.max;
+      }
+
+      levelData.slots.used = lvlSlots.used;
+      if (isPrepared) levelData.preparation.used = levelData.slots.used;
+      levelData.slots.remaining = levelData.slots.max - levelData.slots.used;
+      levelData.slots.excess = Math.max(0, -levelData.slots.remaining);
+      levelData.domain.remaining = lvlSlots.domain;
+      levelData.domain.used = 0;
+      levelData.domain.excess = Math.max(0, -levelData.domain.remaining);
+      levelData.mismatchSlots = -(
+        levelData.slots.excess +
+        levelData.domain.excess -
+        Math.max(0, levelData.slots.remaining)
+      );
+
+      if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
+
+      // Without auto or with any form of spontaneous, slots are impossible to calculate
+      if (useAuto || !isSpontaneous) {
+        levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
+      }
+
+      // Finalize
+      let remaining = 0;
+      // True prepared (not hybrid either)
+      if (isPrepared && isPure) {
+        remaining = levelData.value;
+      }
+      // Spontaneous
+      else {
+        // Spontaneous and Hybrid
+        // if not prepared then base off of casts per day
+        const available = useAuto ? levelData.preparation.max : levelData.max;
+
+        if (Number.isNaN(available)) {
+          levelData.hasIssues = true;
+          levelData.lowLevel = true;
+        }
+
+        // Reset used, just in case
+        lvlSlots.used = 0;
+        levelData.domain.used = 0;
+        let domainRemaining = levelData.domain.max;
+
+        // Count spell slots used
+        for (const spell of bookInfo.level[spellLevel]?.spells ?? []) {
+          const { preparation, atWill, domain } = spell.system;
+          if (atWill) continue;
+          if (preparation?.value <= 0) continue;
+
+          const slotCost = spell.system.slotCost;
+          if (domain && domainRemaining > 0) domainRemaining -= slotCost;
+          else lvlSlots.used += slotCost;
+        }
+
+        levelData.domain.used = levelData.domain.max - domainRemaining;
+        remaining = available - lvlSlots.used;
+      }
+
+      levelData.remaining = remaining;
+
+      // No more processing needed
+      // Detect domain slot problems
+      const domainSlotsRemaining = spellLevel > 0 ? lvlSlots.domain : 0;
+      if (remaining == 0 && domainSlotsRemaining <= 0) continue;
+      levelData.hasIssues = true;
+
+      // Only pure spontaneous tracks known, hybrid calculates prepared through this
+      if (isSpontaneous) {
+        levelData.known.used = lvlSlots.used;
+        // Pure
+        if (isPrepared) {
+          if (useAuto) levelData.mismatchSlots = remaining;
+        }
+        // Hybrid
+        else {
+          const known = levelData.known.max - levelData.known.used;
+          levelData.known.unused = Math.max(0, known);
+          levelData.known.excess = -Math.min(0, known);
+          if (useAuto) {
+            levelData.mismatchKnown = known;
+            levelData.invalidKnown = levelData.known.unused != 0 || levelData.known.excess != 0;
+          }
+        }
+      }
+
+      // TODO: Figure out why NaN leaks here
+      if (isPrepared && Number.isFinite(levelData.preparation.max)) {
+        const maxSlots = levelData.preparation.max + levelData.preparation.domain;
+        levelData.preparation.unused = Math.max(0, maxSlots - levelData.preparation.used);
+      }
+
+      // With auto slots disabled and any kind of spontaneous, we know nothing
+      if (!useAuto && isSpontaneous) {
+        levelData.mismatchKnown = 0;
+        levelData.mismatchSlots = 0;
+        levelData.domain.remaining = 0;
+        levelData.slots.remaining = 0;
+      }
+    }
+
+    // Spell points
+    const usesSpellPoints = this.spellPoints.useSystem === true;
+    if (usesSpellPoints) {
+      const formula = this.spellPoints.maxFormula || "0";
+      rollData.ablMod = spellSlotAbilityMod;
+
+      const roll = RollPF.safeRollSync(formula, rollData);
+      this.spellPoints.max = roll.total;
+    } else {
+      this.spellPoints.max = 0;
+    }
+
+    // Set spellbook ranges
+    this.range = new SpellRanges(this.cl.total);
   }
 
   /** @type {boolean} */
@@ -293,28 +857,33 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     return this.isSpontaneous || this.usesSpellpoints;
   }
 
-  /** @inheritDoc */
-  static pruneData(source) {
-    if (source.name?.length === 0) delete source.name;
-    if (source.preparedAllOffsetFormula?.length === 0) delete source.preparedAllOffsetFormula;
-    if (source.spellSlotAbilityBonusFormula?.length === 0) delete source.spellSlotAbilityBonusFormula;
-    if (source.noAbilityLimit === false) delete source.noAbilityLimit;
-    if (source.psychic === false) delete source.psychic;
-    if (source.baseDCFormula?.length === 0) delete source.baseDCFormula;
-    if (source.castPerDayAllOffsetFormula?.length === 0) delete source.castPerDayAllOffsetFormula;
-    if (source.cl) {
-      if (source.cl.formula?.length === 0) delete source.cl.formula;
-      if (source.cl.offsetFormula?.length === 0) delete source.cl.offsetFormula;
-    }
-    if (source.clNotes?.length === 0) delete source.clNotes;
-    if (source.concentrationFormula?.length === 0) delete source.concentrationFormula;
-    if (source.concentrationNotes?.length === 0) delete source.concentrationNotes;
+  /**
+   * Return spell slot modifier from ability score modifier.
+   *
+   * @example
+   * ```js
+   * pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(2, 1); // => 1
+   * pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(6, 1); // => 2
+   * pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(6, 7); // => 0
+   * ```
+   *
+   * @param {number} mod - The associated ability modifier.
+   * @param {number} level - Spell level.
+   * @returns {number} Amount of spell levels to increase.
+   */
+  static getAbilitySlotMod(mod, level) {
+    if (level === 0) return 0;
+    if (mod <= 0) return 0;
+    return Math.max(0, Math.ceil((mod + 1 - level) / 4));
+  }
 
-    if (source.levels) {
-      for (const levelData of Object.values(source.levels)) {
-        if (levelData.castPerDayOffsetFormula?.length === 0) delete levelData.castPerDayOffsetFormula;
-        if (levelData.preparedOffsetFormula?.length === 0) delete levelData.preparedOffsetFormula;
-      }
-    }
+  /**
+   * Retrieve associated spell items
+   *
+   * @type {pf1.documents.ItemSpellPF[]}
+   */
+  get items() {
+    const bookId = this.id;
+    return this.parent.actor?.itemTypes.spell.filter((s) => s.system.spellbookId == bookId) ?? [];
   }
 }

@@ -238,30 +238,27 @@ export class ContainerModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   prepareWeight() {
-    /** @type {WeightData} */
-    const weight = this.weight;
+    super.prepareWeight();
 
     // Percentile weight reduction
-    const weightMult = (100 - (weight.reduction?.percent || 0)) / 100;
+    const weightMult = (100 - (this.weight.reduction?.percent || 0)) / 100;
 
     const currencyWeight = this.getCoinWeight();
-    weight.currency = currencyWeight * weightMult;
+    this.weight.currency = currencyWeight * weightMult;
 
     // Total unreduced weight of contents
-    weight.contents = this.parent.items.reduce((total, item) => total + item.system.weight.total, 0);
-    weight.contents += currencyWeight;
+    this.weight.contents = this.parent.items.reduce((total, item) => total + item.system.weight.total, 0);
+    this.weight.contents += currencyWeight;
 
-    const reductionFlat = weight.reduction?.value ?? 0;
-    weight.total += Math.max(0, weight.contents * weightMult - reductionFlat);
+    const reductionFlat = this.weight.reduction?.value ?? 0;
+    this.weight.total += Math.max(0, this.weight.contents * weightMult - reductionFlat);
 
     // Apply quantity
-    weight.total *= this.quantity || 0;
+    this.weight.total *= this.quantity || 0;
 
-    weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
-    weight.converted.contents = pf1.utils.convertWeight(weight.contents);
-    weight.converted.currency = pf1.utils.convertWeight(weight.currency);
-
-    super.prepareWeight();
+    this.weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
+    this.weight.converted.contents = pf1.utils.convertWeight(this.weight.contents);
+    this.weight.converted.currency = pf1.utils.convertWeight(this.weight.currency);
   }
 
   // SYSTEM FUNCTION OVERRIDES

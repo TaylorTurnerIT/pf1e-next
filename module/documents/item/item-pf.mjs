@@ -66,42 +66,9 @@ export class ItemPF extends ItemBasePF {
     subtypeName: false,
   });
 
-  /** @inheritDoc */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    // Ensure unique Change IDs
-    const actor = this.actor;
-    if (actor && data?.system?.changes?.length > 0) {
-      /** @type {Array<ItemChange>} */
-      const changes = data.system.changes;
-
-      /** @type {Set<string>} */
-      let ids = new Set();
-      while (ids.size < changes.length) ids.add(foundry.utils.randomID(8));
-      ids = [...ids];
-      for (const c of changes) c._id = ids.pop();
-      this.updateSource({ "system.changes": changes });
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} data - Creation data
-   * @param {object} context - Creation context options
-   * @param {string} userId - Triggering user ID
-   */
-  _onCreate(data, context, userId) {
-    super._onCreate(data, context, userId);
-
-    if (userId !== game.user.id) return;
-
-    if (this.system.isActive) {
-      // Simulate toggling a feature or buff on
-      if (["buff", "feat"].includes(this.type)) {
-        this.executeScriptCalls("toggle", { state: true });
-      }
-    }
+  /** @override */
+  _onCreate(data, options, userId) {
+    super._onCreate(data, options, userId);
 
     // Handle Size Change no longer affecting actor
     // TODO: Move this to actor so it's done only once
@@ -110,90 +77,7 @@ export class ItemPF extends ItemBasePF {
     }
   }
 
-  /**
-   * @internal
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
-  async _preUpdate(changed, context, user) {
-    context.adjustedSize = this.adjustsSize;
-    context.adjustedVision = this.adjustsVision;
-
-    await super._preUpdate(changed, context, user);
-
-    if (!changed.system) return;
-    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
-
-    // Ensure tag is not invalid
-    if (changed.system.tag) {
-      changed.system.tag = pf1.utils.createTag(changed.system.tag, { allowUpperCase: true, camelCase: false });
-    }
-
-    // Make sure stuff remains an array
-    const keepPaths = [
-      "system.attackNotes",
-      "system.effectNotes",
-      "system.contextNotes",
-      "system.scriptCalls",
-      "system.actions",
-      "system.changes",
-    ];
-
-    const itemData = this.toObject();
-    for (const path of keepPaths) {
-      pf1.utils.internal.keepUpdateArray(itemData, changed, path);
-    }
-
-    await this._chargePreUpdate(changed, context);
-  }
-
-  /**
-   * Handle charge update sanity checking, constraining them to reasonable values,
-   *   and propagating to parent items if charges are shared.
-   *
-   * @private
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   */
-  async _chargePreUpdate(changed, context) {
-    const uses = changed.system.uses;
-    if (!uses) return;
-
-    // Make sure charges doesn't exceed max charges
-    if (uses?.value && this.isCharged) {
-      const maxCharges = this.maxCharges;
-      if (uses.value > maxCharges) uses.value = maxCharges;
-
-      const link = this.links.charges;
-      if (link) {
-        // Update charges for linked item. This will cascade if items are linked more.
-        await link.update({ "system.uses.value": uses.value }, context);
-        // Remove updating current item's inherited value
-        delete uses.value;
-      }
-    }
-
-    // If source is added/modified, delete secondary data
-    if (uses.source?.length) {
-      // TODO: Simplify with v14
-      uses["-=value"] = null;
-      uses["-=maxFormula"] = null;
-      uses["-=per"] = null;
-      uses["-=rechargeFormula"] = null;
-      delete uses.value;
-      delete uses.maxFormula;
-      delete uses.per;
-      delete uses.rechargeFormula;
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} context - Delete context options
-   * @param {string} userId - Triggering user
-   */
+  /** @override */
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
@@ -741,9 +625,6 @@ export class ItemPF extends ItemBasePF {
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();
 
-    // Prepare resource tracking
-    this.prepareResources();
-
     // Prepare actions only when item preparation is deemed finalized
     if (final) this._prepareActions();
 
@@ -756,68 +637,7 @@ export class ItemPF extends ItemBasePF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this._prepareIdentifier();
-    this._prepareTraits();
-
     if (this.inContainer) this.system.adjustContained?.();
-
-    if (this.system.sources?.length) {
-      // Initialize sources for items that aren't datamodels yet
-      const model = pf1.models.components.SourceModel;
-      this.system.sources = this.system.sources.map((src) => {
-        if (src instanceof model) return src;
-        return new model(src);
-      });
-    }
-
-    if (this.system.contextNotes?.length) {
-      this.system.contextNotes = this.system.contextNotes.map(
-        (cn) => new pf1.components.ContextNote(cn, { parent: this })
-      );
-    }
-
-    this.system.classSkills = new Set(this.system.classSkills);
-  }
-
-  /**
-   * Initialize identifier
-   *
-   * @internal
-   */
-  _prepareIdentifier() {
-    const isTaggedType = this.constructor.system?.hasIdentifier ?? false;
-    if (isTaggedType) {
-      if (!this.system.tag) {
-        this.system.tag = pf1.utils.createTag(this.name);
-      }
-    }
-  }
-
-  /**
-   * @internal
-   */
-  _prepareTraits() {
-    const map = {
-      di: pf1.registry.damageTypes,
-      dv: pf1.registry.damageTypes,
-      ci: pf1.config.conditionTypes,
-      descriptors: pf1.config.spellDescriptors,
-      weaponGroups: pf1.config.weaponGroups,
-      subschool: pf1.config.spellSubschools,
-      languages: pf1.config.languages,
-      armorProf: pf1.config.armorProficiencies,
-      weaponProf: pf1.config.weaponProficiencies,
-      creatureTypes: pf1.config.creatureTypes,
-      creatureSubtypes: pf1.config.creatureSubtypes,
-    };
-
-    for (const [key, labels] of Object.entries(map)) {
-      const original = this.system[key];
-      if (!original) continue;
-      if (original.base) continue; // HACK: Preparation has already run, avoid double transform
-
-      this.system[key] = new pf1.documents.components.Trait(original, labels);
-    }
   }
 
   /**
@@ -875,37 +695,6 @@ export class ItemPF extends ItemBasePF {
       labels.range || labels.area || labels.target || labels.effect || labels.duration || labels.savingThrow
     );
     return labels;
-  }
-
-  /**
-   * Prepare item resources.
-   *
-   * @internal
-   */
-  prepareResources() {
-    const source = this.system.uses?.source;
-    if (!this.system.uses?.source) {
-      delete this.links?.charges;
-      return;
-    }
-
-    // Don't bother with charge linking if not on actor
-    if (!this.actor) return;
-
-    let resourceItem = this.links.charges;
-    if (!resourceItem) {
-      resourceItem = this.actor.system.resources[this.system.uses.source]?.item;
-      this.links.charges = resourceItem;
-    }
-
-    if (resourceItem) {
-      this._updateInheritedCharges(resourceItem);
-      // Ensure back-link exists
-      resourceItem.system.links.charges ??= [];
-      if (!resourceItem.system.links.charges.some((l) => l.uuid === this.uuid)) {
-        resourceItem.system.links.charges.push({ uuid: this.uuid });
-      }
-    }
   }
 
   /**
@@ -1253,7 +1042,7 @@ export class ItemPF extends ItemBasePF {
           // Update any items inheriting our charges
           const linked = this.getLinkedItemsSync("charges");
           for (const item of linked) {
-            item._updateInheritedCharges(this);
+            item.system._updateInheritedCharges?.(this);
           }
         } else {
           const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
@@ -1269,25 +1058,6 @@ export class ItemPF extends ItemBasePF {
     } else {
       uses.max = null;
     }
-  }
-
-  /**
-   * Update this item's charges based on provided item.
-   *
-   * @internal
-   * @param {Item} source - Charge source
-   */
-  _updateInheritedCharges(source) {
-    const iuses = source.system.uses;
-    if (!iuses) return;
-
-    const uses = this.system.uses;
-
-    uses.per = iuses.per;
-    uses.max = iuses.max;
-    uses.maxFormula = iuses.maxFormula;
-    uses.value = iuses.value;
-    uses.rechargeFormula = iuses.rechargeFormula;
   }
 
   /**

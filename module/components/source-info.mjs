@@ -11,20 +11,31 @@ export class SourceInfo {
   value;
   #name;
   #change;
-  #modifier;
+  #type;
   #positive;
   #id;
 
-  constructor(value, change, options) {
-    if (typeof value !== "number") {
-      options = value;
-      value = options.value;
-    }
+  valueAsNumber;
+  itemId;
+  ignoreNull;
+  enabled = true;
 
-    this.#name = options?.name;
+  /**
+   *
+   * @param {number} value
+   * @param {pf1.components.ItemChange} change
+   * @param {object} options
+   */
+  constructor(value, change, options) {
+    this.#name = options?.name ?? change?.parent?.name;
     this.#change = change;
+    this.#type = change?.type ?? options.type;
     this.#positive = options?.positive ?? (typeof value === "number" ? value >= 0 : true);
     this.#id = options?.id;
+
+    this.itemId = options?.itemId;
+    this.valueAsNumber = options?.raw;
+    this.ignoreNull = options?.ignoreNull === true;
 
     Object.defineProperty(this, "value", { value });
   }
@@ -44,12 +55,19 @@ export class SourceInfo {
   }
 
   get type() {
+    console.error("type?");
     // This shouldn't be needed by anything
     return this.#change?.parent?.type;
   }
 
+  /*
+  get type() {
+    return this.#type;
+  }
+  */
+
   get modifier() {
-    return this.#modifier ?? this.#change?.type;
+    return this.#type;
   }
 
   get target() {

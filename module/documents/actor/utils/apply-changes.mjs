@@ -721,7 +721,7 @@ export function setSourceInfoByName(obj, key, name, value, positive = true, id) 
   const data = sourceInfo.find((o) => o.name === name);
   if (data) data.value = value;
   else {
-    sourceInfo.push(new pf1.components.SourceInfo({ name, value, id }));
+    sourceInfo.push(new pf1.components.SourceInfo(value, null, { name, id }));
   }
 }
 

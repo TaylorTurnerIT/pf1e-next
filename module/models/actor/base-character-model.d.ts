@@ -92,6 +92,18 @@ declare module "./base-character-model.mjs" {
           maneuverability: FlyManeuverability;
         };
       };
+      encumbrance: {
+        carriedWeight: number;
+        level: number;
+        levels: {
+          light: number;
+          medium: number;
+          heavy: number;
+          carry: number;
+          drag: number;
+          overhead: number;
+        };
+      };
     };
     spells: Record<string, SpellbookModel>;
     details: {

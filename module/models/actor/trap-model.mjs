@@ -1,7 +1,10 @@
+import { BaseActorModel } from "./base-actor-model.mjs";
+import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
+
 /**
  * Trap actor data model
  */
-export class TrapModel extends foundry.abstract.TypeDataModel {
+export class TrapModel extends BaseActorModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -159,5 +162,52 @@ export class TrapModel extends foundry.abstract.TypeDataModel {
   /** @inheritDoc */
   getMovement(_type) {
     return { speed: 0, run: false, step: false };
+  }
+
+  /** @inheritDoc */
+  _prepareChanges(changes) {
+    // BAB
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+  }
+
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.#addShims();
+  }
+
+  /**
+   * Add shims
+   *
+   * @todo - Remove the need for these
+   * @internal
+   */
+  #addShims() {
+    this.details = { xp: { value: 0 } };
+  }
+
+  /** @override */
+  prepareDerivedData() {
+    this._prepareCR();
+
+    // Reset roll data cache again to include processed info
+    this._rollData = null;
+  }
+
+  _prepareCR() {
+    // Reset CR
+    this.cr.total = pf1.utils.CR.fromStep(this.cr.offset);
+
+    // Reset experience value
+    this.details.xp.value = pf1.utils.CR.getXP(this.cr.total);
   }
 }

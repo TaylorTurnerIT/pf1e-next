@@ -230,7 +230,31 @@ export class ActorBasePF extends Actor {
       }
     }
 
-    this._prepareTypeChanges(changes);
+    // Add conditions
+    for (const condId of this.statuses) {
+      const condition = pf1.registry.conditions.get(condId);
+      const mechanics = condition?.mechanics;
+      if (!mechanics) continue;
+
+      // Add changes
+      for (const change of mechanics.changes) {
+        changes.push(new pf1.components.ItemChange({ ...change, flavor: condition.name }));
+      }
+
+      // Set flags
+      for (const flag of mechanics.flags) {
+        this.changeFlags[flag] = true;
+      }
+    }
+
+    this.system._prepareChanges?.(changes);
+
+    // Call hook
+    if (Hooks.events.pf1AddDefaultChanges?.length) {
+      const tempChanges = [];
+      Hooks.callAll("pf1AddDefaultChanges", this, tempChanges);
+      changes.push(...tempChanges);
+    }
 
     for (const change of changes) {
       // Avoid ID conflicts
@@ -289,8 +313,7 @@ export class ActorBasePF extends Actor {
 
         for (const k2 of ["normal", "touch"]) {
           getSourceInfo(this.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
-            new pf1.components.SourceInfo({
-              value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
+            new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"), null, {
               name: i.name,
               type: i.type,
               negative: true,
@@ -298,8 +321,7 @@ export class ActorBasePF extends Actor {
           );
         }
         getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").negative.push(
-          new pf1.components.SourceInfo({
-            value: game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"),
+          new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"), null, {
             name: i.name,
             type: i.type,
             negative: true,
@@ -319,17 +341,6 @@ export class ActorBasePF extends Actor {
   refreshDerivedData() {
     this.system.refreshDerivedData?.();
   }
-
-  /**
-   * Add actor type specific changes.
-   *
-   * @internal
-   * @abstract
-   * @protected
-   * @param {ItemChange[]} changes - Array of changes
-   */
-  // eslint-disable-next-line no-unused-vars
-  _prepareTypeChanges(changes) {}
 
   /**
    * Retrieve valid skill change targets for this actor.
@@ -775,7 +786,10 @@ export class ActorBasePF extends Actor {
     return {};
   }
 
-  prepareBaseData() {
+  /**
+   * Initialization before system or document prepareBaseData()
+   */
+  initData() {
     // Reset previous information
     this.changes.clear();
 
@@ -800,9 +814,36 @@ export class ActorBasePF extends Actor {
     this.itemFlags.dictionary = Object.create(null);
   }
 
+  /**
+   * @remarks
+   * - Only because system.prepareBaseData() runs before this.prepareData()
+   * @override
+   */
+  prepareData() {
+    this.initData();
+
+    return super.prepareData();
+  }
+
+  /**
+   * Prepare actor data before items are prepared.
+   *
+   * @remarks - Called after system.prepareBaseData() by Foundry
+   *
+   * @override
+   */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    if (Hooks.events.pf1PrepareBaseActorData?.length) {
+      Hooks.callAll("pf1PrepareBaseActorData", this);
+    }
+  }
+
   _finalizeItems() {
     for (const item of this.items) {
-      item._prepareDependentData();
+      item._prepareDependentData(true);
+      this.updateItemResources(item, { warnOnDuplicate: false });
     }
   }
 
@@ -1028,14 +1069,6 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Prepare combat maneuvers derived data.
-   *
-   * @abstract
-   * @returns {void}
-   */
-  _prepareCombatManeuvers() {}
-
-  /**
    * @returns {ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
@@ -1074,9 +1107,8 @@ export class ActorBasePF extends Actor {
   /**
    * Get Defenses
    *
-   * Calls `this.system.getDefenses()` if not overridden by the document.
+   * Calls `this.system.getDefenses()`.
    *
-   * @abstract
    * @returns {Defenses | void} - Collected defense data
    */
   getDefenses() {

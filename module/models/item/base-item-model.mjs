@@ -97,22 +97,123 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     };
   }
 
+  /** @inheritDoc */
+  async _preCreate(data, context, user) {
+    await super._preCreate(data, context, user);
+
+    // Ensure unique Change IDs
+    // TODO: Convert Changes to use TOF
+    const actor = this.parent.actor;
+    if (actor && data?.system?.changes?.length > 0) {
+      /** @type {Array<ItemChange>} */
+      const changes = data.system.changes;
+
+      /** @type {Set<string>} */
+      let ids = new Set();
+      while (ids.size < changes.length) ids.add(foundry.utils.randomID(8));
+      ids = [...ids];
+      for (const c of changes) c._id = ids.pop();
+      this.updateSource({ changes });
+    }
+  }
+
   /**
    * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
+   * @param {object} data - Creation data
+   * @param {object} context - Creation context options
+   * @param {string} userId - Triggering user ID
+   */
+  _onCreate(data, context, userId) {
+    super._onCreate(data, context, userId);
+
+    if (userId !== game.user.id) return;
+
+    // TODO: Make this use metadata
+    if (this.isActive) {
+      // Simulate toggling a feature or buff on
+      if (["buff", "feat"].includes(this.parent.type)) {
+        this.parent.executeScriptCalls("toggle", { state: true });
+      }
+    }
+  }
+
+  /**
+   * @internal
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
+    context.adjustedSize = this.adjustsSize;
+    context.adjustedVision = this.adjustsVision;
+
     await super._preUpdate(changed, context, user);
 
     if (!changed.system) return;
-    if (context.diff === false || context.recursive === false) return;
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
-    if (changed.system.sources?.length) {
-      changed.system.sources = changed.system.sources
-        .map((src) => pf1.models.components.SourceModel(src).toObject(true, true))
-        .filter((src) => !foundry.utils.isEmpty(src));
+    // Ensure tag is not invalid
+    if (changed.system.tag) {
+      changed.system.tag = pf1.utils.createTag(changed.system.tag, { allowUpperCase: true, camelCase: false });
+    }
+
+    // Make sure stuff remains an array
+    // TODO: Obsolete this
+    const keepPaths = [
+      "system.attackNotes",
+      "system.effectNotes",
+      "system.contextNotes",
+      "system.scriptCalls",
+      "system.actions",
+      "system.changes",
+    ];
+
+    const itemData = this.parent.toObject();
+    for (const path of keepPaths) {
+      pf1.utils.internal.keepUpdateArray(itemData, changed, path);
+    }
+
+    await this._chargePreUpdate(changed, context);
+  }
+
+  /**
+   * Handle charge update sanity checking, constraining them to reasonable values,
+   *   and propagating to parent items if charges are shared.
+   *
+   * @internal
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   */
+  async _chargePreUpdate(changed, context) {
+    const uses = changed.system.uses;
+    if (!uses) return;
+
+    // Make sure charges doesn't exceed max charges
+    if (uses?.value && this.isCharged) {
+      const maxCharges = this.maxCharges;
+      if (uses.value > maxCharges) uses.value = maxCharges;
+
+      const link = this.links.charges;
+      if (link) {
+        // Update charges for linked item. This will cascade if items are linked more.
+        await link.update({ "system.uses.value": uses.value }, context);
+        // Remove updating current item's inherited value
+        delete uses.value;
+      }
+    }
+
+    // If source is added/modified, delete secondary data
+    if (uses.source?.length) {
+      // TODO: Simplify with v14
+      uses["-=value"] = null;
+      uses["-=maxFormula"] = null;
+      uses["-=per"] = null;
+      uses["-=rechargeFormula"] = null;
+      delete uses.value;
+      delete uses.maxFormula;
+      delete uses.per;
+      delete uses.rechargeFormula;
     }
   }
 
@@ -124,6 +225,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
+
+    // TODO: Base this on metadata
     const oldLevel = context.pf1?.memorized?.[this.parent.id]?.level;
     if (oldLevel !== undefined && oldLevel !== this.level) {
       const level = {
@@ -487,6 +590,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /** @override */
   prepareBaseData() {
+    // Initialize identifier
+    if ("tag" in this.schema.fields) {
+      this.tag ||= pf1.utils.createTag(this.parent.name);
+    }
+
     // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
     this.description ??= {};
     this.description.value ??= "";
@@ -526,6 +634,33 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     this.changeFlags ??= new Set();
+
+    this._prepareTraits();
+  }
+
+  /** @internal */
+  _prepareTraits() {
+    const map = {
+      di: pf1.registry.damageTypes,
+      dv: pf1.registry.damageTypes,
+      ci: pf1.config.conditionTypes,
+      descriptors: pf1.config.spellDescriptors,
+      weaponGroups: pf1.config.weaponGroups,
+      subschool: pf1.config.spellSubschools,
+      languages: pf1.config.languages,
+      armorProf: pf1.config.armorProficiencies,
+      weaponProf: pf1.config.weaponProficiencies,
+      creatureTypes: pf1.config.creatureTypes,
+      creatureSubtypes: pf1.config.creatureSubtypes,
+    };
+
+    for (const [key, labels] of Object.entries(map)) {
+      const original = this[key];
+      if (!original) continue;
+      if (original.base) continue; // HACK: Preparation has already run, avoid double transform
+
+      this[key] = new pf1.documents.components.Trait(original, labels);
+    }
   }
 
   prepareDerivedData() {
@@ -541,7 +676,73 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @abstract
    */
-  prepareDependentData() {}
+  prepareDependentData() {
+    this._updateChargeLinking();
+  }
+
+  /**
+   * Update Charge Linking
+   *
+   * @internal
+   */
+  _updateChargeLinking() {
+    const links = this.parent.links;
+    if (!links) return; // Initialization has not happened
+
+    if (!("uses" in this.schema.fields)) return;
+
+    // Linking disabled, clear soft links
+    if (!this.uses.source) {
+      if (links.charges) {
+        links.charges?.system.links?.charges?.findSplice((i) => i.item === this.parent);
+        delete links.charges;
+      }
+      return;
+    }
+
+    // Don't bother with charge linking if not on actor
+    const actor = this.parent.actor;
+    if (!actor) return;
+
+    let chargeSource = links.charges;
+    if (!chargeSource) {
+      chargeSource = actor.system.resources[this.uses.source]?.item;
+      links.charges = chargeSource;
+    }
+
+    if (chargeSource) {
+      this._updateInheritedCharges(chargeSource);
+      // Ensure back-link exists
+      chargeSource.system.links.charges ??= [];
+      if (!chargeSource.system.links.charges.some((l) => l.uuid === this.uuid)) {
+        chargeSource.system.links.charges.push({ uuid: this.parent.uuid, item: this.parent });
+      }
+    } else {
+      console.warn(
+        '%s has invalid charge linking to "%s"\nUUID: %s',
+        this.parent.name,
+        this.uses.source,
+        this.parent.uuid
+      );
+    }
+  }
+
+  /**
+   * Update this item's charges based on provided item.
+   *
+   * @internal
+   * @param {Item} source - Charge source
+   */
+  _updateInheritedCharges(source) {
+    const inherited = source.system.uses;
+    if (!inherited) return;
+
+    this.uses.per = inherited.per;
+    this.uses.max = inherited.max;
+    this.uses.maxFormula = inherited.maxFormula;
+    this.uses.value = inherited.value;
+    this.uses.rechargeFormula = inherited.rechargeFormula;
+  }
 
   // MODEL METHODS
 
@@ -783,9 +984,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (!(this.actions?.length > 0)) return;
 
     const actions = this.toObject().actions;
+
     let changedActions = false;
     for (const actionData of actions) {
-      const action = this.actions.get(actionData._id);
+      const action = this.parent.actions.get(actionData._id);
+
+      // TODO: Move this handling to the action itself.
       const max = action.uses?.self?.max ?? 0;
       if (!(max > 0)) continue;
 

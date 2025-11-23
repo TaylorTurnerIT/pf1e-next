@@ -1,7 +1,10 @@
+import { BaseActorModel } from "./base-actor-model.mjs";
+import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
+
 /**
  * Vehicle actor data model
  */
-export class VehicleModel extends foundry.abstract.TypeDataModel {
+export class VehicleModel extends BaseActorModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -138,7 +141,6 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
         }),
       }),
       details: new fields.SchemaField({
-        carryCapacity: new fields.SchemaField({}),
         acceleration: new fields.NumberField({
           initial: 0,
           min: 0,
@@ -232,5 +234,208 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
       run: false,
       step: false,
     };
+  }
+
+  // DATA PREPARATION
+
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    super.prepareBaseData();
+
+    this.attributes ??= {};
+    this.attributes.cmb = {};
+    for (const maneuver of pf1.registry.actions.maneuver.keys()) {
+      this.attributes.cmb[maneuver] = 0;
+    }
+
+    this.traits.size ??= "med";
+
+    // Prepare size data
+    this.traits ??= {};
+    const baseSize = this.traits.size;
+    const sizeValue = pf1.utils.Size.getIndex(baseSize);
+    this.traits.size = {
+      base: baseSize,
+      value: sizeValue,
+    };
+
+    const sizeMod = pf1.config.sizeMods[this.traits.size.base];
+    const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
+
+    // Add base initiative
+    this.attributes.init.total = this.attributes.init.value;
+
+    // Handle AC
+    for (const [key, value] of Object.entries(this.attributes.ac)) {
+      value.base = 10;
+      this.attributes.ac[key].total = value.bonus + value.base + sizeMod;
+      getSourceInfo(this.parent.sourceInfo, `system.attributes.ac.${key}.total`).positive.push(
+        new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
+        new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+      );
+
+      if (key === "stopped") {
+        this.attributes.ac[key].total -= 7;
+        getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.stopped.total").positive.push(
+          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+        );
+      }
+    }
+
+    // Handle CMD
+    this.attributes.cmd = { base: 10 };
+    const cmd = this.attributes.cmd;
+    cmd.total = cmd.base + sizeModSpecial;
+    getSourceInfo(this.parent.sourceInfo, "system.attributes.cmd.total").positive.push(
+      new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" })
+    );
+    cmd.stoppedTotal = cmd.total - 7;
+    getSourceInfo(this.parent.sourceInfo, "system.attributes.cmd.stoppedTotal").positive.push(
+      new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
+      new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+      new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+    );
+
+    const save = this.attributes.savingThrows.save;
+    save.total = save.base;
+    getSourceInfo(this.parent.sourceInfo, `system.attributes.savingThrows.save.total`).positive.push(
+      new pf1.components.SourceInfo(save.base, null, { name: game.i18n.localize("PF1.Base") })
+    );
+
+    // Handle hardness
+    const hardness = this.attributes.hardness;
+    hardness.base = pf1.config.vehicleMaterials[this.material.base]?.hardness ?? 0;
+    hardness.total = (hardness.base + hardness.bonus) * (this.material.magicallyHardened ? 2 : 1);
+    getSourceInfo(this.parent.sourceInfo, "system.attributes.hardness.total").positive.push(
+      new pf1.components.SourceInfo(hardness.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
+      new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+    );
+    if (this.material.magicallyHardened) {
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.hardness.total").positive.push(
+        new pf1.components.SourceInfo("x2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+      );
+    }
+
+    // Handle HP
+    const hp = this.attributes.hp;
+
+    hp.base = (pf1.config.vehicleMaterials[this.material.base]?.hp ?? 0) * this.squares;
+    hp.max = (hp.base + hp.bonus) * (this.material.magicallyHardened ? 2 : 1);
+
+    getSourceInfo(this.parent.sourceInfo, "system.attributes.hp.max").positive.push(
+      new pf1.components.SourceInfo(hp.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
+      new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+    );
+    if (this.squares > 0 && this.material.magicallyHardened) {
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.hp.max").positive.push(
+        new pf1.components.SourceInfo("x2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+      );
+    }
+
+    // Everything below this is needed for getRollData and ActorPF, but useless for the actor
+    this.attributes.attack ??= { general: 0, shared: 0 };
+
+    this._prepareDriverData();
+  }
+
+  _prepareDriverData() {
+    // BUG: UUID based handling is bad and can cause documents to be prepared multiple times on world load
+    /** @type {ActorPF|null} */
+    const driver = this.driver.uuid ? fromUuidSync(this.driver.uuid) : null;
+    if (!driver) return;
+
+    // Default to WIS mod
+    let driverBonus = driver.system.abilities.wis.mod;
+
+    const skill = driver.getSkillInfo(this.driver.skill);
+    if (skill) driverBonus = skill.mod;
+
+    this.driver.bonus = driverBonus;
+  }
+
+  prepareDerivedData() {
+    // Prepare hp.value
+    // TODO: Update live so changes can use .value
+    const { hp } = this.attributes;
+    hp.value = hp.max + hp.offset;
+  }
+
+  /** @inheritDoc */
+  preparePostChanges() {
+    this.prepareCMB();
+
+    this._prepareOverlandSpeeds();
+  }
+
+  /**
+   * @override
+   */
+  prepareCMB() {
+    const size = this.traits.size.value,
+      szCMBMod = Object.values(pf1.config.sizeSpecialMods)[size] ?? 0;
+    this.attributes.cmb.size = szCMBMod;
+
+    const driverBonus = this.driver.bonus ?? 0;
+    this.attributes.cmb.total = szCMBMod + driverBonus;
+  }
+
+  /**
+   * Calculate overland speeds.
+   *
+   * @internal
+   */
+  _prepareOverlandSpeeds() {
+    this.details.currentSpeedOverland = pf1.utils.overlandSpeed(this.details.currentSpeed);
+    this.details.maxSpeedOverland = pf1.utils.overlandSpeed(this.details.maxSpeed);
+  }
+
+  /** @inheritDoc */
+  _prepareChanges(changes) {
+    changes.push(
+      // BAB
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+
+    if (this.driver.uuid) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: "@driver.bonus",
+          operator: "add",
+          target: "cmb",
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+        }),
+        new pf1.components.ItemChange({
+          formula: "@driver.bonus",
+          operator: "add",
+          target: "ac",
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+        }),
+        new pf1.components.ItemChange({
+          formula: "@driver.bonus",
+          operator: "add",
+          target: "cmd",
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+        }),
+        new pf1.components.ItemChange({
+          formula: "floor(@driver.bonus / 2)",
+          operator: "add",
+          target: "vehicleSave",
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+        })
+      );
+    }
   }
 }

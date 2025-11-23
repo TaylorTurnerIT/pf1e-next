@@ -127,9 +127,6 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", context.totalValue);
     context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", context.sellValue);
 
-    // Compute encumbrance
-    context.encumbrance = this._computeEncumbrance();
-
     // Compute Driver data
     context.driver = this._computeDriverData(context.system.driver.uuid, context.system.driver.skill);
     context.driver.driverSkill = context.system.driver.skill;

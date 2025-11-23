@@ -1,5 +1,7 @@
 /**
  * Spellbook details.
+ *
+ * @deprecated
  */
 export class Spellbook {
   /**
@@ -59,6 +61,8 @@ export class Spellbook {
 
 /**
  * Spellbook leveled details.
+ *
+ * @deprecated
  */
 export class SpellbookLevel {
   /**
@@ -76,6 +80,9 @@ export class SpellbookLevel {
   }
 }
 
+/**
+ * @deprecated
+ */
 export class SpellbookSlots {
   level = 0;
   max = 0;
@@ -109,6 +116,9 @@ export class SpellbookSlots {
   }
 }
 
+/**
+ * @deprecated
+ */
 export class SpellRanges {
   close;
   medium;

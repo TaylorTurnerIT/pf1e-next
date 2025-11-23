@@ -1,11 +1,14 @@
+import { BaseActorModel } from "./base-actor-model.mjs";
 import { SpellbookModel } from "./components/spellbook-model.mjs";
 import { SkillModel } from "./components/skill-model.mjs";
-import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+import { Spellbook } from "@actor/utils/spellbook.mjs";
+import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
+import { RollPF } from "@dice/roll.mjs";
 
 /**
  * Base data model for character-type actors (Character & NPC)
  */
-export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+export class BaseCharacterModel extends BaseActorModel {
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -706,194 +709,6 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     }
   }
 
-  /** @override */
-  prepareBaseData() {
-    this._initializeBaseValues();
-
-    this.attributes.ac.normal.ability ??= "dex";
-    this.attributes.ac.touch.ability ??= "dex";
-    this.attributes.attack.meleeAbility ??= "str";
-    this.attributes.attack.rangedAbility ??= "dex";
-    this.attributes.cmbAbility ??= "str";
-    this.attributes.cmd.dexAbility ??= "dex";
-    this.attributes.cmd.strAbility ??= "str";
-    this.attributes.hpAbility ??= "con";
-    this.attributes.init.ability ??= "dex";
-
-    this._prepareSkills();
-    this._prepareBooks();
-
-    // Deprecations
-
-    this.attributes.spells ??= {};
-    Object.defineProperty(this.attributes.spells, "spellbooks", {
-      get: () => {
-        foundry.utils.logCompatibilityWarning('"attributes.spells.spellbooks" is deprecated in favor of "spells"', {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
-        });
-        return this.spells;
-      },
-    });
-  }
-
-  _initializeBaseValues() {
-    this.attributes ??= {};
-    this.attributes.encumbrance ??= {};
-    this.attributes.encumbrance.carriedWeight ??= 0;
-    this.attributes.encumbrance.levels ??= {};
-    this.attributes.encumbrance.levels.light ??= 0;
-    this.attributes.encumbrance.levels.medium ??= 0;
-    this.attributes.encumbrance.levels.heavy ??= 0;
-
-    this.attributes.speed ??= {};
-    this.attributes.speed.land ??= {};
-    this.attributes.speed.land.base ??= 0;
-    this.attributes.speed.swim ??= {};
-    this.attributes.speed.swim.base ??= 0;
-    this.attributes.speed.burrow ??= {};
-    this.attributes.speed.burrow.base ??= 0;
-    this.attributes.speed.climb ??= {};
-    this.attributes.speed.climb.base ??= 0;
-    this.attributes.speed.fly ??= {};
-    this.attributes.speed.fly.base ??= 0;
-    this.attributes.speed.fly.maneuverability ??= "average";
-
-    this.spells ??= {};
-
-    this.attributes.sr ??= {};
-    this.attributes.sr.total = 0;
-
-    this.details ??= {};
-    this.details.carryCapacity ??= {};
-    this.details.carryCapacity.bonus ??= {};
-    this.details.carryCapacity.bonus.user ??= 0;
-    this.details.carryCapacity.bonus.total = 0;
-    this.details.carryCapacity.multiplier ??= {};
-    this.details.carryCapacity.multiplier.base ??= 1;
-    this.details.carryCapacity.multiplier.user ??= 0;
-    this.details.carryCapacity.multiplier.total = 0;
-
-    this.details.feats ??= {};
-    this.details.feats.bonus ??= 0;
-    this.details.skills ??= {};
-    this.details.skills.bonus ??= 0;
-
-    this.attributes.savingThrows ??= {};
-    for (const save of Object.values(this.attributes.savingThrows)) {
-      save.total = save.base ?? 0;
-    }
-
-    this.attributes.hp.max = this.attributes.hp.base ?? 0;
-    this.attributes.vigor.max = this.attributes.vigor.base ?? 0;
-    this.attributes.wounds.max = this.attributes.wounds.base ?? 0;
-
-    this.attributes.init ??= {};
-    this.attributes.init.total = this.attributes.init.value ?? 0;
-
-    this.attributes.ac ??= {};
-    this.attributes.ac.normal ??= {};
-    this.attributes.ac.touch ??= {};
-    this.attributes.ac.flatFooted ??= {};
-    this.attributes.cmd ??= {};
-
-    this.attributes.attack ??= {};
-
-    this.traits ??= {};
-    this.traits.dr ??= [];
-    this.traits.eres ??= [];
-    this.traits.ci ??= new Set();
-    this.traits.di ??= new Set();
-    this.traits.dv ??= new Set();
-    this.traits.languages ??= new Set();
-    this.traits.armorProf ??= new Set();
-    this.traits.weaponProf ??= new Set();
-
-    this.traits.senses ??= {};
-    this.traits.senses.bs ??= {};
-    this.traits.senses.bse ??= {};
-    this.traits.senses.dv ??= {};
-    this.traits.senses.llv ??= {};
-    this.traits.senses.llv.enabled ??= false;
-    this.traits.senses.llv.multiplier ??= {};
-    this.traits.senses.llv.multiplier.dim ??= 2;
-    this.traits.senses.llv.multiplier.bright ??= 2;
-    this.traits.senses.ls ??= {};
-    this.traits.senses.lv ??= {};
-    this.traits.senses.lv.value ??= null;
-    this.traits.senses.sc ??= {};
-    this.traits.senses.ths ??= {};
-    this.traits.senses.tr ??= {};
-    this.traits.senses.ts ??= {};
-    this.traits.senses.si ??= false;
-    this.traits.senses.sid ??= false;
-    this.traits.aura ??= {};
-
-    for (const abl of Object.values(this.abilities)) {
-      abl.checkMode = 0;
-      abl.total = 0;
-      abl.undrained = 0;
-    }
-  }
-
-  /**
-   * Prepare Skills
-   */
-  _prepareSkills() {
-    for (const [sklId, skl] of Object.entries(this.skills)) {
-      skl.custom = !(sklId in pf1.config.skills);
-      skl.hasSubskills = pf1.config.skills[sklId]?.subskills === true;
-    }
-
-    // Soft add possibly missing configurations
-    for (const [key, config] of Object.entries(pf1.config.skills)) {
-      // But only if they haven't been deleted
-      if (key in this.skills) {
-        const skl = this.skills[key];
-        skl.ability ??= config.ability;
-        skl.rt ??= config.rt;
-        if (config.subskills) skl.subskills = {};
-      }
-    }
-  }
-
-  /**
-   * Prepare spellbook data
-   *
-   * @internal
-   */
-  _prepareBooks() {
-    const books = this.spells;
-    if (!books) return;
-
-    for (const [key, book] of Object.entries(books)) {
-      book.id = key;
-      book.prepareDependentData();
-    }
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-
-    this._finalizeBooks();
-  }
-
-  /**
-   * Finalize data in spellbooks
-   *
-   * @internal
-   */
-
-  _finalizeBooks() {
-    const books = this.spells;
-    if (!books) return;
-
-    for (const book of Object.values(books)) {
-      book.finalizeData();
-    }
-  }
-
   /** @inheritDoc */
   static pruneData(source) {
     if (source.abilities) {
@@ -954,6 +769,550 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
     }
   }
 
+  // DATA PREPARATION
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this._initializeBaseValues();
+    this._addReactiveValues();
+
+    this.attributes.ac.normal.ability ??= "dex";
+    this.attributes.ac.touch.ability ??= "dex";
+    this.attributes.attack.meleeAbility ??= "str";
+    this.attributes.attack.rangedAbility ??= "dex";
+    this.attributes.cmbAbility ??= "str";
+    this.attributes.cmd.dexAbility ??= "dex";
+    this.attributes.cmd.strAbility ??= "str";
+    this.attributes.hpAbility ??= "con";
+    this.attributes.init.ability ??= "dex";
+
+    this._prepareTraits();
+
+    this._prepareSkills();
+    this._prepareBooks();
+
+    // Deprecations
+
+    this.attributes.spells ??= {};
+    Object.defineProperty(this.attributes.spells, "spellbooks", {
+      get: () => {
+        foundry.utils.logCompatibilityWarning('"attributes.spells.spellbooks" is deprecated in favor of "spells"', {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return this.spells;
+      },
+    });
+  }
+
+  /**
+   * Add getters for values that are fine calculating themselves
+   */
+  _addReactiveValues() {
+    // Offset relative health
+    for (const key of ["hp", "wounds", "vigor"]) {
+      const hp = this.attributes[key];
+      Object.defineProperty(hp, "value", {
+        get() {
+          return this.max + this.offset;
+        },
+      });
+    }
+  }
+
+  _initializeBaseValues() {
+    this.attributes ??= {};
+
+    this.attributes.encumbrance = {
+      carriedWeight: 0,
+      levels: {
+        light: 0,
+        medium: 0,
+        heavy: 0,
+      },
+    };
+
+    this.attributes.speed ??= {};
+    this.attributes.speed.land ??= {};
+    this.attributes.speed.land.base ??= 0;
+    this.attributes.speed.swim ??= {};
+    this.attributes.speed.swim.base ??= 0;
+    this.attributes.speed.burrow ??= {};
+    this.attributes.speed.burrow.base ??= 0;
+    this.attributes.speed.climb ??= {};
+    this.attributes.speed.climb.base ??= 0;
+    this.attributes.speed.fly ??= {};
+    this.attributes.speed.fly.base ??= 0;
+    this.attributes.speed.fly.maneuverability ??= "average";
+
+    this.spells ??= {};
+
+    this.attributes.sr ??= {};
+    this.attributes.sr.total = 0;
+
+    this.details ??= {};
+    this.details.carryCapacity ??= {};
+    this.details.carryCapacity.bonus ??= {};
+    this.details.carryCapacity.bonus.user ??= 0;
+    this.details.carryCapacity.bonus.total = 0;
+    this.details.carryCapacity.multiplier ??= {};
+    this.details.carryCapacity.multiplier.base ??= 1;
+    this.details.carryCapacity.multiplier.user ??= 0;
+    this.details.carryCapacity.multiplier.total = 0;
+
+    this.details.feats ??= {};
+    this.details.feats.bonus ??= 0;
+    this.details.skills ??= {};
+    this.details.skills.bonus ??= 0;
+
+    this.attributes.savingThrows ??= {};
+    for (const save of Object.values(this.attributes.savingThrows)) {
+      save.total = save.base ?? 0;
+    }
+
+    this.attributes.hp.max = this.attributes.hp.base ?? 0;
+    this.attributes.vigor.max = this.attributes.vigor.base ?? 0;
+    this.attributes.wounds.max = this.attributes.wounds.base ?? 0;
+
+    this.attributes.init ??= {};
+    this.attributes.init.total = this.attributes.init.value ?? 0;
+
+    this.attributes.ac ??= {};
+    this.attributes.ac.normal ??= {};
+    this.attributes.ac.normal.total = 10;
+    this.attributes.ac.touch ??= {};
+    this.attributes.ac.touch.total = 10;
+    this.attributes.ac.flatFooted ??= {};
+    this.attributes.ac.flatFooted.total = 10;
+    this.attributes.cmd ??= {};
+    this.attributes.cmd.total = 10;
+    this.attributes.cmd.flatFootedTotal = 10;
+
+    this.attributes.acp = {
+      armorBonus: 0,
+      shieldBonus: 0,
+      gear: 0,
+      encumbrance: 0,
+      total: 0,
+      skill: 0,
+      attackPenalty: 0,
+    };
+
+    this.attributes.attack = {
+      general: 0,
+      melee: 0,
+      natural: 0,
+      ranged: 0,
+      thrown: 0,
+      shared: 0,
+      critConfirm: 0,
+    };
+
+    this.attributes.encumbrance ??= {};
+
+    this.traits ??= {};
+    this.traits.dr ??= [];
+    this.traits.eres ??= [];
+    this.traits.ci ??= new Set();
+    this.traits.di ??= new Set();
+    this.traits.dv ??= new Set();
+    this.traits.languages ??= new Set();
+    this.traits.armorProf ??= new Set();
+    this.traits.weaponProf ??= new Set();
+
+    this.traits.senses ??= {};
+    this.traits.senses.bs ??= {};
+    this.traits.senses.bse ??= {};
+    this.traits.senses.dv ??= {};
+    this.traits.senses.llv ??= {};
+    this.traits.senses.llv.enabled ??= false;
+    this.traits.senses.llv.multiplier ??= {};
+    this.traits.senses.llv.multiplier.dim ??= 2;
+    this.traits.senses.llv.multiplier.bright ??= 2;
+    this.traits.senses.ls ??= {};
+    this.traits.senses.lv ??= {};
+    this.traits.senses.lv.value ??= null;
+    this.traits.senses.sc ??= {};
+    this.traits.senses.ths ??= {};
+    this.traits.senses.tr ??= {};
+    this.traits.senses.ts ??= {};
+    this.traits.senses.si ??= false;
+    this.traits.senses.sid ??= false;
+
+    this.traits.reach ??= {};
+
+    this.traits.aura ??= {};
+
+    for (const abl of Object.values(this.abilities)) {
+      abl.checkMode = 0;
+      abl.total = 0;
+      abl.undrained = 0;
+    }
+
+    for (const ability of Object.values(this.abilities)) {
+      ability.base = 0;
+    }
+
+    this.attributes.bab = { total: 0 };
+
+    this.attributes.maxDexBonus = null;
+
+    this.ac = {
+      normal: {
+        total: 0,
+        base: 0,
+        enh: 0,
+        misc: 0,
+      },
+      natural: {
+        total: 0,
+        base: 0,
+        misc: 0,
+        enh: 0,
+      },
+      shield: {
+        total: 0,
+        base: 0,
+        enh: 0,
+        misc: 0,
+      },
+    };
+
+    this.attributes.init.bonus = 0;
+
+    this.attributes.cmb = {
+      bonus: 0,
+      total: 0,
+      value: 0,
+    };
+
+    for (const maneuver of pf1.registry.actions.maneuver.keys()) {
+      this.attributes.cmb[maneuver] = 0;
+    }
+
+    this.attributes.mDex = { armorBonus: 0, shieldBonus: 0 };
+
+    this.attributes.damage = {
+      general: 0,
+      weapon: 0,
+      natural: 0,
+      melee: 0, // Melee weapon
+      meleeAll: 0,
+      ranged: 0, // Ranged weapon
+      rangedAll: 0,
+      thrown: 0, // Thrown weapon
+      spell: 0,
+      shared: 0,
+    };
+
+    this.attributes.woundThresholds = {
+      level: 0,
+      mod: 0,
+      penaltyBase: 0,
+      penalty: 0,
+    };
+
+    for (const skill of Object.values(this.skills)) {
+      skill.mod = 0;
+      for (const subSkill of Object.values(skill.subSkills)) {
+        subSkill.mod = 0;
+      }
+    }
+  }
+
+  /**
+   * Prepare Skills
+   */
+  _prepareSkills() {
+    for (const [sklId, skl] of Object.entries(this.skills)) {
+      skl.custom = !(sklId in pf1.config.skills);
+      skl.hasSubskills = pf1.config.skills[sklId]?.subskills === true;
+    }
+
+    // Soft add possibly missing configurations
+    for (const [key, config] of Object.entries(pf1.config.skills)) {
+      // But only if they haven't been deleted
+      if (key in this.skills) {
+        const skl = this.skills[key];
+        skl.ability ??= config.ability;
+        skl.rt ??= config.rt;
+        if (config.subskills) skl.subskills = {};
+      }
+    }
+  }
+
+  /**
+   * @internal
+   */
+  _prepareTraits() {
+    const traits = this.traits;
+
+    const traitsMap = [
+      ["di", pf1.registry.damageTypes],
+      ["dv", pf1.registry.damageTypes],
+      ["ci", pf1.config.conditionTypes],
+      ["armorProf", pf1.config.armorProficiencies],
+      ["weaponProf", pf1.config.weaponProficiencies],
+      ["languages", pf1.config.languages],
+      ["creatureTypes", pf1.config.creatureTypes],
+      ["creatureSubtypes", pf1.config.creatureSubtypes],
+    ];
+
+    for (const [key, labels] of traitsMap) {
+      traits[key] = new pf1.documents.components.Trait(traits[key], labels);
+    }
+  }
+
+  /** @inheritDoc */
+  _prepareSenses() {
+    for (const [senseId, sense] of Object.entries(this.traits.senses)) {
+      if (typeof sense !== "object") {
+        console.log("---", senseId, sense);
+        continue;
+      }
+
+      switch (senseId) {
+        case "ll":
+        case "si":
+        case "sid":
+          break;
+        default:
+          sense.total = sense.value;
+          break;
+      }
+    }
+  }
+
+  /** @override */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    this._prepareNaturalReach();
+
+    this._setSkillFlags();
+
+    this._finalizeTraits();
+
+    // Add extra creature type info
+    const creatureTypes = this.traits.creatureTypes.standard;
+    this.traits.humanoid = creatureTypes.has("humanoid");
+    this.traits.undead = creatureTypes.has("undead");
+    this.traits.construct = creatureTypes.has("construct");
+    this.traits.living = !this.traits.undead && !this.traits.construct;
+    // Add something from this.traits.creatureSubtypes ?
+    // Add incorporeal status if they have incorporeal creature type
+    if (creatureTypes.has("incorporeal")) {
+      this.parent.statuses.add("incorporeal");
+    }
+
+    this._finalizeBooks();
+  }
+
+  /**
+   * Prepare natural reach for melee range and for reach weapons.
+   *
+   * @protected
+   */
+  _prepareNaturalReach() {
+    // Prepare base natural reach
+    const { reach } = this.traits;
+
+    reach.base = pf1.documents.actor.ActorPF.getReach(this.traits.size.value, this.traits.stature);
+
+    // Reset values
+    reach.natural = reach.base;
+    reach.total = { ...reach.base };
+
+    // Add base natural values to the change sources
+    getSourceInfo(this.parent.sourceInfo, "system.traits.reach.total.melee").positive.push(
+      new pf1.components.SourceInfo(reach.base.melee, null, {
+        name: game.i18n.localize("PF1.BuffTarReach"),
+        type: "base",
+      })
+    );
+    getSourceInfo(this.parent.sourceInfo, "system.traits.reach.total.reach").positive.push(
+      new pf1.components.SourceInfo(reach.base.reach, null, {
+        name: game.i18n.localize("PF1.BuffTarReach"),
+        type: "base",
+      })
+    );
+  }
+
+  /**
+   * Finalize preparing armor, weapon, and language proficiencies and other traits.
+   *
+   * @protected
+   */
+  _finalizeTraits() {
+    const traitKeys = ["di", "dv", "ci", "armorProf", "weaponProf", "languages", "creatureTypes", "creatureSubtypes"];
+
+    const validItems = this.parent.items.filter((i) => i.isActive);
+
+    for (const key of traitKeys) {
+      const trait = this.traits[key];
+
+      let labels;
+      // Iterate over all items to create one array of non-custom proficiencies
+      for (const item of validItems) {
+        const itemTrait = item.system[key];
+        if (!itemTrait) continue;
+        if (itemTrait.empty) continue;
+
+        const additions = new Set();
+
+        // Regular proficiencies
+        for (const traitId of itemTrait.standard) {
+          // Add localized source info if item's info does not have this proficiency already
+          // TODO: Somehow make this be done on source info consumer side
+          labels ??= trait.labels; // Lazy label generation/fetching
+          additions.add(labels[traitId] || traitId);
+
+          // Add raw proficiency key
+          trait.standard.add(traitId);
+        }
+
+        // Add readable custom profs to sources and overall collection
+        for (const name of itemTrait.custom) {
+          additions.add(name);
+          trait.custom.add(name);
+        }
+
+        // Skip what follows if nothing was added
+        if (additions.size == 0) continue;
+
+        // Get existing sourceInfo for item with this name, create sourceInfo if none is found
+        // Remember whether sourceInfo can be modified or has to be pushed at the end
+        const sInfo = getSourceInfo(this.parent.sourceInfo, `system.traits.${key}`).positive.find(
+          (o) => o.name === item.name
+        );
+
+        // Use old
+        if (sInfo) {
+          // Dedupe values
+          for (const v of sInfo.value) additions.add(v);
+          sInfo.value = [...additions];
+        }
+        // Create new source info
+        else {
+          getSourceInfo(this.parent.sourceInfo, `system.traits.${key}`).positive.push(
+            new pf1.components.SourceInfo([...additions], null, { name: item.name })
+          );
+        }
+      }
+    }
+  }
+
+  /**
+   * Reset class skills & background skills.
+   *
+   * @protected
+   */
+  _setSkillFlags() {
+    /** @type {Record<string,SkillData>} */
+    const skillSet = new Set();
+    for (const csItem of this.parent.items) {
+      if (!csItem.system.classSkills?.size) continue;
+
+      for (const cs of csItem.system.classSkills) {
+        skillSet.add(cs);
+      }
+    }
+
+    // TODO: Prebuild this set and cache it
+    const background = new Set(
+      Object.entries(pf1.config.skills)
+        .filter(([, s]) => s.background)
+        .map(([k]) => k)
+    );
+
+    for (const [skId, skill] of Object.entries(this.skills)) {
+      const isCS = skillSet.has(skId);
+      const isBg = background.has(skId);
+
+      skill.cs = isCS;
+      skill.background = isBg;
+
+      for (const subSkill of Object.values(skill.subSkills ?? {})) {
+        subSkill.cs = isCS;
+        subSkill.background = isBg;
+      }
+    }
+  }
+
+  /**
+   * Prepare spellbook data
+   *
+   * @internal
+   */
+  _prepareBooks() {
+    const books = this.spells;
+    if (!books) return;
+
+    for (const [key, book] of Object.entries(books)) {
+      book.prepareBaseData(key);
+    }
+  }
+
+  /**
+   * Finalize data in spellbooks
+   *
+   * @internal
+   */
+
+  _finalizeBooks() {
+    let rollData = this.parent.getRollData({ refresh: true });
+
+    const books = this.spells;
+    if (!books) return;
+
+    // TODO: Remove the need for this cache, or simplify it so handling can be purely in the spellbook model
+    const cache = this._generateSpellbookCache();
+
+    // Set spellbook info
+    for (const book of Object.values(books)) {
+      rollData = { ...rollData }; // Shallow top-level copy to remove need for cleanup.
+      book.finalizeData(rollData, cache);
+    }
+  }
+
+  /**
+   * Collect some basic spellbook info so it doesn't need to be gathered again for each spellbook.
+   *
+   * @deprecated
+   * @internal
+   * @returns {{spells:ItemSpellPF[], books:Record<string,Spellbook>}} Spellbook cache
+   */
+  _generateSpellbookCache() {
+    const bookKeys = new Set(Object.keys(this.spells));
+
+    const allSpells = this.parent.itemTypes.spell;
+
+    const cache = {
+      spells: allSpells,
+      /** @type {Record<string,Spellbook>} */
+      books: {},
+    };
+
+    // Prepare spellbooks
+    for (const bookKey of bookKeys) {
+      cache.books[bookKey] ??= new Spellbook(bookKey, this.parent);
+    }
+
+    // Spread out spells to books
+    for (const spell of allSpells) {
+      const bookKey = spell.system._source.spellbook;
+      if (!bookKeys.has(bookKey)) {
+        console.error("Spell has invalid spellbook", spell);
+        continue;
+      }
+      cache.books[bookKey].addSpell(spell);
+    }
+
+    return cache;
+  }
+
   /**
    * Checks if there's any matching proficiency
    *
@@ -976,5 +1335,1221 @@ export class BaseCharacterModel extends CompactingMixin(foundry.abstract.TypeDat
    */
   hasWeaponProficiency(item, { override = true } = {}) {
     return true;
+  }
+
+  // GENERIC INTERFACES
+
+  /** @inheritDoc */
+  getDefenses() {
+    return {
+      dr: this.traits.dr,
+      er: this.traits.eres,
+      di: this.traits.di,
+      dv: this.traits.dv,
+      h: this.traits.hardness,
+    };
+  }
+
+  /**
+   * Handler for character healing during rest.
+   *
+   * @see {@link https://www.aonprd.com/Rules.aspx?ID=170 Core p. 191 - Injury and Death > Healing}
+   * @see {@link https://www.aonprd.com/Skills.aspx?ItemName=Heal Core p. 98 - Heal Skill}
+   * @see {@link https://www.aonprd.com/Rules.aspx?ID=1277 Ultimate Campaign p. 86 - Downtime Activities > Rest}
+   *
+   * @protected
+   * @param {object} options Resting options.
+   * @returns {object} Update data object
+   */
+  onRestUpdate(options = {}) {
+    const hp = this.attributes.hp,
+      wounds = this.attributes?.wounds,
+      vigor = this.attributes?.vigor;
+
+    const { hours, longTermCare } = options;
+    const updateData = {};
+
+    /** @type {number} */
+    const hd = this.attributes.hd.total;
+
+    // Base healing
+    // Full night's rest (8 hours)
+    // Time is not actually checked as there are items and abilities that can alter it.
+    const heal = {
+      hp: hd,
+      abl: 1, // 1 per day
+      nonlethal: hours * hd,
+      vigor: vigor?.max ?? 0,
+      wounds: wounds?.max > 0 ? 1 : 0,
+    };
+
+    // -- Normal Hit Points ---
+
+    // Full day of resting
+    if (hours >= 24) {
+      heal.hp *= 2; // Doubled
+      heal.wounds = Math.max(1, Math.floor(hd / 2)); // not additive, replaces 1 with half HD. Min 1 despite the rules not saying so, to not have longer resting impede healing.
+      heal.abl = 2; // 2 per day
+    }
+    // TODO: Multiple days of resting
+    // How to do partial day plus multiple?
+
+    // Long term care
+    // Double healing for everything
+    if (longTermCare === true) {
+      heal.hp *= 2;
+      heal.wounds *= 2;
+      heal.abl *= 2;
+    }
+
+    updateData["system.attributes.hp.value"] = Math.min(hp.value + heal.hp, hp.max);
+    updateData["system.attributes.hp.nonlethal"] = Math.max(0, (hp.nonlethal || 0) - heal.nonlethal);
+    for (const [key, abl] of Object.entries(this.abilities)) {
+      const dmg = Math.abs(abl.damage);
+      updateData[`system.abilities.${key}.damage`] = Math.max(0, dmg - heal.abl);
+    }
+
+    // --- Wounds & Vigor ---
+
+    // Secondary actors don't use W&V rules
+    if (wounds?.max && vigor?.max) {
+      updateData["system.attributes.wounds.value"] = Math.min(wounds.value + heal.wounds, wounds.max);
+      updateData["system.attributes.vigor.value"] = Math.min(vigor.value + heal.vigor, vigor.max);
+    }
+
+    return updateData;
+  }
+
+  /**
+   * Retrieve valid skill change targets for this actor.
+   *
+   * @internal
+   * @returns {Array<string>} - Skill target array
+   */
+  get _skillTargets() {
+    const skills = [];
+
+    for (const [sklKey, skl] of Object.entries(this.skills)) {
+      if (skl == null) continue;
+      // Add main skill
+      skills.push(
+        `skill.${sklKey}`, // Affects this and sub-skills
+        `skill.~${sklKey}` // Special extra target that does not affect sub-skills
+      );
+      // Add subskills if present
+      for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
+        skills.push(`skill.${sklKey}.${subSklKey}`);
+      }
+    }
+
+    return skills;
+  }
+
+  /** ̣{@inheritDoc pf1.documents.actor.ActorBasePF} */
+  refreshDerivedData() {
+    // Reset maximum dexterity bonus
+    this.attributes.maxDexBonus = null;
+    this.abilities.dex.maxBonus = this.abilities.dex.mod;
+
+    // Compute encumbrance
+    const encPen = this._computeEncumbrance();
+
+    // Apply armor penalties
+    const gearPen = this.parent._applyArmorPenalties();
+
+    // Set armor check penalty
+    this.attributes.acp.encumbrance = encPen.acp;
+    this.attributes.acp.gear = gearPen.acp;
+    this.attributes.acp.total = Math.max(encPen.acp, gearPen.acp);
+    // Broken gear affects only skills
+    this.attributes.acp.skill = Math.max(encPen.acp, gearPen.acpSkill);
+
+    // Set maximum dexterity bonus
+    if (encPen.maxDex != null || gearPen.maxDexBonus != null) {
+      this.attributes.maxDexBonus = Math.min(
+        encPen.maxDex ?? Number.POSITIVE_INFINITY,
+        gearPen.maxDexBonus ?? Number.POSITIVE_INFINITY
+      );
+      this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
+    }
+  }
+
+  /**
+   * Computes encumbrance values for this actor.
+   *
+   * @internal
+   * @returns {MobilityPenaltyResult} The resulting penalties from encumbrance.
+   */
+  _computeEncumbrance() {
+    // Init base data
+    this.attributes.encumbrance ??= {};
+    const { encumbrance } = this.attributes;
+
+    const carry = this.getCarryCapacity();
+    // Set levels
+    encumbrance.levels = carry;
+    encumbrance.levels.overhead = carry.heavy;
+    encumbrance.levels.carry = carry.heavy * 2;
+    encumbrance.levels.drag = carry.heavy * 5;
+
+    const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
+    encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
+
+    // Determine load level
+    let encLevel = pf1.config.encumbranceLevels.light;
+    if (carriedWeight > encumbrance.levels.medium) encLevel = pf1.config.encumbranceLevels.heavy;
+    else if (carriedWeight > encumbrance.levels.light) encLevel = pf1.config.encumbranceLevels.medium;
+    encumbrance.level = encLevel;
+
+    switch (encumbrance.level) {
+      case pf1.config.encumbranceLevels.medium:
+        encumbrance.acp = 3;
+        encumbrance.maxDex = 3;
+        break;
+      case pf1.config.encumbranceLevels.heavy:
+        encumbrance.acp = 6;
+        encumbrance.maxDex = 1;
+        break;
+      default:
+        encumbrance.acp = 0;
+        encumbrance.maxDex = null;
+    }
+
+    if (!("maxDexBonus" in encumbrance)) {
+      Object.defineProperties(encumbrance, {
+        maxDexBonus: {
+          get() {
+            return this.maxDex;
+          },
+        },
+      });
+    }
+
+    return encumbrance;
+  }
+
+  /**
+   * Calculate current carry capacity limits.
+   *
+   * @returns {{light:number,medium:number,heavy:number}} - Capacity info
+   */
+  getCarryCapacity() {
+    // Determine carrying capacity
+    const carryCapacity = this.details.carryCapacity;
+    // TODO: Make the carry ability score configurable
+    const carryStr = this.abilities.str.total + carryCapacity.bonus.total;
+    let carryMultiplier = carryCapacity.multiplier?.total;
+    const size = Object.keys(pf1.config.sizeChart)[this.traits.size.value];
+    if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
+    else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
+    const table = pf1.config.encumbranceLoads;
+
+    let heavy = Math.floor(table[carryStr] * carryMultiplier);
+    if (carryStr >= table.length) {
+      const multiplierCount = (carryStr - (table.length - 1)) / 10;
+      heavy = Math.floor(table.at(-1) * Math.pow(4, multiplierCount) * carryMultiplier);
+    }
+    // Convert to world unit system
+    // TODO: Do not pre-convert
+    heavy = pf1.utils.convertWeight(heavy);
+
+    return {
+      light: Math.floor(heavy / 3),
+      medium: Math.floor((heavy / 3) * 2),
+      heavy,
+    };
+  }
+
+  /**
+   * @internal
+   * @returns {number} - Total coin weight in lbs
+   */
+  getCoinWeight() {
+    const divisor = game.settings.get("pf1", "coinWeight");
+    if (!divisor) return 0;
+
+    let totalCoins = 0;
+    for (const coins of Object.values(this.currency)) {
+      totalCoins += coins ?? 0;
+    }
+
+    return Math.floor(totalCoins / divisor);
+  }
+
+  /** @inheritDoc  */
+  _prepareChanges(changes) {
+    // Sort classes so data prep matches the order users see them in.
+    const allClasses = this.parent.itemTypes.class.sort((a, b) => a.sort - b.sort);
+
+    this._prepareHealth(allClasses, changes);
+
+    // Apply ability drain
+    for (const a of Object.keys(this.abilities)) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `-@abilities.${a}.drain`,
+          target: `~${a}Drain`,
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.AbilityDrain"),
+          priority: -750,
+        })
+      );
+    }
+
+    // Add class data to saving throws
+    const useFractional = pf1.settings.fractional;
+    for (const a of Object.keys(this.attributes.savingThrows)) {
+      let hasGoodSave = false;
+      this.attributes.savingThrows[a].total = this.attributes.savingThrows[a]?.base ?? 0;
+
+      let totalSave = 0;
+      for (const cls of allClasses) {
+        const base = cls.system.savingThrows[a].base;
+
+        if (useFractional) {
+          if (cls.system.savingThrows[a].good === true) hasGoodSave = true;
+        } else {
+          // Add per class change
+          changes.push(
+            new pf1.components.ItemChange({
+              formula: base,
+              target: a,
+              type: "untypedPerm",
+              flavor: cls.name,
+            })
+          );
+        }
+        totalSave += base;
+      }
+
+      if (useFractional) {
+        // Add shared change with fractional
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: Math.floor(totalSave),
+            target: a,
+            type: "untypedPerm",
+            flavor: game.i18n.localize("PF1.Base"),
+          })
+        );
+      }
+
+      // Fractional bonus +2 when one class has good save
+      if (useFractional && hasGoodSave) {
+        const goodSaveFormula = pf1.config.classFractionalSavingThrowFormulas.goodSaveBonus;
+        const total = RollPF.safeRollSync(goodSaveFormula).total;
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: total,
+            target: a,
+            type: "untypedPerm",
+            flavor: game.i18n.localize("PF1.SavingThrowGoodFractionalBonus"),
+          })
+        );
+      }
+    }
+
+    // Add Constitution to HP
+    /** @type {keyof typeof pf1.config.abilities} */
+    const hpAbility = this._source.attributes?.hpAbility;
+    if (hpAbility) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: "@attributes.hpAbility.mod * @attributes.hd.total",
+          operator: "add",
+          target: "mhp",
+          type: "base",
+          flavor: pf1.config.abilities[hpAbility],
+        })
+      );
+
+      if (!this.attributes.wounds?.base) {
+        changes.push(
+          // > a creature has a number of wound points equal to twice its Constitution score.
+          new pf1.components.ItemChange({
+            formula: "@attributes.hpAbility.undrained * 2",
+            operator: "add",
+            target: "wounds",
+            type: "base",
+            flavor: pf1.config.abilities[hpAbility],
+          }),
+          // > It also has a wound threshold equal to its Constitution score.
+          new pf1.components.ItemChange({
+            formula: "@attributes.hpAbility.undrained",
+            operator: "add",
+            target: "woundThreshold",
+            type: "base",
+            flavor: pf1.config.abilities[hpAbility],
+          }),
+          // https://www.aonprd.com/Rules.aspx?ID=1157
+          // >  For each point of Constitution damage a creature takes, it loses 2 wound points
+          new pf1.components.ItemChange({
+            formula: "-(@attributes.hpAbility.damage * 2)",
+            operator: "add",
+            target: "wounds",
+            type: "untyped",
+            flavor: game.i18n.localize("PF1.AbilityDamage"),
+          }),
+          // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
+          // > it loses 1 wound point per point of drain or per penalty
+          new pf1.components.ItemChange({
+            formula: "@attributes.hpAbility.penalty", // no minus since penalty is negative inherently
+            operator: "add",
+            target: "wounds",
+            type: "untyped",
+            flavor: game.i18n.localize(`PF1.Ability${hpAbility.capitalize()}Pen`),
+          }),
+          new pf1.components.ItemChange({
+            formula: "-@attributes.hpAbility.drain",
+            operator: "add",
+            target: "wounds",
+            type: "untyped",
+            flavor: game.i18n.localize("PF1.AbilityDrain"),
+          })
+        );
+      }
+    }
+
+    // Add skill changes
+    const addSKillChanges = (skill, target) => {
+      if (skill.rank > 0) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: skill.rank,
+            value: skill.rank,
+            target: `skill.~${target}`,
+            type: "base",
+            operator: "add",
+            flavor: game.i18n.localize("PF1.SkillRankPlural"),
+          })
+        );
+        if (skill.cs) {
+          changes.push(
+            new pf1.components.ItemChange({
+              formula: pf1.config.classSkillBonus,
+              value: pf1.config.classSkillBonus,
+              target: `skill.~${target}`,
+              type: "untyped",
+              operator: "add",
+              flavor: game.i18n.localize("PF1.CSTooltip"),
+            })
+          );
+        }
+      }
+
+      // Add ability modifier
+      if (skill.ability) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: `@abilities.${skill.ability}.mod`,
+            target: `skill.~${target}`,
+            operator: "add",
+            type: "untyped",
+            flavor: pf1.config.abilities[skill.ability] || skill.ability,
+            priority: -10, // Stat buffing items don't work correctly without this
+          })
+        );
+      }
+
+      // Add Armor Check Penalty
+      if (skill.acp) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: "-@attributes.acp.skill",
+            target: `skill.~${target}`,
+            type: "untyped",
+            operator: "add",
+            flavor: game.i18n.localize("PF1.ACPLong"),
+          })
+        );
+      }
+    };
+
+    const skills = this.skills;
+    for (const [skillId, skill] of Object.entries(skills)) {
+      if (!skill) continue; // Shouldn't happen
+      addSKillChanges(skill, skillId);
+
+      for (const [subSkillId, subSkill] of Object.entries(skill.subSkills || {})) {
+        if (!subSkill) continue; // Shouldn't happen
+        addSKillChanges(subSkill, `${skillId}.${subSkillId}`);
+      }
+    }
+
+    // Add movement speed(s)
+    for (const [mode, speed] of Object.entries(this.attributes.speed)) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: speed.base || 0,
+          target: `${mode}Speed`,
+          type: "base",
+          operator: "set",
+          priority: 1_001,
+          flavor: game.i18n.localize("PF1.Base"),
+        })
+      );
+    }
+
+    // Add base attack modifiers shared by all attacks
+    // BAB to attack
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      }),
+      // Negative levels to attack
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      }),
+      // ACP to attack
+      new pf1.components.ItemChange({
+        formula: "-@attributes.acp.attackPenalty",
+        operator: "add",
+        target: "~attackCore",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.ACPLong"),
+      }),
+      // Add variables to CMD
+      // BAB to CMD
+      new pf1.components.ItemChange({
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "cmd",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+    // Strength or substitute to CMD
+    const strAbl = this.attributes.cmd.strAbility;
+    if (strAbl in pf1.config.abilities) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${strAbl}.mod`,
+          target: "cmd",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[strAbl],
+        })
+      );
+    }
+    // Negative levels to CMD
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "cmd",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      })
+    );
+
+    // Add Dexterity Modifier to Initiative
+    const abl = this.attributes.init.ability;
+    if (abl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${abl}.mod`,
+          operator: "add",
+          target: "init",
+          type: "untypedPerm",
+          priority: -100,
+          flavor: pf1.config.abilities[abl],
+        })
+      );
+    }
+
+    // Add ACP penalty
+    if (pf1.config.acpAbilityScores.has(abl)) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: "-@attributes.acp.attackPenalty",
+          operator: "add",
+          target: "init",
+          type: "untyped",
+          priority: -100,
+          flavor: game.i18n.localize("PF1.ACPLong"),
+        })
+      );
+    }
+
+    // Add Ability modifiers and negative levels to saving throws
+    // Ability Mod to Fortitude
+    const fortAbl = this.attributes.savingThrows.fort.ability;
+    if (fortAbl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${fortAbl}.mod`,
+          operator: "add",
+          target: "fort",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[fortAbl],
+        })
+      );
+    }
+    // Ability Mod to Reflex
+    const refAbl = this.attributes.savingThrows.ref.ability;
+    if (abl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${refAbl}.mod`,
+          operator: "add",
+          target: "ref",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[refAbl],
+        })
+      );
+    }
+    // Ability Mod to Will
+    const willAbl = this.attributes.savingThrows.will.ability;
+    if (willAbl) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${willAbl}.mod`,
+          operator: "add",
+          target: "will",
+          type: "untypedPerm",
+          flavor: pf1.config.abilities[willAbl],
+        })
+      );
+    }
+    // Negative level to saves
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "allSavingThrows",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      }),
+      // Spell Resistance
+      new pf1.components.ItemChange({
+        formula: this.attributes.sr.formula || 0,
+        target: "spellResist",
+        type: "untyped",
+        priority: 1_000,
+        flavor: game.i18n.localize("PF1.CustomBonus"),
+      }),
+      // Carry capacity strength bonus
+      new pf1.components.ItemChange({
+        formula: this.details.carryCapacity.bonus.user || 0,
+        target: "carryStr",
+        type: "untyped",
+        priority: 1_000,
+        flavor: game.i18n.localize("PF1.Custom"),
+      }),
+      // Carry capacity multiplier
+      new pf1.components.ItemChange({
+        formula: this.details.carryCapacity.multiplier.base ?? 1,
+        target: "carryMult",
+        type: "base",
+        priority: 1_000,
+        flavor: game.i18n.localize("PF1.Base"),
+      }),
+      new pf1.components.ItemChange({
+        formula: this.details.carryCapacity.multiplier.user || 0,
+        target: "carryMult",
+        type: "untyped",
+        priority: 1_000,
+        flavor: game.i18n.localize("PF1.Custom"),
+      })
+    );
+
+    // NPC Lite Sheet Values for Init, CMD, BAB and AC
+    const liteValues = {
+      init: null,
+      cmd: null,
+      bab: null,
+      ac: (data) => data.normal,
+    };
+
+    for (const [key, valfn] of Object.entries(liteValues)) {
+      let value = this.attributes[key];
+      if (typeof valfn === "function") value = valfn(value);
+      value = value.value;
+
+      if (value !== undefined) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: value,
+            trget: key,
+            type: "base",
+            flavor: game.i18n.localize("PF1.Custom"),
+            operator: "set",
+          })
+        );
+      }
+    }
+
+    // Natural armor
+    const ac = this.attributes.naturalAC || 0;
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: ac,
+        target: "nac",
+        type: "untyped",
+        flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
+      })
+    );
+
+    // Add armor bonuses from equipment
+    for (const item of this.parent.itemTypes.equipment) {
+      if (!item.system.equipped) continue;
+      // TODO: Move most of this processing to armors
+
+      // Ignore armor with zero value
+      const normalAC = item.system.armor?.value || 0;
+      const enhAC = item.system.armor?.enh || 0;
+      if (!(normalAC + enhAC)) continue;
+
+      const isBroken = item.system.isBroken;
+      let armorTarget = "aac";
+      if (item.system.subType === "shield") armorTarget = "sac";
+      // Push base armor
+      const baseAC = isBroken ? Math.floor(normalAC / 2) : normalAC;
+      const enhACEffective = isBroken ? Math.floor(enhAC / 2) : enhAC;
+      // Adjust broken AC to not cause extra reduction from halving both
+      // Proof: 5 / 2 base + 3 / 2 enh = 3, when it should be 8 / 2 = 4
+      const brokenAdjust = isBroken ? Math.floor(((normalAC % 2) + (enhAC % 2)) / 2) : 0;
+
+      // Add changes
+      changes.push(
+        new pf1.components.ItemChange(
+          {
+            formula: baseAC,
+            value: baseAC,
+            target: armorTarget,
+            type: "base",
+          },
+          { parent: item }
+        ),
+        new pf1.components.ItemChange(
+          {
+            formula: enhACEffective + brokenAdjust,
+            value: enhACEffective + brokenAdjust,
+            target: armorTarget,
+            type: "enh",
+          },
+          { parent: item }
+        )
+      );
+    }
+
+    // Add fly bonuses or penalties based on maneuverability
+
+    const flyKey = this.attributes.speed.fly.maneuverability;
+    let flyValue = 0;
+    if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
+    if (flyValue !== 0) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: flyValue,
+          target: "skill.fly",
+          type: "racial",
+          flavor: game.i18n.localize("PF1.Movement.FlyManeuverability.Label"),
+        })
+      );
+    }
+
+    // Add swim and climb skill bonuses based on having speeds for them
+    changes.push(
+      new pf1.components.ItemChange({
+        formula: "(min(1, @attributes.speed.climb.total) * 8)",
+        operator: "add",
+        target: "skill.clm",
+        type: "racial",
+        priority: -1,
+        flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
+      }),
+      new pf1.components.ItemChange({
+        formula: "(min(1, @attributes.speed.swim.total) * 8)",
+        operator: "add",
+        target: "skill.swm",
+        type: "racial",
+        priority: -1,
+        flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
+      }),
+      // Negative level to skills
+      new pf1.components.ItemChange({
+        formula: "-@attributes.energyDrain",
+        operator: "add",
+        target: "skills",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.NegativeLevels"),
+      }),
+      // Wound Threshold to all skills
+      // BUG: This does nothing since the penalty is calculated independent of the change system
+      new pf1.components.ItemChange({
+        formula: "-@attributes.woundThresholds.penalty",
+        operator: "add",
+        target: "skills",
+        type: "untyped",
+        flavor: game.i18n.localize("PF1.WoundThreshold"),
+      }),
+      // Add size bonuses to various attributes
+      // AC
+      new pf1.components.ItemChange({
+        formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeMods).join(", ") + ")",
+        target: "ac",
+        type: "size",
+        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        priority: -1_000,
+      }),
+      // Stealth skill
+      new pf1.components.ItemChange({
+        formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeStealthMods).join(", ") + ")",
+        target: "skill.ste",
+        type: "size",
+        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        priority: -1_000,
+      }),
+      // Fly skill
+      new pf1.components.ItemChange({
+        formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeFlyMods).join(", ") + ")",
+        target: "skill.fly",
+        type: "size",
+        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        priority: -1_000,
+      }),
+      // CMD
+      new pf1.components.ItemChange({
+        formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeSpecialMods).join(", ") + ")",
+        target: "cmd",
+        type: "size",
+        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        priority: -1_000,
+      })
+    );
+
+    // Add age modifiers to attributes
+    const ageCategories = Object.values(pf1.config.ageCategories);
+    for (const key of Object.keys(pf1.config.abilities)) {
+      const ageCategoryIdentifier = pf1.config.physicalAbilityScores.has(key) ? "physical" : "mental";
+      const lookupStatement =
+        `lookup(@ageCategory.${ageCategoryIdentifier} + 1, 0, ` +
+        ageCategories.map((c) => c.modifiers[key]).join(", ") +
+        ")";
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: `ifelse(gt(@abilities.${key}.base + ${lookupStatement}, 0), ${lookupStatement}, -@abilities.${key}.base + 1)`,
+          target: key,
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.Age"),
+          priority: 0,
+        })
+      );
+    }
+
+    // Custom skill rank bonus from sheet
+    if (this.details?.bonusSkillRankFormula) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: this.details.bonusSkillRankFormula,
+          target: "bonusSkillRanks",
+          type: "untyped",
+          flavor: game.i18n.localize("PF1.SkillBonusRankFormula"),
+        })
+      );
+    }
+
+    // Negative level to hit points and init
+    if (this.attributes.energyDrain > 0) {
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: "-(@attributes.energyDrain * 5)",
+          operator: "add",
+          target: "mhp",
+          type: "untyped",
+          priority: -750,
+          flavor: game.i18n.localize("PF1.NegativeLevels"),
+        }),
+        new pf1.components.ItemChange({
+          formula: "-(@attributes.energyDrain * 5)",
+          operator: "add",
+          target: "vigor",
+          type: "untyped",
+          priority: -750,
+          flavor: game.i18n.localize("PF1.NegativeLevels"),
+        })
+      );
+    }
+  }
+
+  /**
+   * Calculate maximum health
+   *
+   * @see {@link _prepareChanges}
+   *
+   * @internal
+   * @param allClasses
+   * @param {ItemChange[]} changes - Changes to
+   */
+  _prepareHealth(allClasses, changes) {
+    // Categorize classes
+    const pcClasses = [],
+      npcClasses = [],
+      racialHD = [];
+    for (const cls of allClasses) {
+      if (cls.subType === "racial") racialHD.push(cls);
+      else if (cls.subType === "npc") npcClasses.push(cls);
+      else pcClasses.push(cls);
+    }
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const actorHealthConfig = healthConfig.getActorConfig(this.parent);
+
+    /**
+     * @type {typeof Math.round}
+     */
+    const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
+    const { continuous } = actorHealthConfig;
+
+    /**
+     * @param {number} value - Amount of health to add
+     * @param {ItemPF} source - Source item
+     */
+    function pushHealth(value = 0, source) {
+      const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
+
+      changes.push(
+        new pf1.components.ItemChange({
+          formula: value,
+          target: "mhp",
+          type: "untypedPerm",
+          flavor: source.name,
+        }),
+        new pf1.components.ItemChange({
+          formula: value,
+          target: "vigor",
+          type: "untypedPerm",
+          flavor: source.name,
+        })
+      );
+      if (fcb != 0) {
+        changes.push(
+          new pf1.components.ItemChange({
+            formula: fcb,
+            target: "mhp",
+            type: "untypedPerm",
+            flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+          }),
+          new pf1.components.ItemChange({
+            formula: fcb,
+            target: "vigor",
+            type: "untypedPerm",
+            flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+          })
+        );
+      }
+    }
+
+    /**
+     * @param {ItemPF} source - Source item
+     */
+    function manualHealth(source) {
+      let health = source.system.hp;
+      if (!continuous) health = round(health);
+
+      pushHealth(health, source);
+    }
+
+    /**
+     * @param {ItemPF} source - Class granting health
+     * @param {object} config - Class type configuration
+     * @param {number} config.rate - Automatic HP rate
+     * @param {boolean} config.maximized - Is this class allowed to grant maximized HP
+     * @param {object} state - State tracking
+     */
+    function autoHealth(source, { rate, maximized } = {}, state) {
+      const hpPerHD = source.system.hd ?? 0;
+      if (hpPerHD === 0) return;
+
+      let health = 0;
+
+      // Mythic
+      if (source.subType === "mythic") {
+        const hpPerTier = hpPerHD ?? 0;
+        if (hpPerTier === 0) return;
+        const tiers = source.system.level ?? 0;
+        if (tiers === 0) return;
+        health = hpPerTier * tiers;
+      }
+      // Everything else
+      else {
+        let dieHealth = 1 + (hpPerHD - 1) * rate;
+        if (!continuous) dieHealth = round(dieHealth);
+
+        const hitDice = source.system.hitDice;
+
+        let maxedHD = 0;
+        if (maximized) {
+          maxedHD = Math.min(hitDice, state.maximized.remaining);
+          state.maximized.value += maxedHD;
+        }
+        const maxedHp = maxedHD * hpPerHD;
+        const levelHp = Math.max(0, hitDice - maxedHD) * dieHealth;
+        health = maxedHp + levelHp;
+      }
+
+      pushHealth(health, source);
+    }
+
+    /**
+     * Compute and push health, tracking the remaining maximized levels.
+     *
+     * @param {ItemPF[]} sources - Health source classes
+     * @param {object} config - Configuration for this class type
+     * @param {boolean} config.auto - Automatic health enabled
+     * @param {object} state - State tracker for auto health
+     */
+    function computeHealth(sources, config, state) {
+      if (config.auto) {
+        for (const cls of sources) autoHealth(cls, config, state);
+      } else {
+        for (const cls of sources) manualHealth(cls);
+      }
+    }
+
+    // State tracking
+    const state = {
+      maximized: {
+        value: 0,
+        max: healthConfig.maximized,
+        get remaining() {
+          return this.max - this.value;
+        },
+      },
+    };
+
+    computeHealth(racialHD, actorHealthConfig.classes.racial, state);
+    computeHealth(pcClasses, actorHealthConfig.classes.base, state);
+    computeHealth(npcClasses, actorHealthConfig.classes.npc, state);
+  }
+
+  /**
+   * Calculate overland speeds.
+   *
+   * @protected
+   */
+  _prepareOverlandSpeeds() {
+    for (const speed of Object.values(this.attributes.speed ?? {})) {
+      speed.overland = speed.total > 0 ? pf1.utils.overlandSpeed(speed.total).speed : 0;
+    }
+  }
+
+  /** @inheritDoc */
+  preparePostChanges() {
+    const chFlags = this.parent.changeFlags;
+
+    // Combine AC types
+    for (const k of ["normal", "shield", "natural"]) {
+      const v = this.ac[k].total;
+      for (const k2 of ["normal", "flatFooted"]) {
+        this.attributes.ac[k2].total += v;
+      }
+    }
+
+    // Round health
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const healthConfig = game.settings.get("pf1", "healthConfig");
+    const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
+    for (const k of ["hp", "vigor"]) {
+      this.attributes[k].max = round(this.attributes[k].max);
+    }
+
+    // Shared attack total
+    // TODO: Move this info into the change system
+    const totalAtk = this.attributes.bab.total - this.attributes.acp.attackPenalty - this.attributes.energyDrain;
+    this.attributes.attack.shared = totalAtk;
+
+    // Update wound threshold
+    this.parent.updateWoundThreshold();
+
+    // Add Dexterity to AC
+    {
+      // get configured ability scores
+      const acAbl = this.attributes.ac.normal.ability ?? "dex";
+      const acTouchAbl = this.attributes.ac.touch.ability ?? "dex";
+      const cmdDexAbl = this.attributes.cmd.dexAbility ?? "dex";
+      let acAblMod = this.abilities[acAbl]?.mod ?? 0;
+      let acTouchAblMod = this.abilities[acTouchAbl]?.mod ?? 0;
+      const cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
+      if (chFlags.loseDexToAC) {
+        acAblMod = Math.min(acAblMod, 0);
+        acTouchAblMod = Math.min(acTouchAblMod, 0);
+      }
+      const maxDex = this.attributes.maxDexBonus ?? null;
+      const ac = {
+        normal: maxDex === null ? acAblMod : Math.min(maxDex, acAblMod),
+        touch: maxDex === null ? acTouchAblMod : Math.min(maxDex, acTouchAblMod),
+        flatFooted: Math.min(0, acAblMod),
+      };
+      const acAblKey = {
+        normal: acAbl,
+        touch: acTouchAbl,
+        flatFooted: acAbl,
+      };
+      const cmd = {
+        total: cmdDexAblMod,
+        flatFootedTotal: Math.min(0, cmdDexAblMod),
+      };
+      for (const [k, v] of Object.entries(ac)) {
+        this.attributes.ac[k].total += v;
+        getSourceInfo(this.parent.sourceInfo, `system.attributes.ac.${k}.total`).positive.push(
+          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[acAblKey[k]] })
+        );
+      }
+      for (const [k, v] of Object.entries(cmd)) {
+        this.attributes.cmd[k] += v;
+        getSourceInfo(this.parent.sourceInfo, `system.attributes.cmd.${k}`).positive.push(
+          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[cmdDexAbl] })
+        );
+      }
+    }
+
+    // Reduce final speed under certain circumstances
+    {
+      let reducedSpeed = false;
+      const sInfo = { name: "", value: game.i18n.localize("PF1.ReducedMovementSpeed") };
+
+      // from encumbrance
+      const encLevel = this.attributes.encumbrance.level;
+      if (encLevel > 0) {
+        const encLevels = pf1.config.encumbranceLevels;
+        if (encLevel >= encLevels.heavy) {
+          if (!chFlags.noHeavyEncumbrance) {
+            reducedSpeed = true;
+            sInfo.name = game.i18n.localize("PF1.HeavyEncumbrance");
+          }
+        } else if (encLevel >= encLevels.medium) {
+          if (!chFlags.noMediumEncumbrance) {
+            reducedSpeed = true;
+            sInfo.name = game.i18n.localize("PF1.MediumEncumbrance");
+          }
+        }
+      }
+
+      const armor = { type: 0 };
+      const eqData = this.equipment;
+      if (eqData) this._prepareArmorData(eqData.armor, armor);
+
+      // Wearing heavy armor
+      if (armor.type == pf1.config.armorTypes.heavy && !chFlags.heavyArmorFullSpeed) {
+        reducedSpeed = true;
+        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
+      }
+      // Wearing medium armor
+      else if (armor.type == pf1.config.armorTypes.medium && !chFlags.mediumArmorFullSpeed) {
+        reducedSpeed = true;
+        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
+      }
+
+      const speeds = this.attributes.speed;
+      for (const speedKey of Object.keys(speeds)) {
+        const speedValue = speeds[speedKey].total;
+        // Save speed unaffected by speed maluses here (not counting negative changes)
+        // TODO: Somehow make this ignore additional set operators
+        speeds[speedKey].unhindered = speedValue; // @since PF1 v10
+
+        if (reducedSpeed && speedValue > 0) {
+          speeds[speedKey].total = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speedValue);
+          getSourceInfo(this.parent.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(
+            new pf1.components.SourceInfo(sInfo.value, null, sInfo)
+          );
+        }
+      }
+    }
+
+    // Add encumbrance source details
+    let encACPPenalty = null,
+      encMaxDex = null;
+    switch (this.attributes.encumbrance.level) {
+      case pf1.config.encumbranceLevels.medium:
+        encACPPenalty = 3;
+        encMaxDex = 3;
+        break;
+
+      case pf1.config.encumbranceLevels.heavy:
+        encACPPenalty = 6;
+        encMaxDex = 1;
+        break;
+    }
+    const encLabel = game.i18n.localize("PF1.Encumbrance");
+    if (encACPPenalty !== null) {
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.acp.total").negative.push(
+        new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true })
+      );
+    }
+    if (encMaxDex !== null) {
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.maxDexBonus").negative.push(
+        new pf1.components.SourceInfo(encMaxDex, null, { name: encLabel, negative: true })
+      );
+
+      let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
+      maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.normal.total").negative.push(
+        new pf1.components.SourceInfo(maxDexLabel, null, {
+          name: encLabel,
+          negative: true,
+          raw: encMaxDex,
+        })
+      );
+      getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.touch.total").negative.push(
+        new pf1.components.SourceInfo(maxDexLabel, null, { name: encLabel, negative: true, raw: encMaxDex })
+      );
+    }
+
+    // Prepare CMB total
+    this.prepareCMB();
+
+    // Enable senses based on flags
+    const { senses } = this.traits;
+    senses.ll ??= {};
+    senses.ll.enabled ||= chFlags.lowLightVision;
+    senses.si ||= chFlags.seeInvisibility;
+    senses.sid ||= chFlags.seeInDarkness;
+
+    // Set base ability modifier
+    for (const abl of Object.values(this.abilities)) {
+      const penalty = abl.penalty || 0;
+      const damage = abl.damage || 0;
+      abl.baseMod = pf1.utils.getAbilityModifier(abl.base, { penalty, damage });
+      // Save also unmodified modifier
+      abl.unmod = pf1.utils.getAbilityModifier(abl.undrained);
+    }
+  }
+
+  /**
+   * Prepare total CMB value.
+   *
+   * @todo Move all the logic here to the Change system.
+   *
+   * @protected
+   */
+  prepareCMB() {
+    const shrAtk = this.attributes.attack.shared ?? 0,
+      genAtk = this.attributes.attack.general ?? 0,
+      cmbAbl = this.attributes.cmbAbility,
+      cmbAblMod = this.abilities[cmbAbl]?.mod ?? 0,
+      size = this.traits.size.value,
+      szCMBMod = Object.values(pf1.config.sizeSpecialMods)[size] ?? 0,
+      cmbBonus = this.attributes.cmb.bonus ?? 0,
+      cmb = shrAtk + genAtk + szCMBMod + cmbBonus + cmbAblMod;
+    this.attributes.cmb.total = cmb;
+  }
+
+  /**
+   * Called at end of {@link ActorPF.prepareDerivedData()}
+   */
+  finalize() {
+    this._prepareOverlandSpeeds();
   }
 }

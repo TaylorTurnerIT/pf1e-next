@@ -7,7 +7,6 @@ import {
   getHighestChanges,
 } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { Spellbook, SpellRanges, SpellbookSlots } from "@actor/utils/spellbook.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
 import { Resource } from "@actor/components/resource.mjs";
 
@@ -84,31 +83,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Retrieve valid skill change targets for this actor.
-   *
-   * @internal
-   * @returns {Array<string>} - Skill target array
-   */
-  get _skillTargets() {
-    const skills = [];
-
-    for (const [sklKey, skl] of Object.entries(this.system.skills)) {
-      if (skl == null) continue;
-      // Add main skill
-      skills.push(
-        `skill.${sklKey}`, // Affects this and sub-skills
-        `skill.~${sklKey}` // Special extra target that does not affect sub-skills
-      );
-      // Add subskills if present
-      for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
-        skills.push(`skill.${sklKey}.${subSklKey}`);
-      }
-    }
-
-    return skills;
-  }
-
-  /**
    * Change target paths for spellbooks on the actor.
    *
    * @internal
@@ -126,48 +100,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Prepare actor data before items are prepared.
-   *
-   * @override
-   */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    //  Init resources structure
-    this.system.resources ??= {};
-
-    this._resetInherentTotals();
-
-    this._prepareTraits();
-
-    this._prepareSenses();
-
-    if (Hooks.events.pf1PrepareBaseActorData?.length) {
-      Hooks.callAll("pf1PrepareBaseActorData", this);
-    }
-  }
-
-  /**
-   * Prepare traits.
-   *
-   * Called in prepareBaseData()
-   *
-   * @protected
-   * @abstract
-   */
-  _prepareTraits() {}
-
-  /**
-   * Finalize preparing armor, weapon, and language proficiencies and other traits.
-   *
-   * Called in prepareDerivedData()
-   *
-   * @protected
-   * @abstract
-   */
-  _finalizeTraits() {}
-
-  /**
    * Finalize preparing protections and weaknesses.
    *
    * Called in {@link prepareDerivedData()}
@@ -178,100 +110,13 @@ export class ActorPF extends ActorBasePF {
   _finalizeProtectionsAndWeaknesses() {}
 
   /**
-   * Prepare creature type info
-   */
-  _prepareCreatureType() {
-    const types = this.system.traits.creatureTypes?.standard;
-
-    // Add some booleans about the types
-    this.system.traits.humanoid = types.has("humanoid");
-    this.system.traits.undead = types.has("undead");
-    this.system.traits.construct = types.has("construct");
-    this.system.traits.living = !this.system.traits.undead && !this.system.traits.construct;
-
-    // Add something from this.system.traits.creatureSubtypes ?
-  }
-
-  /**
-   * Prepare senses
-   *
-   * @abstract
-   */
-  _prepareSenses() {}
-
-  /**
-   * Prepare natural reach for melee range and for reach weapons.
-   *
-   * @protected
-   */
-  _prepareNaturalReach() {
-    // Prepare base natural reach
-    this.system.traits.reach ??= {};
-    const reach = this.system.traits.reach;
-
-    reach.base = this.constructor.getReach(this.system.traits?.size?.value, this.system.traits?.stature);
-
-    // Reset values
-    reach.natural = reach.base;
-    reach.total = { ...reach.base };
-
-    // Add base natural values to the change sources
-    getSourceInfo(this.sourceInfo, "system.traits.reach.total.melee").positive.push(
-      new pf1.components.SourceInfo({
-        name: game.i18n.localize("PF1.BuffTarReach"),
-        modifier: "base",
-        value: reach.base.melee,
-      })
-    );
-    getSourceInfo(this.sourceInfo, "system.traits.reach.total.reach").positive.push(
-      new pf1.components.SourceInfo({
-        name: game.i18n.localize("PF1.BuffTarReach"),
-        modifier: "base",
-        value: reach.base.reach,
-      })
-    );
-  }
-
-  /**
-   * Reset class skills.
-   *
-   * @protected
-   */
-  _prepareClassSkills() {
-    /** @type {Record<string,SkillData>} */
-    const skills = this.system.skills;
-    if (!skills) return;
-
-    const skillSet = new Set();
-    const csSources = this.items.filter((item) => item.system.classSkills);
-    for (const csItem of csSources) {
-      if (!csItem.system.classSkills?.size) continue;
-      for (const cs of csItem.system.classSkills) {
-        skillSet.add(cs);
-      }
-    }
-    if (skillSet.size == 0) return;
-
-    for (const [skillKey, skillData] of Object.entries(skills)) {
-      if (!skillData) {
-        console.warn(`Bad skill data for "${skillKey}"`, this);
-        continue;
-      }
-      skills[skillKey].cs = skillSet.has(skillKey);
-      for (const k2 of Object.keys(skillData.subSkills ?? {})) {
-        foundry.utils.setProperty(skillData, `subSkills.${k2}.cs`, skillSet.has(skillKey));
-      }
-    }
-  }
-
-  /**
    * Checks if there's any matching proficiency
    *
    * @param {pf1.document.item.ItemEquipmentPF} item - The item to check for.
    * @returns {boolean} Whether the actor is proficient with that item.
    */
   hasArmorProficiency(item) {
-    this.system.hasArmorProficiency?.(item) ?? true;
+    return this.system.hasArmorProficiency?.(item) ?? true;
   }
 
   /**
@@ -285,649 +130,7 @@ export class ActorPF extends ActorBasePF {
    * @returns {boolean} - Proficiency state
    */
   hasWeaponProficiency(item, options) {
-    this.system.hasWeaponProficiency?.(item, options) ?? true;
-  }
-
-  /**
-   * Update specific spellbook.
-   *
-   * @internal
-   * @todo Move to SpellbookModel
-   * @param {string} bookId Spellbook identifier
-   * @param {object} [rollData] Roll data instance
-   * @param {object} cache Pre-calculated data for re-use from _generateSpellbookCache
-   */
-  _updateSpellBook(bookId, rollData, cache) {
-    const actorData = this.system;
-    const book = actorData.spells?.[bookId];
-    if (!book) {
-      console.error(`Spellbook data not found for "${bookId} on actor`, this);
-      return;
-    }
-
-    // Use custom name if present
-    if (book.name) book.label = book.name;
-    // Get name from class if selected
-    else if (book.class) {
-      if (book.class === "_hd") book.label = book.name || game.i18n.localize("PF1.Spellbooks.spelllike");
-      else {
-        const bookClassId = this.classes[book.class]?._id;
-        const bookClass = this.items.get(bookClassId);
-        if (bookClass) book.label = bookClass.name;
-      }
-    } else {
-      const i18nKey = `PF1.Spellbooks.${bookId}`;
-      if (game.i18n.has(i18nKey)) book.label = game.i18n.localize(i18nKey);
-      else book.label = game.i18n.localize("PF1.Undefined");
-    }
-
-    // Do not process spellbooks that are not in use
-    if (!book.inUse) return;
-
-    const { isSpontaneous, isPrepared, isHybrid, isPure } = book;
-
-    // Init some values
-    const domainSlots = book.domainSlotValue || 0;
-
-    const levels = new Map();
-    // Prepare base data
-    for (let level = 0; level < 10; level++) {
-      const levelData = book.levels[level];
-      if (!levelData) continue;
-      levels.set(level, levelData);
-    }
-
-    // Casts per day table
-    /** @type {number[][]} */
-    let castsPerDayTables = pf1.config.casterProgression.castsPerDay[book.mode] ?? {};
-
-    castsPerDayTables = castsPerDayTables[book.casterType];
-
-    // Prepared spells and known spells table
-    /** @type {number[][]} */
-    const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[book.mode]?.[book.casterType];
-
-    rollData ??= this.getRollData({ refresh: true });
-    cache ??= this._generateSpellbookCache();
-
-    // Ensure class info is available
-    if (book.class === "_hd") rollData.class = { level: rollData.attributes.hd?.total };
-    else rollData.class = rollData.classes?.[book.class];
-    rollData.cl = book.cl?.total;
-
-    /** @type {Spellbook} */
-    const bookInfo = cache.books[bookId];
-
-    /** @type {AbilityScoreData} */
-    const spellbookAbility = actorData.abilities[book.ability];
-
-    // Add spell slots based on ability bonus slot formula
-    const spellSlotAbilityScoreBonus = RollPF.safeRollSync(book.spellSlotAbilityBonusFormula || "0", rollData).total,
-      spellSlotAbilityScore = (spellbookAbility?.total ?? 10) + spellSlotAbilityScoreBonus,
-      spellSlotAbilityMod = pf1.utils.getAbilityModifier(spellSlotAbilityScore);
-
-    // Set CL
-    let clTotal = 0;
-    {
-      const key = `system.spells.${bookId}.cl.total`;
-      const formula = book.cl.formula || "0";
-      let classLevelTotal = 0;
-
-      // Add NPC base
-      if (this.type === "npc") {
-        const value = book.cl.base || 0;
-        classLevelTotal += value;
-        clTotal += value;
-        setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.Base"), value);
-      }
-      // Add HD
-      if (book.class === "_hd") {
-        const value = actorData.attributes.hd.total;
-        classLevelTotal += value;
-        clTotal += value;
-        setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.HitDie"), value);
-      }
-      // Add class levels
-      else if (book.class && rollData.class) {
-        const value = rollData.class?.unlevel || 0;
-        classLevelTotal += value;
-        clTotal += value;
-
-        setSourceInfoByName(this.sourceInfo, key, this.classes[book.class]?.name, value, true, "class");
-      }
-
-      // Set auto spell level calculation offset
-      if (book.autoSpellLevelCalculation) {
-        const autoFormula = book.cl.offsetFormula || "0";
-        const autoBonus = RollPF.safeRollSync(autoFormula, rollData).total ?? 0;
-        const autoTotal = Math.clamp(classLevelTotal + autoBonus, 1, 20);
-        book.cl.autoSpellLevelTotal = autoTotal;
-
-        clTotal += autoBonus;
-        if (autoBonus !== 0) {
-          setSourceInfoByName(
-            this.sourceInfo,
-            key,
-            game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"),
-            autoBonus
-          );
-        }
-      } else {
-        book.cl.autoSpellLevelTotal = classLevelTotal;
-      }
-
-      // Add from bonus formula
-      const clBonus = RollPF.safeRollSync(formula, rollData).total;
-      clTotal += clBonus;
-      if (clBonus > 0) {
-        setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus);
-      } else if (clBonus < 0) {
-        setSourceInfoByName(this.sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus, false);
-      }
-
-      // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
-      const penalty = this.system.attributes?.woundThresholds?.penalty || 0;
-      if (clTotal > 0 && penalty != 0) {
-        // BUG: If CL target affects more than .cl.total this fails to do so
-        // In case CL target of WT has been disabled by users
-        if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
-          const newCL = Math.max(1, clTotal - penalty);
-          book.cl.woundPenalty = clTotal - newCL; // Keep record of how much WT actually reduced this
-          clTotal = newCL;
-        }
-      }
-
-      // Apply negative levels
-      if (rollData.attributes.energyDrain) {
-        clTotal = Math.max(0, clTotal - rollData.attributes.energyDrain);
-        setSourceInfoByName(
-          this.sourceInfo,
-          key,
-          game.i18n.localize("PF1.NegativeLevels"),
-          -Math.abs(rollData.attributes.energyDrain),
-          false
-        );
-      }
-
-      clTotal += book.cl.total ?? 0;
-      clTotal += book.cl.bonus ?? 0;
-      book.cl.total = clTotal;
-    }
-
-    // Set concentration bonus
-    {
-      // Temp fix for old actors that fail migration
-      if (Number.isFinite(book.concentration)) {
-        console.error(`Bad spellbook concentration value "${book.concentration}" in spellbook "${bookId}"`);
-        book.concentration = {};
-      }
-
-      // Bonus formula
-      const concFormula = book.concentrationFormula;
-      const formulaRoll = concFormula?.length
-        ? RollPF.safeRollSync(concFormula, rollData, undefined, undefined, { minimize: true })
-        : { total: 0, isDeterministic: true };
-      const rollBonus = formulaRoll.isDeterministic ? formulaRoll.total : 0;
-
-      // Add it all up
-      const classAbilityMod = actorData.abilities[book.ability]?.mod ?? 0;
-      const concentration = clTotal + classAbilityMod + rollBonus;
-
-      // Set source info
-      setSourceInfoByName(
-        this.sourceInfo,
-        `system.spells.${bookId}.concentration.total`,
-        game.i18n.localize("PF1.CasterLevel"),
-        clTotal,
-        false
-      );
-      setSourceInfoByName(
-        this.sourceInfo,
-        `system.spells.${bookId}.concentration.total`,
-        game.i18n.localize("PF1.SpellcastingAbility"),
-        classAbilityMod,
-        false
-      );
-      setSourceInfoByName(
-        this.sourceInfo,
-        `system.spells.${bookId}.concentration.total`,
-        game.i18n.localize("PF1.ByBonus"),
-        formulaRoll.isDeterministic ? formulaRoll.total : formulaRoll.formula,
-        false
-      );
-
-      // Apply value
-      book.concentration ??= {};
-      book.concentration.total += concentration;
-    }
-
-    /**
-     * Get ability bonus slots for level
-     *
-     * @param {number} level
-     * @returns {number} - Bonus slots, always zero for level 0
-     */
-    const getAbilityBonus = (level) => ActorPF.getSpellSlotIncrease(spellSlotAbilityMod, level);
-
-    // Spell slots
-    const useAuto = book.autoSpellLevelCalculation;
-
-    // Turn off spell points with auto slots
-    if (useAuto) book.spellPoints.useSystem = false;
-    // Turn off bonus slots from ability score without auto slots
-    else book.autoSpellLevels = false;
-
-    // Invalid caster type
-    if (!castsPerDayTables) {
-      return void console.error(`Actor ${this.name} [${this.uuid}] has invalid caster type in spellbook "${bookId}"`);
-    }
-
-    // Determine class level
-    let classLevel = book.cl.autoSpellLevelTotal;
-    if (useAuto) classLevel = Math.clamp(classLevel, 1, 20);
-    // Protect against invalid class level bricking actors
-    if (!Number.isSafeInteger(classLevel)) {
-      const msg = `Actor ${this.uuid} has invalid caster class level.`;
-      console.error(msg, classLevel);
-      ui.notifications?.error(msg, { console: false });
-      classLevel = Math.floor(classLevel);
-    }
-
-    // Casts per day table
-    const castsForLevels = castsPerDayTables[classLevel - 1];
-    // Prepared per day table (also known spells overall)
-    const preparedForLevels = preparedForLevelTables[classLevel - 1];
-
-    rollData.ablMod = spellSlotAbilityMod;
-
-    if (useAuto) {
-      let classLevel = Math.clamp(book.cl.autoSpellLevelTotal, 1, 20);
-
-      // Protect against invalid class level bricking actors
-      if (!Number.isSafeInteger(classLevel)) {
-        const msg = `Actor ${this.id} has invalid caster class level.`;
-        console.error(msg, classLevel);
-        ui.notifications?.error(msg, { console: false });
-        classLevel = Math.floor(classLevel);
-      }
-
-      rollData.ablMod = spellSlotAbilityMod;
-
-      const castsModAllLevelsFormula = book.castPerDayAllOffsetFormula || "0";
-      const castsModAllLevels =
-        castsModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total;
-      const prepModAllLevelsFormula = book.preparedAllOffsetFormula || "0";
-      const prepModAllLevels =
-        prepModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
-
-      for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
-        rollData.sl = spellLevel;
-
-        const levelData = levels.get(spellLevel);
-        if (!levelData) continue;
-
-        const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
-        const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
-        const prepOffsetFormula = levelData.preparedOffsetFormula || "0";
-        const prepOffset = prepOffsetFormula == "0" ? 0 : RollPF.safeRollSync(prepOffsetFormula, rollData).total;
-
-        const abilityBonusSlots = getAbilityBonus(spellLevel);
-
-        // Casts
-        let castsPerDay = castsForLevels[spellLevel];
-        // Dealing with cantrips with cantrips not enabled
-        if (!book.hasCantrips && spellLevel == 0) castsPerDay = NaN;
-        levelData.base = castsPerDay || 0;
-
-        const preparedForLevel = preparedForLevels[spellLevel];
-
-        // Infinite casts, not much else to it
-        if (castsPerDay === Infinity) {
-          levelData.max = Infinity;
-        }
-        // Casts
-        else if (Number.isFinite(castsPerDay)) {
-          let maxSlots = castsPerDay + abilityBonusSlots + castsModAllLevels + castsOffset;
-          if (isPrepared) maxSlots += domainSlots; // Prepared and Hybrid get domains as extra casts
-          levelData.max = maxSlots;
-        }
-        // All other cases
-        else {
-          levelData.max = NaN;
-        }
-
-        levelData.casts.max = levelData.max;
-
-        // Preparation
-        if (Number.isFinite(preparedForLevel)) {
-          let prep = preparedForLevel + prepOffset + prepModAllLevels;
-
-          // Add domain slot prep
-          levelData.preparation.domain = spellLevel > 0 ? domainSlots : 0;
-
-          // Add bonus slot from ability score, only pure prepared get this
-          if (!isSpontaneous) {
-            prep += abilityBonusSlots;
-            levelData.max = prep; // Full prepared tracks prepared spells rather than casts
-            if (spellLevel > 0) levelData.max += domainSlots;
-          }
-
-          levelData.preparation.max = prep;
-          levelData.known.max = isPrepared ? Infinity : prep;
-          if (isSpontaneous && spellLevel > 0) {
-            levelData.known.domain = domainSlots;
-          } else {
-            levelData.known.domain = 0;
-          }
-        }
-
-        // Set spells remaining to match max if it's not a number
-        if (!Number.isFinite(levelData.value)) levelData.value = levelData.max;
-
-        // NaN everything if level is invalid
-        if (isNaN(levelData.max)) {
-          levelData.preparation.max = NaN;
-          levelData.domain.max = NaN;
-          levelData.known.max = NaN;
-        }
-      }
-    }
-    // Manual slots
-    else {
-      for (let level = book.hasCantrips ? 0 : 1; level < 10; level++) {
-        const levelData = levels.get(level);
-        if (!levelData) continue;
-
-        let base = levelData.base;
-        if (Number.isNaN(base) || base === null) {
-          levelData.base = null;
-          levelData.max = 0;
-        } else if (book.autoSpellLevels && base >= 0) {
-          base += getAbilityBonus(level);
-          levelData.max = base;
-        } else {
-          levelData.max = base || 0;
-        }
-
-        // TODO: Add option for automatic ability boosting
-
-        if (!Number.isFinite(levelData.value)) {
-          levelData.value = levelData.max;
-        }
-      }
-    }
-
-    const maxLevelByAblScore = (spellbookAbility?.total ?? 0) - 10;
-
-    // Calculate base slots
-    /** @type {Record<number, SpellbookSlots>} */
-    const slots = {};
-
-    for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
-      const levelData = levels.get(spellLevel);
-      if (!levelData) continue;
-
-      levelData.value ||= 0; // HACK: Set spontaneous remaining casts to something sane. This shouldn't be necessary
-
-      // Insufficient ability score for the level
-      if (maxLevelByAblScore < spellLevel && book.noAbilityLimit !== true) {
-        levelData.hasIssues = true;
-        levelData.lowAbilityScore = true;
-      }
-
-      // Skip on the rest if this spell level is invalid
-      if (Number.isNaN(levelData.max)) continue;
-
-      // Base slots
-      const max = useAuto ? (isSpontaneous ? levelData.casts.max : levelData.preparation.max) : levelData.max || 0;
-      slots[spellLevel] = new SpellbookSlots({
-        level: spellLevel,
-        max,
-        domain: book.domainSlotValue,
-      });
-
-      // Slot usage
-      /** @type {pf1.documents.item.ItemSpellPF[]} */
-      const levelSpells = bookInfo.level[spellLevel]?.spells ?? [];
-      const lvlSlots = slots[spellLevel];
-
-      // Occupied slots
-      for (const spell of levelSpells) {
-        /** @type {number} */
-        let prepared;
-        if (isSpontaneous) prepared = spell.system.preparation?.value || 0;
-        else prepared = spell.system.preparation?.max || 0;
-        if (!prepared) continue;
-
-        const slotCost = spell.system.slotCost;
-        const slots = slotCost * prepared;
-
-        if (spell.system.domain) {
-          lvlSlots.domain -= slots;
-        } else {
-          lvlSlots.used += slots;
-        }
-
-        lvlSlots.value -= slots;
-      }
-
-      // True prepared reduce casts by prepared slots, arcanist and sorcerer for example do not
-      if (!isSpontaneous) levelData.value = lvlSlots.value;
-
-      // Add slot statistics
-      if (useAuto) {
-        levelData.slots.max = isSpontaneous ? levelData.casts.max : levelData.preparation.max;
-        if (isHybrid) levelData.slots.max -= levelData.domain.max;
-      } else {
-        levelData.slots.max = levelData.max;
-      }
-
-      levelData.slots.used = lvlSlots.used;
-      if (isPrepared) levelData.preparation.used = levelData.slots.used;
-      levelData.slots.remaining = levelData.slots.max - levelData.slots.used;
-      levelData.slots.excess = Math.max(0, -levelData.slots.remaining);
-      levelData.domain.remaining = lvlSlots.domain;
-      levelData.domain.used = 0;
-      levelData.domain.excess = Math.max(0, -levelData.domain.remaining);
-      levelData.mismatchSlots = -(
-        levelData.slots.excess +
-        levelData.domain.excess -
-        Math.max(0, levelData.slots.remaining)
-      );
-
-      if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
-
-      // Without auto or with any form of spontaneous, slots are impossible to calculate
-      if (useAuto || !isSpontaneous) {
-        levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
-      }
-
-      // Finalize
-      let remaining = 0;
-      // True prepared (not hybrid either)
-      if (isPrepared && isPure) {
-        remaining = levelData.value;
-      }
-      // Spontaneous
-      else {
-        // Spontaneous and Hybrid
-        // if not prepared then base off of casts per day
-        const available = useAuto ? levelData.preparation.max : levelData.max;
-
-        if (Number.isNaN(available)) {
-          levelData.hasIssues = true;
-          levelData.lowLevel = true;
-        }
-
-        // Reset used, just in case
-        lvlSlots.used = 0;
-        levelData.domain.used = 0;
-        let domainRemaining = levelData.domain.max;
-
-        // Count spell slots used
-        for (const spell of bookInfo.level[spellLevel]?.spells ?? []) {
-          const { preparation, atWill, domain } = spell.system;
-          if (atWill) continue;
-          if (preparation?.value <= 0) continue;
-
-          const slotCost = spell.system.slotCost;
-          if (domain && domainRemaining > 0) domainRemaining -= slotCost;
-          else lvlSlots.used += slotCost;
-        }
-
-        levelData.domain.used = levelData.domain.max - domainRemaining;
-        remaining = available - lvlSlots.used;
-      }
-
-      levelData.remaining = remaining;
-
-      // No more processing needed
-      // Detect domain slot problems
-      const domainSlotsRemaining = spellLevel > 0 ? lvlSlots.domain : 0;
-      if (remaining == 0 && domainSlotsRemaining <= 0) continue;
-      levelData.hasIssues = true;
-
-      // Only pure spontaneous tracks known, hybrid calculates prepared through this
-      if (isSpontaneous) {
-        levelData.known.used = lvlSlots.used;
-        // Pure
-        if (isPrepared) {
-          if (useAuto) levelData.mismatchSlots = remaining;
-        }
-        // Hybrid
-        else {
-          const known = levelData.known.max - levelData.known.used;
-          levelData.known.unused = Math.max(0, known);
-          levelData.known.excess = -Math.min(0, known);
-          if (useAuto) {
-            levelData.mismatchKnown = known;
-            levelData.invalidKnown = levelData.known.unused != 0 || levelData.known.excess != 0;
-          }
-        }
-      }
-
-      // TODO: Figure out why NaN leaks here
-      if (isPrepared && Number.isFinite(levelData.preparation.max)) {
-        const maxSlots = levelData.preparation.max + levelData.preparation.domain;
-        levelData.preparation.unused = Math.max(0, maxSlots - levelData.preparation.used);
-      }
-
-      // With auto slots disabled and any kind of spontaneous, we know nothing
-      if (!useAuto && isSpontaneous) {
-        levelData.mismatchKnown = 0;
-        levelData.mismatchSlots = 0;
-        levelData.domain.remaining = 0;
-        levelData.slots.remaining = 0;
-      }
-    }
-
-    // Spell points
-    const usesSpellPoints = book.spellPoints.useSystem === true;
-    if (usesSpellPoints) {
-      const formula = book.spellPoints.maxFormula || "0";
-      rollData.ablMod = spellSlotAbilityMod;
-
-      const roll = RollPF.safeRollSync(formula, rollData);
-      book.spellPoints.max = roll.total;
-    } else {
-      book.spellPoints.max = 0;
-    }
-
-    // Set spellbook ranges
-    book.range = new SpellRanges(book.cl.total);
-  }
-
-  /**
-   * Collect some basic spellbook info so it doesn't need to be gathered again for each spellbook.
-   *
-   * @internal
-   * @returns {{spells:ItemSpellPF[], books:Record<string,Spellbook>}} Spellbook cache
-   */
-  _generateSpellbookCache() {
-    const bookKeys = new Set(Object.keys(this.system.spells));
-
-    const allSpells = this.itemTypes.spell;
-
-    const cache = {
-      spells: allSpells,
-      /** @type {Record<string,Spellbook>} */
-      books: {},
-    };
-
-    // Prepare spellbooks
-    for (const bookKey of bookKeys) {
-      cache.books[bookKey] ??= new Spellbook(bookKey, this);
-    }
-
-    // Spread out spells to books
-    for (const spell of allSpells) {
-      const bookKey = spell.system._source.spellbook;
-      if (!bookKeys.has(bookKey)) {
-        console.error("Spell has invalid book", spell);
-        continue;
-      }
-      cache.books[bookKey].addSpell(spell);
-    }
-
-    return cache;
-  }
-
-  /**
-   * Update all spellbooks
-   *
-   * @internal
-   * @param {object} [rollData] Roll data instance
-   * @param {object} [cache] Spellbook cache
-   */
-  updateSpellbookInfo(rollData, cache) {
-    rollData ??= this.getRollData({ refresh: true });
-    cache ??= this._generateSpellbookCache();
-
-    const spellbooks = this.system.spells;
-
-    // Set spellbook info
-    for (const bookKey of Object.keys(spellbooks)) {
-      this._updateSpellBook(bookKey, rollData, cache);
-
-      // Cleanup roll data modifications
-      delete rollData.class;
-      delete rollData.classLevel;
-      delete rollData.cl;
-      delete rollData.sl;
-      delete rollData.ablMod;
-    }
-  }
-
-  /** @inheritDoc */
-  refreshDerivedData() {
-    // Reset maximum dexterity bonus
-    this.system.attributes.maxDexBonus = null;
-    this.system.abilities.dex.maxBonus = this.system.abilities.dex.mod;
-
-    // Compute encumbrance
-    const encPen = this._computeEncumbrance();
-
-    // Apply armor penalties
-    const gearPen = this._applyArmorPenalties();
-
-    // Set armor check penalty
-    this.system.attributes.acp.encumbrance = encPen.acp;
-    this.system.attributes.acp.gear = gearPen.acp;
-    this.system.attributes.acp.total = Math.max(encPen.acp, gearPen.acp);
-    // Broken gear affects only skills
-    this.system.attributes.acp.skill = Math.max(encPen.acp, gearPen.acpSkill);
-
-    // Set maximum dexterity bonus
-    if (encPen.maxDexBonus != null || gearPen.maxDexBonus != null) {
-      this.system.attributes.maxDexBonus = Math.min(
-        encPen.maxDexBonus ?? Number.POSITIVE_INFINITY,
-        gearPen.maxDexBonus ?? Number.POSITIVE_INFINITY
-      );
-      this.system.abilities.dex.maxBonus = Math.min(
-        this.system.abilities.dex.maxBonus,
-        this.system.attributes.maxDexBonus
-      );
-    }
+    return this.system.hasWeaponProficiency?.(item, options) ?? true;
   }
 
   /**
@@ -937,20 +140,6 @@ export class ActorPF extends ActorBasePF {
    */
   prepareDerivedData() {
     super.prepareDerivedData();
-
-    this._prepareNaturalReach();
-
-    this.system.traits ??= {};
-    this._finalizeTraits();
-
-    // Add incorporeal status if they have incorporeal creature type
-    if (this.system.traits?.creatureSubtypes?.standard?.has("incorporeal")) {
-      this.statuses.add("incorporeal");
-    }
-
-    this.system.attributes ??= {};
-
-    this._prepareCreatureType();
 
     // Reset roll data cache
     // Some changes act wonky without this
@@ -966,68 +155,27 @@ export class ActorPF extends ActorBasePF {
       this.updateItemResources(item);
     }
 
-    // Prepare Combat Maneuvers derived data
-    this._prepareCombatManeuvers();
-
     applyChanges(this);
 
-    const natReach = this.system.traits.reach.total;
-    // Ensure reach never becomes negative value
-    if (natReach.melee < 0) natReach.melee = 0;
-    if (natReach.reach < 0) natReach.reach = 0;
+    const natReach = this.system.traits?.reach?.total;
+    if (natReach !== undefined) {
+      // Ensure reach never becomes negative value
+      if (natReach.melee < 0) natReach.melee = 0;
+      if (natReach.reach < 0) natReach.reach = 0;
+    }
 
     // Prepare specific derived data
     // Final weight, ability modifiers, etc.
     this.prepareSpecificDerivedData();
 
-    // Prepare CMB total
-    this.prepareCMB();
-
-    this._prepareOverlandSpeeds();
-
     // Reset roll data cache again to include processed info
     this._rollData = null;
-
-    // Update items
-    for (const item of this.items) {
-      item._prepareDependentData(true);
-      // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
-      this.updateItemResources(item, { warnOnDuplicate: false });
-    }
 
     this._finalizeProtectionsAndWeaknesses();
 
     this._finalizeItems();
-  }
 
-  /**
-   * Calculate overland speeds.
-   *
-   * @protected
-   */
-  _prepareOverlandSpeeds() {
-    for (const speed of Object.values(this.system.attributes?.speed ?? {})) {
-      speed.overland = speed.total > 0 ? pf1.utils.overlandSpeed(speed.total).speed : 0;
-    }
-  }
-
-  /**
-   * Prepare total CMB value.
-   *
-   * @todo Move all the logic here to the Change system.
-   *
-   * @protected
-   */
-  prepareCMB() {
-    const shrAtk = this.system.attributes.attack.shared ?? 0,
-      genAtk = this.system.attributes.attack.general ?? 0,
-      cmbAbl = this.system.attributes.cmbAbility,
-      cmbAblMod = this.system.abilities[cmbAbl]?.mod ?? 0,
-      size = this.system.traits.size.value,
-      szCMBMod = Object.values(pf1.config.sizeSpecialMods)[size] ?? 0,
-      cmbBonus = this.system.attributes.cmb.bonus ?? 0,
-      cmb = shrAtk + genAtk + szCMBMod + cmbBonus + cmbAblMod;
-    this.system.attributes.cmb.total = cmb;
+    this.system.finalize?.();
   }
 
   /**
@@ -1040,236 +188,9 @@ export class ActorPF extends ActorBasePF {
 
     this.refreshDerivedData();
 
-    const attributes = this.system.attributes,
-      /** @type {Record<string,AbilityScoreData>} */
-      abilities = this.system.abilities;
+    this.system.preparePostChanges?.();
 
-    // Set base ability modifier
-    for (const ablKey of Object.keys(abilities)) {
-      const abl = abilities[ablKey];
-
-      const penalty = abl.penalty || 0;
-      const damage = abl.damage || 0;
-      abl.baseMod = pf1.utils.getAbilityModifier(abl.base, { penalty, damage });
-      // Save also unmodified modifier
-      abl.unmod = pf1.utils.getAbilityModifier(abl.undrained);
-    }
-
-    const actorData = this.system;
-
-    // Round health
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
-    const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[healthConfig.rounding];
-    for (const k of ["hp", "vigor"]) {
-      attributes[k].max = round(attributes[k].max);
-    }
-
-    // Offset relative health
-    for (const key of ["hp", "wounds", "vigor"]) {
-      const hp = this.system.attributes[key];
-      if (Number.isFinite(hp?.offset)) {
-        hp.value = hp.max + hp.offset;
-      }
-    }
-
-    // Shared attack bonuses
-    {
-      // Total
-      const totalAtk = attributes.bab.total - attributes.acp.attackPenalty - (attributes.energyDrain ?? 0);
-      attributes.attack.shared = totalAtk;
-    }
-
-    // Update wound threshold
-    this.updateWoundThreshold();
-
-    const skills = actorData.skills;
-
-    // Mark background skills
-    for (const [skillId, sklConfig] of Object.entries(pf1.config.skills)) {
-      if (!sklConfig.background) continue;
-
-      const skill = skills[skillId];
-      if (!skill) continue; // Standard skill not on actor
-
-      skill.background = true;
-      if (skill.subSkills) {
-        for (const subSkill of Object.values(skill.subSkills)) {
-          subSkill.background = true;
-        }
-      }
-    }
-
-    // Combine AC types
-    for (const k of ["ac.normal.total", "ac.shield.total", "ac.natural.total"]) {
-      const v = foundry.utils.getProperty(actorData, k);
-      if (v) {
-        for (const k2 of ["normal", "flatFooted"]) {
-          attributes.ac[k2].total += v;
-        }
-      }
-    }
-
-    // Add Dexterity to AC
-    {
-      // get configured ability scores
-      const acAbl = attributes.ac.normal.ability ?? "dex";
-      const acTouchAbl = attributes.ac.touch.ability ?? "dex";
-      const cmdDexAbl = attributes.cmd.dexAbility ?? "dex";
-      let acAblMod = abilities[acAbl]?.mod ?? 0;
-      let acTouchAblMod = abilities[acTouchAbl]?.mod ?? 0;
-      const cmdDexAblMod = abilities[cmdDexAbl]?.mod ?? 0;
-      if (this.changeFlags.loseDexToAC) {
-        acAblMod = Math.min(acAblMod, 0);
-        acTouchAblMod = Math.min(acTouchAblMod, 0);
-      }
-      const maxDex = attributes.maxDexBonus ?? null;
-      const ac = {
-        normal: maxDex === null ? acAblMod : Math.min(maxDex, acAblMod),
-        touch: maxDex === null ? acTouchAblMod : Math.min(maxDex, acTouchAblMod),
-        flatFooted: Math.min(0, acAblMod),
-      };
-      const acAblKey = {
-        normal: acAbl,
-        touch: acTouchAbl,
-        flatFooted: acAbl,
-      };
-      const cmd = {
-        total: cmdDexAblMod,
-        flatFootedTotal: Math.min(0, cmdDexAblMod),
-      };
-      for (const [k, v] of Object.entries(ac)) {
-        attributes.ac[k].total += v;
-        getSourceInfo(this.sourceInfo, `system.attributes.ac.${k}.total`).positive.push(
-          new pf1.components.SourceInfo({
-            value: v,
-            name: pf1.config.abilities[acAblKey[k]],
-          })
-        );
-      }
-      for (const [k, v] of Object.entries(cmd)) {
-        attributes.cmd[k] += v;
-        getSourceInfo(this.sourceInfo, `system.attributes.cmd.${k}`).positive.push(
-          new pf1.components.SourceInfo({
-            value: v,
-            name: pf1.config.abilities[cmdDexAbl],
-          })
-        );
-      }
-    }
-
-    // Reduce final speed under certain circumstances
-    {
-      let reducedSpeed = false;
-      const sInfo = { name: "", value: game.i18n.localize("PF1.ReducedMovementSpeed") };
-
-      // from encumbrance
-      const encLevel = attributes.encumbrance.level;
-      if (encLevel > 0) {
-        const encLevels = pf1.config.encumbranceLevels;
-        if (encLevel >= encLevels.heavy) {
-          if (!this.changeFlags.noHeavyEncumbrance) {
-            reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.HeavyEncumbrance");
-          }
-        } else if (encLevel >= encLevels.medium) {
-          if (!this.changeFlags.noMediumEncumbrance) {
-            reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.MediumEncumbrance");
-          }
-        }
-      }
-
-      const armor = { type: 0 };
-      const eqData = this.equipment;
-      if (eqData) this._prepareArmorData(eqData.armor, armor);
-
-      // Wearing heavy armor
-      if (armor.type == pf1.config.armorTypes.heavy && !this.changeFlags.heavyArmorFullSpeed) {
-        reducedSpeed = true;
-        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
-      }
-      // Wearing medium armor
-      else if (armor.type == pf1.config.armorTypes.medium && !this.changeFlags.mediumArmorFullSpeed) {
-        reducedSpeed = true;
-        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
-      }
-
-      const speeds = this.system.attributes.speed;
-      for (const speedKey of Object.keys(speeds)) {
-        const speedValue = speeds[speedKey].total;
-        // Save speed unaffected by speed maluses here (not counting negative changes)
-        // TODO: Somehow make this ignore additional set operators
-        speeds[speedKey].unhindered = speedValue; // @since PF1 v10
-
-        if (reducedSpeed && speedValue > 0) {
-          speeds[speedKey].total = this.constructor.getReducedMovementSpeed(speedValue);
-          getSourceInfo(this.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(
-            new pf1.components.SourceInfo(sInfo)
-          );
-        }
-      }
-    }
-
-    // Add encumbrance source details
-    let encACPPenalty = null,
-      encMaxDex = null;
-    switch (attributes.encumbrance.level) {
-      case pf1.config.encumbranceLevels.medium:
-        encACPPenalty = 3;
-        encMaxDex = 3;
-        break;
-
-      case pf1.config.encumbranceLevels.heavy:
-        encACPPenalty = 6;
-        encMaxDex = 1;
-        break;
-    }
-    const encLabel = game.i18n.localize("PF1.Encumbrance");
-    if (encACPPenalty !== null) {
-      getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(
-        new pf1.components.SourceInfo({
-          name: encLabel,
-          value: encACPPenalty,
-          negative: true,
-        })
-      );
-    }
-    if (encMaxDex !== null) {
-      getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push(
-        new pf1.components.SourceInfo({
-          name: encLabel,
-          value: encMaxDex,
-          negative: true,
-        })
-      );
-      let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
-      maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-
-      const nsInfoAC = new pf1.components.SourceInfo({
-        name: encLabel,
-        value: maxDexLabel,
-        negative: true,
-      });
-      nsInfoAC.valueAsNumber = encMaxDex;
-      getSourceInfo(this.sourceInfo, "system.attributes.ac.normal.total").negative.push(nsInfoAC);
-      const nsInfoTAC = new pf1.components.SourceInfo({
-        name: encLabel,
-        value: maxDexLabel,
-        negative: true,
-      });
-      nsInfoTAC.valueAsNumber = encMaxDex;
-      getSourceInfo(this.sourceInfo, "system.attributes.ac.touch.total").negative.push(nsInfoTAC);
-    }
-
-    // Enable senses based on flags
-    const senses = this.system.traits.senses;
-    senses.ll ??= {};
-    senses.ll.enabled ||= this.changeFlags.lowLightVision;
-    senses.si ||= this.changeFlags.seeInvisibility;
-    senses.sid ||= this.changeFlags.seeInDarkness;
-
-    this.updateSpellbookInfo();
+    const system = this.system;
   }
 
   /**
@@ -1331,12 +252,11 @@ export class ActorPF extends ActorBasePF {
           );
           if (bsInfo) bsInfo.value = itemACP;
           else {
-            const nsInfo = new pf1.components.SourceInfo({
+            const nsInfo = new pf1.components.SourceInfo(itemACP, null, {
               name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
-              value: itemACP,
               negative: true,
+              itemId: item.id,
             });
-            nsInfo.itemId = item.id;
             getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push(nsInfo);
           }
         }
@@ -1347,13 +267,13 @@ export class ActorPF extends ActorBasePF {
 
         if (sInfo) sInfo.value = itemACP;
         else {
-          const nsInfo = new pf1.components.SourceInfo({
-            name: item.name,
-            value: itemACP,
-            negative: true,
-          });
-          nsInfo.itemId = item.id;
-          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(nsInfo);
+          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(
+            new pf1.components.SourceInfo(itemACP, null, {
+              name: item.name,
+              negative: true,
+              itemId: item.id,
+            })
+          );
         }
       }
 
@@ -1375,13 +295,12 @@ export class ActorPF extends ActorBasePF {
         );
         if (sInfo) sInfo.value = itemMDex;
         else {
-          const nsInfo = new pf1.components.SourceInfo({
+          const nsInfo = new pf1.components.SourceInfo(itemMDex, null, {
             name: item.name,
-            value: itemMDex,
             negative: true,
+            ignoreNull: false,
+            itemId: item.id,
           });
-          nsInfo.ignoreNull = false;
-          nsInfo.itemId = item.id;
           getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push(nsInfo);
         }
 
@@ -1403,15 +322,15 @@ export class ActorPF extends ActorBasePF {
               sInfoA.valueAsNumber = itemMDex;
             }
           } else {
-            const nsInfo = new pf1.components.SourceInfo({
-              name: item.name,
-              value: maxDexLabel,
-              id: "maxDexEq",
-              negative: true,
-            });
-            nsInfo.valueAsNumber = itemMDex;
-            nsInfo.itemId = item.id;
-            getSourceInfo(this.sourceInfo, p).negative.push(nsInfo);
+            getSourceInfo(this.sourceInfo, p).negative.push(
+              new pf1.components.SourceInfo(maxDexLabel, null, {
+                name: item.name,
+                id: "maxDexEq",
+                negative: true,
+                raw: itemMDex,
+                itemId: item.id,
+              })
+            );
           }
         }
       }
@@ -1427,9 +346,8 @@ export class ActorPF extends ActorBasePF {
       );
       if (sInfo) sInfo.value = value;
       else {
-        const nsInfo = new pf1.components.SourceInfo({
+        const nsInfo = new pf1.components.SourceInfo(value, null, {
           name: `${brokenInfo.item.name} (${game.i18n.localize("PF1.Broken")})`,
-          value,
           negative: true,
         });
         nsInfo.brokenId = brokenId; // Add special data
@@ -1480,121 +398,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @internal
-   * @returns {Record<string,*>} - Path to value mapping
-   */
-  _getInherentTotalsKeys() {
-    // Determine base keys
-    const keys = {
-      "attributes.ac.normal.total": 10,
-      "attributes.ac.touch.total": 10,
-      "attributes.ac.flatFooted.total": 10,
-      "attributes.bab.total": 0,
-      "attributes.cmd.total": 10,
-      "attributes.cmd.flatFootedTotal": 10,
-      "attributes.acp.armorBonus": 0,
-      "attributes.acp.shieldBonus": 0,
-      "attributes.acp.gear": 0,
-      "attributes.acp.encumbrance": 0,
-      "attributes.acp.total": 0,
-      "attributes.acp.skill": 0,
-      "attributes.acp.attackPenalty": 0,
-      "attributes.maxDexBonus": null,
-      "ac.normal.total": 0,
-      "ac.normal.base": 0,
-      "ac.normal.enh": 0,
-      "ac.normal.misc": 0,
-      "ac.natural.total": 0,
-      "ac.natural.base": 0,
-      "ac.natural.misc": 0,
-      "ac.natural.enh": 0,
-      "ac.shield.total": 0,
-      "ac.shield.base": 0,
-      "ac.shield.enh": 0,
-      "ac.shield.misc": 0,
-      "attributes.init.bonus": 0,
-      "attributes.cmb.bonus": 0,
-      "attributes.cmb.total": 0,
-      "attributes.cmb.value": 0,
-      "attributes.attack.general": 0,
-      "attributes.attack.melee": 0,
-      "attributes.attack.natural": 0,
-      "attributes.attack.ranged": 0,
-      "attributes.attack.thrown": 0,
-      "attributes.attack.shared": 0,
-      "attributes.attack.critConfirm": 0,
-      "attributes.mDex": { armorBonus: 0, shieldBonus: 0 },
-      "attributes.damage.general": 0,
-      "attributes.damage.weapon": 0,
-      "attributes.damage.natural": 0,
-      "attributes.damage.melee": 0, // Melee weapon
-      "attributes.damage.meleeAll": 0,
-      "attributes.damage.ranged": 0, // Ranged weapon
-      "attributes.damage.rangedAll": 0,
-      "attributes.damage.thrown": 0, // Thrown weapon
-      "attributes.damage.spell": 0,
-      "attributes.damage.shared": 0,
-      "attributes.woundThresholds.level": 0,
-      "attributes.woundThresholds.mod": 0,
-      "attributes.woundThresholds.penaltyBase": 0,
-      "attributes.woundThresholds.penalty": 0,
-    };
-
-    // Determine skill keys
-    try {
-      const skillKeys = getChangeFlat(this, "skills");
-      for (const k of skillKeys) {
-        keys[k.replace(/^system\./, "")] = 0;
-      }
-    } catch (err) {
-      console.error("Could not determine skills for an actor", this, err);
-    }
-
-    return keys;
-  }
-
-  /**
-   * Data to reset base value of, but only if missing.
-   *
-   * @private
-   * @see {@link _resetInherentTotals}
-   * @returns {Record<string,number>} - Base fill keys
-   */
-  _getBaseValueFillKeys() {
-    return [
-      { parent: "abilities.str", key: "base", value: 0 },
-      { parent: "abilities.dex", key: "base", value: 0 },
-      { parent: "abilities.con", key: "base", value: 0 },
-      { parent: "abilities.int", key: "base", value: 0 },
-      { parent: "abilities.wis", key: "base", value: 0 },
-      { parent: "abilities.cha", key: "base", value: 0 },
-    ];
-  }
-
-  /**
-   * @protected
-   */
-  _resetInherentTotals() {
-    const keys = this._getInherentTotalsKeys();
-
-    // Reset totals
-    for (const [k, v] of Object.entries(keys)) {
-      try {
-        foundry.utils.setProperty(this.system, k, v);
-      } catch (err) {
-        console.error(err, k);
-      }
-    }
-
-    for (const data of this._getBaseValueFillKeys()) {
-      const { parent, key, value } = data;
-      const o = foundry.utils.getProperty(this.system, parent);
-      if (!o) continue; // Not all actor types have these
-      o[key] ??= value;
-    }
-  }
-
-  /**
    * Return reduced movement speed.
    *
    * @example
@@ -1612,6 +415,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * Return increased amount of spell slots by ability score modifier.
    *
+   * @deprecated
    * @example
    * ```js
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(2, 1); // => 1
@@ -1624,9 +428,15 @@ export class ActorPF extends ActorBasePF {
    * @returns {number} Amount of spell levels to increase.
    */
   static getSpellSlotIncrease(mod, level) {
-    if (level === 0) return 0;
-    if (mod <= 0) return 0;
-    return Math.max(0, Math.ceil((mod + 1 - level) / 4));
+    foundry.utils.logCompatibilityWarning(
+      "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.actor.components.SpellbookModel.getAbilitySlotIncrease()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(mod, level);
   }
 
   /**
@@ -1888,6 +698,9 @@ export class ActorPF extends ActorBasePF {
     if (item.isSingleUse) return false;
     if (item.isPhysical) return false;
 
+    // Ignore items that don't have tag in their schema
+    if (!("tag" in item.system.schema.fields)) return;
+
     const tag = item.system.tag;
     if (!tag) console.error("Attempting create resource on tagless item", item);
 
@@ -1901,8 +714,7 @@ export class ActorPF extends ActorBasePF {
       ui.notifications?.warn(msg, { console: false });
     }
 
-    const res = new Resource(item);
-    this.system.resources[tag] = res;
+    this.system.resources[tag] = new Resource(item);
 
     return true;
   }
@@ -3279,6 +2091,7 @@ export class ActorPF extends ActorBasePF {
 
     /** @type {{mod:number,penalty:number}} */
     const wt = this.system.attributes.woundThresholds;
+
     // Null if WT is not in use, or it is combined with Wounds & Vigor
     if (!usage || vigor) {
       wt.level = 0;
@@ -3525,96 +2338,13 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Computes encumbrance values for this actor.
-   *
-   * @internal
-   * @returns {MobilityPenaltyResult} The resulting penalties from encumbrance.
-   */
-  _computeEncumbrance() {
-    // Init base data
-    this.system.attributes ??= {};
-    const attributes = this.system.attributes;
-    attributes.encumbrance ??= {};
-    const encumbrance = attributes.encumbrance;
-
-    const carry = this.getCarryCapacity();
-    // Set levels
-    encumbrance.levels = carry;
-    encumbrance.levels.overhead = carry.heavy;
-    encumbrance.levels.carry = carry.heavy * 2;
-    encumbrance.levels.drag = carry.heavy * 5;
-
-    const carriedWeight = Math.max(0, this.getCarriedWeight());
-    encumbrance.carriedWeight = Math.round(carriedWeight * 10) / 10;
-
-    // Determine load level
-    let encLevel = pf1.config.encumbranceLevels.light;
-    if (carriedWeight > 0) {
-      if (carriedWeight > encumbrance.levels.medium) encLevel = pf1.config.encumbranceLevels.heavy;
-      else if (carriedWeight > encumbrance.levels.light) encLevel = pf1.config.encumbranceLevels.medium;
-    }
-    encumbrance.level = encLevel;
-
-    const result = {
-      maxDexBonus: null,
-      acp: 0,
-    };
-
-    switch (encumbrance.level) {
-      case pf1.config.encumbranceLevels.medium:
-        result.acp = 3;
-        result.maxDexBonus = 3;
-        break;
-      case pf1.config.encumbranceLevels.heavy:
-        result.acp = 6;
-        result.maxDexBonus = 1;
-        break;
-    }
-
-    encumbrance.acp = result.acp;
-    encumbrance.maxDex = result.maxDexBonus;
-
-    return result;
-  }
-
-  /**
-   * @internal
-   * @returns {number} - Total coin weight in lbs
-   */
-  _calculateCoinWeight() {
-    const divisor = game.settings.get("pf1", "coinWeight");
-    if (!divisor) return 0;
-    return Object.values(this.system.currency || {}).reduce((total, coins) => total + (coins || 0), 0) / divisor;
-  }
-
-  /**
    * Calculate current carry capacity limits.
    *
+   * @deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
   getCarryCapacity() {
-    // Determine carrying capacity
-    const carryCapacity = this.system.details?.carryCapacity ?? {};
-    const carryStr = this.system.abilities.str.total + carryCapacity.bonus?.total;
-    let carryMultiplier = carryCapacity.multiplier?.total;
-    const size = Object.keys(pf1.config.sizeChart)[this.system.traits.size.value];
-    if (this.system.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
-    else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
-    const table = pf1.config.encumbranceLoads;
-
-    let heavy = Math.floor(table[carryStr] * carryMultiplier);
-    if (carryStr >= table.length) {
-      const multiplierCount = (carryStr - (table.length - 1)) / 10;
-      heavy = Math.floor(table.at(-1) * Math.pow(4, multiplierCount) * carryMultiplier);
-    }
-    // Convert to world unit system
-    heavy = pf1.utils.convertWeight(heavy);
-
-    return {
-      light: Math.floor(heavy / 3),
-      medium: Math.floor((heavy / 3) * 2),
-      heavy,
-    };
+    return this.system.getCarryCapacity?.();
   }
 
   /**
@@ -3623,10 +2353,17 @@ export class ActorPF extends ActorBasePF {
    * @returns {number} - kg or lbs of all carried things, including currency
    */
   getCarriedWeight() {
-    const weight = this.items
-      .filter((i) => i.isPhysical && i.system.carried !== false)
-      .reduce((cur, o) => cur + o.system.weight.total, this._calculateCoinWeight());
+    let weight = this.system.getCoinWeight?.() ?? 0;
 
+    for (const item of this.items) {
+      if (item.isPhysical !== true) continue;
+      if (item.system.carried === false) continue;
+
+      // TODO: Make the item determine if it has weight or not. Necessary once containers are reworked.
+      weight += item.system.weight.total;
+    }
+
+    // TODO: Do not pre-convert. Always return internal lbs value instead
     return pf1.utils.convertWeight(weight);
   }
 
@@ -3639,6 +2376,8 @@ export class ActorPF extends ActorBasePF {
    * @returns {number} - Total currency in category.
    */
   getCurrency(category = "currency", { inLowestDenomination = true } = {}) {
+    if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
+
     const currencies = this.system[category];
     if (!currencies) {
       console.error(`Currency type "${category}" not found.`);
@@ -3682,6 +2421,8 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
    */
   convertCurrency(category = "currency", type = "pp") {
+    if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
+
     const cp = this.getCurrency(category, { inLowestDenomination: true });
     if (!Number.isFinite(cp)) {
       console.error(`Invalid total currency "${cp}" in "${category}" category`);
@@ -3971,18 +2712,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @internal
-   */
-  refreshAbilityModifiers() {
-    for (const abl of Object.values(this.system.abilities)) {
-      const penalty = Math.abs(abl.penalty || 0);
-      const damage = abl.damage || 0;
-      const newMod = pf1.utils.getAbilityModifier(abl.total, { penalty, damage });
-      abl.mod = newMod;
-    }
-  }
-
-  /**
    * Return feat counts.
    *
    * @returns {FeatCounts} An object with a property `value` which refers to the current used feats, and `max` which refers to the maximum available feats.
@@ -4071,6 +2800,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * Restore spellbook used slots and spellpoints.
    *
+   * @deprecated
    * @param {object} [options] Additional options
    * @param {boolean} [options.commit=true] If false, return update data object instead of directly updating the actor.
    * @param {object} [options.rollData] Roll data
@@ -4156,77 +2886,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * Handler for character healing during rest.
-   *
-   * @see {@link https://www.aonprd.com/Rules.aspx?ID=170 Core p. 191 - Injury and Death > Healing}
-   * @see {@link https://www.aonprd.com/Skills.aspx?ItemName=Heal Core p. 98 - Heal Skill}
-   * @see {@link https://www.aonprd.com/Rules.aspx?ID=1277 Ultimate Campaign p. 86 - Downtime Activities > Rest}
-   *
-   * @protected
-   * @param {object} options Resting options.
-   * @returns {object} Update data object
-   */
-  _restingHeal(options = {}) {
-    const actorData = this.system,
-      hp = actorData.attributes.hp,
-      wounds = actorData.attributes?.wounds,
-      vigor = actorData.attributes?.vigor;
-
-    const { hours, longTermCare } = options;
-    const updateData = {};
-
-    /** @type {number} */
-    const hd = actorData.attributes.hd.total;
-
-    // Base healing
-    // Full night's rest (8 hours)
-    // Time is not actually checked as there are items and abilities that can alter it.
-    const heal = {
-      hp: hd,
-      abl: 1, // 1 per day
-      nonlethal: hours * hd,
-      vigor: vigor?.max ?? 0,
-      wounds: wounds?.max > 0 ? 1 : 0,
-    };
-
-    // -- Normal Hit Points ---
-
-    // Full day of resting
-    if (hours >= 24) {
-      heal.hp *= 2; // Doubled
-      heal.wounds = Math.max(1, Math.floor(hd / 2)); // not additive, replaces 1 with half HD. Min 1 despite the rules not saying so, to not have longer resting impede healing.
-      heal.abl = 2; // 2 per day
-    }
-    // TODO: Multiple days of resting
-    // How to do partial day plus multiple?
-
-    // Long term care
-    // Double healing for everything
-    if (longTermCare === true) {
-      heal.hp *= 2;
-      heal.wounds *= 2;
-      heal.abl *= 2;
-    }
-
-    updateData["system.attributes.hp.value"] = Math.min(hp.value + heal.hp, hp.max);
-    updateData["system.attributes.hp.nonlethal"] = Math.max(0, (hp.nonlethal || 0) - heal.nonlethal);
-    for (const [key, abl] of Object.entries(actorData.abilities)) {
-      const dmg = Math.abs(abl.damage);
-      updateData[`system.abilities.${key}.damage`] = Math.max(0, dmg - heal.abl);
-    }
-
-    // --- Wounds & Vigor ---
-
-    // Secondary actors don't use W&V rules
-    if (wounds?.max && vigor?.max) {
-      updateData["system.attributes.wounds.value"] = Math.min(wounds.value + heal.wounds, wounds.max);
-      updateData["system.attributes.vigor.value"] = Math.min(vigor.value + heal.vigor, vigor.max);
-    }
-
-    return updateData;
-  }
-
-  /**
    * Perform all changes related to an actor resting, including restoring HP, ability scores, item uses, etc.
    *
    * @example
@@ -4236,7 +2895,7 @@ export class ActorPF extends ActorBasePF {
    * ```
    *
    * @remarks
-   * - Calls {@link _restingHeal}, {@link resetSpellbookUsage} and {@link rechargeItems} to perform actual modifications functions.
+   * - Calls {@link system.onRestUpdate}, {@link resetSpellbookUsage} and {@link rechargeItems} to perform actual modifications functions.
    *
    * @hooks
    * - `pf1PreActorRest` - Called just before committing changes.
@@ -4253,8 +2912,10 @@ export class ActorPF extends ActorBasePF {
     const updateData = {};
     // Restore health and ability damage
     if (restoreHealth === true) {
-      const healUpdate = this._restingHeal(options);
-      foundry.utils.mergeObject(updateData, healUpdate);
+      const healUpdate = this.system.onRestUpdate?.(options);
+      if (healUpdate) {
+        foundry.utils.mergeObject(updateData, healUpdate);
+      }
     }
 
     let itemUpdates = [];

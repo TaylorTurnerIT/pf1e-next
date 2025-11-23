@@ -1,7 +1,9 @@
+import { BaseActorModel } from "./base-actor-model.mjs";
+
 /**
  * Haunt actor data model
  */
-export class HauntModel extends foundry.abstract.TypeDataModel {
+export class HauntModel extends BaseActorModel {
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -158,6 +160,107 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
    * @returns {number} - CR
    */
   getCR() {
-    return this.details?.cr?.total ?? 0;
+    return this.details.cr.total;
+  }
+
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.details.cr.total = 0;
+    this.details.xp = { value: 0 };
+
+    this.#addShims();
+  }
+
+  /**
+   * Add shims
+   *
+   * @todo - Remove the need for these
+   * @internal
+   */
+  #addShims() {
+    this.attributes.bab = { total: 0 };
+    this.attributes.acp = { attackPenalty: 0 };
+    this.attributes.woundThresholds = {};
+  }
+
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    // Nothing
+  }
+
+  /** @inheritDoc */
+  _prepareChanges(changes) {
+    // BAB
+    changes.push(
+      new pf1.components.ItemChange({
+        _id: "_bab", // HACK: Force ID to be special
+        formula: "@attributes.bab.total",
+        operator: "add",
+        target: "~attackCore",
+        type: "untypedPerm",
+        flavor: game.i18n.localize("PF1.BAB"),
+      })
+    );
+  }
+
+  /** @override */
+
+  preparePostChanges() {
+    this.details.cr.total = this.details.cr.offset;
+    this.attributes.init.total = this.attributes.init.value;
+
+    this._prepareTemplates();
+    this._prepareCR();
+
+    // Offset relative health
+    const hp = this.attributes.hp;
+    hp.value = hp.max + hp.offset;
+  }
+
+  _prepareCR() {
+    // Gather CR Offset
+    let crChange = 0;
+
+    for (const key of this.templates.base) {
+      const crDetail = pf1.config.hauntTemplates[key];
+      if (!crDetail) continue;
+      let crValue = crDetail.cr;
+
+      // Check for bonus CR - this is a special case for when a template's
+      // CR bonus is increased by the existence of a template with a specific tag.
+      // In 1PP, this is only used for the "Elusive" template when "Persistent" is also applied.
+      const crBonusTag = crDetail.crBonusTag;
+      if (crBonusTag && this.templates.base.includes(crBonusTag)) {
+        crValue += crDetail.crBonus;
+      }
+
+      crChange += crValue;
+    }
+
+    // Calculate CR offset
+    const cr = Math.max(this.details.cr.offset + crChange, 0);
+
+    // Reset CR
+    // If the CR is undefined, then any step above 6 is a whole number
+    // For example, a cr value of 9 would be a final CR of 4.
+    this.details.cr.total = pf1.utils.CR.fromStep(cr);
+
+    // Reset experience value
+    let newXP = 0;
+    try {
+      const crTotal = this.details.cr.total;
+      newXP = pf1.utils.CR.getXP(crTotal);
+    } catch {
+      newXP = pf1.utils.CR.getXP(1);
+    }
+
+    this.details.xp.value = newXP;
+  }
+
+  _prepareTemplates() {
+    const labels = pf1.config.hauntTemplateLabels;
+    this.templates = new pf1.documents.components.Trait(this.templates, labels);
   }
 }

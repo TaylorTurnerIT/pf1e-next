@@ -368,11 +368,12 @@ export class PhysicalItemModel extends ActionItemModel {
 
     this.weight ??= {};
     this.weight.value ??= 0;
-    this.weight.total ??= 0;
-    this.weight.converted ??= {};
-    this.weight.converted.value ??= 0;
-    this.weight.converted.one ??= 0;
-    this.weight.converted.total ??= 0;
+    this.weight.total = 0;
+    this.weight.converted = {
+      value: 0,
+      one: 0,
+      total: 0,
+    };
 
     this.description.unidentified ??= "";
 
@@ -446,24 +447,34 @@ export class PhysicalItemModel extends ActionItemModel {
     super.prepareDependentData();
 
     this.prepareWeight();
+    this._finalizeWeight();
   }
 
   /**
    * Prepare this item's {@link WeightData}
    */
   prepareWeight() {
-    const weight = this.weight;
+    this.weight.total = 0;
 
     // Adjust base weight
     // Altering weight.value directly will corrupt the weight
-    const baseWeight = weight.value * this.getWeightMultiplier();
+    const baseWeight = this.weight.value * this.getWeightMultiplier();
+    this.weight.base = baseWeight;
 
-    weight.total += baseWeight * this.quantity;
+    // Add in case child models did something
+    this.weight.total += baseWeight * this.quantity;
+  }
 
+  /**
+   * Finalize weight calculation effects
+   *
+   * @internal
+   */
+  _finalizeWeight() {
     // Convert weight according metric system (lb vs kg)
-    weight.converted.value = pf1.utils.convertWeight(weight.value);
-    weight.converted.one = pf1.utils.convertWeight(baseWeight);
-    weight.converted.total = pf1.utils.convertWeight(weight.total);
+    this.weight.converted.value = pf1.utils.convertWeight(this.weight.value);
+    this.weight.converted.one = pf1.utils.convertWeight(this.weight.base);
+    this.weight.converted.total = pf1.utils.convertWeight(this.weight.total);
   }
 
   // ACTIVE STATE MANAGEMENT

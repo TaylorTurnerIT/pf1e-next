@@ -988,7 +988,7 @@ export const encumbranceLoads = /** @type {const} */ ([
 /**
  * Encumbrance levels for light, medium, and heavy loads.
  *
- * @see {@link ActorPF._computeEncumbrance ActorPF.system.encumbrance.level}
+ * @see {@link pf1.models.actor.BaseCharacterModel._computeEncumbrance}
  * @readonly
  * @enum {number}
  */

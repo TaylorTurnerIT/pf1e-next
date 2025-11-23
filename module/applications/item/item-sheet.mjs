@@ -1477,7 +1477,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   _onHoverPriceTooltip(event, content, identified = true) {
-    let cp = this.item.getValue({
+    let cp = this.item.system.getValue({
       sellValue: 1,
       single: true,
       inLowestDenomination: true,

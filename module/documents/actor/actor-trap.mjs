@@ -2,72 +2,6 @@ import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorTrapPF extends ActorPF {
-  /** @override */
-  _getInherentTotalsKeys() {
-    return {};
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    for (const item of this.items) {
-      item._prepareDependentData(false);
-      this.updateItemResources(item);
-    }
-
-    applyChanges(this);
-
-    this._prepareCR();
-
-    // Setup links
-    this.prepareItemLinks();
-
-    // Reset roll data cache again to include processed info
-    this._rollData = null;
-
-    // Update item resources
-    for (const item of this.items) {
-      item._prepareDependentData(true);
-      // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
-      this.updateItemResources(item, { warnOnDuplicate: false });
-    }
-  }
-
-  /**
-   * Needed to prevent unnecessary behavior in ActorPF
-   *
-   * @override
-   */
-  refreshDerivedData() {}
-
-  /** @inheritDoc */
-  get _skillTargets() {
-    return [];
-  }
-
-  _prepareCR() {
-    // Reset CR
-    this.system.cr.total = pf1.utils.CR.fromStep(this.system.cr.offset);
-
-    // Reset experience value
-    const newXP = pf1.utils.CR.getXP(this.system.cr.total);
-    foundry.utils.setProperty(this.system, "xp.value", newXP);
-  }
-
-  /** @inheritDoc */
-  _prepareTypeChanges(changes) {
-    // BAB
-    changes.push(
-      new pf1.components.ItemChange({
-        _id: "_bab", // HACK: Force ID to be special
-        formula: "@attributes.bab.total",
-        operator: "add",
-        target: "~attackCore",
-        type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB"),
-      })
-    );
-  }
-
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
@@ -174,15 +108,6 @@ export class ActorTrapPF extends ActorPF {
     };
 
     await pf1.dice.d20Roll(rollOptions);
-  }
-
-  /**
-   * Traps don't heal by resting.
-   *
-   * @override
-   */
-  _restingHeal() {
-    return {};
   }
 
   /**

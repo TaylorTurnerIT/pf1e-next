@@ -117,18 +117,13 @@ export class ImplantModel extends PhysicalItemModel {
     super.prepareWeight();
 
     // Implanted items weigh nothing
-    const weight = this.weight;
     if (this.implanted) {
       // Implanted items weigh nothing
-      weight.total = 0;
-      weight.converted.total = 0;
+      this.weight.total = 0;
 
       // If there's more than 1 in stack, restore part of the weight
       if (this.quantity > 1) {
-        // Partial duplication from base physical item
-        const baseWeight = weight.value * this.getWeightMultiplier();
-        weight.total = baseWeight * (this.quantity - 1);
-        weight.converted.total = pf1.utils.convertWeight(weight.total);
+        this.weight.total -= this.weight.base;
       }
     }
   }

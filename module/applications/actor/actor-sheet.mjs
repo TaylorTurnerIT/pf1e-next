@@ -499,7 +499,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     this._prepareItems(context);
 
     // Compute encumbrance
-    context.encumbrance = this._computeEncumbrance();
+    context.encumbrance = this._prepareEncumbrance();
 
     // Prepare skillsets
     this._prepareSkillsets(context);
@@ -1068,23 +1068,21 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /* -------------------------------------------- */
 
   /**
-   * Compute the level and percentage of encumbrance for an Actor.
+   * Prepare encumbrance data for display
    *
-   * @returns {object}               An object describing the character's encumbrance level
-   * @private
+   * @protected
+   * @returns {object} - An object describing the character's encumbrance level
    */
-  _computeEncumbrance() {
+  _prepareEncumbrance() {
+    /** @type {pf1.models.actor.BaseCharacterModel} */
     const system = this.actor.system;
-    const carriedWeight = system.attributes.encumbrance.carriedWeight;
+    const { encumbrance } = system.attributes;
+    const carriedWeight = encumbrance.carriedWeight;
     const load = {
-      light: system.attributes.encumbrance.levels.light,
-      medium: system.attributes.encumbrance.levels.medium,
-      heavy: system.attributes.encumbrance.levels.heavy,
+      light: encumbrance.levels.light,
+      medium: encumbrance.levels.medium,
+      heavy: encumbrance.levels.heavy,
     };
-
-    const carryLabel = pf1.settings.weight.metric
-      ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-      : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight });
 
     const enc = {
       pct: {
@@ -1093,18 +1091,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         heavy: Math.clamp(((carriedWeight - load.medium) * 100) / (load.heavy - load.medium), 0, 99.5),
       },
       encumbered: {
-        light: system.attributes.encumbrance.level >= pf1.config.encumbranceLevels.medium,
-        medium: system.attributes.encumbrance.level >= pf1.config.encumbranceLevels.heavy,
-        heavy: system.attributes.encumbrance.carriedWeight >= system.attributes.encumbrance.levels.heavy,
+        light: encumbrance.level >= pf1.config.encumbranceLevels.medium,
+        medium: encumbrance.level >= pf1.config.encumbranceLevels.heavy,
+        heavy: encumbrance.carriedWeight >= encumbrance.levels.heavy,
       },
-      light: system.attributes.encumbrance.levels.light,
-      medium: system.attributes.encumbrance.levels.medium,
-      heavy: system.attributes.encumbrance.levels.heavy,
-      aboveHead: system.attributes.encumbrance.levels.overhead,
-      offGround: system.attributes.encumbrance.levels.carry,
-      dragPush: system.attributes.encumbrance.levels.drag,
-      value: system.attributes.encumbrance.carriedWeight,
-      carryLabel,
+      ...load,
+      aboveHead: encumbrance.levels.overhead,
+      offGround: encumbrance.levels.carry,
+      dragPush: encumbrance.levels.drag,
+      value: encumbrance.carriedWeight,
+      carryLabel: pf1.settings.weight.metric
+        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
+        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight }),
     };
 
     return enc;

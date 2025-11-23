@@ -94,7 +94,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   const allowSkills = isValidChangeTarget(pf1.config.buffTargetCategories.skills, { actor, item }).valid;
 
   if (actor) {
-    const skillTargets = actor._skillTargets ?? [];
+    const skillTargets = actor._skillTargets;
     for (const s of skillTargets) {
       const skillId = s.split(".").slice(1).join(".");
       if (skillId.startsWith("~")) continue; // Skip secondary targets that affect only the parent skill
@@ -259,7 +259,7 @@ export function setDefaultSceneScaling(system) {
 }
 
 /**
- * Turns dictionaries with numbered keys into arrays.
+ * Turns dictionaries with numbered keys into arrays and merges old data in.
  *
  * @internal
  * @param {object} sourceObj The source object which contains the full array in the same path as targetObj.

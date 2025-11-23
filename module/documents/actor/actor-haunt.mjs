@@ -12,80 +12,6 @@ export class ActorHauntPF extends ActorPF {
     this.system.attributes.hp.max = this.system.attributes.hp.base;
   }
 
-  /** @inheritDoc */
-  get _skillTargets() {
-    return [];
-  }
-
-  _getInherentTotalsKeys() {
-    return {
-      "details.carryCapacity.bonus.total": 0,
-      "details.carryCapacity.multiplier.total": 0,
-    };
-  }
-
-  /**
-   * Needed to prevent unnecessary behavior in ActorPF
-   *
-   * @override
-   */
-  prepareDerivedData() {
-    this.system.details.cr.total = this.system.details.cr.offset;
-    this.system.attributes.init.total = this.system.attributes.init.value;
-
-    for (const item of this.items) {
-      item._prepareDependentData(false);
-      this.updateItemResources(item);
-    }
-
-    applyChanges(this);
-
-    this._prepareTemplates();
-    this._prepareCR();
-    this.prepareHealth();
-
-    // Setup links
-    this.prepareItemLinks();
-
-    // Reset roll data cache again to include processed info
-    this._rollData = null;
-
-    // Update item resources
-    for (const item of this.items) {
-      item._prepareDependentData(true);
-      // because the resources were already set up above, this is just updating from current roll data - so do not warn on duplicates
-      this.updateItemResources(item, { warnOnDuplicate: false });
-    }
-  }
-
-  prepareHealth() {
-    // Offset relative health
-    const hp = this.system.attributes.hp;
-    if (!Number.isFinite(hp?.offset)) hp.offset = 0;
-    hp.value = hp.max + hp.offset;
-  }
-
-  /**
-   * Needed to prevent unnecessary behavior in ActorPF
-   *
-   * @override
-   */
-  refreshDerivedData() {}
-
-  _prepareTypeChanges(changes) {
-    // BAB
-    changes.push(
-      new pf1.components.ItemChange({
-        _id: "_bab", // HACK: Force ID to be special
-        formula: "@attributes.bab.total",
-        operator: "add",
-        target: "~attackCore",
-        type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB"),
-      })
-    );
-  }
-
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();
@@ -153,45 +79,6 @@ export class ActorHauntPF extends ActorPF {
     return result;
   }
 
-  _prepareCR() {
-    // Gather CR Offset
-    let crChange = 0;
-
-    for (const key of this.system.templates.base) {
-      const crDetail = pf1.config.hauntTemplates[key];
-      if (!crDetail) continue;
-      let crValue = crDetail.cr;
-
-      // Check for bonus CR - this is a special case for when a template's
-      // CR bonus is increased by the existence of a template with a specific tag.
-      // In 1PP, this is only used for the "Elusive" template when "Persistent" is also applied.
-      const crBonusTag = crDetail.crBonusTag;
-      if (crBonusTag && this.system.templates.base.includes(crBonusTag)) {
-        crValue += crDetail.crBonus;
-      }
-
-      crChange += crValue;
-    }
-
-    // Calculate CR offset
-    const cr = Math.max(this.system.details.cr.offset + crChange, 0);
-
-    // Reset CR
-    // If the CR is undefined, then any step above 6 is a whole number
-    // For example, a cr value of 9 would be a final CR of 4.
-    this.system.details.cr.total = pf1.utils.CR.fromStep(cr);
-
-    // Reset experience value
-    let newXP = 0;
-    try {
-      const crTotal = this.system.details?.cr?.total || 0;
-      newXP = pf1.utils.CR.getXP(crTotal);
-    } catch {
-      newXP = pf1.utils.CR.getXP(1);
-    }
-    foundry.utils.setProperty(this.system, "details.xp.value", newXP);
-  }
-
   /**
    * Aura strength as number from 0 to 4.
    *
@@ -218,12 +105,6 @@ export class ActorHauntPF extends ActorPF {
     return {
       check: false,
     };
-  }
-
-  _prepareTemplates() {
-    // TODO: This should be part of the datamodel
-    const labels = pf1.config.hauntTemplateLabels;
-    this.system.templates = new pf1.documents.components.Trait(this.system.templates, labels);
   }
 
   /**

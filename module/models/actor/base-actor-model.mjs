@@ -1,0 +1,29 @@
+import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
+
+/**
+ * Base Actor
+ *
+ * Shared by all other actors
+ */
+export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  prepareBaseData() {
+    this.resources ??= {};
+  }
+
+  /**
+   * Prepare changes specific to this actor type
+   *
+   * @abstract
+   * @param {pf1.components.ItemChange[]} changes
+   */
+  // eslint-disable-next-line no-unused-vars
+  _prepareChanges(changes) {}
+
+  /**
+   * Prepare data post change application.
+   *
+   * @abstract
+   */
+  preparePostChanges() {}
+}
