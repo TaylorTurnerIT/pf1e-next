@@ -1,6 +1,12 @@
 import { BaseItemModel } from "./base-item-model.mjs";
 
 export class RaceModel extends BaseItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "race",
+    label: "CONFIG.Item.typeLabels.race",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -122,4 +128,59 @@ export class RaceModel extends BaseItemModel {
 
     //
   }
+
+  /**
+   * @internal
+   * @override
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preCreate(data, context, user) {
+    await super._preCreate(data, context, user);
+
+    const actor = this.parent.actor;
+    if (!actor) return;
+
+    // Replace previous attached race on actor
+    const oldRace = actor.itemTypes.race.find((r) => r !== this);
+    if (oldRace) {
+      await oldRace.delete();
+
+      // Ensure actor size is updated to match the race, but only if it's same as old race
+      const actorSize = actor.system.traits.size?.base;
+      if (actorSize !== this.size) context._pf1SizeChanged = true;
+    }
+  }
+
+  /**
+   * @internal
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    const actor = this.parent.actor;
+
+    // Track size change
+    const newSize = changed.system?.size;
+    if (actor && newSize !== undefined) {
+      const oldSize = actor.system.traits?.size?.base;
+      if (this.size === oldSize && newSize !== oldSize) {
+        context._pf1SizeChanged = true;
+      }
+    }
+  }
+
+  /**
+   * @remarks This item type can not be recharged.
+   * @override
+   */
+  async recharge() {}
 }

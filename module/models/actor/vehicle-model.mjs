@@ -228,7 +228,7 @@ export class VehicleModel extends foundry.abstract.TypeDataModel {
     // TODO: Adhere to type
 
     return {
-      speed: this.system.details?.currentSpeed ?? 0,
+      speed: this.details?.currentSpeed ?? 0,
       run: false,
       step: false,
     };

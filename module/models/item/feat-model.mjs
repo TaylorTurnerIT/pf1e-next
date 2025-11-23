@@ -1,6 +1,12 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class FeatModel extends ActionItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "feat",
+    label: "CONFIG.Item.typeLabels.feat",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -31,6 +37,33 @@ export class FeatModel extends ActionItemModel {
     };
 
     return schema;
+  }
+
+  /**
+   * @internal
+   * @override
+   * @param {object} context - Context
+   * @param {User} userId - Triggering user ID
+   */
+  _onDelete(context, userId) {
+    super._onDelete(context, userId);
+
+    if (game.users.get(userId)?.isSelf) {
+      if (this.isActive) {
+        this.parent.executeScriptCalls("toggle", { state: false });
+      }
+    }
+  }
+
+  /** @inheritDoc */
+  _activeStateChange(changed) {
+    const active = changed.system?.disabled;
+    if (active !== undefined) return !active;
+  }
+
+  static defaultName({ subType } = {}) {
+    if (subType) return `PF1.Subtypes.Item.feat.${subType}.Single`;
+    return null;
   }
 
   static migrateData(source) {
@@ -93,5 +126,25 @@ export class FeatModel extends ActionItemModel {
     }
 
     super.pruneData(source);
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getRollData(result) {
+    // Add fake CL based on associated class level or HD
+    result.cl = result.class?.level || result.attributes?.hd?.total;
+  }
+
+  // ACTIVE STATE HANDlING
+
+  /** @inheritDoc */
+  async setActive(active, context) {
+    return this.parent.update({ "system.disabled": !active }, context);
+  }
+
+  /** @inheritDoc */
+  get isActive() {
+    return this.disabled !== true;
   }
 }

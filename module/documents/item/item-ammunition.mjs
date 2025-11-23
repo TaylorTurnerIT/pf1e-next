@@ -16,23 +16,4 @@ export class ItemAmmunitionPF extends ItemPhysicalPF {
 
     return labels;
   }
-
-  /**
-   * Make ammo count inherently as single use.
-   *
-   * @inheritDoc
-   */
-  get isSingleUse() {
-    return true;
-  }
-
-  /** @inheritDoc */
-  get effectiveCl() {
-    return this.system.cl ?? (this.system.enh || 0) * 3;
-  }
-
-  /** @inheritDoc */
-  get defaultSchool() {
-    return "evo";
-  }
 }

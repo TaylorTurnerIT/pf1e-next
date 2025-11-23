@@ -4,19 +4,12 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * Consumable item
  *
  * For potions, wands, scrolls, drugs, etc.
+ *
+ * @deprecated
  */
 export class ItemConsumablePF extends ItemPhysicalPF {
   /** @inheritDoc */
   static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /**
-   * @inheritDoc
-   */
-  adjustContained() {
-    super.adjustContained();
-
-    this.system.carried = true;
-  }
 
   /**
    * @inheritDoc

@@ -472,6 +472,20 @@ function markDeprecations() {
       },
     },
   });
+
+  // Deprecate CONFIG.<Actor|Item>.documentClasses
+  // TODO: Remove with PF1 vNEXT+1
+  const documentClassesHandler = {
+    set(obj, prop, value) {
+      foundry.utils.logCompatibilityWarning("CONFIG.<Actor|Item>.documentClasses is no longer used", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      obj[prop] = value;
+    },
+  };
+  CONFIG.Item.documentClasses = new Proxy(CONFIG.Item.documentClasses, documentClassesHandler);
+  CONFIG.Actor.documentClasses = new Proxy(CONFIG.Actor.documentClasses, documentClassesHandler);
 }
 
 /**

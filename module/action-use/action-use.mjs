@@ -624,7 +624,7 @@ export class ActionUse {
     if (cost > 0 && !this.action.alwaysUsable) {
       const uses = this.item.charges;
       if (isSpell) {
-        if (this.item.spellbook?.spontaneous && !this.item.system.preparation?.value) {
+        if (this.item.system.spellbook?.spontaneous && !this.item.system.preparation?.value) {
           cost = Infinity;
         }
       }
@@ -1198,7 +1198,7 @@ export class ActionUse {
 
     // Add CL notes
     if (this.item.type === "spell" && actor) {
-      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.spellbook}`, { rollData });
+      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system._source.spellbook}`, { rollData });
 
       if (clNotes.length) {
         properties.push({
@@ -1302,7 +1302,8 @@ export class ActionUse {
     if (this.item.type === "spell" && actor) {
       // Spell failure
       if (actor.spellFailure > 0 && this.item.system.components.somatic) {
-        const spellbook = actor.system.spells?.[this.item.system.spellbook];
+        /** @type {pf1.models.actor.components.SpellbookModel} */
+        const spellbook = this.item.system.spellbook;
         if (spellbook && spellbook.arcaneSpellFailure) {
           const roll = await RollPF.safeRoll("1d100");
           this.shared.templateData.spellFailureRate = actor.spellFailure;
@@ -1381,7 +1382,7 @@ export class ActionUse {
     // Add actual cost
     const cost = this.shared.totalChargeCost;
     if (cost && !this.item.system.atWill) {
-      if (this.item.type === "spell" && this.item.useSpellPoints()) {
+      if (this.item.type === "spell" && this.item.system.usesSpellPoints) {
         properties.push(`${game.i18n.localize("PF1.SpellPointsCost")}: ${cost}`);
       } else {
         properties.push(`${game.i18n.localize("PF1.ChargeCost")}: ${cost}`);

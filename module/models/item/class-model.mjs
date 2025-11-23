@@ -3,6 +3,12 @@ import { BaseItemModel } from "./base-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 export class ClassModel extends BaseItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "class",
+    label: "CONFIG.Item.typeLabels.class",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -88,6 +94,34 @@ export class ClassModel extends BaseItemModel {
     return schema;
   }
 
+  /**
+   * @internal
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    // Set level marker
+    if (changed.system.level !== undefined && changed.system.level !== this.level) {
+      context.pf1 ??= {};
+      context.pf1.item ??= {};
+      context.pf1.item[this.id] ??= {};
+      context.pf1.item[this.id].oldLevel = this.level;
+    }
+
+    // Ensure class associations remain in level order
+    const classLinks = changed.system.links?.classAssociations;
+    if (classLinks?.length) {
+      for (const link of classLinks) link.level ||= 1;
+      classLinks.sort((a, b) => a.level - b.level);
+    }
+  }
+
   static migrateData(source) {
     // .levels to .level
     // Since 2022-08-02
@@ -118,22 +152,6 @@ export class ClassModel extends BaseItemModel {
     }
 
     return super.migrateData(source);
-  }
-
-  /**
-   * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
-   */
-  async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
-
-    if (changed.sources?.length) {
-      changed.sources = changed.sources
-        .map((src) => pf1.models.components.SourceModel(src).toObject(true, true))
-        .filter((src) => !foundry.utils.isEmpty(src));
-    }
   }
 
   /** @inheritDoc */
@@ -193,6 +211,8 @@ export class ClassModel extends BaseItemModel {
 
     super.pruneData(source);
   }
+
+  // DATA PREPARATION
 
   /** @override */
   prepareBaseData() {
@@ -283,6 +303,69 @@ export class ClassModel extends BaseItemModel {
     this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
   }
 
+  /**
+   * @override
+   */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    // Feed info back to actor
+    // Unlinked actors sometimes call item prep when actor isn't prepped and they're lacking .system
+    if (this.parent.actor?.system) this._registerOnActor();
+  }
+
+  /**
+   * Register this item on actor in relevant places.
+   *
+   * @internal
+   * @returns {void}
+   */
+  _registerOnActor() {
+    const classes = this.parent.actor?.classes;
+    if (!classes) return; // actor prep has not run for some reason (unlinked actor)
+
+    const item = this.parent;
+
+    // Don't record a link of tag is missing or empty.
+    if (!this.tag) return void console.error("Class doesn't have a tag", item);
+
+    if (!this.subType) console.warn(`${item.name} lacks class type`, item);
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const classHpConfig = hpConfig.getClassHD(item);
+
+    const isBaseClass = (this.subType || "base") === "base";
+    const isMythic = this.subType === "mythic";
+
+    classes[this.tag] = {
+      _id: item.id,
+      level: this.level,
+      unlevel: this.level,
+      name: item.name,
+      hd: this.hd,
+      hitDice: this.hitDice,
+      mythicTier: this.mythicTier,
+      bab: this.bab,
+      hp: classHpConfig.auto,
+      type: this.subType,
+      isBase: isBaseClass,
+      isMythic,
+      savingThrows: {
+        fort: this.savingThrows.fort.base,
+        ref: this.savingThrows.ref.base,
+        will: this.savingThrows.will.base,
+      },
+      fc: {
+        hp: isBaseClass ? this.fc.hp.value : 0,
+        skill: isBaseClass ? this.fc.skill.value : 0,
+        alt: isBaseClass ? this.fc.alt.value : 0,
+      },
+    };
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
   /** @inheritDoc */
   getLabels(labels, { rollData, isolated } = {}) {
     labels.subType = pf1.config.classTypes[this.subType];
@@ -302,5 +385,111 @@ export class ClassModel extends BaseItemModel {
     delete labels.activation;
 
     return labels;
+  }
+
+  /**
+   * @remarks This item type can not be recharged.
+   * @override
+   */
+  recharge() {
+    return;
+  }
+
+  // OUTER DATA OPERATION HANDLERS
+
+  /**
+   * Add or remove class associations on level change.
+   *
+   * Called from ItemBasePF._onXOperation functions
+   *
+   * @param {number} curLevel Current level, before the change.
+   * @param {number} newLevel New level, after the change.
+   * @param {object} [options] - Additional options
+   * @param {"delete"|"update"|"create"} [options.event] - Relevant event
+   */
+  async _onLevelChange(curLevel = 0, newLevel = 0, { event } = {}) {
+    const actor = this.actor;
+    if (!actor) return;
+
+    if (curLevel === newLevel) return;
+
+    // Add items associated to this class
+    if (newLevel > curLevel) {
+      const associations = this.links.classAssociations;
+      const newAssociations = associations.filter((link) => link.level > curLevel && link.level <= newLevel);
+
+      const sources = new Map();
+
+      const newItems = [];
+      for (const link of newAssociations) {
+        const item = await fromUuid(link.uuid);
+        if (!item) {
+          const msg = `Could not find class association: ${link.uuid}`;
+          console.warn(link.uuid, msg, this);
+          ui.notifications?.warn(msg, { console: false });
+          continue;
+        }
+
+        sources.set(item.uuid, link);
+
+        // Apply Foundry's transformations for importing (automatically calls .toObject())
+        // This adds _stats.compendiumSource, removes extraneous permissions, resets sorting, etc.
+        const itemData = game.items.fromCompendium(item, { clearFolder: true });
+
+        // Set associated class
+        itemData.system.class = this.tag;
+
+        newItems.push({ data: itemData, link });
+      }
+
+      if (newItems.length) {
+        const itemsCreationData = newItems.sort((a, b) => a.link.level - b.link.level).map((o) => o.data);
+        // Put new items at end of their types
+        const _typeSorting = {};
+        for (const item of itemsCreationData) {
+          _typeSorting[item.type] ??= actor.itemTypes[item.type].sort((a, b) => b.sort - a.sort)[0]?.sort ?? 0;
+          _typeSorting[item.type] += CONST.SORT_INTEGER_DENSITY;
+          item.sort = _typeSorting[item.type];
+        }
+        const items = await actor.createEmbeddedDocuments("Item", itemsCreationData);
+
+        const classAssociations = {};
+        const updateData = { flags: { pf1: { links: { classAssociations } } } };
+        for (const item of items) {
+          const link = sources.get(item._stats?.compendiumSource);
+
+          // Set class association flags
+          classAssociations[item.id] = link?.level ?? 1;
+        }
+
+        await this.update(updateData, { render: false });
+      }
+    }
+
+    // Remove items associated to this class
+    if (newLevel < curLevel) {
+      const associations = foundry.utils.deepClone(this.getFlag("pf1", "links.classAssociations") || {});
+
+      const itemIds = [];
+      for (const [id, level] of Object.entries(associations)) {
+        const item = actor.items.get(id);
+        if (!item) {
+          delete associations[id];
+          continue;
+        }
+
+        if (level > newLevel) {
+          itemIds.push(item.id);
+          delete associations[id];
+        }
+      }
+
+      if (event !== "delete") await this.setFlag("pf1", "links.classAssociations", associations);
+
+      await Item.implementation.deleteDocuments(itemIds, { parent: actor });
+    }
+
+    // Call level change hook
+    Hooks.callAll("pf1ClassLevelChange", this.actor, this, curLevel, newLevel);
   }
 }

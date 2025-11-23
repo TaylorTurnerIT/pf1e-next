@@ -2449,7 +2449,7 @@ export const classSkillBonus = 3;
  *
  * This is a static cache of compendium content and thus may be out of sync with customizations.
  *
- * Used by {@link pf1.documents.item.ItemSpellPF.getMinimumCasterLevelBySpellData}
+ * Used by {@link pf1.models.item.SpellModel.getMinCLFromData}
  *
  * @todo Generate this from indexes.
  */

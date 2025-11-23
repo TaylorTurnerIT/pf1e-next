@@ -731,7 +731,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const classes = tempActor.itemTypes.class.filter((cls) => cls.subType !== "mythic");
     for (const cls of classes) {
-      const hd = cls.hitDice;
+      const hd = cls.system.hitDice;
       if (hd === 0) continue;
 
       const perLevel = cls.system.skillsPerLevel || 0;
@@ -759,9 +759,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return {
       skills: { value: advSkillRanks, bg: bgSkillRanks },
       feats,
-      hd: cls.hitDice,
+      hd: cls.system.hitDice,
       totalHD: tempActor.system.attributes.hd.total,
-      mythicTier: cls.mythicTier,
+      mythicTier: cls.system.mythicTier,
       totalMythicTier: tempActor.system.details.mythicTier,
       hp: tempActor.system.attributes.hp.max,
       bab: cls.system.babBase,
@@ -913,7 +913,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       const maxedClasses = this.actor.itemTypes.class.filter((cls) => hpConfig.getClassHD(this.item).maximized);
 
-      const maximized = maxedClasses.reduce((maximized, cls) => maximized + cls.hitDice, 0);
+      const maximized = maxedClasses.reduce((maximized, cls) => maximized + cls.system.hitDice, 0);
 
       const maxLeft = maxHDlimit - maximized;
       this.levelUp.health.maximized = Math.max(0, maxLeft);

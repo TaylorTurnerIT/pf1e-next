@@ -1,4 +1,5 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
+import { RollPF } from "@dice/roll.mjs";
 
 /**
  * Base Item Model
@@ -6,6 +7,12 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  * Datamodel expressing common elements to all items.
  */
 export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  static metadata = Object.freeze({
+    type: null,
+    label: null,
+    isPhysical: false,
+  });
+
   static defineSchema(initialData = {}) {
     const fields = foundry.data.fields;
 
@@ -91,6 +98,44 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
+   * @override
+   * @param {object} changed
+   * @param {object} context
+   * @param {User} user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return;
+
+    if (changed.system.sources?.length) {
+      changed.system.sources = changed.system.sources
+        .map((src) => pf1.models.components.SourceModel(src).toObject(true, true))
+        .filter((src) => !foundry.utils.isEmpty(src));
+    }
+  }
+
+  /**
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+    const oldLevel = context.pf1?.memorized?.[this.parent.id]?.level;
+    if (oldLevel !== undefined && oldLevel !== this.level) {
+      const level = {
+        previous: oldLevel,
+        new: this.level,
+      };
+
+      this.parent.executeScriptCalls("changeLevel", { level });
+    }
+  }
+
+  /**
    * Parent datamodel (item document) migration
    *
    * AVOID USING THIS
@@ -99,6 +144,33 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} _source - Document source data
    */
   static migrateParentData(_source) {}
+
+  /**
+   * Adjust temporary item before creation
+   *
+   * @abstract
+   * @protected
+   * @param {ItemPF} [item] - Temporary document
+   * @param {object} [data] - Creation data
+   * @param {boolean} [override=false] - Override values even if defined
+   */
+  // eslint-disable-next-line no-unused-vars
+  static _adjustNewItem(item, data, override = false) {}
+
+  /**
+   * Return active state change from data if present
+   *
+   * This is a hack to allow item-type agnostic active state change detection.
+   *
+   * @abstract
+   * @internal
+   * @experimental
+   * @param {object} changed
+   * @returns
+   */
+  _activeStateChange(changed) {
+    return false;
+  }
 
   /** @override */
   static migrateData(source) {
@@ -252,22 +324,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     return super.migrateData(source);
-  }
-
-  /**
-   * @override
-   * @param {object} changed
-   * @param {object} context
-   * @param {User} user
-   */
-  async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
-
-    if (changed.sources?.length) {
-      changed.sources = changed.sources
-        .map((src) => pf1.models.components.SourceModel(src).toObject(true, true))
-        .filter((src) => !foundry.utils.isEmpty(src));
-    }
   }
 
   /** @inheritDoc */
@@ -427,6 +483,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (source.masterwork === false) delete source.masterwork;
   }
 
+  // DATA PREPARATION
+
   /** @override */
   prepareBaseData() {
     // Initialize values if missing. Done here instead of the datamodel to avoid unnecessary storage of the initial value.
@@ -453,15 +511,49 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if ("material" in this.schema.fields) {
       this.material ??= {};
+      this.material.base ??= {};
+      this.material.base.custom ??= false;
       this.material.normal ??= {};
       this.material.normal.custom ??= false;
       this.material.addon ??= new Set();
     }
     if ("alignments" in this.schema.fields) {
-      this.alignmnents ??= {};
+      this.alignments ??= {};
+    }
+
+    if ("uses" in this.schema.fields) {
+      this.uses ??= {};
     }
 
     this.changeFlags ??= new Set();
+  }
+
+  prepareDerivedData() {
+    if (!this.parent?.actor) {
+      this.prepareDependentData();
+    }
+  }
+
+  /**
+   * Prepare data dependent on other items
+   *
+   * Called in actor.prepareDerivedData() when all items are guaranteed to be prepared.
+   *
+   * @abstract
+   */
+  prepareDependentData() {}
+
+  // MODEL METHODS
+
+  /**
+   * Visible item name
+   *
+   * @param {boolean} [asPlayer=false] - If true, return value players see.
+   * @returns {string} - Item name
+   */
+  // eslint-disable-next-line no-unused-vars
+  getName(asPlayer = false) {
+    return this.parent.name;
   }
 
   /**
@@ -475,4 +567,299 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {boolean} [options.isolated]
    */
   getLabels(labels, { rollData, isolated } = {}) {}
+
+  /**
+   * DataModel specific roll data
+   *
+   * @param {object} result - Roll data
+   */
+  getRollData(result) {}
+
+  // LIMITED USES
+
+  /** @type {boolean} */
+  get isSingleUse() {
+    if ("uses" in this.schema.fields) return this.uses.per === "single";
+    return false;
+  }
+
+  /** @type {boolean} */
+  get isCharged() {
+    if ("uses" in this.schema.fields) return this.isSingleUse || !!this.uses.per;
+    return false;
+  }
+
+  /**
+   * Finite charges
+   *
+   * @type {boolean}
+   */
+  get hasFiniteCharges() {
+    if ("uses" in this.schema.fields) {
+      return this.isSingleUse || ["charges"].includes(this.uses.per);
+    }
+    return false;
+  }
+
+  /**
+   * Remaining charges
+   *
+   * @type {number}
+   */
+  get charges() {
+    if (!("uses" in this.schema.fields)) {
+      return 0;
+    }
+
+    // Get linked charges
+    const linked = this.parent.links.charges;
+    if (linked) return linked.charges;
+
+    if (!this.uses?.per) return Infinity;
+
+    // Get own charges
+    if (this.isSingleUse) return this.quantity || 0;
+    return this.uses?.value ?? 0;
+  }
+
+  /**
+   * Consumes are adds charges by default.
+   *
+   * @type {boolean}
+   */
+  get autoDeductCharges() {
+    return this.getDefaultChargeCost() != 0;
+  }
+
+  /**
+   * Get default charge cost for all actions.
+   *
+   * @param {object} [options] Additional options
+   * @param {object} [options.rollData] Roll data instance
+   * @returns {number} Number for default cost.
+   */
+  getDefaultChargeCost({ rollData } = {}) {
+    rollData ??= this.parent.getRollData();
+    const formula = this.getDefaultChargeFormula();
+    // TODO: Support default cost being variable
+    return RollPF.safeRollSync(formula, rollData, undefined, undefined, { maximize: true }).total;
+  }
+
+  /**
+   * Maximum possible charges this item can have.
+   *
+   * @remarks
+   * - Can return zero. Usually signifying something has reduced the potential uses below usability.
+   * - Can return infinity, signifying lack of limits.
+   *
+   * @type {number}
+   */
+  get maxCharges() {
+    // Get linked charges
+    const linked = this.parent.links.charges;
+    if (linked) return linked.maxCharges;
+
+    if (!this.uses.per) return Infinity;
+
+    // Get own charges
+    if (this.isSingleUse) return this.quantity || 0;
+
+    return this.uses?.max ?? Infinity;
+  }
+
+  /**
+   * Default charge formula.
+   *
+   * @returns {string} - Charge formula
+   */
+  getDefaultChargeFormula() {
+    return this.uses.cost || "1";
+  }
+
+  /**
+   * Recharges item's uses, if any.
+   *
+   * @param {object} options - Options
+   * @param {"round"|"minute"|"hour"|"day"|"week"|"any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
+   * @param {boolean} [options.exact=false] - Use exact time period. Otherwise "week" for example will also recharge items with "day" period.
+   * @param {number} [options.value] - Recharge to specific value, respecting maximum and minimum bounds.
+   * @param {boolean} [options.maximize=false] - Recharge to full regardless of recharge formula.
+   * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
+   * @param {object} [options.rollData] - Roll data instance to use for formulas.
+   * @param {object} [options.context] - Update context
+   * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
+   */
+  async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
+    const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? {};
+    updateData.actions = this._rechargeActions({ period, exact, rollData })?.actions;
+
+    // Cancel empty update
+    if (foundry.utils.isEmpty(updateData)) return;
+
+    if (commit) return this.parent.update({ system: updateData }, context);
+    return updateData;
+  }
+
+  /**
+   * Recharge item uses
+   *
+   * {@inheritDoc recharge}
+   *
+   * @protected
+   * @param {object} options - Options
+   * @param {number} [options.value] - Set charges to specific value
+   * @param {string} [options.period] - Recharge only if it matches this time period
+   * @param {boolean} [options.exact] - Match only exact time period
+   * @param {boolean} [options.maximize] - Maximize instead of using recharge formula
+   * @param {object} [options.rollData] - Roll data instance
+   * @returns {Promise<object | undefined>} - Update data or undefined if no update is necessary.
+   */
+  async _rechargeUses({ value, period, exact, maximize, rollData } = {}) {
+    if (!this.uses.per) return; // Unlimited uses, recharging meaningless
+
+    // Cancel if charges are managed by different item.
+    if (this.parent.links.charges) return;
+
+    // No update when period does not match usage
+    if (["charges", "single"].includes(this.uses.per)) {
+      // Only charge if time period is any
+      if (period !== "any") return;
+    } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
+      // Recharge lesser time periods when using inexact matching
+      const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
+      const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
+      if (!validPeriods.includes(this.uses.per)) return;
+    }
+    // Otherwise test if "any" period is used
+    else if (this.uses.per !== period && period !== "any") return;
+
+    const staticValue = value !== undefined;
+
+    // No specific value given
+    if (!staticValue) {
+      const formula = this.uses.rechargeFormula || "";
+      // Default to maximizing value
+      if (formula) {
+        rollData ??= this.getRollData();
+        const roll = await RollPF.safeRoll(formula, rollData, "recharge", undefined, { allowInteractive: false });
+        value = roll.total;
+
+        // Cancel if formula produced invalid value
+        if (!Number.isFinite(value))
+          return void console.warn(`Formula "${formula}" produced non-numeric value "${value}"`);
+      } else {
+        if (this.uses.max > 0) maximize = true;
+      }
+    }
+
+    // Maximize value regardless what value is
+    if (maximize) value = this.uses.max;
+
+    // No recharge value established
+    if (!Number.isFinite(value)) return;
+
+    // Clamp charge value to
+    value = Math.clamp(value, 0, this.uses.max);
+
+    if (value !== this.uses.value) {
+      return { uses: { value } };
+    }
+  }
+
+  /**
+   * Update action limited uses
+   *
+   * {@inheritDoc ItemPF.recharge}
+   *
+   * @protected
+   * @param {object} options - Options
+   * @param {string} [options.period] - Recharge only if matching this time period
+   * @param {boolean} options.exact - Exact time period only
+   * @param {object} [options.rollData] - Roll data
+   * @returns {object|undefined} - Update data or undefined if no update is needed.
+   */
+  // eslint-disable-next-line no-unused-vars
+  _rechargeActions({ period, exact, rollData } = {}) {
+    if (!(this.actions?.length > 0)) return;
+
+    const actions = this.toObject().actions;
+    let changedActions = false;
+    for (const actionData of actions) {
+      const action = this.actions.get(actionData._id);
+      const max = action.uses?.self?.max ?? 0;
+      if (!(max > 0)) continue;
+
+      const uses = actionData.uses?.self;
+      const per = uses?.per;
+      if (!per) continue;
+
+      if (["charges"].includes(uses.per)) {
+        continue;
+      } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
+        // Recharge lesser time periods when using inexact matching
+        const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
+        const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
+        if (!validPeriods.includes(per)) continue;
+      }
+
+      if (uses.value < max) {
+        uses.value = max;
+        changedActions = true;
+      }
+    }
+
+    if (!changedActions) return;
+
+    return { actions };
+  }
+
+  // GETTERS
+
+  /**
+   * Is this item usable at base level, disregarding per-action details.
+   *
+   * @type {boolean}
+   */
+  get canUse() {
+    return this.isActive;
+  }
+
+  // ACTIVE STATE MANAGEMENT
+
+  /**
+   * Is Active
+   *
+   * This returns composite result of if the item is equipped, has quantity, is not disabled, is not out of charges, etc.
+   * and is not representative if the item can be set active or not via {@link setActive}.
+   *
+   * @see {@link activeState}
+   *
+   * @type {boolean}
+   */
+  get isActive() {
+    return true;
+  }
+
+  /**
+   * Active state as per what {@link setActive} would correspond with.
+   *
+   * @type {boolean}
+   */
+  get activeState() {
+    return true;
+  }
+
+  /**
+   * Set item's active state.
+   *
+   * @abstract
+   * @param {boolean} active - Active state
+   * @param {object} [context] - Optional update context
+   * @returns {Promise<this>} - Update promise if item type supports the operation.
+   * @throws {Error} - If item does not support the operation.
+   */
+
+  async setActive(active, context) {
+    throw new Error(`Item type "${this.constructor.metadata.type}" does not support setActive()`);
+  }
 }

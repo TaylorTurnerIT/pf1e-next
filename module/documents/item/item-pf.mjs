@@ -86,18 +86,6 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * Adjust temporary item before creation
-   *
-   * @abstract
-   * @protected
-   * @param {ItemPF} [item] - Temporary document
-   * @param {object} [data] - Creation data
-   * @param {boolean} [override=false] - Override values even if defined
-   */
-  // eslint-disable-next-line no-unused-vars
-  static _adjustNewItem(item, data, override = false) {}
-
-  /**
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Creation context options
@@ -108,7 +96,7 @@ export class ItemPF extends ItemBasePF {
 
     if (userId !== game.user.id) return;
 
-    if (this.isActive) {
+    if (this.system.isActive) {
       // Simulate toggling a feature or buff on
       if (["buff", "feat"].includes(this.type)) {
         this.executeScriptCalls("toggle", { state: true });
@@ -138,8 +126,6 @@ export class ItemPF extends ItemBasePF {
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
-    this._preUpdateNumericValueGuard(changed.system);
-
     // Ensure tag is not invalid
     if (changed.system.tag) {
       changed.system.tag = pf1.utils.createTag(changed.system.tag, { allowUpperCase: true, camelCase: false });
@@ -164,18 +150,6 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * Fake DataModel-like behaviour
-   *
-   * Ensure numeric bits remain numbers
-   *
-   * @internal
-   * @abstract
-   * @param {object} system - System data
-   */
-  // eslint-disable-next-line no-unused-vars
-  _preUpdateNumericValueGuard(system) {}
-
-  /**
    * Handle charge update sanity checking, constraining them to reasonable values,
    *   and propagating to parent items if charges are shared.
    *
@@ -197,16 +171,21 @@ export class ItemPF extends ItemBasePF {
         // Update charges for linked item. This will cascade if items are linked more.
         await link.update({ "system.uses.value": uses.value }, context);
         // Remove updating current item's inherited value
-        delete changed.system.uses.value;
+        delete uses.value;
       }
     }
 
     // If source is added/modified, delete secondary data
     if (uses.source?.length) {
+      // TODO: Simplify with v14
       uses["-=value"] = null;
       uses["-=maxFormula"] = null;
       uses["-=per"] = null;
       uses["-=rechargeFormula"] = null;
+      delete uses.value;
+      delete uses.maxFormula;
+      delete uses.per;
+      delete uses.rechargeFormula;
     }
   }
 
@@ -241,13 +220,6 @@ export class ItemPF extends ItemBasePF {
     if (this.adjustsSize) {
       this.actor?._updateTokenSize();
     }
-  }
-
-  /**
-   * @returns {string[]} The keys of data variables to memorize between updates, for e.g. determining the difference in update.
-   */
-  get memoryVariables() {
-    return ["quantity", "level"];
   }
 
   /**
@@ -301,7 +273,7 @@ export class ItemPF extends ItemBasePF {
    * @type {string|null}
    */
   get baseMaterial() {
-    return this.system.armor?.material?.base?.value || this.system.material?.base?.value || null;
+    return this.system.baseMaterial || null;
   }
 
   /**
@@ -310,9 +282,7 @@ export class ItemPF extends ItemBasePF {
    * @type {string|null}
    */
   get normalMaterial() {
-    return (
-      this.system.armor?.material?.normal?.value || this.system.material?.normal?.value || this.baseMaterial || null
-    );
+    return this.system.normalMaterial || null;
   }
 
   /**
@@ -321,7 +291,7 @@ export class ItemPF extends ItemBasePF {
    * @type {Set<string>}
    */
   get addonMaterial() {
-    return this.system.armor?.material?.addon || this.system.material?.addon || new Set();
+    return this.system.addonMaterial ?? new Set();
   }
 
   /**
@@ -359,26 +329,46 @@ export class ItemPF extends ItemBasePF {
   /* --- Item Properties --- */
 
   /**
+   * @deprecated
    * @abstract
    * @param {boolean} [weapon=true] - Get proficiency as a weapon. Armor otherwise.
    * @returns {boolean} - Whether or not the owner of the item is proficient.
    * @throws {Error} - If item type does not support proficiency.
    * @since PF1 v10
    */
-  // eslint-disable-next-line no-unused-vars
   getProficiency(weapon = true) {
-    throw new Error(`Item type ${this.type} has no concept of proficiency`);
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#getProficiency() is deprecated in favor of ActionItemModel#getProficiency()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    if (typeof this.system.getProficiency === "function") {
+      return this.system.getProficiency(weapon);
+    } else {
+      throw new TypeError(`Item type ${this.type} has no concept of proficiency`);
+    }
   }
 
   /**
    * Is the owning actor proficiency at using this as weapon.
    *
+   * @deprecated
    * @abstract
    * @type {boolean}
    * @since PF1 v10
    */
   get isProficient() {
-    return true;
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#isProficient is deprecated in favor of ActionItemModel#isProficient",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.isProficient ?? true;
   }
 
   /** @type {boolean} */
@@ -388,12 +378,12 @@ export class ItemPF extends ItemBasePF {
 
   /** @type {boolean} */
   get isSingleUse() {
-    return this.system.uses?.per === "single";
+    return this.system.isSingleUse;
   }
 
   /** @type {boolean} */
   get isCharged() {
-    return this.isSingleUse || !!this.system.uses?.per;
+    return this.system.isCharged;
   }
 
   /**
@@ -402,7 +392,7 @@ export class ItemPF extends ItemBasePF {
    * @type {boolean}
    */
   get hasFiniteCharges() {
-    return this.isSingleUse || ["charges"].includes(this.system.uses?.per);
+    return this.system.hasFiniteCharges;
   }
 
   /**
@@ -411,19 +401,11 @@ export class ItemPF extends ItemBasePF {
    * @type {number}
    */
   get charges() {
-    // Get linked charges
-    const link = this.links.charges;
-    if (link) return link.charges;
-
-    if (!this.system.uses?.per) return Infinity;
-
-    // Get own charges
-    if (this.isSingleUse) return this.system.quantity || 0;
-    return this.system.uses?.value ?? 0;
+    return this.system.charges;
   }
 
   /**
-   * Consumes are adds charges by default.
+   * Consumes or adds charges by default.
    *
    * @type {boolean}
    */
@@ -434,51 +416,42 @@ export class ItemPF extends ItemBasePF {
   /**
    * Get default charge cost for all actions.
    *
+   * @deprecated
    * @param {object} [options] Additional options
    * @param {object} [options.rollData] Roll data instance
    * @returns {number} Number for default cost.
    */
-  getDefaultChargeCost({ rollData } = {}) {
-    rollData ??= this.getRollData();
-    const formula = this.getDefaultChargeFormula();
-    // TODO: Support default cost being variable
-    return RollPF.safeRollSync(formula, rollData, undefined, undefined, { maximize: true }).total;
+  getDefaultChargeCost(options) {
+    return this.system.getDefaultChargeCost(options);
   }
 
   /**
    * Default charge formula.
    *
+   * @deprecated
    * @returns {string} Charge formula
    */
   getDefaultChargeFormula() {
-    return this.system.uses?.cost || "1";
+    return this.system.getDefaultChargeFormula();
   }
 
   /**
    * Maximum possible charges this item can have.
    *
+   * @deprecated
    * @remarks
    * - Can return zero. Usually signifying something has reduced the potential uses below usability.
    * - Can return infinity, signifying lack of limits.
-   *
    * @type {number}
    */
   get maxCharges() {
-    // Get linked charges
-    const link = this.links.charges;
-    if (link) return link.maxCharges;
-
-    if (!this.system.uses?.per) return Infinity;
-
-    // Get own charges
-    if (this.isSingleUse) return this.system.quantity || 0;
-
-    return this.system.uses?.max ?? Infinity;
+    return this.system.maxCharges;
   }
 
   /**
    * Recharges item's uses, if any.
    *
+   * @deprecated
    * @param {object} options - Options
    * @param {"round"|"minute"|"hour"|"day"|"week"|"any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
    * @param {boolean} [options.exact=false] - Use exact time period. Otherwise "week" for example will also recharge items with "day" period.
@@ -489,139 +462,8 @@ export class ItemPF extends ItemBasePF {
    * @param {object} [options.context] - Update context
    * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
    */
-  async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
-    const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? { system: {} };
-    const actionUpdate = this._rechargeActions({ period, exact, rollData });
-    if (actionUpdate) updateData.system.actions = actionUpdate.system.actions;
-
-    // Cancel empty update
-    if (foundry.utils.isEmpty(updateData.system)) return;
-
-    if (commit) return this.update(updateData, context);
-    return updateData;
-  }
-
-  /**
-   * Recharge item uses
-   *
-   * {@inheritDoc recharge}
-   *
-   * @internal
-   * @param {object} options - Options
-   * @param {number} [options.value] - Set charges to specific value
-   * @param {string} [options.period] - Recharge only if it matches this time period
-   * @param {boolean} [options.exact] - Match only exact time period
-   * @param {boolean} [options.maximize] - Maximize instead of using recharge formula
-   * @param {object} [options.rollData] - Roll data instance
-   * @returns {Promise<object | undefined>} - Update data or undefined if no update is necessary.
-   */
-  async _rechargeUses({ value, period, exact, maximize, rollData } = {}) {
-    const uses = this.system.uses ?? {};
-    if (!uses.per) return; // Unlimited uses, recharging meaningless
-
-    // Cancel if charges are managed by different item.
-    if (this.links.charges) return;
-
-    // No update when period does not match usage
-    if (["charges", "single"].includes(uses.per)) {
-      // Only charge if time period is any
-      if (period !== "any") return;
-    } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
-      // Recharge lesser time periods when using inexact matching
-      const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
-      const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
-      if (!validPeriods.includes(uses.per)) return;
-    }
-    // Otherwise test if "any" period is used
-    else if (uses.per !== period && period !== "any") return;
-
-    const staticValue = value !== undefined;
-
-    // No specific value given
-    if (!staticValue) {
-      const formula = uses.rechargeFormula || "";
-      // Default to maximizing value
-      if (formula) {
-        rollData ??= this.getRollData();
-        const roll = await RollPF.safeRoll(formula, rollData, "recharge", undefined, { allowInteractive: false });
-        value = roll.total;
-
-        // Cancel if formula produced invalid value
-        if (!Number.isFinite(value))
-          return void console.warn(`Formula "${formula}" produced non-numeric value "${value}"`);
-      } else {
-        if (uses.max > 0) maximize = true;
-      }
-    }
-
-    // Maximize value regardless what value is
-    if (maximize) value = uses.max;
-
-    // No recharge value established
-    if (!Number.isFinite(value)) return;
-
-    // Clamp charge value to
-    value = Math.clamp(value, 0, uses.max);
-
-    if (value !== uses.value) {
-      return { system: { uses: { value } } };
-    }
-  }
-
-  /**
-   * Update action limited uses
-   *
-   * {@inheritDoc ItemPF.recharge}
-   *
-   * @internal
-   * @param {object} options - Options
-   * @param {string} [options.period] - Recharge only if matching this time period
-   * @param {boolean} options.exact - Exact time period only
-   * @param {object} [options.rollData] - Roll data
-   * @returns {object|undefined} - Update data or undefined if no update is needed.
-   */
-  // eslint-disable-next-line no-unused-vars
-  _rechargeActions({ period, exact, rollData } = {}) {
-    if (!(this.system.actions?.length > 0)) return;
-
-    const actions = this.toObject().system.actions;
-    let changedActions = false;
-    for (const actionData of actions) {
-      const action = this.actions.get(actionData._id);
-      const max = action.uses?.self?.max ?? 0;
-      if (!(max > 0)) continue;
-
-      const uses = actionData.uses?.self;
-      const per = uses?.per;
-      if (!per) continue;
-
-      if (["charges"].includes(uses.per)) {
-        continue;
-      } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
-        // Recharge lesser time periods when using inexact matching
-        const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
-        const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
-        if (!validPeriods.includes(per)) continue;
-      }
-
-      if (uses.value < max) {
-        uses.value = max;
-        changedActions = true;
-      }
-    }
-
-    if (!changedActions) return;
-
-    return { system: { actions } };
-  }
-
-  /**
-   * Effective caster level of this item.
-   *
-   * @type {number}
-   */
-  get effectiveCl() {
-    return this.system.cl || 0;
+  async recharge(options) {
+    return this.system.recharge(options);
   }
 
   /**
@@ -849,10 +691,18 @@ export class ItemPF extends ItemBasePF {
   /**
    * Should the item show unidentified data
    *
+   * @deprecated Use {@link pf1.models.item.PhysicalItemModel.showIdentified} instead.
    * @type {boolean}
    */
   get showUnidentifiedData() {
-    return false;
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#showUnidentifiedData is deprecated in favor of PhysicalItemModel#showIdentified",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.showIdentified !== true;
   }
 
   /* --- Data Preparation --- */
@@ -896,6 +746,8 @@ export class ItemPF extends ItemBasePF {
 
     // Prepare actions only when item preparation is deemed finalized
     if (final) this._prepareActions();
+
+    super._prepareDependentData(final);
   }
 
   /**
@@ -907,7 +759,7 @@ export class ItemPF extends ItemBasePF {
     this._prepareIdentifier();
     this._prepareTraits();
 
-    if (this.inContainer) this.adjustContained();
+    if (this.inContainer) this.system.adjustContained?.();
 
     if (this.system.sources?.length) {
       // Initialize sources for items that aren't datamodels yet
@@ -1003,13 +855,6 @@ export class ItemPF extends ItemBasePF {
       });
     }
   }
-
-  /**
-   * Adjust data if the item is in container.
-   *
-   * @abstract
-   */
-  adjustContained() {}
 
   /**
    * Returns labels for this item
@@ -1217,8 +1062,6 @@ export class ItemPF extends ItemBasePF {
 
     data = foundry.utils.expandObject(data);
 
-    this.memorizeVariables();
-
     const parentItem = this.parentItem;
     if (parentItem) {
       // Update parent item
@@ -1256,28 +1099,6 @@ export class ItemPF extends ItemBasePF {
       else return baseUpdate;
     }
     return data;
-  }
-
-  /**
-   * Memorize quantity and level for later diffing.
-   *
-   * @internal
-   */
-  memorizeVariables() {
-    if (this._memoryVariables != null) return;
-
-    const memKeys = this.memoryVariables;
-    this._memoryVariables = {};
-    for (const k of memKeys) {
-      if (foundry.utils.hasProperty(this.system, k)) {
-        this._memoryVariables[k] = foundry.utils.deepClone(foundry.utils.getProperty(this.system, k));
-      }
-    }
-
-    // Memorize variables recursively on container items
-    for (const item of this.items ?? []) {
-      item.memorizeVariables();
-    }
   }
 
   /**
@@ -1364,10 +1185,10 @@ export class ItemPF extends ItemBasePF {
       this.executeScriptCalls("toggle", { state, startTime });
     }
 
-    // Handle Size Change
     if (this.actor) {
+      // Handle Size Change
       // TODO: Move this to actor to handle it only once
-      const activeChanged = this._activeStateChange(changed);
+      const activeChanged = this.system._activeStateChange?.(changed);
       const adjustsSize = this.adjustsSize;
       if (
         // Item contains a size change and active state was toggled
@@ -1379,42 +1200,8 @@ export class ItemPF extends ItemBasePF {
       ) {
         this.actor._updateTokenSize();
       }
-    }
 
-    if (this._memoryVariables) this._onMemorizedUpdate(changed, context);
-  }
-
-  /**
-   * Return active state change from data if present
-   *
-   * This is a hack to allow item-type agnostic active state change detection.
-   *
-   * @internal
-   * @experimental
-   * @param {object} changed
-   * @returns
-   */
-  _activeStateChange(changed) {
-    return this.system._activeStateChange?.(changed.system) ?? true;
-  }
-
-  _onMemorizedUpdate(changed, context) {
-    // Call 'changeLevel' script calls
-    const oldLevel = this._memoryVariables?.level;
-    if (oldLevel !== undefined && changed.system?.level !== undefined) {
-      const level = {
-        previous: parseInt(oldLevel),
-        new: parseInt(this.system.level),
-      };
-      for (const [k, v] of Object.entries(level)) {
-        if (Number.isNaN(v)) level[k] = null;
-      }
-      if (level.new !== undefined && level.new !== level.previous) {
-        this.executeScriptCalls("changeLevel", { level });
-      }
-    }
-
-    if (this.actor) {
+      // Vision updates
       if (
         // Item contains a vision change and active state was toggled
         (changed?.system?.active !== undefined && this.adjustsVision) ||
@@ -1428,9 +1215,6 @@ export class ItemPF extends ItemBasePF {
         this.actor.updateVision(initializeVision, refreshLighting);
       }
     }
-
-    // Forget memory variables
-    this._memoryVariables = null;
   }
 
   /**
@@ -1439,17 +1223,20 @@ export class ItemPF extends ItemBasePF {
    * @internal
    */
   _updateMaxUses() {
-    const per = this.system.uses?.per;
+    const uses = this.system.uses;
+    if (!uses) return;
+
+    const { per } = uses;
 
     // No charges? No charges!
     if (!per) return;
 
     // Do not evaluate inherited charges
-    if (this.links.charges) return;
+    if (uses.source) return;
 
-    const maxFormula = this.system.uses.maxFormula;
+    const maxFormula = uses.maxFormula;
     if (per === "single") {
-      this.system.uses.max = 1;
+      uses.max = 1;
     } else if (maxFormula) {
       try {
         const isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
@@ -1461,7 +1248,7 @@ export class ItemPF extends ItemBasePF {
             { formula: maxFormula, item: this },
             { suppressError: !this.isOwner }
           );
-          this.system.uses.max = roll.total;
+          uses.max = roll.total;
 
           // Update any items inheriting our charges
           const linked = this.getLinkedItemsSync("charges");
@@ -1480,7 +1267,7 @@ export class ItemPF extends ItemBasePF {
         console.error("Invalid max uses formula:", { formula: maxFormula, item: this }, err);
       }
     } else {
-      this.system.uses.max = null;
+      uses.max = null;
     }
   }
 
@@ -1519,7 +1306,7 @@ export class ItemPF extends ItemBasePF {
       duration: {
         startTime: game.time.worldTime,
       },
-      disabled: !this.isActive,
+      disabled: !this.system.isActive,
     };
   }
 
@@ -1758,7 +1545,7 @@ export class ItemPF extends ItemBasePF {
     }
 
     context.isIdentified = this.system.identified ?? true;
-    context.showIdentified = !this.showUnidentifiedData;
+    context.showIdentified = this.system.showIdentified !== false;
     context.description = context.showIdentified ? context.identifiedDescription : context.unidentifiedDescription;
     context.actionDescription = actionData.description;
 
@@ -1769,7 +1556,7 @@ export class ItemPF extends ItemBasePF {
       if (labels.childType) generalProps.push({ text: labels.childType });
     }
 
-    if (!this.showUnidentifiedData) {
+    if (this.system.showIdentified !== false) {
       if (labels.activation) generalProps.push({ text: labels.activation });
 
       // Range
@@ -1815,7 +1602,7 @@ export class ItemPF extends ItemBasePF {
     }
 
     const usesPer = this.system.uses?.per;
-    if (usesPer && !this.showUnidentifiedData) {
+    if (usesPer && this.system.showIdentified !== false) {
       const isSingleUse = usesPer === "single";
 
       // No charges for single-use physical items, but quantity instead
@@ -1840,7 +1627,7 @@ export class ItemPF extends ItemBasePF {
     const harmless = actionData.save?.harmless;
     if (harmless) generalProps.push({ text: game.i18n.localize("PF1.Harmless") });
 
-    if (this.isBroken) generalProps.push({ text: game.i18n.localize("PF1.Broken") });
+    if (this.system.isBroken) generalProps.push({ text: game.i18n.localize("PF1.Broken") });
 
     return context;
   }
@@ -2097,22 +1884,12 @@ export class ItemPF extends ItemBasePF {
     // TODO: Replace with associated class level if higher?
     result.cl = result.item?.cl;
 
-    this._addTypeRollData(result);
+    this.system.getRollData?.(result);
 
     if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
     return result;
   }
-
-  /**
-   * Add item type specific roll data.
-   *
-   * @abstract
-   * @internal
-   * @param {object} result - Roll data
-   */
-  // eslint-disable-next-line no-unused-vars
-  _addTypeRollData(result) {}
 
   /* -------------------------------------------- */
 
@@ -2627,7 +2404,7 @@ export class ItemPF extends ItemBasePF {
 
     // Add proficiency penalty
     try {
-      if (!this.getProficiency(true)) {
+      if (!this.system.getProficiency(true)) {
         describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500);
       }
     } catch {
@@ -2635,7 +2412,7 @@ export class ItemPF extends ItemBasePF {
     }
 
     // Broken condition
-    if (this.isBroken) {
+    if (this.system.isBroken) {
       describePart(-2, game.i18n.localize("PF1.Broken"), "untyped", -500);
     }
 
@@ -2792,7 +2569,7 @@ export class ItemPF extends ItemBasePF {
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header, identified: !this.showUnidentifiedData });
+    const content = await this.getDescription({ header, identified: this.system.showIdentified !== false });
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
 
     return template.content;
@@ -2808,5 +2585,21 @@ export class ItemPF extends ItemBasePF {
         action.render(force, foundry.utils.deepClone(context));
       }
     }
+  }
+
+  // DEPRECATED FUNCTIONS
+
+  /**
+   * @deprecated
+   */
+  getWeightMultiplier() {
+    return this.system.getWeightMultiplier();
+  }
+
+  /**
+   * @deprecated
+   */
+  getCostMultiplier() {
+    return this.system.getCostMultiplier();
   }
 }

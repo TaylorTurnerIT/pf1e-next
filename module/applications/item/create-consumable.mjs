@@ -157,7 +157,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
       uses: this.uses,
     };
 
-    return pf1.documents.item.ItemSpellPF.getConsumablePrice(this.#itemData, type, overrides);
+    return CONFIG.Item.dataModels.spell.getConsumablePrice(this.#itemData, type, overrides);
   }
 
   _prepareFooterContext(options, context) {

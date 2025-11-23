@@ -185,7 +185,7 @@ export class ItemActionSheet extends FormApplication {
     context.itemEnh = item.system.enh || 0;
     context.isSpell = item.type === "spell";
     if (context.isSpell) {
-      context.usesSpellPoints = item.spellbook?.spellPoints.useSystem;
+      context.usesSpellPoints = item.system.usesSpellPoints;
       context.standardSlots = !context.usesSpellPoints;
       if (!this.actor) {
         // Pretend this uses everything when not on an actor

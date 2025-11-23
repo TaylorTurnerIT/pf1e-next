@@ -2,7 +2,7 @@ export {};
 
 declare module "./spell-model.mjs" {
   interface SpellModel {
-    learnedAt?: {
+    learnedAt: {
       class?: Record<string, number>;
       domain?: Record<string, number>;
       subDomain?: Record<string, number>;
@@ -15,7 +15,7 @@ declare module "./spell-model.mjs" {
     school?: string;
     subschool?: Set<string>;
     descriptors?: Set<string>;
-    components?: {
+    components: {
       value?: string;
       verbal?: boolean;
       somatic?: boolean;
@@ -25,23 +25,27 @@ declare module "./spell-model.mjs" {
       focus?: boolean;
       divineFocus?: number;
     };
-    materials?: {
+    materials: {
       value?: string;
       focus?: string;
       gpValue?: number;
     };
-    spellbook?: string;
-    preparation?: {
+    spellbook: string | pf1.models.actor.components.SpellbookModel;
+    preparation: {
       value?: number;
       max?: number;
     };
-    uses?: {
+    uses: {
       autoDeductChargesCost?: string;
     };
-    atWill?: boolean;
-    sr?: boolean;
-    domain?: boolean;
+    atWill: boolean;
+    sr: boolean;
+    domain: boolean;
     /**
+     * Number of slots the spell takes to prepare.
+     *
+     * Defaults to 1 if the data is not present, 0 if the spell is at-will.
+     *
      * @defaultValue `1`
      */
     slotCost?: number;

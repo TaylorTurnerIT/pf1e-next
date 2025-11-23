@@ -158,6 +158,6 @@ export class HauntModel extends foundry.abstract.TypeDataModel {
    * @returns {number} - CR
    */
   getCR() {
-    return this.system.details?.cr?.total ?? 0;
+    return this.details?.cr?.total ?? 0;
   }
 }

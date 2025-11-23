@@ -114,12 +114,12 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     const coinage = pf1.utils.currency.merge(this.item.system.currency);
 
     const cpValue =
-      this.item.getValue({ recursive: true, sellValue: 1, inLowestDenomination: true }) -
-      this.item.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) -
+      this.item.system.getValue({ recursive: true, sellValue: 1, inLowestDenomination: true }) -
+      this.item.system.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) -
       coinage;
     const cpSellValue =
-      this.item.getValue({ recursive: true, inLowestDenomination: true }) -
-      this.item.getValue({ recursive: false, inLowestDenomination: true }) -
+      this.item.system.getValue({ recursive: true, inLowestDenomination: true }) -
+      this.item.system.getValue({ recursive: false, inLowestDenomination: true }) -
       coinage;
 
     context.totalValue = pf1.utils.currency.split(cpValue, { pad: true });
@@ -190,7 +190,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     result.hasAttack = item.hasAttack;
     result.hasDamage = item.hasDamage;
     result.hasAction = item.hasAction || item.isCharged;
-    result.showUnidentifiedData = item.showUnidentifiedData;
+    result.showUnidentifiedData = item.system.showIdentified !== true;
 
     result.hasUses = item.system.uses?.max > 0;
 
@@ -198,7 +198,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     result.isStack = result.quantity > 1;
     result.destroyed = itemData.hp?.value <= 0;
     result.isEmpty = result.quantity <= 0;
-    result.isBroken = item.isBroken;
+    result.isBroken = item.system.isBroken;
 
     result.price = null;
 
@@ -207,7 +207,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
 
     if (result.isCharged) {
-      result.maxCharges = item.maxCharges;
+      result.maxCharges = item.system.maxCharges;
       result.noMaxCharges = !Number.isFinite(result.maxCharges);
     }
 
@@ -785,10 +785,27 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
     const currencyType = target.dataset.type;
 
-    const result = await this.item.convertCurrency(currencyType, { interactive: true });
+    const result = await this._convertCurrency(currencyType, { interactive: true });
     if (!result) {
       ui.notifications.warn("PF1.Currency.Convert.NoChange", { localize: true });
     }
+  }
+
+  /**
+   * Converts currencies to the given currency type
+   *
+   * @internal
+   * @param {CoinType} type - Converts as much currency as possible to this type.
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.interactive] - Was this from user interaction?
+   * @returns {Promise<this>} The updated item
+   */
+  _convertCurrency(type = "pp", options = {}) {
+    const cp = this.item.getTotalCurrency({ inLowestDenomination: true });
+
+    const currency = pf1.utils.currency.convert(cp, type, { pad: true });
+
+    return this.item.update({ system: { currency } });
   }
 
   /** @override */

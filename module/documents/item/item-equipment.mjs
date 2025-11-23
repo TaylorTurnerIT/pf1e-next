@@ -5,51 +5,12 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * Equipment item
  *
  * Armor, shields, wondrous items, etc.
+ *
+ * @deprecated
  */
 export class ItemEquipmentPF extends ItemPhysicalPF {
   /** @inheritDoc */
   static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /**
-   * @internal
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
-  async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
-    if (!changed.system) return;
-    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
-
-    // Set equipment subtype and slot
-    const type = changed.system?.subType;
-    if (type !== undefined && type !== this.system.subType) {
-      // Set subtype
-      const subtype = changed.system?.equipmentSubtype ?? this.system.equipmentSubtype ?? "";
-      const subtypes = Object.keys(pf1.config.equipmentTypes[type] ?? {}).filter((o) => !o.startsWith("_"));
-
-      // Current subtype is not valid for current type
-      if (!subtypes.includes(subtype)) {
-        // Clear if no subtypes exist
-        if (subtypes.length === 0) {
-          changed.system.equipmentSubtype = "";
-        }
-        // Set to first subtype if no valid subtype is set
-        else if (subtypes.length > 0) {
-          changed.system.equipmentSubtype = subtypes[0];
-        }
-      }
-
-      // Set slot
-      const slot = changed.system?.slot ?? this.system.slot ?? "";
-      const slotType = type === "other" ? "wondrous" : type; // Fix "other" item default slot type
-      const slotTypes = Object.keys(pf1.config.equipmentSlots[slotType] ?? {});
-      if (!slot || !slotTypes.includes(slot)) {
-        changed.system.slot = slotTypes[0];
-      }
-    }
-  }
 
   /** @inheritDoc */
   async getDescriptionData(options = {}) {
@@ -84,7 +45,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
         speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
     }
 
-    const isIdentified = !this.showUnidentifiedData;
+    const isIdentified = this.system.showIdentified !== false;
 
     let acBonus = armor.value ?? 0;
     if (isIdentified) acBonus += armor.enh ?? 0;
@@ -110,7 +71,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     }
 
     if (isIdentified && this.system.cl > 0) {
-      const school = this.system.school || this.defaultSchool;
+      const school = this.system.school || this.system.defaultSchool;
       const strength = this.auraStrength;
       context.aura = {
         cl: this.system.cl,
@@ -168,7 +129,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     const subtypeKeys = Object.keys(pf1.config.equipmentTypes[eType]).filter((o) => !o.startsWith("_"));
     if (!subtypeKeys.includes(eSubtype)) eSubtype = subtypeKeys[0];
 
-    const showIdentified = !this.showUnidentifiedData;
+    const showIdentified = this.system.showIdentified !== false;
 
     const isArmor = this.system.isArmor;
     const isOrdinary = isArmor || this.subType === "clothing";
@@ -205,7 +166,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     const mdex = itemData.armor?.dex ?? null;
     if (Number.isFinite(mdex)) labels.mdex = true;
 
-    if (this.hasSlots || this.system.isArmor) {
+    if (this.system.hasSlots || this.system.isArmor) {
       if (this.subType === "armor") {
         labels.slot = pf1.config.equipmentSlots.armor.armor;
       } else if (this.subType === "shield") {
@@ -218,118 +179,27 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     return labels;
   }
 
-  /** @inheritDoc */
-  get canEquip() {
-    // Always true if not in container
-    if (!this.inContainer) return true;
-
-    switch (this.subType) {
-      case "armor":
-      case "shield":
-      case "clothing":
-        return false;
-      case "wondrous":
-      case "other":
-        return this.system.slot === "slotless";
-    }
-    return true;
-  }
-
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.system.isArmor = ["armor", "shield"].includes(this.subType);
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-    const itemData = this.system;
-
-    // Add enhancement bonus
-    itemData.armor.enh ??= 0;
-
-    const enh = itemData.armor.enh || 0;
-    itemData.armor.total = (itemData.armor.value || 0) + enh;
-
-    // Feed info back to actor
-    if (itemData.equipped !== false) {
-      this.applyEquippedEffects();
-    }
-  }
-
-  /**
-   * Apply effects of equipping this item.
-   */
-  applyEquippedEffects() {
-    const itemData = this.system;
-
-    if (!this.isActive) return;
-
-    const actor = this.actor;
-    // Guard against weirdness with unlinked data (data is undefined at this state), and also basic test for if this item has actor.
-    if (!actor?.system || !actor?.equipment) return;
-
-    switch (this.subType) {
-      case "shield": {
-        const shieldTypes = pf1.config.shieldTypes;
-        const subtype = itemData.equipmentSubtype;
-        let shieldType = actor.equipment.shield.type;
-        if (subtype === "other" && shieldType < shieldTypes.other) shieldType = shieldTypes.other;
-        else if (subtype === "lightShield" && shieldType < shieldTypes.light) shieldType = shieldTypes.light;
-        else if (subtype === "heavyShield" && shieldType < shieldTypes.heavy) shieldType = shieldTypes.heavy;
-        else if (subtype === "towerShield" && shieldType < shieldTypes.tower) shieldType = shieldTypes.tower;
-        if (actor.equipment.shield.type !== shieldType) {
-          actor.equipment.shield.type = shieldType;
-          actor.equipment.shield.id = this.id;
-        }
-        break;
-      }
-      case "armor": {
-        const armorTypes = pf1.config.armorTypes;
-        const subtype = itemData.equipmentSubtype;
-        let armorType = actor.equipment.armor.type;
-        if (subtype === "lightArmor" && armorType < armorTypes.light) armorType = armorTypes.light;
-        else if (subtype === "mediumArmor" && armorType < armorTypes.medium) armorType = armorTypes.medium;
-        else if (subtype === "heavyArmor" && armorType < armorTypes.heavy) armorType = armorTypes.heavy;
-        if (armorType !== actor.equipment.armor.type) {
-          actor.equipment.armor.type = armorType;
-          actor.equipment.armor.id = this.id;
-        }
-        break;
-      }
-    }
-  }
-
   /**
    * Does the equipment subtype use slots.
    *
+   * @deprecated
    * @type {boolean}
    */
   get hasSlots() {
-    return pf1.config.slottedEquipmentTypes.has(this.subType);
-  }
-
-  /**
-   * @inheritDoc
-   *
-   * @remarks Supports both weapon and armor proficiencies.
-   */
-  getProficiency(weapon = true) {
-    if (weapon) return this.isProficient;
-
-    const subType = this.subType;
-    if (!this.system.isArmor) throw new Error(`"${subType}" does not support proficiency`);
-
-    const actor = this.actor;
-    if (!actor) return true; // No actor, so always proficient
-
-    return actor.hasArmorProficiency(this);
+    foundry.utils.logCompatibilityWarning(
+      "ItemEquipmentPF#hasSlots is deprecated in favor of EquipmentModel#hasSlots",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.hasSlots;
   }
 
   /**
    * Retrieve armor proficiency type required by this item.
    *
+   * @deprecated
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.
    *
@@ -338,75 +208,13 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
    * @since PF1 v10
    */
   get baseArmorProficiency() {
-    const subType = this.subType;
-    if (!this.system.isArmor) throw new Error(`"${subType}" does not support proficiency`);
-
-    // Item type to proficiency maps
-    const proficiencyMaps = {
-      armor: {
-        lightArmor: "lgt",
-        mediumArmor: "med",
-        heavyArmor: "hvy",
-      },
-      shield: {
-        other: "shl", // buckler
-        lightShield: "shl",
-        heavyShield: "shl",
-        towerShield: "twr",
-      },
-    };
-
-    return proficiencyMaps[subType][this.system.equipmentSubtype] ?? null;
-  }
-
-  /**
-   * @see {@link https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor}
-   *
-   * @inheritdoc
-   * @remarks - Only armor and shields get anything besides 1.
-   * @since PF1 v10
-   */
-  getWeightMultiplier() {
-    if (!this.system.isArmor) return 1;
-
-    return this._getArmorWeightMultiplier();
-  }
-
-  /**
-   * @see {@link https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor}
-   *
-   * @inheritdoc
-   * @remarks - Only armor and shields get anything besides 1.
-   * @since PF1 vNEXT
-   */
-  getCostMultiplier() {
-    if (!this.system.isArmor) return 1;
-
-    return this._getArmorCostMultiplier();
-  }
-
-  /**
-   * @inheritDoc
-   */
-  get isProficient() {
-    if (this.system.proficient) return true;
-    return this.actor?.hasWeaponProficiency?.(this) ?? true;
-  }
-
-  /**
-   * @inheritDoc
-   */
-  get effectiveCl() {
-    if (!this.system.isArmor) return super.effectiveCl;
-
-    return this.system.cl ?? (this.system.armor?.enh || 0) * 3;
-  }
-
-  /**
-   * @inheritDoc
-   */
-  get defaultSchool() {
-    if (this.system.isArmor) return "abj";
-    return "trs";
+    foundry.utils.logCompatibilityWarning(
+      "ItemEquipmentPF#baseArmorProficiency is deprecated in favor of EquipmentModel#baseArmorProficiency",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.baseArmorProficiency;
   }
 }

@@ -26,6 +26,7 @@ export class ItemBasePF extends Item {
    *
    * @override
    * @param {object} data - Initial item data
+   * @param {object} createOptions - Initial item data
    * @param {object} [context] - Additional options.
    * @param {Actor|null} [context.parent=null] - Parent parameter passed to Item.create() options
    * @param {string|null} [context.pack=null] - Pack ID parameter passed to Item.create() options
@@ -95,7 +96,7 @@ export class ItemBasePF extends Item {
    * @param {Document|null} [context.parent] - Parent document
    * @param {string|null} [context.pack] - Pack this would be within
    * @returns {string}
-   * Synced with Foundry v12.331
+   * Synced with Foundry v13.351
    */
   static defaultName({ type, subType, parent, pack } = {}) {
     const documentName = this.metadata.name;
@@ -108,11 +109,11 @@ export class ItemBasePF extends Item {
     let baseNameKey = this.metadata.label;
     if (type && this.hasTypeData) {
       let typeNameKey;
-      if (subType && CONFIG.Item.documentClasses[type]?.system?.subtypeName) {
-        const key = `PF1.Subtypes.Item.${type}.${subType}.Single`;
-        if (game.i18n.has(key)) typeNameKey = key;
-      }
-      typeNameKey ||= CONFIG[documentName].typeLabels?.[type];
+      // Let datamodel determine default name for itself
+      const name = CONFIG.Item.dataModels[type]?.defaultName?.({ subType });
+      if (name?.length && game.i18n.has(name)) typeNameKey = name;
+      // Fall back to basic type names
+      typeNameKey ||= CONFIG.Item.typeLabels?.[type];
       if (typeNameKey && game.i18n.has(typeNameKey)) baseNameKey = typeNameKey;
     }
     const baseName = game.i18n.localize(baseNameKey);
@@ -171,7 +172,7 @@ export class ItemBasePF extends Item {
           // Adjust associations if any exist
           const level = item.system.level ?? 0;
           if (level > 0) {
-            const p = item._onLevelChange(0, level, { event: "create" });
+            const p = item.system._onLevelChange(0, level, { event: "create" });
             promises.push(p);
           }
           break;
@@ -194,6 +195,11 @@ export class ItemBasePF extends Item {
               speedUpdates.fly.maneuverability = item.system.speeds.flyManeuverability || "average";
             }
             const p = actor.update({ "system.attributes.speed": speedUpdates });
+            promises.push(p);
+          }
+          // Change actor size if the old size is same as old race size.
+          if (operation._pf1SizeChanged) {
+            const p = actor.update({ "system.traits.size": item.system.size });
             promises.push(p);
           }
           break;
@@ -250,7 +256,7 @@ export class ItemBasePF extends Item {
           const oldLevel = operation.pf1?.item?.[item.id]?.oldLevel ?? 0;
           const newLevel = changed.system?.level ?? 0;
           if (newLevel !== oldLevel) {
-            const p = item._onLevelChange(oldLevel, newLevel, { event: "update" });
+            const p = item.system._onLevelChange(oldLevel, newLevel, { event: "update" });
             promises.push(p);
           }
           break;
@@ -301,7 +307,7 @@ export class ItemBasePF extends Item {
           // Adjust associations if any exist
           const prevLevel = item.system.level ?? 0;
           if (prevLevel > 0) {
-            const p = item._onLevelChange(prevLevel, 0, { event: "delete" });
+            const p = item.system._onLevelChange(prevLevel, 0, { event: "delete" });
             promises.push(p);
           }
 
@@ -479,12 +485,12 @@ export class ItemBasePF extends Item {
   /**
    * Item name
    *
-   * @param {boolean} [forcePlayerPerspective=false] - If true, return value players see.
+   * @param {boolean} [asPlayer=false] - If true, return value players see.
    * @returns {string} - Item name
    */
-  // eslint-disable-next-line no-unused-vars
-  getName(forcePlayerPerspective = false) {
-    return this.name;
+
+  getName(asPlayer = false) {
+    return this.system.getName?.(asPlayer) ?? this.name;
   }
 
   /**
@@ -494,12 +500,13 @@ export class ItemBasePF extends Item {
    * and is not representative if the item can be set active or not via {@link setActive}.
    *
    * @see {@link activeState}
-   *
-   * @abstract
+   * @see {@link pf1.models.item.BaseItemModel.isActive}
+   * @remarks
+   * - This queries `this.system.isActive` for the actual state.
    * @type {boolean}
    */
   get isActive() {
-    return true;
+    return this.system.isActive ?? true;
   }
 
   /**
@@ -507,33 +514,39 @@ export class ItemBasePF extends Item {
    *
    * {@link isActive} can return variable state independent of the toggle that {@link setActive} controls, this returns .
    *
-   * @abstract
+   * @see {@link pf1.models.item.BaseItemModel.activeState}
+   * @remarks
+   * - This queries `this.system.activeState` for the actual state.
+   *
    * @type {boolean}
    */
   get activeState() {
-    return this.isActive;
+    return this.system.activeState ?? this.system.isActive;
   }
 
   /**
    * Set item's active state.
    *
-   * @abstract
+   * @see {@link pf1.models.item.BaseItemModel.setActive()}
    * @param {boolean} active - Active state
    * @param {object} [context] - Optional update context
    * @returns {Promise<this>} - Update promise if item type supports the operation.
    * @throws {Error} - If item does not support the operation.
    */
-  // eslint-disable-next-line no-unused-vars
+
   async setActive(active, context) {
-    throw new Error(`Item type ${this.type} does not support ItemBasePF#setActive`);
+    if (typeof this.system.setActive === "function") return this.system.setActive(active, context);
+
+    throw new Error(`Item type "${this.type}" does not support setActive()`);
   }
 
-  prepareDependentData() {
-    if (this.actions) {
-      for (const action of this.actions) {
-        action.prepareDependentData();
-      }
-    }
+  /**
+   * Prepare data dependent on other items
+   *
+   * @param {boolean} final
+   */
+  _prepareDependentData(final = false) {
+    this.system.prepareDependentData?.(final);
   }
 
   getRollData(options) {
@@ -543,11 +556,10 @@ export class ItemBasePF extends Item {
   /**
    * Is this item usable at base level, disregarding per-action details.
    *
-   * @abstract
    * @type {boolean}
    */
   get canUse() {
-    return this.isActive;
+    return this.system.canUse ?? this.system.isActive;
   }
 
   /**

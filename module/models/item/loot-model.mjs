@@ -4,6 +4,12 @@ import { PhysicalItemModel } from "./physical-item-model.mjs";
  * Datamodel for `loot` items
  */
 export class LootModel extends PhysicalItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "loot",
+    label: "CONFIG.Item.typeLabels.loot",
+  });
+
   static defineSchema() {
     const schema = {
       ...super.defineSchema({ subType: "misc" }),
@@ -15,7 +21,6 @@ export class LootModel extends PhysicalItemModel {
 
   static migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
-
     if (source.system.subType === "ammo") {
       foundry.utils.setProperty(source, "flags.pf1.pendingMigration", {
         subType: source.system.extraType,
@@ -23,6 +28,11 @@ export class LootModel extends PhysicalItemModel {
         recoverChance: source.system.recoverChance,
       });
     }
+  }
+
+  static defaultName({ subType } = {}) {
+    if (subType) return `PF1.Subtypes.Item.loot.${subType}.Single`;
+    return null;
   }
 
   /** @inheritDoc */
@@ -49,5 +59,26 @@ export class LootModel extends PhysicalItemModel {
     super.prepareBaseData();
 
     this.subType ||= "misc";
+  }
+
+  // SYSTEM GETTER OVERRIDES
+
+  /** @inheritDoc */
+  get isActive() {
+    const hp = this.hp.value;
+    if (hp <= 0) return false; // Destroyed
+    if (this.quantity <= 0) return false;
+    if (pf1.config.unequippableLoot.has(this.subType)) return true;
+    return this.equipped ?? false;
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getValue(options) {
+    // Modify sell value
+    if (pf1.config.fullValueGoods.has(this.subType)) delete options.ratio;
+
+    return super.getValue(options);
   }
 }

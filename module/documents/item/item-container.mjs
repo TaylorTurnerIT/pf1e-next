@@ -6,6 +6,8 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * Container item
  *
  * Bags, backpacks, chests, etc.
+ *
+ * @deprecated
  */
 export class ItemContainerPF extends ItemPhysicalPF {
   /** @override */
@@ -14,218 +16,6 @@ export class ItemContainerPF extends ItemPhysicalPF {
     hasIdentifier: true,
     hasActions: false,
   });
-
-  _configure(options) {
-    super._configure(options);
-
-    Object.defineProperties(this, {
-      items: {
-        value: new Collection(),
-        writable: false,
-        enumerable: false,
-      },
-    });
-  }
-
-  /**
-   * @internal
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {User} user - Triggering user
-   */
-  async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
-    if (!changed.system) return;
-    if (context.recursive === false || context.diff === false) return;
-
-    // Ensure contained item updates adhere to reason
-    const items = changed.system.items;
-    if (items) {
-      for (const [itemId, itemData] of Object.entries(items)) {
-        await this._containedItemUpdate(itemId, itemData, items, context);
-      }
-    }
-
-    if (changed.system.quantity !== undefined) {
-      changed.system.quantity = Math.clamp(changed.system.quantity, 0, 1);
-    }
-  }
-
-  /**
-   * Handle contained item CRUD
-   *
-   * @internal
-   * @param {string} itemId - Item ID
-   * @param {object|null} itemData - Item's update data
-   * @param {object} items - Parent's items update object
-   * @param {object} context - Context
-   */
-  async _containedItemUpdate(itemId, itemData, items, context) {
-    // Deletion
-    if (itemId.startsWith("-=")) {
-      /** @type {ItemPF} */
-      const oldItem = this.items.get(itemId.replace(/^-=/, ""));
-
-      if (oldItem) {
-        await oldItem._preDelete(context, game.user);
-        // TODO: Run pre-delete on everything contained by this
-      }
-      return;
-    }
-
-    /** @type {ItemPF} */
-    const oldItem = this.items.get(itemId);
-
-    let diff;
-    // Existing contained item
-    if (oldItem) {
-      await oldItem._preUpdate(itemData, context, game.user);
-      diff = oldItem.updateSource(itemData, { dryRun: true, fallback: false });
-      // Remove lingering .data if present, the above line prunes this out if done externally
-      if ("data" in this.system.items[itemId]) diff["-=data"] = null;
-    }
-    // New contained item
-    else {
-      /** @type {ItemPF} */
-      const temp = new Item.implementation(itemData);
-      await temp._preCreate(itemData, context, game.user);
-      diff = temp.toObject();
-    }
-
-    items[itemId] = diff;
-  }
-
-  /**
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onUpdate(changed, context, userId) {
-    // Call various document workflows for changed items
-    const items = changed.system?.items;
-    if (items) {
-      for (const [itemId, itemData] of Object.entries(items)) {
-        const item = this.items.get(itemId);
-        try {
-          if (itemId.startsWith("-=")) {
-            // TODO: Item reference is no longer available for _onDelete workflow
-            // item._onDelete(options, userId);
-          } else if (itemData._id) {
-            item._onCreate(itemData, context, userId);
-          } else {
-            item._onUpdate(itemData, context, userId);
-          }
-        } catch (err) {
-          console.error(err, { parent: this, itemId, item });
-        }
-
-        // TODO: createDocument, deleteDocument, updateDocument hooks
-      }
-    }
-
-    super._onUpdate(changed, context, userId);
-  }
-
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    // Set base weight to weight of coins, which can be calculated without knowing contained items
-    const weightReduction = (100 - (this.system.weight?.reduction?.percent ?? 0)) / 100;
-    this.system.weight.currency = this._calculateCoinWeight() * weightReduction;
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    this._prepareInventory();
-
-    super.prepareDerivedData();
-  }
-
-  /**
-   * Prepare dependent data for contained items.
-   *
-   * @inheritDoc
-   */
-  _prepareDependentData(final = false) {
-    // Update dependant data and resources
-    for (const item of this.items) {
-      item._prepareDependentData(final);
-    }
-
-    super._prepareDependentData(final);
-  }
-
-  /**
-   * Prepare .items collection for contained items.
-   *
-   * @private
-   */
-  _prepareInventory() {
-    const items = this.items;
-
-    const excess = new Set(items.keys());
-
-    for (const [itemId, itemData] of Object.entries(this._source.system.items ?? {})) {
-      try {
-        let item = items.get(itemId);
-
-        if (item) {
-          item.updateSource(new Item.implementation(itemData, { strict: false }).toObject(), { recursive: false });
-        } else {
-          // Guard against corrupt data
-          itemData.name ||= "INVALID";
-          itemData._id ||= itemId;
-          itemData.type ||= "loot";
-
-          // Create false item
-          item = new Item.implementation(itemData, { parent: this.actor, strict: false });
-          item.parentItem = this;
-          items.set(itemId, item);
-        }
-        excess.delete(itemId);
-      } catch (err) {
-        console.error("Error preparing contained item:", { id: itemId, data: itemData }, this);
-        throw err;
-      }
-    }
-
-    // Remove no longer valid items
-    for (const id of excess) items.delete(id);
-    excess.clear();
-  }
-
-  /** @inheritDoc */
-  prepareWeight() {
-    this.system.weight ??= {};
-    /** @type {WeightData} */
-    const weight = this.system.weight;
-    weight.total = 0; // Reset
-
-    // Percentile weight reduction
-    const weightMult = (100 - (weight.reduction?.percent || 0)) / 100;
-
-    const currencyWeight = this._calculateCoinWeight();
-    weight.currency = currencyWeight * weightMult;
-
-    // Total unreduced weight of contents
-    weight.contents = this.items.reduce((total, item) => total + item.system.weight.total, 0);
-    weight.contents += currencyWeight;
-
-    const reductionFlat = weight.reduction?.value ?? 0;
-    weight.total += Math.max(0, weight.contents * weightMult - reductionFlat);
-
-    // Apply quantity
-    weight.total *= this.system.quantity || 0;
-
-    weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
-    weight.converted.contents = pf1.utils.convertWeight(weight.contents);
-    weight.converted.currency = pf1.utils.convertWeight(weight.currency);
-
-    super.prepareWeight(false);
-  }
 
   /**
    * @protected
@@ -360,34 +150,37 @@ export class ItemContainerPF extends ItemPhysicalPF {
   }
 
   /**
-   * Returns the currency this item contains
-   *
+   * @deprecated Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead.
    * @param {object} [options] - Additional options affecting how the value is returned
    * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
    * @returns {number} The total amount of currency this item contains, in gold pieces
    */
   getTotalCurrency({ inLowestDenomination = false } = {}) {
-    const cc = pf1.config.currency;
-
-    let total = 0;
-    for (let [unit, value] of Object.entries(this.system.currency || {})) {
-      value = Math.max(0, value || 0);
-      if (value == 0) continue;
-      total += value * (cc.rate[unit] || 1);
-    }
-
-    return inLowestDenomination ? total : total / cc.standardRate;
+    foundry.utils.logCompatibilityWarning(
+      "ItemContainerPF#getTotalCurrency() is deprecated in favor of ContainerModel#getTotalCurrency()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.getTotalCurrency({ inLowestDenomination });
   }
 
   /**
    * Converts currencies to the given currency type
    *
+   * @deprecated
    * @param {CoinType} type - Converts as much currency as possible to this type.
    * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive] - Was this from user interaction?
    * @returns {Promise<this>} The updated item
    */
   convertCurrency(type = "pp", options = {}) {
+    foundry.utils.logCompatibilityWarning("ItemContainerPF#convertCurrency() is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     const cp = this.getTotalCurrency({ inLowestDenomination: true });
 
     const currency = pf1.utils.currency.convert(cp, type, { pad: true });
@@ -396,32 +189,18 @@ export class ItemContainerPF extends ItemPhysicalPF {
   }
 
   /**
-   * @returns {number} Weight of coins on the item.
-   * @private
+   * @deprecated Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead.
    */
   _calculateCoinWeight() {
-    const divisor = game.settings.get("pf1", "coinWeight");
-    if (!divisor) return 0;
-    return Object.values(this.system.currency || {}).reduce((total, coins) => total + (coins || 0), 0) / divisor;
-  }
+    foundry.utils.logCompatibilityWarning(
+      "ItemContainerPF#_calculateCoinWeight() is deprecated in favor of ContainerModel#getCoinWeight()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
 
-  /** @inheritDoc */
-  getValue({ recursive = false, inLowestDenomination = false, ...options } = {}) {
-    if (options.single) recursive = false;
-    const fullOptions = { recursive, inLowestDenomination, ...options };
-    let result = super.getValue(fullOptions);
-
-    if (!recursive) return result;
-
-    // Add item's contained currencies at full value
-    result += this.getTotalCurrency({ inLowestDenomination });
-
-    // Add item's content items' values
-    for (const item of this.items) {
-      result += item.getValue(fullOptions);
-    }
-
-    return result;
+    return this.system.getCoinWeight();
   }
 
   /** @inheritDoc */
@@ -447,20 +226,5 @@ export class ItemContainerPF extends ItemPhysicalPF {
     commonProps.push({ text: coins });
 
     return result;
-  }
-
-  /**
-   * @remarks This item type can not be recharged.
-   * @override
-   */
-  recharge() {
-    return;
-  }
-
-  /** @inheritDoc */
-  adjustContained() {
-    super.adjustContained();
-
-    this.system.carried = true;
   }
 }

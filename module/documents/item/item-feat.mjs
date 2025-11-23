@@ -5,42 +5,12 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * Feature item
  *
  * Class features, feats, traits, templates, racial traits, etc.
+ *
+ * @deprecated
  */
 export class ItemFeatPF extends ItemPF {
   /** @inheritDoc */
   static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /**
-   * @internal
-   * @override
-   * @param {object} context - Context
-   * @param {User} userId - Triggering user ID
-   */
-  _onDelete(context, userId) {
-    super._onDelete(context, userId);
-
-    if (game.users.get(userId)?.isSelf) {
-      if (this.isActive) {
-        this.executeScriptCalls("toggle", { state: false });
-      }
-    }
-  }
-
-  /** @inheritDoc */
-  _activeStateChange(changed) {
-    const active = changed.system?.disabled;
-    if (active !== undefined) return !active;
-  }
-
-  /** @inheritDoc */
-  async setActive(active, context) {
-    return this.update({ "system.disabled": !active }, context);
-  }
-
-  /** @inheritDoc */
-  get isActive() {
-    return this.system.disabled !== true;
-  }
 
   /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
@@ -136,12 +106,6 @@ export class ItemFeatPF extends ItemPF {
     context.system = this.system;
 
     return context;
-  }
-
-  /** @inheritDoc */
-  _addTypeRollData(result) {
-    // Add fake CL based on associated class level or HD
-    result.cl = result.class?.level || result.attributes?.hd?.total;
   }
 
   /** @inheritDoc */

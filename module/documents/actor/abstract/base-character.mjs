@@ -329,13 +329,13 @@ export class BaseCharacterPF extends ActorPF {
     const classes = this.itemTypes.class;
 
     const levels = { hd: 0, mythic: 0, level: 0 };
-    for (const o of classes) {
-      o.reset(); // HACK: Out of order preparation for later.
-      levels.hd += o.hitDice;
-      if (!pf1.config.xpUnboundClasses.has(o.subType)) {
-        levels.level += o.system.level ?? 0;
+    for (const cls of classes) {
+      cls.reset(); // HACK: Out of order preparation for later.
+      levels.hd += cls.system.hitDice;
+      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
+        levels.level += cls.system.level;
       }
-      levels.mythic += o.mythicTier;
+      levels.mythic += cls.system.mythicTier;
     }
 
     this.system.details ??= {};
@@ -872,7 +872,7 @@ export class BaseCharacterPF extends ActorPF {
       const enhAC = item.system.armor?.enh || 0;
       if (!(normalAC + enhAC)) continue;
 
-      const isBroken = item.isBroken;
+      const isBroken = item.system.isBroken;
       let armorTarget = "aac";
       if (item.system.subType === "shield") armorTarget = "sac";
       // Push base armor
@@ -1170,7 +1170,7 @@ export class BaseCharacterPF extends ActorPF {
         let dieHealth = 1 + (hpPerHD - 1) * rate;
         if (!continuous) dieHealth = round(dieHealth);
 
-        const hitDice = source.hitDice;
+        const hitDice = source.system.hitDice;
 
         let maxedHD = 0;
         if (maximized) {

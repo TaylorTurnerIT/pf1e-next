@@ -699,10 +699,10 @@ export class ActorPF extends ActorBasePF {
         else prepared = spell.system.preparation?.max || 0;
         if (!prepared) continue;
 
-        const slotCost = spell.slotCost;
+        const slotCost = spell.system.slotCost;
         const slots = slotCost * prepared;
 
-        if (spell.isDomain) {
+        if (spell.system.domain) {
           lvlSlots.domain -= slots;
         } else {
           lvlSlots.used += slots;
@@ -770,7 +770,7 @@ export class ActorPF extends ActorBasePF {
           if (atWill) continue;
           if (preparation?.value <= 0) continue;
 
-          const slotCost = spell.slotCost;
+          const slotCost = spell.system.slotCost;
           if (domain && domainRemaining > 0) domainRemaining -= slotCost;
           else lvlSlots.used += slotCost;
         }
@@ -822,8 +822,8 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Spell points
-    const useSpellPoints = book.spellPoints.useSystem === true;
-    if (useSpellPoints) {
+    const usesSpellPoints = book.spellPoints.useSystem === true;
+    if (usesSpellPoints) {
       const formula = book.spellPoints.maxFormula || "0";
       rollData.ablMod = spellSlotAbilityMod;
 
@@ -861,7 +861,7 @@ export class ActorPF extends ActorBasePF {
 
     // Spread out spells to books
     for (const spell of allSpells) {
-      const bookKey = spell.system.spellbook;
+      const bookKey = spell.system._source.spellbook;
       if (!bookKeys.has(bookKey)) {
         console.error("Spell has invalid book", spell);
         continue;
@@ -1322,7 +1322,7 @@ export class ActorPF extends ActorBasePF {
       itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
 
       if (itemACP) {
-        if (item.isBroken) {
+        if (item.system.isBroken) {
           broken[eqType].value = itemACP;
           broken[eqType].item = item;
 
@@ -1359,7 +1359,7 @@ export class ActorPF extends ActorBasePF {
 
       if (itemACP > acp[eqType]) acp[eqType] = itemACP;
       try {
-        if (!item.getProficiency(false)) attackACPPenalty += itemACP;
+        if (!item.system.getProficiency(false)) attackACPPenalty += itemACP;
       } catch {
         /* item does not support proficiency */
       }
@@ -3904,7 +3904,7 @@ export class ActorPF extends ActorBasePF {
    */
   getQuickActions() {
     return this.items
-      .filter((o) => o.isActive && o.system.showInQuickbar === true && o.showUnidentifiedData !== true)
+      .filter((o) => o.isActive && o.system.showInQuickbar === true && o.system.showIdentified !== false)
       .sort((a, b) => a.sort - b.sort)
       .map((item) => {
         const qi = {

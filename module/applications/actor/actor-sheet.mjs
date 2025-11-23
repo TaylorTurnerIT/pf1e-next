@@ -615,18 +615,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const result = pf1.utils.deepClone(item.system);
     result.document = item;
+    result.system = item.system;
     result.type = type;
     result.id = item.id;
     result.img = item.img;
-    result.isActive = item.isActive;
+    result.isActive = item.system.isActive;
     result.isPhysical = item.isPhysical ?? false;
-    result.isPhysicalLike = item.isQuasiPhysical ?? false;
-    result.isSingleUse = item.isSingleUse;
-    result.isCharged = item.isCharged;
+    result.isPhysicalLike = item.system.isQuasiPhysical ?? false;
+    result.isSingleUse = item.system.isSingleUse;
+    result.isCharged = item.system.isCharged;
     if (result.isCharged) {
       result.hasResource = result.isCharged && !result.isSingleUse;
-      result.charges = item.charges;
-      result.maxCharges = item.maxCharges;
+      result.charges = item.system.charges;
+      result.maxCharges = item.system.maxCharges;
       result.noMaxCharges = !Number.isFinite(result.maxCharges);
       result.hasUses = result.maxCharges > 0;
     }
@@ -677,7 +678,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     result.sort = item.sort;
-    result.showUnidentifiedData = item.showUnidentifiedData;
+    result.showUnidentifiedData = item.system.showIdentified !== true;
     result.name = item.name; // Copy name over from item to handle identified state correctly
 
     result.isEmpty = false;
@@ -690,7 +691,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Some non-physical items simulate broken state
-    result.isBroken = item.isBroken ?? false;
+    result.isBroken = item.system.isBroken ?? false;
 
     result.uncharged = false;
     if (result.isActive && result.isCharged && !result.isSingleUse) {
@@ -704,9 +705,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     if (result.isPhysical) {
       // Do not count unequipped physical items as disabled
-      if (item.system.equipped === false) result.disabled = false;
-      // Do not count unimplanted implants as disabled
-      else if (item.system.implanted === false) result.disabled = false;
+      if (item.system.activeState === false) result.disabled = false;
     }
 
     const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
@@ -1038,7 +1037,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       // Mindless get nothing else
       if (isMindless) continue;
 
-      const hd = cls.hitDice;
+      const hd = cls.system.hitDice;
       if (hd === 0) continue;
 
       const perLevel = cls.system.skillsPerLevel || 0;
@@ -2479,7 +2478,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           // Mindless get nothing else
           if (isMindless) continue;
 
-          const hd = cls.hitDice;
+          const hd = cls.system.hitDice;
           if (hd === 0) continue;
 
           // Background skills
@@ -3868,7 +3867,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
       // Alter unidentified name if it exists
       const unidentified = itemData.system.unidentified;
-      if (unidentified?.name && CONFIG.Item.documentClasses[itemData.type]?.isPhysical) {
+      const isPhysical = foundry.utils.isSubclass(
+        CONFIG.Item.dataModels[itemData.type],
+        pf1.models.item.PhysicalItemModel
+      );
+      if (unidentified?.name && isPhysical) {
         const unidentNames = new Set(relatedItems.map((i) => i.getName(true))); // Player visible names instead of unidentified names
         unidentified.name = searchUnusedName(unidentified.name, unidentNames);
       }
@@ -4289,8 +4292,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Partition items by category
+    /** @type {pf1.documents.item.ItemPhysicalPF[]} */
     const items = [],
+      /** @type {pf1.documents.item.ItemSpellPF[]} */
       spells = [],
+      /** @type {ItemPF[]} */
       other = [];
     for (const item of context.items) {
       if (item.type === "spell") spells.push(item);
@@ -4315,7 +4321,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
       hasSpellbooks = true;
       const book = spellbookSections[bookId];
-      const spellbookSpells = spells.filter((obj) => obj.spellbook === bookId);
+      const spellbookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
       // Level sections
       book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
       book.rollData = context.rollData.spells[bookId];
@@ -4850,7 +4856,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @param {ItemPF} item - Temporary item document before creation
    */
   _adjustNewItem(item, data) {
-    item.constructor._adjustNewItem?.(item, data, true);
+    item.system.constructor._adjustNewItem?.(item, data, true);
   }
 
   /**
@@ -5041,7 +5047,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const items = this.actor.items.filter((item) => item.isPhysical && item.system.price != null);
 
     const total = items.reduce((cur, i) => {
-      return cur + i.getValue({ recursive, sellValue: 1, inLowestDenomination: true });
+      return cur + i.system.getValue({ recursive, sellValue: 1, inLowestDenomination: true });
     }, 0);
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;

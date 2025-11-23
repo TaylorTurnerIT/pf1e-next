@@ -1,6 +1,12 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class PhysicalItemModel extends ActionItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    isPhysical: true,
+    activeState: "equipped",
+  });
+
   static defineSchema(initialData) {
     const fields = foundry.data.fields;
 
@@ -18,7 +24,7 @@ export class PhysicalItemModel extends ActionItemModel {
       broken: new fields.BooleanField({ ...optional }),
       hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
       //  Physical qualities
-      quantity: new fields.NumberField({ integer: true, min: 0, initial: undefined, required: false }),
+      quantity: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: undefined, required: false }),
       weight: new fields.SchemaField(
         {
           value: new fields.NumberField({ min: 0 }, { ...optional }),
@@ -56,6 +62,169 @@ export class PhysicalItemModel extends ActionItemModel {
     schema.description.fields.unidentified = new fields.HTMLField({ ...optional });
 
     return schema;
+  }
+
+  async _preCreate(data, context, user) {
+    await super._preCreate(data, context, user);
+
+    const extraData = {};
+
+    const actor = this.parent.actor;
+
+    // Items for NPCs should be unidentified by default if unknown
+    if (
+      data.system?.identified === undefined &&
+      actor && // Has actor, ignore otherwise
+      actor.type !== "character" && // Any NPCs
+      !actor.hasPlayerOwner // Player owned actors ignore this
+    ) {
+      extraData.identified = false;
+    }
+
+    // No HP defined, old or new
+    if (data.system?.hp?.base === undefined && data.system?.hp?.max === undefined) {
+      extraData["hp.base"] = 10;
+    }
+
+    if (!foundry.utils.isEmpty(extraData)) {
+      this.updateSource(extraData);
+    }
+  }
+
+  /**
+   * @override
+   * @param {object} data - Creation data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
+   */
+  _onCreate(data, context, userId) {
+    super._onCreate(data, context, userId);
+
+    // Simulate equipping items    {
+    if (this.equipped === true) {
+      this.parent.executeScriptCalls("equip", { equipped: true });
+    }
+
+    // Quantity change
+    const quantity = this.quantity || 0;
+    if (quantity > 0) {
+      this.parent.executeScriptCalls("changeQuantity", { quantity: { previous: 0, new: quantity } });
+    }
+  }
+
+  /**
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    // Call 'equip' script calls
+    const equipped = changed.system?.equipped;
+    if (equipped != null) {
+      this.parent.executeScriptCalls("equip", { equipped });
+    }
+
+    const oldQuantity = context.pf1?.memorized?.[this.parent.id]?.quantity;
+    if (oldQuantity !== undefined && oldQuantity !== this.quantity) {
+      const quantity = {
+        previous: oldQuantity,
+        new: this.quantity,
+      };
+
+      this.parent.executeScriptCalls("changeQuantity", { quantity });
+    }
+  }
+
+  /**
+   * @internal
+   * @override
+   * @param {object} context - Context
+   * @param {string} userId - Triggering user ID
+   */
+  _onDelete(context, userId) {
+    super._onDelete(context, userId);
+
+    if (game.users.get(userId)?.isSelf) {
+      if (this.equipped === true) {
+        this.parent.executeScriptCalls("equip", { equipped: false });
+      }
+
+      if (this.quantity > 0) {
+        this.parent.executeScriptCalls("changeQuantity", { quantity: { previous: this.quantity, new: 0 } });
+      }
+    }
+  }
+
+  /** @inheritDoc */
+  _activeStateChange(changed) {
+    return changed.system?.equipped;
+  }
+
+  /**
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return;
+
+    if (changed.system.quantity) {
+      if (changed.system.quantity !== this.quantity) {
+        foundry.utils.setProperty(context, `pf1.memorized.${this.parent.id}.quantity`, this.quantity);
+      }
+    }
+
+    // Convert .hp.value into .hp.offset
+    const hp = changed.system?.hp;
+    if (hp?.value !== undefined) {
+      let max = this._source.hp?.max ?? 0;
+      const oldBase = this._source.hp?.base;
+      if (hp.base !== undefined && hp.base !== oldBase) {
+        max += hp.base - oldBase;
+      }
+      hp.offset ??= hp.value - max;
+      delete hp.value;
+    }
+
+    await this._resetChargesOnQuantityUpdate(changed);
+  }
+
+  /**
+   * Reset charges when quantity is changed to simulate a stack.
+   *
+   * - If charges are 0
+   * - ... and quantity is reduced, reset to max
+   *
+   * @param {object} changed - Changed data
+   */
+  async _resetChargesOnQuantityUpdate(changed) {
+    // Don't care if charges are linked
+    if (this.parent.links.charges) return;
+
+    // Only if quantity changed
+    const newQuantity = changed.system.quantity;
+    if (newQuantity === undefined) return;
+    // Don't touch if quantity is increased or remains the same
+    if ((newQuantity || 0) >= (this.quantity || 0)) return;
+
+    // Avoid overwriting value if the update is modifying it.
+    if (changed.system.uses?.value !== undefined) return;
+
+    const oldUses = this.uses;
+    if (oldUses.per && oldUses.value === 0 && oldUses.max > 0) {
+      const update = await this.recharge({ period: "any", commit: false });
+      if (update) {
+        changed.system.uses ??= {};
+        changed.system.uses.value = update.system.uses.value;
+      }
+    }
   }
 
   /** @override */
@@ -116,43 +285,6 @@ export class PhysicalItemModel extends ActionItemModel {
     return source;
   }
 
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.quantity ??= 1; // TODO: Set actual initial value to 1
-
-    this.size ??= "med";
-    this.resizing ??= false;
-
-    this.timeworn ??= false;
-    this.artifact ??= false;
-    this.cursed ??= false;
-    this.identified ??= true;
-
-    this.equipped ??= true;
-    this.carried ??= true;
-
-    this.unidentified ??= {};
-
-    this.cl ??= null;
-    this.aura ??= {};
-    this.aura.custom ??= false;
-
-    this.weight ??= {};
-    this.weight.value ??= 0;
-
-    this.hp ??= {};
-    this.hp.base ??= 0;
-    this.hp.max ??= this.hp.base;
-    this.hp.value ??= this.hp.max;
-
-    this.description.unidentified ??= "";
-
-    this.broken ??= false;
-    this.hardness ??= 0;
-  }
-
   /** @inheritDoc */
   static pruneData(source) {
     if (source.quantity === 1) delete source.quantity;
@@ -202,5 +334,391 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     super.pruneData(source);
+  }
+
+  // DATA PREPARATION
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    // Set visible name
+    if (!this.showIdentified) {
+      this.parent.name = this.unidentified?.name || this.parent._source.name;
+    }
+
+    this.quantity ??= 1; // TODO: Set actual initial value to 1
+
+    this.size ??= "med";
+    this.resizing ??= false;
+
+    this.timeworn ??= false;
+    this.artifact ??= false;
+    this.cursed ??= false;
+    this.identified ??= true;
+
+    this.equipped ??= true;
+    this.carried ??= true;
+
+    this.unidentified ??= {};
+
+    this.cl ??= null;
+    this.aura ??= {};
+    this.aura.custom ??= false;
+
+    this.weight ??= {};
+    this.weight.value ??= 0;
+    this.weight.total ??= 0;
+    this.weight.converted ??= {};
+    this.weight.converted.value ??= 0;
+    this.weight.converted.one ??= 0;
+    this.weight.converted.total ??= 0;
+
+    this.description.unidentified ??= "";
+
+    this.broken ??= false;
+    this.hardness ??= 0;
+
+    this.prepareDurability();
+  }
+
+  /**
+   * Prepare hardness and hit points
+   *
+   * @internal
+   */
+  prepareDurability() {
+    const enh = this.enh || this.armor?.enh || 0;
+    const hardness = this._source.hardness || 0;
+
+    this.hardness = {
+      base: hardness,
+      total: hardness + pf1.config.itemEnhancementMods.hardness * enh,
+    };
+
+    // Establish HP structure
+    this.hp ??= {};
+    this.hp.base ??= 10;
+    this.hp.max ??= this.hp.base;
+    this.hp.offset ||= 0;
+    this.hp.max = this._sizeAdjustedHealth() + pf1.config.itemEnhancementMods.hp * enh;
+    this.hp.value = Math.max(0, this.hp.max + this.hp.offset);
+  }
+
+  /**
+   * Adjust HP value by item size.
+   *
+   * In reference to rules established at Table 7-12 of CRB p. 175
+   *
+   * @see {@link https://aonprd.com/Rules.aspx?ID=126}
+   *
+   * @internal
+   * @returns {number} - Size adjusted health
+   */
+  _sizeAdjustedHealth() {
+    /** @type {number} */
+    const base = this.hp.base;
+    const index = pf1.utils.Size.getIndex(this.size || "med") ?? 4;
+
+    const delta = index - 4; // Steps from medium in either direction
+    const adjusted = base * Math.pow(2, delta); // Doubles or halves the HP
+
+    // Ensure adjustment results in at least 1 HP.
+    return Math.max(1, Math.floor(adjusted));
+  }
+
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    // Physical items
+    if (this.showUnidentifiedData) {
+      // Set unidentified description for players
+      this.description.value = this.description.unidentified;
+    }
+  }
+
+  /**
+   * Prepare dependent data for contained items.
+   *
+   * @inheritDoc
+   */
+  prepareDependentData() {
+    super.prepareDependentData();
+
+    this.prepareWeight();
+  }
+
+  /**
+   * Prepare this item's {@link WeightData}
+   */
+  prepareWeight() {
+    const weight = this.weight;
+
+    // Adjust base weight
+    // Altering weight.value directly will corrupt the weight
+    const baseWeight = weight.value * this.getWeightMultiplier();
+
+    weight.total += baseWeight * this.quantity;
+
+    // Convert weight according metric system (lb vs kg)
+    weight.converted.value = pf1.utils.convertWeight(weight.value);
+    weight.converted.one = pf1.utils.convertWeight(baseWeight);
+    weight.converted.total = pf1.utils.convertWeight(weight.total);
+  }
+
+  // ACTIVE STATE MANAGEMENT
+
+  /**
+   * @remarks
+   * - Considers destroyed state, lacking quantity, and equipped status.
+   *  @inheritDoc
+   */
+  get isActive() {
+    const hp = this.hp.value;
+    if (hp <= 0) return false; // Destroyed
+    if (this.quantity === 0) return false;
+    return this.equipped;
+  }
+
+  /**
+   * Determines if the item is equipped.
+   *
+   * @inheritDoc
+   */
+  get activeState() {
+    return this.equipped;
+  }
+
+  /** @inheritDoc */
+  async setActive(active, context) {
+    return this.parent.update({ "system.equipped": active }, context);
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /**
+   * @remarks
+   * - Identified state is the only thing that can alter the result.
+   * @inheritDoc
+   */
+  getName(asPlayer = false) {
+    if (asPlayer && game.user.isGM) {
+      if (this.identified === false) return this.unidentified.name || this.parent.name;
+    }
+    return this.parent.name;
+  }
+
+  /** @inheritDoc */
+  getRollData(result) {
+    // Convert size string to number
+    result.item.size = pf1.utils.Size.getIndex(result.item.size);
+
+    // Overwrite broken state
+    result.item.broken = this.isBroken;
+  }
+
+  // MODEL SPECIFIC FUNCTIONS
+
+  /**
+   * Returns the displayed value of an item according to multiple options
+   *
+   * @param {object} [options] - Various optional parameters affecting value calculations
+   * @param {boolean} [options.recursive=true] - Whether the value of contained items should be included
+   * @param {number} [options.sellValue=0.5] - The sell value multiplier
+   * @param {boolean} [options.inLowestDenomination=false] - Whether the value should be returned in the lowest denomination
+   * @param {boolean} [options.forceUnidentified=false] - Override whether the value should use the unidentified price
+   * @param {boolean} [options.single=false] - Return value of singular item instead of the actual stack. Disables recursive option.
+   * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
+   * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
+   * @param options.ratio
+   * @returns {number} The item's value
+   */
+  getValue({
+    // eslint-disable-next-line no-unused-vars
+    recursive = true, // Not used by all types, so unused in this base implementation
+    ratio,
+    inLowestDenomination = true,
+    forceUnidentified = false,
+    single = false,
+    identical = false,
+    maximized = false,
+  } = {}) {
+    const hasFiniteCharges = this.hasFiniteCharges;
+    const maxChargesValue = hasFiniteCharges ? this.maxCharges : 0;
+    const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
+
+    const getActualValue = (identified = true, maxCharges = false) => {
+      let value = 0;
+      if (identified) value = this.price || 0;
+      else value = this.unidentified?.price || 0;
+
+      // Add charge price
+      if (identified && hasFiniteCharges) {
+        let charges = maxCharges ? maxChargesValue : remainingCharges;
+        if (!Number.isFinite(charges) || charges < 0) charges = 0;
+        value += (this.uses?.pricePerUse ?? 0) * charges;
+      }
+
+      // Apply cost multiplier
+      value *= this.getCostMultiplier();
+
+      if (inLowestDenomination) value *= pf1.config.currency.standardRate;
+      if (this.isBroken) value *= pf1.config.costMultipliers.broken;
+      if (this.timeworn) {
+        if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;
+        else value *= pf1.config.costMultipliers.timeworn;
+      }
+      return value;
+    };
+
+    // Increase value by quantity
+    const isIdentified = forceUnidentified ? false : !this.showUnidentifiedData;
+    const quantity = single ? 1 : this.quantity || 0;
+    let result = getActualValue(isIdentified);
+    if (quantity > 1) {
+      // If charged item, add rest of the stack as if they had full charges
+      if (hasFiniteCharges && identical !== true) result += getActualValue(isIdentified, true) * (quantity - 1);
+      // Otherwise just multiply
+      else result *= quantity;
+    }
+
+    // Modify sell value
+    if (typeof ratio === "number") {
+      result *= ratio;
+    }
+
+    return result;
+  }
+
+  /** @inheritDoc */
+  adjustContained() {
+    super.adjustContained();
+
+    this.carried = true;
+
+    // Auto-unequip
+    if (this.canEquip === false) this.equipped = false;
+  }
+
+  // GETTER OVERRIDES
+
+  /**
+   * @remarks
+   * - Checks if the item is equipped and has quantity.
+   * @inheritDoc
+   */
+  get canUse() {
+    return this.activeState && this.quantity > 0;
+  }
+
+  // MODEL SPECIFIC GETTERS
+
+  /**
+   * Broken state
+   *
+   * Tests both explicit broken override and current health.
+   *
+   * @type {boolean}
+   */
+  get isBroken() {
+    if (this.broken) return true;
+
+    const hpMax = this.hp.max;
+    if (hpMax > 0) {
+      const hpCur = this.hp.value;
+      const brokenThreshold = Math.floor(hpMax / 2);
+      return hpCur <= brokenThreshold;
+    }
+
+    return false;
+  }
+
+  /**
+   * Effective caster level of this item.
+   *
+   * @type {number}
+   */
+  get effectiveCl() {
+    return this.cl ?? 0;
+  }
+
+  /**
+   * The default spell school of this items aura, if any
+   *
+   * @type {string|null}
+   */
+  get defaultSchool() {
+    return null;
+  }
+
+  /**
+   * Can equip currently?
+   *
+   * @type {boolean}
+   */
+  get canEquip() {
+    return !this.parent.inContainer;
+  }
+
+  /**
+   * Can current user see identified info
+   *
+   * @type {boolean}
+   */
+  get showIdentified() {
+    return this.identified === true || game.user.isGM;
+  }
+
+  // WEIGHT AND COST MODIFIERS
+
+  /**
+   * Return weight multiplier affecting this item.
+   *
+   * Such as item size dictating how heavy an armor is.
+   *
+   * @returns {number} - Multiplier, 1 for most items regardless of size.
+   */
+  getWeightMultiplier() {
+    return 1;
+  }
+
+  /**
+   * Weight scaling
+   *
+   * For use with {@link getWeightMultiplier()} across item types
+   *
+   * @internal
+   * @returns {number} - Weight multiplier
+   */
+  _getArmorWeightMultiplier() {
+    // Scale weight for weapons, armor and shields
+    const actorSizeValue = this.parent?.actor?.system.traits?.size?.value;
+    const actorSize = Object.keys(pf1.config.sizeChart)[actorSizeValue];
+    const itemSize = this.size;
+    const size = this.resizing ? actorSize || itemSize : itemSize;
+    const mult = pf1.config.armorWeight[size];
+    return mult ?? 1;
+  }
+
+  /**
+   * Return cost multiplier affecting this item.
+   *
+   * Such as item size dictating how costly an armor is.
+   *
+   * @returns {number} - Multiplier, 1 for most items regardless of size.
+   */
+  getCostMultiplier() {
+    return 1;
+  }
+
+  _getArmorCostMultiplier() {
+    // Scale weight for weapons, armor and shields
+    const itemSize = this.size;
+    const tables = pf1.config.armorCost;
+    const forNonHumanoid = this.nonhumanoid === true;
+    const forHumanoid = !forNonHumanoid;
+    const costTable = forHumanoid ? tables.humanoid : tables.nonhumanoid;
+    const mult = costTable[itemSize];
+    return mult ?? 1;
   }
 }

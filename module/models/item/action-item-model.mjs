@@ -55,4 +55,67 @@ export class ActionItemModel extends BaseItemModel {
 
     super.pruneData(source);
   }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  prepareDependentData(final = false) {
+    // Some inheritors do undo this class (e.g. ammo)
+    if (final && "actions" in this.schema.fields) {
+      for (const action of this.parent.actions) {
+        action.prepareDependentData();
+      }
+    }
+  }
+
+  // MODEL SPECIFIC FUNCTIONS
+
+  /**
+   * @abstract
+   * @param {boolean} [_weapon=true] - Get proficiency as a weapon. Armor otherwise.
+   * @returns {boolean} - Whether or not the owner of the item is proficient.
+   * @throws {Error} - If item type does not support proficiency.
+   * @since PF1 v10
+   */
+  getProficiency(_weapon = true) {
+    throw new Error(`Item type ${this.constructor.type} has no concept of proficiency`);
+  }
+
+  /**
+   * Is the owning actor proficiency at using this as weapon.
+   *
+   * @abstract
+   * @type {boolean}
+   * @since PF1 v10
+   */
+  get isProficient() {
+    return true;
+  }
+
+  /**
+   * Base material
+   *
+   * @type {string|null}
+   */
+  get baseMaterial() {
+    return this.material?.base?.value || null;
+  }
+
+  /**
+   * The item's actual material.
+   *
+   * @type {string|null}
+   */
+  get normalMaterial() {
+    return this.material?.normal?.value || this.baseMaterial;
+  }
+
+  /**
+   * The item's material addons.
+   *
+   * @type {Set<string>}
+   */
+  get addonMaterial() {
+    return this.material?.addon || new Set();
+  }
 }

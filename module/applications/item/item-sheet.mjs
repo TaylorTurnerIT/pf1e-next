@@ -350,7 +350,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.chargeSource = item.links.charges;
     context.isChargeLinked = item.system.uses?.source?.length;
     context.isCharged = !["single", "", undefined].includes(system.uses?.per);
-    context.defaultChargeFormula = item.getDefaultChargeFormula();
+    if (context.isCharged) {
+      context.defaultChargeFormula = item.system.getDefaultChargeFormula();
+    }
 
     context.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
     if (!item.isPhysical) delete context.limitedUsePeriods.single;
@@ -361,8 +363,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.hasAttack = item.hasAttack;
     context.hasDamage = item.hasDamage;
     context.showBothDescriptions = context.isGM && context.isPhysical;
-    context.showUnidentifiedData = item.showUnidentifiedData;
-    context.showIdentified = !item.showUnidentifiedData;
+    context.showIdentified = context.showUnidentifiedData;
+    context.showUnidentifiedData = !context.showIdentified;
     context.isIdentified = item.system.identified !== false;
     context.showIdentifiedData = context.showIdentified;
     if (context.showIdentified && context.isPhysical) context.showBothDescriptions = true;
@@ -379,7 +381,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Aura
     const auraStrength = rollData.item.auraStrength;
     if (auraStrength) {
-      const defaultSchool = item.defaultSchool;
+      const defaultSchool = item.system.defaultSchool;
       const school = system.aura.school || defaultSchool;
 
       context.aura = {
@@ -473,7 +475,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             isRelative: true,
             name: "system.price",
             label: game.i18n.localize("PF1.Price"),
-            value: item.getValue({ sellValue: 1 }),
+            value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
             decimals: priceDecimals,
             tooltip: "price",
             id: "data-price",
@@ -487,7 +489,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             isRelative: true,
             name: "system.unidentified.price",
             label: game.i18n.localize("PF1.UnidentifiedPriceShort"),
-            value: item.getValue({ sellValue: 1, forceUnidentified: true }),
+            value: item.system.getValue({ sellValue: 1, forceUnidentified: true, inLowestDenomination: false }),
             decimals: priceDecimals,
             tooltip: "unidprice",
             id: "data-unidentifiedPrice",
@@ -504,7 +506,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           name: "system.unidentified.price",
           fakeName: true,
           label: game.i18n.localize("PF1.Price"),
-          value: item.getValue({ sellValue: 1 }),
+          value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
           decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
@@ -748,7 +750,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.equipmentSlots = pf1.config.equipmentSlots.wondrous;
 
       // Whether the current equipment type has multiple slots
-      context.hasMultipleSlots = item.hasSlots;
+      context.hasMultipleSlots = item.system.hasSlots;
 
       context.hasSubCategory = item.system.isArmor;
       context.isArmorOrShield = item.system.isArmor;
@@ -1603,7 +1605,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       this.item.system.proficient !== true &&
       ["weapon", "equipment", "attack"].includes(this.item.type)
     ) {
-      if (this.item.isProficient) {
+      if (this.item.system.isProficient) {
         const proficiency = html.querySelector("input[name='system.proficient']");
         if (proficiency) proficiency.indeterminate = true;
       }
@@ -1611,7 +1613,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Mark broken in indeterminate state if it's automatically designated broken but not explicitly
     if (this.item.isPhysical) {
-      if (this.item.isBroken && this.item.system.broken !== true) {
+      if (this.item.system.isBroken && this.item.system.broken !== true) {
         const broken = html.querySelector("input[name='system.broken']");
         if (broken) {
           broken.indeterminate = true;

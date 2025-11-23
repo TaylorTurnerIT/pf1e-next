@@ -801,7 +801,7 @@ export class ActorBasePF extends Actor {
 
   _finalizeItems() {
     for (const item of this.items) {
-      item.prepareDependentData();
+      item._prepareDependentData();
     }
   }
 

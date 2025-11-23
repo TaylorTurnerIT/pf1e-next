@@ -1,6 +1,12 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class ConsumableModel extends PhysicalItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "consumable",
+    label: "CONFIG.Item.typeLabels.consumable",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -14,6 +20,11 @@ export class ConsumableModel extends PhysicalItemModel {
     schema.uses.fields.pricePerUse = new fields.NumberField({ ...optional, min: 0 });
 
     return schema;
+  }
+
+  static defaultName({ subType } = {}) {
+    if (subType) return `PF1.Subtypes.Item.consumable.${subType}.Single`;
+    return null;
   }
 
   /** @override */
@@ -42,5 +53,16 @@ export class ConsumableModel extends PhysicalItemModel {
     }
 
     super.pruneData(source);
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /**
+   * @inheritDoc
+   */
+  adjustContained() {
+    super.adjustContained();
+
+    this.carried = true;
   }
 }

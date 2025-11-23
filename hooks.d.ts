@@ -649,7 +649,7 @@ declare global {
        * @remarks Called by {@link Hooks.callAll}
        * @see {@link pf1.documents.actor.ActorPF.getRollData ActorPF#getRollData}
        * @see {@link pf1.documents.item.ItemPF.getRollData ItemPF#getRollData}
-       * @see {@link pf1.documents.item.ItemPF._addTypeRollData ItemPF#_addTypeRollData}
+       * @see {@link pf1.models.item.BaseItemModel#getRollData BaseItemModel#getRollData}
        * @see {@link pf1.components.ItemAction.getRollData ItemAction#getRollData}
        * @param document - The document or component whose roll data is to be created.
        * @param data - The created roll data that can be modified.

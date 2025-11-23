@@ -1,6 +1,12 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class WeaponModel extends PhysicalItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "weapon",
+    label: "CONFIG.Item.typeLabels.weapon",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -25,50 +31,31 @@ export class WeaponModel extends PhysicalItemModel {
     return schema;
   }
 
+  /**
+   * @internal
+   * @override
+   * @param {object} changed - Changed data
+   * @param {object} context - Context
+   * @param {User} user - Triggering user
+   */
+  async _preUpdate(changed, context, user) {
+    await super._preUpdate(changed, context, user);
+
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    // Set weapon subtype if not present
+    const newWeaponType = changed.system?.subType;
+    if (newWeaponType != null && newWeaponType !== this.subType) {
+      const subtype = changed.system.weaponSubtype ?? this.weaponSubtype ?? "";
+      const keys = Object.keys(pf1.config.weaponTypes[newWeaponType]).filter((o) => !o.startsWith("_"));
+      if (!subtype || !keys.includes(subtype)) {
+        changed.system.weaponSubtype = keys[0];
+      }
+    }
+  }
+
   /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.subType ||= "simple";
-    this.weaponSubtype ??= "light";
-    this.hands ??= 1;
-    this.held ??= "1h";
-  }
-
-  /** @inheritDoc */
-  static pruneData(source) {
-    if (source.showInQuickbar === false) delete source.showInQuickbar;
-    if (source.showInCombat === false) delete source.showInCombat;
-
-    if (!source.enh) delete source.enh;
-
-    if (!source.held) delete source.held;
-    else if (source.held === "1h") delete source.held;
-
-    if (source.hands === 1) delete source.hands;
-
-    if (!source.baseTypes?.length) delete source.baseTypes;
-    if (!source.weaponGroups?.length) delete source.weaponGroups;
-
-    if (source.properties) {
-      for (const [key, value] of Object.entries(source.properties)) {
-        if (value !== true) delete source.properties[key];
-      }
-    }
-
-    if (source.uses) {
-      if (source.uses.per) {
-        // Nothing
-      } else if (source.uses.source) {
-        // Nothing
-      } else {
-        source.uses = {};
-      }
-    }
-
-    super.pruneData(source);
-  }
-
   static migrateData(source) {
     source = super.migrateData(source);
 
@@ -116,5 +103,112 @@ export class WeaponModel extends PhysicalItemModel {
     }
 
     return source;
+  }
+
+  /** @inheritDoc */
+  static pruneData(source) {
+    if (source.showInQuickbar === false) delete source.showInQuickbar;
+    if (source.showInCombat === false) delete source.showInCombat;
+
+    if (!source.enh) delete source.enh;
+
+    if (!source.held) delete source.held;
+    else if (source.held === "1h") delete source.held;
+
+    if (source.hands === 1) delete source.hands;
+
+    if (!source.baseTypes?.length) delete source.baseTypes;
+    if (!source.weaponGroups?.length) delete source.weaponGroups;
+
+    if (source.properties) {
+      for (const [key, value] of Object.entries(source.properties)) {
+        if (value !== true) delete source.properties[key];
+      }
+    }
+
+    if (source.uses) {
+      if (source.uses.per) {
+        // Nothing
+      } else if (source.uses.source) {
+        // Nothing
+      } else {
+        source.uses = {};
+      }
+    }
+
+    super.pruneData(source);
+  }
+
+  // DATA PREPARATION
+
+  /** @override */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    this.subType ||= "simple";
+    this.weaponSubtype ??= "light";
+    this.hands ??= 1;
+    this.held ??= "1h";
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /**
+   * @inheritDoc
+   * @remarks
+   * Not 100% RAW correct as this applies armor table to weapons,
+   * but since Paizo did not provide a table for weapons
+   * besides stating weapons for small are half weight, we assume they use the same table.
+   * @todo
+   * - Strict rules where we don't infer.
+   *
+   * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
+   */
+  getWeightMultiplier() {
+    // Use same as armor, even though Paizo has only stats for halving for small and nothing else.
+    return this._getArmorWeightMultiplier();
+  }
+
+  /**
+   * @inheritDoc
+   * @remarks
+   * - Same issues as with {@link getWeightMultiplier weight multiplier}.
+   * @todo
+   * - Strict rules where we don't infer.
+   *
+   * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
+   */
+  getCostMultiplier() {
+    // Same deal as with weight, Paizo never gave rules for this
+    return this._getArmorCostMultiplier();
+  }
+
+  // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getProficiency(weapon = true) {
+    if (!weapon) throw new Error("Weapons do not support non-weapon proficiency");
+
+    return this.isProficient;
+  }
+
+  // SYSTEM GETTER OVERRIDES
+
+  /** @inheritDoc */
+  get isProficient() {
+    if (this.proficient) return true;
+    return this.parent.actor?.hasWeaponProficiency?.(this.parent) ?? true;
+  }
+
+  /** @inheritDoc */
+  get defaultSchool() {
+    return "evo";
+  }
+
+  /**
+   * @inheritDoc
+   */
+  get effectiveCl() {
+    return this.cl ?? (this.enh || 0) * 3;
   }
 }

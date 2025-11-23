@@ -5,57 +5,12 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * Implant item
  *
  * Cybernetics, magic tattoos, necrografts, demonic implants, piercings, etc.
+ *
+ * @deprecated
  */
 export class ItemImplantPF extends ItemPhysicalPF {
   /** @inheritDoc */
   static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /** @override */
-  _onCreate(data, context, userId) {
-    super._onCreate(data, context, userId);
-
-    // Simulate equipping items    {
-    if (this.system.implanted === true) {
-      this.executeScriptCalls("implant", { implanted: true });
-    }
-  }
-
-  /**
-   * @internal
-   * @override
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onDelete(context, userId) {
-    super._onDelete(context, userId);
-
-    if (game.users.get(userId)?.isSelf) {
-      if (this.system.implanted === true) {
-        this.executeScriptCalls("implant", { implanted: false });
-      }
-    }
-  }
-
-  /**
-   * @override
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
-
-    // Call 'implant' script calls
-    const implanted = changed.system?.implanted;
-    if (implanted != null) {
-      this.executeScriptCalls("implant", { implanted });
-    }
-  }
-
-  /** @inheritDoc */
-  _activeStateChange(changed) {
-    return changed.system?.implanted;
-  }
 
   /** @inheritDoc */
   async getDescriptionData(options = {}) {
@@ -115,56 +70,5 @@ export class ItemImplantPF extends ItemPhysicalPF {
     labels.equipped = this.system.implanted ? checkYes : checkNo;
 
     return labels;
-  }
-
-  /** @inheritDoc */
-  adjustContained() {
-    // Everything in containers count as carried
-    this.system.carried = true;
-
-    // Auto-unimplant
-    this.system.implanted = false;
-  }
-
-  /** @inheritDoc */
-  prepareWeight() {
-    super.prepareWeight();
-
-    // Implanted items weigh nothing
-    const itemData = this.system;
-    const weight = itemData.weight;
-    if (itemData.implanted) {
-      weight.total = 0;
-      weight.converted.total = 0;
-
-      // If there's more than 1 in stack, restore part of the weight
-      if (itemData.quantity > 1) {
-        // Partial duplication from base physical item
-        const baseWeight = weight.value * this.getWeightMultiplier();
-        weight.total = baseWeight * (itemData.quantity - 1);
-        weight.converted.total = pf1.utils.convertWeight(weight.total);
-      }
-    }
-  }
-
-  /** @inheritDoc */
-  get isActive() {
-    if (this.system.quantity <= 0) return false;
-    if (this.subType === "cybertech" && this.system.disabled) return false;
-    return this.system.implanted || false;
-  }
-
-  /**
-   * Determines if the item implanted.
-   *
-   * @inheritDoc
-   */
-  get activeState() {
-    return this.system.implanted || false;
-  }
-
-  /** @inheritDoc */
-  async setActive(active, context) {
-    return this.update({ "system.implanted": active }, context);
   }
 }

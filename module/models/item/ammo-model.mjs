@@ -1,6 +1,12 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class AmmoModel extends PhysicalItemModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    type: "ammo",
+    label: "CONFIG.Item.typeLabels.ammo",
+  });
+
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -33,6 +39,7 @@ export class AmmoModel extends PhysicalItemModel {
     this.subType ||= "arrow";
     this.abundant ??= false;
     this.recoverChance ??= null;
+    this.enh ??= 0;
   }
 
   /** @inheritDoc */
@@ -43,5 +50,26 @@ export class AmmoModel extends PhysicalItemModel {
     if (!source.extraType) delete source.extraType;
     if (source.recoverChance === 50) delete source.recoverChance;
     if (source.recoverChance === null) delete source.recoverChance;
+  }
+
+  // SYSTEM GETTER OVERRIDES
+
+  /**
+   * Make ammo count inherently as single use.
+   *
+   * @inheritDoc
+   */
+  get isSingleUse() {
+    return true;
+  }
+
+  /** @inheritDoc */
+  get defaultSchool() {
+    return "evo";
+  }
+
+  /** @inheritDoc */
+  get effectiveCl() {
+    return this.cl ?? this.enh * 3;
   }
 }

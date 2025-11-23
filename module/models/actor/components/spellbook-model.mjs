@@ -2,6 +2,11 @@ import { PreparedModel } from "@models/abstract/prepared-model.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 export class SpellbookModel extends CompactingMixin(PreparedModel) {
+  spontaneous = false;
+  prepared = false;
+  pure = false;
+  hybrid = false;
+
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -268,18 +273,22 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     this.label ??= game.i18n.localize(`PF1.SpellBook${this.id.capitalize()}`);
   }
 
+  /** @type {boolean} */
   get isSpontaneous() {
     return this.#spontaneous;
   }
 
+  /** @type {boolean} */
   get isPrepared() {
     return this.#prepared;
   }
 
+  /** @type {boolean} */
   get usesSpellpoints() {
     return this.spellPoints?.useSystem === true;
   }
 
+  /** @type {boolean} */
   get isSemiSpontaneous() {
     return this.isSpontaneous || this.usesSpellpoints;
   }

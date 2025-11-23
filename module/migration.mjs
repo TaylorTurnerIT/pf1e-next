@@ -1414,7 +1414,8 @@ export async function migrateContainer(itemData, { updateData, systemUpdate, ite
 // Added with PF1 v10
 function _migrateActionLimitedUses(action, itemData, options) {
   // Only physical items can be single use
-  const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
+  const isPhysical = foundry.utils.isSubclass(CONFIG.Item.dataModels[itemData.type], pf1.models.item.PhysicalItemModel);
+
   if (!isPhysical) {
     if (action.uses?.self?.per === "single") {
       action.uses.self.per = "charges";
@@ -1906,7 +1907,8 @@ function _migrateActionExtraAttacks(action, itemData, options) {
  */
 function _migrateItemLimitedUses(itemData, updateData) {
   // Only physical items have single use, convert use cases to 1 charge
-  const isPhysical = CONFIG.Item.documentClasses[itemData.type]?.isPhysical;
+  const isPhysical = foundry.utils.isSubclass(CONFIG.Item.dataModels[itemData.type], pf1.models.item.PhysicalItemModel);
+
   if (!isPhysical) {
     if (itemData.system.uses?.per === "single") {
       foundry.utils.setProperty(updateData, "uses.per", "charges");

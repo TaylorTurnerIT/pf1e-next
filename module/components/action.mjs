@@ -577,7 +577,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (item.type === "spell") {
       // Early transform key ability reference to spellbook ability
       // TODO: Support key ability via class-association
-      const keyAbility = item.spellbook?.ability;
+      const keyAbility = item.system.spellbook?.ability;
       if (keyAbility) {
         if (this.ability?.damage === "_key") {
           this.ability.damage = keyAbility;
@@ -801,14 +801,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!this.isCharged) return null;
 
     const isSpell = this.item.type === "spell";
-    const isSpellpointSpell = isSpell && this.item.useSpellPoints();
+    const isSpellpointSpell = isSpell && this.item.system.usesSpellPoints;
 
     let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
-      formula = this.item.getDefaultChargeFormula();
+      formula = this.item.system.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
       console.warn(this.item.name, "action", this.name, "has invalid charge formula:", formula, this);
-      formula = this.item.getDefaultChargeFormula();
+      formula = this.item.system.getDefaultChargeFormula();
     }
 
     rollData ??= this.getRollData();
@@ -820,7 +820,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     });
 
     // Clamp single use
-    if (this.item.isSingleUse) roll._total = Math.clamp(roll._total, -1, 1);
+    if (this.item.system.isSingleUse) roll._total = Math.clamp(roll._total, -1, 1);
 
     return roll;
   }
@@ -836,14 +836,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!this.isCharged) return null;
 
     const isSpell = this.item.type === "spell";
-    const isSpellpointSpell = isSpell && this.item.useSpellPoints();
+    const isSpellpointSpell = isSpell && this.item.system.usesSpellPoints;
 
     let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
-      formula = this.item.getDefaultChargeFormula();
+      formula = this.item.system.getDefaultChargeFormula();
     } else if (typeof formula !== "string") {
       console.warn(this.item.name, "action", this.name, "has invalid charge formula:", formula, this);
-      formula = this.item.getDefaultChargeFormula();
+      formula = this.item.system.getDefaultChargeFormula();
     }
 
     rollData ??= this.getRollData();
@@ -852,7 +852,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const roll = RollPF.safeRollSync(formula, rollData, undefined, undefined, { maximize, minimize });
 
     // Clamp single use
-    if (this.item.isSingleUse) roll._total = Math.clamp(roll._total, -1, 1);
+    if (this.item.system.isSingleUse) roll._total = Math.clamp(roll._total, -1, 1);
 
     return roll;
   }
@@ -941,7 +941,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get critRange() {
     if (this.ability?.critRange <= 0) return null;
-    if (this.item.isBroken || this.isCombatManeuver) return 20;
+    if (this.item.system.isBroken || this.isCombatManeuver) return 20;
     return this.ability?.critRange || 20;
   }
 
@@ -1039,8 +1039,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const dcBonus = rollData.dcBonus ?? 0;
 
     if (this.item.type === "spell") {
-      /** @type {object} */
-      const spellbook = this.item.spellbook;
+      /** @type {pf1.models.item.SpellModel} */
+      const spell = this.item.system;
+
+      const spellbook = spell.spellbook;
       if (spellbook) {
         /** @type {string} */
         let formula = spellbook.baseDCFormula || "10 + @sl + @ablMod";
@@ -1050,7 +1052,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         if (data.save.dc) formula += ` + ${data.save.dc}`;
 
         /** @type {number} */
-        const dcSchoolBonus = rollData.magic?.school?.[this.item.system.school]?.dc ?? 0;
+        const dcSchoolBonus = rollData.magic?.school?.[spell.school]?.dc ?? 0;
         /** @type {number} */
         const universalDCBonus = rollData.magic?.school?.all?.dc ?? 0;
 
@@ -1058,7 +1060,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       } else {
         // Assume standard base formula for spells with minimum required abilty score
         /** @type {number} */
-        const level = this.item.system.level ?? 1;
+        const level = spell.level ?? 1;
         const minAbl = Math.floor(level / 2);
         return 10 + level + minAbl + dcBonus;
       }
@@ -1187,7 +1189,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Add special cases specific to the item
     // Broken
-    if (this.item.isBroken) {
+    if (this.item.system.isBroken) {
       allChanges.push({
         flavor: game.i18n.localize("PF1.Broken"),
         value: -2,
@@ -1282,7 +1284,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   async delete() {
     /** @type {Array<object>} - Array of raw action data */
-    const actions = this.item.toObject().system.actions;
+    const actions = this.system.toObject().actions;
     actions.findSplice((a) => a._id == this.id);
 
     // Preemptively close applications
@@ -1694,7 +1696,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Add proficiency penalty
     try {
-      config.proficient = this.item.getProficiency(true);
+      config.proficient = this.item.system.getProficiency(true);
     } catch {
       // Treat as proficient if there's proficiency incompatibility.
       config.proficient = true;
@@ -1876,7 +1878,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       }
 
       // Add broken penalty
-      if (this.item.isBroken) {
+      if (this.item.system.isBroken) {
         const label = game.i18n.localize("PF1.Broken");
         parts[0].extra.push(`-2[${label}]`);
       }
