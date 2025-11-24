@@ -12,7 +12,7 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
- * @typedef {import('./action.d.ts').Activation} Activation
+ * @typedef {import("@models/fields/factory/fields.d.ts").Activation} Activation
  */
 
 /**
