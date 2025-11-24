@@ -161,7 +161,7 @@
 <h3 class="form-header">{{localize "PF1.ExtraAttacks.Label"}}</h3>
 
 {{#if extraAttacksConfig.manual}}
-<ol class="attack-parts form-group">
+<ol class="attack-parts">
   {{#each data.extraAttacks.manual}}
   <li class="attack-part flexrow" data-attack-part="{{@key}}">
     <input class="formula" type="text" name="extraAttacks.manual.{{@key}}.formula" placeholder="{{localize "PF1.ExtraAttacks.ModifierFormula"}}" value="{{formula}}">
@@ -171,7 +171,7 @@
   {{/each}}
 
   {{! Controls }}
-  <li class="attack-part flexrow">
+  <li class="attack-part">
     <a class="attack-control add-attack" data-action="addAttack">
       <i class="fa-solid fa-plus" inert></i>
       {{localize "PF1.ExtraAttacks.Add"}}
