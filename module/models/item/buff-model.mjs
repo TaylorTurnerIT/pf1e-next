@@ -70,7 +70,7 @@ export class BuffModel extends ActionItemModel {
     if (changed.system === undefined) return; // No system data updates
 
     // Following requires actor
-    const actor = this.actor;
+    const actor = this.parent.actor;
     if (!actor) return;
 
     // Toggle buff hook
@@ -89,7 +89,7 @@ export class BuffModel extends ActionItemModel {
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
-    const actor = this.actor;
+    const actor = this.parent.actor;
     const isActive = this.isActive;
     if (actor && isActive) {
       Hooks.callAll("pf1ToggleActorBuff", actor, this, true);
@@ -112,7 +112,7 @@ export class BuffModel extends ActionItemModel {
       }
     }
 
-    const actor = this.actor;
+    const actor = this.parent.actor;
     if (!actor) return;
 
     // Call buff removal hook

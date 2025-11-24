@@ -408,7 +408,7 @@ export class ClassModel extends BaseItemModel {
    * @param {"delete"|"update"|"create"} [options.event] - Relevant event
    */
   async _onLevelChange(curLevel = 0, newLevel = 0, { event } = {}) {
-    const actor = this.actor;
+    const actor = this.parent.actor;
     if (!actor) return;
 
     if (curLevel === newLevel) return;
@@ -462,13 +462,12 @@ export class ClassModel extends BaseItemModel {
           classAssociations[item.id] = link?.level ?? 1;
         }
 
-        await this.update(updateData, { render: false });
+        await this.parent.update(updateData, { render: false });
       }
     }
-
     // Remove items associated to this class
-    if (newLevel < curLevel) {
-      const associations = foundry.utils.deepClone(this.getFlag("pf1", "links.classAssociations") || {});
+    else if (newLevel < curLevel) {
+      const associations = foundry.utils.deepClone(this.parent.getFlag("pf1", "links.classAssociations") || {});
 
       const itemIds = [];
       for (const [id, level] of Object.entries(associations)) {
@@ -484,12 +483,12 @@ export class ClassModel extends BaseItemModel {
         }
       }
 
-      if (event !== "delete") await this.setFlag("pf1", "links.classAssociations", associations);
+      if (event !== "delete") await this.parent.setFlag("pf1", "links.classAssociations", associations);
 
       await Item.implementation.deleteDocuments(itemIds, { parent: actor });
     }
 
     // Call level change hook
-    Hooks.callAll("pf1ClassLevelChange", this.actor, this, curLevel, newLevel);
+    Hooks.callAll("pf1ClassLevelChange", this.parent.actor, this, curLevel, newLevel);
   }
 }

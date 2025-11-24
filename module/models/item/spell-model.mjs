@@ -1040,7 +1040,7 @@ export class SpellModel extends ActionItemModel {
    * @returns {Promise<this | void>} Updated document or undefined if no update is possible or required.
    */
   async addCharges(value, data = null) {
-    if (!this.actor) return;
+    if (!this.parent.actor) return;
     if (this.atWill) return;
 
     /** @type {pf1.models.actor.components.SpellbookModel} */
@@ -1054,7 +1054,7 @@ export class SpellModel extends ActionItemModel {
       const curUses = this.getSpellUses();
       const updateData = {};
       updateData[`system.spells.${spellbookKey}.spellPoints.value`] = curUses + value;
-      await this.actor.update(updateData);
+      await this.parent.actor.update(updateData);
       return this;
     } else {
       const newCharges = isSpontaneous
@@ -1065,14 +1065,14 @@ export class SpellModel extends ActionItemModel {
         const key = `system.spells.${spellbookKey}.levels.${spellLevel}.value`;
         const actorUpdateData = {};
         actorUpdateData[key] = newCharges;
-        await this.actor.update(actorUpdateData);
+        await this.parent.actor.update(actorUpdateData);
         return this;
       } else {
         const key = "system.preparation.value";
         if (data == null) {
           data = {};
           data[key] = newCharges;
-          return this.update(data);
+          return this.parent.update(data);
         } else {
           data[key] = newCharges;
         }
@@ -1172,7 +1172,7 @@ export class SpellModel extends ActionItemModel {
 
     const updateData = { system: { preparation: { value } } };
 
-    if (commit) return this.update(updateData, context);
+    if (commit) return this.parent.update(updateData, context);
     return updateData;
   }
 }
