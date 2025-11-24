@@ -1355,6 +1355,9 @@
           "Label": "Hours",
           "Short": "hrs"
         },
+        "combat": {
+          "Short": "End of combat"
+        },
         "day": {
           "Label": "Days"
         },

@@ -18,9 +18,11 @@ export class ItemBuffPF extends ItemPF {
 
     if (this.system.duration) {
       const duration = this.system.duration;
-      const unit = pf1.config.timePeriodsShort[duration.units];
+      const unit = pf1.config.effectDurations[duration.units];
       if (unit === "turn") {
         labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
+      } else if (duration.units === "combat") {
+        labels.duration = pf1.config.effectDurations.combat;
       } else if (unit && duration.value) {
         try {
           // TODO: Durations can be variable, variable durations need to be supported.
@@ -81,12 +83,16 @@ export class ItemBuffPF extends ItemPF {
     // Add buff durations
     const duration = this.system.duration;
 
+    /** @type {pf1.models.ae.AEBaseModel["end"]} */
     let endTiming = this.system.duration.end || "turnStart";
 
     let seconds;
     if (duration.units === "turn") {
       endTiming = "turnEnd";
       seconds = 0;
+    } else if (duration.units === "combat") {
+      seconds = undefined;
+      endTiming = "combat";
     } else if (duration.value) {
       seconds = await this.getDuration({ rollData });
     }

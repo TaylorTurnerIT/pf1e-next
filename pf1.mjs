@@ -519,7 +519,7 @@ Hooks.once("i18nInit", function () {
     "itemActionTypes",
     "senses",
     "timePeriods",
-    "timePeriodsShort",
+    "effectDurations",
     "durationEndEvents",
     "savingThrows",
     "ac",

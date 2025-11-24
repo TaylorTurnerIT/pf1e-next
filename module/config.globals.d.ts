@@ -79,3 +79,8 @@ type AbilityTypes = keyof typeof pf1.config.abilityTypes;
  * Ammunition types
  */
 type AmmoTypes = keyof typeof pf1.config.ammoTypes;
+
+/**
+ * Duration end events
+ */
+type DurationEndEvents = keyof typeof pf1.config.durationEndEvents;

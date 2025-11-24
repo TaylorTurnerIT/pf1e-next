@@ -300,6 +300,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const isImplant = item.type === "implant";
     const isEquipment = item.type === "equipment";
     const isAmmo = item.type === "ammo";
+    const isBuff = item.type === "buff";
 
     context.isPhysical = isPhysical;
     context.isWeapon = isWeapon;
@@ -814,8 +815,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.alignments = this._prepareAlignments();
     }
 
-    if (this.item.type === "buff") {
-      context.noDurationTiming = !system.duration.units || system.duration.units === "turn";
+    if (isBuff) {
+      context.noDurationTiming = !system.duration.units || ["turn", "combat"].includes(system.duration.units);
     }
 
     // Prepare class specific stuff

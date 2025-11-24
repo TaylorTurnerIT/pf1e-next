@@ -1,0 +1,5 @@
+{
+  "message": "Buffs can now be configured to expire at end of combat.",
+  "type": "Changelog",
+  "issue": "4535"
+}

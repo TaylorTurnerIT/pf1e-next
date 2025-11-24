@@ -1691,11 +1691,12 @@ export const timePeriods = /** @type {const} */ ({
 /**
  * Short form labels for time periods, and valid options for buff durations.
  */
-export const timePeriodsShort = /** @type {const} */ ({
+export const effectDurations = /** @type {const} */ ({
   turn: "PF1.Time.Period.turn.Short",
   round: "PF1.Time.Period.round.Short",
   minute: "PF1.Time.Period.minute.Short",
   hour: "PF1.Time.Period.hour.Short",
+  combat: "PF1.Time.Period.combat.Short",
 });
 
 /**

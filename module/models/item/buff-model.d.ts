@@ -6,8 +6,8 @@ declare module "./buff-model.mjs" {
     level?: number;
     duration?: {
       value?: string;
-      units?: string;
-      end?: keyof typeof pf1.config.durationEndEvents;
+      units?: keyof typeof pf1.config.effectDurations;
+      end?: DurationEndEvents;
     };
     conditions?: Set<string>;
     hideFromToken?: boolean;

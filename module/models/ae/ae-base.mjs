@@ -12,7 +12,7 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
       end: new fields.StringField({
         required: false,
         blank: false,
-        choices: () => pf1.config.durationEndEvents,
+        choices: () => ({ ...pf1.config.durationEndEvents, combat: pf1.config.effectDurations.combat }),
         label: "PF1.DurationEndTiming",
       }),
       // Initiative this AE was started on

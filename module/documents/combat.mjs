@@ -448,10 +448,17 @@ export class CombatPF extends Combat {
     }
   }
 
+  /** @inheritdoc */
   _onDelete(options, userId) {
     super._onDelete(options, userId);
 
     if (game.user.id !== userId) return;
+
+    // Remove End of combat effects
+    const actors = new Set(this.combatants.map((c) => c.actor).filter(Boolean));
+    for (const actor of actors) {
+      actor.expireActiveEffects?.({ combat: this, event: "combat" });
+    }
 
     // Show experience distributor after combat
     if (!this.started) return;
@@ -463,6 +470,18 @@ export class CombatPF extends Combat {
     if (openUI ^ skipPrompt) {
       pf1.applications.ExperienceDistributor.fromCombat(this);
     }
+  }
+
+  /** @inheritdoc */
+  async _onExit(combatant) {
+    await super._onExit(combatant);
+
+    // Remove End of combat effects
+    /** @type {pf1.documents.actor.ActorBasePF | null} */
+    const actor = combatant.actor;
+    if (!actor) return;
+    if (this.combatants.some((t) => t.actor === actor)) return;
+    actor.expireActiveEffects?.({ combat: this, event: "combat" });
   }
 
   /**

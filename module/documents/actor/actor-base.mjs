@@ -572,7 +572,7 @@ export class ActorBasePF extends Actor {
    * @param {Combat} [options.combat] Combat to expire data in, if relevant
    * @param {number} [options.worldTime] - World time
    * @param {number} [options.timeOffset=0] Time offset from world time
-   * @param {string} [options.event] - Expiration event
+   * @param {"turnStart"|"turnEnd"|"combat"|"time"} [options.event] - Expiration event
    * @param {number} [options.initiative] - Initiative based expiration marker
    * @param {DocumentModificationContext} [context] Document update context
    * @throws {Error} - With insufficient permissions to control the actor.
@@ -589,8 +589,9 @@ export class ActorBasePF extends Actor {
     worldTime += timeOffset;
 
     // Effects that have timed out
-    const expiredEffects = this.allApplicableEffects().filter((ae) => {
+    const expiredEffects = this.allApplicableEffects().filter((/** @type {pf1.documents.ActiveEffectPF} */ ae) => {
       if (!ae.active) return false;
+      if (ae.system.end === "combat" && event === "combat") return true;
       if (!ae._hasDuration) return false;
 
       const { seconds, startTime, rounds, startRound } = ae.duration;
