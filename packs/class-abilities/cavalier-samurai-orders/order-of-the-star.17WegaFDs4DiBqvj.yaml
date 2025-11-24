@@ -13,26 +13,34 @@ system:
   classSkills:
     - hea
     - kre
+  contextNotes:
+    - target: skill.kre
+      text: +[[max(1, floor(@class.level / 2)]] if check involves his choosen faith
   description:
     value: >-
       <p>Cavaliers who join the order of the star dedicate themselves to the
       protection and service of a faith and its members. Cavaliers belonging to
       this order tend to follow many of the tenets and guides of the religion
       that they serve. When a cavalier joins this order, he should select a
-      single religion to serve.</p><p><b>Edicts:</b> The cavalier must strive to
-      protect the faith and all those who follow its teachings, from priest to
-      common man. He must adhere to the strictures of the faith, promote its
-      cause whenever possible, and serve the agents of the
-      divine.</p><p><b>Challenge:</b> Whenever an order of the star cavalier
-      issues a challenge, he receives a +1 morale bonus on all his saving throws
-      as long as he is threatening the target of his challenge. This bonus
-      increases by +1 for every four levels the cavalier
-      possesses.</p><p><b>Skills:</b> An order of the star cavalier adds Heal
-      (Wis) and Knowledge (religion) (Int) to his list of class skills. An order
-      of the star cavalier can make Knowledge (religion) skill checks untrained.
-      If he has ranks in the skill, he receives a bonus on the check equal to
-      1/2 his cavalier level (minimum +1) as long as the check involves his
-      chosen faith.</p>
+      single religion to serve.</p><p><strong>Edicts:</strong> The cavalier must
+      strive to protect the faith and all those who follow its teachings, from
+      priest to common man. He must adhere to the strictures of the faith,
+      promote its cause whenever possible, and serve the agents of the
+      divine.</p><p><strong>Challenge:</strong> Whenever an order of the star
+      cavalier issues a challenge, he receives a +1 morale bonus on all his
+      saving throws as long as he is threatening the target of his challenge.
+      This bonus increases by +1 for every four levels the cavalier
+      possesses.</p><p><strong>Skills:</strong> An order of the star cavalier
+      adds Heal (Wis) and Knowledge (religion) (Int) to his list of class
+      skills. An order of the star cavalier can make Knowledge (religion) skill
+      checks untrained. If he has ranks in the skill, he receives a bonus on the
+      check equal to 1/2 his cavalier level (minimum +1) as long as the check
+      involves his chosen faith.</p><h3>Order Abilities</h3><p>An order of the
+      star cavalier gains the following abilities as he increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.RsHMfbdS6RSnKmEU
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.jeUsQWO39LRmFbaI
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.zKI9eBAI2SQUnREO
+      inline=true]</p>
   sources:
     - id: PZO1115
       pages: '37'

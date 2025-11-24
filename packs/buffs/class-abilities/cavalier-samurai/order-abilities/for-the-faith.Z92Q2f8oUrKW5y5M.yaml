@@ -1,0 +1,27 @@
+_id: Z92Q2f8oUrKW5y5M
+_key: '!items!Z92Q2f8oUrKW5y5M'
+_stats:
+  coreVersion: '13.350'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: For the Faith
+system:
+  changes:
+    - _id: 38jZtJom
+      formula: '@item.level'
+      target: attack
+      type: morale
+  description:
+    instructions: <p>Set item level to cavalier/samurai charisma mod.</p>
+    value: >-
+      <p>[[@item.level]] morale on attack rolls as per
+      @UUID[Compendium.pf1.class-abilities.Item.jeUsQWO39LRmFbaI].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '1'
+  sources:
+    - id: PZO1115
+      pages: '37'
+  subType: feat
+type: buff

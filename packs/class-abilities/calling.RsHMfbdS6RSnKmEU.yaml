@@ -16,11 +16,73 @@ system:
       duration:
         units: minute
         value: '1'
-      name: Use
+      name: Use on ability check
       range:
         units: personal
       target:
         value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: Y8FDjlLY9JXeealt
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use on attack roll
+      range:
+        units: personal
+      target:
+        value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: r3ECrMYDmtymuKnS
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use on saving throw
+      range:
+        units: personal
+      target:
+        value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    - _id: CT76IrcglnnoqUDp
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use on skill check
+      range:
+        units: personal
+      target:
+        value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
   associations:
     classes:
       - Cavalier
@@ -36,7 +98,11 @@ system:
       roll. In addition, the cavalier adds 1/2 his cavalier level to any levels
       of paladin or cleric he might possess for the purposes of determining the
       effects of <em>channel energy</em> or <em>lay on hands</em>.</p>
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Star
 type: feat

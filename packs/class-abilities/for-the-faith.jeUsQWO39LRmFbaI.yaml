@@ -26,10 +26,17 @@ system:
       his faith also receive half this bonus (minimum +1). The cavalier can use
       this ability once per day, plus one additional time per day at 12th level
       and every four levels thereafter.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.Z92Q2f8oUrKW5y5M
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
   tag: forTheFaith
   tags:
     - Order Ability
+    - Order of the Star
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day
