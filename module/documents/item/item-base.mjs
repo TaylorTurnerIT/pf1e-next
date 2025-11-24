@@ -179,7 +179,7 @@ export class ItemBasePF extends Item {
         }
         case "buff":
           if (item.isActive) {
-            const p = item._updateTrackingEffect(data);
+            const p = item.system._updateTrackingEffect(data);
             promises.push(p);
           }
           break;
@@ -262,7 +262,7 @@ export class ItemBasePF extends Item {
           break;
         }
         case "buff": {
-          const p = item._updateTrackingEffect(changed);
+          const p = item.system._updateTrackingEffect(changed);
           promises.push(p);
           break;
         }

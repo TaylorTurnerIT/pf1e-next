@@ -1341,6 +1341,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     if (scope === "item") {
       const item = this.actor.items.get(id);
+      if (!item) throw new Error(`Could not find item ${id}`);
 
       switch (subject) {
         case "active":
@@ -1352,7 +1353,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             } finally {
               // In case update failed, reset state
               target.disabled = false;
-              target.checked = item.activeState;
+              target.checked = item.system.activeState;
             }
             return true;
           }

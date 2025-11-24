@@ -407,7 +407,7 @@ export class ContainerModel extends PhysicalItemModel {
             item._onUpdate(itemData, context, userId);
           }
         } catch (err) {
-          console.error(err, { parent: this, itemId, item });
+          console.error(err, { parent: this.parent, itemId, item });
         }
 
         // TODO: createDocument, deleteDocument, updateDocument hooks

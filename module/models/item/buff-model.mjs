@@ -135,7 +135,7 @@ export class BuffModel extends ActionItemModel {
 
     // Remove old AE
     if (isActive) {
-      const aeData = await this.getRawEffectData();
+      const aeData = await this.parent.getRawEffectData();
       aeData.active = isActive;
       aeData.transfer = true;
       foundry.utils.setProperty(aeData, "flags.pf1.tracker", true);
@@ -143,7 +143,7 @@ export class BuffModel extends ActionItemModel {
       // Update old
       if (oldEffect) oldEffect.update(aeData);
       // Create new
-      else ActiveEffect.implementation.create(aeData, { parent: this });
+      else ActiveEffect.implementation.create(aeData, { parent: this.parent });
     }
     // Add new AE or update old AE
     else {
