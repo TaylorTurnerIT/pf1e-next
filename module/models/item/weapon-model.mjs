@@ -59,8 +59,6 @@ export class WeaponModel extends PhysicalItemModel {
   static migrateData(source) {
     source = super.migrateData(source);
 
-    if (source.proficient === false) delete source.proficient;
-
     // Convert old weaponData
     if (source.weaponData) {
       if (source.weaponData.size) {
@@ -107,6 +105,8 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
+    if (source.proficient === false) delete source.proficient;
+
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (source.showInCombat === false) delete source.showInCombat;
 
