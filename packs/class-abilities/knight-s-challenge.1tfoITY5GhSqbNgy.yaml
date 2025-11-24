@@ -18,7 +18,11 @@ system:
       challenge. In addition, he receives a +4 circumstance bonus on attack
       rolls made to confirm critical hits against the target of his knight's
       challenge.</p>
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Sword
 type: feat

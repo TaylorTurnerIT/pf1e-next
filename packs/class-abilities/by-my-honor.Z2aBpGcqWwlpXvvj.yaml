@@ -10,12 +10,24 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: vpLSpq1b
+      formula: '2'
+      target: fort
+      type: morale
   description:
+    instructions: >-
+      <p>Set saving throw type in changes and remove change in case of
+      allignment change.</p>
     value: >-
       <p>At 2nd level, the cavalier must select one alignment. As long as he
       maintains the selected alignment, he receives a +2 morale bonus to one
       saving throw of his choice.</p>
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Sword
 type: feat

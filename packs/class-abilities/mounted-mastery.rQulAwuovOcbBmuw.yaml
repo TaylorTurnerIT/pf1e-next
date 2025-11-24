@@ -10,7 +10,13 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: 4y41gf8Q
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
+    instructions: <p>Disable armor check penalty for ride checks on your actor.</p>
     value: >-
       <p>At 8th level, the cavalier ignores the armor check penalty when using
       the Ride skill, regardless of whether or not the creature he is riding is
@@ -26,7 +32,11 @@ system:
       @UUID[Compendium.pf1.feats.8mS9B8Uc8odklIpl]{Trample}, or
       @UUID[Compendium.pf1.feats.4fAgch4ut1JYPBbL]{Unseat}. He must qualify for
       the feat selected.</p>
+  sources:
+    - id: PZO1115
+      pages: '37'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Sword
 type: feat
