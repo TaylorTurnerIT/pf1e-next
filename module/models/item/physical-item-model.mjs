@@ -217,12 +217,13 @@ export class PhysicalItemModel extends ActionItemModel {
     // Avoid overwriting value if the update is modifying it.
     if (changed.system.uses?.value !== undefined) return;
 
-    const oldUses = this.uses;
-    if (oldUses.per && oldUses.value === 0 && oldUses.max > 0) {
-      const update = await this.recharge({ period: "any", commit: false });
-      if (update) {
-        changed.system.uses ??= {};
-        changed.system.uses.value = update.system.uses.value;
+    if ("uses" in this.schema.fields) {
+      if (this.uses.per && this.uses.value === 0 && this.uses.max > 0) {
+        const update = await this.recharge({ period: "any", commit: false });
+        if (update) {
+          changed.system.uses ??= {};
+          changed.system.uses.value = update.system.uses.value;
+        }
       }
     }
   }
