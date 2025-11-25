@@ -343,14 +343,14 @@
         {{#unless (and (eq level 0) ../spellbook.autoSpellLevelCalculation)}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
           data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
-          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.spells.{{../bookId}}.spells.spell{{level}}.value"{{/if}}>
+          <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.spells.{{../bookId}}.levels.{{level}}.value"{{/if}}>
             {{uses}}
           </span>
         </div>
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip="PF1.SpellsTotalEachDay">
-          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.spells.spell{{level}}.base">{{slots.max}}</span>
+          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">{{slots.max}}</span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}

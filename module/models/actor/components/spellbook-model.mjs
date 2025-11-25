@@ -52,6 +52,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       ),
       levels: new fields.TypedObjectField(
         new fields.SchemaField({
+          value: new fields.NumberField({ integer: true, min: 0, required: false }),
           castPerDayOffsetFormula: new pf1.models.fields.FormulaField(),
           preparedOffsetFormula: new pf1.models.fields.FormulaField(),
           // Base, used when auto-slots are disabled
@@ -160,6 +161,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       for (const levelData of Object.values(source.levels)) {
         if (levelData.castPerDayOffsetFormula?.length === 0) delete levelData.castPerDayOffsetFormula;
         if (levelData.preparedOffsetFormula?.length === 0) delete levelData.preparedOffsetFormula;
+        // TODO: Prune .value for non-prepared
       }
     }
   }
@@ -240,6 +242,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Prepare base level data
     for (const levelData of Object.values(this.levels)) {
+      levelData.value ??= 0;
       levelData.casts = { unused: 0, max: NaN };
       levelData.known = { unused: 0, max: NaN };
       levelData.preparation = { unused: 0, max: NaN, domain: 0 };
