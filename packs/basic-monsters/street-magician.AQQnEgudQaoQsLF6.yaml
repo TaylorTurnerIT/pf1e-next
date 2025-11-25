@@ -1279,7 +1279,7 @@ items:
           pages: 142, 145
         - id: PZO1123
           pages: '22'
-      subType: arrow
+      subType: bolt
       unidentified:
         price: 0.1
       weight:
@@ -2584,7 +2584,6 @@ system:
       inUse: true
       kind: arcane
       mode: prepared
-      noAbilityLimit: false
       psychic: false
     spelllike:
       ability: int
@@ -2603,7 +2602,6 @@ system:
         '1':
           base: 1
       mode: prepared
-      noAbilityLimit: false
       psychic: false
   traits:
     ageCategory: adult

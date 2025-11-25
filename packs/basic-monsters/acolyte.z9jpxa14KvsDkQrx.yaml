@@ -1850,7 +1850,6 @@ system:
       inUse: true
       kind: divine
       mode: prepared
-      noAbilityLimit: false
       psychic: false
   traits:
     ageCategory: adult

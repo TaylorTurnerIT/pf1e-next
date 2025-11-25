@@ -2467,7 +2467,6 @@ system:
       inUse: true
       kind: arcane
       mode: prepared
-      noAbilityLimit: false
       psychic: false
   traits:
     ageCategory: adult
