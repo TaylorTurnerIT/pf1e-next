@@ -1646,7 +1646,8 @@
         "hour": "Per Hour",
         "day": "Per Day",
         "week": "Per Week",
-        "charges": "Charges"
+        "charges": "Charges",
+        "combat": "Per Combat"
       }
     },
 

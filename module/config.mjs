@@ -1177,6 +1177,7 @@ export const limitedUsePeriods = /** @type {const} */ ({
   day: "PF1.LimitedUses.Periods.day",
   week: "PF1.LimitedUses.Periods.week",
   charges: "PF1.LimitedUses.Periods.charges",
+  combat: "PF1.LimitedUses.Periods.combat",
 });
 
 /**

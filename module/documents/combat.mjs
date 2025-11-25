@@ -473,14 +473,32 @@ export class CombatPF extends Combat {
   }
 
   /** @inheritdoc */
+  async _onEnter(combatant) {
+    await super._onEnter(combatant);
+
+    /** @type {pf1.documents.actor.ActorPF | null} */
+    const actor = combatant.actor;
+    if (!actor) return;
+    if (this.combatants.some((t) => t.actor === actor)) return;
+
+    // Recharge Per Combat uses
+    try {
+      await actor.rechargeItems?.({ period: "combat", exact: true });
+    } catch (error) {
+      console.error(error, actor);
+    }
+  }
+
+  /** @inheritdoc */
   async _onExit(combatant) {
     await super._onExit(combatant);
 
-    // Remove End of combat effects
     /** @type {pf1.documents.actor.ActorBasePF | null} */
     const actor = combatant.actor;
     if (!actor) return;
     if (this.combatants.some((t) => t.actor === actor)) return;
+
+    // Remove End of combat effects
     actor.expireActiveEffects?.({ combat: this, event: "combat" });
   }
 
