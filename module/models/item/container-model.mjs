@@ -110,9 +110,8 @@ export class ContainerModel extends PhysicalItemModel {
     if (source.system.inventoryItems?.length) {
       source.flags ??= {};
       source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration = {
-        inventoryItems: source.system.inventoryItems,
-      };
+      source.flags.pf1.pendingMigration ??= {};
+      source.flags.pf1.pendingMigration.inventoryItems ??= source.system.inventoryItems;
     }
   }
 

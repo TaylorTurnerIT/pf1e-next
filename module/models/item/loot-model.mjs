@@ -21,12 +21,15 @@ export class LootModel extends PhysicalItemModel {
 
   static migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
+
     if (source.system.subType === "ammo") {
-      foundry.utils.setProperty(source, "flags.pf1.pendingMigration", {
-        subType: source.system.extraType,
-        abundant: source.system.abundant ?? source.flags?.pf1?.abundant,
-        recoverChance: source.system.recoverChance,
-      });
+      source.flags ??= {};
+      source.flags.pf1 ??= {};
+      source.flags.pf1.pendingMigration ??= {};
+
+      source.flags.pf1.pendingMigration.subType ??= source.system.extraType;
+      source.flags.pf1.pendingMigration.abundant ??= source.system.abundant ?? source.flags.pf1.abundant;
+      source.flags.pf1.pendingMigration.recoverChance ??= source.system.recoverChance;
     }
   }
 

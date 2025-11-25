@@ -1038,9 +1038,7 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
   // Handle datamodels
   const model = CONFIG.Actor.dataModels[actorData.type];
   const isModel = !!model;
-  if (isModel) {
-    if (!prune) return {};
-
+  if (isModel && prune) {
     if (actor) updateData["==system"] = actor.toObject().system;
     else updateData["==system"] = new model(actorData.system).toObject();
     model.pruneData?.(updateData["==system"]);
