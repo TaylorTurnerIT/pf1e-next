@@ -282,13 +282,6 @@ export class ContainerModel extends PhysicalItemModel {
     return result;
   }
 
-  /** @inheritDoc */
-  adjustContained() {
-    super.adjustContained();
-
-    this.carried = true;
-  }
-
   // MODEL SPECIFIC FUNCTIONS
 
   /**

@@ -603,8 +603,6 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /** @inheritDoc */
   adjustContained() {
-    super.adjustContained();
-
     this.carried = true;
 
     // Auto-unequip

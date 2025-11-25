@@ -56,13 +56,4 @@ export class ConsumableModel extends PhysicalItemModel {
   }
 
   // SYSTEM FUNCTION OVERRIDES
-
-  /**
-   * @inheritDoc
-   */
-  adjustContained() {
-    super.adjustContained();
-
-    this.carried = true;
-  }
 }
