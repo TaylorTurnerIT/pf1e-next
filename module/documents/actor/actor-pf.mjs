@@ -2807,13 +2807,15 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<this|object>} Result of update or the update data.
    */
   async resetSpellbookUsage({ commit = true, rollData } = {}) {
-    const actorData = this.system;
     const updateData = {};
+
+    // TODO: Move this into actor
+    if (!this.system.spells) return;
 
     rollData ??= this.getRollData();
 
     // Update spellbooks
-    for (const [bookId, spellbook] of Object.entries(actorData.spells)) {
+    for (const [bookId, spellbook] of Object.entries(this.system.spells)) {
       if (!spellbook.inUse) continue;
 
       // Restore spellbooks using spell points
@@ -2836,8 +2838,9 @@ export class ActorPF extends ActorBasePF {
       // Restore spell slots
       else {
         for (let level = 0; level < 10; level++) {
-          updateData[`system.spells.${bookId}.spells.spell${level}.value`] =
-            spellbook.spells[`spell${level}`]?.max ?? 0;
+          let max = spellbook.levels[level]?.max ?? 0;
+          if (!Number.isFinite(max)) max = null;
+          updateData[`system.spells.${bookId}.levels.${level}.value`] = max;
         }
       }
     }
@@ -2922,7 +2925,9 @@ export class ActorPF extends ActorBasePF {
     // Restore daily uses of spells, feats, etc.
     if (restoreDailyUses === true) {
       const spellbookUpdates = await this.resetSpellbookUsage({ commit: false });
-      foundry.utils.mergeObject(updateData, spellbookUpdates);
+      if (spellbookUpdates) {
+        foundry.utils.mergeObject(updateData, spellbookUpdates);
+      }
 
       // Recharge all items (including spells for prepared spellbooks)
       itemUpdates = await this.rechargeItems({ commit: false, updateData, period: "day" });

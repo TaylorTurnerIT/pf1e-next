@@ -263,14 +263,6 @@ export class ContainerModel extends PhysicalItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
-  /**
-   * @override
-   * @remarks This item type can not be recharged.
-   */
-  recharge() {
-    return;
-  }
-
   /** @inheritDoc */
   getValue({ recursive = false, inLowestDenomination = true, ...options } = {}) {
     if (options.single) recursive = false;

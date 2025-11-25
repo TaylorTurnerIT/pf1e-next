@@ -389,14 +389,6 @@ export class ClassModel extends BaseItemModel {
     return labels;
   }
 
-  /**
-   * @remarks This item type can not be recharged.
-   * @override
-   */
-  recharge() {
-    return;
-  }
-
   // OUTER DATA OPERATION HANDLERS
 
   /**

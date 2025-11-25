@@ -347,7 +347,7 @@ export class ItemPF extends ItemBasePF {
    * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge(options) {
-    return this.system.recharge(options);
+    return this.system.recharge?.(options);
   }
 
   /**

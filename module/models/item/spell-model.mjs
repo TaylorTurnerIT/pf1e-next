@@ -1136,8 +1136,31 @@ export class SpellModel extends ActionItemModel {
    * @override
    * @inheritDoc
    */
-  // eslint-disable-next-line no-unused-vars
-  async recharge({ value, period = "day", exact = false, maximize = true, commit = true, rollData, context } = {}) {
+
+  async recharge(options = {}) {
+    const updateData = {};
+
+    const { period, exact, rollData } = options;
+    updateData.actions = this._rechargeActions({ period, exact, rollData })?.actions;
+
+    updateData.preparation = this._rechargePreparation(options)?.preparation;
+
+    const { commit = true, context } = options;
+
+    if (commit) return this.parent.update({ system: updateData }, context);
+    return { system: updateData };
+  }
+
+  /**
+   * @internal
+   * @param options
+   */
+  _rechargePreparation(options) {
+    const updateData = {};
+
+    const { exact = false } = options;
+    let { value, period, maximize = true } = options;
+
     const spellbook = this.spellbook,
       mode = spellbook?.mode || "prepared";
 
@@ -1147,32 +1170,26 @@ export class SpellModel extends ActionItemModel {
     // Spellpoints are not on spells
     if (spellbook?.spellPoints?.useSystem ?? false) return;
 
-    if (period == "week") {
-      // Spells do not recharge per week
-      if (exact) return;
-      // When not recharging with exact period, downgrade to "day" which is normal spell restoration period
-      period = "day";
-    }
+    if (exact && period !== "day") return;
 
-    // Spells do not restore on non-day period
-    if (!["day", "any"].includes(period)) return;
-
-    const prep = this.preparation;
+    // Recharge on any period that is day or greater, or any
+    const idx = pf1.config.limitedUsePeriodOrder.indexOf("day");
+    const validPeriods = pf1.config.limitedUsePeriodOrder.slice(idx);
+    if (!validPeriods.includes(period) && period !== "any") return;
 
     // No specific value given
-    maximize = !(Number.isFinite(value) && value >= 0);
+    if (!Number.isFinite(value)) maximize = true;
 
     // Set value
-    if (maximize) value = prep.max || 0;
+    if (maximize) value = this.preparation.max || 0;
     // Clamp charge value
-    value = Math.clamp(value, 0, prep.max || 0);
+    value = Math.clamp(value, 0, this.preparation.max || 0);
 
     // Cancel pointless or bad update
-    if (value === (prep.value || 0) || !Number.isFinite(value)) return;
+    if (value === (this.preparation.value || 0) || !Number.isFinite(value)) return;
 
-    const updateData = { system: { preparation: { value } } };
+    updateData.preparation = { value };
 
-    if (commit) return this.parent.update(updateData, context);
     return updateData;
   }
 }

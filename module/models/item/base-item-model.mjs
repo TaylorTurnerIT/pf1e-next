@@ -898,7 +898,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (foundry.utils.isEmpty(updateData)) return;
 
     if (commit) return this.parent.update({ system: updateData }, context);
-    return updateData;
+    return { system: updateData };
   }
 
   /**
@@ -916,6 +916,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @returns {Promise<object | undefined>} - Update data or undefined if no update is necessary.
    */
   async _rechargeUses({ value, period, exact, maximize, rollData } = {}) {
+    if (!("uses" in this.schema.fields)) return; // Not in schema
     if (!this.uses.per) return; // Unlimited uses, recharging meaningless
 
     // Cancel if charges are managed by different item.
@@ -981,6 +982,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    */
   // eslint-disable-next-line no-unused-vars
   _rechargeActions({ period, exact, rollData } = {}) {
+    if (!("actions" in this.schema.fields)) return;
     if (!(this.actions?.length > 0)) return;
 
     const actions = this.toObject().actions;

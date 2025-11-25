@@ -177,10 +177,4 @@ export class RaceModel extends BaseItemModel {
       }
     }
   }
-
-  /**
-   * @remarks This item type can not be recharged.
-   * @override
-   */
-  async recharge() {}
 }

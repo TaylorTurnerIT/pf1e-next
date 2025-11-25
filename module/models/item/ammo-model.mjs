@@ -29,6 +29,9 @@ export class AmmoModel extends PhysicalItemModel {
     delete schema.showInQuickbar;
     delete schema.showInCombat;
 
+    // Ammo does not have charges
+    delete schema.uses;
+
     return schema;
   }
 
