@@ -824,6 +824,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
   _initializeBaseValues() {
     this.attributes ??= {};
+    this.attributes.hd = { total: 0 };
 
     this.attributes.encumbrance = {
       carriedWeight: 0,
@@ -853,6 +854,7 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.sr.total = 0;
 
     this.details ??= {};
+    this.details.level = { value: 1 };
     this.details.carryCapacity ??= {};
     this.details.carryCapacity.bonus ??= {};
     this.details.carryCapacity.bonus.user ??= 0;
@@ -1089,6 +1091,9 @@ export class BaseCharacterModel extends BaseActorModel {
   prepareDerivedData() {
     super.prepareDerivedData();
 
+    // Set quadruped state
+    this.attributes.quadruped ??= this.parent.race?.system.quadruped ?? false;
+
     this._prepareNaturalReach();
 
     this._setSkillFlags();
@@ -1106,8 +1111,6 @@ export class BaseCharacterModel extends BaseActorModel {
     if (creatureTypes.has("incorporeal")) {
       this.parent.statuses.add("incorporeal");
     }
-
-    this._finalizeBooks();
   }
 
   /**
@@ -2546,10 +2549,80 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.cmb.total = cmb;
   }
 
+  /** @inheritDoc */
+  prepareDependentData() {
+    // Update total level and mythic tier
+    const classes = this.parent.itemTypes.class;
+
+    let hd = 0,
+      mythic = 0,
+      level = 0;
+    for (const cls of classes) {
+      hd += cls.system.hitDice || 0;
+      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
+        level += cls.system.level || 0;
+      }
+      mythic += cls.system.mythicTier || 0;
+    }
+
+    this.attributes.hd.total = hd;
+    this.details.level.value = level;
+    this.details.mythicTier = mythic;
+
+    // Refresh ability scores
+    for (const ability of Object.values(this.abilities)) {
+      const value = ability.value;
+      if (value === null) {
+        ability.total = null;
+        ability.base = null;
+        ability.undrained = null;
+      } else {
+        ability.undrained = value;
+        ability.total = value;
+        ability.penalty = (ability.penalty || 0) - Math.abs(ability.userPenalty || 0);
+        ability.base = ability.total;
+      }
+    }
+
+    // Refresh ability modifiers
+    for (const abl of Object.values(this.abilities)) {
+      const penalty = abl.penalty || 0;
+      const damage = abl.damage || 0;
+      abl.mod = pf1.utils.getAbilityModifier(abl.total, { penalty, damage });
+    }
+
+    // Reset BAB
+    const babPath = "system.attributes.bab.total";
+    let babTotal = 0;
+    for (const cls of classes) {
+      const bab = cls.system.babBase;
+      if (bab > 0) {
+        getSourceInfo(this.parent.sourceInfo, babPath).positive.push(
+          new pf1.components.SourceInfo(pf1.utils.fractionalToString(bab), null, { name: cls.name })
+        );
+      }
+      babTotal += bab;
+    }
+
+    const bab = this.attributes.bab;
+    bab.total = Math.floor(babTotal);
+    // Add .value for NPC lite sheet
+    if (bab.value) bab.total += bab.value;
+  }
+
   /**
    * Called at end of {@link ActorPF.prepareDerivedData()}
    */
   finalize() {
     this._prepareOverlandSpeeds();
+  }
+
+  /**
+   * @deprecated - This is for conversion compatibility and is not meant to work.
+   * @todo - Remove before next release
+   */
+  get sourceInfo() {
+    console.warn("actor.system.sourceInfo is invalid, use actor.sourceInfo instead");
+    return this.parent.sourceInfo;
   }
 }

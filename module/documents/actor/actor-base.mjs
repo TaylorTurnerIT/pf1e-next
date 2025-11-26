@@ -209,11 +209,28 @@ export class ActorBasePF extends Actor {
   prepareEmbeddedDocuments() {
     super.prepareEmbeddedDocuments();
 
+    this._prepareDependentData();
+
     // Prepare data for system datamodels to use
     this._prepareItemFlags();
+
+    // Prepare changes
     this._prepareChanges();
 
+    // Partial change application
+    // Why does the simple set exist?
     pf1.documents.actor.changes.applyChanges(this, { simple: true });
+  }
+
+  /**
+   * Data preparation dependent on embedded documents
+   * ... but before prepareDerivedData() runs for system or document and before changes are applied.
+   *
+   * @internal
+   * @experimental
+   */
+  _prepareDependentData() {
+    this.system.prepareDependentData?.();
   }
 
   /**

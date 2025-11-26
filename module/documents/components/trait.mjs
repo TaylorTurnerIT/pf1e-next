@@ -14,11 +14,10 @@ export class Trait {
   #definitions;
 
   /**
-   * @param {Array<string>} base - Array of elements
+   * @param {Set<string>} base - Array of elements
    * @param {object|pf1.registry.Registry} definitions - Object mapping or registry
    */
-  constructor(base, definitions) {
-    base ??= [];
+  constructor(base = new Set(), definitions) {
     this.base = base;
     this.#definitions = definitions;
 

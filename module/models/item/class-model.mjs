@@ -298,11 +298,15 @@ export class ClassModel extends BaseItemModel {
 
     let formula;
     if (this.bab === "custom") {
-      formula = this.babFormula || "0";
+      formula = this.babFormula;
     } else {
-      formula = babFormulas[this.bab] || "0";
+      formula = babFormulas[this.bab];
     }
-    this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
+    if (formula?.length) {
+      this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
+    } else {
+      this.babBase = 0;
+    }
   }
 
   /**

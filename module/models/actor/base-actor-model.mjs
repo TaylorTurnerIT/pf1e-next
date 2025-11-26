@@ -26,4 +26,13 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    */
   preparePostChanges() {}
+
+  /**
+   * Prepare data post embedded documents have been prepared.
+   *
+   * This is before changes and before prepareDerivedData()
+   *
+   * @abstract
+   */
+  prepareDependentData() {}
 }

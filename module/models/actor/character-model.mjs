@@ -121,7 +121,7 @@ export class CharacterModel extends BaseCharacterModel {
     super.prepareDerivedData();
 
     // Prepare experience data
-    const level = this.details.level?.value || 1;
+    const level = this.details.level.value || 1;
 
     this.details.xp ??= {};
 

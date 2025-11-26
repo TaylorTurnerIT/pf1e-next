@@ -659,10 +659,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     for (const [key, labels] of Object.entries(map)) {
       if (key in this.schema.fields) {
-        this[key] ??= new Set();
-        const original = this[key];
-        if (original.base) continue; // HACK: Preparation has already run (because of our class access in actor prepareBaseData)
-        this[key] = new pf1.documents.components.Trait(original, labels);
+        this[key] = new pf1.documents.components.Trait(this[key], labels);
       }
     }
   }

@@ -543,6 +543,7 @@ export class ItemBasePF extends Item {
   /**
    * Prepare data dependent on other items
    *
+   * @internal
    * @param {boolean} final
    */
   _prepareDependentData(final = false) {
