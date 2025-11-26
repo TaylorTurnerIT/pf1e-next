@@ -323,7 +323,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const rollData = this.actor.getRollData();
     context.rollData = rollData;
-    context.system = pf1.utils.deepClone(this.actor.system);
+    context.system = this.actor.system;
     context.source = this.actor._source.system;
 
     context.inCharacterGeneration = this.inCharacterGeneration;
@@ -410,24 +410,28 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
 
     // Ability Scores
-    for (const [a, abl] of Object.entries(context.system.abilities)) {
+    context.abilities = foundry.utils.deepClone(context.system.abilities);
+    for (const [a, abl] of Object.entries(context.abilities)) {
       abl.label = pf1.config.abilities[a];
       abl.enabled = abl.value !== null;
       abl.totalLabel = abl.enabled ? abl.total : "—";
     }
 
     // Armor Class
-    for (const [a, ac] of Object.entries(context.system.attributes.ac)) {
-      ac.label = pf1.config.ac[a];
+    context.ac = foundry.utils.deepClone(context.system.attributes.ac);
+    for (const [key, ac] of Object.entries(context.ac)) {
+      ac.label = pf1.config.ac[key];
     }
 
     // Saving Throws
-    for (const [a, savingThrow] of Object.entries(context.system.attributes.savingThrows)) {
+    context.saves = foundry.utils.deepClone(context.system.attributes.savingThrows);
+    for (const [a, savingThrow] of Object.entries(context.saves)) {
       savingThrow.label = pf1.config.savingThrows[a]?.label;
     }
 
     // Update skill labels
-    for (const [skillId, skill] of Object.entries(context.system.skills ?? {})) {
+    context.skills = foundry.utils.deepClone(context.system.skills);
+    for (const [skillId, skill] of Object.entries(context.skills)) {
       const sklConfig = pf1.config.skills[skillId];
 
       skill.key = skillId;
@@ -963,7 +967,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @param {object} context
    */
   _prepareSkillsets(context) {
-    const skills = context.system.skills;
+    const skills = context.skills;
 
     const sets = {
       all: { skills: {} },

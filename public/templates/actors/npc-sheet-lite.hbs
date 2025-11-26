@@ -147,7 +147,7 @@
 
         {{!-- Saving Throws --}}
         <div class="info-box-joined saves">
-          {{#each system.attributes.savingThrows}}
+          {{#each saves}}
           <div class="info-box saving-throw rollable" data-action="rollSave" data-save="{{@key}}">
             <h5><a class="rollable">{{label}}</a></h5>
             <div class="value">
