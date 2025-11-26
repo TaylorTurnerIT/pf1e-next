@@ -608,14 +608,15 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     this.tags ??= new Set();
     this.sources ??= [];
-    this.contextNotes ??= [];
-    this.scriptCalls ??= [];
-    this.changes ??= [];
-    this.languages ??= new Set();
-    this.weaponProf ??= new Set();
-    this.armorProf ??= new Set();
-    this.creatureTypes ??= new Set();
-    this.creatureSubtypes ??= new Set();
+    if ("contextNotes" in this.schema.fields) {
+      this.contextNotes ??= [];
+    }
+    if ("scriptCalls" in this.schema.fields) {
+      this.scriptCalls ??= [];
+    }
+    if ("changes" in this.schema.fields) {
+      this.changes ??= [];
+    }
 
     if ("material" in this.schema.fields) {
       this.material ??= {};
@@ -633,7 +634,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       this.uses ??= {};
     }
 
-    this.changeFlags ??= new Set();
+    if ("changeFlags" in this.schema.fields) {
+      this.changeFlags ??= new Set();
+    }
 
     this._prepareTraits();
   }
@@ -655,11 +658,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     };
 
     for (const [key, labels] of Object.entries(map)) {
-      const original = this[key];
-      if (!original) continue;
-      if (original.base) continue; // HACK: Preparation has already run, avoid double transform
-
-      this[key] = new pf1.documents.components.Trait(original, labels);
+      if (key in this.schema.fields) {
+        this[key] ??= new Set();
+        const original = this[key];
+        if (original.base) continue; // HACK: Preparation has already run (because of our class access in actor prepareBaseData)
+        this[key] = new pf1.documents.components.Trait(original, labels);
+      }
     }
   }
 

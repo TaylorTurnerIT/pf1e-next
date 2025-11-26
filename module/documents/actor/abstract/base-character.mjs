@@ -329,6 +329,7 @@ export class BaseCharacterPF extends ActorPF {
     const classes = this.itemTypes.class;
 
     const levels = { hd: 0, mythic: 0, level: 0 };
+    // TODO: Move this into prepareDerivedData
     for (const cls of classes) {
       cls.reset(); // HACK: Out of order preparation for later.
       levels.hd += cls.system.hitDice;
@@ -379,6 +380,7 @@ export class BaseCharacterPF extends ActorPF {
     {
       const babPath = "system.attributes.bab.total";
       let babTotal = 0;
+      // TODO: Move this into prepareDerivedData
       for (const cls of classes) {
         // HACK: Depends on earlier out of order preparation
         const bab = cls.system.babBase || 0;
