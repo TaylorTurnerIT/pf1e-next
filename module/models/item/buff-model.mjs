@@ -108,7 +108,7 @@ export class BuffModel extends ActionItemModel {
     if (game.users.get(userId)?.isSelf) {
       if (this.isActive) {
         const startTime = context.pf1?.startTime;
-        this.executeScriptCalls("toggle", { state: false, startTime });
+        this.parent.executeScriptCalls("toggle", { state: false, startTime });
       }
     }
 
