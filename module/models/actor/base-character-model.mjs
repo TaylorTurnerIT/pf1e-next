@@ -1099,6 +1099,7 @@ export class BaseCharacterModel extends BaseActorModel {
     this._setSkillFlags();
 
     this._finalizeTraits();
+    this._finalizeBooks();
 
     // Add extra creature type info
     const creatureTypes = this.traits.creatureTypes.standard;
