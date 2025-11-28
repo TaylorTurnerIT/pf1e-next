@@ -892,13 +892,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Reduce spells to the nested spellbook structure
     const spellbook = [];
     for (let level = 0; level < 10; level++) {
-      const spellLevel = book.levels[level];
-      if (!spellLevel) {
-        console.error(`Bad data for spell level ${level} in spellbook "${bookKey}" for actor "${this.actor.name}"`);
-        continue;
-      }
+      const levelData = book.levels[level];
+      if (!levelData) continue; // Not valid spell level for this character
 
-      const valid = !isNaN(spellLevel.max);
+      const valid = levelData.valid && !isNaN(levelData.max);
 
       spellbook[level] = {
         ...pf1.config.sheetSections.spells.spell,
@@ -911,19 +908,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         canPrepare: data.actor.type === "character",
         label: pf1.config.spellLevels[level],
         items: [],
-        uses: spellLevel.value || 0,
-        slots: spellLevel.slots,
-        hasIssues: valid && spellLevel.hasIssues,
-        lowAbilityScore: spellLevel.lowAbilityScore,
-        lowLevel: spellLevel.lowLevel,
-        known: spellLevel.known,
-        preparation: spellLevel.preparation,
-        invalidSlots: spellLevel.invalidSlots,
-        mismatchSlots: spellLevel.mismatchSlots,
-        invalidKnown: spellLevel.invalidKnown,
-        mismatchKnown: spellLevel.mismatchKnown,
-        domain: spellLevel.domain,
-        data: spellLevel,
+        uses: levelData.value || 0,
+        slots: levelData.slots,
+        hasIssues: valid && levelData.hasIssues,
+        lowAbilityScore: levelData.lowAbilityScore,
+        lowLevel: levelData.lowLevel,
+        known: levelData.known,
+        preparation: levelData.preparation,
+        invalidSlots: levelData.invalidSlots,
+        mismatchSlots: levelData.mismatchSlots,
+        invalidKnown: levelData.invalidKnown,
+        mismatchKnown: levelData.mismatchKnown,
+        domain: levelData.domain,
+        data: levelData,
         isSchool: book.isSchool,
       };
     }
@@ -944,9 +941,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
       levelData.items.push(spell);
     }
-
-    // Mark cantrips as invalid if it shouldn't exist
-    if (!book.hasCantrips) spellbook[0].valid = false;
 
     // Append invalid level if it has anything
     if (invalidLevelData.items.length > 0) spellbook.push(invalidLevelData);

@@ -240,16 +240,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       enumerable: false,
     });
 
-    // Prepare base level data
-    for (const levelData of Object.values(this.levels)) {
-      levelData.value ??= 0;
-      levelData.casts = { unused: 0, max: NaN };
-      levelData.known = { unused: 0, max: NaN };
-      levelData.preparation = { unused: 0, max: NaN, domain: 0 };
-      levelData.domain = { unused: 0, max: this.domainSlotValue };
-      levelData.slots = { used: 0, max: NaN }; // Unused?
-    }
-
     // Casts per day table
     /** @type {number[][]} */
     let castsPerDayTables = pf1.config.casterProgression.castsPerDay[this.mode] ?? {};
@@ -267,6 +257,33 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     this.isSchool = this.kind !== "divine";
     this.hasProgressionChoices = Object.keys(castsPerDayTables).length > 1;
+
+    // Prepare level data
+    const castingPeak = castsPerDayTables.at(-1);
+    this.minSpellLevel = this.hasCantrips ? 0 : 1;
+    this.maxSpellLevel = castingPeak.length - 1;
+    for (const level of castingPeak.keys()) {
+      this.levels[level] ??= {};
+      const levelData = this.levels[level];
+
+      // Mark levels outside of expected range as invalid
+      levelData.invalid = level < this.minSpellLevel || level > this.maxSpellLevel;
+      levelData.valid = !levelData.invalid;
+
+      levelData.value ??= 0;
+      levelData.base ??= 0;
+      levelData.casts = { unused: 0, max: NaN };
+      levelData.known = { unused: 0, max: NaN };
+      levelData.preparation = { unused: 0, max: NaN, domain: 0 };
+      levelData.domain = { unused: 0, max: this.domainSlotValue };
+      levelData.slots = { used: 0, max: NaN }; // Unused?
+    }
+
+    // Mark any levels not caught by above as invalid
+    for (const levelData of Object.values(this.levels)) {
+      levelData.valid ??= false;
+      levelData.invalid = !levelData.valid;
+    }
   }
 
   /**
@@ -337,10 +354,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     const levels = new Map();
     // Prepare base data
-    for (let level = 0; level < 10; level++) {
-      const levelData = this.levels[level];
-      if (!levelData) continue;
-      levels.set(level, levelData);
+    for (const [level, levelData] of Object.entries(this.levels)) {
+      levels.set(parseInt(level), levelData);
     }
 
     // Casts per day table
@@ -563,11 +578,10 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       const prepModAllLevels =
         prepModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
 
-      for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
-        rollData.sl = spellLevel;
+      for (const [spellLevel, levelData] of levels.entries()) {
+        if (!levelData?.valid) continue;
 
-        const levelData = levels.get(spellLevel);
-        if (!levelData) continue;
+        rollData.sl = spellLevel;
 
         const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
         const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
@@ -639,7 +653,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     else {
       for (let level = this.hasCantrips ? 0 : 1; level < 10; level++) {
         const levelData = levels.get(level);
-        if (!levelData) continue;
+        if (!levelData?.valid) continue;
 
         let base = levelData.base;
         if (Number.isNaN(base) || base === null) {
@@ -668,7 +682,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     for (let spellLevel = 0; spellLevel < 10; spellLevel++) {
       const levelData = levels.get(spellLevel);
-      if (!levelData) continue;
+      if (!levelData?.valid) continue;
 
       levelData.value ||= 0; // HACK: Set spontaneous remaining casts to something sane. This shouldn't be necessary
 
