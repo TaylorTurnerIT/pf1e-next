@@ -1,0 +1,5 @@
+{
+  "message": "Added DC option to `@Ability` text enricher.",
+  "type": "Changelog",
+  "issue": "4633"
+}

@@ -83,6 +83,24 @@ function getSpeakerRollData(message) {
 }
 
 /**
+ * Parses the DC from the link dataset into a value and resolves the formula.
+ *
+ * @param {HTMLLinkElement} a - The enricher element to which parse the DC.
+ * @param {object} rollData - The given roll data for the formula if needed.
+ */
+function parseDC(a, rollData) {
+  let dc = a.dataset.dc;
+  // DC is not simple value
+  // For supporting things like: @Save[ref;dc=15+@attributes.hd.total + 2]
+  if (dc?.length && !/^\d+$/.test(dc)) {
+    a.dataset.formula = dc;
+    const roll = RollPF.safeRollSync(dc, rollData, { formula: dc }, {}, { minimize: true });
+    dc = roll.total;
+    a.dataset.dc = dc;
+  }
+}
+
+/**
  * Helper class for making `CONFIG.TextEditor.enrichers` usage easier.
  */
 export class PF1TextEnricher {
@@ -415,10 +433,12 @@ export function onAbility(event, target) {
 
   // Add additional options
   const options = {};
-  const { ability, bonus, roll } = target.dataset;
+  const { ability, action, bonus, roll, dc } = target.dataset;
   if (!ability) throw new Error("No ability check type defined");
+  if (action) options.action = action;
   if (roll) options.staticRoll = roll;
   if (bonus) options.bonus = bonus;
+  if (dc) options.dc = parseInt(dc);
 
   // Roll
   for (const actor of actors) {
@@ -955,18 +975,39 @@ export const enrichers = [
   // @Ability
   new PF1TextEnricher(
     "ability",
-    /@Ability\[(?<ability>\w+)(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
-    (match, _options) => {
-      const { ability, label, options } = match.groups;
-      const title = pf1.config.abilities[ability];
-      if (!title) return false;
+    /@Ability\[(?<ability>\w+)(?:#(?<action>\w*?))?(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
+    // TODO (jsdoc): better definition of `rollData`
+    (/** @type {RegExpExecArray} */ match, /** @type {{rollData?: object}} */ { rollData }) => {
+      /** @type {{ ability?: string; action?: string; label?: string; options?: string; }} */
+      const { ability, action, label, options } = match.groups;
 
-      const a = createElement({ click: true, handler: "ability", options, tooltip: title });
+      let act;
+      if (action) {
+        act = pf1.registry.actions.ability.getAbility(ability)?.[action];
+        if (!act) return;
+      }
+
+      /** @type {string | undefined} */
+      let name = pf1.config.abilities[ability];
+      if (!name) return false;
+
+      const a = createElement({ click: true, handler: "ability", options });
       a.dataset.ability = ability;
+      if (action) a.dataset.action = action;
 
-      a.append(label || title);
+      parseDC(a, rollData);
+      const dc = a.dataset.dc;
 
-      generateTooltip(a, { prefix: title });
+      if (label) {
+        a.append(label);
+      } else {
+        if (act) name = act.name;
+        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        a.append(title);
+      }
+      if (dc?.length) a.dataset.sensitiveLabel = name;
+
+      generateTooltip(a, { prefix: name });
       setIcon(a, "fa-solid fa-brain");
 
       return a;
@@ -1003,15 +1044,9 @@ export const enrichers = [
         setIcon(a, "fa-solid fa-hands-clapping");
       }
 
-      let dc = a.dataset.dc;
-      // DC is not simple value
-      // For supporting things like: @Save[ref;dc=15+@attributes.hd.total + 2]
-      if (dc?.length && !/^\d+$/.test(dc)) {
-        a.dataset.formula = dc;
-        const roll = RollPF.safeRollSync(dc, rollData, { formula: dc }, {}, { minimize: true });
-        dc = roll.total;
-        a.dataset.dc = dc;
-      }
+      parseDC(a, rollData);
+      const dc = a.dataset.dc;
+
       if (label) {
         a.append(label);
       } else {
