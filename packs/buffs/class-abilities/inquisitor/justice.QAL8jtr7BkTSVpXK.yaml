@@ -23,6 +23,8 @@ system:
       <p>Grants +[[1 + floor(@item.level / 5)]] sacred / profane bonus on all
       attack rolls which is doubled to confirm critical hits at level 10 as per
       @UUID[Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt].</p>
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

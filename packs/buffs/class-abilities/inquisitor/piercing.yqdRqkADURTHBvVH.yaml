@@ -22,6 +22,8 @@ system:
       <p>Grants +[[1 + floor(@item.level / 3)]] sacred / profane bonus on
       concentration checks and caster level checks to overcome spell resistance
       as per@UUID[Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi].</p>
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

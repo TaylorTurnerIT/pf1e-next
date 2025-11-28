@@ -22,6 +22,8 @@ system:
       <p>Grants +[[1 + floor(@item.level / 5)]] sacred / profane bonus to armor
       class as per
       @UUID[Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca].</p>
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

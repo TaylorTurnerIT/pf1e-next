@@ -18,6 +18,8 @@ system:
     - formula: 1 + floor(@item.level / 5)
       types:
         - magic
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

@@ -14,7 +14,8 @@ system:
       actor.</span></p><p>Tracks
       @UUID[Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31]{Smiting}
       Judgement state.</p>
-  level: null
+  duration:
+    units: combat
   sources:
     - id: PZO1115
       pages: '39'

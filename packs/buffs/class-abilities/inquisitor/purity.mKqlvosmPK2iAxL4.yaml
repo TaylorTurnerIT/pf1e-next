@@ -24,6 +24,8 @@ system:
       <p>Grants +[[1 + floor(@item.level / 5)]] sacred / profane bonus on saving
       throws which is doubled against curses, diseases, and poisons at level 10
       as per @UUID[Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM].</p>
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

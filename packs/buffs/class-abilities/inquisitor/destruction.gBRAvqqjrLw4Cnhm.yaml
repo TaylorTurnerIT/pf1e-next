@@ -19,6 +19,8 @@ system:
       <p>Grants +[[1 + floor(@item.level / 3)]] sacred / profane bonus on all
       weapon damage rolls as per
       @UUID[Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L].</p>
+  duration:
+    units: combat
   level: 1
   sources:
     - id: PZO1115

@@ -13,7 +13,8 @@ system:
       actor.</span></p><p>Tracks
       @UUID[Compendium.pf1.class-abilities.Item.b7fTc7fndOIx7jbI]{Healing}
       Judgement state.</p>
-  level: null
+  duration:
+    units: combat
   sources:
     - id: PZO1115
       pages: '39'

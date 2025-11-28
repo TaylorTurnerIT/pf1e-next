@@ -14,6 +14,8 @@ system:
       <p>Grants ER [[(1 + floor(@item.level / 3)) * 2]] against one energy type
       as per
       @UUID[Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx]{Resistance}.</p>
+  duration:
+    units: combat
   eres:
     - formula: (1 + floor(@item.level / 3)) * 2
   level: 1
