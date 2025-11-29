@@ -10,14 +10,24 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: sehxmYWm
+      formula: ifelse(@attributes.speed.swim.base, 10, @attributes.speed.land.base)
+      target: swimSpeed
+      type: untyped
   description:
+    instructions: <p>Create conditional modifier for the damage bonus under water.</p>
     value: >-
       <p>At 2nd level, the cavalier gains a swim speed equal to his unmodified
       base land speed. If he already has a swim speed, his swim speed increases
       by 10 feet, and if he and his mount both have a swim speed, the mount’s
       swim speed also increases by 10 feet. He gains a +1 morale bonus on damage
       rolls when underwater.</p>
+  sources:
+    - id: PZO92102
+      pages: '53'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Waves
 type: feat

@@ -10,13 +10,26 @@ system:
     classes:
       - Cavalier
       - Samurai
+  contextNotes:
+    - target: attack
+      text: >-
+        +[[2]] on attack rolls when charging in the same direction as a current
+        that’s currently pushing you.
+    - target: attack
+      text: >-
+        +[[1]] on damage rolls for every 10 feet of the current’s speed (maximum
+        +6 points of damage).
   description:
     value: >-
       <p>At 8th level, the cavalier gains a +2 bonus on attack rolls when
       charging in the same direction as a current that’s currently pushing him,
       as well as a +1 bonus on damage rolls for every 10 feet of the current’s
       speed (maximum +6 points of damage).</p>
+  sources:
+    - id: PZO92102
+      pages: '53'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Waves
 type: feat

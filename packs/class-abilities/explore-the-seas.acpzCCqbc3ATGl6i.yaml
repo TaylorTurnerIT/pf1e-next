@@ -10,15 +10,31 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: WCj2L435
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+  contextNotes:
+    - target: init
+      text: +[[2]] morale bonus when exploring a new location underwater
+    - target: skill.per
+      text: +[[2]] morale bonus when exploring a new location underwater
   description:
     value: >-
-      <p>At 15th level, the cavalier gains <a
-      href="https://aonprd.com/FeatDisplay.aspx?ItemName=Pressure%20Adept">Pressure
-      Adept</a> as a bonus feat and adds two oceanic zones to his native range
-      instead of one. When exploring a new location underwater, he gains a +2
-      morale bonus on initiative checks and Perception checks, and can always
-      act in the surprise round.</p>
+      <p>At 15th level, the cavalier gains
+      @UUID[Compendium.pf1.feats.Item.Bl0fVCqJaXS7tXvn] as a bonus feat and adds
+      two oceanic zones to his native range instead of one. When exploring a new
+      location underwater, he gains a +2 morale bonus on initiative checks and
+      Perception checks, and can always act in the surprise round.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.Bl0fVCqJaXS7tXvn
+  sources:
+    - id: PZO92102
+      pages: '53'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Waves
 type: feat
