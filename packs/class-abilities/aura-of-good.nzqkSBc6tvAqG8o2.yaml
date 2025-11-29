@@ -11,8 +11,11 @@ system:
       - Paladin
   description:
     value: >-
-      <p>The power of a paladin’s aura of good (see the
+      <p>The power of a paladin's aura of good (see the
       @UUID[Compendium.pf1.spells.mkgysr5o92kxxn59]{Detect Good} spell) is equal
       to her paladin level.</p>
+  sources:
+    - id: PZO1110
+      pages: '60'
   subType: classFeat
 type: feat

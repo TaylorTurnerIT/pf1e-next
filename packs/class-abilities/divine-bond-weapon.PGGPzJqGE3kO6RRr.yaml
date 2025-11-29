@@ -1,0 +1,66 @@
+_id: PGGPzJqGE3kO6RRr
+_key: '!items!PGGPzJqGE3kO6RRr'
+_stats:
+  coreVersion: '13.350'
+img: icons/weapons/swords/sword-gold-holy.webp
+name: Divine Bond (Weapon)
+system:
+  abilityType: sp
+  actions:
+    - _id: ucMc00MhXAMG8UTT
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+  associations:
+    classes:
+      - Paladin
+  description:
+    value: >-
+      <p>The first type of bond allows the paladin to enhance her weapon as a
+      standard action by calling upon the aid of a celestial spirit for 1 minute
+      per paladin level. When called, the spirit causes the weapon to shed light
+      as a torch. At 5th level, this spirit grants the weapon a +1 enhancement
+      bonus. For every three levels beyond 5th, the weapon gains another +1
+      enhancement bonus, to a maximum of +6 at 20th level. These bonuses can be
+      added to the weapon, stacking with existing weapon bonuses to a maximum of
+      +5, or they can be used to add any of the following weapon properties:
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.AGbvNtBxDnqPcFfa],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.zKOBpY4CTwIH7vzQ],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.kuRRMDhftsOMtitl],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.5uI1Nbu9XatCxEeK],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.LD0x1yGsxuiKcmLB],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.SvCRrh3hMZJGGiC1],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.r4FGivlxRpGAfwQx],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.92O28LXrM0PUWjxb],
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.7Gb0bOk6So0TOS3i],
+      and
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.fJ91ZWwY1SuE06hO].
+      Adding these properties consumes an amount of bonus equal to the
+      property's cost (see Table: Melee Weapon Special Abilities). These bonuses
+      are added to any properties the weapon already has, but duplicate
+      abilities do not stack. If the weapon is not magical, at least a +1
+      enhancement bonus must be added before any other properties can be added.
+      The bonus and properties granted by the spirit are determined when the
+      spirit is called and cannot be changed until the spirit is called again.
+      The celestial spirit imparts no bonuses if the weapon is held by anyone
+      other than the paladin but resumes giving bonuses if returned to the
+      paladin. These bonuses apply to only one end of a double weapon. A paladin
+      can use this ability once per day at 5th level, and one additional time
+      per day for every four levels beyond 5th, to a total of four times per day
+      at 17th level.</p><p>If a weapon bonded with a celestial spirit is
+      destroyed, the paladin loses the use of this ability for 30 days, or until
+      she gains a level, whichever comes first. During this 30-day period, the
+      paladin takes a –1 penalty on attack and weapon damage rolls.</p>
+  showInCombat: true
+  showInQuickbar: true
+  sources:
+    - id: PZO1110
+      pages: '63'
+  subType: classFeat
+type: feat

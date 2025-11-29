@@ -20,16 +20,19 @@ system:
             types:
               - untyped
       duration:
-        units: spec
-        value: 1 round + 1 round/level
+        units: round
+        value: 1 + @class.level
       effect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
       measureTemplate:
+        origin:
+          center: false
+          self: false
         size: '10'
         type: rect
       name: Use
       notes:
         effect:
-          - '@Action[Contraction]'
+          - '@Action[tag:contraction]'
       range:
         units: medium
       save:
@@ -49,6 +52,7 @@ system:
       save:
         description: Reflex halves
         type: ref
+      tag: contraction
       uses:
         cost: '0'
         spellPointCost: '0'

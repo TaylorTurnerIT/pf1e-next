@@ -18,5 +18,8 @@ system:
 
       <p>This ability functions only while the paladin is conscious, not if she
       is <em>unconscious</em> or dead.</p>
+  sources:
+    - id: PZO1110
+      pages: '63'
   subType: classFeat
 type: feat

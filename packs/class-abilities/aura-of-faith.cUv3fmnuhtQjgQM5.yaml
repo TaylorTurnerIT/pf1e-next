@@ -11,12 +11,15 @@ system:
       - Paladin
   description:
     value: >-
-      <p>At 14th level, a paladin’s weapons are treated as good-aligned for the
+      <p>At 14th level, a paladin's weapons are treated as good-aligned for the
       purposes of overcoming <em>Damage Reduction</em>. Any attack made against
       an enemy within 10 feet of her is treated as good-aligned for the purposes
       of overcoming <em>Damage Reduction</em>.</p>
 
       <p>This ability functions only while the paladin is conscious, not if she
       is <em>unconscious</em> or dead.</p>
+  sources:
+    - id: PZO1110
+      pages: '63'
   subType: classFeat
 type: feat

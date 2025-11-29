@@ -13,5 +13,8 @@ system:
     value: >-
       <p>At 3rd level, a paladin is immune to all diseases, including
       supernatural and magical diseases, including <em>mummy rot</em>.</p>
+  sources:
+    - id: PZO1110
+      pages: '61'
   subType: classFeat
 type: feat

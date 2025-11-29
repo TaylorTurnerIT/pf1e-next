@@ -15,5 +15,8 @@ system:
       ally within 10 feet of her gains a +4 morale bonus on <em>saving
       throws</em> against fear effects. This ability functions only while the
       paladin is conscious, not if she is <em>unconscious</em> or dead.</p>
+  sources:
+    - id: PZO1110
+      pages: '61'
   subType: classFeat
 type: feat

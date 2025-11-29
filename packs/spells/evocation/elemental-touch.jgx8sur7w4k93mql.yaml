@@ -8,23 +8,140 @@ name: Elemental Touch
 system:
   actions:
     - _id: s8np9790ruy9ar0n
-      actionType: spellsave
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      name: Use
+      held: 1h
+      img: icons/magic/light/beam-rays-green.webp
+      name: Acid
+      naturalAttack:
+        secondary: {}
+      notes:
+        effect:
+          - >-
+            1 point of ongoing acid damage per round for [[floor(@class.level /
+            3)]] round/s.
+      range:
+        units: personal
+      save:
+        description: see text
+        type: fort
+      target:
+        value: you
+      touch: true
+    - _id: QeGJmI6xNLlnk8pA
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - cold
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-teal-purple.webp
+      name: Cold
+      naturalAttack:
+        secondary: {}
+      range:
+        units: personal
+      save:
+        description: see text
+        type: fort
+      target:
+        value: you
+      touch: true
+    - _id: 9kpql7KtuxQw2gFl
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-yellow-blue.webp
+      name: Electricity
+      naturalAttack:
+        secondary: {}
+      range:
+        units: personal
+      save:
+        description: see text
+        type: fort
+      target:
+        value: you
+      touch: true
+    - _id: QARmjwusK8SDfufl
+      ability:
+        attack: _default
+        critRange: null
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-orange.webp
+      name: Fire
+      naturalAttack:
+        secondary: {}
+      notes:
+        effect:
+          - May cause target to catch fire (@Source[PZO1110;pages=444])
       range:
         units: personal
       save:
         description: see text
       target:
         value: you
+      touch: true
   components:
     material: true
     somatic: true
@@ -38,20 +155,22 @@ system:
       type, along with a special effect described below. You also deal energy
       damage and the related special effect when you attack with your hands
       using an unarmed strike, a single claw, or a single slam attack. This
-      bonus damage can never apply to multiple weapons.</p><p><b>Acid:</b> Your
-      touch attack causes 1 point of ongoing acid damage per round for 1 round
-      per three caster levels. The target must make a Fortitude save or be
-      sickened for the duration of the ongoing acid damage.</p><p><b>Cold:</b>
-      The target must make a Fortitude save or be fatigued.</p><p>A creature
-      that is already fatigued suffers no additional
-      effect.</p><p><b>Electricity:</b> The target must make a Fortitude save or
-      be staggered for 1 round.</p><p><b>Fire:</b> Your hands ignite and shed
-      light as a torch. Your touch may cause targets to catch on fire (<i>Core
-      Rulebook</i> 444).</p><p>Subsequent attacks inflict the normal damage, but
-      the additional effects do not stack. This spell grants no special
-      protection to anything held in or worn on your hands. When you cast this
-      spell to deal acid, cold, electricity, or fire damage, it is a spell of
-      that type.</p>
+      bonus damage can never apply to multiple
+      weapons.</p><p><strong>Acid:</strong> Your touch attack causes 1 point of
+      ongoing acid damage per round for 1 round per three caster levels. The
+      target must make a Fortitude save or be @Condition[sickened] for the
+      duration of the ongoing acid damage.</p><p><strong>Cold:</strong> The
+      target must make a Fortitude save or be @Condition[fatigued].</p><p>A
+      creature that is already fatigued suffers no additional
+      effect.</p><p><strong>Electricity:</strong> The target must make a
+      Fortitude save or be @Condition[staggered] for 1
+      round.</p><p><strong>Fire:</strong> Your hands ignite and shed light as a
+      torch. Your touch may cause targets to catch on fire
+      (@Source[PZO1110;pages=444]).</p><p>Subsequent attacks inflict the normal
+      damage, but the additional effects do not stack. This spell grants no
+      special protection to anything held in or worn on your hands. When you
+      cast this spell to deal acid, cold, electricity, or fire damage, it is a
+      spell of that type.</p>
   descriptors:
     - acid, cold, electricity, or fire
   learnedAt:

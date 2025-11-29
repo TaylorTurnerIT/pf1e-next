@@ -21,5 +21,8 @@ system:
       damage from the attack is resolved, the smite immediately ends. In
       addition, whenever she channels positive energy or uses lay on hands to
       heal a creature, she heals the maximum possible amount.</p>
+  sources:
+    - id: PZO1110
+      pages: '63'
   subType: classFeat
 type: feat

@@ -27,9 +27,10 @@ system:
     summary: Teleports a friend out of a grapple.
     value: >-
       <p>With a powerful prayer, you call upon the servants of your god to whisk
-      a friend out of a grapple. The target loses the grappled and pinned
-      conditions and is teleported 10 feet. If there is no available space for
-      the target to teleport to, the spell fails.</p>
+      a friend out of a grapple. The target loses the
+      @Condition[grappled;remove] and @Condition[pinned;remove] conditions and
+      is teleported 10 feet. If there is no available space for the target to
+      teleport to, the spell fails.</p>
   descriptors:
     - languageDependent
   learnedAt:

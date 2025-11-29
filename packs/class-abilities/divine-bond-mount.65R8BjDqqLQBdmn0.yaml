@@ -1,0 +1,56 @@
+_id: 65R8BjDqqLQBdmn0
+_key: '!items!65R8BjDqqLQBdmn0'
+_stats:
+  coreVersion: '13.350'
+img: icons/environment/creatures/horse-tan.webp
+name: Divine Bond (Mount)
+system:
+  abilityType: sp
+  actions:
+    - _id: jTnSftj7uBNsFQcv
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Use
+  associations:
+    classes:
+      - Paladin
+  description:
+    value: >-
+      <p>The second type of bond allows a paladin to gain the service of an
+      unusually intelligent, strong, and loyal steed to serve her in her crusade
+      against evil. This mount is usually a heavy horse (for a Medium paladin)
+      or a pony (for a Small paladin), although more exotic mounts, such as a
+      boar, camel, or dog are also suitable. This mount functions as a druid's
+      animal companion, using the paladin's level as her effective druid level.
+      Bonded mounts have an Intelligence of at least 6.</p><p>In addition to
+      horses, a paladin may select (at the GM's discretion) some less ordinary
+      creatures.</p><p>A Medium paladin can select an elk, giant seahorse,
+      giraffe, yak, or zebra as a bonded mount.</p><p>A Small paladin can select
+      an antelope, capybara, eohippus, giant weasel, ram, reindeer, stag, or
+      wolfdog as a bonded mount.</p><p>The auspice, bodyguard, racer, and totem
+      guide archetypes are all particularly appropriate for a paladin's bonded
+      mount.</p><p>Once per day, as a full-round action, a paladin may magically
+      call her mount to her side. This ability is the equivalent of a spell of a
+      level equal to one-third the paladin's level. The mount immediately
+      appears adjacent to the paladin. A paladin can use this ability once per
+      day at 5th level, and one additional time per day for every 4 levels
+      thereafter, for a total of four times per day at 17th level.</p><p>At 11th
+      level, the mount gains the celestial creature simple template and becomes
+      a magical beast for the purposes of determining which spells affect
+      it.</p><p>At 15th level, a paladin's mount gains spell resistance equal to
+      the paladin's level + 11.</p><p>Should the paladin's mount die, the
+      paladin may not summon another mount for 30 days or until she gains a
+      paladin level, whichever comes first. During this 30-day period, the
+      paladin takes a –1 penalty on attack and weapon damage rolls.</p>
+  sources:
+    - id: PZO1110
+      pages: '63'
+  subType: classFeat
+  uses:
+    maxFormula: 1 + floor(min(17, @class.level) /4)
+    per: day
+    value: 1
+type: feat

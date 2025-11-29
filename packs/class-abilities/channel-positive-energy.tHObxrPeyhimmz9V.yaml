@@ -75,7 +75,7 @@ system:
       ability.</p>
   sources:
     - id: PZO1110
-      pages: '61'
+      pages: '62'
   subType: classFeat
   uses:
     source: layOnHands
