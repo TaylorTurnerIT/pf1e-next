@@ -6,9 +6,21 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Honor in All Things
 system:
   abilityType: ex
+  actions:
+    - _id: W9INjvIAu87OalUs
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
   associations:
     classes:
       - Samurai
+      - Cavalier
   description:
     value: >-
       <p>At 2nd level, the order of the warrior samurai draws strength from his
@@ -17,7 +29,15 @@ system:
       on the roll. He can use this ability once per day at 2nd level, plus one
       additional time per day for every four levels beyond 2nd (maximum of five
       times per day at 18th level).</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Order of the Warrior
+  uses:
+    maxFormula: floor((@class.level + 2) / 4)
+    per: day
+    value: 0
 type: feat

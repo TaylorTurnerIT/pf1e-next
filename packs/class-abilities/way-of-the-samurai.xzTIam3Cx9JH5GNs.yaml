@@ -6,9 +6,22 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Way of the Samurai
 system:
   abilityType: ex
+  actions:
+    - _id: XI7VtVVOq3jbntQp
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
   associations:
     classes:
       - Samurai
+      - Cavalier
   description:
     value: >-
       <p>At 8th level, the order of the warrior samurai's sense of honor and
@@ -18,7 +31,16 @@ system:
       three times and take the best result. He must decide to use this ability
       before the roll is made. Using this ability expends one daily use of his
       resolve.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.d9bDSB4JceMd6Uq9
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Order of the Warrior
+  uses:
+    source: resolve
 type: feat

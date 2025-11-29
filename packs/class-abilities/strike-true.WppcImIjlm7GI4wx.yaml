@@ -6,9 +6,17 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Strike True
 system:
   abilityType: ex
+  actions:
+    - _id: 86dGrDa3e3SEXcRH
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
   associations:
     classes:
       - Samurai
+      - Cavalier
   description:
     value: >-
       <p>At 15th level, the order of the warrior samurai can use his years of
@@ -22,7 +30,15 @@ system:
       blinded, deafened, sickened, or staggered for 1d4 rounds (the samurai's
       choice). Making this attack is a standard action. The samurai can use this
       ability once per day.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Order of the Warrior
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat
