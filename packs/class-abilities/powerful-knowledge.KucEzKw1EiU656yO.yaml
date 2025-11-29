@@ -28,7 +28,11 @@ system:
       ability. If the cavalier picked Knowledge (arcana), he gains the bonus to
       Intelligence. If he picked Knowledge (religion), he gains the bonus to
       Wisdom.</p>
+  sources:
+    - id: PZO1118
+      pages: '35'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Tome
 type: feat

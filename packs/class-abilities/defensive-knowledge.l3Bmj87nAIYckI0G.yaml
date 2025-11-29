@@ -6,11 +6,27 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Defensive Knowledge
 system:
   abilityType: ex
+  actions:
+    - _id: be9b4tb8qJohT2aY
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: seeText
   associations:
     classes:
       - Cavalier
       - Samurai
   description:
+    instructions: >-
+      <p>Change <strong>Maximum Uses Formula</strong> to
+      <code>@abilities.wis.mod</code> if you selected Knowledge (Religion) for
+      @UUID[Compendium.pf1.class-abilities.Item.KucEzKw1EiU656yO]. Default is
+      Knowledge (Arcana).</p>
     value: >-
       <p>At 15th level, an order of the tome cavalier can grant nearby allies
       some of the boons of his cavalier challenge. While allies are adjacent to
@@ -27,7 +43,15 @@ system:
       picked Knowledge (arcana), the number of times per day this ability can be
       used is based on Intelligence. If he picked Knowledge (religion) it is
       based on Wisdom.</p>
+  sources:
+    - id: PZO1118
+      pages: '35'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Tome
+  uses:
+    maxFormula: '@abilities.int.mod'
+    per: day
+    value: 0
 type: feat
