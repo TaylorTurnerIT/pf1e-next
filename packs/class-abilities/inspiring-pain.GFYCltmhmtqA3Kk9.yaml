@@ -33,7 +33,14 @@ system:
       (the weapon must still be capable of dealing nonlethal damage). Affected
       allies gain a +2 bonus on nonlethal weapon damage rolls. This effect lasts
       for 1 round and can be used once every 5 minutes.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.buffs.Item.zfVy9sBSm7rLjk5k
+  sources:
+    - id: PZO1136
+      pages: '20'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Whip
 type: feat

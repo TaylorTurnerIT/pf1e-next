@@ -20,7 +20,11 @@ system:
       enemy’s attack was a confirmed critical hit, the cavalier counts the enemy
       as if it were the target of his challenge for this attack of
       opportunity.</p>
+  sources:
+    - id: PZO1136
+      pages: '20'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Whip
 type: feat

@@ -10,15 +10,26 @@ system:
     classes:
       - Cavalier
       - Samurai
+  changes:
+    - _id: KBzRhJey
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
-      <p>At 2nd level, the cavalier becomes proficient with a whip and gains <a
-      href="https://aonprd.com/FeatDisplay.aspx?ItemName=Whip%20Mastery">Whip
-      Mastery</a> as a bonus feat. When a creature whose number of Hit Dice is
-      less than or equal to 1/2 the cavalier’s level takes nonlethal damage from
-      the cavalier’s whip, it is shaken for 1 round. This does not stack with
-      other fear effects.</p>
+      <p>At 2nd level, the cavalier becomes proficient with a whip and gains
+      @UUID[Compendium.pf1.feats.Item.pUmoxJHnoITAStYq]{Whip Mastery} as a bonus
+      feat. When a creature whose number of Hit Dice is less than or equal to
+      1/2 the cavalier’s level takes nonlethal damage from the cavalier’s whip,
+      it is shaken for 1 round. This does not stack with other fear effects.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.pUmoxJHnoITAStYq
+  sources:
+    - id: PZO1136
+      pages: '20'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of the Whip
 type: feat
