@@ -632,9 +632,11 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Delete lingering abundant flag
   delete entry.flags?.pf1?.abundant;
 
+  // General emptying
+  utils.pruneObject(entry);
+
   // Remove non-system/non-core flags
   if (entry.flags) {
-    utils.pruneObject(entry.flags);
     for (const key of Object.keys(entry.flags)) {
       if (!["pf1", "core"].includes(key)) delete entry.flags[key];
     }

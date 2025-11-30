@@ -300,28 +300,30 @@ export function mergeObject(first, second) {
  * @param {boolean} [options.allowBlank=false] - Allow blank string values
  */
 export function pruneObject(obj, { allowNull = false, allowBlank = false } = {}) {
+  if (obj === null) return;
+  if (obj === undefined) return;
+
   for (const [key, value] of Object.entries(obj)) {
     switch (value) {
       case undefined:
         delete obj[key];
-
         break;
-
       case null:
         if (!allowNull) delete obj[key];
-
         break;
-
       case "":
         if (!allowBlank) delete obj[key];
-
         break;
-
       default:
-        if (typeof value === "object") {
+        if (Array.isArray(value)) {
+          for (const entry of value) {
+            pruneObject(entry, { allowNull, allowBlank });
+          }
+        } else if (typeof value === "object") {
           pruneObject(value, { allowNull, allowBlank });
           if (isEmpty(value)) delete obj[key];
         }
+        break;
     }
   }
 }
