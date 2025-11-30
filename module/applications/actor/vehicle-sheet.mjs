@@ -535,12 +535,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     if (!driver) return {};
 
     const rollData = driver.getRollData();
-    let mod = rollData.abilities.wis.mod;
-    try {
-      mod = driver.getSkillInfo(skillId).mod;
-    } catch {
-      // error silently, as we default to Wisdom Modifier
-    }
+    let driverBonus = driver.getSkillInfo(skillId)?.mod;
+    driverBonus ??= rollData.abilities.wis.mod;
 
     const skills = {};
     for (const skillId of driver.allSkills) {
@@ -553,7 +549,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       img: driver.img,
       uuid: driver.uuid,
       skills: skills,
-      skillBonus: mod,
+      skillBonus: driverBonus,
     };
   }
 

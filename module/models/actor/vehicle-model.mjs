@@ -346,11 +346,9 @@ export class VehicleModel extends BaseActorModel {
     const driver = this.driver.uuid ? fromUuidSync(this.driver.uuid) : null;
     if (!driver) return;
 
-    // Default to WIS mod
-    let driverBonus = driver.system.abilities.wis.mod;
-
-    const skill = driver.getSkillInfo(this.driver.skill);
-    if (skill) driverBonus = skill.mod;
+    let driverBonus = driver.getSkillInfo(this.driver.skill)?.mod;
+    // Default to WIS mod if skill missing
+    driverBonus ??= driver.system.abilities.wis.mod;
 
     this.driver.bonus = driverBonus;
   }
