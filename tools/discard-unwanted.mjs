@@ -144,8 +144,9 @@ async function readFile(path) {
     if (op !== path) return false;
   }
 
-  const diff = utils.diffObject(oldYaml, newYaml);
-  if (utils.isEmpty(diff)) {
+  const diffAdditions = utils.diffObject(oldYaml, newYaml);
+  const diffDeletions = utils.diffObject(newYaml, oldYaml);
+  if (utils.isEmpty(diffAdditions) && utils.isEmpty(diffDeletions)) {
     // No changes, discard
     discardTotal++;
     discardQueue.push(path);
