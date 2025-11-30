@@ -2368,6 +2368,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} source - Raw data (e.g. product of {@link toObject()})
    */
   static pruneData(source) {
+    pf1.utils.internal.cullEmpty(source);
+
     if (!source.img) delete source.img;
     if (!source.tag) delete source.tag;
     if (!source.bab) delete source.bab;
@@ -2488,7 +2490,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (source.naturalAttack.secondary) {
         if (source.naturalAttack.secondary.attackBonus?.length === 0) delete source.naturalAttack.secondary.attackBonus;
         if (source.naturalAttack.secondary.damageMult === 0.5) delete source.naturalAttack.secondary.damageMult;
-        if (foundry.utils.isEmpty(source.naturalAttack)) delete source.naturalAttack;
+        if (foundry.utils.isEmpty(source.naturalAttack.secondary)) delete source.naturalAttack.secondary;
       }
       if (foundry.utils.isEmpty(source.naturalAttack)) delete source.naturalAttack;
     }

@@ -420,3 +420,36 @@ export function formatResistanceEntry(entry, resistanceType = "dr") {
 
   return resistanceType === "dr" ? `${entry.amount}/${label}` : `${label} ${entry.amount}`;
 }
+
+/**
+ * Remove empty values from an object
+ *
+ * @internal
+ * @param {object} obj - Object to cull
+ * @param {object} [options] - Additional options
+ * @param {string} [_path] - Internal path tracking
+ */
+export function cullEmpty(obj, _path = "") {
+  if (obj === null) return;
+  if (obj === undefined) return;
+
+  if (_path) _path += ".";
+
+  if (Array.isArray(obj)) {
+    for (const [index, entry] of obj.entries()) {
+      cullEmpty(entry, _path + `${index}`);
+    }
+    return;
+  }
+
+  if (typeof obj !== "object") return;
+
+  for (const [key, entry] of Object.entries(obj)) {
+    if (entry === undefined) {
+      delete obj[key];
+      continue;
+    }
+
+    cullEmpty(entry, _path + key);
+  }
+}
