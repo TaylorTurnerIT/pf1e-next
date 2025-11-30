@@ -32,7 +32,6 @@ system:
         units: inst
       measureTemplate:
         area: burst
-        count: ''
         origin:
           center: false
           self: false

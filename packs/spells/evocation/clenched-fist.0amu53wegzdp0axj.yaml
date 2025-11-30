@@ -46,8 +46,6 @@ system:
         cost: '0'
         spellPointCost: '0'
     - _id: 2VnCu7SSsfNmfWon
-      ability:
-        critRange: null
       actionType: mcman
       activation:
         type: nonaction

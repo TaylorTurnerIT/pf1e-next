@@ -10,7 +10,6 @@ system:
     - _id: s8np9790ruy9ar0n
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -29,8 +28,6 @@ system:
       held: 1h
       img: icons/magic/light/beam-rays-green.webp
       name: Acid
-      naturalAttack:
-        secondary: {}
       notes:
         effect:
           - >-
@@ -47,7 +44,6 @@ system:
     - _id: QeGJmI6xNLlnk8pA
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -66,8 +62,6 @@ system:
       held: 1h
       img: icons/magic/light/beam-rays-teal-purple.webp
       name: Cold
-      naturalAttack:
-        secondary: {}
       range:
         units: personal
       save:
@@ -79,7 +73,6 @@ system:
     - _id: 9kpql7KtuxQw2gFl
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -98,8 +91,6 @@ system:
       held: 1h
       img: icons/magic/light/beam-rays-yellow-blue.webp
       name: Electricity
-      naturalAttack:
-        secondary: {}
       range:
         units: personal
       save:
@@ -111,7 +102,6 @@ system:
     - _id: QARmjwusK8SDfufl
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -130,8 +120,6 @@ system:
       held: 1h
       img: icons/magic/light/beam-rays-orange.webp
       name: Fire
-      naturalAttack:
-        secondary: {}
       notes:
         effect:
           - May cause target to catch fire (@Source[PZO1110;pages=444])

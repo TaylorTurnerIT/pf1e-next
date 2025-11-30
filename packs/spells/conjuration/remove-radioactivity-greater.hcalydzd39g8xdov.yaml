@@ -10,7 +10,6 @@ system:
     - _id: zahiohmri0rwhevz
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -21,8 +20,6 @@ system:
         units: inst
       held: 1h
       name: Use
-      naturalAttack:
-        secondary: {}
       range:
         units: touch
       save:
@@ -34,7 +31,6 @@ system:
     - _id: yan9fBuf3c4oO8xR
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -47,15 +43,12 @@ system:
       held: 1h
       measureTemplate:
         area: spread
-        count: ''
         origin:
           center: true
           self: false
         size: '20'
         type: circle
       name: Area
-      naturalAttack:
-        secondary: {}
       range:
         units: touch
       save:

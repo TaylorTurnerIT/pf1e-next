@@ -48,8 +48,6 @@ system:
         cost: '0'
         spellPointCost: '0'
     - _id: JgrqZj04oXssbUCY
-      ability:
-        critRange: null
       actionType: spellsave
       activation:
         type: nonaction

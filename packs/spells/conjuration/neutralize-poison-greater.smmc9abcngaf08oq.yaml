@@ -10,7 +10,6 @@ system:
     - _id: gbg4y22e0p713mid
       ability:
         attack: _default
-        critRange: null
       actionType: msak
       activation:
         type: standard
@@ -23,8 +22,6 @@ system:
         value: instantaneous or 1 hour/level
       held: 1h
       name: Use
-      naturalAttack:
-        secondary: {}
       range:
         units: touch
       save:

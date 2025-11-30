@@ -8,8 +8,6 @@ name: Ice Spears
 system:
   actions:
     - _id: sz3v938msvrbaexs
-      ability:
-        critRange: null
       actionType: spellsave
       activation:
         type: standard
@@ -45,7 +43,6 @@ system:
     - _id: iHyUmzP8XzXlU7fo
       ability:
         attack: _key
-        critRange: null
       actionType: rcman
       activation:
         type: nonaction

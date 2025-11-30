@@ -19,7 +19,6 @@ system:
         value: '@cl'
       measureTemplate:
         area: emanation
-        count: ''
         origin:
           center: true
           self: true
@@ -40,7 +39,6 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
-        count: ''
         origin:
           center: false
           self: false
