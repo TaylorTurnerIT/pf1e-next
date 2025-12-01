@@ -9,6 +9,11 @@ system:
   associations:
     classes:
       - Oracle
+  changes:
+    - _id: LxO1hRFg
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>You can effortlessly give aid to your allies, whether that means
@@ -27,6 +32,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.JSPFo2fBkNlrtVqi
+  sources:
+    - id: PZO9475
+      pages: '20'
   subType: classFeat
   tags:
     - Revelation

@@ -1,0 +1,30 @@
+_id: qYlZuBMxxuL8g8j8
+_key: '!items!qYlZuBMxxuL8g8j8'
+_stats:
+  coreVersion: '13.350'
+folder: lacW0cStFUR5cp5M
+img: systems/pf1/icons/items/inventory/banner-red.jpg
+name: Blaze of Glory
+system:
+  changes:
+    - _id: 7T96VV5I
+      formula: '10'
+      target: landSpeed
+      type: untyped
+    - _id: czDgDU9x
+      formula: '4'
+      target: attack
+      type: untyped
+  description:
+    value: >-
+      <p>Grants +[[10]] feet land speed and +[[4]] on attack rolls as per
+      @UUID[Compendium.pf1.class-abilities.Item.SUIOnBzjXUMNQcak].</p>
+  duration:
+    end: initiative
+    units: round
+    value: '@abilities.cha.mod'
+  sources:
+    - id: PZO9447
+      pages: '7'
+  subType: feat
+type: buff

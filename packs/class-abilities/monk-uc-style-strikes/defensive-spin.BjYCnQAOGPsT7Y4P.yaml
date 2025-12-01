@@ -27,9 +27,6 @@ system:
       with itself.</p>
 
       <p>The monk must attack with a fist to use this style strike.</p>
-  links:
-    supplements:
-      - uuid: Compendium.pf1.buffs.Item.v2wXYyeGNskUVr6C
   sources:
     - id: PZO1131
       pages: '18'

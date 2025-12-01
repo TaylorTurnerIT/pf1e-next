@@ -1,0 +1,37 @@
+_id: IrLvel12TmWnlm2y
+_key: '!items!IrLvel12TmWnlm2y'
+_stats:
+  coreVersion: '13.350'
+img: icons/skills/melee/strike-sword-slashing-red.webp
+name: Glorious Challenge
+system:
+  associations:
+    classes:
+      - Cavalier
+      - Samurai
+  description:
+    value: >-
+      <p>A glorious challenge does not count against the cavalier’s number of
+      challenges per day, but otherwise acts like a cavalier’s challenge class
+      feature. When he issues a glorious challenge, the cavalier takes a –2
+      penalty to AC for the duration of the glorious challenge (this penalty
+      stacks with the usual –2 AC penalty against opponents other than the
+      target of the cavalier’s challenge). The cavalier gains a morale bonus on
+      melee damage rolls against the target of his glorious challenge equal to 2
+      × the number of consecutive glorious challenges he has issued thus far. As
+      long as he continues to defeat targets of his glorious challenges and
+      there are more opponents in range, the cavalier can continue to issue
+      glorious challenges indefinitely, with the penalty to AC and the bonus on
+      damage rolls increasing with each subsequent foe. For example, a 5th-level
+      cavalier that has just issued his third glorious challenge after defeating
+      the original target of his challenge takes a –6 penalty to AC (–8 against
+      creatures other than the target of his glorious challenge) and gains a +11
+      bonus on melee damage rolls (a +5 bonus from his base challenge ability
+      plus a +6 morale bonus for three consecutive glorious challenges).</p>
+  sources:
+    - id: PZO9447
+      pages: '7'
+  subType: classFeat
+  tags:
+    - Order of the Flame
+type: feat
