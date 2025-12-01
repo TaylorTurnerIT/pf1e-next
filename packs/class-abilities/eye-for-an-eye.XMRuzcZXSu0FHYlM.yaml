@@ -19,14 +19,17 @@ system:
     value: >-
       <p>At 8th level, the cavalier gains
       @UUID[Compendium.pf1.feats.JNlMhMhcDO8wkXiw]{Critical Focus} as a bonus
-      feat. The cavalier can grant a <a
-      href="https://aonprd.com/Feats.aspx?Category=Critical">critical feat</a>
-      (in place of a teamwork feat) to her allies using the tactician
-      ability.</p>
+      feat. The cavalier can grant a @Browse[feats;tag=Critical]{critical feat}
+      (in place of a teamwork feat) to her allies using the
+      @UUID[Compendium.pf1.class-abilities.Item.YKyAQ2o5Yzox79B8] ability.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.JNlMhMhcDO8wkXiw
+  sources:
+    - id: PZO9448
+      pages: '10'
   subType: classFeat
   tags:
     - Order Ability
+    - Order of Vengeance
 type: feat

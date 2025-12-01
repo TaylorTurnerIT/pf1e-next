@@ -9,6 +9,13 @@ system:
   associations:
     classes:
       - Samurai
+  contextNotes:
+    - target: conChecks
+      text: Roll twice to stabilize when below 0 HP
+    - target: will
+      text: >-
+        Can reroll saving throw at the end of the second round if
+        effect lasts longer than 1 round.
   description:
     value: >-
       <p>At 2nd level, the ronin learns to rely solely on himself, even in the
@@ -19,7 +26,11 @@ system:
       original save (negating part or all of the effect). In addition, whenever
       a ronin is brought below 0 hit points, on his next turn he can roll twice
       to stabilize, taking the better result.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Ronin
 type: feat

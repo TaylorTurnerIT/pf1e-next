@@ -21,7 +21,11 @@ system:
       to take 10 on a skill check during combat, even if the situation or the
       skill would not normally allow him to take 10. A ronin can use this
       ability once during a combat.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Ronin
 type: feat

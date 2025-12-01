@@ -42,13 +42,13 @@ system:
       made by the target of his challenge. These bonuses increase by +1 for
       every four class levels the samurai possesses (to a maximum of +6 at 20th
       level).</p><p><strong>Skills:</strong> A ronin adds Knowledge (local)
-      (Int) and Survival (Wis) to his list of class skills.</p><p><strong>Order
-      Abilities:</strong> A ronin samurai gains the following abilities as he
+      (Int) and Survival (Wis) to his list of class skills.</p><h3>Order
+      Abilities</h3><p>A ronin samurai gains the following abilities as he
       increases in
-      level.</p><table><thead><tr><th>Level</th><th>Ability</th></tr></thead><tbody><tr><td>2</td><td>@UUID[Compendium.pf1.class-abilities.I1jekz0MhTB9eBO3]{Self
-      Reliant}</td></tr><tr><td>8</td><td>@UUID[Compendium.pf1.class-abilities.IAeyujyPMotxLAYF]{Without
-      Master}</td></tr><tr><td>15</td><td>@UUID[Compendium.pf1.class-abilities.UqXkF4tWmWpYIa9A]{Chosen
-      Destiny}</td></tr></tbody></table>
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.I1jekz0MhTB9eBO3
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.IAeyujyPMotxLAYF
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.UqXkF4tWmWpYIa9A
+      inline=true]</p>
   sources:
     - id: PZO1118
       pages: '21'

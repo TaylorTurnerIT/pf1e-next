@@ -29,7 +29,12 @@ system:
       vengeance adds Knowledge (local) and Knowledge (nobility) to her list of
       class skills. Whenever the cavalier uses Diplomacy to gather information,
       she receives a bonus on the check equal to 1/2 her cavalier level (minimum
-      +1).</p>
+      +1).</p><h3>Order Abilities</h3><p>A cavalier that belongs to the order of
+      vengeance gains the following abilities as she increases in
+      level.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Unw99PzddmnouYmT
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.XMRuzcZXSu0FHYlM
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.zKI9eBAI2SQUnREO
+      inline=true]</p>
   sources:
     - id: PZO9448
       pages: '10'

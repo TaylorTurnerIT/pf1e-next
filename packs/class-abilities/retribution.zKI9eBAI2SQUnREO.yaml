@@ -23,8 +23,11 @@ system:
   sources:
     - id: PZO1115
       pages: '37'
+    - id: PZO9448
+      pages: '10'
   subType: classFeat
   tags:
     - Order Ability
     - Order of the Star
+    - Order of Vengeance
 type: feat

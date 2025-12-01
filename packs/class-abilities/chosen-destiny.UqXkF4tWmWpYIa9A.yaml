@@ -6,9 +6,21 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Chosen Destiny
 system:
   abilityType: ex
+  actions:
+    - _id: oJWbz8s4FQEGrOir
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Declare natural 20
   associations:
     classes:
       - Samurai
+  contextNotes:
+    - target: will
+      text: Roll twice and take the better result on charm and compulsion effects
   description:
     value: >-
       <p>At 15th level, the ronin is the master of his own destiny. Whenever the
@@ -16,7 +28,15 @@ system:
       roll twice and take the better result. In addition, once per day, the
       ronin can treat any one d20 roll as if the result were a natural 20. He
       must declare the use of this ability before the roll is made.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
   tags:
+    - Order Ability
     - Ronin
+  uses:
+    maxFormula: '1'
+    per: day
+    value: 1
 type: feat

@@ -13,6 +13,11 @@ system:
   classSkills:
     - klo
     - kno
+  contextNotes:
+    - target: skill.int
+      text: >-
+        +[[max(1, floor(@class.level / 2)]] to force another creature to do what
+        you say
   description:
     value: >-
       <p>A cavalier who belongs to this order has pledged himself to cruelty and
