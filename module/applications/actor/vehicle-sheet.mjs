@@ -555,7 +555,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
   /** @inheritDoc */
   _focusTabByItem(item) {
-    if (item.isPhysical) {
+    // @deprecated
+    const isPhysical = CONFIG.Item.documentClasses[item.type].isPhysical;
+
+    if (isPhysical) {
       this.activateTab("inventory", { group: "primary" });
     } else {
       this.activateTab("summary", { group: "primary" });

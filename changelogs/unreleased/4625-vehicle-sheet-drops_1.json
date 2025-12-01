@@ -1,0 +1,5 @@
+{
+  "message": "Dropping items on vehicle sheet incorrectly focused summary tab instead of cargo.",
+  "type": "Bug Fixes",
+  "issue": "4625"
+}
