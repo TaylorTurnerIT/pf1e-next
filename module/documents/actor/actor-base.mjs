@@ -209,6 +209,11 @@ export class ActorBasePF extends Actor {
   prepareEmbeddedDocuments() {
     super.prepareEmbeddedDocuments();
 
+    Object.defineProperty(this, "_embeddedPrepared", {
+      value: true,
+      writable: false,
+    });
+
     this._prepareDependentData();
 
     // Prepare data for system datamodels to use
@@ -851,6 +856,16 @@ export class ActorBasePF extends Actor {
    */
   prepareBaseData() {
     super.prepareBaseData();
+
+    Object.defineProperties(this, {
+      // For preventing items accessing other embedded items too early
+      _embeddedPrepared: {
+        value: false,
+        enumerable: false,
+        writable: false,
+        configurable: true,
+      },
+    });
 
     if (Hooks.events.pf1PrepareBaseActorData?.length) {
       Hooks.callAll("pf1PrepareBaseActorData", this);

@@ -194,7 +194,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       const maxCharges = this.maxCharges;
       if (uses.value > maxCharges) uses.value = maxCharges;
 
-      const link = this.links.charges;
+      const link = this.parent.links.charges;
       if (link) {
         // Update charges for linked item. This will cascade if items are linked more.
         await link.update({ "system.uses.value": uses.value }, context);
@@ -604,6 +604,28 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this.links ??= {};
     this.links.children ??= [];
     this.links.supplements ??= [];
+
+    if ("uses" in this.schema.fields) {
+      // Items inheriting charges from this item
+      Object.defineProperty(this.links, "charges", {
+        get: () => {
+          const tag = this.tag;
+          if (!tag?.length) return [];
+          const actor = this.parent.actor;
+          if (!actor) return [];
+          return actor.items
+            .filter((i) => i.system.uses?.source?.length && i.system.uses?.source === tag)
+            .map((i) => ({
+              name: i.name,
+              uuid: i.uuid,
+              item: i,
+            }));
+        },
+        enumerable: false,
+        configurable: false,
+      });
+    }
+
     this.classSkills ??= new Set();
 
     this.tags ??= new Set();
@@ -694,32 +716,17 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (!("uses" in this.schema.fields)) return;
 
-    // Linking disabled, clear soft links
-    if (!this.uses.source) {
-      if (links.charges) {
-        links.charges?.system.links?.charges?.findSplice((i) => i.item === this.parent);
-        delete links.charges;
-      }
-      return;
-    }
+    // Linking disabled
+    if (!this.uses.source?.length) return;
 
     // Don't bother with charge linking if not on actor
     const actor = this.parent.actor;
     if (!actor) return;
 
-    let chargeSource = links.charges;
-    if (!chargeSource) {
-      chargeSource = actor.system.resources[this.uses.source]?.item;
-      links.charges = chargeSource;
-    }
+    const chargeSource = links.charges;
 
     if (chargeSource) {
       this._updateInheritedCharges(chargeSource);
-      // Ensure back-link exists
-      chargeSource.system.links.charges ??= [];
-      if (!chargeSource.system.links.charges.some((l) => l.uuid === this.uuid)) {
-        chargeSource.system.links.charges.push({ uuid: this.parent.uuid, item: this.parent });
-      }
     } else {
       console.warn(
         '%s has invalid charge linking to "%s"\nUUID: %s',
@@ -737,6 +744,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {Item} source - Charge source
    */
   _updateInheritedCharges(source) {
+    if (!("uses" in this.schema.fields)) return;
+
     const inherited = source.system.uses;
     if (!inherited) return;
 

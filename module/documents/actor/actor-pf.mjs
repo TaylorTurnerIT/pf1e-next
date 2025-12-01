@@ -387,6 +387,10 @@ export class ActorPF extends ActorBasePF {
             console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
             continue;
           }
+
+          // Ignore non-relative links
+          if (!link.uuid.startsWith(".")) continue;
+
           const linkData = foundry.utils.parseUuid(link.uuid, { relative: this });
           const linkedItem = this.items.get(linkData?.id);
           if (!linkedItem) continue; // Ignore items not on current actor

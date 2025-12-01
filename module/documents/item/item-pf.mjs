@@ -21,7 +21,16 @@ export class ItemPF extends ItemBasePF {
      *
      * @type {Record<string, ItemPF>}
      */
-    this.links = {};
+    this.links = Object.create(null);
+    Object.defineProperty(this.links, "charges", {
+      get: () => {
+        const sourceId = this.system.uses?.source;
+        if (!sourceId?.length) return null;
+        if (!this.actor) return null;
+
+        return this.actor.system.resources?.[sourceId]?.item;
+      },
+    });
 
     if (this.hasActions) {
       /**
@@ -605,7 +614,7 @@ export class ItemPF extends ItemBasePF {
     this._prepareScriptCalls();
 
     // Prepare dependent data only if there's no actor or actor initialization has happened.
-    if (!this.actor || this.actor._initialized !== false) {
+    if (!this.actor || this.actor._embeddedPrepared !== false) {
       this._prepareDependentData(true);
     }
   }
