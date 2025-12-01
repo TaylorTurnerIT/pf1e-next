@@ -42,6 +42,9 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       }
     }
 
+    if (source.actor === dest.actor && source.container === dest.container)
+      throw new Error("Attempting to transfer currency to self");
+
     this.source = source;
     this.dest = dest;
   }
