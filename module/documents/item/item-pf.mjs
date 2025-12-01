@@ -1442,7 +1442,11 @@ export class ItemPF extends ItemBasePF {
     options = {},
   } = {}) {
     rollMode ||= game.settings.get("core", "rollMode");
-    token ||= this.actor?.token ?? this.actor?.getActiveTokens(true, true)[0];
+
+    const scene = game.scenes.viewed;
+    if (scene) {
+      token ||= this.actor?.getDependentTokens({ scenes: [scene] })[0];
+    }
 
     if (ev?.originalEvent) ev = ev.originalEvent;
 

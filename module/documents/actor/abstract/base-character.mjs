@@ -116,11 +116,13 @@ export class BaseCharacterPF extends ActorPF {
     if (!game.user.isGM && !this.testUserPermission(game.user, game.settings.get("pf1", "healthPermission"))) return;
 
     // TODO: Support multiple tokens?
-    let token = this.token ?? this.getActiveTokens(true, true)[0];
+    const scene = game.scenes.viewed;
+    if (!scene) return;
+
+    let token = this.getDependentTokens({ scenes: [scene] })[0];
+    if (!token) return;
 
     if (!game.user.isGM && !token.object.isVisible) token = null;
-
-    if (!token) return;
 
     const deltaLabels = {
       hp: {

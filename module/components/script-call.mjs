@@ -201,10 +201,17 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    */
   async execute(shared, extraParams = {}) {
     // Add variables to the evaluation scope
+    /** @type {ItemPF} */
     const item = this.parent;
+    /** @type {ActorPF | undefined} */
     const actor = item.actor;
+    /** @type {pf1.components.ItemAction | null} */
     const action = shared.action ?? null;
-    const token = actor?.token?.object ?? actor?.getActiveTokens(false, false)[0];
+
+    /** @type {Scene} */
+    const scene = game.scenes.viewed;
+    /** @type {Token} */
+    const token = scene ? actor?.getDependentTokens({ scenes: [scene] })[0]?.object : null;
 
     const scm = await this.getDelegate();
     if (!scm) return;

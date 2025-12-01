@@ -503,8 +503,11 @@ export class ActorPF extends ActorBasePF {
       refreshVision: true,
     };
 
+    const scene = game.scenes.viewed;
+    if (!scene) return;
+
     /** @type {TokenDocumentPF[]} */
-    let tokens = this.getActiveTokens(false, true).filter((t) => t.sight.enabled);
+    let tokens = this.getDependentTokens({ scenes: [scene] }).filter((t) => t.sight.enabled);
     const needSelection = game.settings.get("pf1", "lowLightVisionMode");
     if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);
 
@@ -597,9 +600,7 @@ export class ActorPF extends ActorBasePF {
     if (!size) throw new Error(`Size key "${sizeKey}" is invalid`);
 
     // Get relevant tokens
-    const tokens = (this.token ? [this.token] : this.getActiveTokens(false, true)).filter(
-      (token) => !token.getFlag("pf1", "staticSize")
-    );
+    const tokens = this.getDependentTokens().filter((token) => !token.getFlag("pf1", "staticSize"));
 
     const { scaleX, scaleY } = this.prototypeToken?.texture ?? {};
 
@@ -1354,19 +1355,20 @@ export class ActorPF extends ActorBasePF {
 
     // Create new combatants
     if (createCombatants) {
-      const tokens = this.isToken ? [this.token] : this.getActiveTokens().map((t) => t.document);
+      const scene = game.scenes.viewed;
+      const tokens = scene ? this.getDependentTokens({ scenes: [scene] }) : [];
       const toCreate = [];
       if (tokens.length) {
         for (const t of tokens) {
           if (t.inCombat) continue;
-          toCreate.push({ tokenId: t.id, sceneId: t.parent.id, actorId: this.id, hidden: t.hidden });
+          toCreate.push({ tokenId: t.id, sceneId: scene.id, actorId: this.id, hidden: t.hidden });
         }
       }
       // No tokens on scene
       else {
         const existing = combat.combatants.filter((t) => t.actor == this && !t.token);
         if (!existing.length) {
-          toCreate.push({ actorId: this.id, hidden: false });
+          toCreate.push({ actorId: this.id, sceneId: scene?.id, hidden: false });
         }
       }
 
