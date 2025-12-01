@@ -639,6 +639,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     this._prepareTraits();
+
+    this.#addShims();
   }
 
   /** @internal */
@@ -1068,5 +1070,23 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   async setActive(active, context) {
     throw new Error(`Item type "${this.constructor.metadata.type}" does not support setActive()`);
+  }
+
+  #addShims() {
+    if (this.uses) {
+      Object.defineProperties(this.uses, {
+        autoDeductChargesCost: {
+          get() {
+            foundry.utils.logCompatibilityWarning("uses.autoDeductChargesCost is deprecated in favor of uses.cost", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return this.cost;
+          },
+          enumerable: false,
+          configurable: true,
+        },
+      });
+    }
   }
 }

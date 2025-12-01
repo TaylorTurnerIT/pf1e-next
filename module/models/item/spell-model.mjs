@@ -115,8 +115,8 @@ export class SpellModel extends ActionItemModel {
       spellbook: new fields.StringField({ ...optional }),
       preparation: new fields.SchemaField(
         {
-          value: new fields.NumberField({ integer: true, min: 0, ...optional }),
-          max: new fields.NumberField({ integer: true, min: 0, ...optional }),
+          value: new fields.NumberField({ integer: true, min: 0, nullable: false, ...optional }),
+          max: new fields.NumberField({ integer: true, min: 0, nullable: false, ...optional }),
         },
         { ...optional }
       ),
@@ -323,11 +323,13 @@ export class SpellModel extends ActionItemModel {
       source.subschool = [...new Set(values)];
     }
 
-    // .preparation.autoDeductCharges:bool to .uses.autoDeductChargesCost:number
-    // @since ??
-    if (source.preparation?.autoDeductCharges === false) {
-      source.uses ??= {};
-      source.uses.cost ??= "0";
+    if (source.preparation) {
+      // .preparation.autoDeductCharges:bool to .uses.autoDeductChargesCost:number
+      // @since ??
+      if (source.preparation.autoDeductCharges === false) {
+        source.uses ??= {};
+        source.uses.cost ??= "0";
+      }
     }
 
     return super.migrateData(source);
@@ -370,6 +372,13 @@ export class SpellModel extends ActionItemModel {
       if (book) {
         this.spellbook = book;
         this.spellPoints.enabled = book.spellPoints.useSystem;
+      }
+
+      // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
+      if (this.level === 0 && this.spellbook.unlimitedCantrips) {
+        this.uses.cost = 0;
+        if (this.preparation.max > 1) this.preparation.max = 1;
+        if (this.preparation.value > 1) this.preparation.value = 1;
       }
     } else {
       this.spellPoints.enabled = false;

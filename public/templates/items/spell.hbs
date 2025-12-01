@@ -307,20 +307,32 @@
       {{#if isPreparedSpell}}
       <h3 class="form-header">{{localize "PF1.Preparation"}}</h3>
 
+      {{#if unlimitedCantrips}}
+      <div class="form-group">
+        <label>{{localize "PF1.SpellPrepPrepared"}}</label>
+        <div class="form-fields">
+          <input type="checkbox" data-dtype="Boolean" name="system.preparation.value"
+            value="1" {{checked system.preparation.value}}>
+        </div>
+      </div>
+      {{else}}
       <div class="form-group">
         <div class="form-fields">
           <label>{{localize "PF1.CastsLeft"}}</label>
           <div class="form-fields">
-            <input type="number" name="system.preparation.value" value="{{system.preparation.value}}" min="0" max="{{system.preparation.max}}" placeholder="0">
+            <input type="number" name="system.preparation.value" value="{{system.preparation.value}}"
+              min="0" max="{{system.preparation.max}}" placeholder="0">
           </div>
         </div>
         <div class="form-fields">
           <label>{{localize "PF1.SpellPrepPrepared"}}</label>
           <div class="form-fields">
-            <input type="number" name="system.preparation.max" value="{{system.preparation.max}}" min="0" placeholder="0">
+            <input type="number" name="system.preparation.max" value="{{system.preparation.max}}"
+              min="0" placeholder="0" {{#if unlimitedCantrips}}max="1"{{/if}}>
           </div>
         </div>
       </div>
+      {{/if}}
       {{else}}
       <div class="form-group stacked">
         <label class="checkbox">
@@ -335,7 +347,7 @@
       <div class="form-group charge-cost" data-tooltip="PF1.ChargeCostActionFormulaHint">
         <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
         <div class="form-fields">
-          <input type="text" class="formula roll" name="system.uses.autoDeductChargesCost" value="{{system.uses.autoDeductChargesCost}}" placeholder="{{defaultChargeFormula}}">
+          <input type="text" class="formula roll" name="system.uses.cost" value="{{system.uses.cost}}" placeholder="{{defaultChargeFormula}}" {{disabled unlimitedCantrips}}>
         </div>
       </div>
       {{/if}}
@@ -372,7 +384,7 @@
       <div class="form-group">
         <label>{{localize "PF1.SpellSlotCost"}}</label>
         <div class="form-fields">
-          <input type="text" name="system.slotCost" value="{{system.slotCost}}" placeholder="1" data-dtype="Number">
+          <input type="number" name="system.slotCost" value="{{system.slotCost}}" placeholder="1" min="0" data-dtype="Number">
         </div>
       </div>
       {{/if}}

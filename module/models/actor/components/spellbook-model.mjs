@@ -39,6 +39,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       psychic: new fields.BooleanField({ required: false, initial: false }),
       arcaneSpellFailure: new fields.BooleanField({ required: false, initial: true }),
       hasCantrips: new fields.BooleanField({ required: false, initial: true }),
+      limitedCantrips: new fields.BooleanField({ required: false, initial: undefined }),
       mode: new fields.StringField({ ...optional, initial: "spontaneous" }),
       baseDCFormula: new pf1.models.fields.FormulaField(),
       spellPoints: new fields.SchemaField(
@@ -146,6 +147,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (source.preparedAllOffsetFormula?.length === 0) delete source.preparedAllOffsetFormula;
     if (source.spellSlotAbilityBonusFormula?.length === 0) delete source.spellSlotAbilityBonusFormula;
     if (source.noAbilityLimit === false) delete source.noAbilityLimit;
+    if (source.limitedCantrips === false || source.hasCantrips === false) delete source.limitedCantrips;
     if (source.psychic === false) delete source.psychic;
     if (source.baseDCFormula?.length === 0) delete source.baseDCFormula;
     if (source.castPerDayAllOffsetFormula?.length === 0) delete source.castPerDayAllOffsetFormula;
@@ -217,6 +219,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     this.domainSlotValue ??= 0;
 
     this.noAbilityLimit ??= false;
+
+    this.limitedCantrips ??= false;
 
     this.cl ??= {};
     this.cl.total = 0;
@@ -902,5 +906,14 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   get items() {
     const bookId = this.id;
     return this.parent.actor?.itemTypes.spell.filter((s) => s.system.spellbookId == bookId) ?? [];
+  }
+
+  /**
+   * Can cantrips be cast unlimited number of times?
+   *
+   * @type {boolean}
+   */
+  get unlimitedCantrips() {
+    return this.limitedCantrips !== true;
   }
 }

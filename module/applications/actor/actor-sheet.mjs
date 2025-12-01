@@ -873,6 +873,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @returns {object} - Spellbook data
    */
   _prepareSpellbook(data, spells, bookKey) {
+    /** @type {pf1.models.actor.components.SpellbookModel} */
     const book = this.actor.system.spells?.[bookKey];
     if (!book) return;
 
@@ -922,6 +923,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         domain: levelData.domain,
         data: levelData,
         isSchool: book.isSchool,
+        unlimitedCasts: level === 0 && book.unlimitedCantrips,
       };
     }
 
@@ -3807,7 +3809,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const path = "preparation.value";
     const oldPrepared = foundry.utils.getProperty(item.system, path) ?? 0;
-    foundry.utils.setProperty(updateData.system, path, oldPrepared ? 0 : 1);
+    const newPrepared = oldPrepared ? 0 : 1;
+    foundry.utils.setProperty(updateData.system, path, newPrepared);
+    updateData.system.preparation.max = newPrepared;
 
     item.update(updateData);
   }

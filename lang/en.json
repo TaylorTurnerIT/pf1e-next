@@ -1411,6 +1411,7 @@
     "Spellbook": {
       "Known": "Known",
       "OpenSlots": "Open Slots",
+      "LimitedCantrips": "Limited Cantrips",
       "InsufficientAbility": "Insufficient Ability Score",
       "InsufficientLevel": "Insufficient Level"
     },

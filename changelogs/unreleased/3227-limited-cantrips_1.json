@@ -1,0 +1,5 @@
+{
+  "message": "Cantrips now automatically become costless and have simpler preparation configuration unless spellbook has _Limited Cantrips_ enabled.",
+  "type": "Changelog",
+  "issue": "3227"
+}

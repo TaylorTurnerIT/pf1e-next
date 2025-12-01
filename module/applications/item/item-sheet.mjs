@@ -767,11 +767,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Prepare spell specific stuff
     if (context.isSpell) {
+      /** @type {pf1.models.actor.components.SpellbookModel|null} */
       let spellbook = null;
-      if (actor) {
-        const bookId = system.spellbook;
-        spellbook = actorData?.spells[bookId];
-      }
+      if (actor) spellbook = system.spellbook;
 
       context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
       context.isPreparedSpell = !context.isSpontaneousLike;
@@ -782,6 +780,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         context.usesSpellpoints = true;
         context.standardSlots = true;
       }
+      context.unlimitedCantrips = spellbook?.unlimitedCantrips === true && system.level === 0;
       context.isAtWill = system.atWill;
       context.spellbooks = actorData?.spells ?? {};
       context.spellbookChoices = Object.fromEntries(
@@ -1419,6 +1418,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         formData.system.uses.value ??= roll.total;
       } catch (err) {
         console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
+      }
+    }
+
+    const preparation = formData.system?.preparation;
+    if (preparation) {
+      if (typeof preparation.value === "boolean") {
+        preparation.value = preparation.value === true ? 1 : 0;
+        preparation.max = preparation.value;
       }
     }
 

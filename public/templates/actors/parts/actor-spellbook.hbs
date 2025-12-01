@@ -197,6 +197,11 @@
               {{checked spellbook.hasCantrips}}> {{localize "PF1.HasCantrips"}}
           </label>
           <label class="checkbox">
+            <input type="checkbox" name="system.spells.{{bookId}}.limitedCantrips"
+              {{checked spellbook.limitedCantrips}} {{disabled (not spellbook.hasCantrips)}}>
+              {{localize "PF1.Spellbook.LimitedCantrips"}}
+          </label>
+          <label class="checkbox">
             <input type="checkbox" name="system.spells.{{bookId}}.noAbilityLimit"
               {{checked spellbook.noAbilityLimit}}> {{localize "PF1.NoCastingAbilityLimit"}}
           </label>
@@ -340,7 +345,7 @@
         {{#if (not valid)}}
         <!-- Invalid -->
         {{else if usesSlots}}
-        {{#unless (and (eq level 0) ../spellbook.autoSpellLevelCalculation)}}
+        {{#unless unlimitedCasts}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
           data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
           <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.spells.{{../bookId}}.levels.{{level}}.value"{{/if}}>
@@ -392,31 +397,31 @@
 
       <div class="item-detail spell-uses flexrow">
         {{#if ../valid}}
-        {{#unless atWill}}
-        {{!-- Domain Marker --}}
-        <div class="domain-slots">
-          {{#if domain}}
-          <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip aria-label="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
-          {{/if}}
-        </div>
+          {{#if atWill}}
+            {{localize "PF1.SpellPrepAtWill"}}
+          {{else}}
+            {{!-- Domain Marker --}}
+            <div class="domain-slots">
+              {{#if domain}}
+              <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip aria-label="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
+              {{/if}}
+            </div>
 
-        {{#unless ../../spellbook.spontaneous}}
-        <div data-tooltip="PF1.Prepared">
-          <span class="text-box wheel-adjust" data-for="item.{{id}}.casts" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.value}}</span>
-        </div>
-        <span class="sep"> / </span>
-        <div data-tooltip="PF1.InitiallyPrepared">
-          <span class="text-box wheel-adjust" data-for="item.{{id}}.prepared" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.max}}</span>
-        </div>
-        {{else}}
-        <a class="item-control item-toggle-prepared {{#if preparation.value}}enabled{{/if}}" data-action="togglePrepared"
-          data-tooltip="{{#if preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
-          <i class="fa-solid fa-cog spell-icon prepared" inert></i>
-        </a>
-        {{/unless}}
-        {{else}}
-        {{localize "PF1.SpellPrepAtWill"}}
-        {{/unless}}
+            {{#if (or ../spontaneous ../unlimitedCasts)}}
+            <a class="item-control item-toggle-prepared {{#if preparation.value}}enabled{{/if}}" data-action="togglePrepared"
+              data-tooltip="{{#if preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
+              <i class="fa-solid fa-cog spell-icon prepared" inert></i>
+            </a>
+            {{else}}
+            <div data-tooltip="PF1.Prepared">
+              <span class="text-box wheel-adjust" data-for="item.{{id}}.casts" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.value}}</span>
+            </div>
+            <span class="sep"> / </span>
+            <div data-tooltip="PF1.InitiallyPrepared">
+              <span class="text-box wheel-adjust" data-for="item.{{id}}.prepared" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.max}}</span>
+            </div>
+            {{/if}}
+          {{/if}}
         {{/if}}
       </div>
 
