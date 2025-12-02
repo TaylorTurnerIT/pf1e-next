@@ -110,8 +110,8 @@ export class ClassModel extends BaseItemModel {
     if (changed.system.level !== undefined && changed.system.level !== this.level) {
       context.pf1 ??= {};
       context.pf1.item ??= {};
-      context.pf1.item[this.id] ??= {};
-      context.pf1.item[this.id].oldLevel = this.level;
+      context.pf1.item[this.parent.id] ??= {};
+      context.pf1.item[this.parent.id].oldLevel = this.level;
     }
 
     // Ensure class associations remain in level order
