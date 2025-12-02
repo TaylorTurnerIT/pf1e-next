@@ -1,0 +1,5 @@
+{
+  "message": "Added missing actions, tags, class association, sources and changes to all orders and order abilities for samurai and cavalier.",
+  "type": "Compendium",
+  "issue": "4087, 4486"
+}
