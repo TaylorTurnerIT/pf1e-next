@@ -93,7 +93,7 @@ system:
       lasts for 1 minute once activated.</li></ul>
   languages:
     - common
-    - Wayang
+    - wayang
   size: sm
   sources:
     - id: PZO9280
