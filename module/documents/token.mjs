@@ -131,19 +131,65 @@ export class TokenDocumentPF extends TokenDocument {
     return data;
   }
 
+  /** @override */
+  _initialize(options) {
+    Object.defineProperties(this, {
+      _initializedSenses: {
+        value: false,
+        configurable: false,
+        enumerable: false,
+        writable: true,
+      },
+    });
+    return super._initialize(options);
+  }
+
+  /** @override */
   prepareBaseData() {
-    this._syncSenses();
+    this._initializedSenses = false;
+
+    // HACK: Can not sync senses here as synthetic actor has not been prepared yet.
+    // See _prepareDetectionModes() for more details.
 
     super.prepareBaseData();
+  }
+
+  /** @override */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    // HACK: Sync senses here when synthetic actor is finally available
+    this._syncSenses();
+    this._initializedSenses = true;
+
+    // HACK: Tell Foundry to prepare detection modes for real. Hopefully this never breaks.
+    this._prepareDetectionModes();
+  }
+
+  /**
+   * HACK: Override to prevent Foundry preparing detection modes ahead of time to actor being ready.
+   *
+   * Foundry calls this in prepareBaseData() before the synthetic actor is ready,
+   * system must thus call it again after the synthetic actor and syncing of senses has been completed.
+   *
+   * @override
+   */
+  _prepareDetectionModes() {
+    // Ignore Foundry's own initial call to this
+    if (this._initializedSenses === false) return;
+
+    return super._prepareDetectionModes();
   }
 
   /**
    * Synchronize senses from actor.
    */
   _syncSenses() {
-    if (!this.actorId || !this.actor) return;
+    if (!this.actorId) return;
     if (!pf1.settings.vision) return;
     if (this.getFlag("pf1", "customVisionRules")) return;
+    const actor = this.actor;
+    if (!actor) return;
 
     this.detectionModes = [];
 
@@ -155,7 +201,8 @@ export class TokenDocumentPF extends TokenDocument {
     const _detectionMode = foundry.canvas.perception.DetectionMode;
     const BASIC_MODE_ID = _detectionMode.BASIC_MODE_ID;
 
-    const senses = this.actor?.system?.traits?.senses ?? {};
+    // TODO: Make this query some system function instead of assuming certain structure
+    const senses = actor.system.traits?.senses ?? {};
 
     // Basic detection
     const basicMode = { id: BASIC_MODE_ID, enabled: true, range: baseRange };

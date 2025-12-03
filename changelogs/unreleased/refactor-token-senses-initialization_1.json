@@ -1,0 +1,5 @@
+{
+  "message": "Token senses synchronization refactored to improve world load performance.",
+  "type": "Changelog",
+  "issue": ""
+}
