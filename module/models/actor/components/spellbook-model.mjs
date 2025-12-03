@@ -328,28 +328,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
    * @param {Spellbook} cache Pre-calculated data for re-use from _generateSpellbookCache
    */
   finalizeData(rollData, cache) {
-    /** @type {ActorPF} */
-    const actor = this.parent.parent; // traverse to typemodel and to actor
-
-    // Use custom name if present
-    if (this.name) this.label = this.name;
-    // Get name from class if selected
-    else if (this.class) {
-      if (this.class === "_hd") this.label = game.i18n.localize("PF1.Spellbooks.spelllike");
-      else this.label = actor.classes[this.class]?.name;
-    } else {
-      const i18nKey = `PF1.Spellbooks.${this.id}`;
-      if (game.i18n.has(i18nKey)) this.label = game.i18n.localize(i18nKey);
-      else this.label = game.i18n.localize("PF1.Undefined");
-    }
-
-    if (!this.label) {
-      const key = `PF1.Spellbooks.${this.id}`;
-      this.label = game.i18n.has(key) ? game.i18n.localize(key) : key;
-    }
-
     // Do not process spellbooks that are not in use
     if (!this.inUse) return;
+
+    /** @type {ActorPF} */
+    const actor = this.parent.parent; // traverse to typemodel and to actor
 
     const { isSpontaneous, isPrepared, isHybrid, isPure } = this;
 
@@ -384,7 +367,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const bookInfo = cache.books[this.id];
 
     /** @type {AbilityScoreData} */
-    const spellbookAbility = actor.system.abilities[this.ability];
+    const spellbookAbility = actor.system.abilities?.[this.ability];
 
     // Add spell slots based on ability bonus slot formula
     const spellSlotAbilityScoreBonus = RollPF.safeRollSync(this.spellSlotAbilityBonusFormula || "0", rollData).total,
@@ -896,6 +879,33 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (level === 0) return 0;
     if (mod <= 0) return 0;
     return Math.max(0, Math.ceil((mod + 1 - level) / 4));
+  }
+
+  /**
+   * Label
+   *
+   * @type {string}
+   */
+  get label() {
+    // Use custom name if present
+    if (this.name) return this.name;
+
+    // Get name from class if selected
+    if (this.class) {
+      if (this.class === "_hd") return game.i18n.localize("PF1.Spellbooks.spelllike");
+
+      /** @type {ActorPF} */
+      const actor = this.parent.parent; // traverse to typemodel and to actor
+
+      // Get class name
+      const className = actor.classes[this.class]?.name;
+      if (className) return className;
+    }
+
+    // Fallback
+    const i18nKey = `PF1.Spellbooks.${this.id}`;
+    if (game.i18n.has(i18nKey)) return game.i18n.localize(i18nKey);
+    else return game.i18n.localize("PF1.Undefined");
   }
 
   /**

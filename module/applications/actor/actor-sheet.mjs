@@ -4315,7 +4315,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const spellbook = spellbooks[bookId];
 
       // Required for spellbook selection in settings
-      spellbookSections[bookId] = { ...spellbook };
+      spellbookSections[bookId] = { ...spellbook, label: spellbook.label };
 
       // The rest are unnecessary processing if spellbook is not enabled
       if (!spellbook.inUse) continue;
