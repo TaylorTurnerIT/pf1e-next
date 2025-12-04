@@ -367,7 +367,7 @@ export class ItemPF extends ItemBasePF {
    * @type {number}
    */
   get auraStrength() {
-    const cl = this.effectiveCl;
+    const cl = this.system.effectiveCL ?? 0;
     if (cl < 1) {
       return 0;
     } else if (cl < 6) {
@@ -1655,7 +1655,7 @@ export class ItemPF extends ItemBasePF {
     // Set aura strength
     if (this.isPhysical) {
       result.item.auraStrength = this.auraStrength;
-      result.item.cl = this.effectiveCl;
+      result.item.cl = this.effectiveCL;
 
       // Resize item
       if (this.system.resizing && result.size !== undefined) {

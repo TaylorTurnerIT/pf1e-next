@@ -650,8 +650,8 @@ export class PhysicalItemModel extends ActionItemModel {
    *
    * @type {number}
    */
-  get effectiveCl() {
-    return this.cl ?? 0;
+  get effectiveCL() {
+    return this.cl || 0;
   }
 
   /**

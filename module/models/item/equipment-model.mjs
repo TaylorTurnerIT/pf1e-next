@@ -414,8 +414,8 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   /** @inheritDoc */
-  get effectiveCl() {
+  get effectiveCL() {
     if (this.isArmor) return this.cl ?? (this.armor.enh || 0) * 3;
-    return super.effectiveCl;
+    return super.effectiveCL;
   }
 }

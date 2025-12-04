@@ -34,24 +34,4 @@
   </label>
   {{/if}}
 </div>
-
-{{!-- Identify DC --}}
-{{#if (and isGM aura.strength)}}
-<div class="form-group identification">
-  <div class="aura">
-    <label>{{aura.schoolLabel}} ({{aura.strengthLabel}})</label>
-  </div>
-  <div class='base-dc'>
-    <label>{{localize "PF1.IdentifyDC"}}</label>
-    <span class='value'>{{identify.dc}}</span>
-  </div>
-  <div class='curse-dc'>
-    {{!- empty element retained for alignment -}}
-    {{#if system.cursed}}
-    <label>{{localize "PF1.IdentifyCurseDC"}}</label>
-    <span class='value'>{{identify.curse}}</span>
-    {{/if}}
-  </div>
-</div>
-{{/if}}
 {{/if}}

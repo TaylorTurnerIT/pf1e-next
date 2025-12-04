@@ -378,13 +378,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.identify.dc = 0;
 
     // Aura
-    const auraStrength = rollData.item.auraStrength;
+    const auraStrength = item.auraStrength;
     if (auraStrength) {
       const defaultSchool = item.system.defaultSchool;
       const school = system.aura.school || defaultSchool;
 
       context.aura = {
-        cl: rollData.item.cl,
+        cl: item.system.effectiveCL,
         strength: auraStrength,
         strengthLabel: pf1.config.auraStrengths[auraStrength],
         school,
@@ -394,7 +394,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           : game.i18n.localize("PF1.None"),
       };
 
-      context.identify.dc = 15 + rollData.item.cl;
+      context.identify.dc = 15 + context.aura.cl;
       context.identify.curse = context.identify.dc + 10;
     } else {
       context.aura = {
@@ -415,8 +415,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         },
       };
 
-      if (item.actor) {
-        context.hasSpellbook = Object.values(rollData.spells ?? {}).find(
+      if (actor) {
+        context.hasSpellbook = Object.values(actor.system.spells ?? {}).find(
           (book) => !!book.class && book.class === system.tag && book.inUse
         );
       } // Not true, but avoids unwanted behaviour.

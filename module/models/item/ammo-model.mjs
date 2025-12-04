@@ -71,7 +71,7 @@ export class AmmoModel extends PhysicalItemModel {
   }
 
   /** @inheritDoc */
-  get effectiveCl() {
+  get effectiveCL() {
     return this.cl ?? this.enh * 3;
   }
 }
