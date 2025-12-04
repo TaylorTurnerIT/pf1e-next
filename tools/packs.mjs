@@ -422,7 +422,7 @@ function sanitizeActiveEffects(effects) {
     delete ae.transfer;
     delete ae.disabled;
 
-    utils.pruneObject(ae);
+    utils.cullEmpty(ae);
   }
 }
 
@@ -478,6 +478,8 @@ function sanitizeItem(entry) {
       if (!have) delete entry.system.properties[key];
     }
   }
+
+  utils.cullEmpty(entry);
 }
 
 function sanitizeActor(entry) {
@@ -632,9 +634,6 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Delete lingering abundant flag
   delete entry.flags?.pf1?.abundant;
 
-  // General emptying
-  utils.pruneObject(entry);
-
   // Remove non-system/non-core flags
   if (entry.flags) {
     for (const key of Object.keys(entry.flags)) {
@@ -671,6 +670,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
         }
       }
       if (!entry.categories?.length) delete entry.categories;
+      utils.cullEmpty(entry);
       break;
     case "JournalEntryPage":
       if (utils.isEmpty(entry.image)) delete entry.image;
@@ -681,12 +681,14 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.category) delete entry.category;
 
       delete entry.video; // System doesn't include video
+      utils.cullEmpty(entry);
       break;
     case "RollTable":
       for (const result of entry.results) {
         sanitizePackEntry(result, "TableResult", { childDocument: true, parent: entry });
       }
       if (!entry.description) delete entry.description;
+      utils.cullEmpty(entry);
       break;
     case "TableResult":
       delete entry.drawn; // Drawn state should never be saved
@@ -695,6 +697,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.documentId) delete entry.documentId;
       if (!entry.documentUuid) delete entry.documentUuid;
       if (!entry.description) delete entry.description;
+      utils.cullEmpty(entry);
       break;
   }
 

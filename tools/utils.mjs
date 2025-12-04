@@ -155,7 +155,9 @@ export function isEmpty(object) {
  */
 export function cullEmpty(object, exceptions = [], _key = "", _path = []) {
   if (object === null) return;
-  if (Array.isArray(object)) return;
+  if (Array.isArray(object)) {
+    return;
+  }
   if (typeof object !== "object") return;
 
   const ignoreKeys = new Set(exceptions.filter((e) => e.length === 1).flat());
@@ -289,43 +291,6 @@ export function mergeObject(first, second) {
     result[k] = mergeObject(result[k], v);
   }
   return result;
-}
-
-/**
- * Prune useless data from object.
- *
- * @param {object} obj - Object to prune
- * @param {object} [options] - Additional options
- * @param {boolean} [options.allowNull=false] - Allow nulls
- * @param {boolean} [options.allowBlank=false] - Allow blank string values
- */
-export function pruneObject(obj, { allowNull = false, allowBlank = false } = {}) {
-  if (obj === null) return;
-  if (obj === undefined) return;
-
-  for (const [key, value] of Object.entries(obj)) {
-    switch (value) {
-      case undefined:
-        delete obj[key];
-        break;
-      case null:
-        if (!allowNull) delete obj[key];
-        break;
-      case "":
-        if (!allowBlank) delete obj[key];
-        break;
-      default:
-        if (Array.isArray(value)) {
-          for (const entry of value) {
-            pruneObject(entry, { allowNull, allowBlank });
-          }
-        } else if (typeof value === "object") {
-          pruneObject(value, { allowNull, allowBlank });
-          if (isEmpty(value)) delete obj[key];
-        }
-        break;
-    }
-  }
 }
 
 /**
