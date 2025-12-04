@@ -350,7 +350,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.canShareResource = pf1.const.chargeSharingItems.has(item.type);
     context.chargeSource = item.links.charges;
     context.isChargeLinked = item.system.uses?.source?.length;
-    context.isCharged = !["single", "", undefined].includes(system.uses?.per);
+    context.isCharged = item.system.isCharged;
     if (context.isCharged) {
       context.defaultChargeFormula = item.system.getDefaultChargeFormula();
     }

@@ -54,6 +54,9 @@ Hooks.on("updateItem", (item, changes, context, userId) => {
   const pack = game.packs.get(item.pack);
   if (pack?.metadata.packageType !== "system") return;
 
+  // Skip pruning if only actions updated, as they're expected to be pruned directly
+  if (changes.system?.actions && Object.keys(changes.system).length === 1) return;
+
   pruneDocument(item);
 });
 

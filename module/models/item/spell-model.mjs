@@ -324,7 +324,7 @@ export class SpellModel extends ActionItemModel {
     }
 
     if (source.preparation) {
-      // .preparation.autoDeductCharges:bool to .uses.autoDeductChargesCost:number
+      // .preparation.autoDeductCharges:bool to .uses.cost:number
       // @since ??
       if (source.preparation.autoDeductCharges === false) {
         source.uses ??= {};

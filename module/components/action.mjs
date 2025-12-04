@@ -619,6 +619,26 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const maxUses = RollPF.safeRollSync(maxFormula, rollData).total ?? 0;
       this.uses.self.max = maxUses;
     }
+
+    this.#addShims();
+  }
+
+  #addShims() {
+    if (this.uses) {
+      Object.defineProperties(this.uses, {
+        autoDeductChargesCost: {
+          get() {
+            foundry.utils.logCompatibilityWarning("uses.autoDeductChargesCost is deprecated in favor of uses.cost", {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            });
+            return this.cost;
+          },
+          enumerable: false,
+          configurable: true,
+        },
+      });
+    }
   }
 
   /**

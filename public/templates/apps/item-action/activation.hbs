@@ -157,7 +157,7 @@
     {{#if usesSpellPoints}}
     <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.spellPointCost}}">
     {{else}}
-    <input class="formula roll" type="text" name="uses.autoDeductChargesCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.autoDeductChargesCost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
     {{/if}}
     {{#unless isSpell}}
     <label class="checkbox per-attack">
@@ -172,7 +172,7 @@
 <div class="form-group">
   <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
-    <input class="formula roll" type="text" name="uses.autoDeductChargesCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.autoDeductChargesCost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
   </div>
 </div>
 {{/if}}
@@ -189,7 +189,7 @@
   <label>{{localize "PF1.ChargeCost"}}</label>
 
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
-    <input class="formula roll" type="text" name="uses.autoDeductChargesCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.autoDeductChargesCost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
 
     <label class="checkbox per-attack">
       <input type="checkbox" name="uses.perAttack" {{checked data.uses.perAttack}}>

@@ -325,7 +325,7 @@ export class ItemPF extends ItemBasePF {
    * @returns {string} Charge formula
    */
   getDefaultChargeFormula() {
-    return this.system.getDefaultChargeFormula();
+    return this.system.getDefaultChargeFormula?.();
   }
 
   /**
