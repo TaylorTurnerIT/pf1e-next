@@ -466,6 +466,7 @@ items:
           ability:
             attack: _default
             critMult: 3
+            critRange: 20
             damage: str
             damageMult: 1
             max: 1
@@ -628,6 +629,7 @@ items:
           ability:
             attack: dex
             critMult: 3
+            critRange: 20
             damage: str
             damageMult: 1
             max: 1

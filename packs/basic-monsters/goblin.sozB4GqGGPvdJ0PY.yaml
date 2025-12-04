@@ -349,6 +349,7 @@ items:
           ability:
             attack: _default
             critMult: 3
+            critRange: 20
           actionType: rwak
           activation:
             type: attack
@@ -527,6 +528,7 @@ items:
           ability:
             attack: dex
             critMult: 3
+            critRange: 20
             damage: str
             max: 0
           actionType: rwak

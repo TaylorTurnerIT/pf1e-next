@@ -11,6 +11,7 @@ system:
       ability:
         attack: _default
         critMult: 3
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: twak

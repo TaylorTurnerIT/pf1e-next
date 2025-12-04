@@ -1120,6 +1120,7 @@ items:
           ability:
             attack: _default
             critMult: 3
+            critRange: 20
             damage: str
           actionType: mwak
           activation:
@@ -1290,6 +1291,7 @@ items:
           ability:
             attack: str
             critMult: 3
+            critRange: 20
             damage: str
           actionType: mwak
           activation:

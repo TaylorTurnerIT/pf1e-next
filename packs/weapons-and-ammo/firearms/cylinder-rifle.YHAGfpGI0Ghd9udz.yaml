@@ -11,6 +11,7 @@ system:
       ability:
         attack: _default
         critMult: 4
+        critRange: 20
       actionType: rwak
       activation:
         type: attack

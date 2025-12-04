@@ -152,6 +152,7 @@ system:
       ability:
         attack: str
         critMult: 3
+        critRange: 20
         damage: str
       actionType: mwak
       activation:
@@ -201,6 +202,7 @@ system:
       ability:
         attack: str
         critMult: 3
+        critRange: 20
         damage: str
       actionType: mwak
       activation:
