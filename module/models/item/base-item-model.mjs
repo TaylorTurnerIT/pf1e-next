@@ -571,9 +571,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     if (source.ammo) {
-      // Delete undefined data blocking deletion of the empty object
       for (const [key, value] of Object.entries(source.ammo)) {
-        if (value === undefined) delete source.ammo[key];
+        if (value === 0) continue;
+        // Delete undefined & null
+        if (!value) delete source.ammo[key];
       }
       if (foundry.utils.isEmpty(source.ammo)) delete source.ammo;
     }
