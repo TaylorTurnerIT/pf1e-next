@@ -417,10 +417,7 @@ function sanitizeStats(entry, keep = []) {
 
 function sanitizeActiveEffects(effects) {
   for (const ae of effects) {
-    delete ae.changes;
-    delete ae.origin;
-    delete ae.transfer;
-    delete ae.disabled;
+    sanitizeActiveEffect(ae);
 
     utils.cullEmpty(ae);
   }
@@ -582,6 +579,15 @@ function sanitizeAction(action) {
 
 function sanitizeActiveEffect(ae) {
   sanitizeStats(ae);
+
+  delete ae.changes;
+  delete ae.origin;
+  delete ae.disabled;
+
+  delete ae.duration?.combat;
+  delete ae.duration?.startTime;
+
+  delete ae.description;
 
   return ae;
 }
