@@ -493,9 +493,17 @@ function sanitizeActor(entry) {
       for (const [key, skl] of Object.entries(entry.system.skills)) {
         const cfg = systemConfig.skills[key];
         if (cfg?.ability == skl.ability) {
-          delete delete skl.ability;
+          delete skl.ability;
         }
-        if (cfg?.rt === skl.rt) delete cfg.rt;
+        if (cfg?.rt === skl.rt) delete skl.rt;
+
+        if (skl.rank === 0) delete skl.rank;
+
+        for (const [subKey, subSkl] of Object.entries(skl.subSkills ?? {})) {
+          if (cfg?.rt === subSkl.rt) delete subSkl.rt;
+          if (subSkl.rank === 0) delete subSkl.rank;
+        }
+
         utils.cullEmpty(skl);
       }
     } else {
