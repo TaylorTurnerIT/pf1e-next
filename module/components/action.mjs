@@ -183,7 +183,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           max: new fields.NumberField({ ...optional, integer: true, nullable: true }),
           damageMult: new fields.NumberField({ ...optional }),
           critRange: new fields.NumberField({ ...optional, nullable: true, min: 0, integer: true }), // null => 0
-          critMult: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }), // null => 1
+          critMult: new fields.NumberField({ ...optional, nullable: true, min: 2, integer: true }),
         },
         { ...optional }
       ),
@@ -500,11 +500,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.uses.self ??= {};
     this.uses.self.value ??= 0;
     this.ability ??= {};
-    if (this.ability.critRange === undefined) {
-      this.ability.critRange ??= 20; // null = 0
-    }
-    if (this.ability.critMult === undefined) {
-      this.ability.critMult ??= 2; // null = 1
+    if (this.ability.critRange > 0) {
+      // If crit range exists, crit mult Must be at least 2.
+      this.ability.critMult ??= 2;
     }
     this.target ??= {};
     this.range ??= {};

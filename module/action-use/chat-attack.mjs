@@ -214,7 +214,7 @@ export class ChatAttack {
       }
 
       // Add crit confirm
-      const baseCritMult = this.rollData.action.ability.critMult ?? 1;
+      const baseCritMult = this.rollData.action.ability.critMult ?? 2;
       if (!critical && !this.action.isCombatManeuver && roll.isCrit && baseCritMult > 1) {
         this.hasCritConfirm = true;
         this.rollData.critMult = Math.max(1, baseCritMult + (this.rollData.critMultBonus ?? 0));

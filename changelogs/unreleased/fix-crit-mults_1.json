@@ -1,0 +1,5 @@
+{
+  "message": "Critical multiplier incorrectly defaulted to and allowed less than ×2 when critical range was defined.",
+  "type": "Bug Fixes",
+  "issue": ""
+}
