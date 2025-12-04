@@ -8,7 +8,7 @@ class SkillData extends foundry.abstract.DataModel {
       ability: new fields.StringField({ ...optional, blank: true }),
       rt: new fields.BooleanField({ ...optional }),
       acp: new fields.BooleanField({ ...optional }),
-      rank: new fields.NumberField({ min: 0, integer: true, required: false }),
+      rank: new fields.NumberField({ min: 0, integer: true, required: false, initial: 0 }),
       // Custom skill fields
       name: new fields.StringField({ ...optional }),
       journal: new fields.DocumentUUIDField({ ...optional }),
