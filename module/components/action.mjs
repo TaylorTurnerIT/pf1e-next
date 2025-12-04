@@ -183,7 +183,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           max: new fields.NumberField({ ...optional, integer: true, nullable: true }),
           damageMult: new fields.NumberField({ ...optional }),
           critRange: new fields.NumberField({ ...optional, nullable: true, min: 0, integer: true }), // null => 0
-          critMult: new fields.NumberField({ ...optional, nullable: true, min: 2, integer: true }),
+          critMult: new fields.NumberField({ ...optional, nullable: true, min: 1, integer: true }),
         },
         { ...optional }
       ),
@@ -2438,16 +2438,18 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       delete source.ability?.damageMult;
       delete source.ability?.max;
     }
+
+    if (source.ability?.critMult <= 1) source.ability.critMult = 1;
+    if (!source.ability?.critRange) delete source.ability?.critMult;
+
+    // Remove
     if (["other", "save", "spellSave", "heal"].includes(source.actionType || "other")) {
       delete source.ability?.attack;
       delete source.ability?.critMult;
       delete source.ability?.critRange;
+      delete source.critConfirmBonus;
     }
-    if (source.ability?.critMult <= 0) source.ability.critMult = 1;
-    if (source.ability?.critRange <= 0) {
-      delete source.ability?.critMult;
-      source.ability.critRange = null;
-    }
+
     if (!source.ability?.attack) delete source.ability?.attack;
     if (source.ability?.damageMult === null) delete source.ability?.damageMult;
     if (source.ability?.max === null) delete source.ability.max;
