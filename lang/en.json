@@ -3008,6 +3008,15 @@
     "SearchFilterPlaceholder": "Search filter…",
     "FilterPrepared": "Filter out unprepared.",
     "FilterEmpty": "Filter out empty sections.",
+    "Filter": {
+      "component": {
+        "verbal": "Filter by excluding verbal component.",
+        "somatic": "Filter by excluding somatic component.",
+        "material": "Filter by excluding material component.",
+        "emotion": "Filter by excluding emotion component.",
+        "thought": "Filter by excluding thought component."
+      }
+    },
     "QuickActions": "Quick Actions",
     "ConvertCurrency": "Convert Currency",
     "SoundEffect": "Sound Effect",

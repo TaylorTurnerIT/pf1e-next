@@ -13,5 +13,31 @@
     <li class="filter-rule special empty" data-action="toggleFilter" data-category="{{category}}" data-filter="empty"
       data-tooltip="PF1.FilterEmpty"><i class="fa-solid fa-fw fa-folder-closed" inert></i></i>
     </li>
+
+    {{!-- Filter for spell components --}}
+    {{!-- TODO (#4616): move this to a popup menu or a tooltip selector of some kind for better UX --}}
+    {{#if spellbook.psychic}}
+    <li class="filter-rule special emotion" data-action="toggleFilter" data-category="{{category}}" data-filter="emotion"
+      data-tooltip="PF1.Filter.component.emotion">
+      <span>{{ localize "PF1.SpellComponents.Type.emotion.Abbr" }}</span>
+    </li>
+    <li class="filter-rule special thought" data-action="toggleFilter" data-category="{{category}}" data-filter="thought"
+      data-tooltip="PF1.Filter.component.thought">
+      <span>{{ localize "PF1.SpellComponents.Type.thought.Abbr" }}</span>
+    </li>
+    {{else}}
+    <li class="filter-rule special verbal" data-action="toggleFilter" data-category="{{category}}" data-filter="verbal"
+      data-tooltip="PF1.Filter.component.verbal">
+      <span>{{ localize "PF1.SpellComponents.Type.verbal.Abbr" }}</span>
+    </li>
+    <li class="filter-rule special somatic" data-action="toggleFilter" data-category="{{category}}" data-filter="somatic"
+      data-tooltip="PF1.Filter.component.somatic">
+      <span>{{ localize "PF1.SpellComponents.Type.somatic.Abbr" }}</span>
+    </li>
+    {{/if}}
+    <li class="filter-rule special material" data-action="toggleFilter" data-category="{{category}}" data-filter="material"
+      data-tooltip="PF1.Filter.component.material">
+      <span>{{ localize "PF1.SpellComponents.Type.material.Abbr" }}</span>
+    </li>
   </ul>
 </div>

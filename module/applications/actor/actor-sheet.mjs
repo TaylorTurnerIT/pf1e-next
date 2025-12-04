@@ -4516,8 +4516,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Called in {@link _prepareItems()}
    *
    * @internal
+   * @typedef SectionData
+   * @prop {boolean} [_preparedOnly]
+   * @prop {boolean} [_hideEmpty]
+   * @prop {boolean} [_verbal]
+   * @prop {boolean} [_somatic]
+   * @prop {boolean} [_material]
+   * @prop {boolean} [_emotion]
+   * @prop {boolean} [_thought]
+   * @prop {boolean} [_hidden]
+   * @prop {pf1.documents.item.ItemPF[]} items
+   *
    * @param {object} category - Category data
-   * @param {object} section - Section data
+   * @param {SectionData} section - Section data
    * @param {Set<string>} filters - Active filters
    */
   _filterSection(category, section, filters) {
@@ -4525,8 +4536,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     let min = 0;
     section._preparedOnly = filters.has("prepared");
     section._hideEmpty = filters.has("empty");
+    section._verbal = filters.has("verbal");
+    section._somatic = filters.has("somatic");
+    section._material = filters.has("material");
+    section._emotion = filters.has("emotion");
+    section._thought = filters.has("thought");
     if (section._preparedOnly) min += 1;
     if (section._hideEmpty) min += 1;
+    if (section._verbal) min += 1;
+    if (section._somatic) min += 1;
+    if (section._material) min += 1;
+    if (section._emotion) min += 1;
+    if (section._thought) min += 1;
 
     const inFilters = filters.has(section.id);
 
@@ -4539,6 +4560,22 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Hide empty section if filtered for it
     if (section._hideEmpty && !inFilters && !(section.items?.length > 0)) {
       section._hidden = true;
+    }
+    // Hide spells with given components
+    if (section._verbal) {
+      section.items = section.items.filter((i) => !i.components?.verbal);
+    }
+    if (section._somatic) {
+      section.items = section.items.filter((i) => !i.components?.somatic);
+    }
+    if (section._material) {
+      section.items = section.items.filter((i) => !i.components?.material);
+    }
+    if (section._emotion) {
+      section.items = section.items.filter((i) => !i.components?.emotion);
+    }
+    if (section._thought) {
+      section.items = section.items.filter((i) => !i.components?.thought);
     }
   }
 
