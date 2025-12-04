@@ -542,6 +542,25 @@ export const ageCategories = /** @type {const} */ ({
 });
 
 /**
+ * Weapon cost multipliers for different creature sizes.
+ *
+ * The values are same for both humanoid and non-humanoid.
+ *
+ * @see https://aonprd.com/Rules.aspx?ID=110#:~:text=Cost
+ */
+export const weaponCost = /** @type {const} */ ({
+  fine: 1,
+  dim: 1,
+  tiny: 1,
+  sm: 1,
+  med: 1,
+  lg: 2,
+  huge: 2,
+  grg: 2,
+  col: 2,
+});
+
+/**
  * Armor & shield cost multipliers for different creature sizes.
  *
  * @see https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor
@@ -569,6 +588,25 @@ export const armorCost = /** @type {const} */ ({
     grg: 16,
     col: 32,
   },
+});
+
+/**
+ * Weapon weight multipliers for different creature sizes.
+ *
+ * The values are same for both humanoid and non-humanoid.
+ *
+ * @see https://aonprd.com/Rules.aspx?ID=110#:~:text=Weight
+ */
+export const weaponWeight = /** @type {const} */ ({
+  fine: 0.5,
+  dim: 0.5,
+  tiny: 0.5,
+  sm: 0.5,
+  med: 1,
+  lg: 2,
+  huge: 2,
+  grg: 2,
+  col: 2,
 });
 
 /**

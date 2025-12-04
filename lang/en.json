@@ -3870,6 +3870,10 @@
         "RequiresSelection": "Special vision requires selection",
         "RequiresSelectionHint": "When checked, players who have no token selected will NOT benefit from any of their tokens' low-light vision or darkvision."
       },
+      "RulesAsInterpreted": {
+        "ArmorMultiplierToWeapons": "Armor Multiplier to Weapons",
+        "ArmorMultiplierToWeaponsHint": "Use armor weight and cost multipliers with weapons."
+      },
       "VariantRules": {
         "BackgroundSkills": "Use Background Skills",
         "BackgroundSkillsHint": "Use the Background Skills optional ruleset",

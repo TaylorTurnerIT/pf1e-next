@@ -166,7 +166,17 @@ export class WeaponModel extends PhysicalItemModel {
    */
   getWeightMultiplier() {
     // Use same as armor, even though Paizo has only stats for halving for small and nothing else.
-    return this._getArmorWeightMultiplier();
+    if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
+      return this._getArmorWeightMultiplier();
+    }
+
+    const actorSizeValue = this.parent?.actor?.system.traits?.size?.value;
+    const actorSize = Object.keys(pf1.config.sizeChart)[actorSizeValue];
+    const itemSize = this.size;
+    const size = this.resizing ? actorSize || itemSize : itemSize;
+    const mult = pf1.config.weaponWeight[size];
+
+    return mult ?? 1;
   }
 
   /**
@@ -180,7 +190,17 @@ export class WeaponModel extends PhysicalItemModel {
    */
   getCostMultiplier() {
     // Same deal as with weight, Paizo never gave rules for this
-    return this._getArmorCostMultiplier();
+    if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
+      return this._getArmorCostMultiplier();
+    }
+
+    const actorSizeValue = this.parent?.actor?.system.traits?.size?.value;
+    const actorSize = Object.keys(pf1.config.sizeChart)[actorSizeValue];
+    const itemSize = this.size;
+    const size = this.resizing ? actorSize || itemSize : itemSize;
+    const mult = pf1.config.weaponCost[size];
+
+    return mult ?? 1;
   }
 
   // SYSTEM FUNCTION OVERRIDES

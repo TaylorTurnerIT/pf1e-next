@@ -1,0 +1,5 @@
+{
+  "message": "Added a setting to toggle use of armor weight & cost multiplier tables with weapons.",
+  "type": "Changelog",
+  "issue": "4205"
+}

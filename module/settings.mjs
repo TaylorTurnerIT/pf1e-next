@@ -315,6 +315,21 @@ export function registerSystemSettings() {
     },
   });
 
+  // RULES AS INTERPRETED
+
+  /**
+   * Option to automatically apply armor weight and cost multipliers to weapons
+   */
+  game.settings.register("pf1", "armorMultiplierToWeapons", {
+    name: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeapons",
+    hint: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeaponsHint",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: () => pf1.utils.refreshActors(),
+  });
+
   /**
    * Unchained action economy
    */
