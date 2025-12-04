@@ -14,8 +14,8 @@ system:
       text: Roll twice to stabilize when below 0 HP
     - target: will
       text: >-
-        Can reroll saving throw at the end of the second round if
-        effect lasts longer than 1 round.
+        Can reroll saving throw at the end of the second round if effect lasts
+        longer than 1 round.
   description:
     value: >-
       <p>At 2nd level, the ronin learns to rely solely on himself, even in the

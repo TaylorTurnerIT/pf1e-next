@@ -7,8 +7,6 @@ effects:
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
     _stats:
       coreVersion: '13.346'
-    duration:
-      startTime: 0
     flags:
       pf1:
         autoDelete: true
@@ -18,6 +16,7 @@ effects:
     statuses:
       - staggered
     tint: '#ffffff'
+    transfer: true
     type: base
 img: systems/pf1/icons/skills/shadow_04.jpg
 items:

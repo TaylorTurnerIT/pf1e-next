@@ -47,7 +47,6 @@ system:
           maxFormula: '3'
           per: day
           value: 3
-  armor: {}
   aura:
     school: trs
   baseTypes:

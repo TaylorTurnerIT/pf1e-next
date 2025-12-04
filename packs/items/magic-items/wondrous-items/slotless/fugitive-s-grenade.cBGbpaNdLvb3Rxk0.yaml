@@ -28,7 +28,6 @@ system:
         units: ft
         value: '10'
       touch: true
-  armor: {}
   aura:
     custom: true
     school: conjuration and transmutation

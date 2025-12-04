@@ -6,7 +6,6 @@ folder: Xsrr4hrzufdySmSQ
 img: icons/tools/navigation/map-marked-white-red.webp
 name: Map of the High Ice
 system:
-  armor: {}
   aura:
     school: div
   cl: 11

@@ -40,7 +40,6 @@ system:
     - sen
     - sur
     - swm
-  description: {}
   hd: 8
   level: 1
   savingThrows:

@@ -10,7 +10,6 @@ system:
   bab: med
   classSkills:
     - lor
-  description: {}
   hd: 8
   level: 1
   savingThrows:
