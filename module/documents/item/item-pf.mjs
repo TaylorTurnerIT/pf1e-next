@@ -949,9 +949,9 @@ export class ItemPF extends ItemBasePF {
    */
   static _hasVisionUpdate(changes) {
     if (
-      changes.system?.changeFlags?.lowLightVision !== undefined ||
-      changes.system?.changeFlags?.seeInvisibility !== undefined ||
-      changes.system?.changeFlags?.seeInDarkness !== undefined ||
+      changes.system?.changeFlags?.includes("lowLightVision") ||
+      changes.system?.changeFlags?.includes("seeInvisibility") ||
+      changes.system?.changeFlags?.includes("seeInDarkness") ||
       changes.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
     ) {
       return true;

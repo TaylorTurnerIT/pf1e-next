@@ -17,7 +17,7 @@ declare module "./base-item-model.mjs" {
     armorProf?: Set<string>;
 
     changes?: Array<ItemChange>;
-    changeFlags?: Set<string>;
+    changeFlags?: Set<ChangeFlags>;
     scriptCalls?: Array<ItemScriptCall>;
     contextNotes?: Array<ContextNote>;
     flags?: {

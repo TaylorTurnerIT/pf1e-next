@@ -2346,6 +2346,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** @inheritDoc */
   preparePostChanges() {
+    /** @type {ActorPF["changeFlags"]} */
     const chFlags = this.parent.changeFlags;
 
     // Combine AC types
@@ -2381,7 +2382,7 @@ export class BaseCharacterModel extends BaseActorModel {
       let acAblMod = this.abilities[acAbl]?.mod ?? 0;
       let acTouchAblMod = this.abilities[acTouchAbl]?.mod ?? 0;
       const cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
-      if (chFlags.loseDexToAC) {
+      if (chFlags.has("loseDexToAC")) {
         acAblMod = Math.min(acAblMod, 0);
         acTouchAblMod = Math.min(acTouchAblMod, 0);
       }
@@ -2424,12 +2425,12 @@ export class BaseCharacterModel extends BaseActorModel {
       if (encLevel > 0) {
         const encLevels = pf1.config.encumbranceLevels;
         if (encLevel >= encLevels.heavy) {
-          if (!chFlags.noHeavyEncumbrance) {
+          if (!chFlags.has("noHeavyEncumbrance")) {
             reducedSpeed = true;
             sInfo.name = game.i18n.localize("PF1.HeavyEncumbrance");
           }
         } else if (encLevel >= encLevels.medium) {
-          if (!chFlags.noMediumEncumbrance) {
+          if (!chFlags.has("noMediumEncumbrance")) {
             reducedSpeed = true;
             sInfo.name = game.i18n.localize("PF1.MediumEncumbrance");
           }
@@ -2441,12 +2442,12 @@ export class BaseCharacterModel extends BaseActorModel {
       if (eqData) this._prepareArmorData(eqData.armor, armor);
 
       // Wearing heavy armor
-      if (armor.type == pf1.config.armorTypes.heavy && !chFlags.heavyArmorFullSpeed) {
+      if (armor.type == pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
         reducedSpeed = true;
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
       }
       // Wearing medium armor
-      else if (armor.type == pf1.config.armorTypes.medium && !chFlags.mediumArmorFullSpeed) {
+      else if (armor.type == pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
         reducedSpeed = true;
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }
@@ -2513,9 +2514,9 @@ export class BaseCharacterModel extends BaseActorModel {
     // Enable senses based on flags
     const { senses } = this.traits;
     senses.ll ??= {};
-    senses.ll.enabled ||= chFlags.lowLightVision;
-    senses.si ||= chFlags.seeInvisibility;
-    senses.sid ||= chFlags.seeInDarkness;
+    senses.ll.enabled ||= chFlags.has("lowLightVision");
+    senses.si ||= chFlags.has("seeInvisibility");
+    senses.sid ||= chFlags.has("seeInDarkness");
 
     // Set base ability modifier
     for (const abl of Object.values(this.abilities)) {

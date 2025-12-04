@@ -84,3 +84,8 @@ type AmmoTypes = keyof typeof pf1.config.ammoTypes;
  * Duration end events
  */
 type DurationEndEvents = keyof typeof pf1.config.durationEndEvents;
+
+/**
+ * Change flags.
+ */
+type ChangeFlags = keyof typeof pf1.config.changeFlags;

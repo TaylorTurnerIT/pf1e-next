@@ -2526,7 +2526,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Add denied Dex to AC as condition
-    result.conditions.loseDexToAC = this.changeFlags.loseDexToAC ?? false;
+    result.conditions.loseDexToAC = this.changeFlags.has("loseDexToAC");
 
     // Return cached data, if applicable
     if (skipRefresh) return result;

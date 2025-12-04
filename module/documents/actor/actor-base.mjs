@@ -87,7 +87,7 @@ export class ActorBasePF extends Actor {
       },
       // Change Flags
       changeFlags: {
-        value: Object.create(null),
+        value: new Set(),
         writable: false,
         enumerable: false,
         configurable: true, // Needed to reset
@@ -265,7 +265,7 @@ export class ActorBasePF extends Actor {
 
       // Set flags
       for (const flag of mechanics.flags) {
-        this.changeFlags[flag] = true;
+        this.changeFlags.add(flag);
       }
     }
 
@@ -322,14 +322,14 @@ export class ActorBasePF extends Actor {
   }
 
   _prepareChangeFlags() {
-    this.changeFlags.immuneToMorale = this.system.traits?.ci?.total?.has("moraleEffects") || false;
+    if (this.system.traits?.ci?.total?.has("moraleEffects")) this.changeFlags.add("immuneToMorale");
 
     // Parse change flags
     for (const i of this.items) {
       if (!i.isActive || !i.hasChanges || !i.system.changeFlags?.size) continue;
 
       for (const k of i.system.changeFlags) {
-        this.changeFlags[k] = true;
+        this.changeFlags.add(k);
 
         if (k !== "loseDexToAC") continue;
 
@@ -439,7 +439,7 @@ export class ActorBasePF extends Actor {
   getSourceDetails(path) {
     const sources = [];
 
-    const dexDenied = this.changeFlags.loseDexToAC === true;
+    const dexDenied = this.changeFlags.has("loseDexToAC");
 
     // Add extra data
     const rollData = this.getRollData();
@@ -823,7 +823,7 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
       changeFlags: {
-        value: Object.create(null),
+        value: new Set(),
         writable: false,
         enumerable: false,
         configurable: true,

@@ -32,7 +32,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
 
   // Apply all changes
   for (const change of changes) {
-    if (actor.changeFlags.immuneToMorale && change.type === "morale") continue;
+    if (actor.changeFlags.has("immuneToMorale") && change.type === "morale") continue;
 
     const flats = change.getTargets(actor);
 

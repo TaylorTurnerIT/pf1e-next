@@ -126,7 +126,7 @@ declare module "./actor-base.mjs" {
     /**
      * Change flags
      */
-    changeFlags: Record<string, boolean>;
+    changeFlags: Set<ChangeFlags>;
 
     /**
      * Overrides applied by {@link pf1.components.ItemChange changes}

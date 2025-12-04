@@ -21,10 +21,10 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     const armor = system.armor ?? {};
 
     // Change flags from actor or item
-    const flags = this.actor?.changeFlags ?? {};
+    const flags = this.actor?.changeFlags ?? new Set();
     if (!this.actor) {
       for (const f of this.system.changeFlags) {
-        flags[f] = true;
+        flags.add(f);
       }
     }
 

@@ -434,7 +434,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           if (typeof value === "string") break;
 
           // Skip positive dodge modifiers if lose dex to AC is in effect
-          if (actor.changeFlags.loseDexToAC && value > 0 && this.type === "dodge" && this.isAC) continue;
+          if (actor.changeFlags.has("loseDexToAC") && value > 0 && this.type === "dodge" && this.isAC) continue;
 
           if (pf1.config.stackingBonusTypes.has(this.type)) {
             // Add stacking bonus

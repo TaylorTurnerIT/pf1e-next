@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `actor.changeFlags` is now a Set instead of an object.",
+  "type": "API",
+  "issue": "4640"
+}
