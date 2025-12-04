@@ -563,11 +563,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     // Alignments
-    if (source.alignmnents) {
-      for (const [key, value] of Object.entries(source.alignmnents)) {
-        if (value !== true) delete source.alignmnents[key];
+    if (source.alignments) {
+      for (const [key, value] of Object.entries(source.alignments)) {
+        if (value !== true) delete source.alignments[key];
       }
-      if (foundry.utils.isEmpty(source.alignmnents)) delete source.alignmnents;
+      if (foundry.utils.isEmpty(source.alignments)) delete source.alignments;
     }
 
     if (source.ammo) {
