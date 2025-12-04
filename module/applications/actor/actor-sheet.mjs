@@ -4517,15 +4517,15 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    *
    * @internal
    * @typedef SectionData
-   * @prop {boolean} [_preparedOnly]
-   * @prop {boolean} [_hideEmpty]
-   * @prop {boolean} [_verbal]
-   * @prop {boolean} [_somatic]
-   * @prop {boolean} [_material]
-   * @prop {boolean} [_emotion]
-   * @prop {boolean} [_thought]
-   * @prop {boolean} [_hidden]
-   * @prop {pf1.documents.item.ItemPF[]} items
+   * @property {boolean} [_preparedOnly]
+   * @property {boolean} [_hideEmpty]
+   * @property {boolean} [_verbal]
+   * @property {boolean} [_somatic]
+   * @property {boolean} [_material]
+   * @property {boolean} [_emotion]
+   * @property {boolean} [_thought]
+   * @property {boolean} [_hidden]
+   * @property {pf1.documents.item.ItemPF[]} items
    *
    * @param {object} category - Category data
    * @param {SectionData} section - Section data
