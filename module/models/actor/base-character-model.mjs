@@ -21,10 +21,10 @@ export class BaseCharacterModel extends BaseActorModel {
     return {
       abilities: new fields.TypedObjectField(
         new fields.SchemaField({
-          value: new fields.NumberField({ nullable, required: false, initial: 10 }),
-          damage: new fields.NumberField({ integer, nullable, required: false, initial: undefined }),
-          drain: new fields.NumberField({ integer, nullable, required: false, initial: undefined }),
-          userPenalty: new fields.NumberField({ integer, nullable, required: false, initial: undefined }),
+          value: new fields.NumberField({ nullable, required: false, min: 0, initial: 10 }),
+          damage: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
+          drain: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
+          userPenalty: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
         }),
         {
           required: true,
@@ -948,9 +948,13 @@ export class BaseCharacterModel extends BaseActorModel {
     this.traits.aura ??= {};
 
     for (const abl of Object.values(this.abilities)) {
-      abl.checkMode = 0;
+      abl.checkMod = 0;
       abl.total = 0;
       abl.undrained = 0;
+
+      abl.damage ??= 0;
+      abl.drain ??= 0;
+      abl.userPenalty ??= 0;
     }
 
     for (const ability of Object.values(this.abilities)) {
@@ -1407,8 +1411,7 @@ export class BaseCharacterModel extends BaseActorModel {
     updateData["system.attributes.hp.value"] = Math.min(hp.value + heal.hp, hp.max);
     updateData["system.attributes.hp.nonlethal"] = Math.max(0, (hp.nonlethal || 0) - heal.nonlethal);
     for (const [key, abl] of Object.entries(this.abilities)) {
-      const dmg = Math.abs(abl.damage);
-      updateData[`system.abilities.${key}.damage`] = Math.max(0, dmg - heal.abl);
+      updateData[`system.abilities.${key}.damage`] = Math.max(0, abl.damage - heal.abl);
     }
 
     // --- Wounds & Vigor ---
