@@ -1,7 +1,7 @@
 _id: IvvqBUI4UMiY5XVQ
 _key: '!items!IvvqBUI4UMiY5XVQ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Slayer's
@@ -13,7 +13,7 @@ system:
       _id: 265NSoCIk4k0SCDg
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -35,7 +35,7 @@ system:
       _id: EliU1IoofO1QWWTx
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -133,7 +133,7 @@ system:
       _id: M8RPUWZgIZOG7zV3
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -161,7 +161,7 @@ system:
       _id: NS5zc8rORSztiMy9
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -192,7 +192,7 @@ system:
       _id: PkNVv0cflnHS5AKC
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -230,7 +230,7 @@ system:
       _id: Poqxdf31sseFJu2q
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -268,7 +268,7 @@ system:
       _id: PzEXOry2T3oRWhxV
       _stats:
         compendiumSource: Compendium.pf1.items.Item.qlmtnppwxkubqyhp
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -293,7 +293,7 @@ system:
       _id: W2RLoLNXP1KpM3ya
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -322,7 +322,7 @@ system:
       _id: W7nYepF0QTesg5yF
       _stats:
         compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -338,7 +338,7 @@ system:
             _id: 75V6g53wDWtG50uT
             _stats:
               compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -356,7 +356,7 @@ system:
             _id: B5gFNbiUqEKlkI3d
             _stats:
               compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -374,7 +374,7 @@ system:
             _id: G0t7OoDwQXQgSuli
             _stats:
               compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -394,7 +394,7 @@ system:
             _id: HrXDTu0yJArUbpYe
             _stats:
               compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -412,7 +412,7 @@ system:
             _id: ssTkq1uXfAO6KeFH
             _stats:
               compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -430,7 +430,7 @@ system:
             _id: wPKymHrQQpgJ2oYO
             _stats:
               compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -453,7 +453,7 @@ system:
       _id: a3mnlQpJTVCMWuAq
       _stats:
         compendiumSource: Compendium.pf1.items.Item.zompehbhvegvncwu
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/sundries/survival/cuffs-shackles-steel.webp
       name: Manacles, common
       system:
@@ -524,7 +524,7 @@ system:
       _id: fNJZEVSUmZDWBG5H
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -556,7 +556,7 @@ system:
       _id: kX7J5FDSzOypqQnO
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:

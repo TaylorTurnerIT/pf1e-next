@@ -1,7 +1,7 @@
 _id: A7az8TWRyRWLojVE
 _key: '!tables!A7az8TWRyRWLojVE'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg

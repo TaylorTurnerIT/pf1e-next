@@ -1,7 +1,7 @@
 _id: pfhsNOG9sb4ViJ4A
 _key: '!items!pfhsNOG9sb4ViJ4A'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Arcanist's
@@ -13,7 +13,7 @@ system:
       _id: 02GJkJaOpV9l6dEg
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -111,7 +111,7 @@ system:
       _id: AHaIxGLjVRqKIEXO
       _stats:
         compendiumSource: Compendium.pf1.items.Item.zopwdgykghmkpulz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/ink-quill-red.webp
       name: Ink
       system:
@@ -134,7 +134,7 @@ system:
       _id: ExTAT403FI4bLCJ3
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -166,7 +166,7 @@ system:
       _id: FVfLNwnxwi4KgOHj
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -188,7 +188,7 @@ system:
       _id: GsamDKacZPlN7AOU
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -210,7 +210,7 @@ system:
       _id: N1VrNjTY2Xguqdnu
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -248,7 +248,7 @@ system:
       _id: OI8ux544egrmNpI3
       _stats:
         compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -264,7 +264,7 @@ system:
             _id: 75V6g53wDWtG50uT
             _stats:
               compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -282,7 +282,7 @@ system:
             _id: B5gFNbiUqEKlkI3d
             _stats:
               compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -300,7 +300,7 @@ system:
             _id: G0t7OoDwQXQgSuli
             _stats:
               compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -320,7 +320,7 @@ system:
             _id: HrXDTu0yJArUbpYe
             _stats:
               compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -338,7 +338,7 @@ system:
             _id: ssTkq1uXfAO6KeFH
             _stats:
               compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -355,7 +355,7 @@ system:
             _id: wPKymHrQQpgJ2oYO
             _stats:
               compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -378,7 +378,7 @@ system:
       _id: YROIcIDABgNACgCF
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -416,7 +416,7 @@ system:
       _id: ZIvXfnGX9s1cgefk
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -445,7 +445,7 @@ system:
       _id: kp7d4Q9qomy6sV2x
       _stats:
         compendiumSource: Compendium.pf1.items.Item.gbrjebshlzusiqwz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/ink-quill-red.webp
       name: Inkpen
       system:
@@ -468,7 +468,7 @@ system:
       _id: kzwtg6GK3CHwbNyg
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ucgkbtqiybhyiwwk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/sack-cloth-purple.webp
       name: Spell Component Pouch
       system:
@@ -494,7 +494,7 @@ system:
       _id: qUu7525Z3llUUEqG
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -522,7 +522,7 @@ system:
       _id: teVcbkjGrvhp7oM2
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:

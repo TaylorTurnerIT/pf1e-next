@@ -1,7 +1,7 @@
 _id: ZscTIwRwTi7EW0oW
 _key: '!items!ZscTIwRwTi7EW0oW'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Medium's
@@ -15,7 +15,7 @@ system:
       _id: 3uMUpTpugiIsTXrS
       _stats:
         compendiumSource: Compendium.pf1.items.Item.s5KkeKPLnneb0WR4
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/equipment/neck/amulet-engraved-wood.webp
       name: Holy symbol (Wood)
       system:
@@ -45,7 +45,7 @@ system:
       _id: 784cuDiKXBP4aZdT
       _stats:
         compendiumSource: Compendium.pf1.items.Item.jjitxdnizmpbthys
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/flowers/holly-buds-red.webp
       name: Holly and Mistletoe
       system:
@@ -65,7 +65,7 @@ system:
       _id: U2683ND01AayRwR4
       _stats:
         compendiumSource: Compendium.pf1.items.Item.51x0lv7ZfztqvTs2
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/equipment/shield/buckler-wooden-triangle-brown.webp
       name: Automatic writing planchette
       system:
@@ -95,7 +95,7 @@ system:
       _id: Y6FrVQZmLkdL5QLj
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iclfnaawjjxuvupa
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/laboratory/bowl-liquid-orange.webp
       name: Incense
       system:
@@ -132,7 +132,7 @@ system:
       _id: jHWRajZ4j152TUB8
       _stats:
         compendiumSource: Compendium.pf1.items.Item.TtDnjdwDQAlfWGQ6
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/equipment/cloak-plain.jpg
       name: Scholar's outfit
       system:
@@ -164,7 +164,7 @@ system:
       _id: kfxOyehi37spsLHU
       _stats:
         compendiumSource: Compendium.pf1.items.Item.jewqhqesccxrvivd
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/candle.jpg
       name: Candle
       system:
@@ -236,7 +236,7 @@ system:
       _id: rQJdSiQDz1ew5uNx
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iiQX34d6zVtN6DLX
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/sundries/lights/candle-lit-yellow.webp
       name: Candlestick
       system:
@@ -265,7 +265,7 @@ system:
       _id: ra41zPv2gxbnbbUl
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ucgkbtqiybhyiwwk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/sack-cloth-purple.webp
       name: Spell Component Pouch
       system:

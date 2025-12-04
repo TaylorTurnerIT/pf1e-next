@@ -1,7 +1,7 @@
 _id: ThmwfGsUmtXOL36b
 _key: '!items!ThmwfGsUmtXOL36b'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Druid's
@@ -13,7 +13,7 @@ system:
       _id: 8mQlI3MdiFAOIzT1
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -35,7 +35,7 @@ system:
       _id: DaDWlN4TB0j1KG42
       _stats:
         compendiumSource: Compendium.pf1.items.Item.Ueae6c2qqJJGpncA
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/chest/chest-simple-box-red.webp
       name: Mess Kit
       system:
@@ -51,7 +51,7 @@ system:
             _id: 75V6g53wDWtG50uT
             _stats:
               compendiumSource: Compendium.pf1.items.Item.jzu5QqK20bW9gkN1
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/fork-steel-tan.webp
             name: Fork
             system:
@@ -69,7 +69,7 @@ system:
             _id: B5gFNbiUqEKlkI3d
             _stats:
               compendiumSource: Compendium.pf1.items.Item.fASUzJozDXZldwNT
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/bowl-clay-brown.webp
             name: Bowl
             system:
@@ -87,7 +87,7 @@ system:
             _id: G0t7OoDwQXQgSuli
             _stats:
               compendiumSource: Compendium.pf1.items.Item.GZtAdQ7gJlCe9z64
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/knife-chef-steel-brown.webp
             name: Knife
             system:
@@ -107,7 +107,7 @@ system:
             _id: HrXDTu0yJArUbpYe
             _stats:
               compendiumSource: Compendium.pf1.items.Item.tVkpdPfIJomoFjUl
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/consumables/meat/plate-hock-bone-pink.webp
             name: Plate
             system:
@@ -125,7 +125,7 @@ system:
             _id: ssTkq1uXfAO6KeFH
             _stats:
               compendiumSource: Compendium.pf1.items.Item.QqdYeaj0M8e5FWWK
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
             name: Cup
             system:
@@ -143,7 +143,7 @@ system:
             _id: wPKymHrQQpgJ2oYO
             _stats:
               compendiumSource: Compendium.pf1.items.Item.Asg5Ek4CFqb80P7C
-              coreVersion: '13.350'
+              coreVersion: '13.351'
             img: icons/tools/cooking/soup-ladle.webp
             name: Spoon
             system:
@@ -166,7 +166,7 @@ system:
       _id: EE6NVJINSFnuHNpc
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -188,7 +188,7 @@ system:
       _id: EUJTC5senuKOnWs4
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -226,7 +226,7 @@ system:
       _id: Fj1opmqqJyxbjKyW
       _stats:
         compendiumSource: Compendium.pf1.items.Item.jjitxdnizmpbthys
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/flowers/holly-buds-red.webp
       name: Holly and Mistletoe
       system:
@@ -246,7 +246,7 @@ system:
       _id: MvFvUj9kX3mrMqmf
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -344,7 +344,7 @@ system:
       _id: R8pxkRwCcy7ZCsT3
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -376,7 +376,7 @@ system:
       _id: XFToXp1099SYallL
       _stats:
         compendiumSource: Compendium.pf1.items.Item.fwfwshvyweqbthwk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-green.jpg
       name: Blanket
       system:
@@ -406,7 +406,7 @@ system:
       _id: Y1R5KHwvEw1Fo8c2
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ucgkbtqiybhyiwwk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/sack-cloth-purple.webp
       name: Spell Component Pouch
       system:
@@ -432,7 +432,7 @@ system:
       _id: hrajix3iGXd4UzuP
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -460,7 +460,7 @@ system:
       _id: kAIwXaCc1SWzZfMO
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -491,7 +491,7 @@ system:
       _id: kuZBbm3H1dQAx9Wh
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -529,7 +529,7 @@ system:
       _id: zCL516ojH14Wy0L9
       _stats:
         compendiumSource: Compendium.pf1.items.Item.hwrgbauvnnirgqdy
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
       name: Feed
       system:

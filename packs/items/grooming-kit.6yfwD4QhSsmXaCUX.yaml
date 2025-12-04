@@ -1,7 +1,7 @@
 _id: 6yfwD4QhSsmXaCUX
 _key: '!items!6yfwD4QhSsmXaCUX'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 img: icons/containers/chest/chest-simple-box-blue.webp
 name: Grooming Kit
 system:
@@ -17,7 +17,7 @@ system:
       _id: 3s4FpfbsGQnlQZI3
       _stats:
         compendiumSource: Compendium.pf1.items.Item.NgwFMX44jn9pD5k2
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Sponge
       system:
@@ -33,7 +33,7 @@ system:
       _id: 4Ofs2W3dDSCKbd0w
       _stats:
         compendiumSource: Compendium.pf1.items.Item.DGFs2jVxtanZnxQB
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Comb
       system:
@@ -49,7 +49,7 @@ system:
       _id: BOefHIZ5pFeig6yu
       _stats:
         compendiumSource: Compendium.pf1.items.Item.qtVn6uvpmPlc30AX
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror, Miniature
       system:
@@ -71,7 +71,7 @@ system:
       _id: Ii28g5mfXa4RxzjW
       _stats:
         compendiumSource: Compendium.pf1.items.Item.JFt3CfOysONkqB6X
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/wood/kindling-sticks-brown.webp
       name: Chewing Stick
       system:
@@ -87,7 +87,7 @@ system:
       _id: RAL7oEejphA0m4y2
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -125,7 +125,7 @@ system:
       _id: TxKAh9dUYfofmk1w
       _stats:
         compendiumSource: Compendium.pf1.items.Item.7aCkyFhei7ZRweuQ
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Hairbrush
       system:
@@ -141,7 +141,7 @@ system:
       _id: bmKPxdI0IMOJptpL
       _stats:
         compendiumSource: Compendium.pf1.items.Item.TlhTyr56K905zx6Q
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/materials/powder-grey.webp
       name: Tooth Powder
       system:
@@ -157,7 +157,7 @@ system:
       _id: m4rPXfwCPrXjJ44W
       _stats:
         compendiumSource: Compendium.pf1.items.Item.VWirsdZNCFFB9WDN
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Nail File
       system:
@@ -173,7 +173,7 @@ system:
       _id: qUdHaTIV2Zdwlqoy
       _stats:
         compendiumSource: Compendium.pf1.items.Item.MyTszOhmpMPGkDO8
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/dice.jpg
       name: Scissors
       system:

@@ -1,7 +1,7 @@
 _id: NKiPR96W8na5kPqG
 _key: '!items!NKiPR96W8na5kPqG'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Vigilante's
@@ -13,7 +13,7 @@ system:
       _id: 2tkgTcuD7HgdFk0U
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -35,7 +35,7 @@ system:
       _id: 7Uy3cZHFzKytHiQj
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -133,7 +133,7 @@ system:
       _id: Tpw52VIVVdNJaFBu
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -155,7 +155,7 @@ system:
       _id: X321sRPOMXdxWi4g
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -193,7 +193,7 @@ system:
       _id: nMOGgqWvzdCEeciC
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -231,7 +231,7 @@ system:
       _id: rgg5ySQSpAn7BPjt
       _stats:
         compendiumSource: Compendium.pf1.items.Item.fwfwshvyweqbthwk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-green.jpg
       name: Blanket
       system:
@@ -261,7 +261,7 @@ system:
       _id: y9Exfni7UacFfR7v
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:

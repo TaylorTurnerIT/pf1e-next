@@ -1,7 +1,7 @@
 _id: eRkG1d4hKYEgxuRa
 _key: '!items!eRkG1d4hKYEgxuRa'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Bard's
@@ -13,7 +13,7 @@ system:
       _id: 0knejgHKvvzByqNH
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -42,7 +42,7 @@ system:
       _id: 5uHq3bImPKzx9BLc
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -64,7 +64,7 @@ system:
       _id: A2r030SbtEkqASaz
       _stats:
         compendiumSource: Compendium.pf1.items.Item.pjbwjzojocninnhz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/lute.jpg
       name: Musical instrument, common
       system:
@@ -95,7 +95,7 @@ system:
       _id: AlJVispC5kYKL4IM
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -126,7 +126,7 @@ system:
       _id: BX8ycRZTOS7GbpRq
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -158,7 +158,7 @@ system:
       _id: ExFfsUjQ2s8SfMFy
       _stats:
         compendiumSource: Compendium.pf1.items.Item.yMoclCylbCRKyaZF
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/soap.jpg
       name: Soap
       system:
@@ -196,7 +196,7 @@ system:
       _id: HDQwDB4hoouwRQCf
       _stats:
         compendiumSource: Compendium.pf1.items.Item.qlmtnppwxkubqyhp
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/sundries/survival/rope-wrapped-grey.webp
       name: Rope
       system:
@@ -221,7 +221,7 @@ system:
       _id: IqWzdSwdeHxeKRVa
       _stats:
         compendiumSource: Compendium.pf1.items.Item.hdK27WBFJFUNODbx
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/book.jpg
       name: Journal, blank
       system:
@@ -244,7 +244,7 @@ system:
       _id: MKMa5KBNXZU4oLTM
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
@@ -266,7 +266,7 @@ system:
       _id: hPmtDPY0kUkqzKiu
       _stats:
         compendiumSource: Compendium.pf1.items.Item.gjtuklwkrbqykmdk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/lens-grey-brown.webp
       name: Mirror
       system:
@@ -292,7 +292,7 @@ system:
       _id: o7mYL29v2yJ8rjxs
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -320,7 +320,7 @@ system:
       _id: qmPwMvwpKtK4TYSX
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -418,7 +418,7 @@ system:
       _id: u5phXrCRiKIbfA9r
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:

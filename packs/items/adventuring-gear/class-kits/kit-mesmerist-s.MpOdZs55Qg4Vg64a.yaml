@@ -1,7 +1,7 @@
 _id: MpOdZs55Qg4Vg64a
 _key: '!items!MpOdZs55Qg4Vg64a'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '13.351'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Mesmerist's
@@ -13,7 +13,7 @@ system:
       _id: 1yrz5fBludeDIVzZ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/torch.jpg
       name: Torch
       system:
@@ -111,7 +111,7 @@ system:
       _id: 2yjEoKFEPr6cDuH0
       _stats:
         compendiumSource: Compendium.pf1.items.Item.6kZGQ2chmr3jpS1t
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/equipment/belt-cloth.jpg
       name: Entertainer's outfit
       system:
@@ -143,7 +143,7 @@ system:
       _id: DoJpwVrx5tEhViAH
       _stats:
         compendiumSource: Compendium.pf1.items.Item.bsztkhkrhgmsbqpt
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/waterskin.jpg
       name: Waterskin
       system:
@@ -174,7 +174,7 @@ system:
       _id: IwhhoRHT4Rdrppxn
       _stats:
         compendiumSource: Compendium.pf1.items.Item.manvtbznrwjmnrua
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/meat.jpg
       name: Trail Rations
       system:
@@ -212,7 +212,7 @@ system:
       _id: Ke1AVurKAnNLRkH8
       _stats:
         compendiumSource: Compendium.pf1.items.Item.iegwwsarycqwoezj
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/cloth-blue.jpg
       name: Bedroll
       system:
@@ -241,7 +241,7 @@ system:
       _id: YDMv8ccrVuodrnYC
       _stats:
         compendiumSource: Compendium.pf1.items.Item.gbrjebshlzusiqwz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/ink-quill-red.webp
       name: Inkpen
       system:
@@ -264,7 +264,7 @@ system:
       _id: cHCIXweKSiwv29cA
       _stats:
         compendiumSource: Compendium.pf1.items.Item.JKd53uSpcNZkvrvk
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
       name: Hypnotist’s locket (locket)
       system:
@@ -292,7 +292,7 @@ system:
       _id: icUKBpM6FjNUTYp4
       _stats:
         compendiumSource: Compendium.pf1.items.Item.habofoapdifirevm
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/cooking/cauldron-empty.webp
       name: Pot, common
       system:
@@ -320,7 +320,7 @@ system:
       _id: lAJHkjw2NqZintn8
       _stats:
         compendiumSource: Compendium.pf1.items.Item.zopwdgykghmkpulz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/tools/scribal/ink-quill-red.webp
       name: Ink
       system:
@@ -343,7 +343,7 @@ system:
       _id: mR8GNvrcroUGBaJZ
       _stats:
         compendiumSource: Compendium.pf1.items.Item.dpakeysfhdqijytc
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/sundries/documents/document-letter-formal-tan.webp
       name: Stationery
       system:
@@ -367,7 +367,7 @@ system:
       _id: qn4toCmwIjHn6xnh
       _stats:
         compendiumSource: Compendium.pf1.items.Item.ygmrcisvftnvjyob
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/commodities/stone/rock-chunk-grey.webp
       name: Flint And Steel
       system:
@@ -399,7 +399,7 @@ system:
       _id: ri29WK0evB2TsMSV
       _stats:
         compendiumSource: Compendium.pf1.items.Item.wjvxmolafiegvesl
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: icons/containers/bags/coinpouch-simple-leather-tan.webp
       name: Belt Pouch
       system:
@@ -421,7 +421,7 @@ system:
       _id: wqO8CPWPykVGlAEX
       _stats:
         compendiumSource: Compendium.pf1.items.Item.lSCPUK5Ea6R0t4fz
-        coreVersion: '13.350'
+        coreVersion: '13.351'
       img: systems/pf1/icons/items/inventory/backpack.jpg
       name: Backpack, common
       system:
