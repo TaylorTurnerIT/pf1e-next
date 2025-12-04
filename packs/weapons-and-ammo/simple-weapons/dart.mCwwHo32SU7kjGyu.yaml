@@ -18,7 +18,7 @@ system:
         unchained:
           type: attack
       ammo:
-        type: dart
+        type: none
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size)

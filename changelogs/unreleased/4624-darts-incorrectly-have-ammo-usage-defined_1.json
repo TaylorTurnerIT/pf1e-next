@@ -1,0 +1,5 @@
+{
+  "message": "Removed incorrect ammo use assignment on _Dart_.",
+  "type": "Compendium",
+  "issue": "4624"
+}
