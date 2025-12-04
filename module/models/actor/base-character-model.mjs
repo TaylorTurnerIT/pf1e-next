@@ -1096,8 +1096,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
     this._prepareNaturalReach();
 
-    this._setSkillFlags();
-
     this._finalizeTraits();
     this._finalizeBooks();
 
@@ -1715,6 +1713,10 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Add skill changes
+    /**
+     * @param {object} skill
+     * @param {string} target
+     */
     const addSKillChanges = (skill, target) => {
       if (skill.rank > 0) {
         changes.push(
@@ -1771,11 +1773,9 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const skills = this.skills;
     for (const [skillId, skill] of Object.entries(skills)) {
-      if (!skill) continue; // Shouldn't happen
       addSKillChanges(skill, skillId);
 
       for (const [subSkillId, subSkill] of Object.entries(skill.subSkills || {})) {
-        if (!subSkill) continue; // Shouldn't happen
         addSKillChanges(subSkill, `${skillId}.${subSkillId}`);
       }
     }
@@ -2552,6 +2552,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** @inheritDoc */
   prepareDependentData() {
+    this._setSkillFlags();
+
     // Update total level and mythic tier
     const classes = this.parent.itemTypes.class;
 
