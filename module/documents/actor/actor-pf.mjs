@@ -765,15 +765,15 @@ export class ActorPF extends ActorBasePF {
       ? Object.entries(books).find(([_, book]) => !!book.class && book.class === casting.class)
       : null;
 
-    let bookId;
-    if (oldBook) {
-      if (oldBook[1].inUse) return void ui.notifications.warn(game.i18n.localize("PF1.Error.SpellbookExists"));
-      bookId = oldBook[0]; // Reuse old book
-    } else {
-      const available = Object.entries(books).find(([_, bookData]) => bookData.inUse !== true);
-      if (available === undefined) return void ui.notifications.warn(game.i18n.localize("PF1.Error.NoFreeSpellbooks"));
-      bookId = available[0];
+    let [bookId, book] = oldBook ?? [];
+
+    if (book && book.inUse) {
+      // Reuse old book
+      return void ui.notifications.warn(game.i18n.localize("PF1.Error.SpellbookExists"));
     }
+
+    // Clone to avoid mutation of source data
+    casting = foundry.utils.deepClone(casting);
 
     // Add defaults when unconfigured
     // `class` causes problems if destructured, hence why it is here.
@@ -787,8 +787,19 @@ export class ActorPF extends ActorBasePF {
     casting.offset ??= 0;
     if (casting.offset !== 0) casting.offset = `${casting.offset}`;
 
+    // Determine new book ID
+    let newId = casting.class;
+    if (newId === "_hd") newId = "sl"; // Transition _hd to sl
+
+    let i = 2;
+    while (newId in books) {
+      // Invent new ID
+      newId = `${casting.class}${i++}`;
+    }
+    bookId = newId;
+
     const updateData = {
-      [`system.spells.${bookId}`]: {
+      [`system.spells.==${bookId}`]: {
         inUse: true,
         kind: casting.spells,
         class: casting.class,

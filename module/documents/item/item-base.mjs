@@ -311,18 +311,16 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
 
-          // Disable spellbook associated with this class, if it has spellcasting defined
+          // Remove spellbook associated with this class, if it has spellcasting defined
           const tag = item.system.tag;
           if (!tag || !item.system.casting?.type) continue;
 
           const books = actor.system.spells ?? {};
           const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
-          if (usedBook === undefined) continue;
+          const [bookId] = usedBook ?? [];
+          if (!bookId) continue;
 
-          const [bookId, book] = usedBook;
-          if (!book.inUse) continue;
-
-          const p = actor.update({ [`system.spells.${bookId}.inUse`]: false });
+          const p = actor.update({ [`system.spells.-=${bookId}`]: null });
           promises.push(p);
           break;
         }
