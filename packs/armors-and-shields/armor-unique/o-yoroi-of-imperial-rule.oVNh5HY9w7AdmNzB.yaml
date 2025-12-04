@@ -8,8 +8,6 @@ name: O-Yoroi of Imperial Rule
 system:
   actions:
     - _id: W1bXRm3fGHnKHFqv
-      ability:
-        critRange: null
       actionType: mwak
       activation:
         type: swift

@@ -192,6 +192,7 @@ items:
         - _id: gntaanu0qgah9nhj
           ability:
             attack: _default
+            critMult: 2
             critRange: 18
             damage: str
           actionType: mwak
@@ -444,6 +445,7 @@ items:
         - _id: UPcfcSOrht1CXDyE
           ability:
             attack: str
+            critMult: 2
             critRange: 18
             damage: str
           actionType: mwak

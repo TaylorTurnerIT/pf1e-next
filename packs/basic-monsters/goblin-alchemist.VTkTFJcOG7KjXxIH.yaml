@@ -712,6 +712,7 @@ items:
         - _id: 3qt3osag8ctlzjve
           ability:
             attack: _default
+            critMult: 2
             critRange: 19
           actionType: rwak
           activation:
@@ -819,6 +820,7 @@ items:
         - _id: 3d5k15aepyp5sclw
           ability:
             attack: _default
+            critMult: 2
             critRange: 19
             damage: str
           actionType: mwak
@@ -1652,6 +1654,7 @@ items:
         - _id: dALRr3AQ7BaJzAwX
           ability:
             attack: str
+            critMult: 2
             critRange: 19
             damage: str
           actionType: mwak
@@ -1717,6 +1720,7 @@ items:
         - _id: Io2aWH2oC6CorbzQ
           ability:
             attack: dex
+            critMult: 2
             critRange: 19
           actionType: rwak
           activation:

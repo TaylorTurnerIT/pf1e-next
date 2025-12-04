@@ -10,7 +10,6 @@ system:
     - _id: AVeVogcYhA2csQBG
       ability:
         attack: str
-        critRange: null
       actionType: mwak
       activation:
         type: attack

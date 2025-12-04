@@ -19,6 +19,7 @@ system:
     - _id: vnlh89v8086hzpbs
       ability:
         attack: _default
+        critMult: 2
         critRange: 18
       actionType: rwak
       activation:

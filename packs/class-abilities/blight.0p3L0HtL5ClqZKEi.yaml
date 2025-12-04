@@ -8,8 +8,6 @@ system:
   abilityType: su
   actions:
     - _id: cdh8ngzbslaxzs12
-      ability:
-        critRange: null
       actionType: msak
       activation:
         type: standard

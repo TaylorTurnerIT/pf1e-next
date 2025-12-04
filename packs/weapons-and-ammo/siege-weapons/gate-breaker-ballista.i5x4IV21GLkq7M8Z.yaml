@@ -10,6 +10,7 @@ system:
     - _id: 6ygx38mcgdscv4zj
       ability:
         attack: _default
+        critMult: 2
         critRange: 19
         damage: str
         damageMult: 1

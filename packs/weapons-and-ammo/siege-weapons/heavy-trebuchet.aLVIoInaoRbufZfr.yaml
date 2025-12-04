@@ -10,7 +10,8 @@ system:
     - _id: 9qqew8zd9werv7yr
       ability:
         attack: _default
-        critRange: null
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: rwak

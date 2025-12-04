@@ -10,7 +10,6 @@ system:
     - _id: 0ukbx5m4s1v7f327
       ability:
         attack: _default
-        critRange: null
       actionType: mwak
       activation:
         type: full
