@@ -1,0 +1,5 @@
+{
+  "message": "Right clicking `@Use` or `@Action` text enrichers opens their respective sheets.",
+  "type": "Changelog",
+  "issue": "3746"
+}

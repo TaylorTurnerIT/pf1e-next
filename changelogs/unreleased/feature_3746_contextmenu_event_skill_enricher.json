@@ -1,0 +1,5 @@
+{
+  "message": "Right clicking on `@Skill` text enricher now opens its journal entry.",
+  "type": "Changelog",
+  "issue": "3746"
+}

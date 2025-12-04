@@ -101,6 +101,9 @@ function parseDC(a, rollData) {
 }
 
 /**
+ * @typedef {(event: Event, target: HTMLElement) => void} EventHandler
+ * @typedef {(match: RegExpMatchArray, options?: object) => HTMLElement} EnricherHandler
+ *
  * Helper class for making `CONFIG.TextEditor.enrichers` usage easier.
  */
 export class PF1TextEnricher {
@@ -121,6 +124,13 @@ export class PF1TextEnricher {
 
   /**
    * @abstract
+   * @param {PointerEvent} event Right click (Context Menu) event
+   * @param {HTMLElement} target Target element
+   */
+  contextMenu;
+
+  /**
+   * @abstract
    * @param {Event} event Drag event
    * @param {HTMLElement} target Target element
    */
@@ -129,13 +139,14 @@ export class PF1TextEnricher {
   /**
    * @param {string} id Unique identifier
    * @param {RegExp} pattern Pattern for content matching.
-   * @param {Function} enricher Function for generating enriched content.
+   * @param {EnricherHandler} enricher Function for generating enriched content.
    * @param {object} [interaction] Additional interaction options
    * @param {string[]} [interaction.match] CSS selectors for triggering click or drag handler
-   * @param {Function} [interaction.click] Click handler
-   * @param {Function} [interaction.drag] Drag handler
+   * @param {EventHandler} [interaction.click] Click handler
+   * @param {EventHandler} [interaction.drag] Drag handler
+   * @param {EventHandler} [interaction.contextMenu] Context menu handler
    */
-  constructor(id, pattern, enricher, { click, drag } = {}) {
+  constructor(id, pattern, enricher, { click, drag, contextMenu } = {}) {
     if (!(pattern instanceof RegExp)) throw new Error("TextEnricher pattern must be a regular expression");
     if (!pattern.global) throw new Error("TextEnricher pattern must be global");
     this.id = id;
@@ -143,9 +154,10 @@ export class PF1TextEnricher {
     this.enricher = enricher.bind(this);
     if (click) this.click = click;
     if (drag) this.drag = drag;
+    if (contextMenu) this.contextMenu = contextMenu;
 
     // Prevent Foundry from wrapping enrichers with no functionality
-    if (!click && !drag) this.onRender = null;
+    if (!click && !drag && !contextMenu) this.onRender = null;
   }
 
   /**
@@ -164,6 +176,14 @@ export class PF1TextEnricher {
 
     if (this.drag) {
       element.addEventListener("drag", (event) => this.drag(event, element.firstElementChild));
+    }
+
+    if (this.contextMenu) {
+      element.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.contextMenu(event, element.firstElementChild);
+      });
     }
   }
 }
@@ -459,10 +479,7 @@ export async function onDraw(_event, target) {
   await table.draw({ roll: true, displayChat: true });
 }
 
-/**
- * @param {Event} event - Triggering event
- * @param {HTMLElement} target - Triggered element
- */
+/** @type {EventHandler} */
 export function onSkill(event, target) {
   // Add additional options
   const options = {};
@@ -488,10 +505,15 @@ export function onSkill(event, target) {
   }
 }
 
-/**
- * @param {Event} event - Triggering event
- * @param {HTMLElement} target - Triggered element
- */
+/** @type {EventHandler} */
+export function onSkillContextMenu(event, target) {
+  const { skill } = target.dataset;
+  const journal = pf1.config.skills[skill]?.journal;
+  if (!journal) throw new Error(`Journal entry not found for skill "${skill}"`);
+  return pf1.utils.openJournal(journal);
+}
+
+/** @type {EventHandler} */
 export function onUse(event, target) {
   // Add additional options
   const options = {};
@@ -540,6 +562,81 @@ export function onUse(event, target) {
   }
 }
 
+/** @type {EventHandler} */
+export function onUseContextMenu(event, target) {
+  const { type, item: itemIdentifier, action: actionIdent, speaker } = target.dataset;
+  if (!itemIdentifier) throw new Error("No item name or ID defined");
+
+  const actors = getRelevantActors(target).filter((actor) =>
+    actor.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)
+  );
+
+  const collator = pf1.utils.i18n.searchCollator;
+
+  /**
+   * Renders the item sheet for a specific item name and actor.
+   *
+   * @param {pf1.documents.actor.ActorPF} actor - The actor from where to retrieve the item.
+   * @param {string} itemIdentifier - The name of the item to look for.
+   */
+  const renderItemSheet = async (actor, itemIdentifier) => {
+    /** @type {pf1.documents.item.ItemPF | undefined} */
+    let item = await fromUuid(itemIdentifier);
+
+    if (!item) {
+      item = actor.items.find((item) => {
+        if (type && item.type !== type) return false;
+        return collator.compare(item.name, itemIdentifier) == 0;
+      });
+    }
+
+    if (!item) {
+      const msg = game.i18n.format("PF1.Warning.NoItemOnActor", { actor: actor.name, item: itemIdentifier });
+      ui.notifications.warn(msg, { console: false });
+      console.warn("PF1 | @Use |", msg, actor);
+      return;
+    }
+
+    item.sheet?.render({ force: true });
+  };
+
+  // For one actor selected we don't need to worry much
+  if (actors.size === 1) {
+    const actor = actors.first();
+    renderItemSheet(actor, itemIdentifier);
+  } else {
+    // On the other hand, for multiple actors we might need to let the user decide from a list
+    pf1.utils.dialog
+      .getActor({
+        actors,
+      })
+      .then((actor) => {
+        renderItemSheet(actor, itemIdentifier);
+      });
+  }
+}
+
+/**
+ * Returns item action from message data and target dataset.
+ *
+ * @param {pf1.documents.item.ItemPF} item - The item from which to find the action.
+ * @param {string} actionIdent - The action identifier.
+ * @returns {pf1.components.ItemAction | undefined} - The action if found.
+ */
+function _actionHandlerFindAction(item, actionIdent) {
+  const re = /^(?:tag:(?<actionTag>.*?)|id:(?<actionId>.*?))$/.exec(actionIdent);
+  const { actionTag, actionId } = re?.groups ?? {};
+  const actionName = !actionTag && !actionId ? actionIdent : null;
+
+  const collator = pf1.utils.i18n.searchCollator;
+
+  return item.actions.find((act) => {
+    if (actionId) return act.id === actionId;
+    if (actionTag) return act.tag === actionTag;
+    return collator.compare(act.name, actionName) == 0;
+  });
+}
+
 /**
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
@@ -559,19 +656,8 @@ export function onAction(event, target) {
     return void console.warn("PF1 | @Action |", warn, msg);
   }
 
+  const action = _actionHandlerFindAction(item, actionIdent);
   const actor = item.actor;
-
-  const re = /^(?:tag:(?<actionTag>.*?)|id:(?<actionId>.*?))$/.exec(actionIdent);
-  const { actionTag, actionId } = re?.groups ?? {};
-  const actionName = !actionTag && !actionId ? actionIdent : null;
-
-  const collator = pf1.utils.i18n.searchCollator;
-
-  const action = item.actions.find((act) => {
-    if (actionId) return act.id === actionId;
-    if (actionTag) return act.tag === actionTag;
-    return collator.compare(act.name, actionName) == 0;
-  });
 
   if (!action) {
     const msg = game.i18n.format("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
@@ -580,6 +666,35 @@ export function onAction(event, target) {
   }
 
   action.use();
+}
+
+/**
+ * @param {Event} event - Triggering event
+ * @param {HTMLElement} target - Triggered element
+ */
+export function onActionContextMenu(event, target) {
+  const { action: actionIdent } = target.dataset;
+
+  const msgId = target.closest(".chat-message[data-message-id]")?.dataset.messageId;
+  const msg = game.messages.get(msgId);
+  const item = msg.itemSource;
+
+  if (!item) {
+    const warn = game.i18n.format("PF1.EnrichedText.Errors.NoItemInMessage");
+    ui.notifications.warn(warn, { console: false });
+    return void console.warn("PF1 | @Action |", warn, msg);
+  }
+
+  const action = _actionHandlerFindAction(item, actionIdent);
+  const actor = item.actor;
+
+  if (!action) {
+    const msg = game.i18n.format("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
+    ui.notifications.warn(msg, { console: false });
+    return void console.warn("PF1 | @Action |", msg, actor);
+  }
+
+  action.sheet.render({ force: true });
 }
 
 /**
@@ -1062,6 +1177,7 @@ export const enrichers = [
     },
     {
       click: onSkill,
+      contextMenu: onSkillContextMenu,
     }
   ),
   // @Use
@@ -1070,6 +1186,7 @@ export const enrichers = [
     /@Use\[(?<item>.*?)(?:#(?<action>.*?))?(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
 
     (match, _options) => {
+      /** @type {{ item?: string; action?: string; label?: string; options?: string; }} */
       const { item, action, label, options } = match.groups;
       const a = createElement({ click: true, handler: "use", options });
 
@@ -1091,6 +1208,7 @@ export const enrichers = [
     },
     {
       click: onUse,
+      contextMenu: onUseContextMenu,
     }
   ),
   // @Action
@@ -1114,6 +1232,7 @@ export const enrichers = [
     },
     {
       click: onAction,
+      contextMenu: onActionContextMenu,
     }
   ),
   // @Heal & @Damage
