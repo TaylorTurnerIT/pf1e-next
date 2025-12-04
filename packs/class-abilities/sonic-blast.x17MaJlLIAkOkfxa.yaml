@@ -10,6 +10,8 @@ system:
     - _id: wqp315z8nz8buro8
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

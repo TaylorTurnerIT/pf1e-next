@@ -26,6 +26,8 @@ system:
     - _id: g7s3jy2fkhntvk2s
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

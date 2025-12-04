@@ -24,6 +24,8 @@ system:
     - _id: 79KiK8NDx2JFPBDe
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: free

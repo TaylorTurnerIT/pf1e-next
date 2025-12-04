@@ -43,6 +43,8 @@ system:
     - _id: sz7EGH6lEwUz0Xwn
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

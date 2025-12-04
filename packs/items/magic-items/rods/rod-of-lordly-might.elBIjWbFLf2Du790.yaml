@@ -10,6 +10,8 @@ system:
     - _id: UwJi7WuKsoxOpfOo
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: attack
@@ -68,6 +70,8 @@ system:
     - _id: DMPIZ66MOMzPuVen
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard
@@ -98,6 +102,8 @@ system:
     - _id: RcyJWqBuDCHMPkfC
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: mwak
       activation:
@@ -177,6 +183,8 @@ system:
     - _id: WyRQnXNJyQl4GVTw
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: mwak
       activation:

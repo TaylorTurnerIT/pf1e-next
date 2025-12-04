@@ -24,6 +24,8 @@ system:
     - _id: 2TkstciMEkUAQi4u
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: nonaction
@@ -45,6 +47,8 @@ system:
     - _id: nBZ475gd3ehmtQna
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: nonaction

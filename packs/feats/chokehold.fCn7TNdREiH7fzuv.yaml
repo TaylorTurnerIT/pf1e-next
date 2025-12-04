@@ -9,6 +9,8 @@ system:
     - _id: u9M7lahJrzeplMhI
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: standard

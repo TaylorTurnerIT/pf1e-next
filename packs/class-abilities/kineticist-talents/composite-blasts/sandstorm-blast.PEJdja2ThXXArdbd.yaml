@@ -11,6 +11,8 @@ system:
     - _id: fRkDVn4xpKtJmdMJ
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: con
         damageMult: 1
       actionType: rsak

@@ -9,6 +9,8 @@ system:
     - _id: pPNK6L20cvdAz0ny
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: swift
@@ -24,6 +26,8 @@ system:
     - _id: G8bwbTdanLrEs493
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: free

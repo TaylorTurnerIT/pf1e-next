@@ -883,7 +883,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.iPQTcs8SVr80IHKR'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -891,6 +891,8 @@ items:
         - _id: 0sbs7lavoyzvoeth
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: twak
           activation:
             type: attack
@@ -996,7 +998,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.VcurhT0ChuJAIMDq'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.akgicrcsuznrhvkk
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: icons/commodities/stone/stone-chunk-teal.webp
     name: Thunderstone
     system:
@@ -1004,6 +1006,8 @@ items:
         - _id: v182fnmjiq8tnvbm
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: twak
           activation:
             type: attack
@@ -1087,7 +1091,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.yqnmKEYj3zjFVAKO'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1095,6 +1099,7 @@ items:
         - _id: 3d5k15aepyp5sclw
           ability:
             attack: _default
+            critMult: 2
             critRange: 19
             damage: str
           actionType: mwak
@@ -1121,6 +1126,8 @@ items:
         - _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:
@@ -1182,7 +1189,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.UHTUcn8zcyLvfzKq'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1190,6 +1197,7 @@ items:
         - _id: 3qt3osag8ctlzjve
           ability:
             attack: _default
+            critMult: 2
             critRange: 19
           actionType: rwak
           activation:
@@ -2368,7 +2376,7 @@ items:
   - _id: FEorOf1vJlPNjpZs
     _key: '!actors.items!AQQnEgudQaoQsLF6.FEorOf1vJlPNjpZs'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -2376,6 +2384,7 @@ items:
         - _id: tqkZBFBkRczg1MSn
           ability:
             attack: str
+            critMult: 2
             critRange: 19
             damage: str
           actionType: mwak
@@ -2402,6 +2411,8 @@ items:
         - _id: PvvVVbG8L99Ragbw
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:
@@ -2432,7 +2443,7 @@ items:
   - _id: uJzs8AYyFGT5jja0
     _key: '!actors.items!AQQnEgudQaoQsLF6.uJzs8AYyFGT5jja0'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -2440,6 +2451,7 @@ items:
         - _id: P5khawWmlu7DNEiG
           ability:
             attack: dex
+            critMult: 2
             critRange: 19
           actionType: rwak
           activation:

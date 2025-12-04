@@ -37,6 +37,8 @@ system:
     - _id: scvblAz2j7mqLUtX
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: twak
       activation:

@@ -107,7 +107,7 @@ items:
   - _id: fFyyUAIuU5ISR4Px
     _key: '!actors.items!Mqwr6WSbeY662Qvb.fFyyUAIuU5ISR4Px'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/skills/blood_05.jpg
     name: Touch
     system:
@@ -115,6 +115,8 @@ items:
         - _id: UBemTuAhYInP1vCg
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: mwak
           activation:
             type: nonaction

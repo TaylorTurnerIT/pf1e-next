@@ -10,6 +10,8 @@ system:
     - _id: e9myfq5dyjktwu7v
       ability:
         attack: wis
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard

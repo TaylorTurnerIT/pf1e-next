@@ -167,7 +167,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.09RM7uRLwLYVnFBf'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/skills/fire_07.jpg
     name: Slam
     system:
@@ -175,6 +175,8 @@ items:
         - _id: lyysy62a9hqkvo9c
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1.5
           actionType: mwak

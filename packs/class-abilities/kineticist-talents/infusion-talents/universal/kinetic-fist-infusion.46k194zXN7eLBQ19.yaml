@@ -17,6 +17,8 @@ system:
     - _id: 3jaakG20u0kdhugC
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard
@@ -42,6 +44,8 @@ system:
     - _id: f9lfRfTvTQU5BynF
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

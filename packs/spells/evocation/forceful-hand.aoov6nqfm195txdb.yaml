@@ -22,6 +22,9 @@ system:
       range:
         units: medium
     - _id: BogZf3J9xicvsR2P
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

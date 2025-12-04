@@ -24,6 +24,8 @@ system:
     - _id: ZsG9UNoSXRGZ2hDx
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: attack

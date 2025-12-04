@@ -1178,7 +1178,7 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.oB7kiRyssSQlFlmk'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Masterwork Light Wooden Shield
     system:
@@ -1186,6 +1186,8 @@ items:
         - _id: qQ1CWgooOKMosWGn
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:
@@ -1379,7 +1381,7 @@ items:
   - _id: OT7Wr1w1T8Zkux2M
     _key: '!actors.items!c70OjHyAAlq4eUGI.OT7Wr1w1T8Zkux2M'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: icons/skills/melee/shield-block-bash-yellow.webp
     name: Shield Bash
     system:
@@ -1387,6 +1389,8 @@ items:
         - _id: l40HMUotWjTl8dBd
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:

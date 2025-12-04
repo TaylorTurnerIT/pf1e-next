@@ -11,6 +11,8 @@ system:
     - _id: szyrpZjJsM6e1Nja
       ability:
         attack: con
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

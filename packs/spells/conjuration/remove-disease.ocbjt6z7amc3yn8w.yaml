@@ -10,6 +10,8 @@ system:
     - _id: pcnxa3fuo9suex9v
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

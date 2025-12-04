@@ -8,6 +8,9 @@ system:
   abilityType: sp
   actions:
     - _id: lgiagu5ni7fdgyoc
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

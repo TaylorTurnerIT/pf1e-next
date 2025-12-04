@@ -226,7 +226,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.bOZ2ntYUb9gRFGy7'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
     system:
@@ -234,6 +234,8 @@ items:
         - _id: jxtofrfc2lcw0osl
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1.5
           actionType: mwak

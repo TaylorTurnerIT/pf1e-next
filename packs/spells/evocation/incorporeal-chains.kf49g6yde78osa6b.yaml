@@ -10,6 +10,8 @@ system:
     - _id: xe0quxzvemlq5jmo
       ability:
         attack: int
+        critMult: 2
+        critRange: 20
         damage: _key
         damageMult: 0.5
       actionType: rcman

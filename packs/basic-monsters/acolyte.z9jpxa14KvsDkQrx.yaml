@@ -550,7 +550,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.yu1uTUnJtSCMcpvh'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -558,6 +558,8 @@ items:
         - _id: zm0hgspvrs1pzl9h
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:
@@ -582,6 +584,8 @@ items:
         - _id: hJ2VecOQMqls0xFH
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:
@@ -636,7 +640,7 @@ items:
   - _id: 4QgFCDnydaIIwroU
     _key: '!actors.items!z9jpxa14KvsDkQrx.4QgFCDnydaIIwroU'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -644,6 +648,8 @@ items:
         - _id: m2g50ytX22AbaLZS
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:
@@ -668,6 +674,8 @@ items:
         - _id: j0bgNmU0rv74l2tt
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:
@@ -1221,7 +1229,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.GB0p6gApW0mu0lfJ'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
@@ -1231,6 +1239,9 @@ items:
       abilityType: sp
       actions:
         - _id: viyvdnyxrxige8js
+          ability:
+            critMult: 2
+            critRange: 20
           actionType: mwak
           activation:
             type: standard
@@ -1422,7 +1433,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.2t2IIlKruMUuVOoW'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -1454,6 +1465,8 @@ items:
         - _id: itHfD2oUI9RzRn6D
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
           actionType: msak
           activation:
             type: standard

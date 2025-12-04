@@ -8,6 +8,9 @@ system:
   abilityType: sp
   actions:
     - _id: ozJkCLqAkbGBRX9F
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard
@@ -25,6 +28,9 @@ system:
         value: living creature touched
       touch: true
     - _id: XMCjS8AMIGIGcnYH
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard
@@ -42,6 +48,9 @@ system:
         value: living creature touched
       touch: true
     - _id: fne8jvaue2e7ws7r
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

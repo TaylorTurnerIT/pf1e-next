@@ -8,6 +8,9 @@ name: Magic Missile
 system:
   actions:
     - _id: 9x7u6zogp4pmao3y
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

@@ -25,6 +25,8 @@ system:
     - _id: 4Rp55L1pbQ7cQ3A2
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak
@@ -51,6 +53,8 @@ system:
     - _id: wrIgu1Lyhz64OlSZ
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: attack

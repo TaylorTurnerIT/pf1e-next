@@ -10,6 +10,8 @@ system:
     - _id: q31XWPTImgTsfn9c
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: move
@@ -22,6 +24,8 @@ system:
     - _id: 0g16b7uwxl61npdi
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

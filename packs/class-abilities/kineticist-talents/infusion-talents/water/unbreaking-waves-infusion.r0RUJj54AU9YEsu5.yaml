@@ -19,6 +19,8 @@ system:
     - _id: NcZofxetK1gAsrI1
       ability:
         attack: con
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction
@@ -30,6 +32,8 @@ system:
     - _id: IY4SneFOwiaSmg0a
       ability:
         attack: con
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

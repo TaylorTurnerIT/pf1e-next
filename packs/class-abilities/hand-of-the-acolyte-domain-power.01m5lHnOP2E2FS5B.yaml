@@ -10,6 +10,8 @@ system:
     - _id: afnz5qdr435iv4to
       ability:
         attack: wis
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: standard

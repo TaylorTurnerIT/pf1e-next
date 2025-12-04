@@ -10,6 +10,8 @@ system:
     - _id: y8vet7095p4beufa
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

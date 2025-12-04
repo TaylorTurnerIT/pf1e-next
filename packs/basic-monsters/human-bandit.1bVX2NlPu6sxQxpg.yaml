@@ -393,7 +393,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.TFaG9YC4Vi260iWX'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.mkwz0g7RwRwWkFkN
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -401,6 +401,8 @@ items:
         - _id: mwxgnu5mxmfwrb35
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:
@@ -581,7 +583,7 @@ items:
   - _id: 0GX0zPSk3BC97U8z
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0GX0zPSk3BC97U8z'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -589,6 +591,8 @@ items:
         - _id: Z5eCtImweFP7keGL
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: mwak

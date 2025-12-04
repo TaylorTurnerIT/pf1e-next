@@ -8,6 +8,9 @@ system:
   abilityType: su
   actions:
     - _id: kz3kwgdpi1817po4
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

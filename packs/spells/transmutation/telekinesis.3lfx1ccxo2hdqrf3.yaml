@@ -31,6 +31,8 @@ system:
     - _id: pwZIYj5o1FdXjK4k
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard
@@ -48,6 +50,8 @@ system:
     - _id: DktfDMVBp4GR2hx0
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

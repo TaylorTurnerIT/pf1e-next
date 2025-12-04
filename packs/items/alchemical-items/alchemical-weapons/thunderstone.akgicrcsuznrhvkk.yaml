@@ -10,6 +10,8 @@ system:
     - _id: v182fnmjiq8tnvbm
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

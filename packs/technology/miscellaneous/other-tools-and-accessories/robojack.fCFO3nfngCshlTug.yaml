@@ -8,6 +8,9 @@ name: Robojack
 system:
   actions:
     - _id: fusgfmodp6e02j1q
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: move

@@ -10,6 +10,8 @@ system:
     - _id: 12chvt3ipiua6tbo
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: twak

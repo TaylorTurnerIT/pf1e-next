@@ -10,6 +10,8 @@ system:
     - _id: cc9ud7pjwjt1gh2l
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: mwak
       activation:

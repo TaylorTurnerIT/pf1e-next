@@ -11,6 +11,8 @@ system:
     - _id: Qh8QTBLdoMm4lFfL
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

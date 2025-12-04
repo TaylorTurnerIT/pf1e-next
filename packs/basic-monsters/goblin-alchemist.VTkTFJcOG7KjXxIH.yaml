@@ -328,7 +328,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.Oh68x3o9hNMkck2r'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.7gHiZBNHjwefbBLI
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/inventory/bomb.jpg
     name: Bomb
     system:
@@ -337,6 +337,8 @@ items:
         - _id: pf6f5msnqitrhl47
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
             damage: int
             damageMult: 1
           actionType: twak
@@ -812,7 +814,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kbwAV1MYHSS5cmv4'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -847,6 +849,8 @@ items:
         - _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:
@@ -909,7 +913,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.GKzjxDkFohsLvJbP'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -941,6 +945,8 @@ items:
         - _id: itHfD2oUI9RzRn6D
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
           actionType: msak
           activation:
             type: standard
@@ -1207,7 +1213,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.RtzGQsa7RgX5g216'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.qozwdcnkxulxsepe
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/potions/major-green.jpg
     name: Acid
     system:
@@ -1215,6 +1221,8 @@ items:
         - _id: g2rblzzkmv43el5f
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: twak
           activation:
             type: attack
@@ -1309,7 +1317,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.MBYfM21S8IyfXHbg'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -1317,6 +1325,8 @@ items:
         - _id: 0sbs7lavoyzvoeth
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: twak
           activation:
             type: attack
@@ -1646,7 +1656,7 @@ items:
   - _id: qhpEkipKw5ktio2n
     _key: '!actors.items!VTkTFJcOG7KjXxIH.qhpEkipKw5ktio2n'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1681,6 +1691,8 @@ items:
         - _id: Th9REp02iXkb2L1h
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: twak
           activation:

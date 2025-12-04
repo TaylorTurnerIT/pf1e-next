@@ -10,6 +10,8 @@ system:
     - _id: 9tesjpevzvg876ii
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

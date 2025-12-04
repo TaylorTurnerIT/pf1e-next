@@ -8,6 +8,9 @@ name: Molten Orb
 system:
   actions:
     - _id: vrzr6xgawj6irbjg
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: standard

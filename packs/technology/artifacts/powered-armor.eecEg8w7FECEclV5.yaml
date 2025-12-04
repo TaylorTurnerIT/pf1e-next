@@ -52,6 +52,8 @@ system:
     - _id: gBWIUHk3mblfgMRj
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: attack
@@ -78,6 +80,8 @@ system:
     - _id: NQwphPaB6wnjVnKs
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: immediate

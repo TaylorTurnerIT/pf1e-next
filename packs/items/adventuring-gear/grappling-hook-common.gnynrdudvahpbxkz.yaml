@@ -8,6 +8,9 @@ name: Grappling hook, common
 system:
   actions:
     - _id: Vl2OjpyOzAneEcmO
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

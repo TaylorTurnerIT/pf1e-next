@@ -26,6 +26,8 @@ system:
     - _id: SdIIBDlPJLfuPrnW
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: nonaction
@@ -50,6 +52,8 @@ system:
     - _id: 83KH56FqL4OchAZ5
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

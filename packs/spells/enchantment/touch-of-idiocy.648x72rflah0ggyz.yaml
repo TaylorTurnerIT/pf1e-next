@@ -10,6 +10,8 @@ system:
     - _id: w58z24nvetduh7q2
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

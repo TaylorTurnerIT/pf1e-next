@@ -10,6 +10,8 @@ system:
     - _id: YaMxwWX9ilYvaw9m
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: free
@@ -23,6 +25,8 @@ system:
     - _id: tIulzvCkdkPM8Kij
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: free

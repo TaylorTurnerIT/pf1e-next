@@ -10,6 +10,8 @@ system:
     - _id: F52sJA742uPV6JR2
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: int
         damageMult: 1
       actionType: twak
@@ -45,6 +47,8 @@ system:
     - _id: Ymbts8Z5JgMW09Dt
       ability:
         attack: int
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

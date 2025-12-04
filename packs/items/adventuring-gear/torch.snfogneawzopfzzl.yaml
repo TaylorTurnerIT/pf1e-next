@@ -18,6 +18,8 @@ system:
     - _id: KNOoanyFVJlRjrdg
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak

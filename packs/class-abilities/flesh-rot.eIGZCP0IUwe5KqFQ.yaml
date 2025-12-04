@@ -10,6 +10,8 @@ system:
     - _id: 4ghvfck8cmnmx8xg
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

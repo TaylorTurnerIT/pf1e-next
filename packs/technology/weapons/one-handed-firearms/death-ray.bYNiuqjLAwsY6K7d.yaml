@@ -10,6 +10,8 @@ system:
     - _id: kpcotfzpdkf77jjl
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: full

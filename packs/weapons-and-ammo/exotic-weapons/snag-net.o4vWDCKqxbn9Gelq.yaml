@@ -10,6 +10,8 @@ system:
     - _id: scw8j4hgqein18kr
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -29,6 +31,8 @@ system:
     - _id: 3vZULcSCAAF5HzIW
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: attack

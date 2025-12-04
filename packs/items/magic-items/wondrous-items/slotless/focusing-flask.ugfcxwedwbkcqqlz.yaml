@@ -8,6 +8,9 @@ name: Focusing Flask
 system:
   actions:
     - _id: WDtpOrhj30B9ismc
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

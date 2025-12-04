@@ -10,6 +10,8 @@ system:
     - _id: b8o4u6coahvvfhoa
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard
@@ -27,6 +29,8 @@ system:
     - _id: w3BVXcbk3mtd1G1v
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard
@@ -49,6 +53,8 @@ system:
     - _id: JSgDbMfjyqnnEP15
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: standard

@@ -11,6 +11,8 @@ system:
     - _id: hWsKlhvcEHEOhhTQ
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: free

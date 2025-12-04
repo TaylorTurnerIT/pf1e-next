@@ -10,6 +10,8 @@ system:
     - _id: lymo2e1zhbs5583n
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: attack

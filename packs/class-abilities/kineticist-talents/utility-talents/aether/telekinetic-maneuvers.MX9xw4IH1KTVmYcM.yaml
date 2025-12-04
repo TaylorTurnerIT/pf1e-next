@@ -11,6 +11,8 @@ system:
     - _id: tOW4TbtehuxtqGho
       ability:
         attack: con
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: standard
@@ -28,6 +30,8 @@ system:
     - _id: bXsz70TkwDWfqFB0
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: standard

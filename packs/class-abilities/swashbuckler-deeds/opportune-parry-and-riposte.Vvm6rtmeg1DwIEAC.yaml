@@ -11,6 +11,8 @@ system:
     - _id: 5qqfgorjLV4pcNws
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: nonaction

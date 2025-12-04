@@ -10,6 +10,8 @@ system:
     - _id: zij76efglsmeeqdy
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard

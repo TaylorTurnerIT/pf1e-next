@@ -31,6 +31,8 @@ system:
     - _id: XIEJ9Z3Xh1hk8RbZ
       ability:
         attack: cha
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard
@@ -46,6 +48,8 @@ system:
     - _id: wEh9DnYwDYEU8Dkk
       ability:
         attack: cha
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

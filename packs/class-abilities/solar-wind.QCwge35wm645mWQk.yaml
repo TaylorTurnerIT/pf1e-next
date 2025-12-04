@@ -10,6 +10,8 @@ system:
     - _id: 2h4uvokz8az5vqli
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: standard
@@ -33,6 +35,8 @@ system:
     - _id: F4sshD8S8zFvZuLy
       ability:
         attack: cha
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard

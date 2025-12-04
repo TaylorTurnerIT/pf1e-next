@@ -8,6 +8,9 @@ name: Bag of Tricks, Aquamarine
 system:
   actions:
     - _id: SoUuOwqER8z2t7Ju
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: standard

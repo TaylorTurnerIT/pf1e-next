@@ -8,6 +8,9 @@ system:
   abilityType: sp
   actions:
     - _id: giee9ut2pinugn5h
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

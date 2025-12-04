@@ -10,6 +10,8 @@ system:
     - _id: s8np9790ruy9ar0n
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard
@@ -44,6 +46,8 @@ system:
     - _id: QeGJmI6xNLlnk8pA
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard
@@ -73,6 +77,8 @@ system:
     - _id: 9kpql7KtuxQw2gFl
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard
@@ -102,6 +108,8 @@ system:
     - _id: QARmjwusK8SDfufl
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

@@ -11,6 +11,8 @@ system:
     - _id: 9F4HMCIHEPWWM4Df
       ability:
         attack: con
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: standard

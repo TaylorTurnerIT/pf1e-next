@@ -10,6 +10,8 @@ system:
     - _id: 4z61o2ool2te0ork
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak

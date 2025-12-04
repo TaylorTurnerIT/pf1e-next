@@ -8,6 +8,9 @@ name: Caltrops
 system:
   actions:
     - _id: fYunecqFrSBmcWnN
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: nonaction

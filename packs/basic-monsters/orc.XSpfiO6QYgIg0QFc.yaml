@@ -249,7 +249,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ezP3AJHOnQZZVOnw'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.KmbhZ4Z674Yk9yIh
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:
@@ -257,6 +257,8 @@ items:
         - _id: dfbbk80dpzhq1zsa
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: twak
@@ -279,6 +281,8 @@ items:
         - _id: oqVpFgwEIvU3gmBb
           ability:
             attack: _default
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: mwak
@@ -476,7 +480,7 @@ items:
   - _id: 5OKigWb4jEE3tpol
     _key: '!actors.items!XSpfiO6QYgIg0QFc.5OKigWb4jEE3tpol'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:
@@ -484,6 +488,8 @@ items:
         - _id: tGbFKF5aEReYKVY1
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: twak
@@ -506,6 +512,8 @@ items:
         - _id: ZIkzf8X65gIFyK6h
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: mwak

@@ -11,6 +11,8 @@ system:
     - _id: kYU4sxNAcXhFYyBS
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction
@@ -29,6 +31,8 @@ system:
     - _id: 44NFdENIifZUbNIE
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

@@ -10,6 +10,8 @@ system:
     - _id: l1kjk1vjh1clqqp9
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

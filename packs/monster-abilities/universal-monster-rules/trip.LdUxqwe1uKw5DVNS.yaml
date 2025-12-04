@@ -11,6 +11,8 @@ system:
     - _id: C2nGMdHfD2zy4x0z
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: free

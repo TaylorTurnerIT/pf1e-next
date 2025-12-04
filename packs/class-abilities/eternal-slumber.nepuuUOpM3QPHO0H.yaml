@@ -8,6 +8,9 @@ system:
   abilityType: su
   actions:
     - _id: w168r0gzpijkzgla
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

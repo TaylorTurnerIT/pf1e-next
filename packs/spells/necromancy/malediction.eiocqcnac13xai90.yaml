@@ -10,6 +10,8 @@ system:
     - _id: bve3wpv6r56um272
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

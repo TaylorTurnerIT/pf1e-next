@@ -10,6 +10,8 @@ system:
     - _id: Y1CjNXQuM5YsWl9u
       ability:
         attack: int
+        critMult: 2
+        critRange: 20
         damage: int
         damageMult: 1
       actionType: rwak

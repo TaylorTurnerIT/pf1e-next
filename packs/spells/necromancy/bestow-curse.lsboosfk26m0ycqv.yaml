@@ -10,6 +10,8 @@ system:
     - _id: jn3w2nsqkwxrgm3f
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

@@ -8,6 +8,9 @@ name: Grip of death
 system:
   actions:
     - _id: 29jtp3s2m3yzmkdt
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard

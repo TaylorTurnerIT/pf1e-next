@@ -29,6 +29,8 @@ system:
     - _id: oSOscxlS03yxxq2q
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -58,6 +60,8 @@ system:
     - _id: MMOOI9N4CI4US31p
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -92,6 +96,8 @@ system:
     - _id: B8qhMe7woc9KKG8s
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -122,6 +128,8 @@ system:
     - _id: maSVBmkyNyLGbmIU
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

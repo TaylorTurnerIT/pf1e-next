@@ -10,6 +10,8 @@ system:
     - _id: epkz0s26kaa5vs2r
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

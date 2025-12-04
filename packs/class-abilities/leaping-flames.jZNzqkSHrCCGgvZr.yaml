@@ -8,6 +8,9 @@ system:
   abilityType: su
   actions:
     - _id: nw0uxubi3t8o6v5o
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

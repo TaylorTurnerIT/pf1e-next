@@ -10,6 +10,8 @@ system:
     - _id: ex7tg178too139am
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak

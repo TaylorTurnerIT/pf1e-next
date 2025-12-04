@@ -7,6 +7,9 @@ name: Felling Smash
 system:
   actions:
     - _id: oHNuiB1hwYtC32J5
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: swift

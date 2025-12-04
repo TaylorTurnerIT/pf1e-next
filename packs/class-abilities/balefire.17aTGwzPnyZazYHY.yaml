@@ -8,6 +8,9 @@ system:
   abilityType: su
   actions:
     - _id: xtoy2f1cdbdrbwc6
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

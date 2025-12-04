@@ -8,6 +8,9 @@ name: Defoliate
 system:
   actions:
     - _id: GfuHIBmyTtm4iKWq
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

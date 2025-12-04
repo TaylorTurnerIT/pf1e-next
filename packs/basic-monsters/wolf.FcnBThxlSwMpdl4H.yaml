@@ -126,7 +126,7 @@ items:
     _key: '!actors.items!FcnBThxlSwMpdl4H.A0ShhYj2xD07tYla'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
     system:
@@ -134,6 +134,8 @@ items:
         - _id: jxtofrfc2lcw0osl
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: mwak
@@ -258,7 +260,7 @@ items:
     _key: '!actors.items!FcnBThxlSwMpdl4H.DElwe3hCfxaaRD8D'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.LdUxqwe1uKw5DVNS
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Trip
     system:
@@ -267,6 +269,8 @@ items:
         - _id: C2nGMdHfD2zy4x0z
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
           actionType: mcman
           activation:
             type: free

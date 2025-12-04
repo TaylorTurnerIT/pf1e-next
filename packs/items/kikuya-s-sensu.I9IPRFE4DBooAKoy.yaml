@@ -55,6 +55,9 @@ system:
           per: day
           value: 1
     - _id: v23ngIpdJv1cLWrx
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: mcman
       activation:
         type: nonaction

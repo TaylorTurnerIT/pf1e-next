@@ -10,6 +10,8 @@ system:
     - _id: 515h803zjzpt85xo
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard
@@ -33,6 +35,8 @@ system:
     - _id: LjaVfmdq9t0P86xf
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: full

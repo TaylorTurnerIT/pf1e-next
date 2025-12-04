@@ -9,6 +9,8 @@ system:
     - _id: 6XyXDplbKhpIAD7s
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: int
         damageMult: 1
       actionType: twak

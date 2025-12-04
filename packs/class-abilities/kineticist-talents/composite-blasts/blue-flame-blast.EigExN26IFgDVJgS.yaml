@@ -11,6 +11,8 @@ system:
     - _id: S63Nrcp8FORtlOMX
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: con
         damageMult: 0.5
       actionType: rsak

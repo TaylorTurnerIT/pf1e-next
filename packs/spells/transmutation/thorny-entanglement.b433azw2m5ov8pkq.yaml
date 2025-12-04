@@ -31,6 +31,8 @@ system:
     - _id: yujzN7LapUkjdsGm
       ability:
         attack: _key
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: nonaction

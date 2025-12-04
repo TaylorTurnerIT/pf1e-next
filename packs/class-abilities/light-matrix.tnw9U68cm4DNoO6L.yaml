@@ -27,6 +27,8 @@ system:
     - _id: NoAwaWGqMgjrZ3dN
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: move

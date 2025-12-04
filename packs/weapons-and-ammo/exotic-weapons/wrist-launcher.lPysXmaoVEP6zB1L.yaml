@@ -10,6 +10,8 @@ system:
     - _id: w79vsh70gc8g3qxx
       ability:
         attack: _default
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: attack

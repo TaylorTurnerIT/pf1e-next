@@ -590,7 +590,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.qlaKj2pkgkuJ6ZoM'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.n11lJHH3cBKXdRdj
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/skills/arrow_02.jpg
     name: Hand of the Apprentice
     system:
@@ -599,6 +599,8 @@ items:
         - _id: bjriyvow1255ohsw
           ability:
             attack: int
+            critMult: 2
+            critRange: 20
             damage: str
             damageMult: 1
           actionType: twak
@@ -1360,7 +1362,7 @@ items:
   - _id: vOZixy0HFU8tg0cI
     _key: '!actors.items!oD0nCSr4SCXk09r1.vOZixy0HFU8tg0cI'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Scorching Ray
     system:
@@ -1368,6 +1370,8 @@ items:
         - _id: 2mclfucp1e038m2n
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: rsak
           activation:
             type: standard
@@ -1650,7 +1654,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.QyOFvHeeQIIi0G5z'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.q4ixxjb4v281g2xv
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/spells/beam-red-2.jpg
     name: Scorching Ray
     system:
@@ -1658,6 +1662,8 @@ items:
         - _id: 2mclfucp1e038m2n
           ability:
             attack: dex
+            critMult: 2
+            critRange: 20
           actionType: rsak
           activation:
             type: standard
@@ -1723,14 +1729,15 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.snNUEeTUFybc0a80'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.49yc9dpr4kvgki2s
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/spells/fire-arrows-sky-1.jpg
     name: Magic Missile
     system:
       actions:
         - _id: 9x7u6zogp4pmao3y
           ability:
-            critRange: null
+            critMult: 2
+            critRange: 20
           actionType: rsak
           activation:
             type: standard
@@ -1864,7 +1871,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.CoaI7PGuJFeX27pu'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.33pe0bge7b7aq3io
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: icons/magic/lightning/claws-unarmed-strike-teal.webp
     name: Shocking Grasp
     system:
@@ -1872,6 +1879,8 @@ items:
         - _id: leo1kqmkzelocqq4
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
           actionType: msak
           activation:
             type: standard

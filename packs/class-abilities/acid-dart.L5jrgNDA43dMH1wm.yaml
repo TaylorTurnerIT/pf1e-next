@@ -10,6 +10,8 @@ system:
     - _id: bmgmaycmdm4c4irk
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

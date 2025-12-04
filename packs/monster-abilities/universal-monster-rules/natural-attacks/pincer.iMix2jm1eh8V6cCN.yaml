@@ -10,6 +10,8 @@ system:
     - _id: lyysy62a9hqkvo9c
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak

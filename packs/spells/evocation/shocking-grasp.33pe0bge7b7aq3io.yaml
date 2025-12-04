@@ -10,6 +10,8 @@ system:
     - _id: leo1kqmkzelocqq4
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

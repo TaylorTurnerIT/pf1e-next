@@ -8,6 +8,9 @@ name: Contagious Flame
 system:
   actions:
     - _id: mqsfv9er7rpkf85n
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

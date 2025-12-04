@@ -11,6 +11,8 @@ system:
     - _id: 42deGUiAzphZSBas
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: con
         damageMult: 1
       actionType: rsak
@@ -41,6 +43,8 @@ system:
     - _id: R0hPNmWnElAjk9XK
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
         damage: con
         damageMult: 1
       actionType: rsak

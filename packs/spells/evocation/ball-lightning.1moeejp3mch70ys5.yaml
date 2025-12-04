@@ -8,6 +8,9 @@ name: Ball Lightning
 system:
   actions:
     - _id: 12v1htor6kwyzvb7
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rsak
       activation:
         type: standard

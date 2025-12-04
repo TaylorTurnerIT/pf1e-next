@@ -10,6 +10,8 @@ system:
     - _id: 3095UJm4OX6a93PA
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack

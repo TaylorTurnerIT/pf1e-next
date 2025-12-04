@@ -9,6 +9,8 @@ system:
     - _id: 1XoNs8HGxM3vlAEk
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: mcman
       activation:

@@ -8,6 +8,9 @@ name: Hydraulic Push
 system:
   actions:
     - _id: 7bnreba5fcoe6n3t
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: rcman
       activation:
         type: standard

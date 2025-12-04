@@ -10,6 +10,8 @@ system:
     - _id: jpv2wdmuo5ic1y5d
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: mwak
       activation:
         type: standard

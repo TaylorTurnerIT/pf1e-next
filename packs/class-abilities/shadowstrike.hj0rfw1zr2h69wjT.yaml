@@ -8,6 +8,9 @@ system:
   abilityType: sp
   actions:
     - _id: wz0wldvzmqplu976
+      ability:
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

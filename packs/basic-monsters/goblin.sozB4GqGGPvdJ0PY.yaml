@@ -213,7 +213,7 @@ items:
     _key: '!actors.items!sozB4GqGGPvdJ0PY.3qntOPa41iNl7h0w'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
-      coreVersion: '13.346'
+      coreVersion: '13.351'
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Light Wooden Shield
     system:
@@ -221,6 +221,8 @@ items:
         - _id: ssnk6JSRh4Vo04Z9
           ability:
             attack: str
+            critMult: 2
+            critRange: 20
             damage: str
           actionType: mwak
           activation:

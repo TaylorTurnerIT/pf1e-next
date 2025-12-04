@@ -10,6 +10,8 @@ system:
     - _id: k0cho4hgenwelfnk
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
       actionType: msak
       activation:
         type: standard

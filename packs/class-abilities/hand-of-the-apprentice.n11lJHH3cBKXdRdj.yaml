@@ -10,6 +10,8 @@ system:
     - _id: bjriyvow1255ohsw
       ability:
         attack: int
+        critMult: 2
+        critRange: 20
       actionType: rwak
       activation:
         type: standard
