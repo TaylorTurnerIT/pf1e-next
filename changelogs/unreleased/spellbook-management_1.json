@@ -1,0 +1,5 @@
+{
+  "message": "Hardcoded spellbook selection on actors replaced with manager interface with unbound quantity of books.",
+  "type": "Changelog",
+  "issue": ""
+}

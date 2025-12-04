@@ -198,6 +198,8 @@
     "CreateItem": "Create Item",
     "EditItem": "Edit Item",
     "EditAction": "Edit Action",
+    "Rename": "Rename",
+    "RenameWhat": "Rename {name}",
     "Delete": "Delete",
     "Duplicate": "Duplicate",
     "DuplicateItem": "Duplicate Item",
@@ -1762,7 +1764,8 @@
       "NoDefenseCard": "Failed to display defense card. Actor does not support it?",
       "NoSave": "Failed to roll saving throw. Actor does not support it?",
       "ItemNoOwner": "This item has no owner",
-      "SpellbookExists": "Spellbook already exists",
+      "SpellbookExists": "Spellbook \"{book}\" already exists",
+      "InvalidIdentifier": "Identifier \"{id}\" is not valid.",
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
       "InvalidContentLinkDrop": "Could not create content link from drop data.",
@@ -2646,7 +2649,6 @@
     "AbilityScoreLinks": "Ability Score Links",
     "KeyAbility": "Key Ability",
     "KeyAbilityRef": "Key Ability ({ability})",
-    "BaseSetup": "Base Setup",
     "UtilityFunctions": "Utility Functions",
     "SavingThrow": "Saving Throw",
     "SavingThrowPlural": "Saving Throws",
@@ -3513,6 +3515,14 @@
       "GetNumber": {
         "Title": "Input number",
         "Confirm": "Confirm"
+      },
+      "SpellbookManager": {
+        "Title": "Spellbook Manager",
+        "SpellCount": "{count} spell(s)",
+        "DeleteBook": "Delete Book: {name}",
+        "DeleteConfirm": "Are you sure you want to delete this spellbook?",
+        "DeleteSideEffects": "This will also delete {count} spell(s).",
+        "NoSpellbooks": "No spellbooks."
       },
       "PointBuy": {
         "Title": "Point Buy Calculator",

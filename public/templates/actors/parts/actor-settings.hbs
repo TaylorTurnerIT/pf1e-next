@@ -1,29 +1,17 @@
-<div class="base-setup">
-  <h2>{{localize "PF1.BaseSetup"}}</h2>
+<div class="utility-functions">
+  <h2>{{localize "PF1.UtilityFunctions"}}</h2>
 
-  {{!-- Spellbooks --}}
-  <div class="flexcol spellbook-usage">
-    <h3>{{localize "PF1.SpellbookUsage"}}</h3>
+  {{! Manage Spellbooks }}
+  <button type="button" class="spellbook-manager" data-action="manageSpellbooks">
+    <i class="fa-solid fa-book fa-fw" inert></i>
+    {{localize "PF1.Application.SpellbookManager.Title"}}
+  </button>
 
-    <div class="flexrow">
-      {{#each spellbookData}}
-      <label class="checkbox">
-        <input type="checkbox" {{checked inUse}} name="system.spells.{{@key}}.inUse">
-        {{label}}
-      </label>
-      {{/each}}
-    </div>
-  </div>
-
-  {{! Misc Setup Utilities }}
-  <div class="flexcol">
-    <h3>{{localize "PF1.UtilityFunctions"}}</h3>
-
-    <button type="button" class="pointbuy-calculator" data-action="pointBuy">
-      <i class="fa-solid fa-calculator fa-fw" inert></i>
-      {{localize "PF1.Application.PointBuy.Title"}}
-    </button>
-  </div>
+  {{! Point Buy Calculator }}
+  <button type="button" class="pointbuy-calculator" data-action="pointBuy">
+    <i class="fa-solid fa-calculator fa-fw" inert></i>
+    {{localize "PF1.Application.PointBuy.Title"}}
+  </button>
 </div>
 
 {{> "systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs"}}

@@ -110,6 +110,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   // Append spell targets
   const allowSpells = isValidChangeTarget(pf1.config.buffTargetCategories.spell, { actor, item }).valid;
 
+  // BUG: This is no longer valid
   const books = actor?.system.spells ?? {
     primary: { label: game.i18n.localize("PF1.SpellBookPrimary") },
     secondary: { label: game.i18n.localize("PF1.SpellBookSecondary") },

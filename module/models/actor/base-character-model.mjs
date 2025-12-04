@@ -165,14 +165,7 @@ export class BaseCharacterModel extends BaseActorModel {
         }),
       }),
       spells: new fields.TypedObjectField(new fields.EmbeddedDataField(SpellbookModel), {
-        initial: () => {
-          return {
-            primary: {},
-            secondary: {},
-            tertiary: {},
-            spelllike: {},
-          };
-        },
+        initial: undefined,
         required: false,
         validateKey: (key) => {
           if (!/^[a-z][a-z0-9]+$/i.test(key)) {

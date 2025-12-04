@@ -769,7 +769,7 @@ export class ActorPF extends ActorBasePF {
 
     if (book && book.inUse) {
       // Reuse old book
-      return void ui.notifications.warn(game.i18n.localize("PF1.Error.SpellbookExists"));
+      return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { boook: bookId } });
     }
 
     // Clone to avoid mutation of source data

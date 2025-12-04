@@ -1,0 +1,37 @@
+<section>
+  <ul class="spellbook-list">
+  {{#each books}}
+    <li data-book-id="{{id}}" class="spellbook">
+      <div class="spellbook-header">
+        <h4 class="label">{{label}}</h4>
+      </div>
+      <div class="spellbook-details">
+        <code class="identifier">{{id}}</code>
+        <span class="spell-count">
+          {{localize "PF1.Application.SpellbookManager.SpellCount" count=spells}}
+        </span>
+      </div>
+
+      <div class="controls">
+        <a data-action="renameBook" data-book-id="{{id}}" data-tooltip="PF1.Rename">
+          <i class="fa-solid fa-signature" inert></i>
+        </a>
+        <a data-action="deleteBook" data-book-id="{{id}}" data-tooltip="PF1.Delete">
+          <i class="fa-solid fa-trash fa-fw" inert></i>
+        </a>
+      </div>
+    </li>
+  {{else}}
+    <p class="hint">{{localize "PF1.Application.SpellbookManager.NoSpellbooks"}}</p>
+  {{/each}}
+  </ul>
+
+  <hr>
+
+  <footer>
+    <a data-action="createBook">
+      <i class="fa-solid fa-plus fa-fw" inert></i>
+      {{localize "PF1.CreateSpellbook"}}
+    </a>
+  </footer>
+</section>

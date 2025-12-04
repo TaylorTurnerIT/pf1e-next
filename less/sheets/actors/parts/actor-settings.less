@@ -14,17 +14,16 @@
       flex: 0;
     }
 
-    .base-setup {
-      display: grid;
-      grid-template-columns: 5fr 2fr;
-      gap: 0.3em;
+    .utility-functions {
+      display: flex;
+      flex-flow: row wrap;
 
       h2 {
-        grid-column: 1 / -1;
+        flex: 1 100%;
       }
 
-      .flexcol {
-        gap: 0.3em;
+      button {
+        flex: 1;
       }
     }
 

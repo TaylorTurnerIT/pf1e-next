@@ -368,17 +368,17 @@ export class SpellModel extends ActionItemModel {
     // Linked spellbook
     if (this.spellbook?.length) {
       /** @type {pf1.models.actor.components.SpellbookModel} */
-      const book = this.parent.actor?.system.spells?.[this.spellbook];
+      const book = this.getSpellbook();
       if (book) {
         this.spellbook = book;
         this.spellPoints.enabled = book.spellPoints.useSystem;
-      }
 
-      // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
-      if (this.level === 0 && this.spellbook.unlimitedCantrips) {
-        this.uses.cost = 0;
-        if (this.preparation.max > 1) this.preparation.max = 1;
-        if (this.preparation.value > 1) this.preparation.value = 1;
+        // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
+        if (this.level === 0 && this.spellbook.unlimitedCantrips) {
+          this.uses.cost = 0;
+          if (this.preparation.max > 1) this.preparation.max = 1;
+          if (this.preparation.value > 1) this.preparation.value = 1;
+        }
       }
     } else {
       this.spellPoints.enabled = false;
@@ -499,16 +499,25 @@ export class SpellModel extends ActionItemModel {
    * - Accounts for offset
    * - Returns null if not linked to a valid spellbook.
    *
-   * @type {number|null}
+   * @type {number | null}
    */
   get casterLevel() {
-    const spellbook = this.spellbook;
+    const spellbook = this.getSpellbook();
     if (!spellbook) return null;
 
     return spellbook.cl.total + (this.clOffset || 0);
   }
 
   // FUNCTIONS
+
+  /**
+   * Retrieve associated spellbook
+   *
+   * @returns {pf1.models.actor.components.SpellbookModel | void} - Spellbook
+   */
+  getSpellbook() {
+    return this.parent.actor?.system.spells?.[this._source.spellbook];
+  }
 
   /**
    * Number of remaining uses, or max.

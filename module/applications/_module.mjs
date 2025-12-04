@@ -30,6 +30,7 @@ export { Widget_ItemPicker } from "./item-picker.mjs";
 export { GridPicker } from "./grid-picker.mjs";
 export { LevelUpForm } from "./level-up.mjs";
 export { PointBuyCalculator } from "./point-buy-calculator.mjs";
+export * from "./spellbook-manager.mjs";
 export { ScriptEditor } from "./script-editor.mjs";
 export { SensesSelector } from "./senses-selector.mjs";
 export { SkillEditor } from "./skill-editor.mjs";

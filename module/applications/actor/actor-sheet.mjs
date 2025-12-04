@@ -247,6 +247,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Tools
     rest: this._onRest,
     pointBuy: this._onPointBuyCalculator,
+    manageSpellbooks: this._onManageSpellbooks,
     journal: this._onOpenJournal,
     browse: this._onCompendiumBrowser,
   };
@@ -3608,6 +3609,19 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.PointBuyCalculator);
     app ??= new pf1.applications.PointBuyCalculator({ document: this.actor });
     app.render({ force: true, focus: true });
+  }
+
+  /**
+   * @private
+   * @this {ActorSheetPF}
+   * @param {Event} event
+   * @param {HTMLElement} target
+   */
+  static _onManageSpellbooks(event, target) {
+    event.preventDefault();
+
+    const app = new pf1.applications.SpellbookManager({ document: this.actor });
+    app.render(true);
   }
 
   /**
