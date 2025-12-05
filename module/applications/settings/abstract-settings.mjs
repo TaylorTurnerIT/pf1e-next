@@ -82,27 +82,19 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   async _preparePartContext(partId, context) {
     switch (partId) {
       case "form":
-        {
-          Object.assign(context, {
-            settings: this.settings,
-            fields: this.settings.schema.fields,
-            model: this.options.model,
-            config: pf1.config,
-            const: pf1.const,
-          });
-        }
+        Object.assign(context, {
+          settings: this.settings,
+          fields: this.settings.schema.fields,
+          model: this.options.model,
+          config: pf1.config,
+          const: pf1.const,
+        });
         break;
-
       case "footer":
-        {
-          context.buttons = [
-            { type: "button", label: "SETTINGS.Reset", icon: "fa-solid fa-arrows-rotate", action: "resetForm" },
-            { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-floppy-disk" },
-          ];
-        }
-        break;
-
-      default:
+        context.buttons = [
+          { type: "button", label: "SETTINGS.Reset", icon: "fa-solid fa-arrows-rotate", action: "resetForm" },
+          { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-floppy-disk" },
+        ];
         break;
     }
 

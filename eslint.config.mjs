@@ -126,6 +126,7 @@ export default [
       // Style
       "prefer-const": ["error", { destructuring: "all" }],
       "dot-notation": "error",
+      "no-lone-blocks": "error",
 
       "linebreak-style": "off", // Moved to stylistic
       "newline-per-chained-call": "off", // Moved to stylistic
