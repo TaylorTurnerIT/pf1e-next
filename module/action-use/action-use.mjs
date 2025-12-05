@@ -109,6 +109,15 @@ export class ActionUse {
   }
 
   /**
+   * Roll Data
+   *
+   * @type {object}
+   */
+  get rollData() {
+    return this.shared.rollData;
+  }
+
+  /**
    * @returns {Promise<number>} - 0 when successful, otherwise one of the ERR_REQUIREMENT constants.
    */
   checkRequirements() {
@@ -117,7 +126,7 @@ export class ActionUse {
       return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
     }
 
-    const actor = this.item.actor;
+    const actor = this.actor;
     if (actor && !actor.isOwner) {
       ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
       return ERR_REQUIREMENT.NO_ACTOR_PERM;
@@ -155,7 +164,7 @@ export class ActionUse {
    * @returns {Promise<object>} The roll data object for this attack.
    */
   getRollData() {
-    const rollData = this.shared.action.getRollData({ cache: false });
+    const rollData = this.action.getRollData({ cache: false });
 
     const d20 = this.shared.dice;
     // TODO: Move this standard roll obfuscation to dialog handling
@@ -188,9 +197,9 @@ export class ActionUse {
   alterRollData(formData = {}) {
     // TODO: use this.shared.formData instead of the function param
 
-    const rollData = this.shared.rollData;
+    const rollData = this.rollData;
 
-    const useOptions = this.shared.useOptions;
+    const { useOptions } = this.shared;
     formData["power-attack"] ??= useOptions.powerAttack;
     formData["primary-attack"] ??= useOptions.primaryAttack;
     formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
@@ -291,7 +300,7 @@ export class ActionUse {
       let powerAttackBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
 
       // Get multiplier
-      const paMult = this.shared.action.getPowerAttackMult({ rollData });
+      const paMult = this.action.getPowerAttackMult({ rollData });
 
       // Apply multiplier
       powerAttackBonus = Math.floor(powerAttackBonus * paMult);
@@ -318,16 +327,15 @@ export class ActionUse {
     // Conditionals
     const { conditionals } = foundry.utils.expandObject(formData);
 
+    this.shared.conditionals = [];
     if (conditionals) {
-      this.shared.conditionals = [];
       for (const [condId, enabled] of Object.entries(conditionals)) {
         if (enabled) this.shared.conditionals.push(condId);
       }
     }
     // Conditional defaults for fast-forwarding
-    if (!this.shared.conditionals) {
-      this.shared.conditionals = [];
-      for (const con of this.shared.action.conditionals) {
+    else {
+      for (const con of this.action.conditionals) {
         if (con.default) {
           this.shared.conditionals.push(con.id);
         }
@@ -359,7 +367,7 @@ export class ActionUse {
    * @returns {AttackData[]} The generated default attacks.
    */
   generateAttacks(forceFullAttack = false) {
-    const rollData = this.shared.rollData;
+    const rollData = this.rollData;
     const action = this.action;
 
     // Use either natural fullAttack state, or force generation of all attacks via override
@@ -400,7 +408,7 @@ export class ActionUse {
   async autoSelectAmmo() {
     if (!this.action.hasAttack) return;
 
-    const ammoType = this.shared.action.ammo.type;
+    const ammoType = this.action.ammo.type;
     if (!ammoType) return;
 
     const ammoCost = this.action.ammo.cost;
@@ -427,7 +435,7 @@ export class ActionUse {
     const ammoCost = this.action.ammo.cost;
     const availableAmmo = actor.itemTypes.ammo.filter((item) => this._filterAmmo(item, ammoCost));
 
-    const defaultAmmo = this.action.item.defaultAmmo;
+    const defaultAmmo = this.item.defaultAmmo;
 
     return availableAmmo.map((ammo) => ({
       id: ammo.id,
@@ -467,7 +475,7 @@ export class ActionUse {
     if (!this.action.hasAttack) return;
     if (!this.action.ammo.type) return;
 
-    const actor = this.item.actor;
+    const actor = this.actor;
 
     const ammoUsage = {};
     for (const atk of this.shared.attacks) {
@@ -487,7 +495,7 @@ export class ActionUse {
     if (!foundry.utils.isEmpty(ammoUsage)) {
       const itemUpdates = [];
       for (const [ammoId, usage] of Object.entries(ammoUsage)) {
-        const quantity = this.item.actor.items.get(ammoId)?.system.quantity;
+        const quantity = this.actor.items.get(ammoId)?.system.quantity;
         const obj = {
           _id: ammoId,
           "system.quantity": quantity - usage,
@@ -496,7 +504,7 @@ export class ActionUse {
         itemUpdates.push(obj);
       }
 
-      return this.item.actor.updateEmbeddedDocuments("Item", itemUpdates);
+      return this.actor.updateEmbeddedDocuments("Item", itemUpdates);
     }
   }
 
@@ -524,10 +532,12 @@ export class ActionUse {
   async handleConditionals() {
     if (!this.shared.conditionals?.length) return;
 
+    const rollData = this.rollData;
+
     const rollDataConds = {};
 
     for (const condId of this.shared.conditionals) {
-      const conditional = this.shared.action.conditionals.get(condId);
+      const conditional = this.action.conditionals.get(condId);
 
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
@@ -539,7 +549,7 @@ export class ActionUse {
 
         // Adds a formula's result to rollData to allow referencing it.
         // Due to being its own roll, this will only correctly work for static formulae.
-        const conditionalRoll = await RollPF.safeRoll(modifier.formula, this.shared.rollData, undefined, undefined, {
+        const conditionalRoll = await RollPF.safeRoll(modifier.formula, rollData, undefined, undefined, {
           allowInteractive: false,
         });
         if (conditionalRoll.err) {
@@ -583,13 +593,13 @@ export class ActionUse {
             break;
           // Add formula to the size property
           case "size":
-            this.shared.rollData.size += conditionalRoll.total;
-            if (this.shared.rollData.item) {
-              this.shared.rollData.item.size += conditionalRoll.total;
+            rollData.size += conditionalRoll.total;
+            if (rollData.item) {
+              rollData.item.size += conditionalRoll.total;
             }
             break;
           case "critMult":
-            this.shared.rollData.critMultBonus += conditionalRoll.total;
+            rollData.critMultBonus += conditionalRoll.total;
             break;
           default:
             console.warn("Invalid conditional target:", modifier.target);
@@ -599,23 +609,23 @@ export class ActionUse {
     }
 
     // Expand data into rollData to enable referencing in formulae
-    this.shared.rollData.conditionals = rollDataConds;
+    rollData.conditionals = rollDataConds;
 
     // Add specific pre-rolled rollData entries
     for (const target of ["cl", "dc", "charges"]) {
       const cond = this.shared.conditionalPartsCommon[target];
       if (!cond) continue;
       const formula = cond.join(" + ");
-      const roll = await RollPF.safeRoll(formula, this.shared.rollData, [target, formula]);
+      const roll = await RollPF.safeRoll(formula, rollData, [target, formula]);
       switch (target) {
         case "cl":
-          this.shared.rollData.cl += roll.total;
+          rollData.cl += roll.total;
           break;
         case "dc":
-          this.shared.rollData.dcBonus += roll.total;
+          rollData.dcBonus += roll.total;
           break;
         case "charges":
-          this.shared.rollData.chargeCostBonus += roll.total;
+          rollData.chargeCostBonus += roll.total;
           break;
       }
     }
@@ -627,7 +637,7 @@ export class ActionUse {
    * @returns {Promise<number> | number} 0 if successful, otherwise one of the ERR_REQUIREMENT constants.
    */
   checkAttackRequirements() {
-    let cost = this.shared.rollData.chargeCost;
+    let cost = this.rollData.chargeCost;
 
     const isSpell = this.item.type === "spell";
 
@@ -659,9 +669,9 @@ export class ActionUse {
    */
   async generateChatAttacks() {
     // Normal attack(s)
-    if (this.shared.action.hasAttack) await this.addAttacks();
+    if (this.action.hasAttack) await this.addAttacks();
     // Damage only
-    else if (this.shared.action.hasDamage) await this.addDamage();
+    else if (this.action.hasDamage) await this.addDamage();
     // for effect notes only
     else await this.addEmptyAttack();
 
@@ -685,8 +695,8 @@ export class ActionUse {
     }
 
     // Add save info
-    this.shared.save = this.shared.action.save.type;
-    this.shared.saveDC = this.shared.action.getDC(this.shared.rollData);
+    this.shared.save = this.action.save.type;
+    this.shared.saveDC = this.action.getDC(this.rollData);
   }
 
   /**
@@ -734,7 +744,7 @@ export class ActionUse {
    * Adds ChatAttack entries to an attack's shared context.
    */
   async addAttacks() {
-    const rollData = this.shared.rollData;
+    const rollData = this.rollData;
 
     const attackCountOffset = this.shared.skipAttacks ?? 0;
 
@@ -747,7 +757,7 @@ export class ActionUse {
       rollData.attackCount = a + attackCountOffset;
 
       // Create attack object
-      const attack = new ChatAttack(this.shared.action, {
+      const attack = new ChatAttack(this.action, {
         label: atk.label,
         rollData,
         targets: game.user.targets,
@@ -763,7 +773,7 @@ export class ActionUse {
       }
 
       // Add damage
-      if (this.shared.action.hasDamage) {
+      if (this.action.hasDamage) {
         const extraParts = foundry.utils.deepClone(this.shared.damageBonus);
         const nonCritParts = [];
         const critParts = [];
@@ -771,7 +781,7 @@ export class ActionUse {
         // Add power attack bonus
         if (rollData.powerAttackBonus > 0) {
           // Get label
-          const label = pf1.config.rangedActionTypes.has(this.shared.action.actionType)
+          const label = pf1.config.rangedActionTypes.has(this.action.actionType)
             ? game.i18n.localize("PF1.DeadlyAim")
             : game.i18n.localize("PF1.PowerAttack");
 
@@ -817,8 +827,8 @@ export class ActionUse {
       "damage.normal": this.shared.conditionalPartsCommon["damage.allDamage.normal"] ?? [],
     };
 
-    const attack = new ChatAttack(this.shared.action, {
-      rollData: this.shared.rollData,
+    const attack = new ChatAttack(this.action, {
+      rollData: this.rollData,
       primaryAttack: this.shared.primaryAttack,
       actionUse: this,
     });
@@ -886,7 +896,7 @@ export class ActionUse {
   }
 
   async addEmptyAttack() {
-    const attack = new ChatAttack(this.shared.action, {
+    const attack = new ChatAttack(this.action, {
       rollData: this.shared.rollData,
       primaryAttack: this.shared.primaryAttack,
       actionUse: this,
@@ -961,7 +971,7 @@ export class ActionUse {
       return false;
     }
 
-    const actorSheet = this.item.actor?.sheet;
+    const actorSheet = this.actor?.sheet;
     const sheetRendered = actorSheet?._element != null;
     if (sheetRendered) actorSheet.minimize();
 
@@ -1028,10 +1038,10 @@ export class ActionUse {
    * @returns {Promise<MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
    */
   async promptMeasureTemplate() {
-    const mt = this.shared.action.measureTemplate;
+    const mt = this.action.measureTemplate;
 
     // Determine size
-    let dist = RollPF.safeRollSync(mt.size, this.shared.rollData).total;
+    let dist = RollPF.safeRollSync(mt.size, this.rollData).total;
     // Apply system of units conversion
     dist = pf1.utils.convertDistance(dist)[0];
 
@@ -1053,13 +1063,13 @@ export class ActionUse {
       flags: {
         pf1: {
           origin: {
-            uuid: this.shared.action.uuid,
+            uuid: this.action.uuid,
           },
         },
       },
     };
 
-    const template = pf1.canvas.AbilityTemplate.fromData(templateData, { action: this.shared.action });
+    const template = pf1.canvas.AbilityTemplate.fromData(templateData, { action: this.action });
     return await template.drawPreview(this.shared.event).catch(() => null);
   }
 
@@ -1137,10 +1147,10 @@ export class ActionUse {
   async getMessageData() {
     if (this.shared.chatAttacks.length === 0) return;
 
-    const rollData = this.shared.rollData;
+    const { rollData, templateData } = this.shared;
 
     // Create chat template data
-    foundry.utils.mergeObject(this.shared.templateData, {
+    foundry.utils.mergeObject(templateData, {
       name: this.item.name,
       header: {
         image: this.action.img || this.item.img,
@@ -1149,32 +1159,32 @@ export class ActionUse {
       rollMode: this.shared.rollMode,
     });
 
-    this.shared.templateData.attacks = this.shared.chatAttacks.map((o) => o.finalize());
+    templateData.attacks = this.shared.chatAttacks.map((o) => o.finalize());
 
-    const actor = this.item.actor,
+    const actor = this.actor,
       token = this.token ?? actor?.token;
 
     // Set chat data
-    this.shared.chatData = {
+    const chatData = (this.shared.chatData = {
       type: "action",
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode: this.shared.rollMode,
-    };
+    });
 
     // Set attack sound
-    if (this.shared.action.soundEffect) this.shared.chatData.sound = this.shared.action.soundEffect;
+    if (this.action.soundEffect) chatData.sound = this.action.soundEffect;
     // Set dice sound if neither attack sound nor Dice so Nice are available
     else if (!game.settings.get("pf1", "integration").diceSoNice || !game.dice3d?.isEnabled())
-      this.shared.chatData.sound = CONFIG.sounds.dice;
+      chatData.sound = CONFIG.sounds.dice;
 
     // Get extra text
-    const extraText = await this.enrichNotes(this.shared.templateData.footnotes, "PF1.Footnotes", "footnotes");
+    const extraText = await this.enrichNotes(templateData.footnotes, "PF1.Footnotes", "footnotes");
 
     // Enrich effect notes
     await this.enrichEffectNotes();
 
     const itemChatData = await this.item.getChatData({
-      actionId: this.shared.action.id,
+      actionId: this.action.id,
       chatcard: true,
       rollData: this.shared.rollData,
     });
@@ -1247,10 +1257,10 @@ export class ActionUse {
 
     // Parse template data
     const identified = Boolean(this.shared.rollData.item?.identified ?? true);
-    const name = identified ? `${this.item.name} (${this.shared.action.name})` : this.item.getName(true);
-    Object.assign(this.shared.templateData, {
+    const name = identified ? `${this.item.name} (${this.action.name})` : this.item.getName(true);
+    Object.assign(templateData, {
       tokenUuid: token?.uuid,
-      actionId: this.shared.action?.id,
+      actionId: this.action?.id,
       extraText,
       identified,
       name,
@@ -1265,7 +1275,7 @@ export class ActionUse {
       actor,
       token,
       scene: canvas.scene?.id,
-      hasSave: this.shared.action.hasSave,
+      hasSave: this.action.hasSave,
       rollData: this.shared.rollData,
       save: {
         dc: this.shared.saveDC,
@@ -1281,34 +1291,32 @@ export class ActionUse {
     });
 
     // Add range info
-    {
-      const maxRange = this.shared.action.getRange({ type: "max", rollData: this.shared.rollData });
-      if (maxRange > 0) {
-        const single = this.shared.action.getRange({ type: "single", rollData: this.shared.rollData });
-        const minRange = this.shared.action.getRange({ type: "min", rollData });
-        // Record ranges in grid cells
-        // TODO: Record this in the system data instead
-        this.shared.templateData.range = {
-          single: pf1.utils.getStandardDistance(single)[0],
-          max: pf1.utils.getStandardDistance(maxRange)[0],
-          min: pf1.utils.getStandardDistance(minRange)[0],
-          increments: this.action.range.maxIncrements,
-          units: this.action.range.units,
-        };
+    const maxRange = this.action.getRange({ type: "max", rollData });
+    if (maxRange > 0) {
+      const single = this.action.getRange({ type: "single", rollData });
+      const minRange = this.action.getRange({ type: "min", rollData });
+      // Record ranges in grid cells
+      // TODO: Record this in the system data instead
+      templateData.range = {
+        single: pf1.utils.getStandardDistance(single)[0],
+        max: pf1.utils.getStandardDistance(maxRange)[0],
+        min: pf1.utils.getStandardDistance(minRange)[0],
+        increments: this.action.range.maxIncrements,
+        units: this.action.range.units,
+      };
 
-        const units = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+      const units = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
 
-        const rangeUnits = this.shared.action.range.units;
-        if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
-          this.shared.templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
-          this.shared.templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: maxRange, units })})`;
-          this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", {
-            distance: this.shared.templateData.rangeLabel,
-            units: "", // HACK
-          });
-        } else {
-          this.shared.templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: maxRange, units });
-        }
+      const rangeUnits = this.action.range.units;
+      if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
+        templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
+        templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: maxRange, units })})`;
+        templateData.rangeLabel = game.i18n.format("PF1.RangeNote", {
+          distance: templateData.rangeLabel,
+          units: "", // HACK
+        });
+      } else {
+        templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: maxRange, units });
       }
     }
 
@@ -1320,16 +1328,16 @@ export class ActionUse {
         const spellbook = this.item.system.spellbook;
         if (spellbook && spellbook.arcaneSpellFailure) {
           const roll = await RollPF.safeRoll("1d100");
-          this.shared.templateData.spellFailureRate = actor.spellFailure;
-          this.shared.templateData.spellFailure = roll.total;
-          this.shared.templateData.spellFailureRoll = roll;
-          this.shared.templateData.spellFailureSuccess = roll.total > actor.spellFailure;
+          templateData.spellFailureRate = actor.spellFailure;
+          templateData.spellFailure = roll.total;
+          templateData.spellFailureRoll = roll;
+          templateData.spellFailureSuccess = roll.total > actor.spellFailure;
         }
       }
       // Caster Level Check
-      this.shared.templateData.casterLevelCheck = this.shared.casterLevelCheck;
+      templateData.casterLevelCheck = this.shared.casterLevelCheck;
       // Concentration check
-      this.shared.templateData.concentrationCheck = this.shared.concentrationCheck;
+      templateData.concentrationCheck = this.shared.concentrationCheck;
     }
 
     // Generate metadata
@@ -1337,7 +1345,7 @@ export class ActionUse {
 
     // Get target info
     if (!game.settings.get("pf1", "disableAttackCardTargets")) {
-      this.shared.templateData.targets = this.shared.targets.map((t) => ({
+      templateData.targets = this.shared.targets.map((t) => ({
         img: t.document.texture.src,
         actor: t.actor,
         token: t.document,
@@ -1345,15 +1353,19 @@ export class ActionUse {
       }));
     }
 
+    // TODO: Do not store these things in the message itself.
     if (!identified) {
       metadata.item.identified = identified;
       metadata.item.name = this.item._source.name || this.item.name;
       metadata.item.description = itemChatData.identifiedDescription;
-      metadata.action.name = this.shared.action.name;
+      metadata.action.name = this.action.name;
       metadata.action.description = itemChatData.actionDescription;
     }
-    this.shared.chatData.system = metadata;
-    this.shared.chatData["flags.core.canPopout"] = true;
+
+    chatData.system = metadata;
+
+    // Allow chat message pop-out
+    foundry.utils.setProperty(chatData, "flags.core.canPopout", true);
   }
 
   /**
@@ -1471,7 +1483,7 @@ export class ActionUse {
 
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {
-      const cond = this.shared.action.conditionals.get(condId);
+      const cond = this.action.conditionals.get(condId);
       properties.push(cond.name || game.i18n.localize("PF1.Undefined"));
     }
 
@@ -1556,7 +1568,7 @@ export class ActionUse {
       if (chatAttack.ammo?.id) {
         attackRolls.ammo = {
           id: chatAttack.ammo.id,
-          quantity: this.shared.action.ammo.cost,
+          quantity: this.action.ammo.cost,
           misfire: chatAttack.ammo.misfire ?? false,
         };
       }
@@ -1611,10 +1623,12 @@ export class ActionUse {
       this.shared.templateData
     );
 
-    this.shared.chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
+    const { chatData } = this.shared;
+
+    chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // TODO: Enrich only on render
-    const metadata = this.shared.chatData.system;
+    const metadata = chatData.system;
     if (metadata.item?.description) {
       metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
     }
@@ -1623,10 +1637,10 @@ export class ActionUse {
     }
 
     // Apply roll mode
-    this.shared.chatData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(this.shared.chatData, this.shared.chatData.rollMode);
+    chatData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(chatData, chatData.rollMode);
 
-    const result = await ChatMessage.implementation.create(this.shared.chatData);
+    const result = await ChatMessage.implementation.create(chatData);
 
     this.shared.message = result;
 
@@ -1697,7 +1711,7 @@ export class ActionUse {
     const rollData = this.shared.rollData;
 
     // Determine charge cost
-    const baseCostRoll = await this.shared.action.getChargeCost({ rollData });
+    const baseCostRoll = await this.action.getChargeCost({ rollData });
     const baseCost = baseCostRoll?.total || 0;
 
     // Bonus cost, e.g. from a conditional modifier
@@ -1722,6 +1736,10 @@ export class ActionUse {
   async process({ skipDialog = false } = {}) {
     const shared = this.shared;
 
+    const action = this.action,
+      item = this.item,
+      rollData = this.rollData;
+
     // Check requirements for item
     let reqErr = await this.checkRequirements();
     if (reqErr > 0) return { err: pf1.actionUse.ERR_REQUIREMENT, code: reqErr };
@@ -1731,10 +1749,7 @@ export class ActionUse {
     // Get new roll data
     this.getRollData();
 
-    shared.templateCount = RollPF.safeRollSync(
-      this.shared.action.measureTemplate.count || "1",
-      this.shared.rollData
-    ).total;
+    shared.templateCount = RollPF.safeRollSync(action.measureTemplate.count || "1", this.rollData).total;
 
     // let modules modify the ActionUse before attacks are rolled
     Hooks.callAll("pf1CreateActionUse", this);
@@ -1765,7 +1780,7 @@ export class ActionUse {
     await this.alterRollData(this.formData);
 
     // Filter out attacks without ammo usage (out of ammo)
-    if (shared.action.ammo.type && shared.action.ammo?.cost > 0) {
+    if (action.ammo.type && action.ammo?.cost > 0) {
       shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.AmmoDepleted"));
@@ -1794,9 +1809,9 @@ export class ActionUse {
     await this.prepareChargeCost();
 
     // Filter out attacks without charge usage (out of charges)
-    if (shared.rollData.chargeCost != 0 && this.shared.action.uses?.perAttack) {
-      const cost = shared.rollData.chargeCost;
-      const charges = shared.item.charges;
+    if (rollData.chargeCost != 0 && this.shared.action.uses?.perAttack) {
+      const cost = rollData.chargeCost;
+      const charges = item.charges;
 
       for (const [index, atk] of shared.attacks.entries()) {
         if (charges >= (index + 1) * cost) atk.chargeCost = cost;
@@ -1834,7 +1849,7 @@ export class ActionUse {
     if (Hooks.call("pf1PreActionUse", this) === false) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
-        this.shared.templates.map((m) => m.id)
+        shared.templates.map((m) => m.id)
       );
       console.debug('PF1 | Action "%s (%s)" cancelled in pre-action use hook.', this.item.name, this.action.name);
       return;
@@ -1845,7 +1860,7 @@ export class ActionUse {
     if (shared.scriptData?.reject) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
-        this.shared.templates.map((m) => m.id)
+        shared.templates.map((m) => m.id)
       );
       console.debug('PF1 | Action "%s (%s)" cancelled by script call.', this.item.name, this.action.name);
       return;
@@ -1859,17 +1874,17 @@ export class ActionUse {
     const ammoCost = this.action.ammo.cost;
     if (ammoCost != 0) premessage_promises.push(this.subtractAmmo(ammoCost));
 
-    let totalCost = shared.rollData?.chargeCost;
+    let totalCost = rollData.chargeCost;
     if (this.action.uses.perAttack) {
-      totalCost = this.shared.attacks.reduce((total, atk) => total + atk.chargeCost, 0);
+      totalCost = shared.attacks.reduce((total, atk) => total + atk.chargeCost, 0);
     }
     if (totalCost != 0) {
       shared.totalChargeCost = totalCost;
       premessage_promises.push(this.item.addCharges(-totalCost));
     }
 
-    if (shared.action.isSelfCharged)
-      premessage_promises.push(shared.action.update({ "uses.self.value": shared.action.uses.self.value - 1 }));
+    if (action.isSelfCharged)
+      premessage_promises.push(action.update({ "uses.self.value": action.uses.self.value - 1 }));
 
     await Promise.all(premessage_promises);
 
