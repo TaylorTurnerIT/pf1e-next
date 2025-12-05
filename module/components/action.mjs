@@ -414,7 +414,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {string}
    */
   get uuid() {
-    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
+    return this.item.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
   /**
@@ -707,9 +707,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {ItemPF|undefined}
    */
   get item() {
-    const parent = this.parent;
-    if (parent instanceof Item) return parent;
-    else return parent?.parent; // Parent of TypeDataModel
+    return this.parent;
   }
 
   /**
@@ -718,7 +716,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @type {ActorPF|undefined}
    */
   get actor() {
-    return this.parent?.actor;
+    return this.item?.actor;
   }
 
   /**
@@ -1302,7 +1300,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   async delete() {
     /** @type {Array<object>} - Array of raw action data */
-    const actions = this.system.toObject().actions;
+    const actions = this.item.system.toObject().actions ?? [];
     actions.findSplice((a) => a._id == this.id);
 
     // Preemptively close applications
@@ -1361,7 +1359,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const newData = new ItemAction(this.toObject());
     newData.updateSource(diff);
 
-    const updates = this.item.actions.map((a) => a.toObject());
+    const updates = this.item.system.toObject().actions;
     updates.findSplice((a) => a._id === this.id, newData.toObject()); // Replace old data
 
     await this.item.update({ "system.actions": updates }, context);
