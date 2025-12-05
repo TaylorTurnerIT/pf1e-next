@@ -131,7 +131,13 @@
   </div>
 </div>
 {{/if}}
+{{else}}
+<input type="hidden" name="ammo.type" value="">
 {{/if}}
+
+{{#unless usesAmmo}}
+<input type="hidden" name="ammo.cost" value="0" data-dtype="Number">
+{{/unless}}
 
 <h3 class="form-header">{{localize "PF1.Notes"}}</h3>
 {{!-- Effect Notes --}}

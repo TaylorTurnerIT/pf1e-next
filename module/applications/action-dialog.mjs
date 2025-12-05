@@ -903,7 +903,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     /// Set or clear selected ammo
-    atk.ammo = this.actionUse.getAmmo().find((o) => o.id === ammoId) ?? null;
+    const availableAmmo = this.actionUse.getAmmo();
+    atk.ammo = availableAmmo.find((o) => o.id === ammoId) ?? null;
     if (!atk.ammo) return;
 
     // Add to ammo usage tracker

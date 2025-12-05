@@ -370,13 +370,18 @@ export class ActionUse {
       .getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false })
       .map((atk) => new ActionUseAttack(atk.label, atk.bonus));
 
+    // Reset ammo
+    for (const atk of allAttacks) {
+      atk.ammo = null;
+    }
+
     // Set default ammo usage
     const ammoType = this.action.ammo.type;
-    if (ammoType) {
+    if (ammoType && action.hasAttack) {
       const ammoId = this.item.system.ammo?.default;
-      const ammos = this.getAmmo();
-      if (ammoId && ammos.length) {
-        const ammo = ammos.find((a) => a.id === ammoId);
+      const availableAmmo = this.getAmmo();
+      const ammo = availableAmmo.find((a) => a.id === ammoId);
+      if (ammo) {
         const quantity = ammo?.quantity || 0;
         const ammoCost = action.ammo.cost;
         const abundant = ammo?.abundant || false;
@@ -393,6 +398,8 @@ export class ActionUse {
   }
 
   async autoSelectAmmo() {
+    if (!this.action.hasAttack) return;
+
     const ammoType = this.shared.action.ammo.type;
     if (!ammoType) return;
 
@@ -457,7 +464,8 @@ export class ActionUse {
    * @returns {Promise} - Promise that resolves once ammo update is complete.
    */
   async subtractAmmo(value = 1) {
-    if (!this.shared.action.ammo.type) return;
+    if (!this.action.hasAttack) return;
+    if (!this.action.ammo.type) return;
 
     const actor = this.item.actor;
 
@@ -499,10 +507,14 @@ export class ActionUse {
     const actor = this.actor;
     const ammoCost = this.action.ammo.cost;
     if (ammoCost <= 0) return;
+    if (!this.action.hasAttack) return;
+
     for (const atk of this.shared.attacks) {
       const ammoId = atk.ammo?.id;
       if (!ammoId) continue;
       const chatAtk = atk.chatAttack;
+      if (!chatAtk) continue;
+
       const ammo = actor.items.get(ammoId)?.system.quantity || 0;
       chatAtk.ammo.remaining = ammo;
       chatAtk.ammo.quantity = ammoCost;
@@ -660,7 +672,11 @@ export class ActionUse {
       if (!attack.hasAmmo) continue;
       /** @type {ChatAttack} */
       const atk = attack.chatAttack;
-      if (atk) atk.setAmmo(attack.ammo.id);
+      if (!atk) continue;
+
+      // Set ammo
+      atk.setAmmo(attack.ammo.id);
+
       // Mark misfire
       if (atk.ammo) {
         const d20 = atk.attack?.d20?.total;

@@ -230,7 +230,7 @@ export class ItemActionSheet extends FormApplication {
       context.isNaturalAttack = item.system.subType === "natural";
     }
 
-    context.canUseAmmo = context.isNaturalAttack !== true;
+    context.canUseAmmo = context.isNaturalAttack !== true && action.hasAttack;
     context.usesAmmo = !!action.ammo.type;
     context.inheritedAmmoType = item?.system.ammo?.type;
 
