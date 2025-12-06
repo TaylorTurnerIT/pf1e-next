@@ -104,7 +104,7 @@ export class AbilityAction extends SubAction {
  *
  * @see {@link Registry}
  * @see {@link SubAction}
- * @augments {Registry<SubAction>}
+ * @extends {Registry<SubAction>}
  * @type {Registry<SubAction>}
  */
 export class AbilityChecks extends Registry {
@@ -187,7 +187,7 @@ export class CombatManeuver extends SubAction {
  *
  * @see {@link Registry}
  * @see {@link SubAction}
- * @augments {Registry<SubAction>}
+ * @extends {Registry<SubAction>}
  * @type {Registry<SubAction>}
  */
 export class CombatManeuvers extends Registry {
@@ -1161,7 +1161,7 @@ export class ConcentrationAction extends SubAction {
  *
  * @see {@link Registry}
  * @see {@link SubAction}
- * @augments {Registry<SubAction>}
+ * @extends {Registry<SubAction>}
  * @type {Registry<SubAction>}
  */
 export class Concentration extends Registry {

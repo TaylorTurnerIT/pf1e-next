@@ -1,6 +1,7 @@
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "content-source-editor", "standard-form"],
@@ -26,6 +27,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/content-source-editor.hbs",
@@ -35,6 +37,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
   tabGroups = { source: "source-0" };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     const label = game.i18n.format("PF1.ContentSource.Title", { name: this.document.name });
     const actor = this.document.actor;
@@ -42,7 +48,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     return label;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _renderFrame(options) {
     const frame = await super._renderFrame(options);
 
@@ -52,13 +61,16 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     return frame;
   }
 
-  /** @override */
-  _prepareContext(options) {
+  /**
+   * @override
+   * @hidden
+   */
+  async _prepareContext(options) {
     return {}; // No super call to avoid normal tab handling
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @returns {object}
    */
@@ -166,6 +178,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * Copy of ActorSheetV2 to enabled drag & drop
    *
    * @override
+   * @hidden
    */
   async _onRender(context, options) {
     await super._onRender(context, options);
@@ -293,7 +306,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   static INVALID_CSS = "fa-solid fa-square-xmark invalid";
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {string} selector
    * @returns {boolean}
@@ -304,7 +317,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {string} selector
    * @returns {boolean}
@@ -315,7 +328,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {DragEvent} event
    */
@@ -341,7 +354,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {DragEvent} event
    */

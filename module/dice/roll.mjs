@@ -116,6 +116,7 @@ export class RollPF extends Roll {
 
   /**
    * @override
+   * @hidden
    *
    * Synced with Foundry v12.331
    */

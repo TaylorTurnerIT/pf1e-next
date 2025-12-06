@@ -10,6 +10,7 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
   /**
    * Define default rendering options for the NPC sheet
    *
+   * @hidden
    * @returns {object}
    */
   static get defaultOptions() {
@@ -34,7 +35,8 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
   /* -------------------------------------------- */
 
   /**
-   * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
+   * @hidden
+   * @override
    */
   async getData() {
     const context = await super.getData();

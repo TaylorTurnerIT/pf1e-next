@@ -24,7 +24,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     this.constructor._calculateHours(config, config.hours === undefined);
   }
 
-  /** @override */
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -49,7 +49,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     },
   };
 
-  /** @type {override} */
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/party-rest.hbs",
@@ -167,8 +167,11 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     if (!config.duo && duo) config.watches = "solo";
   }
 
-  /** @override */
-  _prepareContext() {
+  /**
+   * @hidden
+   * @override
+   */
+  _prepareContext(_options) {
     const config = this.restConfig;
 
     return {
@@ -185,7 +188,10 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     };
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender() {
     this.#controller?.abort();
     this.#controller = new AbortController();
@@ -198,6 +204,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * DragEvent drop handler
    *
+   * @hidden
+   * @override
    * @param {DragEvent} event - Drag event
    * @throws {Error} - On invalid drop data
    */
@@ -340,7 +348,10 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     if (event.pf1NoRender !== true) this.render({ parts: ["form"] });
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

@@ -14,6 +14,7 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
     return this.#resolvers.promise;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "dialog",
     id: "pf1-interaction-blocker",
@@ -26,6 +27,7 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
     },
   };
 
+  /** @hidden */
   static PARTS = {
     header: {
       template: "systems/pf1/templates/widgets/interaction-blocker-header.hbs",
@@ -80,12 +82,19 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
     return this.#state;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onFirstRender(options) {
     super._onFirstRender(options);
     this.element.showModal();
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 
@@ -131,7 +140,10 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
     this.refresh();
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

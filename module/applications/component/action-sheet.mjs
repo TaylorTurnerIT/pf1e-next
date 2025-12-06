@@ -11,6 +11,7 @@ export class ItemActionSheet extends FormApplication {
     return this.#controllers.content?.signal;
   }
 
+  /** @hidden */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -70,10 +71,18 @@ export class ItemActionSheet extends FormApplication {
     editMaterial: this._onMaterialSelector,
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return `${this.item.name}: ${this.action.name}`;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   get id() {
     return `action-sheet-${this.action.uuid.replaceAll(".", "-")}`;
   }
@@ -118,6 +127,10 @@ export class ItemActionSheet extends FormApplication {
     return this;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async getData() {
     const action = this.action;
     const item = this.item;
@@ -381,6 +394,7 @@ export class ItemActionSheet extends FormApplication {
 
   /**
    * @override
+   * @hidden
    * @param {JQuery<HTMLElement>} jq
    */
   activateListeners(jq) {
@@ -419,7 +433,7 @@ export class ItemActionSheet extends FormApplication {
   /**
    * Handle action button clicks
    *
-   * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Action element
    * @returns {boolean} - true if handler was found, false otherwise.
@@ -474,6 +488,10 @@ export class ItemActionSheet extends FormApplication {
     app.render({ force: true, focus: true });
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onDragStart(event) {
     const elem = event.currentTarget;
 
@@ -492,6 +510,7 @@ export class ItemActionSheet extends FormApplication {
    * Foundry defaults to isGM check.
    *
    * @override
+   * @hidden
    */
   _canDragStart(selector) {
     return this.isEditable;
@@ -501,11 +520,16 @@ export class ItemActionSheet extends FormApplication {
    * Foundry defaults to isGM check.
    *
    * @override
+   * @hidden
    */
   _canDragDrop(selector) {
     return this.isEditable;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _onDrop(event) {
     event.preventDefault();
     event.stopPropagation();
@@ -870,6 +894,10 @@ export class ItemActionSheet extends FormApplication {
     fp.browse();
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _updateObject(event, formData) {
     const oldData = this.action.toObject(true, false);
 
@@ -931,6 +959,10 @@ export class ItemActionSheet extends FormApplication {
     return this.action.update(formData);
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   async close(options = {}) {
     delete this.action.apps[this.appId];
 
@@ -954,7 +986,7 @@ export class ItemActionSheet extends FormApplication {
    * @param {jQuery<HTMLElement>} jq
    * Synced with Foundry v12.331
    */
-  _createDocumentIdLink(jq) {
+  #createDocumentIdLink(jq) {
     if (!this.object.id) return;
 
     /** @type {HTMLElement} */
@@ -995,18 +1027,23 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * Used to call {@link _createDocumentIdLink}
+   * Used to call {@link #createDocumentIdLink}
    *
    * @override
+   * @hidden
    */
   async _renderOuter() {
     const html = await super._renderOuter();
 
-    this._createDocumentIdLink(html);
+    this.#createDocumentIdLink(html);
 
     return html;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _render(force, options = {}) {
     pf1.applications.utils.saveEditState(this, options);
 

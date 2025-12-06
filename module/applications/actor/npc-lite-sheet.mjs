@@ -1,7 +1,10 @@
 import { ActorSheetPFNPC } from "./npc-sheet.mjs";
 
 export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -20,6 +23,10 @@ export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
     return "systems/pf1/templates/actors/npc-sheet-lite.hbs";
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async getData() {
     const context = await super.getData();
     context.hasHD = false;

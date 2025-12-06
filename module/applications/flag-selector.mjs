@@ -6,6 +6,7 @@ import { TraitSelector } from "@app/trait-selector.mjs";
  * @deprecated
  */
 export class FlagSelector extends TraitSelector {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     form: {
       handler: this._updateDocument,
@@ -27,6 +28,10 @@ export class FlagSelector extends TraitSelector {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 

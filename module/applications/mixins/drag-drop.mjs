@@ -5,6 +5,7 @@
  */
 export function DragDropApplicationMixin(BaseApplication) {
   return class DragDropApplication extends BaseApplication {
+    /** @hidden */
     static DEFAULT_OPTIONS = {
       dragDrop: [],
     };
@@ -40,9 +41,10 @@ export function DragDropApplicationMixin(BaseApplication) {
      * Actions performed after any render of the Application.
      * Post-render steps are not awaited by the render process.
      *
+     * @hidden
+     * @override
      * @param {ApplicationRenderContext} context      Prepared context data
      * @param {RenderOptions} options                 Provided render options
-     * @protected
      */
     _onRender(context, options) {
       super._onRender(context, options);
@@ -55,9 +57,10 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Define whether a user is able to begin a dragstart workflow for a given drag selector
      *
+     * @hidden
+     * @override
      * @param {string} selector       The candidate HTML selector for dragging
      * @returns {boolean}             Can the current user drag this selector?
-     * @protected
      */
     _canDragStart(selector) {
       return true;
@@ -68,9 +71,10 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector
      *
+     * @hidden
+     * @override
      * @param {string} selector       The candidate HTML selector for the drop target
      * @returns {boolean}             Can the current user drop on this selector?
-     * @protected
      */
     _canDragDrop(selector) {
       return true;
@@ -81,8 +85,8 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur at the beginning of a drag start workflow.
      *
-     * @param {DragEvent} event       The originating DragEvent
      * @protected
+     * @param {DragEvent} event       The originating DragEvent
      */
     _onDragStart(event) {}
 
@@ -91,8 +95,8 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur when a dragged element is over a drop target.
      *
-     * @param {DragEvent} event       The originating DragEvent
      * @protected
+     * @param {DragEvent} event       The originating DragEvent
      */
     _onDragOver(event) {}
 
@@ -101,8 +105,8 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur when a dragged element is dropped on a target.
      *
-     * @param {DragEvent} event       The originating DragEvent
      * @protected
+     * @param {DragEvent} event       The originating DragEvent
      */
     async _onDrop(event) {}
   };

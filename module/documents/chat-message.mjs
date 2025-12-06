@@ -1,13 +1,16 @@
 /**
  * Chat Message document extension
+ *
+ * Extends `CONFIG.ChatMessage.documentClass`
  */
-export class ChatMessagePF extends ChatMessage {
+export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
   /**
    * Replaces all roll data object in a given object with {@link Roll} instances
    *
+   * @private
+   * @hidden
    * @param {object} maybeRollObject - The object to replace roll data objects with {@link Roll} instances
    * @returns {object} The object with all roll data objects replaced with {@link Roll} instances
-   * @private
    */
   static _initRollObject(maybeRollObject) {
     // If object is an array, map to roll objects
@@ -90,7 +93,10 @@ export class ChatMessagePF extends ChatMessage {
     return targetIds.map((uuid) => fromUuidSync(uuid)?.object).filter((t) => !!t);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   prepareBaseData() {
     super.prepareBaseData();
 
@@ -101,6 +107,7 @@ export class ChatMessagePF extends ChatMessage {
    * Soft assign chat card title if not present
    *
    * @internal
+   * @hidden
    */
   _setTitle() {
     if (this.title) return;
@@ -129,7 +136,10 @@ export class ChatMessagePF extends ChatMessage {
     }
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   prepareDerivedData() {
     super.prepareDerivedData();
 
@@ -145,8 +155,10 @@ export class ChatMessagePF extends ChatMessage {
   /**
    * Render card content
    *
-   * @bug Happens too late for hooks
+   * BUG: Happens too late for hooks
+   *
    * @override
+   * @hidden
    * @param {object} options - Render options
    * @returns {HTMLElement}
    * Synced with v13.339
@@ -196,7 +208,10 @@ export class ChatMessagePF extends ChatMessage {
     return data;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
 

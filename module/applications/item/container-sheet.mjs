@@ -23,6 +23,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     this._tabs[0].active = "contents"; // Actual override
   }
 
+  /** @hidden */
   static get defaultOptions() {
     const defaultOptions = super.defaultOptions;
     return foundry.utils.mergeObject(defaultOptions, {
@@ -72,17 +73,20 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /* -------------------------------------------- */
 
-  /** @override */
-  async close(options) {
+  /**
+   * @override
+   * @hidden
+   */
+  async close(...args) {
     this.#searchFilter?.unbind();
     this.#searchFilter = null;
 
-    return super.close(options);
+    return super.close(...args);
   }
 
   /**
-   * Prepare item sheet data
-   * Start with the base item data and extending with additional properties for rendering.
+   * @hidden
+   * @override
    */
   async getData() {
     const context = await super.getData();
@@ -246,6 +250,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     context.inventory = inventory;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _renderInner(...args) {
     const html = await super._renderInner(...args);
 
@@ -264,6 +272,10 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     return html;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   activateListeners(html) {
     super.activateListeners(html);
 
@@ -560,6 +572,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /**
    * @override
+   * @hidden
    * @param {DragEvent} event
    */
   _onDrop(event) {
@@ -588,6 +601,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /**
    * @internal
+   * @hidden
    * @param {DragEvent} event
    * @param {object} data
    * @returns {void}
@@ -607,6 +621,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
   /**
    * @internal
+   * @hidden
    * @param {DragEvent} event
    * @param {object} data
    */

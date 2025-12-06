@@ -601,6 +601,7 @@ export class D20RollPF extends RollPF {
    * Render a Roll instance to HTML
    *
    * @override
+   * @hidden
    * @param {object} [options={}] - Options which affect how the Roll is rendered
    * @param {string} [options.flavor] - Flavor text to include
    * @param {string} [options.template] - A custom HTML template path

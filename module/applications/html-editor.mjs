@@ -17,7 +17,7 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
    */
   #resolved = false;
 
-  /** @override */
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "html-editor-{id}",
@@ -38,7 +38,10 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
     },
   };
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -47,7 +50,10 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
     return options;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canRender(options) {
     if (this.#resolved) return false;
 
@@ -57,8 +63,11 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
     }
   }
 
-  /** @override */
-  _prepareContext() {
+  /**
+   * @override
+   * @hidden
+   */
+  async _prepareContext(options) {
     return {
       content: foundry.utils.getProperty(this.document.toObject(), this.options.path),
       path: this.options.path,
@@ -66,7 +75,10 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
     };
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _renderHTML(context, _options) {
     return new foundry.data.fields.HTMLField().toInput({
       value: context.content,
@@ -75,19 +87,28 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
     });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _replaceHTML(result, content, _options) {
     content.replaceChildren(result);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _processSubmitData(event, form, submitData) {
     const value = foundry.utils.getProperty(submitData, this.options.path);
     this.#resolved = true;
     this.#resolvers.resolve(value);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onClose(options) {
     super._onClose(options);
     this.#resolved = true;

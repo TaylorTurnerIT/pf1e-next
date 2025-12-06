@@ -721,6 +721,7 @@ export class ActorBasePF extends Actor {
    *
    * @todo Add separate listener for buffs
    * @override
+   * @hidden
    * @param {string} statusId - Status/condition ID
    * @param {object} [options] - Additional options
    * @param {boolean} [options.active] - Force active state

@@ -1,4 +1,5 @@
 export class SkillEditor extends DocumentSheet {
+  /** @hidden */
   static _warnedAppV1 = true; // We know
 
   _callbacks = [];
@@ -10,6 +11,7 @@ export class SkillEditor extends DocumentSheet {
     this.subSkillId = subSkillId;
   }
 
+  /** @hidden */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -25,6 +27,10 @@ export class SkillEditor extends DocumentSheet {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return `${game.i18n.localize("PF1.EditSkill")}: ${this.skillName} – ${this.actor.name}`;
   }
@@ -61,6 +67,10 @@ export class SkillEditor extends DocumentSheet {
     return this.isSubSkill ? this.subSkillId : this.skillId;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async getData() {
     const context = Object.create(null);
 
@@ -101,6 +111,12 @@ export class SkillEditor extends DocumentSheet {
     this._callbacks.push(fn);
   }
 
+  /**
+   * @override
+   * @hidden
+   * @param event
+   * @param formData
+   */
   async _updateObject(event, formData) {
     event.preventDefault();
 
@@ -166,6 +182,10 @@ export class SkillEditor extends DocumentSheet {
     return this.actor.update(updateData);
   }
 
+  /**
+   * @hidden
+   * @param {...any} args
+   */
   async close(...args) {
     await super.close(...args);
 
@@ -174,12 +194,17 @@ export class SkillEditor extends DocumentSheet {
 
   /**
    * @override
+   * @hidden
    */
   _canDragDrop() {
     // Allow non-GM to drop links as appropriate.
     return this.isEditable;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _onDrop(event) {
     // Retrieve the dropped Journal Entry Page
     const data = CONFIG.ux.TextEditor.getDragEventData(event);
@@ -190,6 +215,11 @@ export class SkillEditor extends DocumentSheet {
     this._updateObject(event, this._getSubmitData({ "skill.journal": document.uuid }));
   }
 
+  /**
+   * @hidden
+   * @override
+   * @param html
+   */
   activateListeners(html) {
     super.activateListeners(html);
 

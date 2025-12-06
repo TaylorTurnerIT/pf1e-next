@@ -36,8 +36,11 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure experience related settings.
+ *
+ * @extends {AbstractSettingsApplication<ExperienceConfigModel>}
  */
 export class ExperienceConfig extends AbstractSettingsApplication {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "experienceConfig",
     phraseKey: "PF1.Application.Settings.Experience",
@@ -47,6 +50,7 @@ export class ExperienceConfig extends AbstractSettingsApplication {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/experience.hbs",
@@ -60,7 +64,7 @@ export class ExperienceConfig extends AbstractSettingsApplication {
 
   /**
    * @override
-   * @protected
+   * @hidden
    * @param {string} partId
    * @param {ApplicationRenderContext} context
    */

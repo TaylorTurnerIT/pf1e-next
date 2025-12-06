@@ -25,6 +25,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    */
   abilities;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -47,6 +48,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/point-buy-calculator.hbs",
@@ -76,8 +78,8 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   }
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     const usedPoints = this.spentPoints;
@@ -123,6 +125,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * Configure the title of the point buy calculator window to include the actors name.
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {

@@ -14,6 +14,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /** @type {AbortController} */
   #controller;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "action-dialog-{id}",
@@ -38,6 +39,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     },
   };
 
+  /** @hidden */
   static PARTS = {
     main: {
       template: "systems/pf1/templates/apps/action-dialog.hbs",
@@ -68,7 +70,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this._initialize();
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -77,6 +82,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return options;
   }
 
+  /** @hidden */
   get title() {
     const action = this.action,
       item = action.item,
@@ -125,7 +131,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * Initialize data to
+   * Initialize data
+   *
+   * @hidden
+   * @internal
    */
   _initialize() {
     const action = this.action;
@@ -298,8 +307,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return 1;
   }
 
-  /** @override */
-  _prepareContext(_options) {
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(_options) {
     const action = this.action,
       item = action.item;
 
@@ -365,8 +377,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return context;
   }
 
-  /** @override */
-  _preparePartContext(partId, context, options) {
+  /**
+   * @hidden
+   * @override
+   */
+  async _preparePartContext(partId, context, options) {
     switch (partId) {
       case "main":
         this._prepareMainContext(context, options);
@@ -379,12 +394,24 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return super._preparePartContext(partId, context, options);
   }
 
+  /**
+   * @internal
+   * @hidden
+   * @param context
+   * @param options
+   */
   _prepareMainContext(context, options) {
     context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
   }
 
   static DEFAULT_FULL_ATTACK = true;
 
+  /**
+   * @internal
+   * @hidden
+   * @param {*} context
+   * @param {*} options
+   */
   _prepareFooterContext(context, options) {
     const defaultFull = this.constructor.DEFAULT_FULL_ATTACK ?? true;
 
@@ -414,7 +441,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -494,6 +524,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   /**
    * @override
+   * @hidden
    * @param {object} formConfig
    * @param {PointerEvent} event
    */
@@ -932,7 +963,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.close();
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

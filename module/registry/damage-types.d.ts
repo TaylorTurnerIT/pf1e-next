@@ -1,3 +1,5 @@
+import { RegistryEntry } from "./base-registry.mjs";
+
 export {};
 
 declare module "./damage-types.mjs" {

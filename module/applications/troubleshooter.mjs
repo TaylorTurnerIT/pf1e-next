@@ -1,6 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     id: "pf1-troubleshooter",
     tag: "form",
@@ -20,6 +21,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/troubleshooter.hbs",
@@ -38,8 +40,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     return {
@@ -119,7 +121,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * The event handler for changes to form input elements
    *
-   * @internal
+   * @hidden
    * @override
    * @param {ApplicationFormConfiguration} formConfig - The configuration of the form being changed
    * @param {Event} event - The triggering event
@@ -141,7 +143,10 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   #hooks = [];
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -171,6 +176,10 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

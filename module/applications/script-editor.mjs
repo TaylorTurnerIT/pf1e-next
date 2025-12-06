@@ -13,6 +13,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.options.scriptCall;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "script-editor-{id}",
@@ -38,6 +39,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/script-editor.hbs",
@@ -47,7 +49,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     },
   };
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -86,7 +91,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
+   * @hidden
+   * @override
    */
   get title() {
     const parts = [this.scriptCall.name];
@@ -114,7 +120,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   /* -------------------------------------------- */
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _onRender(context, options) {
     await super._onRender(context, options);
     if (!this.isEditable) this._toggleDisabled(true);
@@ -236,8 +245,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     return {
@@ -247,6 +256,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _preparePartContext(partId, context, options) {
     switch (partId) {
       case "form":
@@ -267,6 +280,11 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return context;
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param context
+   */
   async _prepareMainContext(context) {
     context.script = this.scriptCall;
     if (this.scriptCall.isMacro) {
@@ -313,7 +331,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * The event handler for changes to form input elements
    *
-   * @internal
+   * @hidden
+   * @override
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}
@@ -370,7 +389,10 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(...args) {
     super._onClose(...args);
 
@@ -387,10 +409,11 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Partial copy of DocumentSheetV2#_renderFrame contents
    *
    * @override
+   * @hidden
    * Synced with Foundry v13.348
    */
   async _renderFrame(options) {
-    const frame = super._renderFrame(options);
+    const frame = await super._renderFrame(options);
 
     // Add document ID copy
     const copyLabel = game.i18n.localize("SHEETS.CopyUuid");

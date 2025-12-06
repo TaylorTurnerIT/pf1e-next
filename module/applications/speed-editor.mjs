@@ -6,6 +6,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @param {ActorPF} actor     The Actor instance for which to configure resting
  */
 export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -25,6 +26,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/speed-editor.hbs",
@@ -34,8 +36,8 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     const itemData = this.document.system;
@@ -73,6 +75,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * Configure the title of the speed editor window to include document name, and optionally the actors name, if present
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -84,7 +87,10 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 

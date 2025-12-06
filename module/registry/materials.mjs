@@ -200,7 +200,7 @@ export class Material extends RegistryEntry {
  * @group Materials
  * @see {@link Registry}
  * @see {@link Material}
- * @augments {Registry<Material>}
+ * @extends {Registry<Material>}
  */
 export class Materials extends Registry {
   /** @inheritdoc */

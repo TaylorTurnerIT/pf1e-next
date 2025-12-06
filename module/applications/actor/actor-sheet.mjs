@@ -6,6 +6,7 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * This sheet is an Abstract layer which is not used.
  */
 export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
+  /** @hidden */
   static _warnedAppV1 = true; // TODO: We know
 
   #controller;
@@ -13,7 +14,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Track the set of item filters which are applied
    *
-   * @protected
    * @internal
    * @type {Record<string, Record<string, Set<string>>>}
    */
@@ -30,7 +30,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Track item updates from the actor sheet.
    *
    * @internal
-   * @private
    * @type {object[]}
    */
   _itemUpdates = [];
@@ -39,7 +38,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Track hidden elements of the sheet.
    *
    * @internal
-   * @private
    * @type {Record<string, boolean>}
    */
   _hiddenElems = {};
@@ -47,7 +45,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Whether the skills are currently locked.
    *
-   * @private
    * @internal
    * @type {boolean}
    */
@@ -73,10 +70,15 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Which fields to track edits for
    *
+   * @hidden
    * @internal
    */
   static EDIT_TRACKING = ["system.details.biography.value", "system.details.notes.value"];
 
+  /**
+   * @hidden
+   * @param {...any} args
+   */
   constructor(...args) {
     super(...args);
 
@@ -85,6 +87,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   /**
    * @internal
+   * @hidden
    * @todo Remove with AppV2 conversion
    */
   _initializeActions() {
@@ -103,6 +106,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * @hidden
    * @todo Remove with AppV2 conversion
    */
   static BASE_APPLICATION = this;
@@ -110,6 +114,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Copy of AppV2 function
    *
+   * @hidden
    * @todo Remove with AppV2 conversion
    */
   static *inheritanceChain() {
@@ -122,7 +127,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
   }
 
-  /** @override */
+  /** @hidden */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {
@@ -175,6 +180,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Temporary action mapping until AppV2 conversion.
    *
    * @internal
+   * @hidden
    * @experimental
    */
   static ACTIONS = {
@@ -262,7 +268,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   async close(options) {
     for (const sf of Object.values(this.#searchFilters)) sf.unbind();
     this.#searchFilters = {};
@@ -273,7 +282,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
-   * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
+   * @hidden
+   * @override
    */
   async getData() {
     const isOwner = this.actor.isOwner;
@@ -459,7 +469,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Feat count
     {
-      // Feat count
       const feats = this.actor.getFeatCount();
       // Additional values
       feats.bonus = feats.formula + feats.changes;
@@ -1116,6 +1125,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Activate event listeners using the prepared sheet HTML
    *
+   * @override
+   * @hidden
    * @param {JQuery<HTMLElement>} jq The prepared HTML object ready to be rendered into the DOM
    */
   activateListeners(jq) {
@@ -1207,7 +1218,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * Handle action button clicks
    *
-   * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Action element
    * @returns {boolean} - true if handler was found, false otherwise.
@@ -1414,6 +1425,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     }
   }
 
+  /**
+   * @hidden
+   * @internal
+   */
   static WHEEL_UPDATE_SCOPES = ["item"];
 
   /**
@@ -2971,6 +2986,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * @hidden
    * @internal
    * @param {DragEvent} event - Drag start event
    */
@@ -2990,6 +3006,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * @hidden
+   * @internal
    * @param {DragEvent} event - Drag start event
    * @param {"bab"|"cmb"|"defenses"|"concentration"|"cl"|"initiative"|"abilityScore"|"attack"} type
    * @param {string} [subType] - Type specific subtype
@@ -3028,6 +3046,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     event.dataTransfer.setData("text/plain", JSON.stringify(result));
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param {*} event
+   * @param {*} type
+   */
   _onDragSaveStart(event, type) {
     const result = {
       type: "save",
@@ -4741,14 +4765,20 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     app.render({ force: true, focus: true });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _render(force, options = {}) {
     pf1.applications.utils.saveEditState(this, options);
 
     return super._render(force, options);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _renderInner(...args) {
     const jq = await super._renderInner(...args);
 
@@ -4775,6 +4805,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   /**
    * @override
+   * @hidden
    * @param {DragEvent} event
    */
   _onDrop(event) {
@@ -4786,6 +4817,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     return super._onDrop(event);
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param event
+   * @param data
+   */
   async _onDropCurrency(event, data) {
     const sourceActor = await fromUuid(data.actorUuid || "");
 
@@ -4799,6 +4836,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
   /**
    * @override
+   * @hidden
    */
   async _onDropItem(event, data) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
@@ -4912,6 +4950,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   }
 
   /**
+   * @hidden
+   * @internal
    * @param {Event} event - Drop event
    * @param {object} itemData - Item data
    * @param {Item} [sourceItem] - Source item document
@@ -5057,6 +5097,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Foundry blocks this if sheet is not editable, which blocks copying items.
    *
    * @override
+   * @hidden
    * @param {string} selector Selector string
    */
   _canDragStart(selector) {
@@ -5065,6 +5106,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     return true;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onDragStart(event) {
     const elem = event.target;
 

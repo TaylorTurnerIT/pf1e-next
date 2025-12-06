@@ -135,9 +135,20 @@ export default [
   // JSDoc
   jsdoc.configs["flat/recommended-typescript-flavor"],
   {
+    settings: {
+      jsdoc: {
+        // extends & augments neither work in typedoc
+        // .d.ts solutions should be used instead
+        // extends works in vscode at least
+        tagNamePreference: {
+          //extends: false,
+          augments: "extends",
+        },
+      },
+    },
     rules: {
       "jsdoc/tag-lines": ["error", "any", { startLines: 1 }],
-      "jsdoc/check-tag-names": ["warn", { definedTags: ["hidden", "alpha", "experimental", "since", "hooks"] }],
+      "jsdoc/check-tag-names": ["error", { definedTags: ["hidden", "alpha", "experimental", "since", "hooks"] }],
       "jsdoc/no-defaults": "off",
       "jsdoc/require-jsdoc": "off", // ["warn", { enableFixer: false }],
       "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],

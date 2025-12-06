@@ -1,5 +1,11 @@
+/**
+ * Extends `CONFIG.ChatMessage.popoutClass`
+ */
 export class ChatPopoutPF1 extends CONFIG.ChatMessage.popoutClass {
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onClickAction(event, target) {
     super._onClickAction(event, target);
 

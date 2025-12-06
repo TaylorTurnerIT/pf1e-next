@@ -8,6 +8,7 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
  * Used for example with ammo selector.
  */
 export class ItemSelector extends AbstractDocumentSelector {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     actor: undefined,
     items: undefined,
@@ -21,6 +22,10 @@ export class ItemSelector extends AbstractDocumentSelector {
 
   /* -------------------------------------------- */
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
     options.items ||= options.actor?.items || [];

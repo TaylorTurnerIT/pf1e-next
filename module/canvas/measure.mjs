@@ -26,6 +26,7 @@ export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
    * Override to provide snapped drag for cone template direction.
    *
    * @override
+   * @hidden
    * @param {Event} event
    * Synced with Foundry v12.331
    */

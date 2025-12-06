@@ -86,7 +86,7 @@ export class Source extends RegistryEntry {
  * @group Conditions
  * @see {@link Registry}
  * @see {@link Source}
- * @augments {Registry<Source>}
+ * @extends {Registry<Source>}
  */
 export class Sources extends Registry {
   /** @inheritDoc */

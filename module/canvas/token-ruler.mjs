@@ -1,3 +1,6 @@
+/**
+ * Extends `CONFIG.Token.rulerClass`
+ */
 export class TokenRulerPF extends CONFIG.Token.rulerClass {
   //static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
 

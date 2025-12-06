@@ -11,6 +11,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return this.#resolvers.promise;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "change-editor-{id}",
@@ -35,6 +36,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/change-editor.hbs",
@@ -49,6 +51,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Override to fix DocumentSheet ignoring get id
    *
+   * @hidden
    * @override
    * @param {object} options - App options
    */
@@ -81,6 +84,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
+   * @hidden
    * @override
    * @type {string}
    */
@@ -94,8 +98,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     const change = this.change,
@@ -288,6 +292,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * HACK: Override to force close the dialog when the Change is deleted
    *
    * @override
+   * @hidden
    * @param {object} options - Options
    * @param {object} _options - Legacy options
    */
@@ -300,7 +305,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return super.render(options, _options);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canRender(options) {
     if (options.renderContext === "updateItem") {
       // Block render if the item was updated but not any changes
@@ -312,9 +320,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -334,7 +343,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

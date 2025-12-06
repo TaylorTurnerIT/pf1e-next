@@ -308,7 +308,7 @@ export class Size {
   /**
    * Maximum Size Index
    *
-   * @defaultValue `8`
+   * @default 8
    * @type {number}
    */
   static get max() {
@@ -1121,7 +1121,7 @@ export function parseAlignment(align) {
  *
  * Reduces number of decimals but does not insist on those decimals to be there.
  *
- * @beta
+ * @experimental
  * @param {number} number - Number to adjust
  * @param {number} [decimals] - Maximum number of decimals
  * @param {"floor"|"ceil"|"round"} [method] - Rounding method.

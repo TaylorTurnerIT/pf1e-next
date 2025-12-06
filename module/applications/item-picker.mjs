@@ -86,6 +86,10 @@ export class Widget_ItemPicker {
     }, 10);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   activateListeners(html) {
     // Click item callback
     html.find(".item").click(this._onClickItem.bind(this));

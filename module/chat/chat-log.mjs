@@ -1,5 +1,11 @@
+/**
+ * Extends `CONFIG.ui.chat`
+ */
 export class ChatLogPF1 extends CONFIG.ui.chat {
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onClickAction(event, target) {
     super._onClickAction(event, target);
 
@@ -9,7 +15,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
     return pf1.chat.Actions.map[target.dataset.action]?.(event, target, this);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _getEntryContextOptions() {
     const entries = super._getEntryContextOptions();
 

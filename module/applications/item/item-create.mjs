@@ -32,6 +32,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     this._updateCreationData(this.initialData);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -42,7 +46,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     return options;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") });
   }
@@ -86,6 +93,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     return commonType[0];
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -97,6 +105,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     classes: ["pf1-v2", "create-document", "create-item", "standard-form"],
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/widgets/item-create.hbs",
@@ -158,6 +167,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * Called by {@link _preparePartContext}
    *
    * @internal
+   * @hidden
    * @param {object} context - Context
    * @param {object} _options - Render options
    * @returns {object} - Same as context param
@@ -225,6 +235,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /**
    * @override
+   * @hidden
    * @param {string} partId
    * @param {object} context
    * @param {object} options
@@ -251,6 +262,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /**
    * @override
+   * @hidden
    * @param {object} formConfig
    * @param {Event} event
    */
@@ -313,7 +325,10 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     this.close();
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

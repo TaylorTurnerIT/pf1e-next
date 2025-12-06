@@ -175,6 +175,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 }
 
 export class HealthConfig extends AbstractSettingsApplication {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "healthConfig",
     phraseKey: "PF1.Application.Settings.Health",
@@ -184,6 +185,7 @@ export class HealthConfig extends AbstractSettingsApplication {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/health.hbs",
@@ -216,7 +218,7 @@ export class HealthConfig extends AbstractSettingsApplication {
 
   /**
    * @override
-   * @protected
+   * @hidden
    * @param {string} partId
    */
   async _preparePartContext(partId, context) {

@@ -8,6 +8,7 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
  * Used for example with gift item.
  */
 export class ActorSelector extends AbstractDocumentSelector {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     actors: undefined,
     ownership: undefined,
@@ -20,6 +21,7 @@ export class ActorSelector extends AbstractDocumentSelector {
 
   /* -------------------------------------------- */
 
+  /** @hidden */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
     options.ownership ||= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;

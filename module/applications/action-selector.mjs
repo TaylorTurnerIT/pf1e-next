@@ -1,6 +1,7 @@
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "action-selector"],
     window: {
@@ -17,16 +18,19 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/action-select.hbs",
     },
   };
 
+  /** @type {Item} */
   get item() {
     return this.document;
   }
 
+  /** @hidden */
   get title() {
     return game.i18n.format("PF1.Application.ActionSelector.Title", {
       actor: this.item.actor.name,
@@ -34,12 +38,20 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     });
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _prepareContext() {
     return {
       actions: this.item.actions,
     };
   }
 
+  /**
+   * @hidden
+   * @param {PointerEvent} event
+   */
   static _onClickAction(event) {
     event.preventDefault();
 
@@ -48,9 +60,13 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     this.close();
   }
 
-  close(...args) {
+  /**
+   * @override
+   * @hidden
+   */
+  _onClose(...args) {
+    super._onClose(...args);
     this.resolve(null);
-    super.close(...args);
   }
 
   /**

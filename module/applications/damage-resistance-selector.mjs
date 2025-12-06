@@ -8,6 +8,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
   /** @type {AbortController} */
   #controller;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["damage-resistance-selector"],
     window: {
@@ -18,6 +19,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/damage-resistance-selector.hbs",
@@ -109,6 +111,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * entry selector instance based on document and attribute that is being edited.
    *
    * @override
+   * @hidden
    * @param {ApplicationConfiguration} options    The provided configuration options for the Application
    * @returns {ApplicationConfiguration}           The final configuration values for the application
    */
@@ -123,7 +126,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _preSyncPartState(partId, newElement, priorElement, state) {
     super._preSyncPartState(partId, newElement, priorElement, state);
 
@@ -142,7 +148,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _syncPartState(partId, newElement, priorElement, state) {
     super._syncPartState(partId, newElement, priorElement, state);
 
@@ -156,8 +165,8 @@ export class DamageResistanceSelector extends AbstractListSelector {
   }
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _preparePartContext(partId, context, options) {
     const rv = await super._preparePartContext(partId, context, options);
@@ -209,6 +218,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * Configure the title of the window to include the Actor name
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -243,9 +253,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -275,6 +286,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -416,14 +431,13 @@ export class DamageResistanceSelector extends AbstractListSelector {
   /**
    * Update internal data snapshot on form change
    *
+   * @override
+   * @hidden
+   * @this {DamageResistanceSelector}
    * @param formConfig
    * @param event
-   * @override
-   * @protected
-   * @this {DamageResistanceSelector}
-   * @returns {Promise<void>}
    */
-  async _onChangeForm(formConfig, event) {
+  _onChangeForm(formConfig, event) {
     const target = event.target;
     const value = target.value.trim();
 
@@ -510,7 +524,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     return updateData;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 

@@ -58,7 +58,7 @@ export class DamageType extends RegistryEntry {
  * @group Damage Types
  * @see {@link Registry}
  * @see {@link DamageType}
- * @augments {Registry<DamageType>}
+ * @extends {Registry<DamageType>}
  */
 export class DamageTypes extends Registry {
   /** @inheritdoc */

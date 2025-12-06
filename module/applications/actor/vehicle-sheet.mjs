@@ -8,6 +8,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
   /**
    * Define default rendering options for the NPC sheet
    *
+   * @hidden
    * @returns {object} The default rendering options
    */
   static get defaultOptions() {
@@ -54,10 +55,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
   static EDIT_TRACKING = ["system.details.description", "system.details.notes"];
 
   /**
-   * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
-   *
+   * @hidden
    * @override
-   * @returns {Promise<object>} The data object to render the sheet with
    */
   async getData() {
     const isOwner = this.document.isOwner;
@@ -512,6 +511,10 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     return pf1.config.currency.standard;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _updateObject(event, formData) {
     formData = foundry.utils.expandObject(formData);
 

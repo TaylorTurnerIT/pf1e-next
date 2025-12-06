@@ -97,6 +97,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
   /* -------------------------------------------- */
 
+  /** @hidden */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       width: 800,
@@ -212,6 +213,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Return a dynamic reference to the HTML template path used to render this Item Sheet
    *
+   * @hidden
+   * @override
    * @returns {string} - Template path
    */
   get template() {
@@ -219,6 +222,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     return `${path}/${this.item.type}.hbs`;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     const actor = this.actor;
     if (actor) return `${super.title} – ${actor.name}`;
@@ -227,7 +234,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _render(force, options) {
     pf1.applications.utils.saveEditState(this, options);
 
@@ -235,8 +245,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
-   * Prepare item sheet data
-   * Start with the base item data and extending with additional properties for rendering.
+   * @hidden
+   * @override
    */
   async getData() {
     const collator = pf1.utils.i18n.sortCollator;
@@ -1258,9 +1268,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Extend the parent class _updateObject method to ensure that damage ends up in an Array
    *
-   * @protected
-   * @param event
-   * @param formData
+   * @hidden
+   * @override
    */
   async _updateObject(event, formData) {
     formData = foundry.utils.expandObject(formData);
@@ -1561,17 +1570,22 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
   }
 
-  /** @override */
-  async close(...args) {
+  /**
+   * @override
+   * @hidden
+   */
+  _onClose(...args) {
+    super._onClose(...args);
+
     this.#controller?.abort();
     this.#controller = null;
-
-    return super.close(...args);
   }
 
   /**
    * Activate listeners for interactive item sheet events
    *
+   * @hidden
+   * @override
    * @param {JQuery<HTMLElement>} jq
    */
   activateListeners(jq) {
@@ -1679,7 +1693,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Handle action button clicks
    *
-   * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Action element
    * @returns {boolean} - true if handler was found, false otherwise.
@@ -2232,6 +2246,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * By default, returns true only for GM
    *
    * @override
+   * @hidden
    */
   _canDragStart(selector) {
     return true;
@@ -2285,7 +2300,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * Allow non-GM to drag&drop actions and items (for containers) to this sheet.
    *
    * @override
-   * @protected
+   * @hidden
    */
   _canDragDrop() {
     return this.isEditable;
@@ -2328,6 +2343,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
   /**
    * @override
+   * @hidden
    * @param {DragEvent} event
    */
   async _onDrop(event) {
@@ -2482,15 +2498,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         break;
     }
   }
-
-  /**
-   * On drop of unrecognized data
-   *
-   * @protected
-   * @param {DragEvent} event
-   * @param {object} data
-   */
-  _onDropGeneric(event, data) {}
 
   /**
    * Handle dropping content-linkable data to `<textarea>` or text `<input>`

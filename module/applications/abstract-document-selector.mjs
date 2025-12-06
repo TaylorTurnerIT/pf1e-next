@@ -25,6 +25,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /** @type {Map<string, foundry.abstract.Document>} */
   #map;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -45,6 +46,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     empty: "",
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/document-selector.hbs",
@@ -76,8 +78,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @internal
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     if (!this.#map) {
@@ -126,9 +128,10 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -201,6 +204,10 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     this.close();
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

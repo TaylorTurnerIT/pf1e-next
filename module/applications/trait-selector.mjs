@@ -17,6 +17,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @type {Map<string, object>} */
   #searchIndex;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: `trait-selector-{id}`,
@@ -40,6 +41,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/trait-selector.hbs",
@@ -76,6 +78,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this._initialize();
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -88,6 +94,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return options;
   }
 
+  /**
+   * @internal
+   * @hidden
+   */
   _initialize() {
     // Get current values
     const keys = foundry.utils.getProperty(this.options.document.toObject(), this.path) ?? [];
@@ -121,10 +131,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
-  async _preparePartContext(partId) {
+  async _preparePartContext(partId, context, options) {
     const editable = this.isEditable;
 
     switch (partId) {
@@ -151,14 +161,15 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
         };
       }
     }
+
+    return context;
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Configure the title of the trait selector window
-   *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -196,9 +207,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -272,7 +284,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -299,7 +314,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @protected
+   * @hidden
+   * @override
    * @param {object} formConfig
    * @param {Event} event
    */
@@ -450,7 +466,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 

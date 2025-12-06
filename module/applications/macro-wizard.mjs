@@ -99,6 +99,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   #config = { type: undefined, skipDialog: false, generic: false };
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     switch (options.type) {
       case "attack": {
@@ -123,6 +127,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.options.document;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "macro-wizard"],
@@ -145,6 +150,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     main: {
       template: "systems/pf1/templates/apps/macro-wizard.hbs",
@@ -154,6 +160,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     const parts = [super.title];
     if (this.document instanceof Actor) {
@@ -163,7 +173,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     return parts.join(" – ");
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _prepareContext(options) {
     const doc = this.document;
 
@@ -177,6 +190,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _preparePartContext(partId, context, options) {
     switch (partId) {
       case "main":
@@ -190,6 +207,11 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     return context;
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param context
+   */
   _prepareMainContext(context) {
     const document = this.document;
 
@@ -604,7 +626,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

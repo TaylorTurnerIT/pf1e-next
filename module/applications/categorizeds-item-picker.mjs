@@ -41,6 +41,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
 
   #controller = new AbortController();
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "categorized-item-picker"],
     window: {
@@ -57,12 +58,17 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     },
   };
 
+  /** @hidden */
   static PARTS = {
     dialog: {
       template: "systems/pf1/templates/widgets/categorized-item-picker.hbs",
     },
   };
 
+  /**
+   * @param options
+   * @hidden
+   */
   constructor(options) {
     super(options);
 
@@ -97,8 +103,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     const categories = [];
@@ -145,9 +151,10 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -158,6 +165,10 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     }, 10);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -177,6 +188,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   }
 
   /**
+   * @hidden
    * @override
    * @this {CategorizedItemPicker}
    */

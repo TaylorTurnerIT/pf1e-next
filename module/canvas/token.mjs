@@ -38,6 +38,7 @@ export class TokenPF extends foundry.canvas.placeables.Token {
    * Synced with Foundry v13.340
    *
    * @override
+   * @hidden
    * @since PF1 v10
    */
   _isVisionSource() {

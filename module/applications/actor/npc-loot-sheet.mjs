@@ -4,6 +4,7 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
   /**
    * Define default rendering options for the NPC sheet
    *
+   * @hidden
    * @returns {object}
    */
   static get defaultOptions() {
@@ -27,6 +28,10 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
     return "inventory";
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async getData() {
     const context = await super.getData();
 

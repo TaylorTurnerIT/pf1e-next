@@ -12,6 +12,10 @@
 export class SplitStack extends foundry.applications.api.DialogV2 {
   _controller;
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

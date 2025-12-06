@@ -9,6 +9,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
     return this.options.category;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "migration-issues"],
     window: {
@@ -23,17 +24,25 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/migration-issues.hbs",
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return game.i18n.localize("PF1.Migration.Dialog.Issues") + " – " + this.category.label;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   async _prepareContext(_options) {
     /** @type {MigrationCategory} */
     const category = this.category;

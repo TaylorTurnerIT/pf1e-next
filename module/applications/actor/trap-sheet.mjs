@@ -10,6 +10,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
   /**
    * Define default rendering options for the NPC sheet
    *
+   * @hidden
    * @returns {object} The default rendering options
    */
   static get defaultOptions() {
@@ -50,10 +51,8 @@ export class ActorSheetPFTrap extends ActorSheetPF {
   static EDIT_TRACKING = ["system.notes", "system.effect"];
 
   /**
-   * Add some extra data when rendering the sheet to reduce the amount of logic required within the template.
-   *
+   * @hidden
    * @override
-   * @returns {Promise<object>} The data object to render the sheet with
    */
   async getData() {
     const isOwner = this.document.isOwner;
@@ -233,6 +232,10 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     context.attacks = attackSections;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _updateObject(event, formData) {
     formData = foundry.utils.expandObject(formData);
 

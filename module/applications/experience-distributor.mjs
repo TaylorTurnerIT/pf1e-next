@@ -8,6 +8,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class ExperienceDistributor extends DragDropApplicationMixin(
   HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))
 ) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "experience-distributor-{id}",
@@ -29,6 +30,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/experience-distributor.hbs",
@@ -53,6 +55,10 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
    */
   _actors;
 
+  /**
+   * @param {object} options - App options
+   * @param {Actor[]} [options.actors] - Actors in combat
+   */
   constructor({ actors = [], ...options } = {}) {
     super(options);
 
@@ -63,7 +69,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
 
   /**
    * @override
-   * @internal
+   * @hidden
    */
   _preparePartContext(partId, context) {
     switch (partId) {
@@ -128,9 +134,9 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
   /**
    * Handle Drop Event
    *
-   * @param {DragEvent} event - The originating DragEvent
-   * @protected
+   * @hidden
    * @override
+   * @param {DragEvent} event - The originating DragEvent
    */
   async _onDrop(event) {
     event.preventDefault();
@@ -157,7 +163,8 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
   /**
    * The event handler for changes to form input elements
    *
-   * @internal
+   * @override
+   * @hidden
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}

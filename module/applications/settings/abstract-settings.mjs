@@ -6,8 +6,15 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * A generic application to render a settings modal.
  *
  * @abstract
+ * @template {foundry.abstract.DataModel<any>} Model
  */
 export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @type {Model} */
+  get model() {
+    return this.options.model;
+  }
+
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -31,7 +38,10 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   get title() {
     return game.i18n.localize(this.options.phraseKey + ".Title");
   }
@@ -43,6 +53,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * settings app instance and tack on extra class.
    *
    * @override
+   * @hidden
    * @param {ApplicationConfiguration} options    The provided configuration options for the Application
    * @returns {ApplicationConfiguration}           The final configuration values for the application
    */
@@ -58,13 +69,16 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
     if (!this.settings) {
       const settings = game.settings.get("pf1", this.options.configKey);
-      this.settings = new this.options.model(settings.toObject());
+      this.settings = new this.model(settings.toObject());
       this.fields = this.settings.fields;
     }
 
@@ -75,7 +89,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
   /**
    * @override
-   * @protected
+   * @hidden
    * @param {string} partId - Part ID
    * @param {ApplicationRenderContext} context - Context
    */
@@ -85,7 +99,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
         Object.assign(context, {
           settings: this.settings,
           fields: this.settings.schema.fields,
-          model: this.options.model,
+          model: this.model,
           config: pf1.config,
           const: pf1.const,
         });
@@ -106,7 +120,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   /**
    * The event handler for changes to form input elements
    *
-   * @internal
+   * @override
+   * @hidden
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}
@@ -127,7 +142,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * @returns {Promise<void>}
    */
   static async _onFormReset(event) {
-    this.settings = new this.options.model();
+    this.settings = new this.model();
 
     ui.notifications.info("PF1.Application.Settings.ResetConfirm", {
       format: {

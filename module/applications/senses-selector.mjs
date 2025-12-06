@@ -6,6 +6,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @param {ActorPF} actor     The Actor instance for which to configure senses
  */
 export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -25,6 +26,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/senses-selector.hbs",
@@ -56,6 +58,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   /**
    * @override
+   * @hidden
    * @param {object} options
    */
   _canRender(options) {
@@ -72,8 +75,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -109,7 +112,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     }
   }
 
-  /** @override  */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -137,6 +143,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /**
    * Configure the title of the vision configuration window to include the Actor name
    *
+   * @hidden
+   * @override
    * @type {string}
    */
   get title() {
@@ -182,7 +190,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     this.document.update({ "system.traits.senses": senses });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 

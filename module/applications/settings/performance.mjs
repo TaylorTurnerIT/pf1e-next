@@ -14,6 +14,7 @@ export class PerformanceConfigModel extends foundry.abstract.DataModel {
  * An application that lets the user configure performance-related settings.
  */
 export class PerformanceConfig extends AbstractSettingsApplication {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "performance",
     phraseKey: "PF1.Application.Settings.Performance",
@@ -23,6 +24,7 @@ export class PerformanceConfig extends AbstractSettingsApplication {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/performance.hbs",

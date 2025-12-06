@@ -422,6 +422,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * Synced with Foundry v12.331
    *
+   * @hidden
+   * @override
    * @param {string} embeddedName
    * @param {string} id
    * @param {object} options

@@ -76,6 +76,7 @@ export class ActionUse {
    * Initial setup
    *
    * @internal
+   * @hidden
    */
   _initialize() {
     // Baseline

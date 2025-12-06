@@ -29,7 +29,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return this.options.spellType || "arcane";
   }
 
-  /** @override */
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "create-consumable", "standard-form"],
@@ -68,7 +68,10 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this.identified = options.identified ?? true;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options = {}) {
     options = super._initializeApplicationOptions(options);
 
@@ -80,12 +83,16 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return options;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     const name = this.#itemData.name;
     return game.i18n.format("PF1.CreateItemForSpell", { name });
   }
 
+  /** @hidden */
   static PARTS = {
     config: {
       template: "systems/pf1/templates/dialogs/create-consumable-config.hbs",
@@ -97,6 +104,10 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   _preparePartContext(partId, options, context) {
     switch (partId) {
       case "config":
@@ -108,6 +119,12 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return context;
   }
 
+  /**
+   * @internal
+   * @hidden
+   * @param {*} options
+   * @param {*} context
+   */
   async _prepareMainContext(options, context) {
     const itemData = this.#itemData;
 
@@ -160,6 +177,12 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return CONFIG.Item.dataModels.spell.getConsumablePrice(this.#itemData, type, overrides);
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param options
+   * @param context
+   */
   _prepareFooterContext(options, context) {
     context.previewLabel = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
@@ -226,7 +249,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   /**
-   *
+   * @hidden
+   * @override
    * @param {object} options
    * @param {Event} event
    */
@@ -297,6 +321,10 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this.close({ force: true });
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

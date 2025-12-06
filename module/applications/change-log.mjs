@@ -178,6 +178,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.options.lastVersion ?? false;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     id: "pf1-changelog",
     classes: ["pf1-v2", "changelog"],
@@ -196,6 +197,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     sidebar: {
       template: "systems/pf1/templates/apps/changelog/sidebar.hbs",
@@ -244,6 +246,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    * Get the title of the changelog dialog.
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -253,6 +256,8 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Configure the rendering options for the changelog dialog.
    *
+   * @hidden
+   * @override
    * @param {*} options - The options to configure.
    */
   _configureRenderOptions(options) {
@@ -335,7 +340,10 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preFirstRender(context, options) {
     await super._preFirstRender(context, options);
 
@@ -362,7 +370,10 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
     return vi.date.short;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _prepareContext(options) {
     // Do not call super to avoid default tab handling
     return {};
@@ -370,7 +381,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @override
-   * @internal
+   * @hidden
    * @property {string} partId - The part identifier to prepare context for
    */
   async _preparePartContext(partId) {
@@ -455,12 +466,17 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @override
+   * @hidden
    */
   changeTab(tab, group, options) {
     super.changeTab(tab, group, options);
     this.render({ parts: ["main"] });
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   _onClose(options) {
     super._onClose(options);
 

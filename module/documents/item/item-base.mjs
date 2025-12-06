@@ -90,6 +90,7 @@ export class ItemBasePF extends Item {
    * Override to provide naming by subType potential.
    *
    * @override
+   * @hidden
    * @param {object} context - Context where the name would be used
    * @param {string} [context.type] - Type
    * @param {string} [context.subType] - Document subtype. Nonstandard option.
@@ -565,6 +566,7 @@ export class ItemBasePF extends Item {
    * For supporting actions and changes in fromUuid()
    *
    * @override
+   * @hidden
    *
    * Synced with Foundry v12.331
    */

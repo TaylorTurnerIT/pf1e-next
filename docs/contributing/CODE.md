@@ -36,6 +36,36 @@ Although taking examples from existing project code is fine, you should avoid ta
 
 Foundry specifically requires `ES2022` support, but _Foundry v13_ uses _Electron 34.4_ which is equivalent of _Chrome 132 (Jan 2025)_. Anything supported by that (and relatively recent Firefox) is good to go.
 
+### Documentation
+
+Function documentation should prefer the following format. Not everything is needed, but the documentation should be fairly uniform how it is presented.
+
+````js
+/**
+ * Clear Title for Functionality
+ *
+ * Description
+ *
+ * @example
+ * ```js
+ * how to use it
+ * ```
+ *
+ * @remarks
+ * - Something weird
+ *
+ * @hidden
+ * @protected
+ * @this {InCaseNotObvious}
+ * @param {Type} name - Description
+ * @param {OtherType} [name2] - Description for optional param
+ * @returns {Type} - Description
+ * @throws {ErrorType} - Explanation
+ */
+````
+
+`@hidden` causes typedoc to not print documentation for a thing, best used when overriding core Foundry features so we don't have pointless non-documentation about them.
+
 ## Better Options
 
 There's variety of options that have generally better options available.

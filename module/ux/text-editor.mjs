@@ -2,6 +2,8 @@
  * Extension of `TextEditor` to support unevaluated rolls in pleasant inline roll style.
  *
  * Should be used via `foundry.applications.ux.TextEditor.implementation` or `CONFIG.ux.TextEditor`
+ *
+ * Extends `CONFIG.ux.TextEditor`
  */
 export class TextEditorPF1 extends CONFIG.ux.TextEditor {
   /**

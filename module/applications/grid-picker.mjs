@@ -10,6 +10,7 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.#resolvers.promise;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "dialog",
     // application is included to benefit from Foundry's closing animations
@@ -22,12 +23,17 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     grid: {
       template: "systems/pf1/templates/widgets/grid-picker.hbs",
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   _prepareContext(options) {
     let choices = this.options.choices;
     // Convert array of tuples to be uniform
@@ -77,7 +83,10 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
     this.close();
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
 
@@ -89,12 +98,20 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
     }, 20);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
     this.element.style.maxHeight = this.element.scrollHeight + "px";
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

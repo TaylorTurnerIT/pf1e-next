@@ -45,6 +45,7 @@ Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions); // v
 export class CombatPF extends Combat {
   /**
    * @override
+   * @hidden
    * @param {string[]} ids Combatant IDs to roll initiative for.
    * @param {object} [options={}] - Additional options
    * @param {string} [options.formula] - Formula override. Passed to {@link Combatant.getInitiativeRoll}

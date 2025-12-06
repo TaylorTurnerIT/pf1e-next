@@ -25,7 +25,7 @@ export class ScriptCallCategory extends RegistryEntry {
  * @group Script Call Categories
  * @see {@link Registry}
  * @see {@link ScriptCallCategory}
- * @augments {Registry<ScriptCallCategory>}
+ * @extends {Registry<ScriptCallCategory>}
  */
 export class ScriptCalls extends Registry {
   /** @inheritdoc */

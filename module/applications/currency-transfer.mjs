@@ -49,6 +49,10 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     this.dest = dest;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     let title;
     if (this.source.actor) {
@@ -72,6 +76,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     return title;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "currency-transfer-{id}",
@@ -91,12 +96,17 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
     return options;
   }
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/currency-transfer.hbs",
@@ -125,7 +135,10 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     return this.#order;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 
@@ -417,6 +430,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
 
   /**
    * @override
+   * @hidden
    * @param {object} config
    * @param {Event} event
    */
@@ -432,7 +446,10 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

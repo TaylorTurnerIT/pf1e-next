@@ -15,6 +15,7 @@ export class SourcesConfigModel extends foundry.abstract.DataModel {
  * An application that lets the user select the sources that are allowed to be imported into the game.
  */
 export class SourcesConfig extends AbstractSettingsApplication {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     actions: {
       toggleAll: this._onToggleAll,
@@ -27,6 +28,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/sources.hbs",
@@ -81,7 +83,10 @@ export class SourcesConfig extends AbstractSettingsApplication {
     multiCheckboxInput.value = allChecked ? [] : pf1.registry.sources.map((source) => source.id);
   }
 
-  /** @inheritdoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);
     if (partId !== "form") return context;
@@ -99,7 +104,10 @@ export class SourcesConfig extends AbstractSettingsApplication {
     return context;
   }
 
-  /** @inheritdoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _onRender(context, options) {
     super._onRender(context, options);
     this.#searchFilter.bind(this.element);

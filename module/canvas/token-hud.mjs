@@ -3,9 +3,12 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 /**
  * Extension of core Token HUD
  *
+ * Extends `CONFIG.Token.hudClass`
+ *
  * @since PF1 v11
  */
 export class TokenHUDPF extends CONFIG.Token.hudClass {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     actions: {
       useItem: { handler: this._onUseItem, buttons: [0, 2] },
@@ -14,6 +17,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
   /**
    * @override
+   * @hidden
    * @returns {Record<string, object>}
    * Synced with Foundry v13.342
    */
@@ -78,6 +82,10 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     return conditions;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 

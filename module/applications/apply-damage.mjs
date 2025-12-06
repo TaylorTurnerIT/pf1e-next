@@ -146,12 +146,17 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static ADAMANTINE_THRESHOLD = /** @type {const} */ (20);
   static ADAMANTINE_ID = /** @type {const} */ ("adamantine");
 
+  /**
+   * @param options
+   * @hidden
+   */
   constructor(options) {
     super(options);
 
     this._initialize();
   }
 
+  /** @hidden */
   _initialize() {
     const options = this.options;
 
@@ -216,7 +221,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this._prepareTargets();
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -226,6 +234,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return options;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "apply-damage", "standard-form"],
@@ -247,10 +256,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
+  /** @hidden */
   get title() {
     return this.isHealing ? game.i18n.localize("PF1.ApplyHealing") : game.i18n.localize("PF1.ApplyDamage");
   }
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/apply-damage-dialog.hbs",
@@ -260,7 +271,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
-  _preparePartContext(partId, context, _options) {
+  /**
+   * @hidden
+   * @override
+   */
+  async _preparePartContext(partId, context, _options) {
     switch (partId) {
       case "footer":
         context.buttons = [
@@ -281,6 +296,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return context;
   }
 
+  /**
+   * @hidden
+   * @internal
+   * @param {*} context
+   */
   _prepareFormContext(context) {
     context.value = this.value;
     context.bonus = this.bonus;
@@ -396,7 +416,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (!event.target.dataset?.action) this.render({ parts: ["form"] });
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

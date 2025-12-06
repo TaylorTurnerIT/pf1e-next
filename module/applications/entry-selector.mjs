@@ -4,6 +4,7 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
  * An application that allows the user to configure change flags on an item
  */
 export class EntrySelector extends AbstractListSelector {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["entry-selector"],
     position: {
@@ -11,6 +12,7 @@ export class EntrySelector extends AbstractListSelector {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/entry-selector.hbs",
@@ -50,6 +52,7 @@ export class EntrySelector extends AbstractListSelector {
    * entry selector instance based on document and attribute that is being edited.
    *
    * @override
+   * @hidden
    * @param {ApplicationConfiguration} options    The provided configuration options for the Application
    * @returns {ApplicationConfiguration}           The final configuration values for the application
    */
@@ -73,6 +76,8 @@ export class EntrySelector extends AbstractListSelector {
    *
    * @see https://developer.mozilla.org/docs/Web/HTML/Element/datalist
    *
+   * @internal
+   * @hidden
    * @returns {Promise<Array<string, string> | Record<string, string>>}
    */
   async _initializeSelectorOptions() {
@@ -141,6 +146,7 @@ export class EntrySelector extends AbstractListSelector {
    * Configure the title of the dialog window.
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -164,15 +170,18 @@ export class EntrySelector extends AbstractListSelector {
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _preRender(context, options) {
     await super._preRender(context, options);
-    if (!this.choices) this.choices = await this._initializeSelectorOptions();
+    this.choices ??= await this._initializeSelectorOptions();
   }
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _preparePartContext(partId, context, options) {
     let rv = await super._preparePartContext(partId, context, options);
@@ -239,14 +248,13 @@ export class EntrySelector extends AbstractListSelector {
   /**
    * Update internal data snapshot on form change
    *
+   * @override
+   * @hidden
+   * @this {EntrySelector}
    * @param formConfig
    * @param event
-   * @override
-   * @protected
-   * @this {EntrySelector}
-   * @returns {Promise<void>}
    */
-  async _onChangeForm(formConfig, event) {
+  _onChangeForm(formConfig, event) {
     const a = event.target;
 
     const tr = a.closest("tr.entry");

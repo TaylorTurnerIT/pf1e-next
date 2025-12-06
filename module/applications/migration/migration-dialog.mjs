@@ -37,12 +37,17 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     this.migrationState.callbacks[this.appId] = this._onMigration.bind(this);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     const label = game.i18n.localize("PF1.Migration.Dialog.Title");
     if (this.migrationState.label) return `${label}: ${this.migrationState.label}`;
     return label;
   }
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "migration"],
@@ -60,6 +65,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/migration-progress.hbs",
@@ -71,6 +77,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @override
+   * @hidden
    * @param {object} options
    */
   async _prepareContext(options) {
@@ -79,7 +86,10 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.migrationState;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -140,6 +150,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @override
+   * @hidden
    * @param {object} options
    */
   async _preClose(options) {

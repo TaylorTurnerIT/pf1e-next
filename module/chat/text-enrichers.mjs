@@ -103,36 +103,51 @@ function parseDC(a, rollData) {
 /**
  * @typedef {(event: Event, target: HTMLElement) => void} EventHandler
  * @typedef {(match: RegExpMatchArray, options?: object) => HTMLElement} EnricherHandler
- *
+ */
+
+/**
  * Helper class for making `CONFIG.TextEditor.enrichers` usage easier.
  */
 export class PF1TextEnricher {
+  /**
+   * Enricher ID, used to distinguish it from other enrichers
+   *
+   * @type {string}
+   */
   id;
 
+  /**
+   * Regular expression to find the text to be enriched.
+   *
+   * @type {RegExp}
+   */
   pattern;
 
-  match;
-
+  /**
+   * Function handling the details.
+   *
+   * @abstract
+   * @type {EnricherHandler}
+   */
   enricher;
 
   /**
+   * Click handler
+   *
    * @abstract
-   * @param {Event} event Click event
-   * @param {HTMLElement} target Target element
+   * @type {EventHandler | void}
    */
   click;
 
   /**
    * @abstract
-   * @param {PointerEvent} event Right click (Context Menu) event
-   * @param {HTMLElement} target Target element
+   * @type {EventHandler | void}
    */
   contextMenu;
 
   /**
    * @abstract
-   * @param {Event} event Drag event
-   * @param {HTMLElement} target Target element
+   * @type {EventHandler | void}
    */
   drag;
 
@@ -161,6 +176,13 @@ export class PF1TextEnricher {
   }
 
   /**
+   * On Render Callback
+   *
+   * Hooks event handlers on element render
+   *
+   * Called by Foundry after enriched text is properly prepared.
+   *
+   * @internal
    * @param {foundry.applications.elements.HTMLEnrichedContentElement} element
    */
   onRender(element) {

@@ -8,6 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @abstract
  */
 export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApplicationMixin(DocumentSheetV2)) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -45,7 +46,10 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     return "pf1Entry-" + this.options.name;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -58,8 +62,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /**
    * Prepare drag-drop data and highlight dragged element
    *
+   * @hidden
+   * @internal
    * @param {DragEvent} event       The originating DragEvent
-   * @protected
    */
   _onDragStart(event) {
     const el = event.currentTarget;
@@ -95,8 +100,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /**
    * Highlight position that the element will be inserted to on drop
    *
+   * @hidden
+   * @internal
    * @param {DragEvent} event       The originating DragEvent
-   * @protected
    */
   _onDragOver(event) {
     this.clearDragHighlights();
@@ -121,8 +127,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /**
    * Inject dragged element into its new position
    *
+   * @override
+   * @hidden
    * @param {DragEvent} event       The originating DragEvent
-   * @protected
    */
   async _onDrop(event) {
     const dragEventData = CONFIG.ux.TextEditor.getDragEventData(event);
@@ -146,8 +153,8 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @internal
+   * @hidden
+   * @override
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -175,6 +182,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
 
   /**
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -286,14 +294,14 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /**
    * Update internal data snapshot on form change
    *
+   * @override
+   * @hidden
+   * @this {AbstractListSelector}
    * @param formConfig
    * @param event
-   * @override
-   * @protected
-   * @this {AbstractListSelector}
    * @returns {Promise<void>}
    */
-  async _onChangeForm(formConfig, event) {}
+  _onChangeForm(formConfig, event) {}
 
   /* -------------------------------------------- */
 
@@ -325,7 +333,10 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
     this.document.update(this._getUpdateData());
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 

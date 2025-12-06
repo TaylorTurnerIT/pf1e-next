@@ -4,6 +4,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * Simple interface to manage actor spellbooks.
  */
 export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["pf1-v2", "spellbook-manager"],
     window: {
@@ -21,12 +22,17 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     manager: {
       template: "systems/pf1/templates/apps/spellbook-manager.hbs",
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return game.i18n.localize("PF1.Application.SpellbookManager.Title") + ": " + this.document.name;
   }
@@ -36,7 +42,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     return [];
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _canRender(options) {
     if (options.renderContext === "updateActor") {
       // Deny re-rendering if actor is updated but not spells
@@ -44,6 +53,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
@@ -109,7 +122,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     return bookId;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onChangeForm(formConfig, event) {
     super._onChangeForm(formConfig, event);
 

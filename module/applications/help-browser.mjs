@@ -9,6 +9,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @type {AbortController} */
   #controller;
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     id: "pf1-help-browser",
     classes: ["pf1-v2", "help-browser"],
@@ -23,12 +24,13 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
       height: 600,
     },
     actions: {
-      forward: this._forwardInHistory,
-      back: this._backInHistory,
-      nav: this._onNavigate,
+      forward: this.#forwardInHistory,
+      back: this.#backInHistory,
+      nav: this.#onNavigate,
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/help-browser.hbs",
@@ -82,8 +84,8 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @override
+   * @hidden
    */
   async _prepareContext() {
     const separator = "/";
@@ -116,6 +118,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Opens a specific page in the help browser.
    *
+   * @public
    * @param {string} url - The help URL to open
    */
   openUrl(url) {
@@ -131,29 +134,6 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     this._currentPage = { url };
     this.render({ header, force: true });
-  }
-
-  /* -------------------------------------------- */
-
-  /** @inheritdoc */
-  async _render(force, options) {
-    await super._render(force, options);
-    const contentElement = this.element.querySelector(".content");
-
-    if (this._currentPage.scrollTop) {
-      // Dirty timeout to wait for loading of images with unknown height
-      setTimeout(() => {
-        contentElement.scrollTop = this._currentPage.scrollTop;
-      }, 0);
-    } else if (options.header) {
-      // eslint-disable-next-line unicorn/prefer-query-selector
-      const headerElement = document.getElementById(`pf1-help-browser-${options.header}`);
-      if (headerElement) {
-        setTimeout(() => {
-          headerElement.scrollIntoView({ block: "start" });
-        }, 0);
-      }
-    }
   }
 
   /* -------------------------------------------- */
@@ -174,8 +154,13 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  /** Go back one page in history. */
-  static _backInHistory() {
+  /**
+   * Go back one page in history.
+   *
+   * @internal
+   * @this {HelpBrowserPF}
+   */
+  static #backInHistory() {
     if (!this._backwardHistory.length) return;
     this._forwardHistory.push(this.getCurrentHistoryObject());
     this._currentPage = this._backwardHistory.pop();
@@ -184,8 +169,13 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* -------------------------------------------- */
 
-  /** Go forward one page in history. */
-  static _forwardInHistory() {
+  /**
+   * Go forward one page in history.
+   *
+   * @internal
+   * @this {HelpBrowserPF}
+   */
+  static #forwardInHistory() {
     if (!this._forwardHistory.length) return;
     this._backwardHistory.push(this.getCurrentHistoryObject());
     this._currentPage = this._forwardHistory.pop();
@@ -197,10 +187,11 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * On navigation action
    *
+   * @this {HelpBrowserPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} elem
    */
-  static _onNavigate(event, elem) {
+  static #onNavigate(event, elem) {
     event.preventDefault();
     event.stopPropagation();
 
@@ -212,9 +203,10 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -246,7 +238,10 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 

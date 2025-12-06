@@ -103,7 +103,7 @@ export class Condition extends RegistryEntry {
  * @group Conditions
  * @see {@link Registry}
  * @see {@link Condition}
- * @augments {Registry<Condition>}
+ * @extends {Registry<Condition>}
  */
 export class Conditions extends Registry {
   /** @inheritdoc */

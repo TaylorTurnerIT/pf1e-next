@@ -6,6 +6,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @param {ActorPF} actor     The Actor instance for which to configure resting
  */
 export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -25,6 +26,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/actor-rest.hbs",
@@ -37,8 +39,8 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     return {
@@ -51,6 +53,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   /**
    * Alias the document property to actor
    *
+   * @hidden
    * @type {ActorPF}
    */
   get actor() {
@@ -63,6 +66,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    * Configure the title of the actor rest window to include the Actor name
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -75,6 +79,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    * Trigger the actor rest with the provided form input as options.
    *
    * @internal
+   * @hidden
    * @this {ActorRestDialog}
    * @param {SubmitEvent} event                                     The originating form submission event
    * @param {HTMLFormElement} form                                  The form element that was submitted

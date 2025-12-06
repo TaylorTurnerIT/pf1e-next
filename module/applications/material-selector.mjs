@@ -6,6 +6,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * A specialized app used to select material types.
  */
 export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "material-selector-{id}",
@@ -26,6 +27,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/material-selector.hbs",
@@ -65,6 +67,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /**
    * @override
+   * @hidden
    * @param {object} options - The options for the application.
    * @returns {object} - The initialized options.
    */
@@ -76,7 +79,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return options;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canRender(options) {
     if (this.hasBase) return;
 
@@ -108,6 +114,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return this.#material;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
 
@@ -117,8 +127,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -165,6 +175,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * Configure the title of the trait selector window
    *
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -243,7 +254,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return info;
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);
 
@@ -252,7 +266,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -264,9 +281,10 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * Attach event listeners to the rendered application form.
    *
+   * @hidden
+   * @override
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
-   * @protected
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -288,7 +306,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * The event handler for changes to form input elements
    *
-   * @internal
+   * @hidden
+   * @override
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}

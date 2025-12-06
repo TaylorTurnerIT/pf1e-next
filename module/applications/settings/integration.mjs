@@ -14,6 +14,7 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
  * An application that lets the user configure module integration related settings.
  */
 export class IntegrationConfig extends AbstractSettingsApplication {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "integration",
     phraseKey: "PF1.Application.Settings.Integration",
@@ -23,6 +24,7 @@ export class IntegrationConfig extends AbstractSettingsApplication {
     },
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/integration.hbs",
@@ -36,7 +38,7 @@ export class IntegrationConfig extends AbstractSettingsApplication {
 
   /**
    * @override
-   * @protected
+   * @hidden
    * @param {string} partId
    * @param {ApplicationRenderContext} context
    */

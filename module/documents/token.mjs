@@ -102,6 +102,7 @@ export class TokenDocumentPF extends TokenDocument {
    * Hijack Token health bar rendering to include temporary and temp-max health in the bar display
    *
    * @override
+   * @hidden
    * @param {string} barName - Bar name
    * @param {object} [options] - Additional options
    * @param {string} [options.alternative] - Alt bar path to use

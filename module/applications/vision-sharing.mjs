@@ -22,6 +22,7 @@ function addVisionSharingContextMenu(html, entries) {
 Hooks.on("getActorContextOptions", addVisionSharingContextMenu);
 
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "vision-sharing", "standard-form"],
@@ -43,6 +44,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/vision-sharing.hbs",
@@ -52,6 +54,10 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     let title = game.i18n.localize("PF1.Application.VisionSharing.Label") + `: ${this.actor.name}`;
     if (this.actor.token) title += "[" + game.i18n.localize("Token") + "]";
@@ -68,6 +74,10 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     if (v === "false" || v === "no" || v === false) return false;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _prepareContext() {
     const config = this._config ?? this.actor.getFlag("pf1", "visionSharing");
     this._config = undefined;

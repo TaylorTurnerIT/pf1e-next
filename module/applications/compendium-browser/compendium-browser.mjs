@@ -172,6 +172,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     render: foundry.utils.debounce(this.render.bind(this), 300),
   };
 
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: ["pf1-v2", "compendium-browser"],
@@ -210,6 +211,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
@@ -218,6 +223,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return options;
   }
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
@@ -341,7 +347,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return foundry.applications.handlebars.renderTemplate(this.ENTRY_TEMPLATE, { entries });
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   get title() {
     return game.i18n.format("PF1.CompendiumBrowserTitle", { type: game.i18n.localize(this.constructor.typeName) });
   }
@@ -636,7 +645,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return entries;
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     if (partId !== "form") return context;
@@ -726,6 +738,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   async _preRender(context, options) {
     clearTimeout(this.#purgeTimer);
     this.#purgeTimer = null;
@@ -733,7 +749,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return super._preRender(context, options);
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -781,6 +800,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
   /* -------------------------------------------- */
 
+  /**
+   * @hidden
+   * @override
+   */
   _onClose(options) {
     super._onClose(options);
 
@@ -807,14 +830,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Form Change Event
    *
+   * @override
+   * @hidden
+   * @this {CompendiumBrowser}
    * @param {ApplicationFormConfiguration} _formConfig - The configuration of the form being changed
    * @param {Event} event - The triggering event
-   * @override
-   * @protected
-   * @this {CompendiumBrowser}
-   * @returns {Promise<void>}
    */
-  async _onChangeForm(_formConfig, event) {
+  _onChangeForm(_formConfig, event) {
     switch (event.target.name) {
       case "sortOrder": {
         const select = event.target;
@@ -918,7 +940,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Get the set of ContextMenu options which should be used for the compendium browser's entries.
    *
-   * @protected
+   * @hidden
+   * @override
    * @returns {object[]} - The Array of ContextMenu options
    */
   _getEntryContextOptions() {
@@ -948,12 +971,18 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     ];
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   _canDragStart(_selector) {
     return true;
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   _onDragStart(event) {
     const { uuid } = event.currentTarget.dataset;
 

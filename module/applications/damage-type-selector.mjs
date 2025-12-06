@@ -3,6 +3,7 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
     form: {
@@ -21,6 +22,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
     sheetConfig: false,
   };
 
+  /** @hidden */
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/damage-type-selector.hbs",
@@ -67,6 +69,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * entry selector instance based on document and attribute that is being edited.
    *
    * @override
+   * @hidden
    * @param {ApplicationConfiguration} options    The provided configuration options for the Application
    * @returns {ApplicationConfiguration}           The final configuration values for the application
    */
@@ -85,8 +88,8 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    */
   async _prepareContext() {
     const types = pf1.registry.damageTypes
@@ -133,13 +136,13 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   /**
    * Update internal data snapshot on form change
    *
+   * @override
+   * @hidden
+   * @this {DamageTypeSelector}
    * @param {ApplicationFormConfiguration} formConfig - The configuration of the form being changed
    * @param {Event} event - The triggering event
-   * @override
-   * @protected
-   * @this {DamageTypeSelector}
    */
-  async _onChangeForm(formConfig, event) {
+  _onChangeForm(formConfig, event) {
     event.preventDefault();
 
     /** @type {HTMLInputElement} */
@@ -164,6 +167,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
 
   /**
    * @override
+   * @hidden
    * @param {Event} event
    * @param {object} formData
    */

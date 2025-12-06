@@ -5,6 +5,8 @@ export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
 export * as mitigation from "./migration/mitigation.mjs";
 
+/** @import {SystemData,UpdateData,ItemData} from "./migration" */
+
 /**
  * If coming from older versions than the key, client must commit soft migrations for defined documents.
  *

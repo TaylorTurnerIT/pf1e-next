@@ -48,6 +48,8 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    *
    * Synced with Foundry v12.331
    *
+   * @override
+   * @hidden
    * @param {string} embeddedName
    * @param {string} id
    * @param {object} options
