@@ -161,6 +161,7 @@ export class ActionUse {
     return 0;
   }
 
+  // TODO (jsdoc): incorrect return type. Also it might be useful to either inherit docs or document this method properly.
   /**
    * @returns {Promise<object>} The roll data object for this attack.
    */
@@ -592,6 +593,18 @@ export class ActionUse {
               [modifier.formula, modifier.damageType, false],
             ];
             break;
+          // Add formula to enhancement property
+          case "enhancement":
+            /**
+             * Used for later enhancement override at rollAttack
+             *
+             * @see {@link pf1.components.ItemAction.rollAttack}
+             */
+            this.shared.conditionalPartsCommon.enhancement = [
+              ...(this.shared.conditionalPartsCommon.enhancement ?? []),
+              conditionalRoll.total,
+            ];
+            break;
           // Add formula to the size property
           case "size":
             rollData.size += conditionalRoll.total;
@@ -703,9 +716,9 @@ export class ActionUse {
   /**
    * Determines conditional parts used in a specific attack.
    *
-   * @param {object} atk - The attack used.
+   * @param {ActionUseAttack} atk - The attack used.
    * @param {number} [index=0] - The index of the attack, in order of enabled attacks.
-   * @returns {object} The conditional parts used.
+   * @returns {ConditionalParts} The conditional parts used.
    */
   _getConditionalParts(atk, { index = 0 }) {
     const result = {};

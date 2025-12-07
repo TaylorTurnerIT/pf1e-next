@@ -61,4 +61,13 @@ declare module "./action-use.mjs" {
      */
     delete: Function;
   };
+
+  // TODO (jsdoc): right now keys are gibberish for an outsider. It should be properly documented.
+  type ConditionalParts = {
+    ["attack.normal"]?: string[];
+    ["attack.crit"]?: string[];
+    ["damage.normal"]?: string[];
+    ["damage.crit"]?: string[];
+    ["damage.nonCrit"]?: string[];
+  };
 }

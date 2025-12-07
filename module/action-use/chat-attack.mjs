@@ -147,6 +147,15 @@ export class ChatAttack {
     this.effectNotesHTML = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
   }
 
+  // TODO (jsdoc): document this properly. It's missing information regarding the parameters and functionality.
+  /**
+   * @param {object} [options]
+   * @param {boolean} [options.noAttack]
+   * @param {string} [options.bonus]
+   * @param {string[]} [options.extraParts]
+   * @param {boolean} [options.critical]
+   * @param {import("@actionUse/action-use").ConditionalParts} [options.conditionalParts]
+   */
   async addAttack({ noAttack = false, bonus = null, extraParts = [], critical = false, conditionalParts = {} } = {}) {
     if (!this.action.item) return;
 

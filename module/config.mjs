@@ -2934,6 +2934,9 @@ export const conditionalTargets = /** @type {const} */ ({
     hasteDamage: "PF1.Haste",
     rapidShotDamage: "PF1.RapidShot",
   },
+  enhancement: {
+    _label: "PF1.Enhancement",
+  },
   size: {
     _label: "PF1.Size",
   },

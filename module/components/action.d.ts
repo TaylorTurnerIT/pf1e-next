@@ -3,6 +3,16 @@ import { Activation } from "@models/fields/factory/fields";
 export {};
 
 declare module "./action.mjs" {
+  // TODO (jsdoc): document the properties as well as the scope of the interface
+  interface ConditionalTargetEntry {
+    id: string;
+    sort: number;
+    label: string;
+    disabled: boolean;
+    simple?: boolean;
+    choices?: Record<string, string>;
+  }
+
   interface ItemAction extends Activation {
     /** @internal */
     _id: string;

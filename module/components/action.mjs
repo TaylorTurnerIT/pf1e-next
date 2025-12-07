@@ -1631,6 +1631,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
    * @param {pf1.components.ItemChange[]} [options.extraChanges] - Additional changes
+   * @param {SharedActionData} [options.shared] - Shared action data.
    * @returns {Promise<D20RollPF>}
    */
   async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
@@ -1686,7 +1687,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const shared = options.shared ?? {};
 
     // Add enhancement bonus to changes
-    const enh = shared.overrides?.enhancement ?? shared.config?.enhancement ?? this.enhancementBonus;
+    const enh =
+      shared.overrides?.enhancement ??
+      shared.config?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
     if (enh > 0) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1881,7 +1884,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const shared = options.shared ?? {};
 
       // Add enhancement bonus to changes
-      const enh = shared.overrides?.enhancement ?? shared.config?.enhancement ?? this.enhancementBonus;
+      const enh =
+        shared.overrides?.enhancement ??
+        shared.config?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
       if (enh > 0) {
         changes.push(
           new pf1.components.ItemChange({
@@ -1997,6 +2002,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       hasDamage = this.hasDamage,
       hasSave = this.hasSave;
 
+    /** @type {Array<ConditionalTargetEntry>} */
     const results = [
       { id: "attack", sort: 1_000, label: pf1.config.conditionalTargets.attack._label, disabled: !hasAttack },
       {
@@ -2007,11 +2013,18 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         simple: true,
       },
       { id: "damage", sort: 3_000, label: pf1.config.conditionalTargets.damage._label, disabled: !hasDamage },
-      { id: "size", sort: 4_000, label: pf1.config.conditionalTargets.size._label, disabled: !hasDamage, simple: true },
-      { id: "dc", sort: 5_000, label: game.i18n.localize("PF1.DC"), disabled: !hasSave, simple: true },
+      {
+        id: "enhancement",
+        sort: 4_000,
+        label: pf1.config.conditionalTargets.enhancement._label,
+        disabled: !hasAttack || !hasDamage,
+        simple: true,
+      },
+      { id: "size", sort: 5_000, label: pf1.config.conditionalTargets.size._label, disabled: !hasDamage, simple: true },
+      { id: "dc", sort: 6_000, label: game.i18n.localize("PF1.DC"), disabled: !hasSave, simple: true },
       {
         id: "effect",
-        sort: 6_000,
+        sort: 7_000,
         label: pf1.config.conditionalTargets.effect._label,
         choices: {},
         /** @type {boolean} */
@@ -2021,7 +2034,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       },
       {
         id: "misc",
-        sort: 7_000,
+        sort: 8_000,
         label: pf1.config.conditionalTargets.misc._label,
         choices: {},
         /** @type {boolean} */
@@ -2031,7 +2044,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       },
       {
         id: "charges",
-        sort: 8_000,
+        sort: 9_000,
         label: game.i18n.localize("PF1.ChargeCost"),
         disabled: !this.isCharged,
         simple: true,
@@ -2047,6 +2060,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     // Convert results into its final form
+    /** @type {Record<string, ConditionalTargetEntry>} */
     const result = {};
     for (const entry of results.sort((a, b) => a.sort - b.sort)) {
       if (entry.disabled) continue;
@@ -2060,8 +2074,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Generates lists of conditional sub-targets this action can have.
    *
-   * @param {object} entry - The target entry
-   * @returns {object} - Same as the target entry parameter with added info.
+   * @param {ConditionalTargetEntry} entry - The target entry
+   * @returns {ConditionalTargetEntry} - Same as the target entry parameter with added info.
    */
   getConditionalSubTargets(entry) {
     entry.choices ??= {};
