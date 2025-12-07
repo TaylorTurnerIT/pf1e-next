@@ -733,4 +733,9 @@ export class PhysicalItemModel extends ActionItemModel {
     const mult = costTable[itemSize];
     return mult ?? 1;
   }
+
+  /** @inheritDoc */
+  get isPhysical() {
+    return true;
+  }
 }

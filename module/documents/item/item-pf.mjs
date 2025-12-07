@@ -32,14 +32,12 @@ export class ItemPF extends ItemBasePF {
       },
     });
 
-    if (this.hasActions) {
-      /**
-       * A {@link Collection} of {@link ItemAction}s.
-       *
-       * @type {Collection<pf1.components.ItemAction>}
-       */
-      this.actions = new Collection();
-    }
+    /**
+     * A {@link Collection} of {@link ItemAction}s.
+     *
+     * @type {Collection<pf1.components.ItemAction>}
+     */
+    this.actions = new Collection();
 
     /** @type {Collection<string, pf1.components.ItemScriptCall>} */
     this.scriptCalls = new Collection();
@@ -118,36 +116,74 @@ export class ItemPF extends ItemBasePF {
   /**
    * Whether the item is tangible physical object in reality.
    *
-   * @remarks
-   * - You can utilize this with raw data via `CONFIG.Item.documentClasses[type]?.isPhysical`
-   *
+   * @deprecated
    * @type {boolean}
    */
   static get isPhysical() {
+    foundry.utils.logCompatibilityWarning("ItemPF.isPhysical is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     return this.system.isPhysical;
   }
 
-  /** {@inheritDoc ItemPF.isPhysical:getter} */
+  /**
+   * Whether or not this is a physical item.
+   *
+   * This queries `system.isPhysical` for actual truth.
+   */
   get isPhysical() {
-    return this.constructor.isPhysical;
+    return this.system.isPhysical ?? false;
   }
 
-  /** @type {boolean} */
+  /**
+   * @deprecated
+   * @type {boolean}
+   */
   static get hasChanges() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasChanges is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
     return this.system.hasChanges;
   }
 
-  /** {@inheritDoc ItemPF.isPhysical:getter} */
+  /**
+   * @deprecated
+   * @type {boolean}
+   */
   get hasChanges() {
+    foundry.utils.logCompatibilityWarning("ItemPF#hasChanges is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
     return this.constructor.hasChanges;
   }
 
+  /**
+   * @deprecated
+   */
   static get hasActions() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     return this.system.hasChanges;
   }
 
-  /** {@inheritDoc ItemPF.hasActions:getter} */
+  /**
+   * {@inheritDoc ItemPF.hasActions:getter}
+   *
+   * @deprecated
+   */
   get hasActions() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     return this.constructor.hasActions;
   }
 
@@ -607,7 +643,7 @@ export class ItemPF extends ItemBasePF {
     super.prepareDerivedData();
 
     // Update changes
-    if (this.hasChanges) {
+    if ("changes" in this.system.schema.fields) {
       this._prepareChanges();
     }
 

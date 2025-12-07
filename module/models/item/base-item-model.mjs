@@ -1099,4 +1099,21 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       });
     }
   }
+
+  /**
+   * Is this a physical item?
+   *
+   * @abstract
+   * @type {boolean}
+   */
+  get isPhysical() {
+    return this.constructor.isPhysical;
+  }
+
+  /**
+   * {@inheritDoc BaseItemModel#isPhysical}
+   */
+  static isPhysical() {
+    return false;
+  }
 }

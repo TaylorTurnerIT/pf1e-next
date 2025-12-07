@@ -208,5 +208,7 @@ declare module "./base-character-model.mjs" {
     currency: Record<string, number>;
     altCurrency: Record<string, number>;
     config: {};
+
+    parent: ActorPF;
   }
 }

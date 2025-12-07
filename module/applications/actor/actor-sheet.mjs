@@ -5057,7 +5057,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Focuses certain tab based on provided item.
    *
    * @internal
-   * @param {*} item
+   * @param {Item|object} item - Item document or raw data for such
    */
   _focusTabByItem(item) {
     let tabId;
@@ -5077,16 +5077,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       case "feat":
         tabId = "feats";
         break;
-      case "weapon":
-      case "equipment":
-      case "consumable":
-      case "loot":
-      case "container":
-        tabId = "inventory";
-        break;
       case "attack":
         tabId = "combat";
         break;
+    }
+
+    if (CONFIG.Item.dataModels[item.type].isPhysical) {
+      tabId = "inventory";
     }
 
     if (tabId) this.activateTab(tabId, { group: "primary" });

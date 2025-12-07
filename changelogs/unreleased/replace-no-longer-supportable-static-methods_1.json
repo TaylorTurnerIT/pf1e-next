@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ ItemPF static getters determining item capabilities deprecated with no replacement.",
+  "type": "API",
+  "issue": ""
+}

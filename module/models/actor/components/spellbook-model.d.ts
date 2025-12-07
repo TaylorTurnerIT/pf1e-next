@@ -41,5 +41,7 @@ declare module "./spellbook-model.mjs" {
     spellSlotAbilityBonusFormula: string;
     domainSlotValue: number;
     noAbilityLimit: boolean;
+
+    parent: pf1.models.actor.BaseCharacterModel;
   }
 }

@@ -247,7 +247,7 @@ export class ActorBasePF extends Actor {
     /** @type {ItemChange[]} */
     const changes = [];
     for (const item of this.items) {
-      if (item.isActive && item.hasChanges && item.changes.size) {
+      if (item.isActive && item.changes?.size) {
         changes.push(...item.changes);
       }
     }
@@ -326,7 +326,7 @@ export class ActorBasePF extends Actor {
 
     // Parse change flags
     for (const i of this.items) {
-      if (!i.isActive || !i.hasChanges || !i.system.changeFlags?.size) continue;
+      if (!i.isActive || !i.system.changeFlags?.size) continue;
 
       for (const k of i.system.changeFlags) {
         this.changeFlags.add(k);
