@@ -735,7 +735,7 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  get isPhysical() {
+  static get isPhysical() {
     return true;
   }
 }
