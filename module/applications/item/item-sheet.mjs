@@ -48,7 +48,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Related core issue: https://github.com/foundryvtt/foundryvtt/issues/9748
     const links = this._tabs.find((t) => t.group === "links");
     if (this.item.type === "class") {
-      links.active = "classAssociations";
+      links.active = "supplements";
     } else if (pf1.const.chargeSharingItems.has(this.item.type)) {
       links.active = "charges";
     }
@@ -1143,27 +1143,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (pf1.const.chargeSharingItems.has(this.item.type)) {
       context.links.list.push({
         id: "charges",
-        label: game.i18n.localize("PF1.LinkTypeCharges"),
-        help: game.i18n.localize("PF1.LinkHelpCharges"),
+        label: game.i18n.localize("PF1.Links.charges.Label"),
+        help: game.i18n.localize("PF1.Links.charges.Help"),
         items: [],
         canDeleteLink: false,
-      });
-    }
-
-    // Add class associations
-    if (context.isClass) {
-      context.links.list.push({
-        id: "classAssociations",
-        label: game.i18n.localize("PF1.LinkTypeClassAssociations"),
-        help: game.i18n.localize("PF1.LinkHelpClassAssociations"),
-        fields: {
-          level: {
-            type: "Number",
-            label: game.i18n.localize("PF1.Level"),
-          },
-        },
-        items: [],
-        canDeleteLink: true,
       });
     }
 
@@ -1171,23 +1154,30 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     context.links.list.push(
       {
         id: "children",
-        label: game.i18n.localize("PF1.LinkTypeChildren"),
-        help: game.i18n.localize("PF1.LinkHelpChildren"),
+        label: game.i18n.localize("PF1.Links.children.Label"),
+        help: game.i18n.localize("PF1.Links.children.Help"),
         items: [],
         canDeleteLink: true,
       },
       {
         id: "supplements",
-        label: game.i18n.localize("PF1.LinkTypeSupplements"),
-        help: game.i18n.localize("PF1.LinkHelpSupplements"),
+        label: game.i18n.localize("PF1.Links.supplements.Label"),
+        help: game.i18n.localize("PF1.Links.supplements.Help"),
         fields: {
+          // TODO: Add child link creation toggle
           /*
-        // TODO: Add child link creation toggle
-        asChild: {
-          type: "Boolean",
-          label: game.i18n.localize("PF1.AsChild"),
-        },
-        */
+          asChild: {
+            type: "Boolean",
+            label: game.i18n.localize("PF1.AsChild"),
+          },
+          */
+          ...(context.isClass && {
+            level: {
+              type: "Number",
+              label: game.i18n.localize("PF1.Level"),
+              tooltip: game.i18n.localize("PF1.Links.supplements.LevelHint"),
+            },
+          }),
         },
         items: [],
         canDeleteLink: true,
@@ -2561,7 +2551,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Add extra data
     const extraData = {};
     switch (category) {
-      case "classAssociations": {
+      case "supplements": {
         const level = data.pf1Link?.level;
         if (Number.isNumeric(level)) extraData.level = level;
         break;

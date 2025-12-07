@@ -352,16 +352,22 @@ export class ItemBasePF extends Item {
    * Collect information on supplemental items and create them
    *
    * @internal
-   * @param {Array<Item>} items - Array of items to draw supplemental data from
-   * @param {Actor} actor - Owner
+   * @param {Array<ItemPF>} items - Array of items to draw supplemental data from
+   * @param {pf1.documents.actor.ActorPF} actor - Owner
    */
   static async _createSupplements(items, actor) {
     const allSupplements = new Collection();
 
     let t0 = performance.now();
+    /**
+     * @param {ItemPF} item - The item from where to collect supplements.
+     * @param {string} [classLink] - Class to link the supplements to.
+     * @param {number} [_depth=0] - Recursion depth.
+     */
     const collect = async (item, classLink, _depth = 0) => {
-      const supplements = item.system.links?.supplements ?? [];
       classLink ??= item.system.class;
+      const classLinkLevel = actor.itemTypes.class.find((c) => c.system.tag === classLink)?.system.level;
+      const supplements = item.system.links?.supplements ?? [];
 
       // Log slow fetches occasionally
       const t1 = performance.now();
@@ -373,8 +379,9 @@ export class ItemBasePF extends Item {
       // Collect supplements
       const newItemData = [];
       for (const supplement of supplements) {
-        const { uuid } = supplement;
+        const { uuid, level } = supplement;
         if (!uuid) continue; // Erroneous supplement data
+        if (level) continue; // This should be handled with `_onLevelChange`
         const extraItem = await fromUuid(uuid);
         if (!extraItem) {
           // TODO: Display notification instead when this is from UI interaction.

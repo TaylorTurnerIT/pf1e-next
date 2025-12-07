@@ -439,7 +439,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const newLevel = this.levelUp.level.new;
 
     const assocs =
-      this.item.system.links?.classAssociations
+      this.item.system.links?.supplements
         ?.filter((a) => a.level === newLevel)
         ?.map((a) => ({ ...fromUuidSync(a.uuid || ""), uuid: a.uuid })) ?? [];
 

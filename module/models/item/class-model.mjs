@@ -85,12 +85,6 @@ export class ClassModel extends BaseItemModel {
       ),
     };
 
-    // Add base datamodel extensions
-    schema.links.fields.classAssociations = new fields.ArrayField(
-      new fields.EmbeddedDataField(pf1.models.components.LinkModel),
-      { ...optionalArray }
-    );
-
     return schema;
   }
 
@@ -115,10 +109,12 @@ export class ClassModel extends BaseItemModel {
     }
 
     // Ensure class associations remain in level order
-    const classLinks = changed.system.links?.classAssociations;
+    const classLinks = changed.system.links?.supplements;
     if (classLinks?.length) {
       for (const link of classLinks) link.level ||= 1;
       classLinks.sort((a, b) => a.level - b.level);
+
+      changed.system.links.supplements = classLinks;
     }
   }
 
@@ -152,6 +148,22 @@ export class ClassModel extends BaseItemModel {
     }
 
     return super.migrateData(source);
+  }
+
+  static migrateParentData(source) {
+    if (!source.type || !source._id || !source.system) return;
+
+    /**
+     * Move classAssociations to supplements
+     *
+     * @since PF1 vNEXT
+     */
+    if (source.system.links?.classAssociations?.length) {
+      source.flags ??= {};
+      source.flags.pf1 ??= {};
+      source.flags.pf1.pendingMigration ??= {};
+      source.flags.pf1.pendingMigration.classAssociations ??= source.system.links.classAssociations;
+    }
   }
 
   /** @inheritDoc */
@@ -413,77 +425,11 @@ export class ClassModel extends BaseItemModel {
 
     // Add items associated to this class
     if (newLevel > curLevel) {
-      const associations = this.links.classAssociations;
-      const newAssociations = associations.filter((link) => link.level > curLevel && link.level <= newLevel);
-
-      const sources = new Map();
-
-      const newItems = [];
-      for (const link of newAssociations) {
-        const item = await fromUuid(link.uuid);
-        if (!item) {
-          const msg = `Could not find class association: ${link.uuid}`;
-          console.warn(link.uuid, msg, this);
-          ui.notifications?.warn(msg, { console: false });
-          continue;
-        }
-
-        sources.set(item.uuid, link);
-
-        // Apply Foundry's transformations for importing (automatically calls .toObject())
-        // This adds _stats.compendiumSource, removes extraneous permissions, resets sorting, etc.
-        const itemData = game.items.fromCompendium(item, { clearFolder: true });
-
-        // Set associated class
-        itemData.system.class = this.tag;
-
-        newItems.push({ data: itemData, link });
-      }
-
-      if (newItems.length) {
-        const itemsCreationData = newItems.sort((a, b) => a.link.level - b.link.level).map((o) => o.data);
-        // Put new items at end of their types
-        const _typeSorting = {};
-        for (const item of itemsCreationData) {
-          _typeSorting[item.type] ??= actor.itemTypes[item.type].sort((a, b) => b.sort - a.sort)[0]?.sort ?? 0;
-          _typeSorting[item.type] += CONST.SORT_INTEGER_DENSITY;
-          item.sort = _typeSorting[item.type];
-        }
-        const items = await actor.createEmbeddedDocuments("Item", itemsCreationData);
-
-        const classAssociations = {};
-        const updateData = { flags: { pf1: { links: { classAssociations } } } };
-        for (const item of items) {
-          const link = sources.get(item._stats?.compendiumSource);
-
-          // Set class association flags
-          classAssociations[item.id] = link?.level ?? 1;
-        }
-
-        await this.parent.update(updateData, { render: false });
-      }
+      await pf1.models.item.utils.level.addItems(this, actor, curLevel, newLevel, { associatedClass: this.tag });
     }
     // Remove items associated to this class
     else if (newLevel < curLevel) {
-      const associations = foundry.utils.deepClone(this.parent.getFlag("pf1", "links.classAssociations") || {});
-
-      const itemIds = [];
-      for (const [id, level] of Object.entries(associations)) {
-        const item = actor.items.get(id);
-        if (!item) {
-          delete associations[id];
-          continue;
-        }
-
-        if (level > newLevel) {
-          itemIds.push(item.id);
-          delete associations[id];
-        }
-      }
-
-      if (event !== "delete") await this.parent.setFlag("pf1", "links.classAssociations", associations);
-
-      await Item.implementation.deleteDocuments(itemIds, { parent: actor });
+      await pf1.models.item.utils.level.removeItems(this, actor, newLevel, { event });
     }
 
     // Call level change hook

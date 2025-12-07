@@ -1781,23 +1781,13 @@ export class ItemPF extends ItemBasePF {
     }
 
     switch (type) {
-      // Class association link requirements
-      case "classAssociations":
-        // Item must not be on actor and must be in compendium
+      case "supplements":
+        // Must NOT be on actor
         if (item.actor) {
           ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
           return false;
         }
-        if (!item.pack) {
-          ui.notifications.error("PF1.Warning.LinkOnlyCompendium", { localize: true });
-          return false;
-        }
         return true;
-      case "supplements":
-        // Must NOT be on actor
-        if (item.actor) ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
-        else return true;
-        break;
       case "children":
         return true;
     }
@@ -1820,8 +1810,6 @@ export class ItemPF extends ItemBasePF {
 
     // Remove name for various links
     switch (type) {
-      case "classAssociations":
-        result.level = 1;
       // eslint-disable-next-line no-fallthrough
       case "supplements":
         // System packs are assumed static

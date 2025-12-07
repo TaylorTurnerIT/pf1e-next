@@ -1244,6 +1244,10 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
   }
 
+  if (itemData.type === "class") {
+    _migrateClassAssociationsToSupplements(itemData, updateData, systemUpdate);
+  }
+
   if (itemData.type === "container") {
     await migrateContainer(itemData, { updateData, systemUpdate, item });
   }
@@ -1655,6 +1659,26 @@ function _migrateLootToAmmo(itemData, updateData, systemData) {
     systemData.abundant ??= abundant;
     foundry.utils.setProperty(updateData, "flags.pf1.-=abundant", null);
   }
+}
+
+/**
+ * With the removal on `classAssociations` is up to supplements and their level to
+ * handle this data now.
+ *
+ * @param {ItemData} itemData
+ * @param {UpdateData} updateData
+ * @param {SystemData} systemData
+ *
+ * @since PF1 vNEXT
+ */
+function _migrateClassAssociationsToSupplements(itemData, updateData, systemData) {
+  const oldClassAssociations = itemData.flags?.pf1?.pendingMigration?.classAssociations;
+  if (!oldClassAssociations) return;
+
+  systemData.links ??= {};
+  systemData.links.supplements = [...(systemData.links?.supplements ?? []), ...oldClassAssociations];
+
+  foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null);
 }
 
 function _migrateItemDefaultAmmo(itemData, updateData) {

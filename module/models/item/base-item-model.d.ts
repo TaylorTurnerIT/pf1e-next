@@ -25,8 +25,8 @@ declare module "./base-item-model.mjs" {
       dictionary?: {};
     };
     links?: {
-      children?: Array<LinkModel>;
-      supplements?: Array<LinkModel>;
+      children?: Array<pf1.models.components.LinkModel>;
+      supplements?: Array<pf1.models.components.LinkModel>;
     };
     parent?: ItemPF;
   }

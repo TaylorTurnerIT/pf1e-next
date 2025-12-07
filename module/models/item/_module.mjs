@@ -1,4 +1,5 @@
 export * as factory from "./factory/_module.mjs";
+export * as utils from "./utils/_module.mjs";
 
 export * from "./base-item-model.mjs";
 export * from "./action-item-model.mjs";
