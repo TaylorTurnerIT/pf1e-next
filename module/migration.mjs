@@ -14,7 +14,12 @@ export * as mitigation from "./migration/mitigation.mjs";
  */
 const MUST_COMMIT = /** @type {const} */ ({
   11.5: { Actor: ["trap", "haunt", "vehicle"] },
-  "12.0": { Actor: ["character", "npc"] },
+  "12.0": {
+    // .attributes.spells.spellbooks -> .spells & other changes
+    Actor: ["character", "npc"],
+    // .links.classAssociations -> .links.supplements
+    Item: ["class"],
+  },
 });
 
 /**
