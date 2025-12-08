@@ -224,6 +224,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     this.cl ??= {};
     this.cl.total = 0;
+    this.cl.bonus = 0;
 
     this.spellPoints ??= {};
     this.spellPoints.useSystem ??= false;
@@ -316,7 +317,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * Data dependent on other items
+   * Data dependent on other items and actor
    */
   prepareDependentData() {}
 
@@ -331,7 +332,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // Do not process spellbooks that are not in use
     if (!this.inUse) return;
 
-    /** @type {ActorPF} */
     const actor = this.parent.parent; // traverse to typemodel and to actor
 
     const { isSpontaneous, isPrepared, isHybrid, isPure } = this;
@@ -355,7 +355,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     /** @type {number[][]} */
     const preparedForLevelTables = pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType];
 
-    rollData ??= this.getRollData({ refresh: true });
+    rollData ??= actor.getRollData({ refresh: true });
     cache ??= this._generateSpellbookCache();
 
     // Ensure class info is available
@@ -374,137 +374,119 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       spellSlotAbilityScore = (spellbookAbility?.total ?? 10) + spellSlotAbilityScoreBonus,
       spellSlotAbilityMod = pf1.utils.getAbilityModifier(spellSlotAbilityScore);
 
-    const sourceInfo = this.parent.parent.sourceInfo;
+    const sourceInfo = actor.sourceInfo;
 
     // Set CL
-    let clTotal = 0;
-    {
-      const key = `system.spells.${this.id}.cl.total`;
-      const formula = this.cl.formula || "0";
-      let classLevelTotal = 0;
+    let clTotal = this.cl.total;
 
-      // Add NPC base
-      if (this.type === "npc") {
-        const value = this.cl.base || 0;
-        classLevelTotal += value;
-        clTotal += value;
-        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.Base"), value);
-      }
-      // Add HD
-      if (this.class === "_hd") {
-        const value = actor.system.attributes.hd.total;
-        classLevelTotal += value;
-        clTotal += value;
-        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.HitDie"), value);
-      }
-      // Add class levels
-      else if (this.class && rollData.class) {
-        const value = rollData.class?.unlevel || 0;
-        classLevelTotal += value;
-        clTotal += value;
+    const key = `system.spells.${this.id}.cl.total`;
+    const formula = this.cl.formula || "0";
+    let classLevelTotal = 0;
 
-        setSourceInfoByName(sourceInfo, key, actor.classes[this.class]?.name, value, true, "class");
-      }
-
-      // Set auto spell level calculation offset
-      if (this.autoSpellLevelCalculation) {
-        const autoFormula = this.cl.offsetFormula || "0";
-        const autoBonus = RollPF.safeRollSync(autoFormula, rollData).total ?? 0;
-        const autoTotal = Math.clamp(classLevelTotal + autoBonus, 1, 20);
-        this.cl.autoSpellLevelTotal = autoTotal;
-
-        clTotal += autoBonus;
-        if (autoBonus !== 0) {
-          setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"), autoBonus);
-        }
-      } else {
-        this.cl.autoSpellLevelTotal = classLevelTotal;
-      }
-
-      // Add from bonus formula
-      const clBonus = RollPF.safeRollSync(formula, rollData).total;
-      clTotal += clBonus;
-      if (clBonus > 0) {
-        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus);
-      } else if (clBonus < 0) {
-        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus, false);
-      }
-
-      // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
-      const penalty = actor.system.attributes?.woundThresholds?.penalty || 0;
-      if (clTotal > 0 && penalty != 0) {
-        // BUG: If CL target affects more than .cl.total this fails to do so
-        // In case CL target of WT has been disabled by users
-        if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
-          const newCL = Math.max(1, clTotal - penalty);
-          this.cl.woundPenalty = clTotal - newCL; // Keep record of how much WT actually reduced this
-          clTotal = newCL;
-        }
-      }
-
-      // Apply negative levels
-      if (rollData.attributes.energyDrain) {
-        clTotal = Math.max(0, clTotal - rollData.attributes.energyDrain);
-        setSourceInfoByName(
-          sourceInfo,
-          key,
-          game.i18n.localize("PF1.NegativeLevels"),
-          -Math.abs(rollData.attributes.energyDrain),
-          false
-        );
-      }
-
-      clTotal += this.cl.total ?? 0;
-      clTotal += this.cl.bonus ?? 0;
-      this.cl.total = clTotal;
+    // Add HD
+    if (this.class === "_hd") {
+      const hd = actor.system.attributes?.hd?.total ?? 0;
+      classLevelTotal += hd;
+      clTotal += hd;
+      setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.HitDie"), hd);
     }
+    // Add class levels
+    else if (this.class && rollData.class) {
+      const value = rollData.class?.unlevel || 0;
+      classLevelTotal += value;
+      clTotal += value;
+
+      setSourceInfoByName(sourceInfo, key, actor.classes[this.class]?.name, value, true, "class");
+    }
+
+    // Set auto spell level calculation offset
+    if (this.autoSpellLevelCalculation) {
+      const autoFormula = this.cl.offsetFormula || "0";
+      const autoBonus = RollPF.safeRollSync(autoFormula, rollData).total ?? 0;
+      const autoTotal = Math.clamp(classLevelTotal + autoBonus, 1, 20);
+      this.cl.autoSpellLevelTotal = autoTotal;
+
+      clTotal += autoBonus;
+      if (autoBonus !== 0) {
+        setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"), autoBonus);
+      }
+    } else {
+      this.cl.autoSpellLevelTotal = classLevelTotal;
+    }
+
+    // Add from bonus formula
+    const clBonus = RollPF.safeRollSync(formula, rollData).total;
+    clTotal += clBonus;
+    if (clBonus > 0) {
+      setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus);
+    } else if (clBonus < 0) {
+      setSourceInfoByName(sourceInfo, key, game.i18n.localize("PF1.CasterLevelBonusFormula"), clBonus, false);
+    }
+
+    // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
+    const penalty = actor.system.attributes?.woundThresholds?.penalty || 0;
+    if (clTotal > 0 && penalty != 0) {
+      // BUG: If CL target affects more than .cl.total this fails to do so
+      // In case CL target of WT has been disabled by users
+      if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
+        const newCL = Math.max(1, clTotal - penalty);
+        this.cl.woundPenalty = clTotal - newCL; // Keep record of how much WT actually reduced this
+        clTotal = newCL;
+      }
+    }
+
+    // Apply negative levels
+    if (rollData.attributes.energyDrain) {
+      clTotal = Math.max(0, clTotal - rollData.attributes.energyDrain);
+      setSourceInfoByName(
+        sourceInfo,
+        key,
+        game.i18n.localize("PF1.NegativeLevels"),
+        -Math.abs(rollData.attributes.energyDrain),
+        false
+      );
+    }
+
+    clTotal += this.cl.bonus ?? 0;
+    this.cl.total = clTotal;
 
     // Set concentration bonus
-    {
-      // Temp fix for old actors that fail migration
-      if (Number.isFinite(this.concentration)) {
-        console.error(`Bad spellbook concentration value "${this.concentration}" in spellbook "${this.id}"`);
-        this.concentration = {};
-      }
+    // Bonus formula
+    const concFormula = this.concentrationFormula;
+    const formulaRoll = concFormula?.length
+      ? RollPF.safeRollSync(concFormula, rollData, undefined, undefined, { minimize: true })
+      : { total: 0, isDeterministic: true };
+    const rollBonus = formulaRoll.isDeterministic ? formulaRoll.total : 0;
 
-      // Bonus formula
-      const concFormula = this.concentrationFormula;
-      const formulaRoll = concFormula?.length
-        ? RollPF.safeRollSync(concFormula, rollData, undefined, undefined, { minimize: true })
-        : { total: 0, isDeterministic: true };
-      const rollBonus = formulaRoll.isDeterministic ? formulaRoll.total : 0;
+    // Add it all up
+    const classAbilityMod = actor.system.abilities[this.ability]?.mod ?? 0;
+    const concentration = clTotal + classAbilityMod + rollBonus;
 
-      // Add it all up
-      const classAbilityMod = actor.system.abilities[this.ability]?.mod ?? 0;
-      const concentration = clTotal + classAbilityMod + rollBonus;
+    // Set source info
+    setSourceInfoByName(
+      sourceInfo,
+      `system.spells.${this.id}.concentration.total`,
+      game.i18n.localize("PF1.CasterLevel"),
+      clTotal,
+      false
+    );
+    setSourceInfoByName(
+      sourceInfo,
+      `system.spells.${this.id}.concentration.total`,
+      game.i18n.localize("PF1.SpellcastingAbility"),
+      classAbilityMod,
+      false
+    );
+    setSourceInfoByName(
+      sourceInfo,
+      `system.spells.${this.id}.concentration.total`,
+      game.i18n.localize("PF1.ByBonus"),
+      formulaRoll.isDeterministic ? formulaRoll.total : formulaRoll.formula,
+      false
+    );
 
-      // Set source info
-      setSourceInfoByName(
-        sourceInfo,
-        `system.spells.${this.id}.concentration.total`,
-        game.i18n.localize("PF1.CasterLevel"),
-        clTotal,
-        false
-      );
-      setSourceInfoByName(
-        sourceInfo,
-        `system.spells.${this.id}.concentration.total`,
-        game.i18n.localize("PF1.SpellcastingAbility"),
-        classAbilityMod,
-        false
-      );
-      setSourceInfoByName(
-        sourceInfo,
-        `system.spells.${this.id}.concentration.total`,
-        game.i18n.localize("PF1.ByBonus"),
-        formulaRoll.isDeterministic ? formulaRoll.total : formulaRoll.formula,
-        false
-      );
-
-      // Apply value
-      this.concentration ??= {};
-      this.concentration.total += concentration;
-    }
+    // Apply value
+    this.concentration.total += concentration;
 
     /**
      * Get ability bonus slots for level

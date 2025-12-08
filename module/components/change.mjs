@@ -126,6 +126,16 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
+   * Quasi-unique ID within actors change set to avoid conflicts
+   *
+   * This is not actually guaranteed to be unique, just more so than base {@link id}
+   */
+  get uniqueId() {
+    const parentId = this.document?.id ?? "__virtual";
+    return `${parentId}-${this.id}`;
+  }
+
+  /**
    * Prepare in-memory data.
    *
    * @internal

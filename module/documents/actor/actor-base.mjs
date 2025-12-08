@@ -279,10 +279,7 @@ export class ActorBasePF extends Actor {
     }
 
     for (const change of changes) {
-      // Avoid ID conflicts
-      const parentId = change.parent?.id ?? "Actor";
-      const uniqueId = `${parentId}-${change._id}`;
-      this.changes.set(uniqueId, change);
+      this.changes.set(change.uniqueId, change);
     }
 
     // Initialize the change overrides structure

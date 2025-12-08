@@ -1094,7 +1094,6 @@ export class BaseCharacterModel extends BaseActorModel {
     this._prepareNaturalReach();
 
     this._finalizeTraits();
-    this._finalizeBooks();
 
     // Add extra creature type info
     const creatureTypes = this.traits.creatureTypes.standard;
@@ -2615,6 +2614,9 @@ export class BaseCharacterModel extends BaseActorModel {
    */
   finalize() {
     this._prepareOverlandSpeeds();
+
+    // Spellbooks depend on everything else being done
+    this._finalizeBooks();
   }
 
   /**
