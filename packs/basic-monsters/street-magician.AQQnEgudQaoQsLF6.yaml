@@ -201,7 +201,7 @@ items:
       hp: 9
       level: 2
       links:
-        classAssociations:
+        supplements:
           - level: 1
             uuid: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
           - level: 1

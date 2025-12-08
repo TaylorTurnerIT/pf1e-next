@@ -58,7 +58,7 @@ system:
   hd: 8
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.7GNdI4zKfTcxNCk4
       - level: 1

@@ -38,7 +38,7 @@ system:
   hp: 10
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y
       - level: 2

@@ -152,7 +152,7 @@ items:
       hp: 21
       level: 3
       links:
-        classAssociations:
+        supplements:
           - level: 1
             uuid: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
           - level: 1
