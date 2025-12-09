@@ -1759,7 +1759,13 @@
       "HeavyArmorFullSpeed": "Full Speed in Heavy Armor",
       "LowLightVision": "Low-light vision",
       "SeeInvisibility": "See invisibility",
-      "SeeInDarkness": "See in darkness"
+      "SeeInDarkness": "See in darkness",
+      "noAblScore.str": "No Strength Score",
+      "noAblScore.dex": "No Dexterity Score",
+      "noAblScore.con": "No Constitution Score",
+      "noAblScore.int": "No Intelligence Score",
+      "noAblScore.wis": "No Wisdom Score",
+      "noAblScore.cha": "No Charisma Score"
     },
 
     "Error": {

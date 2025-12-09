@@ -3462,6 +3462,12 @@ export const changeFlags = /** @type {const} */ ({
   noHeavyEncumbrance: "PF1.ChangeFlags.NoHeavyEncumbrance",
   mediumArmorFullSpeed: "PF1.ChangeFlags.MediumArmorFullSpeed",
   heavyArmorFullSpeed: "PF1.ChangeFlags.HeavyArmorFullSpeed",
+  "noAblScore.str": "PF1.ChangeFlags.noAblScore.str",
+  "noAblScore.dex": "PF1.ChangeFlags.noAblScore.dex",
+  "noAblScore.con": "PF1.ChangeFlags.noAblScore.con",
+  "noAblScore.int": "PF1.ChangeFlags.noAblScore.int",
+  "noAblScore.wis": "PF1.ChangeFlags.noAblScore.wis",
+  "noAblScore.cha": "PF1.ChangeFlags.noAblScore.cha",
 });
 
 /**

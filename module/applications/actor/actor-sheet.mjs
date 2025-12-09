@@ -424,7 +424,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     context.abilities = foundry.utils.deepClone(context.system.abilities);
     for (const [a, abl] of Object.entries(context.abilities)) {
       abl.label = pf1.config.abilities[a];
-      abl.enabled = abl.value !== null;
+      abl.enabled = !this.actor.changeFlags.has(`noAblScore.${a}`);
       abl.totalLabel = abl.enabled ? abl.total : "—";
     }
 
@@ -1975,7 +1975,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         const abl = detail;
         const ability = system.abilities[detail] ?? {};
 
-        const hasAbility = ability.base !== null;
+        const hasAbility = !actor.changeFlags.has(`noAblScore.${abl}`);
 
         paths.push(
           { path: `@abilities.${abl}.total`, value: ability.total, sign: false },

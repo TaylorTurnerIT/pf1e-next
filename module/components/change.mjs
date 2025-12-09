@@ -501,7 +501,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       const abilityTarget = modifierChanger?.[1];
       if (abilityTarget) {
         const ability = actor.system.abilities[abilityTarget];
-        ability.mod = pf1.utils.getAbilityModifier(ability.total, {
+
+        const abilityTotal = actor.changeFlags.has(`noAblScore.${abilityTarget}`) ? null : ability.total;
+        ability.mod = pf1.utils.getAbilityModifier(abilityTotal, {
           damage: ability.damage,
           penalty: ability.penalty,
         });

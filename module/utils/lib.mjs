@@ -982,7 +982,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
  * @returns {number} The modifier for the given score.
  */
 export function getAbilityModifier(score, options = {}) {
-  if (score === undefined) return 0;
+  if (score === null) return 0;
 
   const penalty = Math.abs(options.penalty ?? 0);
   const damage = Math.abs(options.damage ?? 0);
