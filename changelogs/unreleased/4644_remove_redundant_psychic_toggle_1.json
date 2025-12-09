@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `psychic` toggle on spellbooks removed in favor of `kind`.",
+  "type": "API",
+  "issue": "4644"
+}

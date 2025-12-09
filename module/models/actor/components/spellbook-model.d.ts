@@ -19,7 +19,6 @@ declare module "./spellbook-model.mjs" {
     ability: string;
     autoSpellLevelCalculation: boolean;
     autoSpellLevels: boolean;
-    psychic: boolean;
     arcaneSpellFailure: boolean;
     hasCantrips: boolean;
     mode: string;

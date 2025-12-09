@@ -182,10 +182,6 @@
               {{checked spellbook.autoSpellLevels}}> {{localize "PF1.AutomaticSpellSlots"}}
           </label>
         </div>
-        <label class="checkbox">
-          <input type="checkbox" name="system.spells.{{bookId}}.psychic"
-           {{checked spellbook.psychic}}> {{localize "PF1.Psychic"}}
-        </label>
         <label class="checkbox" {{#if spellbook.autoSpellLevelCalculation}}data-tooltip="PF1.AutoSlotIncompatible"{{/if}}>
           <input type="checkbox" name="system.spells.{{bookId}}.spellPoints.useSystem"
             {{disabled spellbook.autoSpellLevelCalculation}}

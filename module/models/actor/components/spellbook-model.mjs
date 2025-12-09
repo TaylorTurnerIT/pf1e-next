@@ -40,7 +40,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       ability: new fields.StringField({ ...optional, initial: "int" }),
       autoSpellLevelCalculation: new fields.BooleanField({ required: false, initial: true }),
       autoSpellLevels: new fields.BooleanField({ required: false, initial: true }),
-      psychic: new fields.BooleanField({ required: false, initial: false }),
       arcaneSpellFailure: new fields.BooleanField({ required: false, initial: true }),
       hasCantrips: new fields.BooleanField({ required: false, initial: true }),
       limitedCantrips: new fields.BooleanField({ required: false, initial: undefined }),
@@ -145,6 +144,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       delete source.baseDCFormula;
     }
 
+    // Property .psychic is going away, migrate to .kind
+    // Added with PF1 vNEXT
+    if (source.psychic && source.kind === undefined) {
+      source.kind = "psychic";
+    }
+
     return super.migrateData(source);
   }
 
@@ -155,7 +160,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (source.spellSlotAbilityBonusFormula?.length === 0) delete source.spellSlotAbilityBonusFormula;
     if (source.noAbilityLimit === false) delete source.noAbilityLimit;
     if (source.limitedCantrips === false || source.hasCantrips === false) delete source.limitedCantrips;
-    if (source.psychic === false) delete source.psychic;
     if (source.baseDCFormula?.length === 0) delete source.baseDCFormula;
     if (source.castPerDayAllOffsetFormula?.length === 0) delete source.castPerDayAllOffsetFormula;
     if (source.cl) {
@@ -201,6 +205,18 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     });
 
     return this.mode;
+  }
+
+  /**
+   * @deprecated
+   */
+  get psychic() {
+    foundry.utils.logCompatibilityWarning("Spellbook#psychic is deprecated in favor of Spellbook#kind", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.kind === "psychic";
   }
 
   /** @type {string} */

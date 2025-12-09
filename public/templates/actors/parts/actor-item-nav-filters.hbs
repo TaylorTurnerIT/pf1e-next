@@ -17,7 +17,7 @@
     {{#if bookId}} {{!-- Only display on the Spellbook tab -- }}
     {{!-- Filter for spell components --}}
     {{!-- TODO (#4616): move this to a popup menu or a tooltip selector of some kind for better UX --}}
-    {{#if spellbook.psychic}}
+    {{#if (eq spellbook.kind "psychic")}}
     <li class="filter-rule special emotion" data-action="toggleFilter" data-category="{{category}}" data-filter="emotion"
       data-tooltip="PF1.Filter.component.emotion">
       <span>{{ localize "PF1.SpellComponents.Type.emotion.Abbr" }}</span>

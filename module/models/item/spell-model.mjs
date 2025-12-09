@@ -172,7 +172,7 @@ export class SpellModel extends ActionItemModel {
     if (!(this.spellbook instanceof pf1.models.actor.components.SpellbookModel)) return;
 
     // Swap non-psychic components for psychic ones
-    if (this.spellbook.psychic === true) {
+    if (this.spellbook.kind === "psychic") {
       if (this.components.verbal === true) {
         data.system.components.verbal = false;
         data.system.components.thought = true;

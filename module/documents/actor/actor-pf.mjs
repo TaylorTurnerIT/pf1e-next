@@ -822,7 +822,6 @@ export class ActorPF extends ActorBasePF {
         mode: casting.type,
         casterType: casting.progression,
         ability: casting.ability,
-        psychic: casting.spells === "psychic",
         arcaneSpellFailure: casting.spells === "arcane",
         hasCantrips: casting.cantrips,
         domainSlotValue: casting.domain,
