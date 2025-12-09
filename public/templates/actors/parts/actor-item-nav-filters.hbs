@@ -14,6 +14,7 @@
       data-tooltip="PF1.FilterEmpty"><i class="fa-solid fa-fw fa-folder-closed" inert></i></i>
     </li>
 
+    {{#if bookId}} {{!-- Only display on the Spellbook tab -- }}
     {{!-- Filter for spell components --}}
     {{!-- TODO (#4616): move this to a popup menu or a tooltip selector of some kind for better UX --}}
     {{#if spellbook.psychic}}
@@ -40,4 +41,5 @@
       <span>{{ localize "PF1.SpellComponents.Type.material.Abbr" }}</span>
     </li>
   </ul>
+  {{/if}}
 </div>
