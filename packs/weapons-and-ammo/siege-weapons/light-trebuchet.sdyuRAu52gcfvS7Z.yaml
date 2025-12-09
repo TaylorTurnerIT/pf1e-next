@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 2
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(4, 6, @size)
+          - formula: sizeRoll(4, 6, @item.size, 5)
             types:
               - bludgeoning
       duration:
@@ -29,39 +27,61 @@ system:
       extraAttacks:
         type: standard
       name: Attack
+      notes:
+        effect:
+          - '@Action[tag:scatter]{Scatter}'
       range:
         maxIncrements: 10
         minUnits: ft
-        minValue: '100'
+        minValue: '150'
         units: ft
         value: '200'
+    - _id: diiWDfOrzcghARh3
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      ammo:
+        type: none
+      area: creatures and objects within 5 feet of the target square
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: false
+        size: '5'
+        type: circle
+      name: Scatter
+      save:
+        dc: '15'
+        description: Reflex half
+        type: ref
+      tag: scatter
   ammo:
     type: siege
   baseTypes:
     - Light Trebuchet
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 4d6;
-      <strong>Critical</strong> x2; <strong>Range</strong> 200 ft. (100 ft.
-      min.); <strong>Type</strong> B</p><p><strong>Crew</strong> 3;
-      <strong>Aim</strong> 2; <strong>Load</strong> 3; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Large);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Trebuchets are similar in form to
+      <p><strong>Crew</strong> 3; <strong>Aim</strong> 2; <strong>Load</strong>
+      3; <strong>Speed</strong> 0 ft.</p><p>Trebuchets are similar in form to
       catapults, with the payload placed into a basket, cup, or sling at the end
       of a long lever, and a counterweight (often with crew or animals pulling
       attached ropes) close to the fulcrum. The leverage imparted by a trebuchet
       allows it to hurl massive missiles that scatter to a number of squares
       around the target square based on the size of the trebuchet. Trebuchets
       are too bulky to move on wheels or vehicles and must be assembled on the
-      battlefield. Trebuchets have a minimum range of 150
-      feet.</p><p><em>Light</em>: These Large siege engines typically hurl large
-      stones indirectly at a target (targeting DC 15). A light trebuchet's
-      ammunition scatters on contact, dealing full damage to the target square
-      and half its damage to creatures and objects within 5 feet of the target
-      square (creatures can make a DC 15 Reflex save to halve the damage again).
-      Light trebuchets have a hardness of 5 and 50 hit points. One use of light
-      trebuchet stones costs 15 gp and weighs 60 pounds.</p>
+      battlefield. Trebuchets have a minimum range of 150 feet.</p><p>These
+      Large siege engines typically hurl large stones indirectly at a target
+      (targeting DC 15). A light trebuchet's ammunition scatters on contact,
+      dealing full damage to the target square and half its damage to creatures
+      and objects within 5 feet of the target square (creatures can make a DC 15
+      Reflex save to halve the damage again). Light trebuchets have a hardness
+      of 5 and 50 hit points. One use of light trebuchet stones costs 15 gp and
+      weighs 60 pounds.</p>
   hardness: 5
   hp:
     base: 50
@@ -69,9 +89,12 @@ system:
     base:
       value: steel
   price: 800
+  size: lg
   sources:
     - id: PZO1118
       pages: '163'
-  subType: exotic
-  weaponSubtype: ranged
+  subType: siege
+  weaponGroups:
+    - siegeEngines
+  weaponSubtype: indirect
 type: weapon

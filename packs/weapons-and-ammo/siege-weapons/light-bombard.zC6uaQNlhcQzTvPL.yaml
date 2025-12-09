@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 4
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(5, 6, @size)
+          - formula: sizeRoll(5, 6, @item.size, 5)
             types:
               - bludgeoning
               - piercing
@@ -37,18 +35,17 @@ system:
         units: ft
         value: '100'
   ammo:
+    explode: 10
+    misfire: 2
     type: siege
   baseTypes:
     - Light Bombard
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 2; <strong>Aim</strong> 1;
-      <strong>Load</strong> 3; <strong>Speed</strong> 10
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Large);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Resembling either large cauldrons or more
-      traditional cannons, these firearms lob their ammunition in an arc in
-      order to deliver their deadly payloads over troops or castle walls.
+      <p><strong>Crew</strong> 2; <strong>Aim</strong> 1; <strong>Load</strong>
+      3; <strong>Speed</strong> 10 ft.</p><p>Resembling either large cauldrons
+      or more traditional cannons, these firearms lob their ammunition in an arc
+      in order to deliver their deadly payloads over troops or castle walls.
       Bombards are normally fired indirectly, but can also be fired as
       direct-fire siege engines. When they are used for direct fire, they take a
       -4 penalty on attack rolls and have their range increment halved, but do
@@ -67,9 +64,13 @@ system:
     base:
       value: steel
   price: 6000
+  size: lg
   sources:
     - id: PZO1118
       pages: '161'
-  subType: exotic
-  weaponSubtype: ranged
+  subType: siege
+  weaponGroups:
+    - firearms
+    - siegeEngines
+  weaponSubtype: indirect
 type: weapon

@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 2
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(4, 6, @size, 5)
+          - formula: sizeRoll(4, 6, @item.size, 5)
             types:
               - bludgeoning
       duration:
@@ -41,11 +39,8 @@ system:
     - Light Catapult
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 2; <strong>Aim</strong> 2;
-      <strong>Load</strong> 3; <strong>Speed</strong> 10
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Large);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Catapults are stone-throwing siege
+      <p><strong>Crew</strong> 2; <strong>Aim</strong> 2; <strong>Load</strong>
+      3; <strong>Speed</strong> 10 ft.</p><p>Catapults are stone-throwing siege
       engines powered by winched arms that run through torsion skeins, and hold
       their payload in a cup that swings up and over the weapon when released.
       Catapults can hurl a variety of different types of ammunition (the damage
@@ -56,15 +51,17 @@ system:
       each.</p>
   hardness: 5
   hp:
-    base: 25
+    base: 50
   material:
     base:
       value: steel
-  price: 275
+  price: 550
   size: lg
   sources:
     - id: PZO1118
       pages: '162'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon

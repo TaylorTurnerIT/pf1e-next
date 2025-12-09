@@ -15,12 +15,15 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 7)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        origin:
+          center: true
+          self: true
         size: '120'
         type: ray
       name: Line
@@ -39,12 +42,16 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 7)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '60'
         type: cone
       name: Cone
@@ -64,12 +71,16 @@ system:
       area: 30 ft blast
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 7)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: circle
       name: Explode
@@ -88,22 +99,17 @@ system:
     - Firewyrm
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Weight</strong>
-      -</p><p><strong>Damage</strong> 6d6; <strong>Critical</strong> -;
-      <strong>Range</strong> -; <strong>Type</strong>
-      fire</p><p><strong>Crew</strong> 5; <strong>Aim</strong> 2;
-      <strong>Load</strong> 6; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Direct-Fire (Gargantuan);
-      <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>This
-      siege engine is a larger version of the firedrake. A firewyrm is too large
-      to be transported to the battlefield in one piece and must be assembled
-      once the component parts reach the battlefield. A firewyrm fires its gout
-      of flame in either a 120-foot line or a 60-foot cone (crew leader's
-      choice). Targets in the area take 6d6 points of fire damage (DC 20 Reflex
-      save halves). Those who fail their saves catch on fire.</p><p>A firewyrm
-      with the broken condition that suffers a further mishap explodes, dealing
-      its damage to all creatures within a 30-foot blast (DC 20 Reflex save
-      halves).</p><p>One use of firewyrm ammunition costs 400 gp and weighs 40
+      <p><strong>Crew</strong> 5; <strong>Aim</strong> 2; <strong>Load</strong>
+      6; <strong>Speed</strong> 0 ft.</p><p>This siege engine is a larger
+      version of the firedrake. A firewyrm is too large to be transported to the
+      battlefield in one piece and must be assembled once the component parts
+      reach the battlefield. A firewyrm fires its gout of flame in either a
+      120-foot line or a 60-foot cone (crew leader's choice). Targets in the
+      area take 6d6 points of fire damage (DC 20 Reflex save halves). Those who
+      fail their saves catch on fire.</p><p>A firewyrm with the broken condition
+      that suffers a further mishap explodes, dealing its damage to all
+      creatures within a 30-foot blast (@Save[ref;dc=20]{DC 20 Reflex save
+      halves}).</p><p>One use of firewyrm ammunition costs 400 gp and weighs 40
       pounds.</p>
   hardness: 10
   hp:
@@ -112,9 +118,12 @@ system:
     base:
       value: steel
   price: 6000
+  size: grg
   sources:
     - id: PZO1118
       pages: '163'
-  subType: exotic
-  weaponSubtype: ranged
+  subType: siege
+  weaponGroups:
+    - siegeEngines
+  weaponSubtype: direct
 type: weapon

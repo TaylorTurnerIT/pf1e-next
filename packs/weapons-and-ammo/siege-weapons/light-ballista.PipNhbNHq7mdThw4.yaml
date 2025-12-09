@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 2
         critRange: 19
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(3, 8, @size)
+          - formula: sizeRoll(3, 8, @item.size, 5)
             types:
               - piercing
       duration:
@@ -39,11 +37,8 @@ system:
     - Light Ballista
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 1; <strong>Aim</strong> 0;
-      <strong>Load</strong> 2; <strong>Speed</strong> 10
-      ft.</p><p><strong>Category</strong> Direct-Fire (Large);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Resembling a massive crossbow, a
+      <p><strong>Crew</strong> 1; <strong>Aim</strong> 0; <strong>Load</strong>
+      2; <strong>Speed</strong> 10 ft.</p><p>Resembling a massive crossbow, a
       ballista's power is provided by twisted skeins of animal sinew used as
       torsion springs driving a pair of adjustable arms. A cord attached to both
       arms is winched back and a projectile is loaded into a grooved slider for
@@ -59,9 +54,14 @@ system:
     base:
       value: steel
   price: 500
+  size: lg
   sources:
     - id: PZO1118
       pages: '160'
-  subType: exotic
-  weaponSubtype: ranged
+    - id: PZO1110
+      pages: '435'
+  subType: siege
+  weaponGroups:
+    - siegeEngines
+  weaponSubtype: direct
 type: weapon

@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 4
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(8, 6, @size)
+          - formula: sizeRoll(8, 6, @item.size, 6)
             types:
               - bludgeoning
               - piercing
@@ -35,20 +33,20 @@ system:
         units: ft
         value: '150'
   ammo:
+    explode: 30
+    misfire: 1
     type: siege
   baseTypes:
     - Fiend's Mouth Cannon
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 3; <strong>Aim</strong> 1;
-      <strong>Load</strong> 3; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Direct-Fire (Huge);
-      <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>These
-      massive cannons are usually crafted in multiple pieces, and sometimes
-      feature the heads of demons, devils, or other fiends at their mouths. Like
-      normal canons, they propel their projectiles with great force. A fiend's
-      mouth cannon has a misfire range of 1 (30 ft.).</p><p>Fiend's mouth cannon
-      balls cost 45 gp and weigh 30 pounds each.</p>
+      <p><strong>Crew</strong> 3; <strong>Aim</strong> 1; <strong>Load</strong>
+      3; <strong>Speed</strong> 0 ft.</p><p>These massive cannons are usually
+      crafted in multiple pieces, and sometimes feature the heads of demons,
+      devils, or other fiends at their mouths. Like normal canons, they propel
+      their projectiles with great force. A fiend's mouth cannon has a misfire
+      range of 1 (30 ft.).</p><p>Fiend's mouth cannon balls cost 45 gp and weigh
+      30 pounds each.</p>
   hardness: 10
   hp:
     base: 140
@@ -60,6 +58,9 @@ system:
   sources:
     - id: PZO1118
       pages: '163'
-  subType: exotic
-  weaponSubtype: ranged
+  subType: siege
+  weaponGroups:
+    - firearms
+    - siegeEngines
+  weaponSubtype: direct
 type: weapon

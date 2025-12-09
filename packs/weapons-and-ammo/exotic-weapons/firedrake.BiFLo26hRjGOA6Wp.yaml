@@ -15,12 +15,15 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 6)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        origin:
+          center: true
+          self: true
         size: '60'
         type: ray
       name: Line
@@ -39,12 +42,16 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 6)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: cone
       name: Cone
@@ -64,12 +71,16 @@ system:
       area: 20-foot blast
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 6)
             types:
               - fire
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '20'
         type: circle
       name: Explode
@@ -88,22 +99,17 @@ system:
     - Firedrake
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Weight</strong>
-      -</p><p><strong>Damage</strong> 6d6; <strong>Critical</strong> -;
-      <strong>Range</strong> -; <strong>Type</strong>
-      fire</p><p><strong>Crew</strong> 3; <strong>Aim</strong> 2;
-      <strong>Load</strong> 5; <strong>Speed</strong> 10
-      ft.</p><p><strong>Category</strong> Direct-Fire (Huge);
-      <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>These
-      large siege engines are typically wheeled or attached to vehicles that can
-      transport them to the battlefield. This apparatus fires gouts of
-      alchemist's fire in either a 60-foot line or a 30-foot cone (siege crew
-      leader's choice). Targets in the area take 6d6 points of fire damage (DC
-      15 Reflex save halves); those who fail their saves also catch on
-      fire.</p><p>A firedrake with the broken condition that suffers a further
-      mishap explodes, dealing its damage to all creatures within a 20-foot
-      blast (DC 15 Reflex save halves).</p><p>One use of firedrake ammunition
-      costs 200 gp and weighs 20 pounds.</p>
+      <p><strong>Crew</strong> 3; <strong>Aim</strong> 2; <strong>Load</strong>
+      5; <strong>Speed</strong> 10 ft.</p><p>These large siege engines are
+      typically wheeled or attached to vehicles that can transport them to the
+      battlefield. This apparatus fires gouts of alchemist's fire in either a
+      60-foot line or a 30-foot cone (siege crew leader's choice). Targets in
+      the area take 6d6 points of fire damage (DC 15 Reflex save halves); those
+      who fail their saves also catch on fire.</p><p>A firedrake with the broken
+      condition that suffers a further mishap explodes, dealing its damage to
+      all creatures within a 20-foot blast (@Save[ref;dc=15]{DC 15 Reflex save
+      halves}).</p><p>One use of firedrake ammunition costs 200 gp and weighs 20
+      pounds.</p>
   hardness: 10
   hp:
     base: 70
@@ -111,9 +117,12 @@ system:
     base:
       value: steel
   price: 4000
+  size: huge
   sources:
     - id: PZO1118
       pages: '163'
-  subType: exotic
-  weaponSubtype: ranged
+  subType: siege
+  weaponGroups:
+    - siegeEngines
+  weaponSubtype: direct
 type: weapon

@@ -19,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(8, 6, @size, 7)
+          - formula: sizeRoll(8, 6, @item.size, 7)
             types:
               - bludgeoning
       duration:
@@ -39,11 +39,8 @@ system:
     - Heavy Catapult
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 4; <strong>Aim</strong> 3;
-      <strong>Load</strong> 3; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Gargantuan);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Catapults are stone-throwing siege
+      <p><strong>Crew</strong> 4; <strong>Aim</strong> 3; <strong>Load</strong>
+      3; <strong>Speed</strong> 0 ft.</p><p>Catapults are stone-throwing siege
       engines powered by winched arms that run through torsion skeins, and hold
       their payload in a cup that swings up and over the weapon when released.
       Catapults can hurl a variety of different types of ammunition (the damage
@@ -54,6 +51,9 @@ system:
       stones indirectly at a target (targeting DC 25). Heavy catapults have a
       hardness of 5 and 200 hit points. Heavy catapult stones cost 25 gp and
       weigh 90 pounds each.</p>
+  enh: null
+  equipped: true
+  hands: 1
   hardness: 5
   hp:
     base: 200
@@ -66,5 +66,7 @@ system:
     - id: PZO1118
       pages: '162'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon

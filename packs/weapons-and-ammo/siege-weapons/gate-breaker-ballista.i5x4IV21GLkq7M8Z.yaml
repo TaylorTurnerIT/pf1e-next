@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 2
         critRange: 19
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -28,7 +26,7 @@ system:
           name: Wooden structure target
       damage:
         parts:
-          - formula: sizeRoll(6, 8, @size)
+          - formula: sizeRoll(6, 8, @item.size, 7)
             types:
               - bludgeoning
       duration:
@@ -46,11 +44,8 @@ system:
     - Gate Breaker Ballista
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 5; <strong>Aim</strong> 3;
-      <strong>Load</strong> 5; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Direct-Fire (Gargantuan);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Resembling a massive crossbow, a
+      <p><strong>Crew</strong> 5; <strong>Aim</strong> 3; <strong>Load</strong>
+      5; <strong>Speed</strong> 0 ft.</p><p>Resembling a massive crossbow, a
       ballista's power is provided by twisted skeins of animal sinew used as
       torsion springs driving a pair of adjustable arms. A cord attached to both
       arms is winched back and a projectile is loaded into a grooved slider for
@@ -62,7 +57,7 @@ system:
       ballista bolts cost 50 gp and weigh 30 pounds each.</p>
   hardness: 5
   hp:
-    base: 25
+    base: 200
   material:
     base:
       value: steel
@@ -72,5 +67,7 @@ system:
     - id: PZO1118
       pages: '160'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: direct
 type: weapon

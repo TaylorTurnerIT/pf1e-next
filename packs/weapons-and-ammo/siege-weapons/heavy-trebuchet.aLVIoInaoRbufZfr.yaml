@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 2
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(8, 6, @size)
+          - formula: sizeRoll(8, 6, @item.size, 8)
             types:
               - bludgeoning
       duration:
@@ -29,41 +27,66 @@ system:
       extraAttacks:
         type: standard
       name: Attack
+      notes:
+        effect:
+          - '@Action[tag:scatter]{Scatter}'
       range:
         maxIncrements: 10
         minUnits: ft
         minValue: '200'
         units: ft
         value: '400'
+    - _id: NXJhEc9reyVUQH0T
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      ammo:
+        type: none
+      area: creatures and objects within 30 feet of the target square
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: false
+        size: '30'
+        type: circle
+      name: Scatter
+      save:
+        dc: '25'
+        description: Reflex half
+        type: ref
+      tag: scatter
   ammo:
     type: siege
   baseTypes:
     - Heavy Trebuchet
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 4; <b>Aim</b> 3; <b>Load</b> 3;
-      <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire (Gargantuan);
-      <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>Trebuchets are
-      similar in form to catapults, with the payload placed into a basket, cup,
-      or sling at the end of a long lever, and a counterweight (often with crew
-      or animals pulling attached ropes) close to the fulcrum. The leverage
-      imparted by a trebuchet allows it to hurl massive missiles that scatter to
-      a number of squares around the target square based on the size of the
-      trebuchet. Trebuchets are too bulky to move on wheels or vehicles and must
-      be assembled on the battlefield. Trebuchets have a minimum range of 150
-      feet.</p><p><em>Light</em>: These Large siege engines typically hurl large
-      stones indirectly at a target (targeting DC 15). A light trebuchet's
-      ammunition scatters on contact, dealing full damage to the target square
-      and half its damage to creatures and objects within 5 feet of the target
-      square (creatures can make a DC 15 Reflex save to halve the damage again).
-      Light trebuchets have a hardness of 5 and 50 hit points. One use of light
-      trebuchet stones costs 15 gp and weighs 60
-      pounds.</p><p><em>Standard</em>: These Huge siege engines typically hurl
-      large stones indirectly at a target (targeting DC 20). A standard
-      trebuchet's ammunition scatters on contact, dealing full damage to the
-      target square and half damage to creatures and objects within 15 feet of
-      the target square (creatures can make a DC 20 Reflex save to halve the
-      damage again). Standard trebuchets have a hardness of 5 and 100 hit
+      <p><b>Crew</b> 4; <b>Aim</b> 3; <b>Load</b> 3; <b>Speed</b> 0
+      ft.</p><p>Trebuchets are similar in form to catapults, with the payload
+      placed into a basket, cup, or sling at the end of a long lever, and a
+      counterweight (often with crew or animals pulling attached ropes) close to
+      the fulcrum. The leverage imparted by a trebuchet allows it to hurl
+      massive missiles that scatter to a number of squares around the target
+      square based on the size of the trebuchet. Trebuchets are too bulky to
+      move on wheels or vehicles and must be assembled on the battlefield.
+      Trebuchets have a minimum range of 150 feet.</p><p><em>Light</em>: These
+      Large siege engines typically hurl large stones indirectly at a target
+      (targeting DC 15). A light trebuchet's ammunition scatters on contact,
+      dealing full damage to the target square and half its damage to creatures
+      and objects within 5 feet of the target square (creatures can make a DC 15
+      Reflex save to halve the damage again). Light trebuchets have a hardness
+      of 5 and 50 hit points. One use of light trebuchet stones costs 15 gp and
+      weighs 60 pounds.</p><p><em>Standard</em>: These Huge siege engines
+      typically hurl large stones indirectly at a target (targeting DC 20). A
+      standard trebuchet's ammunition scatters on contact, dealing full damage
+      to the target square and half damage to creatures and objects within 15
+      feet of the target square (creatures can make a DC 20 Reflex save to halve
+      the damage again). Standard trebuchets have a hardness of 5 and 100 hit
       points. One use of standard trebuchet stones costs 30 gp and weighs 110
       pounds.</p><p><em>Heavy</em>: These Gargantuan siege engines typically
       hurl large stones indirectly at a target (targeting DC 25). A heavy
@@ -84,5 +107,7 @@ system:
     - id: PZO1118
       pages: '163'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon

@@ -19,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size, 5)
+          - formula: sizeRoll(6, 6, @item.size, 5)
             types:
               - bludgeoning
               - piercing
@@ -33,18 +33,17 @@ system:
         units: ft
         value: '100'
   ammo:
+    explode: 20
+    misfire: 1
     type: siege
   baseTypes:
     - Cannon
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 2; <strong>Aim</strong> 1;
-      <strong>Load</strong> 3; <strong>Speed</strong> 10
-      ft.</p><p><strong>Category</strong> Direct-Fire (Large);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Cannons are crafted of metal-some are
-      cast in one piece, others welded with iron bands-and mounted either in the
-      ground or on wooden frames. Cannons use black powder to propel their
+      <p><strong>Crew</strong> 2; <strong>Aim</strong> 1; <strong>Load</strong>
+      3; <strong>Speed</strong> 10 ft.</p><p>Cannons are crafted of metal-some
+      are cast in one piece, others welded with iron bands-and mounted either in
+      the ground or on wooden frames. Cannons use black powder to propel their
       projectiles with great force. A cannon has a misfire range of 1 (20 feet).
       Cannons have a hardness of 10 and 70 hit points. Cannon balls cost 30 gp
       each and weigh 25 pounds.</p>
@@ -60,5 +59,8 @@ system:
     - id: PZO1118
       pages: '162'
   subType: siege
+  weaponGroups:
+    - firearms
+    - siegeEngines
   weaponSubtype: direct
 type: weapon

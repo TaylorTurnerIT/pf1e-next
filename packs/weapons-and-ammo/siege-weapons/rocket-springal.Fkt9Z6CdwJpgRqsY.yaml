@@ -12,8 +12,6 @@ system:
         attack: _default
         critMult: 4
         critRange: 20
-        damage: str
-        damageMult: 1
       actionType: rwak
       activation:
         type: attack
@@ -21,13 +19,20 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(3, 10, @size)
+          - formula: sizeRoll(3, 10, @item.size, 6)
             types:
               - fire
       duration:
         units: inst
       extraAttacks:
         type: standard
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: false
+        size: '15'
+        type: circle
       name: Attack
       range:
         maxIncrements: 10
@@ -36,18 +41,18 @@ system:
         units: ft
         value: '100'
   ammo:
+    explode: 20
+    misfire: 1
     type: siege
   baseTypes:
     - Rocket Springal
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 3; <b>Aim</b> 2; <b>Load</b> 3;
-      <b>Speed</b> 0 ft.</p><p><b>Category</b> Indirect-Fire (Huge);
-      <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>A springal uses
-      a torsion-cranked composite paddle to strike a firing rack containing
-      multiple arrows or black-powder-propelled rockets, which rain down in an
-      arc over a burst area. Springals are indirect-fire weapons that affect an
-      area centered on the target square (targeting DC
+      <p><b>Crew</b> 3; <b>Aim</b> 2; <b>Load</b> 3; <b>Speed</b> 0 ft.</p><p>A
+      springal uses a torsion-cranked composite paddle to strike a firing rack
+      containing multiple arrows or black-powder-propelled rockets, which rain
+      down in an arc over a burst area. Springals are indirect-fire weapons that
+      affect an area centered on the target square (targeting DC
       20).</p><p><em>Arrow</em>: This springal propels a group of arrows that
       rains down on the targeted square and in a 15-foot burst around that
       square. One use of arrow springal ammunition costs 20 gp and weighs 10
@@ -69,5 +74,7 @@ system:
     - id: PZO1118
       pages: '163'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon

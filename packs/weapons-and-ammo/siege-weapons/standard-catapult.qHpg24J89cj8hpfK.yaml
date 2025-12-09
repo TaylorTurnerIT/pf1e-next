@@ -19,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: 6d6
+          - formula: sizeRoll(6, 6, @item.size, 6)
             types:
               - bludgeoning
       duration:
@@ -39,13 +39,8 @@ system:
     - Catapult
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 6d6;
-      <strong>Critical</strong> x2; <strong>Range</strong> 200 ft. (100 ft.
-      min.); <strong>Type</strong> B</p><p><strong>Crew</strong> 3;
-      <strong>Aim</strong> 2; <strong>Load</strong> 3; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Huge);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Catapults are stone-throwing siege
+      <p><strong>Crew</strong> 3; <strong>Aim</strong> 2; <strong>Load</strong>
+      3; <strong>Speed</strong> 0 ft.</p><p>Catapults are stone-throwing siege
       engines powered by winched arms that run through torsion skeins, and hold
       their payload in a cup that swings up and over the weapon when released.
       Catapults can hurl a variety of different types of ammunition (the damage
@@ -68,5 +63,7 @@ system:
     - id: PZO1118
       pages: '162'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon

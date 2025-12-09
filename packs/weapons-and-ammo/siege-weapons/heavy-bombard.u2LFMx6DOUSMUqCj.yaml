@@ -19,7 +19,7 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(9, 6, @size, 7)
+          - formula: sizeRoll(9, 6, @item.size, 7)
             types:
               - bludgeoning
               - piercing
@@ -35,17 +35,16 @@ system:
         units: ft
         value: '200'
   ammo:
+    explode: 30
+    misfire: 2
     type: siege
   baseTypes:
     - Heavy Bombard
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 4; <strong>Aim</strong> 3;
-      <strong>Load</strong> 5; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Indirect-Fire (Gargantuan);
-      <strong>Proficiency</strong> Siege
-      Engine</p><h3>Description</h3><p>Resembling either large cauldrons or more
-      traditional cannons, these firearms lob their ammunition in an arc in
+      <p><strong>Crew</strong> 4; <strong>Aim</strong> 3; <strong>Load</strong>
+      5; <strong>Speed</strong> 0 ft.</p><p>Resembling either large cauldrons or
+      more traditional cannons, these firearms lob their ammunition in an arc in
       order to deliver their deadly payloads over troops or castle walls.
       Bombards are normally fired indirectly, but can also be fired as
       direct-fire siege engines. When they are used for direct fire, they take a
@@ -73,5 +72,8 @@ system:
     - id: PZO1118
       pages: '161'
   subType: siege
+  weaponGroups:
+    - firearms
+    - siegeEngines
   weaponSubtype: indirect
 type: weapon
