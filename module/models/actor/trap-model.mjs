@@ -5,6 +5,10 @@ import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
  * Trap actor data model
  */
 export class TrapModel extends BaseActorModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -80,6 +84,10 @@ export class TrapModel extends BaseActorModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // CR
     if (source.cr?.base !== undefined && source.cr?.offset === undefined) {

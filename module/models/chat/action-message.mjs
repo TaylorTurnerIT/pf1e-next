@@ -4,6 +4,10 @@ import { ItemMessageModel } from "./item-message.mjs";
  * Data Model for action cards.
  */
 export class ActionMessageModel extends ItemMessageModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
     const nonEmpty = { initial: undefined, blank: false, nullable: false }; // Either undefined or something, not something but nothing
@@ -33,6 +37,10 @@ export class ActionMessageModel extends ItemMessageModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (!source) return;
 

@@ -5,7 +5,10 @@ import { RollPF } from "@dice/roll.mjs";
  * NPC actor data model
  */
 export class NPCModel extends BaseCharacterModel {
-  //
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -24,6 +27,10 @@ export class NPCModel extends BaseCharacterModel {
     return schema;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Migrate old plain CR
     const cr = source.details?.cr;
@@ -46,7 +53,7 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Context

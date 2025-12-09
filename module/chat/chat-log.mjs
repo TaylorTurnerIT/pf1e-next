@@ -1,5 +1,7 @@
 /**
  * Extends `CONFIG.ui.chat`
+ *
+ * @hideconstructor
  */
 export class ChatLogPF1 extends CONFIG.ui.chat {
   /**

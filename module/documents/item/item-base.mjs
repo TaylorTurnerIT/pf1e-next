@@ -124,7 +124,10 @@ export class ItemBasePF extends Item {
     return name;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     const model = CONFIG.Item.dataModels[source.type];
     model?.migrateParentData?.(source);
@@ -216,6 +219,10 @@ export class ItemBasePF extends Item {
     await Promise.all(promises);
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   _onUpdate(changed, context, user) {
     super._onUpdate(changed, context, user);
 

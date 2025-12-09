@@ -56,6 +56,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     this._initialize();
   }
 
+  /** @hidden */
   _initialize() {
     const options = this.options;
 

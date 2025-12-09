@@ -6,6 +6,10 @@ import { AEBaseModel } from "./ae-base.mjs";
  * Active Effect type: `buff`
  */
 export class AEBuffModel extends AEBaseModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -15,7 +19,10 @@ export class AEBuffModel extends AEBaseModel {
     };
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
 
@@ -23,7 +30,10 @@ export class AEBuffModel extends AEBaseModel {
     if (data.disabled) this.parent.updateSource({ disabled: false });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
 
@@ -31,7 +41,10 @@ export class AEBuffModel extends AEBaseModel {
     delete changed.disabled;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preDelete(context, user) {
     await super._preDelete(context, user);
 

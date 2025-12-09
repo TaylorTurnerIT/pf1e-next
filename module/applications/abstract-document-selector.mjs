@@ -5,6 +5,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * An abstract class for a document selector application.
  *
  * @abstract
+ * @hideconstructor
  */
 export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   #resolvers = Promise.withResolvers();

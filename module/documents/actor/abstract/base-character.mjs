@@ -11,7 +11,7 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class BaseCharacterPF extends ActorPF {
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -72,7 +72,7 @@ export class BaseCharacterPF extends ActorPF {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {Item|Actor} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
@@ -95,7 +95,10 @@ export class BaseCharacterPF extends ActorPF {
     }
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
@@ -530,6 +533,10 @@ export class BaseCharacterPF extends ActorPF {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     pf1.migrations._preMigrateActorData(source);
 

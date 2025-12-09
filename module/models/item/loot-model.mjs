@@ -4,12 +4,21 @@ import { PhysicalItemModel } from "./physical-item-model.mjs";
  * Datamodel for `loot` items
  */
 export class LootModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "loot",
     label: "CONFIG.Item.typeLabels.loot",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const schema = {
       ...super.defineSchema({ subType: "misc" }),

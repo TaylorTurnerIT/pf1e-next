@@ -10,6 +10,10 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   pure = false;
   hybrid = false;
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -81,7 +85,10 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     };
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // ⚠️ .cl.base merging to .cl.formula migration removed
     // It was added back on 2020-12-11 (0.76.8)

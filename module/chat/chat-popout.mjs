@@ -1,5 +1,7 @@
 /**
  * Extends `CONFIG.ChatMessage.popoutClass`
+ *
+ * @hideconstructor
  */
 export class ChatPopoutPF1 extends CONFIG.ChatMessage.popoutClass {
   /**

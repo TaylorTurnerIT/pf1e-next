@@ -386,6 +386,9 @@ export class ChatAttack {
   }
 }
 
+/**
+ * @hideconstructor
+ */
 class AttackDamage {
   flavor = "";
 

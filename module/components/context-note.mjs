@@ -1,4 +1,13 @@
+/**
+ * Context Note
+ *
+ * @hideconstructor
+ */
 export class ContextNote extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -7,6 +16,10 @@ export class ContextNote extends foundry.abstract.DataModel {
     };
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   static migrateData(source) {
     // Tuple to object
     // Since ???

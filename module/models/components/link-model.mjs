@@ -1,6 +1,10 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -11,6 +15,10 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (!source) return;
 

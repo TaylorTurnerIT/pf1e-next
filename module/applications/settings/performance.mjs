@@ -1,6 +1,13 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class PerformanceConfigModel extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 

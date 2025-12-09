@@ -5,9 +5,13 @@ const fields = foundry.data.fields;
 /**
  * A single script call category/trigger.
  *
- * @group Script Call Categories
+ * @group Script Calls
  */
 export class ScriptCallCategory extends RegistryEntry {
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     return {
       ...super.defineSchema(),
@@ -19,10 +23,10 @@ export class ScriptCallCategory extends RegistryEntry {
 }
 
 /**
- * The singleton registry of script call categories/trigger events.
+ * The singleton registry of Script Calls/trigger events.
  * At runtime this registry is accessible as `pf1.registry.scriptCalls`.
  *
- * @group Script Call Categories
+ * @group Script Calls
  * @see {@link Registry}
  * @see {@link ScriptCallCategory}
  * @extends {Registry<ScriptCallCategory>}
@@ -89,7 +93,7 @@ export class ScriptCalls extends Registry {
 /**
  * {@inheritDoc ScriptCalls}
  *
- * @group Script Call Categories
+ * @group Script Calls
  * @type {ScriptCalls}
  */
 export let scriptCalls;

@@ -1,12 +1,21 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class FeatModel extends ActionItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "feat",
     label: "CONFIG.Item.typeLabels.feat",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -40,8 +49,8 @@ export class FeatModel extends ActionItemModel {
   }
 
   /**
-   * @internal
    * @override
+   * @hidden
    * @param {object} context - Context
    * @param {User} userId - Triggering user ID
    */
@@ -61,11 +70,16 @@ export class FeatModel extends ActionItemModel {
     if (active !== undefined) return !active;
   }
 
+  /** @inheritDoc */
   static defaultName({ subType } = {}) {
     if (subType) return `PF1.Subtypes.Item.feat.${subType}.Single`;
     return null;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Remove tuples
     // @since PF1 v9

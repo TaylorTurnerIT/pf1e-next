@@ -1,6 +1,10 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
 export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
     const nonEmpty = { initial: undefined, blank: false, nullable: false }; // Either undefined or something, not something but nothing
@@ -27,6 +31,11 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
     };
   }
 
+  /**
+   * @category Document
+   * @internal
+   * @param source
+   */
   static pruneData(source) {
     for (const [key, sv] of Object.entries(source.subject ?? {})) {
       if (typeof sv === "object") delete source.subject[key];

@@ -1,6 +1,11 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class ImplantModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "implant",
@@ -8,6 +13,10 @@ export class ImplantModel extends PhysicalItemModel {
     activeState: "implanted",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -28,7 +37,10 @@ export class ImplantModel extends PhysicalItemModel {
     return schema;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
@@ -39,7 +51,7 @@ export class ImplantModel extends PhysicalItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -56,6 +68,7 @@ export class ImplantModel extends PhysicalItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID

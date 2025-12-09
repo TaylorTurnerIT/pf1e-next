@@ -12,5 +12,5 @@ export * from "./materials.mjs";
 export * from "./script-call.mjs";
 export * from "./conditions.mjs";
 export * from "./sources.mjs";
-// TODO (#4479): consider splitting into each sub-action registry as a separate module
-export * as actions from "./actions/sub-actions.mjs";
+
+export * as actions from "./actions/_module.mjs";

@@ -2,7 +2,14 @@ import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs
 
 import { FormulaField } from "@datafields/formula-field.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ExperienceConfigModel extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -16,6 +23,10 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     source.disable ??= source.disableExperienceTracking;
     if (source.track === "customFormula") source.track = "custom";

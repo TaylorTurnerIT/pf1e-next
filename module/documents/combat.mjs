@@ -224,6 +224,7 @@ export class CombatPF extends Combat {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Update data
    * @param {options} context - Context options
    * @param {string} userId - Triggering user ID
@@ -240,7 +241,7 @@ export class CombatPF extends Combat {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -449,7 +450,10 @@ export class CombatPF extends Combat {
     }
   }
 
-  /** @inheritdoc */
+  /**
+   * @override
+   * @hidden
+   */
   _onDelete(options, userId) {
     super._onDelete(options, userId);
 
@@ -473,7 +477,10 @@ export class CombatPF extends Combat {
     }
   }
 
-  /** @inheritdoc */
+  /**
+   * @override
+   * @hidden
+   */
   async _onEnter(combatant) {
     await super._onEnter(combatant);
 
@@ -490,7 +497,10 @@ export class CombatPF extends Combat {
     }
   }
 
-  /** @inheritdoc */
+  /**
+   * @override
+   * @hidden
+   */
   async _onExit(combatant) {
     await super._onExit(combatant);
 

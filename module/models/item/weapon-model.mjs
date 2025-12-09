@@ -1,12 +1,21 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class WeaponModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "weapon",
     label: "CONFIG.Item.typeLabels.weapon",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -32,7 +41,7 @@ export class WeaponModel extends PhysicalItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -55,7 +64,10 @@ export class WeaponModel extends PhysicalItemModel {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     source = super.migrateData(source);
 

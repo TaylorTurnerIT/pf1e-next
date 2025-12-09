@@ -1,12 +1,21 @@
 import { BaseItemModel } from "./base-item-model.mjs";
 
 export class RaceModel extends BaseItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "race",
     label: "CONFIG.Item.typeLabels.race",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -29,6 +38,10 @@ export class RaceModel extends BaseItemModel {
     return schema;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     source = super.migrateData(source);
 
@@ -130,7 +143,7 @@ export class RaceModel extends BaseItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Context
@@ -154,7 +167,7 @@ export class RaceModel extends BaseItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context

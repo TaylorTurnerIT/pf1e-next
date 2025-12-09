@@ -4,6 +4,10 @@ import { PreparedModel } from "@models/abstract/prepared-model.mjs";
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 export class DamagePartModel extends CompactingMixin(PreparedModel) {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -20,6 +24,10 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
     this.types ??= [];
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Since v9, convert old array format of [formula, types] tuple into object
     if (Array.isArray(source)) {

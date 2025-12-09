@@ -7,12 +7,21 @@ import { RollPF } from "@dice/roll.mjs";
  * Datamodel expressing common elements to all items.
  */
 export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     type: null,
     label: null,
     isPhysical: false,
   });
 
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema(initialData = {}) {
     const fields = foundry.data.fields;
 
@@ -97,7 +106,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     };
   }
 
-  /** @inheritDoc */
+  /**
+   * @override
+   * @hidden
+   */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
 
@@ -119,6 +131,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /**
    * @override
+   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Creation context options
    * @param {string} userId - Triggering user ID
@@ -138,7 +151,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -219,6 +232,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -275,7 +289,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return false;
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Subtype
     // @since 2022-12-21

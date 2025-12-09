@@ -3,7 +3,7 @@
  */
 export class ActiveEffectPF extends ActiveEffect {
   /**
-   * @protected
+   * @hidden
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Creation context

@@ -1,4 +1,11 @@
+/**
+ * @hideconstructor
+ */
 class SkillData extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -17,6 +24,10 @@ class SkillData extends foundry.abstract.DataModel {
 }
 
 export class SkillModel extends SkillData {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 

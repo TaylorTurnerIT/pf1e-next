@@ -6,6 +6,7 @@
  * @see https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2784
  *
  * @internal
+ * @hideconstructor
  */
 export class SourceInfo {
   value;
@@ -74,6 +75,11 @@ export class SourceInfo {
     return this.#change?.target;
   }
 
+  /**
+   * @category Document
+   * @param {any} [value] - Value override
+   * @returns {SourceInfo} - Produced clone
+   */
   clone(value) {
     return new this.constructor(value ?? this.value, this.#change, { name: this.#name });
   }

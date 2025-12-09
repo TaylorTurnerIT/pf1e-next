@@ -2,11 +2,13 @@
  * DataModel that performs automatic data preparation
  *
  * Calls {@link prepareData()} on initialization and on {@link reset()}
+ *
+ * @hideconstructor
  */
 export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * @override
-   * @protected
+   * @hidden
    * @param {object} options - Constructor options
    */
   _initialize(options = {}) {
@@ -18,6 +20,7 @@ export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * Safely prepare data
    *
+   * @category Document
    * @internal
    */
   _safePrepareData() {
@@ -31,6 +34,7 @@ export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * Prepare data after initialization or reset.
    *
+   * @category Document
    * @abstract
    * @protected
    */

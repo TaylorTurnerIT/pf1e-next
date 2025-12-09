@@ -8,11 +8,14 @@ import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
  * Conditional modifier bundle.
+ *
+ * @hideconstructor
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**
    * Metadata mimicking Foundry documents
    *
+   * @category Document
    * @internal
    * @readonly
    */
@@ -21,6 +24,10 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     label: "Conditional", // TODO: i18n
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -37,6 +44,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    *
    * Relies on {@link pf1.component.ItemAction.getEmbeddedDocument | ItemAction#getEmbeddedDocument()} to function with fromUuid() and similar functions.
    *
+   * @category Document
    * @type {string}
    */
   get uuid() {
@@ -68,6 +76,10 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     return result;
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   _configure(options) {
     super._configure(options);
 
@@ -83,6 +95,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   }
 
   /**
+   * @category Document
    * @internal
    */
   prepareData() {
@@ -92,6 +105,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   }
 
   /**
+   * @category Document
    * @internal
    */
   _prepareModifiers() {
@@ -120,6 +134,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   /**
    * Create new conditional
    *
+   * @category Document
    * @param {object|object[]} data - Data to create conditional(s) from.
    * @param {object} context - Context data
    * @param {ItemAction} context.parent Parent action to add the conditional to.
@@ -146,7 +161,10 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     return data.map((o) => parent.conditionals.get(o._id));
   }
 
-  /** @type {string} */
+  /**
+   * @type {string}
+   * @category Document
+   */
   get id() {
     return this._id;
   }
@@ -154,6 +172,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   /**
    * Update conditional
    *
+   * @category Document
    * @param {object} updateData
    * @param {object} options
    */
@@ -178,6 +197,8 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 
   /**
    * Delete conditional
+   *
+   * @category Document
    */
   async delete() {
     const conditionals = this.parent.conditionals.map((c) => c.toObject());
@@ -191,6 +212,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * Used by {@link ItemAction#update()} to determine if actual update is necessary.
    *
    * @internal
+   * @hidden
    * @param {object} data
    * @returns {object}
    */
@@ -222,6 +244,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   }
 
   /**
+   * @category Document
    * @internal
    * @param {object} data
    */
@@ -240,11 +263,14 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
 
 /**
  * Individual modifier in a conditional bundle.
+ *
+ * @hideconstructor
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**
    * Metadata mimicking Foundry documents
    *
+   * @category Document
    * @internal
    * @readonly
    */
@@ -253,6 +279,10 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     label: "Modifier", // TODO: i18n
   });
 
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -291,12 +321,17 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    *
    * Relies on {@link pf1.component.ItemConditional.getEmbeddedDocument | ItemConditional#getEmbeddedDocument()} to function with fromUuid() and similar functions.
    *
+   * @category Document
    * @type {string}
    */
   get uuid() {
     return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (!source) return;
 
@@ -343,7 +378,10 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
     return super.migrateData(source);
   }
 
-  /** @type {string} */
+  /**
+   * @category Document
+   * @type {string}
+   */
   get id() {
     return this._id;
   }
@@ -363,6 +401,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Create conditional modifier
    *
+   * @category Document
    * @param {object} data - Creation data
    * @param {object} context - Context data
    * @param {ItemConditional} context.parent - Parent conditional
@@ -391,6 +430,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Update modifier
    *
+   * @category Document
    * @param {object} updateData
    * @param {object} [options]
    * @returns {Promise<ItemAction>} - Updated action
@@ -415,6 +455,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Delete this individual modifier.
    *
+   * @category Document
    * @returns {Promise<ItemAction>} - Updated action
    */
   async delete() {
@@ -429,6 +470,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * Used by {@link ItemAction#update()} indirectly to determine if update is actually necessary.
    *
    * @internal
+   * @hidden
    * @param {object} data
    * @returns {boolean} - False if no real modification happened
    */
@@ -444,6 +486,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   }
 
   /**
+   * @category Document
    * @internal
    * @param {object} source
    */

@@ -9,6 +9,10 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  * - Can not be used for the item model datafield due to upstream issues with arrays: https://github.com/foundryvtt/foundryvtt/issues/13211
  */
 export class SourceModel extends CompactingMixin(foundry.abstract.DataModel) {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 

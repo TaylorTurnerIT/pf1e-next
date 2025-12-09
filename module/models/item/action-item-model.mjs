@@ -4,6 +4,10 @@ import { BaseItemModel } from "./base-item-model.mjs";
  * Basic Item model with actions and related data
  */
 export class ActionItemModel extends BaseItemModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema(initialData) {
     const fields = foundry.data.fields;
 

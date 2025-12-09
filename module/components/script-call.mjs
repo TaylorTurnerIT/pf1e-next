@@ -4,13 +4,21 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
  * Script Call
+ *
+ * @hideconstructor
  */
 export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedModel)) {
-  /** @type {string} */
+  /**
+   * @category Document
+   * @type {string}
+   */
   get documentName() {
     return this.constructor.documentName;
   }
 
+  /**
+   * @category Document
+   */
   static get documentName() {
     return this.metadata.name;
   }
@@ -20,6 +28,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    *
    * Required by {@link pf1.applications.ScriptEditor}
    *
+   * @category Document
    * @internal
    * @readonly
    */
@@ -28,6 +37,10 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     label: "PF1.ScriptCalls.Label",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -50,6 +63,10 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (source.type === "macro") {
       source.name = "";
@@ -64,6 +81,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    *
    * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
    *
+   * @category Document
    * @type {string}
    */
   get uuid() {
@@ -74,6 +92,10 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     return this.type === "macro";
   }
 
+  /**
+   * @category Document
+   * @internal
+   */
   prepareData() {
     this.priority ??= 0;
     this.hidden ??= false;
@@ -116,6 +138,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
   /**
    * Creates a script call.
    *
+   * @category Document
    * @param {object[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the script call within.
@@ -141,6 +164,11 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     return data.map((o) => parent.scriptCalls.get(o._id));
   }
 
+  /**
+   * @category Document
+   * @param updateData
+   * @param options
+   */
   async update(updateData, options = {}) {
     if (!this.parent) return;
 
@@ -164,6 +192,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
   /**
    * Delete this script call
    *
+   * @category Document
    * @param {object} options - Context options to pass to the update call
    * @returns
    */
@@ -184,7 +213,12 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     return item.update({ "system.scriptCalls": scripts }, options);
   }
 
-  // Opens up the editor for this script call
+  /**
+   * Opens up the editor for this script call
+   *
+   * @param {object} [options]
+   * @param {boolean} [options.editable=true]
+   */
   async edit({ editable = true } = {}) {
     return pf1.applications.ScriptEditor.wait({
       scriptCall: this,
@@ -220,7 +254,12 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     return scm.execute({ item, actor, token, shared, action, ...extraParams });
   }
 
-  /** @inheritDoc */
+  /**
+   * @category Document
+   * @internal
+   * @hidden
+   * @param source
+   */
   static pruneData(source) {
     if (!source.img) delete source.img;
     if (!source.priority) delete source.priority;

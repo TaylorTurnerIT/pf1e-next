@@ -3,12 +3,21 @@ import { BaseItemModel } from "./base-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 export class ClassModel extends BaseItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "class",
     label: "CONFIG.Item.typeLabels.class",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -89,7 +98,7 @@ export class ClassModel extends BaseItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -118,6 +127,10 @@ export class ClassModel extends BaseItemModel {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // .levels to .level
     // Since 2022-08-02

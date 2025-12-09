@@ -18,6 +18,7 @@ export class ActorPF extends ActorBasePF {
    * Configure actor before data preparation.
    *
    * @override
+   * @hidden
    * @param {object} options - Document options
    */
   _configure(options = {}) {
@@ -538,6 +539,7 @@ export class ActorPF extends ActorBasePF {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - User ID
@@ -620,7 +622,7 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name

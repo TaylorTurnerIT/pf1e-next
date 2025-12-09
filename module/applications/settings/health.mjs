@@ -1,6 +1,13 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class HealthConfigModel extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -90,6 +97,10 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (!source) return;
 

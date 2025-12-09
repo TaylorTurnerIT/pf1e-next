@@ -52,7 +52,7 @@ export class Registry extends foundry.utils.Collection {
    *
    * @remarks This method is called automatically when the registry is instantiated.
    *  It should be self-reliant and not require any other setup.
-   * @private
+   * @hidden
    */
   _initialize() {
     this.clear();
@@ -185,7 +185,10 @@ export class Registry extends foundry.utils.Collection {
  * @group Base Classes
  */
 export class RegistryEntry extends foundry.abstract.DataModel {
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     return {
       _id: new fields.StringField({ required: true, blank: false, readonly: true }),
@@ -206,8 +209,8 @@ export class RegistryEntry extends foundry.abstract.DataModel {
   }
 
   /**
-   * @internal
    * @override
+   * @hidden
    */
   _initialize() {
     super._initialize();

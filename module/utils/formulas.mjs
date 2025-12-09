@@ -57,6 +57,11 @@ export const compress = (formula) =>
  */
 const isSimpleTerm = (t) => t instanceof foundry.dice.terms.NumericTerm || t?.simple || false;
 
+/**
+ * @hidden
+ * @internal
+ * @hideconstructor
+ */
 class FormulaPart {
   /** @type {AnyChunk[]} */
   terms = [];

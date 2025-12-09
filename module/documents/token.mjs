@@ -5,7 +5,7 @@ const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
  */
 export class TokenDocumentPF extends TokenDocument {
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -132,7 +132,10 @@ export class TokenDocumentPF extends TokenDocument {
     return data;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _initialize(options) {
     Object.defineProperties(this, {
       _initializedSenses: {

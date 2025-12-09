@@ -1,12 +1,21 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class EquipmentModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "equipment",
     label: "CONFIG.Item.typeLabels.equipment",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -39,7 +48,7 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -85,6 +94,10 @@ export class EquipmentModel extends PhysicalItemModel {
     return null;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     source = super.migrateData(source);
 

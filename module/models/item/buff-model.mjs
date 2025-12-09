@@ -2,12 +2,21 @@ import { ActionItemModel } from "./action-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 export class BuffModel extends ActionItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "buff",
     label: "CONFIG.Item.typeLabels.buff",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -34,7 +43,7 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -60,6 +69,7 @@ export class BuffModel extends ActionItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Update data
    * @param {object} context - Update context options
    * @param {string} userId - User ID
@@ -82,6 +92,7 @@ export class BuffModel extends ActionItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Creation context
    * @param {string} userId - User ID
@@ -98,6 +109,7 @@ export class BuffModel extends ActionItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} context - Delete context options
    * @param {string} userId - Triggering user ID
    */
@@ -152,7 +164,7 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} context - Context
    * @param {User} user - Triggering user

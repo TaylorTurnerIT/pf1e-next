@@ -4,11 +4,14 @@
  * Should be used via `foundry.applications.ux.TextEditor.implementation` or `CONFIG.ux.TextEditor`
  *
  * Extends `CONFIG.ux.TextEditor`
+ *
+ * @hideconstructor
  */
 export class TextEditorPF1 extends CONFIG.ux.TextEditor {
   /**
    * Override to support unrolled enrichment.
    *
+   * @hidden
    * @override
    * @param {RegExpMatchArray} match - RegExp match
    * @param {object} rollData - Roll data
@@ -58,6 +61,7 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
    *
    * Only used by Noon's macros, so supporting this is a bit questionable.
    *
+   * @hidden
    * @override
    * @param {RegExpMatchArray} match - RegExp match
    * @param {EnrichmentOptions} options - Enricher options

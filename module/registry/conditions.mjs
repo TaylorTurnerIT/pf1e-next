@@ -13,6 +13,10 @@ const omitFields = (obj, keys) => {
  * @group Conditions
  */
 export class StatusHudModel extends foundry.abstract.DataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -51,6 +55,10 @@ export class StatusHudModel extends foundry.abstract.DataModel {
  * @group Conditions
  */
 export class Condition extends RegistryEntry {
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 

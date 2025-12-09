@@ -7,6 +7,7 @@
  *
  * @param {T} Base - Base datamodel
  * @returns {T} - Enriched class
+ * @hideconstructor
  */
 export const ReplaceableSourceMixin = (Base) =>
   class extends Base {

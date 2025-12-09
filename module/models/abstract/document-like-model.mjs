@@ -8,8 +8,14 @@ import { IDField } from "@datafields/id-field.mjs";
  * Calls {@link prepareData()} on initialization and on {@link reset()}
  *
  * Also handles `_id` nicely.
+ *
+ * @hideconstructor
  */
 export class DocumentLikeModel extends PreparedModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema(options) {
     const { fields } = foundry.data;
 
@@ -27,6 +33,7 @@ export class DocumentLikeModel extends PreparedModel {
   /**
    * Internal ID
    *
+   * @category Document
    * @type {string}
    */
   get id() {

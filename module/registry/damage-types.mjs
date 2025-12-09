@@ -8,6 +8,10 @@ const fields = foundry.data.fields;
  * @group Damage Types
  */
 export class DamageType extends RegistryEntry {
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     return {
       ...super.defineSchema(),

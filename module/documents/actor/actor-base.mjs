@@ -29,7 +29,10 @@ export class ActorBasePF extends Actor {
     return result;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _initialize(options) {
     Object.defineProperties(this, {
       // Reset roll data cache if it exists.
@@ -60,6 +63,7 @@ export class ActorBasePF extends Actor {
    * Configure actor before data preparation.
    *
    * @override
+   * @hidden
    * @param {object} options - Document options
    */
   _configure(options = {}) {
@@ -102,7 +106,7 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {Item|Actor} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
@@ -164,7 +168,7 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name

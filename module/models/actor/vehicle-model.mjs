@@ -5,6 +5,10 @@ import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
  * Vehicle actor data model
  */
 export class VehicleModel extends BaseActorModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -185,6 +189,10 @@ export class VehicleModel extends BaseActorModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (!source.details) return;
 

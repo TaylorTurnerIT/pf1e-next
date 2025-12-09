@@ -6,6 +6,11 @@ import { RegistryEntry } from "./base-registry.mjs";
 // PRG is in rare cases used to refer to core rulebook, but also sometimes to refer to the game in its entirety
 // PCh = Pathfinder Chronicles
 
+/**
+ * @internal
+ * @hidden
+ * @hideconstructor
+ */
 class URLField extends foundry.data.fields.StringField {
   /** @override */
   _validateType(value) {
@@ -15,6 +20,11 @@ class URLField extends foundry.data.fields.StringField {
   }
 }
 
+/**
+ * @internal
+ * @hidden
+ * @hideconstructor
+ */
 class DateField extends foundry.data.fields.StringField {
   /** @override */
   _validateType(value) {
@@ -26,7 +36,17 @@ class DateField extends foundry.data.fields.StringField {
   }
 }
 
+/**
+ * Source Entry
+ *
+ * @group Sources
+ * @hideconstructor
+ */
 export class Source extends RegistryEntry {
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -72,8 +92,6 @@ export class Source extends RegistryEntry {
    * comic: Comic
    * pfs: Pathfinder Society
    * module: Module
-   *
-   * @internal
    */
   static TYPES = /** @type {const} */ (["core", "setting", "ap", "module", "companion", "pg", "comic", "pfs"]);
 }
@@ -83,7 +101,7 @@ export class Source extends RegistryEntry {
  *
  * At runtime this registry is accessible as `pf1.registry.sources`.
  *
- * @group Conditions
+ * @group Sources
  * @see {@link Registry}
  * @see {@link Source}
  * @extends {Registry<Source>}
@@ -4089,6 +4107,7 @@ export class Sources extends Registry {
 }
 
 /**
+ * @group Sources
  * @type {Sources}
  */
 export let sources;

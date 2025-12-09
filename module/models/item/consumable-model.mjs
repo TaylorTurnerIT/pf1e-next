@@ -1,12 +1,21 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class ConsumableModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "consumable",
     label: "CONFIG.Item.typeLabels.consumable",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 

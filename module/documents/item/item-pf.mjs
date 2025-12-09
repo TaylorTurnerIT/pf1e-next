@@ -11,6 +11,7 @@ export class ItemPF extends ItemBasePF {
    * Configure item before data preparation.
    *
    * @override
+   * @hidden
    * @param {object} options - Data model options
    */
   _configure(options = {}) {
@@ -73,7 +74,10 @@ export class ItemPF extends ItemBasePF {
     subtypeName: false,
   });
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
 
@@ -84,7 +88,10 @@ export class ItemPF extends ItemBasePF {
     }
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
@@ -416,6 +423,11 @@ export class ItemPF extends ItemBasePF {
     return 4;
   }
 
+  /**
+   * HACK: Exists only to handle containers.
+   *
+   * @hidden
+   */
   get uuid() {
     if (this.parentItem) return this.parentItem.uuid + `.Item.${this.id}`;
     return super.uuid;
@@ -1000,6 +1012,7 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -1810,7 +1823,6 @@ export class ItemPF extends ItemBasePF {
 
     // Remove name for various links
     switch (type) {
-      // eslint-disable-next-line no-fallthrough
       case "supplements":
         // System packs are assumed static
         if (game.packs.get(item.pack)?.metadata.packageType === "system") {

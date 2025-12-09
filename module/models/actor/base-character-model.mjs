@@ -9,6 +9,10 @@ import { RollPF } from "@dice/roll.mjs";
  * Base data model for character-type actors (Character & NPC)
  */
 export class BaseCharacterModel extends BaseActorModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
 
@@ -364,6 +368,10 @@ export class BaseCharacterModel extends BaseActorModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Boolean & Dictionary flags
     if (source.flags) {
@@ -610,7 +618,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed
    * @param {object} context

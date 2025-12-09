@@ -35,12 +35,21 @@ function validateKey(key) {
 export class SpellModel extends ActionItemModel {
   spellbookId;
 
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "spell",
     label: "CONFIG.Item.typeLabels.spell",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -148,7 +157,7 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} data Creation data
    * @param {object} options Context options
@@ -202,7 +211,7 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {ItemPF & {system:SpellModel}} changed - Changed data
    * @param {object} context - Context
@@ -240,6 +249,10 @@ export class SpellModel extends ActionItemModel {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Since 2023-01-05
     if (source.uses) {

@@ -17,20 +17,29 @@ import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
  * Action pseudo-document
+ *
+ * @hideconstructor
  */
 export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**
    * Default image if the action has no image and it is not correctly linked to an item
    *
+   * @category Document
    * @readonly
    */
   static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1/icons/skills/gray_04.jpg");
 
-  /** @type {string} */
+  /**
+   * @type {string}
+   * @category Document
+   */
   get documentName() {
     return this.constructor.documentName;
   }
 
+  /**
+   * @category Document
+   */
   static get documentName() {
     return this.metadata.name;
   }
@@ -40,6 +49,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * Required by {@link pf1.applications.ItemActionSheet#_createDocumentIdLink}
    *
+   * @category Document
    * @internal
    * @readonly
    */
@@ -48,7 +58,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     label: "PF1.Action",
   });
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _configure(options) {
     super._configure(options);
 
@@ -69,7 +82,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const { fields } = foundry.data;
     const blankToNull = { nullable: true, blank: false };
@@ -276,7 +292,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     };
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (typeof source !== "object") return;
 
@@ -409,8 +428,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument} override to function with fromUuid() and similar functions.
    *
+   * @category Document
    * @type {string}
    */
   get uuid() {
@@ -487,6 +507,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Data preparation
    *
+   * @category Document
    * @internal
    */
   prepareData() {
@@ -558,6 +579,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Override activation
     if (game.settings.get("pf1", "unchainedActionEconomy")) {
+      /** @type {Activation} */
       this.activation = this.activation.unchained;
     }
 
@@ -611,6 +633,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /**
    * Prepare data dependent on parent document readiness.
+   *
+   * @category Document
+   * @internal
    */
   prepareDependentData() {
     const rollData = this.getRollData();
@@ -675,6 +700,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Creates an action.
    *
+   * @category Document
    * @param {object|object[]} data - Data to initialize the action(s) with.
    * @param {object} context - An object containing update context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the action within.
@@ -706,6 +732,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Parent item
    *
+   * @category Document
    * @type {ItemPF|undefined}
    */
   get item() {
@@ -715,6 +742,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Parent actor of the parent item
    *
+   * @category Document
    * @type {ActorPF|undefined}
    */
   get actor() {
@@ -1142,7 +1170,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * All relevant Changes the action's damage.
+   * All relevant Changes to the action's damage.
    *
    * @type {ItemChange[]}
    */
@@ -1262,6 +1290,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Replace conditionals array with collection
    *
+   * @category Document
    * @internal
    */
   _prepareConditionals() {
@@ -1298,6 +1327,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Delete this action
    *
+   * @category Document
    * @returns {Promise<Item>} - Updated parent item document.
    */
   async delete() {
@@ -2396,6 +2426,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Prune data
    *
+   * @category Document
    * @internal
    * @param {object} source - Raw data (e.g. product of {@link toObject()})
    */
@@ -2617,6 +2648,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Render all connected application instances.
    *
+   * @category Document
    * @param {boolean} [force=false] - Force rendering
    * @param {object} [context={}] - Optional context
    */
@@ -2628,6 +2660,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /**
    * On-delete handling
+   *
+   * @internal
+   * @hidden
    */
   _onDelete() {
     for (const app of Object.values(this.apps)) {

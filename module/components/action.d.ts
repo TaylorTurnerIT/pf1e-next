@@ -13,12 +13,13 @@ declare module "./action.mjs" {
     choices?: Record<string, string>;
   }
 
-  interface ItemAction extends Activation {
+  interface ItemAction {
     /** @internal */
     _id: string;
     img?: string;
     description: string;
     tag?: string;
+    activation: Activation;
     duration: {
       value: string;
       units: string;

@@ -6,7 +6,7 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class CharacterModel extends BaseCharacterModel {
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} data - Creation data
    * @param {object} context - Context
@@ -40,7 +40,7 @@ export class CharacterModel extends BaseCharacterModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context

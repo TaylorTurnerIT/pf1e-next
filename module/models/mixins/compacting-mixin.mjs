@@ -5,10 +5,14 @@
  *
  * @param {T} Base - Base datamodel
  * @returns {T} - Enriched class
+ * @hideconstructor
  */
 export const CompactingMixin = (Base) =>
   class extends Base {
-    /** @override */
+    /**
+     * @override
+     * @hidden
+     */
     toObject(source = true, clean = true) {
       const data = super.toObject(source);
 
@@ -20,10 +24,11 @@ export const CompactingMixin = (Base) =>
     /**
      * Prune data
      *
+     * @category Document
      * @abstract
-     * @protected
-     * @param {object} data - Source data to prune
+     * @hidden
+     * @param {object} source - Source data to prune
      * @returns {void}
      */
-    static pruneData(data) {}
+    static pruneData(source) {}
   };

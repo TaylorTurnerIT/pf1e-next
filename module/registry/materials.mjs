@@ -8,6 +8,10 @@ const fields = foundry.data.fields;
  * @group Materials
  */
 export class Material extends RegistryEntry {
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     return {
       ...super.defineSchema(),

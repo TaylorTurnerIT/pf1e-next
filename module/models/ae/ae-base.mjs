@@ -4,6 +4,10 @@
  * Active Effect type: `base` (the default when unspecified)
  */
 export class AEBaseModel extends foundry.abstract.TypeDataModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 

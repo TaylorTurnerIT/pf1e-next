@@ -1,5 +1,8 @@
-import { CheckboxFilter } from "../checkbox.mjs";
+import { CheckboxFilter } from "../../checkbox.mjs";
 
+/**
+ * @abstract
+ */
 export class ClassSavingThrowFilter extends CheckboxFilter {
   static type = "class";
 

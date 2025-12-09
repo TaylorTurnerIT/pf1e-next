@@ -1,12 +1,21 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class PhysicalItemModel extends ActionItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     isPhysical: true,
     activeState: "equipped",
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema(initialData) {
     const fields = foundry.data.fields;
 
@@ -64,6 +73,10 @@ export class PhysicalItemModel extends ActionItemModel {
     return schema;
   }
 
+  /**
+   * @override
+   * @hidden
+   */
   async _preCreate(data, context, user) {
     await super._preCreate(data, context, user);
 
@@ -93,6 +106,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -114,6 +128,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /**
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -139,7 +154,7 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
@@ -164,6 +179,7 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
@@ -228,7 +244,10 @@ export class PhysicalItemModel extends ActionItemModel {
     }
   }
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     source = super.migrateData(source);
 

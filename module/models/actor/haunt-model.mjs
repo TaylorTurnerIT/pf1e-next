@@ -4,6 +4,10 @@ import { BaseActorModel } from "./base-actor-model.mjs";
  * Haunt actor data model
  */
 export class HauntModel extends BaseActorModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -102,6 +106,10 @@ export class HauntModel extends BaseActorModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     // Migrate Alignment info
     const alignment = source.details?.alignment?.toLowerCase();

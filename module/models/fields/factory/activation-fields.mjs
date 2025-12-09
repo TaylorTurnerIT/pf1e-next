@@ -6,7 +6,7 @@
  * Generate fields for activation.
  *
  * @param {foundry.data.fields.SchemaField["options"]} [options] - Options for the SchemaField
- * @returns {Activation}
+ * @returns {{activation: Activation}}
  */
 export function activation(options = {}) {
   const { fields } = foundry.data;

@@ -10,11 +10,14 @@ import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
  * Change datamodel
+ *
+ * @hideconstructor
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**
    * Metadata mimicking Foundry documents
    *
+   * @category Document
    * @internal
    * @readonly
    */
@@ -23,6 +26,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     label: "Change", // TODO: i18n
   });
 
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
@@ -38,6 +45,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (Array.isArray(source)) {
       source = {
@@ -92,6 +103,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return super.migrateData(source);
   }
 
+  /**
+   * @readonly
+   */
   updateTime = new Date();
 
   /**
@@ -106,6 +120,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Parent document
    *
+   * @category Document
    * @type {Actor|Item|undefined}
    */
   get document() {
@@ -119,6 +134,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
    *
+   * @category Document
    * @type {string}
    */
   get uuid() {
@@ -138,6 +154,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Prepare in-memory data.
    *
+   * @category Document
    * @internal
    */
   prepareData() {
@@ -150,6 +167,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Creates a change.
    *
+   * @category Document
    * @param {object[]} data - Data to initialize the change(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the change within.
@@ -189,6 +207,9 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return [];
   }
 
+  /**
+   * @category Document
+   */
   async delete() {
     const item = this.document;
     if (!item) throw new Error("Can not delete Change not in an item");
@@ -201,6 +222,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Change ID
    *
+   * @category Document
    * @type {string}
    */
   get id() {
@@ -256,6 +278,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return /speed|sense/i.test(this.target);
   }
 
+  /**
+   * @deprecated
+   * @hidden
+   */
   get source() {
     console.warn("ItemChange.source does not exist");
     return null;
@@ -275,6 +301,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /**
    * @internal
+   * @hidden
    * @param {object} data - Data to update with
    */
   _preUpdate(data) {
@@ -295,6 +322,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
   /**
    * @override
+   * @hidden
    */
   updateSource(data, options) {
     // Shallow copy to avoid altering things for caller
@@ -308,6 +336,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Update this change.
    *
+   * @category Document
    * @param {object} data - Update data
    * @param {object} options - Additional options
    * @param {object} context - Update context
@@ -596,6 +625,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     return getChangeFlat(actor, this.target, this.type, this.value);
   }
 
+  /**
+   * @category Document
+   * @param source
+   */
   static pruneData(source) {
     // Null/zero priority is pointless
     if (source.priority === null) delete source.priority;
@@ -611,6 +644,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     delete source.value;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   toObject(source, prune) {
     const data = super.toObject(source, prune);
 

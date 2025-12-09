@@ -1,12 +1,21 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 export class AmmoModel extends PhysicalItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "ammo",
     label: "CONFIG.Item.typeLabels.ammo",
   });
 
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 

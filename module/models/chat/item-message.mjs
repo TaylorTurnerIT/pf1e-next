@@ -4,6 +4,10 @@ import { BaseMessageModel } from "./base-message.mjs";
  * Data Model for item cards.
  */
 export class ItemMessageModel extends BaseMessageModel {
+  /**
+   * @override
+   * @hidden
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -20,6 +24,10 @@ export class ItemMessageModel extends BaseMessageModel {
     };
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   static migrateData(source) {
     if (typeof source.item === "string") {
       source.item = { id: source.item };
@@ -32,6 +40,7 @@ export class ItemMessageModel extends BaseMessageModel {
     return super.migrateData(source);
   }
 
+  /** @inheritDoc */
   static pruneData(source) {
     if (!source.actor) delete source.actor;
     if (!source.template) delete source.template;

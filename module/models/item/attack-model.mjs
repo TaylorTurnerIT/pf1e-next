@@ -1,12 +1,21 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
 export class AttackModel extends ActionItemModel {
+  /**
+   * @category Document
+   * @internal
+   * @readonly
+   */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "attack",
     label: "CONFIG.Item.typeLabels.attack",
   });
 
+  /**
+   * @hidden
+   * @override
+   */
   static defineSchema() {
     const fields = foundry.data.fields;
 
@@ -81,7 +90,7 @@ export class AttackModel extends ActionItemModel {
   }
 
   /**
-   * @internal
+   * @hidden
    * @override
    * @param {object} changed - Changed data
    * @param {object} context - Context
