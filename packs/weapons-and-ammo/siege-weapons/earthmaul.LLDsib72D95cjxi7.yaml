@@ -9,10 +9,8 @@ system:
   actions:
     - _id: afpr221wkoouds6b
       ability:
-        attack: _default
         critMult: 2
         critRange: 20
-        damage: str
       actionType: mwak
       activation:
         type: attack
@@ -20,33 +18,40 @@ system:
           type: attack
       damage:
         parts:
-          - formula: sizeRoll(6, 6, @size)
+          - formula: sizeRoll(6, 6, @item.size, 6)
             types:
               - bludgeoning
       duration:
         units: inst
-      extraAttacks:
-        type: standard
+      measureTemplate:
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       name: Attack
       range:
         units: melee
         value: '0'
+      save:
+        dc: '20'
+        description: Reflex half and negates additional effects
+        type: ref
   baseTypes:
     - Earthmaul
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 3; <b>Aim</b> 0; <b>Load</b> 3;
-      <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>
-      Siege Engine</p><h3>Description</h3><p>This war machine is fitted with an
-      enormous hammer. When dropped into the horizontal position, it functions
-      like a sideways-mounted catapult, and is capable of clearing wide swaths
-      of enemies. Although it doesn't use ammunition, the earthmaul must
-      effectively be reloaded by winding the torsion. When the earthmaul is
-      activated, creatures on the ground in a 15-foot cone take 6d6 points of
-      damage, are knocked 10 feet in the direction of the swing, and fall prone.
-      A successful DC 20 Reflex saving throw halves the damage and negates the
-      additional effects. An earthmaul has a hardness of 5 and 100 hit
-      points.</p><p>An earthmaul is a Huge siege engine.</p>
+      <p><b>Crew</b> 3; <b>Aim</b> 0; <b>Load</b> 3; <b>Speed</b> 0
+      ft.</p><p>This war machine is fitted with an enormous hammer. When dropped
+      into the horizontal position, it functions like a sideways-mounted
+      catapult, and is capable of clearing wide swaths of enemies. Although it
+      doesn't use ammunition, the earthmaul must effectively be reloaded by
+      winding the torsion. When the earthmaul is activated, creatures on the
+      ground in a 15-foot cone take 6d6 points of damage, are knocked 10 feet in
+      the direction of the swing, and fall prone. A successful DC 20 Reflex
+      saving throw halves the damage and negates the additional effects. An
+      earthmaul has a hardness of 5 and 100 hit points.</p><p>An earthmaul is a
+      Huge siege engine.</p>
   hardness: 5
   hp:
     base: 100
@@ -59,5 +64,7 @@ system:
     - id: PZO9276
       pages: '39'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: assault
 type: weapon

@@ -6,37 +6,15 @@ folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/bird-house.webp
 name: Gargantuan Gallery
 system:
-  actions:
-    - _id: a1v5j8w7yen572i8
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        units: melee
-        value: '0'
   baseTypes:
     - Gallery
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 9; <b>Aim</b> 0; <b>Load</b> 0;
-      <b>Speed</b> 15 ft.</p><p><b>Category</b> Close Assault;
-      <b>Proficiency</b> Siege Engine</p><h3>Description</h3><p>A mobile
-      temporary defense, a gallery is similar to a building made of hide or
-      wood. Most are of flimsy construction, but rare examples are more stoutly
-      built (use the rules for giving siege engines armor, and adjust AC,
-      hardness, and hit points accordingly). Galleries are almost always a
+      <p><b>Crew</b> 9; <b>Aim</b> 0; <b>Load</b> 0; <b>Speed</b> 15 ft.</p><p>A
+      mobile temporary defense, a gallery is similar to a building made of hide
+      or wood. Most are of flimsy construction, but rare examples are more
+      stoutly built (use the rules for giving siege engines armor, and adjust
+      AC, hardness, and hit points accordingly). Galleries are almost always a
       single section of movable "wall" plus another section that acts as the
       "roof." (Galleries made to house battering rams are an exception, and
       typically have two joined wall sections and roof sections.) Because a
@@ -64,5 +42,7 @@ system:
     - id: PZO1118
       pages: '166'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: assault
 type: weapon

@@ -6,32 +6,40 @@ folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Huge
 system:
+  actions:
+    - _id: NAB00oSQFChGgJqD
+      activation:
+        cost: 6
+        type: full
+        unchained:
+          cost: 18
+          type: action
+      name: Raise
   baseTypes:
     - Assault Bridge
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Crew</strong> 0; <strong>Aim</strong> 0;
-      <strong>Load</strong> 0; <strong>Speed</strong> 0
-      ft.</p><p><strong>Category</strong> Close Assault;
-      <strong>Proficiency</strong> Siege Engine</p><h3>Description</h3><p>An
-      assault bridge is used to span a ditch, moat, or other gap. Raising an
-      assault bridge requires one full-round action per 5 feet of length; up to
-      four creatures may cooperate to raise a bridge. The time required is
-      doubled for each size category that the bridge is larger than the
-      creatures raising it. Large assault bridges have 40 hit points, Huge ones
-      have 60 hit points, Gargantuan ones have 160 hit points, and Colossal ones
-      have 240 hit points.</p>
+      <p><strong>Crew</strong> 0; <strong>Aim</strong> 0; <strong>Load</strong>
+      0; <strong>Speed</strong> 0 ft.</p><p>An assault bridge is used to span a
+      ditch, moat, or other gap. Raising an assault bridge requires one
+      full-round action per 5 feet of length; up to four creatures may cooperate
+      to raise a bridge. The time required is doubled for each size category
+      that the bridge is larger than the creatures raising it. Large assault
+      bridges have 40 hit points, Huge ones have 60 hit points, Gargantuan ones
+      have 160 hit points, and Colossal ones have 240 hit points.</p>
   hardness: 10
   hp:
-    base: 15
+    base: 60
   material:
     base:
       value: steel
-  price: 2.5
+  price: 10
   size: huge
   sources:
     - id: PZO1118
       pages: '165'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: assault
 type: weapon

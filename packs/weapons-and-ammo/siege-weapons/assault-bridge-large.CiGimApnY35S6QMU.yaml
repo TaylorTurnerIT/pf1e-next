@@ -6,25 +6,34 @@ folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Large
 system:
+  actions:
+    - _id: z4h4mtB8wDg9zES1
+      activation:
+        cost: 4
+        type: full
+        unchained:
+          cost: 12
+          type: action
+      name: Raise
   baseTypes:
     - Assault Bridge
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 0; <b>Aim</b> 0; <b>Load</b> 0;
-      <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>
-      Siege Engine</p><h3>Description</h3><p>An assault bridge is used to span a
-      ditch, moat, or other gap. Raising an assault bridge requires one
-      full-round action per 5 feet of length; up to four creatures may cooperate
-      to raise a bridge. The time required is doubled for each size category
-      that the bridge is larger than the creatures raising it. Large assault
-      bridges have 40 hit points, Huge ones have 60 hit points, Gargantuan ones
-      have 160 hit points, and Colossal ones have 240 hit points.</p><h3>Table
-      3-16: Bridges and Escalade
-      Ladders</h3><table><tbody><tr><td><b>Size</b></td><td><b>Width</b></td><td><b>Length/Height</b></td></tr><tr><td>Large</td><td>5
-      ft.</td><td>20 ft.</td></tr><tr><td>Huge</td><td>5 ft.</td><td>30
-      ft.</td></tr><tr><td>Gargantuan</td><td>10 ft.</td><td>40
-      ft.</td></tr><tr><td>Colossal</td><td>10 ft.</td><td>60
-      ft.</td></tr></tbody></table>
+      <p><b>Crew</b> 0; <b>Aim</b> 0; <b>Load</b> 0; <b>Speed</b> 0 ft.</p><p>An
+      assault bridge is used to span a ditch, moat, or other gap. Raising an
+      assault bridge requires one full-round action per 5 feet of length; up to
+      four creatures may cooperate to raise a bridge. The time required is
+      doubled for each size category that the bridge is larger than the
+      creatures raising it. Large assault bridges have 40 hit points, Huge ones
+      have 60 hit points, Gargantuan ones have 160 hit points, and Colossal ones
+      have 240 hit points.</p><h3>Table 3-16: Bridges and Escalade
+      Ladders</h3><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Width</strong></p></td><td><p><strong>Length/Height</strong></p></td></tr><tr><td><p>Large</p></td><td><p>5
+      ft.</p></td><td><p>20 ft.</p></td></tr><tr><td><p>Huge</p></td><td><p>5
+      ft.</p></td><td><p>30
+      ft.</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>10
+      ft.</p></td><td><p>40
+      ft.</p></td></tr><tr><td><p>Colossal</p></td><td><p>10
+      ft.</p></td><td><p>60 ft.</p></td></tr></tbody></table>
   hardness: 10
   hp:
     base: 20
@@ -37,5 +46,7 @@ system:
     - id: PZO1118
       pages: '165'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: assault
 type: weapon

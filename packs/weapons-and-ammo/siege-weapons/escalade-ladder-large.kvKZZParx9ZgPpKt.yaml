@@ -6,44 +6,25 @@ folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder-improvised.webp
 name: Escalade Ladder, Large
 system:
-  actions:
-    - _id: 1hu0jnd3w0pkge58
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        units: melee
-        value: '0'
   baseTypes:
     - Escalade Ladder
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Crew</b> 2; <b>Aim</b> 0; <b>Load</b> 0;
-      <b>Speed</b> 0 ft.</p><p><b>Category</b> Close Assault; <b>Proficiency</b>
-      Siege Engine</p><h3>Description</h3><p>Escalade ladders have spiked bases
-      for stability, and the upper 5 feet are metal-shod, with hardness 10 and
-      20 hit points. The remainder of the ladder is wooden and has hardness 5
-      and hit points based on its size. Large escalade ladders have 20 hit
-      points, Huge ones have 30 hit points, Gargantuan ones have 80 hit points,
-      and Colossal ones have 120 hit points. Escalade ladders cannot be
-      armored.</p><h3>Table 3-16: Bridges and Escalade
-      Ladders</h3><table><tbody><tr><td><b>Size</b></td><td><b>Width</b></td><td><b>Length/Height</b></td></tr><tr><td>Large</td><td>5
-      ft.</td><td>20 ft.</td></tr><tr><td>Huge</td><td>5 ft.</td><td>30
-      ft.</td></tr><tr><td>Gargantuan</td><td>10 ft.</td><td>40
-      ft.</td></tr><tr><td>Colossal</td><td>10 ft.</td><td>60
-      ft.</td></tr></tbody></table>
+      <p><b>Crew</b> 2; <b>Aim</b> 0; <b>Load</b> 0; <b>Speed</b> 0
+      ft.</p><p>Escalade ladders have spiked bases for stability, and the upper
+      5 feet are metal-shod, with hardness 10 and 20 hit points. The remainder
+      of the ladder is wooden and has hardness 5 and hit points based on its
+      size. Large escalade ladders have 20 hit points, Huge ones have 30 hit
+      points, Gargantuan ones have 80 hit points, and Colossal ones have 120 hit
+      points. Escalade ladders cannot be armored.</p><h3>Table 3-16: Bridges and
+      Escalade
+      Ladders</h3><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Width</strong></p></td><td><p><strong>Length/Height</strong></p></td></tr><tr><td><p>Large</p></td><td><p>5
+      ft.</p></td><td><p>20 ft.</p></td></tr><tr><td><p>Huge</p></td><td><p>5
+      ft.</p></td><td><p>30
+      ft.</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>10
+      ft.</p></td><td><p>40
+      ft.</p></td></tr><tr><td><p>Colossal</p></td><td><p>10
+      ft.</p></td><td><p>60 ft.</p></td></tr></tbody></table>
   hardness: 5
   hp:
     base: 20
@@ -56,5 +37,7 @@ system:
     - id: PZO1118
       pages: '166'
   subType: siege
+  weaponGroups:
+    - siegeEngines
   weaponSubtype: assault
 type: weapon
