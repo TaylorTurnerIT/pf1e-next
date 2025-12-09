@@ -4912,7 +4912,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // But do so only when the drop originates from compendium or items directory
     if (source.isPhysical) {
       if (fromCompendium || fromItemsDir) {
-        data.system.size = this.actor.system.traits?.size?.base || "med";
+        // We don't update item size to match actor size for vehicles
+        if (this.actor.type !== "vehicle") {
+          data.system.size = this.actor.system.traits?.size?.base || "med";
+        }
       }
     }
   }

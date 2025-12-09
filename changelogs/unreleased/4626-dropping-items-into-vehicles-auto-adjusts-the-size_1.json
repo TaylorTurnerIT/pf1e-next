@@ -1,0 +1,5 @@
+{
+  "message": "Dropping an item on a vehicle incorrectly altered its size to match the vehicle.",
+  "type": "Bug Fixes",
+  "issue": "4626"
+}
