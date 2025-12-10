@@ -2635,4 +2635,25 @@ export class BaseCharacterModel extends BaseActorModel {
     console.warn("actor.system.sourceInfo is invalid, use actor.sourceInfo instead");
     return this.parent.sourceInfo;
   }
+
+  /** @inheritDoc */
+  _prepareChangeFlags() {
+    super._prepareChangeFlags();
+
+    for (const [ablKey, abl] of Object.entries(this.abilities)) {
+      if (abl.value === null) {
+        this.parent.changeFlags.add(`noAblScore.${ablKey}`);
+      }
+    }
+
+    const flags = this.parent.changeFlags;
+
+    if (this.traits.ci.total.has("moraleEffects")) flags.add("immuneToMorale");
+
+    for (const [ablKey, abl] of Object.entries(this.abilities)) {
+      if (abl.value === null) {
+        flags.add(`noAblScore.${ablKey}`);
+      }
+    }
+  }
 }

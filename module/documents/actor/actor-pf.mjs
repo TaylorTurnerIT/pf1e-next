@@ -135,20 +135,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @override
-   */
-  _prepareChangeFlags() {
-    for (const ablKey of Object.keys(this.system.abilities)) {
-      const abl = this.system.abilities[ablKey];
-      if (abl.value === null) {
-        this.changeFlags.add(`noAblScore.${ablKey}`);
-      }
-    }
-
-    super._prepareChangeFlags();
-  }
-
-  /**
    * Augment the basic actor data with additional dynamic data.
    *
    * @override

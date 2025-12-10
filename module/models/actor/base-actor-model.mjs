@@ -35,4 +35,12 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    */
   prepareDependentData() {}
+
+  /**
+   * Prepare `actor.changeFlags` alterations.
+   *
+   * @category Document
+   * @abstract
+   */
+  _prepareChangeFlags() {}
 }

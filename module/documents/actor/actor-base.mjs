@@ -218,6 +218,8 @@ export class ActorBasePF extends Actor {
       writable: false,
     });
 
+    this._prepareChangeFlags();
+
     this._prepareDependentData();
 
     // Prepare data for system datamodels to use
@@ -323,8 +325,6 @@ export class ActorBasePF extends Actor {
   }
 
   _prepareChangeFlags() {
-    if (this.system.traits?.ci?.total?.has("moraleEffects")) this.changeFlags.add("immuneToMorale");
-
     // Parse change flags
     for (const i of this.items) {
       if (!i.isActive || !i.system.changeFlags?.size) continue;
@@ -352,6 +352,8 @@ export class ActorBasePF extends Actor {
         );
       }
     }
+
+    this.system._prepareChangeFlags?.();
   }
 
   /**
@@ -831,8 +833,6 @@ export class ActorBasePF extends Actor {
         configurable: true,
       },
     });
-
-    this._prepareChangeFlags();
 
     this.itemFlags.boolean = Object.create(null);
     this.itemFlags.dictionary = Object.create(null);
