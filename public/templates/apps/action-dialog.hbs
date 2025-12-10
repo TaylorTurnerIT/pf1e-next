@@ -14,6 +14,7 @@
       <input class="attribute" type="text" name="attack-bonus" value="{{attributes.attack-bonus}}" placeholder="{{localize "PF1.Rolls.BonusHint"}}" autofocus>
     </div>
   </div>
+  {{#if (gt attacks.length 1)}}
   <div class="form-group">
     <label>{{localize "PF1.StartingAttack"}}</label>
     <div class="form-fields">
@@ -23,6 +24,7 @@
       </select>
     </div>
   </div>
+  {{/if}}
   {{/if}}
   {{#if hasDamage}}
   <div class="form-group">
