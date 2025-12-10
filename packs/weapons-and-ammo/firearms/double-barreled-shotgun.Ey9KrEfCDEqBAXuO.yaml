@@ -44,27 +44,20 @@ system:
         units: ft
         value: '20'
   ammo:
+    capacity: 2
+    misfire: 2
     type: gunBullet
   baseTypes:
     - Double-Barreled Shotgun
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
-      <b>Critical</b> x2; <b>Range</b> 20 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2; <b>Capacity</b> 2</p>
-
-      <h3>Description</h3>
-
       <p>This twin-barreled shotgun can be shot one barrel at a time, or both
       together as one attack. A double shot that fires bullets is inaccurate,
-      and takes a -4 penalty on both attacks.</p>
-
-      <p>A double shot that fires bullets targets only a single creature and
-      increases the damage of each barrel to 2d6 points (Small) or 2d8 points
-      (Medium) for a total of 4d6 or 4d8 points of damage. A doublebarreled
-      shotgun uses metal cartridges (loaded with either a bullet or pellets) as
-      ammunition.</p>
+      and takes a -4 penalty on both attacks.</p><p>A double shot that fires
+      bullets targets only a single creature and increases the damage of each
+      barrel to 2d6 points (Small) or 2d8 points (Medium) for a total of 4d6 or
+      4d8 points of damage. A doublebarreled shotgun uses metal cartridges
+      (loaded with either a bullet or pellets) as ammunition.</p>
   hands: 2
   hardness: 10
   held: 2h
@@ -79,6 +72,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '140'
   subType: exotic
   tags:
     - Advanced Firearm

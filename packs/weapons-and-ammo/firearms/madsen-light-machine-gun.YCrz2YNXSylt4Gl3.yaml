@@ -33,24 +33,17 @@ system:
         units: ft
         value: '100'
   ammo:
+    misfire: 2
     type: gunBullet
   baseTypes:
     - Madsen Light Machine Gun
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 2d6 (medium); <b>Critical</b> x4;
-      <b>Range</b> 100 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2; <b>Capacity</b> 20, 30, or 40</p>
-
-      <h3>Description</h3>
-
-      <p>This imposing machine gun is light enough to be transported and wielded
-      by a single user. Chambered for the Russian military in 7.62 54mmR, this
-      machine gun uses a top-loading, detachable 20-, 30-, or 40-round
-      magazine.</p>
-
-      <p>Like most machine guns, it is only capable of automatic fire.</p>
+      <p><strong>Capacity</strong> 20, 30, or 40</p><p>This imposing machine gun
+      is light enough to be transported and wielded by a single user. Chambered
+      for the Russian military in 7.62 54mmR, this machine gun uses a
+      top-loading, detachable 20-, 30-, or 40-round magazine.</p><p>Like most
+      machine guns, it is only capable of automatic fire.</p>
   hands: 2
   hardness: 10
   held: 2h

@@ -43,22 +43,13 @@ system:
     - Warhammer Musket
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
-      <b>Critical</b> x4; <b>Range</b> 30 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2 (5 ft.); <b>Capacity</b> 1</p>
-
-      <h3>Description</h3>
-
       <p>This musket has a warhammer head at the end of its barrel, which allows
       it to be used as both a musket and a warhammer. It is considered a double
       weapon for the purposes of creating masterwork or magical versions of this
-      weapon.</p>
-
-      <p>If this firearm gains the broken condition, both the firearm component
-      and the warhammer are considered broken. A warhammer musket uses either a
-      bullet and 1 dose of black powder or a single alchemical cartridge as
-      ammunition.</p>
+      weapon.</p><p>If this firearm gains the broken condition, both the firearm
+      component and the warhammer are considered broken. A warhammer musket uses
+      either a bullet and 1 dose of black powder or a single alchemical
+      cartridge as ammunition.</p>
   hands: 2
   hardness: 10
   held: 2h
@@ -71,6 +62,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '138'
   subType: exotic
   tags:
     - Early Firearm

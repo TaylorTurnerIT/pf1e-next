@@ -35,18 +35,13 @@ system:
         units: ft
         value: '80'
   ammo:
+    capacity: 4
+    misfire: 2
     type: gunBullet
   baseTypes:
     - Pepperbox Rifle
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d8 (small), 1d10 (medium);
-      <b>Critical</b> x4; <b>Range</b> 80 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2; <b>Capacity</b> 4</p>
-
-      <h3>Description</h3>
-
       <p>The four barrels of this rifle are set into a turnable housing that can
       be quickly rotated by hand (a free action) between shots. A pepperbox
       rifle uses metal cartridges as ammunition.</p>
@@ -62,6 +57,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '140'
   subType: exotic
   tags:
     - Advanced Firearm

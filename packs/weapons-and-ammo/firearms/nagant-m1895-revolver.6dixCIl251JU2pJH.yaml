@@ -35,16 +35,14 @@ system:
         units: ft
         value: '80'
   ammo:
+    capacity: 7
+    misfire: 1
     type: gunBullet
   baseTypes:
     - Nagant M1895 Revolver
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 1d8 (medium);
-      <strong>Critical</strong> x4; <strong>Range</strong> 80 ft.;
-      <strong>Type</strong> B and P</p><p><strong>Misfire</strong> 1;
-      <strong>Capacity</strong> 7</p><h3>Description</h3><p>This firearm is
-      identical in operation to the advanced firearms
+      <p>This firearm is identical in operation to the advanced firearms
       @UUID[Compendium.pf1.weapons-and-ammo.Item.8swHnPGMoZGkVHjp]{revolver},
       though it has a capacity of 7 instead of 6.</p>
   hardness: 10

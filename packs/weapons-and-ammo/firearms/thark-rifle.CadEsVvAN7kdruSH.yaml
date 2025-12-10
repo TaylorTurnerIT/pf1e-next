@@ -30,24 +30,24 @@ system:
       name: Attack
       range:
         maxIncrements: 10
-        units: ft
-        value: '5280'
+        units: mi
+        value: '1'
+  ammo:
+    capacity: 1
+    misfire: 2
+    type: gunBullet
   baseTypes:
     - Thark Rifle
   description:
     unidentified: >-
-      <p><b>Source</b> <em>Pathfinder: Worldscape #2 pg.
-      27</em></p><h3>Statistics</h3><p><b>Damage</b> 1d8 (small), 1d10 (medium);
-      <b>Critical</b> x4; <b>Range</b> 1 mile; <b>Type</b> B and
-      P</p><p><b>Misfire</b> 1-2; <b>Capacity</b>
-      1</p><h3>Description</h3><p>Similar in construction to the standard radium
-      rifle employed by Barsoom's red Martians, the Thark rifle (named for
-      Barsoom's most prominent green Martian tribe) offers a staggering range
-      and greater damage capacity fitting the brutality of its Large wielder.
-      The Thark rifle is a Large two-handed weapon.</p><h3>Radium
-      Weapons</h3>Barsoomian firearms are stocked with rare local woods. Metal
-      components consist of an alloy of aluminum and steel that exceeds the
-      strength of Earth metals (giving Barsoomian firarms a hardness of 12).
+      <p>Similar in construction to the standard radium rifle employed by
+      Barsoom's red Martians, the Thark rifle (named for Barsoom's most
+      prominent green Martian tribe) offers a staggering range and greater
+      damage capacity fitting the brutality of its Large wielder. The Thark
+      rifle is a Large two-handed weapon.</p><h3>Radium
+      Weapons</h3><p>Barsoomian firearms are stocked with rare local woods.
+      Metal components consist of an alloy of aluminum and steel that exceeds
+      the strength of Earth metals (giving Barsoomian firarms a hardness of 12).
       Radium weapons are special cartridges that must be manufactured under
       artificial light, as exposure to sunlight results in an explosion. When
       the cartridges strike their target they shatter exposing the radium powder
@@ -55,7 +55,7 @@ system:
       considerable violence, making the weapons versatile for either direct fire
       or suppressive fire. Radium weapons follow the general rules for advanced
       firearms found in <em>Pathfinder Roleplaying Game: Ultimate
-      Combat</em>.<p></p><p>All radium weapons use radium cartridges for
+      Combat</em>.</p><p></p><p>All radium weapons use radium cartridges for
       ammunition. As a result. in addition to targeting specific creatures or
       objects. the wielder may fire a radium weapon at an unoccupied square
       similar to throwing a splash weapon (<em>Pathfinder RFC Core Rulebook
@@ -76,6 +76,9 @@ system:
   price: 6500
   properties:
     spc: true
+  sources:
+    - id: DYN0032-E
+      pages: '27'
   subType: exotic
   tags:
     - Advanced Firearm

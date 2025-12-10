@@ -43,13 +43,6 @@ system:
     - Breech-Loader
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d4 (small), 1d6 (medium);
-      <b>Critical</b> x4; <b>Range</b> 20 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1 (5 ft.); <b>Capacity</b> 2</p>
-
-      <h3>Description</h3>
-
       <p>This double-barreled pistol variant has its barrel attached to its
       stock by a hinge, enabling ammunition to be loaded quickly and easily.
       Reloading a breech-loader is a standard action that reloads both barrels;

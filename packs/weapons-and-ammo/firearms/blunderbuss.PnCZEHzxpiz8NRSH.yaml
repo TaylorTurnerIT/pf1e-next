@@ -43,13 +43,6 @@ system:
     - Blunderbuss
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
-      <b>Critical</b> x2; <b>Range</b> special; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2 (10 ft.); <b>Capacity</b> 1</p>
-
-      <h3>Description</h3>
-
       <p>This weapon fires pellets or a bullet from its trumpet-shaped barrel,
       making it an effective fowling weapon or closefighting personal defense
       weapon. The blunderbuss fires in a 15-foot cone when firing pellets, and
@@ -70,6 +63,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '137'
   subType: exotic
   tags:
     - Early Firearm

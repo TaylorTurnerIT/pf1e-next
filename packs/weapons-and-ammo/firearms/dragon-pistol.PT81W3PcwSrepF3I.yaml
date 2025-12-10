@@ -43,21 +43,12 @@ system:
     - Dragon Pistol
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d4 (small), 1d6 (medium);
-      <b>Critical</b> x4; <b>Range</b> special; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2 (5 ft.); <b>Capacity</b> 1</p>
-
-      <h3>Description</h3>
-
       <p>Like a miniature blunderbuss, the dragon pistol fires pellets or a
       bullet from its flared barrel. The dragon pistol fires in a 15-foot cone
       when firing pellets, and has a 10-foot range increment when firing a
-      bullet.</p>
-
-      <p>A dragon pistol uses either a bullet or group of pellets and 1 dose of
-      black powder, or a single alchemical cartridge (with either bullets or
-      pellets) as ammunition.</p>
+      bullet.</p><p>A dragon pistol uses either a bullet or group of pellets and
+      1 dose of black powder, or a single alchemical cartridge (with either
+      bullets or pellets) as ammunition.</p>
   hardness: 10
   hp:
     base: 10
@@ -70,6 +61,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '139'
   subType: exotic
   tags:
     - Early Firearm

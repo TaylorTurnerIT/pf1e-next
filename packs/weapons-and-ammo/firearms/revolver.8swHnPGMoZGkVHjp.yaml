@@ -33,18 +33,13 @@ system:
         units: ft
         value: '20'
   ammo:
+    capacity: 6
+    misfire: 1
     type: gunBullet
   baseTypes:
     - Revolver
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
-      <b>Critical</b> x4; <b>Range</b> 20 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1; <b>Capacity</b> 6</p>
-
-      <h3>Description</h3>
-
       <p>A revolver is a pistol with a revolving cylinder containing six
       chambers. Each chamber can hold a metal cartridge, and when one cartridge
       is fired, the cylinder automatically rotates (no extra hand or action

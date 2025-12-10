@@ -43,13 +43,6 @@ system:
     - Musket
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d10 (small), 1d12 (medium);
-      <b>Critical</b> x4; <b>Range</b> 40 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2 (5 ft.); <b>Capacity</b> 1</p>
-
-      <h3>Description</h3>
-
       <p>This long-barreled firearm has a much greater range than a pistol. A
       musket uses either a bullet and 1 dose of black powder or a single
       alchemical cartridge as its ammunition.</p>
@@ -65,6 +58,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '137'
   subType: exotic
   tags:
     - Early Firearm

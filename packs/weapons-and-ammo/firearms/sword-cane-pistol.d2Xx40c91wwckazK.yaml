@@ -35,16 +35,15 @@ system:
         units: ft
         value: '10'
   ammo:
+    capacity: 1
+    explode: 5
+    misfire: 1
     type: gunBullet
   baseTypes:
     - Sword Cane Pistol
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Damage</strong> 1d3 (small), 1d4 (medium);
-      <strong>Critical</strong> x3; <strong>Range</strong> 10 ft.;
-      <strong>Type</strong> B and P</p><p><strong>Misfire</strong> 1 (5 ft.);
-      <strong>Capacity</strong> 1</p><h3>Description</h3><p>A combination
-      weapon, this gun mixes a
+      <p>A combination weapon, this gun mixes a
       @UUID[Compendium.pf1.weapons-and-ammo.Item.GlbFk7TosnBKkr8d]{coat pistol}
       with a @UUID[Compendium.pf1.weapons-and-ammo.Item.VudBuNqCanzGfOvk]{sword
       cane}. The sword cane pistol is considered a double weapon for the purpose
@@ -67,6 +66,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '139'
   subType: exotic
   tags:
     - Early Firearm

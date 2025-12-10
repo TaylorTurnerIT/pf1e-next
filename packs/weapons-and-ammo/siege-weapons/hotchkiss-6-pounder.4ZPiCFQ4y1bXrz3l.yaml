@@ -42,23 +42,22 @@ system:
         description: Reflex half
         type: ref
   ammo:
+    misfire: 1
     type: siege
   baseTypes:
     - Hotchkiss 6 Pounder
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Misfire</strong> 1; <strong>Crew</strong> 2;
-      <strong>Aim</strong> 0; <strong>Load</strong>
-      2</p><p><strong>Category</strong> Siege; <strong>Proficiency</strong>
-      Exotic</p><h3>Description</h3><p>The Hotchkiss 6 pounder gun is a
-      shortened version of the Hotchkiss 6 pounder naval gun, designed for use
-      in the sponsons of World War I-era tanks such as the Mark IV. The
-      Hotchkiss 6 pounder is a direct-fire advanced siege firearm that must be
-      mounted in place on a vehicle to be used. It fires high explosive (HE)
-      shells that deal 8d6 points of bludgeoning, piercing, and slashing damage
-      in a 30-foot radius around the point of impact (Reflex DC 20 for half ). A
-      Hotchkiss 6 pounder is a Medium weapon and has hardness 10 and 70 hit
-      points. Hotchkiss HE shells cost 25 gp each and weigh 6 pounds each."</p>
+      <p><strong>Crew</strong> 2; <strong>Aim</strong> 0; <strong>Load</strong>
+      2</p><p>The Hotchkiss 6 pounder gun is a shortened version of the
+      Hotchkiss 6 pounder naval gun, designed for use in the sponsons of World
+      War I-era tanks such as the Mark IV. The Hotchkiss 6 pounder is a
+      direct-fire advanced siege firearm that must be mounted in place on a
+      vehicle to be used. It fires high explosive (HE) shells that deal 8d6
+      points of bludgeoning, piercing, and slashing damage in a 30-foot radius
+      around the point of impact (Reflex DC 20 for half ). A Hotchkiss 6 pounder
+      is a Medium weapon and has hardness 10 and 70 hit points. Hotchkiss HE
+      shells cost 25 gp each and weigh 6 pounds each."</p>
   hardness: 10
   hp:
     base: 70

@@ -33,18 +33,17 @@ system:
         units: ft
         value: '30'
   ammo:
+    capacity: 3
+    explode: 5
+    misfire: 1
     type: dragoonBullet
   baseTypes:
     - Dragoon Pistol
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d6 (small), 1d8 (medium);
-      <b>Critical</b> x3; <b>Range</b> 30 ft.; <b>Type</b> B and
-      P</p><p><b>Misfire</b> 1 (5 ft.); <b>Capacity</b>
-      3</p><h3>Description</h3><p>Like the dragoon musket, this long-barreled
-      pistol is more precise than a typical pistol but slightly less deadly on a
-      critical hit. It can fire only dragoon cartridges or specially modified
-      <em>mage shot</em>.</p>
+      <p>Like the dragoon musket, this long-barreled pistol is more precise than
+      a typical pistol but slightly less deadly on a critical hit. It can fire
+      only dragoon cartridges or specially modified <em>mage shot</em>.</p>
   hardness: 10
   hp:
     base: 10

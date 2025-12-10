@@ -52,22 +52,13 @@ system:
     - Double-Barreled Musket
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d10 (small), 1d12 (medium);
-      <b>Critical</b> x4; <b>Range</b> 10 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-3 (5 ft.); <b>Capacity</b> 2</p>
-
-      <h3>Description</h3>
-
       <p>This musket has two parallel barrels; each barrel can be shot
       independently as separate attacks, or both can be fired at once as a
-      standard action (the attack action).</p>
-
-      <p>If both barrels are fired at once, they must both target the same
-      creature or object, and the gun becomes wildly inaccurate, taking a -4
-      penalty on each shot. Each barrel of a double-barreled musket uses either
-      a bullet and 1 dose of black powder or a single alchemical cartridge as
-      ammunition.</p>
+      standard action (the attack action).</p><p>If both barrels are fired at
+      once, they must both target the same creature or object, and the gun
+      becomes wildly inaccurate, taking a -4 penalty on each shot. Each barrel
+      of a double-barreled musket uses either a bullet and 1 dose of black
+      powder or a single alchemical cartridge as ammunition.</p>
   hands: 2
   hardness: 10
   held: 2h
@@ -80,6 +71,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '138'
   subType: exotic
   tags:
     - Early Firearm

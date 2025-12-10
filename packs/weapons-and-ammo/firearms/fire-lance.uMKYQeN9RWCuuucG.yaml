@@ -37,14 +37,8 @@ system:
     - Fire Lance
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d4 (small), 1d6 (medium);
-      <b>Critical</b> x4; <b>Range</b> 10 ft.; <b>Type</b> P</p>
-
-      <p><b>Misfire</b> 1-4 (5 ft.); <b>Capacity</b> 1</p>
-
-      <h3>Description</h3>
-
-      <p>This primitive firearm is merely a long tube that, when ignited,
+      <p><strong>Misfire</strong> 1-4 (5 ft.); <strong>Capacity</strong>
+      1</p><p>This primitive firearm is merely a long tube that, when ignited,
       propels forth a short gout of flame and a javelin. Unlike other firearms,
       the fire lance is wildly imprecise, and targets AC rather than touch AC. A
       fire lance is always treated as having the broken condition for the
@@ -62,6 +56,8 @@ system:
   sources:
     - id: PZO1123
       pages: '43'
+    - id: PZO1118
+      pages: '137'
   subType: exotic
   tags:
     - Early Firearm

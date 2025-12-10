@@ -43,22 +43,13 @@ system:
     - Paddle-Foot Pistol
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><b>Damage</b> 1d4 (small), 1d6 (medium);
-      <b>Critical</b> x3; <b>Range</b> 20 ft.; <b>Type</b> B and P</p>
-
-      <p><b>Misfire</b> 1-2 (5 ft.); <b>Capacity</b> 4</p>
-
-      <h3>Description</h3>
-
       <p>This early firearm has four barrels, each of which can be fired one at
       a time with a single adjustable flintlock. The paddle-foot pistol fires in
       a 20-foot cone when making a scattering shot, and it has a 20-foot range
-      increment when firing a bullet.</p>
-
-      <p>Additionally, the paddle-foot pistol has a maximum range of three range
-      increments. Each barrel of a paddle-foot pistol can hold 1 dose of black
-      powder, along with either pellets or a bullet, or it can hold a single
-      alchemical cartridge.</p>
+      increment when firing a bullet.</p><p>Additionally, the paddle-foot pistol
+      has a maximum range of three range increments. Each barrel of a
+      paddle-foot pistol can hold 1 dose of black powder, along with either
+      pellets or a bullet, or it can hold a single alchemical cartridge.</p>
   hardness: 10
   hp:
     base: 10
