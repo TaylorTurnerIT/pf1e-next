@@ -14,8 +14,8 @@
       data-tooltip="PF1.FilterEmpty"><i class="fa-solid fa-fw fa-folder-closed" inert></i></i>
     </li>
 
-    {{#if bookId}} {{!-- Only display on the Spellbook tab -- }}
     {{!-- Filter for spell components --}}
+    {{#if bookId}}
     {{!-- TODO (#4616): move this to a popup menu or a tooltip selector of some kind for better UX --}}
     {{#if (eq spellbook.kind "psychic")}}
     <li class="filter-rule special emotion" data-action="toggleFilter" data-category="{{category}}" data-filter="emotion"
