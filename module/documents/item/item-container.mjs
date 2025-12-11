@@ -219,9 +219,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
     commonProps.push({ text: value });
 
     // Contained currency
-    const currency = { ...this.system.currency };
-    currency.gp ||= 0;
-    currency.gp += currency.pp * 10;
+    const currency = pf1.utils.currency.split(pf1.utils.currency.merge(this.system.currency));
     const coins = game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.i18n.join(currency, "c", false);
     commonProps.push({ text: coins });
 
