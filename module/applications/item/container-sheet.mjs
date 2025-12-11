@@ -141,9 +141,9 @@ export class ItemSheetPF_Container extends ItemSheetPF {
 
     // Set value labels
     context.labels ??= {};
-    context.labels.totalValue = pf1.utils.i18n.join(inlineTotalValue, "c", false);
-    context.labels.sellValue = pf1.utils.i18n.join(inlineSellValue, "c", false);
-    context.labels.currency = pf1.utils.i18n.join(inlineCurrency, "c", false);
+    context.labels.totalValue = pf1.utils.i18n.join(inlineTotalValue);
+    context.labels.sellValue = pf1.utils.i18n.join(inlineSellValue);
+    context.labels.currency = pf1.utils.i18n.join(inlineCurrency);
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 

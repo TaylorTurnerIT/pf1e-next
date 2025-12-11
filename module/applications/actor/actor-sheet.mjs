@@ -421,7 +421,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
       );
       context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
-        currencies: pf1.utils.i18n.join(inlineTotalValue, "c", false),
+        currencies: pf1.utils.i18n.join(inlineTotalValue),
       });
     }
 

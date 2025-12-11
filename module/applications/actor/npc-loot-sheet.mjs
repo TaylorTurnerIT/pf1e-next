@@ -56,10 +56,10 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
     // Set labels
     context.labels ??= {};
     context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
-      currencies: pf1.utils.i18n.join(inlineTotalValue, "c", false),
+      currencies: pf1.utils.i18n.join(inlineTotalValue),
     });
     context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
-      currencies: pf1.utils.i18n.join(inlineSellValue, "c", false),
+      currencies: pf1.utils.i18n.join(inlineSellValue),
     });
 
     context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
