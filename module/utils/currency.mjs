@@ -115,6 +115,7 @@ export function convert(cp, target, { pad = true } = {}) {
 /**
  * Cache for {@link types()}
  *
+ * @hidden
  * @internal
  */
 let _typesCache;
@@ -125,31 +126,62 @@ let _typesCache;
  * @returns {Record<string, {label:string,rate:number}>}
  */
 export function types() {
-  if (_typesCache) {
-    const rv = {};
-    for (const [id, info] of Object.entries(_typesCache)) {
-      rv[id] = { ...info };
+  if (!_typesCache) {
+    // Show whether the actor has currency
+    const types = {};
+
+    const rates = Object.entries(pf1.config.currency.rate);
+    if (!(pf1.config.currency.base in pf1.config.currency.rate)) {
+      rates.push([pf1.config.currency.base, 1]);
     }
-    return rv;
+    rates.sort((a, b) => b[1] - a[1]);
+
+    for (const [currencyId, rate] of rates) {
+      types[currencyId] = {
+        label: pf1.config.currencies[currencyId] ?? currencyId,
+        rate,
+      };
+    }
+
+    _typesCache = types;
   }
 
-  // Show whether the actor has currency
-  const types = {};
-
-  const rates = Object.entries(pf1.config.currency.rate);
-  if (!(pf1.config.currency.base in pf1.config.currency.rate)) {
-    rates.push([pf1.config.currency.base, 1]);
+  const rv = {};
+  for (const [id, info] of Object.entries(_typesCache)) {
+    rv[id] = { ...info };
   }
-  rates.sort((a, b) => b[1] - a[1]);
+  return rv;
+}
 
-  for (const [currencyId, rate] of rates) {
-    types[currencyId] = {
-      label: pf1.config.currencies[currencyId] ?? currencyId,
-      rate,
-    };
+/**
+ * Pad currency object with missing types
+ *
+ * @param {Record<CoinType,number>} currency
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.standard=true] - Limit highest rate to standard currency.
+ * @returns {Record<CoinType,number>}
+ */
+export function pad(currency, { standard = true } = {}) {
+  const values = { ...currency };
+  for (const key of Object.keys(currency)) delete currency[key];
+
+  const types = Object.keys(pf1.utils.currency.types());
+
+  // Limit maximum to standard rate
+  let omit;
+  if (standard) {
+    const sr = pf1.config.currency.standard;
+    omit = new Set(types.slice(0, types.indexOf(sr)));
+  } else {
+    omit = new Set();
   }
 
-  _typesCache = types;
+  for (const key of types) {
+    const v = values[key];
+    if (v) currency[key] = v;
+    if (omit.has(key)) continue;
+    currency[key] ??= 0;
+  }
 
-  return types;
+  return currency;
 }
