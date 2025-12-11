@@ -77,64 +77,6 @@ export class RaceModel extends BaseItemModel {
     return source;
   }
 
-  /** @inheritDoc */
-  static pruneData(source) {
-    if (!source) return;
-
-    if (!(source.babFormula?.length > 0)) delete source.babFormula;
-    if (source.bab !== "custom") delete source.babFormula;
-    if (!(source.customHD?.length > 0)) delete source.customHD;
-
-    // FCB
-    if (source.fc) {
-      if (!source.fc.hp?.value) delete source.fc.hp?.value;
-      if (foundry.utils.isEmpty(source.fc.hp)) delete source.fc.hp;
-
-      if (!source.fc.skill?.value) delete source.fc.skill?.value;
-      if (foundry.utils.isEmpty(source.fc.skill)) delete source.fc.skill;
-
-      if (!source.fc.alt?.value) delete source.fc.alt?.value;
-      if (!source.fc.alt?.notes) delete source.fc.alt?.notes;
-      if (foundry.utils.isEmpty(source.fc.alt)) delete source.fc.alt;
-
-      if (foundry.utils.isEmpty(source.fc)) delete source.fc;
-    }
-
-    if (source.savingThrows) {
-      if (source.savingThrows.fort?.value !== "custom") delete source.savingThrows.fort?.custom;
-      if (source.savingThrows.ref?.value !== "custom") delete source.savingThrows.ref?.custom;
-      if (source.savingThrows.will?.value !== "custom") delete source.savingThrows.will?.custom;
-    }
-
-    // Casting
-    if (source.casting) {
-      if (!source.casting?.type) delete source.casting;
-      if (source.casting?.domain === null) delete source.casting.domain;
-      if (source.casting?.offset === null) delete source.casting.offset;
-
-      if (foundry.utils.isEmpty(source.casting)) delete source.casting;
-    }
-
-    // Wealth & Alignment
-    if (!source.wealth) delete source.wealth;
-    if (!source.alignment) delete source.alignment;
-
-    // Class associations
-    if (source.links) {
-      if (foundry.utils.isEmpty(source.links.classAssociations)) delete source.links.classAssociations;
-    }
-
-    if (source.sources?.length) {
-      for (const src of source.sources) {
-        pf1.models.components.SourceModel.pruneData(src);
-      }
-    }
-
-    if (!(source.hp > 0)) delete source.hp;
-
-    super.pruneData(source);
-  }
-
   /** @override */
   prepareBaseData() {
     super.prepareBaseData();

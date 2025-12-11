@@ -226,12 +226,6 @@ export class ClassModel extends BaseItemModel {
       if (foundry.utils.isEmpty(source.links.classAssociations)) delete source.links.classAssociations;
     }
 
-    if (source.sources?.length) {
-      for (const src of source.sources) {
-        pf1.models.components.SourceModel.pruneData(src);
-      }
-    }
-
     if (!(source.hp > 0)) delete source.hp;
 
     super.pruneData(source);
