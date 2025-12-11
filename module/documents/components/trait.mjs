@@ -1,21 +1,28 @@
 /**
  * Trait interface
+ *
+ * @template TraitKeys - List of trait types.
+ * @param {Set<TraitKeys>} base - Set of traits.
+ * @param {Record<TraitKeys, any> | pf1.registry.Registry} definitions - Object mapping or registry
  */
 export class Trait {
+  /** @type {Set<TraitKeys>} */
   base;
+  /** @type {Set<TraitKeys>} */
   standard = new Set();
+  /** @type {Set<TraitKeys>} */
   custom = new Set();
 
   /**
    * Reference to original
    *
-   *  @type {object|pf1.registry.Registry}
+   *  @type {Record<TraitKeys, string> | pf1.registry.Registry}
    */
   #definitions;
 
   /**
-   * @param {Set<string>} base - Array of elements
-   * @param {object|pf1.registry.Registry} definitions - Object mapping or registry
+   * @param {Set<TraitKeys>} base - Array of elements
+   * @param {Record<TraitKeys, string> | pf1.registry.Registry} definitions - Object mapping or registry
    */
   constructor(base = new Set(), definitions) {
     this.base = base;
@@ -32,6 +39,7 @@ export class Trait {
    * Labels
    *
    * @internal
+   * @returns {Record<TraitKeys, string>}
    */
   get labels() {
     let cache = this.#labelCache?.deref();
@@ -46,10 +54,13 @@ export class Trait {
     return cache;
   }
 
+  /** @type {WeakRef<Record<TraitKeys, string>>} */
   #labelCache;
 
   /**
    * Names of the traits.
+   *
+   * @type {string[]}
    */
   get names() {
     const labels = this.labels;
@@ -59,7 +70,7 @@ export class Trait {
   /**
    * All traits, both standard and custom.
    *
-   * @type {Set<string>}
+   * @type {Set<TraitKeys>}
    */
   get total() {
     return this.standard.union(this.custom);

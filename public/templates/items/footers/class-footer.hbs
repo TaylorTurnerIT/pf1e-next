@@ -31,4 +31,16 @@
     <label>{{localize "PF1.SkillsPerLevel"}}</label> {{skillsPerLevel}} + {{localize "PF1.AbilityShortInt"}}
   </p>
   {{/if}}
+
+  {{#if weaponProficiencies}}
+    <p class="proficiency weapon">
+      <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label> {{weaponProficiencies}}
+    </p>
+  {{/if}}
+
+  {{#if armorProficiencies}}
+    <p class="proficiency armor">
+      <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label> {{armorProficiencies}}
+    </p>
+  {{/if}}
 </footer>

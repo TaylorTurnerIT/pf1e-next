@@ -13,8 +13,8 @@ declare module "./base-item-model.mjs" {
 
     classSkills?: Set<string>;
     languages?: Set<string>;
-    weaponProf?: Set<string>;
-    armorProf?: Set<string>;
+    weaponProf?: pf1.documents.components.Trait<WeaponProficiencies>;
+    armorProf?: pf1.documents.components.Trait<ArmorProficiencies>;
 
     changes?: Array<ItemChange>;
     changeFlags?: Set<ChangeFlags>;

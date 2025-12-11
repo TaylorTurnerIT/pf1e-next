@@ -131,6 +131,12 @@ export class ItemClassPF extends ItemPF {
     // Skills/Level
     context.skillsPerLevel = system.skillsPerLevel;
 
+    // Weapons proficiencies
+    context.weaponProficiencies = pf1.utils.i18n.join(system.weaponProf.names, "c", false);
+
+    // Armor proficiencies
+    context.armorProficiencies = pf1.utils.i18n.join(system.armorProf.names, "c", false);
+
     return context;
   }
 }

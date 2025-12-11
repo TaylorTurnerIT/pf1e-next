@@ -89,3 +89,13 @@ type DurationEndEvents = keyof typeof pf1.config.durationEndEvents;
  * Change flags.
  */
 type ChangeFlags = keyof typeof pf1.config.changeFlags;
+
+/**
+ * Weapon proficiencies
+ */
+type WeaponProficiencies = keyof typeof pf1.config.weaponProficiencies;
+
+/**
+ * Armor proficiencies
+ */
+type ArmorProficiencies = keyof typeof pf1.config.armorProficiencies;
