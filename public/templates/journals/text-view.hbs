@@ -1,5 +1,5 @@
 <div class='journal-page-content'>
-  {{#if data.title.show}}
+  {{#if title.show}}
   {{#with pf1}}
   <span class='pf1 page-nesting'>
     {{#each headers}}
@@ -9,7 +9,7 @@
   </span>
   {{/with}}
   <header class="journal-page-header pf1">
-    <h{{data.title.level}}>{{name}}</h{{data.title.level}}>
+    <h{{title.level}}>{{name}}</h{{title.level}}>
   </header>
   {{/if}}
   <section class="journal-page-content pf1">

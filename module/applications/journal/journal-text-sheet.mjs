@@ -16,11 +16,10 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
    * @hidden
    * @override
    */
-  async _prepareContext(options) {
-    const context = await super._prepareContext(options);
+  async _prepareContentContext(context, options) {
+    await super._prepareContentContext(context, options);
 
     // Add special header data
-
     /** @type {JournalEntryPage} */
     const page = this.document;
 
