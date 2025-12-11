@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Graveknight
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: zx03e1t1
       formula: '4'
@@ -57,9 +59,7 @@ system:
       <p>Change your alignment in the <strong>Summary tab</strong> to any
       evil.</p><p>Change all <strong>racial HD</strong> to
       <strong>D8</strong>s.</p><p>Add extra <strong>immunities</strong> if
-      needed in the <strong>Changes tab</strong>.</p><p>Change
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set it to <strong>-</strong>.</p>
+      needed in the <strong>Changes tab</strong>.</p>
     value: >-
       <p>Undying tyrants and eternal champions of the undead, graveknights arise
       from the corpses of the most nefarious warlords and disgraced

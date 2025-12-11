@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Alter Ego
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: hdxtgupi
       formula: '-min(@ac.natural.total, 2)'
@@ -28,9 +30,7 @@ system:
   description:
     instructions: >-
       <p>Change all <strong>racial HD</strong> to
-      <strong>D10</strong>s.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to
-      <strong>-</strong>.</p><p>Add extra
+      <strong>D10</strong>s.</p><p>Add extra
       @UUID[Compendium.pf1.racial-hd.Item.H8FbMUps5Z0gQdvV] <strong>Hit
       Points</strong> based on the size.</p><p>Change <strong>Fast
       Healing</strong> in <strong>Attributes tab</strong> in the

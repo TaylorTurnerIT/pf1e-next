@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Penanggalen
 system:
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 98nskk8w
       formula: '6'
@@ -70,9 +72,7 @@ system:
       the gained <strong>Light Sensitivity</strong> to also include being
       <strong>staggered</strong> when outside of its human body.</p><p>Check
       <strong>Magic</strong> <strong>Add-on</strong> on <strong>Details</strong>
-      to given <strong>Bite</strong> and <strong>Slam</strong>
-      attacks.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
+      to given <strong>Bite</strong> and <strong>Slam</strong> attacks.</p>
     value: >-
       <p>The hideous penanggalen is one of the most horrific vampiric
       monstrosities. By day, a penanggalen appears to be a normal humanoid, but

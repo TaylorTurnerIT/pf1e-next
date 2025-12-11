@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeletal Champion
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: vnyyukym
       formula: '2'
@@ -49,13 +51,9 @@ system:
       evil.</p><p>Change all <strong>racial HD</strong> to <strong>D8s</strong>
       and add 2 extra racial hit dice (adding 2 from
       @UUID[Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW] if creature doesn't
-      have any racial HD).</p><p>Add <strong>cold</strong>
-      <strong>immunity</strong> and <strong>damage resistance</strong> in the
-      sheet <strong>Details tab</strong>.</p><p><strong>Remove</strong> or
+      have any racial HD).</p><p><strong>Remove</strong> or
       <strong>tweak</strong> the gained <strong>claw</strong> attack according
-      the creature's hands.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to
-      <strong>-</strong>.</p><p>Change the <strong>BAB</strong> in the
+      the creature's hands.</p><p>Change the <strong>BAB</strong> in the
       <strong>Details tab</strong> in the <strong>Racial HD</strong> or
       <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Add
       <strong>4 + Int.</strong> modifier to gained <strong>Skill Ranks</strong>

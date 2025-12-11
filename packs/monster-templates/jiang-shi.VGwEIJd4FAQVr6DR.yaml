@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Jiang-Shi
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 4rgp503a
       formula: '2'
@@ -71,9 +73,7 @@ system:
       <strong>+2</strong> to the <code>sizeRoll</code> formula like so
       <code>sizeRoll(1, 4, @size + 2)</code>.</p><p>Mark as checked
       <strong>Magic</strong> on <strong>Add-on</strong> for both
-      <strong>Bite</strong> and <strong>Claw</strong> attacks.</p><p>Change
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set it to <strong>-</strong>.</p>
+      <strong>Bite</strong> and <strong>Claw</strong> attacks.</p>
     value: >-
       <p>Jiang-shis (often known as "hopping vampires") are undead humanoid
       creatures that feed on the exhaled life energy of the living. A

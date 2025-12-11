@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghost
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.str
+    - noAblScore.con
   changes:
     - _id: 0wwuebw6
       formula: '@abilities.cha.mod'
@@ -60,9 +63,7 @@ system:
       on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Change
       <strong>Fly Maneuverability</strong> to
       <strong>Perfect</strong>.</p><p>Add the extra <strong>Special
-      Attacks</strong> depending on the creature's HD.</p><p>Change
-      <strong>Strength</strong> and <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set them to <strong>-</strong>.</p>
+      Attacks</strong> depending on the creature's HD.</p>
     value: >-
       <p>"Ghost" is an acquired template that can be added to any living
       creature that has a Charisma score of at least 6. A ghost retains all the

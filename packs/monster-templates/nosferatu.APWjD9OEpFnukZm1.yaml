@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Nosferatu
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: isls6iyj
       formula: '8'
@@ -59,10 +61,8 @@ system:
       <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
       <strong>Charisma</strong>.</p><p>Add <strong>Claw</strong> attack if the
-      base creature didn't have.</p><p>Change <strong>Constitution</strong> in
-      the <strong>Attributes tab</strong> and set it to
-      <strong>-</strong>.</p><p>Change the given <strong>Skill Focus</strong>
-      feats to suit the selected Skills.</p>
+      base creature didn't have.</p><p>Change the given <strong>Skill
+      Focus</strong> feats to suit the selected Skills.</p>
     value: >-
       <p>Nosferatu are savage undead who may be the progenitors of the common,
       more refined vampires. The curse of the nosferatu lacks the elegance and
@@ -157,7 +157,7 @@ system:
         - piercing
     - formula: '5'
       types:
-        - Wood
+        - wood
   eres:
     - formula: '10'
       types:

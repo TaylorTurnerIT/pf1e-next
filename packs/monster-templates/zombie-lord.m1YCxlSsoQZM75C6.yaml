@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie Lord
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: O10bPuDI
       formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
@@ -39,9 +41,7 @@ system:
       given <strong>Slam</strong> attack damage to be <strong>one size category
       larger</strong>.</p><p>Change the <strong>BAB</strong> in the
       <strong>Details tab</strong> in the <strong>Racial HD</strong> or
-      <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Change
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set it to <strong>-</strong>.</p>
+      <strong>gained one</strong> to <strong>Medium</strong>.</p>
     value: >-
       <p>Zombie lords are the fleshy counterparts of skeletal
       champions—intelligent, cunning, and envious of creatures whose bodies

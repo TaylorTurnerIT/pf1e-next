@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Taxidermic Creature
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
+    - noAblScore.int
   changes:
     - _id: Sw2Eiu9w
       formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
@@ -55,11 +58,8 @@ system:
       <strong>Will poor</strong>.</p><p>Change <strong>Fly
       Maneuverability</strong> to
       <strong>Clumsy</strong>.</p><p><strong>Remove</strong> base creature
-      <strong>Special Attacks</strong>.</p><p>Change
-      <strong>Constitution</strong> and <strong>Intelligence</strong> in the
-      <strong>Attributes tab</strong> and set it to
-      <strong>-</strong>.</p><p>Change the <strong>BAB</strong> in the
-      <strong>Details tab</strong> in the <strong>Racial HD</strong> or
+      <strong>Special Attacks</strong>.</p><p>Change the <strong>BAB</strong> in
+      the <strong>Details tab</strong> in the <strong>Racial HD</strong> or
       <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Remove
       <strong>all Skill Ranks</strong>.</p><p>Remove <strong>all
       Feats</strong>.</p>

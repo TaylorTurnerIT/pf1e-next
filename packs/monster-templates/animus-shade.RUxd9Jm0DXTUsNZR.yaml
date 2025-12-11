@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Animus Shade
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.str
+    - noAblScore.con
   changes:
     - _id: f0hb9axm
       formula: '@abilities.cha.mod'

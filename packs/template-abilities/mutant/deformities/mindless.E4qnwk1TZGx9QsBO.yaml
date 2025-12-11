@@ -7,13 +7,14 @@ img: icons/creatures/eyes/void-single-black-purple.webp
 name: Mindless
 system:
   abilityType: ex
+  changeFlags:
+    - noAblScore.int
   ci:
     - mindAffecting
   description:
     instructions: >-
-      <p>Change <strong>Intelligence</strong> in the <strong>Attributes
-      tab</strong> and set them to <strong>-</strong>.</p><p>Remove <strong>all
-      Feats</strong>.</p><p>Remove <strong>all Skills Ranks</strong>.</p>
+      <p>Remove <strong>all Feats</strong>.</p><p>Remove <strong>all Skills
+      Ranks</strong>.</p>
     value: >-
       <p>The mutant gains the mindless trait. A mindless mutant has no
       Intelligence score, loses all feats and skills, and is immune to

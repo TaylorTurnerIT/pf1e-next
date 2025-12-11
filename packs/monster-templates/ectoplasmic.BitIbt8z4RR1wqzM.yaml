@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ectoplasmic
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
+    - noAblScore.int
   changes:
     - _id: wsgKuxUA
       formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 6, 8)
@@ -41,10 +44,8 @@ system:
       the base creature was winged, change <strong>Fly Maneuverability</strong>
       to <strong>Poor</strong>.</p><p>Change the <strong>BAB</strong> in the
       <strong>Summary tab</strong> in the <strong>Racial HD</strong> or
-      <strong>gained one</strong>.</p><p>Change <strong>Constitution</strong>
-      and <strong>Intelligence</strong> in the <strong>Attributes tab</strong>
-      and set it to <strong>-</strong>.</p><p>Remove <strong>all the
-      feats</strong> from the base creature.</p>
+      <strong>gained one</strong>.</p><p>Remove <strong>all the feats</strong>
+      from the base creature.</p>
     value: >-
       <p>Drawn from energies of the Ethereal Plane, ectoplasm is a vile
       substance resembling thick tangles of slimy linen or dripping goo. It

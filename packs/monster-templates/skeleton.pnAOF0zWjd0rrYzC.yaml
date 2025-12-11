@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Skeleton
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
+    - noAblScore.int
   changes:
     - _id: 96bbfxq2
       formula: '2'
@@ -44,18 +47,13 @@ system:
       Throws</strong> in the <strong>Details tab</strong> in the <strong>Racial
       HD</strong> or <strong>gained one</strong> to <strong>Fortitude
       poor</strong>, <strong>Reflex poor</strong> and <strong>Will
-      good</strong>.</p><p>Add <strong>cold</strong> <strong>immunities</strong>
-      and <strong>damage resistance</strong> in the sheet <strong>Details
-      tab</strong>.</p><p><strong>Remove</strong> or <strong>tweak</strong> the
+      good</strong>.</p><p><strong>Remove</strong> or <strong>tweak</strong> the
       gained <strong>claw</strong> attack according the creature's
       hands.</p><p><strong>Remove all Special Attacks</strong> from the base
-      creature.</p><p>Change <strong>Intelligence</strong> and
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set them to <strong>-</strong>.</p><p>Change the <strong>BAB</strong> in
-      the <strong>Details tab</strong> in the <strong>Racial HD</strong> or
-      <strong>gained one</strong> to
-      <strong>Medium</strong>.</p><p><strong>Remove</strong> <strong>all
-      Feats</strong> from the base creature and all <strong>Special
+      creature.</p><p>Change the <strong>BAB</strong> in the <strong>Details
+      tab</strong> in the <strong>Racial HD</strong> or <strong>gained
+      one</strong> to <strong>Medium</strong>.</p><p><strong>Remove</strong>
+      <strong>all Feats</strong> from the base creature and all <strong>Special
       Qualities</strong>.</p>
     value: >-
       <p>Skeletons are the animated bones of the dead, brought to unlife through

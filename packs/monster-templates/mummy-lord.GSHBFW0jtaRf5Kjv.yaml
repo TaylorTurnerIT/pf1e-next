@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummy Lord
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 4qvp061g
       formula: >-
@@ -62,8 +64,7 @@ system:
       <strong>Charisma</strong>.</p><p>Add a
       @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack with
       damage one size category larger if the creature doesn't have any natural
-      attack.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
+      attack.</p>
     value: >-
       <p>Many cultures practice the sacred art of mummification, though the
       sinister magical techniques used to imbue corpses with undead vitality are

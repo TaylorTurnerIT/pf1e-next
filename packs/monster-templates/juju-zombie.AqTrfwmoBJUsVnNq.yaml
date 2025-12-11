@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Juju Zombie
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 400qukef
       formula: '3'
@@ -40,9 +42,7 @@ system:
       Points</strong> to <strong>Charisma</strong>.</p><p>Change <strong>Fly
       Maneuverability</strong> to <strong>Clumy</strong> if the creature is
       winged.</p><p>Add +1 to the <code>@size</code> variable in the
-      <code>sizeRoll</code> formula on the Slam attack.</p><p>Change
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set it to <strong>-</strong>.</p>
+      <code>sizeRoll</code> formula on the Slam attack.</p>
     value: >-
       <p>A juju zombie is an animated corpse of a creature, created to serve as
       an undead minion, that retains the skills and abilities it possessed in

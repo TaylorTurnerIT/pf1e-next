@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Plagued Beast
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: p32n5m9g
       formula: '2'
@@ -43,8 +45,7 @@ system:
       <strong>+4</strong>.</p><p>If the creature already had a
       @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack,
       remove the given one and set damage on the other to be one size category
-      larger.</p><p>Change <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set it to <strong>-</strong>.</p>
+      larger.</p>
     value: >-
       <p>When animals are stricken with demon plague, they may arise as undead
       and further spread the disease. Some demons and cultists are fond of using

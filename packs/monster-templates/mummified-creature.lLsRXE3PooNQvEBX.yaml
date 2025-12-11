@@ -6,6 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Creature
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 3y04cfnb
       formula: '4'
@@ -63,9 +65,7 @@ system:
       tab</strong>.</p><p>If the base creature was fly speed, change <strong>Fly
       Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Change the
       given <strong>Slam attack</strong> to deal damage as <strong>one size
-      category larger</strong>.</p><p>Change <strong>Constitution</strong> in
-      the <strong>Attributes tab</strong> and set it to
-      <strong>-</strong>.</p><p>Edit <strong>Bonus feat</strong> on
+      category larger</strong>.</p><p>Edit <strong>Bonus feat</strong> on
       <strong>Changes tab</strong> to grant an extra Improved Natural Attack
       feat for each extra natural attack.</p>
     value: >-

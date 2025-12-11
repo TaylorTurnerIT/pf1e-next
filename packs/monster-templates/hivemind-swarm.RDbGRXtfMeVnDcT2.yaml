@@ -107,6 +107,7 @@ system:
     supplements:
       - uuid: Compendium.pf1.template-abilities.Item.9YsTT3kqnej4W0Fi
       - uuid: Compendium.pf1.template-abilities.Item.O99tATglvlozDgXI
+      - uuid: Compendium.pf1.monster-abilities.Item.t4E27yddRv0Ub3k6
   sources:
     - id: PZO1137
       pages: 156-157

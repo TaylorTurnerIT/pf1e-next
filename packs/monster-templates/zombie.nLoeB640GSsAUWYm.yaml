@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
+    - noAblScore.int
   changes:
     - _id: qgxsgf0e
       formula: '2'
@@ -50,19 +53,15 @@ system:
       <strong>gained one</strong> to <strong>Fortitude poor</strong>,
       <strong>Reflex poor</strong> and <strong>Will
       good</strong>.</p><p><strong>Remove all</strong> <strong>Defensive
-      Abilities</strong> from the base creature and set <strong>damage
-      resistance</strong> in the sheet <strong>Details
-      tab</strong>.</p><p><strong>Remove all Special Attacks</strong> from the
-      base creature.</p><p>Change <strong>Intelligence</strong> and
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set them to <strong>-</strong>.</p><p>Change the <strong>BAB</strong> in
-      the <strong>Details tab</strong> in the <strong>Racial HD</strong> or
-      <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Set
-      <strong>Skill Ranks</strong> to 0 in <strong>Racial
-      HD</strong>.</p><p><strong>Remove</strong> <strong>all Feats</strong> from
-      the base creature and all <strong>Special Qualities</strong>.</p><p>Set
-      active <strong>Staggered</strong> condition in <strong>Buffs
-      tab</strong>.</p>
+      Abilities</strong> from the base creature.</p><p><strong>Remove all
+      Special Attacks</strong> from the base creature.</p><p>Change the
+      <strong>BAB</strong> in the <strong>Details tab</strong> in the
+      <strong>Racial HD</strong> or <strong>gained one</strong> to
+      <strong>Medium</strong>.</p><p>Set <strong>Skill Ranks</strong> to 0 in
+      <strong>Racial HD</strong>.</p><p><strong>Remove</strong> <strong>all
+      Feats</strong> from the base creature and all <strong>Special
+      Qualities</strong>.</p><p>Set active <strong>Staggered</strong> condition
+      in <strong>Buffs tab</strong>.</p>
     value: >-
       <p>Zombies are the animated corpses of dead creatures, forced into foul
       unlife via necromantic magic like animate dead. While the most commonly

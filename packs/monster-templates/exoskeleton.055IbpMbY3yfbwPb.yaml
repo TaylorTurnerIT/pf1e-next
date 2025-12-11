@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Exoskeleton
 system:
   acquired: true
+  changeFlags:
+    - noAblScore.con
+    - noAblScore.int
   changes:
     - _id: qVisn9mF
       formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
@@ -43,10 +46,7 @@ system:
       <strong>Racial HD</strong> or <strong>gained one</strong> to
       <strong>Fortitude poor</strong>, <strong>Reflex poor</strong> and
       <strong>Will good</strong>.</p><p>Change <strong>Fly
-      Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Change
-      <strong>Intelligence</strong> and <strong>Constitution</strong> in the
-      <strong>Attributes tab</strong> and set them to
-      <strong>-</strong>.</p><p>Add a
+      Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Add a
       @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] if the
       creature didn't have any natural attack.</p><p>Change the
       <strong>BAB</strong> in the <strong>Details tab</strong> in the
