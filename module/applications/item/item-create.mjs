@@ -81,6 +81,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   get packType() {
     const pack = this.pack;
     if (!pack) return;
+    if (pack.index.size === 0) return;
 
     const typeCounts = Object.create(null);
     for (const e of pack.index) {
