@@ -416,8 +416,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Add inventory value
     {
       const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
-      const totalValue = pf1.utils.currency.split(cpValue, { pad: true });
-      context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", totalValue);
+      const totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+      const inlineTotalValue = Object.entries(totalValue).map(([key, value]) =>
+        game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+      );
+      context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
+        currencies: pf1.utils.i18n.join(inlineTotalValue, "c", false),
+      });
     }
 
     // Ability Scores

@@ -44,13 +44,23 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
     const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
     const cpSellValue = this.calculateSellItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
 
-    context.totalValue = pf1.utils.currency.split(cpValue, { pad: true });
-    context.sellValue = pf1.utils.currency.split(cpSellValue, { pad: true });
+    context.totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+    const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
+    context.sellValue = pf1.utils.currency.split(cpSellValue, { standard: true, pad: true });
+    const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
 
     // Set labels
     context.labels ??= {};
-    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", context.totalValue);
-    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", context.sellValue);
+    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
+      currencies: pf1.utils.i18n.join(inlineTotalValue, "c", false),
+    });
+    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
+      currencies: pf1.utils.i18n.join(inlineSellValue, "c", false),
+    });
 
     context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
 

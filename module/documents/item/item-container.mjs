@@ -213,16 +213,16 @@ export class ItemContainerPF extends ItemPhysicalPF {
     const cpValue =
       this.getValue({ sellValue: 1, recursive: true, inLowestDenomination: true }) -
       this.getValue({ sellValue: 1, recursive: false, inLowestDenomination: true });
-    const totalValue = pf1.utils.currency.split(cpValue, { pad: true });
+    const totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
     const value =
-      game.i18n.localize("PF1.Containers.Contents.Value") + ": " + game.i18n.format("PF1.SplitValue", totalValue);
+      game.i18n.localize("PF1.Containers.Contents.Value") + ": " + pf1.utils.i18n.join(totalValue, "c", false);
     commonProps.push({ text: value });
 
     // Contained currency
     const currency = { ...this.system.currency };
     currency.gp ||= 0;
     currency.gp += currency.pp * 10;
-    const coins = game.i18n.localize("PF1.Currency.Label") + ": " + game.i18n.format("PF1.SplitValue", currency);
+    const coins = game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.i18n.join(currency, "c", false);
     commonProps.push({ text: coins });
 
     return result;

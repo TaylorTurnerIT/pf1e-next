@@ -126,15 +126,24 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       this.item.system.getValue({ recursive: false, inLowestDenomination: true }) -
       coinage;
 
-    context.totalValue = pf1.utils.currency.split(cpValue, { pad: true });
-    context.sellValue = pf1.utils.currency.split(cpSellValue, { pad: true });
-    context.currency = pf1.utils.currency.split(coinage, { pad: true });
+    context.totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+    const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
+    context.sellValue = pf1.utils.currency.split(cpSellValue, { standard: true, pad: true });
+    const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
+    context.currency = pf1.utils.currency.split(coinage, { standard: true, pad: true });
+    const inlineCurrency = Object.entries(context.currency).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
 
     // Set value labels
     context.labels ??= {};
-    context.labels.totalValue = game.i18n.format("PF1.SplitValue", context.totalValue);
-    context.labels.sellValue = game.i18n.format("PF1.SplitValue", context.sellValue);
-    context.labels.currency = game.i18n.format("PF1.SplitValue", context.currency);
+    context.labels.totalValue = pf1.utils.i18n.join(inlineTotalValue, "c", false);
+    context.labels.sellValue = pf1.utils.i18n.join(inlineSellValue, "c", false);
+    context.labels.currency = pf1.utils.i18n.join(inlineCurrency, "c", false);
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 

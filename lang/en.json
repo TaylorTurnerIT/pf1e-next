@@ -502,11 +502,10 @@
         "Value": "Contents Value",
         "Take": "Take from Container"
       },
-      "TotalValue": "Total Value: {gp} gp, {sp} sp, {cp} cp",
-      "SellValue": "Sell Value: {gp} gp, {sp} sp, {cp} cp"
+      "TotalValue": "Total Value: {currencies}",
+      "SellValue": "Sell Value: {currencies}"
     },
-    "SplitValue": "{gp} gp, {sp} sp, {cp} cp",
-    "TotalItemValue": "Total Item Value: {gp} gp, {sp} sp, {cp} cp",
+    "TotalItemValue": "Total Item Value: {currencies}",
     "WeightReduction": {
       "Label": "Weight Reduction",
       "Percentage": "Percentage",
