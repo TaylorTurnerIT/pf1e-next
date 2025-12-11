@@ -125,11 +125,23 @@
       {{!-- HD count --}}
       {{#unless isMythicPath}}
       <div class="form-group">
+        <label>{{localize "PF1.HDProgression.Label"}}</label>
+        <div class="form-fields">
+          <select name="system.progression">
+            {{selectOptions choices.hdProgressionTypes selected=system.progression blank=(localize "PF1.HDProgression.Types.normal")}}
+          </select>
+        </div>
+      </div>
+      {{#if (eq system.progression "custom")}}
+      <div class="form-group">
         <label>{{localize "PF1.CustomHitDice"}}</label>
         <div class="form-fields">
           <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" placeholder="{{localize "PF1.CustomHitDiceHint"}}">
         </div>
       </div>
+      {{else}}
+      <input type="hidden" name="system.customHD" value="">
+      {{/if}}
       {{/unless}}
 
       {{!-- Hit Points --}}

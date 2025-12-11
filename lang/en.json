@@ -2521,6 +2521,15 @@
     "HealthPerTier": "Health Per Tier",
     "CustomHitDice": "Custom Hit Dice",
     "CustomHitDiceHint": "Enter formula, e.g. floor(@item.level / 2)",
+    "HDProgression": {
+      "Label": "HD Progression",
+      "Types": {
+        "normal": "Normal",
+        "animal": "1 + 3/4 (Animal Companion)",
+        "eidolon": "3/4 (Eidolon, Phantom & Drake)",
+        "custom": "Custom"
+      }
+    },
     "DieSize": "d{size}",
     "InfoShort": "Info",
     "Inventory": "Inventory",

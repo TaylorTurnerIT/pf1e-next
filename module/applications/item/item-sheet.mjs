@@ -286,6 +286,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       inContainer: item.inContainer ?? false,
       // Include raw tag data (from source to not get autofilled tag)
       tag: this.item._source.system.tag,
+      choices: {},
     };
 
     // Currency
@@ -340,6 +341,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       for (const size of context.config.hitDieSizes) {
         context.hitDieSizes[size] = game.i18n.format("PF1.DieSize", { size });
       }
+
+      context.choices.hdProgressionTypes = {
+        ...Object.fromEntries(Object.entries(pf1.config.hitDieProgression).map(([key, { label }]) => [key, label])),
+        custom: game.i18n.localize("PF1.HDProgression.Types.custom"),
+      };
 
       context.isMythic = this.item.subType === "mythic";
 

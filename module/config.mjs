@@ -2474,6 +2474,25 @@ export const favoredClassTypes = new Set(/** @type {const} */ (["base", "prestig
  */
 export const classSkillBonus = 3;
 
+/**
+ * Hit Die Progressions
+ *
+ * Does not include the default full progression or custom.
+ *
+ * `custom` is reserved ID.
+ */
+export const hitDieProgression = /** @type {const} */ ({
+  animal: {
+    label: "PF1.HDProgression.Types.animal",
+    formula: "round(@level * 0.75) + 1",
+  },
+  eidolon: {
+    label: "PF1.HDProgression.Types.eidolon",
+    // Note: pure level * 3/4 causes incorrect progression, the -1+1 is to cause minor rounding shift
+    formula: "round((@level - 1) * 0.75) + 1",
+  },
+});
+
 /* -------------------------------------------- */
 
 /**

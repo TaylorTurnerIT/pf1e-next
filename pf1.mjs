@@ -670,6 +670,7 @@ Hooks.once("i18nInit", function () {
     "ageCategories",
     "chatNotes",
     "vehicleMaterials",
+    "hitDieProgression",
   ];
   for (const l of localizeLabels) {
     for (const [k, v] of Object.entries(pf1.config[l])) {

@@ -33,6 +33,7 @@ export class ClassModel extends BaseItemModel {
       // Class specific
       level: new fields.NumberField({ integer: true, min: 0, initial: 1, nullable: false }),
       hd: new fields.NumberField({ integer: true, min: 0, initial: 8, nullable: false }), // HD size
+      progression: new fields.StringField({ ...optional }),
       customHD: new FormulaField(), // Custom HD quantity
       hp: new fields.NumberField({ integer: true, min: 0, required: false, nullable: false }), // Total hit points, unneeded with auto hit points
       bab: new fields.StringField({ initial: "low" }),
@@ -177,11 +178,17 @@ export class ClassModel extends BaseItemModel {
       source.flags.pf1.pendingMigration ??= {};
       source.flags.pf1.pendingMigration.classAssociations ??= source.system.links.classAssociations;
     }
+
+    if (source.customHD?.length) {
+      source.progression ??= "custom";
+    }
   }
 
   /** @inheritDoc */
   static pruneData(source) {
     if (!source) return;
+
+    if (!source.progression?.length) delete source.progression;
 
     if (!(source.babFormula?.length > 0)) delete source.babFormula;
     if (source.bab !== "custom") delete source.babFormula;
@@ -281,9 +288,14 @@ export class ClassModel extends BaseItemModel {
       this.hitDice = 0;
     } else {
       this.mythicTier = 0;
-      if (this.customHD?.length > 0) {
+
+      // Alternate HD progression
+      if (this.progression) {
         const rollData = { item: { level: this.level }, level: this.level };
-        this.hitDice = RollPF.safeRollSync(this.customHD, rollData).total;
+        let formula;
+        if (this.progression === "custom") formula = this.customHD;
+        else formula = pf1.config.hitDieProgression[this.progression]?.formula;
+        this.hitDice = RollPF.safeRollSync(formula || "0", rollData).total;
       } else {
         this.hitDice = this.level;
       }
