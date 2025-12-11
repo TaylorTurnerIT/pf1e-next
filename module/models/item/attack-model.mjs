@@ -10,6 +10,7 @@ export class AttackModel extends ActionItemModel {
     ...super.metadata,
     type: "attack",
     label: "CONFIG.Item.typeLabels.attack",
+    classAssociation: true,
   });
 
   /**

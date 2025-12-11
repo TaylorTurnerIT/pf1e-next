@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Moved `pf1.config.classAssociations` to item datamodel metadata.",
+  "type": "API",
+  "issue": "4649"
+}

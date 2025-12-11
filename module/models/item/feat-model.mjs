@@ -10,6 +10,7 @@ export class FeatModel extends ActionItemModel {
     ...super.metadata,
     type: "feat",
     label: "CONFIG.Item.typeLabels.feat",
+    classAssociation: true,
   });
 
   /**

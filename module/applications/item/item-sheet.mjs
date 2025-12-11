@@ -281,7 +281,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       editable: this.isEditable,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
-      canClassLink: pf1.config.classAssociations.has(item.type) && !!rollData.classes,
+      canClassLink: item.system.constructor.metadata?.classAssociation && !!rollData.classes,
       inContainer: item.inContainer ?? false,
       // Include raw tag data (from source to not get autofilled tag)
       tag: this.item._source.system.tag,

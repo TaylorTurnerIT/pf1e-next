@@ -273,14 +273,6 @@ export const classFractionalSavingThrowFormulas = /** @type {const} */ ({
 });
 
 /**
- * Item types that can have class associations.
- *
- * @todo
- * - Move this to item metadata.
- */
-export const classAssociations = new Set(/** @type {const} */ (["feat", "attack"]));
-
-/**
  * The choices available for favoured class bonuses
  */
 export const favouredClassBonuses = /** @type {const} */ ({

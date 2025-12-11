@@ -16,6 +16,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     type: null,
     label: null,
     isPhysical: false,
+    classAssociation: false,
   });
 
   /**
