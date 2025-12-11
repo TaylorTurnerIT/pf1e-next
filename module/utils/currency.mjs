@@ -185,3 +185,14 @@ export function pad(currency, { standard = true } = {}) {
 
   return currency;
 }
+
+/**
+ * Uniform common format
+ *
+ * @param {number} cp - Copper
+ * @returns {Record<CoinType,number>} - Currency object
+ */
+export function uniform(cp) {
+  const currency = pf1.utils.currency.split(cp, { standard: true, pad: false });
+  return pf1.utils.currency.pad(currency, { standard: true });
+}

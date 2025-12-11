@@ -44,11 +44,11 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
     const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
     const cpSellValue = this.calculateSellItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
 
-    context.totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+    context.totalValue = pf1.utils.currency.uniform(cpValue);
     const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
       game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
     );
-    context.sellValue = pf1.utils.currency.split(cpSellValue, { standard: true, pad: true });
+    context.sellValue = pf1.utils.currency.uniform(cpSellValue);
     const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
       game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
     );

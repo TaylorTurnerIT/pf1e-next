@@ -126,15 +126,15 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       this.item.system.getValue({ recursive: false, inLowestDenomination: true }) -
       coinage;
 
-    context.totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+    context.totalValue = pf1.utils.currency.uniform(cpValue);
     const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
       game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
     );
-    context.sellValue = pf1.utils.currency.split(cpSellValue, { standard: true, pad: true });
+    context.sellValue = pf1.utils.currency.uniform(cpSellValue);
     const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
       game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
     );
-    context.currency = pf1.utils.currency.split(coinage, { standard: true, pad: true });
+    context.currency = pf1.utils.currency.uniform(coinage);
     const inlineCurrency = Object.entries(context.currency).map(([key, value]) =>
       game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
     );

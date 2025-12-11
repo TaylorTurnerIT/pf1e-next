@@ -416,7 +416,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Add inventory value
     {
       const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
-      const totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
+      const totalValue = pf1.utils.currency.uniform(cpValue);
       const inlineTotalValue = Object.entries(totalValue).map(([key, value]) =>
         game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
       );
@@ -5160,9 +5160,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") || 0.5;
 
-    const total = items.reduce((cur, i) => {
-      return cur + i.getValue({ recursive, sellValue: sellMultiplier, inLowestDenomination: true });
-    }, 0);
+    let total = 0;
+    for (const item of items) {
+      total += item.system.getValue?.({ recursive, sellValue: sellMultiplier, inLowestDenomination: true }) ?? 0;
+    }
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
