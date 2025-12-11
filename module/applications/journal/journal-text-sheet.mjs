@@ -23,21 +23,28 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
     /** @type {JournalEntryPage} */
     const page = this.document;
 
+    /** @type {JournalEntry} */
+    const journal = page.parent;
+    if (!(journal instanceof JournalEntry)) return;
+
+    const headers = [];
+    const category = journal.categories.get(page.category);
+    context.pf1 = { category, headers };
+
+    if (category) headers.push(category);
+
     // Find parent pages if deeper than level 1 heading
     let maxLevel = page.title.level - 1;
     if (maxLevel <= 0) return;
 
-    /** @type {JournalEntry} */
-    const parent = page.parent;
-    if (!(parent instanceof JournalEntry)) return;
-
     /** @type {JournalEntryPage[]} */
-    const pages = parent.pages.contents.sort((a, b) => a.sort - b.sort);
+    let pages = journal.pages.contents;
+    if (category) pages = pages.filter((p) => p.category === category.id);
+    pages = pages.sort((a, b) => a.sort - b.sort);
 
     const idx = pages.indexOf(page);
-    if (idx <= 0) return;
+    if (idx === -1) return;
 
-    const headers = [];
     // Traverse backwards
     for (let i = idx - 1; i >= 0; i--) {
       const npage = pages[i];
@@ -49,8 +56,7 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
       }
     }
 
-    context.pf1 = { headers };
-
-    return context;
+    // Restore category at front
+    if (category) headers.unshift(category);
   }
 }

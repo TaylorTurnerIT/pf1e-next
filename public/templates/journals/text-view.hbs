@@ -1,13 +1,13 @@
 <div class='journal-page-content'>
   {{#if title.show}}
-  {{#with pf1}}
+  {{#if pf1.headers.length}}
   <span class='pf1 page-nesting'>
-    {{#each headers}}
+    {{#each pf1.headers}}
       <span class='parent h{{@key}}'>{{name}}</span>
       {{#if (not @last)}}<span class='page-nesting-separator'>&gt;</span>{{/if}}
     {{/each}}
   </span>
-  {{/with}}
+  {{/if}}
   <header class="journal-page-header pf1">
     <h{{title.level}}>{{name}}</h{{title.level}}>
   </header>
