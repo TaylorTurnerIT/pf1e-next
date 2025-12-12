@@ -98,7 +98,9 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
         break;
 
       default:
-        this.alignmentChange = {};
+        this.alignmentChange = {
+          type,
+        };
         break;
     }
 
