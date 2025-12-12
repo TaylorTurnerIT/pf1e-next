@@ -197,6 +197,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     editResistances: this._onResistanceSelector,
     editSpeeds: this._onEditSpeeds,
     editMaterial: this._onMaterialSelector,
+    editAlignmentChange: this._onEditAlignmentChange,
 
     // Utility & Tools
     browse: this._onCompendiumBrowser,
@@ -1007,6 +1008,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           descriptor,
         });
       }
+    }
+
+    // Prepare alignment change
+    if (this.item.alignmentChange) {
+      context.alignmentChange = pf1.utils.internal.formatAlignmentChange(this.item.alignmentChange);
     }
 
     // Content source, fill in from registry
@@ -1946,6 +1952,24 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.item
     );
     app ??= new pf1.applications.MaterialSelector({ name, document: this.item });
+    app.render({ force: true, focus: true });
+  }
+
+  /**
+   * Open Alignment Change Editor
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event - Triggering event
+   * @param {HTMLElement} _target - Click target
+   */
+  static _onEditAlignmentChange(event, _target) {
+    event.preventDefault();
+
+    let app = Object.values(this.item.apps).find(
+      (o) => o instanceof pf1.applications.AlignmentChangeEditor && o.document === this.item
+    );
+    app ??= new pf1.applications.AlignmentChangeEditor({ document: this.item });
     app.render({ force: true, focus: true });
   }
 

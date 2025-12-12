@@ -322,6 +322,24 @@ export class ActorBasePF extends Actor {
       writable: false,
       configurable: true,
     });
+
+    this.alignmentChanges = [];
+    this.alignment = pf1.utils.Alignment.parse(this.system.details.alignment);
+
+    for (const item of this.items) {
+      if (!item.isActive) continue;
+
+      if (item.alignmentChange) {
+        this.alignmentChanges.push({
+          ...item.alignmentChange,
+          item,
+        });
+      }
+    }
+    this.alignmentChanges.sort((a, b) => a.priority - b.priority);
+    for (const alignmentChange of this.alignmentChanges) {
+      this.alignment.change(alignmentChange);
+    }
   }
 
   _prepareChangeFlags() {

@@ -119,4 +119,20 @@ export class ItemBuffPF extends ItemPF {
 
     return result;
   }
+
+  /**
+   * @inheritDoc
+   */
+  get alignmentChangePriority() {
+    switch (this.system.subType) {
+      case "perm":
+        return 2_100;
+
+      default:
+        return 2_200;
+
+      case "temporary":
+        return 2_300;
+    }
+  }
 }

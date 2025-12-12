@@ -67,6 +67,19 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       creatureTypes: new fields.SetField(new fields.StringField(), { required: false }),
       creatureSubtypes: new fields.SetField(new fields.StringField(), { required: false }),
 
+      // Alignment
+      alignmentChange: new fields.SchemaField(
+        {
+          type: new fields.StringField({ choices: ["absolute", "relative"], required: false }),
+          value: new fields.StringField({
+            choices: ["l", "c", "g", "e", "lg", "ng", "cg", "ln", "tn", "cn", "le", "ne", "ce"],
+            required: false,
+          }),
+          step: new fields.NumberField({ min: 1, max: 2, required: false }),
+        },
+        { required: false, nullable: true }
+      ),
+
       // ER/DR
       ...pf1.models.fields.factory.resistances(),
       di: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage immunities

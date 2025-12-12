@@ -1674,6 +1674,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         const alignment = lazy.rollData.alignment;
         paths.push(
           { path: "@alignment.alignment", value: alignment.alignment },
+          { path: "@alignment.base", value: alignment.base },
           { path: "@alignment.good", value: alignment.good },
           { path: "@alignment.evil", value: alignment.evil },
           { path: "@alignment.lawful", value: alignment.lawful },
@@ -1681,6 +1682,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           { path: "@alignment.neutral", value: alignment.neutral },
           { path: "@alignment.trueNeutral", value: alignment.trueNeutral }
         );
+
+        sources.push({
+          sources: actor.alignmentChanges.map((alignmentChange) => ({
+            name: alignmentChange.item.name,
+            value: pf1.utils.internal.formatAlignmentChange(alignmentChange),
+          })),
+          untyped: true,
+        });
         break;
       }
       case "level": {

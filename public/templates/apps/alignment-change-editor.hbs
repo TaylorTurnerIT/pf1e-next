@@ -1,0 +1,56 @@
+<section class="form-body" data-tooltip-class="pf1-v2">
+  <div class="form-group type">
+    <label>{{localize "PF1.Application.AlignmentChangeEditor.Type.Label"}}</label>
+    <div class="form-fields radio">
+      <input id="alignment-change-type-none-{{item.id}}" type="radio" value="none"
+          name="type" {{checked isDisabled}} data-action="switchType">
+      <label for="alignment-change-type-none-{{item.id}}">
+        <i class="fa-solid fa-ban" inert></i>
+        {{localize "PF1.Application.AlignmentChangeEditor.Type.Options.none"}}
+      </label>
+      <input id="alignment-change-type-abs-{{item.id}}" type="radio" value="absolute"
+          name="type" {{checked isAbsolute}} data-action="switchType">
+      <label for="alignment-change-type-abs-{{item.id}}">
+        <i class="fa-solid fa-equals" inert></i>
+        {{localize "PF1.Application.AlignmentChangeEditor.Type.Options.absolute"}}
+      </label>
+      <input id="alignment-change-type-rel-{{item.id}}" type="radio" value="relative"
+          name="type" {{checked isRelative}} data-action="switchType">
+      <label for="alignment-change-type-rel-{{item.id}}">
+        <i class="fa-solid fa-arrows-up-down-left-right" inert></i>
+        {{localize "PF1.Application.AlignmentChangeEditor.Type.Options.relative"}}
+      </label>
+    </div>
+  </div>
+  {{#if isAbsolute}}
+    <div class="form-group absolute">
+      <label for="alignment-change-abs-value-{{item.id}}">{{localize
+        "PF1.Application.AlignmentChangeEditor.NewAlignment.Label"}}</label>
+      <div class="form-fields">
+        <select id="alignment-change-abs-value-{{item.id}}" name="value">
+          {{selectOptions absoluteValues selected=alignmentChange.value}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+  {{#if isRelative}}
+    <div class="form-group relative">
+      <label for="alignment-change-rel-size-{{item.id}}">{{localize
+        "PF1.Application.AlignmentChangeEditor.StepSize.Label"}}</label>
+      <div class="form-fields">
+        <select id="alignment-change-rel-size-{{item.id}}" data-dtype="Number" name="step">
+          {{selectOptions relativeSteps selected=alignmentChange.step localize=true}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group relative">
+      <label for="alignment-change-rel-value-{{item.id}}">{{localize
+        "PF1.Application.AlignmentChangeEditor.Towards.Label"}}</label>
+      <div class="form-fields">
+        <select id="alignment-change-rel-value-{{item.id}}" name="value">
+          {{selectOptions relativeValues selected=alignmentChange.value localize=true}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+</section>

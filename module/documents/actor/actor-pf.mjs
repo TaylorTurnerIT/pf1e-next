@@ -203,7 +203,7 @@ export class ActorPF extends ActorBasePF {
   getLabels() {
     const labels = {};
 
-    labels.alignment = pf1.config.alignments[this.system.details.alignment];
+    labels.alignment = this.alignment.label;
 
     // Speed
     labels.speed = {};
@@ -2609,7 +2609,7 @@ export class ActorPF extends ActorBasePF {
     });
 
     // @since PF1 v10
-    result.alignment = pf1.utils.Alignment.parse(this.system.details?.alignment);
+    result.alignment = this.alignment;
 
     if (options.cache) {
       this._rollData = new WeakRef(result);

@@ -385,6 +385,24 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
+   * @type {number}
+   */
+  get alignmentChangePriority() {
+    return 1_000;
+  }
+
+  /**
+   * @type {object|null}
+   */
+  get alignmentChange() {
+    return this.system.alignmentChange
+      ? Object.assign(pf1.utils.deepClone(this.system.alignmentChange), {
+          priority: this.alignmentChangePriority || 0,
+        })
+      : null;
+  }
+
+  /**
    * Recharges item's uses, if any.
    *
    * @deprecated

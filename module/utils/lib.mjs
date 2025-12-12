@@ -181,6 +181,7 @@ export class Alignment {
    */
   constructor(alignment) {
     this.alignment = alignment ? alignment.toLowerCase().padStart(2, "t") : "tn";
+    this.base = this.alignment;
   }
 
   /**
@@ -235,6 +236,15 @@ export class Alignment {
   }
 
   /**
+   * Retrieve the localized label for this alignment
+   *
+   * @returns {string} - The localized label
+   */
+  get label() {
+    return pf1.config.alignments[this.alignment];
+  }
+
+  /**
    * Returns the number of steps between two different alignments
    *
    * @param {string|Alignment} alignment - The alignment to compare it to
@@ -250,6 +260,45 @@ export class Alignment {
     if (this.chaotic !== alignment.chaotic) steps++;
 
     return steps;
+  }
+
+  /**
+   * Change this alignment based on the provided parameters.
+   *
+   * @param {{type: "absolute", absolute: {value: typeof keyof pf1.config.alignments}} | {type: "relative", relative: {step: number; value: "e" | "g" | "c" | "l"}}} alignmentChange - Alignment change object
+   */
+  change(alignmentChange) {
+    switch (alignmentChange.type) {
+      case "absolute":
+        this.alignment = alignmentChange.value.toLowerCase().padStart(2, "t");
+        break;
+
+      case "relative":
+        {
+          let [lawChaos, goodEvil] = [...this.alignment];
+          switch (alignmentChange.value) {
+            case "l":
+              lawChaos = !this.chaotic || alignmentChange.step >= 2 ? "l" : "n";
+              break;
+
+            case "c":
+              lawChaos = !this.lawful || alignmentChange.step >= 2 ? "c" : "n";
+              break;
+
+            case "g":
+              goodEvil = !this.evil || alignmentChange.step >= 2 ? "g" : "n";
+              break;
+
+            case "e":
+              goodEvil = !this.good || alignmentChange.step >= 2 ? "e" : "n";
+          }
+
+          if (lawChaos === "t" && goodEvil !== "n") lawChaos = "n";
+          if (lawChaos === "n" && goodEvil === "n") lawChaos = "t";
+          this.alignment = lawChaos + goodEvil;
+        }
+        break;
+    }
   }
 
   /**

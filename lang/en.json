@@ -3352,6 +3352,34 @@
       "ActionSelector": {
         "Title": "{actor} using {item}"
       },
+      "AlignmentChangeEditor": {
+        "Title": "Edit alignment change",
+        "Type": {
+          "Label": "Type",
+          "Options": {
+            "none": "No Change",
+            "absolute": "Absolute",
+            "relative": "Relative"
+          }
+        },
+        "NewAlignment": {
+          "Label": "New Alignment"
+        },
+        "StepSize": {
+          "Label": "Step Size",
+          "Options": {
+            "1": "One Step",
+            "2": "Two Steps"
+          }
+        },
+        "Towards": {
+          "Label": "Towards"
+        },
+        "ShiftedBy": {
+          "1": "1 Step Towards {value}",
+          "2": "2 Steps Towards {value}"
+        }
+      },
       "ChangeTargetSelector": {
         "Title": "Select change target",
         "InvalidChoice": "Choice is not valid for the current actor."

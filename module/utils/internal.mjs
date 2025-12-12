@@ -454,3 +454,23 @@ export function cullEmpty(obj, _path = "") {
     cullEmpty(entry, _path + key);
   }
 }
+
+/**
+ * Turn an alignment change into a string object
+ *
+ * @param {{type: "absolute", absolute: {value: typeof keyof pf1.config.alignments}} | {type: "relative", relative: {step: number; value: "e" | "g" | "c" | "l"}}} alignmentChange - Alignment change object
+ * @returns {string} - Formatted alignment change string
+ */
+export function formatAlignmentChange(alignmentChange) {
+  switch (alignmentChange.type) {
+    case "absolute":
+      return game.i18n.format("PF1.SetTo", {
+        value: pf1.config.alignments[alignmentChange.value] || alignmentChange.value,
+      });
+
+    case "relative":
+      return game.i18n.format(`PF1.Application.AlignmentChangeEditor.ShiftedBy.${alignmentChange.step}`, {
+        value: game.i18n.localize(`PF1.Alignments.${alignmentChange.value}`),
+      });
+  }
+}

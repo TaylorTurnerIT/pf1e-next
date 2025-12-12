@@ -161,6 +161,16 @@
   </div>
 
   <div class="traits flexcol">
+    <div class="form-group alignment-change">
+      <label>{{localize "PF1.Alignment"}}</label>
+      <div class="form-fields">
+        <ul class="trait-list tag-list"><li class="tag">{{@root.alignmentChange}}</li></ul>
+        <a class="alignment-change-editor" data-action="editAlignmentChange" data-title="PF1.Alignment">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+      </div>
+    </div>
+
     {{!-- Class Skills --}}
     {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
 

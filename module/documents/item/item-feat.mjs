@@ -121,4 +121,11 @@ export class ItemFeatPF extends ItemPF {
 
     return result;
   }
+
+  /**
+   * @inheritDoc
+   */
+  get alignmentChangePriority() {
+    return 100;
+  }
 }
