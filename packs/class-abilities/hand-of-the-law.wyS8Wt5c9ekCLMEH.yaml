@@ -43,4 +43,8 @@ system:
   tags:
     - Order Ability
     - Order of the Ennead Star
+  uses:
+    maxFormula: '1'
+    per: combat
+    value: 1
 type: feat

@@ -45,6 +45,6 @@ system:
     - Order of the Lion
   uses:
     maxFormula: '1'
-    per: charges
+    per: combat
     value: 1
 type: feat

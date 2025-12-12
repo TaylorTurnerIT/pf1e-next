@@ -44,6 +44,6 @@ system:
   uses:
     cost: '1'
     maxFormula: '1'
-    per: charges
+    per: combat
     value: 1
 type: feat

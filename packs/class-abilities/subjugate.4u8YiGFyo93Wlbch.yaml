@@ -6,6 +6,20 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Subjugate
 system:
   abilityType: ex
+  actions:
+    - _id: 7CgpwyooK8LVROLa
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Demoralize
+      range:
+        units: ft
+        value: '15'
+      target:
+        value: all foes within 15 feet who can see the cavalier / samurai
   associations:
     classes:
       - Cavalier
@@ -20,6 +34,14 @@ system:
       creature or renders it unconscious, as an immediate action the cavalier
       can attempt an Intimidate check to demoralize all foes within 15 feet who
       can see him. This ability can be used only once per combat.</p>
+  disabled: false
+  scriptCalls:
+    - _id: 3Z1rpHQz
+      category: postUse
+      hidden: false
+      img: null
+      name: Intimidate Check
+      value: actor.rollSkill("int", { skipDialog:true, action:"demoralize" });
   sources:
     - id: PZO9293
       pages: '58'
@@ -27,4 +49,8 @@ system:
   tags:
     - Order Ability
     - Order of the Ennead Star
+  uses:
+    maxFormula: '1'
+    per: combat
+    value: 1
 type: feat

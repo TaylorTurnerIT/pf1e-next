@@ -41,4 +41,8 @@ system:
   tags:
     - Order Ability
     - Order of the Songbird
+  uses:
+    maxFormula: '1'
+    per: combat
+    value: 1
 type: feat

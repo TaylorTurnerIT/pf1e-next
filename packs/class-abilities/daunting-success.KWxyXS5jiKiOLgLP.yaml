@@ -47,6 +47,6 @@ system:
     - Order of the Flame
   uses:
     maxFormula: '1'
-    per: charges
+    per: combat
     value: 1
 type: feat

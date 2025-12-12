@@ -43,5 +43,7 @@ system:
     - Order Ability
     - Order of the Dragon
   uses:
-    per: charges
+    maxFormula: '1'
+    per: combat
+    value: 1
 type: feat
