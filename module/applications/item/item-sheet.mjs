@@ -433,12 +433,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       };
 
       if (actor) {
-        context.hasSpellbook = Object.values(actor.system.spells ?? {}).find(
-          (book) => !!book.class && book.class === system.tag && book.inUse
+        context.missingSpellbook = !Object.values(actor.system.spells ?? {}).some(
+          (book) => book.class?.length && book.class === system.tag
         );
-      } // Not true, but avoids unwanted behaviour.
-      else {
-        context.hasSpellbook = true;
       }
     }
 

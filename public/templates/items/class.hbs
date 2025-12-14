@@ -287,15 +287,17 @@
         </label>
       </div>
 
-      {{#unless hasSpellbook}}
-      <div class="form-group create-spellbook">
+      {{/if}}
+
+
+      <div class="utility-buttons">
+        {{#if missingSpellbook}}
         <button class="create-spellbook" data-action="createSpellbook" type="button" {{disabled (not @root.editable)}}>
-          <i class="fa-solid fa-book" inert></i>
+          <i class="fa-solid fa-book fa-fw" inert></i>
           {{localize "PF1.CreateSpellbook"}}
         </button>
+        {{/if}}
       </div>
-      {{/unless}}
-      {{/if}}
 
       {{#if isBaselikeClass}}
       <h3 class="form-header">{{localize "PF1.FavouredClass.Label.many"}}</h3>
