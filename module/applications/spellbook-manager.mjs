@@ -37,7 +37,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     return game.i18n.localize("PF1.Application.SpellbookManager.Title") + ": " + this.document.name;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _getHeaderControls() {
     return [];
   }
@@ -362,7 +365,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     );
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _renderFrame(options) {
     const frame = await super._renderFrame(options);
 

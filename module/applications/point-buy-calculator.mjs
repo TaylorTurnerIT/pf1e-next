@@ -72,7 +72,10 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
     this.max = Math.max(...ablValues);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _getHeaderControls() {
     return [];
   }

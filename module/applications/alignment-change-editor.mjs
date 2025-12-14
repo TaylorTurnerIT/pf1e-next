@@ -13,9 +13,11 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
       switchType: this._onSwitchType,
     },
     window: {
-      minimizable: true,
-      resizable: true,
+      icon: "fa-solid fa-adjust",
+      minimizable: false,
+      resizable: false,
     },
+    configureSheet: false,
   };
 
   static PARTS = {
@@ -29,7 +31,28 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
     this.alignmentChange = this.item.system.toObject().alignmentChange || { type: "none" };
   }
 
-  /* -------------------------------------------- */
+  /**
+   * @override
+   * @hidden
+   */
+  _getHeaderControls() {
+    return [];
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+
+    // Remove unwanted header elements (all but close button)
+    for (const el of frame.querySelectorAll("[data-action]")) {
+      if (el !== this.window.close) el.remove();
+    }
+
+    return frame;
+  }
 
   /**
    * @type {ActorPF}
@@ -37,8 +60,6 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   get actor() {
     return this.item.actor;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @type {ItemPF}
@@ -51,6 +72,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
 
   /**
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -62,7 +84,10 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
 
   /* -------------------------------------------- */
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   async _preClose(options) {
     await super._preClose(options);
 
@@ -125,11 +150,11 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   /**
    * Update internal data snapshot on form change
    *
+   * @override
+   * @hidden
+   * @this {AlignmentChangeEditor}
    * @param {ApplicationFormConfiguration} _formConfig - The configuration of the form being changed
    * @param {Event} event - The triggering event
-   * @override
-   * @protected
-   * @this {AlignmentChangeEditor}
    * @returns {Promise<void>}
    */
   async _onChangeForm(_formConfig, event) {
@@ -140,8 +165,8 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   /* -------------------------------------------- */
 
   /**
-   * @inheritDoc
-   * @protected
+   * @hidden
+   * @override
    * @param {string} partId - The key of the form part
    * @returns {object} - The context data
    */
