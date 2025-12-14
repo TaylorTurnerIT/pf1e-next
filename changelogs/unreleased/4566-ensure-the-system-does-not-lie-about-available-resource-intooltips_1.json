@@ -1,0 +1,5 @@
+{
+  "message": "Item sheet no longer falsely claims existence of certain resources accessible via roll data.",
+  "type": "Bug Fixes",
+  "issue": "4566"
+}

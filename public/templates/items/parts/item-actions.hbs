@@ -50,7 +50,10 @@
 {{!-- Limited Uses --}}
 {{#unless isSpell}}
 {{#if showIdentified}}
-<div class="form-group uses-per" data-tooltip-text="@resources.{{#if isChargeLinked}}{{system.uses.source}}{{else}}{{system.tag}}{{/if}}.value : {{system.uses.value}}">
+<div
+  class="form-group uses-per"
+  {{#if resourceTag}}data-tooltip-text="@resources.{{resourceTag}}.value: {{system.uses.value}}"{{/if}}
+>
   <label>{{localize "PF1.LimitedUses.Label"}}</label>
   <div class="form-fields">
     {{#if isCharged}}
@@ -59,7 +62,9 @@
       {{#if (eq system.uses.max null)}}
       <i class="fa-solid fa-infinity fa-fw" inert></i>
       {{else}}
-      <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number" data-tooltip-text="@resources.{{system.tag}}.max : {{system.uses.max}}">
+      <input type="text" value="{{system.uses.max}}" disabled data-dtype="Number"
+        {{#if resourceTag}}data-tooltip-text="@resources.{{resourceTag}}.max : {{system.uses.max}}"{{/if}}
+      >
       {{/if}}
     {{/if}}
     <select name="system.uses.per" {{disabled isChargeLinked}}>

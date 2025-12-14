@@ -256,6 +256,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const item = this.item,
       system = item.system;
 
+    /** @type {ActorPF} */
     const actor = item.actor,
       actorData = actor?.system;
 
@@ -1092,6 +1093,12 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     if (this.constructor.EDIT_TRACKING?.length)
       context._editorState = pf1.applications.utils.restoreEditState(this, context);
+
+    if (context.isChargeLinked) {
+      context.resourceTag = system.uses.source;
+    } else if (actorData.resources?.[system.tag]) {
+      context.resourceTag = system.tag;
+    }
 
     return context;
   }
