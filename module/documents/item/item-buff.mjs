@@ -19,7 +19,7 @@ export class ItemBuffPF extends ItemPF {
     if (this.system.duration) {
       const duration = this.system.duration;
       const unit = pf1.config.effectDurations[duration.units];
-      if (unit === "turn") {
+      if (duration.units === "turn") {
         labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
       } else if (duration.units === "combat") {
         labels.duration = pf1.config.effectDurations.combat;
