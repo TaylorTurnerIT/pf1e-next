@@ -1096,7 +1096,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     if (context.isChargeLinked) {
       context.resourceTag = system.uses.source;
-    } else if (actorData.resources?.[system.tag]) {
+    } else if (actorData?.resources?.[system.tag]) {
       context.resourceTag = system.tag;
     }
 
