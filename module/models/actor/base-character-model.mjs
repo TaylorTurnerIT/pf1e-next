@@ -25,10 +25,10 @@ export class BaseCharacterModel extends BaseActorModel {
     return {
       abilities: new fields.TypedObjectField(
         new fields.SchemaField({
-          value: new fields.NumberField({ nullable, required: false, min: 0, initial: 10 }),
-          damage: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
-          drain: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
-          userPenalty: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: undefined }),
+          value: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: 10 }),
+          damage: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
+          drain: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
+          userPenalty: new fields.NumberField({ integer, nullable, ...optional, min: 0 }),
         }),
         {
           required: true,
