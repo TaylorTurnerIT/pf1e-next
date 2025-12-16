@@ -1737,7 +1737,7 @@ export class ActionUse {
     if (this.shared.cost !== null) cost = this.shared.cost;
 
     // Save chargeCost as rollData entry for anything else
-    this.shared.rollData.chargeCost = cost;
+    this.rollData.chargeCost = cost;
   }
 
   /**
@@ -1890,7 +1890,9 @@ export class ActionUse {
 
     let totalCost = rollData.chargeCost;
     if (this.action.uses.perAttack) {
-      totalCost = shared.attacks.reduce((total, atk) => total + atk.chargeCost, 0);
+      for (const atk of shared.attacks) {
+        totalCost += atk.chargeCost || 0;
+      }
     }
     if (totalCost != 0) {
       shared.totalChargeCost = totalCost;

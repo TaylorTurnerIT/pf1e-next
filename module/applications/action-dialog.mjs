@@ -351,7 +351,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       flags: this.flags,
       attributes: this.attributes,
       conditionals: this.conditionals,
-      usesAmmo: !!this.action.ammo.type,
+      usesAmmo: this.action.ammo.type?.length > 0,
       ammo: this.ammoUsage,
       maxIncrement: this.action.range.maxIncrements || 1,
       fields: {

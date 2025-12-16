@@ -358,7 +358,7 @@ export class ItemPF extends ItemBasePF {
    * @returns {number} Number for default cost.
    */
   getDefaultChargeCost(options) {
-    return this.system.getDefaultChargeCost(options);
+    return this.system.getDefaultChargeCost?.(options) || 0;
   }
 
   /**
@@ -368,7 +368,7 @@ export class ItemPF extends ItemBasePF {
    * @returns {string} Charge formula
    */
   getDefaultChargeFormula() {
-    return this.system.getDefaultChargeFormula?.();
+    return this.system.getDefaultChargeFormula?.() || "0";
   }
 
   /**
@@ -620,10 +620,12 @@ export class ItemPF extends ItemBasePF {
    * Generic charge addition (or subtraction) function that either adds charges
    * or quantity, based on item data.
    *
-   * @param {number} value The amount of charges to add.
-   * @returns {Promise<this | void>} Updated document or undefined if no update is possible.
+   * @param {number} value - The amount of charges to add.
+   * @returns {Promise<this | void>} - Updated document or undefined if no update is possible.
    */
-  async addCharges(value) {
+  async addCharges(value = 0) {
+    if (value === 0) return;
+
     // Add link charges
     const link = this.links.charges;
     if (link) return link.addCharges(value);
