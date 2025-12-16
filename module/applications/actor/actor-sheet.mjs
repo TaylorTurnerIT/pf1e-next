@@ -1399,15 +1399,17 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const target = event.target;
     if (!target.classList.contains("wheel-adjust")) return;
 
-    const { for: subject, wheelStep, min, max } = target.dataset;
-    if (!wheelStep || !subject) return;
+    const { min, max } = target.dataset;
+    const name = target.name || target.getAttribute("name");
+    const wheelStep = target.dataset.wheelStep || target.step;
+    if (!wheelStep || !name) return;
 
     const isInput = target instanceof HTMLInputElement;
     const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
     if (Number.isNaN(value)) return;
 
     const increase = -Math.sign(event.deltaY);
-    const amount = parseFloat(target.dataset.wheelStep) || 1;
+    const amount = parseFloat(wheelStep) || 1;
 
     const minValue = min?.length ? parseInt(min) : -Infinity;
     const maxValue = max?.length ? parseInt(max) : Infinity;
@@ -1419,8 +1421,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       target.textContent = `${newValue}`;
     }
 
-    if (!this.#PENDING.leave[subject]) {
-      this.#PENDING.leave[subject] = true;
+    if (!this.#PENDING.leave[name]) {
+      this.#PENDING.leave[name] = true;
 
       target.addEventListener("pointerleave", () => this._onFinishWheelUpdate(target), {
         passive: true,
@@ -2820,7 +2822,15 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       newEl.classList.add("wheel-adjust");
     }
 
-    if (isNumber) newEl.size = 12; // HTML defaults to 20
+    if (isNumber) {
+      newEl.size = 12; // HTML defaults to 20
+
+      // Apply constraints
+      const { min, max, step } = target.dataset;
+      if (min?.length) newEl.min = min;
+      if (max?.length) newEl.max = max;
+      if (step?.length) newEl.step = step;
+    }
 
     const noCap = target.classList.contains("no-value-cap");
 
