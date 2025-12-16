@@ -1,0 +1,5 @@
+{
+  "message": "Actor sheet speed inputs now function are edited in metric instead of imperial units if metric is enabled.",
+  "type": "Changelog",
+  "issue": "3014"
+}

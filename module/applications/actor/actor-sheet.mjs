@@ -317,6 +317,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       },
       unchainedActions: game.settings.get("pf1", "unchainedActionEconomy"),
       choices: {},
+      settings: {
+        metric: pf1.settings.distance.metric,
+      },
     };
 
     if (context.usesAnySpellbook) {
@@ -1451,12 +1454,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const isInput = target instanceof HTMLInputElement;
 
-    const value = parseInt(isInput ? target.value : target.textContent);
+    const strValue = isInput ? target.value : target.textContent;
+    let value = parseFloat(strValue);
     if (Number.isNaN(value)) throw new Error("Wheel update resulted in invalid value!");
 
     // Direct update?
     if (target.name) {
-      console.debug("PF1 | Applying direct update for", target.name, "to", value);
+      value = this._preCommitSpanTextValue(target.name, value, strValue, target);
+      console.debug("PF1 | Updating", target.name, "to", value, `[${strValue}]`);
       return this.actor.update({ [target.name]: value });
     }
 
@@ -2857,6 +2862,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       }
     }
 
+    if (target.dataset.type === "distance") {
+      // Edit in active system of units
+      prevValue = pf1.utils.convertDistance(prevValue, "ft")[0];
+    }
+
     let initial;
     // Set value of new input element
     if (allowNull && prevValue === null) {
@@ -2967,7 +2977,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Direct update
     if (target.name) {
-      value = this._preCommitSpanTextValue(target.name, value, str);
+      value = this._preCommitSpanTextValue(target.name, value, str, target);
+      console.debug("PF1 | Updating", target.name, "to", value, `[${str}]`);
       return this.actor.update({ [target.name]: value });
     }
 
@@ -2993,6 +3004,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const name = paths[subject];
     if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
 
+    //console.debug("PF1 | Indirect update to", item.name, "at", name, value);
     return item.update({ [name]: value });
   }
 
@@ -3003,9 +3015,20 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @param {string} name - Update path
    * @param {number} value - Numeric value
    * @param {string} str - Original string from input
+   * @param {HTMLElement} el - Input element
    * @returns {*}
    */
-  _preCommitSpanTextValue(name, value, str) {
+  _preCommitSpanTextValue(name, value, str, el) {
+    if (typeof value === "number") {
+      if (el.step?.length) value = value.toNearest(parseFloat(el.step));
+      if (el.min?.length) value = Math.max(value, parseFloat(el.min));
+      if (el.max?.length) value = Math.min(value, parseFloat(el.max));
+
+      if (el.dataset.type === "distance") {
+        value = pf1.utils.getStandardDistance(value)[0];
+      }
+    }
+
     return value;
   }
 

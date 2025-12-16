@@ -162,25 +162,37 @@
     <div class="info-box-joined">
       <div class="info-box land" data-tooltip-extended="speed.land">
         <h5>{{localize "PF1.Movement.Mode.land"}}</h5>
-        <span class="value text-box direct speed" name="system.attributes.speed.land.base" data-dtype="Number">
+        <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.land.base"
+          data-type="distance"
+          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-dtype="Number">
           {{#if system.attributes.speed.land.total}}{{convertDistance system.attributes.speed.land.total}}{{/if}}
         </span>
       </div>
       <div class="info-box climb" data-tooltip-extended="speed.climb">
         <h5>{{localize "PF1.Movement.Mode.climb"}}</h5>
-        <span class="value text-box direct speed" name="system.attributes.speed.climb.base" data-dtype="Number">
+        <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.climb.base"
+          data-type="distance"
+          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-dtype="Number">
           {{#if system.attributes.speed.climb.total}}{{convertDistance system.attributes.speed.climb.total}}{{/if}}
         </span>
       </div>
       <div class="info-box swim" data-tooltip-extended="speed.swim">
         <h5>{{localize "PF1.Movement.Mode.swim"}}</h5>
-        <span class="value text-box direct speed" name="system.attributes.speed.swim.base" data-dtype="Number">
+        <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.swim.base"
+          data-type="distance"
+          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-dtype="Number">
           {{#if system.attributes.speed.swim.total}}{{convertDistance system.attributes.speed.swim.total}}{{/if}}
         </span>
       </div>
       <div class="info-box burrow" data-tooltip-extended="speed.burrow">
         <h5>{{localize "PF1.Movement.Mode.burrow"}}</h5>
-        <span class="value text-box direct speed" name="system.attributes.speed.burrow.base" data-dtype="Number">
+        <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.burrow.base"
+          data-type="distance"
+          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-dtype="Number">
           {{#if system.attributes.speed.burrow.total}}{{convertDistance system.attributes.speed.burrow.total}}{{/if}}
         </span>
       </div>
@@ -188,7 +200,10 @@
       {{! Fly }}
       <div class="info-box fly" data-tooltip-extended="speed.fly">
         <h5>{{localize "PF1.Movement.Mode.fly"}}</h5>
-        <span class="value text-box direct speed" name="system.attributes.speed.fly.base" data-dtype="Number">
+        <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.fly.base"
+          data-type="distance"
+          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-dtype="Number">
           {{#if system.attributes.speed.fly.total}}{{convertDistance system.attributes.speed.fly.total}}{{/if}}
         </span>
       </div>

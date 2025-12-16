@@ -218,9 +218,9 @@
           {{!-- Acceleration --}}
           <div class="info-box acceleration" data-tooltip-extended="acceleration">
             <h5>{{localize "PF1.Vehicles.Acceleration"}}</h5>
-            <span class="value text-box direct speed" data-for="system.details.acceleration" data-dtype="Number"
+            <span class="value text-box direct speed wheel-adjust" name="system.details.acceleration" data-dtype="Number"
               data-type="distance"
-              data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
+              data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">
               {{convertDistance system.details.acceleration}}
             </span>
@@ -228,9 +228,9 @@
           {{!-- Current Speed --}}
           <div class="info-box speed-current" data-tooltip-extended="currentSpeed">
             <h5>{{localize "PF1.Vehicles.CurrentSpeed"}}</h5>
-            <span class="value text-box direct speed" data-for="system.details.currentSpeed" data-dtype="Number" step="{{system.details.acceleration}}"
+            <span class="value text-box direct speed wheel-adjust" name="system.details.currentSpeed" data-dtype="Number"
               data-type="distance"
-              data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
+              data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">
               {{convertDistance system.details.currentSpeed}}
             </span>
@@ -238,9 +238,9 @@
           {{!-- Max Speed --}}
           <div class="info-box speed-maximum" data-tooltip-extended="maxSpeed">
             <h5>{{localize "PF1.Vehicles.MaximumSpeed"}}</h5>
-            <span class="value text-box direct speed" data-for="system.details.maxSpeed" data-dtype="Number"
+            <span class="value text-box direct speed wheel-adjust" name="system.details.maxSpeed" data-dtype="Number"
               data-type="distance"
-              data-min="0" data-step={{#if settings.isMetricDistance}}"1.5"{{else}}"5"{{/if}}
+              data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
               placeholder="{{localize "PF1.NonApplicable"}}">
               {{convertDistance system.details.maxSpeed}}
             </span>
