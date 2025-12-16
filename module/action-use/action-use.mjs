@@ -1751,8 +1751,7 @@ export class ActionUse {
     const shared = this.shared;
 
     const action = this.action,
-      item = this.item,
-      rollData = this.rollData;
+      item = this.item;
 
     // Check requirements for item
     let reqErr = await this.checkRequirements();
@@ -1762,6 +1761,7 @@ export class ActionUse {
 
     // Get new roll data
     this.getRollData();
+    const rollData = this.rollData;
 
     shared.templateCount = RollPF.safeRollSync(action.measureTemplate.count || "1", this.rollData).total;
 
