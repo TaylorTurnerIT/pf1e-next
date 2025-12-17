@@ -3274,6 +3274,11 @@
     },
 
     "Application": {
+      "Action": {
+        "Targets": {
+          "enabled": "Targets Tokens"
+        }
+      },
       "ActionUse": {
         "PlacingTemplateXOfY": "Placing template {current} of {total}. Shift-click to end placement.",
         "TemplatePlacementAborted": "Template placement aborted. Action was cancelled.",

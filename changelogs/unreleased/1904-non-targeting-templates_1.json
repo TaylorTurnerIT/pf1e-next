@@ -1,0 +1,5 @@
+{
+  "message": "Added option to not target tokens to actions.",
+  "type": "Changelog",
+  "issue": "1904"
+}

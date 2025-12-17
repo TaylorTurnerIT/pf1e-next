@@ -235,6 +235,11 @@
       <input type="checkbox" class="flag" name="measure-template" {{checked flags.measure-template}}> {{localize "PF1.MeasureTemplate"}} ({{attributes.measure-template-count}})
     </label>
     {{/if}}
+    {{#if hasTargets}}
+    <label class="checkbox">
+      <input type="checkbox" class="flag" name="targets" {{checked flags.targets}}> {{localize "PF1.Targets"}}
+    </label>
+    {{/if}}
   </div>
 
   <div class="form-group">

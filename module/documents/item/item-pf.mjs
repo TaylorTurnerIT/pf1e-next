@@ -1547,6 +1547,7 @@ export class ItemPF extends ItemBasePF {
       chatAttacks: [],
       rollMode,
       useMeasureTemplate: false,
+      useTargets: false,
       conditionals: null,
       conditionalPartsCommon: {},
       casterLevelCheck: false, // TODO: Move to use-options
@@ -1621,6 +1622,7 @@ export class ItemPF extends ItemBasePF {
 
     // TODO: Remove this variable usage
     shared.useMeasureTemplate = action.hasTemplate && game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+    shared.useTargets = action.hasTargets;
 
     return new ActionUse(shared).process({ skipDialog });
   }

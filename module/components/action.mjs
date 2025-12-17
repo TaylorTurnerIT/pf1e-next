@@ -278,6 +278,9 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         },
         { ...optional }
       ),
+      targets: new fields.SchemaField({
+        enabled: new fields.BooleanField({ initial: true }),
+      }),
       // Trinary alignments to allow inheriting from item and to explicitly disabling alignments
       alignments: new fields.SchemaField(
         {
@@ -967,6 +970,15 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   get hasTemplate() {
     const { type, size } = this.measureTemplate;
     return !!type && !!size;
+  }
+
+  /**
+   * Does the action have target limits defined?
+   *
+   * @type {boolean}
+   */
+  get hasTargets() {
+    return this.targets.enabled;
   }
 
   /**

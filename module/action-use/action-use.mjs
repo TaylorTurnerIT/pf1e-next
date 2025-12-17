@@ -206,6 +206,7 @@ export class ActionUse {
     formData["primary-attack"] ??= useOptions.primaryAttack;
     formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
     formData["measure-template"] ??= useOptions.measureTemplate;
+    formData.targets ??= useOptions.targets;
     formData["haste-attack"] ??= useOptions.haste;
     formData.manyshot ??= useOptions.manyshot;
     formData["rapid-shot"] ??= useOptions.rapidShot;
@@ -281,6 +282,9 @@ export class ActionUse {
 
     // Use measure template
     if (formData["measure-template"] != null) this.shared.useMeasureTemplate = formData["measure-template"];
+
+    // Use targets
+    if (formData.targets != null) this.shared.useTargets = formData.targets;
 
     // Set held type
     const held = formData.held || rollData.action.held || rollData.item.held || "1h";
@@ -1359,12 +1363,13 @@ export class ActionUse {
 
     // Get target info
     if (!game.settings.get("pf1", "disableAttackCardTargets")) {
-      templateData.targets = this.shared.targets.map((t) => ({
-        img: t.document.texture.src,
-        actor: t.actor,
-        token: t.document,
-        uuid: t.document.uuid,
-      }));
+      templateData.targets =
+        this.shared.targets?.map((t) => ({
+          img: t.document.texture.src,
+          actor: t.actor,
+          token: t.document,
+          uuid: t.document.uuid,
+        })) || [];
     }
 
     // TODO: Do not store these things in the message itself.
@@ -1538,7 +1543,7 @@ export class ActionUse {
       rolls: {
         attacks: [],
       },
-      targets: this.shared.targets.map((t) => t.document.uuid),
+      targets: this.shared.targets?.map((t) => t.document.uuid) || [],
       config: {
         critMult: this.shared.rollData.critMult,
       },
@@ -1850,7 +1855,9 @@ export class ActionUse {
       return; // Action was cancelled
     }
 
-    await this.getTargets();
+    if (shared.useTargets && canvas.scene) {
+      await this.getTargets();
+    }
 
     // Generate chat attacks - leave this just before `pf1PreActionuse` hook call
     await this.generateChatAttacks();
