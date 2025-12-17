@@ -5,6 +5,10 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Penanggalen
 system:
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -63,16 +67,15 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Set <strong>Fast Healing</strong> to
-      <strong>5</strong> in the <strong>Attributes tab</strong>.</p><p>Change
-      the gained <strong>Light Sensitivity</strong> to also include being
-      <strong>staggered</strong> when outside of its human body.</p><p>Check
-      <strong>Magic</strong> <strong>Add-on</strong> on <strong>Details</strong>
-      to given <strong>Bite</strong> and <strong>Slam</strong> attacks.</p>
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Set
+      <strong>Fast Healing</strong> to <strong>5</strong> in the
+      <strong>Attributes tab</strong>.</p><p>Change the gained <strong>Light
+      Sensitivity</strong> to also include being <strong>staggered</strong> when
+      outside of its human body.</p><p>Check <strong>Magic</strong>
+      <strong>Add-on</strong> on <strong>Details</strong> to given
+      <strong>Bite</strong> and <strong>Slam</strong> attacks.</p>
     value: >-
       <p>The hideous penanggalen is one of the most horrific vampiric
       monstrosities. By day, a penanggalen appears to be a normal humanoid, but

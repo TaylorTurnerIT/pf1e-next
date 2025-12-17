@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummy Lord
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -57,11 +61,9 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add a
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Add a
       @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] attack with
       damage one size category larger if the creature doesn't have any natural
       attack.</p>

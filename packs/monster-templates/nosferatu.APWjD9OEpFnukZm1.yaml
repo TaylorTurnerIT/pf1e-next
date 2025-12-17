@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Nosferatu
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -56,13 +60,12 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to
-      <strong>any evil</strong>.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add <strong>Claw</strong> attack if the
-      base creature didn't have.</p><p>Change the given <strong>Skill
-      Focus</strong> feats to suit the selected Skills.</p>
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Add
+      <strong>Claw</strong> attack if the base creature didn't
+      have.</p><p>Change the given <strong>Skill Focus</strong> feats to suit
+      the selected Skills.</p>
     value: >-
       <p>Nosferatu are savage undead who may be the progenitors of the common,
       more refined vampires. The curse of the nosferatu lacks the elegance and

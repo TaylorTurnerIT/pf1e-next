@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Accuser)
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changes:
     - _id: ntotwvcc
       formula: '4'
@@ -29,8 +33,7 @@ system:
   crOffset: '1'
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Add <strong>regeneration</strong> in the sheet <strong>Details
+      <p>Add <strong>regeneration</strong> in the sheet <strong>Details
       tab</strong>.</p>
     value: >-
       <p>A devilbound creature has made a bargain with a devil, promising a

@@ -64,7 +64,7 @@ system:
     - magicalBeast
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to be one
+      <p>Change your alignment in the <strong>Changes tab</strong> to be one
       step of the creator's deity.</p>
     value: >-
       <p>Vahanas are steeds of legend, created by the gods. Deities gift vahanas

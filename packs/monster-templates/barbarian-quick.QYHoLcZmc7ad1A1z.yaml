@@ -26,13 +26,12 @@ system:
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      <p>Change your alignment in the <strong>Changes tab</strong> to any
       chaotic.</p><p>If the creature has more than <strong>10 HD</strong>
       replace the given Rage and Uncanny Dodge by Greater Rage and Improved
-      Uncanny Dodge.</p><p>If the creature has more than <strong>10 HD</strong>
-      change the given <strong>DR</strong> to be 3/-.</p><p>Change the given
-      Rage or Greater Rage formula to be based on creature <strong>HD</strong>
-      instead of <strong>Class Level</strong>.</p>
+      Uncanny Dodge.</p><p>Change the given Rage or Greater Rage formula to be
+      based on creature <strong>HD</strong> instead of <strong>Class
+      Level</strong>.</p>
     value: >-
       <p>A barbarian creature can fly into a rage, granting it numerous bonuses
       in combat. It also gains additional hit points and a few valuable
@@ -57,7 +56,7 @@ system:
       feature if the creature has 10 or more HD); <strong>Ability
       Scores</strong> +4 Strength.</p>
   dr:
-    - formula: '1'
+    - formula: ifelse(lt(@attributes.hd.total, 10), 1, 3)
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.WSqWT9ZIshtC5vlV

@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Lord
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changes:
     - _id: TRkigjLk
       formula: '4'
@@ -21,9 +25,6 @@ system:
       type: racial
   crOffset: '2'
   description:
-    instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p>
     value: >-
       <p>"Shadow lord" is an acquired template that can be added to any shadow
       creature with 5 or more Hit Dice (referred to hereafter as the base

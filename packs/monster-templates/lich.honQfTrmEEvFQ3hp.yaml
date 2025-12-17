@@ -6,6 +6,12 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
+  changeFlags:
+    - noAblScore.con
   changes:
     - _id: 0arrqztl
       formula: max(@ac.natural.total, 5)
@@ -52,14 +58,10 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Add the extra <strong>Special
-      Attacks</strong> depending on the creature's HD.</p><p>Change
-      <strong>Constitution</strong> in the <strong>Attributes tab</strong> and
-      set it to <strong>-</strong>.</p>
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Add the
+      extra <strong>Special Attacks</strong> depending on the creature's HD.</p>
     value: >-
       <p>"Lich" is an acquired template that can be added to any living creature
       (referred to hereafter as the base creature), provided it can create the

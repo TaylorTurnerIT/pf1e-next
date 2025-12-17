@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ravener
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -46,15 +50,14 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change the granted <strong>Darkvision</strong> range to 240
-      ft. and change the granted <strong>Blindsense</strong> range to 120
+      <p>Change the granted <strong>Darkvision</strong> range to 240 ft. and
+      change the granted <strong>Blindsense</strong> range to 120
       ft.</p><p>Change all <strong>racial HD</strong> to
       <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
       <strong>Charisma</strong>.</p><p>Change <strong>DR</strong> to be
       <strong>good</strong> instead of <strong>magic</strong> in the sheet
-      <strong>Details tab</strong>.</p><p>Change <strong>Critical Hit</strong>
+      <strong>Changes tab</strong>.</p><p>Change <strong>Critical Hit</strong>
       to <strong>19</strong> on <strong>all Natural Attacks</strong>.</p>
     value: >-
       <p>Most evil dragons spend their lifetimes coveting and amassing wealth,

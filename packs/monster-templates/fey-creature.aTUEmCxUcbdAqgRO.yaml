@@ -53,7 +53,7 @@ system:
     - fey
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
+      <p>Change your alignment in the <strong>Changes tab</strong> to any
       non-lawful.</p><p>Set <strong>Fly Maneuverability</strong> to
       <strong>Good</strong> or <strong>Perfect</strong> depending on the base
       creature's <strong>Fly Maneuverability</strong>.</p><p>Add the extra

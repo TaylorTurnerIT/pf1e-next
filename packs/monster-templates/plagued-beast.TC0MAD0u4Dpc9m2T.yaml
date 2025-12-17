@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Plagued Beast
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ne
   changeFlags:
     - noAblScore.con
   changes:
@@ -36,13 +39,11 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Change the given <strong>Channel
-      Resistance</strong> to be <strong>+2</strong> instead of
-      <strong>+4</strong>.</p><p>If the creature already had a
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Change
+      the given <strong>Channel Resistance</strong> to be <strong>+2</strong>
+      instead of <strong>+4</strong>.</p><p>If the creature already had a
       @UUID[Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP] attack,
       remove the given one and set damage on the other to be one size category
       larger.</p>

@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Taxidermic Creature
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: tn
   changeFlags:
     - noAblScore.con
     - noAblScore.int
@@ -47,8 +50,7 @@ system:
   description:
     instructions: >-
       <p>Set the <strong>CR</strong> depending on the base creature <strong>Hit
-      Dice</strong> as per the table.</p><p>Change your alignment in the
-      <strong>Summary tab</strong> to neutral.</p><p>Remove the
+      Dice</strong> as per the table.</p><p>Remove the
       <strong>class-based</strong> <strong>Hit Dice</strong>.</p><p>Change all
       <strong>racial HD</strong> to <strong>D10</strong>s. Add <strong>missing
       HD</strong> depending on the <strong>size</strong>.</p><p>Change the

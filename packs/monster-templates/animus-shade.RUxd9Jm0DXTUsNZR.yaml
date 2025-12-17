@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Animus Shade
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.str
     - noAblScore.con
@@ -69,12 +73,10 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Change <strong>Fly
-      Maneuverability</strong> to <strong>Perfect</strong>.</p>
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Change
+      <strong>Fly Maneuverability</strong> to <strong>Perfect</strong>.</p>
     value: >-
       <p>"Animus shade" is an acquired template that can be added to any living
       creature that has a Charisma score of at least 6 and an Intelligence score

@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Blighted Fey
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ce
   changes:
     - _id: is3h94db
       formula: '2'
@@ -51,9 +54,8 @@ system:
   crOffset: '2'
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to chaotic
-      evil.</p><p>If the creature already has <strong>Darkvision</strong> change
-      the given one to be 30 (essentially extending 30ft).</p><p>Add the
+      <p>If the creature already has <strong>Darkvision</strong> change the
+      given one to be 30 (essentially extending 30ft).</p><p>Add the
       <strong>SQ</strong>
       @UUID[Compendium.pf1.template-abilities.Item.7JXzAkDvUXAsRIcN] if
       needed.</p>

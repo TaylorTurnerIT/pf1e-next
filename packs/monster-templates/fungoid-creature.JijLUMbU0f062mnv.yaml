@@ -6,13 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fungoid Creature
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ce
   crOffset: '1'
   creatureTypes:
     - plant
   description:
-    instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to
-      <strong>chaotic evil</strong>.</p>
     value: >-
       <p>Creatures with the fungoid template appear as they did in life, save
       that their flesh is pallid and moist, and mushrooms and mold cake their

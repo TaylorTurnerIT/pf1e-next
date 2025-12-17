@@ -6,6 +6,9 @@ img: icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp
 name: Paladin (Quick)
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: lg
   changes:
     - _id: vz4q6ofq
       formula: '2'
@@ -34,10 +37,9 @@ system:
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to lawful
-      good.</p><p>Change the gained Smite Evil, Lay on Hands, Detect Evil and
-      Divine Grace formulas to be base on creature <strong>HD</strong> instead
-      of <strong>Class Level</strong>.</p>
+      <p>Change the gained Smite Evil, Lay on Hands, Detect Evil and Divine
+      Grace formulas to be base on creature <strong>HD</strong> instead of
+      <strong>Class Level</strong>.</p>
     value: >-
       <p>paladin creatures can battle evil using smite evil and heal using lay
       on hands, and they possesses some defensive abilities as well. A paladin

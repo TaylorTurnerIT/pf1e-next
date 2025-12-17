@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Exoskeleton
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ne
   changeFlags:
     - noAblScore.con
     - noAblScore.int
@@ -37,17 +40,15 @@ system:
   description:
     instructions: >-
       <p>Set the <strong>CR</strong> depending on the base creature <strong>Hit
-      Dice</strong> as per the table.</p><p>Change your alignment in the
-      <strong>Summary tab</strong> to <strong>neutral evil</strong>.</p><p>In
-      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
-      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Add
-      extra <strong>Hit Dice</strong> based on the size.</p><p>Change the
-      <strong>Saving Throws</strong> in the <strong>Details tab</strong> in the
-      <strong>Racial HD</strong> or <strong>gained one</strong> to
-      <strong>Fortitude poor</strong>, <strong>Reflex poor</strong> and
-      <strong>Will good</strong>.</p><p>Change <strong>Fly
-      Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Add a
-      @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] if the
+      Dice</strong> as per the table.</p><p>In <strong>Settings tab</strong>
+      change <strong>Ability Score Links</strong> on <strong>Hit Points</strong>
+      to <strong>Charisma</strong>.</p><p>Add extra <strong>Hit Dice</strong>
+      based on the size.</p><p>Change the <strong>Saving Throws</strong> in the
+      <strong>Details tab</strong> in the <strong>Racial HD</strong> or
+      <strong>gained one</strong> to <strong>Fortitude poor</strong>,
+      <strong>Reflex poor</strong> and <strong>Will good</strong>.</p><p>Change
+      <strong>Fly Maneuverability</strong> to <strong>Clumsy</strong>.</p><p>Add
+      a @UUID[Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7] if the
       creature didn't have any natural attack.</p><p>Change the
       <strong>BAB</strong> in the <strong>Details tab</strong> in the
       <strong>Racial HD</strong> or <strong>gained one</strong> to

@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ectoplasmic
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ce
   changeFlags:
     - noAblScore.con
     - noAblScore.int
@@ -31,10 +34,10 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to
-      <strong>Chaotic Evil</strong>.</p><p><strong>Drop</strong> all <strong>HD
-      from classes</strong> and change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
+      <p>Change your alignment in the <strong>Changes tab</strong> if it differs
+      from <strong>Chaotic Evil</strong>.</p><p><strong>Drop</strong> all
+      <strong>HD from classes</strong> and change all <strong>racial HD</strong>
+      to <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
       <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
       <strong>Charisma</strong>.</p><p>Change the <strong>Saving Throws</strong>
       in the <strong>Details tab</strong> in the <strong>Racial HD</strong> or

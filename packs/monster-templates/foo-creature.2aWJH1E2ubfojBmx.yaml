@@ -5,6 +5,10 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Foo Creature
 system:
+  alignmentChange:
+    step: 2
+    type: relative
+    value: g
   changes:
     - _id: yao1b6ww
       formula: '2'
@@ -32,10 +36,7 @@ system:
   creatureTypes:
     - outsider
   description:
-    instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      good.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D10</strong>s.</p>
+    instructions: <p>Change all <strong>racial HD</strong> to <strong>D10</strong>s.</p>
     value: >-
       <p>Foo creatures are benevolent guardian spirits that hail originally from
       the Outer Plane of Nirvana, where they spend their days cavorting in the

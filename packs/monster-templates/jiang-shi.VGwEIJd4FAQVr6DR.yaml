@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Jiang-Shi
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -63,13 +67,12 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to
-      <strong>D8s</strong>.</p><p>In <strong>Settings tab</strong> change
-      <strong>Ability Score Links</strong> on <strong>Hit Points</strong> to
-      <strong>Charisma</strong>.</p><p>Set <strong>Fast Healing</strong> in the
-      <strong>Attributes tab</strong>.</p><p>Set <strong>Extra Attacks</strong>
-      on the <strong>Claw</strong> attack to <strong>1</strong>. Add
+      <p>Change all <strong>racial HD</strong> to <strong>D8s</strong>.</p><p>In
+      <strong>Settings tab</strong> change <strong>Ability Score Links</strong>
+      on <strong>Hit Points</strong> to <strong>Charisma</strong>.</p><p>Set
+      <strong>Fast Healing</strong> in the <strong>Attributes
+      tab</strong>.</p><p>Set <strong>Extra Attacks</strong> on the
+      <strong>Claw</strong> attack to <strong>1</strong>. Add
       <strong>+2</strong> to the <code>sizeRoll</code> formula like so
       <code>sizeRoll(1, 4, @size + 2)</code>.</p><p>Mark as checked
       <strong>Magic</strong> on <strong>Add-on</strong> for both

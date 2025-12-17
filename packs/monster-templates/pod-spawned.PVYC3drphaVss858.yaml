@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Pod-Spawned
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: le
   changes:
     - _id: b28icwvo
       formula: '-4'
@@ -17,8 +20,7 @@ system:
   description:
     instructions: >-
       <p>Adjust the <strong>CR Offset</strong> as needed in the <strong>Details
-      tabs</strong>.</p><p>Change your alignment in the <strong>Summary
-      tab</strong> to <strong>any evil</strong>.</p>
+      tabs</strong>.</p>
     value: >-
       <p>A creature with the pod-spawned template is a duplicate created by the
       bodythief. It resembles the original and has all its memories, but can't

@@ -34,7 +34,7 @@ system:
   crOffset: '1'
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong>
+      <p>Change your alignment in the <strong>Changes tab</strong>
       accordingly.</p><p>Add corresponding subtypes on <strong>Details
       tab</strong>.</p>
     value: >-

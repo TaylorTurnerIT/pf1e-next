@@ -6,6 +6,10 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Celestial
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: g
   changes:
     - _id: morbn1sa
       formula: '1'
@@ -53,13 +57,12 @@ system:
     - outsider
   description:
     instructions: >-
-      <p>Change <strong>alignment</strong> to any good.</p><p>Change <strong>Fly
-      Maneuverability</strong> in <strong>Summary tab</strong> to
-      <strong>Good</strong>.</p><p>Adds <strong>Spell-Like Abilities</strong> if
-      the creature fullfils the requirements.</p><p>Change the
-      <strong>modifiers</strong> in the <strong>Changes tab</strong>.</p><p>If
-      the creature has <strong>Racial Hit Dice</strong> modify the entry to add
-      6 + its Intelligence modifier.</p>
+      <p>Change <strong>Fly Maneuverability</strong> in <strong>Summary
+      tab</strong> to <strong>Good</strong>.</p><p>Adds <strong>Spell-Like
+      Abilities</strong> if the creature fullfils the requirements.</p><p>Change
+      the <strong>modifiers</strong> in the <strong>Changes
+      tab</strong>.</p><p>If the creature has <strong>Racial Hit Dice</strong>
+      modify the entry to add 6 + its Intelligence modifier.</p>
     value: >-
       <p>"Half-celestial" is an inherited or acquired template that can be added
       to any living, corporeal creature with an Intelligence score of 4 or more.

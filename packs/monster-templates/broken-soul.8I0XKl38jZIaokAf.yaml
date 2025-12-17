@@ -6,6 +6,9 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Broken Soul
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ce
   changes:
     - _id: q8bn0ygq
       formula: '4'
@@ -54,11 +57,11 @@ system:
   crOffset: '2'
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to chaotic
-      evil.</p><p>Select one <strong>Ability Score</strong> and add +2 in the
-      <strong>Changes</strong> <strong>tab</strong>.</p><p>Select one
-      <strong>Ability Score</strong> and add -6 in the <strong>Changes
-      tab</strong>.</p>
+      <p>Change your alignment in the <strong>Changes tab</strong> if differs
+      from <strong>Chaotic Evil</strong>.</p><p>Select one <strong>Ability
+      Score</strong> and add +2 in the <strong>Changes</strong>
+      <strong>tab</strong>.</p><p>Select one <strong>Ability Score</strong> and
+      add -6 in the <strong>Changes tab</strong>.</p>
     value: >-
       <p>A broken soul is torment and pain made manifest. Tortured to the
       extremes of both physical and mental endurance, and then taken beyond

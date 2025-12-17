@@ -42,8 +42,8 @@ system:
     - outsider
   description:
     instructions: >-
-      <p>Change your alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Add the <strong>Senses</strong> from the base
+      <p>Change your alignment in the <strong>Changes tab</strong> to any
+      neutral.</p><p>Add the <strong>Senses</strong> from the base
       animal.</p><p>Add base animal's <strong>Defensive
       Abilities</strong>.</p><p>Add base animal's extra <strong>Speed</strong>
       if any.</p><p>Add the <strong>Special Attacks</strong> granted by the base
