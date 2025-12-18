@@ -356,8 +356,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Override document ID/UUID handling and redirect them to the Change
    *
+   * @hidden
    * @internal
-   * @override
    * @param {PointerEvent} event - Triggering event
    * @this {ChangeEditor}
    */

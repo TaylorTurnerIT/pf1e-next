@@ -2,6 +2,8 @@
  * Function Term override to support sizeRoll
  *
  * Extends `CONFIG.Dice.termTypes.FunctionTerm`
+ *
+ * @internal
  */
 export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
   /** @override */

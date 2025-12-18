@@ -2,6 +2,8 @@
  * Base item
  *
  * From which all other item documents inherit from.
+ *
+ * @hideconstructor
  */
 export class ItemBasePF extends Item {
   /**
@@ -9,7 +11,7 @@ export class ItemBasePF extends Item {
    *
    * @see {@link pf1.config.defaultIcons.items}
    *
-   * @internal
+   * @hidden
    * @override
    * @param {object} [itemData] - Item data
    * @returns {{img:string}} - Default image
@@ -24,7 +26,9 @@ export class ItemBasePF extends Item {
   /**
    * Item create dialog.
    *
+   * @category Foundry API
    * @override
+   * @hidden
    * @param {object} data - Initial item data
    * @param {object} createOptions - Initial item data
    * @param {object} [context] - Additional options.
@@ -140,6 +144,7 @@ export class ItemBasePF extends Item {
    * Post-create processing so awaiting the original operation has all secondary updates completed when it returns.
    *
    * @override
+   * @hidden
    * @param {Document[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
@@ -238,6 +243,7 @@ export class ItemBasePF extends Item {
    * Post-update processing so awaiting the original operation has all secondary updates completed when it returns.
    *
    * @override
+   * @hidden
    * @param {Document[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
@@ -292,9 +298,10 @@ export class ItemBasePF extends Item {
    *
    * Post-delete processing so awaiting the original operation has all secondary updates completed when it returns.
    *
+   * @hidden
    * @override
    * @param {Document[]} documents - Documents
-   * @param {*} operation  - Operations and context data
+   * @param {object} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
   static async _onDeleteOperation(documents, operation, user) {
@@ -563,6 +570,10 @@ export class ItemBasePF extends Item {
     this.system.prepareDependentData?.(final);
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   getRollData(options) {
     return this.system.getRollData?.(options) ?? this.system;
   }

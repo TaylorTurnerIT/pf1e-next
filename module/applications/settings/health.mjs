@@ -185,6 +185,9 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
   }
 }
 
+/**
+ * @hideconstructor
+ */
 export class HealthConfig extends AbstractSettingsApplication {
   /** @hidden */
   static DEFAULT_OPTIONS = {

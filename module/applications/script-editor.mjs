@@ -2,6 +2,9 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * @hideconstructor
+ */
 export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   #resolvers = Promise.withResolvers();
   get promise() {

@@ -291,6 +291,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Prepare Footer Context
    *
+   * @internal
+   * @hidden
    * @param {object} context
    * @param options
    */

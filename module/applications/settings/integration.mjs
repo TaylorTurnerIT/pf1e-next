@@ -19,6 +19,8 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure module integration related settings.
+ *
+ * @hideconstructor
  */
 export class IntegrationConfig extends AbstractSettingsApplication {
   /** @hidden */

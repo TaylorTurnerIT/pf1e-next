@@ -3,6 +3,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Level-up and class addition wizard.
+ *
+ * @hideconstructor
  */
 export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   #resolvers = Promise.withResolvers();

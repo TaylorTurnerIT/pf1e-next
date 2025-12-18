@@ -1,5 +1,8 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * @hideconstructor
+ */
 export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {

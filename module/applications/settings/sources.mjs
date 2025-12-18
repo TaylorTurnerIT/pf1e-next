@@ -20,6 +20,8 @@ export class SourcesConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user select the sources that are allowed to be imported into the game.
+ *
+ * @hideconstructor
  */
 export class SourcesConfig extends AbstractSettingsApplication {
   /** @hidden */

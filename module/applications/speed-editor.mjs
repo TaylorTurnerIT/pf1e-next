@@ -3,7 +3,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * An application that renders the movement speed configuration of an item
  *
- * @param {ActorPF} actor     The Actor instance for which to configure resting
+ * @hideconstructor
  */
 export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */

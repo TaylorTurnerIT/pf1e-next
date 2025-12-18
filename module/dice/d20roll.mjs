@@ -600,6 +600,7 @@ export class D20RollPF extends RollPF {
   /**
    * Render a Roll instance to HTML
    *
+   * @category Foundry API
    * @override
    * @hidden
    * @param {object} [options={}] - Options which affect how the Roll is rendered

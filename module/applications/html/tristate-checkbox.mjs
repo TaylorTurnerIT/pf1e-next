@@ -7,11 +7,27 @@
  * ```
  *
  * Value must be `true`, `false`, or `null`. Missing value is defaulted to null.
+ *
+ * @hideconstructor
  */
 export class TristateCheckbox extends HTMLInputElement {
   #controller;
 
+  /**
+   * @hidden
+   * @internal
+   */
+  state;
+
+  /**
+   * @internal
+   * @hidden
+   */
   values = [null, true, false];
+  /**
+   * @internal
+   * @hidden
+   */
   states = { null: 0, true: 1, false: 2 };
 
   constructor() {
@@ -20,7 +36,10 @@ export class TristateCheckbox extends HTMLInputElement {
     this.type = "checkbox";
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   connectedCallback() {
     // Initialize
     const initial = this.getAttribute("value");
@@ -56,7 +75,10 @@ export class TristateCheckbox extends HTMLInputElement {
     this.updateVisualState();
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   disconnectedCallback() {
     this.#controller?.abort();
     this.#controller = null;
@@ -65,6 +87,8 @@ export class TristateCheckbox extends HTMLInputElement {
   /**
    * Proper tristate value.
    *
+   * @internal
+   * @hidden
    * @returns {boolean|null}
    */
   getValue() {
@@ -73,6 +97,9 @@ export class TristateCheckbox extends HTMLInputElement {
 
   /**
    * Update visual state of the checkbox
+   *
+   * @internal
+   * @hidden
    */
   updateVisualState() {
     this.checked = this.state === 1;

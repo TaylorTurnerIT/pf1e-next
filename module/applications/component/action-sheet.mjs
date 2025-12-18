@@ -1,4 +1,10 @@
+/**
+ * @hideconstructor
+ */
 export class ItemActionSheet extends FormApplication {
+  /**
+   * @hidden
+   */
   static _warnedAppV1 = true; // TODO: We know
 
   /** @type {Record<string, AbortController>} */
@@ -7,6 +13,10 @@ export class ItemActionSheet extends FormApplication {
     frame: null,
   };
 
+  /**
+   * @internal
+   * @hidden
+   */
   get abortSignal() {
     return this.#controllers.content?.signal;
   }
@@ -115,6 +125,10 @@ export class ItemActionSheet extends FormApplication {
    */
   static EDIT_TRACKING = ["description"];
 
+  /**
+   * @hidden
+   * @override
+   */
   render(...args) {
     this.#controllers.frame ??= new AbortController();
 
@@ -450,6 +464,7 @@ export class ItemActionSheet extends FormApplication {
    * Non-action button clicks
    *
    * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
    * @returns {boolean} - True if this click was handled, false otherwise

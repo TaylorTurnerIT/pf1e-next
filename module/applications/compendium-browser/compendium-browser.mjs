@@ -700,6 +700,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
   /**
    * @override
+   * @hidden
    * @param {string} partId
    * @param {HTMLElement} newElement
    * @param {HTMLElement} priorElement
@@ -720,6 +721,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
   /**
    * @override
+   * @hidden
    * @param {string} partId
    * @param {HTMLElement} newElement
    * @param {HTMLElement} priorElement

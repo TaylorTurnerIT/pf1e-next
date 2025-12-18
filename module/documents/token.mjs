@@ -2,6 +2,8 @@ const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
 
 /**
  * Token Document extension
+ *
+ * @hideconstructor
  */
 export class TokenDocumentPF extends TokenDocument {
   /**
@@ -33,6 +35,7 @@ export class TokenDocumentPF extends TokenDocument {
    * Called by getTrackedAttributes() when not dealing with data models.
    *
    * @override
+   * @hidden
    */
   static _getTrackedAttributesFromObject(data, path = []) {
     if (path[0] === "conditions") return { bar: [], value: [] };
@@ -83,6 +86,7 @@ export class TokenDocumentPF extends TokenDocument {
    * Override to add in HP for vehicles.
    *
    * @override
+   * @hidden
    */
   static _getTrackedAttributesFromSchema(schema, path = []) {
     const attr = super._getTrackedAttributesFromSchema(schema, path);
@@ -148,7 +152,10 @@ export class TokenDocumentPF extends TokenDocument {
     return super._initialize(options);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   prepareBaseData() {
     this._initializedSenses = false;
 
@@ -158,7 +165,10 @@ export class TokenDocumentPF extends TokenDocument {
     super.prepareBaseData();
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   prepareDerivedData() {
     super.prepareDerivedData();
 
@@ -177,6 +187,7 @@ export class TokenDocumentPF extends TokenDocument {
    * system must thus call it again after the synthetic actor and syncing of senses has been completed.
    *
    * @override
+   * @hidden
    */
   _prepareDetectionModes() {
     // Ignore Foundry's own initial call to this
@@ -187,6 +198,8 @@ export class TokenDocumentPF extends TokenDocument {
 
   /**
    * Synchronize senses from actor.
+   *
+   * @internal
    */
   _syncSenses() {
     if (!this.actorId) return;
@@ -284,6 +297,11 @@ export class TokenDocumentPF extends TokenDocument {
     }
   }
 
+  /**
+   * @internal
+   * @param a
+   * @param b
+   */
   static _sortDetectionModes(a, b) {
     const _detectMode = foundry.canvas.perception.DetectionMode;
 
@@ -336,7 +354,8 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   /**
-   *  @override
+   * @override
+   * @hidden
    * @param {object} movement - Movement info
    * @param {object} context - Update operation
    * @param {User} user - Triggering user
@@ -385,6 +404,7 @@ export class TokenDocumentPF extends TokenDocument {
    * @todo
    * - Query actor itself for what it should do.
    * @override
+   * @hidden
    */
   _inferMovementAction() {
     if (!this.actor) return super._inferMovementAction();

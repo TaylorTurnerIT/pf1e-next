@@ -456,7 +456,7 @@ export class ActionUse {
   /**
    * Determine if item is valid for use as ammo.
    *
-   * @internal
+   * @private
    * @param {Item} item - Item to filter
    * @param {number} ammoCost - Ammo usage per attack
    * @returns {boolean} - Whether the provide ammo is valid.
@@ -1707,7 +1707,7 @@ export class ActionUse {
   }
 
   /**
-   * @internal
+   * @private
    * @param {pf1.dice.D20RollPF} attack - Attack roll
    * @returns {Array<string>} - DC parts
    */

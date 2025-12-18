@@ -8,6 +8,8 @@
  * const [keep,split] = result;
  * console.log(`I keep ${keep} and you get ${split}`);
  * ```
+ *
+ * @hideconstructor
  */
 export class SplitStack extends foundry.applications.api.DialogV2 {
   _controller;

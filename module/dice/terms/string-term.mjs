@@ -2,6 +2,8 @@
  * String Term override to support booleans as numbers
  *
  * Should be obsoleted by: https://github.com/foundryvtt/foundryvtt/issues/12139
+ *
+ * @internal
  */
 export class StringTermPF extends foundry.dice.terms.StringTerm {
   constructor({ term, options } = {}) {

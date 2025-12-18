@@ -111,6 +111,7 @@ export class ItemBuffPF extends ItemPF {
 
   /**
    * @override
+   * @hidden
    */
   getRollData(options) {
     const result = super.getRollData(options);

@@ -7,6 +7,8 @@ import { getSourceInfo } from "./utils/apply-changes.mjs";
  * Base actor class with minimal functionality.
  *
  * Provides only caching of .itemTypes and nothing else.
+ *
+ * @hideconstructor
  */
 export class ActorBasePF extends Actor {
   /**
@@ -209,7 +211,10 @@ export class ActorBasePF extends Actor {
     }
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   prepareEmbeddedDocuments() {
     super.prepareEmbeddedDocuments();
 
@@ -892,6 +897,9 @@ export class ActorBasePF extends Actor {
     }
   }
 
+  /**
+   * @internal
+   */
   _finalizeItems() {
     for (const item of this.items) {
       item._prepareDependentData(true);
@@ -899,7 +907,10 @@ export class ActorBasePF extends Actor {
     }
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   getRollData(options) {
     return this.system.getRollData?.(options) ?? this.system;
   }

@@ -1,5 +1,10 @@
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * Action Selector
+ *
+ * @hideconstructor
+ */
 export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {

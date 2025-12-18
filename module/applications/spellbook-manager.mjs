@@ -2,6 +2,8 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 
 /**
  * Simple interface to manage actor spellbooks.
+ *
+ * @hideconstructor
  */
 export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */

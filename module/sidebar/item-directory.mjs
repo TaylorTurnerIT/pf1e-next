@@ -4,6 +4,8 @@
  * Adds support for dropping currency onto an item.
  *
  * Extends `CONFIG.ui.items`
+ *
+ * @hideconstructor
  */
 export class ItemDirectoryPF extends CONFIG.ui.items {
   /**

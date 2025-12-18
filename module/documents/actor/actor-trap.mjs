@@ -2,6 +2,10 @@ import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorTrapPF extends ActorPF {
+  /**
+   * @hidden
+   * @override
+   */
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();

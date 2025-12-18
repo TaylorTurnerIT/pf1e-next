@@ -41,6 +41,8 @@ Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions); // v
 
 /**
  * Combat manager extension
+ *
+ * @hideconstructor
  */
 export class CombatPF extends Combat {
   /**
@@ -261,10 +263,10 @@ export class CombatPF extends Combat {
   /**
    * New turn handling.
    *
+   * @internal
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
-   * @private
    */
   async _onNewTurn(changed, context, userId) {
     if (!this._isForwardTime(changed, context)) return;
@@ -285,6 +287,11 @@ export class CombatPF extends Combat {
     this._processInitiative(context);
   }
 
+  /**
+   * @internal
+   * @param changed
+   * @param context
+   */
   _isForwardTime(changed, context) {
     // Non-UI turn progression does not have context.direction present to detect this otherwise
     const t0 = context.pf1.from.turn,
@@ -394,6 +401,7 @@ export class CombatPF extends Combat {
   /**
    * Process current combatant: expire active effects & buffs.
    *
+   * @internal
    * @param {object} changed Update data
    * @param {options} context Context options
    */
@@ -516,6 +524,9 @@ export class CombatPF extends Combat {
   /**
    * Get current initiative.
    *
+   * This is alias to `combat.combatant?.initiative`
+   *
+   * @private
    * @type {number|undefined}
    */
   get initiative() {

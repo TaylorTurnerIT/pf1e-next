@@ -22,7 +22,10 @@ export class ActorVehiclePF extends ActorPF {
     }
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();

@@ -4,6 +4,11 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * Action Dialog
+ *
+ * @hideconstructor
+ */
 export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   #resolvers = Promise.withResolvers();
 
@@ -482,7 +487,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     });
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _preSyncPartState(partId, newElement, priorElement, state) {
     super._preSyncPartState(partId, newElement, priorElement, state);
 
@@ -501,6 +509,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Pointer Enter event delegate
    *
+   * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -514,6 +524,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Pointer Leave event delegate
    *
+   * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {
@@ -909,6 +921,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Set ammo type attack at index
    *
+   * @internal
    * @param {number} attackIndex
    * @param {string} ammoId
    */

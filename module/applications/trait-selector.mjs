@@ -100,7 +100,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   _initialize() {
     // Get current values
-    const keys = foundry.utils.getProperty(this.options.document.toObject(), this.path) ?? [];
+    const keys = foundry.utils.getProperty(this.document.toObject(), this.path) ?? [];
 
     this.trait = {
       standard: new Set(),

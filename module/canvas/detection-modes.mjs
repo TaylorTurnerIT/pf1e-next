@@ -2,6 +2,9 @@
  * See invisibility detection mode with respect to sight (light & darkvision)
  *
  * Replacement for `CONFIG.Canvas.detectionModes.seeInvisibility`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeInvisibilityPF extends foundry.canvas.perception.DetectionModeInvisibility {
   static ID = "seeInvisibility";
@@ -14,6 +17,7 @@ export class DetectionModeInvisibilityPF extends foundry.canvas.perception.Detec
    * Allows seeing invisible in lit areas.
    *
    * @override
+   * @hidden
    */
   _testPoint(visionSource, mode, target, test) {
     // Blocked by walls
@@ -38,6 +42,9 @@ export class DetectionModeInvisibilityPF extends foundry.canvas.perception.Detec
  * Blindsense
  *
  * Registered at `CONFIG.Canvas.detectionModes.blindSense`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeBlindSensePF extends foundry.canvas.perception.DetectionMode {
   static ID = "blindSense";
@@ -50,7 +57,10 @@ export class DetectionModeBlindSensePF extends foundry.canvas.perception.Detecti
     super(data, ...args);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static getDetectionFilter() {
     return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
@@ -59,7 +69,10 @@ export class DetectionModeBlindSensePF extends foundry.canvas.perception.Detecti
     }));
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canDetect(visionSource, target) {
     return true;
   }
@@ -69,6 +82,9 @@ export class DetectionModeBlindSensePF extends foundry.canvas.perception.Detecti
  * Blindsight
  *
  * Registered at `CONFIG.Canvas.detectionModes.blindSight`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
   static ID = "blindSight";
@@ -76,7 +92,10 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200_000;
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static getDetectionFilter() {
     return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
@@ -90,6 +109,9 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
  * Lifesense
  *
  * Registered at `CONFIG.Canvas.detectionModes.lifesense`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeLifesensePF extends foundry.canvas.perception.DetectionMode {
   static ID = "lifesense";
@@ -97,7 +119,10 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200_200;
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static getDetectionFilter() {
     return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [1, 0.1, 0.2, 1],
@@ -106,7 +131,10 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
     }));
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canDetect(visionSource, target) {
     const rv = super._canDetect(visionSource, target);
 
@@ -127,6 +155,9 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
  * Unlike base implementation, does not block with walls but also does not detect swimming.
  *
  * Replacement for `CONFIG.Canvas.detectionModes.feelTremor`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionModeTremor {
   static ID = "feelTremor";
@@ -139,7 +170,10 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
     super(data, ...args);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static getDetectionFilter() {
     return (this._detectionFilter ??= pf1.canvas.filters.MaskOutlineFilter.create({
       outlineColor: [1, 0.8, 0.6, 1],
@@ -148,7 +182,10 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
     }));
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canDetect(visionSource, target) {
     const rv = super._canDetect(visionSource, target);
     if (!rv) return false;
@@ -180,6 +217,9 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
  * Thoughtsense
  *
  * Registered at `CONFIG.Canvas.detectionModes.thoughtsense`
+ *
+ * @internal
+ * @hideconstructor
  */
 export class DetectionModeThoughtSensePF extends foundry.canvas.perception.DetectionMode {
   static ID = "thoughtsense";
@@ -187,7 +227,10 @@ export class DetectionModeThoughtSensePF extends foundry.canvas.perception.Detec
   static DETECTION_TYPE = foundry.canvas.perception.DetectionMode.DETECTION_TYPES.OTHER;
   static PRIORITY = 200_300;
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static getDetectionFilter() {
     return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0.3, 0, 0.8, 1],
@@ -196,7 +239,10 @@ export class DetectionModeThoughtSensePF extends foundry.canvas.perception.Detec
     }));
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   _canDetect(visionSource, target) {
     const rv = super._canDetect(visionSource, target);
 

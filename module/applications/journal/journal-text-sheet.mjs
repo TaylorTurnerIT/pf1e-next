@@ -3,9 +3,14 @@
  *
  * @remarks
  * - JournalEntryPageTextSheet is wrong despite looking correct, so we extend prosemirror sheet instead.
+ *
+ * @hideconstructor
  */
 export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal.JournalEntryPageProseMirrorSheet {
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   static VIEW_PARTS = {
     content: {
       template: "systems/pf1/templates/journals/text-view.hbs",

@@ -816,6 +816,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   /**
    * DataModel specific roll data
    *
+   * @abstract
    * @param {object} result - Roll data
    */
   getRollData(result) {}

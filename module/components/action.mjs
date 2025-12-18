@@ -1261,8 +1261,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * @param {object} [options]
    * @internal
+   * @param {object} [options]
    * @returns {object}
    */
   getRollData(options) {

@@ -19,6 +19,8 @@ export class PerformanceConfigModel extends foundry.abstract.DataModel {
 
 /**
  * An application that lets the user configure performance-related settings.
+ *
+ * @hideconstructor
  */
 export class PerformanceConfig extends AbstractSettingsApplication {
   /** @hidden */

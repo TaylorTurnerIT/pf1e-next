@@ -954,7 +954,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * Used by {@link _onSubmit}
    *
-   * @internal
+   * @private
    * @param {string} targetId
    * @param {object} data
    */
@@ -974,6 +974,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Used by {@link addTargetData}
    *
+   * @hidden
    * @internal
    * @param {*} dest
    * @param {*} source
@@ -988,6 +989,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Refresh All Targets
    *
+   * @hidden
    * @internal
    */
   _refreshTargets() {
@@ -999,6 +1001,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Update target data based on form data and recalculate values.
    *
+   * @hidden
    * @internal
    * @param {string} targetId
    */

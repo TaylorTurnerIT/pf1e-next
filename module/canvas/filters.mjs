@@ -1,3 +1,7 @@
+/**
+ * @internal
+ * @hideconstructor
+ */
 export class MaskOutlineFilter extends foundry.canvas.rendering.filters.OutlineOverlayFilter {
   /** @inheritdoc */
   static defaultUniforms = {

@@ -8,7 +8,7 @@ const decimalPlaces = (n) => {
 /**
  * Override and extend the core ItemSheet implementation to handle game system specific item types
  *
- * @type {ItemSheet}
+ * @hideconstructor
  */
 export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   static _warnedAppV1 = true; // TODO: We know
@@ -83,6 +83,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   /**
    * Copy of AppV2 function
    *
+   * @hidden
+   * @internal
    * @todo Remove with AppV2 conversion
    */
   static *inheritanceChain() {
@@ -1716,6 +1718,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * Non-action button clicks
    *
    * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
    * @returns {boolean} - True if this click was handled, false otherwise
@@ -1912,6 +1915,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * Pointer Enter event handler delegate
    *
    * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -1931,6 +1935,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * Pointer Leave event handler delegate
    *
    * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {

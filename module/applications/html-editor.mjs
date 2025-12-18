@@ -4,6 +4,7 @@
  * Generic HTML text editor.
  *
  * @group Applications
+ * @hideconstructor
  */
 export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
   #resolvers = Promise.withResolvers();

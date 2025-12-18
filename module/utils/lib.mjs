@@ -1227,6 +1227,7 @@ export function deepClone(original, { strict = false, source = false } = {}) {
 /**
  * Faster deepClone() without destructuring.
  *
+ * @hidden
  * @internal
  * @param {*} original - Original data
  * @param {boolean} strict - Strict mode

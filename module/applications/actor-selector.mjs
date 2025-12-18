@@ -6,6 +6,8 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
  * A specialized form application for selecting an Actor from a list of available choices
  *
  * Used for example with gift item.
+ *
+ * @hideconstructor
  */
 export class ActorSelector extends AbstractDocumentSelector {
   /** @hidden */
@@ -21,7 +23,10 @@ export class ActorSelector extends AbstractDocumentSelector {
 
   /* -------------------------------------------- */
 
-  /** @hidden */
+  /**
+   * @param options
+   * @hidden
+   */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
     options.ownership ||= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;

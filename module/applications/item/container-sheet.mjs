@@ -1,5 +1,8 @@
 import { ItemSheetPF } from "./item-sheet.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ItemSheetPF_Container extends ItemSheetPF {
   #searchFilter;
 

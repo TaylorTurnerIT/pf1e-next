@@ -3,6 +3,8 @@ import { RollPF } from "./roll.mjs";
 /**
  * A specialized Roll class which is used to evaluate damage rolls.
  * Provides additional utility getters for data relevant to damage rolls (e.g. damage type).
+ *
+ * @hideconstructor
  */
 export class DamageRoll extends RollPF {
   /**

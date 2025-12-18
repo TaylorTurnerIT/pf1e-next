@@ -4,6 +4,8 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * An application offering the user an interface to use the point-buy rules
  * described in the Pathfinder CRB to determine their characters ability
  * scores.
+ *
+ * @hideconstructor
  */
 export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**

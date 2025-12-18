@@ -4,6 +4,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * A specialized app used to select material types.
+ *
+ * @hideconstructor
  */
 export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /** @hidden */

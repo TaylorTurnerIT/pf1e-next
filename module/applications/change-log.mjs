@@ -7,6 +7,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  *
  * Separate class to allow experimenting with different solutions.
  *
+ * @hidden
  * @experimental
  */
 class MDFetch {
@@ -166,6 +167,8 @@ class MDFetch {
 
 /**
  * Changelog Dialog
+ *
+ * @hideconstructor
  */
 export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   static SOURCE = "systems/pf1/CHANGELOG.md";

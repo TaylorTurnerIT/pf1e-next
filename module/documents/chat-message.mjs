@@ -2,6 +2,8 @@
  * Chat Message document extension
  *
  * Extends `CONFIG.ChatMessage.documentClass`
+ *
+ * @hideconstructor
  */
 export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
   /**
@@ -196,6 +198,7 @@ export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
 
   /**
    * @override
+   * @hidden
    * @param {boolean} source - Return source data
    * @param {boolean} clean - Clean the source data of excess data
    * @returns {object} - Raw data

@@ -115,6 +115,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Copy of AppV2 function
    *
    * @hidden
+   * @internal
    * @todo Remove with AppV2 conversion
    */
   static *inheritanceChain() {
@@ -1246,6 +1247,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Non-action button clicks
    *
    * @protected
+   * @hidden
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
    * @returns {boolean} - True if the click was handled, false otherwise
@@ -1506,6 +1508,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Pointer Enter event handler delegate
    *
    * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -1522,6 +1525,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * Pointer Leave event handler delegate
    *
    * @internal
+   * @hidden
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {

@@ -12,6 +12,10 @@ export class ActorHauntPF extends ActorPF {
     this.system.attributes.hp.max = this.system.attributes.hp.base;
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {
     const cache = this._rollData?.deref();

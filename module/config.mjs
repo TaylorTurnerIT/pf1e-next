@@ -1068,7 +1068,6 @@ export const itemEnhancementMods = /** @type {const} */ ({
 /**
  * Material equivalency of enhancement bonuses
  *
- * @internal
  * @experimental
  *
  * @todo

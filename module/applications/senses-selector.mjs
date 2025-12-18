@@ -3,7 +3,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * An application that allows a user to configure an actors senses.
  *
- * @param {ActorPF} actor     The Actor instance for which to configure senses
+ * @hideconstructor
  */
 export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
@@ -38,6 +38,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /**
    * Returns which keys to convert in distance or weight
    *
+   * @internal
    * @todo Make this a set, senses don't do different types of units
    */
   static get convertKeys() {

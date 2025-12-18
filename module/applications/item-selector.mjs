@@ -6,6 +6,8 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
  * A specialized form application for selecting an Item from a list of available choices
  *
  * Used for example with ammo selector.
+ *
+ * @hideconstructor
  */
 export class ItemSelector extends AbstractDocumentSelector {
   /** @hidden */

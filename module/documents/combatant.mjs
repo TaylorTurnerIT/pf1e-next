@@ -1,5 +1,7 @@
 /**
  * Combatant extension.
+ *
+ * @hideconstructor
  */
 export class CombatantPF extends Combatant {
   /**
@@ -7,10 +9,12 @@ export class CombatantPF extends Combatant {
    *
    * Required to deal with 0 values disappearing with core implementation
    *
+   * @category Foundry API
    * @override
+   * @hidden
    * @returns {*} Resource value.
    *
-   * Synchronized with Foundry 12.331
+   * Synchronized with Foundry 13.351
    */
   updateResource() {
     if (!this.actor || !this.combat) return (this.resource = null);
@@ -20,12 +24,13 @@ export class CombatantPF extends Combatant {
   /**
    * Duplicate combatant with added data.
    *
+   * @internal
    * @param {object} data - Override data
    * @param {object} context - Creation context
    * @returns {Promise<Combatant>} - Created combatant
    */
   duplicateWithData(data = {}, context = {}) {
-    console.debug("Duplicating combatant:", this);
+    console.debug("PF1 | Duplicating combatant:", this);
     context.parent ??= this.combat;
     return this.constructor.create(foundry.utils.mergeObject(this.toObject(), data), context);
   }
@@ -33,6 +38,8 @@ export class CombatantPF extends Combatant {
   /**
    * Get unevaluated initiative roll instance.
    *
+   * @category Foundry API
+   * @hidden
    * @override
    * @param {string} [formula] Initiative formula override
    * @param {string} [d20=null] D20 override. Non-standard option.
@@ -61,7 +68,9 @@ export class CombatantPF extends Combatant {
    *
    * See Combat._getInitiativeFormula for more detail.
    *
+   * @category Foundry API
    * @override
+   * @hidden
    * @todo Build proper formula
    * @param {string} [d20=pf1.dice.D20RollPF.standardRoll] Default check roll
    * @returns {string} Initiative formula

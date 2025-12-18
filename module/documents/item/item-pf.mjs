@@ -5,6 +5,8 @@ import { ActionUse } from "@actionUse/action-use.mjs";
 
 /**
  * Override and extend the basic :class:`Item` implementation
+ *
+ * @hideconstructor
  */
 export class ItemPF extends ItemBasePF {
   /**
@@ -670,6 +672,7 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
+   * @hidden
    */
   prepareDerivedData() {
     super.prepareDerivedData();
@@ -710,6 +713,7 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
+   * @hidden
    */
   prepareBaseData() {
     super.prepareBaseData();
@@ -912,6 +916,7 @@ export class ItemPF extends ItemBasePF {
 
   /**
    * @override
+   * @hidden
    * @param {object} data - Update data
    * @param {object} context - Context
    * @returns {Promise<Item>} - Updated item
@@ -1700,6 +1705,8 @@ export class ItemPF extends ItemBasePF {
   /* -------------------------------------------- */
 
   /**
+   * @hidden
+   * @override
    * @param {object} [options] - Additional options
    * @returns {object} An object with data to be used in rolls in relation to this item.
    */
@@ -2329,7 +2336,10 @@ export class ItemPF extends ItemBasePF {
     return this.parentItem?.rootItem ?? this;
   }
 
-  /** @inheritDoc */
+  /**
+   * @hidden
+   * @override
+   */
   async _buildEmbedHTML(config, options = {}) {
     const embed = await super._buildEmbedHTML(config, options);
     if (!embed) {
@@ -2338,7 +2348,10 @@ export class ItemPF extends ItemBasePF {
     return embed;
   }
 
-  /** @inheritDoc */
+  /**
+   * @override
+   * @hidden
+   */
   async _createInlineEmbed(content, config, options) {
     const { cite, caption, inline, label } = config ?? {};
 
@@ -2391,6 +2404,8 @@ export class ItemPF extends ItemBasePF {
   /**
    * Copy from {@link foundry.documents.JournalEntryPage#_embedTextPage}
    *
+   * @override
+   * @hidden
    * @param config
    * @param options
    * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
@@ -2416,7 +2431,10 @@ export class ItemPF extends ItemBasePF {
     return template.content;
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   */
   render(force, context) {
     super.render(force, context);
 

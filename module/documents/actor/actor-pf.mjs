@@ -12,6 +12,8 @@ import { Resource } from "@actor/components/resource.mjs";
 
 /**
  * Extend the base Actor class to implement additional game system logic.
+ *
+ * @hideconstructor
  */
 export class ActorPF extends ActorBasePF {
   /**
@@ -138,6 +140,7 @@ export class ActorPF extends ActorBasePF {
    * Augment the basic actor data with additional dynamic data.
    *
    * @override
+   * @hidden
    */
   prepareDerivedData() {
     super.prepareDerivedData();
@@ -2185,7 +2188,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * An array of all context note data for this actor.
    *
-   * @type {{notes: Array<pf1.components.ContextNote>, item: ItemPF}[]}
+   * @type {AllNotesEntry[]}
    */
   get allNotes() {
     return this.items
@@ -2484,6 +2487,7 @@ export class ActorPF extends ActorBasePF {
    * ```
    *
    * @override
+   * @hidden
    * @param {object} [options] - Additional options
    * @param {boolean} [options.refresh] - Refresh cache
    * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.

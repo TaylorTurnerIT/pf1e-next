@@ -191,4 +191,12 @@ declare module "./actor-pf.mjs" {
      */
     source?: string;
   };
+
+  /**
+   * @internal
+   */
+  type AllNotesEntry = {
+    notes: Array<pf1.components.ContextNote>;
+    item: ItemPF;
+  };
 }

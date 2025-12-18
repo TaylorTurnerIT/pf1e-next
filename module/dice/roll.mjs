@@ -1,3 +1,6 @@
+/**
+ * @hideconstructor
+ */
 export class RollPF extends Roll {
   static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll.hbs";
 

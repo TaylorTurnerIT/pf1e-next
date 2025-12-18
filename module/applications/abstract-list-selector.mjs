@@ -258,9 +258,9 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
   /**
    * Add a new entry to the list
    *
-   * @internal
-   * @param event
+   * @private
    * @this {AbstractListSelector}
+   * @param event
    * @returns {Promise<void>}
    */
   static async _onAddEntry(event) {
