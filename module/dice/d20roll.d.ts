@@ -130,7 +130,7 @@ interface D20RollChatOptions {
 }
 
 interface D20ActorRollOptions
-  extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "actions" | "action">,
+  extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
     Pick<D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "chatTemplateData" | "subject" | "speaker"> {
   /**
    * Data object the roll is evaluated against.
