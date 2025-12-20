@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Skill IDs with `.subSkills.` are deprecated, for example `crf.subSkills.alchemy` is `crf.alchemy` now instead.",
+  "type": "API",
+  "issue": ""
+}

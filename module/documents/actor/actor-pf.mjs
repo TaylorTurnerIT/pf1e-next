@@ -835,12 +835,26 @@ export class ActorPF extends ActorBasePF {
    *
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
-   * @param {{ skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
+   * @param {{skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
    * @returns {SkillInfo|null} - Skill information or null if the skill was not found
    */
   getSkillInfo(skillId, { rollData } = {}) {
     const skillIdParts = skillId.split(".");
-    if (skillIdParts.length > 2) skillIdParts.splice(1, 1);
+    // @deprecated Remove .subSkills middle part
+    if (skillIdParts.length > 2) {
+      const [removed] = skillIdParts.splice(1, 1);
+      if (removed === "subSkills" && skillIdParts.length === 2) {
+        foundry.utils.logCompatibilityWarning(
+          `Skill ID "${skillId}" is deprecated in favor of "${skillIdParts.join(".")}"`,
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+      } else {
+        throw new Error(`Invalid skill ID "${skillId}"`);
+      }
+    }
 
     const mainSkillId = skillIdParts.shift(),
       subSkillId = skillIdParts.pop(),
