@@ -105,7 +105,7 @@ export class CharacterModel extends BaseCharacterModel {
     // Custom formula experience track
     let totalXP = 0;
     if (config.custom.formula.length > 0) {
-      rollData ??= this.getRollData();
+      rollData ??= this.parent.getRollData();
       for (let a = 0; a < level; a++) {
         rollData.level = a + 1;
         const roll = RollPF.safeRollSync(config.custom.formula, rollData);

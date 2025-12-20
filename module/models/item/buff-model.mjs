@@ -261,7 +261,7 @@ export class BuffModel extends ActionItemModel {
     const { units, value: formula } = this.duration;
     if (!units) return null;
 
-    rollData ??= this.getRollData();
+    rollData ??= this.parent.getRollData();
 
     // Add total duration in seconds
     let seconds = 0;
@@ -269,7 +269,6 @@ export class BuffModel extends ActionItemModel {
       seconds = CONFIG.time.roundTime;
     } else {
       if (!formula) return null;
-      rollData ??= this.getRollData();
       // TODO: Make this roll somehow known
       const droll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { allowInteractive: interactive });
       const duration = droll.total;

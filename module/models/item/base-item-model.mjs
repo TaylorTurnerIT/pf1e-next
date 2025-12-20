@@ -987,7 +987,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       const formula = this.uses.rechargeFormula || "";
       // Default to maximizing value
       if (formula) {
-        rollData ??= this.getRollData();
+        rollData ??= this.parent.getRollData();
         const roll = await RollPF.safeRoll(formula, rollData, "recharge", undefined, { allowInteractive: false });
         value = roll.total;
 

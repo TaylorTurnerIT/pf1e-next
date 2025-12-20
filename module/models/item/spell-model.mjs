@@ -1144,7 +1144,7 @@ export class SpellModel extends ActionItemModel {
     if (this.atWill) return 0;
 
     if (this.usesSpellPoints) {
-      rollData ??= this.getRollData();
+      rollData ??= this.parent.getRollData();
       const formula = this.getDefaultChargeFormula();
       return RollPF.safeRollSync(formula, rollData).total;
     } else {
