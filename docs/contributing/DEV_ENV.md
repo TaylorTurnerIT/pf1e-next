@@ -120,7 +120,6 @@ The following extensions can smooth out development experience significantly.
 
 - EditorConfig for VS Code
 - `i18n Ally`
-
   Use the following settings or something similar:
 
   ```yaml
