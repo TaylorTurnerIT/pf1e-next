@@ -1,5 +1,11 @@
 {
   "compilerOptions": {
+    // For allowing modules to inherit types
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "composite": true,
+    "outDir": "./.tsvoid", // Unused but it makes TS happy
+    // Actual config
     "target": "esnext",
     "lib": ["dom", "esnext"],
     "allowJs": true,

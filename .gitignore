@@ -25,9 +25,8 @@ foundryconfig.json
 # Local configuration
 .env.local
 
-# Potential Foundry symlink and related TS config
+# Potential Foundry symlink
 foundry
-tsconfig.json
 
 # Potential other package managers
 bun.lock

@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Typedoc explodes if the following are enabled
+    "composite": false,
+    "declaration": false
+  }
+}

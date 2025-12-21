@@ -4,7 +4,7 @@ import { normalizePath } from "vite";
 import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import { copy } from "@guanghechen/rollup-plugin-copy";
-import tsconfigPaths from "vite-tsconfig-paths";
+import tsconfigPaths from "vite-tsconfig-paths"; // Resolves path aliases
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
 import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
@@ -75,7 +75,7 @@ const config = defineConfig(({ command, mode }) => {
     plugins: [
       tsconfigPaths({
         root: normalizePath(path.resolve(".")),
-        projects: ["jsconfig.json"],
+        projects: ["tsconfig.json"],
       }),
       forceMinifyEsm(),
       visualizer({
