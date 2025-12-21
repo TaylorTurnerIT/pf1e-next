@@ -11,11 +11,13 @@
     .categories {
       display: grid;
       grid-template-columns: 5fr 2em 1em 2em 2em 2em 2em 2em;
-      grid-auto-rows: min-content;
       gap: 3px 0.5em;
 
       .category {
-        display: contents;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-auto-rows: min-content;
+        grid-column: 1 / -1;
 
         h4 {
           grid-column: 1 / -1;

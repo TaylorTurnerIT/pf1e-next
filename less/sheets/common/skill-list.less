@@ -1,5 +1,20 @@
 .pf1.sheet {
   ul.skills-list {
+    --grid-name-width: auto;
+    --grid-roll-width: 24px;
+    --grid-rank-width: 3em;
+    --grid-cs-width: 4em;
+    --grid-acp-width: 4em;
+    --grid-rt-width: 4em;
+    --grid-ability-width: 4em;
+    --grid-edit-width: 40px;
+
+    display: grid;
+    grid-template-columns:
+      var(--grid-name-width) var(--grid-roll-width) var(--grid-rank-width)
+      var(--grid-cs-width) var(--grid-acp-width) var(--grid-rt-width)
+      var(--grid-edit-width);
+
     .scrollbar();
     overflow-x: hidden;
     list-style: none;
@@ -19,7 +34,10 @@
     li {
       &.skill {
         display: grid;
-        grid-template-columns: auto 24px 3em repeat(5, 4em) 40px;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        grid-column: 1 / -1;
+
         height: 2em;
 
         .itemBackground();
