@@ -2,18 +2,19 @@
   ul.skills-list {
     --grid-name-width: auto;
     --grid-roll-width: 24px;
-    --grid-rank-width: 3em;
+    --grid-mod-width: 3em;
+    --grid-rank-width: 4em;
     --grid-cs-width: 4em;
     --grid-acp-width: 4em;
     --grid-rt-width: 4em;
     --grid-ability-width: 4em;
-    --grid-edit-width: 40px;
+    --grid-controls-width: 40px;
 
     display: grid;
     grid-template-columns:
-      var(--grid-name-width) var(--grid-roll-width) var(--grid-rank-width)
-      var(--grid-cs-width) var(--grid-acp-width) var(--grid-rt-width)
-      var(--grid-edit-width);
+      var(--grid-name-width) var(--grid-roll-width) var(--grid-mod-width) var(--grid-rank-width)
+      var(--grid-cs-width) var(--grid-acp-width) var(--grid-rt-width) var(--grid-ability-width)
+      var(--grid-controls-width);
 
     .scrollbar();
     overflow-x: hidden;
