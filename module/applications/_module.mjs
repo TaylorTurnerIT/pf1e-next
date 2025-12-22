@@ -25,6 +25,8 @@ export { CurrencyTransfer } from "./currency-transfer.mjs";
 export { DamageTypeSelector } from "./damage-type-selector.mjs";
 export { DamageResistanceSelector } from "./damage-resistance-selector.mjs";
 export { EntrySelector } from "./entry-selector.mjs";
+export * from "./set-editor.mjs";
+export * from "./map-editor.mjs";
 export { ItemSelector } from "./item-selector.mjs";
 export { HelpBrowserPF } from "./help-browser.mjs";
 export { Widget_ItemPicker } from "./item-picker.mjs";

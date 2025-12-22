@@ -2070,12 +2070,13 @@ export class ItemPF extends ItemBasePF {
     flagName = String(flagName)
       .replaceAll(/[^\w_-]/g, "-")
       .replace(/^-+/, "_");
-    const flags = this.system.flags?.boolean ?? {};
 
-    if (Array.isArray(flags)) throw new Error(`${this.name} [${this.id}] requires migration.`);
+    const flagData = this.system.toObject().flags?.boolean ?? [];
+    const flags = new Set(flagData);
 
-    if (flags[flagName] === undefined) {
-      await this.update({ [`system.flags.boolean.${flagName}`]: true }, context);
+    if (!flags.has(flagName)) {
+      flags.add(flagName);
+      await this.update({ "system.flags.boolean": [...flags] }, context);
       return true;
     }
 
@@ -2090,10 +2091,12 @@ export class ItemPF extends ItemBasePF {
    * @returns {Promise<boolean>} Whether something was changed.
    */
   async removeItemBooleanFlag(flagName, context = {}) {
-    const flags = this.system.flags?.boolean ?? {};
+    const flagData = this.system.toOBject().flags?.boolean ?? [];
+    const flags = new Set(flagData);
 
-    if (flags[flagName] !== undefined) {
-      await this.update({ [`system.flags.boolean.-=${flagName}`]: null }, context);
+    if (flags.has(flagName)) {
+      flags.delete(flagName);
+      await this.update({ "system.flags.boolean": [...flags] }, context);
       return true;
     }
 
@@ -2105,8 +2108,8 @@ export class ItemPF extends ItemBasePF {
    * @returns {boolean} Whether the flag was found on this item.
    */
   hasItemBooleanFlag(flagName) {
-    const flags = this.system.flags?.boolean ?? {};
-    return flags[flagName] === true;
+    const flags = this.system.flags?.boolean ?? new Set();
+    return flags.has(flagName);
   }
 
   /**
@@ -2115,8 +2118,9 @@ export class ItemPF extends ItemBasePF {
    * @returns {string[]} - Flag keys
    */
   getItemBooleanFlags() {
-    const flags = this.system.flags?.boolean ?? {};
-    return Object.keys(flags);
+    const flags = new Set(this.system.toObject().flags?.boolean ?? []);
+
+    return [...flags];
   }
 
   /**

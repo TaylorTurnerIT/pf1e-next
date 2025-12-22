@@ -89,7 +89,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       // Advanced tab
       flags: new fields.SchemaField(
         {
-          boolean: new fields.ObjectField({ required: false }), // TODO: Make this a SetField
+          boolean: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
           dictionary: new fields.ObjectField({ required: false }), // TODO: Make this a TOF
         },
         { required: false }
@@ -327,12 +327,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     // Flags
     // @since ???
     if (source.flags) {
+      // Convert boolean flags to Set
       const bFlags = source.flags.boolean;
-      if (Array.isArray(bFlags)) {
-        source.flags.boolean = {};
-        for (const flag of bFlags) {
-          source.flags.boolean[flag] = true;
-        }
+      if (bFlags && !Array.isArray(bFlags)) {
+        source.flags.boolean = Object.keys(source.flags.boolean);
       }
 
       // Convert tuple into record
@@ -632,7 +630,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this.description.value ??= "";
     this.description.instructions ??= "";
     this.description.summary ??= "";
+
     this.flags ??= {};
+    this.flags.boolean ??= new Set();
+    this.flags.dictionary ??= {};
+
     this.links ??= {};
     this.links.children ??= [];
     this.links.supplements ??= [];

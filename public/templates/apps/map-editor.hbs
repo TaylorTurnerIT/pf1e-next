@@ -1,0 +1,43 @@
+<section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
+  <table>
+    <colgroup>
+      <col class="key">
+      <col class="value">
+      <col class="controls">
+    </colgroup>
+
+    <thead>
+      <tr>
+        {{#each fields}}
+        <th>{{localize this}}</th>
+        {{/each}}
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+    {{#each entries}}
+      <tr class="entry" data-index="{{@index}}">
+        <td>
+          <input type="text" value="{{@key}}" name="{{@index}}.key" required>
+        </td>
+        <td>
+          <input type="{{@root.type}}" value="{{this}}" name="{{@index}}.value">
+        </td>
+        <td class="entry-control">
+          {{#if @root.editable}}
+          <button type="button" data-action="deleteEntry" data-key="{{@key}}" class="entry-control icon-button delete-entry">
+            <i class="fa-solid fa-trash" inert></i>
+          </button>
+          {{/if}}
+        </td>
+      </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{#if editable}}
+  <div class="add-entry">
+    <a data-action="addEntry"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEntry"}}</a>
+  </div>
+  {{/if}}
+</section>

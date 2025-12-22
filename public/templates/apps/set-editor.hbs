@@ -1,0 +1,36 @@
+<section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
+  <table>
+    <colgroup>
+      <col class="key">
+      <col class="controls">
+    </colgroup>
+
+    <tbody>
+    <datalist id="options-{{@root.rootId}}">
+      {{#each @root.choices}}
+        <option value="{{this}}">{{this}}</option>
+      {{/each}}
+    </datalist>
+    {{#each entries}}
+      <tr class="entry" data-index="{{@index}}">
+        <td>
+          <input type="text" list="options-{{@root.rootId}}"
+            data-index="{{@index}}" value="{{this}}" name="{{@index}}">
+        </td>
+        <td class="entry-control">
+          {{#if @root.editable}}
+          <button type="button" data-action="deleteEntry" data-value="{{this}}" class="entry-control icon-button delete-entry">
+            <i class="fa-solid fa-trash" inert></i>
+          </button>
+          {{/if}}
+        </td>
+      </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{#if editable}}
+  <div class="add-entry">
+    <a data-action="addEntry"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEntry"}}</a>
+  </div>
+  {{/if}}
+</section>

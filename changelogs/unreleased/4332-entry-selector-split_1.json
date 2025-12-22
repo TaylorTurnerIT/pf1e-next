@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.EntrySelector` is deprecated in favor of `pf1.applications.SetEditor` and `pf1.applications.MapEditor`",
+  "type": "API",
+  "issue": "4332"
+}

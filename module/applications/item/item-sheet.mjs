@@ -196,6 +196,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Traits
     editTraits: this._onTraitSelector,
     editEntries: this._onEntrySelector,
+    editSet: this._onEditSet,
+    editMap: this._onEditMap,
     editResistances: this._onResistanceSelector,
     editSpeeds: this._onEditSpeeds,
     editMaterial: this._onMaterialSelector,
@@ -1227,7 +1229,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   _prepareItemFlags(context) {
     const flags = context.system.flags ?? {};
     context.flags ??= {};
-    context.flags.boolean = flags.boolean ?? {};
+    context.flags.boolean = flags.boolean ?? [];
     context.flags.dictionary = flags.dictionary ?? {};
   }
 
@@ -3313,7 +3315,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
-   * Open Enry Selector
+   * Open Entry Selector
    *
    * @private
    * @this {ItemSheetPF}
@@ -3322,8 +3324,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    */
   static _onEntrySelector(event, target) {
     event.preventDefault();
-
-    //if (!this.isEditable) return; // Learned at data can't be seen otherwise
 
     const options = {
       name: target.dataset.for,
@@ -3341,6 +3341,59 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     );
     app ??= new pf1.applications.EntrySelector({ ...options, document: this.item });
     app.render({ force: true, focus: true });
+  }
+
+  /**
+   * Open Set Editor
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditSet(event, target) {
+    const options = {
+      path: target.dataset.for,
+      title: target.dataset.title,
+      datalist: !["false", "no", "disabled"].includes(target.dataset.datalist),
+      document: this.item,
+    };
+
+    const result = await pf1.applications.SetEditor.wait(options);
+
+    // Check for no changes
+    const newSet = new Set(result);
+    newSet.delete(""); // Ensure new data doesn't include dupes
+    const oldSet = foundry.utils.getProperty(this.item, options.path);
+
+    // Update only if different
+    if (oldSet.difference(newSet).size !== 0 || newSet.difference(oldSet).size !== 0) {
+      this.item.update({ [options.path]: result });
+    }
+  }
+
+  /**
+   * Open Map Editor
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditMap(event, target) {
+    const options = {
+      path: target.dataset.for,
+      title: target.dataset.title,
+      fields: target.dataset.fields.split(";"),
+      type: target.dataset.type || "text",
+      document: this.item,
+    };
+
+    const result = await pf1.applications.MapEditor.wait(options);
+
+    delete result[""]; // Empty keys are bad
+
+    this.item.update({ [options.path]: { ...result } });
   }
 
   /**

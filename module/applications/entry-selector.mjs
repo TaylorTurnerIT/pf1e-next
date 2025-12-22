@@ -2,6 +2,8 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 
 /**
  * An application that allows the user to configure change flags on an item
+ *
+ * @deprecated
  */
 export class EntrySelector extends AbstractListSelector {
   /** @hidden */
@@ -31,6 +33,14 @@ export class EntrySelector extends AbstractListSelector {
    */
   constructor(options) {
     super(options);
+
+    foundry.utils.logCompatibilityWarning(
+      "pf1.applications.EntrySelector is deprecated in favor of pf1.applications.SetEditor and pf1.applications.MapEditor",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
 
     if (options.title) this.subtitle = game.i18n.localize(options.title);
 
@@ -234,7 +244,7 @@ export class EntrySelector extends AbstractListSelector {
       return "";
     } else {
       const obj = [];
-      for (let a = 0; a < this.dataCount; a++) {
+      for (let a = 0; a < this.fields.length; a++) {
         const dataType = this.dtypes[a];
         if (dataType === "Number") obj.push(0);
         else obj.push("");

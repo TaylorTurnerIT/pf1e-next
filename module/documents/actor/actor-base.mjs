@@ -418,8 +418,9 @@ export class ActorBasePF extends Actor {
 
       // Process boolean flags
       if (isActive) {
-        const flags = item.system.flags.boolean || {};
-        for (const flag of Object.keys(flags)) {
+        const flags = item.system.flags?.boolean ?? [];
+        for (const flag of flags) {
+          if (!flag) continue;
           bFlags[flag] ??= { sources: [] };
           bFlags[flag].sources.push(item);
         }

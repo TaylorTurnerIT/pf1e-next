@@ -22,13 +22,15 @@
     <div class="form-group">
       <div class="form-fields boolean-flags">
         <div class="data-selector">
-          <a class="entry-selector" data-action="editEntries" data-for="system.flags.boolean" data-flag="true" data-boolean="true" data-fields="PF1.Name" data-dtypes="String" data-title="PF1.FlagsBoolean"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+          <a class="entry-selector" data-action="editSet" data-field="PF1.Name"
+            data-for="system.flags.boolean" data-choices="system.flags.boolean"
+            data-title="PF1.FlagsBoolean"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           <label>{{localize "PF1.FlagsBoolean"}}</label>
         </div>
 
         <div class="tag-list flexrow">
           {{#each flags.boolean}}
-            <span class="tag">{{@key}}</span>
+            <span class="tag">{{this}}</span>
           {{/each}}
         </div>
       </div>
@@ -38,7 +40,8 @@
     <div class="form-group">
       <div class="form-fields dictionary-flags">
         <div class="data-selector">
-          <a class="entry-selector" data-action="editEntries" data-for="system.flags.dictionary" data-flag="true" data-fields="PF1.Name;PF1.Value" data-dtypes="String;String" data-title="PF1.FlagsDictionary"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+          <a class="entry-selector" data-action="editMap" data-for="system.flags.dictionary"
+            data-fields="PF1.Name;PF1.Value" data-title="PF1.FlagsDictionary"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           <label>{{localize "PF1.FlagsDictionary"}}</label>
         </div>
       </div>

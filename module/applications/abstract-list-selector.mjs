@@ -6,6 +6,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * Offers a dynamic list selector that allows the user to add new entries and delete existing entries
  *
  * @abstract
+ * @deprecated
  */
 export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApplicationMixin(DocumentSheetV2)) {
   /** @hidden */
@@ -226,17 +227,6 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
    */
   get dtypes() {
     return this.options.dtypes.split(";");
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Get the data entry length
-   *
-   * @type {number}
-   */
-  get dataCount() {
-    return this.fields.length;
   }
 
   /* -------------------------------------------- */
