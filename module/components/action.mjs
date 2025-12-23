@@ -525,11 +525,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.uses.perAttack ??= false;
     this.uses.self ??= {};
     this.uses.self.value ??= 0;
+
     this.ability ??= {};
+    this.ability.critRange ??= null;
     if (this.ability.critRange > 0) {
       // If crit range exists, crit mult Must be at least 2.
       this.ability.critMult ??= 2;
     }
+
     this.target ??= {};
     this.range ??= {};
     this.range.maxIncrements ??= 1;
@@ -571,6 +574,8 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     const item = this.item;
     if (!item?.system) return; // Item has not been prepared yet
+
+    this.held ||= item.system.held || "1h";
 
     // Default action type to other if undefined.
     // Optimally this would be in constructor only, but item action handling can cause that to be lost
@@ -630,7 +635,11 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (!Number.isFinite(this.ability?.damageMult)) {
       let canHold = item.isPhysical || item.isQuasiPhysical || false;
       if (!this.hasAttack) canHold = false;
-      if (!canHold) this.ability.damageMult = 1;
+      if (canHold) {
+        this.ability.damageMult ??= pf1.config.abilityDamageHeldMultipliers[this.held] ?? 1;
+      } else {
+        this.ability.damageMult = 1;
+      }
     }
   }
 
@@ -995,7 +1004,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    *
    * Returns null when crit is not possible.
    *
-   * @type {number|null}
+   * @type {number | null}
    */
   get critRange() {
     if (this.ability?.critRange <= 0) return null;

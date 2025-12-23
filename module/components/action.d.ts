@@ -74,8 +74,8 @@ declare module "./action.mjs" {
       attack: string;
       damage: string;
       max?: number;
-      damageMult?: number;
-      critRange?: number;
+      damageMult: number;
+      critRange: number | null;
       critMult?: number;
     };
     save: {
@@ -101,7 +101,12 @@ declare module "./action.mjs" {
         damageMult: number;
       };
     };
-    held: string;
+    /**
+     * Held option
+     *
+     * Check source value for if this is inherited from item or not.
+     */
+    held: keyof typeof pf1.config.weaponHoldTypes;
     nonlethal: boolean;
     splash: boolean;
     touch: boolean;

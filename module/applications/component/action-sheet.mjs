@@ -316,7 +316,7 @@ export class ItemActionSheet extends FormApplication {
         : null;
 
       // Ability damage multiplier from held
-      const held = context.action.held || context.item.system.held || "1h";
+      const held = context.action.held;
       context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
     }
 
