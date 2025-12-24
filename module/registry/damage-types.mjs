@@ -78,7 +78,7 @@ export class DamageTypes extends Registry {
     {
       _id: "untyped",
       name: "PF1.DamageTypes.untyped.Label",
-      icon: "ra ra-uncertainty",
+      icon: "pf-icon pf-uncertainty",
       resist: false,
       category: "misc",
     },
@@ -86,7 +86,7 @@ export class DamageTypes extends Registry {
       _id: "slashing",
       name: "PF1.DamageTypes.slashing.Label",
       abbr: "PF1.DamageTypes.slashing.Abbr",
-      icon: "ra ra-sword",
+      icon: "pf-icon pf-gladius",
       color: "yellow",
       category: "physical",
     },
@@ -94,7 +94,7 @@ export class DamageTypes extends Registry {
       _id: "piercing",
       name: "PF1.DamageTypes.piercing.Label",
       abbr: "PF1.DamageTypes.piercing.Abbr",
-      icon: "ra ra-spear-head",
+      icon: "pf-icon pf-spear-head",
       color: "blue",
       category: "physical",
     },
@@ -102,7 +102,7 @@ export class DamageTypes extends Registry {
       _id: "bludgeoning",
       name: "PF1.DamageTypes.bludgeoning.Label",
       abbr: "PF1.DamageTypes.bludgeoning.Abbr",
-      icon: "ra ra-large-hammer",
+      icon: "pf-icon pf-gavel",
       color: "red",
       category: "physical",
     },
@@ -110,7 +110,7 @@ export class DamageTypes extends Registry {
       _id: "fire",
       name: "PF1.DamageTypes.fire.Label",
       abbr: "PF1.DamageTypes.fire.Abbr",
-      icon: "ra ra-fire",
+      icon: "pf-icon pf-small-fire",
       color: "orange",
       category: "energy",
       diceSoNice: {
@@ -122,7 +122,7 @@ export class DamageTypes extends Registry {
       _id: "cold",
       name: "PF1.DamageTypes.cold.Label",
       abbr: "PF1.DamageTypes.cold.Abbr",
-      icon: "ra ra-frost-emblem",
+      icon: "pf-icon pf-frozen-orb",
       color: "aqua",
       category: "energy",
       diceSoNice: {
@@ -134,7 +134,7 @@ export class DamageTypes extends Registry {
       _id: "electric",
       name: "PF1.DamageTypes.electricity.Label",
       abbr: "PF1.DamageTypes.electricity.Abbr",
-      icon: "ra ra-lightning-bolt",
+      icon: "pf-icon pf-electric",
       color: "yellow",
       category: "energy",
       diceSoNice: {
@@ -145,7 +145,7 @@ export class DamageTypes extends Registry {
     {
       _id: "acid",
       name: "PF1.DamageTypes.acid.Label",
-      icon: "ra ra-acid",
+      icon: "pf-icon pf-acid",
       color: "lime",
       category: "energy",
       diceSoNice: {
@@ -156,7 +156,7 @@ export class DamageTypes extends Registry {
     {
       _id: "sonic",
       name: "PF1.DamageTypes.sonic.Label",
-      icon: "ra ra-horn-call",
+      icon: "pf-icon pf-bugle-call",
       color: "#00aedb",
       category: "energy",
       diceSoNice: {
@@ -167,7 +167,7 @@ export class DamageTypes extends Registry {
     {
       _id: "force",
       name: "PF1.DamageTypes.force.Label",
-      icon: "ra ra-doubled",
+      icon: "pf-icon pf-doubled",
       color: "#a200ff",
       category: "misc",
       diceSoNice: {
@@ -178,7 +178,7 @@ export class DamageTypes extends Registry {
     {
       _id: "negative",
       name: "PF1.DamageTypes.negative.Label",
-      icon: "ra ra-skull",
+      icon: "pf-icon pf-death-skull",
       color: "#765898",
       category: "misc",
       diceSoNice: {
@@ -189,7 +189,7 @@ export class DamageTypes extends Registry {
     {
       _id: "positive",
       name: "PF1.DamageTypes.positive.Label",
-      icon: "ra ra-sunbeams",
+      icon: "pf-icon pf-sunbeams",
       color: "#f8ed62",
       category: "misc",
       diceSoNice: {
@@ -200,19 +200,19 @@ export class DamageTypes extends Registry {
     {
       _id: "precision",
       name: "PF1.Precision",
-      icon: "ra ra-archery-target",
+      icon: "pf-icon pf-archery-target",
       isModifier: true,
     },
     {
       _id: "nonlethal",
       name: "PF1.Nonlethal",
-      icon: "ra ra-hand",
+      icon: "pf-icon pf-hand",
       isModifier: true,
     },
     {
       _id: "areaOfEffect",
       name: "PF1.DamageTypes.areaOfEffect.Label",
-      icon: "ra ra-bomb-explosion",
+      icon: "pf-icon pf-gooey-impact",
       isModifier: true,
     },
   ]);

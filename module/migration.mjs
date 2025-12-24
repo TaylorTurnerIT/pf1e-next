@@ -2400,6 +2400,74 @@ export function migrateMessageData(cmData) {
     }
   }
 
+  // Migrate icons
+  if (cmData.content?.length && (cmData.content.includes("ra-") || cmData.content.includes("icon-pf-"))) {
+    const content = updateData.content ?? cmData.content;
+    const html = document.createElement("div");
+    html.innerHTML = content;
+    let updated = false;
+
+    const raIconMap = {
+      "archery-target": "archery-target",
+      hand: "hand",
+      uncertainty: "uncertainty",
+      "bomb-explosion": "gooey-impact",
+      sword: "gladius",
+      "spear-head": "spear-head",
+      "large-hammer": "gavel",
+      fire: "small-fire",
+      "frost-emblem": "frozen-orb",
+      "lightning-bolt": "electric",
+      acid: "acid",
+      "horn-call": "bugle-call",
+      doubled: "doubled",
+      skull: "death-skull",
+      sunbeams: "sunbeams",
+    };
+    for (const [oldIcon, newIcon] of Object.entries(raIconMap)) {
+      for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
+        iconElement.classList.remove(`icon-pf`, `ra-${oldIcon}`, `ra`);
+        iconElement.classList.add(`pf-${newIcon}`, `pf-icon`);
+        updated = true;
+      }
+    }
+
+    const pfIconMap = {
+      gladius: "gladius",
+      "all-for-one": "all-for-one",
+      "punch-blast": "punch-blast",
+      "icon-range": "arrow-drunk",
+      "icon-gears": "gears",
+      "icon-inventory-slot": "inventory-slot",
+      "icon-coins": "coins",
+      "icon-weight": "weight",
+      "icon-magnifying-glass": "magnifying-glass",
+      "icon-wheelbarrow": "wheelbarrow",
+      "icon-battle-gear": "battle-gear",
+      "icon-battery-pack": "battery-pack",
+      "icon-magic-palm": "magic-palm",
+      "icon-hand": "hand",
+      "icon-hourglass": "hourglass",
+      "icon-upgrade": "upgrade",
+      "icon-expense": "expense",
+      "icon-spell-book": "spell-book",
+      "icon-brain": "brain",
+      "icon-heart-plus": "heart-plus",
+      "icon-divert": "divert",
+    };
+    for (const [oldIcon, newIcon] of Object.entries(pfIconMap)) {
+      for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
+        iconElement.classList.remove(`icon-pf`, `${oldIcon}`);
+        iconElement.classList.add(`pf-${newIcon}`, `pf-icon`);
+        updated = true;
+      }
+    }
+
+    if (updated) {
+      updateData.content = html.innerHTML;
+    }
+  }
+
   return updateData;
 }
 

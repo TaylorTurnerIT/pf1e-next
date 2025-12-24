@@ -8,9 +8,13 @@ People and credits are listed in no particular order.
 
 #### Lorc's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
+- [All for one](https://game-icons.net/1x1/lorc/all-for-one.html)
+- [Archery Target](https://game-icons.net/1x1/lorc/archery-target.html)
+- [Arrow Dunk](https://game-icons.net/1x1/lorc/arrow-dunk.html)
 - [Battle Gear](https://game-icons.net/1x1/lorc/battle-gear.html)
 - [Bleed](https://game-icons.net/1x1/lorc/bleeding-wound.html)
 - [Brain](https://game-icons.net/1x1/lorc/brain.html)
+- [Bugle Call](https://game-icons.net/1x1/lorc/bugle-call.html)
 - [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
 - [Cowering](https://game-icons.net/1x1/lorc/screaming.html)
 - [Dazzled](https://game-icons.net/1x1/lorc/laser-sparks.html)
@@ -18,7 +22,10 @@ People and credits are listed in no particular order.
 - [Dying](https://game-icons.net/1x1/lorc/pummeled.html)
 - [Exhausted](https://game-icons.net/1x1/lorc/oppression.html)
 - [Flat-Footed](https://game-icons.net/1x1/lorc/footprint.html)
+- [Frozen Orb](https://game-icons.net/1x1/lorc/frozen-orb.html)
+- [Gavel](https://game-icons.net/1x1/lorc/gavel.html)
 - [Gears](https://game-icons.net/1x1/lorc/gears.html)
+- [Gooey Impact](https://game-icons.net/1x1/lorc/gooey-impact.html)
 - [Hand](https://game-icons.net/1x1/lorc/hand.html)
 - [Hazard Sign](https://game-icons.net/1x1/lorc/hazard-sign.html)
 - [Heart Inside](https://game-icons.net/1x1/lorc/heart-inside.html)
@@ -34,9 +41,14 @@ People and credits are listed in no particular order.
 - [Quill and Ink](https://game-icons.net/1x1/lorc/quill-ink.html)
 - [Range](https://game-icons.net/1x1/lorc/arrow-dunk.html)
 - [Shaken](https://game-icons.net/1x1/lorc/suspicious.html)
+- [Small Fire](https://game-icons.net/1x1/lorc/small-fire.html)
 - [Staggered](https://game-icons.net/1x1/lorc/two-shadows.html)
 - [Steal](https://game-icons.net/1x1/lorc/snatch.html)
 - [Sunder](https://game-icons.net/1x1/lorc/shattered-sword.html)
+- [Sunbeams](https://game-icons.net/1x1/lorc/sunbeams.html)
+- [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
+- [Hourglass](https://game-icons.net/1x1/lorc/empty-hourglass.html)
+- [Range](https://game-icons.net/1x1/lorc/arrow-dunk.html)
 
 #### Caro Asercion's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
@@ -68,8 +80,12 @@ People and credits are listed in no particular order.
 
 #### sbed's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
+- [Acid](https://game-icons.net/1x1/sbed/acid.html)
 - [Battery Pack](https://game-icons.net/1x1/sbed/battery-pack.html)
 - [Reposition](https://game-icons.net/1x1/sbed/expander.html)
+- [Death Skull](https://game-icons.net/1x1/sbed/death-skull.html)
+- [Doubled](https://game-icons.net/1x1/sbed/doubled.html)
+- [Electric](https://game-icons.net/1x1/sbed/electric.html)
 
 #### Skoll's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 

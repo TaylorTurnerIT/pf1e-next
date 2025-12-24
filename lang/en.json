@@ -3772,7 +3772,7 @@
         },
         "ItemsDetails": {
           "Title": "Item details and options",
-          "Content": "You can hover over each of the icons in the group header (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-magnifying-glass'></i>, ...) to find more information about what they mean."
+          "Content": "You can hover over each of the icons in the group header (<i class='pf-icon text-icon pf-inventory-slot'></i>, <i class='pf-icon text-icon pf-gears'></i>, <i class='pf-icon text-icon pf-weight'></i>, <i class='pf-icon text-icon pf-magnifying-glass'></i>, ...) to find more information about what they mean."
         },
         "FeaturesTab": {
           "Title": "Feats & Class Abilities tab",

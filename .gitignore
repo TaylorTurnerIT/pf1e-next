@@ -30,3 +30,5 @@ foundry
 
 # Potential other package managers
 bun.lock
+public/fonts/pf-icons.woff2
+less/icon-font.less

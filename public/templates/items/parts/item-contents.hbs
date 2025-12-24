@@ -7,16 +7,16 @@
           <h3>{{label}}</h3>
         </div>
 
-        {{#if interface.actions}}<div class="item-detail item-actions"><i class="icon-pf icon-gears" data-tooltip="PF1.ActionPlural"></i></div>{{/if}}
+        {{#if interface.actions}}<div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.ActionPlural"></i></div>{{/if}}
 
         {{#if interface.value}}
-        <div class="item-detail item-value"><i class="icon-pf icon-coins" data-tooltip="PF1.Value"></i></div>
+        <div class="item-detail item-value"><i class="pf-icon pf-coins" data-tooltip="PF1.Value"></i></div>
         {{/if}}
-        <div class="item-detail item-weight"><i class="icon-pf icon-weight" src="systems/pf1/icons/actions/weight.svg" data-tooltip="PF1.Weight"></i></div>
+        <div class="item-detail item-weight"><i class="pf-icon pf-weight" src="systems/pf1/icons/actions/weight.svg" data-tooltip="PF1.Weight"></i></div>
         {{#if @root.isGM}}
-        <div class="item-detail item-identified"><i class="icon-pf icon-magnifying-glass" data-tooltip="PF1.Identified"></i></div>
+        <div class="item-detail item-identified"><i class="pf-icon pf-magnifying-glass" data-tooltip="PF1.Identified"></i></div>
         {{/if}}
-        <div class="item-detail item-uses"><i class="icon-pf icon-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
+        <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
 
         {{#if @root.owner}}
         <div class="item-controls">
