@@ -76,6 +76,11 @@ type FeatTypes = keyof typeof pf1.config.featTypes;
 type AbilityTypes = keyof typeof pf1.config.abilityTypes;
 
 /**
+ * Weapon types
+ */
+type WeaponTypes = keyof typeof pf1.config.weaponTypes;
+
+/**
  * Ammunition types
  */
 type AmmoTypes = keyof typeof pf1.config.ammoTypes;

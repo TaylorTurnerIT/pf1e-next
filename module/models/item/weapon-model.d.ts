@@ -11,6 +11,7 @@ declare module "./weapon-model.mjs" {
     held?: keyof typeof pf1.config.abilityDamageHeldMultipliers;
     hands?: number;
     baseTypes?: Set<string>;
+    subType?: WeaponTypes;
     weaponGroups?: Set<string>;
     properties?: Record<string, boolean>;
 

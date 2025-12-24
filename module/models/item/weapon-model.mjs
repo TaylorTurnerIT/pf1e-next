@@ -177,6 +177,9 @@ export class WeaponModel extends PhysicalItemModel {
    * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
    */
   getWeightMultiplier() {
+    // Siege weapons follow their own rules
+    if (this.subType === "siege") return 1;
+
     // Use same as armor, even though Paizo has only stats for halving for small and nothing else.
     if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
       return this._getArmorWeightMultiplier();
@@ -201,6 +204,9 @@ export class WeaponModel extends PhysicalItemModel {
    * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
    */
   getCostMultiplier() {
+    // Siege weapons follow their own rules
+    if (this.subType === "siege") return 1;
+
     // Same deal as with weight, Paizo never gave rules for this
     if (game.settings.get("pf1", "armorMultiplierToWeapons")) {
       return this._getArmorCostMultiplier();
@@ -213,6 +219,13 @@ export class WeaponModel extends PhysicalItemModel {
     const mult = pf1.config.weaponCost[size];
 
     return mult ?? 1;
+  }
+
+  /** @inheritDoc */
+  _sizeAdjustedHealth() {
+    // Siege weapons follow their own rules
+    if (this.subType === "siege") return this.hp.base;
+    return super._sizeAdjustedHealth();
   }
 
   // SYSTEM FUNCTION OVERRIDES

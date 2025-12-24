@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Siege weapons no longer automatically adjust their health, weight nor cost based on size to accommodate their special handling.",
+  "type": "Changelog",
+  "issue": "4492"
+}
