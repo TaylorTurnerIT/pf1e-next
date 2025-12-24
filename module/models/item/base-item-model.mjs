@@ -17,6 +17,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     label: null,
     isPhysical: false,
     classAssociation: false,
+    supplementLevel: false,
   });
 
   /**
@@ -199,6 +200,16 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     const itemData = this.parent.toObject();
     for (const path of keepPaths) {
       pf1.utils.internal.keepUpdateArray(itemData, changed, path);
+    }
+
+    // Ensure class associations remain in level order
+    /** @type {Array<pf1.models.components.LinkModel | undefined>} */
+    const supplements = changed.system.links?.supplements;
+    if (supplements?.length) {
+      for (const link of supplements) link.level;
+      supplements.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+
+      changed.system.links.supplements = supplements;
     }
 
     await this._chargePreUpdate(changed, context);

@@ -1171,6 +1171,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Add children link type
+    const item = this.item;
     context.links.list.push(
       {
         id: "children",
@@ -1191,7 +1192,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             label: game.i18n.localize("PF1.AsChild"),
           },
           */
-          ...(context.isClass && {
+          ...(item.system.constructor.metadata?.supplementLevel && {
             level: {
               type: "Number",
               label: game.i18n.localize("PF1.Level"),
@@ -1205,8 +1206,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     );
 
     // Post process data
-    const item = this.item,
-      actor = item.actor;
+    const actor = item.actor;
     for (const links of context.links.list) {
       const linkList = item.system.links?.[links.id] || [];
       for (const [index, item_] of linkList.entries()) {

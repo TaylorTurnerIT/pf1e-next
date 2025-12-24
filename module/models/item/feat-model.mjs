@@ -11,6 +11,7 @@ export class FeatModel extends ActionItemModel {
     type: "feat",
     label: "CONFIG.Item.typeLabels.feat",
     classAssociation: true,
+    supplementLevel: true,
   });
 
   /**
@@ -161,5 +162,35 @@ export class FeatModel extends ActionItemModel {
   /** @inheritDoc */
   get isActive() {
     return this.disabled !== true;
+  }
+
+  // OUTER DATA OPERATION HANDLERS
+
+  /**
+   * Add or remove class associations on level change.
+   *
+   * Called from ItemBasePF._onXOperation functions
+   *
+   * @hidden
+   * @internal
+   * @param {number} curLevel Current level, before the change.
+   * @param {number} newLevel New level, after the change.
+   * @param {object} [options] - Additional options
+   * @param {"delete"|"update"|"create"} [options.event] - Relevant event
+   */
+  async _onLevelChange(curLevel = 0, newLevel = 0, { event } = {}) {
+    const actor = this.parent.actor;
+    if (!actor) return;
+
+    if (curLevel === newLevel) return;
+
+    // Add items associated to this class
+    if (newLevel > curLevel) {
+      await pf1.models.item.utils.level.addItems(this, actor, curLevel, newLevel, { associatedClass: this.class });
+    }
+    // Remove items associated to this class
+    else if (newLevel < curLevel) {
+      await pf1.models.item.utils.level.removeItems(this, actor, newLevel, { event });
+    }
   }
 }

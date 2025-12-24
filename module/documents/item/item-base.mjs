@@ -145,7 +145,7 @@ export class ItemBasePF extends Item {
    *
    * @override
    * @hidden
-   * @param {Document[]} documents - Documents
+   * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
@@ -212,6 +212,21 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
           break;
+        default: {
+          if (!item.system.constructor.metadata?.supplementLevel) break;
+          // We don't care about item without class associations
+          if (!item.system.class) break;
+          // We don't care about items without supplements with levels
+          if (!item.system.links?.supplements?.some((s) => s.level)) break;
+          /** @type {number} */
+          const level = actor?.classes[item.system.class]?.unlevel ?? 0;
+
+          if (level > 0) {
+            const p = item.system._onLevelChange?.(0, level, { event: "create" });
+            promises.push(p);
+          }
+          break;
+        }
       }
     }
 
@@ -244,7 +259,7 @@ export class ItemBasePF extends Item {
    *
    * @override
    * @hidden
-   * @param {Document[]} documents - Documents
+   * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
@@ -254,7 +269,7 @@ export class ItemBasePF extends Item {
     if (!user.isSelf) return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
-    /** @type {Actor} */
+    /** @type {pf1.documents.actor.ActorPF} */
     const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
@@ -272,7 +287,23 @@ export class ItemBasePF extends Item {
           if (newLevel !== oldLevel) {
             const p = item.system._onLevelChange(oldLevel, newLevel, { event: "update" });
             promises.push(p);
+
+            // We also update all the supplements with levels associated to the class
+            const supplements = actor.items.filter((actorItem) => {
+              if (!actorItem.system.constructor.metadata?.supplementLevel) return false;
+              // class is already handled
+              if (actorItem.type === "class") return false;
+              if (actorItem.system.class !== item.system.tag) return false;
+              if (!actorItem.system.links?.supplements?.some((s) => s.level)) return false;
+              return true;
+            });
+
+            for (const supplement of supplements) {
+              const p = supplement.system._onLevelChange?.(oldLevel, newLevel, { event: "update" });
+              promises.push(p);
+            }
           }
+
           break;
         }
         case "buff": {
@@ -287,6 +318,10 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
           break;
+        default:
+          // TODO (#2875): handle a way for supplements to be added or removed if
+          // the parent link changes the level at which they are granted
+          break;
       }
     }
 
@@ -300,8 +335,8 @@ export class ItemBasePF extends Item {
    *
    * @hidden
    * @override
-   * @param {Document[]} documents - Documents
-   * @param {object} operation  - Operations and context data
+   * @param {pf1.documents.item.ItemPF[]} documents - Documents
+   * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
   static async _onDeleteOperation(documents, operation, user) {
@@ -356,6 +391,22 @@ export class ItemBasePF extends Item {
             promises.push(p);
           }
           break;
+        default: {
+          if (!item.system.constructor.metadata?.supplementLevel) break;
+          // We don't care about item without class associations
+          if (!item.system.class) break;
+          // We don't care about items without supplements with levels
+          if (!item.system.links?.supplements?.some((s) => s.level)) break;
+          /** @type {number} */
+          const prevLevel = actor?.classes[item.system.class]?.unlevel ?? 0;
+
+          if (prevLevel > 0) {
+            const p = item.system._onLevelChange?.(prevLevel, 0, { event: "delete" });
+            promises.push(p);
+          }
+
+          break;
+        }
       }
     }
 

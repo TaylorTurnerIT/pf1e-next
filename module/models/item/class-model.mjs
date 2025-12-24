@@ -12,6 +12,7 @@ export class ClassModel extends BaseItemModel {
     ...super.metadata,
     type: "class",
     label: "CONFIG.Item.typeLabels.class",
+    supplementLevel: true,
   });
 
   /**
@@ -116,15 +117,6 @@ export class ClassModel extends BaseItemModel {
       context.pf1.item ??= {};
       context.pf1.item[this.parent.id] ??= {};
       context.pf1.item[this.parent.id].oldLevel = this.level;
-    }
-
-    // Ensure class associations remain in level order
-    const classLinks = changed.system.links?.supplements;
-    if (classLinks?.length) {
-      for (const link of classLinks) link.level ||= 1;
-      classLinks.sort((a, b) => a.level - b.level);
-
-      changed.system.links.supplements = classLinks;
     }
   }
 
