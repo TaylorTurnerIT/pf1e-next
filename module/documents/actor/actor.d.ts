@@ -1,5 +1,7 @@
-interface RechargeActorItemsOptions
-  extends Exclude<Partial<NonNullable<Parameters<pf1.documents.item.ItemPF["recharge"]>[0]>>, "commit"> {
+interface RechargeActorItemsOptions extends Exclude<
+  Partial<NonNullable<Parameters<pf1.documents.item.ItemPF["recharge"]>[0]>>,
+  "commit"
+> {
   /**
    * If false, return update data object instead of directly updating the actor.
    *
@@ -253,8 +255,13 @@ interface TargetedApplyDamageOptions {
   dualHeal?: boolean;
 }
 
-interface ApplyDamageOptions
-  extends Omit<TargetedApplyDamageOptions, "targets", "reduction", "reductionDefault", "forceDialog"> {
+interface ApplyDamageOptions extends Omit<
+  TargetedApplyDamageOptions,
+  "targets",
+  "reduction",
+  "reductionDefault",
+  "forceDialog"
+> {
   /**
    * Ratio
    *
