@@ -278,9 +278,12 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         },
         { ...optional }
       ),
-      targets: new fields.SchemaField({
-        enabled: new fields.BooleanField({ initial: true }),
-      }),
+      targets: new fields.SchemaField(
+        {
+          enabled: new fields.BooleanField({ ...optional }),
+        },
+        { ...optional }
+      ),
       // Trinary alignments to allow inheriting from item and to explicitly disabling alignments
       alignments: new fields.SchemaField(
         {
@@ -534,6 +537,10 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
 
     this.target ??= {};
+
+    this.targets ??= {};
+    this.targets.enabled ??= true;
+
     this.range ??= {};
     this.range.maxIncrements ??= 1;
     this.measureTemplate ??= {};
@@ -2512,7 +2519,14 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       if (source.duration?.concentration === false) delete source.duration.concentration;
       if (foundry.utils.isEmpty(source.duration)) delete source.duration;
     }
+
     if (!source.target?.value) delete source.target;
+
+    if (source.targets) {
+      if (source.targets.enabled === true) delete source.targets.enabled;
+      if (foundry.utils.isEmpty(source.targets)) delete source.targets;
+    }
+
     if (!source.uses?.self?.per) delete source.uses?.self;
     if (!(source.uses?.spellPointCost?.length > 0)) delete source.uses?.spellPointCost;
     if (!source.uses?.cost?.length) delete source.uses?.cost;
