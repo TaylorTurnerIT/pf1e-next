@@ -1,5 +1,6 @@
 {{! Configuration }}
 <div class="configuration">
+  {{#if @root.has.summary}}
   <div class="form-group stacked">
     <label class="checkbox" data-tooltip="PF1.Chat.SummaryReplacementHint">
       <input type="checkbox" name="system.config.chatSummary"
@@ -8,137 +9,138 @@
       {{localize "PF1.Chat.SummaryReplacement"}}
     </label>
   </div>
+  {{/if}}
 </div>
 
 {{!-- Tags --}}
-<div class="flexcol">
-  <div class="flags">
-    <h3 class="form-header">
-      <a class="help-browser" data-action="help" data-url="Help/Items/Flags"><i class="fa-solid fa-info-circle" inert></i></a>
-      {{localize "PF1.Flags"}}
-    </h3>
+<div class="flags">
+  <h3 class="form-header">
+    <a class="help-browser" data-action="help" data-url="Help/Items/Flags"><i class="fa-solid fa-info-circle" inert></i></a>
+    {{localize "PF1.Flags"}}
+  </h3>
 
-    {{!-- Boolean Flags --}}
-    <div class="form-group">
-      <div class="form-fields boolean-flags">
-        <div class="data-selector">
-          <a class="entry-selector" data-action="editSet" data-field="PF1.Name"
-            data-for="system.flags.boolean" data-choices="system.flags.boolean"
-            data-title="PF1.FlagsBoolean"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-          <label>{{localize "PF1.FlagsBoolean"}}</label>
-        </div>
-
-        <div class="tag-list flexrow">
-          {{#each flags.boolean}}
-            <span class="tag">{{this}}</span>
-          {{/each}}
-        </div>
-      </div>
-    </div>
-
-    {{!-- Dictionary Flags --}}
-    <div class="form-group">
-      <div class="form-fields dictionary-flags">
-        <div class="data-selector">
-          <a class="entry-selector" data-action="editMap" data-for="system.flags.dictionary"
-            data-fields="PF1.Name;PF1.Value" data-title="PF1.FlagsDictionary"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-          <label>{{localize "PF1.FlagsDictionary"}}</label>
-        </div>
+  {{!-- Boolean Flags --}}
+  <div class="form-group">
+    <div class="form-fields boolean-flags">
+      <div class="data-selector">
+        <a class="entry-selector" data-action="editSet" data-field="PF1.Name"
+          data-for="system.flags.boolean" data-choices="system.flags.boolean"
+          data-title="PF1.FlagsBoolean"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <label>{{localize "PF1.FlagsBoolean"}}</label>
       </div>
 
-      {{#if flags.dictionary}}
-      <table>
-        <thead>
-          <tr>
-            <th>{{localize "PF1.Name"}}</th>
-            <th>{{localize "PF1.Value"}}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each flags.dictionary}}
-          <tr data-tooltip-text="@dFlags.{{@root.system.tag}}.{{@key}}">
-            <td>{{@key}}</td>
-            <td>{{this}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-      {{/if}}
+      <div class="tag-list flexrow">
+        {{#each flags.boolean}}
+          <span class="tag">{{this}}</span>
+        {{/each}}
+      </div>
     </div>
   </div>
 
-  {{!-- Script Calls --}}
-  {{#if scriptCalls}}
-  <div class="script-calls">
-    <h3 class="form-header">
-      <span class="script-calls-header">
-        <a class="help-browser" data-action="help" data-url="Help/Items/Script-Calls"><i class="fa-solid fa-info-circle" inert></i></a>
-        {{localize "PF1.ScriptCalls.Title"}}
-      </span>
+  {{!-- Dictionary Flags --}}
+  <div class="form-group">
+    <div class="form-fields dictionary-flags">
+      <div class="data-selector">
+        <a class="entry-selector" data-action="editMap" data-for="system.flags.dictionary"
+          data-fields="PF1.Name;PF1.Value" data-title="PF1.FlagsDictionary"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <label>{{localize "PF1.FlagsDictionary"}}</label>
+      </div>
+    </div>
 
-      <a class="action script-create" data-action="createScriptCall" data-tooltip="PF1.ScriptCalls.Control.Create">
-        <i class="fa-solid fa-plus" inert></i>
-      </a>
-    </h3>
+    {{#if flags.dictionary}}
+    <table>
+      <thead>
+        <tr>
+          <th>{{localize "PF1.Name"}}</th>
+          <th>{{localize "PF1.Value"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each flags.dictionary}}
+        <tr data-tooltip-text="@dFlags.{{@root.system.tag}}.{{@key}}">
+          <td>{{@key}}</td>
+          <td>{{this}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+  </div>
+</div>
 
-    {{#each scriptCalls}}
-    <ol class="item-list" {{#each dataset}}data-{{@key}}="{{this}}"{{/each}}>
-      <li class="item-list-header flexrow">
-        {{#if tooltip}}
-        <i class="item-image no-hover fa-solid fa-info fa-fw item-info" data-tooltip="{{tooltip}}"></i>
-        {{/if}}
-        <div class="item-name">
-          <h3>{{name}}</h3>
+{{!-- Script Calls --}}
+{{#if scriptCalls}}
+<div class="script-calls">
+  <h3 class="form-header">
+    <span class="script-calls-header">
+      <a class="help-browser" data-action="help" data-url="Help/Items/Script-Calls"><i class="fa-solid fa-info-circle" inert></i></a>
+      {{localize "PF1.ScriptCalls.Title"}}
+    </span>
+
+    <a class="action script-create" data-action="createScriptCall" data-tooltip="PF1.ScriptCalls.Control.Create">
+      <i class="fa-solid fa-plus" inert></i>
+    </a>
+  </h3>
+
+  {{#each scriptCalls}}
+  <ol class="item-list" {{#each dataset}}data-{{@key}}="{{this}}"{{/each}}>
+    <li class="item-list-header">
+      {{#if tooltip}}
+      <i class="item-image no-hover fa-solid fa-info fa-fw item-info" data-tooltip="{{tooltip}}"></i>
+      {{/if}}
+      <div class="item-name">
+        <h3>{{name}}</h3>
+      </div>
+
+      <div class="item-detail item-priority">
+        <i class="fa-solid fa-sort-numeric-down-alt" data-tooltip="PF1.Priority"></i>
+      </div>
+
+      {{#if @root.isGM}}
+      <div class="item-detail item-hidden">
+        <i class="fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>
+      </div>
+      {{/if}}
+
+      <div class="item-controls"></div>
+    </li>
+
+    <ol class="item-list">
+      {{#each items}}
+      <li class="item script flexrow" data-script-id="{{id}}">
+        <div class="item-image no-hover" {{#if img}}style='background-image: url("{{img}}")'{{/if}}></div>
+        <div class="item-name" data-action="editScriptCallRC">
+          <h4>{{name}}</h4>
         </div>
 
         <div class="item-detail item-priority">
-          <i class="fa-solid fa-sort-numeric-down-alt" data-tooltip="PF1.Priority"></i>
+          {{priority}}
         </div>
 
         {{#if @root.isGM}}
         <div class="item-detail item-hidden">
-          <i class="fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>
+          <a class="item-control item-hide">
+          <span class='hidden-icon'>
+            <a class="toggle-hidden" data-action="hideScriptCall">
+              <i class="fa-solid {{#if hidden}}fa-check is-visible{{else}}fa-times is-hidden{{/if}} fa-fw" inert></i>
+            </a>
+          </span>
+          </a>
         </div>
         {{/if}}
 
-        <div class="item-controls"></div>
-      </li>
-
-      <ol class="item-list">
-        {{#each items}}
-        <li class="item script flexrow" data-script-id="{{id}}">
-          <div class="item-image no-hover" {{#if img}}style='background-image: url("{{img}}")'{{/if}}></div>
-          <div class="item-name" data-context-action="editScriptCall">
-            <h4>{{name}}</h4>
-          </div>
-
-          <div class="item-detail item-priority">
-            {{priority}}
-          </div>
-
-          {{#if @root.isGM}}
-          <div class="item-detail item-hidden">
-            <a class="item-control item-hide">
-            <span class='hidden-icon'>
-              <a class="toggle-hidden" data-action="hideScriptCall">
-                <i class="fa-solid {{#if hidden}}fa-check is-visible{{else}}fa-times is-hidden{{/if}} fa-fw" inert></i>
-              </a>
-            </span>
-            </a>
-          </div>
+        <div class="item-controls">
+          <a class="item-control item-edit" data-action="editScriptCall" data-tooltip="PF1.ScriptCalls.Control.Edit"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+          {{#if @root.owner}}
+          <a class="item-control item-delete" data-action="deleteScriptCall" data-tooltip="PF1.ScriptCalls.Control.Delete"><i class="fa-solid fa-trash" inert></i></a>
           {{/if}}
-
-          <div class="item-controls">
-            <a class="item-control item-edit" data-action="editScriptCall" data-tooltip="PF1.ScriptCalls.Control.Edit"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-            {{#if @root.owner}}
-            <a class="item-control item-delete" data-action="deleteScriptCall" data-tooltip="PF1.ScriptCalls.Control.Delete"><i class="fa-solid fa-trash" inert></i></a>
-            {{/if}}
-          </div>
-        </li>
-        {{/each}}
-      </ol>
+        </div>
+      </li>
+      {{/each}}
     </ol>
-    {{/each}}
-  </div>
-  {{/if}}
+  </ol>
+  {{else}}
+  <p class="info placeholder">No script calls.</p>
+  {{/each}}
 </div>
+{{/if}}

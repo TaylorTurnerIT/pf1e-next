@@ -1,54 +1,58 @@
-.pf1.sheet {
-  .tab.links {
-    table {
+.pf1-v2.item.sheet {
+  .window-content {
+    .tab.links {
+      overflow: hidden;
+
+      table {
+        .extra-field {
+          width: 128px;
+        }
+
+        .controls {
+          width: 48px;
+
+          & > div {
+            display: flex;
+            justify-content: center;
+          }
+        }
+
+        .links-item {
+          &.broken-link .item-name {
+            text-decoration: line-through;
+          }
+
+          .item-name {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 2px 0.3em;
+
+            .name {
+              flex: 1;
+              text-align: left;
+            }
+
+            img {
+              flex: 0 0 24px;
+              margin-right: 4px;
+            }
+          }
+        }
+      }
+
       .extra-field {
-        width: 128px;
-      }
-
-      .controls {
-        width: 48px;
-
-        & > div {
-          display: flex;
-          justify-content: center;
+        input {
+          text-align: center;
         }
       }
+    }
 
-      .links-item {
-        &.broken-link .item-name {
-          text-decoration: line-through;
-        }
+    .links-body {
+      flex: 1;
 
-        .item-name {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          padding: 2px 0.3em;
-
-          .name {
-            flex: 1;
-            text-align: left;
-          }
-
-          img {
-            flex: 0 0 24px;
-            margin-right: 4px;
-          }
-        }
-      }
-
-      th {
-        background-color: var(--pf1-bg-dark-3);
-      }
-
-      tr:not(:last-child) {
-        border-bottom: 1px solid rgb(136, 136, 136);
-      }
-
-      td:not(:last-child),
-      th:not(:last-child) {
-        border-right: 1px solid rgb(136, 136, 136);
-      }
+      display: flex;
+      flex-flow: column nowrap;
     }
   }
 }

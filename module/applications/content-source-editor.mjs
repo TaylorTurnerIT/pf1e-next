@@ -11,7 +11,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     dragDrop: [{ dragSelector: "nav.tabs .source" }],
     position: {
       width: 600,
-      height: "auto",
+      height: 320,
     },
     window: {
       resizable: true,

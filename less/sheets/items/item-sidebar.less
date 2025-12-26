@@ -1,7 +1,14 @@
-.pf1.sheet.item form > .sidebar {
+.pf1-v2.sheet.item .window-content > .sidebar {
+  --input-height: 1.5em;
+
+  --input-background-color: green;
+  --pf1-header-background: var(--pf1-beige);
+
   grid-row: span 2;
 
-  border-right: 1px groove var(--color-border-light-1);
+  border-right: 1px solid var(--color-border);
+  padding-right: 2px;
+
   display: flex;
   flex-flow: column;
   gap: 1px;
@@ -22,6 +29,11 @@
       padding: 0 3px;
       margin: 0;
     }
+  }
+
+  input {
+    --input-border-color: transparent; // For uniform lack of borders
+    --input-background-color: var(--input-background-color-alt);
   }
 
   .range-value {
@@ -50,6 +62,8 @@
   }
 
   label {
+    color: var(--color-form-label);
+
     display: inline-flex;
     flex: 0;
     gap: 3px;
@@ -72,25 +86,34 @@
     &.checkbox {
       input {
         &[type="checkbox"] {
-          flex: 0 16px;
-          width: 16px;
-          height: 16px;
-          top: 0;
+          --checkbox-size: var(--font-size-16);
+          height: var(--checkbox-size);
+          flex: 0 var(--checkbox-size);
+          //width: 16px;
+          //height: 16px;
+          margin: 0;
+          padding: 0;
         }
       }
+
+      &:hover {
+        color: var(--color-form-label-hover);
+      }
+
+      margin: 0 4px; // Disentangle from edges
+      padding: 2px 0; // TODO: Find a way to use gap instead? Padding keeps clickable area decently sized however.
     }
   }
 
   input {
     flex: 3;
 
-    height: 1.5em;
-
-    border: 1px solid transparent;
+    border: 1px solid var(--input-border-color);
+    padding: 0 3px;
 
     &[type="text"],
     &[type="number"] {
-      border: 1px solid transparent;
+      //border: 1px solid transparent;
     }
 
     &.relative,
@@ -98,15 +121,19 @@
     &[data-dtype="Number"] {
       text-align: right;
     }
+
+    &[type="checkbox"] {
+      border: none;
+    }
   }
 
-  :is(label, h5) {
+  :is(label, h5, .range-value) {
     padding: 0 3px;
   }
 
   h5 {
     font-size: inherit;
-    background-color: var(--pf1-bg-dark-05);
+    background-color: var(--pf1-header-background);
     border-radius: 0 0.7em 0 0;
     padding: 1px 3px;
     margin: 3px 0 0 0;
@@ -163,8 +190,6 @@
     label {
       white-space: nowrap;
     }
-
-    .value {}
   }
 
   :is(.contents, .details, .weight-reduction) {
@@ -221,7 +246,7 @@
   }
 }
 
-.pf1.sheet.item form.editable > .sidebar {
+.pf1-v2.sheet.item .window-content.editable .sidebar {
   input {
     &:not(:disabled) {
       pointer-events: all; // v13 hack, in case they don't remove over-generic disabling rule
@@ -234,17 +259,14 @@
     }
 
     &:is([type="number"], [type="text"]) {
-      color: var(--color-text-dark-primary);
       opacity: 1;
     }
+  }
+}
 
-    &:is(:hover, :focus) {
-      box-shadow: 0 0 8px red;
-      border-color: var(--color-border-dark-5);
-    }
-
-    &:focus {
-      border-color: var(--color-border-dark-1);
-    }
+body.theme-dark .pf1-v2.sheet.item,
+.theme-dark.pf1-v2.sheet.item {
+  .window-content > .sidebar {
+    --pf1-header-background: rgba(255, 255, 255, 0.07); // TODO: Use theme variable
   }
 }

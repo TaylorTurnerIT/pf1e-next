@@ -77,9 +77,9 @@
       <div class="usage info-box-header">
         <h3>{{localize "PF1.Activation.Label"}}</h3>
 
-        <div class="flexcol full-width">
+        <div class="usage-details">
           {{!-- Trigger --}}
-          <div class="info-box trigger full-width">
+          <div class="info-box trigger">
             <h5>{{localize "PF1.Trigger"}}
               {{#if hasPerceptionTrigger}}
                 ({{localize "PF1.SkillPer"}} <i class="fa-solid fa-dice-d20 rollable" data-action="rollPerception" data-tooltip="PF1.SkillPer"></i> {{numberFormat perception decimals=0 sign=true}})
@@ -104,7 +104,7 @@
             </div>
           </div>
           {{!-- Duration --}}
-          <div class="info-box duration full-width">
+          <div class="info-box duration">
             <h5>{{localize "PF1.Duration"}}</h5>
             <div class="flexrow">
                 <input class="{{#if (eq system.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.duration.value" value="{{system.duration.value}}" placeholder="{{localize "PF1.Formula"}}">
@@ -160,7 +160,7 @@
           {{#each attacks}}
           {{#unless _hidden}}
             <ol class="item-list" data-list="{{id}}" data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
-              <li class="item-list-header flexrow attacks-{{id}}">
+              <li class="item-list-header attacks-{{id}}">
                 <div class="item-name">
                   <h3>{{label}}</h3>
                 </div>

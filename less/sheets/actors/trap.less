@@ -16,8 +16,18 @@
         text-align: center;
       }
 
-      .usage select {
-        flex: 0 8em;
+      .usage {
+        .usage-details {
+          display: flex;
+          flex-flow: column nowrap;
+
+          flex: 1;
+          gap: 2px;
+        }
+
+        select {
+          flex: 0 8em;
+        }
       }
 
       .bypass select {
@@ -39,11 +49,6 @@
             gap: 1px 3px;
           }
         }
-      }
-
-      .full-width {
-        width: 100%;
-        gap: 1px 3px;
       }
     }
 
@@ -87,20 +92,20 @@
       flex: 0 0 100px;
     }
 
-    .tab.summary .effect,
-    .tab.actor-notes {
-      display: flex;
-      width: 100%;
+    .tab {
       flex-flow: column;
 
-      .editor {
-        --menu-background: rgba(0, 0, 0, 0.1);
-        --color-control-bg: #d9d8c8;
+      &.active {
+        display: flex;
       }
     }
 
     .tab.summary .effect {
-      gap: 0px;
+      flex: 1;
+
+      display: flex;
+      flex-flow: row nowrap;
+
       max-height: 120px;
 
       .editor {

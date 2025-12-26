@@ -28,10 +28,151 @@
     }
   }
 
+  input[type="text"] {
+    &:disabled,
+    &[disabled] {
+      color: var(--pf1-tan);
+    }
+  }
+}
+
+.pf1-v2.application .window-content {
+  input,
+  select,
+  textarea {
+    //--input-background-color: green;
+
+    border: 1px solid var(--input-border-color, transparent);
+    &[type="checkbox"] {
+      border: none;
+    }
+
+    --input-box-shadow: 0 0 8px transparent;
+    //box-shadow: var(--input-box-shadow, 0 0 8px transparent);
+
+    // Transition more than just outline color
+    transition: border-color 0.5s, outline-color 0.5s, box-shadow 0.5s;
+  }
   select {
-    flex: 1;
-    font-size: var(--font-size-12);
-    line-height: 1;
-    background: transparent;
+    box-shadow: var(--input-box-shadow);
+  }
+
+  :is(input[type="checkbox"], input[type="radio"]) {
+    &:is(:active, :focus-visible) {
+      border-color: red; //var(--pf1-v2-border-tertiary);
+
+      &:before {
+        outline: unset;
+      }
+    }
+  }
+
+  select {
+    option {
+      color: var(--color-text-primary);
+    }
+  }
+
+  :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    input[type="search"],
+    input[type="url"],
+    select,
+    textarea
+  ) {
+    &:placeholder {
+      color: var(--color-text-subtle);
+    }
+
+    &:hover {
+      --input-border-color: var(--color-warm-2);
+      --input-box-shadow: 0 0 8px var(--pf1-color-primary);
+    }
+
+    &:is(:active, :focus) {
+      --input-border-color: var(--color-warm-2);
+      --input-box-shadow: 0 0 8px var(--input-border-color);
+      --input-focus-outline-color: var(--input-border-color);
+    }
+
+    &:invalid {
+      --input-box-shadow: 0 0 dashed crimson;
+    }
+
+    &:disabled {
+      --input-background-color: var(--pf1-v2-background-fade-15);
+      border-color: transparent;
+      color: var(--color-text-subtle);
+    }
+  }
+
+  input[type="checkbox"] {
+    box-shadow: var(-input-box-shadow);
+    &:hover {
+      outline: 0 0 8px var(--pf1-color-primary);
+    }
+  }
+
+  input[type="url"] {
+    background: var(--input-background-color);
+    &::placeholder {
+      color: var(--color-text-subtle);
+    }
+  }
+
+  // <select> is always read-only (in chrome?), so the following is separate from above
+  :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    input[type="search"],
+    textarea
+  ) {
+    &:read-only {
+      --input-background-color: var(--pf1-v2-background-fade-15);
+      //border-color: transparent;
+      //color: var(--color-text-subtle);
+    }
+  }
+
+  select {
+    &:disabled {
+      cursor: initial;
+    }
+  }
+
+  body.theme-dark &,
+  .theme-dark & {
+    select {
+      option {
+        background: #333;
+      }
+    }
+
+    :is(
+      input[type="text"],
+      input[type="number"],
+      input[type="password"],
+      input[type="date"],
+      input[type="time"],
+      input[type="search"],
+      input[type="url"],
+      select,
+      textarea
+    ) {
+      &:is(:active, :focus) {
+        --input-border-color: var(--color-warm-1);
+      }
+
+      &:hover {
+        --input-box-shadow: 0 0 8px red;
+      }
+    }
   }
 }

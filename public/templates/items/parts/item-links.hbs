@@ -1,61 +1,68 @@
 <nav class="sheet-navigation tabs" data-group="links" data-tabs-type="list">
-  {{#each links.list}}
-  <a class="item" data-tab="{{id}}" data-group="links">{{label}}</a>
+  {{#each tabs.links}}
+    <a class="item {{cssClass}}" data-action="tab" data-tab="{{id}}" data-group="{{group}}">{{localize label}}</a>
   {{/each}}
 </nav>
 
 <section class="links-body">
-
   {{#each links.list}}
   {{!-- Children Tab --}}
-  <div class="tab" data-group="links" data-tab="{{id}}">
+  <div class="tab {{cssClass}}" data-group="links" data-tab="{{id}}">
     {{!-- Info --}}
     <div class="help-text">
       <i class="help-icon fa-solid fa-info-circle"></i> {{help}}
     </div>
 
     <table class="item-links">
-      <tr>
-        <th>{{localize "PF1.Item"}}</th>
+      <thead>
+        <tr>
+          <th>{{localize "PF1.Item"}}</th>
 
-        {{#each fields}}
-        <th class="extra-field">{{label}}</th>
+          {{#each fields}}
+          <th class="extra-field">{{label}}</th>
+          {{/each}}
+
+          <th class="controls"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{#each items}}
+        <tr class="links-item{{#if broken}} broken-link{{/if}}" data-uuid="{{uuid}}" data-index="{{@index}}">
+          {{!-- Link name and image --}}
+          <td class="item-name draggable" data-action="openDocumentRC">
+            <img src="{{img}}" width="24" height="24">
+            <span class="name">
+              {{#if name}}{{name}}{{else}}{{uuid}}{{/if}}
+              {{#if broken}}<i class="fa-solid fa-link-slash" data-tooltip="PF1.Missing"></i>{{/if}}
+            </span>
+            {{#if uuid}}
+            <a class="source-item" data-action="openDocument" data-uuid="{{uuid}}" data-tooltip-text="UUID: {{uuid}}">
+              <i class="fa-solid fa-book compendium-icon" inert></i>
+            </a>
+            {{/if}}
+          </td>
+
+          {{#each ../fields}}
+          <td class="extra-field">
+            <input type="{{type}}" {{#with number}}step="{{step}}" min="{{min}}"{{/with}}
+              value="{{lookup .. @key}}" name="system.links.{{../../id}}.{{../index}}.{{@key}}"
+            {{#if tooltip}}data-tooltip="{{tooltip}}"{{/if}}>
+          </td>
+          {{/each}}
+
+          {{!-- Link Controls --}}
+          <td class="controls">
+            {{#if (and @root.owner ../canDeleteLink)}}
+            <a class="link-control delete-link" data-action="deleteLink" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"
+              data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
+            {{/if}}
+          </td>
+        </tr>
+        {{else}}
+          <tr><td><p class="info placeholder">{{localize "PF1.Links.Empty"}}</p></td></tr>
         {{/each}}
-
-        <th class="controls"></th>
-      </tr>
-      {{#each items}}
-      <tr class="links-item{{#if broken}} broken-link{{/if}}" data-uuid="{{uuid}}" data-index="{{@index}}">
-        {{!-- Link name and image --}}
-        <td class="item-name" data-context-action="openDocument">
-          <img src="{{img}}" width="24" height="24">
-          <span class="name">
-            {{#if name}}{{name}}{{else}}{{uuid}}{{/if}}
-            {{#if broken}}<i class="fa-solid fa-link-slash" data-tooltip="PF1.Missing"></i>{{/if}}
-          </span>
-          {{#if uuid}}
-          <a class="source-item" data-action="openDocument" data-uuid="{{uuid}}" data-tooltip-text="UUID: {{uuid}}">
-            <i class="fa-solid fa-book compendium-icon" inert></i>
-          </a>
-          {{/if}}
-        </td>
-
-        {{#each ../fields}}
-        <td class="extra-field">
-          <input type="text" data-dtype="{{type}}" value="{{lookup .. @key}}" name="system.links.{{../../id}}.{{../index}}.{{@key}}"
-          {{#if tooltip}}data-tooltip="{{tooltip}}"{{/if}}>
-        </td>
-        {{/each}}
-
-        {{!-- Link Controls --}}
-        <td class="controls">
-          {{#if (and @root.owner ../canDeleteLink)}}
-          <a class="link-control delete-link" data-action="deleteLink" data-uuid="{{uuid}}" data-index="{{@index}}" data-type="{{../id}}"
-            data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
-          {{/if}}
-        </td>
-      </tr>
-      {{/each}}
+      </tbody>
     </table>
   </div>
   {{/each}}

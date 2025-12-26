@@ -2,87 +2,104 @@
   min-height: 420px;
   min-width: 540px;
 
-  section.window-content {
-    padding: 0;
-  }
-
-  section.form-body {
-    display: flex;
-    flex-flow: column nowrap;
-    overflow: hidden;
-  }
-
-  a {
-    text-decoration: underline;
-  }
-
-  [data-url="helphome"] ul {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-
-    line-height: 1.5rem;
-    column-gap: 1rem;
+  .window-content {
     padding: 0;
 
-    > li {
-      margin: 0;
-    }
-  }
-
-  nav {
-    flex: 0;
-
-    padding: 0.5rem 1rem;
-    flex: 0 0 43px;
-    border-bottom: 1px solid var(--pf1-v2-border-app);
-
-    display: flex;
-    flex-flow: row nowrap;
-    gap: 0.5rem;
-    align-items: center;
-
-    font-size: var(--font-size-24);
-    color: var(--pf1-v2-text-primary);
-
-    .gray {
-      color: var(--pf1-v2-text-muted);
+    section.form-body {
+      display: flex;
+      flex-flow: column nowrap;
+      overflow: hidden;
     }
 
     a {
-      &:not([data-action]) {
-        text-decoration: none;
-        cursor: initial;
+      text-decoration: underline;
+    }
 
-        &:hover {
-          text-shadow: none;
+    [data-url="helphome"] ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+
+      line-height: 1.5rem;
+      column-gap: 1rem;
+      padding: 0;
+
+      > li {
+        margin: 0;
+      }
+    }
+
+    nav {
+      flex: 0;
+
+      padding: 0.5rem 1rem;
+      flex: 0 0 43px;
+      border-bottom: 1px solid var(--color-border);
+
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 0.5rem;
+      align-items: center;
+
+      font-size: var(--font-size-24);
+      color: var(--color-text-primary);
+
+      .gray {
+        color: var(--color-text-subtle);
+      }
+
+      a {
+        &:not([data-action]) {
+          text-decoration: none;
+          cursor: initial;
+          color: var(--pf1-text-link);
+
+          &:hover {
+            text-shadow: none;
+          }
         }
       }
     }
-  }
 
-  .content {
-    flex: 1;
-
-    overflow: auto;
-    padding: 0.5rem 1rem 1rem 1rem;
-
-    * {
-      user-select: text;
+    a:not([href]) {
+      color: var(--pf1-text-link);
     }
 
-    table {
-      width: unset;
-      margin: 0;
+    .content {
+      flex: 1;
+
+      overflow: auto;
+      padding: 0.5rem 1rem 1rem 1rem;
+
+      * {
+        user-select: text;
+      }
+
+      table {
+        width: unset;
+        margin: 0;
+      }
+
+      code {
+        // Monospace fonts are generally larger than normal fonts
+        font-size: var(--font-size-12);
+      }
+
+      :is(h2, h3, h4) code {
+        font-size: inherit;
+      }
     }
 
-    code {
-      // Monospace fonts are generally larger than normal fonts
-      font-size: var(--font-size-12);
+    h1 {
+      color: var(--pf1-color-primary);
     }
 
-    :is(h2, h3, h4) code {
-      font-size: inherit;
+    h2 {
+      color: var(--pf1-color-secondary);
+    }
+
+    h3 {
+      color: var(--pf1-color-tertiary);
     }
   }
 }

@@ -289,6 +289,7 @@ export class ItemSpellPF extends ItemPF {
       const classNames = pf1.utils.packs.classIdMap;
       for (const category of ["class", "domain", "subDomain", "elementalSchool", "bloodline"]) {
         const learnedAt = system.learnedAt[category];
+        if (!learnedAt) continue;
         if (!Object.keys(learnedAt).length) continue;
         result.learnedAt[category] = pf1.utils.i18n.join(
           Object.entries(learnedAt).map(([classId, level]) => `${classNames[classId] || classId} ${level}`)

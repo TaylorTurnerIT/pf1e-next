@@ -1,14 +1,15 @@
 .pf1-v2.application {
   .window-content {
+    nav.tabs,
     nav.sheet-navigation {
       flex: 0;
-      background: rgba(155, 155, 155, 0.3);
+      background: var(--pf1-nav-bg);
       border: 1px solid transparent;
       border-radius: 12px 12px 0 0;
       font-size: var(--font-size-20);
       column-gap: 2px;
 
-      a.item {
+      a {
         font: var(--modesto);
         font-size: var(--font-size-20);
         color: var(--color-text-primary);
@@ -25,7 +26,6 @@
         &.active {
           background: rgba(155, 155, 155, 0.5);
           color: black;
-          text-shadow: 0 0 7px red;
         }
 
         &:hover {
@@ -34,7 +34,48 @@
       }
 
       &.tabs {
-        border-bottom: 1px solid var(--pf1-v2-color-primary);
+        border-bottom: 1px solid var(--pf1-nav-border);
+      }
+    }
+
+    nav.tabs {
+      border-bottom: var(--pf1-v2-border-width-wide) solid var(--pf1-color-primary);
+      display: flex;
+
+      line-height: 1.5;
+
+      a {
+        display: block;
+        flex: 1;
+        color: var(--color-text-primary);
+        border-top-left-radius: var(--pf1-v2-border-radius);
+        border-top-right-radius: var(--pf1-v2-border-radius);
+        text-decoration: none;
+        font: var(--modesto);
+        font-size: var(--font-size-20);
+        padding: 0.25rem 0;
+
+        &:not(.control, .active):hover {
+          background: var(--pf1-v2-background-fade-10);
+        }
+
+        &.active {
+          background: var(--pf1-nav-active-bg);
+          color: var(--pf1-nav-text);
+        }
+      }
+    }
+  }
+}
+
+body.theme-dark .pf1-v2.application,
+.pf1-v2.application.theme-dark {
+  .window-content {
+    nav.tabs {
+      background: transparent;
+
+      a {
+        border: 1px solid var(--pf1-border-color);
       }
     }
   }

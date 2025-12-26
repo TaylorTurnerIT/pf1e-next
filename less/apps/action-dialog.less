@@ -1,9 +1,13 @@
-/* ----------------------------------------- */
-/* Attack Roll Dialog
-/* ----------------------------------------- */
-
 .application.pf1-v2.action-dialog {
   .window-content {
+    gap: 1rem; // separate buttons better from content
+
+    > section {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 3px;
+    }
+
     .attacks {
       border: 1px solid var(--pf1-v2-border-muted);
       border-radius: 4px;

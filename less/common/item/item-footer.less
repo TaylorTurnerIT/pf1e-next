@@ -1,7 +1,9 @@
 .chat-message .message-content .pf1 .card-content,
+// Item description
+.pf1-v2.item.sheet .window-content .tab.description,
 // Actor sheet quick summaries and item sheet description
-.pf1.sheet:is(.actor, .item) form :is(.tab.description, .item-summary) {
-  > footer.details {
+.pf1.actor.sheet form .item-summary {
+  footer.details {
     // Force reasonable header sizes
     h4 {
       font-size: var(--font-size-14);

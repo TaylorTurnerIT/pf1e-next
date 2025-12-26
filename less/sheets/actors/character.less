@@ -1,18 +1,24 @@
-/* ----------------------------------------- */
-/*  Basic Structure                          */
-/* ----------------------------------------- */
-.pf1.sheet.actor.character {
-  /* ----------------------------------------- */
-  /*  Sheet Body                               */
-  /* ----------------------------------------- */
-
-  /* ----------------------------------------- */
-  /*  Spellbook                                */
-  /* ----------------------------------------- */
+.pf1.sheet.actor:is(.character, .npc) {
+  // TODO: Unify this
+  .inventory-body,
+  .classes-body,
+  .attacks-body,
+  .feats-body,
+  .skillset-body,
+  .spellbooks-body,
+  .buffs-body {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1;
+  }
 
   .spellbook {
     .item-controls {
       flex: 0 0 68px;
     }
+  }
+
+  .item-groups-list {
+    flex: 1;
   }
 }

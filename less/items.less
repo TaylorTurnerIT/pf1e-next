@@ -1,25 +1,9 @@
-.pf1.sheet.item {
+.pf1-v2.sheet.item {
   min-width: 580px;
   min-height: 620px;
   max-height: calc(100% - 24px);
 
-  form {
-    /* ----------------------------------------- */
-    /*  Sheet Header                             */
-    /* ----------------------------------------- */
-
-    .sheet-header {
-      img.profile {
-        border: none;
-      }
-    }
-
-    .primary-body {
-      .tab {
-        padding: 0 5px;
-      }
-    }
-
+  .window-content {
     // General
 
     :is(
@@ -39,21 +23,6 @@
     /* ----------------------------------------- */
     /*  Item Details Form                        */
     /* ----------------------------------------- */
-
-    // Item Sheet form fields
-    input[type="text"],
-    input[type="number"],
-    select {
-      border: 1px solid var(--pf1-tan);
-      background: var(--pf1-bg-dark-0);
-    }
-
-    header {
-      input[type="text"] {
-        border: 1px solid transparent; // Avoids on hover jitter
-        background: inherit;
-      }
-    }
 
     .traits-list {
       list-style: none;
@@ -115,22 +84,6 @@
     }
 
     .tab {
-      // Item list header
-      .item-list-header {
-        margin: 2px 0;
-        padding: 0;
-        background: var(--pf1-bg-dark-0);
-        border: var(--pf1-border-groove);
-        font-weight: bold;
-        line-height: 24px;
-
-        h3 {
-          padding-left: 5px;
-          font-size: var(--font-size-12);
-          font-weight: bold;
-        }
-      }
-
       .item-weight {
         flex: 0 0 60px;
         border-left: 1px solid var(--pf1-faint);
@@ -174,6 +127,8 @@
 
     .tab.details {
       .actions {
+        margin-bottom: 0.3rem;
+
         .action-controls {
           flex: 0 64px;
         }
@@ -239,13 +194,20 @@
         border: unset; // Undo general style
 
         &.disabled {
-          color: var(--color-text-dark-inactive);
+          color: var(--color-text-inactive);
         }
       }
     }
 
-    .weapon-properties label.checkbox {
-      flex: 0 98px;
+    .weapon-properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+      gap: 2px 3px;
+
+      label.checkbox {
+        width: max-content;
+        padding: 0 3px;
+      }
     }
 
     /* ----------------------------------------- */
@@ -274,7 +236,7 @@
           min-height: 3rem; // To fit the edit button
 
           &.prosemirror {
-            min-height: 10rem; // Too high min height (e.g. 16rem) causes the layout to break
+            min-height: 16ch; // Too high min height (e.g. 16rem) causes the layout to break
           }
         }
       }

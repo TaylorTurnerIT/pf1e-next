@@ -1,23 +1,25 @@
-<div class="tab description{{#if @root.isIdentified}} identified{{/if}}" data-group="primary" data-tab="description">
-  {{{descriptionHTML.header}}}
+<div class="tab description{{#if @root.isIdentified}} identified{{/if}} {{tabGroup.description.cssClass}}" data-group="{{tabGroup.description.group}}" data-tab="{{tabGroup.description.id}}">
+  <div class="description-body">
+    {{{@root.descriptionHTML.header}}}
 
-  {{#if isPhysical}}
-    <div class="unidentified-description description-content{{#unless system.description.unidentified}} empty{{/unless}}">
-      {{#if showBothDescriptions}}
-      <h3 class="form-header">{{localize "PF1.UnidentifiedDescription"}}</h3>
-      {{/if}}
-      {{editor descriptionHTML.unidentified target="system.description.unidentified" toggle=_editorState.system.description.unidentified button=_editorState.system.description.unidentified engine="prosemirror" editable=@root.editable}}
-    </div>
-  {{/if}}
+    {{#if @root.isPhysical}}
+      <div class="unidentified-description description-content{{#unless @root.system.description.unidentified}} empty{{/unless}}">
+        {{#if @root.showBothDescriptions}}
+        <h3 class="form-header">{{localize "PF1.UnidentifiedDescription"}}</h3>
+        {{/if}}
+        {{formInput @root.schema.fields.description.fields.unidentified value=source.description.unidentified enriched=@root.descriptionHTML.unidentified toggled=true disabled=@root.disabled}}
+      </div>
+    {{/if}}
 
-  {{#if showIdentified}}
-    <div class="identified-description description-content{{#unless system.description.identified}} empty{{/unless}}">
-      {{#if showBothDescriptions}}
-      <h3 class="form-header">{{localize "PF1.IdentifiedDescription"}}{{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}</h3>
-      {{/if}}
-      {{editor descriptionHTML.identified target="system.description.value" toggle=_editorState.system.description.value button=_editorState.system.description.value engine="prosemirror" editable=@root.editable}}
-    </div>
-  {{/if}}
+    {{#if @root.showIdentified}}
+      <div class="identified-description description-content{{#unless system.description.identified}} empty{{/unless}}">
+        {{#if @root.showBothDescriptions}}
+        <h3 class="form-header">{{localize "PF1.IdentifiedDescription"}}{{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}</h3>
+        {{/if}}
+        {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+      </div>
+    {{/if}}
 
-  {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
+    {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
+  </div>
 </div>

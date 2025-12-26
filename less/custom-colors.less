@@ -1,3 +1,17 @@
+// Color Variables Specific to PF1
+
+:root {
+  --pf1-header-bg: hsl(9, 100%, 12%);
+  --pf1-app-border-color: hsl(9, 82%, 13%);
+  --pf1-border-color: hsl(9, 88%, 30%);
+
+  --pf1-beige: #b5b3a4;
+}
+
+body.theme-light {
+  --pf1-border-color: var(--pf1-beige);
+}
+
 .pf1,
 .pf1-v2 {
   --pf1-bg-dark-0: rgba(0, 0, 0, 0.05);
@@ -48,11 +62,11 @@
   --pf1-quick-action-feat-border: darkorange;
   --pf1-quick-action-spell-border: blueviolet;
 
-  --pf1-item-hover-text: var(--color-text-dark-primary);
+  --pf1-item-hover-text: var(--color-text-primary);
   --pf1-item-hover-shadow: 0 0 10px red;
 
   --pf1-item-list-hover-bg: rgba(140, 130, 110, 0.25);
-  --pf1-item-list-hover-text: var(--color-text-dark-primary);
+  --pf1-item-list-hover-text: var(--color-text-primary);
   --pf1-item-list-bg: rgba(175, 175, 175, 0.3);
   --pf1-item-list-bg-alt: rgba(210, 210, 210, 0.3);
 
@@ -62,16 +76,12 @@
   --pf1-dim-bg: #92918b;
   --pf1-dark-bg: #191813;
 
-  --pf1-header-background: rgb(116, 116, 116);
   --pf1-header-text: white;
   --pf1-header-shadow: 1px 1px black;
 
   --pf1-header-bg-dark-0: rgba(0, 0, 0, 0.5);
 
   --pf1-input-bg-shade: var(--pf1-bg-dark-0);
-
-  --pf1-scrollbar-handle: darkred;
-  --pf1-scrollbar-background: transparent;
 
   --pf1-invalid-input-border: 2px solid var(--pf1-rust);
   --pf1-invalid-input-bg: rgba(255, 0, 0, 0.05);
@@ -81,4 +91,69 @@
   --pf1-header-underline: var(--color-underline-header);
 
   --pf1-control-color: var(--pf1-olive);
+
+  --pf1-border-groove: 2px groove #eeede0;
+
+  --pf1-nav-text: #eee;
+  --pf1-nav-border: var(--pf1-header-bg);
+  --pf1-nav-bg: #333;
+  --pf1-nav-active-bg: var(--pf1-header-bg);
+}
+
+.pf1-v2 {
+  --pf1-color-primary: hsl(9, 100%, 12%);
+  --pf1-color-secondary: hsl(28, 81%, 22%);
+  --pf1-color-tertiary: hsl(24, 41%, 41%);
+
+  --pf1-shade-1: #d9c98c; // pale woodish
+  --pf1-shade-2: #8a6a46; // very average milk chocolate brown
+  --pf1-shade-3: #ffedbc; // vanilla cream
+  --pf1-shade-4: #e4cd9f; // tan
+  // Plus black for text
+
+  /*
+  // ultimate equipment item colors
+  --pf1-combat-equipment: #005e21; // weapons & armor
+  --pf1-equipment: #004b82; // other equipment
+  --pf1-magic-item: #710303; // magical weapons & armor
+  --pf1-mage-equipment: #bf6a21; // rings, staves, rods
+  --pf1-wondrous: #3e0900; // wondrous
+  --pf1-artifact: #57217c; // artifacts
+
+  // signature book colors
+  --pf1-book-um: #aeada9; // ultimate magic
+  --pf1-book-uc: #b4b5b6; // ultimate combat
+  // Ultimate Equipment: Different bright color for each item category
+  --pf1-book-ui: #3e0900; // ultimate intrigue
+  --pf1-book-uw: #3e0900; // ultimate wilderness
+  --pf1-book-ucm: #3e0900; // ultimate campaign
+  --pf1-book-ag: #563000; // adventurer's guide
+  */
+}
+
+body.theme-dark .pf1-v2,
+.pf1-v2.theme-dark {
+  --pf1-nav-bg: var(--table-header-bg-color);
+  --pf1-control-color: var(--pf1-text-link);
+
+  --pf1-item-list-bg: rgba(175, 175, 175, 0.1);
+  --pf1-item-list-bg-alt: rgba(210, 210, 210, 0.12);
+  --pf1-item-list-hover-bg: rgba(140, 130, 110, 0.25);
+  --pf1-item-list-hover-text: var(--color-text-primary);
+
+  --pf1-border-groove: 2px groove #eeede0;
+
+  --pf1-color-text-error: #e13c37;
+
+  --pf1-faint: #766;
+
+  --pf1-text-link: hsl(36, 100%, 80%);
+}
+
+body.theme-light .pf1-v2,
+.pf1-v2.theme-light {
+  --pf1-nav-bg: rgba(155, 155, 155, 0.3);
+
+  --pf1-text-link: saddlebrown;
+  --color-text-accent: saddlebrown;
 }

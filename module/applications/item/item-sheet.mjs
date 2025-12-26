@@ -6,226 +6,229 @@ const decimalPlaces = (n) => {
   return d;
 };
 
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ItemSheetV2 } = foundry.applications.sheets;
+
 /**
  * Override and extend the core ItemSheet implementation to handle game system specific item types
  *
  * @hideconstructor
  */
-export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
-  static _warnedAppV1 = true; // TODO: We know
-
+export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   #controller;
   get abortSignal() {
     return this.#controller.signal;
   }
 
   /**
-   * @internal
-   * @type {Record<string,string>}
+   * @hidden
+   * @override
    */
-  _activeEdits = {};
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "item-sheet-pf1-{id}",
+    classes: ["pf1-v2", "sheet", "item", "standard-form"],
+    position: {
+      width: 800,
+      height: 640,
+    },
+    window: {
+      icon: "fa-solid fa-cube",
+      resizable: true,
+      controls: [
+        {
+          icon: "fa-solid fa-dice-d20",
+          label: "PF1.Use",
+          action: "use",
+          visible: function () {
+            return this.item.system.actions?.length > 0;
+          },
+          ownership: "OWNER",
+        },
+      ],
+    },
+    scrollY: [".tab", ".buff-flags", ".editor-content"],
+    form: {
+      submitOnChange: true,
+    },
+    actions: {
+      // Sheet
+      protectedInput: this._onProtectedInputText,
+      selectItem: this._onItemSelector,
+
+      // Item
+      use: this._onUse,
+      editSources: this._onEditSources,
+      editInstructions: this._onOpenTextEditor,
+
+      // Actions
+      createAction: this._onCreateAction,
+      editAction: this._onEditAction,
+      dupeAction: this._onDuplicateAction,
+      deleteAction: this._onDeleteAction,
+
+      actionClick: { handler: this._onActionClick, buttons: [0, 2] },
+
+      // Changes
+      createChange: this._onCreateChange,
+      editChange: this._onEditChange,
+      editChangeRC: { handler: this._onEditChange, buttons: [2] }, // right-click
+      dupeChange: this._onDuplicateChange,
+      deleteChange: this._onDeleteChange,
+
+      // Script Calls
+      createScriptCall: this._onCreateScriptCall,
+      editScriptCall: this._onEditScriptCall,
+      editScriptCallRC: { handler: this._onEditScriptCall, buttons: [2] }, // right-click
+      deleteScriptCall: this._onDeleteScriptCall,
+      hideScriptCall: this._onHideScriptCall,
+
+      // Context Notes
+      createContextNote: this._onCreateContextNote,
+      deleteContextNote: this._onDeleteContextNote,
+      selectContextNoteTarget: this._onSelectContextNoteTarget,
+
+      // Effect & Footnotes
+      addCardNote: this._onCreateCardNote,
+      deleteCardNote: this._onDeleteCardNote,
+
+      // Links
+      deleteLink: this._onDeleteLink,
+      deleteResource: this._onDeleteResource,
+
+      // Traits
+      editTraits: this._onTraitSelector,
+      editEntries: this._onEntrySelector,
+      editSet: this._onEditSet,
+      editMap: this._onEditMap,
+      editResistances: this._onResistanceSelector,
+      editSpeeds: this._onEditSpeeds,
+      editMaterial: this._onMaterialSelector,
+      editAlignmentChange: this._onEditAlignmentChange,
+
+      // Utility & Tools
+      browse: this._onCompendiumBrowser,
+      help: this._onHelpBrowser,
+      openDocument: this._onOpenDocument,
+      openDocumentRC: { handler: this._onOpenDocument, buttons: [2] }, // right-click
+
+      // Buttons
+      createLinkedAttack: this._onCreateLinkedAttack,
+      createSpellbook: this._onCreateSpellbook,
+    },
+  };
 
   /**
-   * Which fields to track edits for
-   *
-   * @internal
+   * @hidden
+   * @override
    */
-  static EDIT_TRACKING = ["system.description.value", "system.description.unidentified"];
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-  /**
-   * Action handlers
-   *
-   * @type {Record<string,Function>}
-   */
-  #ACTIONS;
-
-  constructor(...args) {
-    super(...args);
+    options.uniqueId = options.document.uuid.replaceAll(".", "-");
 
     // Add item type to selectors
-    this.options.classes.push(`type-${this.item.type}`);
+    options.classes.push(`type-${options.document.type}`);
 
-    // Activate more reasonable default links sub-tab per item type.
-    // Related core issue: https://github.com/foundryvtt/foundryvtt/issues/9748
-    const links = this._tabs.find((t) => t.group === "links");
-    if (this.item.type === "class") {
-      links.active = "supplements";
-    } else if (pf1.const.chargeSharingItems.has(this.item.type)) {
-      links.active = "charges";
-    }
-
-    this._initializeActions();
+    return options;
   }
 
   /**
-   * @internal
-   * @todo Remove with AppV2 conversion
+   * @hidden
+   * @override
    */
-  _initializeActions() {
-    const actions = {};
+  static PARTS = {
+    form: {
+      root: true,
+      scrollable: [".tab.description", ".tab.details", ".tab.changes", ".tab.advanced", ".tab.links"],
+    },
+  };
 
-    for (const cls of this.constructor.inheritanceChain()) {
-      if (!Object.hasOwn(cls, "ACTIONS")) continue;
+  /**
+   * @hidden
+   * @override
+   */
+  static TABS = {
+    primary: {
+      tabs: [
+        { id: "description", label: "PF1.Description" },
+        { id: "details", label: "PF1.Details" },
+        { id: "changes", label: "PF1.Changes.Plural", identified: true },
+        { id: "links", label: "PF1.Links.Label" },
+        { id: "advanced", label: "PF1.Advanced", identified: true },
+      ],
+    },
+    links: {
+      tabs: [
+        { id: "children", label: "PF1.Links.children.Label" },
+        { id: "charges", label: "PF1.Links.charges.Label" },
+        { id: "supplements", label: "PF1.Links.supplements.Label" },
+      ],
+    },
+  };
 
-      for (const [key, value] of Object.entries(cls.ACTIONS)) {
-        if (!value) throw new Error(`Action missing handler: ${key}`);
-        actions[key] = value;
+  /**
+   * @override
+   * @hidden
+   */
+  _getTabsConfig(group) {
+    let config = super._getTabsConfig(group);
+
+    // Prevent mutation of the static and infecting other sheets
+    if (config === this.constructor.TABS[group]) {
+      config = { ...config, tabs: [...config.tabs] };
+    }
+
+    // Activate more reasonable default links sub-tab per item type.
+    switch (group) {
+      case "links":
+        config.initial = "children";
+        if (this.item.type === "class") {
+          config.initial = "supplements";
+        } else if (pf1.const.chargeSharingItems.has(this.item.type)) {
+          if (!this.item.links.charges) {
+            config.initial = "charges";
+          }
+        }
+        // Remove charges for items without them or not allowed to share them
+        if (
+          !pf1.const.chargeSharingItems.has(this.item.type) ||
+          !this.item.system.schema.fields.uses ||
+          this.item.links.charges
+        ) {
+          config.tabs.findSplice((t) => t.id === "charges");
+        }
+        break;
+      case "primary": {
+        config.initial = "description";
+
+        // Hide tabs requiring identified state
+        if (!game.user.isGM && this.item.system.showIdentified !== false) {
+          config.tabs = config.tabs.filter((t) => t.identified !== true);
+        }
+        // Drop changes if item doesn't support them
+        const hasChanges = "changes" in this.item.system.schema.fields;
+        if (!hasChanges) {
+          config.tabs.findSplice((t) => t.id === "changes");
+        }
+        break;
       }
     }
 
-    this.#ACTIONS = actions;
+    return config;
   }
 
   /**
-   * @todo Remove with AppV2 conversion
-   */
-  static BASE_APPLICATION = this;
-
-  /**
-   * Copy of AppV2 function
-   *
-   * @hidden
-   * @internal
-   * @todo Remove with AppV2 conversion
-   */
-  static *inheritanceChain() {
-    // eslint-disable-next-line unicorn/no-this-assignment
-    let cls = this;
-    while (cls) {
-      yield cls;
-      if (cls === this.BASE_APPLICATION) return;
-      cls = Reflect.getPrototypeOf(cls);
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  /** @hidden */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      width: 800,
-      classes: ["pf1", "sheet", "item"],
-      scrollY: [".tab", ".buff-flags", ".editor-content"],
-      dragDrop: [
-        {
-          dragSelector: "li.action-part",
-          dropSelector: ".tab.details",
-        },
-        {
-          dragSelector: ".tab.changes li.change",
-          dropSelector: null,
-        },
-        {
-          dragSelector: ".tab.links .item-name",
-          dropSelector: ".tab.links .tab[data-group='links']",
-        },
-        {
-          dragSelector: null,
-          dropSelector: ".tab.details div.uses-source",
-        },
-      ],
-      tabs: [
-        {
-          navSelector: "nav.tabs[data-group='primary']",
-          contentSelector: "section.primary-body",
-          initial: "description",
-          group: "primary",
-        },
-        {
-          navSelector: "nav.tabs[data-group='links']",
-          contentSelector: "section.links-body",
-          initial: "children",
-          group: "links",
-        },
-        {
-          navSelector: "nav.tabs[data-group='description']",
-          contentSelector: ".description-container",
-          initial: "identified",
-          group: "description",
-        },
-      ],
-    });
-  }
-
-  /**
-   * Temporary action mapping until AppV2 conversion.
-   *
-   * @internal
-   * @experimental
-   */
-  static ACTIONS = {
-    // Sheet
-    protectedInput: this._onProtectedInputText,
-    selectItem: this._onItemSelector,
-
-    // Item
-    editSources: this._onEditSources,
-    editInstructions: this._onOpenTextEditor,
-
-    // Actions
-    createAction: this._onCreateAction,
-    editAction: this._onEditAction,
-    dupeAction: this._onDuplicateAction,
-    deleteAction: this._onDeleteAction,
-    toggleActionSummary: this._onActionSummary,
-
-    // Changes
-    createChange: this._onCreateChange,
-    editChange: this._onEditChange,
-    dupeChange: this._onDuplicateChange,
-    deleteChange: this._onDeleteChange,
-
-    // Script Calls
-    createScriptCall: this._onCreateScriptCall,
-    editScriptCall: this._onEditScriptCall,
-    deleteScriptCall: this._onDeleteScriptCall,
-    hideScriptCall: this._onHideScriptCall,
-
-    // Context Notes
-    createContextNote: this._onCreateContextNote,
-    deleteContextNote: this._onDeleteContextNote,
-    selectContextNoteTarget: this._onSelectContextNoteTarget,
-
-    // Effect & Footnotes
-    addCardNote: this._onCreateCardNote,
-    deleteCardNote: this._onDeleteCardNote,
-
-    // Links
-    deleteLink: this._onDeleteLink,
-    deleteResource: this._onDeleteResource,
-
-    // Traits
-    editTraits: this._onTraitSelector,
-    editEntries: this._onEntrySelector,
-    editSet: this._onEditSet,
-    editMap: this._onEditMap,
-    editResistances: this._onResistanceSelector,
-    editSpeeds: this._onEditSpeeds,
-    editMaterial: this._onMaterialSelector,
-    editAlignmentChange: this._onEditAlignmentChange,
-
-    // Utility & Tools
-    browse: this._onCompendiumBrowser,
-    help: this._onHelpBrowser,
-    openDocument: this._onOpenDocument,
-
-    // Buttons
-    createLinkedAttack: this._onCreateLinkedAttack,
-    createSpellbook: this._onCreateSpellbook,
-  };
-
-  /* -------------------------------------------- */
-
-  /**
-   * Return a dynamic reference to the HTML template path used to render this Item Sheet
-   *
    * @hidden
    * @override
-   * @returns {string} - Template path
    */
-  get template() {
-    const path = "systems/pf1/templates/items";
-    return `${path}/${this.item.type}.hbs`;
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    // Use item type specific sheet
+    parts.form.template = `systems/pf1/templates/items/${this.item.type}.hbs`;
+
+    return parts;
   }
 
   /**
@@ -234,8 +237,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    */
   get title() {
     const actor = this.actor;
-    if (actor) return `${super.title} – ${actor.name}`;
-    return super.title;
+    if (actor) return `${this.item.name} – ${actor.name}`;
+    return this.item.name;
   }
 
   /* -------------------------------------------- */
@@ -254,7 +257,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @hidden
    * @override
    */
-  async getData() {
+  async _prepareContext(options) {
     const collator = pf1.utils.i18n.sortCollator;
 
     /** @type {ItemPF} */
@@ -272,7 +275,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
 
     const context = {
-      cssClass: this.isEditable ? "editable" : "locked",
+      ...(await super._prepareContext(options)),
       actor,
       item,
       document: item, // Reference used by unknown data
@@ -286,6 +289,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       embedded: !!actor, // On actor
       owner: item.isOwner,
       editable: this.isEditable,
+      disabled: false,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
       canClassLink: item.system.constructor.metadata?.classAssociation && !!rollData.classes,
@@ -293,7 +297,17 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       // Include raw tag data (from source to not get autofilled tag)
       tag: this.item._source.system.tag,
       choices: {},
+      schema: this.document.system.schema,
+      tabs: {
+        primary: this._prepareTabs("primary"),
+        links: this._prepareTabs("links"),
+      },
+      has: {
+        summary: ["spell", "feat", "class"].includes(item.type),
+      },
     };
+
+    context.disabled = !context.editable;
 
     // Currency
     context.labels.standardCurrency = game.i18n.localize(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
@@ -1100,9 +1114,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc, pScripts, pLinks]);
 
-    if (this.constructor.EDIT_TRACKING?.length)
-      context._editorState = pf1.applications.utils.restoreEditState(this, context);
-
     if (context.isChargeLinked) {
       context.resourceTag = system.uses.source;
     } else if (actorData?.resources?.[system.tag]) {
@@ -1199,7 +1210,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           */
           ...(item.system.constructor.metadata?.supplementLevel && {
             level: {
-              type: "Number",
+              type: "number",
+              number: {
+                min: 0,
+                step: 1,
+              },
               label: game.i18n.localize("PF1.Level"),
               tooltip: game.i18n.localize("PF1.Links.supplements.LevelHint"),
             },
@@ -1213,6 +1228,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Post process data
     const actor = item.actor;
     for (const links of context.links.list) {
+      links.cssClass = context.tabs.links[links.id]?.cssClass;
+
       const linkList = item.system.links?.[links.id] || [];
       for (const [index, item_] of linkList.entries()) {
         const linkData = foundry.utils.deepClone(item_);
@@ -1274,187 +1291,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         items: invalidSCs,
       };
     }
-  }
-
-  /* -------------------------------------------- */
-  /*  Form Submission                             */
-  /* -------------------------------------------- */
-
-  /**
-   * Extend the parent class _updateObject method to ensure that damage ends up in an Array
-   *
-   * @hidden
-   * @override
-   */
-  async _updateObject(event, formData) {
-    formData = foundry.utils.expandObject(formData);
-
-    const oldData = this.item.toObject();
-    /**
-     * System data in form data
-     *
-     * @type {pf1.models.item.BaseItemModel}
-     */
-    const system = formData.system;
-    const links = system.links;
-
-    if (links) {
-      const oldLinks = oldData.system?.links ?? {};
-      // Handle links arrays
-      for (const [linkType, typedLinks] of Object.entries(links)) {
-        if (Array.isArray(typedLinks)) continue; // Already handled by something else
-
-        // Maintain array and merge new data in
-        links[linkType] = foundry.utils.deepClone(oldLinks[linkType] ?? []);
-        for (const [index, linkData] of Object.entries(typedLinks)) {
-          links[linkType][index] = foundry.utils.mergeObject(links[linkType][index] ?? {}, linkData);
-        }
-      }
-    }
-
-    // Target for relative input handling
-    const targetName = event.target?.name;
-
-    // Handle relative input
-    function relativeInput(key, { min = -Infinity, max = Infinity, current, quantity = false, decimals = 0 } = {}) {
-      let value = foundry.utils.getProperty(system, key);
-      if (value === undefined) return null;
-
-      value = value.normalize("NFKD");
-
-      // Not editing, unset value to prevent absurd changes
-      if (targetName !== `system.${key}`) {
-        foundry.utils.setProperty(system, key, undefined);
-        return null;
-      }
-
-      // Add or subtract values
-      let newValue;
-
-      // Relative input
-      if (/^(\+|-)([.\d]+)/.test(value)) {
-        const operator = RegExp.$1;
-        let value = parseFloat(RegExp.$2);
-        if (operator === "-") value = -value;
-        current ??= foundry.utils.getProperty(oldData.system, key);
-        newValue = current + value;
-      }
-      // Exact value
-      else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
-        newValue = parseFloat(value.replace(/^=/, ""));
-      }
-      // Cleared
-      else if (value === "") {
-        newValue = 0;
-      }
-      // Reset on invalid value
-      else {
-        newValue = 0;
-        // Trigger warning for bad value
-        event.target.setCustomValidity(game.i18n.localize("PF1.Warning.InvalidInput"));
-      }
-
-      foundry.utils.setProperty(system, key, pf1.utils.limitPrecision(Math.clamp(newValue, min, max), decimals));
-      return newValue;
-    }
-
-    if (this.item.isPhysical) {
-      // Ensure values are stored as lbs
-      if (system.weight) {
-        if (system.weight?.value !== undefined) {
-          const current = pf1.utils.convertWeight(oldData.system.weight?.value ?? 0);
-          const value = relativeInput("weight.value", { current, decimals: 2, quantity: true });
-          if (value === null) {
-            system.weight.value = undefined;
-          } else {
-            system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
-          }
-        }
-
-        if (system.weight?.reduction?.value !== undefined) {
-          const current = pf1.utils.convertWeight(oldData.system.weight?.reduction?.value ?? 0);
-          const value = relativeInput("weight.reduction.value", { min: 0, decimals: 2, current });
-          if (value === null) {
-            system.weight.reduction.value = undefined;
-          } else {
-            system.weight.reduction.value = pf1.utils.convertWeightBack(system.weight.reduction.value);
-          }
-        }
-      }
-
-      // Relative input handling, which also cancels updates if no relative input happened.
-      // Avoids value drift caused by displayed value not agreeing with base value
-
-      // Change currencies with relative values
-      if (typeof system.currency === "object") {
-        for (const currencyId of Object.keys(formData.system.currency)) {
-          relativeInput(`currency.${currencyId}`, { min: 0 });
-        }
-      }
-      relativeInput("quantity", { min: 0 });
-
-      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
-
-      // Adjust with quantity
-      relativeInput("price", { min: 0, quantity: true, decimals: priceDecimals });
-      relativeInput("unidentified.price", { min: 0, quantity: true, decimals: priceDecimals });
-
-      // Adjust current and max HP relatively
-      relativeInput("hp.value", { min: 0, current: this.item.system.hp?.value });
-      relativeInput("hp.base", { min: 1 });
-      relativeInput("hardness", { min: 0 });
-
-      relativeInput("weight.reduction.percent", { min: 0, max: 100, decimals: 0 });
-
-      // Adjust current or max HP if adjusting the other would break logical constraints
-      const nHpVal = system.hp?.value;
-      const hpVal = nHpVal ?? oldData.system.hp?.value ?? 0;
-      const nHpBase = system.hp?.base;
-      const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
-
-      // Adjust only if the relevant field was edited
-      if (targetName === "system.hp.value") {
-        const realMax = this.item.system.hp?.max || 0;
-        if (Number.isFinite(nHpVal) && hpVal > realMax) {
-          foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));
-        }
-      }
-    }
-
-    // Adjust Material Addons
-    // The available addons can change depending in the chosen material,
-    // so we need to get the values to build the addons on the item.
-    const material = this.item.type === "equipment" ? system.armor?.material : system.material;
-    if (material?.addon) {
-      // Convert to array
-      material.addon = Object.entries(material.addon)
-        .filter(([_, chosen]) => chosen)
-        .map(([key]) => key);
-    }
-
-    // Validate max uses formula and set current uses to maximum if null
-    if (
-      formData.system.uses?.maxFormula &&
-      formData.system.uses?.maxFormula !== (this.item.system.uses?.maxFormula || "")
-    ) {
-      try {
-        const roll = new pf1.dice.RollPF(formData.system.uses.maxFormula, this.item.getRollData()).evaluateSync();
-        formData.system.uses.value ??= roll.total;
-      } catch (err) {
-        console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
-      }
-    }
-
-    const preparation = formData.system?.preparation;
-    if (preparation) {
-      if (typeof preparation.value === "boolean") {
-        preparation.value = preparation.value === true ? 1 : 0;
-        preparation.max = preparation.value;
-      }
-    }
-
-    // Update the Item
-    return super._updateObject(event, formData);
   }
 
   /* -------------------------------------------- */
@@ -1602,23 +1438,39 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    *
    * @hidden
    * @override
-   * @param {JQuery<HTMLElement>} jq
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    const editable = this.isEditable;
 
     this.#resetPending();
 
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    const editable = this.isEditable;
+    const html = this.element.querySelector(".window-content");
 
-    const html = jq[0];
+    new foundry.applications.ux.DragDrop.implementation({
+      dragSelector: ".draggable",
+      permissions: {
+        dragstart: this._canDragStart.bind(this),
+        drop: this._canDragDrop.bind(this),
+      },
+      callbacks: {
+        dragstart: this._onDragStart.bind(this),
+        //dragover: this._onDragOver.bind(this),
+        drop: this._onDrop.bind(this),
+      },
+    }).bind(this.element);
+
+    // Apply root element details
+    html.dataset.tooltipClass = "pf1";
+    html.classList.toggle("editable", editable);
+    html.classList.toggle("locked", !editable);
 
     // Generic click listener
     html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
-    html.addEventListener("contextmenu", this.#onContext.bind(this), { signal: this.#controller.signal });
     html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
     html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
 
@@ -1694,32 +1546,14 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {PointerEvent} event
    */
   #onClick(event) {
+    if (!event.cancelable) return; // Event has been canceled
+
     const target = event.target.closest("[data-action]");
 
-    // Action element
-    if (target) {
-      this._onClickAction(event, target);
-    }
-    // Otherwise check if the click happened in the app
-    else {
+    // Non-action click handler
+    if (!target) {
       this._onClick(event, event.target);
     }
-  }
-
-  /**
-   * Handle action button clicks
-   *
-   * @hidden
-   * @param {PointerEvent} event - Triggering event
-   * @param {HTMLElement} target - Action element
-   * @returns {boolean} - true if handler was found, false otherwise.
-   */
-  _onClickAction(event, target) {
-    const fn = this.#ACTIONS[target.dataset.action];
-    if (!fn) return false;
-
-    fn.call(this, event, target);
-    return true;
   }
 
   /**
@@ -1732,6 +1566,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @returns {boolean} - True if this click was handled, false otherwise
    */
   _onClick(event, target) {
+    if (target.dataset.action) return;
+
     switch (target.tagName) {
       // <input> handler
       case "INPUT":
@@ -1742,6 +1578,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         }
         return false;
       // <span> handler
+      // TODO: Convert to action
       case "SPAN":
         // Originally matched span.text-box.value, simplified here
         if (target.dataset.for && target.classList.contains("text-box")) {
@@ -1750,51 +1587,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         }
     }
 
-    return false;
-  }
-
-  /**
-   * Context handler
-   *
-   * @param {PointerEvent} event
-   */
-  #onContext(event) {
-    const target = event.target.closest("[data-context-action]");
-
-    if (this.element[0].contains(target)) {
-      if (target.classList.contains("disabled")) return;
-      this._onContextAction(event, target);
-    } else {
-      this._onContext(event, event.target);
-    }
-  }
-
-  /**
-   * Handle right-click actions
-   *
-   * @protected
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {boolean} - True if click was handled, false otherwise.
-   */
-  _onContextAction(event, target) {
-    const fn = this.#ACTIONS[target.dataset.contextAction];
-    if (!fn) return false;
-
-    fn.call(this, event, target);
-
-    return true;
-  }
-
-  /**
-   * Non-action context clicks
-   *
-   * @protected
-   * @param {PointerEvent} event - Triggering event
-   * @param {HTMLElement} target - Click target
-   * @returns {boolean} - True if this click was handled, false otherwise
-   */
-  _onContext(event, target) {
     return false;
   }
 
@@ -2272,6 +2064,20 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
+   * Use Item
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onUse(event, target) {
+    const options = { event };
+    if (event.shiftKey) options.skipDialog = true;
+    return this.item.use(options);
+  }
+
+  /**
    * Edit Sources
    *
    * @private
@@ -2355,7 +2161,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {object} dropData - The drop data
    * @returns {Promise<void>}
    */
-  async _onItemDrop(event, srcDoc, dropData) {
+  async _onDropItem(event, srcDoc, dropData) {
     const item = this.item;
 
     // Link charges
@@ -2378,7 +2184,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Links handler
     else {
       const linksTab = event.target.closest(".tab.links .tab[data-group='links']");
-      if (linksTab) this._onLinksDrop(event, dropData);
+      if (linksTab) this._onDropLink(event, dropData);
     }
   }
 
@@ -2398,11 +2204,17 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Dropped into a text box or textarea
     // Special case for charge link field
-    if (event.target.matches("textarea,input[type='text']") && event.target.name !== "system.uses.source") {
-      return this._onTextDrop(event, dropData);
+    const target = event.target;
+    if (
+      target.matches("textarea,input[type='text']") &&
+      target.name !== "system.uses.source" &&
+      !target.disabled &&
+      !target.readOnly
+    ) {
+      return this._onDropText(event, dropData);
     }
 
-    if (!type) return; // Weird drop, just bail out on it
+    if (!type) return void console.warn("PF1 | Unrecognized drop data received"); // Weird drop, just bail out on it
 
     /** @type {ItemPF} */
     const item = this.item;
@@ -2419,7 +2231,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
         const actionId = actionData._id || dropData.actionId;
 
-        this.activateTab("details", { group: "primary" });
+        this.changeTab("details", "primary", { event });
 
         // Re-order
         if (parentItem === item) {
@@ -2450,10 +2262,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         break;
       }
       case pf1.const.dragTypes.change:
-        return this._onChangeDrop(event, dropData);
+        return this._onDropChange(event, dropData);
       case "Item":
-        await this._onItemDrop(event, srcDoc, dropData);
-        break;
+        return this._onDropItem(event, srcDoc, dropData);
       case pf1.const.dragTypes.source: {
         const src = dropData.data;
         const origin = await fromUuid(dropData.uuid);
@@ -2476,7 +2287,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         }
         break;
       }
-
       case "Macro": {
         if (!uuid) return;
         const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.has(this.item.type));
@@ -2530,10 +2340,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           }
         );
 
-        this.activateTab("advanced", "primary");
+        this.changeTab("advanced", "primary", { event });
         break;
       }
-
       default:
         ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
         break;
@@ -2547,7 +2356,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {DragEvent} event
    * @param {object} dropData
    */
-  async _onTextDrop(event, dropData) {
+  async _onDropText(event, dropData) {
     if (!dropData) return;
 
     const elem = event.target;
@@ -2578,7 +2387,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       elem.value = elem.value + text;
     }
 
-    return this._onSubmit(event); // Save
+    this._onSubmitForm(this.options.form, event); // Save
   }
 
   /**
@@ -2588,7 +2397,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {DragEvent} event
    * @param {object} data
    */
-  async _onLinksDrop(event, data) {
+  async _onDropLink(event, data) {
     const elem = event.target;
     const category = elem.closest("[data-tab]").dataset.tab;
 
@@ -2620,20 +2429,24 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {object} data - The data extracted from the drop event
    * @returns {Promise<void>}
    */
-  async _onChangeDrop(event, data) {
+  async _onDropChange(event, data) {
     const item = this.item;
-    const srcDoc = data.uuid ? await fromUuid(data.uuid) : null;
-    const chData = srcDoc.toObject();
+
+    /** @type {pf1.components.ItemChange} */
+    const change = await fromUuid(data.uuid);
+    const chData = change.toObject();
 
     /** @type {ItemPF} */
-    const parentItem = srcDoc.parent;
+    const parentItem = change.document;
 
     const changeId = chData._id || data.changeId;
 
-    this.activateTab("changes", { group: "primary" });
+    this.changeTab("changes", "primary", { event });
+
+    const isSameItem = parentItem === item;
 
     // Sort in same item
-    if (parentItem === item) {
+    if (isSameItem) {
       const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
       if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
 
@@ -2767,6 +2580,25 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   /**
+   * Handle ambiguous clicks on actions
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event - The click event on the item
+   * @param {HTMLElementEventMap} target
+   */
+  static async _onActionClick(event, target) {
+    // Right click, edit
+    if (event.button === 2) {
+      this.constructor._onEditAction.call(this, event, target);
+    }
+    // Left click, expand
+    else {
+      this.constructor._onActionSummary.call(this, event, target);
+    }
+  }
+
+  /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
    * @private
@@ -2864,8 +2696,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   static async _onCreateAction(event, target) {
     event.preventDefault();
 
-    await this._onSubmit(event, { preventRender: true });
-
     const baseName = ["weapon", "attack"].includes(this.item.type)
       ? game.i18n.localize("PF1.Attack")
       : game.i18n.localize("PF1.Use");
@@ -2890,7 +2720,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     event.preventDefault();
 
     const li = target.closest(".item[data-action-id]");
-    if (!this.element[0].contains(li)) return;
+    if (!this.element.contains(li)) return;
 
     this.item.actions.get(li.dataset.actionId).sheet.render(true);
   }
@@ -2909,8 +2739,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const action = this.item.actions.get(actionId).toObject();
     action.name = this._getUniqueActionName(action.name);
     delete action._id;
-
-    await this._onSubmit(event, { preventRender: true });
 
     const [change] = await pf1.components.Action.create(action, { parent: this.item });
 
@@ -2942,11 +2770,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           modal: true, // Require dialog to be resolved
         });
 
-    if (confirmed === true) {
-      await this._onSubmit(event, { preventRender: true });
+    if (!confirmed) return;
 
-      action.delete();
-    }
+    action.delete();
   }
 
   /**
@@ -3008,22 +2834,35 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const changeId = el.dataset.changeId;
     if (!changeId) return;
 
+    // Already open
+    if (document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) return;
+
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
       { changeId }
     );
 
-    content.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
+    //  Map to sheet actions
+    content.addEventListener(
+      "click",
+      (event) => {
+        const button = event.target;
+        const { action } = button.dataset;
 
-    if (!document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) {
-      await game.tooltip.activate(el, {
-        html: content,
-        locked: true,
-        direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
-        cssClass: "pf1 change-menu change-" + changeId,
-      });
-    }
+        const handler = this.options.actions[action];
+
+        handler?.call(this, event, button);
+      },
+      { signal: this.#controller.signal }
+    );
+
+    await game.tooltip.activate(el, {
+      html: content,
+      locked: true,
+      direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
+      cssClass: "pf1 change-menu change-" + changeId,
+    });
   }
 
   /**
@@ -3141,7 +2980,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
     const updateData = { "system.contextNotes": contextNotes };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.item.update(updateData);
   }
 
   /**
@@ -3175,7 +3014,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           modal: true, // Require dialog to be resolved
         });
 
-    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
+    if (!confirmed) return;
+
+    this.item.update(updateData);
   }
 
   /**
@@ -3264,14 +3105,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           modal: true, // Require dialog to be resolved
         });
 
-    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
+    if (!confirmed) return;
+
+    this.item.update(updateData);
   }
 
   static async _onDeleteResource(event, _target) {
     event.preventDefault();
 
     const updateData = { "system.uses.-=source": null };
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.item.update(updateData);
   }
 
   /**
@@ -3291,9 +3134,9 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     // Get and set real value
     const { inputValue } = target.dataset;
-    let origValue = inputValue ?? foundry.utils.getProperty(this.item, target.name);
+    let origValue = inputValue ?? foundry.utils.getProperty(this.item._source, target.name);
     const displayValue = target.value;
-    target.value = origValue;
+    target.value = origValue || "";
     target.select();
 
     // Restore old display on unfocus if nothing was changed
@@ -3326,8 +3169,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
 
     if (this.item.type !== "weapon") throw new Error("Only weapons can be created linked attacks from!");
-
-    await this._onSubmit(event, { preventRender: true });
 
     const item = this.item;
 
@@ -3364,8 +3205,6 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
 
     if (this.item.type !== "class") throw new Error("Only classes can create linked spellbooks!");
-
-    await this._onSubmit(event, { preventRender: true });
 
     await this.item.actor.createSpellbook({ ...this.item.system.casting, class: this.item.system.tag });
 
@@ -3564,7 +3403,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     notes.push("");
     const updateData = { [name]: notes };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.item.update(updateData);
   }
 
   /**
@@ -3600,25 +3439,222 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
           modal: true, // Require dialog to be resolved
         });
 
-    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
+    if (!confirmed) return;
+
+    this.item.update(updateData);
+  }
+
+  /**
+   * Override to ignore readonly values.
+   *
+   * @override
+   * @hidden
+   */
+  async submit(submitOptions = {}) {
+    const formConfig = this.options.form;
+    const form = this.form;
+    const event = new SubmitEvent("submit", { cancelable: true });
+    const formData = new foundry.applications.ux.FormDataExtended(form, { readonly: false });
+    return formConfig.handler.call(this, event, form, formData, submitOptions);
+  }
+
+  /**
+   * Override to ignore readonly values.
+   *
+   * @override
+   * @hidden
+   */
+  async _onSubmitForm(formConfig, event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const { handler, closeOnSubmit } = formConfig;
+    const formData = new foundry.applications.ux.FormDataExtended(form, { readonly: false });
+    try {
+      await handler.call(this, event, form, formData);
+    } catch (err) {
+      ui.notifications.error(err, { console: true });
+      return; // Do not close
+    }
+  }
+
+  /**
+   * Extend the parent class _updateObject method to ensure that damage ends up in an Array
+   *
+   * @hidden
+   * @override
+   * @param {Event} event        The form submission event
+   * @param {HTMLFormElement} form The HTML form element
+   * @param {FormDataExtended} formData    The object of form data to be applied to the update
+   * @returns {Promise<void>}
+   */
+  _processFormData(event, form, formData) {
+    formData = super._processFormData(event, form, formData);
+
+    const oldData = this.item.toObject();
+    /**
+     * System data in form data
+     *
+     * @type {pf1.models.item.BaseItemModel}
+     */
+    const system = formData.system;
+    const links = system.links;
+
+    if (links) {
+      const oldLinks = oldData.system?.links ?? {};
+      // Handle links arrays
+      for (const [linkType, typedLinks] of Object.entries(links)) {
+        if (Array.isArray(typedLinks)) continue; // Already handled by something else
+
+        // Maintain array and merge new data in
+        links[linkType] = foundry.utils.deepClone(oldLinks[linkType] ?? []);
+        for (const [index, linkData] of Object.entries(typedLinks)) {
+          links[linkType][index] = foundry.utils.mergeObject(links[linkType][index] ?? {}, linkData);
+        }
+      }
+    }
+
+    // Target for relative input handling
+    const targetName = event.target?.name;
+
+    // Handle relative input
+    function relativeInput(key, { min = -Infinity, max = Infinity, current, quantity = false, decimals = 0 } = {}) {
+      let value = foundry.utils.getProperty(system, key);
+      if (value === undefined) return null;
+
+      value = value.normalize("NFKD");
+
+      // Not editing, unset value to prevent absurd changes
+      if (targetName !== `system.${key}`) {
+        foundry.utils.setProperty(system, key, undefined);
+        return null;
+      }
+
+      // Add or subtract values
+      let newValue;
+
+      // Relative input
+      if (/^(\+|-)([.\d]+)/.test(value)) {
+        const operator = RegExp.$1;
+        let value = parseFloat(RegExp.$2);
+        if (operator === "-") value = -value;
+        current ??= foundry.utils.getProperty(oldData.system, key);
+        newValue = current + value;
+      }
+      // Exact value
+      else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
+        newValue = parseFloat(value.replace(/^=/, ""));
+      }
+      // Cleared
+      else if (value === "") {
+        newValue = 0;
+      }
+      // Reset on invalid value
+      else {
+        newValue = 0;
+        // Trigger warning for bad value
+        event.target.setCustomValidity(game.i18n.localize("PF1.Warning.InvalidInput"));
+      }
+
+      foundry.utils.setProperty(system, key, pf1.utils.limitPrecision(Math.clamp(newValue, min, max), decimals));
+      return newValue;
+    }
+
+    if (this.item.isPhysical) {
+      // Ensure values are stored as lbs
+      if (system.weight) {
+        if (system.weight?.value !== undefined) {
+          const current = pf1.utils.convertWeight(oldData.system.weight?.value ?? 0);
+          const value = relativeInput("weight.value", { current, decimals: 2, quantity: true });
+          if (value === null) {
+            system.weight.value = undefined;
+          } else {
+            system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
+          }
+        }
+
+        if (system.weight?.reduction?.value !== undefined) {
+          const current = pf1.utils.convertWeight(oldData.system.weight?.reduction?.value ?? 0);
+          const value = relativeInput("weight.reduction.value", { min: 0, decimals: 2, current });
+          if (value === null) {
+            system.weight.reduction.value = undefined;
+          } else {
+            system.weight.reduction.value = pf1.utils.convertWeightBack(system.weight.reduction.value);
+          }
+        }
+      }
+
+      // Relative input handling, which also cancels updates if no relative input happened.
+      // Avoids value drift caused by displayed value not agreeing with base value
+
+      // Change currencies with relative values
+      if (typeof system.currency === "object") {
+        for (const currencyId of Object.keys(formData.system.currency)) {
+          relativeInput(`currency.${currencyId}`, { min: 0 });
+        }
+      }
+      relativeInput("quantity", { min: 0 });
+
+      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
+
+      // Adjust with quantity
+      relativeInput("price", { min: 0, quantity: true, decimals: priceDecimals });
+      relativeInput("unidentified.price", { min: 0, quantity: true, decimals: priceDecimals });
+
+      // Adjust current and max HP relatively
+      relativeInput("hp.value", { min: 0, current: this.item.system.hp?.value });
+      relativeInput("hp.base", { min: 1 });
+      relativeInput("hardness", { min: 0 });
+
+      relativeInput("weight.reduction.percent", { min: 0, max: 100, decimals: 0 });
+
+      // Adjust current or max HP if adjusting the other would break logical constraints
+      const nHpVal = system.hp?.value;
+      const hpVal = nHpVal ?? oldData.system.hp?.value ?? 0;
+      const nHpBase = system.hp?.base;
+      const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
+
+      // Adjust only if the relevant field was edited
+      if (targetName === "system.hp.value") {
+        const realMax = this.item.system.hp?.max || 0;
+        if (Number.isFinite(nHpVal) && hpVal > realMax) {
+          foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));
+        }
+      }
+    }
+
+    // Adjust Material Addons
+    // The available addons can change depending in the chosen material,
+    // so we need to get the values to build the addons on the item.
+    const material = this.item.type === "equipment" ? system.armor?.material : system.material;
+    if (material?.addon) {
+      // Convert to array
+      material.addon = Object.entries(material.addon)
+        .filter(([_, chosen]) => chosen)
+        .map(([key]) => key);
+    }
+
+    // Validate max uses formula and set current uses to maximum if null
+    if (
+      formData.system.uses?.maxFormula &&
+      formData.system.uses?.maxFormula !== (this.item.system.uses?.maxFormula || "")
+    ) {
+      try {
+        const roll = new pf1.dice.RollPF(formData.system.uses.maxFormula, this.item.getRollData()).evaluateSync();
+        formData.system.uses.value ??= roll.total;
+      } catch (err) {
+        console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
+      }
+    }
+
+    const preparation = formData.system?.preparation;
+    if (preparation) {
+      if (typeof preparation.value === "boolean") {
+        preparation.value = preparation.value === true ? 1 : 0;
+        preparation.max = preparation.value;
+      }
+    }
+
+    // Update the Item
+    return formData;
   }
 }
-
-/**
- * @typedef {object} DescriptionAttribute
- * @property {string} name - Data path to which the input will be written
- * @property {boolean} [fakeName] - Is player lied to about what they're editing. Unused.
- * @property {string} id
- * @property {boolean} [isNumber] - Whether the input is a number (text input)
- * @property {boolean} [isBoolean] - Whether the input is a boolean (checkbox)
- * @property {boolean} [isRange] - Whether this is a dual input for a value and a maximum value
- * @property {string} label - The label for the input
- * @property {string | boolean | number | {value: string | number, name: string}} value - The value that is show in the sidebar.
- *   Ranges require an object with `value` and `name` properties.
- * @property {{value: string | number, name: string}} [max] - Maximum value for a range input
- * @property {number} [decimals] - Number of decimals to display for `number`s
- * @property {boolean} [fakeValue] - Is {@link DescriptionAttribute#inputValue} actually used.
- * @property {string} [inputValue] - Value that will appear in the input field when it is edited,
- *                                   overriding the default value retrieved from the item data
- *                                   using {@link DescriptionAttribute#name}
- */

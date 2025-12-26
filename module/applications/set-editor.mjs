@@ -109,6 +109,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
     // TODO: Add progress bar for slow fetches
     for (const pack of packs) {
       const packDocuments = await pack.getIndex({ fields: ["system.subType", this.options.path] });
+      const documentName = pack.metadata.documentName;
 
       /**
        * Some documents such as {@link pf1.documents.item.ItemFeatPF} rely on the item.type to set the subType
@@ -117,20 +118,20 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
        * The function {@link pf1.utils.isItemSameSubGroup} does not support index entries so this function is
        * necessary.
        *
-       * @param {Document} document - The document to check.
+       * @param {object} entry - The index entry to check.
        * @returns {boolean} Whether the document has a matching subType
        */
-      const documentSubTypeMatch = (document) => {
-        let subType = document.system.subType;
+      const entrySubTypeMatch = (entry) => {
+        let subType = entry.system?.subType;
         // TODO: Determine default subtype better
-        subType ||= CONFIG[document.documentName].dataModels[document.type].cleanData().subType;
+        subType ||= CONFIG[documentName].dataModels[entry.type].cleanData().subType;
 
         if (!subType) return true;
         return this.document.system.subType === subType;
       };
 
       entries.push(
-        ...packDocuments.filter((document) => document.type === this.document.type && documentSubTypeMatch(document))
+        ...packDocuments.filter((document) => document.type === this.document.type && entrySubTypeMatch(document))
       );
     }
 

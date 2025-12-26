@@ -1,4 +1,22 @@
-.pf1.item.sheet form > header {
+:is(.pf1, .pf1-v2).sheet .window-content .sheet-header {
+  gap: 0.3rem;
+
+  flex: 0 var(--pf1-header-height);
+
+  .header-details {
+    //border-bottom: var(--pf1-border-groove);
+  }
+
+  img.profile {
+    flex: 0 var(--pf1-header-height);
+    height: var(--pf1-header-height);
+    width: var(--pf1-header-height);
+  }
+
+  .summary-text input {
+    --input-height: 1.5rem;
+  }
+
   .item-name {
     input.unidentified {
       color: var(--color-text-dark-inactive);

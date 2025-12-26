@@ -1,7 +1,23 @@
+// HACKS
+.pf1-v2.sheet {
+  .item-list {
+    h3,
+    h4 {
+      color: inherit;
+      font: inherit;
+    }
+
+    .item-name h4 {
+      font-size: var(--font-size-13);
+    }
+  }
+}
+
+// Normal styles
+.pf1-v2.sheet,
 .pf1.sheet {
   .item-groups-list {
     overflow: hidden scroll;
-    height: 100%;
   }
 
   .item-groups-list,
@@ -13,372 +29,405 @@
 
   .item-list {
     overflow: hidden;
+
+    margin-bottom: 2px;
+
+    .info.placeholder {
+      text-align: center;
+    }
   }
 
-  // Item List Header
+  // Item list header
   .item-list-header {
-    margin: 0 0 2px 0;
-    padding: 0;
-    background: var(--pf1-bg-dark-0);
-    border: var(--pf1-border-groove);
-    line-height: 24px;
+    flex: 0;
+
+    display: flex;
+    flex-flow: row nowrap;
+
+    > .item-name {
+      flex: 1;
+    }
+
     flex: 0 0 24px;
 
+    margin: 2px 0;
+    padding: 0;
+    background: var(--table-header-bg-color);
+    border: 1px groove var(--pf1-table-border);
+
     font-size: var(--font-size-12, 9pt);
+    font-weight: bold;
 
     h3 {
-      margin: 0;
+      flex: 1;
+
       padding-left: 5px;
-      font-size: var(--font-size-12);
+      margin: 0;
+
+      font: inherit;
+      color: inherit;
+      font-size: var(--font-size-14);
       font-weight: bold;
+
       border: unset;
     }
 
+    .controls {
+      flex: 0;
+    }
+
+    .controls,
     .item-controls {
       justify-content: space-evenly;
+      align-items: center;
     }
   }
 
-  .item-list-header,
-  .item {
-    > *:not(:last-child) {
-      border-right: 1px solid var(--color-border-light-secondary);
-    }
-
-    > .item-detail {
-      justify-content: center;
-
-      &.item-uses {
-        justify-content: space-evenly;
-      }
-    }
-
-    > .item-controls {
-      justify-content: space-evenly;
-    }
-
-    .item-name {
-      .quantity {
-        font-size: var(--font-size-11);
-        //vertical-align: super; // Does nothing in flex
-        align-self: flex-start;
-
-        &::before {
-          content: "(";
-        }
-
-        &::after {
-          content: ")";
-        }
+  .item-list {
+    .item-list-header,
+    .item {
+      > *:not(:last-child) {
+        border-right: 1px solid var(--color-border-light-secondary);
       }
 
-      .change-formula {
-        margin: 0 2px;
-      }
-
-      > textarea {
-        margin: 0 2px;
-      }
-
-      .item-info {
-        flex: 0 0 16px;
-        margin-right: 4px;
-      }
-    }
-
-    .item-enabled {
-      flex: 0 0 48px;
-      justify-content: center;
-    }
-
-    .item-operator {
-      flex: 0 0 56px;
-    }
-
-    .item-target {
-      flex: 0 0 160px;
-
-      .change-target,
-      .context-note-target {
-        flex: 0 0 156px;
-        width: 156px;
-      }
-    }
-
-    .item-type {
-      flex: 0 0 112px;
-
-      .change-type {
-        flex: 0 0 108px;
-        width: 108px;
-      }
-    }
-
-    .item-priority {
-      flex: 0 0 32px;
-    }
-
-    &.flexcol {
-      height: 100%;
-    }
-
-    &:is(.disabled, .empty, .destroyed) {
-      .item-name {
-        h4 {
-          text-decoration: line-through;
-          color: var(--pf1-tan);
-        }
-      }
-    }
-
-    &.broken {
-      .item-name {
-        h4 {
-          color: var(--pf1-rust);
-        }
-      }
-    }
-
-    // Item Header Name
-    .item-name {
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      align-items: center;
-
-      display: inline-flex;
-      gap: 0.3rem;
-
-      &.flag-name {
-        cursor: initial;
-      }
-
-      h4 {
-        margin: 0;
-        border: unset;
-      }
-    }
-
-    .item-image {
-      height: 24px;
-      flex: 0 0 24px;
-      background-size: 24px;
-      background: no-repeat center;
-      background-size: contain;
-      align-content: center;
-
-      &:hover:not(.no-hover) {
-        background-image: var(--icon-info) !important;
-        background-size: contain;
-      }
-
-      + .item-name {
-        margin-left: 0.3rem;
-      }
-    }
-
-    input[type="checkbox"] {
-      height: auto;
-    }
-
-    // Item Dropdown Properties
-    .item-properties {
-      margin-top: 3px;
-    }
-
-    // Charged
-    .item-recharge {
-      flex: 0 0 80px;
-      text-align: right;
-      font-size: var(--font-size-12);
-      color: var(--pf1-tan);
-    }
-
-    // Item Detail Sections
-    .item-detail {
-      height: 24px;
-      flex: 0 0 80px;
-      font-size: var(--font-size-12);
-      color: var(--pf1-control-color);
-      text-align: center;
-      overflow: hidden;
-      white-space: nowrap;
-      display: flex;
-      flex-flow: row nowrap;
-      align-items: center;
-
-      .pf-icon {
-        color: var(--pf1-tan);
-        font-size: 22px;
-      }
-
-      // Do not apply padding to formula fields to squeeze out two pixels
-      &[class^="item-"]:not([class~="item-damage"], [class~="item-attacks"]) {
-        padding: 0 1px 0 1px;
-      }
-
-      &.item-actions {
-        flex: 0 0 32px;
+      > .item-detail {
         justify-content: center;
 
-        & > div {
+        &.item-uses {
+          justify-content: space-evenly;
+        }
+      }
+
+      > .item-controls {
+        justify-content: space-evenly;
+      }
+
+      .item-name {
+        .quantity {
+          font-size: var(--font-size-11);
+          //vertical-align: super; // Does nothing in flex
+          align-self: flex-start;
+
+          &::before {
+            content: "(";
+          }
+
+          &::after {
+            content: ")";
+          }
+        }
+
+        .change-formula {
+          margin: 0 2px;
+        }
+
+        > textarea {
+          margin: 0 2px;
+        }
+
+        .item-info {
           flex: 0 0 16px;
-        }
-
-        .item-action {
-          display: inline-flex;
+          margin-right: 4px;
         }
       }
 
-      &.item-slot {
-        flex: 0 0 64px;
-
-        > span {
-          text-overflow: ellipsis;
-          overflow: hidden;
-        }
+      .item-enabled {
+        flex: 0 0 48px;
+        justify-content: center;
       }
 
-      &.item-usage {
-        flex: 0 0 80px;
-      }
-
-      &.item-type {
-        flex: 0 0 42px;
-      }
-
-      &.item-value {
-        flex: 0 0 72px;
-      }
-
-      &.item-weight {
+      .item-operator {
         flex: 0 0 56px;
       }
 
-      &.item-priority {
-        flex: 0 0 32px;
-        text-align: center;
-      }
+      .item-target {
+        flex: 0 0 160px;
 
-      &.item-hidden {
-        flex: 0 0 32px;
-      }
-
-      &.item-identified {
-        flex: 0 0 32px;
-      }
-
-      &.item-carried {
-        flex: 0 0 32px;
-      }
-
-      &.item-equipped {
-        flex: 0 0 32px;
-      }
-
-      &.item-uses {
-        flex: 0 0 64px;
-
-        .sep {
-          flex: 0;
+        .change-target,
+        .context-note-target {
+          flex: 0 0 156px;
+          width: 156px;
         }
       }
 
-      &.item-attacks {
+      .item-type {
+        flex: 0 0 112px;
+
+        .change-type {
+          flex: 0 0 108px;
+          width: 108px;
+        }
+      }
+
+      .item-priority {
+        flex: 0 0 32px;
+      }
+
+      &.flexcol {
+        height: 100%;
+      }
+
+      &:is(.disabled, .empty, .destroyed) {
+        .item-name {
+          h4 {
+            text-decoration: line-through;
+            color: var(--pf1-tan);
+          }
+        }
+      }
+
+      &.broken {
+        .item-name {
+          h4 {
+            color: var(--pf1-rust);
+          }
+        }
+      }
+
+      // Item Header Name
+      .item-name {
+        white-space: nowrap;
+        overflow: hidden;
+        align-items: center;
+
+        display: inline-flex;
+        gap: 0.3rem;
+
+        &.flag-name {
+          cursor: initial;
+        }
+
+        h4 {
+          margin: 0;
+          border: unset;
+        }
+      }
+
+      .item-image {
+        height: 24px;
+        flex: 0 0 24px;
+        background-size: 24px;
+        background: no-repeat center;
+        background-size: contain;
+        align-content: center;
+
+        &:hover:not(.no-hover) {
+          background-image: var(--icon-info) !important;
+          background-size: contain;
+        }
+
+        + .item-name {
+          margin-left: 0.3rem;
+        }
+      }
+
+      input[type="checkbox"] {
+        height: auto;
+      }
+
+      // Item Dropdown Properties
+      .item-properties {
+        margin-top: 3px;
+      }
+
+      // Charged
+      .item-recharge {
         flex: 0 0 80px;
-      }
-
-      &.item-damage {
-        flex: 0 0 100px;
-
-        > .resolved-formula {
-          text-overflow: ellipsis;
-          overflow: hidden;
-        }
-      }
-
-      &.item-range {
-        flex: 0 1 56px;
-      }
-
-      &.item-button {
-        flex: 0 0 64px;
-
-        button {
-          height: 24px;
-          font-size: var(--font-size-12);
-          padding: 0;
-          line-height: 2;
-        }
-      }
-    }
-
-    a.item-control {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-
-      &.item-toggle-prepared {
-        color: rgba(75, 75, 75, 0.3);
-
-        &.enabled {
-          color: rgba(75, 75, 75, 1);
-        }
-      }
-    }
-
-    .item-level {
-      flex: 0 0 40px;
-    }
-
-    .item-subtype {
-      flex: 0 0 120px;
-    }
-
-    .item-feat-level {
-      flex: 0 0 60px;
-    }
-
-    .item-active {
-      flex: 0 0 60px;
-    }
-
-    // Item Control Buttons
-    .item-controls {
-      flex: 0 0 120px;
-      display: flex;
-      flex-flow: row nowrap;
-      overflow-x: hidden;
-      white-space: nowrap;
-
-      a {
-        flex: 0 0 16px;
+        text-align: right;
         font-size: var(--font-size-12);
-        text-align: center;
+        color: var(--pf1-tan);
+      }
+
+      // Item Detail Sections
+      .item-detail {
+        height: 24px;
+        flex: 0 0 80px;
+        font-size: var(--font-size-12);
         color: var(--pf1-control-color);
+        text-align: center;
+        overflow: hidden;
+        white-space: nowrap;
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+
+        .pf-icon {
+          color: var(--pf1-tan);
+          font-size: 22px;
+        }
+
+        // Do not apply padding to formula fields to squeeze out two pixels
+        &[class^="item-"]:not([class~="item-damage"], [class~="item-attacks"]) {
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-actions {
+          flex: 0 0 32px;
+          justify-content: center;
+
+          & > div {
+            flex: 0 0 16px;
+          }
+
+          .item-action {
+            display: inline-flex;
+          }
+        }
+
+        &.item-slot {
+          flex: 0 0 64px;
+
+          > span {
+            text-overflow: ellipsis;
+            overflow: hidden;
+          }
+        }
+
+        &.item-usage {
+          flex: 0 0 80px;
+        }
+
+        &.item-type {
+          flex: 0 0 42px;
+        }
+
+        &.item-value {
+          flex: 0 0 72px;
+        }
+
+        &.item-weight {
+          flex: 0 0 56px;
+        }
+
+        &.item-priority {
+          flex: 0 0 32px;
+          text-align: center;
+        }
+
+        &.item-hidden {
+          flex: 0 0 32px;
+        }
+
+        &.item-identified {
+          flex: 0 0 32px;
+        }
+
+        &.item-carried {
+          flex: 0 0 32px;
+        }
+
+        &.item-equipped {
+          flex: 0 0 32px;
+        }
+
+        &.item-uses {
+          flex: 0 0 64px;
+
+          .sep {
+            flex: 0;
+          }
+        }
+
+        &.item-attacks {
+          flex: 0 0 80px;
+        }
+
+        &.item-damage {
+          flex: 0 0 100px;
+
+          > .resolved-formula {
+            text-overflow: ellipsis;
+            overflow: hidden;
+          }
+        }
+
+        &.item-range {
+          flex: 0 1 56px;
+        }
+
+        &.item-button {
+          flex: 0 0 64px;
+
+          button {
+            height: 24px;
+            font-size: var(--font-size-12);
+            padding: 0;
+            line-height: 2;
+          }
+        }
       }
 
-      &.basic {
-        flex: 0 0 48px;
+      a.item-control {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+
+        &.item-toggle-prepared {
+          color: rgba(75, 75, 75, 0.3);
+
+          &.enabled {
+            color: rgba(75, 75, 75, 1);
+          }
+        }
       }
-    }
 
-    .item-summary-container {
-      flex: 0 0 100%;
-    }
+      .item-level {
+        flex: 0 0 40px;
+      }
 
-    // Item Dropdown Summary
-    .item-summary {
-      flex: 0 0 100%;
-      font-size: var(--font-size-12);
-      line-height: 1.5;
-      padding: 0.25em 0.5em;
-      border-top: 1px solid var(--pf1-faint);
+      .item-subtype {
+        flex: 0 0 120px;
+      }
+
+      .item-feat-level {
+        flex: 0 0 60px;
+      }
+
+      .item-active {
+        flex: 0 0 60px;
+      }
+
+      // Item Control Buttons
+      .item-controls {
+        flex: 0 0 120px;
+        display: flex;
+        flex-flow: row nowrap;
+        overflow-x: hidden;
+        white-space: nowrap;
+
+        a {
+          flex: 0 0 16px;
+          font-size: var(--font-size-12);
+          text-align: center;
+          color: var(--pf1-control-color);
+        }
+
+        &.basic {
+          flex: 0 0 48px;
+        }
+      }
+
+      .item-summary-container {
+        flex: 0 0 100%;
+      }
+
+      // Item Dropdown Summary
+      .item-summary {
+        flex: 0 0 100%;
+        font-size: var(--font-size-12);
+        line-height: 1.5;
+        padding: 0.25em 0.5em;
+        border-top: 1px solid var(--pf1-faint);
+      }
     }
   }
 
+  .item-list .item .item-name {
+    cursor: pointer;
+  }
+
   .item-list-header .item-name {
-    cursor: initial;
+    //cursor: initial;
   }
 
   .item-list {
@@ -394,5 +443,18 @@
 
       .itemBackground();
     }
+  }
+}
+
+body.theme-light .pf1-v2,
+.pf1-v2.theme-light {
+  .item-list-header {
+    //var(--table-header-bg-color);
+  }
+}
+body.theme-dark .pf1-v2,
+.pf1-v2.theme-dark {
+  .item-list-header {
+    --table-header-border-color: #666;
   }
 }

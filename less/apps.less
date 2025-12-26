@@ -3,8 +3,6 @@
 /* ----------------------------------------- */
 
 .pf1 {
-  --pf1-header-height: 100px;
-
   .window-content {
     header {
       flex: 0;
@@ -57,17 +55,6 @@
         color: #aa0000;
       }
     }
-  }
-
-  input[type="number"]::placeholder,
-  input[type="text"]::placeholder,
-  .placeholder {
-    color: var(--pf1-tan);
-  }
-
-  input[type="text"]:disabled,
-  input[type="text"][disabled] {
-    color: var(--pf1-tan);
   }
 
   li {
@@ -184,14 +171,6 @@
     flex: 0;
   }
 
-  .help-text {
-    background-color: rgba(10, 0, 0, 0.05);
-    border: dotted var(--pf1-bg-dark-1);
-    flex: 0 0 24px;
-    padding: 3px;
-    margin-bottom: 3px;
-  }
-
   .item-links {
     flex: 0 0 24px;
   }
@@ -228,8 +207,9 @@
     }
 
     .tab {
-      height: 100%;
       gap: 2px;
+      overflow: hidden;
+      flex: 1;
 
       &.active {
         display: flex;
@@ -241,7 +221,6 @@
       }
 
       section {
-        height: 100%;
         overflow: hidden;
 
         &.secret {
@@ -304,93 +283,6 @@
   }
 
   /* ----------------------------------------- */
-  /*  Sheet Header                             */
-  /* ----------------------------------------- */
-  .sheet-header {
-    flex: 0 0 var(--pf1-header-height);
-    border-bottom: var(--pf1-border-groove);
-    align-items: center;
-
-    :is(h1, h2, h3, h4, h5) {
-      font: var(--modesto);
-    }
-
-    /* Item Name */
-    h1 {
-      flex: 1;
-      border-bottom: none;
-      margin: 0;
-      padding: 0;
-
-      input {
-        font-size: calc(var(--font-size-28) * 1.2);
-        font-variant-caps: small-caps;
-        margin: 0;
-      }
-    }
-
-    /* Profile Image */
-    img.profile {
-      flex: 0 0 var(--pf1-header-height);
-      width: var(--pf1-header-height);
-      height: var(--pf1-header-height);
-      object-fit: contain;
-      border: none;
-      border-right: var(--pf1-border-groove);
-    }
-
-    .summary-text {
-      flex: 0 100%;
-
-      padding: 0 3px;
-    }
-
-    /* Header Summary Details */
-    .summary {
-      display: flex;
-      flex: 0 100%;
-
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: var(--pf1-border-groove);
-
-      li {
-        display: inline-flex;
-        width: 33.33%;
-        padding: 0 3px;
-        border-right: var(--pf1-border-groove);
-        border-bottom: var(--pf1-border-groove);
-        color: var(--pf1-olive);
-        height: 1.7em;
-
-        input {
-          vertical-align: top;
-        }
-
-        > label {
-          display: inline-flex;
-          align-items: center;
-          white-space: nowrap;
-
-          input.value {
-            text-align: center;
-          }
-        }
-      }
-    }
-
-    .header-details {
-      .summary {
-        input[type="checkbox"] {
-          margin: 0;
-          height: 16px;
-        }
-      }
-    }
-  }
-
-  /* ----------------------------------------- */
   /*  Sheet Navigation                         */
   /* ----------------------------------------- */
 
@@ -431,6 +323,9 @@
   /* ----------------------------------------- */
 
   .primary-body {
+    display: flex;
+    flex-flow: column nowrap;
+
     flex: 1;
     overflow: hidden;
 

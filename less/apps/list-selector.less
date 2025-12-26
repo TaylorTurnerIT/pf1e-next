@@ -18,13 +18,9 @@
   }
 
   table {
-    margin: 0;
-    border-radius: unset;
-    border: unset;
     table-layout: fixed;
 
     thead {
-      background: unset;
       text-align: center;
       text-shadow: unset;
       font-size: var(--font-size-14);
@@ -40,7 +36,7 @@
 
     tbody {
       tr {
-        border-top: var(--pf1-v2-border-width) solid transparent;
+        border-top: var(--pf1-v2-border-width) solid var(--pf1-table-border);
 
         &.is-dragged {
           opacity: 0.25;
@@ -53,16 +49,16 @@
     }
 
     :is(td, th) {
-      padding: 0.5rem;
+      //padding: 0.5rem;
 
       &:first-child {
-        padding-left: 1rem;
+        //padding-left: 1rem;
       }
 
       &.drag-control {
         width: 2.5rem;
         cursor: move;
-        color: var(--pf1-v2-text-muted);
+        color: var(--color-text-subtle);
       }
 
       &.entry-control {
@@ -88,7 +84,7 @@
     }
 
     a {
-      color: var(--pf1-v2-text-primary);
+      color: var(--color-text-primary);
       text-decoration: none;
       font-weight: bold;
     }

@@ -142,58 +142,48 @@
       <div class="notice info-box-header">
         <h3>{{localize "PF1.Haunt.Notice"}}</h3>
 
-        <div class="flexrow full-width">
-          <div class="info-box notice-value">
-            <h5>{{localize "PF1.Skills"}}</h5>
-            <span class="value">
-              {{formInput fields.details.fields.notice.fields.value value=system.details.notice.value}}
-            </span>
-          </div>
-          <div class="info-box notice-dc">
-            <h5>{{localize "PF1.DC"}}</h5>
-            <span class="value text-box direct">
-              {{formInput fields.details.fields.notice.fields.dc value=system.details.notice.dc}}
-            </span>
-          </div>
+        <div class="info-box notice-value">
+          <h5>{{localize "PF1.Skills"}}</h5>
+          <span class="value">
+            {{formInput fields.details.fields.notice.fields.value value=system.details.notice.value}}
+          </span>
         </div>
-        <div class="flexrow full-width">
-          <div class="info-box notice-description">
-            <h5>{{localize "PF1.Description"}}</h5>
-            <span class="value">
-              {{formInput fields.details.fields.notice.fields.desc value=system.details.notice.desc}}
-            </span>
-          </div>
+        <div class="info-box notice-dc">
+          <h5>{{localize "PF1.DC"}}</h5>
+          <span class="value text-box direct">
+            {{formInput fields.details.fields.notice.fields.dc value=system.details.notice.dc}}
+          </span>
+        </div>
+        <div class="info-box notice-description">
+          <h5>{{localize "PF1.Description"}}</h5>
+          <span class="value">
+            {{formInput fields.details.fields.notice.fields.desc value=system.details.notice.desc}}
+          </span>
         </div>
       </div>
 
       {{!-- Details --}}
-      <div class="details">
-        <div class="extra-details info-box-header">
-          <h3>{{localize "PF1.Details"}}</h3>
-          <div class="flexrow full-width">
-            <div class="info-box weakness">
-              <h5>{{localize "PF1.Haunt.Weakness"}}</h5>
-              <span class="value">
-                {{formInput fields.details.fields.weakness value=system.details.weakness}}
-              </span>
-            </div>
-          </div>
-          <div class="flexrow full-width">
-            <div class="info-box trigger">
-              <h5>{{localize "PF1.Trigger"}}</h5>
-              <span class="value">
-                {{formInput fields.details.fields.trigger value=system.details.trigger}}
-              </span>
-            </div>
-            <div class="info-box reset">
-              <h5>{{localize "PF1.Reset"}}</h5>
-              <div class="flexrow">
-                <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
-                <select name="system.details.reset.units">
-                  {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
-                </select>
-              </div>
-            </div>
+      <div class="details info-box-header">
+        <h3>{{localize "PF1.Details"}}</h3>
+        <div class="info-box weakness">
+          <h5>{{localize "PF1.Haunt.Weakness"}}</h5>
+          <span class="value">
+            {{formInput fields.details.fields.weakness value=system.details.weakness}}
+          </span>
+        </div>
+        <div class="info-box trigger">
+          <h5>{{localize "PF1.Trigger"}}</h5>
+          <span class="value">
+            {{formInput fields.details.fields.trigger value=system.details.trigger}}
+          </span>
+        </div>
+        <div class="info-box reset">
+          <h5>{{localize "PF1.Reset"}}</h5>
+          <div class="flexrow">
+            <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
+            <select name="system.details.reset.units">
+              {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
+            </select>
           </div>
         </div>
       </div>
@@ -210,7 +200,7 @@
           {{#each attacks}}
           {{#unless _hidden}}
             <ol class="item-list" data-list="{{id}}" data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
-              <li class="item-list-header flexrow attacks-{{id}}">
+              <li class="item-list-header attacks-{{id}}">
                 <div class="item-name">
                   <h3>{{label}}</h3>
                 </div>
@@ -323,7 +313,7 @@
     </div>
 
     {{!-- Notes Tab --}}
-    <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
+    <div class="tab actor-notes" data-group="primary" data-tab="notes">
       {{formInput fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=_editorState.system.details.notes disabled=(not editable)}}
     </div>
   </section>

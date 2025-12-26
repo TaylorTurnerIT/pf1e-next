@@ -76,14 +76,14 @@
 
             input[type="text"] {
               width: 50%;
-              height: var(--line-height-20);
+              height: 1.5rem;
               vertical-align: baseline;
               dominant-baseline: middle;
             }
 
             select {
               width: 50%;
-              height: var(--line-height-20);
+              height: 1.5rem;
               vertical-align: baseline;
               dominant-baseline: middle;
             }
@@ -107,6 +107,8 @@
       .details,
       .effect,
       .destruction {
+        flex: 1;
+
         display: flex;
         flex-flow: row wrap;
         gap: 3px;
@@ -117,12 +119,12 @@
       }
 
       .notice {
-        .notice-dc {
-          flex: 0.25;
+        .notice-value {
+          flex: 4;
         }
 
         .notice-description {
-          flex: 3;
+          flex: 1 100%;
         }
       }
 
@@ -139,11 +141,8 @@
         text-align: center;
       }
 
-      .extra-details {
-        flex: 3;
-      }
-
       .full-width {
+        background-color: red;
         width: 100%;
         gap: 1px 3px;
       }
@@ -179,12 +178,13 @@
       }
     }
 
+    &.tab.active {
+      display: flex;
+      flex-flow: column nowrap;
+    }
+
     .tab.summary :is(.effect, .destruction),
     .tab.actor-notes {
-      display: flex;
-      width: 100%;
-      flex-flow: column;
-
       .editor {
         --menu-background: rgba(0, 0, 0, 0.1);
         --color-control-bg: #d9d8c8;

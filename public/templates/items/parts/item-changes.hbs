@@ -1,6 +1,6 @@
 {{!-- Flags --}}
 <div class="item-groups-list changeflags-list">
-  <div class="item-list-header flexrow">
+  <div class="item-list-header">
     <h3>{{localize "PF1.EnabledCheckFlags"}}</h3>
 
     <div class="controls">
@@ -18,13 +18,15 @@
           <h4>{{label}}</h4>
         </div>
       </li>
+    {{else}}
+      <li><p class="info placeholder">{{localize "PF1.ChangeFlags.Empty"}}</p></li>
     {{/each}}
   </ol>
 </div>
 
 {{!-- Changes --}}
 <ol class="item-groups-list changes-list">
-  <li class="item-list-header change-header flexrow">
+  <li class="item-list-header change-header">
     <h3>{{localize "PF1.Changes.Plural"}}</h3>
     <div class="controls">
       <a class="control change-control add-change" data-action="createChange" data-tooltip="PF1.Add">
@@ -35,7 +37,7 @@
 
   <ol class="item-list changes">
   {{#each changes}}
-    <li class="change flexrow {{cssClass}}" data-change-id="{{id}}" data-context-action="editChange">
+    <li class="change flexrow draggable {{cssClass}}" data-change-id="{{id}}" data-action="editChangeRC">
       <span class="operator"
         {{#if isAdd}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.AddHint">
@@ -112,6 +114,8 @@
         </a>
       </div>
     </li>
+  {{else}}
+    <li><p class="info placeholder">{{localize "PF1.Changes.Empty"}}</p></li>
   {{/each}}
   </ol>
 </ol>
@@ -127,7 +131,7 @@
     </div>
     {{#if @root.owner}}
     <div class="controls basic">
-      <a class="context-note-control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
+      <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
         <i class="fa-solid fa-plus" inert></i>
       </a>
     </div>
@@ -147,10 +151,12 @@
 
       <div class="controls basic">
         {{#if @root.owner}}
-        <a class="context-note-control delete-note" data-action="deleteContextNote"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+        <a class="control delete-note" data-action="deleteContextNote"><i class="fa-solid fa-trash fa-fw" inert></i></a>
         {{/if}}
       </div>
     </li>
+    {{else}}
+      <li><p class="info placeholder">{{localize "PF1.ContextNotes.Empty"}}</p></li>
     {{/each}}
   </ol>
 </ol>

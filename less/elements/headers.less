@@ -1,0 +1,41 @@
+.pf1-v2 {
+  --font-h1-size: var(--font-size-32);
+  --font-h2-size: var(--font-size-28);
+  --font-h3-size: var(--font-size-24);
+  --font-h4-size: var(--font-size-18);
+  --font-h5-size: var(--font-size-16);
+  --font-h6-size: var(--font-size-14);
+
+  --pf1-header-font: "Times New Roman", serif;
+  --pf1-header-font-variant: small-caps;
+
+  --font-h1: var(--pf1-header-font);
+  --font-h2: var(--pf1-header-font);
+  --font-h3: var(--pf1-header-font);
+  --font-h4: var(--pf1-header-font);
+  --font-h5: var(--pf1-header-font);
+  --font-h6: var(--pf1-header-font);
+
+  .window-content {
+    :is(h1, h2, h3, h4, h5) {
+      margin: 0.5rem 0 0.25rem;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    :is(h1, h2, h3, h4) {
+      font-variant: var(--pf1-header-font-variant);
+      border-bottom: 2px solid var(--pf1-header-underline, var(--color-text-secondary));
+    }
+
+    :is(h5, h6) {
+      font-variant: default;
+    }
+
+    h1 {
+      padding-bottom: 0.25rem;
+    }
+  }
+}

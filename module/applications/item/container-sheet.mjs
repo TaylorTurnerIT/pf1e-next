@@ -3,7 +3,7 @@ import { ItemSheetPF } from "./item-sheet.mjs";
 /**
  * @hideconstructor
  */
-export class ItemSheetPF_Container extends ItemSheetPF {
+export class ItemContainerSheetPF extends ItemSheetPF {
   #searchFilter;
 
   /**
@@ -15,84 +15,96 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    */
   _expandedItems = new Set();
 
-  constructor(...args) {
-    super(...args);
-
-    /**
-     * Override item sheet initial tab.
-     * Assumes first tab definition is the main tab.
-     */
-    this.options.tabs[0].initial = "contents"; // Doesn't actually do anything
-    this._tabs[0].active = "contents"; // Actual override
-  }
-
-  /** @hidden */
-  static get defaultOptions() {
-    const defaultOptions = super.defaultOptions;
-    return foundry.utils.mergeObject(defaultOptions, {
+  /**
+   * @override
+   * @hidden
+   */
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-v2", "sheet", "item"],
+    position: {
       width: 800,
-      classes: ["pf1", "sheet", "item"],
-      scrollY: [...defaultOptions.scrollY, ".inventory-body"],
-      dragDrop: [
-        { dragSelector: "li.item[data-item-id]", dropSelector: '.tab[data-tab="contents"]' },
-        { dragSelector: ".tab.changes li.change" },
-        { dragSelector: "label.denomination" },
-      ],
-    });
-  }
+    },
+    dragDrop: [
+      { dragSelector: "li.item[data-item-id]", dropSelector: '.tab[data-tab="contents"]' },
+      { dragSelector: ".tab.changes li.change" },
+      { dragSelector: "label.denomination" },
+    ],
+    actions: {
+      // Sheet
+      toggleItemSummary: this._onItemSummary,
 
-  static ACTIONS = {
-    __proto__: null, // Evict JS prototype inheritance
+      itemClick: this._onItemClick,
 
-    // Sheet
-    toggleItemSummary: this._onItemSummary,
+      // Item
+      useItem: this._onUseItem,
+      createItem: this._onCreateItem,
+      editItem: this._onEditItem,
+      dupeItem: this._onDuplicateItem,
+      deleteItem: this._onDeleteItem,
+      takeItem: this._onTakeItem,
 
-    // Item
-    useItem: this._onUseItem,
-    createItem: this._onCreateItem,
-    editItem: this._onEditItem,
-    dupeItem: this._onDuplicateItem,
-    deleteItem: this._onDeleteItem,
-    takeItem: this._onTakeItem,
+      adjustQuantity: this._onAdjustItemQuantity,
 
-    adjustQuantity: this._onAdjustItemQuantity,
+      displayItemCard: this._onItemCard,
 
-    displayItemCard: this._onItemCard,
+      toggleIdentified: this._onToggleIdentified,
 
-    toggleIdentified: this._onToggleIdentified,
-
-    // Currency
-    convertCurrency: this._onConvertCurrency,
+      // Currency
+      convertCurrency: this._onConvertCurrency,
+    },
   };
 
   /**
-   * Return a dynamic reference to the HTML template path used to render this Item Sheet
-   *
-   * @returns {string}
+   * @override
+   * @hidden
+   * @param {object} options
    */
-  get template() {
-    return "systems/pf1/templates/items/container.hbs";
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    parts.form.scrollable ??= [];
+    parts.form.scrollable.push(".tab.contents .item-groups-list");
+    parts.form.templates.push("systems/pf1/templates/actors/parts/actor-item-summary.hbs");
+    return parts;
   }
 
-  /* -------------------------------------------- */
+  /**
+   * @hidden
+   * @override
+   */
+  _getTabsConfig(group) {
+    const config = super._getTabsConfig(group);
+
+    if (group === "primary") {
+      // Add contents tab
+      config.tabs.splice(1, 0, { id: "contents", label: "PF1.Containers.Contents.Label" });
+
+      // Container has no links tab
+      config.tabs.findSplice((t) => t.id === "links");
+
+      // Make initial tab contents instead of description
+      config.initial = "contents";
+    }
+
+    return config;
+  }
 
   /**
    * @override
    * @hidden
    */
-  async close(...args) {
+  _tearDown(options) {
+    super._tearDown(options);
+
     this.#searchFilter?.unbind();
     this.#searchFilter = null;
-
-    return super.close(...args);
   }
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
-    const context = await super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     // Limit quantity input to 1
     const quantitySidebar = context.descriptionAttributes.find((sd) => sd.id === "data-quantity");
@@ -266,35 +278,37 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * @hidden
    * @override
    */
-  async _renderInner(...args) {
-    const html = await super._renderInner(...args);
+  _syncPartState(partId, html, priorElement, state) {
+    super._syncPartState(partId, html, priorElement, state);
+
+    if (partId !== "contents") return;
 
     // Re-open item summaries
     for (const itemId of this._expandedItems) {
       // Only display summaries of items that are still present
       if (this.document.items.has(itemId)) {
-        const elem = html.find(`.item-list>.item[data-item-id="${itemId}"]`)[0];
+        const elem = html.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
         if (elem) this._toggleItemSummary(elem, { animation: false });
       } else {
         // Delete itemIds belonging to items no longer found in the actor
         this._expandedItems.findSplice((o) => o === itemId);
       }
     }
-
-    return html;
   }
 
   /**
    * @hidden
    * @override
    */
-  activateListeners(html) {
-    super.activateListeners(html);
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    const html = this.element.querySelector(".window-content");
 
     // Search box
     if (!this.#searchFilter) {
-      const searchInput = html[0].querySelector("input[type='search']");
-      this.#searchFilter ??= new foundry.applications.ux.SearchFilter({
+      const searchInput = html.querySelector("input[type='search']");
+      this.#searchFilter = new foundry.applications.ux.SearchFilter({
         callback: this.#onSearchFilter.bind(this),
         contentSelector: ".item-groups-list",
         inputSelector: "input[type='search']",
@@ -353,7 +367,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Create Item
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {void}
@@ -398,7 +412,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Edit Item
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -413,10 +427,29 @@ export class ItemSheetPF_Container extends ItemSheetPF {
   }
 
   /**
+   * Ambiguous item click
+   *
+   * @private
+   * @this {ItemContainerSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onItemClick(event, target) {
+    // Right-click, edit
+    if (event.button === 2) {
+      this.constructor._onEditItem.call(this, event, target);
+    }
+    // Left-click, expand
+    else {
+      this.constructor._onItemSummary.call(this, event, target);
+    }
+  }
+
+  /**
    * Expand Item Summary
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -491,7 +524,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Delete Item
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -532,7 +565,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Moves item from container to actor inventory.
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElementEventMap} target
    */
@@ -612,7 +645,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
       case pf1.const.dragTypes.currency:
         return this._onDropCurrency(event, data);
       case pf1.const.dragTypes.change:
-        return this._onChangeDrop(event, data);
+        return this._onDropChange(event, data);
     }
   }
 
@@ -698,7 +731,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Toggle Identified for contained item
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -725,7 +758,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * @todo Achieve parity with actor sheet
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -758,7 +791,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Adjust Item Quantity
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -790,7 +823,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Use Item
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} target
    */
@@ -808,7 +841,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Convert Currency
    *
    * @internal
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -886,7 +919,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
    * Handle displaying an item card.
    *
    * @private
-   * @this {ItemSheetPF_Container}
+   * @this {ItemContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */

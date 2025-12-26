@@ -314,7 +314,7 @@ Hooks.once("init", function pf1Init() {
     ],
     makeDefault: true,
   });
-  Items.registerSheet("pf1", applications.item.ItemSheetPF_Container, {
+  Items.registerSheet("pf1", applications.item.ItemContainerSheetPF, {
     label: "PF1.Sheet.Container",
     types: ["container"],
     makeDefault: true,

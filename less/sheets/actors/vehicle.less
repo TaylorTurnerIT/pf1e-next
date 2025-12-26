@@ -31,9 +31,10 @@
 
       .summary {
         li {
-          height: 30px;
           white-space: nowrap;
           gap: 3px;
+
+          padding: 0 3px;
 
           label {
             min-width: 35%;
@@ -45,7 +46,6 @@
           }
 
           select {
-            width: 100%;
             text-align: center;
           }
         }
@@ -67,10 +67,6 @@
         display: flex;
         flex-flow: row wrap;
         gap: 2px 3px;
-
-        h3 {
-          flex: 1 100%;
-        }
       }
 
       .driving {
@@ -114,10 +110,6 @@
         flex: 1;
         gap: 3px;
 
-        h3 {
-          flex: 1 100%;
-        }
-
         > .info-box {
           flex: 2;
 
@@ -144,10 +136,6 @@
           }
         }
       }
-
-      .combat-attacks {
-        flex-basis: 20%;
-      }
     }
 
     .item-detail.item-type {
@@ -157,12 +145,10 @@
     .tab.actor-description {
       overflow: hidden scroll;
       scrollbar-width: thin;
-      scrollbar-color: var(--pf1-scrollbar-handle) var(--pf1-scrollbar-background);
     }
 
     .tab.actor-description,
     .tab.actor-notes {
-      width: 100%;
       flex-flow: column;
 
       .editor {

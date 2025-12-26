@@ -1,13 +1,13 @@
-<div class="card-notes {{css}}" data-name="{{name}}" data-tooltip="{{hint}}">
-  {{! Header }}
-  <div class="header">
-    <label>{{localize title}}</label>
-    <div class="header controls">
+<div class="card-notes {{css}} item-list" data-name="{{name}}" data-tooltip="{{hint}}">
+  <li class="item-list-header">
+    <h3>{{localize title}}</h3>
+    <div class="controls">
       <a class="add-entry" data-action="addCardNote" data-name="{{name}}"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddNote"}}</a>
     </div>
-  </div>
+  </li>
 
-  <ul class="note-list">
+  {{#if notes.length}}
+  <ul class="note-list item-list">
   {{#each notes}}
     <li class="note" data-index="{{@index}}">
       <input type="text" value="{{this}}" name="{{../name}}.{{@index}}">
@@ -17,4 +17,5 @@
     </li>
   {{/each}}
   </ul>
+  {{/if}}
 </div>

@@ -1,5 +1,5 @@
 .pf1.sheet:is(.item, .action) form,
-.pf1-v2.application:is(.item, .action) {
+.pf1-v2.application:is(.item, .action) .window-content {
   .card-notes {
     // Undo Foundry stylings
     flex: 0;
@@ -27,7 +27,7 @@
         border: unset;
       }
 
-      background-color: var(--pf1-header-background);
+      background-color: var(--table-header-bg-color);
       color: var(--pf1-header-text);
       text-shadow: var(--pf1-header-shadow);
 
@@ -60,6 +60,15 @@
         color: inherit;
         white-space: nowrap;
       }
+    }
+
+    // Fix general item-list failing here
+    overflow: visible;
+    .item-list {
+      overflow: visible;
+    }
+    .item-list-header {
+      padding: 0; // only desirable in normal item lists
     }
   }
 }

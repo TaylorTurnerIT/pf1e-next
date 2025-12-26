@@ -1,20 +1,24 @@
-.pf1.item.sheet form {
+.pf1-v2.item.sheet .window-content {
   .tab.description {
-    .description-body {
-      display: flex;
-      flex-flow: column nowrap;
+    prose-mirror {
+      flex: 1;
+    }
 
+    .description-body {
       flex: 1;
 
-      overflow: hidden auto;
+      display: flex;
+      flex-flow: column nowrap;
     }
+
+    flex: 1;
+    overflow: hidden;
 
     > h2 {
       margin: 0; // Fix for Foundry styling
     }
 
     fieldset.instructions {
-      border-color: beige;
       border-radius: 0.5em;
       padding: 0.1em 0.3em;
 

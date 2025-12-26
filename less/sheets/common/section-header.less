@@ -1,0 +1,23 @@
+// Item Sheet Sub-headers
+.pf1-v2:is(.item, .action).sheet .window-content {
+  .form-header {
+    margin: 0;
+    padding: 0 2px;
+    font: var(--modesto);
+    font-size: var(--font-size-24);
+    border-top: var(--pf1-border-groove);
+    border-bottom: var(--pf1-border-groove);
+  }
+
+  h4.form-header {
+    font: var(--modesto);
+    font-size: var(--font-size-20);
+  }
+}
+
+body.theme-dark .pf1-v2,
+.pf1-v2.theme-dark {
+  .form-header {
+    --pf1-border-groove: 1px solid #555;
+  }
+}

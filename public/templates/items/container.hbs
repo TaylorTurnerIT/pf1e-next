@@ -1,4 +1,4 @@
-<form class="{{cssClass}} flexcol" autocomplete="off" data-tooltip-class="pf1">
+<section>
 
   {{!-- Item Sheet Header --}}
   <header class="sheet-header flexrow">
@@ -65,23 +65,19 @@
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
-    <a class="item" data-tab="description">{{ localize "PF1.Description" }}</a>
-    <a class="item" data-tab="details">{{ localize "PF1.Details" }}</a>
-    <a class="item" data-tab="contents">{{ localize "PF1.Containers.Contents.Label" }}</a>
-    {{#if showIdentified}}
-    <a class="item" data-tab="changes">{{ localize "PF1.Changes.Plural" }}</a>
-    <a class="item" data-tab="advanced">{{localize "PF1.Advanced"}}</a>
-    {{/if}}
+    {{#each tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="{{group}}" data-action="tab">{{localize label}}</a>
+    {{/each}}
   </nav>
 
   {{!-- Item Sheet Body --}}
   <section class="primary-body">
 
     {{!-- Description Tab --}}
-    {{> "systems/pf1/templates/items/parts/item-description.hbs"}}
+    {{> "systems/pf1/templates/items/parts/item-description.hbs" tabGroup=@root.tabs.primary}}
 
     {{!-- Details Tab --}}
-    <div class="tab details" data-group="primary" data-tab="details">
+    <div class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
 
       <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
 
@@ -111,7 +107,7 @@
     </div>
 
     {{!-- Contents Tab --}}
-    <div class="tab contents" data-group="primary" data-tab="contents">
+    <div class="tab contents {{tabs.primary.contents.cssClass}}" data-group="primary" data-tab="contents">
 
       <header>
         <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
@@ -135,13 +131,13 @@
 
     {{!-- Changes Tab --}}
     {{#if showIdentified}}
-    <div class="tab changes" data-group="primary" data-tab="changes">
+    <div class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
       {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
     </div>
 
-    <div class="tab advanced" data-group="primary" data-tab="advanced">
+    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
       {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
     </div>
     {{/if}}
   </section>
-</form>
+</section>

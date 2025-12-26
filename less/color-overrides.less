@@ -1,5 +1,29 @@
 // Overrides for Foundry's color variables
 
 :root {
-  --color-border-light-secondary: var(--pf1-beige);
+  //--color-border-light-secondary: var(--pf1-beige);
+}
+
+// TODO: Make this core style override optional?
+body .application {
+  --color-header-background: var(--pf1-header-bg);
+
+  .window-content {
+    --color-border: var(--pf1-border-color);
+  }
+}
+
+.theme-dark .application .window-content {
+  --pf1-border-color: var(--color-dark-4);
+}
+
+.pf1,
+.pf1-v2 {
+  --color-scrollbar: darkred;
+  --color-scrollbar-track: transparent;
+
+  &.theme-dark,
+  .theme-dark & {
+    --color-scrollbar: rgb(102, 18, 18); // darker red than dark red
+  }
 }

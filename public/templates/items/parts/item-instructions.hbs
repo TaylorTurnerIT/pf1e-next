@@ -1,9 +1,10 @@
 {{#if @root.showIdentified}}
 <fieldset class="instructions{{#unless descriptionHTML.instructions}} placeholder{{/unless}}">
-  <legend><i class="icon fa-solid fa-circle-info fa-fw"></i> {{localize "PF1.Instructions"}}</legend>
-  {{#if descriptionHTML.instructions}}
+  <legend><i class="icon fa-solid fa-circle-info fa-fw" inert></i> {{localize "PF1.Instructions"}}</legend>
+
+  {{#if @root.descriptionHTML.instructions}}
   <div class="instruction-content">
-    {{{descriptionHTML.instructions}}}
+    {{{@root.descriptionHTML.instructions}}}
   </div>
   {{else}}
   <label class="placeholder">{{localize "PF1.NoInstrutions"}}</label>

@@ -1,8 +1,8 @@
 {{!-- Inline Action --}}
 {{#*inline "listAction"}}
-<li class="action-part item flexrow" data-action-id="{{id}}">
+<li class="action-part item draggable flexrow" data-action-id="{{id}}">
   <div class="item-image no-hover" style='background-image: url("{{img}}")'></div>
-  <div class="item-name" data-action="toggleActionSummary" data-context-action="editAction">
+  <div class="item-name" data-action="actionClick">
     <h4>{{name}}</h4>
   </div>
 
@@ -26,7 +26,7 @@
 <div class="actions">
   <ol class="item-list action-parts">
     {{!-- Header --}}
-    <li class="item-list-header flexrow">
+    <li class="item-list-header">
       <div class="item-name">
         <h3>{{localize "PF1.ActionPlural"}}</h3>
       </div>
@@ -42,7 +42,11 @@
 
     {{!-- Action list --}}
     <ol class="item-list">
-      {{#each actions}}{{> listAction}}{{/each}}
+      {{#each actions}}
+      {{> listAction}}
+      {{else}}
+        <li><p class="info placeholder">{{localize "PF1.Actions.Empty"}}</p></li>
+      {{/each}}
     </ol>
   </ol>
 </div>
@@ -146,5 +150,3 @@
 {{!-- Footnotes --}}
 {{~> "systems/pf1/templates/items/parts/item-notes.hbs" name="system.attackNotes" title="PF1.CardNotes.footer.Plural" hint="PF1.CardNotes.footer.Hint" notes=system.attackNotes css="attack"}}
 {{/if}}
-
-<hr>

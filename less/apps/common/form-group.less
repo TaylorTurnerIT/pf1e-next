@@ -1,0 +1,36 @@
+.pf1-v2.application .window-content .form-group {
+  &.stacked {
+    line-height: 1.5;
+
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.5rem;
+
+    > * {
+      flex: 1;
+      line-height: 1;
+    }
+
+    label {
+      white-space: nowrap;
+      font-weight: normal; // Undo Foundry styling
+
+      &.checkbox {
+        &:hover {
+          color: var(--color-form-label-hover);
+        }
+      }
+    }
+
+    input[type="checkbox"] {
+      padding: 0;
+      margin: 0;
+    }
+
+    &:hover {
+      > label {
+        color: var(--color-form-label);
+      }
+    }
+  }
+}

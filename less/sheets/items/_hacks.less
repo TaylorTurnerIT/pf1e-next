@@ -1,0 +1,32 @@
+.pf1-v2.item.sheet .window-content {
+  padding: 0.5rem; // Reduce Foundry's excessive padding
+
+  .sheet-header {
+    h1 {
+      font: var(--modesto);
+      font-size: var(--font-size-32);
+      border: none;
+    }
+  }
+
+  // Sidebar
+  .sidebar {
+    .item-type {
+      font: var(--modesto);
+    }
+    h4,
+    h5 {
+      font-family: inherit;
+      font-weight: normal;
+      font-size: inherit;
+      font-variant: normal;
+      color: var(--color-text-primary);
+
+      border: none;
+    }
+
+    li {
+      margin: 0; // Undo Foundry margin
+    }
+  }
+}

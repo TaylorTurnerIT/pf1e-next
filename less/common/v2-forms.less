@@ -1,130 +1,5 @@
 .application.pf1-v2 {
   .window-content {
-    input[type="checkbox"] {
-      // TODO: replace --pf1-v2-checkbox-background with --checkbox-background-color
-      &::before {
-        color: var(--pf1-v2-checkbox-background);
-        font-weight: normal;
-      }
-
-      &::after {
-        all: unset;
-      }
-
-      &:indeterminate {
-        &::before {
-          position: initial; // Fix for Foundry v13 having weird position via using absolute
-          content: "\f0fe";
-        }
-      }
-
-      &:checked {
-        &::before {
-          font-family: var(--font-awesome); // Undo duotone which we don't have license for
-          font-weight: bold;
-          color: var(--pf1-v2-checkbox-background);
-
-          position: initial; // Fix for Foundry v13
-        }
-      }
-
-      &:disabled {
-        &::before {
-          color: var(--checkbox-disabled-color);
-        }
-      }
-    }
-
-    :is(input[type="checkbox"], input[type="radio"]) {
-      &:is(:active, :focus-visible) {
-        box-shadow: unset;
-        border-color: var(--pf1-v2-border-tertiary);
-
-        &:before {
-          outline: unset;
-        }
-      }
-    }
-
-    :is(
-      input[type="text"],
-      input[type="number"],
-      input[type="password"],
-      input[type="date"],
-      input[type="time"],
-      input[type="search"],
-      input[type="url"],
-      select,
-      textarea
-    ) {
-      background: var(--pf1-v2-background-input);
-      border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
-      border-radius: var(--pf1-v2-border-radius);
-
-      color: var(--pf1-v2-text);
-
-      &:placeholder {
-        color: var(--pf1-v2-text-muted);
-      }
-
-      outline: unset;
-
-      &:is(:active, :focus) {
-        box-shadow: unset;
-        border-color: var(--pf1-v2-border-primary);
-        outline: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);
-      }
-
-      &:invalid {
-        outline: 1px dashed crimson;
-      }
-
-      &:is(:disabled) {
-        background: var(--pf1-v2-background-fade-15);
-        border-color: transparent;
-        color: var(--pf1-v2-text-muted);
-      }
-    }
-
-    // <select> is always read-only (in chrome?), so the following is separate from above
-    :is(
-      input[type="text"],
-      input[type="number"],
-      input[type="password"],
-      input[type="date"],
-      input[type="time"],
-      input[type="search"],
-      textarea
-    ) {
-      &:is(:read-only) {
-        background: var(--pf1-v2-background-fade-15);
-        border-color: transparent;
-        color: var(--pf1-v2-text-muted);
-      }
-    }
-
-    select {
-      cursor: pointer;
-      &:disabled {
-        cursor: initial;
-      }
-
-      option {
-        background: var(--pf1-v2-background-app);
-        color: var(--pf1-v2-text);
-      }
-    }
-
-    input[type="range"] {
-      --range-track-color: var(--pf1-v2-slider-color);
-      --range-thumb-background-color: var(--pf1-v2-background-primary);
-      --range-thumb-border-color: transparent;
-
-      + .range-value {
-        border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-muted);
-      }
-    }
-
     label[for] {
       cursor: pointer;
     }
@@ -132,18 +7,20 @@
     label.checkbox {
       &:hover {
         background-color: var(--pf1-v2-background-fade-10);
+        //color: var(--color-text-selection);
         border-radius: 3px;
+
+        color: var(--color-form-label-hover);
       }
     }
 
     .button {
-      background: var(--pf1-v2-background-input);
-      color: var(--pf1-v2-text);
+      background: var(--input-background-color);
       border: 1px solid var(--button-border-color);
       border-radius: var(--pf1-v2-border-radius);
       cursor: pointer;
       padding: 0 0.5rem;
-      transition: background-color 0.5s, border-color 0.5s;
+      transition: background-color 0.5s, border-color 0.5s, color 0.5s;
 
       &:is(:active, :focus) {
         border-color: var(--pf1-v2-border-primary);
@@ -151,17 +28,15 @@
         outline: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);
       }
 
-      // Match Foundry's hover style
       &:hover {
-        background: var(--button-hover-background-color);
-        color: var(--button-hover-text-color);
-        border-color: var(--button-hover-border-color);
+        background-color: var(--color-warm-2);
+        color: var(--color-text-selection);
       }
 
       &:is(:disabled, .disabled) {
         border-color: transparent;
-        background: var(--pf1-v2-background-fade-15);
-        color: var(--pf1-v2-text-muted);
+        --input-background-color: var(--pf1-v2-background-fade-15);
+        color: var(--color-text-subtle);
       }
     }
 
@@ -179,7 +54,7 @@
       flex: 0;
       flex-flow: row nowrap;
       border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
-      background-color: var(--pf1-v2-background-input);
+      background-color: var(--input-background-color);
       cursor: pointer;
       border-radius: var(--pf1-v2-border-radius);
 
@@ -187,12 +62,12 @@
         display: none;
 
         &:checked + label {
-          background-color: var(--pf1-v2-checkbox-background);
-          color: var(--pf1-v2-checkbox-color);
+          background-color: var(--pf1-button-active-bg);
+          color: var(--color-text-selection);
         }
 
         &:disabled + label {
-          color: var(--pf1-v2-text-muted);
+          color: var(--color-text-subtle);
           cursor: initial;
         }
       }
@@ -212,9 +87,8 @@
     }
 
     .hint {
-      color: var(--pf1-v2-text-muted);
+      color: var(--color-text-subtle);
       font-size: var(--font-size-14);
-      line-height: var(--line-height-14);
     }
 
     .warning {
@@ -224,8 +98,26 @@
 
     .form-group {
       span.units {
-        color: var(--pf1-v2-text-muted);
+        color: var(--color-text-subtle);
       }
     }
+  }
+}
+
+body.theme-light .pf1-v2,
+.pf1-v2.theme-light {
+  --pf1-button-active-bg: #3d0900;
+
+  .button {
+    --button-border-color: var(--color-light-6);
+  }
+}
+
+body.theme-dark .pf1-v2,
+.pf1-v2.theme-dark {
+  --pf1-button-active-bg: #3d0900;
+
+  .button {
+    --button-border-color: var(--color-light-6);
   }
 }
