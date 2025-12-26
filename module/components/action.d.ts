@@ -13,7 +13,7 @@ declare module "./action.mjs" {
     choices?: Record<string, string>;
   }
 
-  interface ItemAction {
+  interface Action {
     /** @internal */
     _id: string;
     img?: string;

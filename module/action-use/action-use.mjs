@@ -46,7 +46,7 @@ export class ActionUse {
   /**
    * The action this action use is based on.
    *
-   * @type {ItemAction}
+   * @type {Action}
    */
   action;
 
@@ -602,7 +602,7 @@ export class ActionUse {
             /**
              * Used for later enhancement override at rollAttack
              *
-             * @see {@link pf1.components.ItemAction.rollAttack}
+             * @see {@link pf1.components.Action.rollAttack}
              */
             this.shared.conditionalPartsCommon.enhancement = [
               ...(this.shared.conditionalPartsCommon.enhancement ?? []),

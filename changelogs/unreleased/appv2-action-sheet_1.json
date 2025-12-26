@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.applications.component.ItemActionSheet` is deprecated in favor of `pf1.applications.component.ActionSheet`",
+  "type": "API",
+  "issue": ""
+}

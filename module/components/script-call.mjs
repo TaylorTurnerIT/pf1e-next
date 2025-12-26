@@ -239,7 +239,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     const item = this.parent;
     /** @type {ActorPF | undefined} */
     const actor = item.actor;
-    /** @type {pf1.components.ItemAction | null} */
+    /** @type {pf1.components.Action | null} */
     const action = shared.action ?? null;
 
     /** @type {Scene} */

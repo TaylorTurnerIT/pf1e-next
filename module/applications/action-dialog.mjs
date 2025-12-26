@@ -107,7 +107,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.options.actionUse;
   }
 
-  /** @type {pf1.components.ItemAction} */
+  /** @type {pf1.components.Action} */
   get action() {
     return this.actionUse.action;
   }

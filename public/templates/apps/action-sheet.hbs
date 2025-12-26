@@ -1,0 +1,68 @@
+<section data-tooltip-class="pf1" class="flexcol main-content {{cssClass}}">
+  <header class="sheet-header flexrow">
+    <img class="profile" src="{{img}}" data-edit="img" data-action="selectImage">
+    <div class="header-details flexrow">
+      <h3 class="action-name">
+        <input name="name" type="text" value="{{data.name}}" placeholder="{{localize "PF1.Name"}}">
+      </h3>
+    </div>
+  </header>
+
+  <nav class="sheet-navigation tabs" data-group="primary">
+    {{#each tabs}}
+      <a class="item {{cssClass}}" data-action="tab" data-tab="{{id}}" data-group="{{group}}">{{localize label}}</a>
+    {{/each}}
+  </nav>
+
+  <section class="primary-body">
+    {{!-- Action Description --}}
+    <div class="tab description {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
+      <div class="form-group">
+        <label>{{localize "PF1.Tag"}}</label>
+        <div class="form-fields">
+          <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
+        </div>
+      </div>
+      {{log this}}
+      {{formInput fields.description name="description" value=action.description enriched=descriptionHTML toggled=true button=true disabled=(not @root.editable)}}
+    </div>
+
+    {{!-- Action Activation --}}
+    <div class="tab activation {{tabs.activation.cssClass}}" data-group="primary" data-tab="activation">
+      {{> "systems/pf1/templates/apps/action/activation.hbs"}}
+    </div>
+
+    {{!-- Action Effect --}}
+    <div class="tab action {{tabs.action.cssClass}}" data-group="primary" data-tab="action">
+      {{> "systems/pf1/templates/apps/action/action.hbs"}}
+    </div>
+
+    {{!-- Miscellaneous --}}
+    <div class="tab misc {{tabs.misc.cssClass}}" data-group="primary" data-tab="misc">
+      <h3 class="form-header">{{localize "PF1.MeasureTemplate"}}</h3>
+
+      {{> "systems/pf1/templates/apps/action/template.hbs"}}
+
+      <h3 class="form-header">{{localize "PF1.Targets"}}</h3>
+
+      {{> "systems/pf1/templates/apps/action/targets.hbs"}}
+
+      {{!-- Action Type --}}
+
+      <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
+
+      {{!-- Sound Effect --}}
+      <div class="form-group">
+        <label>{{localize "PF1.SoundEffect"}}</label>
+        <div class="form-fields">
+          {{formInput fields.soundEffect value=data.soundEffect placeholder="path/to/audio.m4a"}}
+        </div>
+      </div>
+    </div>
+
+    {{!-- Conditionals Tab --}}
+    <div class="tab conditionals {{tabs.conditionals.cssClass}}" data-group="primary" data-tab="conditionals">
+      {{> "systems/pf1/templates/apps/action/conditionals.hbs"}}
+    </div>
+  </section>
+</section>

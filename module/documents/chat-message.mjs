@@ -42,7 +42,7 @@ export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
    * - Null is returned if no action is linked.
    * - Undefined is returned if the linked action is not found.
    *
-   * @type {ItemAction|undefined|null}
+   * @type {Action|undefined|null}
    */
   get actionSource() {
     const actionId = this.system.action?.id;

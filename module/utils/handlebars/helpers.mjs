@@ -33,7 +33,7 @@ export function convertDistance(value, type) {
  *
  * @group Handlebars
  * @internal
- * @param {pf1.components.ItemAction} action
+ * @param {pf1.components.Action} action
  * @param {object} rollData
  * @returns {string}
  */
@@ -65,7 +65,7 @@ export function actionRange(action, rollData) {
  * @see {@link pf1.utils.formula.actionDamage}
  * @group Handlebars
  * @internal
- * @param {ItemAction} action - Action
+ * @param {Action} action - Action
  * @param {object} [_rollData] - Deprecated
  * @param {object} [options] - Additional options
  * @returns {string} - Damage string

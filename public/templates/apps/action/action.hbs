@@ -1,34 +1,35 @@
 <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
 {{!-- Flags --}}
 <div class="form-group stacked">
-  {{!-- Nonlethal --}}
-  <label class="checkbox">
-    <input type="checkbox" name="nonlethal" {{checked data.nonlethal}}>
-    {{localize "PF1.Nonlethal"}}
-  </label>
+  <div class="form-fields">
+    {{!-- Nonlethal --}}
+    <label class="checkbox">
+      <input type="checkbox" name="nonlethal" {{checked data.nonlethal}}>
+      {{localize "PF1.Nonlethal"}}
+    </label>
 
-  {{!-- Primary Attack --}}
-  {{#if isNaturalAttack}}
-  <label class="checkbox">
-    <input type="checkbox" name="naturalAttack.primary" {{checked data.naturalAttack.primary}}> {{localize "PF1.PrimaryAttack"}}
-  </label>
-  {{/if}}
+    {{!-- Primary Attack --}}
+    {{#if isNaturalAttack}}
+    <label class="checkbox">
+      <input type="checkbox" name="naturalAttack.primary" {{checked data.naturalAttack.primary}}> {{localize "PF1.PrimaryAttack"}}
+    </label>
+    {{/if}}
 
-  {{!-- Splash --}}
-  <label class="checkbox">
-    <input type="checkbox" name="splash" {{checked data.splash}}> {{localize "PF1.Splash"}}
-  </label>
+    {{!-- Splash --}}
+    <label class="checkbox">
+      <input type="checkbox" name="splash" {{checked data.splash}}> {{localize "PF1.Splash"}}
+    </label>
 
-  {{!-- Touch --}}
-  <label class="checkbox">
-    <input type="checkbox" name="touch" {{checked data.touch}}> {{localize "PF1.TouchAttackShort"}}
-  </label>
+    {{!-- Touch --}}
+    <label class="checkbox">
+      <input type="checkbox" name="touch" {{checked data.touch}}> {{localize "PF1.TouchAttackShort"}}
+    </label>
 
-  {{!-- Always Usable --}}
-  <label class="checkbox">
-    <input type="checkbox" name="alwaysUsable" {{checked data.alwaysUsable}}> {{localize "PF1.AlwaysUsable"}}
-  </label>
-
+    {{!-- Always Usable --}}
+    <label class="checkbox">
+      <input type="checkbox" name="alwaysUsable" {{checked data.alwaysUsable}}> {{localize "PF1.AlwaysUsable"}}
+    </label>
+  </div>
 </div>
 
 {{#if (or (eq item.type "attack") (eq item.type "weapon"))}}
@@ -383,9 +384,11 @@
 {{/if}}
 
 <div class="form-group stacked">
-  <label class="checkbox">
-    <input type="checkbox" name="save.harmless" {{checked (and (not hasDamage) data.save.harmless)}} {{disabled hasDamage}}>
-    {{#if hasDamage}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
-    {{localize "PF1.Harmless"}}
-  </label>
+  <div class="form-fields">
+    <label class="checkbox">
+      <input type="checkbox" name="save.harmless" {{checked (and (not hasDamage) data.save.harmless)}} {{disabled hasDamage}}>
+      {{#if hasDamage}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
+      {{localize "PF1.Harmless"}}
+    </label>
+  </div>
 </div>

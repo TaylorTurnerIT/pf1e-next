@@ -42,7 +42,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.component.ItemAction.getEmbeddedDocument | ItemAction#getEmbeddedDocument()} to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.component.Action.getEmbeddedDocument | Action#getEmbeddedDocument()} to function with fromUuid() and similar functions.
    *
    * @category Document
    * @type {string}
@@ -137,15 +137,15 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * @category Document
    * @param {object|object[]} data - Data to create conditional(s) from.
    * @param {object} context - Context data
-   * @param {ItemAction} context.parent Parent action to add the conditional to.
+   * @param {Action} context.parent Parent action to add the conditional to.
    * @throws {Error} - If no valid parent is defined.
    * @returns {Proimise<ItemConditional[]>} - Created conditionals
    */
   static async create(data, context = {}) {
     const { parent } = context;
 
-    if (!(parent instanceof pf1.components.ItemAction))
-      throw new Error("Can not create conditionals without parent ItemAction");
+    if (!(parent instanceof pf1.components.Action))
+      throw new Error("Can not create conditionals without parent Action");
 
     if (!Array.isArray(data)) data = [data];
 
@@ -209,7 +209,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
   /**
    * Gets deeply tested diff
    *
-   * Used by {@link ItemAction#update()} to determine if actual update is necessary.
+   * Used by {@link Action#update()} to determine if actual update is necessary.
    *
    * @internal
    * @hidden
@@ -433,7 +433,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * @category Document
    * @param {object} updateData
    * @param {object} [options]
-   * @returns {Promise<ItemAction>} - Updated action
+   * @returns {Promise<Action>} - Updated action
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
@@ -456,7 +456,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * Delete this individual modifier.
    *
    * @category Document
-   * @returns {Promise<ItemAction>} - Updated action
+   * @returns {Promise<Action>} - Updated action
    */
   async delete() {
     const modifiers = this.parent.modifiers.map((m) => m.toObject());
@@ -467,7 +467,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   /**
    * Gets deeply tested diff
    *
-   * Used by {@link ItemAction#update()} indirectly to determine if update is actually necessary.
+   * Used by {@link Action#update()} indirectly to determine if update is actually necessary.
    *
    * @internal
    * @hidden

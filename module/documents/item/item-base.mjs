@@ -648,7 +648,7 @@ export class ItemBasePF extends Item {
    */
   getEmbeddedDocument(embeddedName, id, options) {
     switch (embeddedName) {
-      case pf1.components.ItemAction.metadata.name:
+      case pf1.components.Action.metadata.name:
         return this.actions?.get(id);
       case pf1.components.ItemChange.metadata.name:
         return this.changes?.get(id);

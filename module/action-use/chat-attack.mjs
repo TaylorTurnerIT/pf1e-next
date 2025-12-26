@@ -3,7 +3,7 @@ import { RollPF } from "@dice/roll.mjs";
 /** @import { AmmoUsage } from "./chat-attack"; */
 
 export class ChatAttack {
-  /** @type {ItemAction} */
+  /** @type {Action} */
   action;
 
   /** @type {pf1.actionUse.ActionUse} */
@@ -39,7 +39,7 @@ export class ChatAttack {
 
   /**
    *
-   * @param {ItemAction} action
+   * @param {Action} action
    * @param {object} options
    * @param {string} options.label
    * @param {object} options.rollData
@@ -91,7 +91,7 @@ export class ChatAttack {
   /**
    * Sets the attack's item reference.
    *
-   * @param {ItemAction} action - The action to reference.
+   * @param {Action} action - The action to reference.
    */
   setAction(action) {
     if (action == null) {

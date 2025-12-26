@@ -27,7 +27,7 @@ export class ActionItemModel extends BaseItemModel {
         initial: undefined,
       }),
       // TODO: Convert to TOF
-      actions: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemAction), { required: false }),
+      actions: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.Action), { required: false }),
     };
 
     return schema;
@@ -48,7 +48,7 @@ export class ActionItemModel extends BaseItemModel {
     // Actions
     if (source.actions?.length) {
       for (const act of source.actions) {
-        pf1.components.ItemAction.pruneData(act);
+        pf1.components.Action.pruneData(act);
       }
     } else {
       delete source.actions;

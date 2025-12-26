@@ -1265,8 +1265,8 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
     const newActions = [];
     for (const actionData of itemData.system.actions) {
-      const newData = migrateItemActionData(actionData, state);
-      pf1.components.ItemAction.pruneData(newData);
+      const newData = migrateActionData(actionData, state);
+      pf1.components.Action.pruneData(newData);
       newActions.push(newData);
     }
 
@@ -1443,7 +1443,7 @@ function _migrateActionLimitedUses(action, itemData, options) {
  * @param {object} options.itemData - Parent item data
  * @returns {object} The resulting action data.
  */
-export function migrateItemActionData(actionData, options) {
+export function migrateActionData(actionData, options) {
   const { itemData, item = null } = options;
   options.action = item?.actions?.get(actionData._id);
 

@@ -790,7 +790,7 @@ export class SpellModel extends ActionItemModel {
 
     // Initialize default action
     if (itemData.system.actions.length === 0) itemData.system.actions.push(defaultAction);
-    const defaultAction = itemData.system.actions[0] ?? pf1.components.ItemAction.schema.getInitialValue();
+    const defaultAction = itemData.system.actions[0] ?? pf1.components.Action.schema.getInitialValue();
 
     // Prepare new action copying over with old data if present
 

@@ -298,7 +298,7 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
  * Get action's damage formula.
  *
  * @internal
- * @param {ItemAction} action - Action
+ * @param {Action} action - Action
  * @param {object} [options] - Additional options
  * @param {boolean} [options.simplify] - Simplify and compress the resulting formula before returning.
  * @param {boolean} [options.strict] - Strict option to pass to {@link pf1.utils.formula.simplify simplify}.

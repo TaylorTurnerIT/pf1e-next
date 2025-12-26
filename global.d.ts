@@ -16,7 +16,7 @@ declare global {
 
   // Component classes
   export import ItemChange = pf1.components.ItemChange;
-  export import ItemAction = pf1.components.ItemAction;
+  export import Action = pf1.components.Action;
 
   // Canvas classes
   export import TokenPF = pf1.canvas.TokenPF;

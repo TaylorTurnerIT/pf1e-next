@@ -36,9 +36,9 @@ export class ItemPF extends ItemBasePF {
     });
 
     /**
-     * A {@link Collection} of {@link ItemAction}s.
+     * A {@link Collection} of {@link Action}s.
      *
-     * @type {Collection<pf1.components.ItemAction>}
+     * @type {Collection<pf1.components.Action>}
      */
     this.actions = new Collection();
 
@@ -241,13 +241,13 @@ export class ItemPF extends ItemBasePF {
     return this.system.alignments ?? null;
   }
 
-  /** @type {pf1.components.ItemAction|undefined} */
+  /** @type {pf1.components.Action|undefined} */
   get defaultAction() {
     return this.actions?.get(this.system.actions?.[0]?._id);
   }
 
   /**
-   * Returns `true` if any of this item's actions have an attack, see {@link ItemAction#hasAttack}.
+   * Returns `true` if any of this item's actions have an attack, see {@link Action#hasAttack}.
    *
    * @type {boolean}
    */
@@ -256,7 +256,7 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * Returns `true` if any of this item's actions have a damage roll, see {@link ItemAction#hasDamage}.
+   * Returns `true` if any of this item's actions have a damage roll, see {@link Action#hasDamage}.
    *
    * @type {boolean}
    */
@@ -822,20 +822,20 @@ export class ItemPF extends ItemBasePF {
 
     const prior = this.actions;
 
-    /** @type {Collection<pf1.components.ItemAction>} */
+    /** @type {Collection<pf1.components.Action>} */
     const collection = new Collection();
 
     for (let actionData of actions) {
       // HACK: This may not be safe way to get the data
-      if (actionData instanceof pf1.components.ItemAction) actionData = actionData._source;
+      if (actionData instanceof pf1.components.Action) actionData = actionData._source;
 
-      /** @type {pf1.components.ItemAction} */
+      /** @type {pf1.components.Action} */
       let action = null;
       if (prior && prior.has(actionData._id)) {
         action = prior.get(actionData._id);
         action.replaceSource(actionData);
       } else {
-        action = new pf1.components.ItemAction(actionData, { parent: this, strict: false });
+        action = new pf1.components.Action(actionData, { parent: this, strict: false });
       }
       collection.set(action.id, action);
     }
@@ -1309,7 +1309,7 @@ export class ItemPF extends ItemBasePF {
    * @param {boolean} [options.extended=false] - Include extended information that may not be useful in all circumstances.
    * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for,
    *                                      defaults to {@link ItemPF.defaultAction}
-   * @param {object} [options.rollData] - Defaults to {@link ItemAction#getRollData}/{@link ItemPF#getRollData}.
+   * @param {object} [options.rollData] - Defaults to {@link Action#getRollData}/{@link ItemPF#getRollData}.
    * @param {boolean} [options.interactive=false] - Was this from user interaction (allowing farther interactions)
    * @param {boolean} [options.body] - Include main description
    * @param {boolean} [options.header] - Include header if it exists
@@ -1595,7 +1595,7 @@ export class ItemPF extends ItemBasePF {
       return shared;
     }
 
-    /** @type {ItemAction | undefined} */
+    /** @type {Action | undefined} */
     let action;
     if (actionId) {
       action = this.actions.get(actionId);
@@ -2193,7 +2193,7 @@ export class ItemPF extends ItemBasePF {
   getAttackSources(actionId, { rollData } = {}) {
     actionId ??= this.defaultAction?.id;
 
-    /** @type {pf1.components.ItemAction} */
+    /** @type {pf1.components.Action} */
     const action = this.actions.get(actionId);
     if (!action) return;
 

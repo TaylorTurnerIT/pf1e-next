@@ -407,6 +407,33 @@ Hooks.once("init", function () {
 });
 
 function markDeprecations() {
+  Object.defineProperties(pf1.applications.component, {
+    ItemActionSheet: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.applications.component.ItemActionSheet is deprecated in favor of pf1.applications.components.ActionSheet",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.applications.component.ActionSheet;
+      },
+    },
+  });
+
+  Object.defineProperties(pf1.components, {
+    ItemAction: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.components.Action is deprecated in favor of pf1.components.Action", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return pf1.components.Action;
+      },
+    },
+  });
+
   const settings = Object.create(null);
   Object.defineProperties(settings, {
     getSkipActionPrompt: {

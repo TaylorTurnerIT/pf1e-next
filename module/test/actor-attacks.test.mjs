@@ -207,7 +207,7 @@ export const registerActorItemAttackTests = () => {
                 subType: "natural",
                 primaryAttack: true,
                 actions: [
-                  new pf1.components.ItemAction({
+                  new pf1.components.Action({
                     name: "Bite",
                     actionType: "mwak",
                     damage: {

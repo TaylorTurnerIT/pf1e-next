@@ -12,6 +12,6 @@ declare module "./action-item-model.mjs" {
     showInCombat?: boolean;
     effectNotes?: Array<string>;
     attackNotes?: Array<string>;
-    actions?: Array<pf1.components.ItemAction>;
+    actions?: Array<pf1.components.Action>;
   }
 }

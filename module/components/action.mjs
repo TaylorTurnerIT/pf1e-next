@@ -20,7 +20,7 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  *
  * @hideconstructor
  */
-export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
+export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**
    * Default image if the action has no image and it is not correctly linked to an item
    *
@@ -47,7 +47,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   /**
    * Metadata mimicking Foundry documents
    *
-   * Required by {@link pf1.applications.ItemActionSheet#_createDocumentIdLink}
+   * Required by {@link pf1.applications.ActionSheet#_createDocumentIdLink}
    *
    * @category Document
    * @internal
@@ -724,7 +724,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} context - An object containing update context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent
-   * @returns {Promise<ItemAction[]>} - The resulting actions
+   * @returns {Promise<Action[]>} - The resulting actions
    */
   static async create(data, context = {}) {
     const { parent, ...updateContext } = context;
@@ -1416,7 +1416,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (foundry.utils.isEmpty(diff)) return;
 
     // Create update data
-    const newData = new ItemAction(this.toObject());
+    const newData = new Action(this.toObject());
     newData.updateSource(diff);
 
     const updates = this.item.system.toObject().actions;
@@ -2651,7 +2651,7 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     if (foundry.utils.isEmpty(source.flags)) delete source.flags;
   }
 
-  /** @type {WeakRef<pf1.applications.component.ItemActionSheet>} */
+  /** @type {WeakRef<pf1.applications.component.ActionSheet>} */
   #sheet;
 
   /**
@@ -2660,17 +2660,17 @@ export class ItemAction extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @remarks
    * - Initializes a new sheet if one doesn't exist yet.
    *
-   * @type {pf1.applications.component.ItemActionSheet}
+   * @type {pf1.applications.component.ActionSheet}
    */
   get sheet() {
     let sheet = this.#sheet?.deref();
     if (!sheet) {
       // Make sure .apps doesn't have lingering old instance to re-use
       sheet = Object.values(this.apps).find(
-        (app) => app instanceof pf1.applications.component.ItemActionSheet && app.object === this
+        (app) => app instanceof pf1.applications.component.ActionSheet && app.action === this
       );
       // Otherwise initialize new sheet
-      sheet ??= new pf1.applications.component.ItemActionSheet(this);
+      sheet ??= new pf1.applications.component.ActionSheet({ document: this });
 
       // Store weak reference so it can be garbage collected if unused
       this.#sheet = new WeakRef(sheet);

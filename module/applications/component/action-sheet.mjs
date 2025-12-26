@@ -1,12 +1,11 @@
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
 /**
+ * Action Sheet
+ *
  * @hideconstructor
  */
-export class ItemActionSheet extends FormApplication {
-  /**
-   * @hidden
-   */
-  static _warnedAppV1 = true; // TODO: We know
-
+export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @type {Record<string, AbortController>} */
   #controllers = {
     content: null,
@@ -21,85 +20,135 @@ export class ItemActionSheet extends FormApplication {
     return this.#controllers.content?.signal;
   }
 
+  /** @type {pf1.components.Action} */
+  get action() {
+    return this.document;
+  }
+
+  get document() {
+    return this.options.document;
+  }
+
   /** @hidden */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      template: "systems/pf1/templates/apps/item-action.hbs",
-      classes: [...options.classes, "pf1", "sheet", "action", "item-action"],
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "action-sheet-{id}",
+    classes: ["pf1-v2", "sheet", "action", "standard-form"],
+    window: {
+      icon: "fa-solid fa-hand-sparkles",
+      resizable: true,
+    },
+    position: {
       width: 580,
       height: 720,
+    },
+    form: {
+      handler: this.#onSubmit,
       closeOnSubmit: false,
       submitOnClose: true,
       submitOnChange: true,
-      resizable: true,
-      scrollY: [".tab"],
+    },
+    tabs: [
+      {
+        navSelector: "nav.tabs[data-group='primary']",
+        contentSelector: "section.primary-body",
+        initial: "description",
+        group: "primary",
+      },
+    ],
+    dragDrop: [
+      {
+        dragSelector: "li.conditional",
+        dropSelector: 'div[data-tab="conditionals"]',
+      },
+    ],
+    actions: {
+      copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
+
+      selectImage: this._onSelectImage,
+
+      // Manual Attacks
+      addAttack: this._onAttackControl,
+      removeAttack: this._onRemoveAttack,
+
+      // Damage
+      addDamagePart: this._onAddDamagePart,
+      removeDamagePart: this._onRemoveDamagePart,
+      selectDamageType: this._onSelectDamageType,
+
+      // Notes
+      addCardNote: this._onCreateCardNote,
+      deleteCardNote: this._onDeleteCardNote,
+
+      // Conditionals
+      addConditional: this._onCreateConditional,
+      removeConditional: this._onDeleteConditional,
+      addConditionalModifier: this._onCreateConditionalModifier,
+      removeConditionalModifier: this._onDeleteConditionalModifier,
+
+      // Traits
+      editMaterial: this._onMaterialSelector,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/pf1/templates/apps/action-sheet.hbs",
+      scrollable: [".tab.activation", ".tab.action", ".tab.misc", ".tab.conditionals", ".tab.description"],
+      templates: [
+        "systems/pf1/templates/apps/action/activation.hbs",
+        "systems/pf1/templates/apps/action/action.hbs",
+        "systems/pf1/templates/apps/action/template.hbs",
+        "systems/pf1/templates/apps/action/targets.hbs",
+        "systems/pf1/templates/apps/action/conditionals.hbs",
+      ],
+    },
+  };
+
+  static TABS = {
+    primary: {
+      initial: "description",
       tabs: [
         {
-          navSelector: "nav.tabs[data-group='primary']",
-          contentSelector: "section.primary-body",
-          initial: "description",
-          group: "primary",
+          id: "description",
+          label: "PF1.Description",
         },
-      ],
-      dragDrop: [
         {
-          dragSelector: "li.conditional",
-          dropSelector: 'div[data-tab="conditionals"]',
+          id: "activation",
+          label: "PF1.Usage",
+        },
+        {
+          id: "action",
+          label: "PF1.Action",
+        },
+        {
+          id: "misc",
+          label: "PF1.Misc",
+        },
+        {
+          id: "conditionals",
+          label: "PF1.Conditionals",
         },
       ],
-    };
-  }
-
-  // TODO: Remove after AppV2 conversion
-  ACTIONS = { ...this.constructor.ACTIONS };
-
-  static ACTIONS = {
-    selectImage: this._onSelectImage,
-
-    // Manual Attacks
-    addAttack: this._onAttackControl,
-    removeAttack: this._onRemoveAttack,
-
-    // Damage
-    addDamagePart: this._onAddDamagePart,
-    removeDamagePart: this._onRemoveDamagePart,
-    selectDamageType: this._onSelectDamageType,
-
-    // Notes
-    addCardNote: this._onCreateCardNote,
-    deleteCardNote: this._onDeleteCardNote,
-
-    // Conditionals
-    addConditional: this._onCreateConditional,
-    removeConditional: this._onDeleteConditional,
-    addConditionalModifier: this._onCreateConditionalModifier,
-    removeConditionalModifier: this._onDeleteConditionalModifier,
-
-    // Traits
-    editMaterial: this._onMaterialSelector,
+    },
   };
+
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    options.uniqueId = options.document.uuid.replaceAll(".", "-");
+
+    return options;
+  }
 
   /**
    * @hidden
    * @override
    */
   get title() {
+    const actor = this.actor;
+    if (actor) return `${this.item.name}: ${this.action.name} – ${actor.name}`;
     return `${this.item.name}: ${this.action.name}`;
-  }
-
-  /**
-   * @hidden
-   * @override
-   */
-  get id() {
-    return `action-sheet-${this.action.uuid.replaceAll(".", "-")}`;
-  }
-
-  /** @type {ItemAction} */
-  get action() {
-    return this.object;
   }
 
   /** @type {ItemPF} */
@@ -113,39 +162,54 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * @internal
-   * @type {Record<string,string>}
-   */
-  _activeEdits = {};
-
-  /**
-   * Which fields to track edits for
-   *
-   * @internal
-   */
-  static EDIT_TRACKING = ["description"];
-
-  /**
-   * @hidden
    * @override
+   * @hidden
    */
-  render(...args) {
-    this.#controllers.frame ??= new AbortController();
+  _preFirstRender(context, options) {
+    super._preFirstRender(context, options);
 
-    super.render(...args);
+    this.item.apps[this.id] = this;
+  }
 
-    if (this.appId !== undefined) {
-      this.action.apps[this.appId] = this;
+  /**
+   * @override
+   * @hidden
+   */
+  async _renderFrame(options) {
+    this.#controllers.frame?.abort();
+    this.#controllers.frame = new AbortController();
+
+    const frame = await super._renderFrame(options);
+
+    // Copy from DocumentSheet._renderFrame
+    // Add document ID copy
+    if (this.document.id) {
+      const copyLabel = game.i18n.localize("SHEETS.CopyUuid");
+      const copyId = `
+        <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
+                data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>
+      `;
+      this.window.close.insertAdjacentHTML("beforebegin", copyId);
     }
 
-    return this;
+    return frame;
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _preClose(options) {
+    super._preClose(options);
+
+    delete this.item.apps[this.id];
   }
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
+  async _prepareContext(options) {
     const action = this.action;
     const item = this.item;
     const actor = this.actor;
@@ -155,6 +219,7 @@ export class ItemActionSheet extends FormApplication {
     const source = action.toObject(true, false); // Source data
 
     const context = {
+      ...(await super._prepareContext(options)),
       config: pf1.config,
       editable,
       cssClass: editable ? "editable" : "locked",
@@ -368,9 +433,6 @@ export class ItemActionSheet extends FormApplication {
     context.extraAttacksConfig = { ...pf1.config.extraAttacks[action.extraAttacks?.type] };
     context.extraAttacksConfig.allowCustom = context.extraAttacksConfig.manual || context.extraAttacksConfig.formula;
 
-    if (this.constructor.EDIT_TRACKING?.length)
-      context._editorState = pf1.applications.utils.restoreEditState(this, context.data);
-
     // Pre-localize choices and feed Field
     context.maneuverTypes = pf1.registry.actions.maneuver.getLabels({ sort: true });
 
@@ -394,70 +456,18 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * Copy from core DocumentSheet#isEditable
-   */
-  get isEditable() {
-    const parentItem = this.item;
-    let editable = this.options.editable && parentItem.isOwner;
-    if (parentItem.pack) {
-      const pack = game.packs.get(parentItem.pack);
-      if (pack.locked) editable = false;
-    }
-    return editable;
-  }
-
-  /**
    * @override
    * @hidden
-   * @param {JQuery<HTMLElement>} jq
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  _onRender(context, options) {
+    super._onRender(context, options);
 
     this.#controllers.content?.abort();
     this.#controllers.content = new AbortController();
 
     const editable = this.isEditable;
 
-    const html = jq[0];
-
-    // Generic click listener
-    html.addEventListener("click", this.#onClick.bind(this), { signal: this.abortSignal });
-
-    if (editable) {
-      pf1.applications.utils.trackStaleEditors(this, html);
-    }
-  }
-
-  /**
-   * Click handler
-   *
-   * @param {PointerEvent} event
-   */
-  #onClick(event) {
-    const target = event.target.closest("[data-action]");
-
-    if (this.element[0].contains(target)) {
-      this._onClickAction(event, target);
-    } else {
-      this._onClick(event, event.target);
-    }
-  }
-
-  /**
-   * Handle action button clicks
-   *
-   * @hidden
-   * @param {PointerEvent} event - Triggering event
-   * @param {HTMLElement} target - Action element
-   * @returns {boolean} - true if handler was found, false otherwise.
-   */
-  _onClickAction(event, target) {
-    const fn = this.ACTIONS[target.dataset.action];
-    if (!fn) return false;
-
-    fn.call(this, event, target);
-    return true;
+    const html = this.element.querySelector(".window-content");
   }
 
   /**
@@ -487,7 +497,7 @@ export class ItemActionSheet extends FormApplication {
    * Open Material Selector
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -615,14 +625,14 @@ export class ItemActionSheet extends FormApplication {
     // TODO: Replace painted text if any
     elem.value = elem.value ? elem.value + "\n" + link : link;
 
-    return this._onSubmit(event); // Save
+    this.submit({ event });
   }
 
   /**
    * Create Card Note
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
@@ -636,14 +646,14 @@ export class ItemActionSheet extends FormApplication {
     notes.push("");
     const updateData = { [name]: notes };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.action.update(updateData);
   }
 
   /**
    * Delete Card Note
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
@@ -657,22 +667,21 @@ export class ItemActionSheet extends FormApplication {
     const notes = foundry.utils.getProperty(this.action.toObject(), name) ?? [];
     notes.splice(index, 1);
     const updateData = { [name]: notes };
-    return this._updateObject(event, this._getSubmitData(updateData));
+
+    this.action.update(updateData);
   }
 
   /**
    * Add Conditional
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
   static async _onCreateConditional(event, target) {
     event.preventDefault();
-
-    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
 
     return pf1.components.ItemConditional.create([{}], { parent: this.action });
   }
@@ -681,15 +690,13 @@ export class ItemActionSheet extends FormApplication {
    * Add Conditional
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
   static async _onDeleteConditional(event, target) {
     event.preventDefault();
-
-    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
 
     const conditionalId = target.closest("[data-conditional]").dataset.conditional;
     /** @type {pf1.components.ItemConditional} */
@@ -702,15 +709,13 @@ export class ItemActionSheet extends FormApplication {
    * Add Conditional
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
   static async _onCreateConditionalModifier(event, target) {
     event.preventDefault();
-
-    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
 
     const conditionalId = target.closest("[data-conditional]").dataset.conditional;
     /** @type {pf1.components.ItemConditional} */
@@ -723,7 +728,7 @@ export class ItemActionSheet extends FormApplication {
    * Add Conditional
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
@@ -731,11 +736,10 @@ export class ItemActionSheet extends FormApplication {
   static async _onDeleteConditionalModifier(event, target) {
     event.preventDefault();
 
-    await this._onSubmit(event, { preventRender: true }); // Submit any unsaved changes
-
     const li = target.closest(".conditional-modifier");
     const conditional = this.action.conditionals.get(li.dataset.conditional);
     const modifier = conditional.modifiers.get(li.dataset.modifier);
+
     return modifier.delete();
   }
 
@@ -743,7 +747,7 @@ export class ItemActionSheet extends FormApplication {
    * Add or remove a damage part from the damage formula
    *
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event     The original click event
    * @param {HTMLElement} target
    * @returns {Promise}
@@ -757,7 +761,7 @@ export class ItemActionSheet extends FormApplication {
     damageParts.push({});
     const updateData = { [path]: damageParts };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.action.update(updateData);
   }
 
   /**
@@ -787,12 +791,12 @@ export class ItemActionSheet extends FormApplication {
     damageParts.splice(index, 1);
     const updateData = { [path]: damageParts };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.action.update(updateData);
   }
 
   /**
    * @private
-   * @this {ItemActionSheet}
+   * @this {ActionSheet}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {Promise<void>}
@@ -863,7 +867,7 @@ export class ItemActionSheet extends FormApplication {
     manualExtraAttacks.push({ formula: "", name: "" });
     const updateData = { extraAttacks: { manual: manualExtraAttacks } };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.action.update(updateData);
   }
 
   /**
@@ -884,7 +888,7 @@ export class ItemActionSheet extends FormApplication {
     manualExtraAttacks.splice(partIdx, 1);
     const updateData = { extraAttacks: { manual: manualExtraAttacks } };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    this.action.update(updateData);
   }
 
   /**
@@ -910,13 +914,32 @@ export class ItemActionSheet extends FormApplication {
   }
 
   /**
-   * @hidden
-   * @override
+   * Copy of DocumentSheet.#onCopyUuid
+   *
+   * @this {ActionSheet}
+   * @param {PointEvent}  event
+   * @param {HTMLElement} target
    */
-  async _updateObject(event, formData) {
-    const oldData = this.action.toObject(true, false);
+  static #onCopyUuid(event, target) {
+    event.preventDefault(); // Don't open context menu
+    event.stopPropagation(); // Don't trigger other events
+    if (event.detail > 1) return; // Ignore repeated clicks
+    const id = event.button === 2 ? this.document.id : this.document.uuid;
+    const type = event.button === 2 ? "id" : "uuid";
+    const label = game.i18n.localize(this.document.constructor.metadata.label);
+    game.clipboard.copyPlainText(id);
+    ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
+  }
 
-    formData = foundry.utils.expandObject(formData);
+  /**
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   * @param {object} formData
+   */
+  static async #onSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+
+    const oldData = this.action.toObject(true, false);
 
     // Handle conditionals array, merging incomplete data with old data
     if (formData.conditionals) {
@@ -978,8 +1001,10 @@ export class ItemActionSheet extends FormApplication {
    * @override
    * @hidden
    */
-  async close(options = {}) {
-    delete this.action.apps[this.appId];
+  _tearDown(options) {
+    super._tearDown(options);
+
+    delete this.item.apps[this.id];
 
     this.#controllers.content?.abort();
     this.#controllers.content = null;
@@ -988,80 +1013,20 @@ export class ItemActionSheet extends FormApplication {
 
     // TODO: Add timer to free the sheet from the action?
     // WeakRef usage already in place in action datamodel may be sufficient
-
-    if (options.force && this._state <= Application.RENDER_STATES.NONE) return; // HACK: already closed, would error without
-
-    return super.close(options);
   }
 
   /**
-   * Copy of DocumentSheet._createDocumentIdLink
+   * Copy from core DocumentSheet#isEditable
    *
-   * @internal
-   * @param {jQuery<HTMLElement>} jq
-   * Synced with Foundry v12.331
+   * @type {boolean}
    */
-  #createDocumentIdLink(jq) {
-    if (!this.object.id) return;
-
-    /** @type {HTMLElement} */
-    const html = jq[0];
-
-    const title = html.querySelector(".window-title");
-    const label = game.i18n.localize(this.object.constructor.metadata.label);
-    const idLink = document.createElement("a");
-    idLink.classList.add("document-id-link");
-    idLink.ariaLabel = game.i18n.localize("SHEETS.CopyUuid");
-    idLink.dataset.tooltip = `SHEETS.CopyUuid`;
-    idLink.dataset.tooltipDirection = "UP";
-    idLink.innerHTML = '<i class="fa-solid fa-passport"></i>';
-
-    idLink.addEventListener(
-      "click",
-      (event) => {
-        event.preventDefault();
-        game.clipboard.copyPlainText(this.object.uuid);
-        ui.notifications.info(
-          game.i18n.format("DOCUMENT.IdCopiedClipboard", { label, type: "uuid", id: this.object.uuid })
-        );
-      },
-      { signal: this.#controllers.frame.signal }
-    );
-
-    idLink.addEventListener(
-      "contextmenu",
-      (event) => {
-        event.preventDefault();
-        game.clipboard.copyPlainText(this.object.id);
-        ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "id", id: this.object.id } });
-      },
-      { signal: this.#controllers.frame.signal }
-    );
-
-    title.append(idLink);
-  }
-
-  /**
-   * Used to call {@link #createDocumentIdLink}
-   *
-   * @override
-   * @hidden
-   */
-  async _renderOuter() {
-    const html = await super._renderOuter();
-
-    this.#createDocumentIdLink(html);
-
-    return html;
-  }
-
-  /**
-   * @hidden
-   * @override
-   */
-  async _render(force, options = {}) {
-    pf1.applications.utils.saveEditState(this, options);
-
-    return super._render(force, options);
+  get isEditable() {
+    const item = this.item;
+    let editable = this.options.editable !== false && item.isOwner;
+    if (item.pack) {
+      const pack = game.packs.get(item.pack);
+      if (pack.locked) editable = false;
+    }
+    return editable;
   }
 }

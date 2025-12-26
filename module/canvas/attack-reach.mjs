@@ -82,7 +82,7 @@ class RangeHighlight {
   layer = canvas.interface.grid.addHighlightLayer(this.name);
   /** @type {Token} */
   token;
-  /** @type {pf1.components.ItemAction} */
+  /** @type {pf1.components.Action} */
   action;
   /** @type {object} */
   _rollData;
@@ -98,7 +98,7 @@ class RangeHighlight {
 
   /**
    * @param {Token} token - The token to calculate the attack reach for
-   * @param {pf1.components.ItemAction} [action] - The action to calculate the reach for
+   * @param {pf1.components.Action} [action] - The action to calculate the reach for
    * @param {object} [options] - Additional options
    */
   constructor(token, action, options) {
@@ -106,8 +106,8 @@ class RangeHighlight {
 
     // Exit if missing both explicit range and action
     if (options.max === undefined && options.base === undefined) {
-      if (!(action instanceof pf1.components.ItemAction)) {
-        throw new TypeError("action must be instance of ItemAction");
+      if (!(action instanceof pf1.components.Action)) {
+        throw new TypeError("action must be instance of Action");
       }
     }
 
@@ -596,7 +596,7 @@ let _activeHighlight;
  * If a highlight already exists, it will be removed.
  *
  * @param {Token|TokenDocument} token - The token to calculate the attack reach for
- * @param {pf1.components.ItemAction} action - The action to calculate the reach for
+ * @param {pf1.components.Action} action - The action to calculate the reach for
  * @param {object} [options] - Additional options
  * @throws {Error} - In case the parameters are invalid
  */

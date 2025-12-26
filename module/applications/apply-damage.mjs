@@ -480,7 +480,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * - Some of this data should be cached in the chat messages and not rely on the action's current state
    */
   _evaluateAttack() {
-    /** @type {pf1.components.ItemAction} */
+    /** @type {pf1.components.Action} */
     const action = this.options.action;
     if (!action) return;
 

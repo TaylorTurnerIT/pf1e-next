@@ -23,7 +23,7 @@ import { ActorPF } from "@actor/actor-pf.mjs";
 import { ItemPF } from "@item/item-pf.mjs";
 import { ItemBuffPF } from "@item/item-buff.mjs";
 import { ItemSheetPF_Container } from "./module/applications/item/container-sheet.mjs";
-import { ItemAction } from "@component/action.mjs";
+import { Action } from "@component/action.mjs";
 import { ItemChange } from "@component/change.mjs";
 import { ItemClassPF } from "@item/item-class.mjs";
 import { ActionUse } from "@actionUse/action-use.mjs";
@@ -477,7 +477,7 @@ declare global {
        * @param changes - The {@link pf1.components.ItemChange ItemChange}s applicable to this attack before they're reduced to the highest bonus of each type
        */
       pf1PreAttackRoll: (
-        action: ItemAction,
+        action: Action,
         config: object,
         rollData: object,
         rollOptions: object,
@@ -488,11 +488,11 @@ declare global {
       /**
        * Post attack roll hook fired after evaluating attack roll.
        *
-       * @param {ItemAction} action - Action that triggered the attack roll
+       * @param {Action} action - Action that triggered the attack roll
        * @param {D20RollPF} roll - The attack roll
        * @param {object} config - Attack configuration
        */
-      pf1AttackRoll: (action: ItemAction, roll: D20RollPF, context: object) => void;
+      pf1AttackRoll: (action: Action, roll: D20RollPF, context: object) => void;
 
       /**
        * Pre-attack roll hook fired before rolling an attack.
@@ -502,7 +502,7 @@ declare global {
        * @param parts - Individual DamageParts added to formula (only the first's `extra` is used)
        * @param changes - The ItemChanges applicable to this attack before they're reduced to the highest bonus of each type
        */
-      pf1PreDamageRoll: (action: ItemAction, rollData: object, parts: DamagePart[], changes: ItemChange[]) => void;
+      pf1PreDamageRoll: (action: Action, rollData: object, parts: DamagePart[], changes: ItemChange[]) => void;
 
       // ------------------------- //
       //          Changes          //
@@ -650,11 +650,11 @@ declare global {
        * @see {@link pf1.documents.actor.ActorPF.getRollData ActorPF#getRollData}
        * @see {@link pf1.documents.item.ItemPF.getRollData ItemPF#getRollData}
        * @see {@link pf1.models.item.BaseItemModel#getRollData BaseItemModel#getRollData}
-       * @see {@link pf1.components.ItemAction.getRollData ItemAction#getRollData}
+       * @see {@link pf1.components.Action.getRollData ItemAction#getRollData}
        * @param document - The document or component whose roll data is to be created.
        * @param data - The created roll data that can be modified.
        */
-      pf1GetRollData: (document: ActorPF | ItemPF | ItemAction, data: Record<string, unknown>) => void;
+      pf1GetRollData: (document: ActorPF | ItemPF | Action, data: Record<string, unknown>) => void;
 
       // ------------------------- //
       //        D20 Rolls          //

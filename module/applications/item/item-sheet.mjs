@@ -2116,7 +2116,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const [scope, id, subject] = target.dataset.for.split(".");
     if (scope !== "action") throw new Error(`Unsupported update scope: ${scope}`);
 
-    /** @type {pf1.components.ItemAction} */
+    /** @type {pf1.components.Action} */
     const action = this.item.actions.get(id);
 
     const isInput = target instanceof HTMLInputElement;
@@ -2296,7 +2296,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Drag action
     const actionId = elem.dataset.actionId;
     if (actionId) {
-      /** @type {pf1.components.ItemAction} */
+      /** @type {pf1.components.Action} */
       const action = this.item.actions.get(actionId);
       const obj = { type: pf1.const.dragTypes.action, uuid: action.uuid, actionId: action.id, data: action.toObject() };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
@@ -2435,7 +2435,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
         // Add to another item
         else {
           delete actionData._id;
-          return pf1.components.ItemAction.create([actionData], { parent: this.item });
+          return pf1.components.Action.create([actionData], { parent: this.item });
         }
         break;
       }
@@ -2864,7 +2864,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       name: this._getUniqueActionName(baseName),
     };
 
-    const newActions = await pf1.components.ItemAction.create(newActionData, { parent: this.item });
+    const newActions = await pf1.components.Action.create(newActionData, { parent: this.item });
     for (const action of newActions) action.sheet.render(true);
   }
 
@@ -2902,7 +2902,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     await this._onSubmit(event, { preventRender: true });
 
-    const [change] = await pf1.components.ItemAction.create(action, { parent: this.item });
+    const [change] = await pf1.components.Action.create(action, { parent: this.item });
 
     change.sheet.render(true);
   }

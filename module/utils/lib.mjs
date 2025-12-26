@@ -1007,7 +1007,7 @@ export function refreshSheets({ reset = true, actor = true, item = true, action 
     if (
       (actor && app instanceof foundry.appv1.sheets.ActorSheet) ||
       (item && app instanceof foundry.appv1.sheets.ItemSheet) ||
-      (action && app instanceof pf1.applications.component.ItemActionSheet)
+      (action && app instanceof pf1.applications.component.ActionSheet)
     ) {
       if (reset && app.object instanceof Document) app.object.reset();
       app.render();

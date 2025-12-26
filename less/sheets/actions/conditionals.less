@@ -1,0 +1,79 @@
+form.pf1-v2.action.sheet {
+  .window-content {
+    .tab.conditionals {
+      input {
+        &::placeholder {
+          font-weight: normal;
+        }
+      }
+
+      .conditional {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 3px;
+
+        .conditional-header {
+          > input.conditional-default {
+            flex: 0 24px;
+          }
+        }
+
+        .modifiers {
+          display: flex;
+          flex-flow: column nowrap;
+          gap: 3px;
+
+          line-height: 2;
+
+          li {
+            gap: 0.3rem;
+          }
+        }
+      }
+
+      .conditional-control {
+        color: var(--color-text-subtle);
+      }
+
+      ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: block;
+
+        .conditional-header {
+          gap: 2px;
+        }
+
+        .conditional,
+        .conditional-modifier {
+          padding: 1px;
+          gap: 2px;
+
+          > :is(select, input) {
+            height: var(--input-height, var(--form-field-height));
+          }
+
+          select {
+            max-width: max-content;
+            min-width: 80px;
+            flex: 1;
+          }
+          .conditional-name,
+          .conditional-formula {
+            min-width: 140px;
+          }
+          .conditional-damage-type {
+            min-width: 90px;
+            max-width: 200px;
+          }
+
+          .modifiers {
+            // Align with the conditional label
+            padding-left: 32px;
+          }
+        }
+      }
+    }
+  }
+}

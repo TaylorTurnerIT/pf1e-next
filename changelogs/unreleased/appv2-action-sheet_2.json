@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.components.ItemAction` is deprecated in favor of `pf1.components.Action`",
+  "type": "API",
+  "issue": ""
+}

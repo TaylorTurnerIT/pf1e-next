@@ -67,7 +67,7 @@ export async function createActionMacro(uuid, slot) {
     until: "PF1 vNEXT+1",
   });
 
-  /** @type {pf1.components.ItemAction} */
+  /** @type {pf1.components.Action} */
   const action = fromUuidSync(uuid);
 
   if (!action) return void ui.notifications.error("PF1.Error.UUIDNotFound", { format: { uuid } });

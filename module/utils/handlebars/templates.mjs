@@ -81,11 +81,11 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/apps/script-category-select.hbs",
 
   // Item Action Partials
-  "systems/pf1/templates/apps/item-action/action.hbs",
-  "systems/pf1/templates/apps/item-action/activation.hbs",
-  "systems/pf1/templates/apps/item-action/template.hbs",
-  "systems/pf1/templates/apps/item-action/conditionals.hbs",
-  "systems/pf1/templates/apps/item-action/targets.hbs",
+  "systems/pf1/templates/apps/action/action.hbs",
+  "systems/pf1/templates/apps/action/activation.hbs",
+  "systems/pf1/templates/apps/action/template.hbs",
+  "systems/pf1/templates/apps/action/conditionals.hbs",
+  "systems/pf1/templates/apps/action/targets.hbs",
 
   // Item description headers
   "systems/pf1/templates/items/headers/spell-header.hbs",

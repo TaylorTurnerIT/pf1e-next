@@ -29,7 +29,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @param {string} [data.color=game.user.color] - Template color
    * @param {object} [data.flags] - Additional flags stored on the template
    * @param {object} [options]
-   * @param {pf1.components.ItemAction} [options.action]
+   * @param {pf1.components.Action} [options.action]
    * @returns {AbilityTemplate|null} - The template object, or null if the data does not produce a template
    */
   static fromData(data, { action } = {}) {

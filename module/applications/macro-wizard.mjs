@@ -229,7 +229,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       macroTypeOptions = foundry.utils.deepClone(defaultMacroTypeOptions);
     }
 
-    const isAction = document instanceof pf1.components.ItemAction;
+    const isAction = document instanceof pf1.components.Action;
 
     // Disable options that are impossible
     if (document) {
@@ -411,7 +411,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     else {
       const actor = document.actor;
       const item = document instanceof Item ? document : document.item;
-      const action = document instanceof pf1.components.ItemAction ? document : null;
+      const action = document instanceof pf1.components.Action ? document : null;
 
       if (actor) script.push(`// Actor: ${actor.name} [${actor.id}]`);
       if (item) script.push(`// Item: ${item.name} [${item.id}]`);

@@ -1,28 +1,28 @@
-<div>
-  {{#if isAction}}
-    <h4 class="form-header">{{localize "PF1.AttackAlignmentOverride"}}</h4>
-  {{else}}
-    <h3 class="form-header">{{localize "PF1.AttackAlignment"}}</h3>
-  {{/if}}
-  <div class="form-group stacked material-alignments">
-    {{#each alignments}}
-      <label class="checkbox"
+{{#if isAction}}
+  <h4 class="form-header">{{localize "PF1.AttackAlignmentOverride"}}</h4>
+{{else}}
+  <h3 class="form-header">{{localize "PF1.AttackAlignment"}}</h3>
+{{/if}}
+<div class="form-group stacked material-alignments">
+  <div class="form-fields">
+  {{#each alignments}}
+    <label class="checkbox"
+      {{#if ../isAction}}
+      data-tooltip=
+        {{#if (ne value null)}}
+          "PF1.DamageAlignment.Override"
+        {{else}}
+          "PF1.DamageAlignment.Inherit"
+        {{/if}}
+      {{/if}}>
+      <input class="alignment" name="{{../reference}}.{{@key}}"
         {{#if ../isAction}}
-        data-tooltip=
-          {{#if (ne value null)}}
-            "PF1.DamageAlignment.Override"
-          {{else}}
-            "PF1.DamageAlignment.Inherit"
-          {{/if}}
+        is="pf1-tristate" data-type="{{@key}}" value="{{value}}"
+        {{else}}
+        type="checkbox" {{checked value}}
         {{/if}}>
-        <input class="alignment" name="{{../reference}}.{{@key}}"
-          {{#if ../isAction}}
-          is="pf1-tristate" data-type="{{@key}}" value="{{value}}"
-          {{else}}
-          type="checkbox" {{checked value}}
-          {{/if}}>
-        {{label}}
-      </label>
-    {{/each}}
+      {{label}}
+    </label>
+  {{/each}}
   </div>
 </div>

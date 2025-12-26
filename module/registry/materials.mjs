@@ -97,7 +97,7 @@ export class Material extends RegistryEntry {
   /**
    * Check if a given material is okay to be added to our materials list
    *
-   * @param {ItemPF|ItemAction} source - Whether we're checking weapons, equipment, or actions
+   * @param {ItemPF|Action} source - Whether we're checking weapons, equipment, or actions
    * @param {string} altBaseMaterial - An alternative base material to check against
    * @param {string} altNormalMaterial - An alternative normal material to check against
    * @returns {boolean} - Whether the material is allowed for the given item or action
@@ -106,7 +106,7 @@ export class Material extends RegistryEntry {
     // Let's end this early if we can never be allowed
     if (this.basic) return false;
 
-    const isAction = source instanceof pf1.components.ItemAction;
+    const isAction = source instanceof pf1.components.Action;
     const item = isAction ? source.item : source;
     const baseMaterial = altBaseMaterial || item.baseMaterial;
     const normalMaterial = altNormalMaterial || source.normalMaterial;

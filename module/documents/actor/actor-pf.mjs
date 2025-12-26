@@ -1094,12 +1094,12 @@ export class ActorPF extends ActorBasePF {
     atkData.activation.unchained.type = "attack";
 
     // deepClone to avoid dataModel taking ownership of the data
-    let actions = [new pf1.components.ItemAction(foundry.utils.deepClone(atkData)).toObject()];
+    let actions = [new pf1.components.Action(foundry.utils.deepClone(atkData)).toObject()];
 
     // Adding Combat Maneuvers as item actions
     if (maneuver === true) {
       const parsedCombatManeuvers = pf1.registry.actions.maneuver.map((combatManeuver) => {
-        return new pf1.components.ItemAction({
+        return new pf1.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: combatManeuver.name,
           img: combatManeuver.img,
@@ -1111,7 +1111,7 @@ export class ActorPF extends ActorBasePF {
       parsedCombatManeuvers.sort((a, b) => collator.compare(a.name, b.name));
 
       actions = [
-        new pf1.components.ItemAction({
+        new pf1.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: game.i18n.localize("PF1.Undefined"),
         }),
@@ -1120,7 +1120,7 @@ export class ActorPF extends ActorBasePF {
     } else if (pf1.registry.actions.maneuver.has(maneuver)) {
       const maneuverEntry = pf1.registry.actions.maneuver.get(maneuver);
       actions = [
-        new pf1.components.ItemAction({
+        new pf1.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: maneuverEntry.name,
           img: maneuverEntry.img,

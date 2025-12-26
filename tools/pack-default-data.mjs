@@ -1,5 +1,5 @@
 /**
- * Return the default data for an `ItemAction` component, akin to the template data used for documents like `Item` and `Actor`.
+ * Return the default data for an `Action` component, akin to the template data used for documents like `Item` and `Actor`.
  *
  * @returns {object}}
  */
