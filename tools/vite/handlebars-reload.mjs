@@ -61,6 +61,12 @@ function startHandlebarsWatcher(config) {
         await fsp.copyFile(file, distributionFile);
         break;
       } catch (error) {
+        // File removed. Possibly branch swapping
+        if (error.code === "ENOENT") {
+          logger.warn(`File vanished: ${file}`);
+          return;
+        }
+        // Problems doing file operations
         if (error.code !== "EBUSY" || retry >= 3) throw error;
         logger.info("Storage device busy, writing delayed...");
         await sleep(200);
