@@ -23,7 +23,6 @@
           <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
         </div>
       </div>
-      {{log this}}
       {{formInput fields.description name="description" value=action.description enriched=descriptionHTML toggled=true button=true disabled=(not @root.editable)}}
     </div>
 
