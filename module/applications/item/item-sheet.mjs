@@ -3390,11 +3390,20 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       document: this.item,
     };
 
-    const result = await pf1.applications.MapEditor.wait(options);
+    const newMap = await pf1.applications.MapEditor.wait(options);
 
-    delete result[""]; // Empty keys are bad
+    delete newMap[""]; // Empty keys are bad
 
-    this.item.update({ [options.path]: { ...result } });
+    const oldMap = foundry.utils.getProperty(this.item.toObject(), options.path) ?? {};
+
+    // Remove deleted keys
+    // TODO: use == update if most of the data has changed
+    for (const key of Object.keys(oldMap)) {
+      if (key in newMap) continue;
+      newMap[`-=${key}`] = null;
+    }
+
+    this.item.update({ [options.path]: { ...newMap } });
   }
 
   /**
