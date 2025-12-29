@@ -3364,7 +3364,8 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Check for no changes
     const newSet = new Set(result);
     newSet.delete(""); // Ensure new data doesn't include dupes
-    const oldSet = foundry.utils.getProperty(this.item, options.path);
+
+    const oldSet = new Set(foundry.utils.getProperty(this.item.toObject(), options.path) ?? []);
 
     // Update only if different
     if (oldSet.difference(newSet).size !== 0 || newSet.difference(oldSet).size !== 0) {
