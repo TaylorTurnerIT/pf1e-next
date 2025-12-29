@@ -1,6 +1,7 @@
 <section class="form-body {{cssClass}}" data-tooltip-class="pf1-v2">
   <table>
     <colgroup>
+      <col class="grip">
       <col class="key">
       <col class="controls">
     </colgroup>
@@ -13,6 +14,9 @@
     </datalist>
     {{#each entries}}
       <tr class="entry" data-index="{{@index}}">
+        <td class="grip">
+          <i class="fa-solid fa-grip-vertical" inert></i>
+        </td>
         <td>
           <input type="text" list="options-{{@root.rootId}}"
             data-index="{{@index}}" value="{{this}}" name="{{@index}}">
