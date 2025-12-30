@@ -40,26 +40,6 @@ const TEMPLATE_EXCEPTION_PATHS = {
   Token: [],
 };
 
-/**
- * Same as {@link TEMPLATE_EXCEPTION_PATHS} but limited to type.
- */
-const TEMPLATE_EXCEPTION_PATHS_BY_TYPE = {
-  Item: { attack: ["weapon"], loot: ["recoverChance"], container: ["items"], class: ["casting"], spell: ["learnedAt"] },
-};
-
-/**
- * Alternate exception paths, but only accepted if they validate with {@link utils.isDefined}.
- */
-const TEMPLATE_EXCEPTION_PATHS_ALT = { Item: ["hp.base", "creatureTypes", "creatureSubtypes"] };
-
-// Template exceptions only when the document is owned by an actor
-const TEMPLATE_ACTOR_EXCEPTION_PATHS = { Item: ["class"] };
-
-/**
- * Inverted exception paths. These must always be cleared unless the document is child of another or in other excemption list.
- */
-const TEMPLATE_ENFORCED_CLEARING = { Item: [] };
-
 const manifest = loadManifest();
 
 /**
@@ -779,40 +759,8 @@ function enforceTemplate(object, template, options = {}) {
     // Delete additional properties unless in template or in the exception list
     // ... but remove exceptions anyway if they're null or empty string.
     const inTemplate = utils.hasProperty(template, path);
-    let isExempt =
-      options.documentName &&
-      TEMPLATE_EXCEPTION_PATHS[options.documentName].some((exceptionPath) => path.startsWith(exceptionPath));
 
-    // Excemptions when this document is in actor
-    if (options.childDocument && !isExempt)
-      isExempt =
-        TEMPLATE_ACTOR_EXCEPTION_PATHS[options.documentName]?.some((exceptionPath) => path.startsWith(exceptionPath)) ??
-        false;
-
-    // Additional exceptions that want some kind of content instead of any value
-    if (!isExempt && options.documentName) {
-      isExempt =
-        utils.isDefined(flattened[path]) &&
-        (TEMPLATE_EXCEPTION_PATHS_ALT[options.documentName]?.some((exceptionPath) => path.startsWith(exceptionPath)) ??
-          false);
-    }
-
-    if (!isExempt && options.documentName && options.type) {
-      isExempt ||=
-        TEMPLATE_EXCEPTION_PATHS_BY_TYPE[options.documentName]?.[options.type]?.some((exception) =>
-          path.startsWith(exception)
-        ) ?? false;
-    }
-
-    // Force removal of certain data that is never desired to be stored
-    if (
-      options.childDocument !== true &&
-      !isExempt &&
-      TEMPLATE_ENFORCED_CLEARING[options.documentName]?.some((exception) => path.startsWith(exception))
-    ) {
-      delete flattened[path];
-      continue;
-    }
+    const isExempt = false;
 
     const value = flattened[path];
     if (!inTemplate && (!isExempt || (isExempt && (value === "" || value === null)))) {
