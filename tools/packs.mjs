@@ -13,7 +13,6 @@ import {
   getActionDefaultData,
   getChangeDefaultData,
   getTokenDefaultData,
-  addMissingItemData,
   getCharacterDefaultData,
 } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
@@ -28,17 +27,6 @@ const __filename = url.fileURLToPath(import.meta.url);
 const PACK_SRC = "packs";
 const PACK_CACHE = "public/packs";
 const PACK_DIST = "dist/packs";
-
-/**
- * Arrays of dot paths exempt from data trimming; `system.` is implied, as only system data is trimmed.
- * This should include paths to any objects that can contain arbitrary (i.e. not in template) properties.
- */
-const TEMPLATE_EXCEPTION_PATHS = {
-  Actor: ["spells", "skills", "details.cr.offset"],
-  Item: ["classSkills", "links.supplements", "flags", "properties", "source", "ammo"],
-  Component: [],
-  Token: [],
-};
 
 const manifest = loadManifest();
 
