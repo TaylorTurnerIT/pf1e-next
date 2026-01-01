@@ -4,7 +4,7 @@ For setting up development environment to do merge requests, for code submission
 
 ## Setup
 
-This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [less](http://lesscss.org/) to create CSS files, [Vite](https://vitejs.dev/) to bundle JS and build all other files, and [ESLint](https://eslint.org/) as well as [Prettier](https://prettier.io/) to lint and format code.
+This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [less](http://lesscss.org/) to create CSS files, [Vite](https://vitejs.dev/) to bundle JS and build all other files, and [ESLint](https://eslint.org/), [Biome](https://biomejs.dev/), as well as [Prettier](https://prettier.io/) to lint and format code.
 
 Only Node.js needs to be manually installed of the above before you can start.
 
@@ -147,6 +147,7 @@ The following extensions can smooth out development experience significantly.
   ```
 
 - Eslint
+- Biome
 - Prettier
 
 Less useful and alternatives exist to these:
