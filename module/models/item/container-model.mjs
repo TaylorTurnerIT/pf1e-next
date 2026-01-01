@@ -309,7 +309,7 @@ export class ContainerModel extends PhysicalItemModel {
     let total = 0;
     for (let [unit, value] of Object.entries(this.currency)) {
       value = Math.max(0, value || 0);
-      if (value == 0) continue;
+      if (value === 0) continue;
       total += value * (cc.rate[unit] || 1);
     }
 

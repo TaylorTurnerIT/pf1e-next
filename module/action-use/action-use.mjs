@@ -122,15 +122,16 @@ export class ActionUse {
    * @returns {Promise<number>} - 0 when successful, otherwise one of the ERR_REQUIREMENT constants.
    */
   checkRequirements() {
-    if (this.action.isCombatManeuver && this.actor.system.config?.noManeuvers) {
-      ui.notifications.warn("PF1.Error.DisallowedActionType", { format: { name: actor.name } });
-      return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
-    }
-
     const actor = this.actor;
+
     if (actor && !actor.isOwner) {
       ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
       return ERR_REQUIREMENT.NO_ACTOR_PERM;
+    }
+
+    if (this.action.isCombatManeuver && actor.system.config?.noManeuvers) {
+      ui.notifications.warn("PF1.Error.DisallowedActionType", { format: { name: actor.name } });
+      return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
     }
 
     if (this.item.type === "feat" && this.item.system.disabled) {
@@ -548,7 +549,7 @@ export class ActionUse {
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
         // Ignore modifiers with nonexisting formula or formulas that equal to zero
-        if (modifier.formula == 0) {
+        if (modifier.formula.length === 0 || modifier.formula === "0") {
           console.warn("Ignored ineffective conditional modifier", { modifier, actionUse: this });
           continue;
         }
@@ -1000,7 +1001,9 @@ export class ActionUse {
     }
 
     let shiftHeld = false;
-    const shiftClickTracker = (event) => (shiftHeld = event.shiftKey);
+    const shiftClickTracker = (event) => {
+      shiftHeld = event.shiftKey;
+    };
     canvas.stage.on("click", shiftClickTracker);
     const endProcess = () => {
       // Clean up after template placement has been completed or cancelled
@@ -1183,11 +1186,13 @@ export class ActionUse {
       token = this.token ?? actor?.token;
 
     // Set chat data
-    const chatData = (this.shared.chatData = {
+    this.shared.chatData = {
       type: "action",
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode: this.shared.rollMode,
-    });
+    };
+
+    const { chatData } = this.shared;
 
     // Set attack sound
     if (this.action.soundEffect) chatData.sound = this.action.soundEffect;
@@ -1828,7 +1833,7 @@ export class ActionUse {
     await this.prepareChargeCost();
 
     // Filter out attacks without charge usage (out of charges)
-    if (rollData.chargeCost != 0 && this.shared.action.uses?.perAttack) {
+    if (rollData.chargeCost !== 0 && this.shared.action.uses?.perAttack) {
       const cost = rollData.chargeCost;
       const charges = item.charges;
 
@@ -1893,7 +1898,7 @@ export class ActionUse {
 
     // Subtract uses
     const ammoCost = this.action.ammo.cost;
-    if (ammoCost != 0) premessage_promises.push(this.subtractAmmo(ammoCost));
+    if (ammoCost !== 0) premessage_promises.push(this.subtractAmmo(ammoCost));
 
     let totalCost = rollData.chargeCost;
     if (this.action.uses.perAttack) {
@@ -1901,7 +1906,7 @@ export class ActionUse {
         totalCost += atk.chargeCost || 0;
       }
     }
-    if (totalCost != 0) {
+    if (totalCost !== 0) {
       shared.totalChargeCost = totalCost;
       premessage_promises.push(this.item.addCharges(-totalCost));
     }

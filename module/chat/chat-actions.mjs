@@ -144,7 +144,7 @@ export class Actions {
     // Otherwise use controlled or configured actor
     else {
       actors = canvas.tokens.controlled.map((t) => t.actor);
-      if (actors.length == 0 && game.user.character) actors = [game.user.character];
+      if (actors.length === 0 && game.user.character) actors = [game.user.character];
     }
     actors = actors.filter((a) => !!a);
 
@@ -317,7 +317,7 @@ export class Actions {
     if (ammoItem.system.abundant) return; // Abundant is unrecoverable
 
     const ammoQuantity = target.dataset.ammoQuantity || target.closest(".ammo")?.dataset.ammoQuantity || 1;
-    if (ammoQuantity == 0) return; // Zero ammo used
+    if (ammoQuantity === 0) return; // Zero ammo used
 
     const recoveryData = cm.getFlag("pf1", "ammoRecovery");
     const ammoRecovery = recoveryData?.[attackIndex]?.[ammoId];

@@ -38,7 +38,7 @@ export const registerActorItemAttackTests = () => {
         await ChatMessage.implementation.deleteDocuments(msgIds);
       });
 
-      describe("longsword", function () {
+      describe("longsword", () => {
         const items = {};
         before(async () => {
           items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
@@ -48,14 +48,14 @@ export const registerActorItemAttackTests = () => {
           );
         });
 
-        it("add longsword", function () {
+        it("add longsword", () => {
           expect(actor.itemTypes.weapon).to.be.an("array").with.lengthOf(1);
           expect(actor.itemTypes.weapon.find((o) => o === items.wLongsword).name).to.equal("Longsword");
           expect(actor.itemTypes.attack).to.be.an("array").with.lengthOf(1);
           expect(actor.itemTypes.attack.find((o) => o === items.aLongsword).name).to.equal("Longsword");
         });
 
-        describe("attack with weapon", function () {
+        describe("attack with weapon", () => {
           let msg;
           let rolls;
           before(async () => {
@@ -65,25 +65,25 @@ export const registerActorItemAttackTests = () => {
             rolls = msg.systemRolls.attacks[0];
           });
 
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = rolls.attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             const expected = new Set(["4[Strength]"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should have the correct damage formula", function () {
+          it("should have the correct damage formula", () => {
             const parts = rolls.damage[0].formula.split(" + ");
             const expected = new Set(["4[Strength]", "sizeRoll(1, 8, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should be a ChatMessage", function () {
+          it("should be a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
         });
 
-        describe("attack with attack", function () {
+        describe("attack with attack", () => {
           let msg;
           let rolls;
           before(async () => {
@@ -93,25 +93,25 @@ export const registerActorItemAttackTests = () => {
             rolls = msg.systemRolls.attacks[0];
           });
 
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = rolls.attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             const expected = new Set(["4[Strength]", "sizeRoll(1, 8, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should have the correct damage formula", function () {
+          it("should have the correct damage formula", () => {
             const parts = rolls.damage[0].formula.split(" + ");
             const expected = new Set(["4[Strength]", "sizeRoll(1, 8, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should be a ChatMessage", function () {
+          it("should be a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
 
-          describe("size changes", function () {
-            describe("tiny size", function () {
+          describe("size changes", () => {
+            describe("tiny size", () => {
               let msg;
               let rolls;
               let prevSize;
@@ -127,21 +127,21 @@ export const registerActorItemAttackTests = () => {
                 await actor.update({ "system.traits.size": prevSize });
               });
 
-              it("should have the correct attack formula", function () {
+              it("should have the correct attack formula", () => {
                 const parts = rolls.attack.formula.split(" + ");
                 expect(parts.shift()).to.equal("1d20");
                 const expected = new Set(["2[Size]", "4[Strength]"]);
                 expect(new Set(parts)).to.deep.equal(expected);
               });
 
-              it("should have the correct damage formula", function () {
+              it("should have the correct damage formula", () => {
                 const parts = rolls.damage[0].formula.split(" + ");
                 const expected = new Set(["4[Strength]", "sizeRoll(1, 8, 2)"]);
                 expect(new Set(parts)).to.deep.equal(expected);
               });
             });
 
-            describe("huge size", function () {
+            describe("huge size", () => {
               let msg;
               let rolls;
               let prevSize;
@@ -157,14 +157,14 @@ export const registerActorItemAttackTests = () => {
                 await actor.update({ "system.traits.size": prevSize });
               });
 
-              it("should have the correct attack formula", function () {
+              it("should have the correct attack formula", () => {
                 const parts = rolls.attack.formula.split(" + ");
                 expect(parts.shift()).to.equal("1d20");
                 const expected = new Set(["-2[Size]", "4[Strength]"]);
                 expect(new Set(parts)).to.deep.equal(expected);
               });
 
-              it("should have the correct damage formula", function () {
+              it("should have the correct damage formula", () => {
                 const parts = rolls.damage[0].formula.split(" + ");
                 const expected = new Set(["4[Strength]", "sizeRoll(1, 8, 6)"]);
                 expect(new Set(parts)).to.deep.equal(expected);
@@ -175,28 +175,28 @@ export const registerActorItemAttackTests = () => {
       });
 
       // reach weapon
-      describe("reach weapon range", function () {
+      describe("reach weapon range", () => {
         const items = {};
         before(async () => {
           items.wGuisarme = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Guisarme");
         });
 
-        it("add guisarme", function () {
+        it("add guisarme", () => {
           expect(actor.itemTypes.weapon.find((o) => o === items.wGuisarme).name).to.equal("Guisarme");
         });
 
-        it("should have max range of 10 ft", function () {
+        it("should have max range of 10 ft", () => {
           const maxRange = items.wGuisarme.defaultAction.maxRange;
           expect(pf1.utils.getStandardDistance(maxRange)[0]).to.equal(10);
         });
 
-        it("should have min range of 5 ft", function () {
+        it("should have min range of 5 ft", () => {
           const minRange = items.wGuisarme.defaultAction.minRange;
           expect(pf1.utils.getStandardDistance(minRange)[0]).to.equal(5);
         });
       });
 
-      describe("attack with natural attack", function () {
+      describe("attack with natural attack", () => {
         const items = {};
         before(async () => {
           items.bite = await Item.implementation.create(
@@ -232,7 +232,7 @@ export const registerActorItemAttackTests = () => {
           );
         });
 
-        describe("attack with bite", function () {
+        describe("attack with bite", () => {
           let msg;
           let rolls;
           before(async () => {
@@ -242,24 +242,24 @@ export const registerActorItemAttackTests = () => {
             rolls = msg.systemRolls.attacks[0];
           });
 
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = rolls.attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             const expected = new Set(["4[Strength]"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should have the correct damage formula", function () {
+          it("should have the correct damage formula", () => {
             const parts = rolls.damage[0].formula.split(" + ");
             const expected = new Set(["6[Strength]", "sizeRoll(1, 6, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
 
-          it("should be a ChatMessage", function () {
+          it("should be a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
 
-          describe("as secondary attack", function () {
+          describe("as secondary attack", () => {
             let msg;
             let rolls;
             before(async () => {
@@ -271,14 +271,14 @@ export const registerActorItemAttackTests = () => {
               rolls = msg.systemRolls.attacks[0];
             });
 
-            it("should have the correct attack formula", function () {
+            it("should have the correct attack formula", () => {
               const parts = rolls.attack.formula.split(" + ");
               expect(parts.shift()).to.equal("1d20");
               const expected = new Set(["-5[Secondary Attack]", "4[Strength]"]);
               expect(new Set(parts)).to.deep.equal(expected);
             });
 
-            it("should have the correct damage formula", function () {
+            it("should have the correct damage formula", () => {
               const parts = rolls.damage[0].formula.split(" + ");
               const expected = new Set(["2[Strength]", "sizeRoll(1, 6, 4)"]);
               expect(new Set(parts)).to.deep.equal(expected);
@@ -292,7 +292,7 @@ export const registerActorItemAttackTests = () => {
         unitTest_renderActorSheet(shared, context);
       });
 
-      describe("composite longbow", function () {
+      describe("composite longbow", () => {
         const items = {};
         let originalError;
         const errorNotifications = [];
@@ -308,17 +308,17 @@ export const registerActorItemAttackTests = () => {
           ui.notifications.error = originalError;
         });
 
-        it("should have added an item", function () {
+        it("should have added an item", () => {
           expect(actor.items.getName("Composite Longbow")).to.be.ok;
         });
 
-        it("should not be able to attack without arrows", async function () {
+        it("should not be able to attack without arrows", async () => {
           const usage = await items.longbow.use({ skipDialog: true });
           expect(usage.code).to.equal(pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO, "out of ammo error");
           expect(errorNotifications.pop()).to.be.equal(game.i18n.localize("PF1.AmmoDepleted"));
         });
 
-        describe("attack without ammo usage", function () {
+        describe("attack without ammo usage", () => {
           let msg;
           before(async () => {
             await items.longbow.defaultAction.update({ ammo: { type: "none" } });
@@ -327,23 +327,23 @@ export const registerActorItemAttackTests = () => {
             messages.push(msg);
           });
 
-          it("should be a ChatMessage", function () {
+          it("should be a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = msg.systemRolls.attacks[0].attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             const expected = new Set(["2[Dexterity]"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
-          it("should have the correct damage formula", function () {
+          it("should have the correct damage formula", () => {
             const parts = msg.systemRolls.attacks[0].damage[0].formula.split(" + ");
             const expected = new Set(["0[Strength]", "sizeRoll(1, 8, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
         });
 
-        describe("attack with ammo usage and ammo present", function () {
+        describe("attack with ammo usage and ammo present", () => {
           let usage;
           before(async () => {
             await items.longbow.defaultAction.update({ ammo: { type: "arrow" } });
@@ -354,26 +354,26 @@ export const registerActorItemAttackTests = () => {
             usage = await items.longbow.use({ skipDialog: true, chatMessage: false });
           });
 
-          it("should be an object", function () {
+          it("should be an object", () => {
             expect(usage).to.be.an("object");
           });
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = usage.shared.chatData.system.rolls.attacks[0].attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             const expected = new Set(["2[Dexterity]"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
-          it("should have the correct damage formula", function () {
+          it("should have the correct damage formula", () => {
             const parts = usage.shared.chatData.system.rolls.attacks[0].damage[0].formula.split(" + ");
             const expected = new Set(["min(4,0)[Strength]", "sizeRoll(1, 8, 4)"]);
             expect(new Set(parts)).to.deep.equal(expected);
           });
-          it("should use ammo", function () {
+          it("should use ammo", () => {
             expect(items.arrows.system.quantity).to.equal(19);
           });
         });
 
-        describe("attack with higher BAB and ammo present", function () {
+        describe("attack with higher BAB and ammo present", () => {
           let msg;
           before(async () => {
             items.fighterClass = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", {
@@ -387,10 +387,10 @@ export const registerActorItemAttackTests = () => {
             await items.fighterClass.delete();
           });
 
-          it("should be a ChatMessage", function () {
+          it("should be a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
-          it("should have the correct attack formula", function () {
+          it("should have the correct attack formula", () => {
             const parts = msg.systemRolls.attacks[0].attack.formula.split(" + ");
             expect(parts.shift()).to.equal("1d20");
             expect(parts).to.have.lengthOf(2);

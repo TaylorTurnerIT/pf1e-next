@@ -61,7 +61,7 @@ export async function generateClassIdMap() {
 
   // Only take packs with Just classes, assume first item being class is good enough for this
   packs = packs.filter((p) => {
-    if (p.pack.index.size == 0) return false;
+    if (p.pack.index.size === 0) return false;
     const first = p.pack.index.values().next().value;
     return first.type === "class";
   });

@@ -24,13 +24,13 @@ export function split(cp, { omit = [], standard = true, pad = true } = {}) {
     }
 
     const value = Math.floor(cp / rate);
-    if (value != 0 || pad) {
+    if (value !== 0 || pad) {
       currencies[key] = value;
       cp -= value * rate;
     }
   }
 
-  if (cp != 0 || pad) {
+  if (cp !== 0 || pad) {
     currencies[cc.base] = cp;
   }
 
@@ -52,7 +52,7 @@ export function merge({ ...currency } = {}, type) {
   for (let [type, value] of Object.entries(currency)) {
     value ??= 0;
     if (!Number.isFinite(value)) throw new Error(`Invalid currency value "${value}" for type "${type}"`);
-    if (value == 0) continue;
+    if (value === 0) continue;
     /** @type {number|undefined} */
     const rate = rates[type];
     if (rate) {
@@ -105,7 +105,7 @@ export function convert(cp, target, { pad = true } = {}) {
     }
   }
 
-  if (cp != 0 || pad) {
+  if (cp !== 0 || pad) {
     currencies[base] = cp;
   }
 

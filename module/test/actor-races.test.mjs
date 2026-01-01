@@ -21,7 +21,7 @@ export const registerActorItemRaceTests = () => {
       // ---------------------------------- //
       // Race                               //
       // ---------------------------------- //
-      describe("add race", function () {
+      describe("add race", () => {
         before(async () => {
           await addCompendiumItemToActor(actor, "pf1.races", "Human");
         });
@@ -29,25 +29,25 @@ export const registerActorItemRaceTests = () => {
           await actor.race.delete();
         });
 
-        it("add Human", function () {
+        it("add Human", () => {
           const race = actor.itemTypes.race[0];
           expect(race.name).to.equal("Human");
         });
 
-        it("replace with Elf", async function () {
+        it("replace with Elf", async () => {
           await addCompendiumItemToActor(actor, "pf1.races", "Elf");
           expect(actor.itemTypes.race).to.be.an("array").with.lengthOf(1);
           expect(actor.itemTypes.race[0].name).to.equal("Elf");
         });
 
-        describe("has Elf stats", function () {
-          it("has appropriate Dex", function () {
+        describe("has Elf stats", () => {
+          it("has appropriate Dex", () => {
             expect(actor.system.abilities.dex.total).to.equal(16);
           });
-          it("has appropriate Int", function () {
+          it("has appropriate Int", () => {
             expect(actor.system.abilities.int.total).to.equal(15);
           });
-          it("has appropriate Con", function () {
+          it("has appropriate Con", () => {
             expect(actor.system.abilities.con.total).to.equal(14);
           });
         });

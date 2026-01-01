@@ -444,7 +444,7 @@ export class PhysicalItemModel extends ActionItemModel {
     const index = pf1.utils.Size.getIndex(this.size || "med") ?? 4;
 
     const delta = index - 4; // Steps from medium in either direction
-    const adjusted = base * Math.pow(2, delta); // Doubles or halves the HP
+    const adjusted = base * 2 ** delta; // Doubles or halves the HP
 
     // Ensure adjustment results in at least 1 HP.
     return Math.max(1, Math.floor(adjusted));

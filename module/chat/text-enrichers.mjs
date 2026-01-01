@@ -385,7 +385,7 @@ export function getRelevantActors(button, required = true) {
     }
   }
 
-  if (required && actors.length == 0) {
+  if (required && actors.length === 0) {
     ui.notifications.error(game.i18n.localize("PF1.EnrichedText.Errors.NoActors"), { console: false });
     throw new Error("No valid actors found.");
   }
@@ -549,7 +549,7 @@ export function onUse(event, target) {
   for (const actor of actors) {
     const item = actor.items.find((item) => {
       if (type && item.type !== type) return false;
-      return collator.compare(item.name, itemName) == 0;
+      return collator.compare(item.name, itemName) === 0;
     });
 
     if (!item) {
@@ -567,7 +567,7 @@ export function onUse(event, target) {
       itemAction = item.actions.find((act) => {
         if (actionId) return act.id === actionId;
         if (actionTag) return act.tag === actionTag;
-        return collator.compare(act.name, actionName) == 0;
+        return collator.compare(act.name, actionName) === 0;
       });
 
       if (!itemAction) {
@@ -608,7 +608,7 @@ export function onUseContextMenu(event, target) {
     if (!item) {
       item = actor.items.find((item) => {
         if (type && item.type !== type) return false;
-        return collator.compare(item.name, itemIdentifier) == 0;
+        return collator.compare(item.name, itemIdentifier) === 0;
       });
     }
 
@@ -655,7 +655,7 @@ function _actionHandlerFindAction(item, actionIdent) {
   return item.actions.find((act) => {
     if (actionId) return act.id === actionId;
     if (actionTag) return act.tag === actionTag;
-    return collator.compare(act.name, actionName) == 0;
+    return collator.compare(act.name, actionName) === 0;
   });
 }
 
@@ -747,7 +747,7 @@ export async function onHealth(event, target) {
   // Generate card
   if (card) {
     // For speaker
-    if (actors.size == 0) {
+    if (actors.size === 0) {
       // TODO: Make card flavor better
       pf1.chat.command(command, formula, undefined, {
         rollData,
@@ -893,7 +893,7 @@ export async function onApply(event, target) {
   const { uuid, level, vars } = target.dataset;
 
   const actors = getRelevantActors(target);
-  if (actors.length == 0) return;
+  if (actors.length === 0) return;
 
   const item = await fromUuid(uuid);
   if (!item) {
@@ -958,7 +958,7 @@ export async function onToggle(event, target) {
   const { name, level, enable, disable, type, vars } = target.dataset;
 
   const actors = getRelevantActors(target);
-  if (actors.length == 0) return;
+  if (actors.length === 0) return;
 
   let state;
   if (enable) state = true;

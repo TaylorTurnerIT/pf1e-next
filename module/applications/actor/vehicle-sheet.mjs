@@ -96,10 +96,14 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
 
     const desc = context.system.details?.description;
     const pDesc = desc ? CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions) : Promise.resolve();
-    pDesc.then((html) => (context.descriptionHTML = html || noDesc));
+    pDesc.then((html) => {
+      context.descriptionHTML = html || noDesc;
+    });
     const notes = context.system.details?.notes;
     const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => (context.notesHTML = html));
+    pNotes.then((html) => {
+      context.notesHTML = html;
+    });
     await Promise.all([pDesc, pNotes]);
 
     // The Actor and its Items

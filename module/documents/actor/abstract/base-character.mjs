@@ -382,7 +382,7 @@ export class BaseCharacterPF extends ActorPF {
     const hpConfig = game.settings.get("pf1", "healthConfig");
     const actorHpConfig = hpConfig.getActorConfig(this);
 
-    if (actorHpConfig.rules.useWoundThresholds != 0) {
+    if (actorHpConfig.rules.useWoundThresholds !== 0) {
       const wtData = this.getWoundThresholdData({ healthConfig: actorHpConfig });
       if (wtData.valid) {
         const penalty = -wtData.penalty;

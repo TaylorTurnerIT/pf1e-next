@@ -31,7 +31,7 @@ export const registerActorConditionsTests = () => {
       // ---------------------------------- //
       // Shaken                             //
       // ---------------------------------- //
-      describe("Shaken condition", function () {
+      describe("Shaken condition", () => {
         before(async () => {
           await actor.setCondition("shaken", true);
         });
@@ -39,26 +39,26 @@ export const registerActorConditionsTests = () => {
           await actor.setCondition("shaken", false);
         });
 
-        it("can enable", async function () {
+        it("can enable", async () => {
           expect(actor.statuses.has("shaken")).to.be.true;
         });
 
-        describe("lowered saving throws", function () {
-          it("lowered Fortitude", function () {
+        describe("lowered saving throws", () => {
+          it("lowered Fortitude", () => {
             expect(actor.system.attributes.savingThrows.fort.total).to.equal(1);
             expect(actor.getSourceDetails("system.attributes.savingThrows.fort.total"))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           });
 
-          it("lowered Reflex", function () {
+          it("lowered Reflex", () => {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(0);
             expect(actor.getSourceDetails("system.attributes.savingThrows.ref.total"))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
           });
 
-          it("lowered Will", function () {
+          it("lowered Will", () => {
             expect(actor.system.attributes.savingThrows.will.total).to.equal(0);
             expect(actor.getSourceDetails("system.attributes.savingThrows.will.total"))
               .to.be.an("array")
@@ -66,14 +66,14 @@ export const registerActorConditionsTests = () => {
           });
         });
 
-        it("lowered attack", function () {
+        it("lowered attack", () => {
           expect(actor.system.attributes.attack.general).to.equal(-2);
           expect(actor.getSourceDetails("system.attributes.attack.general"))
             .to.be.an("array")
             .that.deep.includes(shakenCondition);
         });
 
-        it("lowered skill checks", function () {
+        it("lowered skill checks", () => {
           for (const [skill, value] of [
             ["acr", 0],
             ["clm", -1],
@@ -86,7 +86,7 @@ export const registerActorConditionsTests = () => {
           }
         });
 
-        it("lowered ability checks", function () {
+        it("lowered ability checks", () => {
           for (const ability of Object.keys(pf1.config.abilities)) {
             expect(actor.system.abilities[ability].checkMod).to.equal(-2);
             expect(actor.getSourceDetails(`system.abilities.${ability}.checkMod`))
@@ -99,7 +99,7 @@ export const registerActorConditionsTests = () => {
       // ---------------------------------- //
       // Sickened                           //
       // ---------------------------------- //
-      describe("sickened", function () {
+      describe("sickened", () => {
         before(async () => {
           await actor.setCondition("sickened", true);
         });
@@ -109,26 +109,26 @@ export const registerActorConditionsTests = () => {
 
         const sickenedCondition = createSourceInfo("Sickened", -2, "untyped");
 
-        it("can be enabled", async function () {
+        it("can be enabled", async () => {
           expect(actor.statuses.has("sickened")).to.be.true;
         });
 
-        describe("lowered saving throws", function () {
-          it("lowered Fortitude", function () {
+        describe("lowered saving throws", () => {
+          it("lowered Fortitude", () => {
             expect(actor.system.attributes.savingThrows.fort.total).to.equal(1);
             expect(actor.getSourceDetails("system.attributes.savingThrows.fort.total"))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           });
 
-          it("lowered Reflex", function () {
+          it("lowered Reflex", () => {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(0);
             expect(actor.getSourceDetails("system.attributes.savingThrows.ref.total"))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
           });
 
-          it("lowered Will", function () {
+          it("lowered Will", () => {
             expect(actor.system.attributes.savingThrows.will.total).to.equal(0);
             expect(actor.getSourceDetails("system.attributes.savingThrows.will.total"))
               .to.be.an("array")
@@ -136,21 +136,21 @@ export const registerActorConditionsTests = () => {
           });
         });
 
-        it("lowered attack", function () {
+        it("lowered attack", () => {
           expect(actor.system.attributes.attack.general).to.equal(-2);
           expect(actor.getSourceDetails("system.attributes.attack.general"))
             .to.be.an("array")
             .that.deep.includes(sickenedCondition);
         });
 
-        it("lowered weapon damage", function () {
+        it("lowered weapon damage", () => {
           expect(actor.system.attributes.damage.weapon).to.equal(-2);
           expect(actor.getSourceDetails("system.attributes.damage.weapon"))
             .to.be.an("array")
             .that.deep.includes(sickenedCondition);
         });
 
-        it("lowered skill checks", function () {
+        it("lowered skill checks", () => {
           for (const [skill, value] of [
             ["acr", 0],
             ["clm", -1],
@@ -163,7 +163,7 @@ export const registerActorConditionsTests = () => {
           }
         });
 
-        it("lowered ability checks", function () {
+        it("lowered ability checks", () => {
           for (const ability of Object.keys(pf1.config.abilities)) {
             expect(actor.system.abilities[ability].checkMod).to.equal(-2);
             expect(actor.getSourceDetails(`system.abilities.${ability}.checkMod`))
@@ -176,7 +176,7 @@ export const registerActorConditionsTests = () => {
       // ---------------------------------- //
       // Blind                              //
       // ---------------------------------- //
-      describe("blind", function () {
+      describe("blind", () => {
         before(async () => {
           await actor.setCondition("blind", true);
         });
@@ -184,19 +184,19 @@ export const registerActorConditionsTests = () => {
           await actor.setCondition("blind", false);
         });
 
-        it("lowered AC by 2", async function () {
+        it("lowered AC by 2", async () => {
           const previousDex = actor.toObject().system.abilities.dex.value;
           await actor.update({ "system.abilities.dex.value": 10 });
           expect(actor.system.attributes.ac.normal.total).to.equal(8);
           await actor.update({ "system.abilities.dex.value": previousDex });
         });
 
-        it("lost Dexterity to AC", function () {
+        it("lost Dexterity to AC", () => {
           // Blindness also lowers AC by 2, in addition negating Dex bonus to AC, so this should be 8
           expect(actor.system.attributes.ac.normal.total).to.equal(8);
         });
 
-        it("still gains Dexterity penalties to AC", async function () {
+        it("still gains Dexterity penalties to AC", async () => {
           const previousDex = actor.toObject().system.abilities.dex.value;
           await actor.update({ "system.abilities.dex.value": 6 });
           // Blindness also lowers AC by 2, in addition negating Dex bonus to AC, so this should be 6
@@ -208,7 +208,7 @@ export const registerActorConditionsTests = () => {
       // ---------------------------------- //
       // Fatigue/Exhaustion                 //
       // ---------------------------------- //
-      describe("fatigue/exhaustion", function () {
+      describe("fatigue/exhaustion", () => {
         before(async () => {
           await actor.setCondition("fatigued", true);
         });
@@ -216,7 +216,7 @@ export const registerActorConditionsTests = () => {
           await actor.setConditions({ fatigued: false, exhausted: false });
         });
 
-        it("Str and Dex penalty of -1 for fatigue", function () {
+        it("Str and Dex penalty of -1 for fatigue", () => {
           for (const ability of ["str", "dex"]) {
             const baseModifier = pf1.utils.getAbilityModifier(actor.system.abilities[ability].value);
             expect(actor.system.abilities[ability].mod).to.equal(baseModifier - 1);
@@ -226,13 +226,13 @@ export const registerActorConditionsTests = () => {
           }
         });
 
-        it("applying exhausted removes fatigue", async function () {
+        it("applying exhausted removes fatigue", async () => {
           await actor.setCondition("exhausted", true);
           expect(actor.statuses.has("fatigued")).to.be.false;
           expect(actor.statuses.has("exhausted")).to.be.true;
         });
 
-        it("Str and Dex penalty of -3 for exhausted", function () {
+        it("Str and Dex penalty of -3 for exhausted", () => {
           for (const ability of ["str", "dex"]) {
             const baseModifier = pf1.utils.getAbilityModifier(actor.system.abilities[ability].value);
             expect(actor.system.abilities[ability].mod).to.equal(baseModifier - 3);

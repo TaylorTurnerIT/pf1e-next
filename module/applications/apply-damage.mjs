@@ -444,12 +444,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     for (let i = 1; i < instances.length; i++) {
       const cur = instances[i];
-      if (cur.value == 0) continue;
+      if (cur.value === 0) continue;
 
       // Merge with previous if one exists
       for (let y = 0; y < i; y++) {
         const prev = instances[y];
-        if (prev.value == 0) continue;
+        if (prev.value === 0) continue;
         if (cur.types.equals(prev.types)) {
           prev.value += cur.value;
           cur.value = 0;
@@ -459,7 +459,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     Object.defineProperty(this, "instances", {
-      value: instances.filter((i) => i.value != 0),
+      value: instances.filter((i) => i.value !== 0),
       writable: false,
       enumerable: false,
     });
@@ -1014,7 +1014,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     target.instances = pf1.utils.deepClone(this.instances);
 
     // No instances? Push raw value as generic instance
-    if (target.instances.length == 0) {
+    if (target.instances.length === 0) {
       target.instances.push({
         value: this.value || 0,
         types: ["untyped"],

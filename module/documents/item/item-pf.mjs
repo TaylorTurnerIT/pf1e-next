@@ -348,7 +348,7 @@ export class ItemPF extends ItemBasePF {
    * @type {boolean}
    */
   get autoDeductCharges() {
-    return this.getDefaultChargeCost() != 0;
+    return this.getDefaultChargeCost() !== 0;
   }
 
   /**
@@ -1150,7 +1150,7 @@ export class ItemPF extends ItemBasePF {
    * @param {object} options.rollData - Roll data
    * @returns {Promise<object>} - Active Effect creation data
    */
-  // eslint-disable-next-line no-unused-vars
+
   async getRawEffectData({ rollData } = {}) {
     return {
       name: this.name,
@@ -2206,6 +2206,7 @@ export class ItemPF extends ItemBasePF {
     rollData ??= action.getRollData();
 
     const describePart = (value, name, modifier, sort = 0, id) => {
+      // biome-ignore lint/suspicious/noDoubleEquals: MAY be catching strings also?
       if (value == 0) return;
       sources.push({ value, name, modifier, sort, id });
     };
@@ -2216,7 +2217,7 @@ export class ItemPF extends ItemBasePF {
     const sizeBonus = Object.values(isManeuver ? pf1.config.sizeSpecialMods : pf1.config.sizeMods)[rollData.size] || 0;
 
     // Add size bonus
-    if (sizeBonus != 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);
+    if (sizeBonus !== 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);
 
     const changeSources = action.attackSources;
 
@@ -2240,7 +2241,7 @@ export class ItemPF extends ItemBasePF {
     const bonusRoll = RollPF.safeRollSync(action.attackBonus || "0", rollData, undefined, undefined, {
       minimize: true,
     });
-    if (bonusRoll.total != 0)
+    if (bonusRoll.total !== 0)
       describePart(bonusRoll.total, bonusRoll.flavor ?? game.i18n.localize("PF1.AttackRollBonus"), "untyped", -100);
 
     // Masterwork or enhancement bonus
@@ -2287,7 +2288,7 @@ export class ItemPF extends ItemBasePF {
             console.error("PF1 | Bad Conditional Formula:", cc.formula, "\n", cc, "\n", bonusRoll.err);
           }
           const isRng = !bonusRoll.isDeterministic;
-          if (bonusRoll.total == 0 && !isRng) continue;
+          if (bonusRoll.total === 0 && !isRng) continue;
           const value = isRng ? bonusRoll.formula : bonusRoll.total;
           describePart(value, c.name, cc.type, -5_000);
         }

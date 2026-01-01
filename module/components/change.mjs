@@ -535,7 +535,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     const parent = this.document;
 
     // This Change's info entry data
-    const infoEntry = new pf1.components.SourceInfo(value, this);
+    const newEntry = new pf1.components.SourceInfo(value, this);
 
     switch (this.operator) {
       case "add":
@@ -543,7 +543,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           // Always add stacking entries
           const sourceInfoGroup = value >= 0 ? "positive" : "negative";
           for (const si of sourceInfoTargets) {
-            getSourceInfo(actor.sourceInfo, si)[sourceInfoGroup].push(infoEntry);
+            getSourceInfo(actor.sourceInfo, si)[sourceInfoGroup].push(newEntry);
           }
         } else {
           for (const infoTarget of sourceInfoTargets) {
@@ -558,7 +558,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
             // Check if there already is an info entry with which this Change should be combined
             // This is the case for `enhancement` and `base` entries otherwise sharing parent and target
-            const existingInfoEntry = sInfo.find((infoEntry) => {
+            const oldEntry = sInfo.find((infoEntry) => {
               const hasSameParent = infoEntry.change?.document === parent;
               const isEnh =
                 (infoEntry.change?.type === "base" && this.type === "enh") ||
@@ -566,28 +566,25 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
               const hasSameTarget = infoEntry.change?.target === this.target;
               return hasSameParent && isEnh && hasSameTarget;
             });
-            if (existingInfoEntry) {
+            if (oldEntry) {
               doAdd = false;
-              if (existingInfoEntry.change?.type === "base") {
+              if (oldEntry.change?.type === "base") {
                 // This Change enhances an existing base
-                existingInfoEntry.value += value;
+                oldEntry.value += value;
                 continue;
               } else {
                 // This Change replaces an existing `enhancement` entry with its own `base` entry, using the sum of both values
-                sumValue += existingInfoEntry.value;
+                sumValue += oldEntry.value;
                 // Check whether the combined entry should exist, or if another entry is already better than it
-                const hasHighestValue = !sInfo.some((infoEntry) => {
-                  const isSameModifier = infoEntry.modifier === infoEntry.modifier;
-                  const target = infoEntry.change?.target;
+                const hasHighestValue = !sInfo.some((entry) => {
+                  const isSameModifier = entry.modifier === newEntry.modifier;
+                  const target = entry.change?.target;
                   const isSameTarget = target ? target === this.target : true;
-                  const hasHigherValue = infoEntry.value > sumValue;
+                  const hasHigherValue = entry.value > sumValue;
                   return isSameModifier && isSameTarget && hasHigherValue;
                 });
                 // If the merged entry is the best, replace the existing entry with it
-                sInfo.findSplice(
-                  (entry) => entry === existingInfoEntry,
-                  hasHighestValue ? infoEntry.clone(sumValue) : undefined
-                );
+                sInfo.findSplice((entry) => entry === oldEntry, hasHighestValue ? newEntry.clone(sumValue) : undefined);
               }
             }
 
@@ -605,13 +602,13 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
               }
             }
 
-            if (doAdd) sInfo.push(infoEntry.clone());
+            if (doAdd) sInfo.push(newEntry.clone());
           }
         }
         break;
       case "set":
         for (const si of sourceInfoTargets) {
-          getSourceInfo(actor.sourceInfo, si).positive.push(infoEntry.clone());
+          getSourceInfo(actor.sourceInfo, si).positive.push(newEntry.clone());
         }
         break;
     }

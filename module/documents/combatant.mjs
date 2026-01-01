@@ -17,8 +17,12 @@ export class CombatantPF extends Combatant {
    * Synchronized with Foundry 13.351
    */
   updateResource() {
-    if (!this.actor || !this.combat) return (this.resource = null);
-    return (this.resource = foundry.utils.getProperty(this.actor.system, this.parent.settings.resource) ?? null);
+    if (!this.actor || !this.combat) {
+      this.resource = null;
+    } else {
+      this.resource = foundry.utils.getProperty(this.actor.system, this.parent.settings.resource) ?? null;
+    }
+    return this.resource;
   }
 
   /**

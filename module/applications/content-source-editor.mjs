@@ -232,7 +232,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               if (valid) {
                 const numbers = parts.map((n) => parseInt(n));
                 // Test if it's all incremental
-                indeterminate = !numbers.every((v, i, a) => i == 0 || v > a[i - 1]);
+                indeterminate = !numbers.every((v, i, a) => i === 0 || v > a[i - 1]);
                 if (indeterminate) {
                   console.warn("Source pages are not in order!", parts);
                   message = "PF1.ContentSource.Warnings.UnorderedPages";

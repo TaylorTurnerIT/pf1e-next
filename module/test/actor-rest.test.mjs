@@ -62,7 +62,7 @@ export const registerActorRestTests = () => {
         await actor.delete();
       });
 
-      describe("rest", function () {
+      describe("rest", () => {
         const items = {};
         before(async () => {
           items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
@@ -82,7 +82,7 @@ export const registerActorRestTests = () => {
           items.fWarrior = await addCompendiumItemToActor(actor, "pf1.classes", "Warrior");
         });
 
-        describe("setup and test actor", function () {
+        describe("setup and test actor", () => {
           before(async () => {
             await items.fWarrior.update({
               system: {
@@ -94,36 +94,36 @@ export const registerActorRestTests = () => {
             await actor.createSpellbook({ class: "warrior" });
           });
 
-          describe("maximum health", function () {
+          describe("maximum health", () => {
             const maxHP = hp + conBonus;
-            it(`should have ${maxHP} hp`, function () {
+            it(`should have ${maxHP} hp`, () => {
               expect(actor.system.attributes.hp.value).to.equal(maxHP);
             });
           });
 
           // TODO: Consume spell slots, add burn, etc.
-          describe("reduce resources", function () {
+          describe("reduce resources", () => {
             const damage = Math.floor(hp / 2);
-            describe(`reduce health by ${damage}`, function () {
+            describe(`reduce health by ${damage}`, () => {
               before(async () => {
                 await actor.applyDamage(damage, { forceDialog: false });
               });
 
-              it("should have 50 hit points missing", function () {
+              it("should have 50 hit points missing", () => {
                 expect(actor.system.attributes.hp.value).to.equal(hp + conBonus - damage);
               });
             });
           });
         });
 
-        describe("perform rest", function () {
+        describe("perform rest", () => {
           let oldHP;
           before(async () => {
             oldHP = actor.system.attributes.hp.value;
             await actor.performRest();
           });
 
-          it(`should have restored HD (${hd}) worth of hit points`, function () {
+          it(`should have restored HD (${hd}) worth of hit points`, () => {
             expect(actor.system.attributes.hp.value).to.equal(oldHP + hd);
           });
         });

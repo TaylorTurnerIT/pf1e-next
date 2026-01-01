@@ -33,11 +33,11 @@ export const registerActorBasicTests = () => {
         ChatMessage.implementation.deleteDocuments(msgIds);
       });
 
-      describe("ActorPF basic rolls", function () {
+      describe("ActorPF basic rolls", () => {
         // ---------------------------------- //
         // BAB                                //
         // ---------------------------------- //
-        describe("#rollBAB with defaults", function () {
+        describe("#rollBAB with defaults", () => {
           /** @type {pf1.documents.ChatMessagePF} */
           let msg;
           before(async () => {
@@ -45,15 +45,15 @@ export const registerActorBasicTests = () => {
             messages.push(msg);
           });
 
-          it("should have the correct formula", function () {
+          it("should have the correct formula", () => {
             expect(msg?.rolls[0]?.formula).to.equal("1d20 + 0[BAB]");
           });
 
-          it("should produce a ChatMessage", function () {
+          it("should produce a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
 
-          it("should have the correct subject", function () {
+          it("should have the correct subject", () => {
             expect(msg?.system?.subject === "bab");
           });
         });
@@ -61,11 +61,11 @@ export const registerActorBasicTests = () => {
         // ---------------------------------- //
         // Attack                             //
         // ---------------------------------- //
-        describe("#rollAttack", function () {
+        describe("#rollAttack", () => {
           // ---------------------------------- //
           // Weapon                             //
           // ---------------------------------- //
-          describe("with defaults (weapon)", function () {
+          describe("with defaults (weapon)", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -74,11 +74,11 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               const metadata = msg.getFlag("pf1", "metadata");
               const roll = metadata.rolls.attacks[0].attack;
               expect(roll.formula).to.equal("1d20 + 1[Strength]");
@@ -88,7 +88,7 @@ export const registerActorBasicTests = () => {
           // ---------------------------------- //
           // CMB                                //
           // ---------------------------------- //
-          describe("as CMB", function () {
+          describe("as CMB", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -97,11 +97,11 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               const metadata = msg.getFlag("pf1", "metadata");
               const roll = metadata.rolls.attacks[0].attack;
               expect(roll.formula).to.equal("1d20 + 1[Strength]");
@@ -112,8 +112,8 @@ export const registerActorBasicTests = () => {
         // ---------------------------------- //
         // Saving Throws                      //
         // ---------------------------------- //
-        describe("#rollSavingThrow", function () {
-          describe("Fortitude", function () {
+        describe("#rollSavingThrow", () => {
+          describe("Fortitude", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -121,16 +121,16 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg?.rolls[0]?.formula).to.equal("1d20 + 3[Constitution]");
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
           });
 
-          describe("Reflex", function () {
+          describe("Reflex", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -138,16 +138,16 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg?.rolls[0]?.formula).to.equal("1d20 + 2[Dexterity]");
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
           });
 
-          describe("Will", function () {
+          describe("Will", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -155,11 +155,11 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg?.rolls[0]?.formula).to.equal("1d20 + 2[Wisdom]");
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
           });
@@ -168,8 +168,8 @@ export const registerActorBasicTests = () => {
         // ---------------------------------- //
         // Skills                             //
         // ---------------------------------- //
-        describe("#rollSkill with defaults", function () {
-          describe("for a regular skill", function () {
+        describe("#rollSkill with defaults", () => {
+          describe("for a regular skill", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
@@ -177,20 +177,20 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg.rolls[0].formula).to.equal("1d20 + 2[Wisdom]");
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
-            it("should have the correct subject", function () {
+            it("should have the correct subject", () => {
               expect(msg.system.subject.skill).to.equal("per");
             });
           });
 
-          describe("for a subSkill", function () {
+          describe("for a subSkill", () => {
             /** @type {pf1.documents.ChatMessagePF} */
             let msg;
             before(async () => {
@@ -199,20 +199,20 @@ export const registerActorBasicTests = () => {
               messages.push(msg);
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg.rolls[0].formula).to.equal("1d20 + 1[Intelligence] + 1[Skill Ranks]");
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
-            it("should have the correct subject", function () {
+            it("should have the correct subject", () => {
               expect(msg.system.subject.skill).to.equal("crf.crf1");
             });
           });
 
-          describe("with ACP and ranks and class skill", function () {
+          describe("with ACP and ranks and class skill", () => {
             /** @type {pf1.documents.ChatMessagePF} */
             let msg;
             /** @type {Item} */
@@ -234,17 +234,17 @@ export const registerActorBasicTests = () => {
               await actor.update({ "system.skills.clm.rank": 0 });
             });
 
-            it("should have the correct formula", function () {
+            it("should have the correct formula", () => {
               expect(msg.rolls[0].formula).to.equal(
                 "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] - 6[Armor Check Penalty]"
               );
             });
 
-            it("should be a ChatMessage", function () {
+            it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
-            it("should have the correct subject", function () {
+            it("should have the correct subject", () => {
               expect(msg.system.subject.skill).to.equal("clm");
             });
           });
@@ -253,7 +253,7 @@ export const registerActorBasicTests = () => {
         // ---------------------------------- //
         // Initiative                         //
         // ---------------------------------- //
-        describe("#rollInitiative", function () {
+        describe("#rollInitiative", () => {
           /** @type {Combat} */
           let combat;
           /** @type {Combatant} */
@@ -273,14 +273,14 @@ export const registerActorBasicTests = () => {
             await combat.delete();
           });
 
-          it("combat should be a Combat", function () {
+          it("combat should be a Combat", () => {
             expect(combat).to.be.instanceOf(Combat);
           });
-          it("combatant should be a Combatant", function () {
+          it("combatant should be a Combatant", () => {
             expect(combatant).to.be.instanceOf(Combatant);
           });
 
-          it("should have the correct formula", function () {
+          it("should have the correct formula", () => {
             expect(roll.rolls[0].formula).to.equal("1d20 + 2[Initiative] + 0.02[Tiebreaker]");
           });
         });

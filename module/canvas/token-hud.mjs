@@ -172,7 +172,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     const actor = this.actor;
     if (!actor) return;
 
-    const isLeftCLick = event.button == 0;
+    const isLeftCLick = event.button === 0;
 
     if (isLeftCLick) {
       const item = actor.items.get(target.dataset.itemId);

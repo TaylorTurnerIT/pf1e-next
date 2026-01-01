@@ -62,7 +62,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return this.document.item ?? this.document;
   }
 
-  /** @type {pf1.components.Action} */
+  /** @type {pf1.components.Action | void} */
   get action() {
     if (this.document instanceof pf1.components.Action) return this.document;
   }

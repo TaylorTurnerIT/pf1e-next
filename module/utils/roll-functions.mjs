@@ -50,7 +50,7 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
     // D4
     else if (origSides === 4) {
       // 2d4=1d8, 3d4=2d6, 4d4=2d8, 5d4=3d6, 6d4=3d8, etc...
-      origSides = origCount % 2 == 0 ? 8 : 6;
+      origSides = origCount % 2 === 0 ? 8 : 6;
       origCount = Math.floor((origCount + 1) / 2);
     }
   }
@@ -283,6 +283,6 @@ export const functions = {
   gte: (a, b) => (a >= b ? 1 : 0),
   and: (...args) => (args.every((a) => !!a) ? 1 : 0),
   or: (...args) => (args.some((a) => !!a) ? 1 : 0),
-  xor: (...args) => (args.filter((a) => !!a).length == 1 ? 1 : 0),
+  xor: (...args) => (args.filter((a) => !!a).length === 1 ? 1 : 0),
   not: (a) => !a,
 };

@@ -178,7 +178,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
             return this.isValid && config.abilityScore.available > 0;
           },
           get isModified() {
-            return this.added != 0;
+            return this.added !== 0;
           },
         },
       ])
@@ -665,7 +665,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   get isReady() {
     if (!this.levelUp.health.type) return false;
-    return this.levelUp.abilityScore.available == 0;
+    return this.levelUp.abilityScore.available === 0;
   }
 
   /**
@@ -1123,7 +1123,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       cardData.ability = {};
       for (const [key, { added }] of Object.entries(this.levelUp.abilityScore.upgrades)) {
-        if (added == 0) continue;
+        if (added === 0) continue;
         cardData.ability[key] = {
           value: added,
           get formatted() {
@@ -1232,7 +1232,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const choices = {};
     for (const [key, { added }] of Object.entries(this.levelUp.abilityScore.upgrades)) {
-      if (added == 0) continue;
+      if (added === 0) continue;
       choices[key] = added;
     }
 

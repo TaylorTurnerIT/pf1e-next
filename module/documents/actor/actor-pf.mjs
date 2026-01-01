@@ -1,11 +1,5 @@
 import { ActorBasePF } from "@actor/actor-base.mjs";
-import {
-  applyChanges,
-  getChangeFlat,
-  getSourceInfo,
-  setSourceInfoByName,
-  getHighestChanges,
-} from "@actor/utils/apply-changes.mjs";
+import { applyChanges, getChangeFlat, getSourceInfo, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
 import { Resource } from "@actor/components/resource.mjs";
@@ -193,8 +187,6 @@ export class ActorPF extends ActorBasePF {
     this.refreshDerivedData();
 
     this.system.preparePostChanges?.();
-
-    const system = this.system;
   }
 
   /**
@@ -320,7 +312,7 @@ export class ActorPF extends ActorBasePF {
               sInfoA.valueAsNumber = itemMDex;
               sInfoA.itemId = item.id;
               sInfoA.name = item.name;
-            } else if (sInfoA.itemId == item.id) {
+            } else if (sInfoA.itemId === item.id) {
               // Update existing (armor training or the like)
               sInfoA.value = maxDexLabel;
               sInfoA.valueAsNumber = itemMDex;
@@ -343,7 +335,7 @@ export class ActorPF extends ActorBasePF {
     // Add Broken to sources
     for (const [eqType, brokenInfo] of Object.entries(broken)) {
       const value = brokenInfo.value;
-      if (value == 0) continue;
+      if (value === 0) continue;
       const brokenId = brokenInfo.item.id;
       const sInfo = getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.find(
         (o) => o.brokenId === brokenId
@@ -454,7 +446,6 @@ export class ActorPF extends ActorBasePF {
    * @param {number} level - The desired level
    * @returns {number} - The XP required
    */
-  // eslint-disable-next-line no-unused-vars
   getLevelExp(level) {
     return 0; // Only used by PCs
   }
@@ -516,7 +507,7 @@ export class ActorPF extends ActorBasePF {
     if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);
 
     // Skip refresh if no tokens with vision present on scene
-    if (tokens.length == 0) return;
+    if (tokens.length === 0) return;
 
     // Ensure vision immediately updates
     if (initializeVision) {
@@ -772,7 +763,7 @@ export class ActorPF extends ActorBasePF {
 
     let [bookId, book] = oldBook ?? [];
 
-    if (book && book.inUse) {
+    if (book?.inUse) {
       // Reuse old book
       return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { boook: bookId } });
     }
@@ -1395,7 +1386,7 @@ export class ActorPF extends ActorBasePF {
       }
       // No tokens on scene
       else {
-        const existing = combat.combatants.filter((t) => t.actor == this && !t.token);
+        const existing = combat.combatants.filter((t) => t.actor === this && !t.token);
         if (!existing.length) {
           toCreate.push({ actorId: this.id, sceneId: scene?.id, hidden: false });
         }
@@ -1416,11 +1407,11 @@ export class ActorPF extends ActorBasePF {
     // If more than one relevant combatants with no token present, prune list of valid combatants.
     if (untokened > 1) {
       combatants = combatants.filter((c) => !!c.token || c.initiative === null);
-      if (combatants.length == 0) ui.notifications.warn(game.i18n.localize("PF1.Error.NoInitOnDuplicateCombatant"));
+      if (combatants.length === 0) ui.notifications.warn(game.i18n.localize("PF1.Error.NoInitOnDuplicateCombatant"));
     }
 
     // No combatants. Possibly from reroll being disabled.
-    if (combatants.length == 0) return combat;
+    if (combatants.length === 0) return combat;
 
     foundry.utils.mergeObject(initiativeOptions, { d20: dice, bonus, rollMode, skipDialog });
 
@@ -1879,7 +1870,7 @@ export class ActorPF extends ActorBasePF {
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");
 
-    if (value == 0) {
+    if (value === 0) {
       console.warn("Attempting to apply 0 damage.");
       return false;
     }
@@ -1923,8 +1914,8 @@ export class ActorPF extends ActorBasePF {
       }
 
       // Create update data
-      if (dt != 0) updateData["system.attributes.vigor.temp"] = tmp - dt;
-      if (value != 0) {
+      if (dt !== 0) updateData["system.attributes.vigor.temp"] = tmp - dt;
+      if (value !== 0) {
         let newHP = Math.min(currentHealth - value, hp.max);
         if (value > 0) {
           if (newHP < 0) {
@@ -1934,10 +1925,10 @@ export class ActorPF extends ActorBasePF {
           }
         }
 
-        if (newHP != hp.value) updateData["system.attributes.vigor.value"] = newHP;
+        if (newHP !== hp.value) updateData["system.attributes.vigor.value"] = newHP;
       }
 
-      if (woundAdjust != 0) {
+      if (woundAdjust !== 0) {
         const wounds = this.system.attributes.wounds;
         updateData["system.attributes.wounds.value"] = Math.clamp(wounds.value + woundAdjust, 0, wounds.max);
       }
@@ -1966,10 +1957,10 @@ export class ActorPF extends ActorBasePF {
       const dt = isHealing ? 0 : Math.min(tmp, value);
 
       // Create update data
-      if (nld != 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
-      if (dt != 0) updateData["system.attributes.hp.temp"] = tmp - dt;
+      if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
+      if (dt !== 0) updateData["system.attributes.hp.temp"] = tmp - dt;
       const newHp = Math.min(hp.value - (value - dt), hp.max);
-      if (newHp != hp.value) updateData["system.attributes.hp.value"] = newHp;
+      if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
     }
 
     return this.update(updateData);
@@ -2000,7 +1991,7 @@ export class ActorPF extends ActorBasePF {
       throw new Error("No valid targets");
     }
 
-    if (value == 0 || !Number.isFinite(value)) {
+    if (value === 0 || !Number.isFinite(value)) {
       // TODO: Display notification if interactive
       console.warn("Attempting to apply 0 damage.");
       return false;
@@ -2153,7 +2144,7 @@ export class ActorPF extends ActorBasePF {
 
     const penalty = wt.penalty;
     // TODO: Convert to changes
-    if (penalty == 0) {
+    if (penalty === 0) {
       this.changes.delete("woundThreshold");
     } else {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
@@ -2424,7 +2415,7 @@ export class ActorPF extends ActorBasePF {
     let total = 0;
     for (let [unit, value] of Object.entries(currencies)) {
       value = Math.max(0, value || 0);
-      if (value == 0) continue;
+      if (value === 0) continue;
       total += value * (cc.rate[unit] || 1);
     }
 
@@ -2719,7 +2710,7 @@ export class ActorPF extends ActorBasePF {
 
           if (!Number.isFinite(qi.max)) {
             delete qi.max; // Infinite
-          } else if (chargeCost != 0) {
+          } else if (chargeCost !== 0) {
             // Maximum charging
             if (qi.recharging) {
               qi.uses = Math.ceil((qi.max - qi.uses) / chargeCost);

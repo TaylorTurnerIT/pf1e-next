@@ -19,7 +19,7 @@ export class TextFilter extends baseFilter.BaseFilter {
   /** @inheritdoc */
   hasChoices(number = 1) {
     // We need to allow at least one choice
-    if (this.choices?.size == 1) return true;
+    if (this.choices?.size === 1) return true;
     return super.hasChoices(number);
   }
 

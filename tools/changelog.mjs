@@ -132,7 +132,7 @@ export async function releaseLog(newVersion) {
 
       parsedText.push(`\n### ${type}\n`);
       for (const { message, issueNumber } of entries[type]) {
-        if (issueNumber === "" || issueNumber == undefined || !config.gitIssueTemplate) {
+        if (issueNumber === "" || issueNumber === undefined || !config.gitIssueTemplate) {
           parsedText.push(`- ${message}`);
         } else {
           const link = issueNumber

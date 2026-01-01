@@ -729,7 +729,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
         if (source.attributes.speed.fly) {
           if (!(source.attributes.speed.fly.value > 0)) {
-            if (source.attributes.speed.fly.maneuverability == "average") {
+            if (source.attributes.speed.fly.maneuverability === "average") {
               delete source.attributes.speed.fly.maneuverability;
             }
           }
@@ -1186,7 +1186,7 @@ export class BaseCharacterModel extends BaseActorModel {
         }
 
         // Skip what follows if nothing was added
-        if (additions.size == 0) continue;
+        if (additions.size === 0) continue;
 
         // Get existing sourceInfo for item with this name, create sourceInfo if none is found
         // Remember whether sourceInfo can be modified or has to be pushed at the end
@@ -1552,7 +1552,7 @@ export class BaseCharacterModel extends BaseActorModel {
     let heavy = Math.floor(table[carryStr] * carryMultiplier);
     if (carryStr >= table.length) {
       const multiplierCount = (carryStr - (table.length - 1)) / 10;
-      heavy = Math.floor(table.at(-1) * Math.pow(4, multiplierCount) * carryMultiplier);
+      heavy = Math.floor(table.at(-1) * 4 ** multiplierCount * carryMultiplier);
     }
     // Convert to world unit system
     // TODO: Do not pre-convert
@@ -2239,7 +2239,7 @@ export class BaseCharacterModel extends BaseActorModel {
           flavor: source.name,
         })
       );
-      if (fcb != 0) {
+      if (fcb !== 0) {
         changes.push(
           new pf1.components.ItemChange({
             formula: fcb,
@@ -2449,12 +2449,12 @@ export class BaseCharacterModel extends BaseActorModel {
       if (eqData) this._prepareArmorData(eqData.armor, armor);
 
       // Wearing heavy armor
-      if (armor.type == pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
+      if (armor.type === pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
         reducedSpeed = true;
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
       }
       // Wearing medium armor
-      else if (armor.type == pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
+      else if (armor.type === pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
         reducedSpeed = true;
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }

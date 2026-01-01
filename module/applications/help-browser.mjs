@@ -262,7 +262,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
       {
         type: "output",
         regex: /<img.*?src="(.+?)".*?>/g,
-        replace: function (match, src, _offset, _string) {
+        replace: (match, src, _offset, _string) => {
           const foundrySrc = game.i18n.localize(`PF1.${src.startsWith("/") ? src.slice(1) : src}`);
           return match.replace(src, foundry.utils.getRoute(`systems/pf1/${foundrySrc}`));
         },

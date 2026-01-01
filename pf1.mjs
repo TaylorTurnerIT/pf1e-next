@@ -91,7 +91,7 @@ globalThis.pf1 = moduleToObject({
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
 /* -------------------------------------------- */
-Hooks.once("init", function () {
+Hooks.once("init", function pf1Init() {
   console.log(`PF1 | Initializing Pathfinder 1 System`);
 
   if (import.meta.env.DEV) {
@@ -532,7 +532,7 @@ if (import.meta.env.DEV) {
 /* -------------------------------------------- */
 
 // Pre-translation passes
-Hooks.once("i18nInit", function () {
+Hooks.once("i18nInit", function pf1i18nInit() {
   const collator = pf1.utils.i18n.sortCollator;
 
   // Localize pf1.config objects once up-front
@@ -732,7 +732,7 @@ Hooks.once("i18nInit", function () {
 /**
  * This function runs after game data has been requested and loaded from the servers, so documents exist
  */
-Hooks.once("setup", () => {
+Hooks.once("setup", function pf1Setup() {
   calendar.finalize();
 
   Hooks.callAll("pf1PostSetup");
@@ -743,7 +743,7 @@ Hooks.once("setup", () => {
 /**
  * Once the entire VTT framework is initialized, check to see if we should perform a data migration
  */
-Hooks.once("ready", async function () {
+Hooks.once("ready", async () => {
   // Populate `pf1.applications.compendiums`
   pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers();
 
@@ -994,4 +994,10 @@ Hooks.on("canvasReady", async (canvas) => {
 });
 
 // Refresh skip state (alleviates sticky modifier issue #1572)
-globalThis.addEventListener("focus", () => (pf1.skipConfirmPrompt = false), { passive: true });
+globalThis.addEventListener(
+  "focus",
+  () => {
+    pf1.skipConfirmPrompt = false;
+  },
+  { passive: true }
+);

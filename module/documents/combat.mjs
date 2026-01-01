@@ -73,7 +73,7 @@ export class CombatPF extends Combat {
     if (rollMode) messageOptions.rollMode = rollMode;
     rollMode = messageOptions.rollMode || game.settings.get("core", "rollMode");
 
-    const roller = ids.length == 1 ? this.combatants.get(ids[0]) : null;
+    const roller = ids.length === 1 ? this.combatants.get(ids[0]) : null;
     const rollerName = roller?.name ?? null;
 
     // Show initiative dialog
@@ -302,7 +302,7 @@ export class CombatPF extends Combat {
       td = t1 - t0; // turn delta
 
     if (rd < 0) return false;
-    else if (rd == 0 && td <= 0) return false;
+    else if (rd === 0 && td <= 0) return false;
     return true;
   }
 

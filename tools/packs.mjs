@@ -161,7 +161,7 @@ async function extractPacks(packNames = [], options = {}) {
   const packDirs = entries.filter((packDir) => packDir.isDirectory());
 
   // Test if packs exists and can be accessed
-  if (packDirs.length == 0) return void logger.error("Nothing to extract; have you run build yet?");
+  if (packDirs.length === 0) return void logger.error("Nothing to extract; have you run build yet?");
   const testPath = path.join("dist", "packs", packDirs[0]?.name);
   if (isWriteLocked(testPath)) return;
 
@@ -457,7 +457,7 @@ function sanitizeActor(entry) {
       // Prune individual skill data
       for (const [key, skl] of Object.entries(entry.system.skills)) {
         const cfg = systemConfig.skills[key];
-        if (cfg?.ability == skl.ability) {
+        if (cfg?.ability === skl.ability) {
           delete skl.ability;
         }
         if (cfg?.rt === skl.rt) delete skl.rt;

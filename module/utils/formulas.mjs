@@ -90,7 +90,7 @@ class FormulaPart {
         else if (
           t instanceof foundry.dice.terms.Die &&
           t._number instanceof Roll &&
-          t._number.terms.length == 1 &&
+          t._number.terms.length === 1 &&
           t._number.terms[0] instanceof foundry.dice.terms.ParentheticalTerm
         ) {
           // Simplify prefix parenthetical part of (X)dY
@@ -324,13 +324,16 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
         case "string": {
           // Ensure @item.level and similar gets parsed correctly
           const rd = formula.includes("@") ? (change?.parent?.getRollData() ?? lazy.rollData) : {};
+          // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
           if (formula != 0) {
             const newformula = pf1.utils.formula.simplify(formula, rd, { strict });
+            // biome-ignore lint/suspicious/noDoubleEquals: same as above
             if (newformula != 0) parts.push(newformula);
           }
           break;
         }
         case "number":
+          // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
           if (formula != 0) parts.push(`${formula}`);
           break;
       }
@@ -362,7 +365,7 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
     }
 
     const dmgAblMod = dmgAblBaseMod >= 0 ? Math.floor(dmgAblBaseMod * ablDmgMult) : dmgAblBaseMod;
-    if (dmgAblMod != 0) parts.push(dmgAblMod);
+    if (dmgAblMod !== 0) parts.push(dmgAblMod);
   }
 
   // Include damage parts that don't happen on crits

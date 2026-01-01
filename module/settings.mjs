@@ -202,7 +202,9 @@ export function registerSystemSettings() {
     config: true,
     default: true,
     type: Boolean,
-    onChange: (value) => (pf1.settings.measure = value),
+    onChange: (value) => {
+      pf1.settings.measure = value;
+    },
   });
 
   /**
@@ -281,7 +283,9 @@ export function registerSystemSettings() {
       rounded: "PF1.SETTINGS.OverlandMetricRounded",
       exact: "PF1.SETTINGS.OverlandMetricExact",
     },
-    onChange: (/** @type {boolean} */ value) => (pf1.settings.overlandVariant = value),
+    onChange: (/** @type {boolean} */ value) => {
+      pf1.settings.overlandVariant = value;
+    },
   });
 
   // OPTIONAL RULES
@@ -586,7 +590,9 @@ export function registerSystemSettings() {
     config: true,
     default: false,
     type: Boolean,
-    onChange: (value) => (pf1.settings.altReach = value),
+    onChange: (value) => {
+      pf1.settings.altReach = value;
+    },
   });
 
   /**

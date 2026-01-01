@@ -331,7 +331,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     const isSpontaneous = this.isSemiSpontaneous;
     const isPrepared = this.isPrepared;
-    const isPure = isSpontaneous != isPrepared;
+    const isPure = isSpontaneous !== isPrepared;
     const isHybrid = !isPure;
     this.spontaneous = isSpontaneous;
     this.prepared = isPrepared;
@@ -448,7 +448,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // HACK: Apply Wound Threshold outside of normal WT workflow since spellbook is handled outside of normal workflow
     const penalty = actor.system.attributes?.woundThresholds?.penalty || 0;
-    if (clTotal > 0 && penalty != 0) {
+    if (clTotal > 0 && penalty !== 0) {
       // BUG: If CL target affects more than .cl.total this fails to do so
       // In case CL target of WT has been disabled by users
       if (pf1.config.woundThresholdChangeTargets.includes("cl")) {
@@ -565,10 +565,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
       const castsModAllLevelsFormula = this.castPerDayAllOffsetFormula || "0";
       const castsModAllLevels =
-        castsModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total;
+        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        castsModAllLevelsFormula == 0 ? 0 : RollPF.safeRollSync(castsModAllLevelsFormula, rollData).total;
       const prepModAllLevelsFormula = this.preparedAllOffsetFormula || "0";
       const prepModAllLevels =
-        prepModAllLevelsFormula == "0" ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
+        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        prepModAllLevelsFormula == 0 ? 0 : RollPF.safeRollSync(prepModAllLevelsFormula, rollData).total;
 
       for (const [spellLevel, levelData] of levels.entries()) {
         if (!levelData?.valid) continue;
@@ -576,16 +578,18 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         rollData.sl = spellLevel;
 
         const castsOffsetFormula = levelData.castPerDayOffsetFormula || "0";
-        const castsOffset = castsOffsetFormula == "0" ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
+        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        const castsOffset = castsOffsetFormula == 0 ? 0 : RollPF.safeRollSync(castsOffsetFormula, rollData).total;
         const prepOffsetFormula = levelData.preparedOffsetFormula || "0";
-        const prepOffset = prepOffsetFormula == "0" ? 0 : RollPF.safeRollSync(prepOffsetFormula, rollData).total;
+        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        const prepOffset = prepOffsetFormula == 0 ? 0 : RollPF.safeRollSync(prepOffsetFormula, rollData).total;
 
         const abilityBonusSlots = getAbilityBonus(spellLevel);
 
         // Casts
         let castsPerDay = castsForLevels[spellLevel];
         // Dealing with cantrips with cantrips not enabled
-        if (!this.hasCantrips && spellLevel == 0) castsPerDay = NaN;
+        if (!this.hasCantrips && spellLevel === 0) castsPerDay = NaN;
         levelData.base = castsPerDay || 0;
 
         const preparedForLevel = preparedForLevels[spellLevel];
@@ -744,11 +748,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         Math.max(0, levelData.slots.remaining)
       );
 
-      if (levelData.mismatchSlots == 0) levelData.mismatchSlots = levelData.slots.remaining;
+      if (levelData.mismatchSlots === 0) levelData.mismatchSlots = levelData.slots.remaining;
 
       // Without auto or with any form of spontaneous, slots are impossible to calculate
       if (useAuto || !isSpontaneous) {
-        levelData.invalidSlots = levelData.mismatchSlots != 0 || levelData.slots.remaining != 0;
+        levelData.invalidSlots = levelData.mismatchSlots !== 0 || levelData.slots.remaining !== 0;
       }
 
       // Finalize
@@ -793,7 +797,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       // No more processing needed
       // Detect domain slot problems
       const domainSlotsRemaining = spellLevel > 0 ? lvlSlots.domain : 0;
-      if (remaining == 0 && domainSlotsRemaining <= 0) continue;
+      if (remaining === 0 && domainSlotsRemaining <= 0) continue;
       levelData.hasIssues = true;
 
       // Only pure spontaneous tracks known, hybrid calculates prepared through this
@@ -810,7 +814,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           levelData.known.excess = -Math.min(0, known);
           if (useAuto) {
             levelData.mismatchKnown = known;
-            levelData.invalidKnown = levelData.known.unused != 0 || levelData.known.excess != 0;
+            levelData.invalidKnown = levelData.known.unused !== 0 || levelData.known.excess !== 0;
           }
         }
       }
@@ -920,7 +924,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
    */
   get items() {
     const bookId = this.id;
-    return this.parent.actor?.itemTypes.spell.filter((s) => s.system.spellbookId == bookId) ?? [];
+    return this.parent.actor?.itemTypes.spell.filter((s) => s.system.spellbookId === bookId) ?? [];
   }
 
   /**

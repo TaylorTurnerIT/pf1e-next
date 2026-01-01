@@ -1193,7 +1193,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.item.subType === "natural") contexts.push("ndamage");
 
     const changes = this.item.getContextChanges(contexts);
-    if (changes.length == 0) return changes;
+    if (changes.length === 0) return changes;
     return getHighestChanges(changes);
   }
 
@@ -1361,7 +1361,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   async delete() {
     /** @type {Array<object>} - Array of raw action data */
     const actions = this.item.system.toObject().actions ?? [];
-    actions.findSplice((a) => a._id == this.id);
+    actions.findSplice((a) => a._id === this.id);
 
     // Preemptively close applications
     const promises = [];
@@ -1821,17 +1821,19 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (actionData.bab && c._id === "_bab") {
         value = RollPF.safeRollSync(c.formula, data).total || 0;
       }
-      if (value == 0) continue;
+      if (value === 0) continue;
       parts.push(`${value}[${RollPF.cleanFlavor(c.flavor)}]`);
     }
 
     // Convert config to roll part
+    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
     if (config.secondaryPenalty != 0) {
       const terms = RollPF.parse(config.secondaryPenalty);
       if (terms.length > 1) config.secondaryPenalty = `(${config.secondaryPenalty})`;
       parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.SecondaryAttack")}]`);
     }
 
+    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
     if (rollData.bonus != 0) {
       parts.push(`@bonus[${game.i18n.localize("PF1.SituationalBonus")}]`);
     }
@@ -2012,7 +2014,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (aIndex === 0) rollParts = [...part.extra, ...extraParts];
       const formula = [part.base, ...rollParts].join(" + ");
       // Skip empty formulas instead of erroring on them
-      if (formula.length == 0) continue;
+      // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+      if (formula == 0) continue;
       let roll;
       const damageOpts = {
         damageType: part.damageType,
@@ -2321,7 +2324,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         // Soft assign zero formula to deal with empty string causing parameter init to fail
         countFormula ||= "0";
         bonusFormula ||= "0";
-        if (!countFormula || countFormula == "0") return;
+        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        if (!countFormula || countFormula == 0) return;
 
         const exAtkCount =
           RollPF.safeRollSync(countFormula, rollData, undefined, undefined, { minimized: true })?.total ?? 0;
@@ -2401,7 +2405,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         for (const c of conds) {
           for (const cc of c.modifiers) {
             const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
-            if (bonusRoll.total == 0) continue;
+            if (bonusRoll.total === 0) continue;
             if (cc.subTarget?.match(/^attack\.(\d+)$/)) {
               const atk = parseInt(RegExp.$1, 10);
               if (atk in condBonuses) condBonuses[atk] += bonusRoll.total;
@@ -2582,7 +2586,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (source.material) {
       if (!source.material.normal?.value && !source.material.normal?.custom) delete source.material?.normal;
       if (!(source.material.addon?.length > 0)) delete source.material?.addon;
-      if (Object.keys(source.material).length == 0) delete source.material;
+      if (Object.keys(source.material).length === 0) delete source.material;
     }
 
     if (source.naturalAttack) {
@@ -2615,7 +2619,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         }
       }
 
-      if (Object.keys(source.damage).length == 0) delete source.damage;
+      if (Object.keys(source.damage).length === 0) delete source.damage;
     }
 
     if (source.extraAttacks?.manual?.length) {

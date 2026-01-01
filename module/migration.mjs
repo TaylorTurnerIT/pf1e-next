@@ -101,7 +101,8 @@ const contextMarker = () => ({ pf1: { action: "migration" } });
  *
  * @type {boolean}
  */
-export let isMigrating = false; // eslint-disable-line prefer-const -- pf1.migrations.isMigrating is changed at runtime
+// biome-ignore lint/style/useConst: changed at runtime
+export let isMigrating = false;
 
 /**
  * Test if provided document has been migrated to current version.
@@ -735,10 +736,10 @@ export async function migrateCompendium(
       let updateData;
       switch (docType) {
         case "Item":
-          updateData = await migrateItemData(document.toObject(), undefined, { item: document, prune });
+          updateData = await migrateItemData(document.toObject(), undefined, { item: document, prune, marker });
           break;
         case "Actor":
-          updateData = await migrateActorData(document.toObject(), undefined, { actor: document, prune });
+          updateData = await migrateActorData(document.toObject(), undefined, { actor: document, prune, marker });
           break;
         case "Scene":
           await migrateScene(document);
@@ -1407,7 +1408,7 @@ export async function migrateContainer(itemData, { updateData, systemUpdate, ite
   updateData ??= {};
   foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null);
 
-  if (_depth == 0) {
+  if (_depth === 0) {
     if (updateData["==system"]) {
       systemUpdate.items = items;
     } else {
@@ -1707,7 +1708,7 @@ function _migrateSavingThrowTypes(ent, updateData) {
   }
 }
 
-const _migrateItemLinks = async function (itemData, updateData, { item, actor }) {
+async function _migrateItemLinks(itemData, updateData, { item, actor }) {
   const linkData = itemData.system.links;
   if (!linkData) return;
 
@@ -1806,7 +1807,7 @@ const _migrateItemLinks = async function (itemData, updateData, { item, actor })
       );
     }
   }
-};
+}
 
 // Action duration
 // Added with PF1 v10
@@ -1989,7 +1990,7 @@ export function _migrateAnyTrait(trait) {
     for (const v of trait.value) all.add(v);
   }
   // Convert older plain string custom traits to array
-  if (typeof trait.custom == "string") {
+  if (typeof trait.custom === "string") {
     trait.custom =
       trait.custom
         ?.split(pf1.const.re.traitSeparator)

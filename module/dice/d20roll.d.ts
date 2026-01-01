@@ -130,8 +130,7 @@ interface D20RollChatOptions {
 }
 
 interface D20ActorRollOptions
-  extends
-    Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
+  extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
     Pick<D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "chatTemplateData" | "subject" | "speaker"> {
   /**
    * Data object the roll is evaluated against.
@@ -187,10 +186,11 @@ interface D20ActorRollOptions
   item?: Item;
 }
 
-interface ActorRollOptions extends Omit<
-  D20ActorRollOptions,
-  "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
-> {
+interface ActorRollOptions
+  extends Omit<
+    D20ActorRollOptions,
+    "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
+  > {
   /**
    * Whether this is a maneuver and its id.
    */

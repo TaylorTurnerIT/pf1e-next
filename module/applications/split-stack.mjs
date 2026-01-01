@@ -41,7 +41,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
     // Can't split
     if (total <= 1) return null;
     // Only one answer
-    if (total == 2) return [1, 1];
+    if (total === 2) return [1, 1];
 
     step ||= 1;
     initial = Math.clamp(initial || 0, 1, total);

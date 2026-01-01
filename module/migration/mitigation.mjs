@@ -215,7 +215,7 @@ export async function consolidatePacks(options = {}) {
       collection: { value: ++packNumber, max: packCount },
     });
 
-    if (updates.length == 0) continue;
+    if (updates.length === 0) continue;
 
     if (wasLocked) await pack.configure({ locked: false });
 

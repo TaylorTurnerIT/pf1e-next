@@ -182,7 +182,9 @@ new Listr(
 
           concurrent.set(path, p);
           p.then(() => concurrent.delete(path));
-          p.catch((err) => (task.output = `❌ Error: ${err.message}`));
+          p.catch((err) => {
+            task.output = `❌ Error: ${err.message}`;
+          });
         }
 
         //Ensure everything finishes

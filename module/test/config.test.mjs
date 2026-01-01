@@ -9,8 +9,8 @@ export function registerConfigTests() {
     async (context) => {
       const { describe, it, expect } = context;
 
-      describe("i18n", function () {
-        it("No untranslated strings", function () {
+      describe("i18n", () => {
+        it("No untranslated strings", () => {
           let fails = 0;
           const flatConfig = foundry.utils.flattenObject(pf1.config);
           // Log bad values first
@@ -34,7 +34,7 @@ export function registerConfigTests() {
           expect(fails).to.equal(0);
         });
 
-        it("Valid translations", function () {
+        it("Valid translations", () => {
           // Ignore paths, these include mostly internal IDs.
           const ignoreForTranslation = [
             /buffTargets\..*category$/,

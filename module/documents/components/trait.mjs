@@ -82,7 +82,7 @@ export class Trait {
    * @type {boolean}
    */
   get empty() {
-    return this.standard.size + this.custom.size == 0;
+    return this.standard.size + this.custom.size === 0;
   }
 
   clone({ sheet = false } = {}) {

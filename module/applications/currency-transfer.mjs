@@ -66,7 +66,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       else title = "∞ ";
     }
     title += "➤ ";
-    if (this.source.actor == this.dest.actor && (this.source.alt || this.dest.alt))
+    if (this.source.actor === this.dest.actor && (this.source.alt || this.dest.alt))
       title += this.dest.alt ? game.i18n.localize("PF1.Currency.Weightless") : game.i18n.localize("PF1.Currency.Label");
     else {
       if (this.dest.actor) {

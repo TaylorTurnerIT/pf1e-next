@@ -343,7 +343,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       isNaturalAttack: item.system.subType === "natural",
       isWeaponAttack: item.system.subType === "weapon",
       isRanged: action.isRanged,
-      isThrown: this.action.actionType == "twak",
+      isThrown: this.action.actionType === "twak",
       isMelee: !action.isRanged,
       isMeleeWeaponAttackAction: action.actionType === "mwak",
       isRangedWeaponAttackAction: action.isRanged && !action.isCombatManeuver,
@@ -647,9 +647,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       // Final order should always result in manyshot -> rapishot -> haste with this setup
       let place = 1;
       switch (type) {
+        // biome-ignore lint/suspicious/noFallthroughSwitchClause: intentional to simplify code
         case "rapid-shot":
           types.delete("haste-attack"); // Rapid shot can be in front of haste
-        // eslint-disable-next-line no-fallthrough
         case "haste-attack":
           // Push place backwards with haste and rapidshot if other choices are present
           while (types.has(this.attacks[place]?.type)) place++;

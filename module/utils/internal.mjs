@@ -13,7 +13,7 @@ export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clea
   const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
   if (re) {
     const { op: operator, abs, value: rawValue } = re.groups;
-    const isAbsolute = abs == "=" || ["--", "++"].includes(operator) || (!abs && !operator);
+    const isAbsolute = abs === "=" || ["--", "++"].includes(operator) || (!abs && !operator);
     const isNegative = ["-", "--"].includes(operator);
     let value = parseInt(rawValue);
     if (isNegative) value = -value;
@@ -246,7 +246,7 @@ export function setDefaultSceneScaling(system) {
   system ??= pf1.settings.distance.system;
 
   let scaling, units;
-  if (system == "metric") {
+  if (system === "metric") {
     units = "m";
     scaling = 1.5;
   } else {

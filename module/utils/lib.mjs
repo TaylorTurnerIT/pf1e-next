@@ -808,7 +808,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
   });
 
   if (packs?.length) packs = packs.flatMap((o) => game.packs.get(o) ?? []);
-  else packs = game.packs.filter((o) => !type || o.metadata.type == type);
+  else packs = game.packs.filter((o) => !type || o.metadata.type === type);
   if (!disabled) packs = packs.filter((o) => o.config?.pf1?.disabled !== true);
 
   searchTerm = searchTerm.toLocaleLowerCase();
@@ -1177,7 +1177,7 @@ export function parseAlignment(align) {
  * @returns {number} - Adjusted number
  */
 export function limitPrecision(number, decimals = 2, method = "floor") {
-  const mult = Math.pow(10, decimals);
+  const mult = 10 ** decimals;
   return Math[method](number * mult) / mult;
 }
 

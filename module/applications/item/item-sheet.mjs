@@ -1,6 +1,7 @@
 // Calculate decimal places for correct treatment of custom currencies
 const decimalPlaces = (n) => {
   let d = 0;
+  // biome-ignore lint/suspicious/noAssignInExpressions: much more complex without
   while ((n /= 10) >= 1) d++;
   return d;
 };
@@ -941,7 +942,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
             id: ch.id,
           };
           chData.priority ||= 0;
-          if (chData.priority != 0) showPriority = true;
+          if (chData.priority !== 0) showPriority = true;
           return chData;
         }) ?? [];
 
@@ -1003,7 +1004,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
       context.speeds = [];
       for (const key of pf1.const.movementKeys) {
         const value = item.system.speeds?.[key] ?? 0;
-        if (value == 0) continue;
+        if (value === 0) continue;
         let descriptor;
         if (key === "fly") {
           const fm = item.system.speeds.flyManeuverability || "average";
@@ -1070,22 +1071,26 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     // Instructions
     const instrDesc = system.description?.instructions;
     const pInstrDesc = instrDesc
-      ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions).then(
-          (html) => (context.descriptionHTML.instructions = html)
-        )
+      ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions).then((html) => {
+          context.descriptionHTML.instructions = html;
+        })
       : null;
 
     // Header
     const phDesc = this.item
       .getDescription({ rollData, header: true, body: false, footer: false })
       .then((desc) => CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
-      .then((html) => (context.descriptionHTML.header = html));
+      .then((html) => {
+        context.descriptionHTML.header = html;
+      });
 
     // Footer
     const pfDesc = this.item
       .getDescription({ rollData, header: false, body: false, footer: true })
       .then((d) => CONFIG.ux.TextEditor.enrichHTML(d, enrichOptions))
-      .then((html) => (context.descriptionHTML.footer = html));
+      .then((html) => {
+        context.descriptionHTML.footer = html;
+      });
 
     // Add script calls
     const pScripts = this._prepareScriptCalls(context);
@@ -1526,7 +1531,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     const inline = valueParts(cp);
     // Add base zero if no value
-    if (inline.length == 0) {
+    if (inline.length === 0) {
       inline.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 }));
     }
 
@@ -3499,7 +3504,7 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   static async _onCreateCardNote(event, target) {
     event.preventDefault();
 
-    const { name, action } = target.dataset;
+    const { name } = target.dataset;
 
     const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
     notes.push("");

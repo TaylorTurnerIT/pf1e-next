@@ -19,16 +19,16 @@ export function registerD20RollTests() {
     async (context) => {
       const { describe, it, expect, after, assert } = context;
 
-      describe("D20RollPF", function () {
-        describe("#evaluate", function () {
-          it("should roll a d20", async function () {
+      describe("D20RollPF", () => {
+        describe("#evaluate", () => {
+          it("should roll a d20", async () => {
             const roll = await rollD20("1d20");
             expect(roll.total).to.be.a("number");
             expect(roll.total).to.be.within(1, 20);
             expect(roll.terms[0].formula).to.equal("1d20");
           });
 
-          it("should roll a d20 with a modifier", async function () {
+          it("should roll a d20 with a modifier", async () => {
             const roll = await rollD20("1d20+2");
             expect(roll.total).to.be.a("number");
             expect(roll.total).to.be.within(3, 22);
@@ -36,14 +36,14 @@ export function registerD20RollTests() {
             expect(roll.terms[2].formula).to.equal("2");
           });
 
-          it("should coerce a numeric first term into a static roll when none is given", async function () {
+          it("should coerce a numeric first term into a static roll when none is given", async () => {
             const roll = await rollD20("20+2");
             expect(roll.total).to.equal(22);
             expect(roll.terms[0].formula).to.equal("1d20");
             expect(roll.terms[2].formula).to.equal("2");
           });
 
-          it("should resolve data", async function () {
+          it("should resolve data", async () => {
             const roll = await rollD20("1d20+@mod", { rollData: { mod: 2 } });
             expect(roll.total).to.be.a("number");
             expect(roll.total).to.be.within(3, 22);
@@ -82,7 +82,7 @@ export function registerD20RollTests() {
           });
           */
 
-          it("should not replace a non-rollable first term with a static roll", async function () {
+          it("should not replace a non-rollable first term with a static roll", async () => {
             const formula = "+";
             try {
               await rollD20(formula);
@@ -95,32 +95,32 @@ export function registerD20RollTests() {
             assert.fail(`${formula} was incorrectly accepted`);
           });
 
-          it("should replace an active result with the static roll", async function () {
+          it("should replace an active result with the static roll", async () => {
             const roll = await rollD20("3d20kh", { staticRoll: 10 });
             expect(roll.total).to.equal(10);
             expect(roll.terms[0].results.find((r) => r.active).result).to.equal(10);
           });
 
-          it("should recognize a static roll of 20 as crit", async function () {
+          it("should recognize a static roll of 20 as crit", async () => {
             const roll = await rollD20("1d20", { staticRoll: 20 });
             expect(roll.total).to.equal(20);
             expect(roll.isCrit).to.be.true;
           });
 
-          it("should recognize a static roll of 1 as nat 1", async function () {
+          it("should recognize a static roll of 1 as nat 1", async () => {
             const roll = await rollD20("1");
             expect(roll.total).to.equal(1);
             expect(roll.isNat1).to.be.true;
           });
 
-          it("should handle a bonus to the roll", async function () {
+          it("should handle a bonus to the roll", async () => {
             const roll = await rollD20("1d20", { bonus: 2 });
             expect(roll.total).to.be.within(3, 22);
             expect(roll.terms[0].formula).to.equal("1d20");
             expect(roll.terms[2].formula).to.equal("2");
           });
 
-          it("should handle a static roll with a bonus", async function () {
+          it("should handle a static roll with a bonus", async () => {
             const roll = await rollD20("1d20", { staticRoll: 10, bonus: 2 });
             expect(roll.total).to.equal(12);
             expect(roll.terms[0].formula).to.equal("1d20");
@@ -130,25 +130,25 @@ export function registerD20RollTests() {
           });
         });
 
-        describe("#formula", function () {
-          it("should return a correct basic formula", function () {
+        describe("#formula", () => {
+          it("should return a correct basic formula", () => {
             const roll = new pf1.dice.D20RollPF("1d20+2");
             expect(roll.formula).to.equal("1d20 + 2");
           });
 
-          it("should return a correct formula with a static roll", function () {
+          it("should return a correct formula with a static roll", () => {
             const roll = new pf1.dice.D20RollPF("1d20+2", {}, { staticRoll: 10 });
             expect(roll.formula).to.equal("1d20 + 2");
             expect(roll.options.staticRoll).to.equal(10);
           });
 
-          it("should return a full formula if a bonus is included", function () {
+          it("should return a full formula if a bonus is included", () => {
             const roll = new pf1.dice.D20RollPF("1d20+2", {}, { bonus: 2 });
             expect(roll.formula).to.equal("1d20 + 2 + 2");
           });
         });
 
-        describe("#toMessage", function () {
+        describe("#toMessage", () => {
           const messages = [];
           after(async () => {
             await ChatMessage.deleteDocuments(messages.map((m) => m.id));
@@ -156,23 +156,23 @@ export function registerD20RollTests() {
 
           /** @type {ChatMessagePF} */
           let msg;
-          it("should create a chat message", async function () {
+          it("should create a chat message", async () => {
             const roll = new pf1.dice.D20RollPF("1d20");
             msg = await roll.toMessage();
             messages.push(msg);
             expect(msg).to.be.an.instanceof(ChatMessage);
           });
 
-          it("message main roll should be 1d20", function () {
+          it("message main roll should be 1d20", () => {
             expect(msg.rolls[0].formula).to.equal("1d20");
           });
 
           // BUG: Foundry masks message.sound in v12 and onward for some reason. It exists in source data however.
-          it("message sound should be the default sound", function () {
+          it("message sound should be the default sound", () => {
             expect(msg.sound, "message sound").to.equal(CONFIG.sounds.dice);
           });
 
-          it("should create a chat message with options", async function () {
+          it("should create a chat message with options", async () => {
             const roll = new pf1.dice.D20RollPF("1d20+@mod", { mod: 3 }, { staticRoll: 12, bonus: 2, flavor: "Test" });
             const message = await roll.toMessage(
               {},
@@ -204,13 +204,13 @@ export function registerD20RollTests() {
         });
       });
 
-      describe("pf1.dice.d20Roll", function () {
+      describe("pf1.dice.d20Roll", () => {
         const messages = [];
         after(async () => {
           await ChatMessage.deleteDocuments(messages.map((m) => m.id));
         });
 
-        it("should roll a d20 with only skipDialog set", async function () {
+        it("should roll a d20 with only skipDialog set", async () => {
           const message = await pf1.dice.d20Roll({ skipDialog: true });
           messages.push(message);
           expect(message.rolls[0]).to.be.an.instanceof(pf1.dice.D20RollPF);
@@ -218,7 +218,7 @@ export function registerD20RollTests() {
           expect(message.rolls[0].terms[0].formula).to.equal("1d20");
         });
 
-        it("should render a dialog", async function () {
+        it("should render a dialog", async () => {
           const messagePromise = pf1.dice.d20Roll();
           // Dirty and slow check for the dialog to be rendered
           await quench.utils.pause(200);
@@ -233,7 +233,7 @@ export function registerD20RollTests() {
           expect(message.rolls[0].formula).to.equal("1d20");
         });
 
-        it("should render a dialog with options set", async function () {
+        it("should render a dialog with options set", async () => {
           const messagePromise = pf1.dice.d20Roll({ staticRoll: 12, bonus: 2, flavor: "Test" });
           // Dirty and slow check for the dialog to be rendered
           await quench.utils.pause(400);

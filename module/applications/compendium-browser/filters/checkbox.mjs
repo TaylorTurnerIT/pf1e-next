@@ -124,10 +124,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     const entries = this.compendiumBrowser?.entries.contents;
 
     // Find the first entry that has data in the field and use its data
-    let fieldData;
-    entries.find((entry) => {
-      return (fieldData = foundry.utils.getProperty(entry, this.constructor.indexField));
-    });
+    const fieldData = entries.find((entry) => foundry.utils.getProperty(entry, this.constructor.indexField));
 
     if (["Array", "Object"].includes(foundry.utils.getType(fieldData)))
       this.booleanOperator = this.constructor.defaultBooleanOperator;
@@ -226,9 +223,7 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
     } else if (typeof data === "object" && data !== null) {
       return activeChoices[testMethod]((choice) => choice.key in data && data[choice.key] !== false);
     } else {
-      return activeChoices.some((choice) => {
-        return data == choice.key;
-      });
+      return activeChoices.some((choice) => data === choice.key);
     }
   }
 

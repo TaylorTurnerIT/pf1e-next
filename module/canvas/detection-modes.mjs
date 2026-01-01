@@ -62,11 +62,12 @@ export class DetectionModeBlindSensePF extends foundry.canvas.perception.Detecti
    * @hidden
    */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
+    this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
       knockout: false,
       wave: this.ID === "blindSense",
-    }));
+    });
+    return this._detectionFilter;
   }
 
   /**
@@ -97,11 +98,12 @@ export class DetectionModeBlindSightPF extends DetectionModeBlindSensePF {
    * @hidden
    */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
+    this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0, 0.33, 0.6, 1],
       knockout: false,
       wave: false,
-    }));
+    });
+    return this._detectionFilter;
   }
 }
 
@@ -124,11 +126,12 @@ export class DetectionModeLifesensePF extends foundry.canvas.perception.Detectio
    * @hidden
    */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
+    this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [1, 0.1, 0.2, 1],
       knockout: false,
       wave: this.ID === "lifesense",
-    }));
+    });
+    return this._detectionFilter;
   }
 
   /**
@@ -175,11 +178,12 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
    * @hidden
    */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= pf1.canvas.filters.MaskOutlineFilter.create({
+    this._detectionFilter ??= pf1.canvas.filters.MaskOutlineFilter.create({
       outlineColor: [1, 0.8, 0.6, 1],
       fillColor: [0.12, 0.1, 0.09],
       wave: this.ID === "feelTremor",
-    }));
+    });
+    return this._detectionFilter;
   }
 
   /**
@@ -232,11 +236,12 @@ export class DetectionModeThoughtSensePF extends foundry.canvas.perception.Detec
    * @hidden
    */
   static getDetectionFilter() {
-    return (this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
+    this._detectionFilter ??= foundry.canvas.rendering.filters.OutlineOverlayFilter.create({
       outlineColor: [0.3, 0, 0.8, 1],
       knockout: true,
       wave: this.ID === "thoughtsense",
-    }));
+    });
+    return this._detectionFilter;
   }
 
   /**

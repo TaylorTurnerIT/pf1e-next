@@ -229,7 +229,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
       subtypes,
     };
 
-    if (Object.keys(folders).length == 0) delete context.choices.folders;
+    if (Object.keys(folders).length === 0) delete context.choices.folders;
 
     return context;
   }

@@ -296,7 +296,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [data] - Creation data
    * @param {boolean} [override=false] - Override values even if defined
    */
-  // eslint-disable-next-line no-unused-vars
+
   static _adjustNewItem(item, data, override = false) {}
 
   /**
@@ -809,7 +809,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {boolean} [asPlayer=false] - If true, return value players see.
    * @returns {string} - Item name
    */
-  // eslint-disable-next-line no-unused-vars
+
   getName(asPlayer = false) {
     return this.parent.name;
   }
@@ -887,7 +887,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @type {boolean}
    */
   get autoDeductCharges() {
-    return this.getDefaultChargeCost() != 0;
+    return this.getDefaultChargeCost() !== 0;
   }
 
   /**
@@ -1038,7 +1038,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [options.rollData] - Roll data
    * @returns {object|undefined} - Update data or undefined if no update is needed.
    */
-  // eslint-disable-next-line no-unused-vars
+
   _rechargeActions({ period, exact, rollData } = {}) {
     if (!("actions" in this.schema.fields)) return;
     if (!(this.actions?.length > 0)) return;

@@ -204,6 +204,7 @@ export class ChatAttack {
     }
 
     // Remove empty parts (e.g. zero iterative penalty)
+    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
     extraParts = extraParts.filter((p) => p && p != 0);
 
     // Roll attack

@@ -118,10 +118,10 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
 
     // TODO: Detect immobility by other means than lacking move speed
     // Anything that moves without being able to move uses forced movement
-    if (move.speed == 0) return pf1.config.tokenRuler.grid.forced;
+    if (move.speed === 0) return pf1.config.tokenRuler.grid.forced;
 
     // Starting square
-    if (waypoint.measurement.distance == 0) return pf1.config.tokenRuler.grid.start;
+    if (waypoint.measurement.distance === 0) return pf1.config.tokenRuler.grid.start;
 
     const scale = this.token.scene.grid.distance;
     const scaledCost = actualCost / scale;

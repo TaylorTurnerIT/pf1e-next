@@ -49,18 +49,18 @@ export function registerFormulaParsingTests() {
         },
       };
 
-      describe("generic", function () {
+      describe("generic", () => {
         for (const [formula, result] of generalTestFormulas) {
-          it(formula, async function () {
+          it(formula, async () => {
             const roll = await new Roll.defaultImplementation(formula).evaluate();
             expect(roll.total).to.equal(result);
           });
         }
       });
 
-      describe("simplifyFormula", function () {
+      describe("simplifyFormula", () => {
         for (const [formula, expected] of simplificationTestFormulas) {
-          it(formula, function () {
+          it(formula, () => {
             expect(pf1.utils.formula.simplify(formula, rollData)).to.equal(expected);
           });
         }

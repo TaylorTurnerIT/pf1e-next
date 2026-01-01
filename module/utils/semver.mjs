@@ -1,3 +1,5 @@
+/* biome-ignore-all lint/suspicious/noDoubleEquals: entire file is deprecated */
+
 /**
  * @deprecated
  */

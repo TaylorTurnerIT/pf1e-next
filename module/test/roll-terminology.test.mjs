@@ -12,7 +12,7 @@ export function registerSizeRollTests() {
        *
        * @see https://paizo.com/paizo/faq/v5748nruor1fm#v5748eaic9t3f
        */
-      describe("sizeRoll()", function () {
+      describe("sizeRoll()", () => {
         const sizeRoll = pf1.utils.roll.sizeRoll;
         const medium = 4;
         const large = medium + 1;
@@ -20,92 +20,92 @@ export function registerSizeRollTests() {
         const small = medium - 1;
         const tiny = medium - 2;
 
-        describe("1d6/1d8 border rules", function () {
-          it("1d6 up by one to 1d8", function () {
+        describe("1d6/1d8 border rules", () => {
+          it("1d6 up by one to 1d8", () => {
             expect(sizeRoll(1, 6, large)[0].formula).to.equal("1d8");
           });
-          it("1d6 up by two to 2d6", function () {
+          it("1d6 up by two to 2d6", () => {
             expect(sizeRoll(1, 6, large + 1)[0].formula).to.equal("2d6");
           });
-          it("1d8 down by one to 1d6", function () {
+          it("1d8 down by one to 1d6", () => {
             expect(sizeRoll(1, 8, small)[0].formula).to.equal("1d6");
           });
         });
 
-        describe("Missing from chart", function () {
-          it("10d6 down by one, converted to 8d8 and stepped down to 8d6", function () {
+        describe("Missing from chart", () => {
+          it("10d6 down by one, converted to 8d8 and stepped down to 8d6", () => {
             expect(sizeRoll(10, 6, small)[0].formula).to.equal("8d6");
           });
-          it("1d12 up by one: converted to 2d6 and up to 3d6", function () {
+          it("1d12 up by one: converted to 2d6 and up to 3d6", () => {
             expect(sizeRoll(1, 12, large)[0].formula).to.equal("3d6");
           });
-          it("2d12 down by one: converted to 4d6 and down to 3d8", function () {
+          it("2d12 down by one: converted to 4d6 and down to 3d8", () => {
             expect(sizeRoll(2, 12, small)[0].formula).to.equal("3d8");
           });
           // Converts 10d8 to 12d6 and then steps up normally to 16d6
-          it("10d8 up by one: converted to 12d6 and stepped up to 16d6", function () {
+          it("10d8 up by one: converted to 12d6 and stepped up to 16d6", () => {
             expect(sizeRoll(10, 8, large)[0].formula).to.equal("16d6");
           });
-          it("5d8 up by one: converted to 6d6 and stepped up to 8d6", function () {
+          it("5d8 up by one: converted to 6d6 and stepped up to 8d6", () => {
             expect(sizeRoll(5, 8, large)[0].formula).to.equal("8d6");
           });
-          it("7d6 down by one: converted to 6d8 and stepped down to 6d6", function () {
+          it("7d6 down by one: converted to 6d8 and stepped down to 6d6", () => {
             expect(sizeRoll(7, 6, small)[0].formula).to.equal("6d6");
           });
         });
 
         // BUG?: Unknown if this is actually correct besides the 2d10 cases that have explicit examples
-        describe("d10 special rule", function () {
-          it("2d10 up by one to 4d8", function () {
+        describe("d10 special rule", () => {
+          it("2d10 up by one to 4d8", () => {
             expect(sizeRoll(2, 10, large)[0].formula).to.equal("4d8");
           });
-          it("3d10 up by one to 6d8", function () {
+          it("3d10 up by one to 6d8", () => {
             expect(sizeRoll(3, 10, large)[0].formula).to.equal("6d8");
           });
-          it("2d10 down by one to 2d8", function () {
+          it("2d10 down by one to 2d8", () => {
             expect(sizeRoll(2, 10, small)[0].formula).to.equal("2d8");
           });
-          it("3d10 down by one to 3d8", function () {
+          it("3d10 down by one to 3d8", () => {
             expect(sizeRoll(3, 10, small)[0].formula).to.equal("3d8");
           });
         });
 
         // 2d4=1d8, 3d4=2d6, 4d4=2d8, 5d4=3d6, 6d4=3d8, etc...
-        describe("d4 special rules", function () {
-          it("2d4 up by one, converted to 1d8 and upgraded to 2d6", function () {
+        describe("d4 special rules", () => {
+          it("2d4 up by one, converted to 1d8 and upgraded to 2d6", () => {
             expect(sizeRoll(2, 4, large)[0].formula).to.equal("2d6");
           });
-          it("3d4 up by one, converted to 2d6 and upgraded to 3d6", function () {
+          it("3d4 up by one, converted to 2d6 and upgraded to 3d6", () => {
             expect(sizeRoll(3, 4, large)[0].formula).to.equal("3d6");
           });
-          it("4d4 up by one, converted to 2d8 and upgraded to 3d8", function () {
+          it("4d4 up by one, converted to 2d8 and upgraded to 3d8", () => {
             expect(sizeRoll(4, 4, large)[0].formula).to.equal("3d8");
           });
-          it("5d4 up by one, converted to 3d6 and upgraded to 4d6", function () {
+          it("5d4 up by one, converted to 3d6 and upgraded to 4d6", () => {
             expect(sizeRoll(5, 4, large)[0].formula).to.equal("4d6");
           });
-          it("6d4 up by one, converted to 3d8 and upgraded to 4d8", function () {
+          it("6d4 up by one, converted to 3d8 and upgraded to 4d8", () => {
             expect(sizeRoll(6, 4, large)[0].formula).to.equal("4d8");
           });
         });
 
-        describe("initial size rule", function () {
+        describe("initial size rule", () => {
           // Rule: If the size decreases by one step [...] if the initial size is Medium or lower [...] instead decrease the damage by one step.
           // False assumption: the one step down the chart applying only to 1d8 and below
           // Incorrect answer ignoring the above rule: 2d6
-          it("Medium 3d6 down by one size step to 2d8", function () {
+          it("Medium 3d6 down by one size step to 2d8", () => {
             expect(sizeRoll(3, 6, small, medium)[0].formula).to.equal("2d8");
           });
           // Rule: If the size increases by one step [...] if the initial size is Small or lower [...] instead increase the damage by one step.
           // False assumption: the one step up the chart applying only to 1d6 and below
           // Incorrect answer ignoring the above rule: 3d6
-          it("Small 2d6 up by one size step to 2d8", function () {
+          it("Small 2d6 up by one size step to 2d8", () => {
             expect(sizeRoll(2, 6, medium, small)[0].formula).to.equal("2d8");
           });
         });
 
-        describe("entire pre-defined table", function () {
-          describe("for medium creature", function () {
+        describe("entire pre-defined table", () => {
+          describe("for medium creature", () => {
             const medSizeTransforms = [
               ["1", "1d3"],
               ["1", "1d4"],
@@ -136,30 +136,30 @@ export function registerSizeRollTests() {
               if (enlarged === null) medSizeTransforms[idx][1] = pf1.config.sizeDie[idx + 4];
             }
 
-            describe("reduced twice", function () {
+            describe("reduced twice", () => {
               for (const [idx, [reduced]] of medSizeTransforms.entries()) {
                 if (!reduced) continue;
                 const formula = pf1.config.sizeDie[idx];
                 const [die, size] = formula.split("d", 2).map(Number);
-                it(`${formula} reduced twice to ${reduced}`, function () {
+                it(`${formula} reduced twice to ${reduced}`, () => {
                   expect(sizeRoll(die || 1, size || 1, tiny)[0].formula).to.equal(reduced);
                 });
               }
             });
 
-            describe("enlarged twice", function () {
+            describe("enlarged twice", () => {
               for (const [idx, [, enlarged]] of medSizeTransforms.entries()) {
                 if (!enlarged) continue;
                 const formula = pf1.config.sizeDie[idx];
                 const [die, size] = formula.split("d", 2).map(Number);
-                it(`${formula} enlarged twice to ${enlarged}`, function () {
+                it(`${formula} enlarged twice to ${enlarged}`, () => {
                   expect(sizeRoll(die || 1, size || 1, huge)[0].formula).to.equal(enlarged);
                 });
               }
             });
           });
 
-          describe("for large creature, reduced twice", function () {
+          describe("for large creature, reduced twice", () => {
             const lgSizeTransforms = [
               "1",
               "1",
@@ -189,7 +189,7 @@ export function registerSizeRollTests() {
               if (reduced === null) reduced = pf1.config.sizeDie[idx - 3];
               const formula = pf1.config.sizeDie[idx];
               const [die, size] = formula.split("d", 2).map(Number);
-              it(`${formula} reduced twice to ${reduced}`, function () {
+              it(`${formula} reduced twice to ${reduced}`, () => {
                 expect(sizeRoll(die || 1, size || 1, small, large)[0].formula).to.equal(reduced);
               });
             }
@@ -197,7 +197,7 @@ export function registerSizeRollTests() {
         });
       });
 
-      describe("if()", async function () {
+      describe("if()", async () => {
         const tests = [
           ["1", "1d6", "1d6"],
           ["0", "1d6", "0"],
@@ -206,7 +206,7 @@ export function registerSizeRollTests() {
         ];
         for (const [cond, ifTrue, result] of tests) {
           const formula = `if(${cond}, ${ifTrue})`;
-          it(`${formula} is ${result}`, async function () {
+          it(`${formula} is ${result}`, async () => {
             const roll = await new Roll.defaultImplementation(formula).evaluate();
             const term = roll.terms[0];
             expect(term.simplify).to.equal(result);
@@ -214,7 +214,7 @@ export function registerSizeRollTests() {
         }
       });
 
-      describe("ifelse()", async function () {
+      describe("ifelse()", async () => {
         const tests = [
           ["1", "2", "3", "2"],
           ["0", "1d6", "2d6", "2d6"],
@@ -224,7 +224,7 @@ export function registerSizeRollTests() {
 
         for (const [cond, ifTrue, ifFalse, result] of tests) {
           const formula = `ifelse(${cond}, ${ifTrue}, ${ifFalse})`;
-          it(`${formula} is ${result}`, async function () {
+          it(`${formula} is ${result}`, async () => {
             const roll = await new Roll.defaultImplementation(formula).evaluate();
             const term = roll.terms[0];
             expect(term.simplify).to.equal(result);
@@ -232,7 +232,7 @@ export function registerSizeRollTests() {
         }
       });
 
-      describe("lookup()", async function () {
+      describe("lookup()", async () => {
         const tests = [
           [["3", "-1", "10", "20", "30", "40", "50"], "30", 30],
           [["5", "-1", "1", "2", "3"], "-1", -1],
@@ -240,7 +240,7 @@ export function registerSizeRollTests() {
 
         for (const [vars, result, rval] of tests) {
           const formula = `lookup(${vars.join(", ")})`;
-          it(`${formula} is ${result}`, async function () {
+          it(`${formula} is ${result}`, async () => {
             const roll = await new Roll.defaultImplementation(formula).evaluate();
             const term = roll.terms[0];
             expect(term.simplify).to.equal(result);
@@ -249,8 +249,8 @@ export function registerSizeRollTests() {
         }
       });
 
-      describe("sync evaluation", function () {
-        it("ifelse()", function () {
+      describe("sync evaluation", () => {
+        it("ifelse()", () => {
           const roll = new Roll.defaultImplementation("ifelse(gt(2,3), 5, 2)");
           expect(roll.isDeterministic, "deterministic formula").to.be.true;
           expect(roll.terms[0].isDeterministic).to.be.true;
@@ -258,7 +258,7 @@ export function registerSizeRollTests() {
           roll.evaluateSync();
           expect(roll.total).to.equal(2);
         });
-        it("ifelse() with dice errors", function () {
+        it("ifelse() with dice errors", () => {
           const roll = new Roll.defaultImplementation("ifelse(gt(2,3), 1d6, 2)");
           expect(roll.isDeterministic, "deterministic formula").to.be.false;
 
@@ -271,7 +271,7 @@ export function registerSizeRollTests() {
           assert(false, "roll evaluation did not fail as expected");
         });
 
-        it("lookup()", function () {
+        it("lookup()", () => {
           const roll = new Roll.defaultImplementation("lookup(2, 0, 10, 20, 30)");
           expect(roll.isDeterministic, "deterministic formula").to.be.true;
           expect(roll.terms[0].isDeterministic).to.be.true;
@@ -279,7 +279,7 @@ export function registerSizeRollTests() {
           roll.evaluateSync();
           expect(roll.total).to.equal(20);
         });
-        it("lookup() with dice errors", function () {
+        it("lookup() with dice errors", () => {
           const roll = new Roll.defaultImplementation("lookup(1d6, 0, 10, 20, 30)");
           expect(roll.isDeterministic, "deterministic formula").to.be.false;
 

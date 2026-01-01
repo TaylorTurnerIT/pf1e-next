@@ -464,7 +464,7 @@ declare global {
        * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
        * @param chatMessage - The {@link ChatMessage | null} created by using the action, or null if no message was created.
        */
-      pf1PostActionUse: (actionUse: ActionUse, chatMessage: ChatMessage?) => void;
+      pf1PostActionUse: (actionUse: ActionUse, chatMessage: ChatMessage | null) => void;
 
       /**
        * Pre-attack roll hook fired before rolling an attack.

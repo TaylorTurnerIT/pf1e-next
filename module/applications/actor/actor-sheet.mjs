@@ -375,10 +375,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     };
     const bio = context.system.details?.biography?.value;
     const pBio = bio ? CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions) : Promise.resolve();
-    pBio.then((html) => (context.biographyHTML = html));
+    pBio.then((html) => {
+      context.biographyHTML = html;
+    });
     const notes = context.system.details?.notes?.value;
     const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => (context.notesHTML = html));
+    pNotes.then((html) => {
+      context.notesHTML = html;
+    });
     await Promise.all([pBio, pNotes]);
 
     // The Actor and its Items
@@ -709,7 +713,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       result.quantity ||= 0;
       result.isStack = result.quantity > 1;
       result.destroyed = result.hp?.value <= 0;
-      result.isEmpty = result.quantity == 0;
+      result.isEmpty = result.quantity === 0;
       result.disabled ||= result.destroyed;
     }
 
@@ -915,7 +919,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       const levelData = book.levels[level];
       if (!levelData) continue; // Not valid spell level for this character
 
-      const valid = levelData.valid && !isNaN(levelData.max);
+      const valid = levelData.valid && !Number.isNaN(levelData.max);
 
       spellbook[level] = {
         ...pf1.config.sheetSections.spells.spell,
@@ -3122,8 +3126,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   _initializeFilterItemList(ul) {
     const filters = ul.querySelectorAll(".filter-rule");
     for (const li of filters) {
-      const set = (this._filters.sections[li.dataset.category] ??= new Set());
-      if (set.has(li.dataset.filter)) li.classList.add("active");
+      this._filters.sections[li.dataset.category] ??= new Set();
+      if (this._filters.sections[li.dataset.category].has(li.dataset.filter)) {
+        li.classList.add("active");
+      }
     }
   }
 
@@ -3789,7 +3795,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     event.preventDefault();
 
     let add = parseInt(target.dataset.quantity) || 0;
-    if (add == 0) throw new Error("Missing quantity for item quantity adjust!");
+    if (add === 0) throw new Error("Missing quantity for item quantity adjust!");
 
     if (event.shiftKey) add *= 5;
     if (event.ctrlKey) add *= 10;
@@ -4702,7 +4708,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     event.preventDefault();
 
     const { category, filter } = target.dataset;
-    const set = (this._filters.sections[category] ??= new Set());
+
+    this._filters.sections[category] ??= new Set();
+    const set = this._filters.sections[category];
 
     const tabLikeFilters = game.settings.get("pf1", "invertSectionFilterShiftBehaviour")
       ? !event.shiftKey

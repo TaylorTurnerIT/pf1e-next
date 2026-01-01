@@ -55,7 +55,7 @@ export const registerItemWeightTests = () => {
             actor.reset();
           });
 
-          it("Settings should be applied correctly", function () {
+          it("Settings should be applied correctly", () => {
             expect(game.settings.get("pf1", "weightUnits")).to.equal(weightUnits);
             expect(game.settings.get("pf1", "units")).to.equal(units);
             let expectedSystem = weightUnits;
@@ -79,59 +79,59 @@ export const registerItemWeightTests = () => {
                   return actor.sheet.element.find(".inventory-tags.tag-list span").first().text();
                 };
               });
-              it("should have quantity of 1", function () {
+              it("should have quantity of 1", () => {
                 expect(item.system.quantity).to.equal(1);
               });
-              it("should have a weight of 1 lbs/0.5 kg", function () {
+              it("should have a weight of 1 lbs/0.5 kg", () => {
                 expect(item.system.weight.total).to.equal(1);
                 expect(item.system.weight.converted.value).to.equal(pf1.utils.convertWeight(1));
                 expect(item.system.weight.converted.total).to.equal(pf1.utils.convertWeight(1));
               });
-              it("should display correct weight", async function () {
+              it("should display correct weight", async () => {
                 expect(await getItemSheetWeight()).to.equal(getPresentationForWeight(1));
               });
-              it("should have a price of 10g", function () {
+              it("should have a price of 10g", () => {
                 expect(item.system.price).to.equal(10);
               });
 
               if (kind === "embedded") {
-                it("should add its weight to the actor", async function () {
+                it("should add its weight to the actor", async () => {
                   expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(1));
                   expect(await getActorSheetCarried()).to.equal(getCarriedPresentationForWeight(1));
                 });
               }
 
-              describe("with a quantity of 2", function () {
+              describe("with a quantity of 2", () => {
                 before(async () => {
                   await item.update({ "system.quantity": 2 });
                 });
 
-                it("should have a total weight of 2 lbs/1 kg", async function () {
+                it("should have a total weight of 2 lbs/1 kg", async () => {
                   expect(item.system.quantity).to.equal(2);
                   expect(item.system.weight.total).to.equal(2);
                   expect(item.system.weight.converted.value).to.equal(pf1.utils.convertWeight(1));
                   expect(item.system.weight.converted.total).to.equal(pf1.utils.convertWeight(2));
                   expect(await getItemSheetWeight()).to.equal(getPresentationForWeight(2));
                 });
-                it("should have a sell value of 10g", function () {
+                it("should have a sell value of 10g", () => {
                   expect(item.getValue({ sellValue: 1 })).to.equal(20);
                   expect(item.getValue()).to.equal(10);
                   expect(item.system.price).to.equal(10);
                 });
 
                 if (kind === "embedded") {
-                  it("should add its weight to the actor", async function () {
+                  it("should add its weight to the actor", async () => {
                     expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(2));
                     expect(await getActorSheetCarried()).to.equal(getCarriedPresentationForWeight(2));
                   });
                 }
 
-                describe("and a weight value of 10", function () {
+                describe("and a weight value of 10", () => {
                   before(async () => {
                     await item.update({ "system.weight.value": 10 });
                   });
 
-                  it("should have a total weight of 20 lbs/10 kg", async function () {
+                  it("should have a total weight of 20 lbs/10 kg", async () => {
                     expect(item.system.quantity).to.equal(2);
                     expect(item.system.weight.total).to.equal(20);
                     expect(item.system.weight.converted.value).to.equal(pf1.utils.convertWeight(10));
@@ -140,7 +140,7 @@ export const registerItemWeightTests = () => {
                   });
 
                   if (kind === "embedded") {
-                    it("should add its weight to the actor", async function () {
+                    it("should add its weight to the actor", async () => {
                       expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(20));
                       expect(await getActorSheetCarried()).to.equal(getCarriedPresentationForWeight(20));
                     });

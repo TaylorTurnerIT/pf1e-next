@@ -761,7 +761,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     event.preventDefault();
 
     let add = parseInt(target.dataset.quantity) || 0;
-    if (add == 0) throw new Error("Missing quantity for item quantity adjust!");
+    if (add === 0) throw new Error("Missing quantity for item quantity adjust!");
 
     if (event.shiftKey) add *= 5;
     if (event.ctrlKey) add *= 10;
@@ -863,7 +863,7 @@ export class ItemSheetPF_Container extends ItemSheetPF {
     }
 
     // Don't sort if target has no siblings
-    if (siblings.length == 0) return;
+    if (siblings.length === 0) return;
 
     // Perform the sort
     const sortUpdates = foundry.utils.SortingHelpers.performIntegerSort(source, { target, siblings });

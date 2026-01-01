@@ -97,13 +97,19 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
     const pDestruction = destruction
       ? CONFIG.ux.TextEditor.enrichHTML(destruction, enrichHTMLOptions)
       : Promise.resolve();
-    pDestruction.then((html) => (context.destructionHTML = html || noDesc));
+    pDestruction.then((html) => {
+      context.destructionHTML = html || noDesc;
+    });
     const effect = context.system.details?.effect;
     const pEffect = effect ? CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => (context.effectHTML = html || noDesc));
+    pEffect.then((html) => {
+      context.effectHTML = html || noDesc;
+    });
     const notes = context.system.details?.notes;
     const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => (context.notesHTML = html));
+    pNotes.then((html) => {
+      context.notesHTML = html;
+    });
     await Promise.all([pDestruction, pEffect, pNotes]);
 
     // The Actor and its Items

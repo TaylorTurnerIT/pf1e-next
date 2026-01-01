@@ -16,11 +16,11 @@ export function registerWoundThresholdsTests() {
       let actor;
 
       // Restore altered settings
-      after(async function () {
+      after(async () => {
         if (hpCfgOrig) await game.settings.set("pf1", "healthConfig", hpCfgOrig);
       });
 
-      before(async function () {
+      before(async () => {
         // Backup & Adjust settings
         const h = game.settings.get("pf1", "healthConfig");
         hpCfgOrig = h.toObject();
@@ -71,7 +71,7 @@ export function registerWoundThresholdsTests() {
       });
 
       // Check that settings were correctly changed
-      it("Rule configuration", function () {
+      it("Rule configuration", () => {
         const h = game.settings.get("pf1", "healthConfig");
 
         expect(h.pc.rules.useWoundsAndVigor, "Wounds & Vigor is disabled").to.be.false;
@@ -79,7 +79,7 @@ export function registerWoundThresholdsTests() {
       });
 
       // Make sure actor is correctly initialized
-      it("Actor initialization", function () {
+      it("Actor initialization", () => {
         expect(actor.itemTypes.class.length, "One class").to.equal(1);
         expect(actor.system.attributes.hd.total, "HD of 5").to.equal(5);
         expect(actor.system.abilities.int.total, "Int total of 16").to.equal(16);
@@ -90,8 +90,8 @@ export function registerWoundThresholdsTests() {
       });
 
       // Things affected by WT
-      describe("Actor baseline confirmation", function () {
-        it("Attack modifier of +2", async function () {
+      describe("Actor baseline confirmation", () => {
+        it("Attack modifier of +2", async () => {
           const usage = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
           console.log(usage);
           const roll = usage.shared.attacks[0].chatAttack.attack;
@@ -99,85 +99,85 @@ export function registerWoundThresholdsTests() {
           expect(mod).to.equal(2);
         });
         // +2 dex
-        it("Init bonus of +2", function () {
+        it("Init bonus of +2", () => {
           expect(actor.system.attributes.init.total).to.equal(2);
         });
         // +2 dex
-        it("AC of 12", function () {
+        it("AC of 12", () => {
           expect(actor.system.attributes.ac.normal.total).to.equal(12);
         });
         // 2 bab + 2 dex
-        it("CMD of 14", function () {
+        it("CMD of 14", () => {
           expect(actor.system.attributes.cmd.total).to.equal(14);
         });
         // 5 ranks, 3 cs, 3 int
-        it("Spellcraft modifier of +11", function () {
+        it("Spellcraft modifier of +11", () => {
           expect(actor.getSkillInfo("spl").mod).to.equal(11);
         });
-        it("Int check mod is +0", function () {
+        it("Int check mod is +0", () => {
           expect(actor.system.abilities.int.checkMod).to.equal(0);
         });
-        it("Will save of +4", function () {
+        it("Will save of +4", () => {
           expect(actor.system.attributes.savingThrows.will.total).to.equal(4);
         });
-        it("Fortitude save of +1", function () {
+        it("Fortitude save of +1", () => {
           expect(actor.system.attributes.savingThrows.fort.total).to.equal(1);
         });
         // Base +1 + 2 dex
-        it("Reflex save of +3", function () {
+        it("Reflex save of +3", () => {
           expect(actor.system.attributes.savingThrows.ref.total).to.equal(3);
         });
-        it("Caster Level of 5", function () {
+        it("Caster Level of 5", () => {
           expect(actor.system.spells.primary.cl.total).to.equal(5);
         });
       });
 
-      describe("Critical Condition", function () {
-        before(function () {
+      describe("Critical Condition", () => {
+        before(() => {
           // Set health to 1
           actor.updateSource({ "system.attributes.hp.offset": -actor.system.attributes.hp.max + 1 });
           actor.reset();
         });
 
         // Data that must be true for the following tests to be meaningful
-        it("Actor setup", function () {
+        it("Actor setup", () => {
           expect(actor.system.attributes.hp.value, "Health at 1").to.equal(1);
           expect(actor.system.attributes.hp.max, "<25% health").to.be.greaterThan(actor.system.attributes.hp.value * 4);
         });
 
-        describe("Afflictions", function () {
-          it("Attack modifier of +2 down to -1", async function () {
+        describe("Afflictions", () => {
+          it("Attack modifier of +2 down to -1", async () => {
             const usage = await actor.rollAttack({ ability: "str", chatMessage: false, skipDialog: true });
             const roll = usage.shared.attacks[0].chatAttack.attack;
             const mod = roll.total - roll.d20.total; // get modifier
             expect(mod).to.equal(2 + critMod);
           });
-          it("Init bonus of +2 down to -1", function () {
+          it("Init bonus of +2 down to -1", () => {
             expect(actor.system.attributes.init.total).to.equal(2 + critMod);
           });
-          it("AC of 12 down to 9", function () {
+          it("AC of 12 down to 9", () => {
             expect(actor.system.attributes.ac.normal.total).to.equal(12 + critMod);
           });
-          it("CMD of 14 down to 11", function () {
+          it("CMD of 14 down to 11", () => {
             expect(actor.system.attributes.cmd.total).to.equal(14 + critMod);
           });
-          it("Spellcraft modifier of +11 down to +8", function () {
+          it("Spellcraft modifier of +11 down to +8", () => {
             expect(actor.getSkillInfo("spl").mod).to.equal(11 + critMod);
           });
-          it("Int check mod of +0 down to -3", function () {
+          it("Int check mod of +0 down to -3", () => {
             expect(actor.system.abilities.int.checkMod).to.equal(0 + critMod);
           });
-          it("Will save of +4 down to +1", function () {
+          it("Will save of +4 down to +1", () => {
             expect(actor.system.attributes.savingThrows.will.total).to.equal(4 + critMod);
           });
-          it("Fortitude save of +1 down to -2", function () {
+          it("Fortitude save of +1 down to -2", () => {
             expect(actor.system.attributes.savingThrows.fort.total).to.equal(1 + critMod);
           });
           // Base +1 + 2 dex
-          it("Reflex save of +3 down to +0", function () {
+          it("Reflex save of +3 down to +0", () => {
             expect(actor.system.attributes.savingThrows.ref.total).to.equal(3 + critMod);
           });
-          it("Caster Level of 5 down to 2", function () {
+          it("Caster Level of 5 down to 2", () => {
             expect(actor.system.spells.primary.cl.total).to.equal(5 + critMod);
           });
         });

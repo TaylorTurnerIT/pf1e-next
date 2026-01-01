@@ -206,7 +206,7 @@ export class CharacterModel extends BaseCharacterModel {
     if (aprof.total.has(item.baseArmorProficiency)) return true;
 
     // Base types with custom proficiencies
-    if (aprof.custom.size == 0) return false;
+    if (aprof.custom.size === 0) return false;
 
     /** @type {string[]} */
     const baseTypes = item.system.baseTypes ?? [];
@@ -234,7 +234,7 @@ export class CharacterModel extends BaseCharacterModel {
     if (wprof.standard.has(category)) return true;
 
     // Match base types
-    if (wprof.custom.size == 0) return false;
+    if (wprof.custom.size === 0) return false;
     const baseTypes = item.system.baseTypes ?? [];
     return baseTypes.some((type) => wprof.custom.has(type));
   }

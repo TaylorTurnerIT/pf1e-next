@@ -114,7 +114,7 @@ export const registerAttackIterativesTests = () => {
         game.settings.set("pf1", "unchainedActionEconomy", unchainedWasEnabled);
       });
 
-      describe("flurry (chained)", function () {
+      describe("flurry (chained)", () => {
         before(() => {
           cls.updateSource({ system: { level: 1, bab: "med" } });
 
@@ -148,7 +148,7 @@ export const registerAttackIterativesTests = () => {
         }
       });
 
-      describe("flurry (unchained)", function () {
+      describe("flurry (unchained)", () => {
         before(() => {
           cls.updateSource({ system: { level: 1, bab: "high" } });
 

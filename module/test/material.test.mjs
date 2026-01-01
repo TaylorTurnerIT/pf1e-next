@@ -22,9 +22,9 @@ export function registerMaterialTests() {
         blightQuartz: pf1.registry.materials.get("blightQuartz"),
       });
 
-      describe("Weapons", function () {
+      describe("Weapons", () => {
         // Steel weapon
-        describe("Longsword", function () {
+        describe("Longsword", () => {
           let item;
           before(async () => {
             item = await getWeapon("Longsword");
@@ -61,7 +61,7 @@ export function registerMaterialTests() {
         });
 
         // Wooden weapon
-        describe("Club", function () {
+        describe("Club", () => {
           let item;
           before(async () => {
             item = await getWeapon("Club");
@@ -98,9 +98,9 @@ export function registerMaterialTests() {
         });
       });
 
-      describe("Armor", function () {
+      describe("Armor", () => {
         // Cloth armor
-        describe("Padded Armor", function () {
+        describe("Padded Armor", () => {
           let item;
           before(async () => {
             item = await getArmor("Padded Armor");
@@ -142,7 +142,7 @@ export function registerMaterialTests() {
         });
 
         // Wooden armor
-        describe("Wooden Armor", function () {
+        describe("Wooden Armor", () => {
           let item;
           before(async () => {
             item = await getArmor("Wooden Armor");
@@ -184,7 +184,7 @@ export function registerMaterialTests() {
         });
 
         // Leather armor
-        describe("Leather Armor", function () {
+        describe("Leather Armor", () => {
           let item;
           before(async () => {
             item = await getArmor("Leather Armor");
@@ -226,7 +226,7 @@ export function registerMaterialTests() {
         });
 
         // Steel armor
-        describe("Full Plate", function () {
+        describe("Full Plate", () => {
           let item;
           before(async () => {
             item = await getArmor("Full Plate");
@@ -263,7 +263,7 @@ export function registerMaterialTests() {
         });
 
         // Stone armor
-        describe("Stoneplate", function () {
+        describe("Stoneplate", () => {
           let item;
           before(async () => {
             item = await getArmor("Stoneplate");
@@ -301,8 +301,8 @@ export function registerMaterialTests() {
         });
       });
 
-      describe("Shield", function () {
-        describe("Light Wooden Shield", function () {
+      describe("Shield", () => {
+        describe("Light Wooden Shield", () => {
           let item;
           before(async () => {
             item = await getArmor("Light Wooden Shield");
@@ -335,7 +335,7 @@ export function registerMaterialTests() {
           });
         });
 
-        describe("Buckler", function () {
+        describe("Buckler", () => {
           let item;
           before(async () => {
             item = await getArmor("Buckler");

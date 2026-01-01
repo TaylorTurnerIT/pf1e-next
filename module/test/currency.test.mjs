@@ -17,7 +17,7 @@ const splits = [
 // Pretty print simple object
 const objStr = (obj) => {
   const parts = Object.entries(obj)
-    .filter(([_, value]) => value != 0)
+    .filter(([_, value]) => value !== 0)
     .map(([key, value]) => `${key}: ${value}`);
 
   return "{ " + parts.join(", ") + " }";
@@ -32,25 +32,25 @@ export function registerCurrencyTests() {
     (context) => {
       const { describe, it, expect, before, after } = context;
 
-      describe("merge", function () {
+      describe("merge", () => {
         for (const [input, type, output] of mergings) {
-          it(`${objStr(input)} = ${output}`, function () {
+          it(`${objStr(input)} = ${output}`, () => {
             expect(pf1.utils.currency.merge(input, type)).to.equal(output);
           });
         }
       });
 
-      describe("convert", function () {
+      describe("convert", () => {
         for (const [input, type, output] of conversions) {
-          it(`${input} = ${objStr(output)}`, function () {
+          it(`${input} = ${objStr(output)}`, () => {
             expect(pf1.utils.currency.convert(input, type, { pad: false })).to.deep.equal(output);
           });
         }
       });
 
-      describe("split", function () {
+      describe("split", () => {
         for (const [input, output] of splits) {
-          it(`${input} = ${objStr(output)}`, function () {
+          it(`${input} = ${objStr(output)}`, () => {
             expect(pf1.utils.currency.split(input, { pad: false })).to.deep.equal(output);
           });
         }
@@ -64,7 +64,7 @@ export function registerCurrencyTests() {
         system: { currency: { ...currency } },
       });
 
-      describe("actor", function () {
+      describe("actor", () => {
         it("base rates", () => {
           const baseCp = actor.getTotalCurrency();
           expect(baseCp).to.equal(10_770);

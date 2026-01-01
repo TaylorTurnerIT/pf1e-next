@@ -227,7 +227,7 @@ export class ExperienceDistributor extends DragDropApplicationMixin(
     const value = splitEvenly ? split : total;
     const characters = this.characters.filter((o) => o.selected);
 
-    if (characters.length == 0) {
+    if (characters.length === 0) {
       return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
     }
 

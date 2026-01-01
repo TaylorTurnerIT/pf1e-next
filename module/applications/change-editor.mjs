@@ -111,7 +111,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     const editable = this.isEditable;
 
-    const defaultPriority = change.priority == 0,
+    const defaultPriority = change.priority === 0,
       earlyPriority = change.priority > 0,
       latePriority = change.priority < 0;
 

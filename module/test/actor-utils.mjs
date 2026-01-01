@@ -67,17 +67,17 @@ export const addCompendiumItemToActor = async (actor, packName, itemName, extraD
 export const unitTest_renderActorSheet = (shared, context, options = {}) => {
   const { describe, before, it, expect } = context;
 
-  describe(options.altName ?? "render sheet", function () {
+  describe(options.altName ?? "render sheet", () => {
     let sheet;
     before(() => {
       sheet = shared.actor.sheet;
     });
 
-    it("sheet should be an ActorSheet", function () {
+    it("sheet should be an ActorSheet", () => {
       expect(sheet instanceof foundry.appv1.sheets.ActorSheet).to.be.true;
     });
 
-    it("sheet should render", async function () {
+    it("sheet should render", async () => {
       await sheet._render(true);
       await sheet.close({ force: true });
     });

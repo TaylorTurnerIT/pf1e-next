@@ -571,7 +571,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
           entry,
           pack: "world",
         });
-        continue;
       }
     }
   }
@@ -731,7 +730,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     super._syncPartState(partId, newElement, priorElement, state);
 
     // Restore caret position for search input
-    if (state.focus && state.focusRange?.length == 2) {
+    if (state.focus && state.focusRange?.length === 2) {
       const newFocus = newElement.querySelector(state.focus);
       if (newFocus instanceof HTMLInputElement && newFocus.type === "search") {
         const [start, end] = state.focusRange;

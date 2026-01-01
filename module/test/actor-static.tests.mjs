@@ -8,20 +8,20 @@ export const registerActorStaticTests = () => {
     async (context) => {
       const { describe, it, expect } = context;
 
-      describe("getReach()", function () {
-        it("medium & tall has 5 ft melee", function () {
+      describe("getReach()", () => {
+        it("medium & tall has 5 ft melee", () => {
           expect(actorCls.getReach(4).melee).to.equal(5);
         });
-        it("fine & tall has 0 ft reach", function () {
+        it("fine & tall has 0 ft reach", () => {
           expect(actorCls.getReach(0).reach).to.equal(0);
         });
-        it("small & tall has 10 ft reach", function () {
+        it("small & tall has 10 ft reach", () => {
           expect(actorCls.getReach("sm", "tall").reach).to.equal(10);
         });
-        it("huge & tall has 10 ft melee", function () {
+        it("huge & tall has 10 ft melee", () => {
           expect(actorCls.getReach("huge", "long").melee).to.equal(10);
         });
-        it("colossal & tall has 60 ft reach", function () {
+        it("colossal & tall has 60 ft reach", () => {
           expect(actorCls.getReach("col", "tall").reach).to.equal(60);
         });
       });

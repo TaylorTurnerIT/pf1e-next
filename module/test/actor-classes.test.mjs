@@ -27,11 +27,11 @@ export const registerActorItemClassTests = () => {
       // ---------------------------------- //
       // Class                              //
       // ---------------------------------- //
-      describe("add classes", function () {
+      describe("add classes", () => {
         // ---------------------------------- //
         // Fighter                            //
         // ---------------------------------- //
-        describe("test Fighter single-class", async function () {
+        describe("test Fighter single-class", async () => {
           const cls = {};
           before(async () => {
             cls.fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter");
@@ -43,31 +43,31 @@ export const registerActorItemClassTests = () => {
             );
           });
 
-          it("add Fighter", function () {
+          it("add Fighter", () => {
             expect(actor.itemTypes.class).to.be.an("array").with.lengthOf(1);
             expect(actor.itemTypes.class.find((o) => o === cls.fighter).name).to.equal("Fighter");
           });
 
-          it("has 1 BAB", function () {
+          it("has 1 BAB", () => {
             expect(actor.system.attributes.bab.total).to.equal(1);
           });
 
-          describe("has appropriate saving throws", function () {
+          describe("has appropriate saving throws", () => {
             /**
              * Fort should be 5, Reflex should be 2 and Will should be 2
              */
-            it("has appropriate Fortitude", function () {
+            it("has appropriate Fortitude", () => {
               expect(actor.system.attributes.savingThrows.fort.total).to.equal(5);
             });
-            it("has appropriate Reflex", function () {
+            it("has appropriate Reflex", () => {
               expect(actor.system.attributes.savingThrows.ref.total).to.equal(2);
             });
-            it("has appropriate Will", function () {
+            it("has appropriate Will", () => {
               expect(actor.system.attributes.savingThrows.will.total).to.equal(2);
             });
           });
 
-          describe("has appropriate hit points", function () {
+          describe("has appropriate hit points", () => {
             const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
             before(async () => {
               // Set HP to automatic calculation
@@ -104,7 +104,7 @@ export const registerActorItemClassTests = () => {
              * Combined with base Con (16),
              * HP should be 13
              */
-            it("should be 13", function () {
+            it("should be 13", () => {
               expect(actor.system.attributes.hp.max).to.equal(13);
             });
           });
@@ -113,7 +113,7 @@ export const registerActorItemClassTests = () => {
         // ---------------------------------- //
         // Wizard/Fighter/Hunter              //
         // ---------------------------------- //
-        describe("add Wizard/Fighter/Hunter multiclass", function () {
+        describe("add Wizard/Fighter/Hunter multiclass", () => {
           const cls = {};
           before(async () => {
             cls.fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", { system: { level: 2 } });
@@ -127,23 +127,23 @@ export const registerActorItemClassTests = () => {
             );
           });
 
-          it("add classes", function () {
+          it("add classes", () => {
             expect(actor.itemTypes.class).to.be.an("array").with.lengthOf(3);
             expect(actor.itemTypes.class.find((o) => o === cls.fighter).name).to.equal("Fighter");
             expect(actor.itemTypes.class.find((o) => o === cls.wizard).name).to.equal("Wizard");
             expect(actor.itemTypes.class.find((o) => o === cls.hunter).name).to.equal("Hunter");
-            it("fighter is level 2", function () {
+            it("fighter is level 2", () => {
               expect(cls.fighter.system.level).to.equal(2);
             });
-            it("wizard is level 5", function () {
+            it("wizard is level 5", () => {
               expect(cls.wizard.system.level).to.equal(5);
             });
-            it("hunter is level 9", function () {
+            it("hunter is level 9", () => {
               expect(cls.hunter.system.level).to.equal(9);
             });
           });
 
-          describe("has appropriate hit points", function () {
+          describe("has appropriate hit points", () => {
             const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
             before(async () => {
               // Set HP to automatic calculation
@@ -180,12 +180,12 @@ export const registerActorItemClassTests = () => {
              * Combined with base Con (16),
              * HP should be 122
              */
-            it("should be 122", function () {
+            it("should be 122", () => {
               expect(actor.system.attributes.hp.max).to.equal(122);
             });
           });
 
-          describe("has appropriate wounds/vigor", function () {
+          describe("has appropriate wounds/vigor", () => {
             const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
             before(async () => {
               // Set wounds/vigor
@@ -211,21 +211,21 @@ export const registerActorItemClassTests = () => {
               await game.settings.set("pf1", "healthConfig", previousHealthConfig);
             });
 
-            describe("wounds", function () {
-              it("should be 32", function () {
+            describe("wounds", () => {
+              it("should be 32", () => {
                 expect(actor.system.attributes.wounds.max).to.equal(32);
               });
             });
 
-            describe("vigor", function () {
-              it.skip("should be 81", function () {
+            describe("vigor", () => {
+              it.skip("should be 81", () => {
                 expect(actor.system.attributes.vigor.max).to.equal(81);
               });
             });
           });
 
-          describe("has appropriate BAB", function () {
-            describe("under regular rules", function () {
+          describe("has appropriate BAB", () => {
+            describe("under regular rules", () => {
               const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
               before(async () => {
                 if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
@@ -235,12 +235,12 @@ export const registerActorItemClassTests = () => {
                 if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
               });
 
-              it("has appropriate BAB", function () {
+              it("has appropriate BAB", () => {
                 expect(actor.system.attributes.bab.total).to.equal(10);
               });
             });
 
-            describe("under Fractional Base Bonuses", function () {
+            describe("under Fractional Base Bonuses", () => {
               const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
               before(async () => {
                 if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
@@ -250,14 +250,14 @@ export const registerActorItemClassTests = () => {
                 if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
               });
 
-              it("has appropriate BAB", function () {
+              it("has appropriate BAB", () => {
                 expect(actor.system.attributes.bab.total).to.equal(11);
               });
             });
           });
 
-          describe("has appropriate saving throws", function () {
-            describe("under regular rules", function () {
+          describe("has appropriate saving throws", () => {
+            describe("under regular rules", () => {
               const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
               before(async () => {
                 if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
@@ -267,18 +267,18 @@ export const registerActorItemClassTests = () => {
                 if (prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
               });
 
-              it("has appropriate Fortitude", function () {
+              it("has appropriate Fortitude", () => {
                 expect(actor.system.attributes.savingThrows.fort.total).to.equal(13);
               });
-              it("has appropriate Reflex", function () {
+              it("has appropriate Reflex", () => {
                 expect(actor.system.attributes.savingThrows.ref.total).to.equal(9);
               });
-              it("has appropriate Will", function () {
+              it("has appropriate Will", () => {
                 expect(actor.system.attributes.savingThrows.will.total).to.equal(9);
               });
             });
 
-            describe("under Fractional Base Bonuses", function () {
+            describe("under Fractional Base Bonuses", () => {
               const prevSetting = game.settings.get("pf1", "useFractionalBaseBonuses");
               before(async () => {
                 if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", true);
@@ -288,13 +288,13 @@ export const registerActorItemClassTests = () => {
                 if (!prevSetting) await game.settings.set("pf1", "useFractionalBaseBonuses", false);
               });
 
-              it("has appropriate Fortitude", function () {
+              it("has appropriate Fortitude", () => {
                 expect(actor.system.attributes.savingThrows.fort.total).to.equal(12);
               });
-              it("has appropriate Reflex", function () {
+              it("has appropriate Reflex", () => {
                 expect(actor.system.attributes.savingThrows.ref.total).to.equal(10);
               });
-              it("has appropriate Will", function () {
+              it("has appropriate Will", () => {
                 expect(actor.system.attributes.savingThrows.will.total).to.equal(10);
               });
             });

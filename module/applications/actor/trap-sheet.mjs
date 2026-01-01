@@ -110,10 +110,14 @@ export class ActorSheetPFTrap extends ActorSheetPF {
 
     const effect = context.system.effect;
     const pEffect = effect ? CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => (context.effectHTML = html || noDesc));
+    pEffect.then((html) => {
+      context.effectHTML = html || noDesc;
+    });
     const notes = context.system.notes;
     const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => (context.notesHTML = html));
+    pNotes.then((html) => {
+      context.notesHTML = html;
+    });
     await Promise.all([pEffect, pNotes]);
 
     // The Actor and its Items

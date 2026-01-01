@@ -39,8 +39,8 @@ export function registerUnitConversionTests() {
 
       const origDistance = game.settings.get("pf1", "distanceUnits");
 
-      describe("distance", function () {
-        describe("imperial", function () {
+      describe("distance", () => {
+        describe("imperial", () => {
           before(async () => {
             console.debug("Set Distance System: imperial");
             await game.settings.set("pf1", "distanceUnits", "imperial");
@@ -52,11 +52,11 @@ export function registerUnitConversionTests() {
             expect(rvType).to.equal("ft");
           });
 
-          describe("convertDistance() – metric to imperial", function () {
+          describe("convertDistance() – metric to imperial", () => {
             for (const [metric, imperial] of conversions) {
               const [mVal, mType] = metric;
               const [iVal, iType] = imperial;
-              it(`${mVal} ${mType} -> ${iVal} ${iType}`, function () {
+              it(`${mVal} ${mType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.convertDistance(mVal, mType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);
@@ -64,10 +64,10 @@ export function registerUnitConversionTests() {
             }
           });
 
-          describe("convertDistance() – imperial to imperial", function () {
+          describe("convertDistance() – imperial to imperial", () => {
             for (const [_, imperial] of conversions) {
               const [iVal, iType] = imperial;
-              it(`${iVal} ${iType} -> ${iVal} ${iType}`, function () {
+              it(`${iVal} ${iType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.convertDistance(iVal, iType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);
@@ -75,16 +75,16 @@ export function registerUnitConversionTests() {
             }
           });
 
-          describe("getStandardDistance()", function () {
+          describe("getStandardDistance()", () => {
             for (const [metric, imperial] of conversions) {
               const [mVal, mType] = metric;
               const [iVal, iType] = imperial;
-              it(`${iVal} ${iType} -> ${iVal} ${iType}`, function () {
+              it(`${iVal} ${iType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.getStandardDistance(iVal, iType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);
               });
-              it(`${mVal} ${mType} -> ${iVal} ${iType}`, function () {
+              it(`${mVal} ${mType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.getStandardDistance(mVal, mType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);
@@ -94,7 +94,7 @@ export function registerUnitConversionTests() {
 
           describe("base distance", () => {
             for (const [inVal, inType, outVal, opVal] of bases) {
-              it(`${inVal} ${inType} -> ${outVal}`, function () {
+              it(`${inVal} ${inType} -> ${outVal}`, () => {
                 // Convert to base ft/m unit
                 const rvVal = pf1.utils.getBaseDistance(inVal, inType);
                 expect(rvVal).to.equal(outVal);
@@ -108,7 +108,7 @@ export function registerUnitConversionTests() {
           });
         });
 
-        describe("metric", function () {
+        describe("metric", () => {
           before(async () => {
             console.debug("Set Distance System: metric");
             await game.settings.set("pf1", "distanceUnits", "metric");
@@ -120,11 +120,11 @@ export function registerUnitConversionTests() {
             expect(rvType).to.equal("m");
           });
 
-          describe("convertDistance() - imperial to metric", function () {
+          describe("convertDistance() - imperial to metric", () => {
             for (const [metric, imperial] of conversions) {
               const [mVal, mType] = metric;
               const [iVal, iType] = imperial;
-              it(`${iVal} ${iType} -> ${mVal} ${mType}`, function () {
+              it(`${iVal} ${iType} -> ${mVal} ${mType}`, () => {
                 const [rvVal, rvType] = pf1.utils.convertDistance(iVal, iType);
                 expect(rvVal).to.equal(mVal);
                 expect(rvType).to.equal(mType);
@@ -132,10 +132,10 @@ export function registerUnitConversionTests() {
             }
           });
 
-          describe("convertDistance() - metric to metric", function () {
+          describe("convertDistance() - metric to metric", () => {
             for (const [metric, _] of conversions) {
               const [mVal, mType] = metric;
-              it(`${mVal} ${mType} -> ${mVal} ${mType}`, function () {
+              it(`${mVal} ${mType} -> ${mVal} ${mType}`, () => {
                 const [rvVal, rvType] = pf1.utils.convertDistance(mVal, mType);
                 expect(rvVal).to.equal(mVal);
                 expect(rvType).to.equal(mType);
@@ -143,16 +143,16 @@ export function registerUnitConversionTests() {
             }
           });
 
-          describe("getStandardDistance()", function () {
+          describe("getStandardDistance()", () => {
             for (const [metric, imperial] of conversions) {
               const [mVal, mType] = metric;
               const [iVal, iType] = imperial;
-              it(`${iVal} ${iType} -> ${iVal} ${iType}`, function () {
+              it(`${iVal} ${iType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.getStandardDistance(iVal, iType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);
               });
-              it(`${mVal} ${mType} -> ${iVal} ${iType}`, function () {
+              it(`${mVal} ${mType} -> ${iVal} ${iType}`, () => {
                 const [rvVal, rvType] = pf1.utils.getStandardDistance(mVal, mType);
                 expect(rvVal).to.equal(iVal);
                 expect(rvType).to.equal(iType);

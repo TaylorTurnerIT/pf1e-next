@@ -778,7 +778,7 @@ export class SpellModel extends ActionItemModel {
     };
     const xsrc = extraSources[type];
     if (xsrc) {
-      const osrc = itemData.system.sources.find((s) => s.id == xsrc.id);
+      const osrc = itemData.system.sources.find((s) => s.id === xsrc.id);
       if (osrc) {
         // Merge pages when same source already exists
         if (osrc.pages) osrc.pages += `, ${xsrc.pages}`;
@@ -789,8 +789,8 @@ export class SpellModel extends ActionItemModel {
     }
 
     // Initialize default action
+    const defaultAction = itemData.system.actions[0]?.toObject() ?? pf1.components.Action.schema.getInitialValue();
     if (itemData.system.actions.length === 0) itemData.system.actions.push(defaultAction);
-    const defaultAction = itemData.system.actions[0] ?? pf1.components.Action.schema.getInitialValue();
 
     // Prepare new action copying over with old data if present
 
