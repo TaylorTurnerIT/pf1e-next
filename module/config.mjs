@@ -980,7 +980,7 @@ export const overlandSpeed = /** @type {const} */ ({
 /**
  * An array of maximum carry capacities, where the index is the ability/strength score.
  */
-// prettier-ignore
+// biome-ignore format: keep this expanded
 export const encumbranceLoads = /** @type {const} */ ([
   0,
   10,
@@ -3731,8 +3731,8 @@ export const sizeDie = /** @type {const} */ ([
 /**
  * Arrays of Character Level XP Requirements by XP track
  */
-// prettier-ignore
 export const CHARACTER_EXP_LEVELS = /** @type {const} */ ({
+  // biome-ignore format: keep this expanded
   slow: [
     0,
     3_000,
@@ -3755,6 +3755,7 @@ export const CHARACTER_EXP_LEVELS = /** @type {const} */ ({
     3_850_000,
     5_350_000,
   ],
+  // biome-ignore format: keep this expanded
   medium: [
     0,
     2_000,
@@ -3777,6 +3778,7 @@ export const CHARACTER_EXP_LEVELS = /** @type {const} */ ({
     2_550_000,
     3_600_000,
   ],
+  // biome-ignore format: keep this expanded
   fast: [
     0,
     1_300,
@@ -3804,7 +3806,7 @@ export const CHARACTER_EXP_LEVELS = /** @type {const} */ ({
 /**
  * An array of Challenge Rating XP Levels
  */
-// prettier-ignore
+// biome-ignore format: keep this expanded
 export const CR_EXP_LEVELS = /** @type {const} */ ([
   200,
   400,

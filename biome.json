@@ -1,0 +1,76 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.10/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!!**/dist"], "ignoreUnknown": true },
+  "formatter": {
+    "enabled": true,
+    "formatWithErrors": false,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 120,
+    "attributePosition": "auto",
+    "bracketSameLine": false,
+    "bracketSpacing": true,
+    "expand": "auto",
+    "useEditorconfig": true,
+    "includes": [
+      "**/*.mjs",
+      "**/*.d.ts",
+      "**/*.json",
+      "!**/*.{hbs,less,css,html,md}",
+      "!foundry",
+      "!dist",
+      "!assets",
+      "!docs/api/",
+      "!public/lang/",
+      "!public/packs/",
+      "!public/icons/",
+      "!public/fonts/",
+      "!public/templates/"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "includes": ["**/*.mjs", "!foundry"],
+    "rules": {
+      "recommended": true,
+      "complexity": {
+        "noThisInStatic": "off",
+        "noUselessEmptyExport": "off",
+        "noStaticOnlyClass": "off"
+      },
+      "correctness": {
+        "useParseIntRadix": "off",
+        "noUnusedFunctionParameters": "off"
+      },
+      "suspicious": {
+        "useIterableCallbackReturn": "warn",
+        "useGetterReturn": "off"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "es5",
+      "semicolons": "always",
+      "arrowParentheses": "always",
+      "bracketSameLine": false,
+      "quoteStyle": "double",
+      "attributePosition": "auto",
+      "bracketSpacing": true
+    }
+  },
+  "html": {
+    "formatter": {
+      "indentScriptAndStyle": false,
+      "selfCloseVoidElements": "never"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": { "source": { "organizeImports": "on" } }
+  }
+}

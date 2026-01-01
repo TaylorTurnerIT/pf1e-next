@@ -1,5 +1,12 @@
 node_modules/
 
+## Files handled by Biome
+*.mjs
+*.d.ts
+*.json
+module/
+changelogs/
+
 # Potential foundry files
 foundry/
 

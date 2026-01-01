@@ -1,6 +1,6 @@
 import globals from "globals";
-import eslintJs from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
+import eslint from "@eslint/js";
+import biome from "eslint-config-biome";
 import jsdoc from "eslint-plugin-jsdoc";
 import unicorn from "eslint-plugin-unicorn";
 
@@ -27,8 +27,7 @@ export default [
       "less/",
     ],
   },
-  eslintJs.configs.recommended,
-  eslintConfigPrettier,
+  eslint.configs.recommended,
   {
     files: ["vite.config.mjs", "tools/**/*.mjs", "getChangelog.js"],
     languageOptions: {
@@ -188,4 +187,5 @@ export default [
       "unicorn/no-static-only-class": "off",
     },
   },
+  biome,
 ];
