@@ -173,7 +173,7 @@ export default [
       "unicorn/numeric-separators-style": "off",
       "unicorn/prefer-ternary": "off", // causes unreadable single-liners
       "unicorn/escape-case": ["error", "lowercase"],
-      "unicorn/no-nested-ternary": "off", // conflicts with prettier
+      "unicorn/no-nested-ternary": "off", // conflicts with prettier/biome
       "unicorn/no-lonely-if": "off", // kills readability when conditions become messy
       // re-enable once the following are fixed
       // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2734
@@ -183,7 +183,7 @@ export default [
       // Maybe re-enable once the following is fixed
       // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2736
       "unicorn/explicit-length-check": "off",
-      "unicorn/number-literal-case": "off", // conflicts with prettier
+      "unicorn/number-literal-case": "off", // conflicts with prettier/biome
       "unicorn/no-static-only-class": "off",
     },
   },

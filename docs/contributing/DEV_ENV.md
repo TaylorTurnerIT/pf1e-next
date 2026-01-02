@@ -141,14 +141,14 @@ The following extensions can smooth out development experience significantly.
     - "ui\\.notifications\\.\\w+\\(['\"`]({key})['\"`]"
 
   localePaths:
-    - "lang"
+    - 'lang'
 
   monopoly: true
   ```
 
 - Eslint
 - Biome
-- Prettier
+- Dprint Code Formatter
 
 Less useful and alternatives exist to these:
 

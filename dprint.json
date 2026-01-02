@@ -1,0 +1,43 @@
+{
+  "markdown": {},
+  "malva": {
+    "printWidth": 120,
+    "quotes": "preferDouble",
+    "blockSelectorLinebreak": "always",
+    "formatComments": false,
+    "linebreakInPseudoParens": true,
+    "preferSingleLine": true
+  },
+  "markup": {
+    "printWidth": 120,
+    "quotes": "double",
+    "formatComments": true,
+    "html.void.selfClosing": false,
+    "preferAttrsSingleLine": true
+  },
+  "yaml": {
+    "printWidth": 120,
+    "quotes": "preferSingle",
+    "proseWrap": "always"
+  },
+  "excludes": [
+    "**/*-lock.json",
+    "**/.gitlab-ci.yml",
+    "**/node_modules",
+    "**/dist",
+    "**/foundry",
+    "**/docs/api",
+    "**/assets",
+    "**/*.json",
+    "**/*.html",
+    "**/*.hbs",
+    "**/*.css",
+    "**/*.svg"
+  ],
+  "plugins": [
+    "https://plugins.dprint.dev/markdown-0.20.0.wasm",
+    "https://plugins.dprint.dev/g-plane/malva-v0.15.1.wasm",
+    "https://plugins.dprint.dev/g-plane/markup_fmt-v0.25.3.wasm",
+    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm"
+  ]
+}

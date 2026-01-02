@@ -1,11 +1,12 @@
 import fs from "node:fs/promises";
 import yargs from "yargs";
 import git from "simple-git";
-import prettier from "prettier";
+import dprint from "@dprint/formatter";
 
 import { releaseLog } from "./changelog.mjs";
 
 import MANIFEST from "../public/system.json" with { type: "json" };
+import dprintConfig from "../dprint.json" with { type: "json" };
 
 const SYSTEM_MANIFEST = "public/system.json";
 
@@ -56,10 +57,11 @@ async function inc(importance) {
 
     const manifest = structuredClone(MANIFEST);
     manifest.version = newVersion;
-    const prettierConfig = await prettier.resolveConfig(".");
-    const formattedManifest = await prettier.format(JSON.stringify(manifest, undefined, 2), {
-      ...prettierConfig,
-      parser: "json",
+
+    const dprintFormatter = dprint.createContext(dprintConfig.json);
+    const formattedManifest = dprintFormatter.formatText({
+      filePath: "system.json",
+      fileText: JSON.stringify(manifest, undefined, 2),
     });
     await fs.writeFile(SYSTEM_MANIFEST, formattedManifest);
   } else {
