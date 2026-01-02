@@ -42,9 +42,9 @@
     "yargs": "^18.0.0"
   },
   "lint-staged": {
-    "*.{mjs,js}": ["eslint --quiet --fix", "biome format --no-errors-on-unmatched --write"],
-    "*.d.ts": "prettier --write --cache",
-    "*.json": "biome format --no-errors-on-unmatched --write",
+    "*.{mjs,js}": ["eslint --quiet --fix", "biome check --no-errors-on-unmatched --write"],
+    "*.d.ts": "biome check --no-errors-on-unmatched --write",
+    "*.json": "biome check --no-errors-on-unmatched --write",
     "*.yaml": "prettier --write --cache",
     "*.less": "prettier --write --cache",
     "*.md": "prettier --write --cache"
@@ -65,8 +65,8 @@
     "lint": "eslint --quiet && biome lint --diagnostic-level=error",
     "lint:fix": "eslint --quiet --fix && biome lint --fix --diagnostic-level=error",
     "lint:ci": "eslint --quiet && biome lint --diagnostic-level=error",
-    "format": "prettier --write --cache . && biome format --write --diagnostic-level=error",
-    "format:check": "prettier --cache --check . && biome format --diagnostic-level=error",
+    "format": "prettier --write --cache . && biome check --write --diagnostic-level=error",
+    "format:check": "prettier --cache --check . && biome check --diagnostic-level=error",
     "link": "node ./tools/link.mjs",
     "docs": "typedoc",
     "patch": "node ./tools/release.mjs patch",
