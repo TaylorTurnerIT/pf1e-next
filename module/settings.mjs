@@ -756,6 +756,16 @@ export function registerSystemSettings() {
     },
   });
 
+  /**
+   * Compendiums hidden from Compendium Browser
+   */
+  game.settings.register("pf1", "hiddenCompendiums", {
+    config: false,
+    type: new foundry.data.fields.SetField(new foundry.data.fields.StringField({ blank: false })),
+    scope: "world",
+    default: [],
+  });
+
   // Define setting cache
   Object.defineProperty(pf1, "settings", {
     value: {

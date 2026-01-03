@@ -455,8 +455,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @returns {boolean} Whether the compendium should be included
    */
   isPackIncluded(pack) {
+    const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+
     // Only include enabled packs with the right document type made for PF1
-    if (pack.config.pf1?.disabled) return false;
+    if (hiddenPacks.has(pack.collection)) return false;
     if (pack.documentName !== this.constructor.documentName) return false;
     if (pack.metadata.system !== game.system.id) return false;
 

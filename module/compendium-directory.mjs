@@ -58,24 +58,31 @@ function toggleCompendiumVisibility(html, entries) {
       name: game.i18n.localize("PF1.CompendiumBrowser.HidePack"),
       icon: '<i class="fa-solid fa-low-vision"></i>',
       condition: (li) => {
-        const pack = game.packs.get(li.dataset.pack);
-        return pack.config.pf1?.disabled !== true;
+        const { pack: packId } = li.dataset;
+        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        return !hidden.has(packId);
       },
       callback: (li) => {
-        const pack = game.packs.get(li.dataset.pack);
-        pack.configure({ pf1: { disabled: true } });
+        const { pack: packId } = li.dataset;
+        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        hidden.add(packId);
+        game.settings.set("pf1", "hiddenCompendiums", [...hidden]);
       },
     },
     {
       name: game.i18n.localize("PF1.CompendiumBrowser.ShowPack"),
       icon: '<i class="fa-solid fa-eye"></i>',
       condition: (li) => {
-        const pack = game.packs.get(li.dataset.pack);
-        return pack.config.pf1?.disabled === true;
+        const { pack: packId } = li.dataset;
+        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        return hidden.has(packId);
       },
       callback: (li) => {
         const pack = game.packs.get(li.dataset.pack);
-        pack.configure({ pf1: { disabled: false } });
+        const { pack: packId } = li.dataset;
+        const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
+        hidden.delete(packId);
+        game.settings.set("pf1", "hiddenCompendiums", [...hidden]);
       },
     }
   );
@@ -86,10 +93,11 @@ function toggleCompendiumVisibility(html, entries) {
  * @param {HTMLElement} html
  */
 function displayCompendiumVisibility(app, html) {
+  const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+
   for (const li of html.querySelectorAll("li[data-pack]")) {
-    const pack = game.packs.get(li.dataset.pack);
-    const hidden = pack.config.pf1?.disabled === true;
-    if (!hidden) continue;
+    const { pack: packId } = li.dataset;
+    if (!hiddenPacks.has(packId)) continue;
 
     const el = li.querySelector(".status-icons");
     const hiddenIcon = document.createElement("i");

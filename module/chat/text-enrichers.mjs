@@ -37,12 +37,14 @@ export async function findItem(name, { type } = {}) {
     system: 4_000,
   };
 
+  const hiddenPacks = game.settings.get("pf1", "hiddenCompendiums");
+
   // Sort packs by above criteria
   const packs = [...game.packs]
     .map((p) => ({
       pack: p,
       visible: p.visible ?? true,
-      disabled: p.config.pf1?.disabled ?? false,
+      disabled: hiddenPacks.has(p.collection),
       sort: packTypePriority[p.metadata.packageType],
     }))
     .filter((p) => !p.disabled && p.visible && p.pack.metadata.type === "Item")
