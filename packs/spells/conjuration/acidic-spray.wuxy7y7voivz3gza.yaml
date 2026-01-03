@@ -40,7 +40,7 @@ system:
           type: nonaction
       damage:
         parts:
-          - formula: (min(7, floor(@cl / 2))d6
+          - formula: (min(7, floor(@cl / 2)))d6
             types:
               - acid
       duration:
