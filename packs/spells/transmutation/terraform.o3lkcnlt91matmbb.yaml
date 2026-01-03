@@ -17,6 +17,10 @@ system:
         units: spec
         value: 1 day/level (see text)
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '100'
         type: circle
       name: Use

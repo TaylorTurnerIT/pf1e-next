@@ -15,6 +15,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: spread
         size: '5'
         type: circle
       name: Tier I Radius
@@ -34,6 +35,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: spread
         size: '10'
         type: circle
       name: Tier II Radius
@@ -53,6 +55,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: spread
         size: '15'
         type: circle
       name: Tier III Radius
@@ -72,6 +75,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Tier IV Radius

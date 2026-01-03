@@ -25,6 +25,7 @@ system:
       duration:
         units: seeText
       measureTemplate:
+        area: burst
         size: '10'
         type: circle
       name: Throw
@@ -44,8 +45,8 @@ system:
       <p>This yellow ball of volatile resin has a hemp wick. Lighting the fuse
       is a move action; 1d3–1 rounds later (a result of 0 rounds takes place at
       the end of your turn), the shriek bomb explodes, dealing 2d6 points of
-      sonic damage to creatures in a 10-footradius burst (Fortitude DC 15 half).
-      A shriek bomb can be thrown as a splash weapon with a range of 10
+      sonic damage to creatures in a 10-foot radius burst (Fortitude DC 15
+      half). A shriek bomb can be thrown as a splash weapon with a range of 10
       feet.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (20
       magnesium + 30 myrrh + 5 saltpeter)/congelation; <br
       /><strong>Craft</strong> DC 20; <strong>Time</strong> 10 minutes;

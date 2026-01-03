@@ -19,6 +19,10 @@ system:
         units: spec
         value: instantaneous; see text
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '15'
         type: cone
       name: Use

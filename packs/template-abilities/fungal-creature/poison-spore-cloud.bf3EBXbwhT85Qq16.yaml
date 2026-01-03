@@ -19,6 +19,7 @@ system:
         units: round
         value: '10'
       measureTemplate:
+        area: spread
         size: '15'
         type: circle
       name: Use

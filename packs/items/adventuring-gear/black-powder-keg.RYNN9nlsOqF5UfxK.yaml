@@ -19,6 +19,7 @@ system:
             types:
               - fire
       measureTemplate:
+        area: burst
         size: '20'
         type: circle
       name: Explosion

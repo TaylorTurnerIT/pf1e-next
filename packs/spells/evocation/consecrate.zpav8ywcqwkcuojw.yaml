@@ -18,6 +18,9 @@ system:
         units: hour
         value: 2 * @cl
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
         size: '20'
         type: circle
       name: Use

@@ -54,28 +54,14 @@ system:
         unchained:
           type: nonaction
       area: 10 feet
-      description: >-
-        <p>These vapors automatically kill any living creature with 3 or fewer
-        HD (no save).</p><p>A living creature with 4 to 6 HD is slain unless it
-        succeeds on a Fortitude save (in which case it takes 1d4 points of
-        Constitution damage on your turn each round while in the cloud).</p><p>A
-        living creature with more than 6 HD takes 1d4 points of Constitution
-        damage on your turn each round while in the cloud (a successful
-        Fortitude save halves this damage). Holding one's breath doesn't help,
-        but creatures immune to poison are unaffected by the spell.</p><p>Unlike
-        a <em>fog cloud</em>, the <em>cloudkill</em> moves away from you at 10
-        feet per round, rolling along the surface of the ground.</p><p>Figure
-        out the cloud's new spread each round based on its new point of origin,
-        which is 10 feet farther away from the point of origin where you cast
-        the spell.</p><p>Because the vapors are heavier than air, they sink to
-        the lowest level of the land, even pouring down den or sinkhole
-        openings. It cannot penetrate liquids, nor can it be cast
-        underwater.</p>
+      description: <p>@Embed[Compendium.pf1.spells.Item.im8z5kfg8ohowie9 inline=true]</p>
       duration:
         units: round
         value: '@class.level'
       measureTemplate:
         color: '#b0b0b0'
+        origin:
+          center: true
         size: '10'
         type: circle
       name: Cloudkill

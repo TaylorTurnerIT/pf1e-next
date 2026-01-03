@@ -21,6 +21,7 @@ system:
           [[1d4+1]] rounds, or [[1d4+1]] rounds after creatures leave the smoke
           cloud; see text
       measureTemplate:
+        area: burst
         size: '120'
         type: circle
       name: Fireworks

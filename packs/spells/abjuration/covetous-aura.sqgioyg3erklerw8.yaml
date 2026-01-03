@@ -18,6 +18,10 @@ system:
         units: spec
         value: 1 round/level or until discharged
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '25'
         type: circle
       name: Use

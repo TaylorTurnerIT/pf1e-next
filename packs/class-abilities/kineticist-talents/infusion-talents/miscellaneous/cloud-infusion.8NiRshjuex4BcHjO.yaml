@@ -13,6 +13,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Use

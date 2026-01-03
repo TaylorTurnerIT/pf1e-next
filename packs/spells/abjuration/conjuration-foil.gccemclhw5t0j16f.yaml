@@ -18,6 +18,7 @@ system:
         units: round
         value: '1'
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Use

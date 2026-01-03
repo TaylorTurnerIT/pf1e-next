@@ -17,6 +17,10 @@ system:
         units: round
         value: '1'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '10'
         type: circle
       name: Use

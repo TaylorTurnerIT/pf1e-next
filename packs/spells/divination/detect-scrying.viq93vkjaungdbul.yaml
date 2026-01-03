@@ -18,6 +18,10 @@ system:
         units: hour
         value: '24'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '40'
         type: circle
       name: Use

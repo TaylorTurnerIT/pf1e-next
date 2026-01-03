@@ -20,6 +20,7 @@ system:
         units: spec
         value: concentration, up to 1 round/level
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Use

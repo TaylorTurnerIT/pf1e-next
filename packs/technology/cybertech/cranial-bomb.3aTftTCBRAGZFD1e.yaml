@@ -38,6 +38,7 @@ system:
             types:
               - bludgeoning
       measureTemplate:
+        area: burst
         size: '5'
         type: circle
       name: Detonate (outside of body)

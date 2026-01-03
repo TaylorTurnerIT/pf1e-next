@@ -18,6 +18,7 @@ system:
         units: hour
         value: '@cl'
       measureTemplate:
+        area: spread
         size: '40'
         type: circle
       name: Use

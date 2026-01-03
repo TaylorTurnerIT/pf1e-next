@@ -24,6 +24,7 @@ system:
         units: spec
         value: instantaneous plus 1 round (see text)
       measureTemplate:
+        area: spread
         size: '5'
         type: circle
       name: Use

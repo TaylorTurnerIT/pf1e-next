@@ -32,6 +32,9 @@ system:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
       measureTemplate:
+        area: burst
+        origin:
+          center: true
         size: '15'
         type: cone
       name: Throw

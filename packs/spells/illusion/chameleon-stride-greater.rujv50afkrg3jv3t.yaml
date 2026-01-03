@@ -18,6 +18,10 @@ system:
         units: spec
         value: 1 minute/level (see text)
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '10'
         type: circle
       name: Use

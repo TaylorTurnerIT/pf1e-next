@@ -18,6 +18,10 @@ system:
         units: hour
         value: '@cl'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '5'
         type: circle
       name: Use

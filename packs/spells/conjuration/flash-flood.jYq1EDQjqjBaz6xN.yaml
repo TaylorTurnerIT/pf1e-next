@@ -24,6 +24,10 @@ system:
         units: spec
         value: instantaneous and 1 round per level; see text
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '60'
         type: cone
       name: Use

@@ -15,6 +15,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: burst
         size: '5'
         type: circle
       name: Initial Use
@@ -31,6 +32,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: burst
         size: '10'
         type: circle
       name: 2nd Turn
@@ -47,6 +49,7 @@ system:
         unchained:
           type: nonaction
       measureTemplate:
+        area: burst
         size: '15'
         type: circle
       name: 3rd Turn

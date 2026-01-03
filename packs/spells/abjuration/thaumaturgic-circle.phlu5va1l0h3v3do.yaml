@@ -19,6 +19,9 @@ system:
         units: minute
         value: 10 * @cl
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
         size: '10'
         type: circle
       name: Use

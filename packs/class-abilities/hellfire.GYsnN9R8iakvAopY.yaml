@@ -21,6 +21,9 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
         size: '10'
         type: circle
       name: Use

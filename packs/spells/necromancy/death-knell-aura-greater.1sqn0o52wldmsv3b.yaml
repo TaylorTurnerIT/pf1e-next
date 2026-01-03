@@ -20,6 +20,10 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '20'
         type: circle
       name: Use

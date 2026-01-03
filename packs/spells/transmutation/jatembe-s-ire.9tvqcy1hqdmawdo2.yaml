@@ -19,6 +19,7 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
+        area: spread
         size: '120'
         type: circle
       name: Use

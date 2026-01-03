@@ -19,6 +19,10 @@ system:
         units: round
         value: 1 round/level
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '15'
         type: cone
       name: Use

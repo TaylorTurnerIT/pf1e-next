@@ -24,6 +24,7 @@ system:
         units: spec
         value: 5 rounds or less; see text
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Use

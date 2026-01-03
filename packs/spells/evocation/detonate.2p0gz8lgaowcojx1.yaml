@@ -22,6 +22,7 @@ system:
         units: spec
         value: 1 round, then instantaneous
       measureTemplate:
+        area: spread
         size: '30'
         type: circle
       name: Use

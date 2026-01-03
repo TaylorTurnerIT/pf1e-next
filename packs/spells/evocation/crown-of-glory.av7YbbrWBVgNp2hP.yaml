@@ -19,6 +19,10 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '120'
         type: circle
       name: Use

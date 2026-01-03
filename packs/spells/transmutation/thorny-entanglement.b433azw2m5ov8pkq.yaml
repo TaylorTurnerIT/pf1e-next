@@ -20,6 +20,7 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
+        area: spread
         size: '40'
         type: circle
       name: Use

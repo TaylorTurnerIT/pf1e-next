@@ -53,12 +53,15 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      description: <p>@Embed[Compendium.pf1.spells.Item.g33euis7yi9pwddy inline=true]</p>
       duration:
         units: round
         value: '@class.level'
       img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
       measureTemplate:
         color: '#b0b0b0'
+        origin:
+          center: true
         size: '10'
         type: circle
       name: Fog Cloud

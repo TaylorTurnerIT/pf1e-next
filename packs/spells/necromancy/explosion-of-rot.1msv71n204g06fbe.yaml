@@ -23,6 +23,7 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: burst
         size: '10'
         type: circle
       name: Use

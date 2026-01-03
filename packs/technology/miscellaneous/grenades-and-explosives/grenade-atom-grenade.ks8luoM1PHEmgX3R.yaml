@@ -48,6 +48,7 @@ system:
         units: hour
         value: '24'
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Explosion

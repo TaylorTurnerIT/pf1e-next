@@ -20,6 +20,10 @@ system:
         units: spec
         value: concentration + 1 round/level
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '90'
         type: circle
       name: Use

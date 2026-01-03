@@ -23,6 +23,7 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: spread
         size: '10'
         type: circle
       name: Use

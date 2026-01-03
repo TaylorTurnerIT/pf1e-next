@@ -145,6 +145,10 @@ system:
         units: inst
       img: systems/pf1/icons/skills/ice_09.jpg
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '15'
         type: cone
       name: Use Fire Extinguisher

@@ -19,6 +19,7 @@ system:
         units: spec
         value: instantaneous or 1d6 rounds; see text
       measureTemplate:
+        area: burst
         size: '20'
         type: circle
       name: Use

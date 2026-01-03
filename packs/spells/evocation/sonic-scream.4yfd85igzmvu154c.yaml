@@ -19,6 +19,10 @@ system:
         units: spec
         value: 1 round/level or until discharged (see text)
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '15'
         type: cone
       name: Use

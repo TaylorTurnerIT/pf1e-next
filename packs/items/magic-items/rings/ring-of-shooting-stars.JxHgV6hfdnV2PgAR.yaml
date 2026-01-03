@@ -184,6 +184,7 @@ system:
         units: inst
       img: icons/magic/light/projectile-flare-blue.webp
       measureTemplate:
+        area: spread
         size: '5'
         type: circle
       name: Shooting star

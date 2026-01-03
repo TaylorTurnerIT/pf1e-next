@@ -24,6 +24,7 @@ system:
         units: spec
         value: instantaneous and 2 rounds; see text
       measureTemplate:
+        area: burst
         size: '30'
         type: circle
       name: Use

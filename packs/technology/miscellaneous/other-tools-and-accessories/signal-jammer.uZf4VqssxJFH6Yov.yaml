@@ -16,6 +16,7 @@ system:
         units: hour
         value: '1'
       measureTemplate:
+        area: spread
         size: '60'
         type: circle
       name: Use

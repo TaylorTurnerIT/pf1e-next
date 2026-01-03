@@ -14,6 +14,7 @@ system:
           cost: 2
           type: action
       measureTemplate:
+        area: burst
         size: '40'
         type: circle
       name: Awaken
@@ -38,6 +39,7 @@ system:
             types:
               - negative
       measureTemplate:
+        area: burst
         size: '40'
         type: circle
       name: Mercy
@@ -73,6 +75,7 @@ system:
           cost: 2
           type: action
       measureTemplate:
+        area: burst
         size: '20'
         type: circle
       name: Slumber

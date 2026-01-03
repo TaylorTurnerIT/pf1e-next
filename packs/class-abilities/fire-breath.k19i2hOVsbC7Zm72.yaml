@@ -22,6 +22,10 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '15'
         type: cone
       name: Use

@@ -21,6 +21,7 @@ system:
         value: concentration, up to 1 round/level
       img: icons/magic/holy/meditation-chi-focus-blue.webp
       measureTemplate:
+        area: spread
         size: '20'
         type: circle
       name: Use Calm Emotions

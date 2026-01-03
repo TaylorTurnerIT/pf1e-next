@@ -17,6 +17,10 @@ system:
         units: hour
         value: '8'
       measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
         size: '60'
         type: cone
       name: Use

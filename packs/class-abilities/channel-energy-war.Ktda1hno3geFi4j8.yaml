@@ -22,6 +22,10 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: circle
       name: Positive - Heal living
@@ -48,6 +52,10 @@ system:
         units: inst
       img: icons/magic/death/projectile-skull-fire-orange.webp
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: circle
       name: Positive - Harm undead
@@ -78,6 +86,10 @@ system:
         units: inst
       img: icons/magic/death/undead-skeleton-fire-green.webp
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: circle
       name: Negative - Heal undead
@@ -104,6 +116,10 @@ system:
         units: inst
       img: icons/magic/unholy/strike-body-explode-disintegrate.webp
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '30'
         type: circle
       name: Negative - Harm living

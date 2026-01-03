@@ -68,6 +68,8 @@ system:
         value: '@class.level'
       measureTemplate:
         color: '#b0b0b0'
+        origin:
+          center: true
         size: '10'
         type: circle
       name: Contagion

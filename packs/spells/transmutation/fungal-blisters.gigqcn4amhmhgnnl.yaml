@@ -38,6 +38,7 @@ system:
         units: inst
       effect: cloud of harmful spores (disease)
       measureTemplate:
+        area: burst
         size: '5'
         type: circle
       name: Burst blister

@@ -26,6 +26,10 @@ system:
       duration:
         units: inst
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '5'
         type: circle
       name: Use
