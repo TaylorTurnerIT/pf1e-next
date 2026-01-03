@@ -11,12 +11,17 @@ system:
       - Wizard
   description:
     value: >-
-      <p>Wood represents flexibility, warmth, wind, generosity, cooperation, and
-      idealism. Practitioners of this elemental magic often resemble druids in
-      character and in the use of their magic.</p><p><strong>Opposing
+      <p><em>Wood represents flexibility, warmth, wind, generosity, cooperation,
+      and idealism. Practitioners of this elemental magic often resemble druids
+      in character and in the use of their magic.</em></p><p><strong>Opposing
       school:</strong>
-      @UUID[Compendium.pf1.class-abilities.WFEu5bJhKcgnq0h6]{Metal}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - light</li><li><strong>1st</strong> - alter winds, animate rope, charm
+      @UUID[Compendium.pf1.class-abilities.WFEu5bJhKcgnq0h6]{Metal}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.eP9PGRZ326RcCKhN
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.5awkon2RsvmNHcwb
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.raSRxU51tCnX2oMy
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.DHeLMeoN4XioMupk
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> -
+      light</li><li><strong>1st</strong> - alter winds, animate rope, charm
       person, cultural adaptation, handy grapnel, illusion of calm, liberating
       command, quintessence</li><li><strong>2nd</strong> - cat's grace,
       companion life link, entangle, extreme flexibility, life pact, protection
@@ -33,6 +38,14 @@ system:
       winds</li><li><strong>8th</strong> - charm monster, mass, euphoric
       tranquility, transmute metal to wood</li><li><strong>9th</strong> -
       control plants, refuge, winds of vengeance, wooden phalanx</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.5awkon2RsvmNHcwb
+      - uuid: Compendium.pf1.class-abilities.Item.raSRxU51tCnX2oMy
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.eP9PGRZ326RcCKhN
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.DHeLMeoN4XioMupk
   sources:
     - id: PZO1117
       pages: '87'

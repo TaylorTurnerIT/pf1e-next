@@ -11,13 +11,17 @@ system:
       - Wizard
   description:
     value: >-
-      <p>The air elementalist uses the forces of the wind, sky, clouds, and
+      <p><em>The air elementalist uses the forces of the wind, sky, clouds, and
       lightning to confuse and destroy his foes, all while flying through the
-      air with ease.</p><p><strong>Opposing element / school:</strong>
+      air with ease.</em></p><p><strong>Opposing element / school:</strong>
       @UUID[Compendium.pf1.class-abilities.sMg9DfGz9NDMFA3r]{Earth}</p><p><strong>Subschools:</strong>
       @UUID[Compendium.pf1.class-abilities.hydwj0irhLCGREF9]{Ice},
-      @UUID[Compendium.pf1.class-abilities.zr3UAVCfhPipqqJi]{Smoke}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - message</li><li><strong>1st</strong> - air bubble, alter winds, feather
+      @UUID[Compendium.pf1.class-abilities.zr3UAVCfhPipqqJi]{Smoke}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.fo0imMQ0szmaA6WB
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.SDMF55h3qjABNUhQ
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.nys5AYQTTDq8c0OS
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> -
+      message</li><li><strong>1st</strong> - air bubble, alter winds, feather
       fall, gentle breeze, shocking grasp, windy
       escape</li><li><strong>2nd</strong> - aggressive thundercloud, elemental
       speech, elemental touch, glide, gust of wind, gusting sphere, levitate,
@@ -40,6 +44,12 @@ system:
       shout, greater, stormbolts, summon monster 8</li><li><strong>9th</strong>
       - gate, ride the lightning, suffocation, mass, winds of
       vengeance</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.fo0imMQ0szmaA6WB
+      - uuid: Compendium.pf1.class-abilities.Item.SDMF55h3qjABNUhQ
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.nys5AYQTTDq8c0OS
   sources:
     - id: PZO1115
       pages: '142'

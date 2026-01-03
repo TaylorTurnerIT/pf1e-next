@@ -11,19 +11,25 @@ system:
       - Wizard
   description:
     value: >-
-      <p>The water elementalist draws magic from the ocean depths. His power is
-      fluid as well, crushing foes in mighty waves or wearing them down through
-      timeless erosion.</p><p><strong>Opposing element / school:</strong>
-      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}<sup>(APG)</sup>
+      <p><em>The water elementalist draws magic from the ocean depths. His power
+      is fluid as well, crushing foes in mighty waves or wearing them down
+      through timeless erosion.</em></p><p><strong>Opposing element /
+      school:</strong>
+      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}<sup>(@Source[APG])</sup>
       or
-      @UUID[Compendium.pf1.class-abilities.sMg9DfGz9NDMFA3r]{Earth}<sup>(UM)</sup></p><p><strong>Subschools:</strong>
+      @UUID[Compendium.pf1.class-abilities.sMg9DfGz9NDMFA3r]{Earth}<sup>(@Source[UM])</sup></p><p><strong>Subschools:</strong>
       @UUID[Compendium.pf1.class-abilities.hydwj0irhLCGREF9]{Ice},
-      @UUID[Compendium.pf1.class-abilities.59iGcP1VxmKELGBM]{Mud}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - ray of frost</li><li><strong>1st</strong> - damp powder, hydraulic push,
-      icicle dagger, marid's mastery, obscuring mist, touch of the sea,
-      waterproof, wave shield</li><li><strong>2nd</strong> - accelerate poison,
-      elemental speech, elemental touch, fog cloud, frigid touch, frost fall,
-      resist energy, river whip, slipstream, spindrift spritz, summon monster 2,
+      @UUID[Compendium.pf1.class-abilities.59iGcP1VxmKELGBM]{Mud}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.YXHy6atHdR2fH6aE
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz
+      inline=true]{Cold
+      Blast}</p><p>@Embed[Compendium.pf1.class-abilities.Item.JR0T67kfvoS5RQ9w
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> - ray of
+      frost</li><li><strong>1st</strong> - damp powder, hydraulic push, icicle
+      dagger, marid's mastery, obscuring mist, touch of the sea, waterproof,
+      wave shield</li><li><strong>2nd</strong> - accelerate poison, elemental
+      speech, elemental touch, fog cloud, frigid touch, frost fall, resist
+      energy, river whip, slipstream, spindrift spritz, summon monster 2,
       unshakable chill</li><li><strong>3rd</strong> - aqueous orb, draconic
       reservoir, elemental aura, hydraulic torrent, protection from energy,
       resist energy, communal, sleet storm, water
@@ -41,6 +47,12 @@ system:
       greater, polar ray, seamantle, summon monster
       8</li><li><strong>9th</strong> - gate, icy prison, mass, tsunami, world
       wave</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.YXHy6atHdR2fH6aE
+      - uuid: Compendium.pf1.class-abilities.Item.nCYMi6znklN57vCz
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.JR0T67kfvoS5RQ9w
   sources:
     - id: PZO1115
       pages: '142'

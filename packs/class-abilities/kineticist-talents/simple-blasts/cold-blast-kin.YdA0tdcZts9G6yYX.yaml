@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.351'
 folder: aFRC2yEnNJ6BUx24
 img: systems/pf1/icons/spells/ice-blue-2.jpg
-name: Cold Blast
+name: Cold Blast (KIN)
 system:
   abilityType: sp
   actions:

@@ -11,12 +11,17 @@ system:
       - Wizard
   description:
     value: >-
-      <p>Metal represents firmness, rigidity, persistence, strength,
+      <p><em>Metal represents firmness, rigidity, persistence, strength,
       determination, and electricity. It is commonly represented by gold and
       silver as its purest forms, though lower magic relating to iron and steel
-      is part of the metal school.</p><p><strong>Opposing school:</strong>
-      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - mending</li><li><strong>1st</strong> - body capacitance, gravity bow,
+      is part of the metal school.</em></p><p><strong>Opposing school:</strong>
+      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.JdoL8b96paiDkn7y
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.AAenkn51lUvD9cld
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.XRmCVkk55FNn4hml
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.a4Dm2SgIwTOfHyVx
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> -
+      mending</li><li><strong>1st</strong> - body capacitance, gravity bow,
       magic weapon, mirror polish, reinforce armaments, shock shield, shocking
       grasp</li><li><strong>2nd</strong> - aggressive thundercloud, bullet
       shield, bullet ward, defensive shock, glitterdust, make whole, shatter,
@@ -32,10 +37,19 @@ system:
       control construct, statue</li><li><strong>8th</strong> - call construct,
       iron body, shout, greater, stormbolts</li><li><strong>9th</strong> -
       meteor swarm, repel metal or stone, ride the lightning</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.AAenkn51lUvD9cld
+      - uuid: Compendium.pf1.class-abilities.Item.XRmCVkk55FNn4hml
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.JdoL8b96paiDkn7y
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.a4Dm2SgIwTOfHyVx
   sources:
     - id: PZO1117
       pages: '87'
   subType: classFeat
   tags:
     - Wizard School
+    - Metal School
 type: feat

@@ -11,16 +11,20 @@ system:
       - Wizard
   description:
     value: >-
-      <p>The earth elementalist draws power from the stone around him, shaping
-      it, shattering it, and bending it to his will. He can use it to defend
-      himself or cause it to rise up and crush his foes.</p><p><strong>Opposing
-      element / school:</strong>
-      @UUID[Compendium.pf1.class-abilities.9lXaxRP47Ju9xjPr]{Air}<sup>(APG)</sup>
+      <p><em>The earth elementalist draws power from the stone around him,
+      shaping it, shattering it, and bending it to his will. He can use it to
+      defend himself or cause it to rise up and crush his
+      foes.</em></p><p><strong>Opposing element / school:</strong>
+      @UUID[Compendium.pf1.class-abilities.9lXaxRP47Ju9xjPr]{Air}<sup>(@Source[APG])</sup>
       or
-      @UUID[Compendium.pf1.class-abilities.YUXlZIHwVXvdm2Su]{Wood}<sup>(UM)</sup></p><p><strong>Subschools:</strong>
+      @UUID[Compendium.pf1.class-abilities.YUXlZIHwVXvdm2Su]{Wood}<sup>@Source[UM])</sup></p><p><strong>Subschools:</strong>
       @UUID[Compendium.pf1.class-abilities.8h2hg3uionsjiWDC]{Magma},
-      @UUID[Compendium.pf1.class-abilities.59iGcP1VxmKELGBM]{Mud}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - acid splash</li><li><strong>1st</strong> - corrosive touch, expeditious
+      @UUID[Compendium.pf1.class-abilities.59iGcP1VxmKELGBM]{Mud}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.YPqkXzcxHtggndAY
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.pTJyyNp28f2Yd42u
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.0BZYhHw4PbbWJuhP
+      inline=true]{Earth Glide}</p><h3>Spells</h3><ul><li><strong>0</strong> -
+      acid splash</li><li><strong>1st</strong> - corrosive touch, expeditious
       excavation, grease, mudball, stone fist, stone shield,
       thunderstomp</li><li><strong>2nd</strong> - acid arrow, create pit,
       elemental speech, elemental touch, glitterdust, molten orb, resist energy,
@@ -43,6 +47,12 @@ system:
       planar binding, greater, summon monster viii, wall of
       lava</li><li><strong>9th</strong> - clashing rocks, gate, world
       wave</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.YPqkXzcxHtggndAY
+      - uuid: Compendium.pf1.class-abilities.Item.pTJyyNp28f2Yd42u
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.0BZYhHw4PbbWJuhP
   sources:
     - id: PZO1115
       pages: '142'

@@ -11,30 +11,51 @@ system:
       - Wizard
   description:
     value: >-
-      <p>Aether is a strange and complex substance that occurs where the
+      <p><em>Aether is a strange and complex substance that occurs where the
       Elemental Planes touch the Ethereal Plane. Wizards who study aether use it
       to manipulate objects on the Material Plane. The aether elemental school
       is an elemental arcane school a wizard can specialize in instead of one of
-      the standard schools of magic.</p><p><strong>Opposing school:</strong>
+      the standard schools of magic.</em></p><p>Like a normal arcane school, the
+      aether elemental school grants a number of school powers, as well as one
+      bonus spell slot of each level the wizard can cast, from 1st on up. This
+      bonus spell slot must be used to prepare a spell from the aether elemental
+      school’s spell list (see below). Unlike a normal arcane school, the aether
+      elemental school requires the wizard to select a single element as his
+      opposition school (air, earth, fire, or water, from
+      @Source[APG;pages=142-143] for example). The wizard does not need to
+      select a second opposition school. He must expend two spell slots to
+      prepare a spell from his opposed elemental school as
+      normal.</p><p><strong>Opposing school:</strong>
       @UUID[Compendium.pf1.class-abilities.9lXaxRP47Ju9xjPr]{Air},
       @UUID[Compendium.pf1.class-abilities.sMg9DfGz9NDMFA3r]{Earth},
       @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire} or
-      @UUID[Compendium.pf1.class-abilities.N5ef6fOS7iXg0X3T]{Water}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - telekinetic projectile</li><li><strong>1st</strong> - floating disk,
-      magic missile, unseen servant</li><li><strong>2nd</strong> - ablative
-      barrier, blur, pilfering hand, spiritual weaponlife pact, protection from
-      arrows, squeeze, web, whispering wind</li><li><strong>3rd</strong> -
-      blink, ectoplasmic snare, force punch, tiny
-      hut</li><li><strong>4th</strong> - resilient sphere, spiritual ally,
-      telekinetic charge, telekinetic maneuver</li><li><strong>5th </strong>-
-      condensed ether, ethereal envelope, interposing hand, mage's faithful
-      hound, secret chest, telekinesis, wall of
-      ectoplasm</li><li><strong>6th</strong> - animate objects, enemy hammer,
-      forceful hand, leashed shackles</li><li><strong>7th</strong> - ectoplasmic
-      eruption, ethereal jaunt, grasping hand, phase
-      door</li><li><strong>8th</strong> - clenched fist, telekinetic
-      sphere</li><li><strong>9th</strong> - etherealness, telekinetic
-      storm</li></ul>
+      @UUID[Compendium.pf1.class-abilities.N5ef6fOS7iXg0X3T]{Water}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.gRnnwz48Oz0ohI6s
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.qnSivemzKLBEKfn3
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.emYKpbvyPXpLx1kw
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.khGQDuyL6TKASqYb
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> - telekinetic
+      projectile</li><li><strong>1st</strong> - floating disk, magic missile,
+      unseen servant</li><li><strong>2nd</strong> - ablative barrier, blur,
+      pilfering hand, spiritual weaponlife pact, protection from arrows,
+      squeeze, web, whispering wind</li><li><strong>3rd</strong> - blink,
+      ectoplasmic snare, force punch, tiny hut</li><li><strong>4th</strong> -
+      resilient sphere, spiritual ally, telekinetic charge, telekinetic
+      maneuver</li><li><strong>5th </strong>- condensed ether, ethereal
+      envelope, interposing hand, mage's faithful hound, secret chest,
+      telekinesis, wall of ectoplasm</li><li><strong>6th</strong> - animate
+      objects, enemy hammer, forceful hand, leashed
+      shackles</li><li><strong>7th</strong> - ectoplasmic eruption, ethereal
+      jaunt, grasping hand, phase door</li><li><strong>8th</strong> - clenched
+      fist, telekinetic sphere</li><li><strong>9th</strong> - etherealness,
+      telekinetic storm</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.gRnnwz48Oz0ohI6s
+      - uuid: Compendium.pf1.class-abilities.Item.qnSivemzKLBEKfn3
+      - uuid: Compendium.pf1.class-abilities.Item.emYKpbvyPXpLx1kw
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.khGQDuyL6TKASqYb
   sources:
     - id: PZO9483
       pages: '20'

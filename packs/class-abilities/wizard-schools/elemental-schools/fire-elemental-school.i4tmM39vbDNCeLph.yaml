@@ -11,15 +11,19 @@ system:
       - Wizard
   description:
     value: >-
-      <p>The fire elementalist sees a world around him that is made to burn, and
-      he can bring that fire to consume his foes. He has also learned that fire
-      can purify and protect, if properly controlled.</p><p><strong>Opposing
-      element / school:</strong>
+      <p><em>The fire elementalist sees a world around him that is made to burn,
+      and he can bring that fire to consume his foes. He has also learned that
+      fire can purify and protect, if properly
+      controlled.</em></p><p><strong>Opposing element / school:</strong>
       @UUID[Compendium.pf1.class-abilities.N5ef6fOS7iXg0X3T]{Water}</p><p><strong>Subschools:</strong>
       @UUID[Compendium.pf1.class-abilities.8h2hg3uionsjiWDC]{Magma},
-      @UUID[Compendium.pf1.class-abilities.zr3UAVCfhPipqqJi]{Smoke}</p><h3>Spells</h3><ul><li><strong>0</strong>
-      - spark</li><li><strong>1st</strong> - burning hands, dancing lantern,
-      touch of combustion</li><li><strong>2nd</strong> - burning gaze, elemental
+      @UUID[Compendium.pf1.class-abilities.zr3UAVCfhPipqqJi]{Smoke}</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.PmO50ReytvNYsuFW
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.1mwNVTch2j88G8h3
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.0nRLmRBWwS7NI7E4
+      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> -
+      spark</li><li><strong>1st</strong> - burning hands, dancing lantern, touch
+      of combustion</li><li><strong>2nd</strong> - burning gaze, elemental
       speech, elemental touch, fiery shuriken, fire breath, flaming sphere,
       molten orb, pyrotechnics, resist energy, scorching ray, summon monster
       2</li><li><strong>3rd</strong> - ash storm, campfire wall, draconic
@@ -38,6 +42,12 @@ system:
       7</li><li><strong>8th</strong> - incendiary cloud, planar binding,
       greater, summon monster 8, wall of lava</li><li><strong>9th</strong> -
       firey body, gate, meteor swarm</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.PmO50ReytvNYsuFW
+      - uuid: Compendium.pf1.class-abilities.Item.1mwNVTch2j88G8h3
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.0nRLmRBWwS7NI7E4
   sources:
     - id: PZO1115
       pages: '142'
