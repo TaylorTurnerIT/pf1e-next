@@ -2,14 +2,16 @@ _id: p9NfZDfgIe8APGCf
 _key: '!items!p9NfZDfgIe8APGCf'
 _stats:
   coreVersion: '13.351'
-folder: JfINZsjwiXWwvfbb
+folder: kwSBPPo2lKBWOwiP
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Shadow Subschool
 system:
+  abilityType: na
   associations:
     classes:
       - Wizard
   description:
+    summary: ''
     value: >-
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.xKyCz5YIEJFBQICl]{Illusion
@@ -21,10 +23,21 @@ system:
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.IeX7of9cT8M7c0xy
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hbttw8IQ2kKnpOnB
       inline=true]</p>
+  disabled: false
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.IeX7of9cT8M7c0xy
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.hbttw8IQ2kKnpOnB
+  showInCombat: false
+  showInQuickbar: false
   sources:
     - id: PZO1115
       pages: '147'
   subType: classFeat
+  tag: ''
   tags:
     - Wizard School
+  uses:
+    per: ''
 type: feat

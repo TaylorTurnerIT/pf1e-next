@@ -2,6 +2,7 @@ _id: hBjfCZYv4qwZr101
 _key: '!items!hBjfCZYv4qwZr101'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/spells/fireball-eerie-2.jpg
 name: Elemental Bloodline
 system:
@@ -59,6 +60,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Zcatqkdn6BuGYdsM
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.r1hLFYVGSEoSc50J
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.zcFwzE3jAqNKY9Xn
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.g9SoLRJqSd2uvkG3
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.rAXKZrrdKNJdXbWC
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.Zcatqkdn6BuGYdsM
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.r1hLFYVGSEoSc50J
   sources:
     - id: PZO1110
       pages: 75-76

@@ -16,6 +16,12 @@ system:
       Groetus.</p><p>@Embed[Compendium.pf1.class-abilities.Item.oKsDFazJoGmplH5l
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hf8dK8G2P06QvTPm
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.oKsDFazJoGmplH5l
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.hf8dK8G2P06QvTPm
   sources:
     - id: PZO9451
       pages: '25'

@@ -2,14 +2,16 @@ _id: abjlF9XM3j72rzua
 _key: '!items!abjlF9XM3j72rzua'
 _stats:
   coreVersion: '13.351'
-folder: JfINZsjwiXWwvfbb
+folder: kwSBPPo2lKBWOwiP
 img: systems/pf1/icons/skills/affliction_17.jpg
 name: Undead Subschool
 system:
+  abilityType: na
   associations:
     classes:
       - Wizard
   description:
+    summary: ''
     value: >-
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.ZuFI7iaKeWv3n5pA]{Necromancy
@@ -19,10 +21,19 @@ system:
       of the necromancy
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.dcCZW51UewXFLLGo
       inline=true]</p>
+  disabled: false
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.dcCZW51UewXFLLGo
+  showInCombat: false
+  showInQuickbar: false
   sources:
     - id: PZO1115
       pages: '146'
   subType: classFeat
+  tag: ''
   tags:
     - Wizard School
+  uses:
+    per: ''
 type: feat

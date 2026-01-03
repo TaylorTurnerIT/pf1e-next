@@ -19,6 +19,11 @@ system:
       portfolios</p><p>@Embed[Compendium.pf1.class-abilities.Item.jjZ7LpQZEskB8X4v
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.YCfwpSeTDnG0NXTd
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.jjZ7LpQZEskB8X4v
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.YCfwpSeTDnG0NXTd
   sources:
     - id: PZO1140
       pages: '97'

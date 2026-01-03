@@ -34,6 +34,8 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.vDsgDSlIerRm7ISE
+      - level: 4
+        uuid: Compendium.pf1.class-abilities.Item.szRzBgTW01Vov922
   sources:
     - id: PZO1139
       pages: '181'

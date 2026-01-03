@@ -16,6 +16,12 @@ system:
       Gozreh.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ut4J7E2Ay2anav5T
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.EuZbXDIMZozh0JYd
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.Ut4J7E2Ay2anav5T
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.EuZbXDIMZozh0JYd
   sources:
     - id: PZO1129
       pages: '67'

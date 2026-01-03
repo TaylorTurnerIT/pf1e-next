@@ -28,6 +28,11 @@ system:
       Magic,
       Greater}</li><li>7th—@UUID[Compendium.pf1.spells.080el1lfozrhf6c2]{Refuge}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
       Blank}</li><li>9th—@UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU
   sources:
     - id: PZO1115
       pages: '91'

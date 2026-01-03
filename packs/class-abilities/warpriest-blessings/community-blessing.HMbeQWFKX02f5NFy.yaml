@@ -15,6 +15,12 @@ system:
       Erastil.</p><p>@Embed[Compendium.pf1.class-abilities.Item.KK2Usd7eMdFvodeL
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.SZnDZ4hBn60qIi3j
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.KK2Usd7eMdFvodeL
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.SZnDZ4hBn60qIi3j
   sources:
     - id: PZO1129
       pages: '65'

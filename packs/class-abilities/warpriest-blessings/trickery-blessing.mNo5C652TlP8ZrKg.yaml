@@ -16,6 +16,12 @@ system:
       Norgorber.</p><p>@Embed[Compendium.pf1.class-abilities.Item.BagjWlZZFLuWmrMA
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.X5bWXuJDNjFTUEp2
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.BagjWlZZFLuWmrMA
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.X5bWXuJDNjFTUEp2
   sources:
     - id: PZO1129
       pages: '68'

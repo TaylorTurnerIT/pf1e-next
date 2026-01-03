@@ -51,6 +51,14 @@ system:
       Terrain}</p><p>@Embed[Compendium.pf1.class-abilities.Item.9S1QROgEy3ZyQlhX
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.e2KAPd1BdErUwCsU
       inline=true]</p><p></p>
+  links:
+    supplements:
+      - level: 2
+        uuid: Compendium.pf1.class-abilities.Item.BNDCCIvPy1TVupll
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.9S1QROgEy3ZyQlhX
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.e2KAPd1BdErUwCsU
   sources:
     - id: PZO1140
       pages: '44'

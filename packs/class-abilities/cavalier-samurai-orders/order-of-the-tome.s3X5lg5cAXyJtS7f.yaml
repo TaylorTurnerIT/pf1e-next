@@ -47,6 +47,14 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.KucEzKw1EiU656yO
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.l3Bmj87nAIYckI0G
       inline=true]</p>
+  links:
+    supplements:
+      - level: 2
+        uuid: Compendium.pf1.class-abilities.Item.Q9ohRkYISkpJM8xr
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.KucEzKw1EiU656yO
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.l3Bmj87nAIYckI0G
   sources:
     - id: PZO1118
       pages: '35'

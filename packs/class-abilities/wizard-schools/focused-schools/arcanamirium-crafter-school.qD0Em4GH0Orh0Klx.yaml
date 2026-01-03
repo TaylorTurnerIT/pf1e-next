@@ -28,6 +28,9 @@ system:
       apprentice} power of the universalist
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.9t3vdUAOnJICe83K
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.9t3vdUAOnJICe83K
   sources:
     - id: PZO9414
       pages: '28'

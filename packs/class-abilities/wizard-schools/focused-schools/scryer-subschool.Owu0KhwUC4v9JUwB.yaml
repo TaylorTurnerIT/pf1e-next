@@ -19,6 +19,9 @@ system:
       power of the divination
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.OLh9DNRqDf7yjSwM
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.OLh9DNRqDf7yjSwM
   sources:
     - id: PZO1115
       pages: '147'

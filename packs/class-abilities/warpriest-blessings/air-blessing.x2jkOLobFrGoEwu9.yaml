@@ -16,6 +16,12 @@ system:
       Shelyn.</p><p>@Embed[Compendium.pf1.class-abilities.Item.9A2NQvvqF4Vte7sf
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.sQDpNPThgP383cbs
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.9A2NQvvqF4Vte7sf
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.sQDpNPThgP383cbs
   sources:
     - id: PZO1129
       pages: '63'

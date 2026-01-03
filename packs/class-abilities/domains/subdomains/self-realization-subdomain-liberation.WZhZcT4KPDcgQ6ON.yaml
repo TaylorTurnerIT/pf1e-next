@@ -29,6 +29,11 @@ system:
       Enchantment}</li><li>6th—@UUID[Compendium.pf1.spells.dckgxyd6ariois1s]{Primal
       Scream}</li><li>7th—@UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
       Blank}</li><li>9th—@UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.3zggJMxuipE68IkT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU
   sources:
     - id: PZO9472
       pages: '26'

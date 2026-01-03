@@ -16,6 +16,11 @@ system:
       Torag</p><p>@Embed[Compendium.pf1.class-abilities.Item.Oj7qKvoFYnNGLID9
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.nmn3X677xzFZ0KkY
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Oj7qKvoFYnNGLID9
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.nmn3X677xzFZ0KkY
   sources:
     - id: PZO9488
       pages: '14'

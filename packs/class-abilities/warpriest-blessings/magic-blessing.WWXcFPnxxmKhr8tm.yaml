@@ -16,6 +16,12 @@ system:
       Urgathoa.</p><p>@Embed[Compendium.pf1.class-abilities.Item.ldZH3H4Q27IrPCQ2
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.pq1B32tIeCJIxTJ7
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.ldZH3H4Q27IrPCQ2
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.pq1B32tIeCJIxTJ7
   sources:
     - id: PZO1129
       pages: '67'

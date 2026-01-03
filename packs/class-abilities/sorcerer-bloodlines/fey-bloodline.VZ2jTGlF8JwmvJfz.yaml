@@ -2,6 +2,7 @@ _id: VZ2jTGlF8JwmvJfz
 _key: '!items!VZ2jTGlF8JwmvJfz'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/races/creature-types/fey.png
 name: Fey Bloodline
 system:
@@ -45,6 +46,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.QPraKiK8WmomsX4Z
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.NI7RFZwJVmjvRwDF
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.rmvMcgMGQT2fzoQf
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.XwAryoOw0A6WKTs5
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.QPraKiK8WmomsX4Z
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.NI7RFZwJVmjvRwDF
   sources:
     - id: PZO1110
       pages: '76'

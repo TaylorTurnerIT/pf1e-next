@@ -43,6 +43,8 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO
   subType: classFeat
   tags:
     - Domain

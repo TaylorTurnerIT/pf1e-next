@@ -11,16 +11,29 @@ system:
     classes:
       - Warpriest
   description:
+    summary: ''
     value: >-
       <p><strong>Deities</strong>: Gorum, Iomedae,
       Sarenrae.</p><p>@Embed[Compendium.pf1.class-abilities.Item.WRwZrpBzRxN61BXK
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ZKWXWVMU0IwErGKf
       inline=true]</p>
+  disabled: false
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.WRwZrpBzRxN61BXK
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.ZKWXWVMU0IwErGKf
+  showInCombat: false
+  showInQuickbar: false
   sources:
     - id: PZO1129
       pages: '65'
   subType: classFeat
+  tag: ''
   tags:
     - Blessing
     - Glory Domain
+  uses:
+    per: ''
 type: feat

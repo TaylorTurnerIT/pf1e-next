@@ -16,6 +16,12 @@ system:
       Zon-Kuthon.</p><p>@Embed[Compendium.pf1.class-abilities.Item.k5Q3AxGwIcQ0IQoV
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.BPDTfC6d0VzWbNwa
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.k5Q3AxGwIcQ0IQoV
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.BPDTfC6d0VzWbNwa
   sources:
     - id: PZO1129
       pages: '65'

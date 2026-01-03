@@ -18,6 +18,9 @@ system:
       power of the conjuration
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.ExWRko4dFi2DV7ZP
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.ExWRko4dFi2DV7ZP
   sources:
     - id: PZO9462
       pages: '26'

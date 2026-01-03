@@ -2,6 +2,7 @@ _id: yQ69VNhPYXSInkaA
 _key: '!items!yQ69VNhPYXSInkaA'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/skills/affliction_17.jpg
 name: Undead Bloodline
 system:
@@ -49,6 +50,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.R1xjQmsuzpqIalcs
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.kmzlhIa95bmIPeqS
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.JqKkksR6VURLDc3T
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.2ESYqnwxo4KCJo9y
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.c0cOQaoSdX7pskrA
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.R1xjQmsuzpqIalcs
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.kmzlhIa95bmIPeqS
   sources:
     - id: PZO1110
       pages: '77'

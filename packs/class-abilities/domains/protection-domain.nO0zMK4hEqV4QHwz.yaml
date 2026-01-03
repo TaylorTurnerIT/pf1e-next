@@ -2,6 +2,7 @@ _id: nO0zMK4hEqV4QHwz
 _key: '!items!nO0zMK4hEqV4QHwz'
 _stats:
   coreVersion: '13.351'
+folder: pXJA4FOjtHRaKpzn
 img: systems/pf1/icons/skills/blue_18.jpg
 name: Protection Domain
 system:
@@ -31,6 +32,8 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
   sources:
     - id: PZO1110
       pages: '46'

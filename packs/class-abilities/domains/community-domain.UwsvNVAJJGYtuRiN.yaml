@@ -33,6 +33,8 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.4diLPqggIUsWxR0N
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.eEuj2X72Q5jP6xAj
   sources:
     - id: PZO1110
       pages: '42'

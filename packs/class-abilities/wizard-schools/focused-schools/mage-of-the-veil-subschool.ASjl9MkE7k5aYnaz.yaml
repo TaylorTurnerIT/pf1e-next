@@ -34,6 +34,12 @@ system:
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.x8cEHXOa8OXWG86M
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.NKPkvMia6t5ERnmY
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.x8cEHXOa8OXWG86M
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.NKPkvMia6t5ERnmY
   sources:
     - id: PZO9414
       pages: '29'

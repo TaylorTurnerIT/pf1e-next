@@ -18,6 +18,10 @@ system:
       the conjuration
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ox5Sq8qp4gBjQpyu
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.Ox5Sq8qp4gBjQpyu
   sources:
     - id: PZO1115
       pages: '147'

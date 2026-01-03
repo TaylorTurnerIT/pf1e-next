@@ -21,6 +21,11 @@ system:
       school.</p><p>@Embed[Compendium.pf1.class-abilities.Item.kYewJH9317exDQ6q
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.vQ6i4zS5T7z1UNOM
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.kYewJH9317exDQ6q
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.vQ6i4zS5T7z1UNOM
   sources:
     - id: PZO1115
       pages: '145'

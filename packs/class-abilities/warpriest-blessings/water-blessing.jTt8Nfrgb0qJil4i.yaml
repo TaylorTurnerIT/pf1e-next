@@ -16,6 +16,12 @@ system:
       Pharasma.</p><p>@Embed[Compendium.pf1.class-abilities.Item.1ktDKZSNhUB36NwH
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.q3rgdQbJwcdB4gNt
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.1ktDKZSNhUB36NwH
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.q3rgdQbJwcdB4gNt
   sources:
     - id: PZO1129
       pages: '68'

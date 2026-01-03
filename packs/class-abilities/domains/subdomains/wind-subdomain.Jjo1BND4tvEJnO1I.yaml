@@ -30,6 +30,11 @@ system:
       Body IV} (air only)</li><li>8th—
       @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@UUID[Compendium.pf1.spells.lun2gymejsmkjg4g]{Winds
       of Vengeance}</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.4KrSL8mgSPLF7f9c
+      - level: 6
+        uuid: Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv
   sources:
     - id: PZO1115
       pages: '97'

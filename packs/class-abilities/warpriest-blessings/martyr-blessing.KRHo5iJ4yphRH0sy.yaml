@@ -20,6 +20,12 @@ system:
       blessing.</p><p>@Embed[Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.e4LZ1B6MNnCMKzlt
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.e4LZ1B6MNnCMKzlt
   sources:
     - id: PZO9475
       pages: '13'

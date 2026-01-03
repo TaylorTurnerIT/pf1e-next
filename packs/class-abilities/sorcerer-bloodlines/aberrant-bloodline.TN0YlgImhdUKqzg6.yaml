@@ -2,6 +2,7 @@ _id: TN0YlgImhdUKqzg6
 _key: '!items!TN0YlgImhdUKqzg6'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/skills/blue_37.jpg
 name: Aberrant Bloodline
 system:
@@ -49,6 +50,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.QpujcXO1o1hpGHYo
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.F3X4VAPZQdCLlmAi
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.NpZbdMOBzmmIFRNx
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.iMzXKM0Dty4c5c3i
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.z2URRzGWq6nmb9Lp
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.QpujcXO1o1hpGHYo
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.F3X4VAPZQdCLlmAi
   sources:
     - id: PZO1110
       pages: '72'

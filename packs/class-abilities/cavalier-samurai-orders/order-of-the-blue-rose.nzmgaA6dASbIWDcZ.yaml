@@ -53,6 +53,14 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.jGe4iz4xgU0L1ipU
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Cy0itvjd9zV8Yl2t
       inline=true]{Shield of Blades (Ex)}</p>
+  links:
+    supplements:
+      - level: 2
+        uuid: Compendium.pf1.class-abilities.Item.EkwKzbYNAWVzoea0
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.jGe4iz4xgU0L1ipU
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.Cy0itvjd9zV8Yl2t
   sources:
     - id: PZO1118
       pages: '34'

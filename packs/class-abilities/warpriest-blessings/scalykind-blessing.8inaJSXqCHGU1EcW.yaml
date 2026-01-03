@@ -18,6 +18,12 @@ system:
       inline=true]</p><p><em>Serpent Venom</em> (Ex): Bite—injury; <em>save</em>
       Fort negates; <em>frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2
       Con; <em>cure</em> 1 save.</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.eHgWj7yYwEQO6Jh3
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.oJZ9juRAaqmjfeNf
   sources:
     - id: PZO9451
       pages: '25'

@@ -55,6 +55,12 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.IrLvel12TmWnlm2y
+      - level: 2
+        uuid: Compendium.pf1.class-abilities.Item.PzFC9OoDTSsLRxTb
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.KWxyXS5jiKiOLgLP
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.SUIOnBzjXUMNQcak
   sources:
     - id: PZO9447
       pages: '7'

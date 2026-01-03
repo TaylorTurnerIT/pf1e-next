@@ -41,7 +41,10 @@ system:
       Circle}</li></ul>
   links:
     supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Wj2W2g5Ive3PlIlg
       - uuid: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.ZJORj88OzUMjc1dB
   sources:
     - id: PZO1110
       pages: '47'

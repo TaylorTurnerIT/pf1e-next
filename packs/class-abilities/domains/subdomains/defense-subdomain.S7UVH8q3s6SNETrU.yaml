@@ -2,6 +2,7 @@ _id: S7UVH8q3s6SNETrU
 _key: '!items!S7UVH8q3s6SNETrU'
 _stats:
   coreVersion: '13.351'
+folder: izi6vlLBjrBJTTlH
 img: systems/pf1/icons/skills/blue_23.jpg
 name: Defense Subdomain
 system:
@@ -25,6 +26,11 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
       inline=true]{Aura of Protection (Su)}</p><h3>Domain
       Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.sz7j540uypmqqvti]</li><li>2nd—@UUID[Compendium.pf1.spells.la7kuehewu85ybnt]</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]</li><li>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]</li><li>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</li><li>7th—@UUID[Compendium.pf1.spells.oldkskjzzxe6383i]</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.yDG7xVuH7oqWS4Mt
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
   sources:
     - id: PZO1115
       pages: '89'

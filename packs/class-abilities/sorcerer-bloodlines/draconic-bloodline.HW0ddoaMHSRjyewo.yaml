@@ -2,6 +2,7 @@ _id: HW0ddoaMHSRjyewo
 _key: '!items!HW0ddoaMHSRjyewo'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/races/creature-types/dragon.png
 name: Draconic Bloodline
 system:
@@ -52,6 +53,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.lqWarOs0RLAfT9tl
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.4OmrOhnYAx5N5eEf
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.CEjHiIRIDWGrJjMX
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.zRjCUXkADqaG0hXj
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.VH05vtasBdGaUaju
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.lqWarOs0RLAfT9tl
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.4OmrOhnYAx5N5eEf
   sources:
     - id: PZO1110
       pages: '75'

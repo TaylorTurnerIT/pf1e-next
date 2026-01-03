@@ -16,6 +16,12 @@ system:
       Abadar.</p><p>@Embed[Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.WdUiIGyGEQIzVhsK
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.qB0lTGQdm9za8nXH
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.WdUiIGyGEQIzVhsK
   sources:
     - id: PZO1129
       pages: '67'

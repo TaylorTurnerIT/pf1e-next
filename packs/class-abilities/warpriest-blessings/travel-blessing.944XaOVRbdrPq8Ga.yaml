@@ -16,6 +16,12 @@ system:
       Desna.</p><p>@Embed[Compendium.pf1.class-abilities.Item.BYL3ctQXmKZZNCeY
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.mB8S083vH9fGnoPp
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.BYL3ctQXmKZZNCeY
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.mB8S083vH9fGnoPp
   sources:
     - id: PZO1129
       pages: '68'

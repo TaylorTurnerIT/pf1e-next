@@ -2,6 +2,7 @@ _id: Y926YHNobEojovx4
 _key: '!items!Y926YHNobEojovx4'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/spells/protect-sky-3.jpg
 name: Arcane Bloodline
 system:
@@ -50,6 +51,18 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.WXKReSiAhaVMSIS2
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.bS39nw77bwZkH8KQ
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.qgr0VkVJB3xgbbqd
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.EwV7Db8W6ww3rtd0
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.0ZfpdepXs7JYw975
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.WXKReSiAhaVMSIS2
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.bS39nw77bwZkH8KQ
   sources:
     - id: PZO1110
       pages: 73-74

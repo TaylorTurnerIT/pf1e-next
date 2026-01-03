@@ -51,6 +51,14 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.twsu9QGH0QXU1LUZ
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Ow21gGP1L7pGBsY1
       inline=true]{See in Darkness}</p>
+  links:
+    supplements:
+      - level: 2
+        uuid: Compendium.pf1.class-abilities.Item.C7tHVkvYhD9THmQx
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.twsu9QGH0QXU1LUZ
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.Ow21gGP1L7pGBsY1
   sources:
     - id: PZO9285
       pages: '32'

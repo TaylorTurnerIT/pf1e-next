@@ -16,6 +16,12 @@ system:
       Sarenrae.</p><p>@Embed[Compendium.pf1.class-abilities.Item.CB0KQ3IRRdeZAfcN
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.43S7DlXB5jv4ZLk8
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.CB0KQ3IRRdeZAfcN
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.43S7DlXB5jv4ZLk8
   sources:
     - id: PZO1129
       pages: '65'

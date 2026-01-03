@@ -16,6 +16,12 @@ system:
       Nethys.</p><p>@Embed[Compendium.pf1.class-abilities.Item.sQBoLxUKfDvOWnX3
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.4qM3Q0wOIzEiXQkD
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.sQBoLxUKfDvOWnX3
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.4qM3Q0wOIzEiXQkD
   sources:
     - id: PZO1129
       pages: '67'

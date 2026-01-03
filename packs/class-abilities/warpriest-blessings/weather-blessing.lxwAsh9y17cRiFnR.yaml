@@ -16,6 +16,12 @@ system:
       Rovagug.</p><p>@Embed[Compendium.pf1.class-abilities.Item.nugmUICGM5mxJr3U
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.B3Yi0zwII5ClwAV4
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.nugmUICGM5mxJr3U
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.B3Yi0zwII5ClwAV4
   sources:
     - id: PZO1129
       pages: '68'

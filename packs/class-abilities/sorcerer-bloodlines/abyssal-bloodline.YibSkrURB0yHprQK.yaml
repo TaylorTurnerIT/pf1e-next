@@ -2,6 +2,7 @@ _id: YibSkrURB0yHprQK
 _key: '!items!YibSkrURB0yHprQK'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/skills/blood_13.jpg
 name: Abyssal Bloodline
 system:
@@ -48,6 +49,18 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.DuAcRnjBmOADOvj2
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.nRASOVnnyC6FJRMV
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.K8t4QuJhu4yXPgGJ
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.Q0rRzB0zUWSPM3JC
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.asX1tCPLkhm2UiwQ
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.DuAcRnjBmOADOvj2
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.nRASOVnnyC6FJRMV
   sources:
     - id: PZO1110
       pages: 72-73

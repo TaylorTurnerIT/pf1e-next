@@ -2,6 +2,7 @@ _id: 4SAknlOAdOM0ZtIe
 _key: '!items!4SAknlOAdOM0ZtIe'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/skills/shadow_11.jpg
 name: Destined Bloodline
 system:
@@ -50,6 +51,17 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ByK6tGzzELAxq67X
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.YbntgBHMSpzmZruX
       inline=true]</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.f9UnZREQm2gTEE8Y
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.blBvtrBU3EmIqCq1
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.wv4zg1MAMyTeTzJ6
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.ByK6tGzzELAxq67X
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.YbntgBHMSpzmZruX
   sources:
     - id: PZO1110
       pages: 74-75

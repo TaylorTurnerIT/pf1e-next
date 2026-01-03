@@ -16,6 +16,12 @@ system:
       Lamashtu.</p><p>@Embed[Compendium.pf1.class-abilities.Item.PuzO5wjdtfds1znM
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.BJOQVUEljSAxjGQf
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.PuzO5wjdtfds1znM
+      - level: 10
+        uuid: Compendium.pf1.class-abilities.Item.BJOQVUEljSAxjGQf
   sources:
     - id: PZO1129
       pages: '66'

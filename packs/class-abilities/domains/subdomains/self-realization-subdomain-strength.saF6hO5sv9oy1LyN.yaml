@@ -30,6 +30,11 @@ system:
       Scream}</li><li>7th—@UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation}</li><li>8th—@UUID[Compendium.pf1.spells.0amu53wegzdp0axj]{Clenched
       Fist}</li><li>9th—@UUID[Compendium.pf1.spells.1zyixa5b6aw7npub]{Crushing
       Hand}</li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.3zggJMxuipE68IkT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.WMtJbAlvzaLnzYVy
   sources:
     - id: PZO9472
       pages: '26'

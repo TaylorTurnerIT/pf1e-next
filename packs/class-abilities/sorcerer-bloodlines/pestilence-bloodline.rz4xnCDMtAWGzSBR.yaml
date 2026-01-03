@@ -2,6 +2,7 @@ _id: rz4xnCDMtAWGzSBR
 _key: '!items!rz4xnCDMtAWGzSBR'
 _stats:
   coreVersion: '13.351'
+folder: SYwAfF4i75t33i5V
 img: systems/pf1/icons/skills/green_12.jpg
 name: Pestilence Bloodline
 system:
@@ -47,6 +48,18 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.IhSn8BMyjnIzLxiH
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.kXa1d6pYxY8Sd2BD
       inline=true]</p>
+  links:
+    supplements:
+      - level: 1
+        uuid: Compendium.pf1.class-abilities.Item.19Fh7slWwEfavrod
+      - level: 3
+        uuid: Compendium.pf1.class-abilities.Item.pUEihPkSss2Jxgdr
+      - level: 9
+        uuid: Compendium.pf1.class-abilities.Item.LBrnB5Ncpcb5oryt
+      - level: 15
+        uuid: Compendium.pf1.class-abilities.Item.IhSn8BMyjnIzLxiH
+      - level: 20
+        uuid: Compendium.pf1.class-abilities.Item.kXa1d6pYxY8Sd2BD
   sources:
     - id: PZO9029
       pages: '29'
