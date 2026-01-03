@@ -6,6 +6,13 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Strangler
 system:
   abilityType: ex
+  actions:
+    - _id: gkjyLzA7EQzJ1gaH
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
   associations:
     classes:
       - Ninja
@@ -17,5 +24,10 @@ system:
       attempting a grapple combat maneuver check, the ninja can spend 1 ki point
       to gain the constrict special attack on that maneuver with damage equal to
       half the ninja’s sneak attack dice (minimum 1d6).</p>
+  sources:
+    - id: PZO9493
+      pages: '21'
   subType: classFeat
+  uses:
+    source: kiPool
 type: feat

@@ -6,6 +6,21 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Breath of the Ancestors
 system:
   abilityType: su
+  actions:
+    - _id: MW2f1clbCZctLlg8
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
+      name: Use
   associations:
     classes:
       - Ninja
@@ -25,6 +40,9 @@ system:
       to 10 + 1/2 the ninja’s class level + the ninja’s Intelligence modifier.
       Using this ability is a standard action that expends up 2 ki points, and
       once used it cannot be used again for 1d4 rounds.</p>
+  sources:
+    - id: PZO9470
+      pages: '22'
   subType: classFeat
   tags:
     - Ninja Trick

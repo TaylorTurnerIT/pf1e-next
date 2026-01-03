@@ -9,13 +9,21 @@ system:
   actions:
     - _id: 2729kptvz4k16dje
       activation:
-        type: free
+        type: nonaction
         unchained:
-          type: free
+          type: nonaction
       duration:
         units: round
         value: '@class.level'
       name: Use
+    - _id: rEBds4Tg1YD7yXD4
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Dismiss
   associations:
     classes:
       - Ninja
@@ -25,9 +33,13 @@ system:
     value: >-
       <p>A character with this ability strikes without concern for her own
       well-being. The character can spend 1 point from her ki pool to give her
-      unarmed strikes and any weapons she wields the vicious weapon special
-      ability for 1 round per level.</p><p>The character can spend 1 ki point to
-      dismiss this effect.</p>
+      unarmed strikes and any weapons she wields the
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.suG0Ky0F83sCf1fN]{vicious}
+      weapon special ability for 1 round per level.</p><p>The character can
+      spend 1 ki point to dismiss this effect.</p>
+  sources:
+    - id: PZO9443
+      pages: '18'
   subType: classFeat
   tags:
     - Ninja Trick

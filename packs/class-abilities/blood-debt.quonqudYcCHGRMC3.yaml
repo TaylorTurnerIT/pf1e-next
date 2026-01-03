@@ -6,6 +6,13 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Blood Debt
 system:
   abilityType: su
+  actions:
+    - _id: wyotEz7WE6BZ5xON
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
   associations:
     classes:
       - Ninja
@@ -31,6 +38,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.nW2GUYlGhZ2bmgdz
+  sources:
+    - id: PZO9443
+      pages: '18'
   subType: classFeat
   tags:
     - Ninja Trick

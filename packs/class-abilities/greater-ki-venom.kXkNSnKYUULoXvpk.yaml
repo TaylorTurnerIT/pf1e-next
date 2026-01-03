@@ -6,6 +6,19 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Greater Ki Venom
 system:
   abilityType: ex
+  actions:
+    - _id: K5K6X5QryuCZLbDT
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Increase poison damage dice
+    - _id: aWaiMgMhI2zldXB4
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Change poison damage to constitution
   associations:
     classes:
       - Ninja
@@ -19,10 +32,14 @@ system:
       damage.</p><p>The ninja must have the
       @UUID[Compendium.pf1.class-abilities.Item.tCXfDbi9LOCorwif]{ki venom}
       ninja trick before selecting this trick/talent.</p>
+  sources:
+    - id: PZO9493
+      pages: '21'
   subType: classFeat
   tags:
     - Ninja Trick
     - Rogue Talent
   uses:
+    cost: '2'
     source: kiPool
 type: feat

@@ -6,6 +6,15 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Unbound Steps
 system:
   abilityType: su
+  actions:
+    - _id: cS0Lk9soazThpyyE
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      range:
+        units: personal
   associations:
     classes:
       - Ninja
@@ -17,6 +26,9 @@ system:
       surface.</p>
 
       <p>Each use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '17'
   subType: classFeat
   tags:
     - Ninja Trick, Master

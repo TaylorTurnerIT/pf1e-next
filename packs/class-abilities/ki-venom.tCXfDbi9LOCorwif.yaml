@@ -13,7 +13,15 @@ system:
         unchained:
           cost: 3
           type: action
-      name: Use
+      name: Create
+    - _id: CrBkgdO4Rn9DmGIF
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Improved Effect
   associations:
     classes:
       - Ninja
@@ -38,5 +46,10 @@ system:
       ninja’s level + her Charisma modifier<br /><b>Frequency</b> 1/round for
       rounds equal to the ninja’s Charisma modifier.<br /><b>Effect</b> 1d4
       ability damage (see above); <b>Cure</b> 1 save</p>
+  sources:
+    - id: PZO9493
+      pages: '20'
   subType: classFeat
+  uses:
+    source: kiPool
 type: feat

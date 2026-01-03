@@ -6,12 +6,25 @@ img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Unlock Ki
 system:
   abilityType: su
+  actions:
+    - _id: ASa8YNnoNNVbb6kZ
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: personal
   associations:
     classes:
       - Rogue
       - Rogue (Unchained)
       - Ninja
   description:
+    instructions: <p>Increase Ki-Pool charges manually.</p>
     value: >-
       <p>A character with this advanced talent increases the number of points in
       the ki pool that she gains from the ki pool rogue talent to be equal to
@@ -21,8 +34,14 @@ system:
       Unchained 82) for one skill of her choice as appropriate for her number of
       ranks in that skill. This benefit lasts for 1 minute. The rogue must have
       a ki pool before selecting this advanced talent.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced
     - Ninja Trick, Master
+  uses:
+    cost: '2'
+    source: kiPool
 type: feat

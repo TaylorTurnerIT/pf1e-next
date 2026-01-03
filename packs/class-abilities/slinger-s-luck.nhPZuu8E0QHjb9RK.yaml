@@ -12,7 +12,15 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      name: Use
+      name: Reroll Skill Check
+    - _id: rUC2iYxp7kMYCVi0
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Reroll Saving Throw
+      uses:
+        cost: '2'
   associations:
     classes:
       - Gunslinger
@@ -24,6 +32,9 @@ system:
       the second roll, even if it is lower. The deed’s cost cannot be reduced by
       the true grit class ability, the Signature Deed feat, or any other effect
       that reduces the amount of grit a deed costs.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

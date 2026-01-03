@@ -33,5 +33,8 @@ system:
       to make Acrobatics checks to avoid falling on slippery or rough surfaces.
       Finally, when using light steps, the ninja ignores any mechanical traps
       that use a location-based trigger.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
 type: feat

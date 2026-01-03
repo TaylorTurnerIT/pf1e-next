@@ -14,6 +14,8 @@ system:
           cost: 2
           type: action
       name: Normal clear
+      uses:
+        cost: '0'
     - _id: q70szqsvZ2VyUQDW
       activation:
         type: move
@@ -31,6 +33,9 @@ system:
       have at least 1 grit point to perform this deed. Alternatively, if the
       gunslinger spends 1 grit point to perform this deed, she can perform quick
       clear as a move-equivalent action instead of a standard action.</p>
+  sources:
+    - id: PZO1118
+      pages: '10'
   subType: classFeat
   tags:
     - Gunslinger Deed
