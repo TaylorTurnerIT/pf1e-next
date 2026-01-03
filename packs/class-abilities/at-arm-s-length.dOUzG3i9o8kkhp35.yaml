@@ -30,5 +30,9 @@ system:
       range of touch increased to long range via this feat would normally use up
       a spell slot 3 levels higher, but if you spend 3 points from your phrenic
       pool, the spell does not use up a higher spell slot.)</p>
+  links:
+    supplements:
+      - level: 5
+        uuid: Compendium.pf1.feats.Item.KxoxorctRlefGwil
   subType: classFeat
 type: feat

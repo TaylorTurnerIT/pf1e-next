@@ -28,6 +28,10 @@ system:
       <p>At 15th level, three times per day, if you are disabled and take a
       standard action (or any otherwise strenuous action), you avoid taking 1
       point of damage if you succeed at a DC 15 Fortitude saving throw.</p>
+  links:
+    supplements:
+      - level: 7
+        uuid: Compendium.pf1.feats.Item.O0e0UCim27GPKFuW
   sources:
     - id: PZO9293
       pages: '26'

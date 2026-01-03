@@ -27,6 +27,13 @@ system:
       <p>At 5th level, you gain
       @UUID[Compendium.pf1.feats.JreaiTHdyWFNj3Tb]{Dodge} as a bonus feat. You
       do not need to meet the prerequisite to gain this feat.</p>
+  links:
+    supplements:
+      - level: 5
+        uuid: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tags:
     - Revelation

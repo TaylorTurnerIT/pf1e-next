@@ -26,6 +26,9 @@ system:
       <p>At 11th level, you can even hide the use of spell completion items
       using the Conceal Spell feat, though in this case, onlookers receive a +5
       bonus on their skill checks to pierce your subterfuge.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.1Uk54nyzdK9Yfjt4
   sources:
     - id: PZO1134
       pages: '69'

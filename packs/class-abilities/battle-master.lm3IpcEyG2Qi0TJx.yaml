@@ -28,6 +28,12 @@ system:
       @UUID[Compendium.pf1.feats.IER2MzJrjSvxMlNS]{Greater Weapon Focus} feat as
       a bonus feat, for the same weapon chosen for Weapon Specialization. The
       shaman doesn’t need to meet the prerequisites of these feats.</p>
+  links:
+    supplements:
+      - level: 8
+        uuid: Compendium.pf1.feats.Item.YLCvMNeAF9V31m1h
+      - level: 16
+        uuid: Compendium.pf1.feats.Item.IER2MzJrjSvxMlNS
   subType: classFeat
   tags:
     - Battle Spirit

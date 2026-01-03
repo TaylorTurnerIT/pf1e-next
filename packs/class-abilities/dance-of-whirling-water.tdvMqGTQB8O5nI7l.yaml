@@ -28,6 +28,10 @@ system:
       feat, and you can make bull rush combat maneuvers in place of any of the
       attacks granted by Whirlwind Attack; you cannot move with enemies bull
       rushed this way.</p>
+  links:
+    supplements:
+      - level: 11
+        uuid: Compendium.pf1.feats.Item.UnmST9BvRhxT4vq3
   sources:
     - id: PZO9483
       pages: '28'

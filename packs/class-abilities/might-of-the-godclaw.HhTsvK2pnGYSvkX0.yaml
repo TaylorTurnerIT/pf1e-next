@@ -26,6 +26,9 @@ system:
       god’s boons. You never need to spend more than 1 hour per day to perform
       your obedience.</p><p>You must be at least 3rd level to select this
       revelation.</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.feats.Item.FoH6mHqWlkYnWLF6
   sources:
     - id: PZO9293
       pages: '26'
