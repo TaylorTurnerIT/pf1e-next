@@ -41,7 +41,8 @@
       flex: 1;
       margin: 0;
       border: unset;
-      .modesto();
+
+      font: var(--modesto);
     }
   }
 
@@ -56,7 +57,8 @@
 
     .item-name,
     .action-name {
-      .modesto();
+      font: var(--modesto);
+
       align-self: center;
       margin: 0;
       font-weight: bold;
@@ -85,7 +87,6 @@
     .item-description {
       max-height: 600px;
       overflow: hidden auto;
-      .scrollbar();
     }
 
     .identified-info {
@@ -180,9 +181,11 @@
   .fake-inline-roll {
     padding: 1px 4px;
     color: black;
+
     i {
       color: #7a7971;
     }
+
     text-shadow: none;
     font-weight: normal;
     cursor: initial;
@@ -279,6 +282,7 @@
               color: var(--pf1-success);
               font-weight: bold;
             }
+
             &.failure {
               color: var(--pf1-failure);
               font-weight: bold;
@@ -360,6 +364,7 @@
       a.inline-action {
         opacity: 0;
       }
+
       &:hover a.inline-action {
         opacity: 100%;
       }
@@ -379,6 +384,7 @@
       a {
         opacity: 0;
       }
+
       &:hover a {
         opacity: 100%;
       }

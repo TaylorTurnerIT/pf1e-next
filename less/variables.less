@@ -1,39 +1,19 @@
 /* ----------------------------------------- */
-/*  Fonts                                    */
-/* ----------------------------------------- */
-
-@font-face {
-  font-family: "Modesto Condensed Bold";
-  src: url("../../fonts/modesto-condensed/modesto-condensed-bold.woff2") format("woff2");
-}
-
-// Font mixin
-.modesto() {
-  font-family: "Modesto Condensed Bold", "Signika", "Palatino Linotype", serif;
-  font-size: var(--font-size-24);
-  font-variant: small-caps;
-  font-weight: normal;
-}
-
-// Mixin to help identify unused style
-.unused() {
-  background-color: darkred;
-  color: yellow;
-}
-
-/* ----------------------------------------- */
 /*  Sheet Styles                             */
 /* ----------------------------------------- */
 
 .itemBackgroundBase(@base, @alt, @hover) {
   background-color: @base;
+
   &:nth-child(even) {
     background-color: @alt;
   }
+
   &:hover {
     background-color: @hover;
     color: var(--pf1-item-list-hover-text);
   }
+
   &.active {
     background-color: rgba(32, 32, 96, 0.2);
   }
@@ -56,7 +36,7 @@
   --pf1-damage-icon-size: 4rem;
 }
 
-.scrollbar() {
-  scrollbar-width: thin;
-  scrollbar-color: var(--pf1-scrollbar-handle) var(--pf1-scrollbar-background);
+.pf1,
+.pf1-v2 {
+  --modesto: normal small-caps var(--font-size-24) "Modesto Condensed Bold", "Signika", "Palatino Linotype", serif;
 }

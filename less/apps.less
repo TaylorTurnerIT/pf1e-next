@@ -52,6 +52,7 @@
       &.recovered {
         color: #00aa00;
       }
+
       &.recovery-failed {
         color: #aa0000;
       }
@@ -169,7 +170,7 @@
   .form-header {
     margin: 0;
     padding: 0 2px;
-    .modesto();
+    font: var(--modesto);
     font-size: var(--font-size-24);
     border-top: var(--pf1-border-groove);
     border-bottom: var(--pf1-border-groove);
@@ -256,7 +257,6 @@
     .window-content {
       .tab {
         overflow: hidden scroll;
-        .scrollbar();
 
         // Links, description and changes tabs use different scrolling
         &:is([data-tab="description"], [data-tab="links"]) {
@@ -281,6 +281,7 @@
   .notImp {
     text-decoration: firebrick dotted underline;
     text-decoration-skip-ink: none;
+
     &::after {
       color: firebrick;
       font-family: var(--font-awesome);
@@ -292,6 +293,7 @@
 
   .needSteps {
     text-decoration: goldenrod double underline;
+
     &::after {
       color: goldenrod;
       font-family: var(--font-awesome);
@@ -310,7 +312,7 @@
     align-items: center;
 
     :is(h1, h2, h3, h4, h5) {
-      .modesto();
+      font: var(--modesto);
     }
 
     /* Item Name */
@@ -394,7 +396,7 @@
 
   .sheet-navigation {
     flex: 0;
-    .modesto();
+    font: var(--modesto);
     background: rgba(155, 155, 155, 0.3);
     border: 1px solid transparent;
     border-radius: 12px 12px 0 0;
@@ -413,6 +415,7 @@
       &.active {
         background: rgba(155, 155, 155, 0.5);
       }
+
       &:hover {
         background: rgba(155, 155, 155, 0.2);
       }

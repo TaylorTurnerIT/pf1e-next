@@ -39,9 +39,9 @@
   }
 
   .item-type {
-    line-height: var(--pf1-nav-height);
-    .modesto();
+    font: var(--modesto);
     font-size: var(--font-size-20, 16pt);
+    line-height: var(--pf1-nav-height);
     margin: 0;
   }
 
@@ -208,6 +208,7 @@
           &::before {
             content: "(";
           }
+
           &::after {
             content: ")";
           }
@@ -227,6 +228,7 @@
       pointer-events: all; // v13 hack, in case they don't remove over-generic disabling rule
 
       cursor: text;
+
       &[type="checkbox"] {
         cursor: pointer;
       }
