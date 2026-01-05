@@ -141,10 +141,11 @@ export function hideGMSensitiveInfo(cm, html) {
 
       const nroll = Roll.defaultImplementation.safeRollSync(`${roll.total}`);
       elem.dataset.roll = escape(JSON.stringify(nroll));
-      delete elem.dataset.tooltip;
+      elem.dataset.tooltipText = `${roll.total}`;
       elem.classList.add("obfuscated");
     }
 
+    // Obfuscate simple rolls (e.g. saving throws)
     /** @type {HTMLElement[]} */
     const results = html.querySelectorAll(".dice-roll .dice-result");
     for (const result of results) {
@@ -157,7 +158,10 @@ export function hideGMSensitiveInfo(cm, html) {
         );
         elem.classList.add("obfuscated");
         elem.classList.remove("has-details");
+
         delete elem.dataset.tooltip;
+        delete elem.dataset.tooltipText;
+        delete elem.dataset.tooltipHtml;
       }
 
       /** @type {HTMLElement[]} */
