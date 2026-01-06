@@ -173,7 +173,7 @@
         <h5>{{localize "PF1.Movement.Mode.climb"}}</h5>
         <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.climb.base"
           data-type="distance"
-          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
           data-dtype="Number">
           {{#if system.attributes.speed.climb.total}}{{convertDistance system.attributes.speed.climb.total}}{{/if}}
         </span>

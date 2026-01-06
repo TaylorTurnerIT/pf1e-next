@@ -219,7 +219,7 @@
             <h5>{{localize "PF1.Vehicles.Acceleration"}}</h5>
             <span class="value text-box direct speed wheel-adjust" name="system.details.acceleration" data-dtype="Number"
               data-type="distance"
-              data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+              data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
               placeholder="{{localize "PF1.NonApplicable"}}">
               {{convertDistance system.details.acceleration}}
             </span>

@@ -5,11 +5,13 @@
     {{#each sections}}
     <li class="filter-rule" data-action="toggleFilter" data-category="{{../category}}" data-filter="{{id}}">{{label}}</li>
     {{/each}}
+
     {{#if prepared}}
     <li class="filter-rule special prepared" data-action="toggleFilter" data-category="{{category}}" data-filter="prepared"
       data-tooltip="PF1.FilterPrepared"><i class="fa-solid fa-fw fa-feather-pointed" inert></i>
     </li>
     {{/if}}
+
     <li class="filter-rule special empty" data-tooltip="PF1.FilterEmpty"
       data-action="toggleFilter" data-category="{{category}}" data-filter="empty">
       <i class="fa-solid fa-fw fa-folder-closed" inert></i>
@@ -41,6 +43,6 @@
       data-tooltip="PF1.Filter.component.material">
       <span>{{ localize "PF1.SpellComponents.Type.material.Abbr" }}</span>
     </li>
+    {{/if}}
   </ul>
-  {{/if}}
 </div>
