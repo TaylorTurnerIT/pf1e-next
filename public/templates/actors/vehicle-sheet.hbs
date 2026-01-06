@@ -28,10 +28,9 @@
           </li>
           {{! Space }}
           <li class="vehicle-space">
-              <label for="squares-{{appId}}">{{localize "PF1.Vehicles.Squares"}}</label>
-              <input id="squares-{{appId}}" name="system.squares" type="number" value="{{system.squares}}" placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
+            <label for="squares-{{appId}}">{{localize "PF1.Vehicles.Squares"}}</label>
+            <input id="squares-{{appId}}" name="system.squares" type="number" value="{{system.squares}}" placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
               data-tooltip="PF1.Vehicles.Squares" min="1" step="1">
-            </span>
           </li>
         </ul>
         <ul class="summary options">

@@ -164,7 +164,7 @@
         <h5>{{localize "PF1.Movement.Mode.land"}}</h5>
         <span class="value text-box direct speed wheel-adjust" name="system.attributes.speed.land.base"
           data-type="distance"
-          data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
+          data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
           data-dtype="Number">
           {{#if system.attributes.speed.land.total}}{{convertDistance system.attributes.speed.land.total}}{{/if}}
         </span>
