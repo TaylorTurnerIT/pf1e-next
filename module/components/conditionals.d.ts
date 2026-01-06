@@ -3,7 +3,7 @@ export {};
 declare module "./conditionals.mjs" {
   interface ItemConditional {
     _id: string;
-    name: string;
+    name?: string;
     default?: boolean;
     modifiers?: Collection<ItemConditionalModifier>;
     /**

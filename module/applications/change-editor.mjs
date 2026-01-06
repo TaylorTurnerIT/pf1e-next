@@ -367,7 +367,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     if (event.detail > 1) return; // Ignore repeated clicks
     const id = event.button === 2 ? this.change.id : this.change.uuid;
     const type = event.button === 2 ? "id" : "uuid";
-    const label = game.i18n.localize("PF1.Change");
+    const label = game.i18n.localize("PF1.Changes.Singular");
     game.clipboard.copyPlainText(id);
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }

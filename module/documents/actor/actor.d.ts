@@ -182,9 +182,10 @@ interface EnrichedResistanceEntry {
 
 interface TargetedApplyDamageOptions {
   /**
-   * @defaultValue false
+   * Whether to force showing the dialog.
    */
-  forceDialog?: boolean;
+  dialog?: boolean;
+
   /**
    * Value to reduce the damage or healing by after ratio has been applied.
    */

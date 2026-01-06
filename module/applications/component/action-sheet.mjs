@@ -127,7 +127,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         },
         {
           id: "conditionals",
-          label: "PF1.Conditionals",
+          label: "PF1.Conditionals.Plural",
         },
       ],
     },
@@ -664,11 +664,27 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const { name } = target.dataset;
 
     const index = Number(target.dataset.index);
+    /** @type {Array<string>} */
     const notes = foundry.utils.getProperty(this.action.toObject(), name) ?? [];
+    const toDeleteNote = notes[index];
     notes.splice(index, 1);
     const updateData = { [name]: notes };
 
-    this.action.update(updateData);
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    // We want to skip the dialog if the note is empty
+    const effectiveSkipDialog = toDeleteNote?.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.format("PF1.CardNotes.Delete.Title") },
+          classes: ["pf1-v2", "delete-card-note"],
+          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { content: toDeleteNote, item: this.action.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) this.action.update(updateData);
   }
 
   /**
@@ -699,10 +715,30 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     event.preventDefault();
 
     const conditionalId = target.closest("[data-conditional]").dataset.conditional;
-    /** @type {pf1.components.ItemConditional} */
     const conditional = this.action.conditionals.get(conditionalId);
 
-    return conditional.delete();
+    if (!conditional) throw new Error(`Conditional ${conditionalId} not found!`);
+
+    const isEmpty = !conditional.modifiers?.size;
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: {
+            title: game.i18n.format("PF1.Conditionals.Delete.Title", {
+              conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
+            }),
+          },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) return conditional.delete();
   }
 
   /**
@@ -738,9 +774,29 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const li = target.closest(".conditional-modifier");
     const conditional = this.action.conditionals.get(li.dataset.conditional);
-    const modifier = conditional.modifiers.get(li.dataset.modifier);
+    const modifierId = li.dataset.modifier;
+    const modifier = conditional.modifiers.get(modifierId);
 
-    return modifier.delete();
+    if (!modifier) throw new Error(`Conditional Modifier Effect ${modifierId} not found!`);
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = modifier.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: {
+            title: game.i18n.format("PF1.Conditionals.Modifiers.Delete.Title", {
+              conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
+            }),
+          },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) return modifier.delete();
   }
 
   /**

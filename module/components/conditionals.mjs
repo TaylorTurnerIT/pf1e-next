@@ -399,6 +399,18 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
   }
 
   /**
+   * Whether the conditional modifier is empty by checking if the fields default values haven't changed.
+   *
+   * @type {boolean}
+   */
+  get isEmpty() {
+    return (
+      (!this.formula || this.formula === this.schema.fields.formula.initial) &&
+      (!this.target || this.target === this.schema.fields.target.initial)
+    );
+  }
+
+  /**
    * Create conditional modifier
    *
    * @category Document

@@ -1,0 +1,5 @@
+{
+  "message": "Added settings for skipping destructive confirmation prompts and apply damage dialog.",
+  "type": "Changelog",
+  "issue": "3392"
+}

@@ -135,7 +135,7 @@ export class ChatAttack {
       {
         notes: this.effectNotes,
         css: "effect-notes",
-        header: game.i18n.localize("PF1.EffectNotes"),
+        header: game.i18n.localize("PF1.CardNotes.effect.Plural"),
       }
     );
 

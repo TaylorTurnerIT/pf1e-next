@@ -785,6 +785,7 @@ export class ItemPF extends ItemBasePF {
    */
   _prepareChanges() {
     const prior = this.changes;
+    /** @type {Collection<pf1.components.ItemChange>} */
     const collection = new Collection();
     for (const c of this.system.changes ?? []) {
       // Is already instanced (pre-initialized by item datamodel)

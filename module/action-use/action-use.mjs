@@ -1201,7 +1201,7 @@ export class ActionUse {
       chatData.sound = CONFIG.sounds.dice;
 
     // Get extra text
-    const extraText = await this.enrichNotes(templateData.footnotes, "PF1.Footnotes", "footnotes");
+    const extraText = await this.enrichNotes(templateData.footnotes, "PF1.CardNotes.footer.Plural", "footnotes");
 
     // Enrich effect notes
     await this.enrichEffectNotes();

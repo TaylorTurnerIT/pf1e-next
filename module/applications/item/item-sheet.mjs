@@ -2203,7 +2203,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
 
-    const confirmed = event.shiftKey
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: { title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }) },
@@ -2924,7 +2928,11 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     const actionId = target.closest(".item[data-action-id]").dataset.actionId;
     const action = this.item.actions.get(actionId);
 
-    const confirmed = event.shiftKey
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },
@@ -3073,15 +3081,31 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static _onDeleteChange(event, target) {
+  static async _onDeleteChange(event, target) {
     event.preventDefault();
 
     const changeId = target.dataset.changeId;
 
     const tooltip = target.closest(".locked-tooltip");
     game.tooltip.dismissLockedTooltip(tooltip);
+    const change = this.item.changes.get(changeId);
 
-    this.item.changes.get(changeId)?.delete();
+    if (!change) throw new Error(`Change "${changeId}" not found!`);
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = change.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("PF1.Changes.Delete.Title") },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) change.delete();
   }
 
   /**
@@ -3126,17 +3150,31 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {void}
+   * @returns {Promise<unknown>}
    */
-  static _onDeleteContextNote(event, target) {
+  static async _onDeleteContextNote(event, target) {
     const li = target.closest(".context-note[data-note]");
     const noteIndex = Number(li.dataset.note);
 
+    /** @type {Array<string>} */
     const contextNotes = this.item.toObject().system.contextNotes || [];
     contextNotes.splice(noteIndex, 1);
     const updateData = { "system.contextNotes": contextNotes };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("PF1.ContextNotes.Delete.Title") },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   /**
@@ -3193,12 +3231,13 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {void}
+   * @returns {Promise<unknown>}
    */
   static async _onDeleteLink(event, target) {
     event.preventDefault();
 
     const { type, uuid, index } = target.dataset;
+    /** @type {Array<string>} */
     const links = this.item.toObject().system.links?.[type] ?? [];
 
     const deleted = links.splice(Number(index), 1);
@@ -3210,7 +3249,21 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     Hooks.callAll("pf1DeleteItemLink", this.item, deleted, type);
 
     const updateData = { "system.links": { [type]: links } };
-    return this._updateObject(event, this._getSubmitData(updateData));
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("PF1.Links.Delete.Title") },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
   }
 
   static async _onDeleteResource(event, _target) {
@@ -3520,18 +3573,33 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {Promise<void>}
+   * @returns {Promise<unknown>}
    */
   static async _onDeleteCardNote(event, target) {
     event.preventDefault();
 
     const { name, action } = target.dataset;
 
+    /** @type {Array<string>} */
     const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
+    const toDeleteNote = notes[Number(target.dataset.index)];
     notes.splice(Number(target.dataset.index), 1);
     const updateData = { [name]: notes };
 
-    return this._updateObject(event, this._getSubmitData(updateData));
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = toDeleteNote?.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.format("PF1.CardNotes.Delete.Title") },
+          classes: ["pf1-v2", "delete-card-note"],
+          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { content: toDeleteNote, item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) return this._updateObject(event, this._getSubmitData(updateData));
   }
 }
 

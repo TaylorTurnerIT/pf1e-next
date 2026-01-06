@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `Actor#applyDamage()` `forceDialog` option renamed to `dialog`.",
+  "type": "API",
+  "issue": "3392"
+}

@@ -2374,7 +2374,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
             /*
             const hasOptionalConditionals = action?.conditionals.find((c) => !c.default);
             if (hasOptionalConditionals) {
-              // <span class="span3">+ {{localize "PF1.Conditionals"}}</span>
+              // <span class="span3">+ {{localize "PF1.Conditionals.Plural"}}</span>
             }
             */
 
@@ -3642,7 +3642,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    *
    * @private
    * @this {ActorSheetPF}
-   * @param {Event} event
+   * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
   static async _onDeleteSkill(event, target) {
@@ -3667,7 +3667,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     let confirm = true;
 
-    if (!pf1.utils.internal.getSkipActionPrompt()) {
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    // TODO (jsdoc): investigate if we can automate types discovery on setting
+    const skipDialogSetting = /** @type {boolean} */ (game.settings.get("pf1", "skipDestructivePrompts"));
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    if (!effectiveSkipDialog) {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: { title: game.i18n.format("PF1.DeleteSkillTitle", { name: info.fullName }), icon: "fa-solid fa-trash" },
         content: `<p>${game.i18n.localize("PF1.DeleteSkillConfirmation")}</p>`,
@@ -4117,7 +4121,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     target.disabled = true;
     try {
-      if (pf1.utils.internal.getSkipActionPrompt()) return item.delete();
+      // TODO (#3392): this logic is repeated a lot and could be refactored
+      /** @type {boolean} */
+      const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+      const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+      if (effectiveSkipDialog) return item.delete();
 
       // Find linked items that would be deleted with this
       const linked = new Set();

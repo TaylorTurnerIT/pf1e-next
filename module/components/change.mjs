@@ -152,6 +152,15 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
+   * Whether the change is empty by checking if the fields default values haven't changed.
+   *
+   * @type {boolean}
+   */
+  get isEmpty() {
+    return !this.formula && !this.target;
+  }
+
+  /**
    * Prepare in-memory data.
    *
    * @category Document

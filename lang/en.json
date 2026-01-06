@@ -232,6 +232,10 @@
         "Label": "Supplements",
         "Help": "Supplemental items are added alongside this item when added to an actor.",
         "LevelHint": "Level at which this item is added."
+      },
+      "Delete": {
+        "Title": "Delete Link",
+        "Confirm": "Are you sure you want to delete this link from {item}?"
       }
     },
 
@@ -1826,13 +1830,29 @@
     "Info_FirstClass_Compendium": "Class Compendium",
     "Info_MissingClass": "Your character is missing a class. Go to the Classes section on the Summary tab of your character sheet.",
 
+    "CardNotes": {
+      "effect": {
+        "Plural": "Effect Notes",
+        "Hint": "Notes printed for each instance, e.g. for each individual attack about the effects of it."
+      },
+      "footer": {
+        "Plural": "Foot Notes",
+        "Hint": "Notes printed at the bottom of a chat card only."
+      },
+      "Delete": {
+        "Title": "Delete Card Note",
+        "Confirm": "Are you sure you want to delete card note with <em>{content}</em> from {item}?"
+      }
+    },
     "CMDNotes": "CMD Notes",
-    "Footnotes": "Footnotes",
-    "FootnotesHint": "Notes printed at the bottom of a chat card only.",
-    "EffectNotes": "Effect Notes",
-    "EffectNotesHint": "Notes printed for each instance, e.g. for each individual attack about the effects of it.",
     "SpellResistanceNotes": "Spell Resistance Notes",
-    "ContextNotes": "Context Notes",
+    "ContextNotes": {
+      "Plural": "Context Notes",
+      "Delete": {
+        "Title": "Delete Context Note",
+        "Confirm": "Are you sure you want to delete this context note from {item}?"
+      }
+    },
     "ACNotes": "AC Notes",
     "SaveNotes": "Save Notes",
     "CLNotes": "Caster Level Notes",
@@ -2461,11 +2481,29 @@
     "Attacks": "Attacks",
     "Biography": "Biography",
     "Buffs": "Buffs",
-    "Change": "Change",
-    "Changes": "Changes",
+    "Changes": {
+      "Singular": "Change",
+      "Plural": "Changes",
+      "Delete": {
+        "Title": "Delete Change",
+        "Confirm": "Are you sure you want to delete this change from {item}?"
+      }
+    },
     "GrantedTraits": "Granted Traits",
     "CombatManeuver": "Combat Maneuver",
-    "Conditionals": "Conditional Modifiers",
+    "Conditionals": {
+      "Plural": "Conditional Modifiers",
+      "Delete": {
+        "Title": "Delete Conditional Modifier: {conditional}",
+        "Confirm": "Are you sure you want to delete this conditional modifier from {item}?"
+      },
+      "Modifiers": {
+        "Delete": {
+          "Title": "Delete Effect: {effect}",
+          "Confirm": "Are you sure you want to delete this effect from {item}?"
+        }
+      }
+    },
     "ConImm": "Condition & Effect Immunities",
     "ConRes": "Condition Resistances",
     "Copy": "Copy",
@@ -3965,8 +4003,14 @@
       "CybertechHint": "Enable cybertech features even without cybertech installed, such as displaying implantation capacity.",
       "CriticalConfirm": "Critical Confirmation Rolls",
       "CriticalConfirmHint": "If disabled, critical confirmation rolls are replaced with Defense DC display, for Armor as DR optional rule.",
-      "SkipActionDialogsN": "Skip Action Prompts",
-      "SkipActionDialogsH": "Skips action prompts (such as those from attacks and saving throws) unless you Shift-click them",
+      "SkipDialogs": {
+        "Action": "Skip Action Prompts",
+        "ActionHint": "Skips action prompts. Shift-click inverts this behaviour always.",
+        "ApplyDamage": "Skip Apply Damage Prompts",
+        "ApplyDamageHint": "Skips damage configuration dialog, applying value as is. Shift-click inverts this behaviour always.",
+        "Destructive": "Skip Destructive Prompts",
+        "DestructiveHint": "Skips destructive prompts (such as those from removing items). Shift-click inverts this behaviour always."
+      },
       "MeasureOnQuickUse": "Measure Template on quick use",
       "MeasureOnQuickUseHint": "Enables the placement of measure templates when skipping the action prompt.",
       "DualHealDefault": "Dual Heal by default",

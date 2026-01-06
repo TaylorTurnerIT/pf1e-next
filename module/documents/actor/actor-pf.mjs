@@ -2007,10 +2007,17 @@ export class ActorPF extends ActorBasePF {
     options.asNonlethal ??= false;
     options.critMult ??= 0;
     options.asWounds ??= false;
-    options.forceDialog ??= false;
 
-    // Dialog skipped
-    if (pf1.skipConfirmPrompt ? options.forceDialog : !options.forceDialog) {
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipApplyDamageDialogs");
+    const effectiveSkipDialog = options.event?.shiftKey ? !skipDialogSetting : skipDialogSetting;
+
+    /**
+     * {@link options.dialog} is our first line of truth. If not found we rely
+     * on the setting that should be inverted if the shift key is held.
+     */
+    if (options?.dialog === false || effectiveSkipDialog) {
       const promises = options.targets.map((t) => {
         const tOptions = foundry.utils.deepClone(options);
         // Copy instances so modifying them doesn't alter instances on other targets
