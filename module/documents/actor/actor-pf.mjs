@@ -2008,16 +2008,26 @@ export class ActorPF extends ActorBasePF {
     options.critMult ??= 0;
     options.asWounds ??= false;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipApplyDamageDialogs");
-    const effectiveSkipDialog = options.event?.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    // @deprecated
+    if (typeof options.forceDialog === "boolean") {
+      foundry.utils.logCompatibilityWarning(
+        "forceDialog option for ActorPF#applyDamage() is deprecated in favor of dialog option.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      options.dialog ??= options.forceDialog;
+    }
 
-    /**
-     * {@link options.dialog} is our first line of truth. If not found we rely
-     * on the setting that should be inverted if the shift key is held.
-     */
-    if (options?.dialog === false || effectiveSkipDialog) {
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    // Use provided setting or fall back to default setting
+    let showDialog = options.dialog ?? !game.settings.get("pf1", "skipApplyDamageDialogs");
+    // Invert choice if shift is held
+    // Calling code should not supply event option if this is not desirable.
+    if (options.event?.shiftKey) showDialog = !showDialog;
+
+    if (!showDialog) {
       const promises = options.targets.map((t) => {
         const tOptions = foundry.utils.deepClone(options);
         // Copy instances so modifying them doesn't alter instances on other targets
