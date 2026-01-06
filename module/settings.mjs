@@ -688,8 +688,8 @@ export function registerSystemSettings() {
    * Skip action dialog
    */
   game.settings.register("pf1", "skipActionDialogs", {
-    name: "PF1.SETTINGS.SkipDialogs.ActionN",
-    hint: "PF1.SETTINGS.SkipDialogs.ActionH",
+    name: "PF1.SETTINGS.SkipDialogs.Action",
+    hint: "PF1.SETTINGS.SkipDialogs.ActionHint",
     scope: "client",
     config: true,
     default: false,
@@ -700,8 +700,8 @@ export function registerSystemSettings() {
    * Skip destructive action confirmation dialogs.
    */
   game.settings.register("pf1", "skipDestructivePrompts", {
-    name: "PF1.SETTINGS.SkipDialogs.DestructiveN",
-    hint: "PF1.SETTINGS.SkipDialogs.DestructiveH",
+    name: "PF1.SETTINGS.SkipDialogs.Destructive",
+    hint: "PF1.SETTINGS.SkipDialogs.DestructiveHint",
     scope: "client",
     config: true,
     default: false,
@@ -712,8 +712,8 @@ export function registerSystemSettings() {
    * Skip apply damage dialog.
    */
   game.settings.register("pf1", "skipApplyDamageDialogs", {
-    name: "PF1.SETTINGS.SkipDialogs.ApplyDamageN",
-    hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageH",
+    name: "PF1.SETTINGS.SkipDialogs.ApplyDamage",
+    hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageHint",
     scope: "client",
     config: true,
     default: false,
