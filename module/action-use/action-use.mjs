@@ -1930,9 +1930,7 @@ export class ActionUse {
 
     // Deselect targets
     if (game.settings.get("pf1", "clearTargetsAfterAttack") && game.user.targets.size) {
-      game.user._onUpdateTokenTargets([]);
-      // Above does not communicate targets to other users, so..
-      game.user.broadcastActivity({ targets: [] });
+      canvas.tokens?.setTargets([]);
     }
 
     // Wait for chat message to be created before continuing

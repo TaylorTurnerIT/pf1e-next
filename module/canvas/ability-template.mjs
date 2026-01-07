@@ -157,6 +157,10 @@ export class AbilityTemplate extends MeasuredTemplatePF {
       (t) => t.visible && t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET
     );
 
+    // Simulate targets (local only)
+    // NOTE: If user was targeting something prior, those are never restored.
+    // Assumption is that this preview becomes the new truth.
+    // BUG: They are not restored even if placement is cancelled.
     game.user._onUpdateTokenTargets(targets.map((t) => t.id));
   }
 
@@ -242,7 +246,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     // Call Foundry's preview cleanup
     this.layer._onDragLeftCancel(event);
 
-    // Clear simulated targets
+    // Clear simulated targets (not-broadcast to others)
     game.user._onUpdateTokenTargets([]);
 
     // Remove event listeners
