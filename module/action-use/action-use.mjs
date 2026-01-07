@@ -1930,7 +1930,7 @@ export class ActionUse {
 
     // Deselect targets
     if (game.settings.get("pf1", "clearTargetsAfterAttack") && game.user.targets.size) {
-      game.user.updateTokenTargets([]);
+      game.user._onUpdateTokenTargets([]);
       // Above does not communicate targets to other users, so..
       game.user.broadcastActivity({ targets: [] });
     }
