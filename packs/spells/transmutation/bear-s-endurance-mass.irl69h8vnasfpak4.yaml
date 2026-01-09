@@ -26,7 +26,7 @@ system:
         type: will
       target:
         value: >-
-          creature one creature/level, no two of which can be more than 30 ft.
+          one creature/level, no two of which can be more than 30 ft.
           apart
   components:
     divineFocus: 2
