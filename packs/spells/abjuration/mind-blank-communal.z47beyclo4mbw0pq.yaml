@@ -25,7 +25,7 @@ system:
         harmless: true
         type: will
       target:
-        value: one creature
+        value: creatures touched
   components:
     somatic: true
     verbal: true
