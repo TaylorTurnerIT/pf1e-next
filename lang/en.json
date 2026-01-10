@@ -4006,6 +4006,8 @@
       "SkipDialogs": {
         "Action": "Skip Action Prompts",
         "ActionHint": "Skips action prompts. Shift-click inverts this behaviour always.",
+        "Roll": "Skip Roll Prompts",
+        "RollHint": "Skips roll prompts (skill, save, init, etc.). Shift-click inverts this behaviour always.",
         "ApplyDamage": "Skip Apply Damage Prompts",
         "ApplyDamageHint": "Skips damage configuration dialog, applying value as is. Shift-click inverts this behaviour always.",
         "Destructive": "Skip Destructive Prompts",

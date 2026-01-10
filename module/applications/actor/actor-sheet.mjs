@@ -3415,7 +3415,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const bookId = target.closest("[data-tab]").dataset.tab;
 
-    this.actor.rollConcentration(bookId, { token: this.token });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollConcentration(bookId, { token: this.token, skipDialog });
   }
 
   /**
@@ -3429,7 +3434,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const bookId = target.closest("[data-tab]").dataset.tab;
 
-    this.actor.rollCL(bookId, { token: this.token });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollCL(bookId, { token: this.token, skipDialog });
   }
 
   /**
@@ -4287,9 +4297,14 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onRollAbilityTest(event, target) {
     event.preventDefault();
 
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
     /** @type {AbilityId} */
     const ability = target.closest(".ability[data-ability]").dataset.ability;
-    this.actor.rollAbilityTest(ability, { token: this.token });
+    this.actor.rollAbilityTest(ability, { token: this.token, skipDialog });
   }
 
   /**
@@ -4303,7 +4318,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onRollBAB(event, target) {
     event.preventDefault();
 
-    this.actor.rollBAB({ token: this.token, event });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollBAB({ token: this.token, event, skipDialog });
   }
 
   /**
@@ -4320,7 +4340,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const maneuver = target.dataset.type === "cmb";
     const ranged = target.dataset.ranged === "true";
 
-    this.actor.rollAttack({ maneuver, ranged, token: this.token });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollAttack({ maneuver, ranged, token: this.token, skipDialog });
   }
 
   /**
@@ -4334,11 +4359,17 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onRollInitiative(event, target) {
     event.preventDefault();
 
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
     this.actor.rollInitiative({
       createCombatants: true,
       rerollInitiative: game.user.isGM,
       token: this.token,
       event,
+      skipDialog,
     });
   }
 
@@ -4348,7 +4379,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @private
    * @this {ActorSheetPF}
    * @param target
-   * @param {Event} event
+   * @param {PointerEvent} event
    */
   static _onRollSavingThrow(event, target) {
     event.preventDefault();
@@ -4356,7 +4387,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     /** @type {SaveId} */
     const saveId = target.dataset.save;
 
-    this.actor.rollSavingThrow(saveId, { token: this.token });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollSavingThrow(saveId, { token: this.token, skipDialog });
   }
 
   /* -------------------------------------------- */
@@ -4698,7 +4734,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const subSkill = target.dataset.subSkill;
     const skillId = subSkill ? `${skill}.${subSkill}` : skill;
 
-    this.actor.rollSkill(skillId, { token: this.token, event });
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const setting = game.settings.get("pf1", "skipRollDialogs");
+    const skipDialog = event.shiftKey ? !setting : setting;
+
+    this.actor.rollSkill(skillId, { token: this.token, event, skipDialog });
   }
 
   /* -------------------------------------------- */

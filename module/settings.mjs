@@ -697,6 +697,18 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Skip roll confirmation dialogs.
+   */
+  game.settings.register("pf1", "skipRollDialogs", {
+    name: "PF1.SETTINGS.SkipDialogs.Roll",
+    hint: "PF1.SETTINGS.SkipDialogs.RollHint",
+    scope: "client",
+    config: true,
+    default: false,
+    type: Boolean,
+  });
+
+  /**
    * Skip destructive action confirmation dialogs.
    */
   game.settings.register("pf1", "skipDestructivePrompts", {
