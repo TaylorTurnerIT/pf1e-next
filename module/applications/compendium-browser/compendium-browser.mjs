@@ -319,6 +319,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // Apply datamodel cleanup to get default values when missing
     if (model) result.system = model.cleanData(result.system);
 
+    result.details = [];
+
     // Add `pack` related fields to allow filtering by pack and label display
     result.__pack = pack.collection;
     result.__packLabel = pack.metadata.label;

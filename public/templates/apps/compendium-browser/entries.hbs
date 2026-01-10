@@ -4,10 +4,32 @@
   <img class="profile" src="{{img}}" loading="lazy">
   <div class="entry-details">
     <h4 class="entry-name"><a>{{name}}</a></h4>
+
+    {{! Details }}
+    {{#if details.length}}
+    <ul class="detail-list">
+    {{#each details}}
+      <li class="detail-entry" data-detail="{{id}}">
+        {{#if icon}}
+        <i class="{{icon}}" inert></i>
+        {{/if}}
+        <label>{{localize label}}</label>:
+        <span class="value">{{value}}</span>
+        {{#if unit}}
+        <span class="unit">{{unit}}</span>
+        {{/if}}
+      </li>
+    {{/each}}
+    </ul>
+    {{/if}}
+
+    {{! Collection }}
     <span class="entry-source">
       <i class="fa-solid {{__packTypeIcon}}" data-tooltip aria-label="{{__packTypeLabel}}"></i>
       {{localize __packLabel}}
     </span>
+
+    {{! Summary }}
     {{#if system.description.summary}}
     <p class="entry-summary">
       {{system.description.summary}}

@@ -52,6 +52,27 @@ export class ItemBrowser extends CompendiumBrowser {
       }
     }
 
+    const model = CONFIG.Item.dataModels[entry.type];
+    result.isPhysical = model.isPhysical ?? false;
+
+    if (result.isPhysical) {
+      // Price display
+      // BUG: This is invalid since it will ignore details getPrice() would catch
+      // BUG: Potentially invalid currency formatting
+
+      const unit = game.i18n
+        .localize(`PF1.Currency.Inline.${pf1.config.currency.standard}`)
+        .replace(/\s*\{value}\s*/, "");
+
+      result.details.push({
+        id: "price",
+        icon: "fa-solid fa-coins",
+        label: "PF1.Price",
+        value: result.system.price ?? 0,
+        unit,
+      });
+    }
+
     return result;
   }
 }
