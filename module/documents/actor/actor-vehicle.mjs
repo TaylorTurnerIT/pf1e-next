@@ -164,7 +164,7 @@ export class ActorVehiclePF extends ActorPF {
       subject: { save: savingThrowId },
       chatTemplateData: { properties },
       properties,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
@@ -243,7 +243,7 @@ export class ActorVehiclePF extends ActorPF {
         "systems/pf1/templates/chat/defenses-vehicle.hbs",
         templateData
       ),
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token, alias: token?.name }),
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       rollMode,
       system: {
         subject: { info: "defenses" },
