@@ -71,6 +71,15 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
 
     const name = match[4];
     if (name?.indexOf("::") > -1) {
+      foundry.utils.logCompatibilityWarning(
+        "Content link label override with double colon (::) is deprecated with no replacement.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+          once: true,
+        }
+      );
+
       const args = name.split("::"),
         label = args.pop();
 

@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Content link double colon (`::`) label override is deprecated with no replacement.",
+  "type": "API",
+  "issue": "4555"
+}
