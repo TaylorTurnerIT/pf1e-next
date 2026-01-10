@@ -563,11 +563,11 @@ export class PhysicalItemModel extends ActionItemModel {
    * @param {boolean} [options.single=false] - Return value of singular item instead of the actual stack. Disables recursive option.
    * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
    * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
-   * @param options.ratio
+   * @param {number} [options.ratio]
+   * @param {boolean} [options.base] - Return only base value. This forces single & maximized to true.
    * @returns {number} The item's value
    */
   getValue({
-    // eslint-disable-next-line no-unused-vars
     recursive = true, // Not used by all types, so unused in this base implementation
     ratio,
     inLowestDenomination = true,
@@ -575,7 +575,14 @@ export class PhysicalItemModel extends ActionItemModel {
     single = false,
     identical = false,
     maximized = false,
+    base = false,
   } = {}) {
+    // Base value always returns it for single entity with max charges (a single fresh item)
+    if (base) {
+      single = true;
+      maximized = true;
+    }
+
     const hasFiniteCharges = this.hasFiniteCharges;
     const maxChargesValue = hasFiniteCharges ? this.maxCharges : 0;
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
@@ -592,10 +599,14 @@ export class PhysicalItemModel extends ActionItemModel {
         value += (this.uses?.pricePerUse ?? 0) * charges;
       }
 
+      // .price is gp, convert to cp
+      if (inLowestDenomination) value *= pf1.config.currency.standardRate;
+
+      if (base) return value;
+
       // Apply cost multiplier
       value *= this.getCostMultiplier();
 
-      if (inLowestDenomination) value *= pf1.config.currency.standardRate;
       if (this.isBroken) value *= pf1.config.costMultipliers.broken;
       if (this.timeworn) {
         if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;

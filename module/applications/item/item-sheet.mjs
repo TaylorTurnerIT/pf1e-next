@@ -1508,12 +1508,10 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
   }
 
   _onHoverPriceTooltip(event, content, identified = true) {
-    let cp = this.item.system.getValue({
-      sellValue: 1,
-      single: true,
-      inLowestDenomination: true,
-      forceUnidentified: !identified,
-    });
+    /** @type {pf1.models.item.PhysicalItemModel} */
+    const system = this.item.system;
+
+    let cp = system.getValue({ single: true, forceUnidentified: !identified });
 
     cp = Math.floor(cp); // getValue() can return decimals
 
@@ -1536,13 +1534,16 @@ export class ItemSheetPF extends foundry.appv1.sheets.ItemSheet {
     }
 
     // Include base price if it differs from per item price
-    const base = (this.item.system.price ?? 0) * (pf1.config.currency.standardRate ?? 1);
-    if (cp !== base) {
+    const base = system.getValue({ base: true, forceUnidentified: identified === false });
+
+    if (cp !== base || system.quantity > 1) {
       const inlineBase = valueParts(base);
       content.push(game.i18n.format("PF1.StackDetails.Base", { value: pf1.utils.i18n.join(inlineBase) }));
     }
 
-    content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: pf1.utils.i18n.join(inline) }));
+    if (system.quantity > 1) {
+      content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: pf1.utils.i18n.join(inline) }));
+    }
   }
 
   /**
