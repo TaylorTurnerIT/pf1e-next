@@ -4317,7 +4317,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onUseGenericAttack(event, target) {
     event.preventDefault();
 
-    const maneuver = target.dataset.type !== "weapon";
+    const maneuver = target.dataset.type === "cmb";
     const ranged = target.dataset.ranged === "true";
 
     this.actor.rollAttack({ maneuver, ranged, token: this.token });

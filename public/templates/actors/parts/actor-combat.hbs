@@ -13,7 +13,12 @@
 
   {{! CMB }}
   <div class="info-box attribute attack cmb" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
-    <h5><a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}} data-type="cmb" data-ranged="false">{{localize "PF1.CMBAbbr"}}</a></h5>
+    <h5>
+      <a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}"
+        {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}} data-type="cmb" data-ranged="false">
+        {{localize "PF1.CMBAbbr"}}
+      </a>
+    </h5>
     <span class="value">
       {{#if system.config.noManeuvers}}
       <i class="fa-solid fa-minus" inert></i>
@@ -26,20 +31,20 @@
   <div class="info-box-joined generic-attacks">
     {{! Melee }}
     <div class="info-box attribute attack melee weapon" data-attribute="attack" data-type="weapon" data-range="melee" data-tooltip-extended="generic.attack.melee">
-      <h5><a class="rollable" data-action="useGenericAttack"><span>{{localize "PF1.Melee"}}</span></a></h5>
+      <h5><a class="rollable" data-action="useGenericAttack" data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</a></h5>
       <span class="value">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
     </div>
 
     {{! Ranged }}
     <div class="info-box attribute attack ranged weapon" data-attribute="attack" data-type="weapon" data-range="ranged" data-tooltip-extended="generic.attack.ranged">
-      <h5><a class="rollable" data-action="useGenericAttack"><span>{{localize "PF1.Ranged"}}</span></a></h5>
+      <h5><a class="rollable" data-action="useGenericAttack" data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</a></h5>
       <span class="value">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
     </div>
   </div>
 
   {{! Initiative }}
   <div class="info-box attribute initiative" data-attribute="initiative" data-tooltip-extended="init">
-    <h5><a class="rollable" data-action="rollInit"><span>{{localize "PF1.Initiative"}}</span></a></h5>
+    <h5><a class="rollable" data-action="rollInit">{{localize "PF1.Initiative"}}</a></h5>
     <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
   </div>
 </header>
