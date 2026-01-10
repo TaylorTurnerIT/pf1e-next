@@ -32,58 +32,10 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   /**
-   * Called by getTrackedAttributes() when not dealing with data models.
-   *
-   * @override
-   * @hidden
-   */
-  static _getTrackedAttributesFromObject(data, path = []) {
-    if (path[0] === "conditions") return { bar: [], value: [] };
-
-    const attr = super._getTrackedAttributesFromObject(data, path);
-
-    if (path[0] === "attributes") {
-      if (path.length === 1) {
-        // These are necessary for token config inclusion which does not delve into hp, vigor or wounds for some reason
-        // This has no effect on combat tracker resources for some reason
-        attr.value.push(
-          ["attributes", "hp", "value"],
-          ["attributes", "hp", "offset"],
-          ["attributes", "hp", "max"],
-          ["attributes", "hp", "temp"],
-          ["attributes", "hp", "nonlethal"],
-          ["attributes", "vigor", "value"],
-          ["attributes", "vigor", "offset"],
-          ["attributes", "vigor", "max"],
-          ["attributes", "vigor", "temp"],
-          ["attributes", "wounds", "value"],
-          ["attributes", "wounds", "offset"],
-          ["attributes", "wounds", "max"]
-        );
-      }
-
-      const hpPart = path[1];
-      // Needed by combat tracker and token resources for consistent availability of bars
-      if (path.length === 2 && pf1.const.healthKeys.has(hpPart)) {
-        attr.value.push(
-          ["attributes", hpPart, "value"],
-          ["attributes", hpPart, "max"],
-          ["attributes", hpPart, "offset"]
-        );
-        attr.bar.push(["attributes", hpPart]);
-      }
-    }
-
-    // If data is missing entirely, AC will not be listed but the others will
-    if (!data) {
-      attr.value.push(["attributes", "ac", "normal", "total"]);
-    }
-
-    return attr;
-  }
-
-  /**
    * Override to add in HP for vehicles.
+   *
+   * @todo
+   * - Replace these with readonly datamodel fields (Foundry v14)
    *
    * @override
    * @hidden
@@ -91,12 +43,17 @@ export class TokenDocumentPF extends TokenDocument {
   static _getTrackedAttributesFromSchema(schema, path = []) {
     const attr = super._getTrackedAttributesFromSchema(schema, path);
 
-    if (path[0] === "attributes") {
-      if (path.length === 2 && path[1] === "hp") {
-        // Add derived values
-        attr.value.push(["attributes", "hp", "value"], ["attributes", "hp", "max"]);
-        attr.bar.push(["attributes", "hp"]);
+    if (path.length === 2 && path[0] === "attributes") {
+      // Add derived values
+      const hpPart = path[1];
+      if (pf1.const.healthKeys.has(hpPart)) {
+        attr.value.push(["attributes", hpPart, "value"], ["attributes", hpPart, "max"]);
+        attr.bar.push(["attributes", hpPart]);
       }
+    }
+
+    if (path.length === 3 && path[1] === "ac" && path[2] === "normal") {
+      attr.value.push(["attributes", "ac", "normal", "total"]);
     }
 
     return attr;
