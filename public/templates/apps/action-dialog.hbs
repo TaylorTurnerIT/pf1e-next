@@ -251,4 +251,13 @@
       </select>
     </div>
   </div>
+
+  {{#if compendium}}
+  <div class="info">
+    <a class="journal-entry" data-action="journal" data-journal="{{journal}}">
+      <i class="fa-solid fa-book" inert></i>
+      {{localize "PF1.CompendiumEntry"}}
+    </a>
+  </div>
+  {{/if}}
 </section>

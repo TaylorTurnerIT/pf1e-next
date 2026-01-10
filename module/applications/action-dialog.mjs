@@ -41,6 +41,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       selectAmmo: this._onSelectAmmo,
       setDefaultAmmo: this._onSetDefaultAmmo,
       setAllAmmo: this._onSetAllAmmo,
+      journal: this._onOpenJournal,
     },
   };
 
@@ -380,6 +381,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       configurable: canHold,
       mult: pf1.config.abilityDamageHeldMultipliers[held] ?? 1,
     };
+
+    // Link associated compendiums if any
+    if (action.maneuverType) {
+      context.journal = pf1.registry.actions.maneuver.get(action.maneuverType)?.journal;
+    }
 
     return context;
   }
@@ -976,6 +982,23 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.#resolvers.resolve(form);
 
     this.close();
+  }
+
+  /**
+   * Opens associated journal if any.
+   *
+   * @private
+   * @this {ActionDialog}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onOpenJournal(event, target) {
+    event.preventDefault();
+
+    const { compendiumEntry: journal } = target.dataset;
+    if (!journal) throw new Error("No journal found");
+
+    pf1.utils.openJournal(journal);
   }
 
   /**

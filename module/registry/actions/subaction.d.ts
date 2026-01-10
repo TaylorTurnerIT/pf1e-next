@@ -19,5 +19,10 @@ declare module "./subaction.mjs" {
      * The image to show for the ActionUse if any.
      */
     img?: string;
+
+    /**
+     * Relevant journal entry shown on dialog.
+     */
+    journal?: string;
   }
 }

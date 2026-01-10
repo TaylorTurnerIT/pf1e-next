@@ -18,6 +18,7 @@ export class SubAction extends RegistryEntry {
       ...super.defineSchema(),
       baseDC: new fields.StringField({ ...optional, validate: (value) => Roll.validate(value) }),
       img: new fields.FilePathField({ blank: false, initial: undefined, categories: ["IMAGE"] }),
+      journal: new fields.DocumentUUIDField({ ...optional }),
       ...pf1.models.fields.factory.activation({ required: false, initial: undefined }),
     };
   }
