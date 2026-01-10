@@ -30,6 +30,10 @@ export default [
   eslint.configs.recommended,
   {
     files: ["vite.config.mjs", "tools/**/*.mjs", "getChangelog.js"],
+    env: {
+      node: true,
+      browser: false,
+    },
     languageOptions: {
       globals: {
         ...globals.node,
