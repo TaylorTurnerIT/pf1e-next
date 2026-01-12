@@ -1985,7 +1985,7 @@ export class BaseCharacterModel extends BaseActorModel {
         changes.push(
           new pf1.components.ItemChange({
             formula: value,
-            trget: key,
+            target: key,
             type: "base",
             flavor: game.i18n.localize("PF1.Custom"),
             operator: "set",
