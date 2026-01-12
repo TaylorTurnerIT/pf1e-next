@@ -2,7 +2,7 @@ _id: mAGorlufp4G4ElbH
 _key: '!items!mAGorlufp4G4ElbH'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/magic/control/fear-fright-shadow-monster-purple.webp
 name: Shadow
 system:
   crOffset: '1'
@@ -11,9 +11,6 @@ system:
   creatureTypes:
     - outsider
   description:
-    instructions: >-
-      <p>Add <strong>energy resistances</strong> and <strong>damage
-      resistance</strong> in the <strong>Details tab</strong> as needed.</p>
     value: >-
       <p>"Shadow creature" is an inherited template that can be added to any
       living creature, referred to hereafter as the base creature. A shadow
@@ -25,8 +22,8 @@ system:
       saves, or skill ranks.</p><p><strong>Senses</strong>: As the base creature
       plus darkvision 60 feet and low-light vision.</p><p><strong>Defensive
       Abilities</strong>: A shadow creature gains DR and resistance to cold and
-      electricity based on its Hit Dice, as noted on the following table.</p><hr
-      /><table><thead><tr><td><p><strong>Hit
+      electricity based on its Hit Dice, as noted on the following
+      table.</p><table><thead><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>Resist Cold and
       Electricity</strong></p></td><td><p><strong>DR</strong></p></td></tr></thead><tbody><tr><td><p>1–4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5–10</p></td><td><p>10</p></td><td><p>5/magic</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/magic</p></td></tr></tbody></table><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.5h5eg7TxHk9QqZrR
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.RJiH37Y3Ckb2O9yx

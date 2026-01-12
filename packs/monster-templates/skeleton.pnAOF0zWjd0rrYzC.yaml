@@ -2,10 +2,13 @@ _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/magic/death/undead-skeleton-fire-green.webp
 name: Skeleton
 system:
   acquired: true
+  alignmentChange:
+    type: absolute
+    value: ne
   changeFlags:
     - noAblScore.con
     - noAblScore.int
@@ -15,7 +18,7 @@ system:
       target: dex
       type: racial
     - _id: 4h1mikfq
-      formula: lookup(@size - 2, 0, 1, 2, 2, 3, 6, 10)
+      formula: lookup(@size, 0, 0, 0, 1, 2, 2, 3, 6, 10)
       target: nac
       type: untyped
     - _id: TEL9M53z
@@ -39,22 +42,21 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change the alignment in the <strong>Summary tab</strong> to neutral
-      evil.</p><p><strong>Remove</strong> all <strong>HD from classes</strong>
-      and change all <strong>racial HD</strong> to <strong>D8s</strong> (adding
-      1 from @UUID[Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW] if creature
-      doesn't have any racial HD).</p><p>Change the <strong>Saving
-      Throws</strong> in the <strong>Details tab</strong> in the <strong>Racial
-      HD</strong> or <strong>gained one</strong> to <strong>Fortitude
-      poor</strong>, <strong>Reflex poor</strong> and <strong>Will
-      good</strong>.</p><p><strong>Remove</strong> or <strong>tweak</strong> the
-      gained <strong>claw</strong> attack according the creature's
+      <p><strong>Remove</strong> or <strong>tweak</strong> the gained
+      <strong>claw</strong> attack according the creature's
       hands.</p><p><strong>Remove all Special Attacks</strong> from the base
-      creature.</p><p>Change the <strong>BAB</strong> in the <strong>Details
-      tab</strong> in the <strong>Racial HD</strong> or <strong>gained
-      one</strong> to <strong>Medium</strong>.</p><p><strong>Remove</strong>
-      <strong>all Feats</strong> from the base creature and all <strong>Special
-      Qualities</strong>.</p>
+      creature.</p><p><strong>Remove</strong> <strong>all Feats</strong> from
+      the base creature and all <strong>Special
+      Qualities</strong>.</p><p><strong>Remove</strong> all <strong>HD from
+      classes.</strong></p><p>Change all <strong>racial
+      HD:</strong></p><ul><li>to <strong>D8s</strong></li><li>Change the
+      <strong>BAB</strong> in the <strong>Details tab</strong> to
+      <strong>Medium</strong>.</li><li>Add <strong>4 + Int.</strong> modifier to
+      gained <strong>Skill Ranks</strong></li><li>Change the <strong>Saving
+      Throws</strong> in the <strong>Details tab</strong> to <strong>Fortitude
+      poor</strong>, <strong>Reflex poor</strong> and <strong>Will
+      good</strong>.</li></ul><p>If no racial HD are present:</p><ul><li>Add one
+      HD of @UUID[Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW]</li></ul>
     value: >-
       <p>Skeletons are the animated bones of the dead, brought to unlife through
       foul magic. While most skeletons are mindless automatons, they still

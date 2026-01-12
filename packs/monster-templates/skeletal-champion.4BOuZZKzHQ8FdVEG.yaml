@@ -2,10 +2,14 @@ _id: 4BOuZZKzHQ8FdVEG
 _key: '!items!4BOuZZKzHQ8FdVEG'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/skills/violet_07.jpg
+img: icons/magic/death/undead-skeleton-lich-armor.webp
 name: Skeletal Champion
 system:
   acquired: true
+  alignmentChange:
+    step: 2
+    type: relative
+    value: e
   changeFlags:
     - noAblScore.con
   changes:
@@ -18,9 +22,7 @@ system:
       target: dex
       type: untyped
     - _id: K6HluKUW
-      formula: >-
-        ifelse(lte(@size, 3), 0, ifelse(gte(@size, 7), lookup(@size - 6, 10, 3,
-        6), ifelse(eq(@size, 4), 1, 2)))
+      formula: lookup(@size, 0, 0, 0, 1, 2, 2, 3, 6, 10)
       target: nac
       type: untyped
     - _id: 9vmCKgyL
@@ -47,21 +49,17 @@ system:
     - undead
   description:
     instructions: >-
-      <p>Change the alignment in the <strong>Summary tab</strong> to any
-      evil.</p><p>Change all <strong>racial HD</strong> to <strong>D8s</strong>
-      and add 2 extra racial hit dice (adding 2 from
-      @UUID[Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW] if creature doesn't
-      have any racial HD).</p><p><strong>Remove</strong> or
-      <strong>tweak</strong> the gained <strong>claw</strong> attack according
-      the creature's hands.</p><p>Change the <strong>BAB</strong> in the
-      <strong>Details tab</strong> in the <strong>Racial HD</strong> or
-      <strong>gained one</strong> to <strong>Medium</strong>.</p><p>Add
-      <strong>4 + Int.</strong> modifier to gained <strong>Skill Ranks</strong>
-      in the <strong>Racial HD</strong>.</p><p>Change the <strong>Saving
-      Throws</strong> in the <strong>Details tab</strong> in the <strong>Racial
-      HD</strong> or <strong>gained one</strong> to <strong>Fortitude
-      poor</strong>, <strong>Reflex poor</strong> and <strong>Will
-      good</strong>.</p>
+      <p><strong>Remove</strong> or <strong>tweak</strong> the gained
+      <strong>claw</strong> attack according the creature's hands.</p><p>Change
+      all <strong>racial HD:</strong></p><ul><li>to <strong>D8s</strong> and add
+      2 extra racial hit dice</li><li>Change the <strong>BAB</strong> in the
+      <strong>Details tab</strong> to <strong>Medium</strong>.</li><li>Add
+      <strong>4 + Int.</strong> modifier to gained <strong>Skill
+      Ranks</strong></li><li>Change the <strong>Saving Throws</strong> in the
+      <strong>Details tab</strong> to <strong>Fortitude poor</strong>,
+      <strong>Reflex poor</strong> and <strong>Will
+      good</strong>.</li></ul><p>If no racial HD are present:</p><ul><li>Add two
+      HD of @UUID[Compendium.pf1.racialhd.Item.mp1Zmbx0OAzSW4oW]</li></ul>
     value: >-
       <p>Some skeletons retain their intelligence and cunning, making them
       formidable warriors. These undead are far more powerful than their
