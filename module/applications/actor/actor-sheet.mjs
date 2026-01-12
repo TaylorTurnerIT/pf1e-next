@@ -2911,8 +2911,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     function submitValue(event) {
       let newValue;
-      if (allowNull && newEl.value.length === 0) newValue = null;
-      else if (allowRelative) {
+      if (newEl.value.length === 0) {
+        if (allowNull) newValue = null;
+        else if (isNumber) {
+          newEl.value = "0";
+          newValue = 0;
+        }
+      } else if (allowRelative) {
         newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
         newEl.value = newValue;
       } else {
