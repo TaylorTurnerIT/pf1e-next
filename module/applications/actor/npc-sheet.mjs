@@ -59,7 +59,7 @@ export class ActorSheetPFNPC extends ActorSheetPF {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  _preCommitSpanTextValue(name, value, str) {
+  _preCommitSpanTextValue(name, value, str, el) {
     switch (name) {
       case "system.details.cr.offset": {
         // Convert user input into CR steps
@@ -69,6 +69,6 @@ export class ActorSheetPFNPC extends ActorSheetPF {
       }
     }
 
-    return super._preCommitSpanTextValue(name, value, str);
+    return super._preCommitSpanTextValue(name, value, str, el);
   }
 }

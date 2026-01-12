@@ -136,7 +136,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
   }
 
   /** @inheritDoc */
-  _preCommitSpanTextValue(name, value, str) {
+  _preCommitSpanTextValue(name, value, str, el) {
     switch (name) {
       case "system.cr.offset": {
         // Convert user input into CR steps
@@ -146,7 +146,7 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       }
     }
 
-    return super._preCommitSpanTextValue(name, value, str);
+    return super._preCommitSpanTextValue(name, value, str, el);
   }
 
   /**
