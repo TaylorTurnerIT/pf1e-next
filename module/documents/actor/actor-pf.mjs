@@ -1675,6 +1675,7 @@ export class ActorPF extends ActorBasePF {
     const actorData = this.system;
     const templateData = {
       actor: this,
+      lite: this.system._isLite ?? false,
       name: token?.name ?? this.name,
       tokenUuid: token?.uuid ?? null,
       ac: {

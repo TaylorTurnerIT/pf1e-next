@@ -349,7 +349,13 @@ export class BaseCharacterPF extends ActorPF {
 
     // Add base values to certain bonuses
     if (this.constructor.BASE_10_VALUES.has(path)) {
-      sources.push({ name: baseLabel, value: 10, enabled: true });
+      if (this.system._isLite) {
+        const userInput = path.replace(/\.total$/, ".value");
+        const userValue = foundry.utils.getProperty(this, userInput);
+        sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true });
+      } else {
+        sources.push({ name: baseLabel, value: 10, enabled: true });
+      }
     }
 
     const ablRE = /^system\.abilities\.(?<key>\w+)\.(?<detail>\w+)$/.exec(path);

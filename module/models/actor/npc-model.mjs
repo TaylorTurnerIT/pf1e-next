@@ -24,10 +24,36 @@ export class NPCModel extends BaseCharacterModel {
       { ...optional }
     );
 
+    // Add Lite Sheet fields
+    // BAB
+    schema.attributes.fields.bab = new fields.SchemaField(
+      {
+        value: new fields.NumberField({
+          ...optional,
+          integer: true,
+          nullable: true,
+        }),
+      },
+      { ...optional }
+    );
+    // AC
+    schema.attributes.fields.ac.fields.normal.fields.value = new fields.NumberField({
+      ...optional,
+      integer: true,
+      nullable: true,
+    });
+    // CMD
+    schema.attributes.fields.cmd.fields.value = new fields.NumberField({
+      ...optional,
+      integer: true,
+      nullable: true,
+    });
+
     return schema;
   }
 
   /**
+   * @category Foundry API
    * @hidden
    * @override
    */
@@ -53,6 +79,7 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
+   * @category Foundry API
    * @hidden
    * @override
    * @param {object} data - Creation data
@@ -76,10 +103,35 @@ export class NPCModel extends BaseCharacterModel {
     }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   prepareBaseData() {
+    // Is Lite sheet
+    // Must be defined before call to super
+    Object.defineProperties(this, {
+      _isLite: {
+        value: this.parent.flags.core?.sheetClass === "pf1.ActorSheetPFNPCLite",
+        enumerable: false,
+        writable: false,
+        configurable: false,
+      },
+    });
+
     super.prepareBaseData();
 
     this.details.cr.total = this.getCR();
+
+    // Lite sheet correction
+    if (this._isLite) {
+      // TODO: Move this to change preparation?
+      const userAC = this.attributes.ac.normal.value;
+      if (userAC) {
+        this.attributes.cmd.total -= userAC;
+        this.attributes.cmd.flatFootedTotal -= userAC;
+      }
+    }
   }
 
   _initializeBaseValues() {
@@ -88,8 +140,32 @@ export class NPCModel extends BaseCharacterModel {
     this.details.cr ??= {};
     this.details.cr.base ??= 0;
     this.details.cr.offset ??= 0;
+
+    // Lite sheet values
+    if (this._isLite) {
+      const attr = this.attributes;
+      attr.ac.normal.value ??= null;
+      attr.ac.normal.total = attr.ac.normal.value ?? 10;
+      // Only for defense card's sake
+      attr.ac.touch.total = attr.ac.normal.total;
+      attr.ac.flatFooted.total = attr.ac.normal.total;
+
+      attr.bab.value ??= null;
+      attr.bab.total = attr.bab.value ?? 0;
+
+      attr.cmd.value ??= null;
+      attr.cmd.total = attr.cmd.value ?? 10;
+      attr.cmd.flatFootedTotal = attr.cmd.total;
+
+      attr.init.value ??= null;
+      attr.init.total = attr.init.value ?? 0;
+    }
   }
 
+  /**
+   * @hidden
+   * @override
+   */
   prepareDerivedData() {
     super.prepareDerivedData();
 
@@ -102,6 +178,25 @@ export class NPCModel extends BaseCharacterModel {
     const crTotal = this.details.cr.total ?? 1;
     newXP = pf1.utils.CR.getXP(crTotal);
     this.details.xp.value = newXP;
+  }
+
+  /** @inheritDoc */
+  finalize() {
+    super.finalize();
+
+    // Lite sheet values
+    if (this._isLite) {
+      // Add .value for NPC lite sheet
+      // This overwrites all other modifications
+      const bab = this.attributes.bab;
+      if (bab.value) bab.total += bab.value;
+
+      const attr = this.attributes;
+
+      // Reset CMD, otherwise inherits BAB
+      attr.cmd.total = attr.cmd.value ?? 10;
+      attr.cmd.flatFootedTotal = attr.cmd.total;
+    }
   }
 
   /**
@@ -148,5 +243,16 @@ export class NPCModel extends BaseCharacterModel {
   hasWeaponProficiency(item, options = {}) {
     // Assume NPCs to be proficient with their weapon
     return pf1.settings.npcProficiencies ? super.hasWeaponProficiency(item, options) : true;
+  }
+
+  static pruneData(source) {
+    if (source.attributes?.ac?.normal?.value === null) {
+      delete source.attributes.ac.normal.value;
+    }
+    if (source.attributes?.cmd?.value === null) {
+      delete source.attributes.cmd.value;
+    }
+
+    return super.pruneData(source);
   }
 }

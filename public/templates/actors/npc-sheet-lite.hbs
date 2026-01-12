@@ -129,8 +129,8 @@
         <div class="info-box">
           <h5>{{localize "PF1.ACNormal"}}</h5>
           <div class="value">
-            <span class="text-box direct armor-class-input" name="system.attributes.ac.normal.value">
-              {{system.attributes.ac.normal.value}}
+            <span class="text-box direct allow-null armor-class-input" name="system.attributes.ac.normal.value">
+              {{system.attributes.ac.normal.total}}
             </span>
           </div>
         </div>
@@ -139,8 +139,8 @@
         <div class="info-box">
           <h5>{{localize "PF1.CMDAbbr"}}</h5>
           <div class="value">
-            <span class="text-box direct armor-class-input" name="system.attributes.cmd.value">
-              {{system.attributes.cmd.value}}
+            <span class="text-box direct allow-null armor-class-input" name="system.attributes.cmd.value">
+              {{system.attributes.cmd.total}}
             </span>
           </div>
         </div>
@@ -165,7 +165,7 @@
         <div class="info-box">
           <h5>{{localize "PF1.BABAbbr"}}</h5>
           <div class="value">
-            <span class="text-box direct bab-input" name="system.attributes.bab.value">
+            <span class="text-box direct allow-null bab-input" name="system.attributes.bab.value">
               {{system.attributes.bab.total}}
             </span>
           </div>
@@ -175,7 +175,7 @@
         <div class="info-box attribute initiative">
           <h5><a class="rollable" data-action="rollInit">{{localize "PF1.Initiative"}}</a></h5>
           <div class="value">
-            <span class="text-box direct allow-relative" name="system.attributes.init.value" data-dtype="Number">
+            <span class="text-box direct allow-null allow-relative" name="system.attributes.init.value" data-dtype="Number">
               {{system.attributes.init.total}}
             </span>
           </div>

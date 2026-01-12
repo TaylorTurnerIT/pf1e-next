@@ -17,7 +17,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @param {pf1.components.ItemChange[]} changes
    */
-  // eslint-disable-next-line no-unused-vars
+
   _prepareChanges(changes) {}
 
   /**

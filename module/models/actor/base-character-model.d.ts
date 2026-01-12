@@ -28,15 +28,25 @@ declare module "./base-character-model.mjs" {
       hpAbility: string;
       cmbAbility: string;
       naturalAC: number;
+      bab: {
+        total: number;
+      };
       ac: {
         normal: {
+          total: number;
           ability: string;
         };
         touch: {
+          total: number;
           ability: string;
+        };
+        flatFooted: {
+          total: number;
         };
       };
       cmd: {
+        total: number;
+        flatFootedTotal: number;
         strAbility: string;
         dexAbility: string;
       };
@@ -59,18 +69,25 @@ declare module "./base-character-model.mjs" {
       quadruped: boolean;
       savingThrows: Record<string, SaveData>;
       hp: {
+        value: number;
+        max: number;
         temp: number;
         nonlethal: number;
         offset: number;
       };
       wounds: {
+        value: number;
+        max: number;
         offset: number;
       };
       vigor: {
+        value: number;
+        max: number;
         temp: number;
         offset: number;
       };
       init: {
+        total: number;
         value: number;
         ability: string;
       };

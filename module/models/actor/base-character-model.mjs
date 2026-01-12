@@ -772,7 +772,10 @@ export class BaseCharacterModel extends BaseActorModel {
 
   // DATA PREPARATION
 
-  /** @override */
+  /**
+   * @hidden
+   * @override
+   */
   prepareBaseData() {
     super.prepareBaseData();
 
@@ -880,7 +883,7 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.wounds.max = this.attributes.wounds.base ?? 0;
 
     this.attributes.init ??= {};
-    this.attributes.init.total = this.attributes.init.value ?? 0;
+    this.attributes.init.total = 0;
 
     this.attributes.ac ??= {};
     this.attributes.ac.normal ??= {};
@@ -962,7 +965,8 @@ export class BaseCharacterModel extends BaseActorModel {
       ability.base = 0;
     }
 
-    this.attributes.bab = { total: 0 };
+    this.attributes.bab ??= {};
+    this.attributes.bab.total ??= 0;
 
     this.attributes.maxDexBonus = null;
 
@@ -1968,32 +1972,6 @@ export class BaseCharacterModel extends BaseActorModel {
       })
     );
 
-    // NPC Lite Sheet Values for Init, CMD, BAB and AC
-    const liteValues = {
-      init: null,
-      cmd: null,
-      bab: null,
-      ac: (data) => data.normal,
-    };
-
-    for (const [key, valfn] of Object.entries(liteValues)) {
-      let value = this.attributes[key];
-      if (typeof valfn === "function") value = valfn(value);
-      value = value.value;
-
-      if (value !== undefined) {
-        changes.push(
-          new pf1.components.ItemChange({
-            formula: value,
-            target: key,
-            type: "base",
-            flavor: game.i18n.localize("PF1.Custom"),
-            operator: "set",
-          })
-        );
-      }
-    }
-
     // Natural armor
     const ac = this.attributes.naturalAC || 0;
     changes.push(
@@ -2613,8 +2591,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const bab = this.attributes.bab;
     bab.total = Math.floor(babTotal);
-    // Add .value for NPC lite sheet
-    if (bab.value) bab.total += bab.value;
   }
 
   /**

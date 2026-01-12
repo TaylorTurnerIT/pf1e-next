@@ -3,6 +3,20 @@
     <h3 class="actor-name">{{localize "PF1.Defenses"}}</h3>
   </header>
 
+  {{#if lite}}
+  <div class="defense">
+    <div class="info-box-joined ac">
+      <div class="info-box ac">
+        <h5>{{localize "PF1.ACNormal"}}</h5>
+        <span class="value">{{ac.normal}}</span>
+      </div>
+      <div class="info-box cmd">
+        <h5>{{localize "PF1.CMDAbbr"}}</h5>
+        <span class="value">{{cmd.normal}}</span>
+      </div>
+    </div>
+  </div>
+  {{else}}
   {{#with ac}}
   <div class="defense">
     <div class="info-box-joined ac">
@@ -48,6 +62,7 @@
 
   {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMDNotes") notes=cmd.notes}}
   {{/if}}
+  {{/if}}{{! /Lite }}
 
   {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SpellResistance") notes=misc.srNotes}}
 
