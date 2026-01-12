@@ -193,7 +193,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const useOptions = this.useOptions;
 
-    /** @type {Record<string,boolean>} */
+    /** @type {Flags} */
     this.flags = {
       "power-attack": useOptions.powerAttack ?? false,
       "primary-attack": useOptions.primaryAttack ?? isPrimaryAttack,
@@ -252,7 +252,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       rollMode: shared.rollMode || game.settings.get("core", "rollMode"),
       "damage-ability-multiplier": damageMult,
       "measure-template-count": shared.templateCount,
-      held: useOptions.held || this.rollData.action?.held || this.rollData.item?.held || "1h",
+      held: useOptions.held ?? this.action.held,
       skipAttacks: 0,
       rangeIncrement,
       rangeIncrementPenalty,
@@ -375,11 +375,13 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     context.isPureRanged = context.isRanged && !context.isThrown;
     const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
-    const held = this.attributes.held || rollData.action.held || rollData.item.held || "1h";
+    const held = rollData.action?.held || rollData.item?.held || "1h";
+    const heldMult = this.attributes.held || held;
     context.held = {
       inheritable: canHold,
       configurable: canHold,
-      mult: pf1.config.abilityDamageHeldMultipliers[held] ?? 1,
+      mult: pf1.config.abilityDamageHeldMultipliers[heldMult] ?? 1,
+      inherit: pf1.config.weaponHoldTypes[held],
     };
 
     // Link associated compendiums if any

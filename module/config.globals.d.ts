@@ -104,3 +104,8 @@ type WeaponProficiencies = keyof typeof pf1.config.weaponProficiencies;
  * Armor proficiencies
  */
 type ArmorProficiencies = keyof typeof pf1.config.armorProficiencies;
+
+/**
+ * Hold types for weapons
+ */
+type WeaponHoldTypes = keyof typeof pf1.config.weaponHoldTypes;

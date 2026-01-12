@@ -134,6 +134,12 @@ declare global {
     templateData: object;
 
     /**
+     * The number of templates to be used.
+     * @defaultValue 1
+     */
+    templateCount: number;
+
+    /**
      * Targeted tokens
      */
     targets: Set<Token>;
@@ -193,37 +199,6 @@ declare global {
      */
     properties: LabelGroup[];
   }
-}
-
-interface LabelGroup {
-  /**
-   * Unique identifier for the group.
-   */
-  id?: string;
-  /**
-   * Header text
-   */
-  header: string;
-  /**
-   * CSS selector
-   */
-  css: string;
-  /**
-   * Labels
-   */
-  value: LabelObject[];
-}
-
-interface LabelObject {
-  label: string;
-  source?: string;
-}
-
-declare module "./item-pf.mjs" {
-  interface ItemPF {
-    actions: Collection<ItemAction>;
-    system: pf1.models.item.BaseItemModel;
-  }
 
   /**
    * Additional options for (action) use.
@@ -252,7 +227,7 @@ declare module "./item-pf.mjs" {
     /**
      * Set held option
      */
-    held: "normal" | "2h" | "twohanded" | "oh" | "offhand";
+    held?: "normal" | "2h" | "twohanded" | "oh" | "offhand";
 
     /**
      * Ability score damage multiplier
@@ -299,5 +274,54 @@ declare module "./item-pf.mjs" {
      * @defaultValue `2`
      */
     rangeIncrementPenalty?: number;
+
+    /**
+     * Declare if targets should be shown on the chat card.
+     */
+    useTargets?: boolean;
   }
+}
+
+interface LabelGroup {
+  /**
+   * Unique identifier for the group.
+   */
+  id?: string;
+  /**
+   * Header text
+   */
+  header: string;
+  /**
+   * CSS selector
+   */
+  css: string;
+  /**
+   * Labels
+   */
+  value: LabelObject[];
+}
+
+interface LabelObject {
+  label: string;
+  source?: string;
+}
+
+declare module "./item-pf.mjs" {
+  interface ItemPF {
+    actions: Collection<ItemAction>;
+    system: pf1.models.item.BaseItemModel;
+  }
+
+  /**
+   * All available subtypes for items.
+   */
+  type ItemSubtypes =
+    | ConsumableTypes
+    | FeatTypes
+    | AmmoTypes
+    | keyof typeof pf1.config.attackTypes
+    | keyof typeof pf1.config.classTypes
+    | keyof typeof pf1.config.weaponTypes
+    | keyof typeof pf1.config.implantTypes
+    | keyof typeof pf1.config.buffTypes;
 }

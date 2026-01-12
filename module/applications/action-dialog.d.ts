@@ -4,12 +4,59 @@ export {};
 
 export module "./action-dialog.mjs" {
   interface ActionDialog {
-    attributes: Record<string, string>;
-    base: object;
-    conditionals: object;
+    attributes: {
+      d20: string;
+      "attack-bonus": string;
+      "damage-bonus": string;
+      "cl-offset": string;
+      "sl-offset": string;
+      rollMode: string;
+      "damage-ability-multiplier": number | null;
+      "measure-template-count": number;
+      held?: WeaponHoldTypes;
+      skipAttacks: number;
+      rangeIncrement: number;
+      rangeIncrementPenalty?: number;
+      rangePenalty?: number;
+    };
+    base: {
+      cl: number;
+      sl: number;
+    };
+    conditionals: {
+      [key: string]: {
+        enabled: boolean;
+        conditional: pf1.components.ItemConditional;
+      };
+    };
     ammoUsage: Record<string, AttackAmmoUsage>;
-    rollData: object;
+    rollData: object & {
+      action?: {
+        held?: WeaponHoldTypes;
+      };
+      item?: {
+        held?: WeaponHoldTypes;
+      };
+      cl?: number;
+      sl?: number;
+    };
   }
+
+  type Flags = {
+    "power-attack": boolean;
+    "primary-attack": boolean;
+    "cl-check": boolean;
+    "measure-template": boolean;
+    targets: boolean;
+    "haste-attack": boolean;
+    manyshot: boolean;
+    "rapid-shot": boolean;
+    "point-blank-shot": boolean;
+    flanking: boolean;
+    highGround: boolean;
+    charge: boolean;
+    touch: boolean;
+  };
 
   type ActionDialogResult = {
     /**

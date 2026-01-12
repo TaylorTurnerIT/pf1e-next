@@ -136,6 +136,9 @@
     <div class="form-fields">
       <i class="fa-solid fa-hands fa-fw" inert></i>
       <select name="held">
+        {{#if @root.held.inheritable}}
+          <option value="">{{localize "PF1.InheritAs" inherited=@root.held.inherit}}</option>
+        {{/if}}
         {{selectOptions @root.config.weaponHoldTypes selected=attributes.held}}
       </select>
     </div>

@@ -199,7 +199,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * The item's subtype, or `null` if the item has no subtype
    *
-   * @type {string|null}
+   * @type {ItemSubtypes | null}
    */
   get subType() {
     return this.system.subType ?? null;

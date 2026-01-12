@@ -106,13 +106,13 @@ declare module "./action.mjs" {
      *
      * Check source value for if this is inherited from item or not.
      */
-    held: keyof typeof pf1.config.weaponHoldTypes;
+    held: WeaponHoldTypes;
     nonlethal: boolean;
     splash: boolean;
     touch: boolean;
     alwaysUsable: boolean;
     ammo: {
-      type: string;
+      type: AmmoTypes | null;
       cost: number;
     };
     effect: string;
