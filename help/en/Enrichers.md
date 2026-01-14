@@ -129,7 +129,7 @@ Label replaces the entire text unlike with most enrichers.
 | `@Condition[nauseated]`             | Add nauseated condition.               |
 | `@Condition[grappled;toggle]`       | Toggle grappled condition.             |
 | `@Condition[dazed;disable]{Undaze}` | Remove dazed condition.                |
-| `@Condition[fatigued;info]`         | Link sleep condition compendium entry. |
+| `@Condition[sleep;info]`            | Link sleep condition compendium entry. |
 | `@Condition[fatigued;duration=10m]` | Add fatigued condition for 10 minutes. |
 | `@Condition[blind;duration=3d6]`    | Add blinded condition for 3d6 rounds.  |
 
