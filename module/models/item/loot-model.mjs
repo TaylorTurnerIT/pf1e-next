@@ -77,11 +77,11 @@ export class LootModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get isActive() {
-    const hp = this.hp.value;
-    if (hp <= 0) return false; // Destroyed
+    if (this.parent.inContainer) return false;
+    if (this.hp.value <= 0) return false; // Destroyed
     if (this.quantity <= 0) return false;
     if (pf1.config.unequippableLoot.has(this.subType)) return true;
-    return this.equipped ?? false;
+    return this.equipped === true;
   }
 
   // SYSTEM FUNCTION OVERRIDES

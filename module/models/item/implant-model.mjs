@@ -156,9 +156,10 @@ export class ImplantModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get isActive() {
+    if (this.parent.inContainer) return false;
     if (this.quantity <= 0) return false;
     if (this.subType === "cybertech" && this.disabled) return false;
-    return this.implanted || false;
+    return this.implanted === true;
   }
 
   /**

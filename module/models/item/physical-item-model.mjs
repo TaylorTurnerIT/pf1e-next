@@ -507,10 +507,10 @@ export class PhysicalItemModel extends ActionItemModel {
    *  @inheritDoc
    */
   get isActive() {
-    const hp = this.hp.value;
-    if (hp <= 0) return false; // Destroyed
+    if (this.parent.inContainer) return false;
     if (this.quantity === 0) return false;
-    return this.equipped;
+    if (this.hp.value <= 0) return false; // Destroyed
+    return this.equipped === true;
   }
 
   /**

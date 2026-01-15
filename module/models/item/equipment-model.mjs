@@ -431,4 +431,15 @@ export class EquipmentModel extends PhysicalItemModel {
     if (this.isArmor) return this.cl ?? (this.armor.enh || 0) * 3;
     return super.effectiveCL;
   }
+
+  /** @inheritDoc */
+  get isActive() {
+    if (this.parent.inContainer) {
+      // Only slotless wondrous magic items are active in containers
+      if (this.subtype !== "wondrous" && this.system.slot !== "slotless") return false;
+    }
+    if (this.quantity === 0) return false;
+    if (this.hp.value <= 0) return false; // Destroyed
+    return this.equipped === true;
+  }
 }
