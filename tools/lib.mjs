@@ -31,34 +31,6 @@ export async function mkdir(path) {
 }
 
 /**
- * @param {string} path
- * @returns {object|undefined} - JSON object or undefined on read error.
- */
-export function readJSONSync(path) {
-  let data;
-  try {
-    data = fs.readFileSync(path, { encoding: "utf8" });
-  } catch {
-    return;
-  }
-  return JSON.parse(data);
-}
-
-/**
- * @param {string} path
- * @returns {object|undefined} - JSON object or undefined on read error.
- */
-export async function readJSON(path) {
-  let data;
-  try {
-    data = await fsp.readFile(path, { encoding: "utf8" });
-  } catch {
-    return;
-  }
-  return JSON.parse(data);
-}
-
-/**
  * readdir() but always returns posix paths
  *
  * @param {string} path

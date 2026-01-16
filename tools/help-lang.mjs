@@ -4,12 +4,13 @@ import url from "node:url";
 import path from "node:path/posix";
 import yargs from "yargs";
 import { normalizePath } from "vite";
+import { pathToFileURL } from "url";
 
-import { mkdir, readdir, readJSON } from "./lib.mjs";
+import { mkdir, readdir } from "./lib.mjs";
 
 const __filename = url.fileURLToPath(import.meta.url);
-const langDist = "public/lang";
-const langSource = "lang";
+const LANG_DIST = "public/lang";
+const LANG_SOURCE = "lang";
 
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
@@ -39,7 +40,7 @@ if (process.argv[1] === __filename) {
  * @returns {Promise<{values: {language: string, content: Translation}[], errors: LanguageFileError[]}>} - An array of objects containing their language and their file's content
  */
 export async function buildLanguageFiles({ logger = console } = {}) {
-  const baseFileNames = await readdir(langSource);
+  const baseFileNames = await readdir(LANG_SOURCE);
   const languageFiles = baseFileNames.filter((fileName) => fileName.endsWith(".json"));
   const baseImageFiles = await getImageData();
   const languagePromises = languageFiles.map((fileName) =>
@@ -82,15 +83,21 @@ async function getImageData() {
  * @returns {Promise<{language: string, content: Translation} | LanguageFileError>} - An array of objects containing their language and their file's content
  */
 export async function buildLanguageFile(language, { logger = console, baseImageFiles } = {}) {
-  await mkdir(langDist);
+  await mkdir(LANG_DIST);
 
   baseImageFiles ??= await getImageData();
 
   const fileName = `${language}.json`;
 
   try {
+    // Fixes import within Vite
+    const fileUrl = pathToFileURL(path.join(LANG_SOURCE, fileName)).href;
+
     /** @type {object} */
-    const rawJson = await readJSON(normalizePath(path.join(langSource, fileName)));
+    const sourceJson = await import(fileUrl, { with: { type: "json" } });
+
+    /** @type {object} */
+    const langJson = structuredClone(sourceJson.default);
 
     let helpFiles;
     try {
@@ -118,13 +125,13 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
     );
 
     for (const [jsonPath, jsonValue] of helpStrings) {
-      rawJson[jsonPath] = jsonValue;
+      langJson[jsonPath] = jsonValue;
     }
 
     if (language === "en") {
       // English image files require no further changes
       for (const { jsonPath, jsonValue } of baseImageFiles) {
-        rawJson[jsonPath] = jsonValue;
+        langJson[jsonPath] = jsonValue;
       }
     } else if (fs.existsSync(`help/${language}/img`)) {
       // Insert localised images by their wiki format path
@@ -132,14 +139,14 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
       files = files.filter((file) => baseImageFiles.some(({ fileName }) => file === fileName));
 
       for (const imageFile of files) {
-        rawJson[`PF1.Help/img/${imageFile}`] = `help/${language}/img/${imageFile}`;
+        langJson[`PF1.Help/img/${imageFile}`] = `help/${language}/img/${imageFile}`;
       }
     }
 
-    const filePath = normalizePath(path.join(langDist, fileName));
+    const filePath = normalizePath(path.join(LANG_DIST, fileName));
     logger.info(`Writing ${filePath}`);
-    await fsp.writeFile(filePath, JSON.stringify(rawJson, undefined, 2));
-    return { language, content: rawJson };
+    await fsp.writeFile(filePath, JSON.stringify(langJson, undefined, 2));
+    return { language, content: langJson };
   } catch (e) {
     const error = new LanguageFileError(`Error writing ${fileName}: ${e.message}`, {
       language,

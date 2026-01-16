@@ -5,7 +5,7 @@ import prettier from "prettier";
 
 import { releaseLog } from "./changelog.mjs";
 
-import { readJSONSync } from "./lib.mjs";
+import MANIFEST from "../public/system.json" with { type: "json" };
 
 const SYSTEM_MANIFEST = "public/system.json";
 
@@ -28,13 +28,7 @@ yargs(process.argv.slice(2))
  * @returns {string | boolean} The current version, or false if it cannot be determined
  */
 function getTagVersion() {
-  try {
-    const data = readJSONSync(SYSTEM_MANIFEST);
-    return data.version;
-  } catch (e) {
-    console.error(e);
-    return false;
-  }
+  return MANIFEST.version;
 }
 
 /**
@@ -60,7 +54,7 @@ async function inc(importance) {
     newVersion = newVersion.join(".");
     await releaseLog(newVersion);
 
-    const manifest = readJSONSync(SYSTEM_MANIFEST);
+    const manifest = structuredClone(MANIFEST);
     manifest.version = newVersion;
     const prettierConfig = await prettier.resolveConfig(".");
     const formattedManifest = await prettier.format(JSON.stringify(manifest, undefined, 2), {

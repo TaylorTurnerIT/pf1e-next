@@ -2,8 +2,6 @@ import path from "node:path/posix";
 import url from "node:url";
 import fs from "node:fs";
 
-import { readJSONSync } from "./lib.mjs";
-
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.
  *
@@ -15,7 +13,7 @@ import { readJSONSync } from "./lib.mjs";
  */
 
 /** @type {Partial<FoundryConfig>} */
-const rawFoundryConfig = readJSONSync("foundryconfig.json");
+import rawFoundryConfig from "../foundryconfig.json" with { type: "json" };
 
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.

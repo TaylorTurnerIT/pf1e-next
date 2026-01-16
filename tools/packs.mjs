@@ -17,7 +17,7 @@ import {
 } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
-import { mkdir, readJSONSync } from "./lib.mjs";
+import { mkdir } from "./lib.mjs";
 
 import "./shims.mjs";
 import * as systemConfig from "../module/config.mjs";
@@ -28,7 +28,7 @@ const PACK_SRC = "packs";
 const PACK_CACHE = "public/packs";
 const PACK_DIST = "dist/packs";
 
-const manifest = loadManifest();
+import manifest from "../public/system.json" with { type: "json" };
 
 /**
  * Normalize path to use posix slashes.
@@ -134,15 +134,6 @@ function isWriteLocked(packpath) {
     }
     return true;
   }
-}
-
-/**
- * Loads the system manifest file.
- *
- * @returns {object} The system manifest file as an object.
- */
-function loadManifest() {
-  return readJSONSync("public/system.json");
 }
 
 /**

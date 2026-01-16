@@ -11,7 +11,7 @@ import { hideBin } from "yargs/helpers";
 import fsp from "node:fs/promises";
 import fs from "node:fs";
 
-import { mkdir, readJSONSync } from "./lib.mjs";
+import { mkdir } from "./lib.mjs";
 
 import { FOUNDRY_CONFIG } from "./foundry-config.mjs";
 
@@ -68,11 +68,8 @@ function getDataPath() {
 /**
  * Get the name/id of the package based on its manifest file.
  */
-function getPackageName() {
-  if (!fs.existsSync(path.join("public", `${PACKAGE_TYPE}.json`))) {
-    throw new Error(`Could not find ${PACKAGE_TYPE}.json`);
-  }
-  const manifest = readJSONSync(path.join("public", `${PACKAGE_TYPE}.json`));
+async function getPackageName() {
+  const manifest = await import(path.join("public", `${PACKAGE_TYPE}.json`), { with: { type: "json" } });
   const name = manifest.id || manifest.name;
   if (!name) {
     throw new Error(`Could not find name in ${PACKAGE_TYPE}.json`);
@@ -86,7 +83,8 @@ function getPackageName() {
  * @param {boolean} clean Whether to remove the link instead of creating it
  */
 async function linkPackage(clean) {
-  const linkDirectory = path.resolve(getDataPath(), "Data", `${PACKAGE_TYPE}s`, getPackageName());
+  const name = await getPackageName();
+  const linkDirectory = path.resolve(getDataPath(), "Data", `${PACKAGE_TYPE}s`, name);
   console.log("Link target:", linkDirectory);
 
   if (clean) {

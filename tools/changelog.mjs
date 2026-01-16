@@ -2,7 +2,10 @@ import fs from "node:fs";
 import git from "simple-git";
 import path from "node:path/posix";
 
-import { readJSONSync } from "./lib.mjs";
+async function importJSON(path) {
+  const json = await import(path, { with: { type: "json" } });
+  return structuredClone(json.default);
+}
 
 /*
  * The following code was written for the changelogify package and modified to this project's needs.
@@ -61,9 +64,9 @@ async function getChangelogData() {
   const gitBranch = await git().silent(true).raw(["symbolic-ref", "--short", "HEAD"]);
   const branchNumberRaw = gitBranch.match(/(\d)+/);
   const branchNumber = branchNumberRaw && Number(branchNumberRaw[0]) ? branchNumberRaw[0] : undefined;
-  const { version } = readJSONSync("public/system.json");
+  const { version } = await importJSON("public/system.json");
 
-  const config = readJSONSync(paths.defaultConfig);
+  const config = await importJSON(paths.defaultConfig);
 
   const today = new Date();
   const currentDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
@@ -107,7 +110,7 @@ export async function releaseLog(newVersion) {
       formatErrors = [];
 
     for (const file of changelogFiles) {
-      const content = readJSONSync(path.join(paths.unreleasedChangelogsDir, file));
+      const content = await importJSON(path.join(paths.unreleasedChangelogsDir, file));
       const error = checkJsonFormat(content, config.types);
       if (error === "") changelogs.push(content);
       else formatErrors.push(`${file}: ${error}`);
