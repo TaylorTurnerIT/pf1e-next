@@ -30,8 +30,8 @@ system:
       kinetic blast’s effective spell level, not the level of the infusion. The
       DCs for form infusions are calculated using the kineticist’s Dexterity
        modifier instead of her Constitution modifier. When a kineticist modifies
-       a kinetic blast with a form infusion and a substance infusion that both 
-      require saving throws, each target first attempts a saving throw against 
+       a kinetic blast with a form infusion and a substance infusion that both
+      require saving throws, each target first attempts a saving throw against
       the form infusion. If a target succeeds and a successful save negates  the
       infusion’s effects, the entire kinetic blast is negated; otherwise,  the
       target then attempts a saving throw against the substance infusion.  If a

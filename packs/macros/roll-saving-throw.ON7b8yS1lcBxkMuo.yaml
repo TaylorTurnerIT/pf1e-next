@@ -6,7 +6,7 @@ author: T9i9xVjdkHeFZC72
 command: >-
   /**
    * Prompt for Saving Throw to roll.
-   * 
+   *
    * If no predefined actors are set, actors to roll are chosen first by selected tokens.
    * If no tokens are selected, configured character is used instead.
    */

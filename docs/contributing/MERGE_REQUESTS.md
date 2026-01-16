@@ -32,16 +32,17 @@ The format: `prefix[(detail)][!]: message`
 The message is expected to be in present tense, the commit is doing what the message describes right now. With bug fixes this can also describe the bug behaviour in which case past tense is allowed.
 
 Prefixes:
-|Prefix|Explanation|
-|:---|:---|
-|`feat`|New feature or general improvement.|
-|`fix`|Bug fix or similar.
-|`refactor` |Refactoring or other restructuring of code or content.|
-|`chore`|Maintenance and other tasks not fitting elsewhere.|
-|`docs`|Documentation changes.|
-|`style`|Style changes, layout, CSS, and so on.|
-|`build`|Tooling and project build changes.|
-|`test`|Unit testing changes.|
+
+| Prefix     | Explanation                                            |
+| :--------- | :----------------------------------------------------- |
+| `feat`     | New feature or general improvement.                    |
+| `fix`      | Bug fix or similar.                                    |
+| `refactor` | Refactoring or other restructuring of code or content. |
+| `chore`    | Maintenance and other tasks not fitting elsewhere.     |
+| `docs`     | Documentation changes.                                 |
+| `style`    | Style changes, layout, CSS, and so on.                 |
+| `build`    | Tooling and project build changes.                     |
+| `test`     | Unit testing changes.                                  |
 
 If a commit contains breaking changes, add exclamation point at the end of it.
 

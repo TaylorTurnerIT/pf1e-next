@@ -14,7 +14,7 @@ system:
   contextNotes:
     - target: skill.sur
       text: >-
-        No penalty to following tracks at your base speed and only -10 when 
+        No penalty to following tracks at your base speed and only -10 when
         using up to twice your normal speed.
   description:
     value: >-

@@ -37,7 +37,7 @@ system:
       succeed at a caster level check in order to affect magic liquids and
       poisons (DC = 10 + item level for magic liquids, DC equal to the poison's
       save DC for a poison); otherwise, the spell fails. If the caster succeeds,
-      the liquid also assumes a flavor according to what the caster desires, 
+      the liquid also assumes a flavor according to what the caster desires,
       but the effect on the imbiber is the same. An imbiber of a liquid affected
       by <i>ferment</i> must succeed at a Fortitude saving throw at the spell's
       save DC or take a -2 penalty on attack rolls, saves, ability checks, and

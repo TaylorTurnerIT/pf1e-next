@@ -59,7 +59,7 @@ system:
       name: Roll Handle Animals
       value: |-
         if (action.tag === "command") {
-          actor.rollSkill("han", {skipDialog: true, action: "command"});} 
+          actor.rollSkill("han", {skipDialog: true, action: "command"});}
         else if (action.tag === "push") {
           actor.rollSkill("han", {skipDialog: true, action: "push"});
         }

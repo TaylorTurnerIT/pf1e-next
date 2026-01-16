@@ -101,7 +101,7 @@ system:
       text: +[[1]] Insight on attack and damage with alchemical items and bombs.
   description:
     instructions: >-
-      <p>On the actor's Skills tab, set the tag for Craft (Alchemy) skill to 
+      <p>On the actor's Skills tab, set the tag for Craft (Alchemy) skill to
       <code>alchemy</code>.</p>
     value: >-
       <p>Two entwined wooden snakes run the length of this laurel rod, which is

@@ -5,7 +5,7 @@ _stats:
 author: 7g2zIRNTxJZd63Ne
 command: >-
   /**
-   * Light source 
+   * Light source
    *
    * Intended for use with the various light sources. Direct use is unsupported.
    */

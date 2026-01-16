@@ -13,7 +13,7 @@ system:
     value: >-
       <p>If the ranger selects faithful (kurgess), he can choose from the
       following list whenever he gains a combat style feat:
-      @UUID[Compendium.pf1.feats.Item.RADDhLqKsKxEROeZ]{Charging Hurler}, 
+      @UUID[Compendium.pf1.feats.Item.RADDhLqKsKxEROeZ]{Charging Hurler},
       @UUID[Compendium.pf1.feats.Item.K4FEFu94JKOP2l51]{Deadly Aim},
       @UUID[Compendium.pf1.feats.Item.ZmQkRk93nbHxsQSt]{Improved Grapple}, and
       @UUID[Compendium.pf1.feats.Item.IsGNUF8XmxwTkxmI]{Opening
