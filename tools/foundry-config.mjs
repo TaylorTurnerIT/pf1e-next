@@ -12,8 +12,12 @@ import fs from "node:fs";
  * @property {boolean} openBrowser - Whether to open the browser when starting the development server.
  */
 
-/** @type {Partial<FoundryConfig>} */
-import rawFoundryConfig from "../foundryconfig.json" with { type: "json" };
+/** @type {Partial<FoundryConfig> | void} */
+let rawFoundryConfig;
+try {
+  const foundryConfigImport = await import("../foundryconfig.json", { with: { type: "json" } });
+  rawFoundryConfig = foundryConfigImport?.default;
+} catch {}
 
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.
