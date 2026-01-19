@@ -839,6 +839,8 @@ export class BaseCharacterModel extends BaseActorModel {
       },
     };
 
+    this.attributes.energyDrain ??= 0;
+
     this.attributes.speed ??= {};
     this.attributes.speed.land ??= {};
     this.attributes.speed.land.base ??= 0;
