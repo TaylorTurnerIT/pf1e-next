@@ -34,6 +34,15 @@ if (process.argv[1] === __filename) {
  */
 
 /**
+ * @param {string} path
+ * @returns {object|undefined} - JSON object or undefined on read error.
+ */
+async function readJSON(path) {
+  const data = await fsp.readFile(path, { encoding: "utf8" });
+  return JSON.parse(data);
+}
+
+/**
  * Merges additional files (e.g. help browser files) into language .json files
  *
  * @param {Record<"info" | "warn" | "error", (any) => void>} [logger=console] - A logger to use, defaults to `console`
@@ -90,14 +99,8 @@ export async function buildLanguageFile(language, { logger = console, baseImageF
   const fileName = `${language}.json`;
 
   try {
-    // Fixes import within Vite
-    const fileUrl = pathToFileURL(path.join(LANG_SOURCE, fileName)).href;
-
     /** @type {object} */
-    const sourceJson = await import(fileUrl, { with: { type: "json" } });
-
-    /** @type {object} */
-    const langJson = structuredClone(sourceJson.default);
+    const langJson = await readJSON(path.join(LANG_SOURCE, fileName));
 
     let helpFiles;
     try {

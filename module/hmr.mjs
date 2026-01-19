@@ -20,12 +20,10 @@ if (import.meta.hot) {
    */
   const applyTranslation = (content, fallback = false) => {
     const target = fallback ? game.i18n._fallback : game.i18n.translations;
-    target.PF1 = {};
+    target.PF1 = {}; // Clear old system strings
     foundry.utils.mergeObject(target, content);
-    const displayLanguage = fallback
-      ? "localization fallback"
-      : `localization file systems/pf1/lang/${game.i18n.lang}.json`;
-    console.log(`PF1 | Applied ${displayLanguage}`);
+    const displayLanguage = fallback ? "fallback" : `file ${game.i18n.lang}.json`;
+    console.debug(`PF1 | Applied localization ${displayLanguage}`);
   };
 
   import.meta.hot.on(
