@@ -49,6 +49,23 @@ export class AttackModel extends ActionItemModel {
 
     delete schema.showInCombat; // Attacks always show in combat tab
 
+    // Attacks don't have changes tab content
+    delete schema.changes;
+    delete schema.changeFlags;
+    delete schema.contextNotes;
+    delete schema.di;
+    delete schema.dv;
+    delete schema.ci;
+    delete schema.dr;
+    delete schema.eres;
+    delete schema.creatureTypes;
+    delete schema.creatureSubtypes;
+    delete schema.classSkills;
+    delete schema.languages;
+    delete schema.weaponProf;
+    delete schema.armorProf;
+    delete schema.alignmentChange;
+
     return schema;
   }
 
