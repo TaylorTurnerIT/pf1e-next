@@ -53,6 +53,7 @@
   "scripts": {
     "prebuild": "npm run packs:compile && npm run build:font",
     "build": "vite build",
+    "build:fast": "vite build --minify=false --sourcemap=false",
     "build:watch": "npm run prebuild && vite build --mode development --watch",
     "build:serve": "npm run build && vite serve",
     "prebuild:css": "npm run build:font",
