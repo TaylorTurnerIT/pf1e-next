@@ -15,7 +15,9 @@
   prose-mirror {
     &:hover {
       > button {
-        display: flex; // Fix weird icon alignment
+        &:not(:disabled) {
+          display: flex; // Fix weird icon alignment
+        }
       }
     }
   }
