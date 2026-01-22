@@ -45,6 +45,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           },
           ownership: "OWNER",
         },
+        {
+          icon: "fa-regular fa-newspaper",
+          label: "PF1.DisplayInChat",
+          action: "card",
+          ownership: "OBSERVER",
+        },
       ],
     },
     scrollY: [".tab", ".buff-flags", ".editor-content"],
@@ -58,6 +64,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       // Item
       use: this._onUse,
+      card: this._onCard,
       editSources: this._onEditSources,
       editInstructions: this._onOpenTextEditor,
 
@@ -2075,6 +2082,18 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const options = { event };
     if (event.shiftKey) options.skipDialog = true;
     return this.item.use(options);
+  }
+
+  /**
+   * Display Chat Card
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onCard(event, target) {
+    this.item.displayCard();
   }
 
   /**

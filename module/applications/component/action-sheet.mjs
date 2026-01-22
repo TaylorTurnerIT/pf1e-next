@@ -37,6 +37,14 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     window: {
       icon: "fa-solid fa-hand-sparkles",
       resizable: true,
+      controls: [
+        {
+          icon: "fa-solid fa-dice-d20",
+          label: "PF1.Use",
+          action: "use",
+          ownership: "OWNER",
+        },
+      ],
     },
     position: {
       width: 580,
@@ -63,8 +71,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       },
     ],
     actions: {
-      copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
+      use: this._onUse,
 
+      // Document
+      copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
       selectImage: this._onSelectImage,
 
       // Manual Attacks
@@ -945,6 +955,20 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const updateData = { extraAttacks: { manual: manualExtraAttacks } };
 
     this.action.update(updateData);
+  }
+
+  /**
+   * Use Action
+   *
+   * @private
+   * @this {ActionSheet}
+   * @param {PointEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onUse(event, target) {
+    const options = { event };
+    if (event.shiftKey) options.skipDialog = true;
+    this.action.use(options);
   }
 
   /**
