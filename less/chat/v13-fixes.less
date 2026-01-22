@@ -20,36 +20,4 @@
       }
     }
   }
-
-  &.pf1,
-  .pf1 {
-    .item-description {
-      // Define missing color from v12 and prior for v13
-      --color-underline-header: #782e22;
-
-      // Reduce Foundry v13's humongous header fonts to something reasonable and re-add underlines
-      :is(h1, h2, h3, h4) {
-        font-weight: normal;
-        margin: 0 0 0.5rem;
-
-        border-bottom: 1px solid var(--color-underline-header);
-
-        font-family: var(--font-primary);
-      }
-
-      h1 {
-        font-size: 2em;
-        border-width: 2px;
-      }
-      h2 {
-        font-size: 1.5em;
-      }
-      h3 {
-        font-size: 1.25em;
-      }
-      h4 {
-        font-size: 1.1em;
-      }
-    }
-  }
 }

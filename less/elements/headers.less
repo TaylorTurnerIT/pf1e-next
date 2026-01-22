@@ -1,3 +1,4 @@
+.pf1,
 .pf1-v2 {
   --font-h1-size: var(--font-size-32);
   --font-h2-size: var(--font-size-28);
@@ -15,27 +16,33 @@
   --font-h4: var(--pf1-header-font);
   --font-h5: var(--pf1-header-font);
   --font-h6: var(--pf1-header-font);
+}
 
-  .window-content {
-    :is(h1, h2, h3, h4, h5) {
-      margin: 0.5rem 0 0.25rem;
+.chat-message.pf1,
+.chat-message .pf1,
+.pf1-v2 .window-content {
+  :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0.5rem 0 0.25rem;
 
-      &:first-child {
-        margin-top: 0;
-      }
+    &:first-child {
+      margin-top: 0;
     }
+  }
 
-    :is(h1, h2, h3, h4) {
-      font-variant: var(--pf1-header-font-variant);
-      border-bottom: 2px solid var(--pf1-header-underline, var(--color-text-secondary));
-    }
+  :is(h1, h2, h3, h4) {
+    font-variant: var(--pf1-header-font-variant);
+    border-bottom: 2px solid var(--pf1-header-underline, var(--color-text-secondary));
+  }
 
-    :is(h5, h6) {
-      font-variant: default;
-    }
+  :is(h5, h6) {
+    font-variant: normal;
+  }
 
-    h1 {
-      padding-bottom: 0.25rem;
+  .tab.description {
+    .description-body > h2 {
+      font: var(--font-body);
+      font-size: var(--font-size-20);
+      border-bottom: 1px solid var(--pf1-rust);
     }
   }
 }
