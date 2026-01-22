@@ -1,11 +1,11 @@
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const { Application, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Derivate of Foundry's Item.createDialog() functionality.
  */
-export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(Application)) {
   #resolvers = Promise.withResolvers();
   get promise() {
     return this.#resolvers.promise;
@@ -96,14 +96,22 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    tag: "form",
+    tag: "dialog",
+    id: "create-item-{id}",
     form: {
       handler: this._onSubmit,
+      closeOnSubmit: true,
+    },
+    window: {
+      icon: "fa-regular fa-square-plus",
+      contentTag: "form",
+      contentClasses: ["standard-form", "dialog-form"],
+      minimizable: false,
     },
     position: {
       height: "auto",
     },
-    classes: ["pf1-v2", "create-document", "create-item", "standard-form"],
+    classes: ["pf1-v2", "dialog", "create-document", "create-item"],
   };
 
   /** @hidden */
@@ -322,8 +330,6 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     const promise = Item.implementation.create(createData, { renderSheet: true, ...this.options.createOptions });
 
     this.#resolvers.resolve(promise);
-
-    this.close();
   }
 
   /**
