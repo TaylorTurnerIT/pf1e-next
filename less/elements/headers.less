@@ -7,8 +7,7 @@
   --font-h5-size: var(--font-size-16);
   --font-h6-size: var(--font-size-14);
 
-  --pf1-header-font: "Times New Roman", serif;
-  --pf1-header-font-variant: small-caps;
+  --pf1-header-font: var(--font-serif);
 
   --font-h1: var(--pf1-header-font);
   --font-h2: var(--pf1-header-font);
@@ -18,8 +17,8 @@
   --font-h6: var(--pf1-header-font);
 }
 
-.chat-message.pf1,
-.chat-message .pf1,
+.chat-message.pf1 .message-content,
+.chat-message .message-content .pf1,
 .pf1-v2 .window-content {
   :is(h1, h2, h3, h4, h5, h6) {
     margin: 0.5rem 0 0.25rem;
@@ -30,7 +29,6 @@
   }
 
   :is(h1, h2, h3, h4) {
-    font-variant: var(--pf1-header-font-variant);
     border-bottom: 2px solid var(--pf1-header-underline, var(--color-text-secondary));
   }
 
