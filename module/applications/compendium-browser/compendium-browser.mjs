@@ -226,6 +226,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /** @hidden */
   static PARTS = {
     form: {
+      root: true,
       template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
       templates: ["systems/pf1/templates/apps/compendium-browser/entries.hbs"],
       scrollable: [".filter-container", ".directory-list"],
@@ -652,9 +653,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @hidden
    * @override
    */
-  async _preparePartContext(partId, context, options) {
-    context = await super._preparePartContext(partId, context, options);
-    if (partId !== "form") return context;
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     this._activateFilterQueue();
 
@@ -764,7 +764,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this._startGlobalListeners();
 
     /** @type {HTMLElement} */
-    const html = this.element.querySelector(".window-content > [data-application-part]");
+    const html = this.element.querySelector(".window-content");
 
     // If the browser is not set up yet, start the process and render again once it is done
     if (!this.#setup) {
