@@ -9,7 +9,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.10",
-    "@dprint/formatter": "^0.5.1",
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.32.0",
     "@ethaks/fvtt-quench": "^0.10.0",
