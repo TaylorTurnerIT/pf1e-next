@@ -75,7 +75,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
       // Document
       copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
-      selectImage: this._onSelectImage,
+      editImage: this._onEditImage,
 
       // Manual Attacks
       addAttack: this._onAttackControl,
@@ -978,7 +978,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param target
    * @param {Event} event
    */
-  static _onSelectImage(event, target) {
+  static _onEditImage(event, target) {
     const path = target.dataset.edit;
 
     const currentImage = foundry.utils.getProperty(this.action, path);
