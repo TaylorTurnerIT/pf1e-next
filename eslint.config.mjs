@@ -161,7 +161,6 @@ export default [
   {
     rules: {
       // desirable but is a large refactor, and foundry uses null
-      // re-enable with v14 when they remove the requirement for null for deletions
       "unicorn/no-null": "off",
       "unicorn/prevent-abbreviations": "off",
       "unicorn/switch-case-braces": ["error", "avoid"],
@@ -185,6 +184,8 @@ export default [
       "unicorn/explicit-length-check": "off",
       "unicorn/number-literal-case": "off", // conflicts with prettier/biome
       "unicorn/no-static-only-class": "off",
+      "unicorn/no-array-callback-reference": "off", // BUG: fires incorrectly
+      "unicorn/no-array-method-this-argument": "off", // BUG: fires incorrectly
     },
   },
   biome,

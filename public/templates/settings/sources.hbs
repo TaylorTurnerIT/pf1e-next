@@ -1,14 +1,21 @@
-<section class="form-body scrollable" data-tooltip-class="pf1-v2">
-  <p>
-    {{ localize "PF1.Application.Settings.Sources.ToggleHint" }}
-  </p>
-  <div class="controls">
-    <input type="search" name="search" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}">
-    <button type="button" data-action="toggleAll">
-      <i class="{{#if allChecked}}fa-regular{{else}}fa-solid{{/if}} fa-square-check" inert></i>
-      {{localize "PF1.Application.Settings.Sources.ToggleAll"}}
-    </button>
-  </div>
+<section class="form-body" data-tooltip-class="pf1-v2">
+  <header>
+    <p class="info">
+      {{localize "PF1.Application.Settings.Sources.ToggleHint"}}
+    </p>
+    <div class="controls">
+      <input type="search" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}">
+      <button type="button" data-action="toggleAll">
+        <i class="{{#if allChecked}}fa-regular{{else}}fa-solid{{/if}} fa-square-check" inert></i>
+        {{localize "PF1.Application.Settings.Sources.ToggleAll"}}
+      </button>
+    </div>
+  </header>
 
-  {{formGroup fields.sources value=settings.sources options=options type="checkboxes" classes="stacked sources-list"}}
+  <p class="warning no-matches hidden">
+    <i class="fa-solid fa-triangle-exclamation" inert></i>
+    {{localize "PF1.Application.Settings.Sources.NoMatches"}}
+  </p>
+
+  {{formInput fields.sources value=settings.sources options=options type="checkboxes" classes="sources-list scrollable"}}
 </section>

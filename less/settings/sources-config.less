@@ -1,5 +1,25 @@
 .application.pf1-v2.sources-config {
   .window-content {
+    --input-height: revert;
+
+    gap: 1rem;
+
+    .form-body {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+
+      overflow: hidden;
+    }
+
+    .no-matches {
+      text-align: center;
+    }
+
+    .scrollable {
+      --scroll-margin: 0;
+    }
+
     .controls {
       display: flex;
       flex-flow: row nowrap;

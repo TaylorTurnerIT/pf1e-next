@@ -26,14 +26,14 @@ export class SourcesConfigModel extends foundry.abstract.DataModel {
 export class SourcesConfig extends AbstractSettingsApplication {
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    actions: {
-      toggleAll: this._onToggleAll,
-    },
     configKey: "sources",
     phraseKey: "PF1.Application.Settings.Sources",
     model: SourcesConfigModel,
     window: {
       icon: "fa-solid fa-filter",
+    },
+    actions: {
+      toggleAll: this._onToggleAll,
     },
   };
 
@@ -41,17 +41,27 @@ export class SourcesConfig extends AbstractSettingsApplication {
   static PARTS = {
     form: {
       template: "systems/pf1/templates/settings/sources.hbs",
+      scrollable: [".sources-list"],
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
     },
   };
 
+  /**
+   * @override
+   * @hidden
+   */
+  _onChangeForm(formConfig, event) {
+    if (event.target.type === "search") return; // Omit search input from abstract settings default behaviour
+    super._onChangeForm(formConfig, event);
+  }
+
   /** @type {SearchFilter} */
-  #searchFilter = new foundry.applications.ux.SearchFilter({
+  #searchFilter = new pf1.ux.SearchFilterPF1({
     callback: this.#onSearchFilter.bind(this),
     contentSelector: ".sources-list",
-    inputSelector: 'input[name="search"]',
+    inputSelector: 'input[type="search"]',
   });
 
   /**
@@ -61,16 +71,19 @@ export class SourcesConfig extends AbstractSettingsApplication {
    * @param {string} query - The search query.
    * @param {RegExp} rgx - The search regex.
    * @param {HTMLElement} content - The content element.
-   *
-   * @protected
    */
   #onSearchFilter(event, query, rgx, content) {
+    let matches = 0;
     for (const labelEl of content.querySelectorAll("multi-checkbox label.checkbox")) {
       const checkboxEl = labelEl.firstChild;
       const sourceName = labelEl.textContent;
       const sourceId = checkboxEl.value;
-      labelEl.classList.toggle("hidden", !rgx.test(sourceName) && !rgx.test(sourceId));
+      const matched = rgx.test(sourceName) || rgx.test(sourceId);
+      labelEl.classList.toggle("hidden", !matched);
+      if (matched) matches++;
     }
+
+    this.element.querySelector(".window-content .no-matches").classList.toggle("hidden", matches > 0);
   }
 
   /**
@@ -85,7 +98,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
     event.preventDefault();
 
     /** @type {HTMLElement} */
-    const multiCheckboxInput = this.element.querySelector(".sources-list multi-checkbox[name=sources]");
+    const multiCheckboxInput = this.element.querySelector('[name="sources"]');
 
     const allChecked = multiCheckboxInput.value.length === pf1.registry.sources.size;
     // Adding sources to multi-checkbox value
@@ -119,6 +132,8 @@ export class SourcesConfig extends AbstractSettingsApplication {
    */
   async _onRender(context, options) {
     super._onRender(context, options);
-    this.#searchFilter.bind(this.element);
+
+    // Bind search filter
+    this.#searchFilter.bind(this.element.querySelector(".window-content"));
   }
 }
