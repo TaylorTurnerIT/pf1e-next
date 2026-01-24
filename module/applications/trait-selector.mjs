@@ -375,6 +375,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
           const tag = last.dataset.customTag;
           this.trait.custom = new Set(this.trait.custom.filter((t) => t !== tag));
           last.remove();
+          this.render();
         } else {
           last.classList.add("pre-delete");
         }
