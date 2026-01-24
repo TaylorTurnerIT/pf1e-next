@@ -179,8 +179,16 @@
   }
 
   .fake-inline-roll {
+    background: var(--content-link-background, #ddd);
     padding: 1px 4px;
-    color: black;
+
+    border: 1px solid var(--content-link-border-color);
+    border-radius: 3px;
+
+    white-space: nowrap;
+    display: inline-block;
+
+    color: var(--content-link-text-color);
 
     i {
       color: #7a7971;
@@ -358,6 +366,9 @@
     table {
       td.roll {
         width: 0;
+      }
+
+      td.roll {
         padding: 3px;
       }
 
@@ -393,5 +404,12 @@
 
   .card-footer {
     margin-top: 8px;
+  }
+
+  .damage-type-visual {
+    line-height: 1;
+    .damage-type {
+      display: inline-flex;
+    }
   }
 }
