@@ -1,13 +1,19 @@
 .pf1-v2.application.trait-selector {
   max-height: 720px;
 
-  .window-content > section {
+  .window-content {
+    --input-height: revert;
+
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    gap: 0.5rem;
 
-    input[type="search"] {
-      margin-bottom: 0.5rem;
+    // Change [-] to [+]
+    // And fixes for swapping from duotone to free
+    input[type="checkbox"]:indeterminate::after {
+      color: inherit;
+      content: "\f0fe";
     }
 
     .trait-list {
@@ -23,6 +29,11 @@
     }
 
     .custom-tags {
+      flex: 0;
+
+      display: flex;
+      flex-flow: column nowrap;
+
       gap: 0.5em;
 
       > h3 {

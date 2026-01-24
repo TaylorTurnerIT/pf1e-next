@@ -44,13 +44,25 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static PARTS = {
     form: {
+      root: true,
       template: "systems/pf1/templates/apps/trait-selector.hbs",
       scrollable: [".trait-list"],
     },
   };
 
+  /**
+   * @hidden
+   * @override
+   */
+  _syncPartState(partId, newElement, priorElement, state) {
+    // HACK: Workaround for a bug in core root element handling for refocus
+    // priorElement is not used in core anyway, so this only ensures the input is found correctly.
+    // Check again with Foundry v14 if this is still necessary.
+    super._syncPartState(partId, priorElement, priorElement, state);
+  }
+
   /** @type {foundry.applications.ux.SearchFilter} */
-  #searchFilter = new foundry.applications.ux.SearchFilter({
+  #searchFilter = new pf1.ux.SearchFilterPF1({
     callback: this.#onSearchFilter.bind(this),
     contentSelector: ".trait-list",
     inputSelector: "input[type='search']",
@@ -341,6 +353,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   _onActiveCustomInput(event) {
     if (event.isComposing) return;
 
+    /** @type {HTMLElement} */
     const target = event.target;
     switch (event.key) {
       case "Enter":
@@ -379,6 +392,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * Delete Custom Entry
    *
    * @private
+   * @this {TraitSelector}
    * @param {PointerEvent} event         The originating click event
    * @param {HTMLElement} target
    */
@@ -386,7 +400,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const tag = target.dataset.customTag;
 
     this.trait.custom.delete(tag);
-    this.submit();
+    this.render();
   }
 
   /* -------------------------------------------- */
@@ -459,7 +473,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   _resetEntry(entry, elem) {
     if (entry._dirty) {
-      elem.textContent = entry._name;
+      elem.textContent = entry.name;
       entry._dirty = false;
     }
   }
