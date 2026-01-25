@@ -7,6 +7,7 @@ import { Listr } from "listr2";
 import pc from "picocolors";
 import yaml from "js-yaml";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
+import { execFile } from "node:child_process";
 
 import * as utils from "./utils.mjs";
 import {
@@ -97,7 +98,8 @@ if (process.argv[1] === __filename) {
           // Require certain change to be present for extraction
           .option("require", { alias: "r", description: "Require certain change to be present.", array: true })
           // Filter extracted entries
-          .option("filter", { alias: "f", description: "Glob filter", array: true }),
+          .option("filter", { alias: "f", description: "Glob filter", array: true })
+          .option("format", { description: "Automatically format extracted content.", type: "boolean", default: true }),
       handler: async (argv) => {
         if (argv.filter || argv.require) argv.keepDeleted = true;
         // Init filters
@@ -106,7 +108,12 @@ if (process.argv[1] === __filename) {
         argv.require = argv.require?.map((arg) => createFilter(arg));
         if (argv.require?.length) logger.info("Required content: " + argv.require.join(", "));
 
-        await extractPacks(argv.packs, { reset: !argv.keepDeleted, filters: argv.filter, required: argv.require });
+        await extractPacks(argv.packs, {
+          reset: !argv.keepDeleted,
+          filters: argv.filter,
+          required: argv.require,
+          format: argv.format,
+        });
       },
     })
     .command({
@@ -134,6 +141,16 @@ function isWriteLocked(packpath) {
     }
     return true;
   }
+}
+
+/**
+ * Format extracted packs
+ *
+ * @param {string} [pack]
+ * @returns {Promise<void>}
+ */
+async function formatPack(pack) {
+  return execFile("dprint", ["fmt", `packs/${pack}/**/*.yaml`]);
 }
 
 /**
@@ -214,6 +231,11 @@ async function extractPacks(packNames = [], options = {}) {
             for (const [id, { files }] of Object.entries(conflicts)) {
               notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => f).join(", "))}`));
             }
+          }
+
+          if (options.format) {
+            task.title = `Formatting ${packDir.name}`;
+            await formatPack(packDir.name);
           }
 
           if (notifications.length > 0) {
