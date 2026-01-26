@@ -2308,7 +2308,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     let formula;
     if (baseFormula.length || flavor) {
       formula = baseFormula.length > 1 ? `(${baseFormula.join(" + ")})` : baseFormula.pop();
-      if (flavor) formula += `[${flavor}]`;
+      if (formula && flavor) formula += `[${flavor}]`;
     }
 
     const attacks = [{ bonus: formula, label: getUniqueName(this.attackName) }];
