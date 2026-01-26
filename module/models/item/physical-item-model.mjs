@@ -1,4 +1,5 @@
 import { ActionItemModel } from "./action-item-model.mjs";
+import { fixFields } from "../utils.mjs";
 
 export class PhysicalItemModel extends ActionItemModel {
   /**
@@ -69,6 +70,8 @@ export class PhysicalItemModel extends ActionItemModel {
     };
 
     schema.description.fields.unidentified = new fields.HTMLField({ ...optional });
+
+    fixFields(schema.description);
 
     return schema;
   }

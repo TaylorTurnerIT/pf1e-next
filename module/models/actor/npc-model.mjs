@@ -1,5 +1,6 @@
 import { BaseCharacterModel } from "./base-character-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
+import { fixFields } from "../utils.mjs";
 
 /**
  * NPC actor data model
@@ -23,6 +24,7 @@ export class NPCModel extends BaseCharacterModel {
       },
       { ...optional }
     );
+    fixFields(schema.details);
 
     // Add Lite Sheet fields
     // BAB
@@ -36,18 +38,23 @@ export class NPCModel extends BaseCharacterModel {
       },
       { ...optional }
     );
+    fixFields(schema.attributes);
+
     // AC
     schema.attributes.fields.ac.fields.normal.fields.value = new fields.NumberField({
       ...optional,
       integer: true,
       nullable: true,
     });
+    fixFields(schema.attributes.fields.ac.fields.normal);
+
     // CMD
     schema.attributes.fields.cmd.fields.value = new fields.NumberField({
       ...optional,
       integer: true,
       nullable: true,
     });
+    fixFields(schema.attributes.fields.cmd);
 
     return schema;
   }
