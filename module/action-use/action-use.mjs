@@ -380,15 +380,10 @@ export class ActionUse {
     // Use either natural fullAttack state, or force generation of all attacks via override
     const full = forceFullAttack || this.shared.fullAttack;
 
-    /** @type {Array<ActionUseAttack>} */
+    /** @type {Array<AttackInstance>} */
     const allAttacks = this.action
       .getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false })
-      .map((atk) => new ActionUseAttack(atk.label, atk.bonus));
-
-    // Reset ammo
-    for (const atk of allAttacks) {
-      atk.ammo = null;
-    }
+      .map((atk) => new AttackInstance(atk.label, { bonuses: atk.bonuses }));
 
     // Set default ammo usage
     const ammoType = this.action.ammo.type;
@@ -721,7 +716,7 @@ export class ActionUse {
   /**
    * Determines conditional parts used in a specific attack.
    *
-   * @param {ActionUseAttack} atk - The attack used.
+   * @param {AttackInstance} atk - The attack used.
    * @param {number} [index=0] - The index of the attack, in order of enabled attacks.
    * @returns {ConditionalParts} The conditional parts used.
    */
@@ -767,13 +762,11 @@ export class ActionUse {
 
     const attackCountOffset = this.shared.skipAttacks ?? 0;
 
-    for (let a = 0; a < this.shared.attacks.length; a++) {
-      const atk = this.shared.attacks[a];
-
+    for (const [index, atk] of this.shared.attacks.entries()) {
       // Combine conditional modifiers for attack and damage
-      const conditionalParts = this._getConditionalParts(atk, { index: a });
+      const conditionalParts = this._getConditionalParts(atk, { index });
 
-      rollData.attackCount = a + attackCountOffset;
+      rollData.attackCount = index + attackCountOffset;
 
       // Create attack object
       const attack = new ChatAttack(this.action, {
@@ -786,7 +779,7 @@ export class ActionUse {
       if (atk.type !== "manyshot") {
         // Add attack roll
         await attack.addAttack({
-          extraParts: [...this.shared.attackBonus, atk.attackBonus],
+          extraParts: [...this.shared.attackBonus, ...atk.activeBonuses],
           conditionalParts,
         });
       }
@@ -1946,15 +1939,29 @@ export class ActionUse {
   }
 }
 
-export class ActionUseAttack {
+/**
+ * TODO: Remove this
+ *
+ * @internal
+ */
+export class AttackInstance {
   /** @type {string|null} */
   type;
 
   /** @type {string} */
   label;
 
-  /** @type {string} */
-  attackBonus;
+  /** @type {Array<{value:string}>} */
+  bonuses = [];
+
+  /**
+   * Active Bonus Formulas
+   *
+   * @returns {Array<{value:string}>}
+   */
+  get activeBonuses() {
+    return this.bonuses.filter((b) => b.value !== null).map((b) => b.value);
+  }
 
   /** @type {boolean} */
   abstract;
@@ -1973,11 +1980,77 @@ export class ActionUseAttack {
     return !!this.ammo;
   }
 
-  constructor(label, bonus = "", ammo = null, { abstract = false, type = null } = {}) {
+  constructor(label, { bonuses = [], ammo = null, abstract = false, type = null } = {}) {
     this.label = label;
-    this.attackBonus = bonus;
+
+    this.bonuses = bonuses;
+
     this.ammo = ammo;
     this.abstract = abstract ?? false;
     this.type = type;
+
+    this._resolveBonuses();
+  }
+
+  /**
+   * @internal
+   * @experimental
+   */
+  _resolveBonuses() {
+    // TODO: Don't merge here yet so later evaluation can do it instead
+
+    for (const bonus of this.bonuses) {
+      bonus.result = this._resolveBonus(bonus.formula);
+      // Non-zero
+      if (bonus.result) {
+        bonus.value = pf1.utils.formula.combineFlavor(`${bonus.result}`, bonus.flavor);
+      }
+      // False (non-deterministic)
+      else if (bonus.result === false) {
+        bonus.value = pf1.utils.formula.combineFlavor(bonus.formula, bonus.flavor);
+      }
+      // Zero
+      else {
+        bonus.value = null;
+      }
+    }
+  }
+
+  /**
+   * @param formula
+   * @internal
+   * @experimental
+   * @returns {boolean|number} - Number if deterministic, false otherwise
+   */
+  _resolveBonus(formula) {
+    // Ignore formulas with variables
+    const baseFormula = pf1.utils.formula.unflair(formula);
+    if (baseFormula.includes("@")) return false;
+
+    const roll = Roll.create(formula);
+
+    // Ignore bonuses with dice
+    if (!roll.isDeterministic) return false;
+
+    // Drop anything that resolves to zero
+    return roll.evaluateSync().total;
+  }
+
+  /**
+   * @deprecated
+   * @type {string}
+   */
+  get attackBonus() {
+    foundry.utils.logCompatibilityWarning(
+      "AttackInstance#attackBonus is deprecated in favor of AttackInstance#bonuses and AttackInstance#activeBonuses",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    // Attempt to return what old code expected
+    if (this.bonuses.length === 0) return "";
+    if (this.bonuses.length > 1) return `(${this.activeBonuses.join(" + ")})`;
+    return this.activeBonuses.at(-1);
   }
 }

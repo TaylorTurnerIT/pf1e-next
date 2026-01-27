@@ -59,7 +59,7 @@ declare global {
     /**
      * Array of attacks
      */
-    attacks: ActionUseAttack[];
+    attacks: AttackInstance[];
 
     /**
      * Array of chat attacks for this action's use

@@ -204,8 +204,21 @@ export class ChatAttack {
     }
 
     // Remove empty parts (e.g. zero iterative penalty)
-    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
-    extraParts = extraParts.filter((p) => p && p != 0);
+    extraParts = extraParts.filter((partFormula) => {
+      if (!partFormula) return false;
+      const baseFormula = pf1.utils.formula.unflair(partFormula);
+      // Ignore parts with variables
+      if (baseFormula.includes("@")) return true;
+
+      const roll = Roll.create(partFormula);
+
+      // Ignore parts with dice
+      if (!roll.isDeterministic) return true;
+
+      // Drop anything that resolves to zero
+      roll.evaluateSync();
+      return roll.total !== 0;
+    });
 
     // Roll attack
     if (!noAttack) {

@@ -2884,6 +2884,7 @@
       "UnFlurry": "Flurry of Blows (Unchained)",
       "FlurryFlavor": "Flurry",
       "FlurryAttack": "Flurry #{0}",
+      "FlurryBonus": "Flurry Iterative",
       "Custom": "Custom",
       "Add": "Add Extra Attack",
       "ModifierFormula": "Attack Modifier Formula",

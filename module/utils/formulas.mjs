@@ -12,6 +12,26 @@
 export const unflair = (formula) => formula.replaceAll(/\[[^\]]*]/g, "");
 
 /**
+ * Combine formula with flair.
+ *
+ * @internal
+ * @experimental
+ * @param {string} [formula]
+ * @param {string} [flavor]
+ * @returns {string|any}
+ */
+export function combineFlavor(formula, flavor) {
+  if (!formula || typeof formula !== "string") return formula;
+  if (!/^[-+]?\d+$/.test(formula)) {
+    formula = `(${formula})`;
+  }
+  if (flavor?.length) {
+    return `${formula}[${flavor}]`;
+  }
+  return formula;
+}
+
+/**
  * Ensures a flair is safe and does not escape its bounds.
  *
  * @see {@link replacements}

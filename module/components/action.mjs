@@ -1763,14 +1763,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     // Add bonus parts
     parts.push(...extraParts);
-    // Add attack bonus
-    if (typeof actionData.attackBonus === "string" && !["", "0"].includes(actionData.attackBonus)) {
+
+    // Add attack bonus (if non-zero)
+    if (actionData.attackBonus?.length > 0 && actionData.attackBonus !== "0") {
       parts.push(actionData.attackBonus);
-    }
-    // Backwards compatibility
-    else if (typeof actionData.attackBonus === "number") {
-      itemData.attackBonus = actionData.attackBonus;
-      parts.push(`@item.attackBonus[${game.i18n.localize("PF1.AttackRollBonus")}]`);
     }
 
     // Add proficiency penalty
@@ -2290,28 +2286,32 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (full) rollData.fullAttack = 1;
 
-    // Initial attack
-    const flavor = exAtkCfg.flavor ? game.i18n.localize(exAtkCfg.flavor) : "";
-
-    const baseFormula = [];
-    const addBaseFormulaPart = (part) => {
-      if (!part) return;
+    const addFormulaPart = (parts, part, flavor) => {
+      if (!part?.length) return;
       part = replaceSpecificRollData(part, _rollData);
+
       if (!part.includes("@")) {
         part = pf1.utils.formula.simplify(part); // Reduce (0 + 0) to 0 or other similar cases
       }
-      if (part && part !== "0") baseFormula.push(part);
+
+      if (part.length && part !== "0") {
+        if (game.i18n.has(flavor)) flavor = game.i18n.localize(flavor);
+        parts.push({ formula: part, flavor });
+      }
     };
-    addBaseFormulaPart(exAtkCfg.bonus);
-    addBaseFormulaPart(bonusToAll);
 
-    let formula;
-    if (baseFormula.length || flavor) {
-      formula = baseFormula.length > 1 ? `(${baseFormula.join(" + ")})` : baseFormula.pop();
-      if (formula && flavor) formula += `[${flavor}]`;
-    }
+    const flavor = exAtkCfg.flavor ? game.i18n.localize(exAtkCfg.flavor) : "";
 
-    const attacks = [{ bonus: formula, label: getUniqueName(this.attackName) }];
+    // Initial attack
+    const firstAttackBonuses = [];
+    addFormulaPart(firstAttackBonuses, bonusToAll, flavor);
+
+    const attacks = [
+      {
+        bonuses: firstAttackBonuses,
+        label: getUniqueName(this.attackName),
+      },
+    ];
 
     // Extra attacks
     if (full) {
@@ -2320,6 +2320,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
       let attackCount = 0;
 
+      /**
+       *
+       * @param {string} countFormula - Extra attack counter
+       * @param {string} bonusFormula  - Extra attack modifier
+       * @param {string} label - Attack label
+       * @param {*} bonusLabel - Modifier label
+       * @returns
+       */
       const parseAttacks = async (countFormula, bonusFormula, label, bonusLabel) => {
         // Soft assign zero formula to deal with empty string causing parameter init to fail
         countFormula ||= "0";
@@ -2339,18 +2347,20 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               formulaicAttack: i + 1, // Add and update attack counter
             };
 
-            /** @type {string} */
-            let formula = bonusFormula;
-            if (bonusToAll) formula += ` + ${bonusToAll}`;
-            formula = replaceSpecificRollData(formula, _rollData);
+            const bonuses = [];
+            if (bonusToAll?.length) {
+              addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData), flavor);
+            }
+            if (bonusFormula?.length) {
+              addFormulaPart(bonuses, replaceSpecificRollData(bonusFormula, _rollData), bonusLabel);
+            }
 
+            // Attack label
             /** @type {string} */
             const alabel = game.i18n.has(label) ? game.i18n.format(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
 
             attacks.push({
-              bonus: bonusLabel ? `(${formula})[${pf1.utils.formula.safeFlair(bonusLabel)}]` : `(${formula})`,
-              formula,
-              flavor: bonusLabel,
+              bonuses,
               // Continue counting if similar to initial attack name
               // If formulaic attacks have a non-default name, number them with their own counter; otherwise, continue unnamed attack numbering
               label: getUniqueName(alabel, label),
@@ -2373,16 +2383,36 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
       // Add attacks defined by configuration
       if (exAtkCfg.count) {
-        parseAttacks(exAtkCfg.count, exAtkCfg.bonus, exAtkCfg.attackName, flavor);
+        // @deprecated
+        if (exAtkCfg.attackName) {
+          foundry.utils.logCompatibilityWarning(
+            "ExtraAttackConfig#attackName is deprecated in favor of ExtraAttackConfig#attackLabel",
+            {
+              since: "PF1 vNEXT",
+              until: "PF1 vNEXT+1",
+            }
+          );
+          exAtkCfg.attackLabel ||= exAtkCfg.attackName;
+        }
+
+        parseAttacks(exAtkCfg.count, exAtkCfg.bonus, exAtkCfg.attackLabel, exAtkCfg.bonusLabel || flavor);
       }
 
       // Add manually entered explicit extra attacks
       if (exAtkCfg.manual) {
         const extraAttacks = this.extraAttacks?.manual ?? [];
-        for (const { name, formula } of extraAttacks) {
+        for (const [index, { name, formula }] of extraAttacks.entries()) {
           if (name) unnamedAttackNames.add(name);
+
+          const _rollData = {
+            attackCount: attacks.length,
+          };
+
+          const bonuses = [];
+          addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData));
+
           attacks.push({
-            bonus: formula,
+            bonuses,
             // Use defined label, or fall back to continuously numbered default attack name
             label: name || getUniqueName(),
           });
@@ -2428,10 +2458,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         }
       }
 
+      rollData.fullAttack = 1;
+
       for (const [i, atk] of attacks.entries()) {
         rollData.attackCount = i;
-        const roll = RollPF.safeRollSync(atk.bonus, rollData, undefined, undefined, { minimize: true });
-        atk.bonus = roll.total + totalBonus + condBonuses[i];
+        atk.bonus = totalBonus + condBonuses[i];
+
+        for (const bonus of atk.bonuses) {
+          const roll = RollPF.safeRollSync(bonus.formula, rollData, undefined, undefined, { minimize: true });
+          atk.bonus += roll.total;
+        }
+
         delete rollData.attackCount;
       }
     }

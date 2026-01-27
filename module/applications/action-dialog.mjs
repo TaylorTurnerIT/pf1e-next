@@ -1,4 +1,4 @@
-import { ActionUseAttack } from "@actionUse/action-use.mjs";
+import { AttackInstance } from "@actionUse/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
@@ -131,7 +131,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.action;
   }
 
-  /** @type {ActionUseAttack[]} */
+  /** @type {AttackInstance[]} */
   get attacks() {
     return this.shared.attacks;
   }
@@ -641,15 +641,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (render) this.render({ parts: ["main"] });
   }
 
+  LABELS = {
+    "haste-attack": game.i18n.localize("PF1.Haste"),
+    "rapid-shot": game.i18n.localize("PF1.RapidShot"),
+    manyshot: game.i18n.localize("PF1.Manyshot"),
+  };
+
   _toggleExtraAttack(type, enabled = true) {
     if (enabled) {
-      const translationString = {
-        "haste-attack": "PF1.Haste",
-        "rapid-shot": "PF1.RapidShot",
-        manyshot: "PF1.Manyshot",
-      };
-
-      const types = new Set(Object.keys(translationString));
+      const types = new Set(Object.keys(this.LABELS));
 
       // Correlate manyshot with the first attack, add place the others after
       // Final order should always result in manyshot -> rapishot -> haste with this setup
@@ -664,10 +664,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           break;
       }
 
-      const attack = new ActionUseAttack(game.i18n.localize(translationString[type]), "", null, {
-        abstract: true,
-        type,
-      });
+      const attack = new AttackInstance(this.LABELS[type], { abstract: true, type });
       attack.attackBonusTotal = 0;
       this.attacks.splice(place, 0, attack);
       this.setAttackAmmo(place, this.action.item.system.ammo?.default);
@@ -891,9 +888,14 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   initAttacks() {
+    const rollData = { ...this.rollData, fullAttack: 1 };
+
     for (const atk of this.attacks) {
-      atk.attackBonusTotal =
-        RollPF.safeRollSync(atk.attackBonus, this.rollData, undefined, undefined, { minimize: true }).total ?? 0;
+      atk.attackBonusTotal = 0;
+      for (const bonus of atk.activeBonuses) {
+        const roll = RollPF.safeRollSync(bonus, rollData, undefined, undefined, { minimize: true });
+        atk.attackBonusTotal += roll.total;
+      }
     }
 
     // Set ammo usage; this resets the attack ammo association
