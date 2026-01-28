@@ -21,9 +21,13 @@
         </a>
       </div>
       {{/each}}
-
-      <a class="control {{#unless canAdd}}disabled{{/unless}}" data-action="add" data-tooltip="PF1.ContentSource.AddEntry"><i class="fa-solid fa-plus fa-fw" inert></i></a>
     </nav>
+    <div class="controls">
+      <a class="control {{#unless canAdd}}disabled{{/unless}}"
+        data-action="add" data-tooltip="PF1.ContentSource.AddEntry">
+        <i class="fa-solid fa-plus fa-fw" inert></i>
+      </a>
+    </div>
   </header>
 
   <section data-group="source" class="content">
@@ -32,6 +36,7 @@
       <div class="form-group" class="source-title">
         <label>{{localize "PF1.ContentSource.Info.Title"}}</label>
         <div class="form-fields" {{#if registry}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <i class="fa-solid fa-heading fa-fw" inert></i>
           <input name="system.sources.{{@key}}.title" data-validate="title" type="text"
             {{#if registry.name}}
             value="{{registry.name}}" disabled
@@ -48,6 +53,7 @@
       <div class="form-group" class="source-edition">
         <label>{{localize "PF1.ContentSource.Info.Edition"}}</label>
         <div class="form-fields">
+          <i class="fa-solid fa-tag fa-fw" inert></i>
           <input name="system.sources.{{@key}}.edition" type="number" value="{{edition}}" placeholder="{{localize "PF1.ContentSource.Info.EditionHint"}}">
           <i class="validation"></i>
         </div>
@@ -55,6 +61,7 @@
       <div class="form-group" class="source-pages">
         <label>{{localize "PF1.ContentSource.Info.Pages"}}</label>
         <div class="form-fields">
+          <i class="fa-solid fa-book-open fa-fw" inert></i>
           <input name="system.sources.{{@key}}.pages" data-validate="pages" type="text" value="{{pages}}" placeholder="{{localize "PF1.ContentSource.Info.PagesHint"}}">
           <i class="validation"></i>
         </div>
@@ -62,13 +69,18 @@
       <div class="form-group" class="source-id">
         <label>{{localize "PF1.ContentSource.Info.ID"}}</label>
         <div class="form-fields">
-          <input name="system.sources.{{@key}}.id" data-validate="id" type="text" value="{{id}}" placeholder="{{localize "PF1.ContentSource.Info.IDHint"}}" list="{{@root.uniqueId}}-content-sources">
+          <i class="fa-solid fa-fingerprint fa-fw" inert></i>
+          <input name="system.sources.{{@key}}.id" data-validate="id" type="text" value="{{id}}"
+            placeholder="{{localize "PF1.ContentSource.Info.IDHint"}}"
+            list="{{@root.uniqueId}}-content-sources"
+            {{#if (and active (not id))}}autofocus{{/if}}>
           <i class="validation"></i>
         </div>
       </div>
       <div class="form-group" class="errata">
         <label>{{localize "PF1.ContentSource.Info.Errata"}}</label>
         <div class="form-fields">
+          <i class="fa-solid fa-screwdriver-wrench fa-fw" inert></i>
           <input name="system.sources.{{@key}}.errata" type="text" value="{{errata}}" placeholder="{{localize "PF1.ContentSource.Info.ErrataHint"}}">
           <i class="validation"></i>
         </div>
@@ -76,6 +88,7 @@
       <div class="form-group" class="source-release">
         <label>{{localize "PF1.ContentSource.Info.Release"}}</label>
         <div class="form-fields" {{#if registry.date}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <i class="fa-solid fa-calendar-day fa-fw" inert></i>
           <input type="text" name="system.sources.{{@key}}.release" data-validate="date" placeholder="{{localize "PF1.ContentSource.DateFormat"}}" data-tooltip="PF1.ContentSource.DateFormat"
             {{#if registry.date}}
             value="{{registry.date}}" disabled
@@ -88,6 +101,7 @@
       <div class="form-group" class="source-url">
         <label>{{localize "URL"}}</label>
         <div class="form-fields" {{#if registry.url}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <i class="fa-solid fa-link fa-fw" inert></i>
           <input type="url" name="system.sources.{{@key}}.url" data-validate="url"
             {{#if registry}}
             value="{{registry.url}}" disabled
@@ -100,6 +114,7 @@
       <div class="form-group" class="source-publisher">
         <label>{{localize "PF1.ContentSource.Info.Publisher"}}</label>
         <div class="form-fields" {{#if registry.publisher}}data-tooltip="PF1.ContentSource.Autofill"{{/if}}>
+          <i class="fa-solid fa-shop fa-fw" inert></i>
           <input name="system.sources.{{@key}}.publisher" type="text"
             {{#if registry}}
             value="{{registry.publisher}}" disabled

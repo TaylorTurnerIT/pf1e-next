@@ -4,6 +4,10 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @hideconstructor
  */
 export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  #STATE = {
+    newSource: false,
+  };
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -11,7 +15,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     dragDrop: [{ dragSelector: "nav.tabs .source" }],
     position: {
       width: 600,
-      height: 320,
+      height: "auto",
     },
     window: {
       resizable: true,
@@ -137,6 +141,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
     // Change tab for the new source for the next render
     this.tabGroups.source = `source-${sources.length}`;
+    this.#STATE.newSource = true;
 
     await this.document.update({ "system.sources": [...sources, {}] });
   }
@@ -199,6 +204,15 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     }).bind(this.element);
 
     this._validateInputs();
+
+    // Focus for new source
+    if (this.#STATE.newSource) {
+      this.#STATE.newSource = false;
+
+      const html = this.element.querySelector(".window-content");
+      const idEl = html.querySelector(".tab.active [autofocus]");
+      idEl.focus();
+    }
   }
 
   async _validateInputs() {
@@ -260,6 +274,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
             }
             break;
           case "date": {
+            if (!value) {
+              indeterminate = true;
+              break;
+            }
             const stamp = Date.parse(value);
             valid = Number.isFinite(stamp);
             if (valid) {
@@ -466,5 +484,16 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       .filter((src) => !foundry.utils.isEmpty(src));
 
     return this.document.update(formData);
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _onPosition(position) {
+    super._onPosition(position);
+
+    // For automatic height always
+    this.element.style.height = "auto";
   }
 }

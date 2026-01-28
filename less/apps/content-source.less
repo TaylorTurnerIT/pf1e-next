@@ -9,6 +9,13 @@
       gap: 0.5rem; // TODO: Match gap elsewhere
     }
 
+    .form-group,
+    .form-fields {
+      > i {
+        flex: 0 1.25rem;
+      }
+    }
+
     header {
       display: flex;
       flex-flow: row nowrap;
@@ -32,6 +39,7 @@
           flex: 1;
           display: flex;
           flex-flow: row nowrap;
+          align-items: center;
         }
 
         a {
@@ -46,6 +54,7 @@
           line-height: 1.5;
 
           border-radius: 0.5em 0.5em 0 0;
+          height: initial;
 
           &.source {
             //background-color: var(--pf1-source-nav-bg);
@@ -67,7 +76,8 @@
 
         a.control {
           pointer-events: all;
-          flex: 0 fit-content;
+          flex: 0 1.25rem;
+          font-size: var(--font-size-16);
 
           &:hover {
             text-shadow: 0 0 10px red;
