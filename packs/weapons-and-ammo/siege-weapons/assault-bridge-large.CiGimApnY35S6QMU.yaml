@@ -36,11 +36,11 @@ system:
       ft.</p></td><td><p>60 ft.</p></td></tr></tbody></table>
   hardness: 10
   hp:
-    base: 20
+    base: 40
   material:
     base:
       value: steel
-  price: 0.5
+  price: 1
   size: lg
   sources:
     - id: PZO1118
