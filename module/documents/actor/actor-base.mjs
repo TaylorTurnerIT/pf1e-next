@@ -359,7 +359,7 @@ export class ActorBasePF extends Actor {
 
         for (const k2 of ["normal", "touch"]) {
           getSourceInfo(this.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
-            new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"), null, {
+            new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
               name: i.name,
               type: i.type,
               negative: true,
@@ -367,7 +367,7 @@ export class ActorBasePF extends Actor {
           );
         }
         getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").negative.push(
-          new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.LoseDexToAC"), null, {
+          new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
             name: i.name,
             type: i.type,
             negative: true,

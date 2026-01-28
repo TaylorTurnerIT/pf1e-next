@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/rapid-shot.jpg
 name: Rapid Shot
 system:
+  changeFlags:
+    - rapidShot
   description:
     summary: Make one extra ranged attack
     value: >-

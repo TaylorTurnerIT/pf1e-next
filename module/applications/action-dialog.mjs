@@ -147,7 +147,38 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const item = this.item;
     const shared = this.shared;
 
-    this.useOptions = shared.useOptions ?? {};
+    /**
+     * Distance between the token and the first target in the measure unit.
+     *
+     * @type {number | undefined}
+     */
+    let tokenTargetDistance;
+    const target = game.user.targets.first();
+
+    if (target) {
+      const targetPos = target.getOccupiedCells();
+      const tokenPos = this.shared.token.object.getOccupiedCells();
+
+      // Find the shortest path between the token and the target
+      tokenTargetDistance = 0;
+      for (const sPos of tokenPos) {
+        for (const tPos of targetPos) {
+          const d = canvas.grid.measurePath([sPos, tPos]).distance;
+
+          if (d < tokenTargetDistance || tokenTargetDistance === 0) tokenTargetDistance = d;
+          if (tokenTargetDistance < 0) break;
+        }
+      }
+    }
+
+    this.useOptions = {
+      // TODO (#3500): powerAttack is shared by itself and Deadly Aim. Needs a better solution
+      haste: this.actor.changeFlags.has("haste"),
+      pointBlankShot: this.actor.changeFlags.has("pointBlankShot") && tokenTargetDistance <= 30,
+      manyshot: this.actor.changeFlags.has("manyshot"),
+      rapidShot: this.actor.changeFlags.has("rapidShot"),
+      ...shared.useOptions,
+    };
 
     Object.defineProperties(this, {
       rollData: {
@@ -200,10 +231,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       "cl-check": useOptions.clCheck ?? item?.system.clCheck === true,
       "measure-template": useOptions.measureTemplate ?? true,
       targets: useOptions.useTargets ?? true,
-      "haste-attack": useOptions.haste ?? false,
-      manyshot: useOptions.manyshot ?? false,
-      "rapid-shot": useOptions.rapidShot ?? false,
-      "point-blank-shot": useOptions.pointBlankShot ?? false,
+      "haste-attack": useOptions.haste,
+      manyshot: useOptions.manyshot,
+      "rapid-shot": useOptions.rapidShot,
+      "point-blank-shot": useOptions.pointBlankShot,
       flanking: useOptions.flanking ?? false,
       highGround: useOptions.highGround ?? false,
       charge: useOptions.charge ?? false,
@@ -214,8 +245,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
 
     // Calculate distance between the actor and the first target, if any exists
-    const target = game.user.targets.first();
-
     let rangeIncrement = Math.max(1, useOptions.rangeIncrement ?? 1);
     const rangeIncrementPenalty = useOptions.rangeIncrementPenalty
       ? Math.abs(useOptions.rangeIncrementPenalty ?? 2)
@@ -223,23 +252,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const maxIncrement = action.range.maxIncrements || 1;
     if (!useOptions.rangeIncrement && maxIncrement > 1 && target) {
-      const targetPos = target.getOccupiedCells();
-      const tokenPos = this.shared.token.object.getOccupiedCells();
-
-      let distance = 0;
-      // Find the shortest path between the token and the target
-      for (const sPos of tokenPos) {
-        for (const tPos of targetPos) {
-          const d = canvas.grid.measurePath([sPos, tPos]).distance;
-
-          if (d < distance || distance === 0) distance = d;
-          if (distance < 0) break;
-        }
-      }
-
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
-        rangeIncrement = Math.min(Math.floor(distance / increment), maxIncrement);
+        rangeIncrement = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
       }
     }
 

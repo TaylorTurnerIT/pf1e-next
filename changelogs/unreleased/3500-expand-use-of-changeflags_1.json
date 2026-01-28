@@ -1,0 +1,5 @@
+{
+  "message": "Added change flags for _Haste_, _Point-Blank Shot_, _Rapid Shot_ and _Manyshot_ and automatic enabling of them.",
+  "type": "Changelog",
+  "issue": "3500"
+}

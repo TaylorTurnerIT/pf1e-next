@@ -3464,21 +3464,25 @@ export const contextNoteCategories = /** @type {const} */ ({
  * Change Flag labels
  */
 export const changeFlags = /** @type {const} */ ({
-  lowLightVision: "PF1.ChangeFlags.LowLightVision",
-  seeInDarkness: "PF1.ChangeFlags.SeeInDarkness",
-  seeInvisibility: "PF1.ChangeFlags.SeeInvisibility",
-  immuneToMorale: "PF1.ChangeFlags.ImmuneToMoraleEffects",
-  loseDexToAC: "PF1.ChangeFlags.LoseDexToAC",
-  noMediumEncumbrance: "PF1.ChangeFlags.NoMediumEncumbrance",
-  noHeavyEncumbrance: "PF1.ChangeFlags.NoHeavyEncumbrance",
-  mediumArmorFullSpeed: "PF1.ChangeFlags.MediumArmorFullSpeed",
-  heavyArmorFullSpeed: "PF1.ChangeFlags.HeavyArmorFullSpeed",
+  lowLightVision: "PF1.ChangeFlags.lowLightVision",
+  seeInDarkness: "PF1.ChangeFlags.seeInDarkness",
+  seeInvisibility: "PF1.ChangeFlags.seeInvisibility",
+  immuneToMorale: "PF1.ChangeFlags.immuneToMoraleEffects",
+  loseDexToAC: "PF1.ChangeFlags.loseDexToAC",
+  noMediumEncumbrance: "PF1.ChangeFlags.noMediumEncumbrance",
+  noHeavyEncumbrance: "PF1.ChangeFlags.noHeavyEncumbrance",
+  mediumArmorFullSpeed: "PF1.ChangeFlags.mediumArmorFullSpeed",
+  heavyArmorFullSpeed: "PF1.ChangeFlags.heavyArmorFullSpeed",
   "noAblScore.str": "PF1.ChangeFlags.noAblScore.str",
   "noAblScore.dex": "PF1.ChangeFlags.noAblScore.dex",
   "noAblScore.con": "PF1.ChangeFlags.noAblScore.con",
   "noAblScore.int": "PF1.ChangeFlags.noAblScore.int",
   "noAblScore.wis": "PF1.ChangeFlags.noAblScore.wis",
   "noAblScore.cha": "PF1.ChangeFlags.noAblScore.cha",
+  haste: "PF1.Haste",
+  pointBlankShot: "PF1.PointBlankShot",
+  rapidShot: "PF1.RapidShot",
+  manyshot: "PF1.Manyshot",
 });
 
 /**

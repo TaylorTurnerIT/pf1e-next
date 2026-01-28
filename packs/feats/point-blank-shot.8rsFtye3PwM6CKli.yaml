@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/point-blank-shot.jpg
 name: Point-Blank Shot
 system:
+  changeFlags:
+    - pointBlankShot
   contextNotes:
     - target: attack
       text: >-

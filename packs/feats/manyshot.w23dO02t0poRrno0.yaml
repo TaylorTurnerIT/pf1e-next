@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/manyshot.jpg
 name: Manyshot
 system:
+  changeFlags:
+    - manyshot
   description:
     summary: Shoot two arrows simultaneously
     value: >-

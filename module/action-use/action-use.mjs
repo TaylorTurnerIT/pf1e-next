@@ -208,10 +208,10 @@ export class ActionUse {
     formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
     formData["measure-template"] ??= useOptions.measureTemplate;
     formData.targets ??= useOptions.targets;
-    formData["haste-attack"] ??= useOptions.haste;
-    formData.manyshot ??= useOptions.manyshot;
-    formData["rapid-shot"] ??= useOptions.rapidShot;
-    formData["point-blank-shot"] ??= useOptions.pointBlankShot;
+    formData["haste-attack"] ??= useOptions.haste ?? this.actor.changeFlags.has("haste");
+    formData.manyshot ??= useOptions.manyshot ?? this.actor.changeFlags.has("manyshot");
+    formData["rapid-shot"] ??= useOptions.rapidShot ?? this.actor.changeFlags.has("rapidShot");
+    formData["point-blank-shot"] ??= useOptions.pointBlankShot ?? this.actor.changeFlags.has("pointBlankShot");
     formData["damage-ability-multiplier"] ??= useOptions.abilityMult;
     formData.flanking ??= useOptions.flanking;
     formData.highGround ??= useOptions.highGround;

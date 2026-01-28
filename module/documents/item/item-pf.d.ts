@@ -255,6 +255,11 @@ declare global {
     rapidShot?: boolean;
 
     /**
+     * Enable _Point-Blank Shoot_
+     */
+    pointBlankShot?: boolean;
+
+    /**
      * Override _Enhancement Bonus_
      */
     enhancement?: number;

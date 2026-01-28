@@ -9,7 +9,7 @@ declare module "./conditions.mjs" {
     track: keyof typeof Conditions.TRACKS | null;
     mechanics: {
       changes: object[];
-      flags: Set<string>;
+      flags: Set<ChangeFlags>;
       contexts: Set<string>;
     };
     journal: string;
