@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.351'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/dancing-scarves.png
-name: Dancing Scarves
+name: Varisian dancing scarves
 system:
   armor:
     material:
@@ -30,6 +30,9 @@ system:
     base: 10
   price: 150
   slot: armor
+  sources:
+    - id: PZO9481
+      pages: '6'
   subType: armor
   weight:
     value: 8

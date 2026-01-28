@@ -6,15 +6,16 @@ img: icons/sundries/lights/torch-brown.webp
 name: Candlerod
 system:
   description:
-    value: >-
-      <p><b>Price</b> 1 gp; <b>Weight</b> 1 lb.</p>
-
+    unidentified: >-
       <p>Similar to but weaker than a sunrod, this stick glows like a candle
       when struck and lasts for 12 hours.</p>
   equipped: false
   hp:
     base: 10
   price: 1
+  sources:
+    - id: PZO1123
+      pages: '103'
   subType: gear
   weight:
     value: 1

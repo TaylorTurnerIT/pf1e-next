@@ -25,6 +25,13 @@ system:
     base: 35
   price: 1200
   slot: armor
+  sources:
+    - id: PZO9226
+      pages: '291'
+    - id: PZO1111
+      pages: '211'
+    - id: PZO9410
+      pages: '18'
   spellFailure: 35
   subType: armor
   weight:

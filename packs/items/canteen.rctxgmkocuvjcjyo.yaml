@@ -6,9 +6,7 @@ img: systems/pf1/icons/items/inventory/chalice-cracked.jpg
 name: Canteen
 system:
   description:
-    value: >-
-      <p><b>Price</b> 2 gp; <b>Weight</b> 1 lb.</p>
-
+    unidentified: >-
       <p>This hollow container is made of wood, a gourd, or metal, and carries
       liquid like a <em>waterskin</em>, but is more resistant to punctures and
       cuts.</p>
@@ -16,6 +14,9 @@ system:
   hp:
     base: 10
   price: 2
+  sources:
+    - id: PZO1123
+      pages: '56'
   subType: gear
   weight:
     value: 1

@@ -15,6 +15,13 @@ system:
   hp:
     base: 10
   price: 1
+  sources:
+    - id: PZO1123
+      pages: '77'
+    - id: PZO1115
+      pages: '184'
+    - id: PZO9410
+      pages: '19'
   subType: gear
   weight:
     value: 3

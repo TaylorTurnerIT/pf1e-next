@@ -6,9 +6,7 @@ img: icons/tools/scribal/pen-steel-grey-brown.webp
 name: Glass Cutter
 system:
   description:
-    value: >-
-      <p><b>Price</b> 5 gp; <b>Weight</b> -</p>
-
+    unidentified: >-
       <p>This small metal rod has a tiny sharp wheel on one end and a bulb on
       the other. You score the glass with the wheel and tap it with the bulb to
       break it. If you succeed at a DC 15 Sleight of Hand check, you can break
@@ -19,5 +17,8 @@ system:
   hp:
     base: 10
   price: 5
+  sources:
+    - id: PZO1123
+      pages: '56'
   subType: gear
 type: loot

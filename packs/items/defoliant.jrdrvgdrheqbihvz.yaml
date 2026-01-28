@@ -7,8 +7,6 @@ name: Defoliant
 system:
   description:
     value: >-
-      <p><b>Price</b> 30 gp; <b>Weight</b> -</p>
-
       <p>This milky fluid can be mixed with water to quickly kill light and
       medium vegetation. One flask of defoliant kills light brush and small
       trees in 50 5-foot squares. Light vegetation (anything but trees) dies
@@ -28,5 +26,8 @@ system:
   hp:
     base: 10
   price: 30
+  sources:
+    - id: PZO1123
+      pages: '103'
   subType: gear
 type: loot

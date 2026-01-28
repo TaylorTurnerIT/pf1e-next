@@ -6,9 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ink, Glowing
 system:
   description:
-    value: >-
-      <p><b>Price</b> 5 gp; <b>Weight</b> -</p>
-
+    unidentified: >-
       <p>Often extracted from phosphorescent insects, tiny marine plants, or
       subterranean fungi, glowing ink emits a faint but steady light (typically
       red or green) that allows you to read it in normal darkness-this includes
@@ -20,5 +18,10 @@ system:
   hp:
     base: 10
   price: 5
+  sources:
+    - id: PZO1123
+      pages: '103'
+    - id: PZO9410
+      pages: '19'
   subType: gear
 type: loot

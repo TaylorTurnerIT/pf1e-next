@@ -6,13 +6,16 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cauim
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This beer-like drink, made from manioc root or corn, requires extensive
       chewing as part of its production.</p>
   equipped: false
   hp:
     base: 10
   price: 1
+  sources:
+    - id: PZO1123
+      pages: '95'
   subType: gear
   weight:
     value: 2

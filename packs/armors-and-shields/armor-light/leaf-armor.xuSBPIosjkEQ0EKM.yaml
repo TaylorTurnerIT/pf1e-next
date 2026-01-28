@@ -26,6 +26,15 @@ system:
   masterwork: true
   price: 500
   slot: armor
+  sources:
+    - id: PZO9226
+      pages: '291'
+    - id: PZO9410
+      pages: '18'
+    - id: PZO9504
+      pages: '31'
+    - id: PZO1111
+      pages: '211'
   spellFailure: 15
   subType: armor
   weight:

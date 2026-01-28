@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.351'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/fortress-plate.PNG
-name: Fortress Plate
+name: Alkenstar fortress plate
 system:
   armor:
     acp: 7
@@ -34,6 +34,9 @@ system:
     base: 40
   price: 2100
   slot: armor
+  sources:
+    - id: PZO9481
+      pages: '6'
   spellFailure: 40
   subType: armor
   weight:

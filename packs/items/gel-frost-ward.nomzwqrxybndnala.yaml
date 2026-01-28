@@ -7,8 +7,6 @@ name: Gel, Frost Ward
 system:
   description:
     value: >-
-      <p><b>Price</b> 150 gp; <b>Weight</b> 1 lb.</p>
-
       <p>When you apply this thin gel to your skin, armor, or clothing, it
       creates a resistant barrier that protects you from cold damage. You gain
       cold <em>resistance</em> 5. The gel flakes away as it absorbs cold damage;
@@ -23,6 +21,9 @@ system:
   hp:
     base: 10
   price: 150
+  sources:
+    - id: PZO1123
+      pages: '101'
   subType: gear
   weight:
     value: 1

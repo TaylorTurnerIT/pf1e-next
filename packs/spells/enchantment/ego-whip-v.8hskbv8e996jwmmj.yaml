@@ -42,6 +42,9 @@ system:
       psychic: 7
   level: 7
   school: enc
+  sources:
+    - id: PZO1132
+      pages: '169'
   subschool:
     - compulsion
 type: spell

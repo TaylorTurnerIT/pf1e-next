@@ -6,7 +6,7 @@ img: icons/consumables/drinks/alcohol-jug-spirits-brown.webp
 name: Bufo
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This drink is a favorite of goblins, boggards, and other primitive
       humanoids. It is made by soaking a poisonous toad or frog (or its eggs) in
       weak beer, or by "milking" these animals for their poison and mixing it
@@ -19,6 +19,9 @@ system:
   hp:
     base: 10
   price: 1
+  sources:
+    - id: PZO1123
+      pages: '95'
   subType: gear
   weight:
     value: 2

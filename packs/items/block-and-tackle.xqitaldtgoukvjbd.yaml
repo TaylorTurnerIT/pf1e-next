@@ -3,20 +3,25 @@ _key: '!items!xqitaldtgoukvjbd'
 _stats:
   coreVersion: '13.351'
 img: systems/pf1/icons/items/inventory/hook-hand.jpg
-name: Block And Tackle
+name: Block and Tackle
 system:
   description:
-    value: >-
+    value: |-
       <p><b>Price</b> 5 gp; <b>Weight</b> 5 lbs.</p>
-
-      <p>Whether it is used to hoist treasure from a pit or move supplies, a
-      simple block-and-tackle pulley, when it is properly secured, adds a +5
-      circumstance bonus on Strength checks to lift heavy objects. Securing the
-      pulley requires 1 minute.</p>
+          <p>Whether it is used to hoist treasure from a pit or move supplies, a simple block-and-tackle pulley, when it is properly secured, adds a +5 circumstance bonus on Strength checks to lift heavy objects. Securing the pulley requires 1 minute.</p>
   equipped: false
   hp:
     base: 10
   price: 5
+  sources:
+    - id: PZO1123
+      pages: '56'
+    - id: PZO1115
+      pages: '185'
+    - id: PZO1110
+      pages: '158'
+    - id: PZO9410
+      pages: '19'
   subType: gear
   weight:
     value: 5

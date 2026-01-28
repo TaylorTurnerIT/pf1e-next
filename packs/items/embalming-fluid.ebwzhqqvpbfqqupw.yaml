@@ -7,8 +7,6 @@ name: Embalming Fluid
 system:
   description:
     value: >-
-      <p><b>Price</b> 50 gp; <b>Weight</b> 10 lbs.</p>
-
       <p>This fluid is used to preserve corpses, whether for later dissection,
       taxidermy, necromancy, or magic such as raise dead. Embalming fluid is
       technically a poison, and using it makes a corpse unpalatable to most
@@ -20,6 +18,9 @@ system:
   hp:
     base: 10
   price: 50
+  sources:
+    - id: PZO1123
+      pages: '103'
   subType: gear
   weight:
     value: 10

@@ -6,9 +6,7 @@ img: systems/pf1/icons/items/equipment/bracers-leather.jpg
 name: Falconry Gauntlet
 system:
   description:
-    value: >-
-      <p><b>Price</b> 10 gp; <b>Weight</b> 1 lb.</p>
-
+    unidentified: >-
       <p>This gauntlet, made from layers of thick leather, is worn on the
       falconer's off hand to give a falcon a place to stand before and after a
       hunt. The gauntlet also has a tassel and a ring attached to the falcon's
@@ -17,6 +15,11 @@ system:
   hp:
     base: 10
   price: 10
+  sources:
+    - id: PZO1123
+      pages: '81'
+    - id: PZO9410
+      pages: '19'
   subType: gear
   weight:
     value: 1

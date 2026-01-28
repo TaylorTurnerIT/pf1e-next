@@ -25,9 +25,7 @@ system:
         harmless: true
         type: will
       target:
-        value: >-
-          one creature/level, no two of which can be more than 30 ft.
-          apart
+        value: one creature/level, no two of which can be more than 30 ft. apart
   components:
     divineFocus: 2
     material: true

@@ -21,5 +21,12 @@ system:
   hp:
     base: 10
   price: 25
+  sources:
+    - id: PZO1123
+      pages: '103'
+    - id: PZO9410
+      pages: '19'
+    - id: PZO1115
+      pages: '184'
   subType: gear
 type: loot

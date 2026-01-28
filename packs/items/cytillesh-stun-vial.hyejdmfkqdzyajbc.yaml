@@ -1,0 +1,26 @@
+_id: hyejdmfkqdzyajbc
+_key: '!items!hyejdmfkqdzyajbc'
+_stats:
+  coreVersion: '13.351'
+img: systems/pf1/icons/items/inventory/dice.jpg
+name: Cytillesh stun vial
+system:
+  description:
+    value: >-
+      <p>Harvested from the cytillesh fungus commonly found in the Darklands,
+      these small vials emit a bright blue glow, and are commonly used in
+      intertribal kobold disputes. When broken, a cytillesh stun vial releases a
+      flash of blue light consisting of bright light in a 10-foot radius and dim
+      light in a 20-foot radius. All creatures within the flash area must make a
+      Will save (DC 20). Creatures that fail are stunned for 1d2 rounds if
+      they're in the area of bright light, or are confused for 1 round if in the
+      area of dim light.</p><p><strong>Create</strong>: <em>Craft</em> (alchemy)
+      DC 30</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 75
+  subType: gear
+  weight:
+    value: 0.5
+type: loot

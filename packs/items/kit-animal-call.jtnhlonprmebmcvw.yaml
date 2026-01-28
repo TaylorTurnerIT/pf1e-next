@@ -6,9 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Animal Call
 system:
   description:
-    value: >-
-      <p><b>Price</b> 1 sp; <b>Weight</b> -</p>
-
+    unidentified: >-
       <p>These reed or bamboo whistles mimic the calls of various wild animals.
       Each whistle is keyed to a specific type of animal and a specific call
       (usually signaling the availability of food or a mate to draw the animal
@@ -19,5 +17,8 @@ system:
   hp:
     base: 10
   price: 0.1
+  sources:
+    - id: PZO1129
+      pages: '202'
   subType: gear
 type: loot

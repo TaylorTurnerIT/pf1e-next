@@ -31,6 +31,11 @@ system:
     base: 5
   price: 20
   slot: armor
+  sources:
+    - id: PZO9410
+      pages: '18'
+    - id: PZO1111
+      pages: '211'
   subType: armor
   weight:
     value: 10
