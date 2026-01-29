@@ -3621,7 +3621,7 @@
           "Reset": "Save changes to confirm reset.",
           "NoMatches": "Search found no matches.",
           "ToggleAll": "Toggle All",
-          "ToggleHint": "With no default filters, all sources are permitted by default."
+          "DefaultHint": "With no filters defined, all sources are permitted."
         }
       },
       "GetNumber": {
