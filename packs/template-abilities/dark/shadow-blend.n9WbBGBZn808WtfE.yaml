@@ -1,0 +1,30 @@
+_id: n9WbBGBZn808WtfE
+_key: '!items!n9WbBGBZn808WtfE'
+_stats:
+  coreVersion: '13.351'
+folder: mB9nzW17lPqh0gM5
+img: icons/magic/perception/shadow-stealth-eyes-purple.webp
+name: Shadow Blend
+system:
+  abilityType: su
+  actions:
+    - _id: Ueoh8ct7DqY8URgx
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Use
+      range:
+        units: personal
+  description:
+    value: >-
+      <p>In any illumination other than bright light, a dark creature blends
+      into the shadows, giving it concealment (20% miss chance). If it already
+      has concealment, the miss chance gained from concealment increases to 50%
+      (though this does not count as total concealment). A dark creature can
+      suspend or resume this ability as a free action.</p>
+  sources:
+    - id: PZO9458
+      pages: '19'
+  subType: misc
+type: feat

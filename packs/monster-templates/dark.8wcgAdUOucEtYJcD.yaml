@@ -5,69 +5,52 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dark
 system:
+  acquired: true
+  changes:
+    - _id: Q2iEp3ny
+      formula: '@details.cr.total + 5'
+      target: spellResist
+      type: untyped
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Versatile
-      Summon Monster</p><p>Dark creatures are native denizens of the Plane of
-      Shadow, and generally have a dark gray or deep purple coloration. This
-      template can be applied only to a non-outsider that has none of the
-      following subtypes: air, cold, earth, fire, or water. A dark creature’s CR
-      increases by 1 only if the base creature has 5 or more
-      HD.</p><p><b>Rebuild Rules:</b> Senses gain darkvision 60 ft. and
-      low-light vision; Defensive Abilities gains DR and resistance to cold and
-      electricity based on its Hit Dice, as noted on the table below; SR gains
-      SR equal to its new CR + 5.</p>
-
-      <hr />
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Hit Dice</b></td>
-
-      <td><b>DR</b></td>
-
-      <td><b>Resist Cold and Electricity</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1-4</td>
-
-      <td>-</td>
-
-      <td>5</td>
-
-      </tr>
-
-      <tr>
-
-      <td>5-10</td>
-
-      <td>5/Magic</td>
-
-      <td>10</td>
-
-      </tr>
-
-      <tr>
-
-      <td>11+</td>
-
-      <td>10/magic</td>
-
-      <td>15</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
+      <p><strong>Usable with Summons</strong> Yes - Requires the feat
+      @UUID[Compendium.pf1.feats.Item.ezNxW33BtSafLl0J] or
+      @UUID[Compendium.pf1.feats.Item.R5nnb83RW7qHkVmA]</p><p>Dark creatures are
+      native denizens of the Plane of Shadow, and generally have a dark gray or
+      deep purple coloration. This template can be applied only to a
+      non-outsider that has none of the following subtypes: air, cold, earth,
+      fire, or water. A dark creature’s CR increases by 1 only if the base
+      creature has 5 or more HD.</p><p><strong>Rebuild Rules:</strong>
+      <strong>Senses</strong> gain darkvision 60 ft. and low-light vision;
+      <strong>Defensive Abilities</strong> gains DR and resistance to cold and
+      electricity based on its Hit Dice, as noted on the table below;
+      <strong>SR</strong> gains SR equal to its new CR + 5.</p><hr
+      /><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Resist
+      Cold and
+      Electricity</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>5</p></td></tr><tr><td><p>5-10</p></td><td><p>5/Magic</p></td><td><p>10</p></td></tr><tr><td><p>11+</p></td><td><p>10/magic</p></td><td><p>15</p></td></tr></tbody></table><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.n9WbBGBZn808WtfE
+      inline=true]</p></li></ul>
+  dr:
+    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5
+      types:
+        - magic
+  eres:
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
+      types:
+        - cold
+    - formula: min(3, floor((@attributes.hd.total + 7) / 6)) * 5
+      types:
+        - electric
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+      - uuid: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
+      - uuid: Compendium.pf1.template-abilities.Item.n9WbBGBZn808WtfE
+  simple: true
+  sources:
+    - id: PZO9458
+      pages: '19'
   subType: template
+  summons: true
 type: feat

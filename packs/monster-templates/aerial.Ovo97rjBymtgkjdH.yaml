@@ -5,78 +5,52 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Aerial
 system:
+  acquired: true
   crOffset: if(gte(@attributes.hd.total, 5), 1)
+  creatureSubtypes:
+    - air
   description:
+    instructions: >-
+      <p>Add the extra damage to <strong>Attacks</strong> as noted on the
+      table.</p><p>Add <strong>Fly Speed</strong> equal to its highest
+      speed.</p><p>Set <strong>Fly Maneuverability</strong> to
+      <strong>Perfect</strong>.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Versatile
-      Summon Monster or Versatile Summon Nature's Ally</p><p>Aerial creatures
+      <p><strong>Usable with Summons</strong> Yes - Requires the feat
+      @UUID[Compendium.pf1.feats.Item.ezNxW33BtSafLl0J] or
+      @UUID[Compendium.pf1.feats.Item.R5nnb83RW7qHkVmA]</p><p>Aerial creatures
       are native denizens of the Elemental Planes of Air, and they possess
       unique adaptations to help them survive there. This template can be
       applied only to a non-outsider with none of the subtypes that follow: air,
-      cold, earth, fire, or water. An aerial creature’s CR increases by 1 only
-      if the base creature has 5 or more HD.</p><p><b>Rebuild Rules:</b> Type
-      gains the air subtype; Senses gains darkvision 60 ft.; Defensive Abilities
-      gains DR and resistance to electricity as noted on the table below; Speed
-      gains a fly speed equal to its highest speed with perfect maneuverability
-      (maximum fly speed of 10 feet per HD); Attacks gains bonus electricity
-      damage as noted on the table below on attacks with natural weapons and
-      metal weapons.</p>
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Hit Dice</b></td>
-
-      <td><b>DR</b></td>
-
-      <td><b>Resist Electricity</b></td>
-
-      <td><b>Electricity Damage</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1-4</td>
-
-      <td>-</td>
-
-      <td>10</td>
-
-      <td>1 point</td>
-
-      </tr>
-
-      <tr>
-
-      <td>5-10</td>
-
-      <td>3/-</td>
-
-      <td>15</td>
-
-      <td>1d6</td>
-
-      </tr>
-
-      <tr>
-
-      <td>11+</td>
-
-      <td>5/-</td>
-
-      <td>20</td>
-
-      <td>2d6</td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
+      cold, earth, fire, or water. An aerial creature's CR increases by 1 only
+      if the base creature has 5 or more HD.</p><p><strong>Rebuild
+      Rules:</strong> <strong>Type</strong> gains the air subtype;
+      <strong>Senses</strong> gains darkvision 60 ft.; <strong>Defensive
+      Abilities</strong> gains DR and resistance to electricity as noted on the
+      table below; <strong>Speed</strong> gains a fly speed equal to its highest
+      speed with perfect maneuverability (maximum fly speed of 10 feet per HD);
+      <strong>Attacks</strong> gains bonus electricity damage as noted on the
+      table below on attacks with natural weapons and metal
+      weapons.</p><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Resist
+      Electricity</strong></p></td><td><p><strong>Electricity
+      Damage</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>10</p></td><td><p>1
+      point</p></td></tr><tr><td><p>5-10</p></td><td><p>3/-</p></td><td><p>15</p></td><td><p>1d6</p></td></tr><tr><td><p>11+</p></td><td><p>5/-</p></td><td><p>20</p></td><td><p>2d6</p></td></tr></tbody></table>
+  dr:
+    - formula: >-
+        gte(@attributes.hd.total, 5) + min(2,
+        floor((@attributes.hd.total + 1) / 6)) * 2
+  eres:
+    - formula: 5 + min(3, floor((@attributes.hd.total + 7) / 6)) * 5
+      types:
+        - electric
+  links:
+    supplements:
+      - uuid: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
+  simple: true
+  sources:
+    - id: PZO9458
+      pages: '18'
   subType: template
+  summons: true
 type: feat

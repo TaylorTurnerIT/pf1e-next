@@ -5,80 +5,54 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Primordial
 system:
+  acquired: true
+  changes:
+    - _id: gnHvMp2k
+      formula: '@details.cr.total + 6'
+      target: spellResist
+      type: untyped
+    - _id: Ul4Trc7a
+      formula: '10'
+      target: allSpeeds
+      type: untyped
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
+    instructions: >-
+      <p>Change the selected <strong>Natural Attack</strong> damage to be one
+      size category larger.</p><p>Add a <strong>new spellbook</strong> if
+      necessary and add the mentioned spells to it according to the table.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Versatile
-      Summon Monster or Versatile Summon Nature's Ally</p><p>Primordial
+      <p><strong>Usable with Summons</strong> Yes - Requires the feat
+      @UUID[Compendium.pf1.feats.Item.ezNxW33BtSafLl0J] or
+      @UUID[Compendium.pf1.feats.Item.R5nnb83RW7qHkVmA]</p><p>Primordial
       creatures are magical precursors or echoes of creatures from the Material
       Plane. A primordial creature’s CR increases by 1 only if the base creature
-      has 5 or more HD.</p><p><b>Rebuild Rules:</b> </p>
-
-      <p><b>Defensive Abilities</b> gains DR as noted on the table below; SR
-      gains SR equal to its new CR + 6;</p>
-
-      <p><b>Speed</b> gains a +10-ft. bonus to all speeds;</p>
-
-      <p><b>Attacks</b> the damage dice for one primary natural weapon increases
-      as if the creature were one size larger (if the creature has more than one
-      primary attack, the increased damage is applied to the first attack type
-      it has from this list: bite, claw, slam, gore, talon, sting);</p>
-
-      <p><b>Spell-Like Abilities</b> gains spell-like abilities listed on the
-      table below according to its Hit Dice (including all the spell-like
-      abilities of lower-Hit Die primordial creatures), each available 1/day.
-      The DCs of any saves against these abilities are equal to 10 + the
-      primordial creature’s Charisma bonus + spell level.</p>
-
-      <hr />
-
-      <table>
-
-      <tbody>
-
-      <tr>
-
-      <td><b>Hit Dice</b></td>
-
-      <td><b>DR</b></td>
-
-      <td><b>Spell-Like Abilities</b></td>
-
-      </tr>
-
-      <tr>
-
-      <td>1-4</td>
-
-      <td>-</td>
-
-      <td><em>Dancing lights</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>5-10</td>
-
-      <td>5/cold iron</td>
-
-      <td><em>Faerie fire</em></td>
-
-      </tr>
-
-      <tr>
-
-      <td>11+</td>
-
-      <td>10/cold iron</td>
-
-      <td><em>Lesser confusion</em></td>
-
-      </tr>
-
-      </tbody>
-
-      </table>
+      has 5 or more HD.</p><p><strong>Rebuild
+      Rules:</strong></p><p><strong>Defensive Abilities</strong> gains DR as
+      noted on the table below;</p><p><strong>SR</strong> gains SR equal to its
+      new CR + 6;</p><p><strong>Speed</strong> gains a +10-ft. bonus to all
+      speeds;</p><p><strong>Attacks</strong> the damage dice for one primary
+      natural weapon increases as if the creature were one size larger (if the
+      creature has more than one primary attack, the increased damage is applied
+      to the first attack type it has from this list: bite, claw, slam, gore,
+      talon, sting);</p><p><strong>Spell-Like Abilities</strong> gains
+      spell-like abilities listed on the table below according to its Hit Dice
+      (including all the spell-like abilities of lower-Hit Die primordial
+      creatures), each available 1/day. The DCs of any saves against these
+      abilities are equal to 10 + the primordial creature’s Charisma bonus +
+      spell level.</p><hr /><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Spell-Like
+      Abilities</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]</p></td></tr><tr><td><p>5-10</p></td><td><p>5/cold
+      iron</p></td><td><p>@UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>11+</p></td><td><p>10/cold
+      iron</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ud4xukzhan89qhm4]</p></td></tr></tbody></table>
+  dr:
+    - formula: min(2, floor((@attributes.hd.total + 1) / 6)) * 5
+      types:
+        - coldIron
+  simple: true
+  sources:
+    - id: PZO9458
+      pages: '19'
   subType: template
+  summons: true
 type: feat
