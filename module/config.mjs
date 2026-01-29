@@ -1668,6 +1668,14 @@ export const areaExpansion = /** @type {const} */ ({
 });
 
 /**
+ * Target Dispositions
+ */
+export const targetDisposition = /** @type {const} */ ({
+  friendly: "PF1.Application.Action.Targets.disposition.friendly",
+  hostile: "PF1.Application.Action.Targets.disposition.hostile",
+});
+
+/**
  * Speed Units
  */
 export const speedUnits = /** @type {const} */ ({

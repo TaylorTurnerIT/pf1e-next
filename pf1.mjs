@@ -591,6 +591,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "measureUnits",
     "measureUnitsShort",
     "areaExpansion",
+    "targetDisposition",
     "speedUnits",
     "speedUnitsShort",
     "weightUnitsShort",

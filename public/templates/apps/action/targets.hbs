@@ -6,3 +6,13 @@
     <input type="checkbox" name="targets.enabled" {{checked action.targets.enabled}}>
   </div>
 </div>
+
+{{!-- Template Targeting Disposition --}}
+<div class="form-group">
+  <label>{{localize "PF1.Application.Action.Targets.disposition.Label"}}</label>
+  <div class="form-fields">
+    <select name="targets.disposition">
+      {{selectOptions @root.choices.targetDisposition selected=data.targets.disposition blank=(localize "PF1.Application.Action.Targets.disposition.everyone")}}
+    </select>
+  </div>
+</div>

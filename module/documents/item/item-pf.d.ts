@@ -79,6 +79,11 @@ declare global {
     useMeasureTemplate: boolean;
 
     /**
+     * Array of templated.
+     */
+    templates: MeasuredTemplateDocument & { object?: pf1.canvas.MeasuredTemplatePF }[];
+
+    /**
      * Conditionals
      */
     conditionals?: object[];

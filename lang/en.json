@@ -3322,7 +3322,13 @@
     "Application": {
       "Action": {
         "Targets": {
-          "enabled": "Targets Tokens"
+          "enabled": "Targets Tokens",
+          "disposition": {
+            "Label": "Disposition",
+            "everyone": "Everyone",
+            "friendly": "Friendly",
+            "hostile": "Hostile"
+          }
         }
       },
       "ActionUse": {

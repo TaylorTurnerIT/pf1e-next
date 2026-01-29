@@ -49,6 +49,12 @@ declare module "./action.mjs" {
     measureTemplate: {
       type: string;
       size: string;
+      area?: keyof typeof pf1.config.areaExpansion;
+      origin?: {
+        self: boolean;
+        center: boolean;
+      };
+      count: string;
       color: string;
       texture: string;
     };
@@ -127,6 +133,10 @@ declare module "./action.mjs" {
         custom: boolean;
       };
       addon: Set<String>;
+    };
+    targets?: {
+      enabled?: boolean;
+      disposition?: keyof typeof pf1.config.targetDisposition;
     };
     alignments: {
       lawful: boolean;

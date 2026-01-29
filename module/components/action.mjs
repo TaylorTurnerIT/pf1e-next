@@ -281,6 +281,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       targets: new fields.SchemaField(
         {
           enabled: new fields.BooleanField({ ...optional }),
+          disposition: new fields.StringField({ ...optional, ...blankToNull }),
         },
         { ...optional }
       ),

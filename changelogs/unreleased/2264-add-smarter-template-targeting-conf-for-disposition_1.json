@@ -1,0 +1,5 @@
+{
+  "message": "Actions now can take into account token disposition for limiting valid targets.",
+  "type": "Changelog",
+  "issue": "2264"
+}

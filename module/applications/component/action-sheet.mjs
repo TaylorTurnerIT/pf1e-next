@@ -247,6 +247,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       choices: {
         measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
         areaExpansion: pf1.config.areaExpansion,
+        targetDisposition: pf1.config.targetDisposition,
       },
     };
 

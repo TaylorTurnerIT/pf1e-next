@@ -1670,6 +1670,7 @@ export class ActionUse {
   async getTargets() {
     // Get targets from template, and if no template is present, from explicitly targeted tokens list
 
+    /** @type {Set<Token>} */
     let targets = new Set();
 
     if (this.shared.templates.length) {
@@ -1686,7 +1687,20 @@ export class ActionUse {
     }
 
     // Ignore defeated and secret tokens
-    this.shared.targets = targets.filter((t) => t.combatant?.isDefeated !== true);
+    targets = targets.filter((t) => t.combatant?.isDefeated !== true);
+
+    const sourceDisp = this.token.disposition;
+    const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
+    const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
+    if (this.action.targets?.disposition && [hostile, friendly].includes(sourceDisp)) {
+      const friendlyDisp = sourceDisp;
+      const foe = friendlyDisp === hostile ? friendly : hostile;
+      const ally = friendlyDisp === hostile ? hostile : friendly;
+      const targetDisp = this.action.targets?.disposition === "friendly" ? ally : foe;
+      targets = targets.filter((t) => t.document.disposition === targetDisp);
+    }
+
+    this.shared.targets = targets;
   }
 
   /**
