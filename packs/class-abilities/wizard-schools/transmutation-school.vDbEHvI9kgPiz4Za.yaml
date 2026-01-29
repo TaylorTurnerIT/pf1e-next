@@ -12,7 +12,10 @@ system:
   description:
     value: >-
       <p><em>Transmuters use magic to change the world around
-      them.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.K5qGe9bp4lDynT3K
+      them.</em></p><p><strong>Focused Arcane Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.E3PKfnnsWjJBwUAd],
+      @UUID[Compendium.pf1.class-abilities.Item.ADKGNUfqMwhXhMKR]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.K5qGe9bp4lDynT3K
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.x48O0CAEs10yL68R
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.A3KJJHMNlAjUzcx6
       inline=true]</p>

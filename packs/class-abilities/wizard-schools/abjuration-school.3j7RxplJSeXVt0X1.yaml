@@ -12,8 +12,11 @@ system:
   description:
     value: >-
       <p><em>The abjurer uses magic against itself, and masters the art of
-      defensive and warding
-      magics.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.UeYdiNoaF0gG08Y5
+      defensive and warding magics.</em></p><p><strong>Focused Arcane
+      Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.asccfGp4pwEh7ZmG],
+      @UUID[Compendium.pf1.class-abilities.Item.ys1lPKXDsg8Yuca2]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.UeYdiNoaF0gG08Y5
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.qIFUwyCjea79rUri
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.EkxAlV7mWUQTMe3q
       inline=true]</p>

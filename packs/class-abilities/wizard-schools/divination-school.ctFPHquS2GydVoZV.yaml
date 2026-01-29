@@ -12,8 +12,11 @@ system:
   description:
     value: >-
       <p><em>Diviners are masters of remote viewing, prophecies, and using magic
-      to explore the
-      world.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.S0CoHzJwn5NlgQU9
+      to explore the world.</em></p><p><strong>Focused Arcane Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.EclIoodZh17RhZul],
+      @UUID[Compendium.pf1.class-abilities.Item.dzAbx3olXdrHIcOE],
+      @UUID[Compendium.pf1.class-abilities.Item.Owu0KhwUC4v9JUwB]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.S0CoHzJwn5NlgQU9
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.mITkHIcXI1Sfax21
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ID7tKA56K3gOoWBM
       inline=true]</p>

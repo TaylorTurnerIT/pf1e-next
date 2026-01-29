@@ -12,8 +12,11 @@ system:
   description:
     value: >-
       <p><em>Evokers revel in the raw power of magic, and can use it to create
-      and destroy with shocking
-      ease.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.mv9UJny1ud4EYKTj
+      and destroy with shocking ease.</em></p><p><strong>Focused Arcane
+      Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.nsWeJ5PtP8GgRaw2],
+      @UUID[Compendium.pf1.class-abilities.Item.cfCOUnt8xNHYt9kh]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.mv9UJny1ud4EYKTj
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.OZ1vgybloYDVfWff
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.52vhE9asxPlXIr39
       inline=true]</p>

@@ -12,8 +12,13 @@ system:
   description:
     value: >-
       <p><em>Illusionists use magic to weave confounding images, figments, and
-      phantoms to baffle and vex their
-      foes.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.pDaXowPKX4scZL0E
+      phantoms to baffle and vex their foes.</em></p><p><strong>Focused Arcane
+      Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.V3Cp48XNxBVzWP8K],
+      @UUID[Compendium.pf1.class-abilities.Item.okBdYuHA2VdKyo8L],
+      @UUID[Compendium.pf1.class-abilities.Item.ASjl9MkE7k5aYnaz],
+      @UUID[Compendium.pf1.class-abilities.Item.p9NfZDfgIe8APGCf]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.pDaXowPKX4scZL0E
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.xHg1RuRmKpSKbSsd
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.W7nMOLi2kXGEKe72
       inline=true]</p>

@@ -12,8 +12,12 @@ system:
   description:
     value: >-
       <p><em>The conjurer focuses on the study of summoning monsters and magic
-      alike to bend to his
-      will.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.yTfzAVpEYSJaPQVZ
+      alike to bend to his will.</em></p><p><strong>Focused Arcane
+      Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.V8cq1HxfIYrCWWf8],@UUID[Compendium.pf1.class-abilities.Item.sRRF96591fbNAab7],
+      @UUID[Compendium.pf1.class-abilities.Item.cvbnMdCNBxwd19Di],
+      @UUID[Compendium.pf1.class-abilities.Item.029BrJWpmO7rMlPC]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.yTfzAVpEYSJaPQVZ
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.biOw5dSbJGsGVFwN
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.cdre9IojG8R7LJLC
       inline=true]</p>

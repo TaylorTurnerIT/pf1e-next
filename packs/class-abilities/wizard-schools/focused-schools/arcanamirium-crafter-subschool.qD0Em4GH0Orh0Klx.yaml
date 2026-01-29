@@ -4,7 +4,7 @@ _stats:
   coreVersion: '13.351'
 folder: kwSBPPo2lKBWOwiP
 img: icons/skills/trades/smithing-anvil-silver-red.webp
-name: Arcanamirium Crafter School
+name: Arcanamirium Crafter Subschool
 system:
   associations:
     classes:

@@ -12,7 +12,10 @@ system:
   description:
     value: >-
       <p><em>The enchanter uses magic to control and manipulate the minds of his
-      victims.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
+      victims.</em></p><p><strong>Focused Arcane Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.eRg5JkgViBryAa0T],
+      @UUID[Compendium.pf1.class-abilities.Item.j4QEAgodP37MOFd6]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.75Y2PY8Uha3o0fHE
       inline=true]</p>

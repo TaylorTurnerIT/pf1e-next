@@ -12,8 +12,11 @@ system:
   description:
     value: >-
       <p><em>The dread and feared necromancer commands undead and uses the foul
-      power of unlife against his
-      enemies.</em></p><p>@Embed[Compendium.pf1.class-abilities.Item.jI66IOBVloeSyeGz
+      power of unlife against his enemies.</em></p><p><strong>Focused Arcane
+      Schools</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.hN7nfIgDvGMd2MZf],
+      @UUID[Compendium.pf1.class-abilities.Item.abjlF9XM3j72rzua]</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.jI66IOBVloeSyeGz
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.1XDvZLP9UPjr1glZ
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.5JrtpLs5AJZ5NI40
       inline=true]</p>
