@@ -42,11 +42,14 @@ Hooks.on("renderApplicationV2", (app, html) => {
     }
   }
 
+  /*
+  // BUG: Can not be warned on due to usage in XP bar and item hover behaviour
   for (const styledEl of html.querySelectorAll(".window-content [style]")) {
     if (styledEl.dataset.applicationPart) continue;
 
     styledEl.classList.add("pf1-dev", "unwanted-style-attribute");
   }
+  */
 });
 
 /**
