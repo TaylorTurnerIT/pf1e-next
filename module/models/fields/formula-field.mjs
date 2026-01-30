@@ -25,10 +25,12 @@ export class FormulaField extends foundry.data.fields.StringField {
 
     input.classList.add("formula");
 
+    /** @type {string | undefined} */
     const formula = config?.value;
     if (formula) {
       try {
-        RollPF.parse(formula);
+        const r = Roll.create(formula);
+        r.evaluateSync({ strict: false });
       } catch (err) {
         console.warn(err.message, { path: config.name, formula });
         input.classList.add("error");

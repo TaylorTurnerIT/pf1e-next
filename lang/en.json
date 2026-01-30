@@ -1824,7 +1824,8 @@
       "NoCombatantFound": "No combatant found",
       "FormulaMustBeDeterministic": "Formula must be deterministic (no die rolls or other random elements).",
       "FormulaMustBeSimple": "Formula must be simple (no variables, dice rolls or other non-math elements).",
-      "InvalidInput": "Invalid value"
+      "InvalidInput": "Invalid value",
+      "InvalidFormula": "Invalid formula"
     },
     "NotificationCreatedAttack": "Created attack for {item}",
 
