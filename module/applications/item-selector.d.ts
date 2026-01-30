@@ -12,7 +12,7 @@ export type ItemSelectorOptions = {
    */
   filterFunc: function;
   /**
-   * Allow empty selection (none, as is were).
+   * Allow empty selection.
    *
    * @defaultValue `true`
    */
