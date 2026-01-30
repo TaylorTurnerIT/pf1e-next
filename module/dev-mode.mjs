@@ -41,6 +41,10 @@ Hooks.on("renderApplicationV2", (app, html) => {
       actionEl.classList.add("pf1-dev", "invalid-action");
     }
   }
+
+  for (const styledEl of html.querySelectorAll("[style]")) {
+    styledEl.classList.add("pf1-dev", "unwanted-style-attribute");
+  }
 });
 
 /**
