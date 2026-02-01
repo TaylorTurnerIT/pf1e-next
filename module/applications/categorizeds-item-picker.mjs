@@ -106,7 +106,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const categories = [];
 
     for (const cat of this.categories) {

@@ -1,0 +1,248 @@
+.pf1-v2.sheet.actor .tab.skills {
+  overflow: hidden;
+
+  .skillset-body {
+    overflow: hidden;
+
+    > .tab.skillset {
+      overflow: hidden;
+    }
+  }
+
+  header {
+    flex: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1px;
+
+    .skill-config {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 1rem;
+
+      align-items: center;
+
+      label {
+        font-weight: bold;
+      }
+
+      .controls {
+        flex: 0 1.25em;
+      }
+
+      .skill-rank-formula {
+        flex: 1;
+
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 1rem;
+
+        white-space: nowrap;
+        line-height: 2;
+
+        gap: 1em;
+        label {
+          flex: 0;
+        }
+      }
+    }
+
+    .skill-ranks {
+      flex: 0;
+
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 3px;
+
+      .transferred {
+        flex: 1;
+        h5 {
+          white-space: nowrap;
+        }
+      }
+
+      :is(.adventure, .background) {
+        flex: 2;
+      }
+    }
+  }
+
+  ul.skills-list {
+    --grid-name-width: auto;
+    --grid-roll-width: 24px;
+    --grid-mod-width: 3em;
+    --grid-rank-width: 4em;
+    --grid-cs-width: 4em;
+    --grid-acp-width: 4em;
+    --grid-rt-width: 4em;
+    --grid-ability-width: 4em;
+    --grid-controls-width: min-content;
+
+    display: grid;
+    grid-template-columns:
+      var(--grid-name-width) var(--grid-controls-width) var(--grid-roll-width) var(--grid-mod-width) var(
+        --grid-rank-width
+      )
+      var(--grid-cs-width) var(--grid-acp-width) var(--grid-rt-width) var(--grid-ability-width) var(
+        --grid-controls-width
+      );
+
+    gap: 1px 3px;
+
+    overflow-x: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .skill {
+      padding-left: 0.3em;
+
+      &.sub-skill {
+        padding-left: 2em;
+      }
+    }
+
+    li {
+      --input-height: 1.75em;
+      line-height: var(--input-height);
+
+      input {
+        &[type="checkbox"] {
+          line-height: 1;
+        }
+      }
+
+      &.skill {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        grid-column: 1 / -1;
+
+        height: var(--input-height);
+
+        input {
+          --input-height: inherit;
+        }
+
+        .itemBackground();
+
+        .controls {
+          display: inline-flex;
+          gap: 0 0.3em;
+          margin: 0 0.3em;
+        }
+
+        &.untrained {
+          .skill-name {
+            color: rgba(0, 0, 0, 0.6);
+          }
+
+          .action.roll {
+            > i {
+              opacity: 60%;
+
+              &:hover {
+                animation: 0;
+              }
+            }
+          }
+        }
+
+        .skill-name {
+          display: inline-flex;
+          font-size: var(--font-size-13);
+          align-items: center;
+          gap: 0.3em;
+
+          h4,
+          input[type="text"] {
+            display: inline-block;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+          }
+
+          h4 {
+            flex: 1;
+
+            font: inherit;
+
+            // Remove inherited borders
+            border: unset;
+          }
+        }
+
+        .compendium-entry {
+          opacity: 0.2;
+          transition: opacity 0.2s;
+        }
+
+        &:hover {
+          .compendium-entry {
+            opacity: 1;
+          }
+        }
+
+        .checkbox {
+          font-size: var(--font-size-12);
+          text-align: center;
+          justify-self: center;
+        }
+
+        .skill-ability {
+          &:disabled {
+            color: var(--color-text-primary);
+            text-align: center;
+          }
+        }
+
+        .skill-mod {
+          line-height: 2;
+          text-align: center;
+          align-content: center;
+
+          font-weight: bold;
+
+          cursor: initial;
+
+          border: 1px dotted #111;
+        }
+
+        &.arbitrary {
+          .skill-mod {
+            opacity: 60%;
+          }
+        }
+
+        .skill-rank {
+          border-bottom: 1px solid var(--color-border);
+
+          &.placeholder {
+            opacity: 0.6;
+          }
+        }
+
+        input[type="text"] {
+          height: auto;
+        }
+      }
+
+      // Special case
+      .control.skill-create {
+        width: 1.5em;
+        text-align: center;
+      }
+    }
+
+    > .controls {
+      // Mimic skill line stylings
+      display: flex;
+      height: 2em;
+      padding-left: 0.3em;
+    }
+
+    .controls {
+      align-items: center;
+    }
+  }
+}

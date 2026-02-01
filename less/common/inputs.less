@@ -1,22 +1,16 @@
 .pf1 {
-  :is(h1, h3) input[type="text"],
-  :is(input[type="text"], input[type="number"]).blended {
-    background: none;
-    border: 1px solid transparent;
-    &:hover,
-    &:focus {
-      border: 1px solid #111;
-    }
-  }
-
   input {
     &.small {
+      background: orangered;
+
       flex: 0 3em;
       width: 3em;
     }
   }
 
   textarea {
+    background: orangered;
+
     font-family: sans-serif;
     font-size: inherit;
     padding: 1px 5px;
@@ -31,20 +25,35 @@
   input[type="text"] {
     &:disabled,
     &[disabled] {
+      background: orangered;
       color: var(--pf1-tan);
     }
   }
 }
 
 .pf1-v2.application .window-content {
+  :is(h1, h3) input[type="text"],
+  :is(input[type="text"], input[type="number"]).blended {
+    --input-background-color: none;
+    border: 1px solid transparent;
+    &:hover,
+    &:focus {
+      border: 1px solid #111;
+    }
+  }
+
+  select {
+    padding: 0;
+  }
+
   input,
   select,
   textarea {
     //--input-background-color: green;
 
-    border: 1px solid var(--input-border-color, transparent);
+    //border: 1px solid var(--input-border-color, transparent);
     &[type="checkbox"] {
-      border: none;
+      //border: none;
     }
 
     --input-box-shadow: 0 0 8px transparent;
@@ -84,13 +93,13 @@
     select,
     textarea
   ) {
-    &:placeholder {
-      color: var(--color-text-subtle);
-    }
+    --input-placeholder-color: var(--color-text-subtle);
 
     &:hover {
-      --input-border-color: var(--color-warm-2);
-      --input-box-shadow: 0 0 8px var(--pf1-color-primary);
+      &:not(:disabled) {
+        --input-border-color: var(--color-warm-2);
+        --input-box-shadow: 0 0 8px var(--pf1-color-primary);
+      }
     }
 
     &:is(:active, :focus) {
@@ -104,14 +113,21 @@
     }
 
     &:disabled {
-      --input-background-color: var(--pf1-v2-background-fade-15);
+      //--input-background-color: var(--pf1-v2-background-fade-15);
       border-color: transparent;
       color: var(--color-text-subtle);
     }
   }
 
+  select:disabled {
+    background-color: var(--input-background-color);
+    appearance: none;
+    padding: 0 0.5rem;
+    //text-align: center;
+  }
+
   input[type="checkbox"] {
-    box-shadow: var(-input-box-shadow);
+    box-shadow: var(--input-box-shadow);
     &:hover {
       outline: 0 0 8px var(--pf1-color-primary);
     }
@@ -172,6 +188,19 @@
 
       &:hover {
         --input-box-shadow: 0 0 8px red;
+      }
+    }
+  }
+
+  input.text-box {
+    text-align: center;
+  }
+
+  body.theme-dark &,
+  .theme-light & {
+    input[type="checkbox"] {
+      &:disabled {
+        --checkbox-background-color: #ddd;
       }
     }
   }

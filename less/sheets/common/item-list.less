@@ -1,23 +1,11 @@
-// HACKS
 .pf1-v2.sheet {
-  .item-list {
-    h3,
-    h4 {
-      color: inherit;
-      font: inherit;
-    }
-
-    .item-name h4 {
-      font-size: var(--font-size-13);
-    }
-  }
-}
-
-// Normal styles
-.pf1-v2.sheet,
-.pf1.sheet {
   .item-groups-list {
     overflow: hidden scroll;
+
+    display: flex;
+    flex-flow: column nowrap;
+
+    gap: 3px;
   }
 
   .item-groups-list,
@@ -28,11 +16,14 @@
   }
 
   .item-list {
-    overflow: hidden;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1px;
 
-    margin-bottom: 2px;
+    margin: 0;
+    //margin-bottom: 2px;
 
-    .info.placeholder {
+    li > .info.placeholder {
       text-align: center;
     }
   }
@@ -50,7 +41,7 @@
 
     flex: 0 0 24px;
 
-    margin: 2px 0;
+    margin: 0;
     padding: 0;
     background: var(--table-header-bg-color);
     border: 1px groove var(--pf1-table-border);
@@ -83,9 +74,15 @@
     }
   }
 
+  .item-controls {
+    color: var(--pf1-control-color);
+  }
+
   .item-list {
     .item-list-header,
     .item {
+      align-items: stretch;
+
       > *:not(:last-child) {
         border-right: 1px solid var(--color-border-light-secondary);
       }
@@ -103,6 +100,11 @@
       }
 
       .item-name {
+        h4 {
+          font: inherit;
+          color: var(--color-text-primary);
+        }
+
         .quantity {
           font-size: var(--font-size-11);
           //vertical-align: super; // Does nothing in flex
@@ -198,6 +200,8 @@
         }
 
         h4 {
+          //font-size: var(--font-size-13);
+
           margin: 0;
           border: unset;
         }
@@ -243,7 +247,7 @@
         height: 24px;
         flex: 0 0 80px;
         font-size: var(--font-size-12);
-        color: var(--pf1-control-color);
+        color: var(--color-text-secondary);
         text-align: center;
         overflow: hidden;
         white-space: nowrap;
@@ -344,17 +348,6 @@
         &.item-range {
           flex: 0 1 56px;
         }
-
-        &.item-button {
-          flex: 0 0 64px;
-
-          button {
-            height: 24px;
-            font-size: var(--font-size-12);
-            padding: 0;
-            line-height: 2;
-          }
-        }
       }
 
       a.item-control {
@@ -395,11 +388,15 @@
         overflow-x: hidden;
         white-space: nowrap;
 
+        color: var(--color-text-subtle); // FIXME: Too dim, but alternatives are too dark
+
         a {
           flex: 0 0 16px;
           font-size: var(--font-size-12);
-          text-align: center;
-          color: var(--pf1-control-color);
+
+          &:not(.disabled):hover {
+            color: var(--color-text-emphatic);
+          }
         }
 
         &.basic {
@@ -417,7 +414,21 @@
         font-size: var(--font-size-12);
         line-height: 1.5;
         padding: 0.25em 0.5em;
-        border-top: 1px solid var(--pf1-faint);
+        border-top: 1px solid var(--color-border);
+
+        overflow: hidden; // Prevent summary from briefly overlaying other content
+      }
+
+      .context-controls {
+        flex: 0;
+
+        button {
+          height: 24px;
+          font-size: var(--font-size-12);
+          padding: 0;
+          line-height: 2;
+          white-space: nowrap;
+        }
       }
     }
   }
@@ -435,7 +446,7 @@
       // To align with header
       padding: 0 2px;
 
-      border-bottom: 1px solid var(--pf1-faint);
+      border-bottom: 1px solid var(--color-border);
 
       &:last-child {
         border-bottom: none;
@@ -448,13 +459,21 @@
 
 body.theme-light .pf1-v2,
 .pf1-v2.theme-light {
-  .item-list-header {
-    //var(--table-header-bg-color);
+  .window-content {
+    .item-list-header {
+      //var(--table-header-bg-color);
+    }
   }
 }
 body.theme-dark .pf1-v2,
 .pf1-v2.theme-dark {
-  .item-list-header {
-    --table-header-border-color: #666;
+  .window-content {
+    .item-list-header {
+      --table-header-border-color: #666;
+    }
+
+    .item-list .item {
+      border-color: transparent;
+    }
   }
 }

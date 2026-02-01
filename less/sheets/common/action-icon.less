@@ -1,17 +1,17 @@
-.pf1.sheet {
-  .action.roll {
-    justify-self: center;
-    display: inline-flex;
+.pf1-v2.application .action.roll {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
 
-    color: var(--color-text-dark-primary);
+  //color: var(--color-text-primary);
 
-    > i {
-      font-size: var(--font-size-16);
-    }
+  > i {
+    font-size: var(--font-size-16);
+    transition: transform 0.5s;
+  }
 
-    &:hover > i {
-      animation: dice-spin 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
-      transform: scale(1.2);
-    }
+  &:hover > i {
+    animation: dice-spin 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
+    transform: scale(1.2);
   }
 }

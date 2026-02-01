@@ -1,35 +1,74 @@
-import { ActorSheetPFNPC } from "./npc-sheet.mjs";
+import { NPCSheetPF } from "./npc-sheet.mjs";
 
-export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
+/**
+ * Lite sheet for `npc` type actors.
+ *
+ * @hideconstructor
+ */
+export class NPCLiteSheetPF extends NPCSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.NPCLite",
+    types: ["npc"],
+    makeDefault: false,
+  };
+
   /**
    * @hidden
    * @override
    */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "lite"],
-      width: 440,
-      height: 640,
+  static DEFAULT_OPTIONS = {
+    classes: ["lite"],
+    window: {
+      icon: "fa-solid fa-child",
+    },
+    position: {
+      width: 420,
+      height: 580,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      root: true,
+      scrollable: [".item-groups-list"],
+    },
+  };
+
+  static TABS = {
+    primary: {
+      initial: "summary",
       tabs: [
-        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+        { id: "summary", label: "PF1.Summary" },
+        { id: "notes", label: "PF1.Notes" },
       ],
-    };
-  }
+    },
+  };
 
-  get template() {
-    if (!game.user.isGM && this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/npc-sheet-lite.hbs";
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/npc-sheet-lite.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
   }
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
-    const context = await super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
     context.hasHD = false;
+
     return context;
   }
 
@@ -54,6 +93,6 @@ export class ActorSheetPFNPCLite extends ActorSheetPFNPC {
   /** @inheritDoc */
   _focusTabByItem(item) {
     // Only one tab exists for items
-    this.activateTab("summary", { group: "primary" });
+    this.changeTab("summary", "primary");
   }
 }

@@ -1,6 +1,4 @@
-<form class="{{cssClass}} flexcol" data-tooltip-class="pf1" autocomplete="off">
-
-  {{!-- Haunt Sheet Header --}}
+<section>
   <header class="sheet-header flexrow">
     <img class="profile" src="{{actor.img}}" data-edit="img">
 
@@ -10,11 +8,9 @@
         </h1>
         <ul class="summary options">
           {{!-- Alignment --}}
-          <li data-tooltip-extended="alignment">
-            <div class="controls alignment flexrow">
-              {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
-              <a class="control alignment"><i class="fa-solid fa-cog" inert></i></a>
-            </div>
+          <li data-tooltip-extended="alignment" class="alignment flexrow">
+            {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
+            <a class="control alignment" data-action="selectAlignment"><i class="fa-solid fa-cog" inert></i></a>
           </li>
           {{!-- Aura --}}
           <li class="aura">
@@ -48,12 +44,13 @@
 
   {{!-- NPC Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
-    <a class="item" data-tab="summary" data-group="primary">{{localize "PF1.Summary"}}</a>
-    <a class="item" data-tab="notes" data-group="primary">{{localize "PF1.Notes"}}</a>
+    {{#each @root.tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+    {{/each}}
   </nav>
 
   <section class="primary-body">
-    <div class="tab summary" data-group="primary" data-tab="summary">
+    <div class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
       {{!-- HD/XP reward --}}
       <div class="hd-level flexcol" data-tooltip-extended="level">
         <div class="inputs">
@@ -87,21 +84,23 @@
         </div>
       </div>
 
-      <div class="details">
+      <div class="basic-details">
         {{!-- Health --}}
         <div class="info-box-joined info-box-header health" data-tooltip-extended="health">
           <h3>{{localize "PF1.HitPoints"}}</h3>
-          <div class="info-box current">
-            <h5>{{localize "PF1.Current"}}</h5>
-            <span class="value text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">
-              {{system.attributes.hp.value}}
-            </span>
-          </div>
-          <div class="info-box maximum">
-            <h5>{{localize "PF1.Maximum"}}</h5>
-            <span class="value text-box direct allow-relative hp-max-input" name="system.attributes.hp.base" data-dtype="Number">
-              {{system.attributes.hp.max}}
-            </span>
+          <div class="info-box-joined">
+            <div class="info-box current">
+              <h5>{{localize "PF1.Current"}}</h5>
+              <span class="value text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">
+                {{system.attributes.hp.value}}
+              </span>
+            </div>
+            <div class="info-box maximum">
+              <h5>{{localize "PF1.Maximum"}}</h5>
+              <span class="value text-box direct allow-relative hp-max-input" name="system.attributes.hp.base" data-dtype="Number">
+                {{system.attributes.hp.max}}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -109,31 +108,33 @@
         <div class="info-box-joined info-box-header area">
           <h3>{{localize "PF1.Area.Label"}}</h3>
 
-          {{!-- Area Size --}}
-          <div class="info-box size">
-            <h5>{{localize "PF1.Size"}} <span class="units">({{units}})</span></h5>
-            <span class="value text-box direct speed" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
-              {{convertDistance system.details.area.size}}
-            </span>
-          </div>
+          <div class="info-box-joined">
+            {{!-- Area Size --}}
+            <div class="info-box size">
+              <h5>{{localize "PF1.Size"}} <span class="units">({{units}})</span></h5>
+              <span class="value text-box direct speed" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
+                {{convertDistance system.details.area.size}}
+              </span>
+            </div>
 
-          {{!-- Area Type --}}
-          <div class="info-box">
-            <h5>{{localize "PF1.Haunt.Shape"}}</h5>
-            <span class="value">
-              <select name="system.details.area.type" class="area-type">
-                {{selectOptions measureTemplateTypes selected=system.details.area.type blank=""}}
-              </select>
-            </span>
+            {{!-- Area Type --}}
+            <div class="info-box">
+              <h5>{{localize "PF1.Haunt.Shape"}}</h5>
+              <span class="value">
+                <select name="system.details.area.type" class="area-type">
+                  {{selectOptions measureTemplateTypes selected=system.details.area.type blank=""}}
+                </select>
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="templates">
-        <label>{{localize "PF1.TemplatePlural"}}</label>
+        <h3>{{localize "PF1.TemplatePlural"}}</h3>
         <ul class="traits-list tag-list">
         {{#each system.templates.selected}}
-          <li class="tag template-{{@key}}">{{{link}}}</li>
+          <li class="tag template-{{@key}}">{{#if link}}{{{link}}}{{else}}{{name}}{{/if}}</li>
         {{/each}}
         </ul>
         <a class="trait-selector" data-action="editTraits" data-for="system.templates" data-title="PF1.TemplatePlural" data-options="hauntTemplateLabels"><i class="fa-solid fa-edit fa-fw" inert></i></a>
@@ -145,19 +146,19 @@
         <div class="info-box notice-value">
           <h5>{{localize "PF1.Skills"}}</h5>
           <span class="value">
-            {{formInput fields.details.fields.notice.fields.value value=system.details.notice.value}}
+            {{formInput schema.fields.details.fields.notice.fields.value value=system.details.notice.value}}
           </span>
         </div>
         <div class="info-box notice-dc">
           <h5>{{localize "PF1.DC"}}</h5>
           <span class="value text-box direct">
-            {{formInput fields.details.fields.notice.fields.dc value=system.details.notice.dc}}
+            {{formInput schema.fields.details.fields.notice.fields.dc value=system.details.notice.dc}}
           </span>
         </div>
         <div class="info-box notice-description">
           <h5>{{localize "PF1.Description"}}</h5>
           <span class="value">
-            {{formInput fields.details.fields.notice.fields.desc value=system.details.notice.desc}}
+            {{formInput schema.fields.details.fields.notice.fields.desc value=system.details.notice.desc}}
           </span>
         </div>
       </div>
@@ -165,25 +166,28 @@
       {{!-- Details --}}
       <div class="details info-box-header">
         <h3>{{localize "PF1.Details"}}</h3>
-        <div class="info-box weakness">
-          <h5>{{localize "PF1.Haunt.Weakness"}}</h5>
-          <span class="value">
-            {{formInput fields.details.fields.weakness value=system.details.weakness}}
-          </span>
-        </div>
-        <div class="info-box trigger">
-          <h5>{{localize "PF1.Trigger"}}</h5>
-          <span class="value">
-            {{formInput fields.details.fields.trigger value=system.details.trigger}}
-          </span>
-        </div>
-        <div class="info-box reset">
-          <h5>{{localize "PF1.Reset"}}</h5>
-          <div class="flexrow">
-            <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
-            <select name="system.details.reset.units">
-              {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
-            </select>
+
+        <div class="info-box-joined">
+          <div class="info-box weakness">
+            <h5>{{localize "PF1.Haunt.Weakness"}}</h5>
+            <span class="value">
+              {{formInput schema.fields.details.fields.weakness value=system.details.weakness}}
+            </span>
+          </div>
+          <div class="info-box trigger">
+            <h5>{{localize "PF1.Trigger"}}</h5>
+            <span class="value">
+              {{formInput schema.fields.details.fields.trigger value=system.details.trigger}}
+            </span>
+          </div>
+          <div class="info-box reset">
+            <h5>{{localize "PF1.Reset"}}</h5>
+            <div class="flexrow">
+              <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
+              <select name="system.details.reset.units">
+                {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -191,7 +195,7 @@
       {{!-- Effect --}}
       <div class="effect info-box-header">
         <h3>{{localize "PF1.Effect"}}</h3>
-        {{formInput fields.details.fields.effect enriched=effectHTML value=system.details.effect toggled=_editorState.system.details.effect disabled=(not editable)}}
+        {{formInput schema.fields.details.fields.effect enriched=effectHTML value=system.details.effect toggled=true disabled=(not editable)}}
       </div>
       {{!-- Actions --}}
       <div class="combat-attacks">
@@ -235,9 +239,9 @@
               </li>
 
               {{#each items}}
-              <li class="item flexrow{{#if isBroken}} broken{{/if}}" data-item-id="{{id}}">
+              <li class="item flexrow{{#if isBroken}} broken{{/if}} draggable" data-item-id="{{id}}">
                 <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
-                <div class="item-name" data-action="toggleItemSummary" data-context-action="editItem">
+                <div class="item-name" data-action="toggleItemSummary">
                   <h4>{{name}}</h4>
                 </div>
 
@@ -308,13 +312,13 @@
       {{!-- Destruction --}}
       <div class="destruction info-box-header">
         <h3>{{localize "PF1.Haunt.Destruction"}}</h3>
-        {{formInput fields.details.fields.destruction enriched=destructionHTML value=system.details.destruction toggled=_editorState.system.details.destruction disabled=(not editable)}}
+        {{formInput schema.fields.details.fields.destruction enriched=destructionHTML value=system.details.destruction toggled=true disabled=(not editable)}}
       </div>
     </div>
 
     {{!-- Notes Tab --}}
-    <div class="tab actor-notes" data-group="primary" data-tab="notes">
-      {{formInput fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=_editorState.system.details.notes disabled=(not editable)}}
+    <div class="tab notes {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
+      {{formInput schema.fields.details.fields.notes enriched=notesHTML value=system.details.notes toggled=true disabled=(not editable)}}
     </div>
   </section>
-</form>
+</section>

@@ -1,4 +1,26 @@
-.pf1.sheet.actor.loot {
-  min-height: 560px;
-  min-width: 630px;
+.pf1-v2.sheet.actor.loot {
+  &:not(.minimizing, .minimized, .maximizing, .maximized) {
+    min-height: 680px;
+    min-width: 630px;
+  }
+
+  .window-content {
+    .inventory-body {
+      flex: 1;
+
+      display: flex;
+      flex-flow: column nowrap;
+
+      overflow: hidden;
+
+      .item-groups-list {
+        flex: 1;
+        overflow: hidden scroll;
+      }
+    }
+
+    footer {
+      flex: 0;
+    }
+  }
 }

@@ -85,7 +85,7 @@ export class PF1ActorSheetTour extends PF1Tour {
         for (const tab of tabs) {
           if (tab.setting && !game.settings.get("pf1", tab.setting)) continue;
           this._debug(`(_preStep) Activating ${tab.id} (${tab.group}) tab`);
-          sheet.activateTab(tab.id, { group: tab.group });
+          sheet.changeTab(tab.id, tab.group);
         }
       }
     }

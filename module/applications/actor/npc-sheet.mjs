@@ -1,47 +1,53 @@
-import { ActorSheetPF } from "./actor-sheet.mjs";
+import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
 
 /**
- * NPC Sheet
+ * A sheet for `npc` type actors.
  *
- * An Actor sheet for NPC type characters in the game system.
- * Extends the base ActorSheetPF class.
- *
- * @type {ActorSheetPF}
+ * @hideconstructor
  */
-export class ActorSheetPFNPC extends ActorSheetPF {
-  /**
-   * Define default rendering options for the NPC sheet
-   *
-   * @hidden
-   * @returns {object}
-   */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return { ...options, classes: [...options.classes, "npc"], width: 800, height: 840 };
-  }
-
-  /* -------------------------------------------- */
-  /*  Rendering                                   */
-  /* -------------------------------------------- */
-
-  /**
-   * Get the correct HTML template path to use for rendering this particular sheet
-   *
-   * @type {string}
-   */
-  get template() {
-    if (!game.user.isGM && this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/npc-sheet.hbs";
-  }
-
-  /* -------------------------------------------- */
+export class NPCSheetPF extends BaseCharacterSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.NPC",
+    types: ["npc"],
+    makeDefault: true,
+  };
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
-    const context = await super.getData();
+  static DEFAULT_OPTIONS = {
+    classes: ["npc"],
+    position: {
+      width: 800,
+      height: 840,
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/npc-sheet.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
+  }
+
+  /* --- RENDERING --- */
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     // Challenge Rating
     context.labels.cr = pf1.utils.CR.fromNumber(this.actor.system.details?.cr?.total ?? 0);
@@ -56,7 +62,7 @@ export class ActorSheetPFNPC extends ActorSheetPF {
     return context;
   }
 
-  /* -------------------------------------------- */
+  /* --- OVERRIDES --- */
 
   /** @inheritDoc */
   _preCommitSpanTextValue(name, value, str, el) {

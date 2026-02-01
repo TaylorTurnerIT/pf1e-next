@@ -251,16 +251,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @override
-   * @hidden
-   */
-  async _render(force, options) {
-    pf1.applications.utils.saveEditState(this, options);
-
-    return super._render(force, options);
-  }
-
-  /**
    * @hidden
    * @override
    */
@@ -305,14 +295,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tag: this.item._source.system.tag,
       choices: {},
       schema: this.document.system.schema,
-      tabs: {
-        primary: this._prepareTabs("primary"),
-        links: this._prepareTabs("links"),
-      },
       has: {
         summary: ["spell", "feat", "class"].includes(item.type),
       },
+      tabs: {},
     };
+
+    for (const groupId of Object.keys(this.constructor.TABS)) {
+      context.tabs[groupId] = this._prepareTabs(groupId);
+    }
 
     context.disabled = !context.editable;
 
@@ -1234,6 +1225,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Post process data
     const actor = item.actor;
+
     for (const links of context.links.list) {
       links.cssClass = context.tabs.links[links.id]?.cssClass;
 
@@ -1589,7 +1581,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case "SPAN":
         // Originally matched span.text-box.value, simplified here
         if (target.dataset.for && target.classList.contains("text-box")) {
-          this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
+          this._onSpanTextInput(event, target);
           return true;
         }
     }
@@ -1801,9 +1793,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @internal
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @param {Function} callback
    */
-  _onSpanTextInput(event, target, callback) {
+  _onSpanTextInput(event, target) {
     // Replace span element with an input (text) element
     const newEl = document.createElement(`INPUT`);
     newEl.type = "text";
@@ -1874,8 +1865,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       if (newEl.value.toString() === prevValue.toString()) {
         resetSpanInput();
-      } else if (typeof callback === "function") {
-        callback(event, newEl);
+      } else {
+        this._onCommitSpanTextInput(event, newEl);
       }
     }
 
@@ -1896,7 +1887,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (newEl.value === prevValue) {
         resetSpanInput();
       } else {
-        callback(event, newEl);
+        this._onCommitSpanTextInput(event, newEl);
       }
     }
 
@@ -1917,7 +1908,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<void>}
    * @throws {Error}
    */
-  _commitSpanTextInputValue(event, target) {
+  _onCommitSpanTextInput(event, target) {
     const [scope, id, subject] = target.dataset.for.split(".");
     if (scope !== "action") throw new Error(`Unsupported update scope: ${scope}`);
 
@@ -3497,7 +3488,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Extend the parent class _updateObject method to ensure that damage ends up in an Array
+   * Ensure that damage ends up in an Array
    *
    * @hidden
    * @override

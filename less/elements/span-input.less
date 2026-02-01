@@ -1,0 +1,34 @@
+.pf1-v2 {
+  span.text-box {
+    display: inline-block;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--color-text-primary);
+    min-width: 20px;
+    width: calc(100% - 2px);
+    //padding: 1px 3px;
+    cursor: text;
+    min-height: 1em;
+    //line-height: 1.5;
+
+    &.readonly {
+      cursor: initial;
+    }
+
+    &:hover {
+      box-shadow: 0 0 8px red;
+      border-color: black;
+    }
+
+    &.readonly {
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    &:empty:before {
+      color: var(--color-text-subtle);
+      content: "0";
+    }
+  }
+}

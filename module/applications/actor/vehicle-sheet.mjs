@@ -1,66 +1,99 @@
-import { ActorSheetPF } from "./actor-sheet.mjs";
+import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
 
 /**
- * An Actor sheet for Vehicle type characters in the game system.
- * Extends the base ActorSheetPF class.
+ * Sheet for `vehicle` type actors.
+ *
+ * @hideconstructor
  */
-export class ActorSheetPFVehicle extends ActorSheetPF {
+export class VehicleSheetPF extends ActorSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.Vehicle",
+    types: ["vehicle"],
+    makeDefault: true,
+  };
+
   /**
    * Define default rendering options for the NPC sheet
    *
    * @hidden
    * @returns {object} The default rendering options
    */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "vehicle"],
-      width: 800,
-      height: 680,
-      tabs: [
-        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+  static DEFAULT_OPTIONS = {
+    classes: ["vehicle"],
+    window: {
+      icon: "fa-solid fa-ship",
+      controls: [
+        {
+          icon: "fa-solid fa-shield-heart",
+          label: "PF1.Defenses",
+          action: "defensesCard",
+          ownership: "OBSERVER",
+        },
       ],
-      scrollY: [".tab.summary"],
-    };
-  }
+    },
+    position: {
+      width: 800,
+      height: 740,
+    },
+    tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" }],
+    scrollY: [".tab.summary"],
+    actions: {
+      selectDriver: this._onSelectDriver,
+      editDriver: this._onEditDriver,
+      removeDriver: this._onRemoveDriver,
 
-  static ACTIONS = {
-    selectDriver: this._onSelectDriver,
-    editDriver: this._onEditDriver,
-    removeDriver: this._onRemoveDriver,
+      rollDriverSkill: this._onRollDriverSkill,
 
-    rollDriverSkill: this._onRollDriverSkill,
-
-    rollSave: this._onRollSave,
+      rollSave: this._onRollSave,
+    },
   };
 
-  /* -------------------------------------------- */
-  /*  Rendering                                   */
-  /* -------------------------------------------- */
+  static PARTS = {
+    form: {
+      root: true,
+      scrollable: [".inventory-body"],
+    },
+  };
 
-  /**
-   * Get the correct HTML template path to use for rendering this particular sheet
-   *
-   * @type {string}
-   */
-  get template() {
-    if (this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/vehicle-sheet.hbs";
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  static EDIT_TRACKING = ["system.details.description", "system.details.notes"];
+  static TABS = {
+    primary: {
+      initial: "summary",
+      tabs: [
+        { id: "summary", label: "PF1.Summary" },
+        { id: "inventory", label: "PF1.Vehicles.Cargo" },
+        { id: "description", label: "PF1.Description" },
+        { id: "notes", label: "PF1.Notes" },
+      ],
+    },
+  };
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/vehicle-sheet.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
     const isOwner = this.document.isOwner;
+
     const context = {
+      ...(await super._prepareContext(options)),
       owner: isOwner,
       appId: this.appId,
       system: this.actor.system,
@@ -151,9 +184,16 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       context.driver.skillBonus = 0;
     }
 
-    context._editorState = pf1.applications.utils.restoreEditState(this, context);
-
     return context;
+  }
+
+  /** @inheritDoc */
+  _prepareEncumbrance() {
+    return null;
+  }
+
+  get inCharacterGeneration() {
+    return false;
   }
 
   /**
@@ -450,7 +490,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     /** @type {ActorPF} */
     const driver = fromUuidSync(this.actor.system.driver.uuid);
 
-    if (!driver) throw new Error("No driver!");
+    if (!driver) {
+      return void ui.notifications.error("PF1.Vehicles.WarnNoDriver", { localize: true });
+    }
 
     const skill = this.actor.system.driver.skill;
 
@@ -529,8 +571,8 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
    * @hidden
    * @override
    */
-  _updateObject(event, formData) {
-    formData = foundry.utils.expandObject(formData);
+  _processFormData(event, form, formData) {
+    formData = super._processFormData(event, form, formData);
 
     // Convert distances back to backend imperial format
     const convertibleKeys = ["currentSpeed", "maxSpeed", "acceleration"];
@@ -541,7 +583,7 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
       }
     }
 
-    return super._updateObject(event, formData);
+    return formData;
   }
 
   _computeDriverData(driverId, skillId) {
@@ -575,9 +617,9 @@ export class ActorSheetPFVehicle extends ActorSheetPF {
     const isPhysical = CONFIG.Item.dataModels[item.type].isPhysical ?? false;
 
     if (isPhysical) {
-      this.activateTab("inventory", { group: "primary" });
+      this.changeTab("inventory", "primary");
     } else {
-      this.activateTab("summary", { group: "primary" });
+      this.changeTab("summary", "primary");
     }
   }
 }

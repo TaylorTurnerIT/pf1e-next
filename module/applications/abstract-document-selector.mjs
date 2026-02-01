@@ -82,7 +82,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     if (!this.#map) {
       this.#map = new Map();
       for (const doc of this.documents) {

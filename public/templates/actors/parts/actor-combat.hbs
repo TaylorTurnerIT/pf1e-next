@@ -1,6 +1,6 @@
 <header>
   {{! BAB }}
-  <div class="info-box attribute bab" data-attribute="bab" data-tooltip-extended="bab">
+  <div class="info-box attribute bab draggable" data-attribute="bab" data-tooltip-extended="bab">
     <h5><a class="rollable" data-action="rollBAB"><span>{{localize "PF1.BABAbbr"}}</span></a></h5>
     <span class="value">
       {{#if iteratives}}
@@ -12,7 +12,7 @@
   </div>
 
   {{! CMB }}
-  <div class="info-box attribute attack cmb" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
+  <div class="info-box attribute attack cmb draggable" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
     <h5>
       <a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}"
         {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}} data-type="cmb" data-ranged="false">
@@ -30,20 +30,20 @@
 
   <div class="info-box-joined generic-attacks">
     {{! Melee }}
-    <div class="info-box attribute attack melee weapon" data-attribute="attack" data-type="weapon" data-range="melee" data-tooltip-extended="generic.attack.melee">
+    <div class="info-box attribute attack melee weapon draggable" data-attribute="attack" data-type="weapon" data-range="melee" data-tooltip-extended="generic.attack.melee">
       <h5><a class="rollable" data-action="useGenericAttack" data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</a></h5>
       <span class="value">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
     </div>
 
     {{! Ranged }}
-    <div class="info-box attribute attack ranged weapon" data-attribute="attack" data-type="weapon" data-range="ranged" data-tooltip-extended="generic.attack.ranged">
+    <div class="info-box attribute attack ranged weapon draggable" data-attribute="attack" data-type="weapon" data-range="ranged" data-tooltip-extended="generic.attack.ranged">
       <h5><a class="rollable" data-action="useGenericAttack" data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</a></h5>
       <span class="value">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
     </div>
   </div>
 
   {{! Initiative }}
-  <div class="info-box attribute initiative" data-attribute="initiative" data-tooltip-extended="init">
+  <div class="info-box attribute initiative draggable" data-attribute="initiative" data-tooltip-extended="init">
     <h5><a class="rollable" data-action="rollInit">{{localize "PF1.Initiative"}}</a></h5>
     <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
   </div>
@@ -93,9 +93,9 @@
       </li>
 
       {{#each items}}
-      <li class="item flexrow{{#if isBroken}} broken{{/if}}" data-item-id="{{id}}">
+      <li class="item flexrow{{#if isBroken}} broken{{/if}} draggable" data-item-id="{{id}}">
         <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
-        <div class="item-name" data-action="toggleItemSummary" data-context-action="editItem">
+        <div class="item-name" data-action="toggleItemSummary">
           <h4>{{name}}</h4>
         </div>
 
@@ -165,16 +165,8 @@
 <hr>
 
 {{!-- Defenses Header --}}
-<div class="combat-defenses">
-  <ul class="attributes flexrow">
-    {{!-- Display Defenses --}}
-    <li class="generic-defenses flexrow" data-action="defensesCard" data-drag="defenses">
-      <h3>
-        <i class="fa-solid fa-dice-d20 rollable"></i>
-        {{localize "PF1.Defenses"}}
-      </h3>
-    </li>
-
+<div class="defenses">
+  <ul class="defensive-attributes flexrow">
     {{!-- Natural Armor --}}
     <li class="natural-armor flexrow">
       <h3>{{localize "PF1.BuffTarACNatural"}}</h3>
@@ -190,26 +182,27 @@
 
   {{> "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs"}}
 
+  <hr>
+
   <div class="attributes defense-notes flexcol scroll-primary" data-scroll-index="defense-notes">
     <div class="flexrow">
       <h3>{{localize "PF1.SaveNotes"}}</h3>
       <textarea class="context-text" name="system.attributes.saveNotes" placeholder="{{localize "PF1.SaveNotes"}}">{{system.attributes.saveNotes}}</textarea>
     </div>
-    <hr>
+
     <div class="flexrow">
       <h3>{{localize "PF1.ACNotes"}}</h3>
       <textarea class="context-text" name="system.attributes.acNotes" placeholder="{{localize "PF1.ACNotes"}}">{{system.attributes.acNotes}}</textarea>
     </div>
-    <hr>
+
     <div class="flexrow">
       <h3>{{localize "PF1.CMDNotes"}}</h3>
       <textarea class="context-text" name="system.attributes.cmdNotes" placeholder="{{localize "PF1.CMDNotes"}}">{{system.attributes.cmdNotes}}</textarea>
     </div>
-    <hr>
+
     <div class="flexrow">
       <h3>{{localize "PF1.SpellResistanceNotes"}}</h3>
       <textarea class="context-text" name="system.attributes.srNotes" placeholder="{{localize "PF1.SpellResistanceNotes"}}">{{system.attributes.srNotes}}</textarea>
     </div>
-    <hr>
   </div>
 </div>

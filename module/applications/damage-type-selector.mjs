@@ -91,7 +91,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const types = pf1.registry.damageTypes
       .filter((damageType) => !damageType.isModifier)
       .map((dt) => ({ ...dt, id: dt.id, enabled: this.types.has(dt.id) }));

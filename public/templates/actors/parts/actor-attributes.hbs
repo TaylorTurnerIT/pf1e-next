@@ -17,7 +17,7 @@
       <tr class="ability" data-ability="{{@key}}">
         {{! Label }}
         <th class="label" data-tooltip-extended="abilityScore.{{@key}}">
-          <a class="ability-name rollable" data-action="rollAbility">{{label}}</a>
+          <a class="ability-name rollable draggable" data-action="rollAbility">{{label}}</a>
         </th>
 
         {{! Total }}
@@ -58,7 +58,7 @@
 
   {{!-- Point Buy Calculator (Temporary) --}}
   {{#if @root.inCharacterGeneration}}
-  <div class="temporary">
+  <div class="temporary-functions">
     <button type="button" class="pointbuy-calculator" data-action="pointBuy">
       <i class="fa-solid fa-calculator fa-fw" inert></i>
       {{localize "PF1.Application.PointBuy.Title"}}
@@ -70,6 +70,8 @@
   </div>
   {{/if}}
 </div>
+
+<hr>
 
 <div class="armor-attributes">
   {{! ACP }}

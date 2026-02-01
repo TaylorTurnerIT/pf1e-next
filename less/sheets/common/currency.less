@@ -8,14 +8,14 @@
       gap: 0.5em;
 
       list-style: none;
-      margin: 0;
+      margin: 0 0.5rem;
       padding: 0;
       font-size: var(--font-size-14);
       align-items: center;
 
       h3 {
         font: var(--modesto);
-        color: var(--pf1-olive);
+        color: var(--color-text-secondary);
         margin: 0;
         border: none;
         flex: 0 0 160px;
@@ -24,11 +24,23 @@
       > .denomination {
         display: flex;
         flex-flow: row nowrap;
+        align-items: center;
+
         gap: 0.3em;
 
-        text-align: right;
-        color: var(--pf1-tan);
-        cursor: grab;
+        color: var(--color-text-secondary);
+        cursor: var(--cursor-grab);
+
+        &::before {
+          content: "\f58e";
+          font-weight: 900;
+          font-family: var(--font-awesome);
+          visibility: hidden;
+        }
+
+        &:hover::before {
+          visibility: visible;
+        }
       }
 
       input[type="text"],
@@ -39,11 +51,32 @@
         border-bottom: var(--pf1-border-groove);
         margin: 0;
         padding: 0;
-        height: unset;
+
+        height: var(--input-height);
+        align-content: center;
       }
 
       .convert-currency {
         flex: 0;
+      }
+    }
+  }
+}
+
+.pf1.sheet.actor {
+  header .currencies {
+    .currency {
+      > .denomination {
+        &::before {
+          content: "\f58e";
+          font-weight: 900;
+          font-family: var(--font-awesome);
+          visibility: hidden;
+        }
+
+        &:hover::before {
+          visibility: visible;
+        }
       }
     }
   }

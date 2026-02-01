@@ -87,7 +87,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @override
    * @hidden
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const separator = "/";
     const url = this.currentUrl;
     let breadcrumbs = url.split(separator);

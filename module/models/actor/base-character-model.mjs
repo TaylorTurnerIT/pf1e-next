@@ -2634,4 +2634,17 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
   }
+
+  getLabels() {
+    const labels = {};
+
+    // Speed
+    labels.speed = {};
+    for (const [key, obj] of Object.entries(this.attributes.speed)) {
+      const dist = pf1.utils.convertDistance(obj.total);
+      labels.speed[key] = `${dist[0]} ${pf1.config.measureUnitsShort[dist[1]]}`;
+    }
+
+    return labels;
+  }
 }

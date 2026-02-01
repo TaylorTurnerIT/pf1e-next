@@ -86,7 +86,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const usedPoints = this.spentPoints;
 
     const pointBuy = pf1.config.pointBuy;

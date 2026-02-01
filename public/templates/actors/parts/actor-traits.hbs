@@ -193,7 +193,7 @@
   <div class="trait negative-levels{{#unless system.attributes.energyDrain}} inactive{{/unless}}" data-tooltip-extended="negativeLevels">
     <label>{{localize "PF1.NegativeLevels"}}</label>
     <div class="trait-fields">
-      <input class="select-on-click" type="number" name="system.attributes.energyDrain"
+      <input class="select-on-click" type="number" name="system.attributes.energyDrain" min="0" step="1"
         value="{{source.attributes.energyDrain}}" placeholder="0">
     </div>
   </div>

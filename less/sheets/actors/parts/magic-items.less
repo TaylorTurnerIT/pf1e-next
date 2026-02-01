@@ -1,17 +1,25 @@
-.pf1.actor.sheet {
+.pf1-v2.actor.sheet {
   .magic-items {
     display: flex;
     flex-flow: column nowrap;
     gap: 3px;
 
     h2 {
+      font-size: var(--font-size-14);
+      border: none;
+      font-family: inherit;
+      //font-weight: normal;
       margin: 0;
     }
 
     .magic-items-table {
       td,
       th {
-        padding: 1px 0 1px 0; // Undo Foundry's styling
+        padding: 2px 3px; // Undo Foundry's styling
+      }
+
+      th {
+        line-height: 1.5;
       }
 
       .item-name {
@@ -37,6 +45,14 @@
       }
       .identify {
         width: 40px;
+      }
+
+      .aura,
+      .cl,
+      .identify-dc,
+      .identify,
+      .controls {
+        text-align: center;
       }
     }
   }

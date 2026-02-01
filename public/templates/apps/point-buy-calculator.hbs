@@ -35,17 +35,22 @@
         <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.Application.PointBuy.InvalidPoints"></i>
       {{/if}}
     </p>
+
     <table class="categories">
+      <thead>
       <tr>
         <th>{{localize "PF1.Application.PointBuy.CampaignType"}}</th>
         <th>{{localize "PF1.Application.PointBuy.Points"}}</th>
       </tr>
+      </thead>
+      <tbody>
       {{#each limits}}
         <tr{{#if (eq @root.closest key)}} class="closest"{{/if}} data-category="{{key}}">
           <td>{{localize label}}</td>
           <td>{{points}}</td>
         </tr>
       {{/each}}
+      </tbody>
     </table>
     <p>
       <i class="fa-solid fa-exclamation-triangle" inert></i> {{localize "PF1.Application.PointBuy.Warning"}}

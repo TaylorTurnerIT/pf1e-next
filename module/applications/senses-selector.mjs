@@ -29,6 +29,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /** @hidden */
   static PARTS = {
     form: {
+      root: true,
       template: "systems/pf1/templates/apps/senses-selector.hbs",
     },
   };
@@ -98,7 +99,6 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
         return {
           editable,
-          cssClass: editable ? "" : "locked",
           actor: this.actor,
           noSystemVision:
             !pf1.settings.vision ||
@@ -119,6 +119,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    */
   _onRender(context, options) {
     super._onRender(context, options);
+
+    const html = this.element.querySelector(".window-content");
+
+    html.classList.toggle("locked", this.isEditable !== true);
 
     // Disable form if not editable
     if (!this.isEditable) {

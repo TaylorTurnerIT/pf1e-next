@@ -1,6 +1,4 @@
-<form class="{{cssClass}} flexcol" data-tooltip-class="pf1" autocomplete="off">
-
-  {{!-- NPC Sheet Header --}}
+<section>
   <header class="sheet-header flexrow">
     <img class="profile" src="{{actor.img}}" title="{{actor.name}}" data-edit="img">
 
@@ -13,12 +11,13 @@
 
   {{!-- NPC Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
-    <a class="item" data-tab="summary" data-group="primary">{{localize "PF1.Summary"}}</a>
-    <a class="item" data-tab="notes" data-group="primary">{{ localize "PF1.Notes" }}</a>
+    {{#each @root.tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+    {{/each}}
   </nav>
 
   <section class="primary-body">
-    <div class="tab summary" data-group="primary" data-tab="summary">
+    <div class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
       {{!-- HD/XP reward --}}
       <div class="hd-level flexcol" data-tooltip-extended="level">
         <div class="inputs">
@@ -34,7 +33,7 @@
             <h5>{{localize "PF1.Experience"}}</h5>
 
             <div class="value flexrow">
-              <span class="reward">{{system.xp.value}}</span>
+              <span class="reward">{{system.details.xp.value}}</span>
             </div>
           </div>
           {{/unless}}
@@ -45,6 +44,8 @@
       {{!-- Details --}}
       <div class="details info-box-header">
         <h3>{{localize "PF1.Details"}}</h3>
+
+        <div class="info-box-joined">
         {{!-- Type --}}
         <div class="info-box type">
           <h5>{{localize "PF1.Type"}}</h5>
@@ -60,7 +61,7 @@
         <div class="info-box perception" data-tooltip-extended="detect">
           <h5>{{localize "PF1.Trap.Labels.PerceptionDC"}}</h5>
           <span class="value text-box direct">
-            {{formInput fields.perception value=system.perception}}
+            {{formInput schema.fields.perception value=system.perception}}
           </span>
         </div>
 
@@ -68,8 +69,9 @@
         <div class="info-box disarm" data-tooltip-extended="disarm">
           <h5>{{localize "PF1.Trap.Labels.DisableDeviceDC"}}</h5>
           <span class="value text-box direct">
-            {{formInput fields.disarm value=system.disarm}}
+            {{formInput schema.fields.disarm value=system.disarm}}
           </span>
+        </div>
         </div>
       </div>
 
@@ -149,7 +151,7 @@
       <div class="effects info-box-header">
         <h3>{{localize "PF1.Trap.Labels.EffectsDetails"}}</h3>
         <div class="effect">
-          {{formInput fields.effect enriched=effectHTML value=system.effect toggled=_editorState.system.effect disabled=(not editable)}}
+          {{formInput schema.fields.effect enriched=effectHTML value=system.effect toggled=true disabled=(not editable)}}
         </div>
       </div>
 
@@ -195,9 +197,9 @@
               </li>
 
               {{#each items}}
-              <li class="item flexrow{{#if isBroken}} broken{{/if}}" data-item-id="{{id}}">
+              <li class="item flexrow{{#if isBroken}} broken{{/if}} draggable" data-item-id="{{id}}">
                 <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
-                <div class="item-name" data-action="toggleItemSummary" data-context-action="editItem">
+                <div class="item-name" data-action="toggleItemSummary">
                   <h4>{{name}}</h4>
                 </div>
 
@@ -267,9 +269,8 @@
     </div>
 
     {{!-- Notes Tab --}}
-    <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
-      {{formInput fields.notes enriched=notesHTML value=system.notes toggled=_editorState.system.notes disabled=(not editable)}}
+    <div class="tab notes flexcol {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
+      {{formInput schema.fields.notes enriched=notesHTML value=system.notes toggled=true disabled=(not editable)}}
     </div>
   </section>
-
-</form>
+</section>

@@ -1,33 +1,55 @@
-.pf1 {
-  .notification-box {
-    display: inline-flex;
-    flex: 0;
+.pf1-v2.application {
+  --pf1-notify-value-bg: rgba(255, 255, 255, 0.2);
+  --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.2);
+  --pf1-notify-label-bg: #777;
+}
 
-    border: 1px solid black;
-    border-radius: 3px;
+.pf1-v2.application .window-content .notification-box {
+  display: inline-flex;
+  flex: 0;
 
+  border: 1px solid var(--pf1-border-dark);
+  border-radius: 3px;
+
+  font-size: var(--font-size-12);
+
+  color: var(--color-text-primary);
+  &.warning {
+    // Undo generic system warning class
+    color: var(--color-text-primary);
     font-size: var(--font-size-12);
-
-    > h5 {
-      margin: 0;
-      padding: 0;
-      background-color: rgba(0, 0, 0, 0.6);
-      color: var(--color-text-light-highlight);
-      font-weight: normal;
-    }
-
-    > :is(h5, span) {
-      white-space: nowrap;
-      padding: 0 3px;
-      font-size: inherit;
-    }
-
-    > .value {
-      background-color: rgba(255, 255, 255, 0.2);
-    }
-
-    &.warning > .value {
-      background-color: rgba(255, 0, 0, 0.2);
-    }
   }
+
+  > h5 {
+    margin: 0;
+    padding: 0;
+    background-color: var(--pf1-notify-label-bg);
+
+    color: var(--pf1-header-text);
+
+    font: inherit;
+    font-weight: normal;
+  }
+
+  > :is(h5, span) {
+    white-space: nowrap;
+    padding: 0 3px;
+    font-size: inherit;
+  }
+
+  > .value {
+    background-color: var(--pf1-notify-value-bg);
+    color: var(--color-text-primary);
+  }
+
+  &.warning > .value {
+    background-color: var(--pf1-notify-bad-value-bg);
+  }
+}
+
+body.theme-dark .pf1-v2.application,
+.pf1-v2.theme-dark.application {
+  --pf1-notify-value-bg: transparent;
+  --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.4);
+  --pf1-notify-label-bg: rgba(255, 255, 255, 0.1);
 }

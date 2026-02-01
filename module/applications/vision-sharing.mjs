@@ -81,7 +81,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const config = this._config ?? this.actor.getFlag("pf1", "visionSharing");
     this._config = undefined;
 

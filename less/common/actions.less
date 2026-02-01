@@ -1,0 +1,25 @@
+.application.pf1-v2 .window-content {
+  [data-action] {
+    cursor: var(--cursor-pointer);
+
+    --pf1-disabled-action: var(--pf1-beige);
+
+    &.disabled {
+      color: var(--pf1-disabled-action);
+      text-shadow: 0 0 transparent;
+      cursor: auto;
+    }
+  }
+}
+
+.pf1-v2.theme-dark,
+body.theme-dark .pf1-v2 {
+  .window-content {
+    [data-action] {
+      --pf1-disabled-action: gray;
+      &.disabled {
+        opacity: 0.6;
+      }
+    }
+  }
+}

@@ -1,10 +1,9 @@
-.pf1.sheet .window-content,
 .pf1-v2.sheet .window-content {
   .sheet-header {
     --input-height: 1em;
 
     flex: 0 0 var(--pf1-header-height);
-    border-bottom: var(--pf1-border-groove);
+    border-bottom: 1px solid var(--color-border);
     align-items: center;
 
     .header-details {
@@ -36,7 +35,7 @@
       height: var(--pf1-header-height);
       object-fit: contain;
       border: none;
-      border-right: var(--pf1-border-groove);
+      border-right: 1px solid var(--color-border);
     }
 
     .summary-text {
@@ -49,6 +48,11 @@
     .summary {
       --input-height: 1.5em;
 
+      input,
+      select {
+        --input-border-color: transparent;
+      }
+
       display: flex;
       flex: 0 100%;
 
@@ -57,19 +61,21 @@
       list-style: none;
 
       &:has(*) {
-        border-top: var(--pf1-border-groove);
+        border-top: 1px solid var(--color-border);
       }
 
       li {
         display: flex;
         flex-flow: row nowrap;
 
+        align-items: center;
+
         width: 33.33%; // TODO: Convert to subgrid
         padding: 3px 5px;
-        border-right: var(--pf1-border-groove);
-        border-bottom: var(--pf1-border-groove);
-        color: var(--pf1-olive);
-        line-height: 1.5;
+        border-right: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-text-secondary);
+        //line-height: 1.5;
 
         input {
           vertical-align: top;
@@ -80,6 +86,12 @@
           align-items: center;
           white-space: nowrap;
           gap: 0.5rem;
+
+          &.checkbox {
+            input {
+              flex: 0;
+            }
+          }
 
           input.value {
             text-align: center;

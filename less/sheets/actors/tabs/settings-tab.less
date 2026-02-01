@@ -1,0 +1,94 @@
+.pf1-v2.sheet.actor .tab.settings {
+  overflow: hidden scroll;
+  gap: 0.5em;
+
+  > div {
+    flex: 0;
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-18);
+    font-weight: normal;
+  }
+
+  .utility-functions {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.5rem;
+
+    h2 {
+      flex: 1 100%;
+    }
+
+    button {
+      flex: 1;
+    }
+  }
+
+  // Ability Score Links
+  .ability-scores {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.3em;
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-16);
+      line-height: 1.5;
+      border: none;
+    }
+
+    > .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: min-content;
+      gap: 3px;
+
+      > div {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        grid-template-rows: min-content;
+        gap: 1px;
+
+        h3 {
+          grid-column: span 2;
+
+          margin: 0;
+
+          color: #f0f0e0;
+          text-shadow: rgb(0, 0, 0) 1px 1px 0;
+
+          background: var(--pf1-bg-dark-2);
+        }
+
+        label {
+          color: var(--color-text-secondary);
+          font-weight: bold;
+
+          height: 2em;
+          display: inline-flex;
+          align-items: center;
+
+          &:nth-of-type(even) {
+            background: var(--pf1-bg-dark-0);
+          }
+        }
+
+        h3,
+        label {
+          padding: 0 0.3rem;
+        }
+      }
+    }
+  }
+}
+
+body.theme-dark .pf1-v2.sheet.actor,
+.pf1-v2.sheet.actor.theme-dark {
+  .tab.settings {
+    .links > div h3 {
+      background-color: var(--color-cool-4);
+    }
+  }
+}

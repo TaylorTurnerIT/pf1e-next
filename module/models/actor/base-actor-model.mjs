@@ -43,4 +43,9 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    */
   _prepareChangeFlags() {}
+
+  /**
+   * Generate generic labels.
+   */
+  getLabels() {}
 }

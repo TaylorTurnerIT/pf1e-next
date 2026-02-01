@@ -1,8 +1,22 @@
-.pf1.sheet.actor.haunt {
-  min-width: 440px;
-  min-height: 200px;
+.pf1-v2.sheet.actor.haunt {
+  &:not(.minimizing, .minimized, .maximizing, .maximized) {
+    min-width: 600px;
+    min-height: 420px;
+  }
 
-  form {
+  .window-content {
+    select {
+      --input-border-color: transparent;
+    }
+
+    prose-mirror {
+      flex: 1;
+    }
+
+    .hd-level {
+      flex: 0;
+    }
+
     .sheet-header {
       img.profile {
         flex: 0 0 100px;
@@ -36,13 +50,12 @@
 
       .summary {
         .alignment {
-          width: 100%;
+          //width: 100%;
           padding: 1px 3px;
           color: black;
         }
 
-        // Note: Only used by alignment selection
-        .controls {
+        .alignment {
           .control {
             flex: 0;
             visibility: hidden;
@@ -67,6 +80,12 @@
           .aura-fields {
             flex: 1 0;
 
+            display: flex;
+            flex-flow: row nowrap;
+            gap: 0.3rem;
+
+            align-items: center;
+
             .aura-strength {
               text-align: left;
               font-weight: bold;
@@ -75,8 +94,8 @@
             }
 
             input[type="text"] {
-              width: 50%;
-              height: 1.5rem;
+              //width: 50%;
+              //height: 1.5rem;
               vertical-align: baseline;
               dominant-baseline: middle;
             }
@@ -104,6 +123,7 @@
         gap: 1px 3px;
       }
 
+      .basic-details,
       .details,
       .effect,
       .destruction {
@@ -118,7 +138,14 @@
         }
       }
 
+      .details {
+        //gap: 0;
+      }
+
       .notice {
+        flex-flow: row wrap;
+        gap: 3px;
+
         .notice-value {
           flex: 4;
         }
@@ -150,16 +177,27 @@
       .templates {
         display: flex;
         flex-flow: row nowrap;
+        gap: 0.5rem;
+
         line-height: 2;
         align-items: center;
+
+        h3 {
+          font: bold var(--font-size-14) var(--font-body);
+          color: var(--color-text-secondary);
+          margin: 0;
+          padding: 0;
+          border: none;
+        }
 
         .tag-list {
           flex: 1;
 
           .tag {
-            line-height: 1.5;
-            border: none;
-            background: transparent;
+            &:has(a) {
+              border: none;
+              background: transparent;
+            }
           }
         }
 
@@ -181,14 +219,6 @@
     &.tab.active {
       display: flex;
       flex-flow: column nowrap;
-    }
-
-    .tab.summary :is(.effect, .destruction),
-    .tab.actor-notes {
-      .editor {
-        --menu-background: rgba(0, 0, 0, 0.1);
-        --color-control-bg: #d9d8c8;
-      }
     }
 
     .tab.summary .effect,

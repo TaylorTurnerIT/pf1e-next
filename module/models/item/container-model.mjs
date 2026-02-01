@@ -219,7 +219,7 @@ export class ContainerModel extends PhysicalItemModel {
 
           // Create false item
           item = new Item.implementation(itemData, { parent: actor, strict: false });
-          item.parentItem = this;
+          item.parentItem = this.parent;
           items.set(itemId, item);
         }
         excess.delete(itemId);

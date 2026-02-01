@@ -2,13 +2,13 @@ import { RollPF } from "@dice/roll.mjs";
 import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
- * Extend the basic ActorSheet class to do all the PF things!
- * This sheet is an Abstract layer which is not used.
+ * Abstract actor sheet for all actor types.
+ *
+ * @hideconstructor
  */
-export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
-  /** @hidden */
-  static _warnedAppV1 = true; // TODO: We know
-
+export class ActorSheetPF extends foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.sheets.ActorSheet
+) {
   #controller;
 
   /**
@@ -65,199 +65,195 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   _activeEdits = {};
 
-  #ACTIONS;
-
-  /**
-   * Which fields to track edits for
-   *
-   * @hidden
-   * @internal
-   */
-  static EDIT_TRACKING = ["system.details.biography.value", "system.details.notes.value"];
-
-  /**
-   * @hidden
-   * @param {...any} args
-   */
-  constructor(...args) {
-    super(...args);
-
-    this._initializeActions();
-  }
-
-  /**
-   * @internal
-   * @hidden
-   * @todo Remove with AppV2 conversion
-   */
-  _initializeActions() {
-    const actions = {};
-
-    for (const cls of this.constructor.inheritanceChain()) {
-      if (!Object.hasOwn(cls, "ACTIONS")) continue;
-
-      for (const [key, value] of Object.entries(cls.ACTIONS)) {
-        if (!value) throw new Error(`Action missing handler: ${key}`);
-        actions[key] = value;
-      }
-    }
-
-    this.#ACTIONS = actions;
-  }
-
-  /**
-   * @hidden
-   * @todo Remove with AppV2 conversion
-   */
-  static BASE_APPLICATION = this;
-
-  /**
-   * Copy of AppV2 function
-   *
-   * @hidden
-   * @internal
-   * @todo Remove with AppV2 conversion
-   */
-  static *inheritanceChain() {
-    // eslint-disable-next-line unicorn/no-this-assignment
-    let cls = this;
-    while (cls) {
-      yield cls;
-      if (cls === this.BASE_APPLICATION) return;
-      cls = Reflect.getPrototypeOf(cls);
-    }
-  }
-
   /** @hidden */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "pf1", "actor"],
-      scrollY: [
-        ".combat-attacks",
-        ".item-groups-list",
-        ".skills-list",
-        ".traits",
-        ".actor-notes",
-        ".editor-content[data-edit='system.details.biography.value']",
-      ],
-      dragDrop: [
-        { dragSelector: ".item[data-item-id]" },
-        { dragSelector: ".currency .denomination" },
-        { dragSelector: "li.skill[data-skill]" },
-        { dragSelector: ".saving-throw[data-save]" },
-        { dragSelector: ".attribute[data-attribute]" },
-        { dragSelector: ".attribute.attack[data-attribute]" },
-        { dragSelector: "li.generic-defenses[data-drag]" },
-        { dragSelector: ".ability-scores .ability[data-ability]" },
-        { dragSelector: ".spellcasting-concentration[data-drag]" },
-        { dragSelector: ".spellcasting-cl" },
-      ],
-      tabs: [
-        {
-          navSelector: "nav.tabs[data-group='primary']",
-          contentSelector: "section.primary-body",
-          initial: "summary",
-          group: "primary",
-        },
-        {
-          navSelector: "nav.tabs[data-group='skillset']",
-          contentSelector: "section.skillset-body",
-          initial: "adventure",
-          group: "skills",
-        },
-        {
-          navSelector: "nav.tabs[data-group='spellbooks']",
-          contentSelector: "section.spellbooks-body",
-          initial: "primary",
-          group: "spellbooks",
-        },
-      ],
-    };
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-v2", "actor"],
+    window: {
+      icon: "fa-solid fa-person",
+      resizable: true,
+    },
+    position: {
+      //
+    },
+    scrollY: [
+      ".combat-attacks",
+      ".item-groups-list",
+      ".skills-list",
+      ".traits",
+      ".actor-notes",
+      ".editor-content[data-edit='system.details.biography.value']",
+    ],
+    dragDrop: [
+      { dragSelector: "li.skill[data-skill]" },
+      { dragSelector: ".saving-throw[data-save]" },
+      { dragSelector: ".attribute[data-attribute]" },
+      { dragSelector: ".attribute.attack[data-attribute]" },
+      { dragSelector: "li.generic-defenses[data-drag]" },
+      { dragSelector: ".ability-scores .ability[data-ability]" },
+      { dragSelector: ".spellcasting-concentration[data-drag]" },
+      { dragSelector: ".spellcasting-cl" },
+    ],
+    form: {
+      submitOnChange: true,
+    },
+    actions: {
+      // Sheet
+      toggleFilter: this._onToggleFilter,
+      toggleItemSummary: { handler: this._onItemSummary, buttons: [0, 2] },
+
+      // Actor
+      rollSave: this._onRollSavingThrow,
+      rollInit: this._onRollInitiative,
+      rollAbility: this._onRollAbilityTest,
+      rollBAB: this._onRollBAB,
+      useGenericAttack: this._onUseGenericAttack,
+
+      selectAlignment: this._onSelectAlignment,
+
+      defensesCard: this._onDefensesCard,
+
+      // Classes
+      levelUp: this._onLevelUp,
+
+      // Items
+      useItem: this._onUseItem,
+      useQuickItem: { handler: this._onQuickUseItem, buttons: [0, 2] },
+      editItem: this._onEditItem,
+      editItemContext: { handler: this._onEditItem, buttons: [2] },
+      createItem: this._onCreateItem,
+      deleteItem: this._onDeleteItem,
+      giveItem: this._onGiveItem,
+      splitItem: this._onSplitItemStack,
+      dupeItem: this._onDuplicateItem,
+
+      adjustQuantity: this._onAdjustItemQuantity,
+
+      equipItem: this._onEquipItem,
+      carryItem: this._onCarryItem,
+
+      displayItemCard: this._onItemCard,
+
+      toggleIdentified: this._onToggleIdentified,
+
+      // Currency
+      convertCurrency: this._onConvertCurrency,
+
+      // Skills
+      rollSkill: this._onRollSkill,
+
+      createSkill: this._onCreateSkill,
+      createSubSkill: this._onCreateSubSkill,
+      editSkill: this._onEditSkill,
+      deleteSkill: this._onDeleteSkill,
+
+      toggleLock: this._onToggleSkillLock,
+
+      // Conditions
+      toggleCondition: { handler: this._onToggleCondition, buttons: [0, 2] },
+      editCondition: this._onEditCondition,
+
+      // Magic
+      rollCasterLevel: this._onRollCasterLevel,
+      rollConcentration: this._onRollConcentration,
+      togglePrepared: this._onTogglePrepared,
+      spellConfig: this._onToggleSpellConfig,
+
+      // Traits
+      editSenses: this._onSensesSelector,
+      editTraits: this._onTraitSelector,
+      editResistances: this._onResistanceSelector,
+
+      // Tools
+      rest: this._onRest,
+      pointBuy: this._onPointBuyCalculator,
+      manageSpellbooks: this._onManageSpellbooks,
+      journal: this._onOpenJournal,
+      browse: this._onCompendiumBrowser,
+    },
+  };
+
+  /**
+   * @override
+   * @hidden
+   */
+  get title() {
+    return this.document.name;
   }
 
   /**
-   * Temporary action mapping until AppV2 conversion.
-   *
-   * @internal
    * @hidden
-   * @experimental
+   * @override
    */
-  static ACTIONS = {
-    __proto__: null, // Evict JS prototype inheritance
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-    // Sheet
-    toggleFilter: this._onToggleFilter,
-    toggleItemSummary: this._onItemSummary,
+    options.uniqueId = `${this.constructor.name}-${options.document.uuid.replaceAll(".", "-")}`;
 
-    // Actor
-    rollSave: this._onRollSavingThrow,
-    rollInit: this._onRollInitiative,
-    rollAbility: this._onRollAbilityTest,
-    rollBAB: this._onRollBAB,
-    useGenericAttack: this._onUseGenericAttack,
+    return options;
+  }
 
-    selectAlignment: this._onSelectAlignment,
-
-    defensesCard: this._onDefensesCard,
-
-    // Classes
-    levelUp: this._onLevelUp,
-
-    // Items
-    useItem: this._onUseItem,
-    editItem: this._onEditItem,
-    createItem: this._onCreateItem,
-    deleteItem: this._onDeleteItem,
-    giveItem: this._onGiveItem,
-    splitItem: this._onSplitItemStack,
-    dupeItem: this._onDuplicateItem,
-
-    adjustQuantity: this._onAdjustItemQuantity,
-
-    equipItem: this._onEquipItem,
-    carryItem: this._onCarryItem,
-
-    displayItemCard: this._onItemCard,
-
-    toggleIdentified: this._onToggleIdentified,
-
-    // Currency
-    convertCurrency: this._onConvertCurrency,
-
-    // Skills
-    rollSkill: this._onRollSkill,
-
-    createSkill: this._onCreateSkill,
-    createSubSkill: this._onCreateSubSkill,
-    editSkill: this._onEditSkill,
-    deleteSkill: this._onDeleteSkill,
-
-    toggleLock: this._onToggleSkillLock,
-
-    // Conditions
-    toggleCondition: this._onToggleCondition,
-    editCondition: this._onEditCondition,
-
-    // Magic
-    rollCasterLevel: this._onRollCasterLevel,
-    rollConcentration: this._onRollConcentration,
-    togglePrepared: this._onTogglePrepared,
-    spellConfig: this._onToggleSpellConfig,
-
-    // Traits
-    editSenses: this._onSensesSelector,
-    editTraits: this._onTraitSelector,
-    editResistances: this._onResistanceSelector,
-
-    // Tools
-    rest: this._onRest,
-    pointBuy: this._onPointBuyCalculator,
-    manageSpellbooks: this._onManageSpellbooks,
-    journal: this._onOpenJournal,
-    browse: this._onCompendiumBrowser,
+  static PARTS = {
+    form: {
+      root: true,
+      template: null, // Defined in _configureRenderParts() instead
+      scrollable: [
+        // Classes
+        ".tab.summary .classes-body .item-groups-list",
+        // Traits
+        ".tab.attributes .traits",
+        // Combat
+        ".tab.combat .attacks-body .item-groups-list",
+        // Inventory
+        ".tab.inventory .inventory-body .item-groups-list",
+        // Features
+        ".tab.features .feats-body .item-groups-list",
+        // Skill lists
+        ".tab.skillset .skills-list.adventure",
+        ".tab.skillset .skills-list.background",
+        // Spells
+        // must be handled dynamically in _configureRenderParts()
+        // Buffs
+        ".tab.buffs .buffs-body .item-groups-list",
+        // Biography
+        ".tab.biography .editor-content",
+        ".tab.biography prose-mirror",
+        // Notes
+        ".tab.notes .editor-content",
+        ".tab.notes prose-mirror",
+        // Settings
+        ".tab.settings",
+      ],
+    },
   };
+
+  /**
+   * @override
+   * @hidden
+   */
+  _getTabsConfig(group) {
+    let config = super._getTabsConfig(group);
+
+    // Prevent mutation of the static and infecting other sheets
+    if (config === this.constructor.TABS[group]) {
+      config = { ...config, tabs: [...config.tabs] };
+    }
+
+    return config;
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
+      parts.form.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
+    }
+
+    return parts;
+  }
 
   get currentPrimaryTab() {
     return this._tabs.find((t) => t.group === "primary")?.active || null;
@@ -267,32 +263,77 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     return this._tabs.find((t) => t.group === "spellbooks")?.active || "primary";
   }
 
-  /* -------------------------------------------- */
-
+  #INTERACT_COOLDOWN = 100; // ms
+  #LAST_INTERACTION = -Infinity;
   /**
-   * @hidden
-   * @override
+   * Test if interaction should be blocked to eliminate doubleclicks or similar.
+   *
+   * @internal
+   * @param {PointerEvent} event
+   * @returns {boolean} - True if should lock, false otherwise.
    */
-  async close(options) {
-    for (const sf of Object.values(this.#searchFilters)) sf.unbind();
-    this.#searchFilters = {};
-
-    this.#controller?.abort();
-
-    return super.close(options);
+  _interactionBlock(event) {
+    if (event?.detail === 2) return true;
+    const now = Date.now();
+    if (this.#LAST_INTERACTION + this.#INTERACT_COOLDOWN > now) return true;
+    this.#LAST_INTERACTION = now;
+    return false;
   }
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
+  _tearDown(options) {
+    super._tearDown(options);
+
+    for (const sf of Object.values(this.#searchFilters)) sf.unbind();
+    this.#searchFilters = {};
+
+    this.#controller?.abort();
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _syncPartState(partId, htmlElement, priorElement, state) {
+    await super._syncPartState(partId, htmlElement, priorElement, state);
+
+    const html = htmlElement;
+
+    // Re-open item summaries
+    for (const expandedId of this._expandedItems) {
+      const [tab, listId, itemId] = expandedId.split(".");
+      // Only display summaries of items that are still present
+      let elem;
+      if (this.actor.items.has(itemId)) {
+        let parent = html.querySelector(`.tab[data-tab='${tab}']`);
+        if (listId) parent = parent.querySelector(`.item-list[data-list='${listId}']`);
+        elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
+      }
+
+      if (elem) this._toggleItemSummary(null, elem, { animation: false });
+      // Delete IDs belonging to items no longer found in the actor
+      else this._expandedItems.delete(expandedId);
+    }
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
     const isOwner = this.actor.isOwner;
 
     const isMetricDist = pf1.settings.distance.metric;
 
     const context = {
+      ...(await super._prepareContext(options)),
       actor: this.actor,
+      system: this.actor.system,
+      source: this.actor._source.system,
+      schema: this.actor.system.schema,
       document: this.actor,
       effects: this.actor.effects,
       options: this.options,
@@ -305,10 +346,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       hasHD: true,
       config: pf1.config,
       isGM: game.user.isGM,
-      race: this.actor.race?.toObject(),
-      usesAnySpellbook: Object.values(this.actor.system.spells).some((book) => book.inUse),
       sourceData: {},
-      skillsLocked: this._skillsLocked,
       units: {
         weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
         distance: {
@@ -321,15 +359,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       settings: {
         metric: pf1.settings.distance.metric,
       },
+      tabs: {},
     };
 
-    if (context.usesAnySpellbook) {
-      context.choices.casterProgression = Object.fromEntries(
-        Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label])
-      );
-      context.choices.casterPreparation = Object.fromEntries(
-        Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label])
-      );
+    for (const groupId of Object.keys(this.constructor.TABS)) {
+      context.tabs[groupId] = this._prepareTabs(groupId);
     }
 
     for (const items of Object.values(context.itemTypes)) {
@@ -338,24 +372,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     const rollData = this.actor.getRollData();
     context.rollData = rollData;
-    context.system = this.actor.system;
-    context.source = this.actor._source.system;
-
-    context.inCharacterGeneration = this.inCharacterGeneration;
-
-    context.hasProficiencies = context.isCharacter || pf1.settings.npcProficiencies;
-
-    // BAB iteratives
-    if (!context.unchainedActions) {
-      const bab = context.rollData.attributes?.bab?.total;
-      if (bab > 0) {
-        const numAttacks = 1 + RollPF.safeRollSync(pf1.config.iterativeExtraAttacks, { bab }).total || 0;
-        const iters = Array.fromRange(numAttacks).map(
-          (attackCount) => bab + RollPF.safeRollSync(pf1.config.iterativeAttackModifier, { attackCount }).total
-        );
-        context.iteratives = `+${iters.join(" / +")}`;
-      }
-    }
 
     // Currency
     context.currency = pf1.utils.currency.types();
@@ -365,25 +381,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       context.hasCurrency ||= cdata.value > 0;
       context.hasAltCurrency ||= cdata.alt > 0;
     }
-
-    // Enrich descriptions
-    const enrichHTMLOptions = {
-      secrets: isOwner,
-      rollData: context.rollData,
-      relativeTo: this.actor,
-      evaluate: false,
-    };
-    const bio = context.system.details?.biography?.value;
-    const pBio = bio ? CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions) : Promise.resolve();
-    pBio.then((html) => {
-      context.biographyHTML = html;
-    });
-    const notes = context.system.details?.notes?.value;
-    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => {
-      context.notesHTML = html;
-    });
-    await Promise.all([pBio, pNotes]);
 
     // The Actor and its Items
     context.token = this.token;
@@ -397,30 +394,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     context.labels.currency = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
-    // Generic melee and ranged attack bonuses, only present for sheet.
-    {
-      const attributes = context.system.attributes,
-        /** @type {Record<string, AbilityScoreData>} */
-        abilities = context.system.abilities,
-        sizeModifier = Object.values(pf1.config.sizeMods)[context.system.traits.size.value],
-        baseBonus = attributes.attack.shared + attributes.attack.general + sizeModifier,
-        meleeAbility = abilities[attributes.attack.meleeAbility]?.mod ?? 0,
-        rangedAbility = abilities[attributes.attack.rangedAbility]?.mod ?? 0;
-
-      context.genericAttacks = {
-        melee: {
-          ability: attributes.attack.meleeAbility,
-          abilityMod: meleeAbility,
-          modifier: baseBonus + attributes.attack.melee + meleeAbility,
-        },
-        ranged: {
-          ability: attributes.attack.rangedAbility,
-          abilityMod: rangedAbility,
-          modifier: baseBonus + attributes.attack.ranged + rangedAbility,
-        },
-      };
-    }
-
     // Add inventory value
     {
       const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
@@ -433,105 +406,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       });
     }
 
-    // Ability Scores
-    context.abilities = foundry.utils.deepClone(context.system.abilities);
-    for (const [a, abl] of Object.entries(context.abilities)) {
-      abl.label = pf1.config.abilities[a];
-      abl.enabled = !this.actor.changeFlags.has(`noAblScore.${a}`);
-      abl.totalLabel = abl.enabled ? abl.total : "—";
-    }
-
-    // Armor Class
-    context.ac = foundry.utils.deepClone(context.system.attributes.ac);
-    for (const [key, ac] of Object.entries(context.ac)) {
-      ac.label = pf1.config.ac[key];
-    }
-
-    // Saving Throws
-    context.saves = foundry.utils.deepClone(context.system.attributes.savingThrows);
-    for (const [a, savingThrow] of Object.entries(context.saves)) {
-      savingThrow.label = pf1.config.savingThrows[a]?.label;
-    }
-
-    // Update skill labels
-    context.skills = foundry.utils.deepClone(context.system.skills);
-    for (const [skillId, skill] of Object.entries(context.skills)) {
-      const sklConfig = pf1.config.skills[skillId];
-
-      skill.key = skillId;
-      skill.path = skillId;
-      skill.skillId = skillId;
-      skill.label = sklConfig?.label || skill.name || skillId;
-      skill.arbitrary = sklConfig?.subskills ?? false;
-      skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
-      skill.untrained = skill.rt === true && !(skill.rank > 0);
-
-      if (skill.subSkills != null) {
-        for (const [subSkillId, subSkill] of Object.entries(skill.subSkills)) {
-          subSkill.key = `${skillId}.${subSkillId}`;
-          subSkill.path = `${skillId}.subSkills.${subSkillId}`;
-          subSkill.skillId = skillId;
-          subSkill.subSkillId = subSkillId;
-          subSkill.label ||= subSkill.name;
-          subSkill.compendiumEntry = subSkill.journal || null;
-          subSkill.untrained = subSkill.rt === true && !(subSkill.rank > 0);
-          subSkill.custom = true; // All subskills are custom
-        }
-      }
-    }
-
-    // Feat count
-    {
-      const feats = this.actor.getFeatCount();
-      // Additional values
-      feats.bonus = feats.formula + feats.changes;
-      feats.issues = 0;
-      if (feats.missing > 0 || feats.excess) feats.issues += 1;
-      if (feats.disabled > 0) feats.issues += 1;
-      context.featCount = feats;
-    }
-
-    // Update traits
-    context.labels.senses = this._prepareSenseLabels();
-    context.labels.anySenses = !foundry.utils.isEmpty(context.labels.senses);
-    context.traits = {
-      dr: pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr"),
-      eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
-    };
-
-    const traitKeys = [
-      "di",
-      "dv",
-      "ci",
-      "armorProf",
-      "languages",
-      "weaponGroups",
-      "weaponProf",
-      "creatureTypes",
-      "creatureSubtypes",
-    ];
-
-    for (const key of traitKeys) {
-      /** @type {pf1.documents.components.Trait} */
-      const trait = context.system.traits[key];
-      if (!trait || trait.empty) {
-        context.traits[key] = { cssClass: "inactive" };
-        continue;
-      }
-
-      context.traits[key] = trait.clone({ sheet: true });
-    }
-
     // Prepare owned items
     this._prepareItems(context);
 
     // Compute encumbrance
     context.encumbrance = this._prepareEncumbrance();
-
-    // Prepare skillsets
-    this._prepareSkillsets(context);
-
-    this._prepareSkills(context);
 
     // Fetch the game settings relevant to sheet rendering.
     /** @type {pf1.applications.settings.HealthConfigModel} */
@@ -542,88 +421,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Determine hidden elements
     this._prepareHiddenElements();
     context.hiddenElems = this._hiddenElems;
-
-    // Create a table of magic items, only for GM
-    if (game.user.isGM) {
-      context.magicItems = {
-        identified: [],
-        unidentified: [],
-      };
-
-      const magicItems = this.actor.items.filter((o) => {
-        if (!o.isPhysical) return false;
-        if (!o.system.carried) return false;
-        if (o.system.quantity === 0) return false;
-
-        const school = o.system.aura?.school;
-        const cl = o.system.cl;
-        return school?.length > 0 && cl > 0;
-      });
-
-      for (const item of magicItems) {
-        const itemData = {
-          name: item.name,
-          unidentifiedName: item.system.unidentified?.name,
-          img: item.img,
-          id: item.id,
-          cl: item.system.cl,
-          aura: {
-            strength: pf1.config.auraStrengths[item.auraStrength],
-            school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
-          },
-          identifyDC: 15 + item.system.cl,
-          identified: item.system.identified === true,
-          quantity: item.system.quantity || 0,
-        };
-
-        if (itemData.identified) context.magicItems.identified.push(itemData);
-        else context.magicItems.unidentified.push(itemData);
-      }
-    }
-
-    // Prepare (interactive) labels
-    if (this.actor.itemTypes.class.length === 0) {
-      const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
-      context.labels.firstClass = game.i18n.format("PF1.Info_FirstClass", {
-        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.BrowseClasses"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
-          "PF1.Info_FirstClass_Compendium"
-        )}</a>`,
-        create: `<i class="fa-solid fa-plus"></i>`,
-      });
-    }
-
-    // Get conditions that are inherited from items
-    const inheritedEffects = this.actor.appliedEffects.filter(
-      (ae) => ae.parent instanceof Item && ae.statuses.size > 0
-    );
-    const condImmunities = this.actor.getConditionImmunities();
-
-    const racial = {};
-    if (this.actor.statuses.has("incorporeal")) {
-      if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
-        racial.incorporeal = game.i18n.localize("PF1.Race");
-    }
-
-    const collator = pf1.utils.i18n.sortCollator;
-
-    context.conditions = pf1.registry.conditions
-      .filter((cond) => cond.showInBuffsTab)
-      .map((cond) => ({
-        id: cond.id,
-        img: cond.texture,
-        immune: condImmunities.has(cond.id),
-        active: this.actor.statuses.has(cond.id),
-        items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
-        get inherited() {
-          return this.items.size > 0;
-        },
-        racial: racial[cond.id],
-        label: cond.name,
-        compendium: cond.journal,
-      }))
-      .sort((a, b) => collator.compare(a.label, b.label));
-
-    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     // Return data to the sheet
     return context;
@@ -1136,14 +933,22 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /* -------------------------------------------- */
 
   /**
-   * Activate event listeners using the prepared sheet HTML
-   *
-   * @override
    * @hidden
-   * @param {JQuery<HTMLElement>} jq The prepared HTML object ready to be rendered into the DOM
+   * @override
    */
-  activateListeners(jq) {
-    super.activateListeners(jq);
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+
+    const html = this.element.querySelector(".window-content");
+    html.dataset.tooltipClass = "pf1";
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _onRender(options, context) {
+    super._onRender(options, context);
 
     this.#resetPending();
 
@@ -1151,14 +956,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     this.#controller = new AbortController();
 
     const editable = this.isEditable;
-
     const system = this.actor.system;
 
-    const html = jq[0];
+    const html = this.element.querySelector(".window-content");
 
     // Generic listeners
     html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });
-    html.addEventListener("contextmenu", this.#onContext.bind(this), { signal: this.#controller.signal });
     html.addEventListener("change", this.#onChange.bind(this), { signal: this.#controller.signal });
     html.addEventListener("wheel", this.#onWheel.bind(this), { signal: this.#controller.signal, passive: true });
 
@@ -1217,34 +1020,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   #onClick(event) {
     const target = event.target.closest("[data-action]");
-
-    // Action element
-    if (target) {
-      this._onClickAction(event, target);
-    }
-    // Otherwise check if the click happened in the app
-    else {
-      this._onClick(event, event.target);
-    }
-  }
-
-  /**
-   * Handle action button clicks
-   *
-   * @hidden
-   * @param {PointerEvent} event - Triggering event
-   * @param {HTMLElement} target - Action element
-   * @returns {boolean} - true if handler was found, false otherwise.
-   * @throws {Error}
-   */
-  _onClickAction(event, target) {
-    const fn = this.#ACTIONS[target.dataset.action];
-    if (!fn) {
-      throw new Error(`Action not found: ${target.dataset.action}`);
-    }
-
-    fn.call(this, event, target);
-    return true;
+    if (!target) this._onClick(event, event.target);
   }
 
   /**
@@ -1265,62 +1041,18 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           target.select();
           return true;
         }
-        return false;
+        break;
       // <span> handler
       case "SPAN":
         // Originally matched span.text-box.value, simplified here
+        // TODO: Reduce the cases where these are recognized
         if ((target.dataset.for || target.hasAttribute("name")) && target.classList.contains("text-box")) {
-          // TODO: Remove callback use?
-          this._onSpanTextInput(event, target, this._commitSpanTextInputValue.bind(this));
+          this._onSpanTextInput(event, target);
           return true;
         }
+        break;
     }
 
-    return false;
-  }
-
-  /**
-   * Context handler
-   *
-   * @param {PointerEvent} event
-   */
-  #onContext(event) {
-    const target = event.target.closest("[data-context-action]");
-
-    if (this.element[0].contains(target)) {
-      if (target.classList.contains("disabled")) return;
-      this._onContextAction(event, target);
-    } else {
-      this._onContext(event, event.target);
-    }
-  }
-
-  /**
-   * Handle right-click actions
-   *
-   * @protected
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {boolean} - True if click was handled, false otherwise.
-   */
-  _onContextAction(event, target) {
-    const fn = this.#ACTIONS[target.dataset.contextAction];
-    if (!fn) return false;
-
-    fn.call(this, event, target);
-
-    return true;
-  }
-
-  /**
-   * Non-action context clicks
-   *
-   * @protected
-   * @param {PointerEvent} event - Triggering event
-   * @param {HTMLElement} target - Click target
-   * @returns {boolean} - True if this click was handled, false otherwise
-   */
-  _onContext(event, target) {
     return false;
   }
 
@@ -2810,10 +2542,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @protected
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target
-   * @param {Function} callback - Submission handler
-   * @returns {*}
+   * @returns {void}
    */
-  _onSpanTextInput(event, target, callback) {
+  _onSpanTextInput(event, target) {
     if (!this.isEditable) return false;
 
     const isNumber = target.dataset.dtype === "Number" || target.type === "number";
@@ -2894,6 +2625,15 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const allowRelative = target.classList.contains("allow-relative"),
       clearValue = isNumber ? parseFloat(target.dataset.clearValue || "0") : "";
 
+    // Prefix relative negative value with equals to prevent automatic value drift,
+    // ... and to allow relative input of same negative value
+    if (isNumber) {
+      const initialValue = parseFloat(initial);
+      if (allowRelative && initialValue < 0) {
+        newEl.value = `=${initial}`;
+      }
+    }
+
     // Replace span with input element
     target.replaceWith(newEl);
 
@@ -2909,7 +2649,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       newEl.remove();
     }
 
-    function submitValue(event) {
+    const submitValue = (event) => {
       let newValue;
       if (newEl.value.length === 0) {
         if (allowNull) newValue = null;
@@ -2918,7 +2658,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
           newValue = 0;
         }
       } else if (allowRelative) {
+        console.log(prevValue);
         newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
+        console.log(newValue);
         newEl.value = newValue;
       } else {
         newValue = parseFloat(newEl.value || "0");
@@ -2927,18 +2669,16 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       // Reset if nothing changed
       if (newEl.value === initial) {
         resetSpanInput();
-      }
-      // Pass it to callback
-      else {
+      } else {
         newEl.disabled = true;
         try {
-          callback(event, newEl, newValue);
+          this._onCommitSpanTextInput(event, newEl, newValue);
         } catch (err) {
           console.error("Error handling user input\n", err, "\n", target);
           resetSpanInput();
         }
       }
-    }
+    };
 
     function changeHandler(event) {
       event.preventDefault();
@@ -2970,7 +2710,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @returns {Promise<void>}
    * @throws {Error}
    */
-  _commitSpanTextInputValue(event, target, newValue) {
+  _onCommitSpanTextInput(event, target, newValue) {
     const isInput = target instanceof HTMLInputElement;
 
     let value,
@@ -3196,6 +2936,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static async _onToggleSpellConfig(event, target) {
     event.preventDefault();
 
+    if (this._interactionBlock(event)) return;
+
     /** @type {HTMLElement} */
     const configEl = target.closest(".tab").querySelector(`.${target.dataset.for}`);
 
@@ -3222,6 +2964,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   static _onToggleCondition(event, target) {
     event.preventDefault();
+
+    if (event.button === 2) return this.constructor._onEditCondition.call(this, event, target);
 
     const conditionId = target.dataset.conditionId;
 
@@ -3296,6 +3040,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       min: 0,
       step: 1,
       dialog: {
+        window: {
+          icon: "fa-solid fa-stopwatch",
+        },
         position: {
           top: bottom + 20,
           left: left - 20,
@@ -3320,6 +3067,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   static _onToggleSkillLock(event, target) {
     event.preventDefault();
+
+    if (this._interactionBlock(event)) return;
 
     this._skillsLocked = !this._skillsLocked;
 
@@ -3456,6 +3205,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onLevelUp(event, target) {
     event.preventDefault();
 
+    if (this._interactionBlock()) return;
+
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
 
     const item = this.actor.items.get(itemId);
@@ -3476,40 +3227,56 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   static _onItemSummary(event, target) {
     event.preventDefault();
 
+    // Right-click edits the item instead
+    if (event.button === 2) {
+      return this.constructor._onEditItem.call(this, event, target);
+    }
+
+    if (this._interactionBlock(event)) return;
+
     const li = target.closest(".item[data-item-id]");
-    this._toggleItemSummary(li);
+    this._toggleItemSummary(event, li);
   }
 
   /**
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
    * @protected
+   * @param event
    * @param {HTMLElement} elem - The element to open. Likely will have the `item` class in CSS.
+   * @param root0
+   * @param root0.animation
+   * @param root0.rollData
    * @param {boolean} [animation=true] - Whether to animate expansion and collapse or not.
    */
-  async _toggleItemSummary(elem, { animation = true, rollData } = {}) {
+  async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
     const item = this.actor.items.get(itemId);
 
     const listEl = elem.closest(".item-list[data-list]");
     const list = listEl?.dataset.list;
-    const tab = listEl?.closest(".tab[data-tab]").dataset.tab;
-    const expandedId = `${tab}.${list}.${itemId}`;
+    const tabEl = listEl?.closest(".tab[data-tab]");
+    const { tab, group } = tabEl.dataset;
+    const expandedId = `${group}.${tab}.${list}.${itemId}`;
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    const collapse = elem.classList.contains("expanded");
+    const collapse = this._expandedItems.has(expandedId);
+    elem.classList.toggle("expanded", !collapse);
 
     // Close summary
     if (collapse) {
-      const summary = elem.querySelector(".item-summary");
       this._expandedItems.delete(expandedId);
+
+      const summary = elem.querySelector(".item-summary");
 
       pf1.utils.dom.slideUp(summary, { remove: true, animate: animation });
     }
     // Open summary
     else {
+      this._expandedItems.add(expandedId);
+
       const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
 
       // Clear empty prop lists
@@ -3530,11 +3297,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
       const summary = div.firstElementChild;
       await pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem }).finished;
-
-      this._expandedItems.add(expandedId);
     }
-
-    elem.classList.toggle("expanded", !collapse);
   }
 
   /* -------------------------------------------- */
@@ -3800,6 +3563,23 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const item = this.actor.items.get(itemId);
 
     item.use({ ev: event, token: this.token });
+  }
+
+  /**
+   * Activate Quick Use Item
+   *
+   * @this {ActorSheetPF}
+   * @private
+   * @param {PointerEvent} event - Click event
+   * @param {HTMLElement} target - Clicked element
+   */
+  static _onQuickUseItem(event, target) {
+    switch (event.button) {
+      case 0:
+        return this.constructor._onUseItem.call(this, event, target);
+      case 2:
+        return this.constructor._onEditItem.call(this, event, target);
+    }
   }
 
   /**
@@ -4110,6 +3890,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    */
   static _onEditItem(event, target) {
     event.preventDefault();
+
+    if (this._interactionBlock(event)) return;
 
     const itemId = target.closest("[data-item-id]").dataset.itemId;
 
@@ -4439,62 +4221,13 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // Partition items by category
     /** @type {pf1.documents.item.ItemPhysicalPF[]} */
     const items = [],
-      /** @type {pf1.documents.item.ItemSpellPF[]} */
-      spells = [],
       /** @type {ItemPF[]} */
       other = [];
     for (const item of context.items) {
-      if (item.type === "spell") spells.push(item);
-      else if (item.isPhysical) items.push(item);
+      if (item.type === "spell") {
+        /** NOP */
+      } else if (item.isPhysical) items.push(item);
       else other.push(item);
-    }
-
-    // Organize Spellbook
-    let hasASF = false;
-    let hasSpellbooks = false;
-    const spellbookSections = {};
-    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
-    const spellbooks = context.system.spells;
-    for (const bookId of spellbooksIds) {
-      const spellbook = spellbooks[bookId];
-
-      // Required for spellbook selection in settings
-      spellbookSections[bookId] = { ...spellbook, label: spellbook.label };
-
-      // The rest are unnecessary processing if spellbook is not enabled
-      if (!spellbook.inUse) continue;
-
-      hasSpellbooks = true;
-      const book = spellbookSections[bookId];
-      const spellbookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
-      // Level sections
-      book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
-      book.rollData = context.rollData.spells[bookId];
-      book.classId = spellbook.class;
-      book.class = context.rollData.classes[spellbook.class];
-      if (spellbook.arcaneSpellFailure) hasASF = true;
-    }
-
-    if (hasASF) {
-      // TODO: Make ASF proper change target
-
-      const asf = this.actor.itemTypes.equipment
-        .filter((item) => item.isActive)
-        .reduce((total, item) => total + (item.system.spellFailure || 0), 0);
-
-      context.asf = {
-        total: asf,
-      };
-    }
-
-    // Class selection list, only used by spellbooks
-    if (hasSpellbooks) {
-      const collator = pf1.utils.i18n.sortCollator;
-      const allClasses = this.actor.itemTypes.class
-        .map((cls) => [cls.system.tag, cls.name])
-        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
-      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
-      context.classList = Object.fromEntries(allClasses);
     }
 
     // Implant capacity
@@ -4571,6 +4304,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     let attackSections = Object.values(pf1.config.sheetSections.combat)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
+    context.attacks = attackSections;
 
     // TODO: Support weapons in combat tab
     for (const i of other) {
@@ -4586,8 +4320,6 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     // TODO: Refactor this to be controlled by the sections config
     const cweapons = attackSections.find((c) => c.id === "weapon");
     if (cweapons) cweapons.items = items.filter((i) => i.type === "weapon" && i.document.system.showInCombat);
-    const cspells = attackSections.find((c) => c.id === "spell");
-    if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
     const feats = other.filter((i) => i.type === "feat" && i.document.system.showInCombat);
     const cfeat = attackSections.find((c) => c.id === "feat");
     if (cfeat) cfeat.items = feats.filter((i) => i.subType === "feat");
@@ -4602,6 +4334,8 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const cconsumables = attackSections.find((c) => c.id === "consumable");
     if (cconsumables)
       cconsumables.items = items.filter((i) => i.type === "consumable" && i.document.system.showInCombat);
+
+    this._prepareSpellbooks(context);
 
     // Hide empty sections if they're marked to be hidden
     attackSections = attackSections.filter((i) => !(i.hideEmpty && !(i.items?.length > 0)));
@@ -4626,10 +4360,12 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       { key: "attacks", sections: attackSections },
     ];
 
-    for (const [bookId, sb] of Object.entries(spellbookSections)) {
-      if (!sb.inUse) continue;
-      if (!sb.sections) console.warn(bookId, sb);
-      categories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
+    if (context.spellbookData) {
+      for (const [bookId, sb] of Object.entries(context.spellbookData)) {
+        if (!sb.inUse) continue;
+        if (!sb.sections) console.warn(bookId, sb);
+        categories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
+      }
     }
 
     // Apply section filters
@@ -4646,12 +4382,71 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
 
     // Assign and return
     context.inventory = inventory;
-    context.spellbookData = spellbookSections;
     context.features = featureSections;
     context.buffs = buffSections;
-    context.attacks = attackSections;
     context.classes = classSections;
     context.quickActions = this.actor.getQuickActions();
+  }
+
+  _prepareSpellbooks(context) {
+    /** @type {pf1.documents.item.ItemSpellPF[]} */
+    const spells = [];
+
+    const cspells = context.attacks.find((c) => c.id === "spell");
+    if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
+
+    // Organize Spellbook
+    let hasASF = false;
+    let hasSpellbooks = false;
+    const spellbookSections = {};
+    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
+    const spellbooks = context.system.spells;
+
+    for (const bookId of spellbooksIds) {
+      const spellbook = spellbooks[bookId];
+
+      const tabConfig = context.tabs.spellbooks[bookId];
+
+      // Required for spellbook selection in settings
+      spellbookSections[bookId] = { ...spellbook, label: spellbook.label, tab: tabConfig };
+
+      // The rest are unnecessary processing if spellbook is not enabled
+      if (!spellbook.inUse) continue;
+
+      hasSpellbooks = true;
+      const book = spellbookSections[bookId];
+      const spellbookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
+      // Level sections
+      book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
+      book.rollData = context.rollData.spells[bookId];
+      book.classId = spellbook.class;
+      book.class = context.rollData.classes[spellbook.class];
+      if (spellbook.arcaneSpellFailure) hasASF = true;
+    }
+
+    if (hasASF) {
+      // TODO: Make ASF proper change target
+
+      const asf = this.actor.itemTypes.equipment
+        .filter((item) => item.isActive)
+        .reduce((total, item) => total + (item.system.spellFailure || 0), 0);
+
+      context.asf = {
+        total: asf,
+      };
+    }
+
+    // Class selection list, only used by spellbooks
+    if (hasSpellbooks) {
+      const collator = pf1.utils.i18n.sortCollator;
+      const allClasses = this.actor.itemTypes.class
+        .map((cls) => [cls.system.tag, cls.name])
+        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
+      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
+      context.classList = Object.fromEntries(allClasses);
+    }
+
+    context.spellbookData = spellbookSections;
   }
 
   /**
@@ -4881,48 +4676,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
   /**
    * @override
    * @hidden
-   */
-  _render(force, options = {}) {
-    pf1.applications.utils.saveEditState(this, options);
-
-    return super._render(force, options);
-  }
-
-  /**
-   * @override
-   * @hidden
-   */
-  async _renderInner(...args) {
-    const jq = await super._renderInner(...args);
-
-    const html = jq[0];
-
-    // Re-open item summaries
-    for (const expandedId of this._expandedItems) {
-      const [tab, listId, itemId] = expandedId.split(".");
-      // Only display summaries of items that are still present
-      let elem;
-      if (this.actor.items.has(itemId)) {
-        let parent = html.querySelector(`.tab[data-tab='${tab}']`);
-        if (listId) parent = parent.querySelector(`.item-list[data-list='${listId}']`);
-        elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
-      }
-
-      if (elem) this._toggleItemSummary(elem, { instant: true });
-      // Delete IDs belonging to items no longer found in the actor
-      else this._expandedItems.delete(expandedId);
-    }
-
-    return jq;
-  }
-
-  /**
-   * @override
-   * @hidden
    * @param {DragEvent} event
    */
   _onDrop(event) {
     const data = CONFIG.ux.TextEditor.getDragEventData(event);
+
     if (data.type === pf1.const.dragTypes.currency) {
       return this._onDropCurrency(event, data);
     }
@@ -4951,13 +4709,11 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
    * @override
    * @hidden
    */
-  async _onDropItem(event, data) {
+  async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
 
-    const sourceItem = await Item.implementation.fromDropData(data);
-
-    const sourceActor = await fromUuid(data.actorUuid || "");
-    const sameActor = sourceItem.actor === this.actor && !data.containerId;
+    const sourceActor = sourceItem.actor;
+    const sameActor = sourceItem.actor === this.actor && !sourceItem.containerId;
 
     const itemData = game.items.fromCompendium(sourceItem, {
       clearFolder: true,
@@ -4966,7 +4722,10 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     });
 
     // Handle item sorting within the same actor
-    if (sameActor) return this._onSortItem(event, itemData);
+    if (sameActor) {
+      const result = this._onSortItem(event, sourceItem);
+      return result?.length ? sourceItem : null;
+    }
 
     // Make item unidentified if ALT is held
     // Alt is used for this as it also hides tokens when placed on scene
@@ -4982,9 +4741,9 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
     const rv = await this._onDropItemCreate(event, itemData, sourceItem);
 
     // Remove from container if item was successfully created
-    if (data.containerId && rv?.length && sourceActor === this.actor) {
-      const container = this.actor.allItems.find((o) => o.id === data.containerId);
-      if (container) container.deleteContainerContent(data.itemId);
+    if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
+      const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
+      if (container) container.deleteContainerContent(sourceItem.itemId);
     }
 
     return rv;
@@ -5184,7 +4943,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
         break;
       case "spell":
         // Focus also the subtab
-        this.activateTab(item.system.spellbook || "primary", { group: "spellbooks" });
+        this.changeTab(item.system.spellbook, "spellbooks");
         tabId = "spellbook";
         break;
       case "buff":
@@ -5202,7 +4961,7 @@ export class ActorSheetPF extends foundry.appv1.sheets.ActorSheet {
       tabId = "inventory";
     }
 
-    if (tabId) this.activateTab(tabId, { group: "primary" });
+    if (tabId) this.changeTab(tabId, "primary");
   }
 
   /**

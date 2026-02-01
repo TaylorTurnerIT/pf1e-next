@@ -257,46 +257,15 @@ Hooks.once("init", function pf1Init() {
   // Register helpers
   utils.handlebars.helpers.register();
 
-  const { Items, Actors } = foundry.documents.collections;
+  const { DocumentSheetConfig } = foundry.applications.apps;
 
   // Register sheet application classes
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFCharacter, {
-    label: "PF1.Sheet.PC",
-    types: ["character"],
-    makeDefault: true,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFNPC, {
-    label: "PF1.Sheet.NPC",
-    types: ["npc"],
-    makeDefault: true,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFNPCLite, {
-    label: "PF1.Sheet.NPCLite",
-    types: ["npc"],
-    makeDefault: false,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFNPCLoot, {
-    label: "PF1.Sheet.NPCLoot",
-    types: ["npc"],
-    makeDefault: false,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFHaunt, {
-    label: "PF1.Sheet.Haunt",
-    types: ["haunt"],
-    makeDefault: true,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFTrap, {
-    label: "PF1.Sheet.Trap",
-    types: ["trap"],
-    makeDefault: true,
-  });
-  Actors.registerSheet("pf1", applications.actor.ActorSheetPFVehicle, {
-    label: "PF1.Sheet.Vehicle",
-    types: ["vehicle"],
-    makeDefault: true,
-  });
+  for (const app of Object.values(applications.actor)) {
+    if (!app.SHEET_CONFIG) continue;
+    DocumentSheetConfig.registerSheet(Actor, "pf1", app, { ...app.SHEET_CONFIG });
+  }
 
-  Items.registerSheet("pf1", applications.item.ItemSheetPF, {
+  DocumentSheetConfig.registerSheet(Item, "pf1", applications.item.ItemSheetPF, {
     label: "PF1.Sheet.Item",
     types: [
       "class",
@@ -314,22 +283,17 @@ Hooks.once("init", function pf1Init() {
     ],
     makeDefault: true,
   });
-  Items.registerSheet("pf1", applications.item.ItemContainerSheetPF, {
+  DocumentSheetConfig.registerSheet(Item, "pf1", applications.item.ItemContainerSheetPF, {
     label: "PF1.Sheet.Container",
     types: ["container"],
     makeDefault: true,
   });
 
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(
-    JournalEntryPage,
-    "pf1",
-    applications.journal.JournalTextPageSheetPF1,
-    {
-      types: ["text"],
-      makeDefault: false,
-      label: "PF1.Sheet.TextPage",
-    }
-  );
+  DocumentSheetConfig.registerSheet(JournalEntryPage, "pf1", applications.journal.JournalTextPageSheetPF1, {
+    types: ["text"],
+    makeDefault: false,
+    label: "PF1.Sheet.TextPage",
+  });
 
   // Register detection modes
   for (const mode of Object.values(pf1.canvas.detectionModes)) {

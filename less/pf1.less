@@ -8,10 +8,17 @@
 @layer system {
   @import "foundry-overrides.less";
 
-  @import "fonts.less";
   @import "variables.less";
   @import "animations.less";
   @import "v13-compat.less";
+
+  @import "v2-variables.less";
+  @import "v2-variables-light.less";
+  @import "v2-variables-dark.less";
+  @import "v2-keyframes.less";
+  @import "v2-tooltips.less";
+  @import "v2-apps.less";
+  @import "v2-foundry-fixes.less";
 
   @import "elements/_index.less";
   @import "common/_index.less";
@@ -41,15 +48,9 @@
 
   @import "legacy/_index.less";
 
-  @import "v2-variables.less";
-  @import "v2-variables-light.less";
-  @import "v2-variables-dark.less";
-  @import "v2-keyframes.less";
-  @import "v2-tooltips.less";
-  @import "v2-apps.less";
-  @import "v2-foundry-fixes.less";
-
   @import "tours.less";
+
+  @import "foundry-sidebar.less";
 
   @import "vite-hacks.less";
 

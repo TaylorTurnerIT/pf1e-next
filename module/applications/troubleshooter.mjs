@@ -46,7 +46,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     return {
       isGM: game.user.isGM,
       unlockPacks: this.unlock,

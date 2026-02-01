@@ -1,83 +1,72 @@
-<form class="{{cssClass}}" data-tooltip-class="pf1" autocomplete="off">
+<section>
+  {{!-- Navigation --}}
+  <nav class="sheet-navigation tabs" data-group="primary">
+    {{#each @root.tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+    {{/each}}
+  </nav>
 
-    {{!-- NPC Sheet Navigation --}}
-    <nav class="sheet-navigation tabs" data-group="primary">
-      <a class="item" data-tab="summary">{{ localize "PF1.Summary" }}</a>
-      <a class="item" data-tab="attributes">{{ localize "PF1.Attributes" }}</a>
-      <a class="item" data-tab="combat">{{ localize "PF1.Combat" }}</a>
-      <a class="item" data-tab="inventory">{{ localize "PF1.Inventory" }}</a>
-      <a class="item" data-tab="feats">{{ localize "PF1.Features" }}</a>
-      <a class="item" data-tab="skills">{{ localize "PF1.Skills" }}</a>
-      <a class="item" data-tab="buffs">{{ localize "PF1.Buffs" }}</a>
-      {{#if usesAnySpellbook}}<a class="item" data-tab="spellbook">{{ localize "PF1.Spells" }}</a>{{/if}}
-      <a class="item" data-tab="biography">{{ localize "PF1.Biography" }}</a>
-      <a class="item" data-tab="notes">{{ localize "PF1.Notes" }}</a>
-      <a class="item" data-tab="settings">{{ localize "PF1.Settings" }}</a>
-    </nav>
+  <section class="primary-body">
+    {{!-- Details --}}
+    <div class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
+      {{> "systems/pf1/templates/actors/parts/actor-summary.hbs"}}
+    </div>
 
-    {{!-- NPC Sheet Body --}}
-    <section class="primary-body">
+    <div class="tab attributes {{@root.tabs.primary.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+      {{> "systems/pf1/templates/actors/parts/actor-attributes.hbs"}}
+    </div>
 
-      {{!-- Details --}}
-      <div class="tab summary flexcol" data-group="primary" data-tab="summary">
-        {{> "systems/pf1/templates/actors/parts/actor-summary.hbs"}}
+    {{!-- Combat Tab --}}
+    <div class="tab combat {{@root.tabs.primary.combat.cssClass}}" data-group="primary" data-tab="combat">
+      {{~> "systems/pf1/templates/actors/parts/actor-combat.hbs" sections=attacks}}
+    </div>
+
+    {{!-- Inventory Tab --}}
+    <div class="tab inventory {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+      {{> "systems/pf1/templates/actors/parts/actor-inventory.hbs" sections=inventory}}
+    </div>
+
+    {{!-- Features Tab --}}
+    <div class="tab features {{@root.tabs.primary.feats.cssClass}}" data-group="primary" data-tab="feats">
+      {{> "systems/pf1/templates/actors/parts/actor-features.hbs" sections=features}}
+    </div>
+
+    {{!-- Skills Tab --}}
+    <div class="tab skills {{#if @root.skillsLocked}}locked{{/if}} {{@root.tabs.primary.skills.cssClass}}" data-group="primary" data-tab="skills">
+      {{> "systems/pf1/templates/actors/parts/actor-skills-front.hbs"}}
+    </div>
+
+    {{!-- Buffs Tab --}}
+    <div class="tab buffs {{@root.tabs.primary.buffs.cssClass}}" data-group="primary" data-tab="buffs">
+      {{> "systems/pf1/templates/actors/parts/actor-buffs.hbs" sections=buffs}}
+    </div>
+
+    {{!-- Spellbook Tab --}}
+    {{#if usesAnySpellbook}}
+    <div class="tab spellbook {{@root.tabs.primary.spellbook.cssClass}}" data-group="primary" data-tab="spellbook">
+      {{~> "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs"}}
+    </div>
+    {{/if}}
+
+    {{!-- Biography Tab --}}
+    <div class="tab biography {{@root.tabs.primary.biography.cssClass}}" data-group="primary" data-tab="biography">
+      {{formInput @root.schema.fields.details.fields.biography.fields.value value=system.details.biography.value enriched=biographyHTML toggled=true}}
+    </div>
+
+    {{!-- Notes Tab --}}
+    <div class="tab notes {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
+      <div class="primary-content">
+        {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true}}
       </div>
 
-      <div class="tab attributes flexcol" data-group="primary" data-tab="attributes">
-        {{> "systems/pf1/templates/actors/parts/actor-attributes.hbs"}}
-      </div>
-
-      {{!-- Combat Tab --}}
-      <div class="tab combat flexcol" data-group="primary" data-tab="combat">
-        {{~> "systems/pf1/templates/actors/parts/actor-combat.hbs" sections=attacks}}
-      </div>
-
-      {{!-- Inventory Tab --}}
-      <div class="tab inventory flexcol" data-group="primary" data-tab="inventory">
-        {{> "systems/pf1/templates/actors/parts/actor-inventory.hbs" sections=inventory}}
-      </div>
-
-      {{!-- Features Tab --}}
-      <div class="tab features flexcol" data-group="primary" data-tab="feats">
-        {{> "systems/pf1/templates/actors/parts/actor-features.hbs" sections=features}}
-      </div>
-
-      {{!-- Skills Tab --}}
-      <div class="tab skills flexcol{{#if @root.skillsLocked}} locked{{/if}}" data-group="primary" data-tab="skills">
-        {{> "systems/pf1/templates/actors/parts/actor-skills-front.hbs"}}
-      </div>
-
-      {{!-- Buffs Tab --}}
-      <div class="tab buffs flexcol" data-group="primary" data-tab="buffs">
-        {{> "systems/pf1/templates/actors/parts/actor-buffs.hbs" sections=buffs}}
-      </div>
-
-      {{!-- Spellbook Tab --}}
-      {{#if usesAnySpellbook}}
-      <div class="tab spellbook flexcol" data-group="primary" data-tab="spellbook">
-        {{> "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs"}}
-      </div>
+      {{#if magicItems}}
+      {{> "systems/pf1/templates/internal/table_magic-items.hbs" items=magicItems}}
       {{/if}}
+    </div>
 
-      {{!-- Biography Tab --}}
-      <div class="tab biography flexcol" data-group="primary" data-tab="biography">
-        {{editor biographyHTML target="system.details.biography.value" toggle=_editorState.system.details.biography.value button=_editorState.system.details.biography.value engine="prosemirror" editable=@root.editable}}
-      </div>
-
-      {{!-- Notes Tab --}}
-      <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
-        <div class="primary-content">
-          {{editor notesHTML target="system.details.notes.value" toggle=_editorState.system.details.notes.value button=_editorState.system.details.notes.value engine="prosemirror" editable=@root.editable}}
-        </div>
-
-        {{#if magicItems}}
-        {{> "systems/pf1/templates/internal/table_magic-items.hbs" items=magicItems}}
-        {{/if}}
-      </div>
-
-      {{!-- Settings Tab --}}
-      <div class="tab settings flexcol" data-group="primary" data-tab="settings">
-        {{> "systems/pf1/templates/actors/parts/actor-settings.hbs"}}
-      </div>
-    </section>
-  </form>
+    {{!-- Settings Tab --}}
+    <div class="tab settings {{@root.tabs.primary.settings.cssClass}}" data-group="primary" data-tab="settings">
+      {{> "systems/pf1/templates/actors/parts/actor-settings.hbs"}}
+    </div>
+  </section>
+</section>

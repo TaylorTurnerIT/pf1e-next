@@ -1,11 +1,14 @@
 .pf1-v2 table {
   --table-header-border-color: var(--pf1-table-border);
 
+  margin: 0;
   border: 1px solid var(--pf1-table-border);
 
-  :is(th, td) {
-    // Reduce Foundry's excessive padding
-    padding: 0.2rem 0.3rem;
+  th {
+    padding: 0.3rem 3px;
+  }
+  td {
+    padding: 2px 3px; // Reduce Foundry's excessive padding
   }
 
   tr:not(:last-child) {
@@ -15,5 +18,43 @@
   td:not(:last-child),
   th:not(:last-child) {
     border-right: 1px solid var(--pf1-table-border);
+  }
+
+  thead {
+    .icon-pf {
+      background-color: white;
+    }
+
+    border-color: var(--color-border);
+  }
+
+  tbody {
+    th {
+      background: var(--pf1-bg-gray-4);
+      color: white;
+      text-shadow: 1px 1px black;
+    }
+  }
+
+  tr {
+    :is(td, th):not(.nocenter) {
+      text-align: center;
+    }
+  }
+
+  td:not(:last-child) {
+    border-right: 1px solid var(--color-border-dark-tertiary);
+  }
+  th:not(:last-child) {
+    border-right: 1px solid var(--color-border-dark-5);
+  }
+}
+
+body.theme-dark .pf1-v2,
+.pf1-v2.theme-dark {
+  table {
+    th {
+      background-color: rgba(127, 127, 127, 0.2);
+    }
   }
 }

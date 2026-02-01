@@ -101,7 +101,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const change = this.change,
       actor = this.actor,
       item = this.item;

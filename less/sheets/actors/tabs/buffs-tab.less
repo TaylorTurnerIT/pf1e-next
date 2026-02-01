@@ -1,0 +1,108 @@
+.pf1-v2.sheet.actor .tab.buffs {
+  overflow: hidden;
+
+  --pf1-svg-filter: invert(1);
+  --pf1-svg-selected-bg: black;
+
+  .buffs-body {
+    overflow: hidden;
+  }
+
+  .item-controls {
+    flex: 0 0 68px;
+  }
+
+  .conditions {
+    flex: 0;
+
+    display: flex;
+    flex-flow: row wrap;
+  }
+
+  .condition {
+    border: 1px transparent;
+    border-radius: 10px;
+
+    a.checkbox {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 4px;
+
+      align-items: center;
+      color: var(--color-text-dark-primary);
+
+      > img {
+        border: none;
+        &[src*=".png"] {
+          filter: invert(88%) sepia(11%) saturate(158%) hue-rotate(13deg) brightness(98%) contrast(93%);
+        }
+        &[src*=".svg"] {
+          filter: var(--pf1-svg-filter);
+        }
+      }
+
+      > .details {
+        display: flex;
+        flex-flow: row wrap;
+
+        > .sources {
+          text-shadow: none;
+          font-weight: normal;
+          font-size: var(--font-size-11);
+
+          &::before {
+            content: "(";
+          }
+          &::after {
+            content: ")";
+          }
+        }
+      }
+
+      .name {
+        flex: 1 100%;
+      }
+    }
+
+    &.immune {
+      a.checkbox {
+        > img {
+          opacity: 0.3;
+        }
+        .details {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    &.active {
+      font-weight: 600;
+      background-color: rgba(0, 0, 0, 0.1);
+      text-shadow: 0 0 8px red;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    &.active a.checkbox > img {
+      filter: unset;
+
+      &[src*=".svg"] {
+        background: var(--pf1-svg-selected-bg);
+      }
+    }
+  }
+}
+
+body.theme-dark .pf1-v2.application,
+.pf1-v2.application.theme-dark {
+  .tab.buffs {
+    --pf1-svg-filter: contrast(0.8);
+    --pf1-svg-selected-bg: darkslategrey;
+  }
+}

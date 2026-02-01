@@ -196,16 +196,9 @@ export class ActorPF extends ActorBasePF {
    * @returns {Record<string, string>} - Label object
    */
   getLabels() {
-    const labels = {};
+    const labels = this.system.getLabels?.() ?? {};
 
     labels.alignment = this.alignment.label;
-
-    // Speed
-    labels.speed = {};
-    for (const [key, obj] of Object.entries(this.system.attributes.speed ?? {})) {
-      const dist = pf1.utils.convertDistance(obj.total);
-      labels.speed[key] = `${dist[0]} ${pf1.config.measureUnitsShort[dist[1]]}`;
-    }
 
     return labels;
   }

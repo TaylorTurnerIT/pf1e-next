@@ -2384,6 +2384,7 @@
       "Decks": "Decks",
       "SelectDriver": "Select a Driver",
       "DriverSkill": "Driver Skill",
+      "WarnNoDriver": "No driver!",
       "Passengers": "Passengers",
       "ACStoppedMotion": "Stopped",
       "CMDStoppedMotion": "CMD (Stopped)",

@@ -1,56 +1,78 @@
-import { ActorSheetPFNPC } from "./npc-sheet.mjs";
+import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
 
 /**
- * An Actor sheet for Vehicle type characters in the game system.
- * Extends the base ActorSheetPF class.
+ * A sheet for `haunt` actor type.
+ *
+ * @hideconstructor
  */
-export class ActorSheetPFHaunt extends ActorSheetPFNPC {
+export class HauntSheetPF extends ActorSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.Haunt",
+    types: ["haunt"],
+    makeDefault: true,
+  };
+
   /**
    * Define default rendering options for the NPC sheet
    *
    * @hidden
    * @returns {object} The default rendering options
    */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "haunt"],
-      width: 880,
-      height: 700,
+  static DEFAULT_OPTIONS = {
+    classes: ["haunt"],
+    window: {
+      icon: "fa-solid fa-ghost",
+    },
+    position: {
+      width: 600,
+      height: 660,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      root: true,
+      scrollable: [".tab.summary"],
+    },
+  };
+
+  static TABS = {
+    primary: {
+      initial: "summary",
       tabs: [
-        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
+        { id: "summary", label: "PF1.Summary" },
+        { id: "notes", label: "PF1.Notes" },
       ],
-      scrollY: [".tab.summary"],
-    };
-  }
-
-  /* -------------------------------------------- */
-  /*  Rendering                                   */
-  /* -------------------------------------------- */
-
-  /**
-   * Get the correct HTML template path to use for rendering this particular sheet
-   *
-   * @type {string}
-   */
-  get template() {
-    if (this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/haunt-sheet.hbs";
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  static EDIT_TRACKING = ["system.details.notes", "system.details.effect", "system.details.destruction"];
+    },
+  };
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/haunt-sheet.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
     const isOwner = this.document.isOwner;
+
     const context = {
+      ...(await super._prepareContext(options)),
       owner: isOwner,
       limited: this.document.limited,
       editable: this.isEditable,
@@ -124,7 +146,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
 
     // Prepare Templates
     const trait = context.system.templates;
-    const values = trait.total;
+    const values = [...trait.total];
 
     const pTemplates = values.map((t) =>
       context.config.hauntTemplates[t]
@@ -132,6 +154,7 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
         : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
     );
     const templateLinks = await Promise.all(pTemplates);
+
     trait.selected = {};
     for (const [index, key] of values.entries()) {
       const link = templateLinks[index];
@@ -141,8 +164,6 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
         broken: link === key,
       };
     }
-
-    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
   }
@@ -233,8 +254,8 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
    * @override
    * @hidden
    */
-  _updateObject(event, formData) {
-    formData = foundry.utils.expandObject(formData);
+  _processFormData(event, form, formData) {
+    formData = super._processFormData(event, form, formData);
 
     // Convert distances back to backend imperial format
     const value = formData.system.details.area?.size;
@@ -242,12 +263,20 @@ export class ActorSheetPFHaunt extends ActorSheetPFNPC {
       formData.system.details.area.size = pf1.utils.getStandardDistance(value)[0];
     }
 
-    return super._updateObject(event, formData);
+    return formData;
   }
 
   /** @inheritDoc */
   _focusTabByItem(_item) {
     // Only one tab exists for items
-    this.activateTab("summary", { group: "primary" });
+    this.changeTab("summary", "primary");
   }
+
+  /** @inheritDoc */
+  get inCharacterGeneration() {
+    return false;
+  }
+
+  /** @inheritDoc */
+  _prepareEncumbrance() {}
 }

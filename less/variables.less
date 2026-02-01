@@ -34,11 +34,16 @@
 
 .pf1,
 .pf1-v2 {
-  --modesto: normal small-caps var(--font-size-24) "Modesto Condensed Bold", "Signika", "Palatino Linotype", serif;
+  --modesto: bold small-caps var(--font-size-24) "Modesto Condensed", "Signika", "Palatino Linotype", serif;
 
   --pf1-header-height: 100px;
 
   --pf1-table-border: rgb(136, 136, 136);
+}
+
+body.theme-dark .application.pf1-v2,
+.application.pf1-v2.theme-dark {
+  --pf1-table-border: #333;
 }
 
 .pf1-v2 {

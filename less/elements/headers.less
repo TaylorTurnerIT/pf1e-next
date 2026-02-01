@@ -36,10 +36,16 @@
     font-variant: normal;
   }
 
+  /*
+  // LEGACY: Make h4 distinct like h1-h3 headers
+  h4 {
+    border-bottom: 1px solid var(--pf1-header-underline);
+  }
+  */
+
   .tab.description {
     .description-body > h2 {
-      font: var(--font-body);
-      font-size: var(--font-size-20);
+      font: var(--font-size-20) var(--font-body);
       border-bottom: 1px solid var(--pf1-rust);
     }
   }

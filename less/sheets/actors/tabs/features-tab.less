@@ -1,0 +1,46 @@
+.pf1-v2.sheet.actor .tab.features {
+  overflow: hidden;
+
+  .feat-notifications {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 3px;
+    flex: 0;
+    margin: 2px;
+  }
+
+  .item-controls {
+    flex: 0 0 68px;
+  }
+
+  footer {
+    display: flex;
+    flex-flow: column nowrap;
+
+    gap: 3px;
+
+    .extra-feats {
+      gap: 1rem;
+      label {
+        flex: 0;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+    }
+
+    .feat-counts {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 3px;
+
+      .stats {
+        flex: 4;
+      }
+
+      .issues {
+        flex: var(--issues);
+      }
+    }
+  }
+}

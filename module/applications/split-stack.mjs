@@ -54,7 +54,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
     });
 
     const options = {
-      window: { title },
+      window: { title, icon: "fa-solid fa-layer-group" },
       content,
       classes: ["pf1-v2", "split-stack", ...css],
       buttons: [

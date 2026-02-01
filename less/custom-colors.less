@@ -4,12 +4,18 @@
   --pf1-header-bg: hsl(9, 100%, 12%);
   --pf1-app-border-color: hsl(9, 82%, 13%);
   --pf1-border-color: hsl(9, 88%, 30%);
+  --pf1-border-dark: #555;
 
   --pf1-beige: #b5b3a4;
 }
 
 body.theme-light {
   --pf1-border-color: var(--pf1-beige);
+}
+
+body.theme-dark,
+.application.theme-dark {
+  --pf1-border-dark: #333;
 }
 
 .pf1,
@@ -97,6 +103,7 @@ body.theme-light {
   --pf1-nav-text: #eee;
   --pf1-nav-border: var(--pf1-header-bg);
   --pf1-nav-bg: #333;
+
   --pf1-nav-active-bg: var(--pf1-header-bg);
 }
 
@@ -143,6 +150,7 @@ body.theme-dark .pf1-v2,
 
   --pf1-border-groove: 2px groove #eeede0;
 
+  --pf1-header-text: var(--color-text-secondary);
   --pf1-color-text-error: #e13c37;
 
   --pf1-faint: #766;

@@ -1,8 +1,10 @@
-.pf1.sheet.actor.vehicle {
-  min-width: 600px;
-  min-height: 650px;
+.pf1-v2.sheet.actor.vehicle {
+  &:not(.minimizing, .minimized, .maximizing, .maximized) {
+    min-width: 600px;
+    min-height: 720px;
+  }
 
-  form {
+  .window-content {
     > header {
       display: flex;
       flex-flow: row;
@@ -57,7 +59,8 @@
     }
 
     .tab.summary {
-      overflow: hidden auto;
+      overflow: hidden;
+      flex: 1;
 
       .defenses,
       .combat,
@@ -66,7 +69,20 @@
       .driving {
         display: flex;
         flex-flow: row wrap;
+        gap: 0 3px;
+      }
+
+      .driving {
         gap: 2px 3px;
+      }
+
+      .combat,
+      .defenses {
+        > h3 {
+          border: 1px solid var(--color-border);
+          //border-bottom: unset;
+          margin-bottom: 1px;
+        }
       }
 
       .driving {
@@ -85,6 +101,11 @@
       .driver-info {
         flex-flow: nowrap;
         padding-left: 3px;
+        height: 100%;
+
+        button {
+          //height: 100%;
+        }
 
         img {
           flex: 0 0 32px;
@@ -136,29 +157,48 @@
           }
         }
       }
+
+      .attacks-body {
+        flex: 1;
+        overflow: hidden scroll;
+      }
+    }
+
+    .item-groups-list {
+      overflow: hidden;
     }
 
     .item-detail.item-type {
       flex: 0 0 100px;
     }
 
-    .tab.actor-description {
+    .tab.inventory {
+      .inventory-body {
+        flex: 1;
+        overflow: hidden scroll;
+      }
+    }
+
+    .tab.description {
       overflow: hidden scroll;
       scrollbar-width: thin;
     }
 
-    .tab.actor-description,
-    .tab.actor-notes {
-      flex-flow: column;
+    .tab.description,
+    .tab.notes {
+      overflow: hidden;
 
-      .editor {
-        --menu-background: rgba(0, 0, 0, 0.1);
-        --color-control-bg: #d9d8c8;
+      flex: 1;
+
+      flex-flow: column nowrap;
+
+      prose-mirror {
+        flex: 1;
       }
     }
 
     .unit {
-      opacity: 0.6;
+      color: var(--color-text-subtle);
 
       &::before {
         content: "(";

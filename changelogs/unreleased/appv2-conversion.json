@@ -1,5 +1,5 @@
 {
-  "message": "Item sheet, Attack dialog, Level-up wizard, Compendium Browser, & Content Source Editor has been converted to AppV2.",
+  "message": "All remaining applications were converted to AppV2.",
   "type": "Changelog",
-  "issue": "3632, 3633"
+  "issue": "3630, 3631, 3632, 3633"
 }

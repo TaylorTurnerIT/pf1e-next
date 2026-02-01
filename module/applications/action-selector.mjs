@@ -47,7 +47,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     return {
       actions: this.item.actions,
     };

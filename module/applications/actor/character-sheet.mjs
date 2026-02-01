@@ -1,45 +1,53 @@
-import { ActorSheetPF } from "./actor-sheet.mjs";
+import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
 
 /**
- * An Actor sheet for player character type actors in the PF system.
- * Extends the base ActorSheetPF class.
+ * A sheet for `character` type actors.
  *
- * @type {ActorSheetPF}
+ * @hideconstructor
  */
-export class ActorSheetPFCharacter extends ActorSheetPF {
-  /**
-   * Define default rendering options for the NPC sheet
-   *
-   * @hidden
-   * @returns {object}
-   */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return { ...options, classes: [...options.classes, "character"], width: 800, height: 840 };
-  }
-
-  /* -------------------------------------------- */
-  /*  Rendering                                   */
-  /* -------------------------------------------- */
-
-  /**
-   * Get the correct HTML template path to use for rendering this particular sheet
-   *
-   * @type {string}
-   */
-  get template() {
-    if (!game.user.isGM && this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/character-sheet.hbs";
-  }
-
-  /* -------------------------------------------- */
+export class CharacterSheetPF extends BaseCharacterSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.PC",
+    types: ["character"],
+    makeDefault: true,
+  };
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
-    const context = await super.getData();
+  static DEFAULT_OPTIONS = {
+    classes: ["character"],
+    position: {
+      width: 800,
+      height: 840,
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/character-sheet.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
+  }
+
+  /* --- RENDERING --- */
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const xpSettings = game.settings.get("pf1", "experienceConfig");
 
     // Experience Tracking
@@ -71,6 +79,17 @@ export class ActorSheetPFCharacter extends ActorSheetPF {
       }
     } else {
       context.levelUp = true;
+    }
+
+    // Prepare (interactive) labels
+    if (this.actor.itemTypes.class.length === 0) {
+      const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
+      context.labels.firstClass = game.i18n.format("PF1.Info_FirstClass", {
+        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.BrowseClasses"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
+          "PF1.Info_FirstClass_Compendium"
+        )}</a>`,
+        create: `<i class="fa-solid fa-plus"></i>`,
+      });
     }
 
     // Return data for rendering

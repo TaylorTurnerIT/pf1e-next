@@ -239,7 +239,8 @@
   // Overflow long names
   .char-name input,
   .item-name input,
-  .item-name h4 {
+  .item-name h4,
+  .item-name {
     text-overflow: ellipsis;
     overflow: hidden;
   }
@@ -319,70 +320,12 @@
 
     flex: 1;
     overflow: hidden;
-
-    .tab {
-      &.spellbook {
-        .spellbooks-body {
-          overflow: hidden;
-        }
-      }
-    }
-  }
-
-  /* ----------------------------------------- */
-  /*  List Filters                             */
-  /* ----------------------------------------- */
-
-  .filter-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    align-self: end;
-    column-gap: 6px;
-
-    .filter-title {
-      flex: 3;
-    }
-
-    .filter-rule {
-      text-align: center;
-      font-size: var(--font-size-12);
-      border-bottom: 3px solid var(--color-border-light-secondary);
-      white-space: nowrap;
-
-      &.special {
-        flex: 0 1.25em;
-      }
-
-      &:hover {
-        text-shadow: 0 0 4px red;
-        border-bottom: 3px solid var(--pf1-tan);
-      }
-
-      &.active {
-        border-bottom: 3px solid var(--pf1-crimson);
-      }
-    }
   }
 
   // Clickable SVG icons
   a > .pf-icon {
     &:hover {
       opacity: 0.5;
-    }
-  }
-
-  .charactermancer.info {
-    text-align: center;
-    justify-content: center;
-
-    > span {
-      flex: 0;
-
-      a {
-        color: var(--color-warm-3);
-      }
     }
   }
 }

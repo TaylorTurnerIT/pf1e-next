@@ -1,7 +1,7 @@
 {{!-- Buffs --}}
-<div class="flexrow buffs-conditions">
+<div class="conditions">
   {{#each conditions}}
-  <div class="condition{{#if active}} active{{/if}}{{#if immune}} immune{{/if}}" data-condition-id="{{id}}" data-action="toggleCondition" data-context-action="editCondition">
+  <div class="condition{{#if active}} active{{/if}}{{#if immune}} immune{{/if}}" data-condition-id="{{id}}" data-action="toggleCondition">
     <a class="checkbox" data-condition-id="{{id}}">
       <img src="{{img}}" width="32" height="32">
       <div class="details">
@@ -30,8 +30,6 @@
   </div>
   {{/each}}
 </div>
-
-<hr>
 
 {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="buffs" sections=sections}}
 
@@ -78,9 +76,9 @@
       </li>
 
       {{#each items}}
-      <li class="item flexrow" data-item-id="{{id}}">
+      <li class="item flexrow draggable" data-item-id="{{id}}">
         <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
-        <div class="item-name" data-action="toggleItemSummary" data-context-action="editItem">
+        <div class="item-name" data-action="toggleItemSummary">
             <h4>{{name}}</h4>
         </div>
 

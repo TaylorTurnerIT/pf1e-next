@@ -251,7 +251,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     return {
       id: this.id,
       isGM: game.user.isGM,

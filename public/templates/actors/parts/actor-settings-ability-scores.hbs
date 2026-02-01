@@ -10,7 +10,7 @@
       {{!-- Hit Points --}}
       <label>{{#if @root.useWoundsAndVigor}}{{localize "PF1.Vigor"}}{{else}}{{localize "PF1.HitPoints"}}{{/if}}</label>
       <select name="system.attributes.hpAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.hpAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.hpAbility blank=(localize "PF1.None")}}
       </select>
     </div>
 
@@ -21,7 +21,7 @@
       {{#each system.attributes.savingThrows}}
       <label>{{label}}</label>
       <select name="system.attributes.savingThrows.{{@key}}.ability">
-        {{selectOptions @root.config.abilities selected=ability blank=""}}
+        {{selectOptions @root.config.abilities selected=ability blank=(localize "PF1.None")}}
       </select>
       {{/each}}
     </div>
@@ -33,23 +33,23 @@
       {{!-- Initiative --}}
       <label>{{localize "PF1.Initiative"}}</label>
       <select name="system.attributes.init.ability">
-        {{selectOptions @root.config.abilities selected=system.attributes.init.ability blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.init.ability blank=(localize "PF1.None")}}
       </select>
 
       {{!-- CMB --}}
       <label>{{localize "PF1.CMB"}}</label>
       <select name="system.attributes.cmbAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.cmbAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.cmbAbility blank=(localize "PF1.None")}}
       </select>
 
       <label>{{localize "PF1.Melee"}}</label>
       <select name="system.attributes.attack.meleeAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.attack.meleeAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.attack.meleeAbility blank=(localize "PF1.None")}}
       </select>
 
       <label>{{localize "PF1.Ranged"}}</label>
       <select name="system.attributes.attack.rangedAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.attack.rangedAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.attack.rangedAbility blank=(localize "PF1.None")}}
       </select>
     </div>
 
@@ -59,22 +59,22 @@
 
       <label>{{localize "PF1.ArmorClass"}}</label>
       <select name="system.attributes.ac.normal.ability">
-        {{selectOptions @root.config.abilities selected=system.attributes.ac.normal.ability blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.ac.normal.ability blank=(localize "PF1.None")}}
       </select>
 
       <label>{{localize "PF1.ACTouch"}}</label>
       <select name="system.attributes.ac.touch.ability">
-        {{selectOptions @root.config.abilities selected=system.attributes.ac.touch.ability blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.ac.touch.ability blank=(localize "PF1.None")}}
       </select>
 
       <label>{{localize "PF1.CMDAbbr"}} ({{localize "PF1.AbilityStr"}})</label>
       <select name="system.attributes.cmd.strAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.cmd.strAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.cmd.strAbility blank=(localize "PF1.None")}}
       </select>
 
       <label>{{localize "PF1.CMDAbbr"}} ({{localize "PF1.AbilityDex"}})</label>
       <select name="system.attributes.cmd.dexAbility">
-        {{selectOptions @root.config.abilities selected=system.attributes.cmd.dexAbility blank=""}}
+        {{selectOptions @root.config.abilities selected=system.attributes.cmd.dexAbility blank=(localize "PF1.None")}}
       </select>
     </div>
   </div>

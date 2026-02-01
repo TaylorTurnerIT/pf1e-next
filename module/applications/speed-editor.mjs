@@ -39,7 +39,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @hidden
    * @override
    */
-  async _prepareContext() {
+  async _prepareContext(options) {
     const itemData = this.document.system;
     const speeds = {};
 

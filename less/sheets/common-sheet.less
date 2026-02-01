@@ -2,7 +2,7 @@
  * Styles common to all sheets.
  */
 
-.pf1.sheet {
+.pf1-v2.sheet {
   .lockable {
     &.hide-contents {
       > * {
@@ -11,13 +11,20 @@
     }
   }
 
-  .temporary {
+  .temporary-functions {
+    margin: 0.5rem 20%;
+    justify-items: center;
+
+    > button {
+      width: 100%;
+    }
+
     .hint {
       text-align: center;
     }
   }
 
-  form.editable {
+  &.editable {
     label:has(input:not(:disabled)) {
       cursor: pointer;
     }

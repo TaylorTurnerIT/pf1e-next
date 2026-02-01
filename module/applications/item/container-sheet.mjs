@@ -24,11 +24,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
     position: {
       width: 800,
     },
-    dragDrop: [
-      { dragSelector: "li.item[data-item-id]", dropSelector: '.tab[data-tab="contents"]' },
-      { dragSelector: ".tab.changes li.change" },
-      { dragSelector: "label.denomination" },
-    ],
+    dragDrop: [{ dragSelector: "label.denomination" }],
     actions: {
       // Sheet
       toggleItemSummary: this._onItemSummary,
@@ -533,7 +529,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
 
     if (target.disabled) return;
 
-    const li = event.currentTarget.closest(".item");
+    const li = event.target.closest(".item");
 
     // TODO (#3392): this logic is repeated a lot and could be refactored
     /** @type {boolean} */
@@ -712,7 +708,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
 
     // Create or transfer item
     if (droppedItem.isPhysical) {
-      await this.item.createContainerContent(itemData);
+      await this.item.createContainerContent(itemData, { renderSheet: !sameActor });
       // TODO: Verify item was created so we don't delete source item without reason
 
       if (sameActor) {

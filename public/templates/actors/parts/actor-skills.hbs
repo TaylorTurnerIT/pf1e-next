@@ -1,5 +1,5 @@
 {{#*inline "skill"}}
-<li class="skill{{#if arbitrary}} arbitrary{{/if}}{{#if subSkillId}} sub-skill{{/if}}{{#if untrained}} untrained{{/if}}{{#if compendiumEntry}} compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
+<li class="skill draggable {{#if arbitrary}}arbitrary{{/if}} {{#if subSkillId}}sub-skill{{/if}} {{#if untrained}}untrained{{/if}} {{#if compendiumEntry}}compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
   <div class="skill-name" data-tooltip-extended="skill.{{key}}">
     {{#if arbitrary}}
     <a class="control skill-create" data-action="createSubSkill" data-tooltip="PF1.AddSkill">
@@ -7,13 +7,14 @@
     </a>
     {{/if}}
     <h4>{{#if custom}}{{name}}{{else}}{{label}}{{/if}}</h4>
-    <div class="controls">
-      {{#if compendiumEntry}}
-      <a class="compendium-entry" data-action="journal" data-compendium-entry="{{compendiumEntry}}" data-document-type="JournalEntry">
-        <i class="fa-solid fa-book compendium-icon" inert></i>
-      </a>
-      {{/if}}
-    </div>
+  </div>
+
+  <div class="controls">
+    {{#if compendiumEntry}}
+    <a class="compendium-entry" data-action="journal" data-compendium-entry="{{compendiumEntry}}" data-document-type="JournalEntry">
+      <i class="fa-solid fa-book compendium-icon" inert></i>
+    </a>
+    {{/if}}
   </div>
 
   <a class="action roll" data-action="rollSkill" data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">

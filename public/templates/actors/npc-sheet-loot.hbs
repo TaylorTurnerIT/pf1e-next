@@ -1,4 +1,4 @@
-<form class="{{cssClass}}" data-tooltip-class="pf1" autocomplete="off">
+<section>
   <header class="sheet-header flexrow">
     <img class="profile" src="{{actor.img}}" data-edit="img">
 
@@ -25,28 +25,26 @@
   </header>
 
   <nav class="sheet-navigation tabs" data-group="primary">
-    <a class="item" data-tab="inventory">{{ localize "PF1.Inventory" }}</a>
-    <a class="item" data-tab="notes">{{ localize "PF1.Notes" }}</a>
+    {{#each @root.tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+    {{/each}}
   </nav>
 
   <section class="primary-body">
-
     {{!-- Inventory Tab --}}
-    <div class="tab inventory flexcol" data-group="primary" data-tab="inventory">
+    <div class="tab inventory flexcol {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
       {{> "systems/pf1/templates/actors/parts/actor-inventory.hbs" sections=inventory}}
     </div>
 
     {{!-- Notes Tab --}}
-    <div class="tab actor-notes flexcol" data-group="primary" data-tab="notes">
+    <div class="tab notes flexcol {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
       <div class="primary-content">
-        {{editor notesHTML target="system.details.notes.value" toggle=_editorState.system.details.notes.value button=_editorState.system.details.notes.value engine="prosemirror" editable=@root.editable}}
+        {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true}}
       </div>
 
       {{#if magicItems}}
       {{> "systems/pf1/templates/internal/table_magic-items.hbs" items=magicItems}}
       {{/if}}
     </div>
-
   </section>
-
-</form>
+</section>

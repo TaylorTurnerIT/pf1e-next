@@ -43,7 +43,7 @@
     {{! Saves }}
     <div class="info-box-joined saves">
       {{#each saves}}
-      <div class="info-box saving-throw save-{{@key}}" data-action="rollSave" data-save="{{@key}}" data-tooltip-extended="save.{{@key}}">
+      <div class="info-box saving-throw save-{{@key}} draggable" data-action="rollSave" data-save="{{@key}}" data-tooltip-extended="save.{{@key}}">
         <h5><a class="rollable">{{label}}</a></h5>
         <span class="value">{{numberFormat total decimals=0 sign=true}}</span>
       </div>

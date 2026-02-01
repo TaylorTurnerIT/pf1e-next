@@ -2,7 +2,7 @@
   <div class="below">
     {{#each actions}}
     <div data-action="useItem" data-item-id="{{id}}" data-item-type="{{type}}"
-      class="control-icon token-quick-action type-{{type}}"
+      class="control-icon token-quick-action type-{{type}} draggable"
       data-tooltip aria-label="{{name}}">
       <img src="{{img}}" width="36" height="36" inert>
       {{#if isCharged}}

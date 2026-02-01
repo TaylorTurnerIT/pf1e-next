@@ -1,72 +1,82 @@
-import { ActorSheetPF } from "./actor-sheet.mjs";
+import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
 
 /**
- * An Actor sheet for Vehicle type characters in the game system.
- * Extends the base ActorSheetPF class.
+ * A sheet `trap` type actors.
  *
- * @type {ActorSheetPF}
+ * @hideconstructor
  */
-export class ActorSheetPFTrap extends ActorSheetPF {
-  /**
-   * Define default rendering options for the NPC sheet
-   *
-   * @hidden
-   * @returns {object} The default rendering options
-   */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "trap"],
-      width: 600,
-      height: 700,
-      tabs: [
-        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" },
-      ],
-      scrollY: [".tab.summary"],
-    };
-  }
-
-  static ACTIONS = {
-    rollPerception: this._onRollPerception,
+export class TrapSheetPF extends ActorSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.Trap",
+    types: ["trap"],
+    makeDefault: true,
   };
-
-  /* -------------------------------------------- */
-  /*  Rendering                                   */
-  /* -------------------------------------------- */
-
-  /**
-   * Get the correct HTML template path to use for rendering this particular sheet
-   *
-   * @type {string}
-   */
-  get template() {
-    if (this.actor.limited) return "systems/pf1/templates/actors/limited-sheet.hbs";
-    return "systems/pf1/templates/actors/trap-sheet.hbs";
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  static EDIT_TRACKING = ["system.notes", "system.effect"];
 
   /**
    * @hidden
    * @override
    */
-  async getData() {
+  static DEFAULT_OPTIONS = {
+    classes: ["trap"],
+    window: {
+      icon: "fa-solid fa-skull",
+    },
+    position: {
+      width: 600,
+      height: 700,
+    },
+    tabs: [{ navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "summary", group: "primary" }],
+    scrollY: [".tab.summary"],
+    actions: {
+      rollPerception: this._onRollPerception,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      root: true,
+      scrollable: [".tab.summary"],
+    },
+  };
+
+  static TABS = {
+    primary: {
+      initial: "summary",
+      tabs: [
+        { id: "summary", label: "PF1.Summary" },
+        { id: "notes", label: "PF1.Notes" },
+      ],
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/trap-sheet.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @hidden
+   * @override
+   */
+  async _prepareContext(options) {
     const isOwner = this.document.isOwner;
+
     const context = {
-      owner: isOwner,
-      system: this.actor.system,
-      limited: this.document.limited,
-      editable: this.isEditable,
-      cssClass: isOwner ? "editable" : "locked",
-      config: pf1.config,
-      isGM: game.user.isGM,
+      ...(await super._prepareContext(options)),
       hasHD: false,
-      fields: this.actor.system.schema.fields,
-      rollData: this.actor.getRollData(),
       perception: this.actor.getPerceptionModifier(),
     };
 
@@ -81,14 +91,13 @@ export class ActorSheetPFTrap extends ActorSheetPF {
     }
 
     // Challenge Rating
-    context.labels = {
-      cr: pf1.utils.CR.fromNumber(context.system.cr.total),
-    };
+    context.labels ??= {};
+    context.labels.cr = pf1.utils.CR.fromNumber(context.system.cr.total);
 
     // User edited values
-    context.userValues = {
-      cr: pf1.utils.CR.fromStep(this.actor.system.cr?.offset ?? 0),
-    };
+    // User edited values
+    context.userValues ??= {};
+    context.userValues.cr = pf1.utils.CR.fromStep(context.system.cr?.offset ?? 0);
 
     // Trigger info
     if (["proximity", "visual", "timed"].includes(context.system.trigger.type)) {
@@ -129,8 +138,6 @@ export class ActorSheetPFTrap extends ActorSheetPF {
 
     // Prepare owned items
     this._prepareItems(context);
-
-    context._editorState = pf1.applications.utils.restoreEditState(this, context);
 
     return context;
   }
@@ -240,8 +247,8 @@ export class ActorSheetPFTrap extends ActorSheetPF {
    * @hidden
    * @override
    */
-  _updateObject(event, formData) {
-    formData = foundry.utils.expandObject(formData);
+  _processFormData(event, form, formData) {
+    formData = super._processFormData(event, form, formData);
 
     // Convert distances back to backend imperial format
     if (formData.system.trigger.value && ["proximity", "visual"].includes(this.actor.system.trigger.type)) {
@@ -251,12 +258,20 @@ export class ActorSheetPFTrap extends ActorSheetPF {
       }
     }
 
-    return super._updateObject(event, formData);
+    return formData;
   }
 
   /** @inheritDoc */
   _focusTabByItem(item) {
     // Only one tab exists for items
-    this.activateTab("summary", { group: "primary" });
+    this.changeTab("summary", "primary");
+  }
+
+  /** @inheritDoc */
+  _prepareEncumbrance() {}
+
+  /** @inheritDoc */
+  get inCharacterGeneration() {
+    return false;
   }
 }

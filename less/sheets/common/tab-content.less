@@ -3,13 +3,20 @@
     .tab {
       flex: 1;
 
+      &.active {
+        display: flex;
+      }
       flex-flow: column nowrap;
 
       overflow: hidden scroll;
 
       gap: 0.3rem;
 
-      padding-right: 5px;
+      //padding-right: 5px;
+
+      &.biography {
+        overflow: hidden;
+      }
     }
   }
 }

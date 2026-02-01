@@ -84,7 +84,7 @@
 {{#if (or isCharged isChargeLinked)}}
 <div class="form-group uses-source" data-tooltip="PF1.ChargeSourceHint">
   <label>{{localize "PF1.ChargeSource"}}</label>
-  <div class="form-fields item-link" {{#if chargeSource}}data-context-action="openDocument" data-item-id="{{chargeSource.id}}"{{/if}}>
+  <div class="form-fields item-link" {{#if chargeSource}}data-action="editItemContext" data-item-id="{{chargeSource.id}}"{{/if}}>
   {{#with chargeSource}}
     <img class="image" src="{{img}}" width="24" height="24">
     <label class="item-name">{{name}}</label>

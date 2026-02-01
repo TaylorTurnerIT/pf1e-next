@@ -1,0 +1,69 @@
+.pf1-v2.sheet .window-content {
+  .inventory-filters {
+    display: flex;
+    flex-flow: row;
+    gap: 0.5rem;
+
+    flex: 0;
+
+    h3,
+    .filter-title {
+      font: var(--modesto);
+      color: var(--pf1-olive);
+      font-size: var(--font-size-24);
+      margin: 0;
+    }
+
+    .item-list-search {
+      flex: 0 12em;
+
+      display: flex;
+      flex-wrap: nowrap;
+
+      & ~ .currency {
+        margin-left: 1em;
+      }
+      .search-input {
+        border: 1px solid var(--pf1-tan);
+
+        // Clear Foundry's styling
+        height: unset;
+      }
+    }
+
+    .filter-list {
+      flex: 1 100%;
+
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      align-self: end;
+      column-gap: 6px;
+
+      .filter-title {
+        flex: 3;
+      }
+
+      .filter-rule {
+        text-align: center;
+        font-size: var(--font-size-12);
+        border-bottom: 3px solid var(--color-border);
+        white-space: nowrap;
+
+        &.special {
+          flex: 0 1.25em;
+        }
+
+        &:hover {
+          text-shadow: 0 0 4px red;
+          border-bottom: 3px solid var(--pf1-tan);
+        }
+
+        &.active {
+          border-bottom: 3px solid var(--pf1-crimson);
+        }
+      }
+    }
+  }
+}

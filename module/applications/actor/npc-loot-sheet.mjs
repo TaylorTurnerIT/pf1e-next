@@ -1,27 +1,73 @@
-import { ActorSheetPFNPC } from "./npc-sheet.mjs";
+import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
 
-export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
+/**
+ * Loot sheet for `npc` type actors.
+ *
+ * @hideconstructor
+ */
+export class LootSheetPF extends ActorSheetPF {
+  static SHEET_CONFIG = {
+    label: "PF1.Sheet.NPCLoot",
+    types: ["npc"],
+    makeDefault: false,
+    canBeDefault: false,
+  };
+
   /**
    * Define default rendering options for the NPC sheet
    *
    * @hidden
    * @returns {object}
    */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    return {
-      ...options,
-      classes: [...options.classes, "loot"],
-      tabs: [
-        { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "inventory", group: "primary" },
-      ],
+  static DEFAULT_OPTIONS = {
+    classes: ["loot"],
+    window: {
+      icon: "fa-solid fa-box",
+    },
+    tabs: [
+      { navSelector: "nav.tabs", contentSelector: "section.primary-body", initial: "inventory", group: "primary" },
+    ],
+    position: {
       width: 620,
       height: 420,
-    };
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    controls.findSplice((c) => c.action === "rest");
+    controls.findSplice((c) => c.action === "defensesCard");
+    return controls;
   }
 
-  get template() {
-    return "systems/pf1/templates/actors/npc-sheet-loot.hbs";
+  static TABS = {
+    primary: {
+      initial: "inventory",
+      tabs: [
+        { id: "inventory", label: "PF1.Inventory" },
+        { id: "notes", label: "PF1.Notes" },
+      ],
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    parts.form.template = "systems/pf1/templates/actors/npc-sheet-loot.hbs";
+
+    if (!game.user.isGM && this.actor.limited) {
+      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    }
+
+    return parts;
   }
 
   get currentPrimaryTab() {
@@ -32,8 +78,8 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
    * @hidden
    * @override
    */
-  async getData() {
-    const context = await super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     context.isLootSheet = true;
     context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
@@ -64,6 +110,18 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
 
     context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
 
+    // Enrich descriptions
+    const notes = context.system.details?.notes?.value;
+    if (notes?.length) {
+      const enrichHTMLOptions = {
+        secrets: context.isOwner,
+        rollData: context.rollData,
+        relativeTo: this.actor,
+        evaluate: false,
+      };
+      context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
+    }
+
     return context;
   }
 
@@ -73,5 +131,10 @@ export class ActorSheetPFNPCLoot extends ActorSheetPFNPC {
 
     // Alter inventory columns
     section.interface = { ...section.interface, value: true, actions: false, noEquip: true };
+  }
+
+  /** @inheritDoc */
+  _prepareSpellbooks() {
+    // Nothing to prevent spellbook prep
   }
 }

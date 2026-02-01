@@ -1,0 +1,44 @@
+.pf1-v2.sheet.actor .tab.combat {
+  overflow: hidden;
+
+  header {
+    flex: 0;
+    display: flex;
+    flex-flow: nowrap;
+    gap: 3px;
+
+    .generic-attacks {
+      flex: 2;
+    }
+  }
+
+  .attacks-body {
+    flex: 1;
+
+    overflow: hidden;
+
+    .item-controls {
+      flex: 0 0 68px;
+    }
+  }
+
+  ul.defensive-attributes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 0;
+    gap: 1rem;
+
+    h3 {
+      margin: 0;
+    }
+
+    table {
+      span.text-box,
+      input[type="text"] {
+        height: 20px;
+        padding: 1px 3px;
+      }
+    }
+  }
+}

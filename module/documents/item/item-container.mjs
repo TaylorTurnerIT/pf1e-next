@@ -209,19 +209,27 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
     const commonProps = result.properties.find((i) => i.id === "common").value;
 
-    // Contents value
-    const cpValue =
-      this.getValue({ sellValue: 1, recursive: true, inLowestDenomination: true }) -
-      this.getValue({ sellValue: 1, recursive: false, inLowestDenomination: true });
-    const totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
-    const value =
-      game.i18n.localize("PF1.Containers.Contents.Value") + ": " + pf1.utils.i18n.join(totalValue, "c", false);
-    commonProps.push({ text: value });
+    const currency = pf1.utils.currency.merge(this.system.currency, pf1.config.currency.base);
 
-    // Contained currency
-    const currency = pf1.utils.currency.split(pf1.utils.currency.merge(this.system.currency));
-    const coins = game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.i18n.join(currency, "c", false);
-    commonProps.push({ text: coins });
+    // Contents value
+    const cpValueAll = this.system.getValue?.({ sellValue: 1, recursive: true, inLowestDenomination: true }) ?? 0;
+    const cpValueSelf = this.system.getValue?.({ sellValue: 1, recursive: false, inLowestDenomination: true }) ?? 0;
+    const cpValue = cpValueAll - cpValueSelf - currency;
+
+    const totalValue = pf1.utils.currency.uniform(cpValue);
+    const inlineTotalValue = Object.entries(totalValue).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
+    commonProps.push({
+      text: game.i18n.localize("PF1.Containers.Contents.Value") + ": " + pf1.utils.i18n.join(inlineTotalValue),
+    });
+
+    // Currency
+    const uniformCurrency = pf1.utils.currency.uniform(currency);
+    const inlineCurrency = Object.entries(uniformCurrency).map(([key, value]) =>
+      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
+    );
+    commonProps.push({ text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.i18n.join(inlineCurrency) });
 
     return result;
   }

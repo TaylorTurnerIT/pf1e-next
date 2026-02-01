@@ -1,15 +1,16 @@
 {{!-- Skill Rank Info --}}
 <header class="flexcol skill-ranks">
-  <div class="form-group">
+  <div class="skill-config">
     {{! Arbitrary Bonus SKill Ranks}}
-    <div class="flexrow skill-rank-formula">
-      <label>{{localize "PF1.SkillBonusRankFormula"}}</label>
-      <div class="form-fields">
-        <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
-      </div>
-    </div>
+    <label class="skill-rank-formula">
+      {{localize "PF1.SkillBonusRankFormula"}}
+      <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
+    </label>
+
     {{! Skill Lock Toggle }}
-    <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-action="toggleLock" data-tooltip="PF1.ToggleSkillLock"></a>
+    <div class="controls">
+      <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-action="toggleLock" data-tooltip="PF1.ToggleSkillLock"></a>
+    </div>
   </div>
 
   {{! Skill Ranks }}
@@ -53,18 +54,20 @@
 {{#if useBGSkills}}
 {{! Background Skills }}
 <nav class="sheet-navigation tabs" data-group="skillset">
-  <a class="item" data-tab="adventure" data-group="skillset">{{localize "PF1.SkillTypeAdventure"}}</a>
-  <a class="item" data-tab="background" data-group="skillset">{{localize "PF1.SkillTypeBackground"}}</a>
+  {{log @root.tabs}}
+  {{#each @root.tabs.skills}}
+    <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skillset" data-action="tab">{{localize label}}</a>
+  {{/each}}
 </nav>
 
 <section class="skillset-body">
   {{! Adventure Skills }}
-  <div class="tab" data-group="skillset" data-tab="adventure">
+  <div class="tab skillset {{@root.tabs.skills.adventure.cssClass}}" data-group="skillset" data-tab="adventure">
     {{> "systems/pf1/templates/actors/parts/actor-skills.hbs" skillset=skillsets.adventure.skills isBackgroundSkills="false" skillGroup="adventure"}}
   </div>
 
   {{! Background Skills }}
-  <div class="tab" data-group="skillset" data-tab="background">
+  <div class="tab skillset {{@root.tabs.skills.background.cssClass}}" data-group="skillset" data-tab="background">
     {{> "systems/pf1/templates/actors/parts/actor-skills.hbs" skillset=skillsets.background.skills isBackgroundSkills="true" skillGroup="background"}}
   </div>
 </section>
@@ -72,7 +75,7 @@
 {{! Normal Skills }}
 <section class="skillset-body">
   {{! All Skills }}
-  <div class="tab active" data-group="skillset" data-tab="all">
+  <div class="tab skillset active" data-group="skillset" data-tab="all">
     {{> "systems/pf1/templates/actors/parts/actor-skills.hbs" skillset=skillsets.all.skills isBackgroundSkills="false" skillGroup="adventure"}}
   </div>
 </section>

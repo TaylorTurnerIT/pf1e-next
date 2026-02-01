@@ -1,7 +1,7 @@
 export {};
 
 declare module "./container-sheet.mjs" {
-  interface ItemSheetPF_Container {
+  interface ItemContainerSheetPF {
     item: pf1.documents.item.ItemContainerPF;
   }
 }

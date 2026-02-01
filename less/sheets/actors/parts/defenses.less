@@ -1,8 +1,31 @@
-.pf1.sheet.actor {
+.pf1-v2.actor.sheet .tab:is(.summary, .combat) {
   .defenses {
     display: flex;
     flex-flow: column nowrap;
+    gap: 2px;
+
+    flex: 0;
+
+    > .attributes {
+      gap: 0 0.5em;
+    }
+
+    h3 {
+      font: inherit;
+      font-size: var(--font-size-16);
+      border: none;
+    }
+
+    display: flex;
+    flex-flow: column nowrap;
     gap: 3px;
+
+    > h3 {
+      font-size: var(--font-size-16);
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
 
     .ac-cmd,
     .saves-sr {
