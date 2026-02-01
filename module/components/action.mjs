@@ -641,7 +641,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     // Initialize default damageMult if missing (for things that can't inherit it from item)
     if (!Number.isFinite(this.ability?.damageMult)) {
-      let canHold = item.isPhysical || item.isQuasiPhysical || false;
+      let canHold = item.isPhysical || item.system.isQuasiPhysical || false;
       if (!this.hasAttack) canHold = false;
       if (canHold) {
         this.ability.damageMult ??= pf1.config.abilityDamageHeldMultipliers[this.held] ?? 1;

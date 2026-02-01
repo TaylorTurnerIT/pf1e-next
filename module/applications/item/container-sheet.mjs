@@ -1,9 +1,16 @@
-import { ItemSheetPF } from "./item-sheet.mjs";
+import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
 
 /**
+ * Sheet for `container` type items.
+ *
  * @hideconstructor
  */
-export class ItemContainerSheetPF extends ItemSheetPF {
+export class ContainerSheetPF extends PhysicalItemSheetPF {
+  static SHEET_CONFIG = {
+    types: ["container"],
+    makeDefault: true,
+  };
+
   #searchFilter;
 
   /**
@@ -20,7 +27,10 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * @hidden
    */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "sheet", "item"],
+    classes: ["pf1-v2"],
+    window: {
+      icon: "fa-solid fa-box",
+    },
     position: {
       width: 800,
     },
@@ -101,10 +111,10 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    context.isContainer = true;
 
-    // Limit quantity input to 1
-    const quantitySidebar = context.descriptionAttributes.find((sd) => sd.id === "data-quantity");
-    quantitySidebar.constraints.max = 1;
+    /** @type {pf1.models.item.ContainerModel} */
+    const system = this.item.system;
 
     context.units = {
       weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
@@ -114,27 +124,27 @@ export class ItemContainerSheetPF extends ItemSheetPF {
     context.filter = this.#searchFilter?.query;
 
     // Show whether the item has currency
-    context.hasCurrency = Object.values(this.item.system.currency).some((o) => o > 0);
+    context.hasCurrency = Object.values(system.currency).some((o) => o > 0);
 
     // Prepare inventory
     this._prepareContents(context);
 
     // Get contents weight
     context.weight = {
-      contents: this.item.system.weight.converted.contents,
+      contents: system.weight.converted.contents,
       units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // Get contents value
-    const coinage = pf1.utils.currency.merge(this.item.system.currency);
+    const coinage = pf1.utils.currency.merge(system.currency);
 
     const cpValue =
-      this.item.system.getValue({ recursive: true, sellValue: 1, inLowestDenomination: true }) -
-      this.item.system.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) -
+      system.getValue({ recursive: true, sellValue: 1, inLowestDenomination: true }) -
+      system.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) -
       coinage;
     const cpSellValue =
-      this.item.system.getValue({ recursive: true, inLowestDenomination: true }) -
-      this.item.system.getValue({ recursive: false, inLowestDenomination: true }) -
+      system.getValue({ recursive: true, inLowestDenomination: true }) -
+      system.getValue({ recursive: false, inLowestDenomination: true }) -
       coinage;
 
     context.totalValue = pf1.utils.currency.uniform(cpValue);
@@ -158,7 +168,23 @@ export class ItemContainerSheetPF extends ItemSheetPF {
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
+    // Currency
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = system.currency[cid];
+      context.hasCurrency ||= cdata.value > 0;
+    }
+
     return context;
+  }
+
+  /** @inheritDoc */
+  _addSidebarFields(context) {
+    super._addSidebarFields(context);
+
+    // Limit quantity input to 1
+    const quantitySidebar = context.sidebarFields.find((sd) => sd.id === "data-quantity");
+    quantitySidebar.constraints.max = 1;
   }
 
   /**
@@ -363,7 +389,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Create Item
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    * @returns {void}
@@ -408,7 +434,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Edit Item
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -426,7 +452,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Ambiguous item click
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -445,7 +471,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Expand Item Summary
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -520,7 +546,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Delete Item
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -561,7 +587,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Moves item from container to actor inventory.
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElementEventMap} target
    */
@@ -727,7 +753,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Toggle Identified for contained item
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -754,7 +780,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * @todo Achieve parity with actor sheet
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -787,7 +813,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Adjust Item Quantity
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -819,7 +845,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Use Item
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} target
    */
@@ -837,7 +863,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Convert Currency
    *
    * @internal
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -915,7 +941,7 @@ export class ItemContainerSheetPF extends ItemSheetPF {
    * Handle displaying an item card.
    *
    * @private
-   * @this {ItemContainerSheetPF}
+   * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */

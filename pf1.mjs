@@ -265,29 +265,11 @@ Hooks.once("init", function pf1Init() {
     DocumentSheetConfig.registerSheet(Actor, "pf1", app, { ...app.SHEET_CONFIG });
   }
 
-  DocumentSheetConfig.registerSheet(Item, "pf1", applications.item.ItemSheetPF, {
-    label: "PF1.Sheet.Item",
-    types: [
-      "class",
-      "feat",
-      "spell",
-      "consumable",
-      "equipment",
-      "loot",
-      "weapon",
-      "buff",
-      "attack",
-      "race",
-      "implant",
-      "ammo",
-    ],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, "pf1", applications.item.ItemContainerSheetPF, {
-    label: "PF1.Sheet.Container",
-    types: ["container"],
-    makeDefault: true,
-  });
+  for (const app of Object.values(applications.item)) {
+    if (!app.SHEET_CONFIG) continue;
+    const label = app.SHEET_CONFIG.label || `ITEM.Types.${app.SHEET_CONFIG.types[0]}`;
+    DocumentSheetConfig.registerSheet(Item, "pf1", app, { ...app.SHEET_CONFIG, label });
+  }
 
   DocumentSheetConfig.registerSheet(JournalEntryPage, "pf1", applications.journal.JournalTextPageSheetPF1, {
     types: ["text"],

@@ -2,6 +2,7 @@ export {};
 
 declare module "./class-model.mjs" {
   interface ClassModel {
+    subType: keyof typeof pf1.config.classTypes;
     level: number;
     hd: number;
     customHD: string;

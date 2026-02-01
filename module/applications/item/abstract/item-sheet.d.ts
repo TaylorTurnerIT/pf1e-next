@@ -1,7 +1,7 @@
 export {};
 
 declare module "./item-sheet.mjs" {
-  type DescriptionAttribute = {
+  type SidebarField = {
     /**
      * Data path to which the input will be written
      */
@@ -42,13 +42,13 @@ declare module "./item-sheet.mjs" {
      */
     decimals?: number;
     /**
-     * Is {@link DescriptionAttribute#inputValue} actually used.
+     * Is {@link SidebarField#inputValue} actually used.
      */
     fakeValue?: boolean;
     /**
      * Value that will appear in the input field when it is edited,
      *overriding the default value retrieved from the item data
-     * using {@link DescriptionAttribute#name}
+     * using {@link SidebarField#name}
      */
     inputValue?: string;
   };

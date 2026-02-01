@@ -1,0 +1,341 @@
+import { ActionItemSheetPF } from "./action-item-sheet.mjs";
+
+/**
+ * Abstract physical item sheet
+ *
+ * @hideconstructor
+ */
+export class PhysicalItemSheetPF extends ActionItemSheetPF {
+  /**
+   * @override
+   * @hidden
+   */
+  _getTabsConfig(group) {
+    const config = super._getTabsConfig(group);
+
+    switch (group) {
+      case "primary":
+        // Hide tabs requiring identified state
+        if (!game.user.isGM && this.item.system.showIdentified !== false) {
+          config.tabs = config.tabs.filter((t) => t.identified !== true);
+        }
+        break;
+    }
+
+    return config;
+  }
+
+  /**
+   * @hidden
+   * @override
+   * @param {object} options
+   * @returns {object}
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
+    const item = this.item;
+    /** @type {pf1.models.item.PhysicalItemModel} */
+    const system = item.system;
+
+    context.isPhysical = true;
+
+    context.isIdentified = item.system.identified !== false;
+    if (context.showIdentified) context.showBothDescriptions = true;
+
+    return context;
+  }
+
+  get showIdentified() {
+    return game.user.isGM || this.item.system.showIdentified !== false;
+  }
+
+  _addSidebarFields(context) {
+    super._addSidebarFields(context);
+
+    const item = this.item;
+    /** @type {pf1.models.item.PhysicalItemModel} */
+    const system = item.system;
+
+    // Add quantity
+    context.sidebarFields.push(
+      {
+        sort: 1_000,
+        isNumber: true,
+        isRelative: true,
+        name: "system.quantity",
+        label: game.i18n.localize("PF1.Quantity"),
+        value: system.quantity || 0,
+        decimals: 0,
+        id: "data-quantity",
+        constraints: {
+          min: 0,
+          step: 1,
+        },
+      },
+      // Add weight
+      {
+        sort: 2_000,
+        isNumber: true,
+        isRelative: true,
+        name: "system.weight.value",
+        label: game.i18n.localize("PF1.Weight"),
+        value: system.weight.converted.total,
+        fakeValue: true,
+        inputValue: system.weight.converted.value,
+        decimals: 2,
+        tooltip: "weight",
+        id: "data-weight-value",
+        constraints: {
+          min: 0,
+          step: 0.01,
+        },
+      }
+    );
+
+    // Add price
+    const priceDecimals = pf1.utils.internal.decimalPlaces(pf1.config.currency.standardRate);
+
+    if (context.isGM) {
+      context.sidebarFields.push(
+        {
+          sort: 5_000,
+          isNumber: true,
+          isRelative: true,
+          name: "system.price",
+          label: game.i18n.localize("PF1.Price"),
+          value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
+          decimals: priceDecimals,
+          tooltip: "price",
+          id: "data-price",
+          constraints: {
+            min: 0,
+            step: 0.01,
+          },
+        },
+        {
+          sort: 6_000,
+          isNumber: true,
+          isRelative: true,
+          name: "system.unidentified.price",
+          label: game.i18n.localize("PF1.UnidentifiedPriceShort"),
+          value: item.system.getValue({ sellValue: 1, forceUnidentified: true, inLowestDenomination: false }),
+          decimals: priceDecimals,
+          tooltip: "unidprice",
+          id: "data-unidentifiedPrice",
+          constraints: {
+            min: 0,
+            step: 0.01,
+          },
+        }
+      );
+    } else if (context.showIdentified) {
+      context.sidebarFields.push({
+        sort: 5_000,
+        isNumber: true,
+        isRelative: true,
+        name: "system.price",
+        label: game.i18n.localize("PF1.Price"),
+        value: item.getValue({ sellValue: 1 }),
+        decimals: priceDecimals,
+        tooltip: "price",
+        id: "data-price",
+        constraints: {
+          min: 0,
+          step: 0.01,
+        },
+      });
+    } else {
+      context.sidebarFields.push({
+        sort: 5_000,
+        isNumber: true,
+        isRelative: true,
+        name: "system.unidentified.price",
+        fakeName: true,
+        label: game.i18n.localize("PF1.Price"),
+        value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
+        decimals: priceDecimals,
+        tooltip: "price",
+        id: "data-price",
+        constraints: {
+          min: 0,
+          step: 0.01,
+        },
+      });
+    }
+
+    // Add hit points
+    if ("hp" in system.schema.fields) {
+      context.sidebarFields.push(
+        {
+          sort: 8_000,
+          isRange: true,
+          label: game.i18n.localize("PF1.HPShort"),
+          current: {
+            isNumber: true,
+            isRelative: true,
+            name: "system.hp.value",
+            value: system.hp?.value || 0,
+            constraints: {
+              step: 1,
+              max: system.hp?.max || 0,
+            },
+          },
+          max: {
+            isNumber: true,
+            isRelative: true,
+            name: "system.hp.base",
+            fakeValue: true,
+            inputValue: system.hp.base,
+            value: system.hp?.max || 0,
+            constraints: {
+              min: 0,
+              step: 1,
+            },
+          },
+        },
+        // Add hardness
+        {
+          sort: 8_500,
+          isNumber: true,
+          isRelative: true,
+          label: game.i18n.localize("PF1.Hardness"),
+          name: "system.hardness",
+          decimals: 0,
+          value: system.hardness.total || 0,
+          fakeValue: true,
+          inputValue: this.item._source.system.hardness || 0,
+          constraints: {
+            min: 0,
+            step: 1,
+          },
+        }
+      );
+    }
+
+    let disableEquipping = false;
+    if (item.inContainer) {
+      if (item.canEquip === false) disableEquipping = true;
+      else if (context.isImplant) disableEquipping = true;
+    }
+
+    // Add equipped/implanted flag
+    if (context.isImplant) {
+      // Certain loot types don't have equipped
+      if (item.type === "loot" && pf1.config.unequippableLoot.has(this.item.subType)) disableEquipping = true;
+    }
+
+    context.sidebarFields.push(
+      {
+        sort: 9_000,
+        isBoolean: true,
+        name: "system.equipped",
+        label: game.i18n.localize("PF1.Equipped"),
+        value: system.equipped,
+        disabled: disableEquipping,
+      },
+      {
+        sort: 9_200,
+        isBoolean: true,
+        name: "system.carried",
+        label: game.i18n.localize("PF1.Carried"),
+        value: system.carried || item.system.implanted || false,
+        disabled: item.inContainer || item.system.implanted || false,
+      }
+    );
+
+    // Add identified flag for GM
+    if (game.user.isGM) {
+      context.sidebarFields.push({
+        sort: 16_000,
+        isBoolean: true,
+        name: "system.identified",
+        label: game.i18n.localize("PF1.Identified"),
+        value: system.identified ?? true,
+        disabled: !game.user.isGM,
+      });
+    }
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _processFormData(event, form, formData) {
+    formData = super._processFormData(event, form, formData);
+
+    const name = event?.target?.name;
+
+    const oldData = this.item._source;
+
+    /**
+     * System data in form data
+     *
+     * @type {pf1.models.item.PhysicalItemModel}
+     */
+    const system = formData.system;
+
+    // Ensure values are stored as lbs
+    if (system.weight) {
+      if (system.weight?.value !== undefined) {
+        const current = pf1.utils.convertWeight(this.item.system._source.weight?.value ?? 0);
+        const value = this._relativeInput(name, "weight.value", system, { current, decimals: 2, quantity: true });
+        if (value === null) {
+          system.weight.value = undefined;
+        } else {
+          system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
+        }
+      }
+
+      if (system.weight?.reduction?.value !== undefined) {
+        const current = pf1.utils.convertWeight(oldData.system.weight?.reduction?.value ?? 0);
+        const value = this._relativeInput(name, "weight.reduction.value", system, { min: 0, decimals: 2, current });
+        if (value === null) {
+          system.weight.reduction.value = undefined;
+        } else {
+          system.weight.reduction.value = pf1.utils.convertWeightBack(system.weight.reduction.value);
+        }
+      }
+    }
+
+    // Relative input handling, which also cancels updates if no relative input happened.
+    // Avoids value drift caused by displayed value not agreeing with base value
+
+    // Change currencies with relative values
+    if (typeof system.currency === "object") {
+      for (const currencyId of Object.keys(formData.system.currency)) {
+        this._relativeInput(name, `currency.${currencyId}`, system, { min: 0 });
+      }
+    }
+    this._relativeInput(name, "quantity", system, { min: 0 });
+
+    const priceDecimals = pf1.utils.internal.decimalPlaces(pf1.config.currency.standardRate);
+
+    // Adjust with quantity
+    this._relativeInput(name, "price", system, { min: 0, quantity: true, decimals: priceDecimals });
+    this._relativeInput(name, "unidentified.price", system, { min: 0, quantity: true, decimals: priceDecimals });
+
+    // Adjust current and max HP relatively
+    this._relativeInput(name, "hp.value", system, { min: 0, current: this.item.system.hp?.value });
+    this._relativeInput(name, "hp.base", system, { min: 1 });
+    this._relativeInput(name, "hardness", system, { min: 0 });
+
+    this._relativeInput(name, "weight.reduction.percent", system, { min: 0, max: 100, decimals: 0 });
+
+    // Adjust current or max HP if adjusting the other would break logical constraints
+    const nHpVal = system.hp?.value;
+    const hpVal = nHpVal ?? oldData.system.hp?.value ?? 0;
+    const nHpBase = system.hp?.base;
+    const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
+
+    // Adjust only if the relevant field was edited
+    if (event.target.name === "system.hp.value") {
+      const realMax = this.item.system.hp?.max || 0;
+      if (Number.isFinite(nHpVal) && hpVal > realMax) {
+        foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));
+      }
+    }
+
+    return formData;
+  }
+}

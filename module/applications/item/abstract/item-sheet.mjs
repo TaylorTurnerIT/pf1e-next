@@ -1,11 +1,3 @@
-// Calculate decimal places for correct treatment of custom currencies
-const decimalPlaces = (n) => {
-  let d = 0;
-  // biome-ignore lint/suspicious/noAssignInExpressions: much more complex without
-  while ((n /= 10) >= 1) d++;
-  return d;
-};
-
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -63,18 +55,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       selectItem: this._onItemSelector,
 
       // Item
-      use: this._onUse,
       card: this._onCard,
       editSources: this._onEditSources,
       editInstructions: this._onOpenTextEditor,
-
-      // Actions
-      createAction: this._onCreateAction,
-      editAction: this._onEditAction,
-      dupeAction: this._onDuplicateAction,
-      deleteAction: this._onDeleteAction,
-
-      actionClick: { handler: this._onActionClick, buttons: [0, 2] },
 
       // Changes
       createChange: this._onCreateChange,
@@ -95,10 +78,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       deleteContextNote: this._onDeleteContextNote,
       selectContextNoteTarget: this._onSelectContextNoteTarget,
 
-      // Effect & Footnotes
-      addCardNote: this._onCreateCardNote,
-      deleteCardNote: this._onDeleteCardNote,
-
       // Links
       deleteLink: this._onDeleteLink,
       deleteResource: this._onDeleteResource,
@@ -109,7 +88,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       editSet: this._onEditSet,
       editMap: this._onEditMap,
       editResistances: this._onResistanceSelector,
-      editSpeeds: this._onEditSpeeds,
       editMaterial: this._onMaterialSelector,
       editAlignmentChange: this._onEditAlignmentChange,
 
@@ -118,10 +96,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       help: this._onHelpBrowser,
       openDocument: this._onOpenDocument,
       openDocumentRC: { handler: this._onOpenDocument, buttons: [2] }, // right-click
-
-      // Buttons
-      createLinkedAttack: this._onCreateLinkedAttack,
-      createSpellbook: this._onCreateSpellbook,
     },
   };
 
@@ -190,29 +164,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     switch (group) {
       case "links":
         config.initial = "children";
-        if (this.item.type === "class") {
-          config.initial = "supplements";
-        } else if (pf1.const.chargeSharingItems.has(this.item.type)) {
-          if (!this.item.links.charges) {
-            config.initial = "charges";
-          }
-        }
-        // Remove charges for items without them or not allowed to share them
-        if (
-          !pf1.const.chargeSharingItems.has(this.item.type) ||
-          !this.item.system.schema.fields.uses ||
-          this.item.links.charges
-        ) {
-          config.tabs.findSplice((t) => t.id === "charges");
-        }
         break;
       case "primary": {
         config.initial = "description";
 
-        // Hide tabs requiring identified state
-        if (!game.user.isGM && this.item.system.showIdentified !== false) {
-          config.tabs = config.tabs.filter((t) => t.identified !== true);
-        }
         // Drop changes if item doesn't support them
         const hasChanges = "changes" in this.item.system.schema.fields;
         if (!hasChanges) {
@@ -276,7 +231,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       actor,
       item,
       document: item, // Reference used by unknown data
-      data: item.toObject().system, // Raw saved system data
+      source: item.system._source, // Raw saved system data
       name: item.name,
       system,
       itemType: game.i18n.localize(CONFIG.Item.typeLabels[item.type]),
@@ -296,9 +251,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       choices: {},
       schema: this.document.system.schema,
       has: {
-        summary: ["spell", "feat", "class"].includes(item.type),
+        summary: "summary" in system.schema.fields.description.fields,
       },
       tabs: {},
+      showIdentified: this.showIdentified,
     };
 
     for (const groupId of Object.keys(this.constructor.TABS)) {
@@ -309,38 +265,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Currency
     context.labels.standardCurrency = game.i18n.localize(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
-    if (this.item.type === "container") {
-      context.currency = pf1.utils.currency.types();
-      for (const [cid, cdata] of Object.entries(context.currency)) {
-        cdata.value = this.item.system.currency[cid];
-        context.hasCurrency ||= cdata.value > 0;
-      }
-    }
-
-    context.source = context.data; // TODO: Refactor all .data to .source
-
-    // Item type identifiers
-    const isPhysical = item.isPhysical;
-    const isWeapon = item.type === "weapon";
-    const isAttack = item.type === "attack";
-    const isWeaponLike = isAttack && item.subType === "weapon";
-    const isNaturalAttack = isAttack && system.subType === "natural";
-    const isClass = item.type === "class";
-    const isSpell = item.type === "spell";
-    const isImplant = item.type === "implant";
-    const isEquipment = item.type === "equipment";
-    const isAmmo = item.type === "ammo";
-    const isBuff = item.type === "buff";
-
-    context.isPhysical = isPhysical;
-    context.isWeapon = isWeapon;
-    context.isAttack = isAttack;
-    context.isWeaponLike = isWeaponLike;
-    context.isNaturalAttack = isNaturalAttack;
-    context.isClass = isClass;
-    context.isSpell = isSpell;
-    context.isImplant = isImplant;
-    context.isEquipment = isEquipment;
 
     if (context.canClassLink) {
       context.hasClassLink = !!item.system.class;
@@ -352,35 +276,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Include sub-items
     context.items = item.items?.map((i) => i.toObject()) ?? [];
-
-    // Add hit die size options for classes
-    if (isClass) {
-      context.hitDieSizes = {};
-      for (const size of context.config.hitDieSizes) {
-        context.hitDieSizes[size] = game.i18n.format("PF1.DieSize", { size });
-      }
-
-      context.choices.hdProgressionTypes = {
-        ...Object.fromEntries(Object.entries(pf1.config.hitDieProgression).map(([key, { label }]) => [key, label])),
-        custom: game.i18n.localize("PF1.HDProgression.Types.custom"),
-      };
-
-      context.isMythic = this.item.subType === "mythic";
-
-      if (item.system.wealth) {
-        const context = { formula: item.system.wealth, item: this.item };
-        const max = Roll.defaultImplementation.safeRollSync(item.system.wealth, undefined, context, undefined, {
-          maximize: true,
-        })?.total;
-        const min = Roll.defaultImplementation.safeRollSync(item.system.wealth, undefined, context, undefined, {
-          minimize: true,
-        })?.total;
-        if (max > 0) {
-          context.wealth ??= {};
-          context.wealth.average = (max + min) / 2;
-        }
-      }
-    }
 
     context.canShareResource = pf1.const.chargeSharingItems.has(item.type);
     context.chargeSource = item.links.charges;
@@ -394,19 +289,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!item.isPhysical) delete context.limitedUsePeriods.single;
     context.isRechargeable = pf1.config.limitedUsePeriodOrder.includes(system.uses?.per);
 
-    context.isActivatable = !["race", "class", "container", "loot"].includes(item.type);
+    context.isActivatable = "actions" in item.system.schema.fields;
     context.hasAction = item.hasAction;
     context.hasAttack = item.hasAttack;
     context.hasDamage = item.hasDamage;
-    context.showBothDescriptions = context.isGM && context.isPhysical;
-    context.isIdentified = item.system.identified !== false;
-    context.showIdentified = item.system.showIdentified !== false;
-    if (context.showIdentified && context.isPhysical) context.showBothDescriptions = true;
+
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
-    context.showInCombat = ["weapon", "spell", "equipment", "consumable"].includes(item.type);
-    if (item.type === "feat" && ["feat", "classFeat", "racial", "misc"].includes(item.subType))
-      context.showInCombat = true;
+    context.showInCombat = "showInCombat" in system.schema.fields;
 
     // Identification information
     context.identify ??= {};
@@ -438,457 +328,22 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       };
     }
 
-    // Add spellcasting configuration
-    if (isClass) {
-      context.casting = {
-        types: pf1.config.spellcasting.type,
-        spells: pf1.config.spellcasting.spells,
-        progression: {
-          high: "PF1.High",
-          med: "PF1.Medium",
-          low: "PF1.Low",
-        },
-      };
-
-      if (actor) {
-        context.missingSpellbook = !Object.values(actor.system.spells ?? {}).some(
-          (book) => book.class?.length && book.class === system.tag
-        );
-      }
-    }
-
-    /** @type {DescriptionAttribute[]} */
-    context.descriptionAttributes = [];
-
-    // Override description attributes
-    if (context.isPhysical) {
-      // Add quantity
-      context.descriptionAttributes.push(
-        {
-          isNumber: true,
-          isRelative: true,
-          name: "system.quantity",
-          label: game.i18n.localize("PF1.Quantity"),
-          value: system.quantity || 0,
-          decimals: 0,
-          id: "data-quantity",
-          constraints: {
-            min: 0,
-            step: 1,
-          },
-        },
-        // Add weight
-        {
-          isNumber: true,
-          isRelative: true,
-          name: "system.weight.value",
-          label: game.i18n.localize("PF1.Weight"),
-          value: system.weight.converted.total,
-          fakeValue: true,
-          inputValue: system.weight.converted.value,
-          decimals: 2,
-          tooltip: "weight",
-          id: "data-weight-value",
-          constraints: {
-            min: 0,
-            step: 0.01,
-          },
-        }
-      );
-
-      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
-
-      // Add price
-      if (context.isGM) {
-        context.descriptionAttributes.push(
-          {
-            isNumber: true,
-            isRelative: true,
-            name: "system.price",
-            label: game.i18n.localize("PF1.Price"),
-            value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
-            decimals: priceDecimals,
-            tooltip: "price",
-            id: "data-price",
-            constraints: {
-              min: 0,
-              step: 0.01,
-            },
-          },
-          {
-            isNumber: true,
-            isRelative: true,
-            name: "system.unidentified.price",
-            label: game.i18n.localize("PF1.UnidentifiedPriceShort"),
-            value: item.system.getValue({ sellValue: 1, forceUnidentified: true, inLowestDenomination: false }),
-            decimals: priceDecimals,
-            tooltip: "unidprice",
-            id: "data-unidentifiedPrice",
-            constraints: {
-              min: 0,
-              step: 0.01,
-            },
-          }
-        );
-      } else if (context.showIdentified) {
-        context.descriptionAttributes.push({
-          isNumber: true,
-          isRelative: true,
-          name: "system.price",
-          label: game.i18n.localize("PF1.Price"),
-          value: item.getValue({ sellValue: 1 }),
-          decimals: priceDecimals,
-          tooltip: "price",
-          id: "data-price",
-          constraints: {
-            min: 0,
-            step: 0.01,
-          },
-        });
-      } else {
-        context.descriptionAttributes.push({
-          isNumber: true,
-          isRelative: true,
-          name: "system.unidentified.price",
-          fakeName: true,
-          label: game.i18n.localize("PF1.Price"),
-          value: item.system.getValue({ sellValue: 1, inLowestDenomination: false }),
-          decimals: priceDecimals,
-          tooltip: "price",
-          id: "data-price",
-          constraints: {
-            min: 0,
-            step: 0.01,
-          },
-        });
-      }
-
-      // Add hit points
-      if (!context.isImplant) {
-        context.descriptionAttributes.push(
-          {
-            isRange: true,
-            label: game.i18n.localize("PF1.HPShort"),
-            current: {
-              isNumber: true,
-              isRelative: true,
-              name: "system.hp.value",
-              value: system.hp?.value || 0,
-              constraints: {
-                step: 1,
-                max: system.hp?.max || 0,
-              },
-            },
-            max: {
-              isNumber: true,
-              isRelative: true,
-              name: "system.hp.base",
-              fakeValue: true,
-              inputValue: system.hp.base,
-              value: system.hp?.max || 0,
-              constraints: {
-                min: 0,
-                step: 1,
-              },
-            },
-          },
-          // Add hardness
-          {
-            isNumber: true,
-            isRelative: true,
-            label: game.i18n.localize("PF1.Hardness"),
-            name: "system.hardness",
-            decimals: 0,
-            value: system.hardness.total || 0,
-            fakeValue: true,
-            inputValue: this.item._source.system.hardness || 0,
-            constraints: {
-              min: 0,
-              step: 1,
-            },
-          }
-        );
-      }
-
-      let disableEquipping = false;
-      if (item.inContainer) {
-        if (item.canEquip === false) disableEquipping = true;
-        else if (context.isImplant) disableEquipping = true;
-      }
-
-      // Add equipped/implanted flag
-      if (context.isImplant) {
-        context.descriptionAttributes.push({
-          isBoolean: true,
-          name: "system.implanted",
-          label: game.i18n.localize("PF1.Implanted"),
-          value: system.implanted,
-          disabled: disableEquipping,
-        });
-      } else {
-        // Certain loot types don't have equipped
-        if (item.type === "loot" && pf1.config.unequippableLoot.has(this.item.subType)) disableEquipping = true;
-
-        context.descriptionAttributes.push({
-          isBoolean: true,
-          name: "system.equipped",
-          label: game.i18n.localize("PF1.Equipped"),
-          value: system.equipped,
-          disabled: disableEquipping,
-        });
-      }
-
-      // Add carried flag
-      context.descriptionAttributes.push({
-        isBoolean: true,
-        name: "system.carried",
-        label: game.i18n.localize("PF1.Carried"),
-        value: system.carried || item.system.implanted || false,
-        disabled: item.inContainer || item.system.implanted || false,
-      });
-    }
-
-    if (context.isPhysical || item.isQuasiPhysical) {
-      // Add broken flag
-      if (!context.isImplant) {
-        context.descriptionAttributes.push({
-          isBoolean: true,
-          name: "system.broken",
-          label: game.i18n.localize("PF1.Broken"),
-          value: system.broken,
-          disabled: context.isNaturalAttack,
-        });
-      }
-
-      // Add masterwork flag
-      if (!context.isImplant) {
-        context.descriptionAttributes.push({
-          isBoolean: true,
-          name: "system.masterwork",
-          label: game.i18n.localize("PF1.Masterwork"),
-          value: system.masterwork,
-          disabled: context.isNaturalAttack,
-        });
-      }
-    }
-
-    if (context.isPhysical) {
-      // Add identified flag for GM
-      if (game.user.isGM) {
-        context.descriptionAttributes.push({
-          isBoolean: true,
-          name: "system.identified",
-          label: game.i18n.localize("PF1.Identified"),
-          value: system.identified ?? true,
-          disabled: !game.user.isGM,
-        });
-      }
-    }
-
-    // Prepare feat specific stuff
-    if (item.type === "feat") {
-      context.isClassFeature = system.subType === "classFeat";
-      context.isTemplate = system.subType === "template";
-
-      context.abilityTypes = Object.fromEntries(
-        Object.entries(pf1.config.abilityTypes).map(([key, { short, long }]) => [key, `${long} (${short})`])
-      );
-    }
+    this._addSidebarFields(context);
+    context.sidebarFields.sort((a, b) => a.sort - b.sort);
 
     // Add skill list to items that support them
-    if (system.classSkills) {
+    if (system.classSkills?.size) {
       context.classSkills = [...system.classSkills]
         .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s]?.label || s)
         .sort((a, b) => collator.compare(a, b));
     }
 
-    // Prepare attack-specific stuff
-    if (isAttack) {
-      context.alignments = this._prepareAlignments();
-    }
-
+    const isEquipment = item.type === "equipment";
     const material = isEquipment ? this.item.system.armor?.material : this.item.system.material;
     if (material?.addon?.length) {
       context.materialAddons = {};
       for (const key of material.addon) {
         context.materialAddons[key] = true;
-      }
-    }
-
-    // Prepare categories for weapons
-    if (isWeaponLike) {
-      system.weapon ??= {};
-      system.weapon.category ||= "simple";
-      system.weapon.type ||= "1h";
-    }
-
-    // Prepare weapon specific stuff
-    if (isWeapon || isWeaponLike) {
-      const category = isWeapon ? system.subType : system.weapon.category;
-      const wsubtype = isWeapon ? system.weaponSubtype : system.weapon.type;
-
-      switch (category) {
-        case "siege":
-          context.isRanged = ["direct", "indirect"].includes(wsubtype);
-          break;
-        case "heavy":
-        case "firearm":
-          context.isRanged = true;
-          break;
-        default:
-          context.isRanged = wsubtype === "ranged" || system.properties?.thr === true;
-          break;
-      }
-    }
-
-    if (isWeapon || isWeaponLike) {
-      context.weaponCategories = { types: {}, subTypes: {} };
-      for (const [k, v] of Object.entries(pf1.config.weaponTypes)) {
-        context.weaponCategories.types[k] = v._label;
-      }
-      let type;
-      if (isWeapon) type = system.subType;
-      else if (isWeaponLike) type = system.weapon?.category;
-
-      if (type in pf1.config.weaponTypes) {
-        for (const [k, v] of Object.entries(pf1.config.weaponTypes[type])) {
-          // Add static targets
-          if (!k.startsWith("_")) context.weaponCategories.subTypes[k] = v;
-        }
-      }
-    }
-
-    if (isWeapon) {
-      context.alignments = this._prepareAlignments();
-    }
-
-    // Prepare equipment specific stuff
-    if (isEquipment) {
-      // Prepare categories for equipment
-      context.equipmentCategories = { types: {}, subTypes: {} };
-      for (const [k, v] of Object.entries(pf1.config.equipmentTypes)) {
-        context.equipmentCategories.types[k] = v._label;
-      }
-      const subType = system.subType;
-      if (subType in pf1.config.equipmentTypes) {
-        for (const [k, v] of Object.entries(pf1.config.equipmentTypes[subType])) {
-          // Add static targets
-          if (!k.startsWith("_")) context.equipmentCategories.subTypes[k] = v;
-        }
-      }
-
-      // Prepare slots for equipment
-      context.equipmentSlots = pf1.config.equipmentSlots.wondrous;
-
-      // Whether the current equipment type has multiple slots
-      context.hasMultipleSlots = item.system.hasSlots;
-
-      context.hasSubCategory = item.system.isArmor;
-      context.isArmorOrShield = item.system.isArmor;
-
-      // Can be held in different ways
-      context.variableHands = ["wondrous", "other"].includes(item.subType);
-    }
-
-    if (isImplant) {
-      context.subTypes = pf1.config.implantTypes;
-
-      context.isCybertech = item.subType === "cybertech";
-      if (context.isCybertech) context.slots = pf1.config.implantSlots.cybertech;
-    }
-
-    // Prepare spell specific stuff
-    if (context.isSpell) {
-      /** @type {pf1.models.actor.components.SpellbookModel|null} */
-      let spellbook = null;
-      if (actor) spellbook = system.spellbook;
-
-      context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
-      context.isPreparedSpell = !context.isSpontaneousLike;
-      context.usesSpellpoints = spellbook?.spellPoints?.useSystem ?? false;
-      context.standardSlots = !context.usesSpellpoints;
-      if (!this.item.actor) {
-        // Pretend this uses everything when not on an actor
-        context.usesSpellpoints = true;
-        context.standardSlots = true;
-      }
-      context.unlimitedCantrips = spellbook?.unlimitedCantrips === true && system.level === 0;
-      context.isAtWill = system.atWill;
-      context.spellbooks = actorData?.spells ?? {};
-      context.spellbookChoices = Object.fromEntries(
-        Object.entries(context.spellbooks)
-          .filter(([_, { inUse }]) => inUse)
-          .map(([key, { label }]) => [key, label])
-          .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1))
-      );
-
-      // Reverse mapping of pf1.config.divineFocus for readability
-      const dfVariants = { DF: 1, MDF: 2, FDF: 3 };
-      system.components ??= {};
-      const df = system.components.divineFocus;
-      // Force intrinsic DF components
-      if (df === dfVariants.MDF) system.components.material = true;
-      if (df === dfVariants.FDF) system.components.focus = true;
-
-      // Generate component list according to spellbook
-      const c = { ...system.components };
-      context.components = c;
-      if (spellbook) {
-        const isDivine = spellbook.kind === "divine";
-        if (isDivine) {
-          if (df === dfVariants.FDF) c.focus = false;
-          if (df === dfVariants.MDF) c.material = false;
-        } else {
-          c.divineFocus = false;
-        }
-      }
-
-      context.alignments = this._prepareAlignments();
-    }
-
-    if (isBuff) {
-      context.noDurationTiming = !system.duration.units || ["turn", "combat"].includes(system.duration.units);
-    }
-
-    // Prepare class specific stuff
-    if (isClass) {
-      context.isMythicPath = system.subType === "mythic";
-
-      for (const [a, s] of Object.entries(system.savingThrows)) {
-        const saveCfg = pf1.config.savingThrows[a];
-        s.label = saveCfg.label;
-        s.default = saveCfg.ability;
-      }
-
-      for (const [a, s] of Object.entries(system.fc)) {
-        s.label = pf1.config.favouredClassBonuses[a];
-      }
-
-      context.isBaselikeClass = pf1.config.favoredClassTypes.has(system.subType);
-      context.isRacialHD = system.subType === "racial";
-      context.isNPCClass = system.subType === "npc";
-      context.isPCClass = !context.isNPCClass && !context.isRacialHD;
-
-      /** @type {pf1.applications.settings.HealthConfigModel} */
-      const healthConfig = game.settings.get("pf1", "healthConfig");
-      context.healthConfig = actor ? healthConfig.getClassHD(this.item, actor.type) : null;
-      context.actorHealthConfig = healthConfig.getActorConfig(actor);
-    }
-
-    if (item.type === "consumable") {
-      context.hasSpellType = pf1.const.spellLikeConsumables.has(item.subType);
-    }
-
-    if (isAmmo) {
-      context.alignments = this._prepareAlignments();
-    }
-
-    // Prepare ammunition
-    context.canUseAmmo = !context.isNaturalAttack && item.type !== "spell";
-    if (context.canUseAmmo && item.system.ammo?.type) {
-      context.defaultAmmo = item.defaultAmmo;
-      if (context.defaultAmmo) {
-        context.invalidDefaultAmmo = context.defaultAmmo.system.subType !== item.system.ammo.type;
       }
     }
 
@@ -1010,36 +465,13 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? pf1.config.measureUnitsShort.m
       : pf1.config.measureUnitsShort.ft;
 
-    // Prepare speeds
-    if (item.type === "race") {
-      // Speeds
-      context.speeds = [];
-      for (const key of pf1.const.movementKeys) {
-        const value = item.system.speeds?.[key] ?? 0;
-        if (value === 0) continue;
-        let descriptor;
-        if (key === "fly") {
-          const fm = item.system.speeds.flyManeuverability || "average";
-          descriptor = `PF1.Movement.FlyManeuverability.Quality.${fm}`;
-        }
-        context.speeds.push({
-          value: pf1.utils.convertDistance(value)[0],
-          mode: key,
-          label: `PF1.Movement.Mode.${key}`,
-          descriptor,
-        });
-      }
-    }
-
     // Prepare alignment change
     if (this.item.alignmentChange) {
       context.alignmentChange = pf1.utils.internal.formatAlignmentChange(this.item.alignmentChange);
     }
 
     // Content source, fill in from registry
-    if (context.showIdentified) {
-      this._prepareContentSource(context);
-    }
+    this._prepareContentSource(context);
 
     context.dr = pf1.utils.internal.parseResistances(this.item.system.dr, "dr");
     context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
@@ -1063,7 +495,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
 
     // Main descriptions
-    const pIdentDesc = context.showIdentified
+    const pIdentDesc = this.showIdentified
       ? await this.item
           .getDescription({ rollData, header: false, footer: false, body: true, isolated })
           .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
@@ -1121,7 +553,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     return context;
   }
 
+  get showIdentified() {
+    return true;
+  }
+
+  get canShowSource() {
+    return true;
+  }
+
+  /**
+   * Populate sidebar fields.
+   *
+   * @protected
+   * @param {object} context
+   */
+  _addSidebarFields(context) {
+    /** @type {SidebarField[]} */
+    context.sidebarFields = [];
+  }
+
   _prepareContentSource(context) {
+    if (!this.canShowSource) return;
+
     const sources = this._getContentSources();
     if (!sources?.length) return;
 
@@ -1150,22 +603,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       info.title ||= source.id || game.i18n.localize("PF1.Unknown"); // Attempt to amend invalid/bad entries
       return info;
     });
-  }
-
-  _prepareAlignments() {
-    const alignments = this.item.system.alignments ?? {};
-
-    const choices = {};
-
-    for (const type of Object.keys(pf1.config.damageResistances)) {
-      choices[type] = {
-        id: type,
-        label: pf1.config.damageResistances[type],
-        value: alignments[type] ?? false,
-      };
-    }
-
-    return choices;
   }
 
   async _prepareLinks(context) {
@@ -1778,6 +1215,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} _target - Click target
    */
   static _onEditAlignmentChange(event, _target) {
+    if (!this.isEditable) return;
+
     event.preventDefault();
 
     let app = Object.values(this.item.apps).find(
@@ -1988,6 +1427,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onDeleteScriptCall(event, target) {
+    if (!this.isEditable) return;
+
     const scriptId = target.closest("[data-script-id]").dataset.scriptId;
     /** @type {pf1.components.ItemScriptCall} */
     const script = this.item.scriptCalls.get(scriptId);
@@ -2059,20 +1500,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     event.preventDefault();
 
     pf1.applications.helpBrowser.openUrl(target.dataset.url);
-  }
-
-  /**
-   * Use Item
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static _onUse(event, target) {
-    const options = { event };
-    if (event.shiftKey) options.skipDialog = true;
-    return this.item.use(options);
   }
 
   /**
@@ -2432,56 +1859,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Handle {@link pf1.components.ItemChange} drop events.
-   *
-   * @internal
-   * @param {DragEvent} event - The originating drop event
-   * @param {object} data - The data extracted from the drop event
-   * @returns {Promise<void>}
-   */
-  async _onDropChange(event, data) {
-    const item = this.item;
-
-    /** @type {pf1.components.ItemChange} */
-    const change = await fromUuid(data.uuid);
-    const chData = change.toObject();
-
-    /** @type {ItemPF} */
-    const parentItem = change.document;
-
-    const changeId = chData._id || data.changeId;
-
-    this.changeTab("changes", "primary", { event });
-
-    const isSameItem = parentItem === item;
-
-    // Sort in same item
-    if (isSameItem) {
-      const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
-      if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
-
-      // Dropped onto self, ignore.
-      if (changeId === targetChangeId) return void console.debug(`Change [${data.uuid}] dropped onto itself; ignoring`);
-
-      // Re-arrange
-      /** @type {Array<object>} */
-      const changes = item.toObject().system.changes ?? [];
-      const removed = changes.findSplice((c) => c._id === changeId);
-      if (!removed) return;
-      const idx = changes.findIndex((c) => c._id === targetChangeId);
-      if (idx !== -1) {
-        changes.splice(idx, 0, removed);
-        return item.update({ "system.changes": changes });
-      }
-    }
-    // Duplicate
-    else {
-      delete chData._id;
-      return pf1.components.ItemChange.create([chData], { parent: item });
-    }
-  }
-
-  /**
    * Handle spawning the TraitSelector application which allows a checkbox of multiple trait options
    *
    * @private
@@ -2572,90 +1949,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Edit Movement Speeds
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static _onEditSpeeds(event, target) {
-    event.preventDefault();
-
-    let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.SpeedEditor && o.document === this.item
-    );
-    app ??= new pf1.applications.SpeedEditor({ document: this.item });
-    app.render({ force: true, focus: true });
-  }
-
-  /**
-   * Handle ambiguous clicks on actions
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event - The click event on the item
-   * @param {HTMLElementEventMap} target
-   */
-  static async _onActionClick(event, target) {
-    // Right click, edit
-    if (event.button === 2) {
-      this.constructor._onEditAction.call(this, event, target);
-    }
-    // Left click, expand
-    else {
-      this.constructor._onActionSummary.call(this, event, target);
-    }
-  }
-
-  /**
-   * Toggle inline display of an item's summary/description by expanding or hiding info div
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event - The click event on the item
-   * @param {HTMLElementEventMap} target
-   */
-  static async _onActionSummary(event, target) {
-    event.preventDefault();
-
-    const li = event.target.closest(".item[data-action-id]");
-    // Check whether pseudo-item belongs to another collection
-    const action = this.item.actions.get(li.dataset.actionId);
-
-    const rollData = action.getRollData();
-
-    // For actions (embedded into a parent item), show only the action's summary instead of a complete one
-    const { actionDescription, properties } = await action.getChatData({ chatcard: false, rollData });
-
-    // Toggle summary
-    if (li.classList.contains("expanded")) {
-      const summary = li.querySelector(".action-summary");
-      pf1.utils.dom.slideUp(summary, { remove: true });
-    } else {
-      const templateData = {
-        description: actionDescription,
-        properties,
-      };
-      const content = await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/items/parts/item-action-summary.hbs",
-        templateData
-      );
-
-      const div = document.createElement("div");
-      div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
-        rollData,
-        secrets: this.item.isOwner,
-        evaluate: false,
-      });
-
-      const summary = div.firstElementChild;
-      pf1.utils.dom.slideDown(summary, { parent: li });
-    }
-    li.classList.toggle("expanded");
-  }
-
-  /**
    * Open linked Document sheet.
    *
    * @private
@@ -2673,116 +1966,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     else doc = await fromUuid(uuid, { relative: this.actor });
 
     doc.sheet.render(true, { focus: true }); // TODO: Handle AppV1 and AppV2 separately
-  }
-
-  /**
-   * Get Unique Action Name
-   *
-   * @internal
-   * @param {string} base
-   */
-  _getUniqueActionName(base) {
-    base = base.replace(/\s*\(\d+\)$/, ""); // Strip existing number
-
-    let name = base;
-    const names = new Set(this.item.actions?.map((act) => act.name) ?? []);
-    if (names.size === 0) return base;
-
-    let iter = 1;
-    // Find unique name
-    while (names.has(name)) name = `${base} (${iter++})`;
-
-    return name;
-  }
-
-  /**
-   * Create Action
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onCreateAction(event, target) {
-    event.preventDefault();
-
-    const baseName = ["weapon", "attack"].includes(this.item.type)
-      ? game.i18n.localize("PF1.Attack")
-      : game.i18n.localize("PF1.Use");
-
-    const newActionData = {
-      name: this._getUniqueActionName(baseName),
-    };
-
-    const newActions = await pf1.components.Action.create(newActionData, { parent: this.item });
-    for (const action of newActions) action.sheet.render(true);
-  }
-
-  /**
-   * Edit Action
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onEditAction(event, target) {
-    event.preventDefault();
-
-    const li = target.closest(".item[data-action-id]");
-    if (!this.element.contains(li)) return;
-
-    this.item.actions.get(li.dataset.actionId).sheet.render(true);
-  }
-
-  /**
-   * Duplicate Action
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onDuplicateAction(event, target) {
-    const actionId = target.closest(".item[data-action-id]")?.dataset.actionId;
-
-    const action = this.item.actions.get(actionId).toObject();
-    action.name = this._getUniqueActionName(action.name);
-    delete action._id;
-
-    const [change] = await pf1.components.Action.create(action, { parent: this.item });
-
-    change.sheet.render(true);
-  }
-
-  /**
-   * Delete Action
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onDeleteAction(event, target) {
-    const actionId = target.closest(".item[data-action-id]").dataset.actionId;
-    const action = this.item.actions.get(actionId);
-
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
-    const confirmed = effectiveSkipDialog
-      ? true
-      : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }) },
-          classes: ["pf1-v2", "delete-action"],
-          content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
-          modal: true, // Require dialog to be resolved
-        });
-
-    if (!confirmed) return;
-
-    action.delete();
   }
 
   /**
@@ -2833,250 +2016,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Open static tooltip for a Change
-   *
-   * @internal
-   * @param {PointerEvent} event
-   */
-  async _onOpenChangeMenu(event) {
-    const el = event.target;
-
-    const changeId = el.dataset.changeId;
-    if (!changeId) return;
-
-    // Already open
-    if (document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) return;
-
-    const content = document.createElement("div");
-    content.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
-      { changeId }
-    );
-
-    //  Map to sheet actions
-    content.addEventListener(
-      "click",
-      (event) => {
-        const button = event.target;
-        const { action } = button.dataset;
-
-        const handler = this.options.actions[action];
-
-        handler?.call(this, event, button);
-      },
-      { signal: this.#controller.signal }
-    );
-
-    await game.tooltip.activate(el, {
-      html: content,
-      locked: true,
-      direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
-      cssClass: "pf1 change-menu change-" + changeId,
-    });
-  }
-
-  /**
-   * Edit Change
-   *
-   * @internal
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event - Click event
-   * @param {HTMLElement} target
-   * @param {boolean} [tooltip] - Is this event from locked tooltip?
-   * @returns {void}
-   */
-  static _onEditChange(event, target) {
-    event.preventDefault();
-    const el = event.target;
-    const changeId = el.closest("[data-change-id]").dataset.changeId;
-    const change = this.item.changes.get(changeId);
-    if (!change) throw new Error(`Could not find change "${changeId}"`);
-
-    // eslint-disable-next-line unicorn/prefer-query-selector
-    const tooltip = document.getElementById("tooltip");
-    const isTooltip = tooltip.contains(target);
-
-    if (isTooltip) game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
-    return void pf1.applications.ChangeEditor.wait({ change, document: this.item });
-  }
-
-  /**
-   * Duplicate Change
-   *
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {void}
-   */
-  static _onDuplicateChange(event, target) {
-    event.preventDefault();
-
-    const { changeId } = target.dataset;
-
-    const changes = this.item.toObject().system.changes ?? [];
-    const old = changes.find((c) => c._id === changeId);
-    delete old._id;
-
-    const tooltip = target.closest(".locked-tooltip");
-    game.tooltip.dismissLockedTooltip(tooltip);
-
-    return pf1.components.ItemChange.create([old], { parent: this.item });
-  }
-
-  /**
-   * Delete Change
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onDeleteChange(event, target) {
-    event.preventDefault();
-
-    const changeId = target.dataset.changeId;
-
-    const tooltip = target.closest(".locked-tooltip");
-    game.tooltip.dismissLockedTooltip(tooltip);
-    const change = this.item.changes.get(changeId);
-
-    if (!change) throw new Error(`Change "${changeId}" not found!`);
-
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = change.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
-    const confirmed = effectiveSkipDialog
-      ? true
-      : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize("PF1.Changes.Delete.Title") },
-          classes: ["pf1-v2", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
-          modal: true, // Require dialog to be resolved
-        });
-
-    if (confirmed) change.delete();
-  }
-
-  /**
-   * Create Change
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onCreateChange(event, target) {
-    event.preventDefault();
-
-    const [change] = await pf1.components.ItemChange.create([{ modifier: "untyped" }], { parent: this.item });
-
-    if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
-  }
-
-  /**
-   *  Create Context Note
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {void}
-   */
-  static async _onCreateContextNote(event, target) {
-    event.preventDefault();
-
-    const contextNotes = this.item.toObject().system.contextNotes || [];
-    contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
-    const updateData = { "system.contextNotes": contextNotes };
-
-    this.item.update(updateData);
-  }
-
-  /**
-   * Delete Context Note
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {Promise<unknown>}
-   */
-  static async _onDeleteContextNote(event, target) {
-    const li = target.closest(".context-note[data-note]");
-    const noteIndex = Number(li.dataset.note);
-
-    /** @type {Array<string>} */
-    const contextNotes = this.item.toObject().system.contextNotes || [];
-    contextNotes.splice(noteIndex, 1);
-    const updateData = { "system.contextNotes": contextNotes };
-
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
-    const confirmed = effectiveSkipDialog
-      ? true
-      : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize("PF1.ContextNotes.Delete.Title") },
-          classes: ["pf1-v2", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p>`,
-          modal: true, // Require dialog to be resolved
-        });
-
-    if (!confirmed) return;
-
-    this.item.update(updateData);
-  }
-
-  /**
-   * Select Context Note Target
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onSelectContextNoteTarget(event, target) {
-    event.preventDefault();
-
-    if (!this.isEditable) return;
-
-    // Prepare categories and changes to display
-    const li = target.closest(".context-note[data-note]");
-    const noteIndex = Number(li.dataset.note);
-    const note = this.item.system.contextNotes[noteIndex];
-    const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
-      actor: this.item.actor,
-      item: this.item,
-    });
-
-    // Sort specific categories
-    const sortable = new Set(["skill"]);
-    const collator = pf1.utils.i18n.sortCollator;
-    for (const category of categories) {
-      if (!sortable.has(category.key)) continue;
-      category.items.sort((a, b) => collator.compare(a.label, b.label));
-    }
-
-    const part1 = note?.target?.split(".")[0];
-    const category = pf1.config.contextNoteTargets[part1]?.category ?? part1;
-
-    // Show widget
-    const result = await pf1.applications.CategorizedItemPicker.wait({
-      window: { title: "PF1.Application.ContextNoteTargetSelector.Title" },
-      categories,
-      selected: { category, item: note?.target },
-    });
-
-    if (!result) return;
-
-    const updateData = {};
-    updateData[`system.contextNotes.${noteIndex}.target`] = result;
-    this.item.update(updateData);
-  }
-
-  /**
    * Delete Link
    *
    * @private
@@ -3086,6 +2025,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<unknown>}
    */
   static async _onDeleteLink(event, target) {
+    if (!this.isEditable) return;
+
     event.preventDefault();
 
     const { type, uuid, index } = target.dataset;
@@ -3168,61 +2109,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Create Linked Attack
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onCreateLinkedAttack(event, target) {
-    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
-
-    if (this.item.type !== "weapon") throw new Error("Only weapons can be created linked attacks from!");
-
-    const item = this.item;
-
-    const attackItem = pf1.documents.item.ItemAttackPF.fromItem(item);
-
-    // Show in quickbar only if if the original item is there
-    attackItem.system.showInQuickbar = item.system.showInQuickbar;
-
-    // Create attack
-    const newAttack = await Item.implementation.create(attackItem, { parent: this.actor });
-    if (!newAttack) throw new Error("Failed to create attack from weapon");
-
-    // Disable quick use of original weapon
-    await item.update({ "system.showInQuickbar": false });
-
-    // Create link
-    await item.createItemLink("children", newAttack, undefined, { interactive: true });
-
-    // Notify user
-    ui.notifications.success("PF1.NotificationCreatedAttack", { format: { item: item.name } });
-  }
-
-  /**
-   * Create Spellbook
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onCreateSpellbook(event, target) {
-    event.preventDefault();
-
-    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
-
-    if (this.item.type !== "class") throw new Error("Only classes can create linked spellbooks!");
-
-    await this.item.actor.createSpellbook({ ...this.item.system.casting, class: this.item.system.tag });
-
-    // HACK: The above does not re-render this item sheet for some reason
-    this.render();
-  }
-
-  /**
    * Open Entry Selector
    *
    * @private
@@ -3260,6 +2146,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onEditSet(event, target) {
+    if (!this.isEditable) return;
+
     const options = {
       path: target.dataset.for,
       title: target.dataset.title,
@@ -3290,6 +2178,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onEditMap(event, target) {
+    if (!this.isEditable) return;
+
     const options = {
       path: target.dataset.for,
       title: target.dataset.title,
@@ -3396,6 +2286,304 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * Open static tooltip for a Change
+   *
+   * @internal
+   * @param {PointerEvent} event
+   */
+  async _onOpenChangeMenu(event) {
+    const el = event.target;
+
+    const changeId = el.dataset.changeId;
+    if (!changeId) return;
+
+    // Already open
+    if (document.querySelector(`.locked-tooltip.pf1.change-${changeId}`)) return;
+
+    const content = document.createElement("div");
+    content.innerHTML = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
+      { changeId }
+    );
+
+    //  Map to sheet actions
+    content.addEventListener(
+      "click",
+      (event) => {
+        const button = event.target;
+        const { action } = button.dataset;
+
+        const handler = this.options.actions[action];
+
+        handler?.call(this, event, button);
+      },
+      { signal: this.abortSignal }
+    );
+
+    await game.tooltip.activate(el, {
+      html: content,
+      locked: true,
+      direction: foundry.helpers.interaction.TooltipManager.implementation.TOOLTIP_DIRECTIONS.LEFT,
+      cssClass: "pf1 change-menu change-" + changeId,
+    });
+  }
+
+  /**
+   * Edit Change
+   *
+   * @internal
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event - Click event
+   * @param {HTMLElement} target
+   * @param {boolean} [tooltip] - Is this event from locked tooltip?
+   * @returns {void}
+   */
+  static _onEditChange(event, target) {
+    event.preventDefault();
+    const el = event.target;
+    const changeId = el.closest("[data-change-id]").dataset.changeId;
+    const change = this.item.changes.get(changeId);
+    if (!change) throw new Error(`Could not find change "${changeId}"`);
+
+    // eslint-disable-next-line unicorn/prefer-query-selector
+    const tooltip = document.getElementById("tooltip");
+    const isTooltip = tooltip.contains(target);
+
+    if (isTooltip) game.tooltip.dismissLockedTooltip(el.closest(".locked-tooltip"));
+    return void pf1.applications.ChangeEditor.wait({ change, document: this.item });
+  }
+
+  /**
+   * Duplicate Change
+   *
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static _onDuplicateChange(event, target) {
+    event.preventDefault();
+
+    const { changeId } = target.dataset;
+
+    const changes = this.item.toObject().system.changes ?? [];
+    const old = changes.find((c) => c._id === changeId);
+    delete old._id;
+
+    const tooltip = target.closest(".locked-tooltip");
+    game.tooltip.dismissLockedTooltip(tooltip);
+
+    return pf1.components.ItemChange.create([old], { parent: this.item });
+  }
+
+  /**
+   * Delete Change
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteChange(event, target) {
+    if (!this.isEditable) return;
+
+    event.preventDefault();
+
+    const changeId = target.dataset.changeId;
+
+    const tooltip = target.closest(".locked-tooltip");
+    game.tooltip.dismissLockedTooltip(tooltip);
+    const change = this.item.changes.get(changeId);
+
+    if (!change) throw new Error(`Change "${changeId}" not found!`);
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = change.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("PF1.Changes.Delete.Title") },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (confirmed) change.delete();
+  }
+
+  /**
+   * Create Change
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateChange(event, target) {
+    event.preventDefault();
+
+    const [change] = await pf1.components.ItemChange.create([{ modifier: "untyped" }], { parent: this.item });
+
+    if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
+  }
+
+  /**
+   *  Create Context Note
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onCreateContextNote(event, target) {
+    event.preventDefault();
+
+    const contextNotes = this.item.toObject().system.contextNotes || [];
+    contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
+    const updateData = { "system.contextNotes": contextNotes };
+
+    this.item.update(updateData);
+  }
+
+  /**
+   * Delete Context Note
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<unknown>}
+   */
+  static async _onDeleteContextNote(event, target) {
+    if (!this.isEditable) return;
+
+    const li = target.closest(".context-note[data-note]");
+    const noteIndex = Number(li.dataset.note);
+
+    /** @type {Array<string>} */
+    const contextNotes = this.item.toObject().system.contextNotes || [];
+    contextNotes.splice(noteIndex, 1);
+    const updateData = { "system.contextNotes": contextNotes };
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    /** @type {boolean} */
+    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
+    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const confirmed = effectiveSkipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("PF1.ContextNotes.Delete.Title") },
+          classes: ["pf1-v2", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (!confirmed) return;
+
+    this.item.update(updateData);
+  }
+
+  /**
+   * Select Context Note Target
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onSelectContextNoteTarget(event, target) {
+    event.preventDefault();
+
+    if (!this.isEditable) return;
+
+    // Prepare categories and changes to display
+    const li = target.closest(".context-note[data-note]");
+    const noteIndex = Number(li.dataset.note);
+    const note = this.item.system.contextNotes[noteIndex];
+    const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
+      actor: this.item.actor,
+      item: this.item,
+    });
+
+    // Sort specific categories
+    const sortable = new Set(["skill"]);
+    const collator = pf1.utils.i18n.sortCollator;
+    for (const category of categories) {
+      if (!sortable.has(category.key)) continue;
+      category.items.sort((a, b) => collator.compare(a.label, b.label));
+    }
+
+    const part1 = note?.target?.split(".")[0];
+    const category = pf1.config.contextNoteTargets[part1]?.category ?? part1;
+
+    // Show widget
+    const result = await pf1.applications.CategorizedItemPicker.wait({
+      window: { title: "PF1.Application.ContextNoteTargetSelector.Title" },
+      categories,
+      selected: { category, item: note?.target },
+    });
+
+    if (!result) return;
+
+    const updateData = {};
+    updateData[`system.contextNotes.${noteIndex}.target`] = result;
+    this.item.update(updateData);
+  }
+
+  /**
+   * Handle {@link pf1.components.ItemChange} drop events.
+   *
+   * @internal
+   * @param {DragEvent} event - The originating drop event
+   * @param {object} data - The data extracted from the drop event
+   * @returns {Promise<void>}
+   */
+  async _onDropChange(event, data) {
+    const item = this.item;
+
+    /** @type {pf1.components.ItemChange} */
+    const change = await fromUuid(data.uuid);
+    const chData = change.toObject();
+
+    /** @type {ItemPF} */
+    const parentItem = change.document;
+
+    const changeId = chData._id || data.changeId;
+
+    this.changeTab("changes", "primary", { event });
+
+    const isSameItem = parentItem === item;
+
+    // Sort in same item
+    if (isSameItem) {
+      const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
+      if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
+
+      // Dropped onto self, ignore.
+      if (changeId === targetChangeId) return void console.debug(`Change [${data.uuid}] dropped onto itself; ignoring`);
+
+      // Re-arrange
+      /** @type {Array<object>} */
+      const changes = item.toObject().system.changes ?? [];
+      const removed = changes.findSplice((c) => c._id === changeId);
+      if (!removed) return;
+      const idx = changes.findIndex((c) => c._id === targetChangeId);
+      if (idx !== -1) {
+        changes.splice(idx, 0, removed);
+        return item.update({ "system.changes": changes });
+      }
+    }
+    // Duplicate
+    else {
+      delete chData._id;
+      return pf1.components.ItemChange.create([chData], { parent: item });
+    }
+  }
+
+  /**
    * Control effect notes and footnotes
    *
    * @private
@@ -3426,6 +2614,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<unknown>}
    */
   static async _onDeleteCardNote(event, target) {
+    if (!this.isEditable) return;
+
     event.preventDefault();
 
     const { name, action } = target.dataset;
@@ -3488,8 +2678,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Ensure that damage ends up in an Array
-   *
    * @hidden
    * @override
    * @param {Event} event        The form submission event
@@ -3500,7 +2688,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);
 
-    const oldData = this.item.toObject();
     /**
      * System data in form data
      *
@@ -3510,7 +2697,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const links = system.links;
 
     if (links) {
-      const oldLinks = oldData.system?.links ?? {};
+      const oldLinks = this.item.system._source.links ?? {};
       // Handle links arrays
       for (const [linkType, typedLinks] of Object.entries(links)) {
         if (Array.isArray(typedLinks)) continue; // Already handled by something else
@@ -3519,115 +2706,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         links[linkType] = foundry.utils.deepClone(oldLinks[linkType] ?? []);
         for (const [index, linkData] of Object.entries(typedLinks)) {
           links[linkType][index] = foundry.utils.mergeObject(links[linkType][index] ?? {}, linkData);
-        }
-      }
-    }
-
-    // Target for relative input handling
-    const targetName = event.target?.name;
-
-    // Handle relative input
-    function relativeInput(key, { min = -Infinity, max = Infinity, current, quantity = false, decimals = 0 } = {}) {
-      let value = foundry.utils.getProperty(system, key);
-      if (value === undefined) return null;
-
-      value = value.normalize("NFKD");
-
-      // Not editing, unset value to prevent absurd changes
-      if (targetName !== `system.${key}`) {
-        foundry.utils.setProperty(system, key, undefined);
-        return null;
-      }
-
-      // Add or subtract values
-      let newValue;
-
-      // Relative input
-      if (/^(\+|-)([.\d]+)/.test(value)) {
-        const operator = RegExp.$1;
-        let value = parseFloat(RegExp.$2);
-        if (operator === "-") value = -value;
-        current ??= foundry.utils.getProperty(oldData.system, key);
-        newValue = current + value;
-      }
-      // Exact value
-      else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
-        newValue = parseFloat(value.replace(/^=/, ""));
-      }
-      // Cleared
-      else if (value === "") {
-        newValue = 0;
-      }
-      // Reset on invalid value
-      else {
-        newValue = 0;
-        // Trigger warning for bad value
-        event.target.setCustomValidity(game.i18n.localize("PF1.Warning.InvalidInput"));
-      }
-
-      foundry.utils.setProperty(system, key, pf1.utils.limitPrecision(Math.clamp(newValue, min, max), decimals));
-      return newValue;
-    }
-
-    if (this.item.isPhysical) {
-      // Ensure values are stored as lbs
-      if (system.weight) {
-        if (system.weight?.value !== undefined) {
-          const current = pf1.utils.convertWeight(oldData.system.weight?.value ?? 0);
-          const value = relativeInput("weight.value", { current, decimals: 2, quantity: true });
-          if (value === null) {
-            system.weight.value = undefined;
-          } else {
-            system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
-          }
-        }
-
-        if (system.weight?.reduction?.value !== undefined) {
-          const current = pf1.utils.convertWeight(oldData.system.weight?.reduction?.value ?? 0);
-          const value = relativeInput("weight.reduction.value", { min: 0, decimals: 2, current });
-          if (value === null) {
-            system.weight.reduction.value = undefined;
-          } else {
-            system.weight.reduction.value = pf1.utils.convertWeightBack(system.weight.reduction.value);
-          }
-        }
-      }
-
-      // Relative input handling, which also cancels updates if no relative input happened.
-      // Avoids value drift caused by displayed value not agreeing with base value
-
-      // Change currencies with relative values
-      if (typeof system.currency === "object") {
-        for (const currencyId of Object.keys(formData.system.currency)) {
-          relativeInput(`currency.${currencyId}`, { min: 0 });
-        }
-      }
-      relativeInput("quantity", { min: 0 });
-
-      const priceDecimals = decimalPlaces(pf1.config.currency.standardRate);
-
-      // Adjust with quantity
-      relativeInput("price", { min: 0, quantity: true, decimals: priceDecimals });
-      relativeInput("unidentified.price", { min: 0, quantity: true, decimals: priceDecimals });
-
-      // Adjust current and max HP relatively
-      relativeInput("hp.value", { min: 0, current: this.item.system.hp?.value });
-      relativeInput("hp.base", { min: 1 });
-      relativeInput("hardness", { min: 0 });
-
-      relativeInput("weight.reduction.percent", { min: 0, max: 100, decimals: 0 });
-
-      // Adjust current or max HP if adjusting the other would break logical constraints
-      const nHpVal = system.hp?.value;
-      const hpVal = nHpVal ?? oldData.system.hp?.value ?? 0;
-      const nHpBase = system.hp?.base;
-      const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
-
-      // Adjust only if the relevant field was edited
-      if (targetName === "system.hp.value") {
-        const realMax = this.item.system.hp?.max || 0;
-        if (Number.isFinite(nHpVal) && hpVal > realMax) {
-          foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));
         }
       }
     }
@@ -3643,28 +2721,62 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         .map(([key]) => key);
     }
 
-    // Validate max uses formula and set current uses to maximum if null
-    if (
-      formData.system.uses?.maxFormula &&
-      formData.system.uses?.maxFormula !== (this.item.system.uses?.maxFormula || "")
-    ) {
-      try {
-        const roll = new pf1.dice.RollPF(formData.system.uses.maxFormula, this.item.getRollData()).evaluateSync();
-        formData.system.uses.value ??= roll.total;
-      } catch (err) {
-        console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
-      }
-    }
-
-    const preparation = formData.system?.preparation;
-    if (preparation) {
-      if (typeof preparation.value === "boolean") {
-        preparation.value = preparation.value === true ? 1 : 0;
-        preparation.max = preparation.value;
-      }
-    }
-
-    // Update the Item
     return formData;
+  }
+
+  /**
+   * Handle relative input
+   *
+   * @protected
+   * @param {string} name - Input name property
+   * @param {string} key - Path
+   * @param {object} updateData - Update data
+   * @param {object} [options] - Additional options
+   * @param {number} [options.min] - Minimum allowed value
+   * @param {number} [options.max] - Maximum allowed value
+   * @param {*} [options.current] - Current value
+   * @param {number} [options.decimals=0] - Allowed decimal precision
+   * @returns {void}
+   */
+  _relativeInput(name, key, updateData, { min = -Infinity, max = Infinity, current, decimals = 0 } = {}) {
+    let value = foundry.utils.getProperty(updateData, key);
+    if (value === undefined) return null;
+
+    value = value.normalize("NFKD");
+
+    // Not editing, unset value to prevent absurd changes
+    if (name !== `system.${key}`) {
+      foundry.utils.setProperty(updateData, key, undefined);
+      return null;
+    }
+
+    // Add or subtract values
+    let newValue;
+
+    // Relative input
+    if (/^(\+|-)([.\d]+)/.test(value)) {
+      const operator = RegExp.$1;
+      let value = parseFloat(RegExp.$2);
+      if (operator === "-") value = -value;
+      current ??= foundry.utils.getProperty(this.item.system._source, key);
+      newValue = current + value;
+    }
+    // Exact value
+    else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
+      newValue = parseFloat(value.replace(/^=/, ""));
+    }
+    // Cleared
+    else if (value === "") {
+      newValue = 0;
+    }
+    // Reset on invalid value
+    else {
+      newValue = 0;
+      // Trigger warning for bad value
+      throw new Error("Invalid value");
+    }
+
+    foundry.utils.setProperty(updateData, key, pf1.utils.limitPrecision(Math.clamp(newValue, min, max), decimals));
+    return newValue;
   }
 }

@@ -19,7 +19,7 @@
         <li data-tooltip-html="@classes.{{system.tag}}.level : {{system.level}}<br>@item.level : {{system.level}}{{#unless isMythicPath}}<br>@classes.{{system.tag}}.hitDice : {{system.hitDice}}{{/unless}}">
           <label>
             {{#if isMythicPath}}{{localize "PF1.Tier"}}{{else}}{{localize "PF1.Level"}}{{/if}}:
-            <input type="text" class="value blended level" name="system.level" value="{{system.level}}" placeholder="0" data-dtype="Number">
+            <input type="number" class="value blended level" name="system.level" value="{{system.level}}" placeholder="0" min="0" step="1">
           </label>
         </li>
       </ul>

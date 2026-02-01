@@ -188,18 +188,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Make sure stuff remains an array
     // TODO: Obsolete this
-    const keepPaths = [
-      "system.attackNotes",
-      "system.effectNotes",
-      "system.contextNotes",
-      "system.scriptCalls",
-      "system.actions",
-      "system.changes",
-    ];
+    const keepPaths = ["attackNotes", "effectNotes", "contextNotes", "scriptCalls", "actions", "changes"];
 
-    const itemData = this.parent.toObject();
+    const oldData = this.toObject();
     for (const path of keepPaths) {
-      pf1.utils.internal.keepUpdateArray(itemData, changed, path);
+      pf1.utils.internal.keepUpdateArray(oldData, changed.system, path);
     }
 
     // Ensure class associations remain in level order

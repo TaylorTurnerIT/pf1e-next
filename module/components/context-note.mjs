@@ -11,8 +11,8 @@ export class ContextNote extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      text: new fields.StringField({ initial: "", nullable: false, blank: true }),
-      target: new fields.StringField({ initial: "", nullable: false, blank: true }),
+      text: new fields.StringField({ initial: undefined, nullable: false, blank: true }),
+      target: new fields.StringField({ initial: undefined, nullable: false, blank: true }),
     };
   }
 

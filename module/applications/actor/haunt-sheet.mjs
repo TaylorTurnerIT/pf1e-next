@@ -251,8 +251,8 @@ export class HauntSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @override
    * @hidden
+   * @override
    */
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);

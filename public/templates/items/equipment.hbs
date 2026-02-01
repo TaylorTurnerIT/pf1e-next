@@ -131,7 +131,7 @@
         </div>
       </div>
       {{else}}
-      <input type="hidden" name="system.slot" value="{{data.subType}}">
+      <input type="hidden" name="system.slot" value="{{source.subType}}">
       {{/if}}
       {{/if}}
 
@@ -143,7 +143,7 @@
       <div class="form-group">
         <label>{{localize "PF1.Hands"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.hands" value="{{data.hands}}" min="0" step="1" placeholder="0">
+          <input type="number" name="system.hands" value="{{source.hands}}" min="0" step="1" placeholder="0">
         </div>
       </div>
       {{/if}}
@@ -157,7 +157,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ArmorClass"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.value" value="{{data.armor.value}}" min="0" step="1" placeholder="0">
+          <input type="number" name="system.armor.value" value="{{source.armor.value}}" min="0" step="1" placeholder="0">
         </div>
       </div>
 
@@ -166,7 +166,7 @@
       <div class="form-group">
         <label>{{localize "PF1.EnhancementBonus"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.enh" value="{{data.armor.enh}}" min="0" step="1" placeholder="0">
+          <input type="number" name="system.armor.enh" value="{{source.armor.enh}}" min="0" step="1" placeholder="0">
         </div>
       </div>
       {{/if}}
@@ -175,7 +175,7 @@
       <div class="form-group">
         <label>{{localize "PF1.MaxDexterityModifier"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.dex" value="{{data.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" step="1">
+          <input type="number" name="system.armor.dex" value="{{source.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" step="1">
         </div>
       </div>
 
@@ -183,7 +183,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ACPLong"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.armor.acp" value="{{data.armor.acp}}" placeholder="0" min="0" step="1">
+          <input type="number" name="system.armor.acp" value="{{source.armor.acp}}" placeholder="0" min="0" step="1">
         </div>
       </div>
 
@@ -191,7 +191,7 @@
       <div class="form-group">
         <label>{{localize "PF1.ArcaneSpellFailure"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.spellFailure" value="{{data.spellFailure}}" placeholder="0" min="0" step="1">
+          <input type="number" name="system.spellFailure" value="{{source.spellFailure}}" placeholder="0" min="0" step="1">
         </div>
       </div>
 

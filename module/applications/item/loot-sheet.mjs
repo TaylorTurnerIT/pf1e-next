@@ -1,0 +1,32 @@
+import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
+
+/**
+ * Sheet for `loot` type items.
+ *
+ * @hideconstructor
+ */
+export class LootSheetPF extends PhysicalItemSheetPF {
+  static SHEET_CONFIG = {
+    types: ["loot"],
+    makeDefault: true,
+  };
+
+  static DEFAULT_OPTIONS = {
+    window: {
+      icon: "fa-solid fa-gem",
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   * @param {object} options
+   * @returns {object}
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    context.isLoot = true;
+
+    return context;
+  }
+}

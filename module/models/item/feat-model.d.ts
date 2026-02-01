@@ -4,6 +4,7 @@ export {};
 
 declare module "./feat-model.mjs" {
   interface FeatModel {
+    subType: keyof typeof pf1.config.featTypes;
     traitType?: string;
     traitCategory?: string;
     racePoints?: number;

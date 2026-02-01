@@ -272,12 +272,11 @@ export function keepUpdateArray(sourceObj, targetObj, keepPath) {
   if (newValue === undefined) return;
   if (Array.isArray(newValue)) return;
 
-  const newArray = foundry.utils.deepClone(foundry.utils.getProperty(sourceObj, keepPath) || []);
+  const newArray = foundry.utils.getProperty(sourceObj, keepPath) || [];
 
   for (const [key, value] of Object.entries(newValue)) {
     if (foundry.utils.getType(value) === "Object") {
-      const subData = foundry.utils.expandObject(value);
-      newArray[key] = foundry.utils.mergeObject(newArray[key], subData);
+      newArray[key] = foundry.utils.mergeObject(newArray[key], value);
     } else {
       newArray[key] = value;
     }
@@ -473,4 +472,18 @@ export function formatAlignmentChange(alignmentChange) {
         value: game.i18n.localize(`PF1.Alignments.${alignmentChange.value}`),
       });
   }
+}
+
+/**
+ * Calculate decimal places
+ *
+ * @internal
+ * @param {number} n
+ * @returns {number}
+ */
+export function decimalPlaces(n) {
+  let d = 0;
+  // biome-ignore lint/suspicious/noAssignInExpressions: much more complex without
+  while ((n /= 10) >= 1) d++;
+  return d;
 }

@@ -2,6 +2,8 @@ export {};
 
 declare module "./implant-model.mjs" {
   interface ImplantModel {
+    subType: keyof typeof pf1.config.implantTypes;
+
     /**
      * Implantation cost
      */

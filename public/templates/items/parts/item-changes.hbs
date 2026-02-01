@@ -140,6 +140,7 @@
 
   <ol class="item-list context-notes">
     {{#each contextNotes}}
+    {{log this}}
     <li class="item context-note flexrow" data-note="{{@key}}">
       <div class="item-name flexrow">
         <textarea class="context-note-text context-text" name="system.contextNotes.{{@key}}.text" placeholder="{{localize "PF1.Notes"}}">{{{text}}}</textarea>
@@ -147,6 +148,7 @@
 
       <div class="item-target flexrow">
         <span class="context-note-target{{#unless isValid}} invalid{{/unless}}" data-action="selectContextNoteTarget">{{label}}</span>
+        <input type="hidden" name="system.contextNotes.{{@key}}.target" value="{{target}}">
       </div>
 
       <div class="controls basic">

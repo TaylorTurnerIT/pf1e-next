@@ -3,6 +3,7 @@ export {};
 
 declare module "./equipment-model.mjs" {
   interface EquipmentModel {
+    subType: keyof typeof pf1.config.equipmentTypes;
     slot?: keyof typeof pf1.config.equipmentSlots.wondrous;
     equipmentSubtype?: string;
     masterwork?: boolean;

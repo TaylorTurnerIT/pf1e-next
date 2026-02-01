@@ -4,6 +4,7 @@ export {};
 
 declare module "./attack-model.mjs" {
   interface AttackModel {
+    subType: keyof typeof pf1.config.attackTypes;
     weapon?: {
       category?: string;
       type?: string;
