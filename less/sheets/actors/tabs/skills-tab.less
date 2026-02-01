@@ -9,6 +9,11 @@
     }
   }
 
+  abbr,
+  .control.skill-create {
+    color: var(--color-text-secondary);
+  }
+
   header {
     flex: 0;
     display: flex;
@@ -134,7 +139,10 @@
 
         &.untrained {
           .skill-name {
-            color: rgba(0, 0, 0, 0.6);
+            color: var(--color-text-subtle);
+            h4 {
+              color: inherit;
+            }
           }
 
           .action.roll {
@@ -191,7 +199,7 @@
 
         .skill-ability {
           &:disabled {
-            color: var(--color-text-primary);
+            color: var(--color-text-secondary);
             text-align: center;
           }
         }

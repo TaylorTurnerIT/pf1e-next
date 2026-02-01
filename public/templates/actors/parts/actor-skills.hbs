@@ -1,5 +1,5 @@
 {{#*inline "skill"}}
-<li class="skill draggable {{#if arbitrary}}arbitrary{{/if}} {{#if subSkillId}}sub-skill{{/if}} {{#if untrained}}untrained{{/if}} {{#if compendiumEntry}}compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
+<li class="skill draggable {{#if arbitrary}}arbitrary{{else}}{{#if untrained}}untrained{{/if}}{{/if}} {{#if subSkillId}}sub-skill{{/if}} {{#if compendiumEntry}}compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
   <div class="skill-name" data-tooltip-extended="skill.{{key}}">
     {{#if arbitrary}}
     <a class="control skill-create" data-action="createSubSkill" data-tooltip="PF1.AddSkill">
