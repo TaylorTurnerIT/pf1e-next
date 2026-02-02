@@ -176,6 +176,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             isRelative: true,
             name: "system.hp.value",
             value: system.hp?.value || 0,
+            derived: true,
             constraints: {
               step: 1,
               max: system.hp?.max || 0,

@@ -27,6 +27,7 @@ export class PhysicalItemModel extends ActionItemModel {
       // Durability
       hp: new fields.SchemaField(
         {
+          offset: new fields.NumberField({ integer: true, max: 0, ...optional }),
           base: new fields.NumberField({ integer: true, min: 0, ...optional }),
         },
         { ...optional }
@@ -202,14 +203,9 @@ export class PhysicalItemModel extends ActionItemModel {
 
     // Convert .hp.value into .hp.offset
     const hp = changed.system?.hp;
-    if (hp?.value !== undefined) {
-      let max = this._source.hp?.max ?? 0;
-      const oldBase = this._source.hp?.base;
-      if (hp.base !== undefined && hp.base !== oldBase) {
-        max += hp.base - oldBase;
-      }
-      hp.offset ??= hp.value - max;
-      delete hp.value;
+    if (typeof hp?.value === "number") {
+      const max = this.hp?.max ?? 0;
+      hp.offset = hp.value - max;
     }
 
     await this._resetChargesOnQuantityUpdate(changed);

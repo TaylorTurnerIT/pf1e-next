@@ -8,6 +8,7 @@
       {{#with constraints}}
       min="{{min}}" step="{{step}}" max="{{max}}"
       {{/with}}
+      {{#if derived}}data-derived="true"{{/if}}
       {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
       type="text"
       {{#if isNumber}}

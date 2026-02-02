@@ -2084,10 +2084,19 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     target.readOnly = false;
 
     // Get and set real value
-    const { inputValue } = target.dataset;
-    let origValue = inputValue ?? foundry.utils.getProperty(this.item._source, target.name);
+    const { inputValue, derived } = target.dataset;
+
+    let origValue = inputValue;
+    if (origValue === undefined) {
+      if (derived) origValue = foundry.utils.getProperty(this.item, target.name);
+      else origValue = foundry.utils.getProperty(this.item._source, target.name);
+    }
+
     const displayValue = target.value;
-    target.value = origValue || "";
+    if (origValue !== undefined) {
+      target.value = origValue;
+    }
+
     target.select();
 
     // Restore old display on unfocus if nothing was changed
@@ -2678,6 +2687,24 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * Override to disable `validate({clean:true})` that makes preUpdate handler transforms fail by no longer receiving needed data.
+   *
+   * @hidden
+   * @override
+   *
+   * Synced with v13.351
+   */
+  _prepareSubmitData(event, form, formData, updateData) {
+    const submitData = this._processFormData(event, form, formData);
+    if (updateData) {
+      foundry.utils.mergeObject(submitData, updateData, { performDeletions: true });
+      foundry.utils.mergeObject(submitData, updateData, { performDeletions: false });
+    }
+    this.document.validate({ changes: submitData, clean: false, fallback: false });
+    return submitData;
+  }
+
+  /**
    * @hidden
    * @override
    * @param {Event} event        The form submission event
@@ -2735,14 +2762,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {number} [options.min] - Minimum allowed value
    * @param {number} [options.max] - Maximum allowed value
    * @param {*} [options.current] - Current value
+   * @param {number|null} [options.fallback] - Fallback value for odd values
    * @param {number} [options.decimals=0] - Allowed decimal precision
    * @returns {void}
    */
-  _relativeInput(name, key, updateData, { min = -Infinity, max = Infinity, current, decimals = 0 } = {}) {
+  _relativeInput(name, key, updateData, { min = -Infinity, max = Infinity, current, decimals = 0, fallback = 0 } = {}) {
     let value = foundry.utils.getProperty(updateData, key);
-    if (value === undefined) return null;
-
-    value = value.normalize("NFKD");
 
     // Not editing, unset value to prevent absurd changes
     if (name !== `system.${key}`) {
@@ -2750,24 +2775,30 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       return null;
     }
 
+    value = value.normalize("NFKD");
+
     // Add or subtract values
     let newValue;
 
+    // Cast to zero
+    if (value === undefined || value === null) {
+      newValue = 0;
+    }
     // Relative input
-    if (/^(\+|-)([.\d]+)/.test(value)) {
+    else if (/^(\+|-)([.\d]+)/.test(value)) {
       const operator = RegExp.$1;
       let value = parseFloat(RegExp.$2);
       if (operator === "-") value = -value;
       current ??= foundry.utils.getProperty(this.item.system._source, key);
       newValue = current + value;
     }
-    // Exact value
-    else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
-      newValue = parseFloat(value.replace(/^=/, ""));
-    }
     // Cleared
     else if (value === "") {
       newValue = 0;
+    }
+    // Exact value
+    else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
+      newValue = parseFloat(value.replace(/^=/, ""));
     }
     // Reset on invalid value
     else {
