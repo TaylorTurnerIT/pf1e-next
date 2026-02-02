@@ -3,18 +3,17 @@
     margin: 0.5rem;
 
     padding: 1px;
-
-    // Fix Foundry's <hr> in light theme
-    .theme-light & {
-      background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
-    }
-  }
-
-  &.application hr {
-    margin: 0;
   }
 
   table {
     margin: unset; // Undo Foundry
+  }
+}
+
+// Fix Foundry's <hr> in light theme
+body.theme-light .pf1-v2,
+.pf1-v2.theme-light {
+  hr {
+    background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
   }
 }

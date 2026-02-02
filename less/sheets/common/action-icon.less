@@ -11,7 +11,14 @@
   }
 
   &:hover > i {
-    animation: dice-spin 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
+    animation: pf1-dice-spin 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
     transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-v2.application .action.roll:hover > i {
+    transform: scale(1.1);
+    animation: none;
   }
 }

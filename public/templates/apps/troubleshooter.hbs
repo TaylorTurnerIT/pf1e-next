@@ -36,15 +36,17 @@
     </label>
   </div>
 
+  <hr>
+
 	<button type="button" data-action="migrate" data-target="world" {{disabled migrating.world}}>
-		<i class="progress spinner fa-solid fa-spinner"></i>
+		<i class="progress spinner fa-spin-pulse fa-solid fa-spinner"></i>
 		{{localize "PF1.Troubleshooter.Actions.MigrateWorld"}}
 		<i class="progress check fa-solid fa-check"></i>
 	</button>
 	<p class="hint">{{{localize "PF1.Troubleshooter.Actions.MigrateWorldHint"}}}</p>
 
 	<button type="button" data-action="migrate" data-target="modules" {{disabled (or (not isGM) migrating.modules)}}>
-		<i class="progress spinner fa-solid fa-spinner"></i>
+		<i class="progress spinner fa-spin-pulse fa-solid fa-spinner"></i>
 		{{localize "PF1.Troubleshooter.Actions.MigrateModules"}}
 		<i class="progress check fa-solid fa-check"></i>
 	</button>

@@ -8,7 +8,6 @@
 
     label {
       cursor: pointer;
-      margin-bottom: 0.25rem;
     }
 
     button {
@@ -32,13 +31,16 @@
         margin: 0;
 
         &.spinner {
-          animation: pf1-v2-constant-spin 2.5s infinite linear;
           color: var(--color-text-accent);
         }
 
         &.check {
           color: var(--pf1-v2-text-success);
         }
+      }
+
+      &.active .progress {
+        visibility: visible;
       }
 
       &.finished .progress {
@@ -58,6 +60,14 @@
           visibility: visible;
         }
       }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-v2.application.troubleshooter {
+    .form-body button .progress.spinner {
+      animation: none;
     }
   }
 }
