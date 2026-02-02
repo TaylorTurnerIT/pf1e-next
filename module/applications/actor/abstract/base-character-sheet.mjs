@@ -231,6 +231,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       }))
       .sort((a, b) => collator.compare(a.label, b.label));
 
+    this._prepareEncumbrance(context);
+
+    // Spellbooks
     if (context.usesAnySpellbook) {
       context.choices.casterProgression = Object.fromEntries(
         Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label])
@@ -343,5 +346,350 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         else context.magicItems.unidentified.push(itemData);
       }
     }
+  }
+
+  /* --- SPELLS --- */
+
+  /**
+   * Insert a spell into the spellbook object when rendering the character sheet
+   *
+   * @internal
+   * @param {object} data - The Actor data being prepared
+   * @param {Array} spells - The spell data being prepared
+   * @param {string} bookKey - The key of the spellbook being prepared
+   * @returns {object} - Spellbook data
+   */
+  _prepareSpellbook(data, spells, bookKey) {
+    /** @type {pf1.models.actor.components.SpellbookModel} */
+    const book = this.actor.system.spells?.[bookKey];
+    if (!book) return;
+
+    const min = book.hasCantrips ? 0 : 1;
+    let max = 9;
+    if (book.autoSpellLevelCalculation) {
+      const cl = book.cl.autoSpellLevelTotal;
+
+      const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];
+      // Check against undefined protects against bad CL modifications.
+      max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
+    } else {
+      if (book.casterType === "low") max = 4;
+      else if (book.casterType === "med") max = 6;
+    }
+
+    // Reduce spells to the nested spellbook structure
+    const spellbook = [];
+    for (let level = 0; level < 10; level++) {
+      const levelData = book.levels[level];
+      if (!levelData) continue; // Not valid spell level for this character
+
+      const valid = levelData.valid && !Number.isNaN(levelData.max);
+
+      spellbook[level] = {
+        ...pf1.config.sheetSections.spells.spell,
+        id: `level-${level}`,
+        level,
+        valid,
+        usesSlots: true,
+        spontaneous: book.spontaneous,
+        prepared: book.prepared,
+        canPrepare: data.actor.type === "character",
+        label: pf1.config.spellLevels[level],
+        items: [],
+        uses: levelData.value || 0,
+        slots: levelData.slots,
+        hasIssues: valid && levelData.hasIssues,
+        lowAbilityScore: levelData.lowAbilityScore,
+        lowLevel: levelData.lowLevel,
+        known: levelData.known,
+        preparation: levelData.preparation,
+        invalidSlots: levelData.invalidSlots,
+        mismatchSlots: levelData.mismatchSlots,
+        invalidKnown: levelData.invalidKnown,
+        mismatchKnown: levelData.mismatchKnown,
+        domain: levelData.domain,
+        data: levelData,
+        isSchool: book.isSchool,
+        unlimitedCasts: level === 0 && book.unlimitedCantrips,
+      };
+    }
+
+    // Add arbitrary level for collecting invalid spells
+    const invalidLevelData = {
+      id: `level-invalid`,
+      level: 99,
+      label: game.i18n.localize("PF1.Unknown"),
+      valid: false,
+      items: [],
+    };
+
+    // Sort spells into their respective levels
+    for (const spell of spells) {
+      const lvl = spell.level ?? min;
+      const levelData = spellbook[lvl] ?? invalidLevelData;
+
+      levelData.items.push(spell);
+    }
+
+    // Append invalid level if it has anything
+    if (invalidLevelData.items.length > 0) spellbook.push(invalidLevelData);
+
+    // Return only levels with something
+    return spellbook.filter((levelData) => {
+      if (!levelData) return false;
+      if (levelData.items.length > 0) return true;
+      const { level } = levelData;
+      return level <= max && level >= min;
+    });
+  }
+
+  /**
+   * @protected
+   * @param {object} context - Context
+   */
+  _prepareSpellbooks(context) {
+    const spells = context.items.filter((i) => i.type === "spell");
+
+    // Add to combat tab where appropriate
+    const cspells = context.attacks.find((c) => c.id === "spell");
+    if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
+
+    // Organize Spellbook
+    let hasASF = false;
+    let hasSpellbooks = false;
+    const spellbookSections = {};
+    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
+    const spellbooks = context.system.spells;
+
+    for (const bookId of spellbooksIds) {
+      const spellbook = spellbooks[bookId];
+
+      const tabConfig = context.tabs.spellbooks[bookId];
+
+      // Required for spellbook selection in settings
+      spellbookSections[bookId] = { ...spellbook, label: spellbook.label, tab: tabConfig };
+
+      // The rest are unnecessary processing if spellbook is not enabled
+      if (!spellbook.inUse) continue;
+
+      hasSpellbooks = true;
+      const book = spellbookSections[bookId];
+      const spellbookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
+      // Level sections
+      book.sections = this._prepareSpellbook(context, spellbookSpells, bookId);
+      book.rollData = context.rollData.spells[bookId];
+      book.classId = spellbook.class;
+      book.class = context.rollData.classes[spellbook.class];
+      if (spellbook.arcaneSpellFailure) hasASF = true;
+    }
+
+    if (hasASF) {
+      // TODO: Make ASF proper change target
+
+      const asf = this.actor.itemTypes.equipment
+        .filter((item) => item.isActive)
+        .reduce((total, item) => total + (item.system.spellFailure || 0), 0);
+
+      context.asf = {
+        total: asf,
+      };
+    }
+
+    // Class selection list, only used by spellbooks
+    if (hasSpellbooks) {
+      const collator = pf1.utils.i18n.sortCollator;
+      const allClasses = this.actor.itemTypes.class
+        .map((cls) => [cls.system.tag, cls.name])
+        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
+      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
+      context.classList = Object.fromEntries(allClasses);
+    }
+
+    context.spellbooks = spellbookSections;
+  }
+
+  /* --- SKILLS --- */
+
+  /**
+   * Prepare adventure/background skill distinction if needed.
+   *
+   * @internal
+   * @param {object} context
+   */
+  _prepareSkillsets(context) {
+    const skills = context.skills;
+
+    const sets = {
+      all: { skills: {} },
+      adventure: { skills: {} },
+      background: { skills: {} },
+    };
+
+    const collator = pf1.utils.i18n.sortCollator;
+
+    // Sort skills by label
+    const keys = Object.keys(skills).sort((a, b) => {
+      if (skills[a].custom && !skills[b].custom) return 1;
+      if (!skills[a].custom && skills[b].custom) return -1;
+      return collator.compare(skills[a].label, skills[b].label);
+    });
+
+    for (const skillId of keys) {
+      const skl = skills[skillId];
+      // Include all but Lore and Artistry in all
+      if (!pf1.config.backgroundOnlySkills.has(skillId)) sets.all.skills[skillId] = skl;
+      if (skl.background) sets.background.skills[skillId] = skl;
+      else sets.adventure.skills[skillId] = skl;
+    }
+
+    context.skillsets = sets;
+  }
+
+  /**
+   * Calculate used and available skill ranks.
+   *
+   * @internal
+   * @param {object} context - HBS context
+   */
+  _prepareSkills(context) {
+    context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
+
+    const abilities = context.system.abilities;
+
+    const isMindless = abilities?.int?.value === null;
+    const intMod = isMindless ? 0 : (abilities?.int?.mod ?? 0);
+
+    // Rank counting
+    const skillRanks = { allowed: 0, used: 0, bgAllowed: 0, bgUsed: 0, sentToBG: 0 };
+
+    // Count used skill ranks
+    for (const skl of Object.values(context.rollData.skills)) {
+      if (context.useBGSkills && skl.background) {
+        skillRanks.bgUsed += skl.rank;
+      } else {
+        skillRanks.used += skl.rank;
+      }
+
+      for (const subSkl of Object.values(skl.subSkills ?? {})) {
+        if (context.useBGSkills && skl.background) {
+          skillRanks.bgUsed += subSkl.rank;
+        } else {
+          skillRanks.used += subSkl.rank;
+        }
+      }
+    }
+
+    // Allowed skill ranks from HD, classes, intelligence, FCB, etc.
+    const classes = this.actor.itemTypes.class.filter((cls) => cls.system.subType !== "mythic");
+
+    for (const cls of classes) {
+      // Favoured Class Bonus
+      if (pf1.config.favoredClassTypes.has(cls.subType)) {
+        skillRanks.allowed += cls.system.fc?.skill?.value || 0;
+      }
+
+      // Mindless get nothing else
+      if (isMindless) continue;
+
+      const hd = cls.system.hitDice;
+      if (hd === 0) continue;
+
+      const perLevel = cls.system.skillsPerLevel || 0;
+
+      // Int from HD still applies even if skills per level is zero.
+      skillRanks.allowed += Math.max(1, perLevel + intMod) * hd;
+
+      // Background skills
+      if (context.useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+        const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
+        if (bgranks > 0) skillRanks.bgAllowed += bgranks;
+      }
+    }
+
+    // Calculate from changes
+    skillRanks.allowed += this.actor.system.details?.skills?.bonus || 0;
+
+    // Adventure skills transferred to background skills
+    if (context.useBGSkills && skillRanks.bgUsed > skillRanks.bgAllowed) {
+      skillRanks.sentToBG = skillRanks.bgUsed - skillRanks.bgAllowed;
+      skillRanks.allowed -= skillRanks.sentToBG;
+      skillRanks.bgAllowed += skillRanks.sentToBG;
+    }
+
+    context.skillRanks = skillRanks;
+  }
+
+  /* INVENTORY */
+
+  /** @inheritDoc */
+  _prepareEncumbrance(context) {
+    /** @type {pf1.models.actor.BaseCharacterModel} */
+    const system = this.actor.system;
+    const { encumbrance } = system.attributes;
+    const carriedWeight = encumbrance.carriedWeight;
+    const load = {
+      light: encumbrance.levels.light,
+      medium: encumbrance.levels.medium,
+      heavy: encumbrance.levels.heavy,
+    };
+
+    const enc = {
+      pct: {
+        light: Math.clamp((carriedWeight * 100) / load.light, 0, 99.5),
+        medium: Math.clamp(((carriedWeight - load.light) * 100) / (load.medium - load.light), 0, 99.5),
+        heavy: Math.clamp(((carriedWeight - load.medium) * 100) / (load.heavy - load.medium), 0, 99.5),
+      },
+      encumbered: {
+        light: encumbrance.level >= pf1.config.encumbranceLevels.medium,
+        medium: encumbrance.level >= pf1.config.encumbranceLevels.heavy,
+        heavy: encumbrance.carriedWeight >= encumbrance.levels.heavy,
+      },
+      ...load,
+      aboveHead: encumbrance.levels.overhead,
+      offGround: encumbrance.levels.carry,
+      dragPush: encumbrance.levels.drag,
+      value: encumbrance.carriedWeight,
+      carryLabel: pf1.settings.weight.metric
+        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
+        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight }),
+    };
+
+    context.encumbrance = enc;
+  }
+
+  /**
+   * Focuses certain tab based on provided item.
+   *
+   * @internal
+   * @param {Item|object} item - Item document or raw data for such
+   */
+  _focusTabByItem(item) {
+    let tabId;
+    switch (item.type) {
+      case "race":
+      case "class":
+        tabId = "summary";
+        break;
+      case "spell":
+        // Focus also the subtab
+        this.changeTab(item.system.spellbook, "spellbooks");
+        tabId = "spellbook";
+        break;
+      case "buff":
+        tabId = "buffs";
+        break;
+      case "feat":
+        tabId = "feats";
+        break;
+      case "attack":
+        tabId = "combat";
+        break;
+    }
+
+    if (CONFIG.Item.dataModels[item.type].isPhysical) {
+      tabId = "inventory";
+    }
+
+    if (tabId) this.changeTab(tabId, "primary");
   }
 }

@@ -268,9 +268,6 @@ export class TrapSheetPF extends ActorSheetPF {
   }
 
   /** @inheritDoc */
-  _prepareEncumbrance() {}
-
-  /** @inheritDoc */
   get inCharacterGeneration() {
     return false;
   }

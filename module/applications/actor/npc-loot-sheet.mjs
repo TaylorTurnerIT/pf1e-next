@@ -132,9 +132,4 @@ export class LootSheetPF extends ActorSheetPF {
     // Alter inventory columns
     section.interface = { ...section.interface, value: true, actions: false, noEquip: true };
   }
-
-  /** @inheritDoc */
-  _prepareSpellbooks() {
-    // Nothing to prevent spellbook prep
-  }
 }

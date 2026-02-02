@@ -187,11 +187,6 @@ export class VehicleSheetPF extends ActorSheetPF {
     return context;
   }
 
-  /** @inheritDoc */
-  _prepareEncumbrance() {
-    return null;
-  }
-
   get inCharacterGeneration() {
     return false;
   }

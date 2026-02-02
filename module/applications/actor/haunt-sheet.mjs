@@ -276,7 +276,4 @@ export class HauntSheetPF extends ActorSheetPF {
   get inCharacterGeneration() {
     return false;
   }
-
-  /** @inheritDoc */
-  _prepareEncumbrance() {}
 }

@@ -1,6 +1,6 @@
 {{!-- Spellbook Navigation --}}
 <nav class="sheet-navigation tabs spellbooks" data-group="spellbooks">
-  {{#each spellbookData}}
+  {{#each spellbooks}}
     <a class="item {{tab.cssClass}}" data-tab="{{@key}}" data-group="spellbooks" data-action="tab">
       <span class="label">{{label}}</span>
       <span class="caster-level">{{cl.total}}</span>
@@ -9,7 +9,7 @@
 </nav>
 
 <section class="spellbooks-body">
-  {{#each spellbookData}}
+  {{#each spellbooks}}
     <div class="tab spellbook-group flexcol {{tab.cssClass}}" data-group="spellbooks" data-tab="{{@key}}" data-book-id="{{@key}}">
     {{~> "systems/pf1/templates/actors/parts/actor-spellbook.hbs" spellbook=this bookId=@key}}
     </div>
