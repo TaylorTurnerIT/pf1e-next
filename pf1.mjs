@@ -267,7 +267,7 @@ Hooks.once("init", function pf1Init() {
 
   for (const app of Object.values(applications.item)) {
     if (!app.SHEET_CONFIG) continue;
-    const label = app.SHEET_CONFIG.label || `ITEM.Types.${app.SHEET_CONFIG.types[0]}`;
+    const label = app.SHEET_CONFIG.label || `TYPES.Item.${app.SHEET_CONFIG.types[0]}`;
     DocumentSheetConfig.registerSheet(Item, "pf1", app, { ...app.SHEET_CONFIG, label });
   }
 
