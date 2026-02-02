@@ -2779,4 +2779,21 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     foundry.utils.setProperty(updateData, key, pf1.utils.limitPrecision(Math.clamp(newValue, min, max), decimals));
     return newValue;
   }
+
+  #INTERACT_COOLDOWN = 100; // ms
+  #LAST_INTERACTION = -Infinity;
+  /**
+   * Test if interaction should be blocked to eliminate doubleclicks or similar.
+   *
+   * @internal
+   * @param {PointerEvent} event
+   * @returns {boolean} - True if should lock, false otherwise.
+   */
+  _interactionBlock(event) {
+    if (event?.detail === 2) return true;
+    const now = Date.now();
+    if (this.#LAST_INTERACTION + this.#INTERACT_COOLDOWN > now) return true;
+    this.#LAST_INTERACTION = now;
+    return false;
+  }
 }

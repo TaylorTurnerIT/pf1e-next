@@ -39,7 +39,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       // Sheet
       toggleItemSummary: this._onItemSummary,
 
-      itemClick: this._onItemClick,
+      itemClick: { handler: this._onItemClick, buttons: [0, 2] },
 
       // Item
       useItem: this._onUseItem,
@@ -310,7 +310,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       // Only display summaries of items that are still present
       if (this.document.items.has(itemId)) {
         const elem = html.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
-        if (elem) this._toggleItemSummary(elem, { animation: false });
+        if (elem) this._toggleItemSummary(null, elem, { animation: false });
       } else {
         // Delete itemIds belonging to items no longer found in the actor
         this._expandedItems.findSplice((o) => o === itemId);
@@ -457,6 +457,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {HTMLElement} target
    */
   static _onItemClick(event, target) {
+    if (this._interactionBlock(event)) return;
+
     // Right-click, edit
     if (event.button === 2) {
       this.constructor._onEditItem.call(this, event, target);
@@ -480,19 +482,23 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     const li = target.closest(".item[data-item-id]");
 
-    this._toggleItemSummary(li);
+    this._toggleItemSummary(event, li);
   }
 
   /**
    * Toggle Item Summary
    *
    * @internal
+   * @param event
    * @param {HTMLElement} elem
    * @param {object} [options] - Additional options
    * @param {boolean} [options.animation=true]
+   * @param root0
+   * @param root0.animation
+   * @param root0.rollData
    * @param {object} [options.rollData]
    */
-  async _toggleItemSummary(elem, { animation = true, rollData } = {}) {
+  async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
     /** @type {ItemPF} */
@@ -505,7 +511,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-    const collapse = elem.classList.contains("expanded");
+    const collapse = this._expandedItems.has(expandedId);
+    elem.classList.toggle("expanded", !collapse);
 
     // Close summary
     if (collapse) {
@@ -539,7 +546,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       this._expandedItems.add(expandedId);
     }
-    elem.classList.toggle("expanded", !collapse);
   }
 
   /**
