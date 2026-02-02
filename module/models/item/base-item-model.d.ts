@@ -2,6 +2,8 @@ export {};
 
 declare module "./base-item-model.mjs" {
   interface BaseItemModel {
+    constructor: typeof BaseItemModel;
+
     tag?: string;
     subType?: string;
 

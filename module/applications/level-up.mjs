@@ -138,11 +138,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       throw new Error(`LevelUpForm only supports character and npc actors, received "${this.actor.type}"`);
 
     this.#token = token ?? this.actor?.token;
-
-    this.#setup();
   }
 
-  #setup() {
+  async #setup() {
     const item = this.item;
 
     this.levelUp.level = {
@@ -190,7 +188,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     this._initSimulacra();
-    this._prepareAssociations();
+    await this._prepareAssociations();
 
     this._generateLevelDeltas();
 
@@ -437,15 +435,64 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Class association additions for the new level
    */
-  _prepareAssociations() {
+  async _prepareAssociations() {
+    /** @type {number} */
     const newLevel = this.levelUp.level.new;
 
-    const assocs =
-      this.item.system.links?.supplements
-        ?.filter((a) => a.level === newLevel)
-        ?.map((a) => ({ ...fromUuidSync(a.uuid || ""), uuid: a.uuid })) ?? [];
+    const classAssocs = [];
 
-    this.levelUp.associations = assocs;
+    const filterFunc = (/** @type {pf1.models.components.LinkModel} */ a) => (a.level ?? 1) === newLevel;
+
+    /**
+     * Gets all supplements from a given item and returns them as an object with `uuid` and result
+     * from `fromUuid`.
+     *
+     * @param {ItemPF} item - The item from where to retrieve the supplements and flat it.
+     * @param {(a: pf1.models.components.LinkModel) => boolean} [filterFunc] - An optional filter function to filter supplements.
+     * @param {string} [parentItem] - The parent item uuid, used for recursion on display.
+     */
+    const addItemAssociations = async (item, filterFunc, parentItem) => {
+      /** @type {ItemPF} */
+      const currentItem = { ...(await fromUuid(item.uuid)), uuid: item.uuid, parent: parentItem };
+      classAssocs.push(currentItem);
+
+      if (currentItem.system.links?.supplements?.length) {
+        let supplements = currentItem.system.links.supplements;
+        if (filterFunc) supplements = supplements.filter(filterFunc);
+        for (const supplement of supplements) {
+          await addItemAssociations(supplement, filterFunc, currentItem.uuid);
+        }
+      }
+    };
+
+    // We add the supplements gained at this level from the class
+    await Promise.all(
+      this.item.system.links?.supplements
+        ?.filter(filterFunc)
+        ?.map((supplement) => addItemAssociations(supplement, filterFunc)) ?? []
+    );
+
+    /**
+     * Returns the item associations for the new level.
+     * For example: Force Missile from Evocation School
+     *
+     * @see {@link pf1.models.item.BaseItemModel.metadata.supplementLevel}
+     */
+    await Promise.all(
+      this.actor.items
+        .filter(
+          (i) =>
+            // Only items that allow supplement levels
+            i.system.constructor.metadata?.supplementLevel &&
+            // Only items associated with this class
+            i.system.class === this.item.system.tag &&
+            // Only items with at least one supplement gained at current level
+            i.system.links?.supplements?.some(filterFunc)
+        )
+        .map((i) => addItemAssociations(i, filterFunc))
+    );
+
+    this.levelUp.associations = classAssocs;
   }
 
   /**
@@ -453,6 +500,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @override
    */
   async _prepareContext(options) {
+    if (options.isFirstRender) await this.#setup();
+
     const itemData = this.item.toObject();
 
     const context = {

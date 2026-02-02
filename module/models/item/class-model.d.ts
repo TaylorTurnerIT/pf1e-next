@@ -38,10 +38,9 @@ declare module "./class-model.mjs" {
     };
     wealth: string;
     alignment: string;
-    links: {
-      children: Array<LinkModel>;
-      classAssociations: Array<LinkModel>;
-      supplements: Array<LinkModel>;
+    links?: {
+      children?: Array<pf1.models.components.LinkModel>;
+      supplements?: Array<pf1.models.components.LinkModel>;
     };
   }
 }
