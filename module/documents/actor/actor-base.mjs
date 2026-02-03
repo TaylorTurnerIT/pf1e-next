@@ -509,6 +509,7 @@ export class ActorBasePF extends Actor {
             modifier: src.modifier || null,
             target: src.target,
             source: src,
+            builtIn: src.builtIn,
           };
           if (src.id) info.id = src.id;
           typeBonuses[src.modifier || "untyped"] ??= [];

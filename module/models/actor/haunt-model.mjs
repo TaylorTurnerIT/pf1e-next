@@ -209,6 +209,7 @@ export class HauntModel extends BaseActorModel {
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB"),
+        builtIn: true,
       })
     );
   }

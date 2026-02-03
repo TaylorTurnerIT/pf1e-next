@@ -1446,6 +1446,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             {
               name: game.i18n.localize("PF1.Size"),
               value: Object.values(pf1.config.sizeSpecialMods)[system.traits.size.value],
+              builtIn: true,
             },
           ],
         });
@@ -1456,6 +1457,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               {
                 name: pf1.config.abilities[system.attributes.cmbAbility],
                 value: system.abilities?.[system.attributes.cmbAbility]?.mod,
+                builtIn: true,
               },
             ],
           });
@@ -1720,8 +1722,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const race = this.actor.race;
         if (race) {
           sources.push({
-            untyped: true,
             sources: [{ name: race.name, value: race.system.quadruped ?? false, isBoolean: true }],
+            untyped: true,
           });
         }
         break;
@@ -1829,8 +1831,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               const dmgAblMod = dmgAblBaseMod >= 0 ? Math.floor(dmgAblBaseMod * ablDmgMult) : dmgAblBaseMod;
 
               dmgSources.push({
+                name: pf1.config.abilities[ablKey],
                 value: dmgAblMod,
-                type: pf1.config.abilities[ablKey],
+                builtIn: true,
               });
             }
 
@@ -1925,6 +1928,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           bonusMults.push({
             name: game.i18n.localize("PF1.Size") + (isQuadruped ? ` (${game.i18n.localize("PF1.Quadruped")})` : ""),
             value: `×${smult}`,
+            builtIn: true,
           });
         }
 
@@ -1932,13 +1936,13 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           {
             label: game.i18n.localize("PF1.CarryStrength"),
             sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
-            untyped: true,
+            builtIn: true,
           },
           {
             label: game.i18n.localize("PF1.CarryMultiplier"),
             sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
             decimals: 1,
-            untyped: true,
+            builtIn: true,
           }
         );
         break;
@@ -1998,7 +2002,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               skillSources.push({
                 name: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: cls.name }),
                 value: fcSkills,
-                untyped: true,
+                builtIn: true,
               });
             }
           }
@@ -2017,7 +2021,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               skillSources.push({
                 name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
                 value: bgranks,
-                untyped: true,
+                builtIn: true,
               });
             }
           }
@@ -2027,7 +2031,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             skillSources.push({
               name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
               value: perLevel * hd,
-              untyped: true,
+              builtIn: true,
             });
           }
         }
@@ -2252,6 +2256,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                   {
                     name: pf1.config.abilities[abl] || abl,
                     value: lazy.rollData.abilities?.[abl]?.mod ?? 0,
+                    builtIn: true,
                   },
                 ],
               },
@@ -2260,6 +2265,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                   {
                     name: game.i18n.localize("PF1.Size"),
                     value: Object.values(pf1.config.sizeMods)[system.traits.size.value],
+                    builtIn: true,
                   },
                 ],
               },

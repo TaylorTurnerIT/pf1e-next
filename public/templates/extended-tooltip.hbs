@@ -36,7 +36,7 @@
       {{/unless}}
     </span>
     {{#unless ../untyped}}
-    <span class="type{{#if disabled}} disabled{{/if}}">{{type}}</span>
+    <span class="type{{#if disabled}} disabled{{/if}}">{{#unless builtIn}}{{type}}{{/unless}}</span>
     {{/unless}}
     {{/each}}
   {{/each}}

@@ -233,7 +233,7 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /** @inheritDoc */
-  // eslint-disable-next-line no-unused-vars
+
   getMovement(type) {
     // TODO: Adhere to type
 
@@ -309,7 +309,7 @@ export class VehicleModel extends BaseActorModel {
     const save = this.attributes.savingThrows.save;
     save.total = save.base;
     getSourceInfo(this.parent.sourceInfo, `system.attributes.savingThrows.save.total`).positive.push(
-      new pf1.components.SourceInfo(save.base, null, { name: game.i18n.localize("PF1.Base") })
+      new pf1.components.SourceInfo(save.base, null, { name: game.i18n.localize("PF1.Base"), builtIn: true })
     );
 
     // Handle hardness
@@ -408,6 +408,7 @@ export class VehicleModel extends BaseActorModel {
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB"),
+        builtIn: true,
       })
     );
 
@@ -419,6 +420,7 @@ export class VehicleModel extends BaseActorModel {
           target: "cmb",
           type: "untyped",
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          builtIn: true,
         }),
         new pf1.components.ItemChange({
           formula: "@driver.bonus",
@@ -426,6 +428,7 @@ export class VehicleModel extends BaseActorModel {
           target: "ac",
           type: "untyped",
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          builtIn: true,
         }),
         new pf1.components.ItemChange({
           formula: "@driver.bonus",
@@ -433,6 +436,7 @@ export class VehicleModel extends BaseActorModel {
           target: "cmd",
           type: "untyped",
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          builtIn: true,
         }),
         new pf1.components.ItemChange({
           formula: "floor(@driver.bonus / 2)",
@@ -440,6 +444,7 @@ export class VehicleModel extends BaseActorModel {
           target: "vehicleSave",
           type: "untyped",
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          builtIn: true,
         })
       );
     }

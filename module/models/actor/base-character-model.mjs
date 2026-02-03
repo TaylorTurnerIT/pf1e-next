@@ -1627,6 +1627,7 @@ export class BaseCharacterModel extends BaseActorModel {
               target: a,
               type: "untypedPerm",
               flavor: cls.name,
+              builtIn: true,
             })
           );
         }
@@ -1641,6 +1642,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: a,
             type: "untypedPerm",
             flavor: game.i18n.localize("PF1.Base"),
+            builtIn: true,
           })
         );
       }
@@ -1655,6 +1657,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: a,
             type: "untypedPerm",
             flavor: game.i18n.localize("PF1.SavingThrowGoodFractionalBonus"),
+            builtIn: true,
           })
         );
       }
@@ -1671,6 +1674,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "mhp",
           type: "base",
           flavor: pf1.config.abilities[hpAbility],
+          builtIn: true,
         })
       );
 
@@ -1683,6 +1687,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "wounds",
             type: "base",
             flavor: pf1.config.abilities[hpAbility],
+            builtIn: true,
           }),
           // > It also has a wound threshold equal to its Constitution score.
           new pf1.components.ItemChange({
@@ -1691,6 +1696,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "woundThreshold",
             type: "base",
             flavor: pf1.config.abilities[hpAbility],
+            builtIn: true,
           }),
           // https://www.aonprd.com/Rules.aspx?ID=1157
           // >  For each point of Constitution damage a creature takes, it loses 2 wound points
@@ -1700,6 +1706,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "wounds",
             type: "untyped",
             flavor: game.i18n.localize("PF1.AbilityDamage"),
+            builtIn: true,
           }),
           // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
           // > it loses 1 wound point per point of drain or per penalty
@@ -1709,6 +1716,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "wounds",
             type: "untyped",
             flavor: game.i18n.localize(`PF1.Ability${hpAbility.capitalize()}Pen`),
+            builtIn: true,
           }),
           new pf1.components.ItemChange({
             formula: "-@attributes.hpAbility.drain",
@@ -1716,6 +1724,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "wounds",
             type: "untyped",
             flavor: game.i18n.localize("PF1.AbilityDrain"),
+            builtIn: true,
           })
         );
       }
@@ -1761,6 +1770,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             type: "untyped",
             flavor: pf1.config.abilities[skill.ability] || skill.ability,
+            builtIn: true,
             priority: -10, // Stat buffing items don't work correctly without this
           })
         );
@@ -1799,6 +1809,7 @@ export class BaseCharacterModel extends BaseActorModel {
           operator: "set",
           priority: 1_001,
           flavor: game.i18n.localize("PF1.Base"),
+          builtIn: true,
         })
       );
     }
@@ -1813,6 +1824,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB"),
+        builtIn: true,
       }),
       // Negative levels to attack
       new pf1.components.ItemChange({
@@ -1821,6 +1833,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "~attackCore",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
+        builtIn: true,
       }),
       // ACP to attack
       new pf1.components.ItemChange({
@@ -1829,6 +1842,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "~attackCore",
         type: "untyped",
         flavor: game.i18n.localize("PF1.ACPLong"),
+        builtIn: true,
       }),
       // Add variables to CMD
       // BAB to CMD
@@ -1838,6 +1852,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "cmd",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB"),
+        builtIn: true,
       })
     );
     // Strength or substitute to CMD
@@ -1849,6 +1864,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "cmd",
           type: "untypedPerm",
           flavor: pf1.config.abilities[strAbl],
+          builtIn: true,
         })
       );
     }
@@ -1860,6 +1876,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "cmd",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
+        builtIn: true,
       })
     );
 
@@ -1874,6 +1891,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           priority: -100,
           flavor: pf1.config.abilities[abl],
+          builtIn: true,
         })
       );
     }
@@ -1888,6 +1906,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           priority: -100,
           flavor: game.i18n.localize("PF1.ACPLong"),
+          builtIn: true,
         })
       );
     }
@@ -1903,6 +1922,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "fort",
           type: "untypedPerm",
           flavor: pf1.config.abilities[fortAbl],
+          builtIn: true,
         })
       );
     }
@@ -1916,6 +1936,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "ref",
           type: "untypedPerm",
           flavor: pf1.config.abilities[refAbl],
+          builtIn: true,
         })
       );
     }
@@ -1929,6 +1950,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "will",
           type: "untypedPerm",
           flavor: pf1.config.abilities[willAbl],
+          builtIn: true,
         })
       );
     }
@@ -1940,6 +1962,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "allSavingThrows",
         type: "untyped",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
+        builtIn: true,
       }),
       // Spell Resistance
       new pf1.components.ItemChange({
@@ -1948,6 +1971,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untyped",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.CustomBonus"),
+        builtIn: true,
       }),
       // Carry capacity strength bonus
       new pf1.components.ItemChange({
@@ -1956,6 +1980,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untyped",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
+        builtIn: true,
       }),
       // Carry capacity multiplier
       new pf1.components.ItemChange({
@@ -1964,6 +1989,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "base",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Base"),
+        builtIn: true,
       }),
       new pf1.components.ItemChange({
         formula: this.details.carryCapacity.multiplier.user || 0,
@@ -1971,6 +1997,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untyped",
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
+        builtIn: true,
       })
     );
 
@@ -1982,6 +2009,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "nac",
         type: "untyped",
         flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
+        builtIn: true,
       })
     );
 
@@ -2069,6 +2097,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skills",
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
+        builtIn: true,
       }),
       // Wound Threshold to all skills
       // BUG: This does nothing since the penalty is calculated independent of the change system
@@ -2078,6 +2107,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skills",
         type: "untyped",
         flavor: game.i18n.localize("PF1.WoundThreshold"),
+        builtIn: true,
       }),
       // Add size bonuses to various attributes
       // AC
@@ -2086,6 +2116,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "ac",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
+        builtIn: true,
         priority: -1_000,
       }),
       // Stealth skill
@@ -2094,6 +2125,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skill.ste",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
+        builtIn: true,
         priority: -1_000,
       }),
       // Fly skill
@@ -2102,6 +2134,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skill.fly",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
+        builtIn: true,
         priority: -1_000,
       }),
       // CMD
@@ -2110,6 +2143,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "cmd",
         type: "size",
         flavor: game.i18n.localize("PF1.ModifierType.size"),
+        builtIn: true,
         priority: -1_000,
       })
     );
@@ -2155,6 +2189,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           priority: -750,
           flavor: game.i18n.localize("PF1.NegativeLevels"),
+          builtIn: true,
         }),
         new pf1.components.ItemChange({
           formula: "-(@attributes.energyDrain * 5)",
@@ -2163,6 +2198,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           priority: -750,
           flavor: game.i18n.localize("PF1.NegativeLevels"),
+          builtIn: true,
         })
       );
     }
@@ -2211,12 +2247,14 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "mhp",
           type: "untypedPerm",
           flavor: source.name,
+          builtIn: true,
         }),
         new pf1.components.ItemChange({
           formula: value,
           target: "vigor",
           type: "untypedPerm",
           flavor: source.name,
+          builtIn: true,
         })
       );
       if (fcb !== 0) {
@@ -2226,12 +2264,14 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "mhp",
             type: "untypedPerm",
             flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            builtIn: true,
           }),
           new pf1.components.ItemChange({
             formula: fcb,
             target: "vigor",
             type: "untypedPerm",
             flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            builtIn: true,
           })
         );
       }
@@ -2391,13 +2431,13 @@ export class BaseCharacterModel extends BaseActorModel {
       for (const [k, v] of Object.entries(ac)) {
         this.attributes.ac[k].total += v;
         getSourceInfo(this.parent.sourceInfo, `system.attributes.ac.${k}.total`).positive.push(
-          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[acAblKey[k]] })
+          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[acAblKey[k]], builtIn: true })
         );
       }
       for (const [k, v] of Object.entries(cmd)) {
         this.attributes.cmd[k] += v;
         getSourceInfo(this.parent.sourceInfo, `system.attributes.cmd.${k}`).positive.push(
-          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[cmdDexAbl] })
+          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[cmdDexAbl], builtIn: true })
         );
       }
     }
@@ -2488,10 +2528,16 @@ export class BaseCharacterModel extends BaseActorModel {
           name: encLabel,
           negative: true,
           raw: encMaxDex,
+          builtIn: true,
         })
       );
       getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.touch.total").negative.push(
-        new pf1.components.SourceInfo(maxDexLabel, null, { name: encLabel, negative: true, raw: encMaxDex })
+        new pf1.components.SourceInfo(maxDexLabel, null, {
+          name: encLabel,
+          negative: true,
+          raw: encMaxDex,
+          builtIn: true,
+        })
       );
     }
 

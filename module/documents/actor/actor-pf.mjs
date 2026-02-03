@@ -245,6 +245,7 @@ export class ActorPF extends ActorBasePF {
               name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
               negative: true,
               itemId: item.id,
+              builtIn: true,
             });
             getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push(nsInfo);
           }
@@ -261,6 +262,7 @@ export class ActorPF extends ActorBasePF {
               name: item.name,
               negative: true,
               itemId: item.id,
+              builtIn: true,
             })
           );
         }
@@ -318,6 +320,7 @@ export class ActorPF extends ActorBasePF {
                 negative: true,
                 raw: itemMDex,
                 itemId: item.id,
+                builtIn: true,
               })
             );
           }

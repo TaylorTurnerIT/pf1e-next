@@ -13,6 +13,7 @@ export class SourceInfo {
   #name;
   #change;
   #type;
+  #builtIn;
   #positive;
   #id;
 
@@ -38,6 +39,8 @@ export class SourceInfo {
     this.valueAsNumber = options?.raw;
     this.ignoreNull = options?.ignoreNull === true;
 
+    this.#builtIn = change?.builtIn ?? options?.builtIn === true;
+
     Object.defineProperty(this, "value", { value });
   }
 
@@ -59,6 +62,15 @@ export class SourceInfo {
     console.error("type?");
     // This shouldn't be needed by anything
     return this.#change?.parent?.type;
+  }
+
+  /**
+   * Is this specific source untyped/built-in?
+   *
+   * @returns {boolean}
+   */
+  get builtIn() {
+    return this.#builtIn;
   }
 
   /*

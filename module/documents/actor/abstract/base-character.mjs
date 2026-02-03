@@ -352,9 +352,9 @@ export class BaseCharacterPF extends ActorPF {
       if (this.system._isLite) {
         const userInput = path.replace(/\.total$/, ".value");
         const userValue = foundry.utils.getProperty(this, userInput);
-        sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true });
+        sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true, builtIn: true });
       } else {
-        sources.push({ name: baseLabel, value: 10, enabled: true });
+        sources.push({ name: baseLabel, value: 10, enabled: true, builtIn: true });
       }
     }
 

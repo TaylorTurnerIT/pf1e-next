@@ -2206,10 +2206,10 @@ export class ItemPF extends ItemBasePF {
     if (!actorData) return sources;
     rollData ??= action.getRollData();
 
-    const describePart = (value, name, modifier, sort = 0, id) => {
+    const describePart = (value, name, modifier, sort = 0, id, builtIn = false) => {
       // biome-ignore lint/suspicious/noDoubleEquals: MAY be catching strings also?
       if (value == 0) return;
-      sources.push({ value, name, modifier, sort, id });
+      sources.push({ value, name, modifier, sort, id, builtIn });
     };
 
     const isManeuver = action.isCombatManeuver;
@@ -2259,7 +2259,7 @@ export class ItemPF extends ItemBasePF {
     // Add proficiency penalty
     try {
       if (!this.system.getProficiency(true)) {
-        describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500);
+        describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500, undefined, true);
       }
     } catch {
       // Ignore proficiency incompatibility.
@@ -2267,14 +2267,14 @@ export class ItemPF extends ItemBasePF {
 
     // Broken condition
     if (this.system.isBroken) {
-      describePart(-2, game.i18n.localize("PF1.Broken"), "untyped", -500);
+      describePart(-2, game.i18n.localize("PF1.Broken"), "untyped", -500, undefined, true);
     }
 
     // Add secondary natural attack penalty
     if (action.naturalAttack.primary !== true && itemData.subType === "natural") {
       const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       const secondaryModifier = RollPF.safeRollSync(`${attackBonus}`, rollData).total ?? 0;
-      describePart(secondaryModifier, game.i18n.localize("PF1.SecondaryAttack"), "untyped", -400);
+      describePart(secondaryModifier, game.i18n.localize("PF1.SecondaryAttack"), "untyped", -400, this.unsetFlag, true);
     }
 
     // Conditional modifiers
@@ -2291,7 +2291,7 @@ export class ItemPF extends ItemBasePF {
           const isRng = !bonusRoll.isDeterministic;
           if (bonusRoll.total === 0 && !isRng) continue;
           const value = isRng ? bonusRoll.formula : bonusRoll.total;
-          describePart(value, c.name, cc.type, -5_000);
+          describePart(value, c.name, cc.type, -5_000, undefined, cc.builtIn);
         }
       }
     }
