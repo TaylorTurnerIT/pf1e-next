@@ -1,7 +1,5 @@
-// TODO: Formalize these better
 // These ensure stylings seen in v12 and prior persist
-#chat,
-.application.chat-popout .chat-message {
+.chat-message {
   &.pf1 .message-content,
   .message-content .pf1 {
     table {
@@ -14,8 +12,13 @@
 
         th {
           text-shadow: 0 0 3px var(--color-shadow-dark), 1px 1px var(--color-shadow-dark);
-          line-height: 1.2;
+          line-height: 2;
           font-size: var(--font-size-12);
+        }
+
+        // Adjust second row color to be lighter
+        tr + tr {
+          background: rgba(255, 255, 255, 0.3);
         }
       }
     }

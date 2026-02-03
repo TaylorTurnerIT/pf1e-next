@@ -1,7 +1,47 @@
-.chat-message .pf1 {
+.chat-message .message-content .pf1 {
   table {
-    td {
-      padding: 0;
+    td,
+    th {
+      border: 1px solid var(--color-border, transparent);
+    }
+
+    thead th {
+      --color-border: var(--pf1-tan);
+      //line-height: 1.5;
+      font-size: var(--font-size-14);
+    }
+    tbody :is(td, th) {
+      --color-border: var(--pf1-beige);
+    }
+    td,
+    th {
+      padding: 0 2px;
+    }
+  }
+
+  .chat-attack {
+    table {
+      margin: 0;
+      font-size: var(--font-size-12);
+
+      .attack-flavor {
+        text-align: center;
+      }
+
+      .attack .roll {
+        text-align: center;
+      }
+
+      tr.damage {
+        th {
+          color: white;
+          text-shadow: 0 0 3px var(--color-shadow-dark), 1px 1px var(--color-shadow-dark);
+        }
+      }
+
+      td.roll.damage {
+        text-align: right;
+      }
     }
   }
 }
