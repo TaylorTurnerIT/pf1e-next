@@ -131,7 +131,7 @@ declare module "./actor-base.mjs" {
     /**
      * Overrides applied by {@link pf1.components.ItemChange changes}
      */
-    changeOverrides: Record<keyof typeof pf1.config.buffTargets, Record<"add" | "set", any>>;
+    changeOverrides: Record<string, Record<"add" | "set", Record<keyof typeof pf1.config.bonusTypes, any>>>;
 
     /**
      * Item dictionary and boolean flags

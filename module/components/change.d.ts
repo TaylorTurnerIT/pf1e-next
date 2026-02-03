@@ -4,9 +4,9 @@ declare module "./change.mjs" {
   interface ItemChange {
     _id: string;
     formula: string;
-    operator?: "add" | "set";
+    operator: "add" | "set";
     target: BuffTarget;
-    type: string;
+    type: keyof typeof pf1.config.bonusTypes;
     priority?: number;
     value?: number;
     flavor?: string;

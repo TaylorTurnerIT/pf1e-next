@@ -36,14 +36,14 @@ export const applyChanges = (actor, { simple = false } = {}) => {
 
     const flats = change.getTargets(actor);
 
-    change._safeApplyChange(actor, flats, { applySourceInfo: false });
+    change._safeApplyChange(actor, flats);
 
     // Apply continuous changes
     for (const cc of continuousChanges) {
       if (cc === change) continue;
       const flats = cc.getTargets(actor);
 
-      cc._safeApplyChange(actor, flats, { applySourceInfo: false });
+      cc._safeApplyChange(actor, flats);
     }
 
     if (!simple) actor.refreshDerivedData();

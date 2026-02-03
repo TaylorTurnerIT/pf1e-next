@@ -1807,6 +1807,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Get attack bonus
     const hightest = getHighestChanges(
       changes.filter((c) => {
+        // BUG: Potentially alters the actor which should not be desirable here.
+        // Should at minimum force reset the actor after action handling to clear out these modifications
         c.applyChange(this.actor);
         return c.operator !== "set";
       })
@@ -1970,6 +1972,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Get damage bonus
     for (const c of getHighestChanges(
       changes.filter((c) => {
+        // BUG: Potentially alters the actor which should not be desirable here.
+        // Should at minimum force reset the actor after action handling to clear out these modifications
         c.applyChange(this.actor);
         return c.operator !== "set";
       })

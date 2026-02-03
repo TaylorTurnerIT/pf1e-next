@@ -386,11 +386,12 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {ActorPF} actor - The actor to apply the change's data to.
    * @param {string[]} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
-   * @param {boolean} [options.applySourceInfo=true] - Whether to add the changes to the actor's source information.
    */
-  _safeApplyChange(actor, targets = null, { applySourceInfo = true } = {}) {
+  _safeApplyChange(actor, targets = null) {
+    this.reset();
+
     try {
-      this.applyChange(actor, targets, { applySourceInfo });
+      this.applyChange(actor, targets);
     } catch (error) {
       const parent = this.document;
       if (parent?.isOwner || actor.isOwner) {
@@ -414,16 +415,60 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     }
   }
 
+  #evaluated = false;
+
+  /**
+   * Evaluate change
+   *
+   * @param {object} rollData - Roll data
+   */
+  evaluate(rollData) {
+    if (!this.formula) return;
+    if (this.#evaluated) return;
+
+    // Plain number
+    if (!isNaN(this.formula)) {
+      this.value = parseFloat(this.formula);
+    }
+    // Deferred value handling
+    else if (this.isDeferred && RollPF.parse(this.formula).some((t) => !t.isDeterministic)) {
+      this.value = RollPF.replaceFormulaData(this.formula, rollData, { missing: 0 });
+    }
+    // Normal
+    else {
+      this.value = RollPF.safeRollSync(
+        this.formula,
+        rollData,
+        { formula: this.formula, change: this, rollData },
+        { suppressError: parent && !parent.isOwner },
+        { maximize: true }
+      ).total;
+    }
+
+    this.#evaluated = true;
+  }
+
+  /**
+   * Reset internal evaluation state.
+   *
+   * Automatically called by {@link _safeApplyChange}
+   *
+   * @internal
+   * @experimental
+   */
+  reset() {
+    this.#evaluated = false;
+  }
+
   /**
    * Applies this change to an actor.
    *
    * @param {ActorPF} actor - The actor to apply the change's data to.
-   * @param {string[]} [targets] - Property paths to target on the actor's data.
+   * @param {Array<string>} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
-   * @param {boolean} [options.applySourceInfo=true] - Whether to add the changes to the actor's source information.
    * @param {object} [options.rollData] - Roll data
    */
-  applyChange(actor, targets = null, { applySourceInfo = true, rollData } = {}) {
+  applyChange(actor, targets = null, { rollData } = {}) {
     // Prepare change targets
     targets ??= this.getTargets(actor);
 
@@ -431,6 +476,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     rollData ??= parent ? parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
 
     const allOverrides = actor.changeOverrides;
+
+    this.evaluate(rollData);
+
+    const value = this.value;
 
     for (const t of targets) {
       const operator = this.operator;
@@ -441,26 +490,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       // This hack enables calling applyChange on Changes that are not meant to be applied, but require a call to
       // determine effective operator and/or value.
       if (!overrideGroup) continue;
-
-      let value = 0;
-      if (this.formula) {
-        if (!isNaN(this.formula)) {
-          value = parseFloat(this.formula);
-        } else if (this.isDeferred && RollPF.parse(this.formula).some((t) => !t.isDeterministic)) {
-          value = RollPF.replaceFormulaData(this.formula, rollData, { missing: 0 });
-        } else {
-          value = RollPF.safeRollSync(
-            this.formula,
-            rollData,
-            { formula: this.formula, target: t, change: this, rollData },
-            { suppressError: parent && !parent.isOwner },
-            { maximize: true }
-          ).total;
-        }
-      }
-
-      this.value = value;
-
       if (!t) continue;
 
       const current = overrideGroup[this.type];
@@ -502,8 +531,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
           current.value = value;
           break;
       }
-
-      if (applySourceInfo) this.applySourceInfo(actor);
 
       // Adjust ability modifier
       const modifierChanger = t.match(/^system\.abilities\.([a-zA-Z0-9]+)\.(?:total|penalty|base)$/);

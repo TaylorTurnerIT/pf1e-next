@@ -1101,6 +1101,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     await this._getTooltipContext(id, context);
 
     context.sources = context.sources?.filter((list) => list.sources?.length > 0);
+    // TODO: Filter out sources that give +0
+    // TODO: Mark some sources to be kept despite +0
 
     if (
       !(
