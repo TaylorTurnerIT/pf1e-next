@@ -275,21 +275,15 @@ export class CombatPF extends Combat {
 
     if (context.pf1?.from) {
       const skipped = this._detectSkippedTurns(context.pf1.from, context);
-      if (skipped.size) {
-        if (game.user.isActiveGM) {
-          await this._handleSkippedTurns(skipped, context);
-        }
+      await this._handleSkippedTurns(skipped, context);
 
-        const previous = this.turns.at(this.turn - 1);
-        if (!skipped.has(previous)) this._processEndTurn(context.pf1?.from, context);
-
-        console.debug("PF1 | Handled", skipped.size, "skipped combatants(s)");
-      }
+      const previous = this.turns.at(this.turn - 1);
+      if (!skipped.has(previous)) await this._processEndTurn(context.pf1?.from, context);
     }
 
-    this._processTurnStart(changed, context, userId);
+    await this._processTurnStart(changed, context, userId);
 
-    this._processInitiative(context);
+    await this._processInitiative(context);
   }
 
   /**
@@ -363,6 +357,9 @@ export class CombatPF extends Combat {
    * @returns {Promise<void>}
    */
   async _handleSkippedTurns(skipped, context) {
+    if (skipped.size === 0) return;
+    if (!game.user.isActiveGM) return;
+
     const currentTurn = this.turn;
     const event = "turnEnd";
 
@@ -383,7 +380,8 @@ export class CombatPF extends Combat {
       promises.push(p);
     }
 
-    return Promise.all(promises);
+    await Promise.all(promises);
+    console.debug("PF1 | Handled", skipped.size, "skipped combatants(s)");
   }
 
   /**
