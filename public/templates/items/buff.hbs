@@ -104,16 +104,6 @@
       {{! Conditions }}
       {{~> "systems/pf1/templates/items/parts/item-conditions.hbs"}}
 
-      <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
-
-      {{! Hide From Token}}
-      <div class="form-group stacked">
-        <label class="checkbox">
-          <input type="checkbox" name="system.hideFromToken" {{checked system.hideFromToken}}>
-          {{localize "PF1.HideFromToken"}}
-        </label>
-      </div>
-
       {{!-- Advanced --}}
       <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 

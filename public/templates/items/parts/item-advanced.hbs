@@ -1,14 +1,21 @@
 {{! Configuration }}
-<div class="configuration">
+<div class="configuration form-group stacked">
+  {{! Hide From Token }}
+  {{#if isBuff}}
+  <label class="checkbox">
+    <input type="checkbox" name="system.hideFromToken" {{checked system.hideFromToken}}>
+    {{localize "PF1.HideFromToken"}}
+  </label>
+  {{/if}}
+
+  {{! Summary Only }}
   {{#if @root.has.summary}}
-  <div class="form-group stacked">
-    <label class="checkbox" data-tooltip="PF1.Chat.SummaryReplacementHint">
-      <input type="checkbox" name="system.config.chatSummary"
-        {{checked (and system.config.chatSummary system.description.summary)}}
-        {{disabled (not system.description.summary)}}>
-      {{localize "PF1.Chat.SummaryReplacement"}}
-    </label>
-  </div>
+  <label class="checkbox" data-tooltip="PF1.Chat.SummaryReplacementHint">
+    <input type="checkbox" name="system.config.chatSummary"
+      {{checked (and system.config.chatSummary system.description.summary)}}
+      {{disabled (not system.description.summary)}}>
+    {{localize "PF1.Chat.SummaryReplacement"}}
+  </label>
   {{/if}}
 </div>
 
