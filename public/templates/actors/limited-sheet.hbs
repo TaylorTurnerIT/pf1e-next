@@ -1,14 +1,12 @@
-<form class="{{cssClass}} pf1-sheet" data-tooltip-class="pf1" autocomplete="off">
+<section>
   <header class="sheet-header">
-    <h1 class="char-name">
-      <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "PF1.CharacterName"}}" readonly>
-    </h1>
+    <h1 class="char-name">{{actor.name}}</h1>
   </header>
 
   <section class="sheet-body tab">
-    <img class="sheet-profile" src="{{actor.img}}" data-edit="img">
+    <img class="sheet-profile" src="{{actor.img}}">
     <div class="tab biography">
       {{{biographyHTML}}}
     </div>
   </section>
-</form>
+</section>
