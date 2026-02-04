@@ -1,0 +1,5 @@
+{
+  "message": "Effect expiration could misbehave when skipping turns.",
+  "type": "Bug Fixes",
+  "issue": ""
+}

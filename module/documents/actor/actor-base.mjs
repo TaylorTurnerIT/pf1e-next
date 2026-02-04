@@ -650,67 +650,31 @@ export class ActorBasePF extends Actor {
     worldTime += timeOffset;
 
     // Effects that have timed out
-    const expiredEffects = this.allApplicableEffects().filter((/** @type {pf1.documents.ActiveEffectPF} */ ae) => {
-      if (!ae.active) return false;
-      if (ae.system.end === "combat" && event === "combat") return true;
-      if (!ae._hasDuration) return false;
-
-      const { seconds, startTime, rounds, startRound } = ae.duration;
-
-      // Calculate remaining duration.
-      let remaining = Infinity;
-      // Convert rounds to seconds
-      if (Number.isFinite(seconds) && seconds >= 0) {
-        const elapsed = worldTime - (startTime ?? 0);
-        remaining = seconds - elapsed;
-      } else if (rounds > 0 && combat) {
-        // BUG: This will ignore which combat the round tracking started for
-        const elapsed = combat.round - (startRound ?? 0);
-        remaining = (rounds - elapsed) * CONFIG.time.roundTime;
-      }
-
-      // Time still remaining
-      if (remaining > 0) return false;
-
-      const aeInit = ae.system?.initiative;
-      const endTiming = ae.system?.end || "turnStart";
-
-      switch (endTiming) {
-        // Initiative based ending
-        case "initiative":
-          if (initiative !== null) {
-            return initiative <= aeInit;
-          }
-          // Anything not on initiative expires if they have negative time remaining
-          return remaining < 0;
-        // End on turn start, but we're not there yet
-        default:
-        case "turnStart":
-          if (remaining === 0 && !["turnStart", "turnEnd", "time"].includes(event)) return false;
-          break;
-        // End on turn end, but we're not quite there yet
-        case "turnEnd":
-          if (remaining === 0 && event !== "turnEnd") return false;
-          break;
-      }
-
-      // Otherwise end when time is out
-      return remaining <= 0;
-    });
+    const expiredEffects = [];
+    for (/** @type {pf1.documents.ActiveEffectPF} */ const ae of this.allApplicableEffects()) {
+      if (ae.isExpired(event, { combat, initiative, worldTime })) expiredEffects.push(ae);
+    }
 
     const disableActiveEffects = [],
       deleteActiveEffects = [],
       disableBuffs = [];
 
+    // Determine
     for (const ae of expiredEffects) {
-      let item;
+      let item = null;
       // Use AE parent when available
       if (ae.parent instanceof Item) item = ae.parent;
       // Otherwise support older origin cases
-      else item = ae.origin ? await fromUuid(ae.origin, { relative: this }) : null;
+      else if (ae.origin) item = fromUuidSync(ae.origin, { relative: this });
 
-      if (item?.type === "buff") {
-        disableBuffs.push({ _id: item.id, "system.active": false });
+      if (item) {
+        if (item.type === "buff") {
+          disableBuffs.push({ _id: item.id, "system.active": false });
+        } else {
+          // Ignore
+          // TODO: Make this handling smarter?
+          // System has no established concept for what non-buff AEs with duration mean however.
+        }
       } else {
         if (ae.getFlag("pf1", "autoDelete")) {
           deleteActiveEffects.push(ae.id);
@@ -721,25 +685,31 @@ export class ActorBasePF extends Actor {
     }
 
     // Add context info for why this update happens to allow modules to understand the cause.
-    context.pf1 ??= Object.create(null);
+    context.pf1 ??= {};
     context.pf1.reason = "duration";
 
+    const promises = [];
     if (deleteActiveEffects.length) {
       const deleteAEContext = foundry.utils.mergeObject(
         { render: !disableBuffs.length && !disableActiveEffects.length },
         context
       );
-      await this.deleteEmbeddedDocuments("ActiveEffect", deleteActiveEffects, deleteAEContext);
+      const p = this.deleteEmbeddedDocuments("ActiveEffect", deleteActiveEffects, deleteAEContext);
+      promises.push(p);
     }
 
     if (disableActiveEffects.length) {
       const disableAEContext = foundry.utils.mergeObject({ render: !disableBuffs.length }, context);
-      await this.updateEmbeddedDocuments("ActiveEffect", disableActiveEffects, disableAEContext);
+      const p = this.updateEmbeddedDocuments("ActiveEffect", disableActiveEffects, disableAEContext);
+      promises.push(p);
     }
 
     if (disableBuffs.length) {
-      await this.updateEmbeddedDocuments("Item", disableBuffs, context);
+      const p = this.updateEmbeddedDocuments("Item", disableBuffs, context);
+      promises.push(p);
     }
+
+    return Promise.all(promises);
   }
 
   /**

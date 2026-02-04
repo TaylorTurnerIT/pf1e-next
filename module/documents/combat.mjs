@@ -234,10 +234,12 @@ export class CombatPF extends Combat {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
-    if (changed.turn !== undefined || changed.round !== undefined) {
-      // Cache current world time here since actual time update can happen at random time in the future due to async code.
+    if ("turn" in changed || "round" in changed) {
       context.pf1 ??= {};
+      // Cache current world time in case it is repeatedly updated
       context.pf1.worldTime = game.time.worldTime;
+      context.pf1.timeOffset = context.worldTime?.delta ?? 0;
+
       this._onNewTurn(changed, context, userId);
     }
   }
@@ -273,13 +275,16 @@ export class CombatPF extends Combat {
 
     if (context.pf1?.from) {
       const skipped = this._detectSkippedTurns(context.pf1.from, context);
+      if (skipped.size) {
+        if (game.user.isActiveGM) {
+          await this._handleSkippedTurns(skipped, context);
+        }
 
-      if (game.user.isActiveGM) {
-        this._handleSkippedTurns(skipped, context);
+        const previous = this.turns.at(this.turn - 1);
+        if (!skipped.has(previous)) this._processEndTurn(context.pf1?.from, context);
+
+        console.debug("PF1 | Handled", skipped.size, "skipped combatants(s)");
       }
-
-      const previous = this.turns.at(this.turn - 1);
-      if (!skipped.has(previous)) this._processEndTurn(context.pf1?.from, context);
     }
 
     this._processTurnStart(changed, context, userId);
@@ -288,14 +293,22 @@ export class CombatPF extends Combat {
   }
 
   /**
+   * Is turn cycling forward?
+   *
    * @internal
-   * @param changed
-   * @param context
+   * @param {object} changed - Combat update data
+   * @param {object} context - Combat update context
+   * @returns {boolean}
    */
   _isForwardTime(changed, context) {
+    // Use Foundry's marker if present
+    if (context.direction === 1) return true;
+
+    const { from } = context.pf1;
+
     // Non-UI turn progression does not have context.direction present to detect this otherwise
-    const t0 = context.pf1.from.turn,
-      r0 = context.pf1.from.round,
+    const t0 = from.turn,
+      r0 = from.round,
       t1 = changed.turn ?? t0,
       r1 = changed.round ?? r0,
       rd = r1 - r0, // round delta
@@ -308,6 +321,8 @@ export class CombatPF extends Combat {
 
   /**
    * Determine skipped turns
+   *
+   * Specifically combatants whose end of turn event may have not fired, which includes combatant the skip started from.
    *
    * @internal
    * @param {object} from - Origin combat time frame
@@ -345,13 +360,15 @@ export class CombatPF extends Combat {
    * @internal
    * @param {Set<Combatant>} skipped - Combatant IDs of those whose turn was skipped.
    * @param {object} context - Combat update context
+   * @returns {Promise<void>}
    */
-  _handleSkippedTurns(skipped, context) {
+  async _handleSkippedTurns(skipped, context) {
     const currentTurn = this.turn;
     const event = "turnEnd";
 
-    const timeOffset = context.advanceTime ?? 0;
-    const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
+    const { timeOffset, worldTime } = context.pf1;
+
+    const promises = [];
 
     // Expire effects for skipped combatants
     for (const combatant of skipped) {
@@ -360,10 +377,13 @@ export class CombatPF extends Combat {
 
       // Adjust expiration time for those who come after in initiative (their expiration was for previous round)
       const turn = this.turns.indexOf(combatant);
-      const turnTimeOffset = timeOffset + (turn > currentTurn) ? -CONFIG.time.roundTime : 0;
+      const turnTimeOffset = turn > currentTurn ? -CONFIG.time.roundTime : 0;
 
-      actor.expireActiveEffects?.({ timeOffset: timeOffset + turnTimeOffset, worldTime, combat: this, event });
+      const p = actor.expireActiveEffects({ timeOffset: timeOffset + turnTimeOffset, worldTime, combat: this, event });
+      promises.push(p);
     }
+
+    return Promise.all(promises);
   }
 
   /**
@@ -383,11 +403,10 @@ export class CombatPF extends Combat {
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
 
-    const timeOffset = context.advanceTime ?? 0;
-    const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
+    const { worldTime, timeOffset } = context.pf1;
 
     try {
-      await actor.expireActiveEffects?.({
+      await actor.expireActiveEffects({
         combat: this,
         worldTime,
         timeOffset,
@@ -413,11 +432,11 @@ export class CombatPF extends Combat {
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
 
-    const timeOffset = context.advanceTime ?? 0;
+    const timeOffset = context.worldTime?.delta ?? 0;
     const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
 
     try {
-      await actor.expireActiveEffects?.({
+      await actor.expireActiveEffects({
         combat: this,
         worldTime,
         timeOffset,
@@ -445,8 +464,7 @@ export class CombatPF extends Combat {
   _processInitiative(context = {}) {
     if (!game.user.isActiveGM) return;
 
-    const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
-    const timeOffset = context.advanceTime ?? 0;
+    const { timeOffset, worldTime } = context.pf1;
 
     const initiative = this.initiative;
     for (const combatant of this.combatants) {
@@ -454,7 +472,7 @@ export class CombatPF extends Combat {
       const actor = combatant.actor;
       if (!actor) continue;
 
-      actor.expireActiveEffects?.({ combat: this, initiative, timeOffset, worldTime });
+      actor.expireActiveEffects({ combat: this, initiative, timeOffset, worldTime });
     }
   }
 
@@ -470,7 +488,7 @@ export class CombatPF extends Combat {
     // Remove End of combat effects
     const actors = new Set(this.combatants.map((c) => c.actor).filter(Boolean));
     for (const actor of actors) {
-      actor.expireActiveEffects?.({ combat: this, event: "combat" });
+      actor.expireActiveEffects({ combat: this, event: "combat" });
     }
 
     // Show experience distributor after combat
@@ -515,10 +533,12 @@ export class CombatPF extends Combat {
     /** @type {pf1.documents.actor.ActorBasePF | null} */
     const actor = combatant.actor;
     if (!actor) return;
+
+    // Avoid handling actors with duplicated initiative early
     if (this.combatants.some((t) => t.actor === actor)) return;
 
     // Remove End of combat effects
-    actor.expireActiveEffects?.({ combat: this, event: "combat" });
+    actor.expireActiveEffects({ combat: this, event: "combat" });
   }
 
   /**
