@@ -1065,14 +1065,15 @@ export class ActorPF extends ActorBasePF {
     };
 
     // Alter attack ability
-    const atkAbl = this.system.attributes?.attack?.[`${ranged ? "ranged" : "melee"}Ability`];
-    atkData.ability ??= {};
-    if (maneuver) atkData.ability.attack = ability || this.system.attributes?.cmbAbility;
-    if (ability === null) atkData.ability.attack = null;
-    else atkData.ability.attack = ability || atkAbl;
+    let atkAbl;
+    if (maneuver) atkAbl = this.system.attributes?.cmbAbility;
+    else atkAbl = this.system.attributes?.attack?.[`${ranged ? "ranged" : "melee"}Ability`];
 
-    // Add maneuver type if given
-    if (maneuver && typeof maneuver === "string") atkData.maneuverType ??= maneuver;
+    if (ability === null) atkAbl = null;
+    else atkAbl = ability || atkAbl;
+
+    atkData.ability ??= {};
+    atkData.ability.attack = atkAbl;
 
     // Alter activation type
     atkData.activation ??= {};
@@ -1081,9 +1082,9 @@ export class ActorPF extends ActorBasePF {
     atkData.activation.unchained.type = "attack";
 
     // deepClone to avoid dataModel taking ownership of the data
-    let actions = [new pf1.components.Action(foundry.utils.deepClone(atkData)).toObject()];
+    let actions = [];
 
-    // Adding Combat Maneuvers as item actions
+    // Any maneuver
     if (maneuver === true) {
       const parsedCombatManeuvers = pf1.registry.actions.maneuver.map((combatManeuver) => {
         return new pf1.components.Action({
@@ -1104,17 +1105,24 @@ export class ActorPF extends ActorBasePF {
         }),
         ...parsedCombatManeuvers,
       ];
-    } else if (pf1.registry.actions.maneuver.has(maneuver)) {
+    }
+    // Specific maneuver
+    else if (pf1.registry.actions.maneuver.has(maneuver)) {
       const maneuverEntry = pf1.registry.actions.maneuver.get(maneuver);
+
       actions = [
         new pf1.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: maneuverEntry.name,
           img: maneuverEntry.img,
           activation: maneuverEntry.activation,
-          maneuverType: maneuverEntry._id,
+          maneuverType: maneuver,
         }),
       ];
+    }
+    // Regular attack
+    else {
+      actions = [new pf1.components.Action(foundry.utils.deepClone(atkData))];
     }
 
     // Generate temporary item
@@ -1124,7 +1132,7 @@ export class ActorPF extends ActorBasePF {
         type: "attack",
         name: maneuver ? game.i18n.localize("PF1.CMBAbbr") : game.i18n.localize("TYPES.Item.weapon"),
         system: {
-          actions,
+          actions: actions.map((a) => a.toObject()),
         },
       },
       { parent: this }
