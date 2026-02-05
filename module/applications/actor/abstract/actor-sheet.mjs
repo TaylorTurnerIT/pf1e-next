@@ -3883,7 +3883,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     event.preventDefault();
 
     const maneuver = target.dataset.type === "cmb";
-    const ranged = target.dataset.ranged === "true";
+    const ranged = target.dataset.range === "ranged";
 
     // TODO (#3392): this logic is repeated a lot and could be refactored
     /** @type {boolean} */

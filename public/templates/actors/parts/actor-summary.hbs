@@ -229,7 +229,7 @@
 
     {{! CMB }}
     <div class="info-box attribute attack cmb draggable" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb"{{/unless}}>
-      <h5><a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}}>{{localize "PF1.CMBAbbr"}}</a></h5>
+      <h5><a class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" {{#unless system.config.noManeuvers}}data-action="useGenericAttack" data-type="cmb" data-range="melee"{{/unless}}>{{localize "PF1.CMBAbbr"}}</a></h5>
       <span class="value">
         {{#if system.config.noManeuvers}}
         <i class="fa-solid fa-minus" inert></i>
