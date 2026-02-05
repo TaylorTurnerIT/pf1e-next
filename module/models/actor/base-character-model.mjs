@@ -908,15 +908,14 @@ export class BaseCharacterModel extends BaseActorModel {
       attackPenalty: 0,
     };
 
-    this.attributes.attack = {
-      general: 0,
-      melee: 0,
-      natural: 0,
-      ranged: 0,
-      thrown: 0,
-      shared: 0,
-      critConfirm: 0,
-    };
+    this.attributes.attack ??= {};
+    this.attributes.attack.general = 0;
+    this.attributes.attack.melee = 0;
+    this.attributes.attack.natural = 0;
+    this.attributes.attack.ranged = 0;
+    this.attributes.attack.thrown = 0;
+    this.attributes.attack.shared = 0;
+    this.attributes.attack.critConfirm = 0;
 
     this.attributes.encumbrance ??= {};
 
