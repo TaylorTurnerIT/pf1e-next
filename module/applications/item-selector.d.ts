@@ -1,4 +1,6 @@
-export type ItemSelectorOptions = {
+import { AbstractDocumentSelectorOptions } from "./abstract-document-selector.mjs";
+
+export type ItemSelectorOptions = AbstractDocumentSelectorOptions & {
   /**
    * Actor from which to get items from.
    */

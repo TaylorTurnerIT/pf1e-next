@@ -14,17 +14,44 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   }
 
   /**
-   * The currently selected document ID
+   * The currently selected document ID or the array of selected document IDs if {@link #multiple} is enabled.
    *
-   * @type {string}
+   * @type {string | string[]}
    */
   #selected;
   get selected() {
+    if (this.#multiple && !Array.isArray(this.#selected)) {
+      return this.#selected ? [this.#selected] : [];
+    }
     return this.#selected;
   }
 
   /** @type {Map<string, foundry.abstract.Document>} */
   #map;
+
+  /**
+   * Declares if the selector allows multiple selections.
+   *
+   * @type {boolean}
+   */
+  #multiple;
+
+  /**
+   * Declares the maxium number of selections allowed.
+   *
+   * @type {number | undefined}
+   */
+  #maximum;
+
+  /**
+   * Tracks the amount of selected documents in multiple selection mode.
+   *
+   * @hidden
+   * @returns {number}
+   */
+  get selectedCount() {
+    return this.selected.length;
+  }
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
@@ -65,10 +92,20 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     inputSelector: ".document-list-search input[type='search']",
   });
 
+  /**
+   * @param options {AbstractDocumentSelectorOptions} - Options used to configure the Application instance.
+   */
   constructor(options) {
     super(options);
 
+    this.#multiple = options?.multiple ?? false;
+    this.#maximum = options?.maximum;
     this.#selected = options?.selected || "";
+
+    if (this.#multiple && !Array.isArray(this.#selected)) {
+      // Ensure selected is an array. Empty array in case empty string was provided.
+      this.#selected = this.#selected.length ? [this.#selected] : [];
+    }
   }
 
   /** @type {foundry.abstract.Document[]} */
@@ -98,22 +135,42 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       if (section.documents.length === 0) {
         sections.splice(i, 1);
         i--;
-        continue;
       }
+    }
 
-      if (!this.options.empty) {
-        this.#selected ||= section.documents[0]?.id;
+    // If we don't allow empty we need to select the first document if not provided
+    if (!this.options.empty) {
+      const firstDoc = sections[0].documents[0];
+      // #selected could be either a string, an array or not defined
+      if (this.#multiple && this.selected.length === 0) {
+        this.#selected = [firstDoc.id];
+      } else {
+        this.#selected ||= firstDoc.id;
+      }
+    }
+
+    const selected = this.selected; // caching for performance
+    // We add `selected` property to each document on `sections`
+    for (const section of sections) {
+      for (const doc of section.documents) {
+        if (this.#multiple) {
+          doc.selected = selected.includes(doc.id);
+        } else {
+          doc.selected = selected === doc.id;
+        }
       }
     }
 
     return {
       document: this.document,
-      selected: this.#selected,
       searchTerm: this.#searchFilter.value,
       showSectionHeaders: sections.length > 1,
       sections,
+      multiple: this.#multiple,
+      type: this.#multiple ? "checkbox" : "radio",
       empty: {
-        include: this.options.empty,
+        // Multi-select can just unselect all for same
+        include: this.options.empty && !this.#multiple,
         document: {
           id: "",
           name: game.i18n.localize("PF1.Application.DocumentSelector.None"),
@@ -121,6 +178,13 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
         },
       },
       buttons: [{ type: "submit", label: "PF1.Select" }],
+      ...(this.#multiple &&
+        this.#maximum && {
+          selectionInfo: game.i18n.format("PF1.Application.DocumentSelector.SelectedCount", {
+            count: this.selectedCount,
+            max: this.#maximum,
+          }),
+        }),
     };
   }
 
@@ -138,6 +202,23 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     super._onRender(context, options);
 
     this.#searchFilter.bind(this.element);
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _onChangeForm(formConfig, event) {
+    super._onChangeForm(formConfig, event);
+
+    /** @type {Array<HTMLInputElement>} */
+    const selectedItems = event.currentTarget.querySelectorAll("input[name='selected']:checked");
+    if (this.#multiple) {
+      this.#selected = [...selectedItems].map((el) => el.value);
+      this.render();
+    } else {
+      this.#selected = selectedItems[0]?.value;
+    }
   }
 
   /* -------------------------------------------- */
@@ -184,20 +265,23 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /**
    * Submit the form selection and resolve the stored promise, if provided
    *
-   * @this {ChangeEditor}
+   * @this {AbstractDocumentSelector}
    * @param {SubmitEvent} _event                   The originating form submission event
    * @param {HTMLFormElement} _form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @private
    */
-  static _onSubmit(_event, _form, { object: formData }) {
-    this.#selected = formData.selected;
-
+  static _onSubmit(_event, _form, { object: _formData }) {
     // Resolve promise
-    let result = this.selected || "";
+    let result = this.selected;
 
     if (result && this.options.document) {
-      result = this.#map.get(result) || false;
+      if (this.#multiple) {
+        result = this.selected.map((id) => this.#map.get(id));
+        if (result.length === 0) result = false;
+      } else {
+        result = this.#map.get(result) || false;
+      }
     }
 
     this.#resolvers.resolve(result);
@@ -243,6 +327,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
  * @property {string} name - The document name
  * @property {string} img - The document image
  * @property {boolean} isOwner - Is the current user the owner of the document
+ * @property {boolean} selected - Is the document selected
  * @property {DocumentSelectorDocumentExtra[]} extras - Additional document properties
  */
 

@@ -3659,7 +3659,8 @@
       },
       "DocumentSelector": {
         "Title": "Document Selector",
-        "None": "None"
+        "None": "None",
+        "SelectedCount": "{count} of {max} selections."
       },
       "ItemSelector": {
         "Title": "Item Selector",

@@ -2,9 +2,8 @@
   {{#*inline "documentEntry"}}
     <li class="document{{#if isDisabled}} disabled{{/if}}" data-document-id="{{id}}">
       <label>
-        <input type="radio" name="selected" value="{{id}}"
-          {{checked (eq @root.selected id)}}
-          {{#if isDisabled}}disabled{{/if}}>
+        <input name="selected" value="{{id}}" type="{{@root.type}}"
+          {{checked selected}} {{disabled isDisabled}}>
 
         <img class="image" src="{{img}}" alt="{{name}}" height="64" loading="lazy">
 
@@ -21,6 +20,10 @@
       </label>
     </li>
   {{/inline}}
+
+  {{#if selectionInfo}}
+    <p class="hint">{{selectionInfo}}</p>
+  {{/if}}
 
   <div class="document-list-search">
     <input class="search-input" type="search" placeholder="{{localize 'PF1.SearchFilterPlaceholder'}}"

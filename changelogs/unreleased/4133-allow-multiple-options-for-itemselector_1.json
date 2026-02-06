@@ -1,0 +1,5 @@
+{
+  "message": "`AbstractDocumentSelector` now supports selecting multiple items.",
+  "type": "API",
+  "issue": "4133"
+}
