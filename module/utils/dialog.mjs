@@ -1,7 +1,8 @@
 import { ItemSelector } from "@app/item-selector.mjs";
 import { ActorSelector } from "@app/actor-selector.mjs";
+import { TokenSelector } from "@root/applications/token-selector.mjs";
 
-/** @import { GetActorOptions, GetItemOptions } from "./dialog"; */
+/** @import { GetActorOptions, GetItemOptions, GetTargetOptions } from "./dialog"; */
 
 /**
  * Choose actor from list.
@@ -15,6 +16,37 @@ export async function getActor(options) {
   options.document ??= true;
 
   return ActorSelector.wait(options);
+}
+
+/**
+ * Choose targets from list.
+ *
+ * This is simplified interface to {@link pf1.applications.TokenSelector}
+ *
+ * @param {GetTargetOptions} options - Selection options
+ * @param {Set<string>} [unkownDisp] - List of disposition codes to ignore on the filter.
+ * @returns {Promise<TokenDocument | TokenDocument[] | string | string[] | null>} - Target or null if cancelled.
+ */
+export async function getToken(options, unkownDisp) {
+  options.document ??= true;
+  // If not present we rely on the first controlled token
+  options.sourceToken ??= canvas.tokens.controlled[0]?.document;
+
+  // Disposition filter function. Depending on the selected actor (if any)
+  if (!options.filter && options.sourceToken) {
+    options.filter = (source, target, disposition) => {
+      const sourceDisp = source.disposition;
+
+      if (unkownDisp) {
+        // We cannot know to which side this token belongs
+        if (unkownDisp.has(sourceDisp)) return false;
+      }
+
+      return target.disposition === pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, disposition);
+    };
+  }
+
+  return TokenSelector.wait(options);
 }
 
 /**

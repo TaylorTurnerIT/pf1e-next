@@ -136,7 +136,8 @@ declare module "./action.mjs" {
     };
     targets?: {
       enabled?: boolean;
-      disposition?: keyof typeof pf1.config.targetDisposition;
+      disposition?: TargetDisposition;
+      limit?: string;
     };
     alignments: {
       lawful: boolean;

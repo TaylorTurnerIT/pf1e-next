@@ -3328,6 +3328,10 @@
             "everyone": "Everyone",
             "friendly": "Friendly",
             "hostile": "Hostile"
+          },
+          "limit": {
+            "Label": "Maximum Formula",
+            "Hint": "Maximum number of targets affected."
           }
         }
       },
@@ -3677,6 +3681,16 @@
         "UnownedActors": "Other",
         "NoUnownedActors": "You do not have permission to see any actors.",
         "MinimumPermissionLevel": "Minimum required permission level is Limited."
+      },
+      "TokenSelector": {
+        "Title": "Target Selector",
+        "Section": {
+          "Allies": "Allies",
+          "Enemies": "Enemies",
+          "Neutral": "Neutral",
+          "Secret": "Secret",
+          "Other": "Other"
+        }
       },
       "MaterialSelector": {
         "Label": "Material Selector",

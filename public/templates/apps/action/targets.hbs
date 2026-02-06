@@ -1,4 +1,3 @@
-
 {{!-- Enable/Disable Targets --}}
 <div class="form-group checkbox">
   <label>{{localize "PF1.Application.Action.Targets.enabled"}}</label>
@@ -14,5 +13,15 @@
     <select name="targets.disposition">
       {{selectOptions @root.choices.targetDisposition selected=data.targets.disposition blank=(localize "PF1.Application.Action.Targets.disposition.everyone")}}
     </select>
+  </div>
+</div>
+
+{{!-- Limit to the number of targets --}}
+<div class="form-group">
+  <label data-tooltip="PF1.Application.Action.Targets.limit.Hint">
+    {{localize "PF1.Application.Action.Targets.limit.Label"}}
+  </label>
+  <div class="form-fields">
+    {{formInput fields.targets.fields.limit value=data.targets.limit placeholder=(localize "PF1.Infinite")}}
   </div>
 </div>

@@ -1,5 +1,6 @@
 import { ActorSelectorOptions } from "@root/applications/actor-selector";
 import { ItemSelectorOptions } from "@root/applications/item-selector";
+import { TokenSelectorOptions } from "@root/applications/token-selector";
 
 export type GetActorOptions = ActorSelectorOptions & {
   /**
@@ -12,6 +13,8 @@ export type GetActorOptions = ActorSelectorOptions & {
    */
   document: boolean;
 };
+
+export type GetTargetOptions = Partial<TokenSelectorOptions>;
 
 export type GetItemOptions = ItemSelectorOptions & {
   /**

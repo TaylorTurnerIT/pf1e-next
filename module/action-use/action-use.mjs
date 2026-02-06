@@ -1686,21 +1686,63 @@ export class ActionUse {
       targets = new Set(game.user.targets);
     }
 
+    // Filter targets
+    targets = await this._filterTargets(targets);
+
+    this.shared.targets = targets;
+  }
+
+  /**
+   * Filter targets based on its combatant state and on the action targets properties.
+   * Used by {@link getTargets}.
+   *
+   * @param {Set<TokenPF>} targets - List of targets to filter.
+   * @returns {Set<TokenPF>} Filtered targets.
+   */
+  async _filterTargets(targets) {
     // Ignore defeated and secret tokens
     targets = targets.filter((t) => t.combatant?.isDefeated !== true);
 
+    // Filter by disposition
     const sourceDisp = this.token.disposition;
     const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
     const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
     if (this.action.targets?.disposition && [hostile, friendly].includes(sourceDisp)) {
-      const friendlyDisp = sourceDisp;
-      const foe = friendlyDisp === hostile ? friendly : hostile;
-      const ally = friendlyDisp === hostile ? hostile : friendly;
-      const targetDisp = this.action.targets?.disposition === "friendly" ? ally : foe;
-      targets = targets.filter((t) => t.document.disposition === targetDisp);
+      targets = targets.filter(
+        (t) =>
+          t.document.disposition ===
+          pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, this.action.targets.disposition)
+      );
     }
 
-    this.shared.targets = targets;
+    // Filter by target limit and prompt dialog if exceeded
+    if (this.action.targets?.limit) {
+      const limit = RollPF.safeRollSync(this.action.targets.limit, this.rollData).total;
+      if (limit && targets.size > limit) {
+        let selectedTargets = await pf1.utils.dialog.getToken(
+          {
+            sourceToken: this.token,
+            tokens: targets
+              .map((t) => t.document)
+              .filter((t) => t.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET || game.user.isGM),
+            multiple: true,
+            maximum: limit,
+            // We select the first occurencies from the set as default selected targets
+            selected: [...targets].slice(0, limit).map((t) => t.id),
+          },
+          new Set([CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET])
+        );
+
+        // If the user cancels (return `null`) we don't modify the targets
+        if (selectedTargets) {
+          // `multiple: true` should always ensure an array is returned but just in case
+          if (!Array.isArray(selectedTargets)) selectedTargets = [selectedTargets];
+          targets = new Set(selectedTargets.map((/** @type {TokenDocument} */ t) => t.object).filter(Boolean));
+        }
+      }
+    }
+
+    return targets;
   }
 
   /**

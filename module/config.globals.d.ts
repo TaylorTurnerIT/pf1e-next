@@ -34,6 +34,11 @@ type ActorSize = keyof typeof pf1.config.actorSizes;
 type ActorStature = keyof typeof pf1.config.actorStatures;
 
 /**
+ * Valid target dispositions for filtering.
+ */
+type TargetDisposition = keyof typeof pf1.config.targetDisposition;
+
+/**
  * Types of coins.
  *
  * Used e.g. in actors' `system.attributes.currency`.
