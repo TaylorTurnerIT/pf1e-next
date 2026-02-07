@@ -2748,6 +2748,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         .map(([key]) => key);
     }
 
+    // HACK: Prevent data validation error in _prepareSubmitData
+    if (formData.system?.contextNotes) {
+      formData.system.contextNotes = Object.values(formData.system.contextNotes);
+    }
+
     return formData;
   }
 
