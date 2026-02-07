@@ -1730,10 +1730,11 @@ export class ActionUse {
               .filter((t) => t.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET || game.user.isGM),
             multiple: true,
             maximum: limit,
-            // We select the first occurencies from the set as default selected targets
+            // We select the first occurrences from the set as default selected targets
             selected: [...targets].slice(0, limit).map((t) => t.id),
           },
-          new Set([CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET])
+          // Ignore both neutral and secret
+          [CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET]
         );
 
         // If the user cancels (return `null`) we don't modify the targets

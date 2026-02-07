@@ -24,10 +24,10 @@ export async function getActor(options) {
  * This is simplified interface to {@link pf1.applications.TokenSelector}
  *
  * @param {GetTargetOptions} options - Selection options
- * @param {Set<string>} [unkownDisp] - List of disposition codes to ignore on the filter.
+ * @param {Array<string>} [ignoreDisp] - Dispositions to ignore. By default secret disposition is ignored.
  * @returns {Promise<TokenDocument | TokenDocument[] | string | string[] | null>} - Target or null if cancelled.
  */
-export async function getToken(options, unkownDisp) {
+export async function getToken(options, ignoreDisp = [CONST.TOKEN_DISPOSITIONS.SECRET]) {
   options.document ??= true;
   // If not present we rely on the first controlled token
   options.sourceToken ??= canvas.tokens.controlled[0]?.document;
@@ -37,10 +37,7 @@ export async function getToken(options, unkownDisp) {
     options.filter = (source, target, disposition) => {
       const sourceDisp = source.disposition;
 
-      if (unkownDisp) {
-        // We cannot know to which side this token belongs
-        if (unkownDisp.has(sourceDisp)) return false;
-      }
+      if (ignoreDisp?.includes(sourceDisp)) return false;
 
       return target.disposition === pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, disposition);
     };
