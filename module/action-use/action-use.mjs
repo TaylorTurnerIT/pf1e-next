@@ -30,7 +30,7 @@ export class ActionUse {
 
   actor;
   /**
-   * The actor this action use is based on.
+   * The actor's token this action use is based on.
    *
    * @type {TokenDocument}
    */
@@ -1704,15 +1704,18 @@ export class ActionUse {
     targets = targets.filter((t) => t.combatant?.isDefeated !== true);
 
     // Filter by disposition
-    const sourceDisp = this.token.disposition;
-    const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
-    const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
-    if (this.action.targets?.disposition && [hostile, friendly].includes(sourceDisp)) {
-      targets = targets.filter(
-        (t) =>
-          t.document.disposition ===
-          pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, this.action.targets.disposition)
-      );
+    const targetDisp = this.action.targets?.disposition;
+    if (targetDisp) {
+      // Get either actual token or prototype token for origin disposition
+      const sourceDisp = this.token?.disposition ?? this.actor?.prototypeToken.disposition;
+      const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
+      const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
+      if ([hostile, friendly].includes(sourceDisp)) {
+        targets = targets.filter(
+          (t) =>
+            t.document.disposition === pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, targetDisp)
+        );
+      }
     }
 
     // Filter by target limit and prompt dialog if exceeded
