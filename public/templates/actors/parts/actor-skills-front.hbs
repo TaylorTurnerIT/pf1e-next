@@ -54,7 +54,6 @@
 {{#if useBGSkills}}
 {{! Background Skills }}
 <nav class="sheet-navigation tabs" data-group="skillset">
-  {{log @root.tabs}}
   {{#each @root.tabs.skills}}
     <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skillset" data-action="tab">{{localize label}}</a>
   {{/each}}
