@@ -61,7 +61,7 @@ declare module "./vehicle-model.mjs" {
       drivingDevice: FreeText;
       drivingSpace: FreeText;
       forwardFacing: FreeText;
-      maxSpeed: HTML;
+      maxSpeed: number;
       propulsion: FreeText;
       notes: HTML;
     };
