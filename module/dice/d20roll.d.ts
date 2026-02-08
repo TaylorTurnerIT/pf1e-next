@@ -204,6 +204,9 @@ interface ActorRollOptions
 
 declare module "./d20roll.mjs" {
   interface D20RollPF {
+    /**
+     * @hidden
+     */
     constructor: typeof D20RollPF;
   }
 }

@@ -1,5 +1,8 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ContainerModel extends PhysicalItemModel {
   /**
    * @category Document

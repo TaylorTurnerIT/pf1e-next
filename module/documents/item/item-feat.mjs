@@ -15,7 +15,7 @@ export class ItemFeatPF extends ItemPF {
   /** @inheritDoc */
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
-    /** @type {{subType: FeatTypes, abilityType: AbilityTypes}} */
+    /** @type {{subType: FeatType, abilityType: AbilityType}} */
     const { subType, abilityType } = this.system;
 
     labels.subType = pf1.config.featTypes[subType];

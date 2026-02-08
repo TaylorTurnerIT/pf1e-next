@@ -1,6 +1,9 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class BuffModel extends ActionItemModel {
   /**
    * @category Document

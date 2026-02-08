@@ -1,5 +1,8 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class AmmoModel extends PhysicalItemModel {
   /**
    * @category Document
@@ -50,8 +53,9 @@ export class AmmoModel extends PhysicalItemModel {
 
     this.subType ||= "arrow";
     this.abundant ??= false;
+    this.masterwork ??= false;
     this.recoverChance ??= null;
-    this.enh ??= 0;
+    this.enh ??= null;
   }
 
   /** @inheritDoc */

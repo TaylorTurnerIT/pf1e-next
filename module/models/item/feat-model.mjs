@@ -1,5 +1,8 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class FeatModel extends ActionItemModel {
   /**
    * @category Document

@@ -112,13 +112,13 @@ declare module "./action.mjs" {
      *
      * Check source value for if this is inherited from item or not.
      */
-    held: WeaponHoldTypes;
+    held: WeaponHoldType;
     nonlethal: boolean;
     splash: boolean;
     touch: boolean;
     alwaysUsable: boolean;
     ammo: {
-      type: AmmoTypes | null;
+      type: AmmoType | null;
       cost: number;
     };
     effect: string;

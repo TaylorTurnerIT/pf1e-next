@@ -2,6 +2,8 @@ import { PhysicalItemModel } from "./physical-item-model.mjs";
 
 /**
  * Datamodel for `loot` items
+ *
+ * @hideconstructor
  */
 export class LootModel extends PhysicalItemModel {
   /**

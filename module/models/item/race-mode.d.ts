@@ -2,6 +2,11 @@ export {};
 
 declare module "./race-model.mjs" {
   interface RaceModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof RaceModel;
+
     size: keyof typeof pf1.config.actorSizes;
     speeds: {
       land: number;

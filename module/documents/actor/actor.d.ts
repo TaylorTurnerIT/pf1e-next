@@ -12,7 +12,7 @@ interface RechargeActorItemsOptions
  * Raw skill data saved in actor.system.skills
  */
 interface SkillData {
-  ability: keyof typeof pf1.config.abilities;
+  ability: AbilityId;
 
   /** Whether Armor Check Penalty applies */
   acp: boolean;

@@ -1,6 +1,9 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 import { fixFields } from "../utils.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ConsumableModel extends PhysicalItemModel {
   /**
    * @category Document
@@ -23,7 +26,7 @@ export class ConsumableModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "potion" }),
       ...pf1.models.item.factory.resource(),
     };
 

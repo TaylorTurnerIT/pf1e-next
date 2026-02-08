@@ -4,24 +4,30 @@ export {};
 
 declare module "./attack-model.mjs" {
   interface AttackModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof AttackModel;
+
     subType: keyof typeof pf1.config.attackTypes;
     weapon?: {
-      category?: string;
+      category?: WeaponType;
       type?: string;
     };
 
-    proficient?: boolean;
-    masterwork?: boolean;
-    enh?: number;
-    held?: keyof typeof pf1.config.abilityDamageHeldMultipliers;
-    broken?: boolean;
-    baseTypes?: Set<string>;
-    weaponGroups?: Set<string>;
-    class?: string;
+    proficient: boolean;
+    masterwork: boolean;
+    enh: number | null;
+    held: keyof typeof pf1.config.abilityDamageHeldMultipliers;
+    broken: boolean;
+    baseTypes: Set<string>;
+    weaponGroups: Set<WeaponGroup>;
+    properties: Record<WeaponProperty, boolean>;
+    class?: Slug;
 
     // Factory produced fields
-    material?: MaterialData;
-    ammo?: AmmoData;
-    uses?: ResourceData;
+    material: MaterialData;
+    ammo: AmmoData;
+    uses: ResourceData;
   }
 }

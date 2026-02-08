@@ -3,6 +3,8 @@ import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Vehicle actor data model
+ *
+ * @hideconstructor
  */
 export class VehicleModel extends BaseActorModel {
   /**
@@ -94,31 +96,12 @@ export class VehicleModel extends BaseActorModel {
           nullable: false,
         }),
       }),
-      currency: new fields.SchemaField({
-        pp: new fields.NumberField({
-          initial: 0,
-          min: 0,
-          nullable: false,
-          integer: true,
-        }),
-        gp: new fields.NumberField({
-          initial: 0,
-          min: 0,
-          nullable: false,
-          integer: true,
-        }),
-        sp: new fields.NumberField({
-          initial: 0,
-          min: 0,
-          nullable: false,
-          integer: true,
-        }),
-        cp: new fields.NumberField({
-          initial: 0,
-          min: 0,
-          nullable: false,
-          integer: true,
-        }),
+      currency: new fields.TypedObjectField(new fields.NumberField({ integer: true, min: 0 }), {
+        validateKey: (key) => {
+          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
+            throw new Error("Currency ID can only have alphanumeric symbols.");
+          }
+        },
       }),
       material: new fields.SchemaField({
         base: new fields.StringField({}),

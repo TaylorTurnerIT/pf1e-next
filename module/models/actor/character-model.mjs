@@ -3,6 +3,8 @@ import { RollPF } from "@dice/roll.mjs";
 
 /**
  * Character actor data model
+ *
+ * @hideconstructor
  */
 export class CharacterModel extends BaseCharacterModel {
   /**

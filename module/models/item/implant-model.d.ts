@@ -2,6 +2,11 @@ export {};
 
 declare module "./implant-model.mjs" {
   interface ImplantModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof ImplantModel;
+
     subType: keyof typeof pf1.config.implantTypes;
 
     /**
@@ -15,10 +20,15 @@ declare module "./implant-model.mjs" {
     /**
      * Is this implanted?
      */
-    implanted?: boolean;
+    implanted: boolean;
+    /**
+     * Disabled?
+     */
+    disabled: boolean;
+    nonlethal: boolean;
     /**
      * Slot
      */
-    slot?: keyof typeof pf1.config.implantSlots.cybertech;
+    slot: keyof typeof pf1.config.implantSlots.cybertech;
   }
 }

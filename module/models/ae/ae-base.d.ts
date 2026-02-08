@@ -5,7 +5,7 @@ declare module "./ae-base.mjs" {
     /**
      * End timing
      */
-    end?: DurationEndEvents | "combat";
+    end?: DurationEndEvent | "combat";
     /**
      * Initiative count
      */

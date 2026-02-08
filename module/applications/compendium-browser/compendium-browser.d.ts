@@ -37,7 +37,9 @@ export type IndexEntry = {
 
 declare module "./compendium-browser.mjs" {
   interface CompendiumBrowser {
-    // Hack for VScode to resolve this.constructor correctly
+    /**
+     * @hidden
+     */
     constructor: typeof CompendiumBrowser;
   }
 }

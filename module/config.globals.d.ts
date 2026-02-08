@@ -58,59 +58,99 @@ type SaveId = keyof typeof pf1.config.savingThrows;
 /**
  * Ability activation types
  */
-type AbilityActivationTypes = keyof typeof pf1.config.abilityActivationTypes;
+type ActivationType = keyof typeof pf1.config.abilityActivationTypes;
 
 /**
  * Ability activation types when using Unchained rules
  */
-type AbilityActivationTypesUnchained = keyof typeof pf1.config.abilityActivationTypes_unchained;
+type ActivationTypeUnchained = keyof typeof pf1.config.abilityActivationTypes_unchained;
 
 /**
  * Consumable types IDs
  */
-type ConsumableTypes = keyof typeof pf1.config.consumableTypes;
+type ConsumableType = keyof typeof pf1.config.consumableTypes;
 
 /**
  * Feat types IDs
  */
-type FeatTypes = keyof typeof pf1.config.featTypes;
+type FeatType = keyof typeof pf1.config.featTypes;
 
 /**
- * Ability types IDs
+ * Ability type IDs
  */
-type AbilityTypes = keyof typeof pf1.config.abilityTypes;
+type AbilityType = keyof typeof pf1.config.abilityTypes;
 
 /**
- * Weapon types
+ * Weapon type
  */
-type WeaponTypes = keyof typeof pf1.config.weaponTypes;
+type WeaponType = keyof typeof pf1.config.weaponTypes;
+
+type WeaponGroup = keyof typeof pf1.config.weaponGroups;
+
+type WeaponProperty = keyof typeof pf1.config.weaponProperties;
+
+/**
+ * Armor type
+ */
+type ArmorType = keyof typeof pf1.config.armorTypes;
 
 /**
  * Ammunition types
  */
-type AmmoTypes = keyof typeof pf1.config.ammoTypes;
+type AmmoType = keyof typeof pf1.config.ammoTypes;
+
+/**
+ * Durations types
+ */
+type DurationType = keyof typeof pf1.config.timePeriods;
 
 /**
  * Duration end events
  */
-type DurationEndEvents = keyof typeof pf1.config.durationEndEvents;
+type DurationEndEvent = keyof typeof pf1.config.durationEndEvents;
 
 /**
  * Change flags.
  */
-type ChangeFlags = keyof typeof pf1.config.changeFlags;
+type ChangeFlag = keyof typeof pf1.config.changeFlags;
 
 /**
  * Weapon proficiencies
  */
-type WeaponProficiencies = keyof typeof pf1.config.weaponProficiencies;
+type WeaponProficiency = keyof typeof pf1.config.weaponProficiencies;
 
 /**
  * Armor proficiencies
  */
-type ArmorProficiencies = keyof typeof pf1.config.armorProficiencies;
+type ArmorProficiency = keyof typeof pf1.config.armorProficiencies;
 
 /**
  * Hold types for weapons
  */
-type WeaponHoldTypes = keyof typeof pf1.config.weaponHoldTypes;
+type WeaponHoldType = keyof typeof pf1.config.weaponHoldTypes;
+
+/**
+ * Alignment ID
+ */
+type Alignment = keyof typeof pf1.config.alignments;
+
+/**
+ * Spell school
+ */
+type SpellSchool = keyof typeof pf1.config.spellSchools;
+
+type SpellKind = keyof typeof pf1.config.spellcasting.spells;
+
+type CasterType = keyof typeof pf1.config.caster.type;
+
+type FlyManeuverability = keyof typeof pf1.config.flyManeuverabilities;
+
+type Alignment = keyof typeof pf1.config.alignments;
+
+type Size = keyof typeof pf1.config.actorSizes;
+
+type AgeCategory = keyof typeof pf1.config.ageCategories;
+
+type Language = keyof typeof pf1.config.languages;
+
+type SkillId = keyof typeof pf1.config.skills;

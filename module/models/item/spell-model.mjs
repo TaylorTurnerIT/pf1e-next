@@ -32,6 +32,9 @@ function validateKey(key) {
   }
 }
 
+/**
+ * @hideconstructor
+ */
 export class SpellModel extends ActionItemModel {
   spellbookId;
 
@@ -380,6 +383,7 @@ export class SpellModel extends ActionItemModel {
 
     this.preparation ??= {};
 
+    this.school ??= "misc";
     this.subschool ??= new Set();
     this.descriptors ??= new Set();
 
@@ -390,6 +394,16 @@ export class SpellModel extends ActionItemModel {
     this.learnedAt ??= {};
 
     this.spellPoints ??= {};
+    this.spellPoints.enabled ??= false;
+
+    this.components.value ??= "";
+    this.components.verbal ?? false;
+    this.components.somatic ??= false;
+    this.components.thought ??= false;
+    this.components.emotion ??= false;
+    this.components.material ??= false;
+    this.components.focus ??= false;
+    this.components.divineFocus ??= 0;
   }
 
   prepareDerivedData() {

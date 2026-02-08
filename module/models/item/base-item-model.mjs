@@ -5,6 +5,8 @@ import { RollPF } from "@dice/roll.mjs";
  * Base Item Model
  *
  * Datamodel expressing common elements to all items.
+ *
+ * @hideconstructor
  */
 export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   /**

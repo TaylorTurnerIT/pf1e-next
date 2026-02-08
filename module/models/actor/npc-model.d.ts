@@ -4,6 +4,11 @@ export {};
 
 declare module "./npc-model.mjs" {
   interface NPCModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof NPCModel;
+
     attributes: BaseCharacterModel["attributes"] & {
       bab: {
         value: number | null;

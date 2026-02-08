@@ -4,6 +4,12 @@ export {};
 
 declare module "./consumable-model.mjs" {
   interface ConsumableModel {
-    uses?: ResourceData;
+    /**
+     * @hidden
+     */
+    constructor: typeof ConsumableModel;
+
+    subType: keyof typeof pf1.config.consumableTypes;
+    uses: ResourceData;
   }
 }

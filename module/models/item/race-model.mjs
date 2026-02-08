@@ -1,5 +1,8 @@
 import { BaseItemModel } from "./base-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class RaceModel extends BaseItemModel {
   /**
    * @category Document

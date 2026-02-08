@@ -3,6 +3,8 @@ import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Trap actor data model
+ *
+ * @hideconstructor
  */
 export class TrapModel extends BaseActorModel {
   /**

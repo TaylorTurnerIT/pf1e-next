@@ -5,6 +5,8 @@ export {};
 
 type AbilityData = {
   value: number;
+  mod: number;
+  total: number;
   damage: number;
   drain: number;
   userPenalty: number;
@@ -15,15 +17,14 @@ type SaveData = {
   ability: string;
 };
 
-type FlyManeuverability = keyof typeof pf1.config.flyManeuverabilities;
-type Alignment = keyof typeof pf1.config.alignments;
-type Size = keyof typeof pf1.config.actorSizes;
-type AgeCategory = keyof typeof pf1.config.ageCategories;
-type Language = keyof typeof pf1.config.languages;
-
 declare module "./base-character-model.mjs" {
   interface BaseCharacterModel {
-    abilities: Record<string, AbilityData>;
+    /**
+     * @hidden
+     */
+    constructor: typeof BaseCharacterModel;
+
+    abilities: Record<AbilityId, AbilityData>;
     attributes: {
       hpAbility: string;
       cmbAbility: string;
@@ -51,19 +52,19 @@ declare module "./base-character-model.mjs" {
         dexAbility: string;
       };
       sr: {
-        formula: string;
+        formula: Formula;
       };
       // @deprecated
-      saveNotes: string;
+      saveNotes: FreeText;
       // @deprecated
-      acNotes: string;
+      acNotes: FreeText;
       // @deprecated
-      cmdNotes: string;
+      cmdNotes: FreeText;
       // @deprecated
-      srNotes: string;
+      srNotes: FreeText;
       attack: {
-        meleeAbility: string;
-        rangedAbility: string;
+        meleeAbility: "" | AbilityId;
+        rangedAbility: "" | AbilityId;
       };
       energyDrain: number;
       quadruped: boolean;
@@ -89,7 +90,7 @@ declare module "./base-character-model.mjs" {
       init: {
         total: number;
         value: number;
-        ability: string;
+        ability: "" | AbilityId;
       };
       speed: {
         land: {
@@ -125,22 +126,22 @@ declare module "./base-character-model.mjs" {
     spells: Record<string, SpellbookModel>;
     details: {
       notes: {
-        value: string;
+        value: HTML;
       };
       biography: {
-        value: string;
+        value: HTML;
       };
       xp: {
         value: number;
       };
-      height: string;
-      weight: string;
-      gender: string;
-      deity: string;
-      age: string;
+      height: FreeText;
+      weight: FreeText;
+      gender: FreeText;
+      deity: FreeText;
+      age: FreeText;
       alignment: Alignment;
-      bonusFeatFormula: string;
-      bonusSkillRankFormula: string;
+      bonusFeatFormula: Formula;
+      bonusSkillRankFormula: Formula;
       carryCapacity: {
         bonus: {
           user: number;
@@ -156,7 +157,7 @@ declare module "./base-character-model.mjs" {
       size: Size;
       ageCategory: AgeCategory;
       aura: {
-        custom: string;
+        custom: FreeText;
       };
       senses: {
         // Darkvision
@@ -207,24 +208,26 @@ declare module "./base-character-model.mjs" {
         ths: {
           value: number;
         };
-        custom: string;
+        custom: FreeText;
       };
       hardness: number;
       // TODO: ...pf1.models.fields.factory.resistances(),
-      cres: string;
-      regen: string;
-      fastHealing: string;
+      cres: FreeText;
+      regen: FreeText;
+      fastHealing: FreeText;
       languages: Set<Language>;
       di: Set<string>;
       dv: Set<string>;
       ci: Set<string>;
-      weaponProf: Set<string>;
-      armorProf: Set<string>;
-      stature: "tall" | "long";
+      weaponProf: Set<WeaponType>;
+      armorProf: Set<ArmorType>;
+      stature: keyof typeof pf1.config.actorStatures;
     };
     currency: Record<string, number>;
     altCurrency: Record<string, number>;
-    config: {};
+    config: {
+      noManeuvers: boolean;
+    };
 
     parent: ActorPF;
   }

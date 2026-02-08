@@ -4,25 +4,30 @@ export {};
 
 declare module "./feat-model.mjs" {
   interface FeatModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof FeatModel;
+
     subType: keyof typeof pf1.config.featTypes;
-    traitType?: string;
-    traitCategory?: string;
+    traitType?: keyof typeof pf1.config.traitTypes;
+    traitCategory?: keyof typeof pf1.config.racialTraitCategories;
     racePoints?: number;
     abilityType?: keyof typeof pf1.config.abilityTypes;
-    associations?: {
-      classes?: Array<string>;
+    associations: {
+      classes: Set<string>;
     };
-    crOffset?: string;
-    inherited?: boolean;
-    acquired?: boolean;
-    simple?: boolean;
-    summons?: boolean;
-    disabled?: boolean;
-    class?: string;
+    crOffset?: Formula;
+    inherited: boolean;
+    acquired: boolean;
+    simple: boolean;
+    summons: boolean;
+    disabled: boolean;
+    class?: Slug;
 
     // Factory provided types
-    material?: MaterialData;
-    ammo?: AmmoData;
-    uses?: ResourceData;
+    material: MaterialData;
+    ammo: AmmoData;
+    uses: ResourceData;
   }
 }

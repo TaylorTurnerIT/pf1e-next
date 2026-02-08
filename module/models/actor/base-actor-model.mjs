@@ -5,6 +5,8 @@ import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
  * Base Actor
  *
  * Shared by all other actors
+ *
+ * @hideconstructor
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   prepareBaseData() {

@@ -1,21 +1,31 @@
-import { MaterialData } from "./factory/fields";
+import { MaterialData, AmmoData, ResourceData } from "./factory/fields";
+import { ArmorTypes, ShieldTypes, EquipmentSlots } from "@root/config";
+
 export {};
 
 declare module "./equipment-model.mjs" {
   interface EquipmentModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof EquipmentModel;
+
     subType: keyof typeof pf1.config.equipmentTypes;
-    slot?: keyof typeof pf1.config.equipmentSlots.wondrous;
-    equipmentSubtype?: string;
-    masterwork?: boolean;
+    slot: EquipmentSlots;
+    equipmentSubtype?: ArmorTypes | ShieldTypes;
+    masterwork: boolean;
+    nonhumanoid: boolean;
     hands?: number;
-    baseTypes?: Set<string>;
+    baseTypes: Set<string>;
     armor: {
       value?: number;
       dex?: number | null;
       acp?: number;
-      enh?: number;
-      material?: MaterialData;
+      enh: number;
+      material: MaterialData;
     };
-    spellFailure?: number;
+    spellFailure: number;
+    ammo: AmmoData;
+    uses: ResourceData;
   }
 }

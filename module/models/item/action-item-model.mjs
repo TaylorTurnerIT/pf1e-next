@@ -2,6 +2,8 @@ import { BaseItemModel } from "./base-item-model.mjs";
 
 /**
  * Basic Item model with actions and related data
+ *
+ * @hideconstructor
  */
 export class ActionItemModel extends BaseItemModel {
   /**
@@ -38,6 +40,10 @@ export class ActionItemModel extends BaseItemModel {
     super.prepareBaseData();
 
     this.actions ??= [];
+
+    if ("ammo" in this.schema.fields) {
+      this.ammo ??= {};
+    }
   }
 
   /** @inheritDoc */

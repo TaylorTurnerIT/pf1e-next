@@ -18,9 +18,9 @@ export type ResistanceEntry = {
  */
 export type Activation = {
   cost?: number;
-  type: AbilityActivationTypes;
+  type: ActivationType;
   unchained?: {
     cost?: number;
-    type: AbilityActivationTypesUnchained;
+    type: ActivationTypeUnchained;
   };
 };

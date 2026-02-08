@@ -28,7 +28,7 @@ declare module "./action-dialog.mjs" {
       rollMode: string;
       "damage-ability-multiplier": number | null;
       "measure-template-count": number;
-      held?: WeaponHoldTypes;
+      held?: WeaponHoldType;
       skipAttacks: number;
       rangeIncrement: number;
       rangeIncrementPenalty?: number;
@@ -47,10 +47,10 @@ declare module "./action-dialog.mjs" {
     ammoUsage: Record<string, AttackAmmoUsage>;
     rollData: object & {
       action?: {
-        held?: WeaponHoldTypes;
+        held?: WeaponHoldType;
       };
       item?: {
-        held?: WeaponHoldTypes;
+        held?: WeaponHoldType;
       };
       cl?: number;
       sl?: number;

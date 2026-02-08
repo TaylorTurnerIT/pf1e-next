@@ -2,34 +2,40 @@ export {};
 
 declare module "./base-item-model.mjs" {
   interface BaseItemModel {
+    /**
+     * @hidden
+     */
     constructor: typeof BaseItemModel;
 
-    tag?: string;
+    tag?: Slug;
+    tags: Set<FreeText>;
     subType?: string;
 
-    description?: {
-      value?: string;
-      instructions?: string;
-      summary?: string;
+    description: {
+      value: HTML;
+      instructions: HTML;
+      summary: FreeText;
     };
 
-    classSkills?: Set<string>;
-    languages?: Set<string>;
-    weaponProf?: pf1.documents.components.Trait<WeaponProficiencies>;
-    armorProf?: pf1.documents.components.Trait<ArmorProficiencies>;
+    classSkills: Set<SkillId>;
+    languages?: Set<Language>;
+    weaponProf?: pf1.documents.components.Trait<WeaponProficiency>;
+    armorProf?: pf1.documents.components.Trait<ArmorProficiency>;
 
     changes?: Array<ItemChange>;
-    changeFlags?: Set<ChangeFlags>;
+    changeFlags?: Set<ChangeFlag>;
     scriptCalls?: Array<ItemScriptCall>;
     contextNotes?: Array<ContextNote>;
-    flags?: {
-      boolean?: {};
-      dictionary?: {};
+    flags: {
+      boolean: Set<Slug>;
+      dictionary: Record<Slug, FreeText | number>;
     };
-    links?: {
-      children?: Array<pf1.models.components.LinkModel>;
-      supplements?: Array<pf1.models.components.LinkModel>;
+    links: {
+      children: Array<pf1.models.components.LinkModel>;
+      supplements: Array<pf1.models.components.LinkModel>;
     };
+    sources: Array<pf1.models.components.SourceModel>;
+
     parent?: ItemPF;
   }
 }

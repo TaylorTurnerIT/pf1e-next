@@ -2,6 +2,8 @@ import { BaseActorModel } from "./base-actor-model.mjs";
 
 /**
  * Haunt actor data model
+ *
+ * @hideconstructor
  */
 export class HauntModel extends BaseActorModel {
   /**
@@ -33,7 +35,7 @@ export class HauntModel extends BaseActorModel {
           }),
         }),
       }),
-      templates: new fields.ArrayField(new fields.StringField({ blank: false })),
+      templates: new fields.SetField(new fields.StringField({ blank: false })),
       traits: new fields.SchemaField({
         size: new fields.StringField({
           required: true,
@@ -240,8 +242,8 @@ export class HauntModel extends BaseActorModel {
       // Check for bonus CR - this is a special case for when a template's
       // CR bonus is increased by the existence of a template with a specific tag.
       // In 1PP, this is only used for the "Elusive" template when "Persistent" is also applied.
-      const crBonusTag = crDetail.crBonusTag;
-      if (crBonusTag && this.templates.base.includes(crBonusTag)) {
+      const { crBonusTag } = crDetail;
+      if (crBonusTag && this.templates.base.has(crBonusTag)) {
         crValue += crDetail.crBonus;
       }
 
@@ -270,6 +272,7 @@ export class HauntModel extends BaseActorModel {
 
   _prepareTemplates() {
     const labels = pf1.config.hauntTemplateLabels;
+    /** @type {pf1.documents.components.Trait<HauntTemplates>} */
     this.templates = new pf1.documents.components.Trait(this.templates, labels);
   }
 }

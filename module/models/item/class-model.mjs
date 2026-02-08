@@ -2,6 +2,9 @@ import { BaseItemModel } from "./base-item-model.mjs";
 
 import { RollPF } from "@dice/roll.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ClassModel extends BaseItemModel {
   /**
    * @category Document

@@ -1,5 +1,8 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class AttackModel extends ActionItemModel {
   /**
    * @category Document
@@ -144,6 +147,9 @@ export class AttackModel extends ActionItemModel {
       this.weapon.category ||= "simple";
       this.weapon.type ||= "light";
     }
+
+    this.baseTypes ??= new Set();
+    this.weaponGroups ??= new Set();
   }
 
   // SYSTEM FUNCTION OVERRIDES

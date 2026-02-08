@@ -3,21 +3,29 @@ import { MaterialData, ResourceData, AmmoData } from "./factory/fields";
 export {};
 
 declare module "./weapon-model.mjs" {
+  type WeaponSubTypes = Exclude<keyof (typeof pf1.config.weaponTypes)[WeaponModel["subType"]], "_label">;
+
   interface WeaponModel {
-    weaponSubtype?: string;
-    proficient?: boolean;
-    masterwork?: boolean;
-    enh?: number;
-    held?: keyof typeof pf1.config.abilityDamageHeldMultipliers;
-    hands?: number;
+    /**
+     * @hidden
+     */
+    constructor: typeof WeaponModel;
+
+    subType: WeaponType;
+    weaponSubtype: WeaponSubTypes;
+    proficient: boolean;
+    masterwork: boolean;
+    nonhumanoid: boolean;
+    enh: number;
+    held: keyof typeof pf1.config.abilityDamageHeldMultipliers;
+    hands: number;
     baseTypes?: Set<string>;
-    subType?: WeaponTypes;
-    weaponGroups?: Set<string>;
-    properties?: Record<string, boolean>;
+    weaponGroups?: Set<WeaponGroup>;
+    properties?: Record<WeaponProperty, boolean>;
 
     // Factory types
-    material?: MaterialData;
-    ammo?: AmmoData;
-    uses?: ResourceData;
+    material: MaterialData;
+    ammo: AmmoData;
+    uses: ResourceData;
   }
 }

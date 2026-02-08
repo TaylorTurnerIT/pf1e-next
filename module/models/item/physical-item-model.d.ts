@@ -2,16 +2,28 @@ export {};
 
 declare module "./physical-item-model.mjs" {
   interface PhysicalItemModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof PhysicalItemModel;
+
     hp: {
-      base: number;
       value: number;
+      offset: number;
+      base: number;
       max: number;
     };
     broken: boolean;
-    hardness?: number;
+    hardness: number;
     quantity: number;
     weight: {
-      value?: number;
+      value: number;
+      total: number;
+      converted: {
+        value: number;
+        one: number;
+        total: number;
+      };
     };
     price?: number;
     size: keyof typeof pf1.config.actorSizes;
@@ -41,8 +53,11 @@ declare module "./physical-item-model.mjs" {
      * @defaultValue `true`
      */
     identified: boolean;
-    unidentified?: {
-      price?: number;
+    description: pf1.models.item.BaseItemModel["description"] & {
+      unidentified: string;
+    };
+    unidentified: {
+      price: number;
       name?: string;
     };
     /**
@@ -51,8 +66,8 @@ declare module "./physical-item-model.mjs" {
      * @defaultValue `null`
      */
     cl: number | null;
-    aura?: {
-      custom?: boolean;
+    aura: {
+      custom: boolean;
       school?: string;
     };
   }

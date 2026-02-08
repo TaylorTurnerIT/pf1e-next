@@ -2,21 +2,26 @@ export {};
 
 declare module "./spell-model.mjs" {
   interface SpellModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof SpellModel;
+
     learnedAt: {
-      class?: Record<string, number>;
-      domain?: Record<string, number>;
-      subDomain?: Record<string, number>;
-      elementalSchool?: Record<string, number>;
-      bloodline?: Record<string, number>;
+      class?: Record<Slug, number>;
+      domain?: Record<Slug, number>;
+      subDomain?: Record<Slug, number>;
+      elementalSchool?: Record<Slug, number>;
+      bloodline?: Record<Slug, number>;
     };
-    level?: number;
+    level: number;
     clOffset?: number;
     slOffset?: number;
-    school?: string;
-    subschool?: Set<string>;
-    descriptors?: Set<string>;
+    school: keyof typeof pf1.config.spellSchools;
+    subschool: Set<string>;
+    descriptors: Set<keyof typeof pf1.config.spellDescriptors>;
     components: {
-      value?: string;
+      value?: FreeText;
       verbal?: boolean;
       somatic?: boolean;
       thought?: boolean;
@@ -26,17 +31,17 @@ declare module "./spell-model.mjs" {
       divineFocus?: number;
     };
     materials: {
-      value?: string;
-      focus?: string;
+      value?: FreeText;
+      focus?: FreeText;
       gpValue?: number;
     };
-    spellbook: string | pf1.models.actor.components.SpellbookModel;
+    spellbook: Slug | pf1.models.actor.components.SpellbookModel;
     preparation: {
-      value?: number;
-      max?: number;
+      value: number;
+      max: number;
     };
     uses: {
-      autoDeductChargesCost?: string;
+      autoDeductChargesCost?: Formula;
     };
     atWill: boolean;
     sr: boolean;
@@ -48,6 +53,6 @@ declare module "./spell-model.mjs" {
      *
      * @defaultValue `1`
      */
-    slotCost?: number;
+    slotCost: number;
   }
 }

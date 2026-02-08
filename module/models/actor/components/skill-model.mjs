@@ -1,7 +1,7 @@
 /**
  * @hideconstructor
  */
-class SkillData extends foundry.abstract.DataModel {
+export class SkillData extends foundry.abstract.DataModel {
   /**
    * @override
    * @hidden
@@ -23,6 +23,9 @@ class SkillData extends foundry.abstract.DataModel {
   }
 }
 
+/**
+ * @hideconstructor
+ */
 export class SkillModel extends SkillData {
   /**
    * @override

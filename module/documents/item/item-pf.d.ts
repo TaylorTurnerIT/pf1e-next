@@ -326,9 +326,9 @@ declare module "./item-pf.mjs" {
    * All available subtypes for items.
    */
   type ItemSubtypes =
-    | ConsumableTypes
-    | FeatTypes
-    | AmmoTypes
+    | ConsumableType
+    | FeatType
+    | AmmoType
     | keyof typeof pf1.config.attackTypes
     | keyof typeof pf1.config.classTypes
     | keyof typeof pf1.config.weaponTypes

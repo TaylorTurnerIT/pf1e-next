@@ -4,6 +4,8 @@ import { fixFields } from "../utils.mjs";
 
 /**
  * NPC actor data model
+ *
+ * @hideconstructor
  */
 export class NPCModel extends BaseCharacterModel {
   /**

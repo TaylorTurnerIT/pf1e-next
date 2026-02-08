@@ -1,5 +1,8 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class EquipmentModel extends PhysicalItemModel {
   /**
    * @category Document
@@ -26,7 +29,9 @@ export class EquipmentModel extends PhysicalItemModel {
       slot: new fields.StringField({ initial: "slotless" }),
       equipmentSubtype: new fields.StringField({ initial: "lightArmor" }),
       masterwork: new fields.BooleanField({ ...optional }),
+      nonhumanoid: new fields.BooleanField({ ...optional }),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
+      nonlethal: new fields.BooleanField({ ...optional }),
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       armor: new fields.SchemaField(
@@ -225,9 +230,15 @@ export class EquipmentModel extends PhysicalItemModel {
     this.subType ??= "armor";
     this.equipmentSubtype ??= "lightArmor";
 
+    this.masterwork ??= false;
+    this.spellFailure ??= 0;
+    this.nonhumanoid ??= false;
+
+    this.baseTypes ??= new Set();
+
     this.armor ??= {};
     // Add enhancement bonus
-    this.armor.enh ??= 0;
+    this.armor.enh ??= null;
     this.armor.value ??= 0;
     this.armor.total = this.armor.value + this.armor.enh;
 

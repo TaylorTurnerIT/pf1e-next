@@ -1,5 +1,8 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class ImplantModel extends PhysicalItemModel {
   /**
    * @category Document
@@ -27,7 +30,9 @@ export class ImplantModel extends PhysicalItemModel {
       implant: new fields.NumberField({ min: 0, integer: true, ...optional }), // Implant cost
       install: new fields.NumberField({ min: 0, integer: true, ...optional }), // Install DC
       implanted: new fields.BooleanField({ ...optional }),
+      disabled: new fields.BooleanField({ ...optional }),
       slot: new fields.StringField({ ...optional }),
+      nonlethal: new fields.BooleanField({ ...optional }),
       ...pf1.models.item.factory.resource(),
     };
 
@@ -100,6 +105,9 @@ export class ImplantModel extends PhysicalItemModel {
     this.subType ||= "cybertech";
 
     this.implanted ??= false;
+    this.slot ??= "none";
+    this.nonlethal ??= false;
+    this.disabled ??= false;
   }
 
   /** @inheritDoc */

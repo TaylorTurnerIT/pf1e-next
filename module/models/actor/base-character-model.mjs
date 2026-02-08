@@ -7,6 +7,8 @@ import { RollPF } from "@dice/roll.mjs";
 
 /**
  * Base data model for character-type actors (Character & NPC)
+ *
+ * @hideconstructor
  */
 export class BaseCharacterModel extends BaseActorModel {
   /**
@@ -1663,7 +1665,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Add Constitution to HP
-    /** @type {keyof typeof pf1.config.abilities} */
+    /** @type {AbilityId} */
     const hpAbility = this._source.attributes?.hpAbility;
     if (hpAbility) {
       changes.push(

@@ -1,5 +1,8 @@
 import { PhysicalItemModel } from "./physical-item-model.mjs";
 
+/**
+ * @hideconstructor
+ */
 export class WeaponModel extends PhysicalItemModel {
   /**
    * @category Document
@@ -26,6 +29,7 @@ export class WeaponModel extends PhysicalItemModel {
       weaponSubtype: new fields.StringField({ initial: "light" }),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       masterwork: new fields.BooleanField({ ...optional }),
+      nonhumanoid: new fields.BooleanField({ ...optional }),
       enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
       held: new fields.StringField({ ...optional }),
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
@@ -161,6 +165,11 @@ export class WeaponModel extends PhysicalItemModel {
     this.weaponSubtype ??= "light";
     this.hands ??= 1;
     this.held ??= "1h";
+    this.enh ??= null;
+
+    this.proficient ??= false;
+    this.masterwork ??= false;
+    this.nonhumanoid ??= false;
   }
 
   // SYSTEM FUNCTION OVERRIDES
