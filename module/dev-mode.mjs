@@ -15,7 +15,7 @@ const actionBuiltIns = new Set(["tab", "close", "toggleControls"]);
 Hooks.on("renderApplication", (app, html) => {
   if (html.find) html = html[0]; // jQuery
 
-  if (!app.element[0].classList.contains("pf1")) return;
+  if (!app.element[0]?.classList.contains("pf1")) return;
 
   const actions = app.ACTIONS;
 
