@@ -3683,7 +3683,7 @@
         "MinimumPermissionLevel": "Minimum required permission level is Limited."
       },
       "TokenSelector": {
-        "Title": "Target Selector",
+        "Title": "Token Selector",
         "Section": {
           "Allies": "Allies",
           "Enemies": "Enemies",
