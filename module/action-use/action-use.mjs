@@ -1724,7 +1724,7 @@ export class ActionUse {
       if (limit && targets.size > limit) {
         let selectedTargets = await pf1.utils.dialog.getToken(
           {
-            sourceToken: this.token,
+            reference: this.token,
             tokens: targets
               .map((t) => t.document)
               .filter((t) => t.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET || game.user.isGM),

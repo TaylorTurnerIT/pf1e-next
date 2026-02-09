@@ -100,10 +100,10 @@ export class TokenSelector extends AbstractDocumentSelector {
     let allies, foes, neutral, secret;
     if (this.options.filter) {
       [targetList, allies] = targetList.partition(
-        (t) => this.options.filter?.(this.options.sourceToken, t, "friendly") ?? true
+        (t) => this.options.filter?.(this.options.reference, t, "friendly") ?? true
       );
       [targetList, foes] = targetList.partition(
-        (t) => this.options.filter?.(this.options.sourceToken, t, "hostile") ?? true
+        (t) => this.options.filter?.(this.options.reference, t, "hostile") ?? true
       );
     }
 
