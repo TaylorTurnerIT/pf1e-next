@@ -57,7 +57,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Item
       card: this._onCard,
       editSources: this._onEditSources,
-      editInstructions: this._onOpenTextEditor,
+      editText: this._onOpenTextEditor,
 
       // Changes
       createChange: this._onCreateChange,
@@ -1981,12 +1981,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!this.isEditable) throw new Error("Document is not editable!");
 
-    const { path } = event.target.dataset;
+    const { path, title } = event.target.dataset;
 
     const value = await pf1.applications.HTMLEditor.wait({
       document: this.item,
       path,
-      window: { title: `${game.i18n.localize("PF1.Instructions")} – ${this.item.name}` },
+      window: { title: `${game.i18n.localize(title)} – ${this.item.name}` },
     });
 
     if (value === null) return;
