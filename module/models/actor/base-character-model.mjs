@@ -931,6 +931,9 @@ export class BaseCharacterModel extends BaseActorModel {
     this.traits.armorProf ??= new Set();
     this.traits.weaponProf ??= new Set();
 
+    this.traits.cres ??= "";
+    this.traits.regen ??= "";
+
     this.traits.senses ??= {};
     this.traits.senses.bs ??= {};
     this.traits.senses.bse ??= {};

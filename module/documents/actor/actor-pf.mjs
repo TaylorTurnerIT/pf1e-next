@@ -1305,7 +1305,7 @@ export class ActorPF extends ActorBasePF {
       }
     }
     // Condition resistance
-    if (system.traits.cres.length) {
+    if (system.traits.cres?.length) {
       headers.push({
         header: game.i18n.localize("PF1.ConRes"),
         value: system.traits.cres.split(reSplit).map((text) => ({ text })),
