@@ -716,6 +716,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     if (state.focus) {
       /** @type {HTMLElement} */
       const focus = document.activeElement;
+      this.element.contains(focus);
       if (focus instanceof HTMLInputElement && focus.type === "search") {
         state.focusRange = [focus.selectionStart, focus.selectionEnd];
       }
@@ -731,11 +732,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {object} state
    */
   _syncPartState(partId, newElement, priorElement, state) {
-    super._syncPartState(partId, newElement, priorElement, state);
+    // HACK: Workaround for a bug in core root element handling for refocus
+    super._syncPartState(partId, priorElement, priorElement, state);
 
     // Restore caret position for search input
     if (state.focus && state.focusRange?.length === 2) {
-      const newFocus = newElement.querySelector(state.focus);
+      // BUG: Root element doesn't actually use newElement
+      const newFocus = priorElement.querySelector(state.focus);
       if (newFocus instanceof HTMLInputElement && newFocus.type === "search") {
         const [start, end] = state.focusRange;
         newFocus.setSelectionRange(start, end);
