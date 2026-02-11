@@ -1,0 +1,5 @@
+{
+  "message": "Item sheet description tab no longer sizes descriptions awkwardly and instead displays and scrolls them fully.",
+  "type": "Bug Fixes",
+  "issue": "4494"
+}

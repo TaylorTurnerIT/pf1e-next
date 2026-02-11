@@ -116,15 +116,12 @@
 
     {{!-- Description Tab --}}
     <div class="tab description {{tabs.primary.description.cssClass}}" data-group="primary" data-tab="description">
-      <div class="description-body">
-        {{{descriptionHTML.header}}}
+      {{{descriptionHTML.header}}}
 
-        {{!-- Spell Description --}}
-        <h2>{{localize "PF1.Description"}}</h2>
-        <div class="identified-description description-content{{#unless system.description.value}} empty{{/unless}}">
-          {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
-        </div>
-      </div>
+      {{!-- Spell Description --}}
+      <h2>{{localize "PF1.Description"}}</h2>
+
+      {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
 
       {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
     </div>

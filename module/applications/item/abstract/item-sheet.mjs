@@ -121,7 +121,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static PARTS = {
     form: {
       root: true,
-      scrollable: [".tab.description", ".tab.details", ".tab.changes", ".tab.advanced", ".tab.links"],
+      scrollable: [
+        ".tab.description .description-text",
+        ".tab.description .editor-content",
+        ".tab.details",
+        ".tab.changes",
+        ".tab.advanced",
+        ".tab.links",
+      ],
     },
   };
 

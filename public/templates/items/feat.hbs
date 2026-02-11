@@ -80,7 +80,11 @@
   <section class="primary-body">
 
     {{!-- Description Tab --}}
-    {{> "systems/pf1/templates/items/parts/item-description.hbs" tabGroup=@root.tabs.primary}}
+    <div class="tab description {{tabs.primary.description.cssClass}}" data-group="{{tabs.primary.description.group}}" data-tab="{{tabs.primary.description.id}}">
+      {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+
+      {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
+    </div>
 
     {{!-- Details Tab --}}
     <div class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">

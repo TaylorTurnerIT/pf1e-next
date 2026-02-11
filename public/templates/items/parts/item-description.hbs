@@ -1,39 +1,49 @@
 <div class="tab description{{#if @root.isIdentified}} identified{{/if}} {{tabGroup.description.cssClass}}" data-group="{{tabGroup.description.group}}" data-tab="{{tabGroup.description.id}}">
-  <div class="description-body">
-    {{{@root.descriptionHTML.header}}}
+  {{{@root.descriptionHTML.header}}}
 
+  <div class="description-content">
     {{#if @root.isPhysical}}
-      <div class="unidentified-description description-content{{#unless @root.system.description.unidentified}} empty{{/unless}}">
+      <div class="unidentified-description {{#unless @root.system.description.unidentified}}empty{{/unless}}">
         {{#if @root.showBothDescriptions}}
-        <h3 class="form-header">
-          {{localize "PF1.UnidentifiedDescription"}}
-
-          {{#if @root.editable}}
-          <a class="html-editor control" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit" data-title="PF1.UnidentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-          {{/if}}
+        <h3 class="form-header flexrow">
+          <span>{{localize "PF1.UnidentifiedDescription"}}</span>
+          <div class="icons"></div>
+          <div class="controls">
+            {{#if @root.editable}}
+            <a class="html-editor control" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit" data-title="PF1.UnidentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            {{/if}}
+          </div>
         </h3>
         {{/if}}
 
-        {{{@root.descriptionHTML.unidentified}}}
+        <div class="description-text">
+          {{{@root.descriptionHTML.unidentified}}}
+        </div>
       </div>
     {{/if}}
 
     {{#if @root.showIdentified}}
-      <div class="identified-description description-content{{#unless system.description.identified}} empty{{/unless}}">
+      <div class="identified-description {{#unless system.description.identified}}empty{{/unless}}">
         {{#if @root.showBothDescriptions}}
-        <h3 class="form-header">
-          {{localize "PF1.IdentifiedDescription"}}{{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
-
-          {{#if @root.editable}}
-          <a class="html-editor control" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit" data-title="PF1.IdentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-          {{/if}}
+        <h3 class="form-header flexrow">
+          <span>{{localize "PF1.IdentifiedDescription"}}</span>
+          <div class="icons">
+            {{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
+          </div>
+          <div class="controls">
+            {{#if @root.editable}}
+            <a class="html-editor control" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit" data-title="PF1.IdentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            {{/if}}
+          </div>
         </h3>
         {{/if}}
 
-        {{{@root.descriptionHTML.identified}}}
+        <div class="description-text">
+          {{{@root.descriptionHTML.identified}}}
+        </div>
       </div>
     {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
   </div>
+
+  {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
 </div>

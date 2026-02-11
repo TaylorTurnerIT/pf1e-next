@@ -8,6 +8,23 @@
     border-top: var(--pf1-border-groove);
     border-bottom: var(--pf1-border-groove);
 
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 0.5rem;
+
+    span {
+      flex: 0;
+      white-space: nowrap;
+    }
+
+    .icons {
+      flex: 1;
+    }
+
+    .controls {
+      flex: 0;
+    }
+
     a.control {
       font-size: var(--font-size-16);
     }
