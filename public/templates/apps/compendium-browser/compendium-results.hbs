@@ -1,0 +1,24 @@
+<section class="directory-container flexcol">
+  {{#unless loading}}
+  <div class="top flexrow">
+    <span>{{localize "PF1.TotalItems" count=itemCount}}</span>
+    <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
+  </div>
+  {{/unless}}
+  <ol class="directory-list scrollable" data-style="{{displayStyle}}">
+    {{#if loading}}
+      <li class="compendium-loading flexcol">
+        <i class="fa-solid fa-spinner fa-spin fa-fw" inert></i>
+        {{localize "PF1.LoadingItemsFromIndexes" items=loadingInfo.entryCount indexes=loadingInfo.indexCount}}
+      </li>
+    {{else if entries.length}}
+    {{> systems/pf1/templates/apps/compendium-browser/entries.hbs entries=entries}}
+    <li class="directory-bottom"></li>
+    {{else}}
+    <li class="compendium-message flexcol">
+      <i class="fa-solid fa-books" inert></i>
+      {{localize "PF1.CompendiumBrowser.NoResults"}}
+    </li>
+    {{/if}}
+  </ol>
+</section>

@@ -225,11 +225,18 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
   /** @hidden */
   static PARTS = {
-    form: {
+    root: {
       root: true,
       template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
+    },
+    filters: {
+      template: "systems/pf1/templates/apps/compendium-browser/compendium-filters.hbs",
+      scrollable: [""],
+    },
+    results: {
+      template: "systems/pf1/templates/apps/compendium-browser/compendium-results.hbs",
       templates: ["systems/pf1/templates/apps/compendium-browser/entries.hbs"],
-      scrollable: [".filter-container", ".directory-list"],
+      scrollable: [".directory-list"],
     },
   };
 
@@ -647,6 +654,19 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
 
     return entries;
+  }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+
+    if (!options.isFirstRender) {
+      // Omit root part for re-renders
+      options.parts.findSplice((p) => p === "root");
+    }
   }
 
   /**

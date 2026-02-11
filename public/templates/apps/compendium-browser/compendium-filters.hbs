@@ -1,0 +1,40 @@
+<section class="filter-container scrollable">
+  {{! Sorting }}
+  <div class="sort">
+    <select name="sortOrder" {{#if query}}disabled{{/if}}>
+      {{#if query}}
+      <option value="" selected>{{localize "PF1.CompendiumBrowser.SearchRelevance"}}</option>
+      {{else}}
+      {{selectOptions sortOptions selected=sort.order localize=true}}
+      {{/if}}
+    </select>
+    <button type="button" data-action="changeSortDirection" class="sort-direction" {{#if query}}disabled{{/if}}
+      data-tooltip="PF1.CompendiumBrowser.SortDirection.{{sort.direction}}" data-tooltip-direction="UP">
+      <i inert class="fa-solid {{sort.icon}}"></i>
+    </button>
+  </div>
+
+  {{! Options }}
+  <div class="world-content">
+    <label class="checkbox">
+      <input type="checkbox" name="world" {{checked worldContent}}>
+      {{localize "PF1.CompendiumBrowser.IncludeWorld"}}
+    </label>
+  </div>
+
+  {{! Filters Proper }}
+  {{#each filters}}
+    <div class="filter {{collapsed}}" data-filter-id="{{id}}">
+      <h3>
+        <i class="fa-solid fa-chevron-down collapse-indicator" inert></i>
+        {{label}}
+        {{#if active}}
+        <a class="filter-count" data-action="clearFilter" data-tooltip="PF1.CompendiumBrowser.ActiveFilters" data-tooltip-direction="UP"><i class="fa-solid fa-filter" inert></i>×{{activeCount}}</a>
+        {{/if}}
+      </h3>
+      <div class="filter-content flexcol">
+        {{> (lookup . "template") filter=this}}
+      </div>
+    </div>
+  {{/each}}
+</section>

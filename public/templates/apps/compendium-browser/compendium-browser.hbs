@@ -1,50 +1,17 @@
 <section>
   {{! Sidebar }}
   <aside class="sidebar flexcol">
-    <div class="entry-filter search-form flexrow">
+    {{! Search }}
+    <header class="entry-filter search-form flexrow">
       <input type="search" name="filter" value="{{query}}" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}" autocomplete="off" autofocus>
       <i class="fa-solid fa-search" inert></i>
-    </div>
+    </header>
 
-    <div class="filter-container scrollable">
-      <div class="sort">
-        <select name="sortOrder" {{#if query}}disabled{{/if}}>
-          {{#if query}}
-          <option value="" selected>{{localize "PF1.CompendiumBrowser.SearchRelevance"}}</option>
-          {{else}}
-          {{selectOptions sortOptions selected=sort.order localize=true}}
-          {{/if}}
-        </select>
-        <button type="button" data-action="changeSortDirection" class="sort-direction" {{#if query}}disabled{{/if}}
-          data-tooltip="PF1.CompendiumBrowser.SortDirection.{{sort.direction}}" data-tooltip-direction="UP">
-          <i inert class="fa-solid {{sort.icon}}"></i>
-        </button>
-      </div>
+    {{! Filters }}
+    <template data-application-part="filters"></template>
 
-      <div class="world-content">
-        <label class="checkbox">
-          <input type="checkbox" name="world" {{checked worldContent}}>
-          {{localize "PF1.CompendiumBrowser.IncludeWorld"}}
-        </label>
-      </div>
-
-      {{#each filters}}
-        <div class="filter {{collapsed}}" data-filter-id="{{id}}">
-          <h3>
-            <i class="fa-solid fa-chevron-down collapse-indicator" inert></i>
-            {{label}}
-            {{#if active}}
-            <a class="filter-count" data-action="clearFilter" data-tooltip="PF1.CompendiumBrowser.ActiveFilters" data-tooltip-direction="UP"><i class="fa-solid fa-filter" inert></i>×{{activeCount}}</a>
-            {{/if}}
-          </h3>
-          <div class="filter-content flexcol">
-            {{> (lookup . "template") filter=this}}
-          </div>
-        </div>
-      {{/each}}
-    </div>
-
-    <div class="buttons flexrow">
+    {{! Footer Buttons }}
+    <footer class="buttons flexrow">
       <button class="reload refresh" type="button" data-action="reloadPacks">
         <i class="fa-solid fa-rotate" inert></i>
         {{localize "PF1.CompendiumBrowser.ReloadPacks"}}
@@ -53,32 +20,8 @@
         <i class="fa-solid fa-filter-circle-xmark" inert></i>
         {{localize "PF1.CompendiumBrowser.ClearFilters"}}
       </button>
-    </div>
+    </footer>
   </aside>
 
-  {{! Entries }}
-  <div class="directory-container flexcol">
-    {{#unless loading}}
-    <div class="top flexrow">
-      <span>{{localize "PF1.TotalItems" count=itemCount}}</span>
-      <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
-    </div>
-    {{/unless}}
-    <ol class="directory-list scrollable" data-style="{{displayStyle}}">
-      {{#if loading}}
-        <li class="compendium-loading flexcol">
-          <i class="fa-solid fa-spinner fa-spin fa-fw" inert></i>
-          {{localize "PF1.LoadingItemsFromIndexes" items=loadingInfo.entryCount indexes=loadingInfo.indexCount}}
-        </li>
-      {{else if entries.length}}
-      {{> systems/pf1/templates/apps/compendium-browser/entries.hbs entries=entries}}
-      <li class="directory-bottom"></li>
-      {{else}}
-      <li class="compendium-message flexcol">
-        <i class="fa-solid fa-books" inert></i>
-        {{localize "PF1.CompendiumBrowser.NoResults"}}
-      </li>
-      {{/if}}
-    </ol>
-  </div>
+  <template data-application-part="results"></template>
 </section>
