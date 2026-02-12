@@ -2416,9 +2416,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           newValue = 0;
         }
       } else if (allowRelative) {
-        console.log(prevValue);
         newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
-        console.log(newValue);
         newEl.value = newValue;
       } else {
         newValue = parseFloat(newEl.value || "0");
