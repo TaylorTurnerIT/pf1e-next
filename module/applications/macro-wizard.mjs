@@ -552,7 +552,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         script[i] = "  " + script[i];
       }
       script.unshift(
-        "const actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a?.isOwner)",
+        "const actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a?.isOwner);",
         "",
         "for (const actor of actors) {"
       );
@@ -585,9 +585,11 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         case "skill": {
           const { skill: skillId } = this.options.dropData;
           const skillInfo = doc.getSkillInfo(skillId);
-          return game.i18n.format("PF1.Application.MacroWizard.Name.skill", {
+          let name = game.i18n.format("PF1.Application.MacroWizard.Name.skill", {
             skill: skillInfo?.fullName || game.i18n.localize("PF1.Unknown"),
           });
+          if (!this.#config.generic) name += ` (${doc.name})`;
+          return name;
         }
         case "cl": {
           const { bookId } = this.options.dropData;
