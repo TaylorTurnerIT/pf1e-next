@@ -27,7 +27,7 @@ system:
       measureTemplate:
         color: '#04e600'
         size: '5'
-        type: cone
+        type: circle
       name: Throw
       range:
         maxIncrements: 5
