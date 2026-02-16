@@ -31,7 +31,7 @@
 
     {{#each items}}
     <li class="item draggable flexrow{{#if disabled}} disabled{{/if}}{{#if isEmpty}} empty{{/if}}{{#if destroyed}} destroyed{{else if isBroken}} broken{{/if}}" data-item-id="{{id}}">
-      <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+      <div class="item-image" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
       <div class="item-name" data-action="itemClick">
         <span class="quantity{{#if isStack}} stack{{/if}}{{#if isEmpty}} empty{{else if (eq system.quantity 1)}} singular{{/if}}">{{quantity}}</span>
         <h4>{{name}}</h4>

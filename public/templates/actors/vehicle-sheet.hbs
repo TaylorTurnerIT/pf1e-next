@@ -340,7 +340,7 @@
 
             {{#each items}}
             <li class="item flexrow{{#if isBroken}} broken{{/if}} draggable" data-item-id="{{id}}">
-              <div class="item-image rollable" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+              <div class="item-image" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
               <div class="item-name" data-action="toggleItemSummary">
                 <h4>{{name}}</h4>
               </div>
