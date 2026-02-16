@@ -35,7 +35,8 @@
           {{! Cost }}
           <li>
             <label for="cost-{{appId}}">
-              {{localize "PF1.Price"}}&nbsp;<span class="unit">{{labels.currency}}</span>
+              {{localize "PF1.Price"}}
+              <span class="unit">{{labels.currency}}</span>
             </label>
             <input id="cost-{{appId}}" name="system.details.cost" type="number" value="{{system.details.cost}}" placeholder="0" min="0" step="1">
           </li>
