@@ -140,7 +140,8 @@ export class D20RollPF extends RollPF {
   /**
    * The D20 die this roll is based on.
    *
-   * @type {Die}
+   * @type {foundry.dice.terms.Die}
+   * @readonly
    */
   get d20() {
     // this.dice[0] returns wrong number if formula had, for example, a die roll inside parenthesis.
@@ -367,165 +368,20 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * @param options
-   * @deprecated Use {@link prompt} instead
+   * @param {PromptOptions} [options]
+   * @returns {Promise<PromptFormData | null>}
+   * @deprecated Use {@link pf1.dice.dialog.prompt} instead.
    */
-  async promptDialog(options) {
+  async promptDialog(options = {}) {
     foundry.utils.logCompatibilityWarning(
-      "pf1.dice.D20RollPF#promptDialog() is deprecated in favor of pf1.dice.D20RollPF#prompt()",
+      "pf1.dice.D20RollPF#promptDialog() is deprecated in favor of pf1.dice.dialog.prompt()",
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
       }
     );
-    return this.prompt(options);
-  }
 
-  /**
-   * Render a {@link Dialog} for the user to enter additional bonuses, set a static roll result, or take 10/20.
-   *
-   * @param {D20RollDialogOptions} [options] - Additional options determining what options to show in the dialog
-   * @returns {Promise<object | null>} - A promise that resolves when the dialog is closed, representing dialog data, or null if cancelled
-   */
-  async prompt(options = {}) {
-    const { rollMode = game.settings.get("core", "rollMode"), template = this.constructor.DIALOG_TEMPLATE } = options;
-
-    const d20 = this.isStatic ? this.options.staticRoll : this.d20.formula;
-
-    const hasDC = Number.isFinite(options.dc);
-    const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
-
-    const action = options.action ?? this.options.action;
-
-    const templateData = {
-      check: true,
-      data: this.data,
-      rollMode,
-      rollModes: CONFIG.Dice.rollModes,
-      // TODO: Move this standard roll obfuscation to dialog handling
-      d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
-      bonus: options.bonus,
-      dc: options.dc,
-      visibleDC,
-      action: this.options.action,
-      actions: options.actions,
-    };
-
-    if (options.compendium?.entry) {
-      templateData.compendium = { uuid: options.compendium.entry };
-    }
-
-    let title = options.title || game.i18n.localize("PF1.Roll");
-    // Display DC, if allowed
-    if (hasDC && visibleDC) title += " (" + game.i18n.format("PF1.DCThreshold", { threshold: options.dc }) + ")";
-
-    function openJournal(event, target) {
-      pf1.utils.openJournal(target.dataset.uuid);
-    }
-
-    /**
-     * Update the placeholder for the DC field.
-     *
-     * @param {HTMLSelectElement} actionElement - The select element for the action.
-     * @param {HTMLInputElement} dcElement - The input element for the DC.
-     */
-    const changeActionPlaceholder = (actionElement, dcElement) => {
-      const action = options.actions?.find((action) => action.selectId === actionElement.value);
-      const dcEval = action?.evaluateDC(this.data);
-      dcElement.placeholder = dcEval?.total ?? game.i18n.localize("PF1.NonApplicable");
-      dcElement.dataset.tooltip = action?.baseDC ?? "";
-    };
-
-    const toggleButtons = (app, enabled) => {
-      for (const button of app.element.querySelectorAll("footer button")) {
-        button.disabled = !enabled;
-      }
-    };
-
-    const validateDCFormula = (app, ev) => {
-      /** @type {HTMLInputElement} */
-      const dcEl = ev.target;
-      const formula = dcEl.value;
-      if (formula) {
-        const dcRoll = RollPF.safeRollSync(formula, {}, undefined, undefined, { minimize: true });
-        if (dcRoll.err) {
-          dcEl.setCustomValidity(dcRoll.err.message);
-          dcEl.reportValidity();
-          console.error("Invalid DC formula:", formula, "\n", dcRoll.err);
-          toggleButtons(app, false);
-          return;
-        }
-      }
-      // Clear any validation errors
-      dcEl.setCustomValidity("");
-      toggleButtons(app, true);
-    };
-
-    const subjectIds = Object.entries(options.subject ?? {}).map(([type, id]) => `${type}-${id}`);
-
-    const dialogData = {
-      window: { title, icon: "fa-solid fa-dice-d20" },
-      id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
-      position: { width: 420 },
-      classes: ["pf1-v2", "roll-prompt", ...subjectIds],
-      content: await foundry.applications.handlebars.renderTemplate(template, templateData),
-      actions: {
-        journal: openJournal,
-      },
-      buttons: [
-        {
-          action: "normal",
-          icon: "fa-solid fa-dice-d20",
-          label: game.i18n.localize("PF1.Normal"),
-          callback: (event, button) => this._getFormData(button.form),
-          type: "submit",
-        },
-        {
-          action: "take10",
-          label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TEN }),
-          callback: (event, button) => this._getFormData(button.form, this.constructor.STATIC_ROLL.TEN),
-          type: "button",
-        },
-        {
-          action: "take20",
-          label: game.i18n.format("PF1.TakeX", { number: this.constructor.STATIC_ROLL.TWENTY }),
-          callback: (event, button) => this._getFormData(button.form, this.constructor.STATIC_ROLL.TWENTY),
-          type: "button",
-        },
-      ],
-      render: (event, app) => {
-        const html = app.element;
-
-        // If the selected action has a base DC, set it as the placeholder for the DC input
-        const dcEl = html.querySelector("input[name='dc']");
-        if (!dcEl) return;
-
-        const actionEl = html.querySelector("select[name='action']");
-        if (!actionEl) return;
-
-        // If action was given, set the DC to the action's base DC
-        if (action) {
-          changeActionPlaceholder(actionEl, dcEl);
-        }
-
-        // We listen to every change so we can adjust the DC placeholder
-        actionEl.addEventListener("change", (_event) => changeActionPlaceholder(actionEl, dcEl));
-
-        dcEl.addEventListener("change", (ev) => validateDCFormula(app, ev));
-      },
-      close: () => null,
-      subject: options.subject,
-      speaker: options.speaker,
-      roll: this,
-    };
-
-    if (options.dialogOptions) {
-      foundry.utils.mergeObject(dialogData, options.dialogOptions);
-    }
-
-    const result = await foundry.applications.api.DialogV2.wait(dialogData);
-    if (result) this._processDialogResult(result);
-    return result;
+    return pf1.dice.dialog.prompt(options);
   }
 
   /**
@@ -546,7 +402,7 @@ export class D20RollPF extends RollPF {
    * Process user's input from the dialog and apply it to the roll and its options.
    *
    * @protected
-   * @param {object} formData - Form data
+   * @param {PromptFormData} formData - Form data
    */
   _processDialogResult(formData) {
     // this.options.bonus is not supported. It is only used to transmit the dialog result out and have unified handling for it.
@@ -831,17 +687,24 @@ export async function d20Roll(options = {}) {
 
   if (!skipDialog) {
     const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const formData = await roll.prompt({
+    const formData = await pf1.dice.dialog.prompt({
       title,
       rollMode,
       bonus,
       subject,
-      speaker,
       dc,
       actions,
       compendium,
+      template: pf1.dice.D20RollPF.DIALOG_TEMPLATE,
+      isStatic: roll.isStatic,
+      staticRoll: options.staticRoll,
+      rollTermFormula: roll.d20.formula,
+      action,
+      rollData: roll.data,
     });
+
     if (formData === null) return;
+    roll._processDialogResult(formData);
 
     rollMode = formData.rollMode;
     bonus = formData.bonus;

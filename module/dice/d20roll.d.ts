@@ -41,7 +41,7 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20
   /**
    * The sub-actions to show in the dialog (dependant on the context)
    */
-  actions?: pf1.registry.SubAction[];
+  actions?: pf1.registry.actions.SubAction[];
   /**
    * The selected sub-action depending on the context.
    */
@@ -49,35 +49,6 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20
 }
 
 interface D20RollOptions extends D20RollConstructorOptions, Pick<D20RollChatOptions, "rollMode"> {}
-
-interface D20RollDialogOptions extends Pick<D20RollConstructorOptions, "bonus" | "action"> {
-  /**
-   * The title of the dialog window.
-   *
-   * @defaultValue {@link D20RollConstructorOptions.flavor}
-   */
-  title?: string;
-  /**
-   * The template used to render the dialog's content.
-   *
-   * @defaultValue {@link D20RollPF.DIALOG_TEMPLATE}
-   */
-  template?: string;
-  /**
-   * Additional options passed to the dialog's creation.
-   */
-  dialogOptions?: object;
-  /**
-   * The rollMode that is preselected in the dialog
-   *
-   * @defaultValue `game.settings.get("core", "rollMode")`
-   */
-  rollMode?: string;
-  /**
-   * Speaker data
-   */
-  speaker?: foundry.data.ChatMessageData["_source"]["speaker"];
-}
 
 interface D20RollContext {
   /**
