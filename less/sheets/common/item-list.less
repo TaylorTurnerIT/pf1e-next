@@ -23,7 +23,7 @@
     margin: 0;
     //margin-bottom: 2px;
 
-    li > .info.placeholder {
+    > .info.placeholder {
       text-align: center;
     }
   }
@@ -446,13 +446,11 @@
       // To align with header
       padding: 0 2px;
 
-      border-bottom: 1px solid var(--color-border);
+      //border-bottom: 1px solid var(--color-border); // FIXME: Use consistent bottom borders
 
       &:last-child {
         border-bottom: none;
       }
-
-      .itemBackground();
     }
   }
 }

@@ -1,0 +1,14 @@
+.pf1-v2 {
+  :where(.striped-rows, .item-list, .skills-list) {
+    > * {
+      &:nth-child(odd) {
+        background-color: var(--pf1-item-list-bg);
+      }
+
+      &:hover {
+        background-color: var(--pf1-item-list-hover-bg);
+        color: var(--pf1-item-list-hover-text);
+      }
+    }
+  }
+}

@@ -1,24 +1,3 @@
-.itemBackgroundBase(@base, @alt, @hover) {
-  background-color: @base;
-
-  &:nth-child(even) {
-    background-color: @alt;
-  }
-
-  &:hover {
-    background-color: @hover;
-    color: var(--pf1-item-list-hover-text);
-  }
-
-  &.active {
-    background-color: rgba(32, 32, 96, 0.2);
-  }
-}
-
-.itemBackground() {
-  .itemBackgroundBase(var(--pf1-item-list-bg), var(--pf1-item-list-bg-alt), var(--pf1-item-list-hover-bg));
-}
-
 .pf1 {
   hr {
     width: 100%;
