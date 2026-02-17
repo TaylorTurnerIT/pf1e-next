@@ -249,7 +249,9 @@
     {{#each action.damage.parts}}
     <li class="damage-part flexrow" data-index="{{@index}}">
       <input class="damage-formula formula" type="text" name="damage.parts.{{@index}}.formula" placeholder="{{localize "PF1.DamageFormulaHint"}}" value="{{formula}}">
-      {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.parts." @key ".types") edit=true}}
+      <button type="button" class="damage-edit-button" data-name="{{concat "damage.parts." @key ".types"}}" data-action="selectDamageType">
+        {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this edit=true}}
+      </button>
       <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
     </li>
     {{/each}}

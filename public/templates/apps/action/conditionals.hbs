@@ -45,9 +45,9 @@
           {{/if}}
 
           {{#if (eq target "damage")}}
-          <div class="conditional-damage-type">
-            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage name=(concat "conditionals." @../key ".modifiers." @key ".damageType") edit=true}}
-          </div>
+          <button type="button" class="damage-edit-button conditional-damage-type" data-name="{{concat "conditionals." @../key ".modifiers." @key ".damageType"}}" data-action="selectDamageType">
+            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage}}
+          </button>
           {{/if}}
 
           {{#if (or (eq target "attack") (eq target "damage"))}}

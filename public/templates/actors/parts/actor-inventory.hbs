@@ -155,15 +155,15 @@
   {{! Carry Capacity meters }}
   <div class="flexrow carry-capacity">
     <div class="encumbrance {{#if encumbered.light}}encumbered{{/if}}">
-      {{#if pct.light}}<span class="encumbrance-bar" style="width:{{pct.light}}%"></span>{{/if}}
+      {{#if pct.light}}<span class="encumbrance-bar" style="--pct:{{pct.light}}%"></span>{{/if}}
       <span class="encumbrance-label">{{localize "PF1.CarryLightLoad"}} ({{light}})</span>
     </div>
     <div class="encumbrance {{#if encumbered.medium}}encumbered{{/if}}">
-      {{#if pct.medium}}<span class="encumbrance-bar" style="width:{{pct.medium}}%"></span>{{/if}}
+      {{#if pct.medium}}<span class="encumbrance-bar" style="--pct:{{pct.medium}}%"></span>{{/if}}
       <span class="encumbrance-label">{{localize "PF1.CarryMediumLoad"}} ({{medium}})</span>
     </div>
     <div class="encumbrance {{#if encumbered.heavy}}encumbered{{/if}}">
-      {{#if pct.heavy}}<span class="encumbrance-bar" style="width:{{pct.heavy}}%"></span>{{/if}}
+      {{#if pct.heavy}}<span class="encumbrance-bar" style="--pct:{{pct.heavy}}%"></span>{{/if}}
       <span class="encumbrance-label">{{localize "PF1.CarryHeavyLoad"}} ({{heavy}})</span>
     </div>
   </div>

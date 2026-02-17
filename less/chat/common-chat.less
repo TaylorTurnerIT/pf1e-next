@@ -218,8 +218,7 @@
   }
 
   .damage-type-visual {
-    border: unset;
-    background: none;
+    line-height: 1;
 
     &.empty {
       display: flex;
@@ -234,6 +233,10 @@
     &:hover:not(.disabled) {
       cursor: initial;
       box-shadow: unset;
+    }
+
+    .damage-type {
+      display: inline-flex;
     }
   }
 
@@ -404,12 +407,5 @@
 
   .card-footer {
     margin-top: 8px;
-  }
-
-  .damage-type-visual {
-    line-height: 1;
-    .damage-type {
-      display: inline-flex;
-    }
   }
 }

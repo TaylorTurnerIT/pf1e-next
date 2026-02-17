@@ -1,0 +1,43 @@
+:is(.pf1, .pf1-v2) {
+  .damage-type-visual {
+    display: flex;
+    flex-flow: row nowrap;
+
+    justify-content: center;
+    align-content: center;
+
+    vertical-align: middle;
+    //line-height: 1.7;
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    &.empty {
+      display: flex;
+      white-space: nowrap;
+    }
+
+    &:hover:not(.disabled) {
+      cursor: pointer;
+      box-shadow: 0 0 8px red;
+    }
+
+    & > span {
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .damage-type {
+      display: inline-flex;
+      flex-flow: row nowrap;
+      align-items: center;
+
+      .pf-icon {
+        font-size: var(--font-size-16);
+        text-shadow: 0 0 1px black; // Dark theme needs something else or can live without this?
+
+        color: var(--damage-color, var(--color-text-primary));
+      }
+    }
+  }
+}

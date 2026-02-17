@@ -1,10 +1,10 @@
-<div class="damage-type-visual{{#unless damage.types.size}} empty{{/unless}}"{{#if name}} data-name="{{name}}"{{/if}}{{#if edit}} data-action="selectDamageType"{{/if}}>
+<div class="damage-type-visual{{#unless damage.types.size}} empty{{/unless}}">
 {{#if damage.types.size}}
   {{! Standard Damage }}
   {{#each damage.standard}}
   <span class="damage-type" data-tooltip-text="{{name}}">
     {{#if icon}}
-    <i class="{{icon}}" style="color: {{color}}"></i>
+    <i class="{{icon}}" style="--damage-color: {{color}}"></i>
     {{else}}
     <img class="icon-pf" src="{{img}}">
     {{/if}}
