@@ -233,7 +233,6 @@
 <div class="form-group slim">
   <label>{{localize "PF1.SecondaryAttackAbilityMultiplier"}}</label>
   <div class="form-fields">
-    <label style="flex:1;"><!-- Ensure Alignment --></label>
     <select name="naturalAttack.secondary.damageMult" data-dtype="Number" class="slim" {{disabled (not source.ability.damage)}}>
       {{selectOptions config.abilityDamageMultipliers selected=action.naturalAttack.secondary.damageMult valueAttr="value" labelAttr="label"}}
     </select>
