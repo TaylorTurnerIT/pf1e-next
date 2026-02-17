@@ -23,8 +23,9 @@
 {{/inline}}
 
 {{!-- Actions --}}
-<div class="actions">
-  <ol class="item-list action-parts">
+<ol class="item-groups-list actions">
+  {{!-- Action list --}}
+  <ol class="item-list">
     {{!-- Header --}}
     <li class="item-list-header">
       <div class="item-name">
@@ -40,16 +41,13 @@
       </div>
     </li>
 
-    {{!-- Action list --}}
-    <ol class="item-list">
-      {{#each actions}}
-      {{> listAction}}
-      {{else}}
-        <p class="info placeholder">{{localize "PF1.Actions.Empty"}}</p>
-      {{/each}}
-    </ol>
+    {{#each actions}}
+    {{> listAction}}
+    {{else}}
+      <p class="info placeholder">{{localize "PF1.Actions.Empty"}}</p>
+    {{/each}}
   </ol>
-</div>
+</ol>
 
 {{!-- Limited Uses --}}
 {{#unless isSpell}}
