@@ -782,14 +782,17 @@ export function registerSystemSettings() {
     type: Boolean,
   });
 
-  game.settings.register("pf1", "compendiumDisplayStyle", {
+  game.settings.register("pf1", "compendiumViewMode", {
+    name: "PF1.SETTINGS.CompendiumBrowser.ViewMode",
+    hint: "PF1.SETTINGS.CompendiumBrowser.ViewModeHint",
     scope: "client",
     default: "grid",
     type: String,
     choices: {
-      grid: "PF1.CompendiumBrowser.DisplayStyle.grid",
-      list: "PF1.CompendiumBrowser.DisplayStyle.list",
+      grid: "PF1.CompendiumBrowser.ViewMode.grid",
+      list: "PF1.CompendiumBrowser.ViewMode.list",
     },
+    config: true,
   });
 
   /**

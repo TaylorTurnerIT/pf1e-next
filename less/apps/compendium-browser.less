@@ -235,7 +235,7 @@
       align-items: normal;
       gap: 0.3rem;
 
-      .top {
+      header {
         flex: 0;
 
         span {
@@ -245,12 +245,36 @@
         span:not(:last-child) {
           border-right: var(--pf1-border-groove);
         }
+
+        .controls {
+          flex: 0;
+          padding: 0 0.5rem;
+
+          display: flex;
+          flex-flow: row nowrap;
+          gap: 0.3rem;
+
+          font-size: var(--font-size-16);
+
+          a {
+            border: 1px solid transparent;
+            border-radius: 0.3rem;
+
+            &.active {
+              border-color: var(--color-border);
+              cursor: initial;
+              &:hover {
+                text-shadow: none;
+              }
+            }
+          }
+        }
       }
 
       .directory-list {
         flex: 1;
 
-        &[data-style="grid"] {
+        &[data-view="grid"] {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
           grid-auto-rows: max-content;
@@ -290,7 +314,7 @@
           }
         }
 
-        &[data-style="list"] {
+        &[data-view="list"] {
           display: block;
 
           .directory-item {

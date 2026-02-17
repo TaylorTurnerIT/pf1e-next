@@ -1,11 +1,21 @@
 <section class="directory-container flexcol">
   {{#unless loading}}
-  <div class="top flexrow">
-    <span>{{localize "PF1.TotalItems" count=itemCount}}</span>
-    <span>{{localize "PF1.FilteredItems" count=filteredItemCount}}</span>
-  </div>
+  <header class="top flexrow">
+    <span>{{localize "PF1.CompendiumBrowser.Total" count=itemCount}}</span>
+    <span>{{localize "PF1.CompendiumBrowser.Results" count=filteredItemCount}}</span>
+    <div class="controls">
+      <a data-action="changeDisplayModeGrid" data-tooltip="PF1.CompendiumBrowser.ViewMode.grid"
+        class="{{#if (eq @root.viewMode "grid")}}active{{/if}}">
+        <i class="fa-solid fa-grip-vertical fa-fw" inert></i>
+      </a>
+      <a data-action="changeDisplayModeList" data-tooltip="PF1.CompendiumBrowser.ViewMode.list"
+        class="{{#if (eq @root.viewMode "list")}}active{{/if}}">
+        <i class="fa-solid fa-list fa-fw" inert></i>
+      </a>
+    </div>
+  </header>
   {{/unless}}
-  <ol class="directory-list scrollable" data-style="{{displayStyle}}">
+  <ol class="directory-list scrollable" data-view="{{viewMode}}">
     {{#if loading}}
       <li class="compendium-loading flexcol">
         <i class="fa-solid fa-spinner fa-spin fa-fw" inert></i>

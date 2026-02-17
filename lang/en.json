@@ -1439,6 +1439,8 @@
       "ActiveFilters": "Active Filters<br><br>Click to clear",
       "ClearFilters": "Clear Filters",
       "ReloadPacks": "Reload Packs",
+      "Total": "{count} Total Entries",
+      "Results": "{count} Filtered Entries",
       "NoResults": "No results found.",
       "PackType": {
         "world": "World Content",
@@ -1452,7 +1454,7 @@
         "desc": "Descending",
         "relevance": "Relevance"
       },
-      "DisplayStyle": {
+      "ViewMode": {
         "grid": "Grid View",
         "list": "List View"
       }
@@ -3088,8 +3090,6 @@
     "RechargeFormulaHint": "Recharging sets the current charges to result of the formula. For relative recharging, use the current charge value <code>@item.uses.value</code> as part of the formula.",
     "Value": "Value",
     "SellValue": "Sell Value",
-    "TotalItems": "{count} Total Items",
-    "FilteredItems": "{count} Filtered Items",
     "SearchFilterPlaceholder": "Search filter…",
     "FilterPrepared": "Filter out unprepared.",
     "FilterEmpty": "Filter out empty sections.",
@@ -4086,6 +4086,11 @@
         "NoTargetsHint": "Disables targeted actors from showing up on attack cards",
         "ClearTargets": "Clear targets after attack",
         "ClearTargetsHint": "Whether to untarget everything after an attack roll."
+      },
+
+      "CompendiumBrowser": {
+        "ViewMode": "Compendium Browser View",
+        "ViewModeHint": "Default display mode for compendium browsers."
       },
 
       "Units": {

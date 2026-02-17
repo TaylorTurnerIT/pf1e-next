@@ -186,20 +186,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     window: {
       icon: "fa-solid fa-atlas",
       resizable: true,
-      controls: [
-        {
-          action: "changeDisplayModeGrid",
-          icon: "fa-solid fa-grip-vertical",
-          label: "PF1.CompendiumBrowser.DisplayStyle.grid",
-          visible: () => game.settings.get("pf1", "compendiumDisplayStyle") !== "grid",
-        },
-        {
-          action: "changeDisplayModeList",
-          icon: "fa-solid fa-list",
-          label: "PF1.CompendiumBrowser.DisplayStyle.list",
-          visible: () => game.settings.get("pf1", "compendiumDisplayStyle") !== "list",
-        },
-      ],
     },
     actions: {
       reloadPacks: this._onReloadPacks,
@@ -669,6 +655,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 
+  /** @type {"grid" | "list"} */
+  #VIEW_MODE;
+
   /**
    * @hidden
    * @override
@@ -716,7 +705,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       context.loadingInfo = this._loadingInfo;
     }
 
-    context.displayStyle = game.settings.get("pf1", "compendiumDisplayStyle");
+    this.#VIEW_MODE ??= game.settings.get("pf1", "compendiumViewMode");
+    context.viewMode = this.#VIEW_MODE;
 
     return context;
   }
@@ -890,8 +880,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Set display mode to grid
    */
   static _onChangeDisplayModeGrid() {
-    game.settings.set("pf1", "compendiumDisplayStyle", "grid");
-    this.render({ window: { controls: true } });
+    this.#VIEW_MODE = "grid";
+    this.render();
   }
 
   /* -------------------------------------------- */
@@ -900,8 +890,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Set display mode to list
    */
   static _onChangeDisplayModeList() {
-    game.settings.set("pf1", "compendiumDisplayStyle", "list");
-    this.render({ window: { controls: true } });
+    this.#VIEW_MODE = "list";
+    this.render();
   }
 
   /* -------------------------------------------- */
