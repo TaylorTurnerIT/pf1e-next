@@ -543,6 +543,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.targets ??= {};
     this.targets.enabled ??= true;
 
+    this.ability ??= {};
+    this.ability.damageMult ??= 1;
+
     this.range ??= {};
     this.range.maxIncrements ??= 1;
     this.measureTemplate ??= {};
