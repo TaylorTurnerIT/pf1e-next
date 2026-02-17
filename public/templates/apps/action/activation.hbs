@@ -33,9 +33,9 @@
 <div class="form-group input-select">
   <label>{{localize "PF1.MinRange"}}</label>
   <div class="form-fields">
-    {{#if canInputMinRange}}<input class="formula" type="text" name="range.minValue" value="{{data.range.minValue}}" placeholder="{{#unless isSpell}}{{localize "PF1.Formula"}}{{/unless}}">{{/if}}
+    {{#if canInputMinRange}}<input class="formula" type="text" name="range.minValue" value="{{source.range.minValue}}" placeholder="{{#unless isSpell}}{{localize "PF1.Formula"}}{{/unless}}">{{/if}}
     <select name="range.minUnits">
-      {{selectOptions @root.choices.distanceUnits selected=data.range.minUnits blank=(localize "PF1.None")}}
+      {{selectOptions @root.choices.distanceUnits selected=source.range.minUnits blank=(localize "PF1.None")}}
     </select>
   </div>
 </div>
@@ -46,7 +46,7 @@
 <div class="form-group input-select">
   <label>{{localize "PF1.MaximumRangeIncrements"}}</label>
   <div class="form-fields">
-    <input type="text" data-dtype="Number" name="range.maxIncrements" value="{{data.range.maxIncrements}}">
+    <input type="text" data-dtype="Number" name="range.maxIncrements" value="{{source.range.maxIncrements}}">
   </div>
 </div>
 {{/if}}
@@ -63,7 +63,7 @@
 <div class="form-group input-select">
   <label>{{localize "PF1.Area.Label"}}</label>
   <div class="form-fields">
-    <input type="text" name="area" value="{{data.area}}" placeholder="{{localize "PF1.NonApplicable"}}">
+    <input type="text" name="area" value="{{source.area}}" placeholder="{{localize "PF1.NonApplicable"}}">
   </div>
 </div>
 
@@ -71,7 +71,7 @@
 <div class="form-group">
   <label>{{localize "PF1.Effect"}}</label>
   <div class="form-fields">
-    <input type="text" name="effect" value="{{data.effect}}" placeholder="{{localize "PF1.SpellEffectExample"}}">
+    <input type="text" name="effect" value="{{source.effect}}" placeholder="{{localize "PF1.SpellEffectExample"}}">
   </div>
 </div>
 {{/if}}
@@ -81,10 +81,10 @@
   <label>{{localize "PF1.Duration"}}</label>
   <div class="form-fields">
     {{#if canInputDuration}}
-    <input class="{{#if (eq data.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="duration.value" value="{{data.duration.value}}" placeholder="{{localize "PF1.Formula"}}">
+    <input class="{{#if (eq source.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="duration.value" value="{{source.duration.value}}" placeholder="{{localize "PF1.Formula"}}">
     {{/if}}
     <select name="duration.units">
-      {{selectOptions @root.config.timePeriods selected=data.duration.units blank=(localize "PF1.NonApplicable")}}
+      {{selectOptions @root.config.timePeriods selected=source.duration.units blank=(localize "PF1.NonApplicable")}}
     </select>
   </div>
 </div>
@@ -93,11 +93,11 @@
   <label></label>
   <div class="form-fields">
     <label class="checkbox duration-concentration">
-      <input type="checkbox" name="duration.concentration" {{checked data.duration.concentration}}>
+      <input type="checkbox" name="duration.concentration" {{checked source.duration.concentration}}>
       {{localize "PF1.Concentration.Label"}}
     </label>
     <label class="checkbox duration-dismissable">
-      <input type="checkbox" name="duration.dismiss" {{checked data.duration.dismiss}}>
+      <input type="checkbox" name="duration.dismiss" {{checked source.duration.dismiss}}>
       {{localize "PF1.Dismissable"}}
     </label>
   </div>
@@ -111,7 +111,7 @@
   <label>{{localize "PF1.AmmunitionType"}}</label>
   <div class="form-fields">
     <select name="ammo.type">
-      {{selectOptions @root.choices.ammoTypes selected=data.ammo.type}}
+      {{selectOptions @root.choices.ammoTypes selected=source.ammo.type}}
     </select>
   </div>
 </div>
@@ -120,14 +120,14 @@
 <div class="form-group ammo-cost">
   <label>{{localize "PF1.AmmunitionPerAttack"}}</label>
   <div class="form-fields">
-    <input type="number" name="ammo.cost" value="{{data.ammo.cost}}" placeholder="1" step="1">
+    <input type="number" name="ammo.cost" value="{{source.ammo.cost}}" placeholder="1" step="1">
   </div>
 </div>
 
 <div class="form-group misfire">
   <label>{{localize "PF1.Misfire"}}</label>
   <div class="form-fields">
-    <input type="number" min="0" step="1" max="20" name="ammo.misfire" value="{{data.ammo.misfire}}" placeholder="{{#if inheritedMisfire}}{{inheritedMisfire}}{{else}}{{localize "PF1.None"}}{{/if}}">
+    <input type="number" min="0" step="1" max="20" name="ammo.misfire" value="{{source.ammo.misfire}}" placeholder="{{#if inheritedMisfire}}{{inheritedMisfire}}{{else}}{{localize "PF1.None"}}{{/if}}">
   </div>
 </div>
 {{/if}}
@@ -161,13 +161,13 @@
   </label>
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
     {{#if usesSpellPoints}}
-    <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.spellPointCost}}">
+    <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{source.uses.spellPointCost}}">
     {{else}}
-    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{source.uses.cost}}">
     {{/if}}
     {{#unless isSpell}}
     <label class="checkbox per-attack">
-      <input type="checkbox" name="uses.perAttack" {{checked data.uses.perAttack}}>
+      <input type="checkbox" name="uses.perAttack" {{checked source.uses.perAttack}}>
       {{localize "PF1.PerAttack"}}
     </label>
     {{/unless}}
@@ -178,7 +178,7 @@
 <div class="form-group">
   <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
-    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{source.uses.cost}}">
   </div>
 </div>
 {{/if}}
@@ -186,7 +186,7 @@
 <div class="form-group">
   <label>{{localize "PF1.SpellPointsCost"}}</label>
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
-    <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.spellPointCost}}">
+    <input class="formula roll" type="text" name="uses.spellPointCost" placeholder="{{defaultChargeFormula}}" value="{{source.uses.spellPointCost}}">
   </div>
 </div>
 {{/if}}
@@ -195,10 +195,10 @@
   <label>{{localize "PF1.ChargeCost"}}</label>
 
   <div class="form-fields" data-tooltip="PF1.ChargeCostActionFormulaHint">
-    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{data.uses.cost}}">
+    <input class="formula roll" type="text" name="uses.cost" placeholder="{{defaultChargeFormula}}" value="{{source.uses.cost}}">
 
     <label class="checkbox per-attack">
-      <input type="checkbox" name="uses.perAttack" {{checked data.uses.perAttack}}>
+      <input type="checkbox" name="uses.perAttack" {{checked source.uses.perAttack}}>
       {{localize "PF1.PerAttack"}}
     </label>
   </div>
@@ -210,13 +210,13 @@
   <div class="form-group">
     <div class="form-fields">
       {{#if isSelfCharged}}
-      <input type="number" name="uses.self.value" value="{{data.uses.self.value}}" step="1" min="0" max="{{action.uses.self.max}}">
+      <input type="number" name="uses.self.value" value="{{source.uses.self.value}}" step="1" min="0" max="{{action.uses.self.max}}">
       <span class="sep"> / </span>
       <input type="number" value="{{action.uses.self.max}}" disabled>
       {{/if}}
       <select name="uses.self.per">
         <option value="">{{localize "PF1.Unlimited"}}</option>
-        {{selectOptions @root.choices.limitedUsePeriods selected=data.uses.self.per}}
+        {{selectOptions @root.choices.limitedUsePeriods selected=source.uses.self.per}}
       </select>
     </div>
   </div>
@@ -225,7 +225,7 @@
   <div class="form-group max-formula">
     <label>{{localize "PF1.MaximumUsesFormula"}}</label>
     <div class="form-fields">
-      <input class="formula" type="text" name="uses.self.maxFormula" value="{{data.uses.self.maxFormula}}" placeholder="{{localize "PF1.MaximumUsesFormula"}}">
+      <input class="formula" type="text" name="uses.self.maxFormula" value="{{source.uses.self.maxFormula}}" placeholder="{{localize "PF1.MaximumUsesFormula"}}">
     </div>
   </div>
   {{/if}}

@@ -11,7 +11,7 @@
   <label>{{localize "PF1.Application.Action.Targets.disposition.Label"}}</label>
   <div class="form-fields">
     <select name="targets.disposition">
-      {{selectOptions @root.choices.targetDisposition selected=data.targets.disposition blank=(localize "PF1.Application.Action.Targets.disposition.everyone")}}
+      {{selectOptions @root.choices.targetDisposition selected=source.targets.disposition blank=(localize "PF1.Application.Action.Targets.disposition.everyone")}}
     </select>
   </div>
 </div>
@@ -22,6 +22,6 @@
     {{localize "PF1.Application.Action.Targets.limit.Label"}}
   </label>
   <div class="form-fields">
-    {{formInput fields.targets.fields.limit value=data.targets.limit placeholder=(localize "PF1.Infinite")}}
+    {{formInput fields.targets.fields.limit value=source.targets.limit placeholder=(localize "PF1.Infinite")}}
   </div>
 </div>

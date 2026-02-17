@@ -226,7 +226,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const editable = this.isEditable;
 
-    const source = action.toObject(true, false); // Source data
+    const source = action._source; // Source data
 
     const context = {
       ...(await super._prepareContext(options)),
@@ -235,13 +235,11 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       cssClass: editable ? "editable" : "locked",
       user: game.user,
       action, // Derived data
-      data: source,
       source,
       fields: action.schema.fields,
       item,
       actor,
       img: action.img,
-      tag: action._source.tag, // True tag
       damageTypes: pf1.registry.damageTypes.toObject(),
       rollData: action.getRollData(),
       choices: {
@@ -358,7 +356,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     context.minRangeAvailable = ["reach", "ft", "mi", "seeText"].includes(action.range.units);
 
     // Prepare stuff for actions with conditionals
-    if (context.data.conditionals) {
+    if (context.action.conditionals?.size) {
       context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
       const targets = action.getConditionalTargets();
       context.conditionalTargets = targets;

@@ -3,7 +3,7 @@
     <img class="profile" src="{{img}}" data-edit="img" data-action="editImage">
     <div class="header-details flexrow">
       <h1 class="action-name">
-        <input name="name" type="text" value="{{data.name}}" placeholder="{{localize "PF1.Name"}}">
+        <input name="name" type="text" value="{{source.name}}" placeholder="{{localize "PF1.Name"}}">
       </h1>
     </div>
   </header>
@@ -20,7 +20,7 @@
       <div class="form-group">
         <label>{{localize "PF1.Tag"}}</label>
         <div class="form-fields">
-          <input type="text" placeholder="{{data.tag}}" value="{{@root.tag}}" name="tag">
+          <input type="text" placeholder="{{action.tag}}" value="{{source.tag}}" name="tag">
         </div>
       </div>
       {{formInput fields.description name="description" value=action.description enriched=descriptionHTML toggled=true button=true disabled=(not @root.editable)}}
@@ -54,7 +54,7 @@
       <div class="form-group">
         <label>{{localize "PF1.SoundEffect"}}</label>
         <div class="form-fields">
-          {{formInput fields.soundEffect value=data.soundEffect placeholder="path/to/audio.m4a"}}
+          {{formInput fields.soundEffect value=source.soundEffect placeholder="path/to/audio.m4a"}}
         </div>
       </div>
     </div>
