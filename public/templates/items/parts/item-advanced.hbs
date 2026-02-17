@@ -115,7 +115,7 @@
     <ol class="item-list">
       {{#each items}}
       <li class="item script flexrow" data-script-id="{{id}}">
-        <div class="item-image no-hover" {{#if img}}style='background-image: url("{{img}}")'{{/if}}></div>
+        <div class="item-image no-hover" {{#if img}}style='--item-image: url("{{img}}")'{{/if}}></div>
         <div class="item-name" data-action="editScriptCallRC">
           <h4>{{name}}</h4>
         </div>
