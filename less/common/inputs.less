@@ -1,24 +1,10 @@
-.pf1 {
+.pf1-v2 {
   input {
     &.small {
       background: orangered;
 
       flex: 0 3em;
       width: 3em;
-    }
-  }
-
-  textarea {
-    background: orangered;
-
-    font-family: sans-serif;
-    font-size: inherit;
-    padding: 1px 5px;
-    resize: none;
-    border: 1px solid var(--pf1-tan);
-    background: var(--pf1-bg-dark-0);
-    &:hover {
-      border: 1px solid #111;
     }
   }
 
@@ -53,8 +39,6 @@
   input,
   select,
   textarea {
-    //--input-background-color: green;
-
     //border: 1px solid var(--input-border-color, transparent);
     &[type="checkbox"] {
       //border: none;
@@ -66,8 +50,16 @@
     // Transition more than just outline color
     transition: border-color 0.5s, outline-color 0.5s, box-shadow 0.5s;
   }
-  select {
-    box-shadow: var(--input-box-shadow);
+
+  textarea {
+    font-family: var(--font-sans);
+    font-size: inherit;
+    resize: none;
+    border: 1px solid var(--color-border);
+    background: var(--pf1-bg-dark-0);
+    &:hover {
+      border: 1px solid #111;
+    }
   }
 
   :is(input[type="checkbox"], input[type="radio"]) {
@@ -81,6 +73,8 @@
   }
 
   select {
+    box-shadow: var(--input-box-shadow);
+
     option {
       color: var(--color-text-primary);
     }

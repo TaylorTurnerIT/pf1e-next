@@ -1,6 +1,5 @@
 // Shared by actor and container sheets
-.pf1-v2.sheet.application,
-.app.pf1.sheet {
+.pf1-v2.sheet.application {
   .window-content header {
     .currency {
       display: flex;
@@ -48,7 +47,7 @@
         flex: 1;
         text-align: center;
         border: unset;
-        border-bottom: var(--pf1-border-groove);
+        border-bottom: 1px solid var(--color-border);
         margin: 0;
         padding: 0;
 
@@ -63,21 +62,9 @@
   }
 }
 
-.pf1.sheet.actor {
-  header .currencies {
-    .currency {
-      > .denomination {
-        &::before {
-          content: "\f58e";
-          font-weight: 900;
-          font-family: var(--font-awesome);
-          visibility: hidden;
-        }
-
-        &:hover::before {
-          visibility: visible;
-        }
-      }
-    }
+body.theme-light .pf1-v2.application:not(.themed),
+.pf1-v2.application.theme-light {
+  .window-content .currency {
+    --input-border-color: red;
   }
 }
