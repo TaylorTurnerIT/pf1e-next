@@ -5,14 +5,15 @@
     button {
       &:is(:hover, :active, :focus) {
         background-color: rgba(255, 255, 255, 0.15);
-        outline: unset;
-        box-shadow: unset;
       }
     }
   }
 
   .window-content {
     .form-group {
+      gap: 0 0.5rem;
+
+      // Used only in settings apps?
       p.hint {
         margin: 0.25rem 0 0.5rem;
         &:last-child {
