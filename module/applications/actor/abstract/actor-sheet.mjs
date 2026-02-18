@@ -4168,49 +4168,57 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {Set<string>} filters - Active filters
    */
   _filterSection(category, section, filters) {
-    // Prepare special filters
-    let min = 0;
-    section._preparedOnly = filters.has("prepared");
-    section._hideEmpty = filters.has("empty");
-    section._verbal = filters.has("verbal");
-    section._somatic = filters.has("somatic");
-    section._material = filters.has("material");
-    section._emotion = filters.has("emotion");
-    section._thought = filters.has("thought");
-    if (section._preparedOnly) min += 1;
-    if (section._hideEmpty) min += 1;
-    if (section._verbal) min += 1;
-    if (section._somatic) min += 1;
-    if (section._material) min += 1;
-    if (section._emotion) min += 1;
-    if (section._thought) min += 1;
+    // Get active filters that we care about here
+    const activeFilters = new Set([
+      "prepared",
+      "empty",
+      "verbal",
+      "somatic",
+      "material",
+      "emotion",
+      "thought",
+    ]).intersection(filters);
 
-    const inFilters = filters.has(section.id);
+    // Set active filter flags
+    section.filters = {};
+    for (const key of activeFilters) {
+      section.filters[key] = true;
+    }
 
-    section._hidden = filters.size > min && !inFilters;
+    const inSectionFilters = filters.has(section.id);
 
-    // Special handling for prepared filter
-    if (section._preparedOnly) {
-      section.items = section.items.filter((i) => i.maxCharges > 0);
+    // Hide if filtered by other reasons than the ones handled here
+    section._hidden = filters.size > activeFilters.size && !inSectionFilters;
+
+    // Apply item-level filters
+    const hasItemFilters = [...activeFilters].some((f) => f !== "empty");
+
+    if (hasItemFilters) {
+      const componentFilters = new Set(["verbal", "somatic", "material", "emotion", "thought"]).intersection(
+        activeFilters
+      );
+
+      const items = [];
+
+      itemLoop: for (const item of section.items) {
+        if (item.type !== "spell") continue;
+
+        if (section.filters.prepared && item.maxCharges <= 0) {
+          continue;
+        }
+
+        for (const c of componentFilters) {
+          if (item.components?.[c] !== true) continue itemLoop;
+        }
+
+        items.push(item);
+      }
+
+      section.items = items;
     }
-    // Hide spells with given components
-    if (section._verbal) {
-      section.items = section.items.filter((i) => !i.components?.verbal);
-    }
-    if (section._somatic) {
-      section.items = section.items.filter((i) => !i.components?.somatic);
-    }
-    if (section._material) {
-      section.items = section.items.filter((i) => !i.components?.material);
-    }
-    if (section._emotion) {
-      section.items = section.items.filter((i) => !i.components?.emotion);
-    }
-    if (section._thought) {
-      section.items = section.items.filter((i) => !i.components?.thought);
-    }
-    // Hide empty section if filtered for it
-    if (section._hideEmpty && !inFilters && !(section.items?.length > 0)) {
+
+    // Hide empty section if requested, but only if the section is not being explicitly wanted displayed
+    if (section.filters.empty && !inSectionFilters && section.items.length === 0) {
       section._hidden = true;
     }
   }
