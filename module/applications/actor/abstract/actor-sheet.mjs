@@ -4193,10 +4193,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (section._preparedOnly) {
       section.items = section.items.filter((i) => i.maxCharges > 0);
     }
-    // Hide empty section if filtered for it
-    if (section._hideEmpty && !inFilters && !(section.items?.length > 0)) {
-      section._hidden = true;
-    }
     // Hide spells with given components
     if (section._verbal) {
       section.items = section.items.filter((i) => !i.components?.verbal);
@@ -4212,6 +4208,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
     if (section._thought) {
       section.items = section.items.filter((i) => !i.components?.thought);
+    }
+    // Hide empty section if filtered for it
+    if (section._hideEmpty && !inFilters && !(section.items?.length > 0)) {
+      section._hidden = true;
     }
   }
 
