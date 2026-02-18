@@ -93,28 +93,23 @@ export class Skill extends Registry {
    *
    * @internal
    */
-  static _knowledgeDefaultData = /** @type {const} */ [
-    {
-      _id: "answerEasy",
+  static _knowledgeDefaultData = /** @type {const} */ ({
+    answerEasy: {
       name: "PF1.SkillActions.knowledge.answerEasy.Label",
       baseDC: 10,
     },
-    {
-      _id: "answerBasic",
+    answerBasic: {
       name: "PF1.SkillActions.knowledge.answerBasic.Label",
       baseDC: 15,
     },
-    {
-      _id: "answerTough",
+    answerTough: {
       name: "PF1.SkillActions.knowledge.answerTough.Label",
       baseDC: 20,
     },
-    {
-      _id: "identifyMonster",
+    identifyMonster: {
       name: "PF1.SkillActions.knowledge.identifyMonster.Label",
     },
-    {
-      _id: "library",
+    library: {
       name: "PF1.SkillActions.knowledge.library.Label",
       activation: {
         type: "special",
@@ -123,7 +118,7 @@ export class Skill extends Registry {
         },
       },
     },
-  ];
+  });
 
   /**
    * Since all knowledge have these base actions, we create a default data for them.
@@ -132,35 +127,27 @@ export class Skill extends Registry {
    * @returns {pf1.registry.actions.SkillAction[]} The default data generated for the knowledge skill.
    */
   static createKnowledgeDefaultData(skillId) {
-    return this._knowledgeDefaultData.map((data) => ({ ...data, _id: `${skillId}.${data._id}`, action: skillId }));
+    const actions = {};
+
+    for (const [id, data] of Object.entries(this._knowledgeDefaultData)) {
+      actions[`${skillId}.${id}`] = { ...data, action: skillId };
+    }
+
+    return actions;
   }
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.actions.SkillAction[]} */ ([
-    {
-      _id: "acr.roughTerrain",
-    },
-    {
-      _id: "acr.catchFall",
-    },
-    {
-      _id: "acr.passThreatened",
-    },
-    {
-      _id: "acr.passThrough",
-    },
-    {
-      _id: "acr.longJump",
-    },
-    {
-      _id: "acr.highJump",
-    },
-    {
-      _id: "acr.deliberateFall",
+  static _defaultData = /** @type {const} */ ({
+    "acr.roughTerrain": {},
+    "acr.catchFall": {},
+    "acr.passThreatened": {},
+    "acr.passThrough": {},
+    "acr.longJump": {},
+    "acr.highJump": {},
+    "acr.deliberateFall": {
       baseDC: 15,
     },
-    {
-      _id: "apr.itemValue",
+    "apr.itemValue": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -171,8 +158,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "apr.mostValuable",
+    "apr.mostValuable": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -183,8 +169,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "blf.fool",
+    "blf.fool": {
       activation: {
         cost: 1,
         type: "round",
@@ -194,8 +179,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "blf.feint",
+    "blf.feint": {
       activation: {
         cost: 1,
         type: "standard",
@@ -205,16 +189,13 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "blf.simpleMessage",
+    "blf.simpleMessage": {
       baseDC: 15,
     },
-    {
-      _id: "blf.complexMessage",
+    "blf.complexMessage": {
       baseDC: 20,
     },
-    {
-      _id: "clm.fabricateHolds",
+    "clm.fabricateHolds": {
       activation: {
         cost: 1,
         type: "minute",
@@ -224,11 +205,8 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "clm.catchFall",
-    },
-    {
-      _id: "clm.catchOther",
+    "clm.catchFall": {},
+    "clm.catchOther": {
       activation: {
         type: "attack",
         unchained: {
@@ -236,8 +214,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "dip.changeAttitude",
+    "dip.changeAttitude": {
       activation: {
         cost: 1,
         type: "minute",
@@ -247,8 +224,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "dip.makeRequest",
+    "dip.makeRequest": {
       activation: {
         cost: 1,
         type: "round",
@@ -258,8 +234,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "dip.gatherKnowledge",
+    "dip.gatherKnowledge": {
       activation: {
         type: "special",
         unchained: {
@@ -267,8 +242,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "dev.rig",
+    "dev.rig": {
       baseDC: 10,
       activation: {
         cost: 1,
@@ -279,8 +253,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "dis.create",
+    "dis.create": {
       activation: {
         type: "special",
         unchained: {
@@ -288,8 +261,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "esc.ropes",
+    "esc.ropes": {
       activation: {
         cost: 1,
         type: "minute",
@@ -299,8 +271,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "esc.tightSpace",
+    "esc.tightSpace": {
       baseDC: 30,
       activation: {
         cost: 1,
@@ -311,8 +282,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "esc.grappler",
+    "esc.grappler": {
       activation: {
         cost: 1,
         type: "standard",
@@ -322,40 +292,31 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "fly.slow",
+    "fly.slow": {
       baseDC: 10,
     },
-    {
-      _id: "fly.hover",
+    "fly.hover": {
       baseDC: 15,
     },
-    {
-      _id: "fly.turn45",
+    "fly.turn45": {
       baseDC: 15,
     },
-    {
-      _id: "fly.turn180",
+    "fly.turn180": {
       baseDC: 20,
     },
-    {
-      _id: "fly.fly45",
+    "fly.fly45": {
       baseDC: 20,
     },
-    {
-      _id: "fly.attacked",
+    "fly.attacked": {
       baseDC: 10,
     },
-    {
-      _id: "fly.collision",
+    "fly.collision": {
       baseDC: 25,
     },
-    {
-      _id: "fly.softFall",
+    "fly.softFall": {
       baseDC: 10,
     },
-    {
-      _id: "han.command",
+    "han.command": {
       baseDC: 10,
       activation: {
         cost: 1,
@@ -366,8 +327,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "han.push",
+    "han.push": {
       baseDC: 15,
       activation: {
         cost: 1,
@@ -378,17 +338,10 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "han.teachTrick",
-    },
-    {
-      _id: "han.train",
-    },
-    {
-      _id: "han.rearWild",
-    },
-    {
-      _id: "hea.firstAid",
+    "han.teachTrick": {},
+    "han.train": {},
+    "han.rearWild": {},
+    "hea.firstAid": {
       baseDC: 15,
       activation: {
         cost: 1,
@@ -399,8 +352,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "hea.longTerm",
+    "hea.longTerm": {
       baseDC: 15,
       activation: {
         cost: 8,
@@ -411,8 +363,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "hea.spikes",
+    "hea.spikes": {
       baseDC: 15,
       activation: {
         cost: 10,
@@ -423,8 +374,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "hea.deadly",
+    "hea.deadly": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -435,14 +385,9 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "hea.poison",
-    },
-    {
-      _id: "hea.disease",
-    },
-    {
-      _id: "int.force",
+    "hea.poison": {},
+    "hea.disease": {},
+    "int.force": {
       activation: {
         cost: 1,
         type: "minute",
@@ -452,8 +397,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "int.demoralize",
+    "int.demoralize": {
       activation: {
         cost: 1,
         type: "standard",
@@ -464,111 +408,79 @@ export class Skill extends Registry {
       },
     },
     ...this.createKnowledgeDefaultData("kar"),
-    {
-      _id: "kar.identifyAura",
-    },
-    {
-      _id: "kar.identifySpell",
-    },
-    {
-      _id: "kar.material",
-    },
-    {
-      _id: "kar.identifyTargeted",
-    },
-    {
-      _id: "kar.spellMaterial",
+    "kar.identifyAura": {},
+    "kar.identifySpell": {},
+    "kar.material": {},
+    "kar.identifyTargeted": {},
+    "kar.spellMaterial": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kdu"),
-    {
-      _id: "kdu.hazard",
-    },
-    {
-      _id: "kdu.material",
+    "kdu.hazard": {},
+    "kdu.material": {
       baseDC: 10,
     },
-    {
-      _id: "kdu.slope",
+    "kdu.slope": {
       baseDC: 15,
     },
-    {
-      _id: "kdu.depth",
+    "kdu.depth": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("ken"),
-    {
-      _id: "ken.hazard",
+    "ken.hazard": {
       baseDC: 10,
     },
-    {
-      _id: "ken.style",
+    "ken.style": {
       baseDC: 20,
     },
-    {
-      _id: "ken.weakness",
+    "ken.weakness": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kge"),
-    {
-      _id: "kge.ethnicity",
+    "kge.ethnicity": {
       baseDC: 10,
     },
-    {
-      _id: "kge.region",
+    "kge.region": {
       baseDC: 15,
     },
-    {
-      _id: "kge.nearest",
+    "kge.nearest": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("khi"),
-    {
-      _id: "khi.date",
+    "khi.date": {
       baseDC: 15,
     },
     ...this.createKnowledgeDefaultData("klo"),
-    {
-      _id: "klo.localKnowledge",
+    "klo.localKnowledge": {
       baseDC: 10,
     },
-    {
-      _id: "klo.commonRumor",
+    "klo.commonRumor": {
       baseDC: 15,
     },
-    {
-      _id: "klo.secret",
+    "klo.secret": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kna"),
-    {
-      _id: "kna.hazard",
-    },
+    "kna.hazard": {},
     ...this.createKnowledgeDefaultData("kno"),
-    {
-      _id: "kno.rulers",
+    "kno.rulers": {
       baseDC: 10,
     },
-    {
-      _id: "kno.etiquette",
+    "kno.etiquette": {
       baseDC: 15,
     },
-    {
-      _id: "kno.succession",
+    "kno.succession": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kpl"),
-    {
-      _id: "kpl.identifyCurrent",
+    "kpl.identifyCurrent": {
       baseDC: 15,
     },
-    {
-      _id: "kpl.creatureOrigin",
+    "kpl.creatureOrigin": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kre"),
-    {
-      _id: "lin.decipher",
+    "lin.decipher": {
       activation: {
         cost: 1,
         type: "minute",
@@ -578,8 +490,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "lin.createForgery",
+    "lin.createForgery": {
       activation: {
         type: "special",
         unchained: {
@@ -587,8 +498,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "lin.detectForgery",
+    "lin.detectForgery": {
       activation: {
         type: "special",
         unchained: {
@@ -597,8 +507,7 @@ export class Skill extends Registry {
       },
     },
     ...this.createKnowledgeDefaultData("lor"),
-    {
-      _id: "per.search",
+    "per.search": {
       activation: {
         type: "move",
         unchained: {
@@ -607,14 +516,9 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "per.tastePotion",
-    },
-    {
-      _id: "prf.earnIncome",
-    },
-    {
-      _id: "pro.earnIncome",
+    "per.tastePotion": {},
+    "prf.earnIncome": {},
+    "pro.earnIncome": {
       activation: {
         type: "special",
         unchained: {
@@ -622,40 +526,31 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "pro.answerBasic",
+    "pro.answerBasic": {
       baseDC: 10,
     },
-    {
-      _id: "pro.answerComplex",
+    "pro.answerComplex": {
       baseDC: 15,
     },
-    {
-      _id: "rid.kneeGuiding",
+    "rid.kneeGuiding": {
       baseDC: 5,
     },
-    {
-      _id: "rid.staySaddle",
+    "rid.staySaddle": {
       baseDC: 5,
     },
-    {
-      _id: "rid.attack",
+    "rid.attack": {
       baseDC: 10,
     },
-    {
-      _id: "rid.cover",
+    "rid.cover": {
       baseDC: 15,
     },
-    {
-      _id: "rid.softFall",
+    "rid.softFall": {
       baseDC: 15,
     },
-    {
-      _id: "rid.leap",
+    "rid.leap": {
       baseDC: 15,
     },
-    {
-      _id: "rid.spurMount",
+    "rid.spurMount": {
       baseDC: 15,
       activation: {
         type: "move",
@@ -665,8 +560,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "rid.battleControl",
+    "rid.battleControl": {
       baseDC: 20,
       activation: {
         type: "move",
@@ -676,8 +570,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "rid.fastMount",
+    "rid.fastMount": {
       baseDC: 20,
       activation: {
         type: "free",
@@ -686,18 +579,12 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "sen.hunch",
+    "sen.hunch": {
       baseDC: 20,
     },
-    {
-      _id: "sen.senseEnchantment",
-    },
-    {
-      _id: "sen.discernMessage",
-    },
-    {
-      _id: "slt.palmObject",
+    "sen.senseEnchantment": {},
+    "sen.discernMessage": {},
+    "slt.palmObject": {
       baseDC: 10,
       activation: {
         type: "standard",
@@ -707,8 +594,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "slt.hideObject",
+    "slt.hideObject": {
       activation: {
         type: "standard",
         unchained: {
@@ -717,8 +603,7 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "slt.steal",
+    "slt.steal": {
       baseDC: 20,
       activation: {
         type: "standard",
@@ -728,29 +613,14 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "slt.entertain",
-    },
-    {
-      _id: "spl.identifySpell",
-    },
-    {
-      _id: "spl.learnSpell",
-    },
-    {
-      _id: "spl.prepareBorrowed",
-    },
-    {
-      _id: "spl.identifyProperties",
-    },
-    {
-      _id: "spl.decipherScroll",
-    },
-    {
-      _id: "spl.craft",
-    },
-    {
-      _id: "ste.sniping",
+    "slt.entertain": {},
+    "spl.identifySpell": {},
+    "spl.learnSpell": {},
+    "spl.prepareBorrowed": {},
+    "spl.identifyProperties": {},
+    "spl.decipherScroll": {},
+    "spl.craft": {},
+    "ste.sniping": {
       activation: {
         type: "move",
         unchained: {
@@ -759,31 +629,23 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "ste.diversion",
-    },
-    {
-      _id: "sur.subsist",
+    "ste.diversion": {},
+    "sur.subsist": {
       baseDC: 10,
     },
-    {
-      _id: "sur.resistWeather",
+    "sur.resistWeather": {
       baseDC: 15,
     },
-    {
-      _id: "sur.wayfind",
+    "sur.wayfind": {
       baseDC: 15,
     },
-    {
-      _id: "sur.avoidHazard",
+    "sur.avoidHazard": {
       baseDC: 15,
     },
-    {
-      _id: "sur.predictWeather",
+    "sur.predictWeather": {
       baseDC: 15,
     },
-    {
-      _id: "sur.track",
+    "sur.track": {
       activation: {
         cost: 1,
         type: "full",
@@ -793,36 +655,25 @@ export class Skill extends Registry {
         },
       },
     },
-    {
-      _id: "umd.activateBlindly",
+    "umd.activateBlindly": {
       baseDC: 25,
     },
-    {
-      _id: "umd.decipherSpell",
-    },
-    {
-      _id: "umd.useScroll",
-    },
-    {
-      _id: "umd.useTrigger",
+    "umd.decipherSpell": {},
+    "umd.useScroll": {},
+    "umd.useTrigger": {
       baseDC: 20,
     },
-    {
-      _id: "umd.emulateClass",
+    "umd.emulateClass": {
       baseDC: 20,
     },
-    {
-      _id: "umd.emulateAbility",
-    },
-    {
-      _id: "umd.emulateRace",
+    "umd.emulateAbility": {},
+    "umd.emulateRace": {
       baseDC: 25,
     },
-    {
-      _id: "umd.emulateAlignment",
+    "umd.emulateAlignment": {
       baseDC: 30,
     },
-  ]);
+  });
 }
 
 /**

@@ -36,58 +36,51 @@ export class ScriptCalls extends Registry {
   static model = ScriptCallCategory;
 
   /** @inheritdoc */
-  static _defaultData = /** @type {const} */ ([
+  static _defaultData = /** @type {const} */ ({
     // Use
-    {
-      _id: "use",
+    use: {
       itemTypes: ["attack", "buff", "feat", "loot", "equipment", "implant", "consumable", "spell", "weapon"],
       name: "PF1.ScriptCalls.Use.Name",
       info: "PF1.ScriptCalls.Use.Info",
       cancelable: true,
     },
     // Post-Use
-    {
-      _id: "postUse",
+    postUse: {
       itemTypes: ["attack", "buff", "feat", "loot", "equipment", "implant", "consumable", "spell", "weapon"],
       name: "PF1.ScriptCalls.PostUse.Name",
       info: "PF1.ScriptCalls.PostUse.Info",
     },
     // Equip
-    {
-      _id: "equip",
+    equip: {
       itemTypes: ["weapon", "equipment", "loot"],
       name: "PF1.ScriptCalls.Equip.Name",
       info: "PF1.ScriptCalls.Equip.Info",
     },
     // Implant
-    {
-      _id: "implant",
+    implant: {
       itemTypes: ["implant"],
       name: "PF1.ScriptCalls.Implant.Name",
       info: "PF1.ScriptCalls.Implant.Info",
     },
     // Toggle
-    {
-      _id: "toggle",
+    toggle: {
       itemTypes: ["buff", "feat"],
       name: "PF1.ScriptCalls.Toggle.Name",
       info: "PF1.ScriptCalls.Toggle.Info",
     },
     // Change Quantity
-    {
-      _id: "changeQuantity",
+    changeQuantity: {
       itemTypes: ["loot", "equipment", "weapon", "implant", "consumable", "container"],
       name: "PF1.ScriptCalls.ChangeQuantity.Name",
       info: "PF1.ScriptCalls.ChangeQuantity.Info",
     },
     // Change Level
-    {
-      _id: "changeLevel",
+    changeLevel: {
       itemTypes: ["buff", "class"],
       name: "PF1.ScriptCalls.ChangeLevel.Name",
       info: "PF1.ScriptCalls.ChangeLevel.Info",
     },
-  ]);
+  });
 }
 
 /**

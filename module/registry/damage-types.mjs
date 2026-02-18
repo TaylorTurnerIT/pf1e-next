@@ -74,40 +74,35 @@ export class DamageTypes extends Registry {
   static CATEGORIES = /** @type {const} */ (["physical", "energy", "misc"]);
 
   /** @inheritdoc */
-  static _defaultData = /** @type {const} */ ([
-    {
-      _id: "untyped",
+  static _defaultData = /** @type {const} */ ({
+    untyped: {
       name: "PF1.DamageTypes.untyped.Label",
       icon: "pf-icon pf-uncertainty",
       resist: false,
       category: "misc",
     },
-    {
-      _id: "slashing",
+    slashing: {
       name: "PF1.DamageTypes.slashing.Label",
       abbr: "PF1.DamageTypes.slashing.Abbr",
       icon: "pf-icon pf-gladius",
       color: "yellow",
       category: "physical",
     },
-    {
-      _id: "piercing",
+    piercing: {
       name: "PF1.DamageTypes.piercing.Label",
       abbr: "PF1.DamageTypes.piercing.Abbr",
       icon: "pf-icon pf-spear-head",
       color: "blue",
       category: "physical",
     },
-    {
-      _id: "bludgeoning",
+    bludgeoning: {
       name: "PF1.DamageTypes.bludgeoning.Label",
       abbr: "PF1.DamageTypes.bludgeoning.Abbr",
       icon: "pf-icon pf-gavel",
       color: "red",
       category: "physical",
     },
-    {
-      _id: "fire",
+    fire: {
       name: "PF1.DamageTypes.fire.Label",
       abbr: "PF1.DamageTypes.fire.Abbr",
       icon: "pf-icon pf-small-fire",
@@ -118,8 +113,7 @@ export class DamageTypes extends Registry {
         texture: "fire",
       },
     },
-    {
-      _id: "cold",
+    cold: {
       name: "PF1.DamageTypes.cold.Label",
       abbr: "PF1.DamageTypes.cold.Abbr",
       icon: "pf-icon pf-frozen-orb",
@@ -130,8 +124,7 @@ export class DamageTypes extends Registry {
         texture: "ice",
       },
     },
-    {
-      _id: "electric",
+    electric: {
       name: "PF1.DamageTypes.electricity.Label",
       abbr: "PF1.DamageTypes.electricity.Abbr",
       icon: "pf-icon pf-electric",
@@ -142,8 +135,7 @@ export class DamageTypes extends Registry {
         texture: "ice",
       },
     },
-    {
-      _id: "acid",
+    acid: {
       name: "PF1.DamageTypes.acid.Label",
       icon: "pf-icon pf-acid",
       color: "lime",
@@ -153,8 +145,7 @@ export class DamageTypes extends Registry {
         texture: "marble",
       },
     },
-    {
-      _id: "sonic",
+    sonic: {
       name: "PF1.DamageTypes.sonic.Label",
       icon: "pf-icon pf-bugle-call",
       color: "#00aedb",
@@ -164,8 +155,7 @@ export class DamageTypes extends Registry {
         texture: "astral",
       },
     },
-    {
-      _id: "force",
+    force: {
       name: "PF1.DamageTypes.force.Label",
       icon: "pf-icon pf-doubled",
       color: "#a200ff",
@@ -175,8 +165,7 @@ export class DamageTypes extends Registry {
         texture: "stars",
       },
     },
-    {
-      _id: "negative",
+    negative: {
       name: "PF1.DamageTypes.negative.Label",
       icon: "pf-icon pf-death-skull",
       color: "#765898",
@@ -186,8 +175,7 @@ export class DamageTypes extends Registry {
         texture: "skulls",
       },
     },
-    {
-      _id: "positive",
+    positive: {
       name: "PF1.DamageTypes.positive.Label",
       icon: "pf-icon pf-sunbeams",
       color: "#f8ed62",
@@ -197,25 +185,22 @@ export class DamageTypes extends Registry {
         texture: "stainedglass",
       },
     },
-    {
-      _id: "precision",
+    precision: {
       name: "PF1.Precision",
       icon: "pf-icon pf-archery-target",
       isModifier: true,
     },
-    {
-      _id: "nonlethal",
+    nonlethal: {
       name: "PF1.Nonlethal",
       icon: "pf-icon pf-hand",
       isModifier: true,
     },
-    {
-      _id: "areaOfEffect",
+    areaOfEffect: {
       name: "PF1.DamageTypes.areaOfEffect.Label",
       icon: "pf-icon pf-gooey-impact",
       isModifier: true,
     },
-  ]);
+  });
 }
 
 /**

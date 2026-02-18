@@ -89,39 +89,30 @@ export class AbilityChecks extends Registry {
   }
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.actions.AbilityAction[]} */ ([
-    {
-      _id: "str.breakDoor",
-    },
-    {
-      _id: "con.drowning",
+  static _defaultData = /** @type {const} */ ({
+    "str.breakDoor": {},
+    "con.drowning": {
       baseDC: "10[Base] + @rounds[Rounds drowning]",
     },
-    {
-      _id: "con.forcedMarch",
+    "con.forcedMarch": {
       baseDC: "10[Base] + 2 * @hours[Hours]",
     },
-    {
-      _id: "con.stabilize",
+    "con.stabilize": {
       baseDC: "10[Base]",
     },
-    {
-      _id: "con.starvation",
+    "con.starvation": {
       baseDC: "10[Base] + @previous[No. previous checks]",
     },
-    {
-      _id: "con.suffocation",
+    "con.suffocation": {
       baseDC: "10[Base] + @successes[No. previous successes]",
     },
-    {
-      _id: "con.run",
+    "con.run": {
       baseDC: "10[Base] + @previous[No. previous checks]",
     },
-    {
-      _id: "con.thirst",
+    "con.thirst": {
       baseDC: "10[Base] + @previous[No. previous checks]",
     },
-  ]);
+  });
 }
 
 /**

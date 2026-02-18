@@ -20,9 +20,9 @@ export class Registry extends foundry.utils.Collection {
    * An array of data used to initialize this registry.
    *
    * @protected
-   * @type {Array<object>}
+   * @type {Record<string,object>}
    */
-  static _defaultData = [];
+  static _defaultData = {};
 
   /**
    * The class each of this registry's content is expected to be an instance of.
@@ -56,9 +56,9 @@ export class Registry extends foundry.utils.Collection {
    */
   _initialize() {
     this.clear();
-    for (const element of this.constructor._defaultData) {
+    for (const [id, element] of Object.entries(this.constructor._defaultData)) {
       try {
-        const content = new this.model({ ...element, namespace: "pf1" });
+        const content = new this.model({ ...element, _id: id, namespace: "pf1" });
         super.set(content.id, content);
       } catch (error) {
         console.error(error);

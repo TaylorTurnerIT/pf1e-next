@@ -120,9 +120,8 @@ export class Sources extends Registry {
   });
 
   /** @inheritDoc */
-  static _defaultData = /** @type {const} */ ([
-    {
-      _id: "PZO1110",
+  static _defaultData = /** @type {const} */ ({
+    PZO1110: {
       name: "Core Rulebook",
       abbr: "CRB",
       date: "2009-08-13",
@@ -131,8 +130,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy88yj",
       type: "core",
     },
-    {
-      _id: "PZO1114",
+    PZO1114: {
       name: "GameMastery Guide",
       abbr: "GMG",
       date: "2010-06-23",
@@ -141,8 +139,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ffn",
       type: "core",
     },
-    {
-      _id: "PZO1112",
+    PZO1112: {
       name: "Bestiary [1]",
       date: "2009-10-21",
       pages: 320,
@@ -150,8 +147,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8auu",
       type: "core",
     },
-    {
-      _id: "PZO1116",
+    PZO1116: {
       name: "Bestiary 2",
       date: "2010-12-29",
       pages: 320,
@@ -159,8 +155,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8hif",
       type: "core",
     },
-    {
-      _id: "PZO1120",
+    PZO1120: {
       name: "Bestiary 3",
       date: "2011-12-21",
       pages: 320,
@@ -168,8 +163,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8odu",
       type: "core",
     },
-    {
-      _id: "PZO1127",
+    PZO1127: {
       name: "Bestiary 4",
       date: "2013-10-30",
       pages: 320,
@@ -177,8 +171,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy91ds",
       type: "core",
     },
-    {
-      _id: "PZO1133",
+    PZO1133: {
       name: "Bestiary 5",
       date: "2015-11-18",
       pages: 320,
@@ -186,8 +179,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9g9x",
       type: "core",
     },
-    {
-      _id: "PZO1137",
+    PZO1137: {
       name: "Bestiary 6",
       date: "2017-04-26",
       pages: 320,
@@ -195,8 +187,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9r1y",
       type: "core",
     },
-    {
-      _id: "PZO1129",
+    PZO1129: {
       name: "Advanced Class Guide",
       abbr: "ACG",
       date: "2015-08-14",
@@ -205,8 +196,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy978v",
       type: "core",
     },
-    {
-      _id: "PZO1115",
+    PZO1115: {
       name: "Advanced Player's Guide",
       abbr: "APG",
       date: "2010-08-05",
@@ -215,8 +205,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8fo1",
       type: "core",
     },
-    {
-      _id: "PZO1121",
+    PZO1121: {
       name: "Advanced Race Guide",
       abbr: "ARG",
       date: "2012-06-20",
@@ -225,8 +214,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8rv2",
       type: "core",
     },
-    {
-      _id: "PZO1138",
+    PZO1138: {
       name: "Adventurer's Guide",
       date: "2017-05-24",
       pages: 192,
@@ -234,8 +222,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9sjo",
       type: "core",
     },
-    {
-      _id: "PZO1128",
+    PZO1128: {
       name: "Strategy Guide",
       date: "2015-03-25",
       pages: 160,
@@ -243,8 +230,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy99sk",
       type: "core",
     },
-    {
-      _id: "PZO1132",
+    PZO1132: {
       name: "Occult Adventures",
       abbr: "OA",
       date: "2015-07-29",
@@ -253,8 +239,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9egu",
       type: "core",
     },
-    {
-      _id: "PZO1131",
+    PZO1131: {
       name: "Pathfinder Unchained",
       date: "2015-04-29",
       pages: 256,
@@ -262,8 +247,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9c25",
       type: "core",
     },
-    {
-      _id: "PZO1136",
+    PZO1136: {
       name: "Villain Codex",
       date: "2016-11-16",
       pages: 256,
@@ -271,8 +255,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9oo7",
       type: "core",
     },
-    {
-      _id: "PZO1130",
+    PZO1130: {
       name: "Monster Codex",
       abbr: "MC",
       date: "2014-10-22",
@@ -281,8 +264,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9926",
       type: "core",
     },
-    {
-      _id: "PZO1135",
+    PZO1135: {
       name: "Horror Adventures",
       date: "2016-08-04",
       pages: 256,
@@ -290,8 +272,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9n5a",
       type: "core",
     },
-    {
-      _id: "PZO1126",
+    PZO1126: {
       name: "Mythic Adventures",
       date: "2013-08-14",
       pages: 256,
@@ -299,8 +280,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ywe",
       type: "core",
     },
-    {
-      _id: "PZO1124",
+    PZO1124: {
       name: "NPC Codex",
       date: "2012-11-21",
       pages: 320,
@@ -308,8 +288,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8v3a",
       type: "core",
     },
-    {
-      _id: "PZO1125",
+    PZO1125: {
       name: "Ultimate Campaign",
       date: "2013-05-29",
       pages: 256,
@@ -317,8 +296,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8x64",
       type: "core",
     },
-    {
-      _id: "PZO1118",
+    PZO1118: {
       name: "Ultimate Combat",
       abbr: "UC",
       date: "2011-08-04",
@@ -327,8 +305,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mcz",
       type: "core",
     },
-    {
-      _id: "PZO1123",
+    PZO1123: {
       name: "Ultimate Equipment",
       abbr: "UE",
       date: "2012-08-16",
@@ -337,8 +314,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8tmc",
       type: "core",
     },
-    {
-      _id: "PZO1134",
+    PZO1134: {
       name: "Ultimate Intrigue",
       abbr: "UI",
       date: "2016-03-30",
@@ -347,8 +323,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9j6p",
       type: "core",
     },
-    {
-      _id: "PZO1117",
+    PZO1117: {
       name: "Ultimate Magic",
       abbr: "UM",
       date: "2011-05-08",
@@ -357,8 +332,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8k8r",
       type: "core",
     },
-    {
-      _id: "PZO1139",
+    PZO1139: {
       name: "Book of the Damned",
       date: "2017-09-27",
       pages: 258,
@@ -366,8 +340,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9tok",
       type: "core",
     },
-    {
-      _id: "PZO1140",
+    PZO1140: {
       name: "Ultimate Wilderness",
       abbr: "UW",
       date: "2017-11-15",
@@ -376,8 +349,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9ujo",
       type: "core",
     },
-    {
-      _id: "PZO1141",
+    PZO1141: {
       name: "Planar Adventures",
       abbr: "PA",
       date: "2018-06-27",
@@ -386,18 +358,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpya1am",
       type: "core",
     },
-    {
-      _id: "PZO1002-PGE",
+    "PZO1002-PGE": {
       name: "Rise of the Runelords Anniversary Edition Player's Guide",
-      date: "2007-09-01",
-      pages: 16,
-      isbn: "978-1-60125-059-9",
-      legacy: true,
-      url: "https://paizo.com/products/btpy8bd9",
+      date: "2012-07-01",
+      pages: 17,
+      url: "https://paizo.com/products/btpy8tgl",
       type: "pg",
     },
-    {
-      _id: "PZO9001",
+    PZO9001: {
       name: "Rise of the Runelords #1: Burnt Offerings",
       abbr: "RotR-1",
       date: "2007-08-01",
@@ -406,8 +374,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy7zkr",
       type: "ap",
     },
-    {
-      _id: "PZO9002",
+    PZO9002: {
       name: "Rise of the Runelords #2: The Skinsaw Murders",
       abbr: "RotR-2",
       date: "2007-09-01",
@@ -416,8 +383,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8029",
       type: "ap",
     },
-    {
-      _id: "PZO9003",
+    PZO9003: {
       name: "Rise of the Runelords #3: The Hook Mountain Massacre",
       abbr: "RotR-3",
       date: "2007-10-01",
@@ -426,8 +392,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy80e8",
       type: "ap",
     },
-    {
-      _id: "PZO9004",
+    PZO9004: {
       name: "Rise of the Runelords #4: Fortress of the Stone Giants",
       abbr: "RotR-4",
       date: "2007-11-01",
@@ -436,8 +401,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy80hm",
       type: "ap",
     },
-    {
-      _id: "PZO9005",
+    PZO9005: {
       name: "Rise of the Runelords #5: Sins of the Saviors",
       abbr: "RotR-5",
       date: "2007-12-01",
@@ -446,8 +410,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy815p",
       type: "ap",
     },
-    {
-      _id: "PZO9006",
+    PZO9006: {
       name: "Rise of the Runelords #6: Spires of Xin-Shalast",
       abbr: "RotR-6",
       date: "2008-01-01",
@@ -456,16 +419,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy817c",
       type: "ap",
     },
-    {
-      _id: "PZO9000-2S",
+    "PZO9000-2S": {
       name: "Curse of the Crimson Throne Player's Guide",
       date: "2008-02-01",
       pages: 16,
       url: "https://paizo.com/products/btpy806v",
       type: "pg",
     },
-    {
-      _id: "PZO1021",
+    PZO1021: {
       name: "Curse of the Crimson Throne",
       date: "2016-10-01",
       pages: 480,
@@ -473,8 +434,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9nme",
       type: "ap",
     },
-    {
-      _id: "PZO9007",
+    PZO9007: {
       name: "Curse of the Crimson Throne #1: Edge of Anarchy",
       abbr: "CotCT-1",
       date: "2008-02-01",
@@ -483,8 +443,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy81xw",
       type: "ap",
     },
-    {
-      _id: "PZO9008",
+    PZO9008: {
       name: "Curse of the Crimson Throne #2: Seven Days to the Grave",
       abbr: "CotCT-2",
       date: "2008-03-01",
@@ -493,8 +452,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy82qy",
       type: "ap",
     },
-    {
-      _id: "PZO9009",
+    PZO9009: {
       name: "Curse of the Crimson Throne #3: Escape From Old Korvosa",
       abbr: "CotCT-3",
       date: "2008-04-01",
@@ -503,8 +461,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy82t5",
       type: "ap",
     },
-    {
-      _id: "PZO9010",
+    PZO9010: {
       name: "Curse of the Crimson Throne #4: A History of Ashes",
       abbr: "CotCT-4",
       date: "2008-05-01",
@@ -513,8 +470,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy82u9",
       type: "ap",
     },
-    {
-      _id: "PZO9011",
+    PZO9011: {
       name: "Curse of the Crimson Throne #5: Skeletons of Scarwall",
       abbr: "CotCT-5",
       date: "2008-06-01",
@@ -523,8 +479,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy83yw",
       type: "ap",
     },
-    {
-      _id: "PZO9012",
+    PZO9012: {
       name: "Curse of the Crimson Throne #6: Crown of Fangs",
       abbr: "CotCT-6",
       date: "2008-07-01",
@@ -533,8 +488,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy84el",
       type: "ap",
     },
-    {
-      _id: "PZO9401",
+    PZO9401: {
       name: "Second Darkness Player's Guide",
       date: "2008-08-01",
       pages: 32,
@@ -543,8 +497,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy84en",
       type: "pg",
     },
-    {
-      _id: "PZO9013",
+    PZO9013: {
       name: "Second Darkness #1: Shadow in the Sky",
       date: "2008-08-01",
       pages: 96,
@@ -552,8 +505,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy84em",
       type: "ap",
     },
-    {
-      _id: "PZO9014",
+    PZO9014: {
       name: "Second Darkness #2: Children of the Void",
       date: "2008-09-01",
       pages: 96,
@@ -561,8 +513,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy85ed",
       type: "ap",
     },
-    {
-      _id: "PZO9015",
+    PZO9015: {
       name: "Second Darkness #3: The Armageddon Echo",
       date: "2008-10-01",
       pages: 96,
@@ -570,8 +521,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy85ep",
       type: "ap",
     },
-    {
-      _id: "PZO9016",
+    PZO9016: {
       name: "Second Darkness #4: Endless Night",
       date: "2008-11-01",
       pages: 96,
@@ -579,8 +529,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy85er",
       type: "ap",
     },
-    {
-      _id: "PZO9017",
+    PZO9017: {
       name: "Second Darkness #5: A Memory of Darkness",
       date: "2008-12-01",
       pages: 96,
@@ -588,8 +537,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy86j6",
       type: "ap",
     },
-    {
-      _id: "PZO9018",
+    PZO9018: {
       name: "Second Darkness #6: Descent into Midnight",
       date: "2009-01-01",
       pages: 96,
@@ -597,8 +545,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy86v1",
       type: "ap",
     },
-    {
-      _id: "PZO9404",
+    PZO9404: {
       name: "Legacy of Fire Player's Guide",
       date: "2009-03-01",
       pages: 32,
@@ -608,8 +555,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8737",
       type: "pg",
     },
-    {
-      _id: "PZO9019",
+    PZO9019: {
       name: "Legacy of Fire #1: Howl of the Carrion King",
       abbr: "LoF-1",
       date: "2009-03-01",
@@ -618,8 +564,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8735",
       type: "ap",
     },
-    {
-      _id: "PZO9020",
+    PZO9020: {
       name: "Legacy of Fire #2: House of the Beast",
       abbr: "LoF-2",
       date: "2009-03-01",
@@ -628,8 +573,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy86xw",
       type: "ap",
     },
-    {
-      _id: "PZO9021",
+    PZO9021: {
       name: "Legacy of Fire #3: The Jackal's Price",
       abbr: "LoF-3",
       date: "2009-04-01",
@@ -638,8 +582,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy87uv",
       type: "ap",
     },
-    {
-      _id: "PZO9022",
+    PZO9022: {
       name: "Legacy of Fire #4: The End of Eternity",
       abbr: "LoF-4",
       date: "2009-05-01",
@@ -648,8 +591,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy87ux",
       type: "ap",
     },
-    {
-      _id: "PZO9023",
+    PZO9023: {
       name: "Legacy of Fire #5: The Impossible Eye",
       abbr: "LoF-5",
       date: "2009-06-01",
@@ -658,8 +600,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy88tp",
       type: "ap",
     },
-    {
-      _id: "PZO9024",
+    PZO9024: {
       name: "Legacy of Fire #6: The Final Wish",
       abbr: "LoF-6",
       date: "2009-07-01",
@@ -668,16 +609,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy89a2",
       type: "ap",
     },
-    {
-      _id: "PZO9000-5E",
+    "PZO9000-5E": {
       name: "Council of Thieves Player's Guide",
       date: "2009-08-01",
       pages: 13,
       url: "https://paizo.com/products/btpy89m7",
       type: "pg",
     },
-    {
-      _id: "PZO9025",
+    PZO9025: {
       name: "Council of Thieves #1: The Bastards of Erebus",
       abbr: "CoT-1",
       date: "2009-08-01",
@@ -686,8 +625,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy89a4",
       type: "ap",
     },
-    {
-      _id: "PZO9026",
+    PZO9026: {
       name: "Council of Thieves #2: The Sixfold Trial",
       abbr: "CoT-2",
       date: "2009-09-01",
@@ -696,8 +634,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy89vw",
       type: "ap",
     },
-    {
-      _id: "PZO9027",
+    PZO9027: {
       name: "Council of Thieves #3: What Lies in Dust",
       abbr: "CoT-3",
       date: "2009-11-01",
@@ -706,8 +643,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b8h",
       type: "ap",
     },
-    {
-      _id: "PZO9028",
+    PZO9028: {
       name: "Council of Thieves #4: The Infernal Syndrom",
       abbr: "CoT-4",
       date: "2009-12-01",
@@ -716,8 +652,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b9h",
       type: "ap",
     },
-    {
-      _id: "PZO9029",
+    PZO9029: {
       name: "Council of Thieves #5: Mother of Flies",
       abbr: "CoT-5",
       date: "2010-01-01",
@@ -726,8 +661,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8bc1",
       type: "ap",
     },
-    {
-      _id: "PZO9030",
+    PZO9030: {
       name: "Council of Thieves #6: The Twice-Damned Prince",
       abbr: "CoT-6",
       date: "2010-01-01",
@@ -736,16 +670,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8d54",
       type: "ap",
     },
-    {
-      _id: "PZO9000-6E",
+    "PZO9000-6E": {
       name: "Kingmaker Player's Guide",
       date: "2010-03-01",
       pages: 16,
       url: "https://paizo.com/products/btpy8dqh",
       type: "pg",
     },
-    {
-      _id: "PZO9031",
+    PZO9031: {
       name: "Kingmaker #1: Stolen Land",
       date: "2010-03-01",
       pages: 96,
@@ -753,8 +685,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8dhc",
       type: "ap",
     },
-    {
-      _id: "PZO9032",
+    PZO9032: {
       name: "Kingmaker #2: Rivers Run Red",
       date: "2010-04-01",
       pages: 96,
@@ -762,8 +693,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8dml",
       type: "ap",
     },
-    {
-      _id: "PZO9033",
+    PZO9033: {
       name: "Kingmaker #3: The Varnhold Vanishing",
       date: "2010-05-01",
       pages: 96,
@@ -771,8 +701,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8e7e",
       type: "ap",
     },
-    {
-      _id: "PZO9034",
+    PZO9034: {
       name: "Kingmaker #4: Blood for Blood",
       date: "2010-06-01",
       pages: 96,
@@ -780,8 +709,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b7w",
       type: "ap",
     },
-    {
-      _id: "PZO9035",
+    PZO9035: {
       name: "Kingmaker #5: War of the River Kings",
       date: "2010-07-01",
       pages: 96,
@@ -789,8 +717,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b7u",
       type: "ap",
     },
-    {
-      _id: "PZO9036",
+    PZO9036: {
       name: "Kingmaker #6: Sound of a Thousand Screams",
       date: "2010-07-01",
       pages: 96,
@@ -798,16 +725,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b7x",
       type: "ap",
     },
-    {
-      _id: "PZO9000-7E",
+    "PZO9000-7E": {
       name: "Serpent's Skull Player's Guide",
       date: "2010-07-01",
       pages: 13,
       url: "https://paizo.com/products/btpy8g6d",
       type: "pg",
     },
-    {
-      _id: "PZO9037",
+    PZO9037: {
       name: "Serpent's Skull #1: Soul for Smuggler's Shiv",
       date: "2010-08-01",
       pages: 96,
@@ -815,8 +740,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8b7v",
       type: "ap",
     },
-    {
-      _id: "PZO9038",
+    PZO9038: {
       name: "Serpent's Skull #2: Racing to Ruin",
       date: "2010-09-01",
       pages: 96,
@@ -824,8 +748,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ddc",
       type: "ap",
     },
-    {
-      _id: "PZO9039",
+    PZO9039: {
       name: "Serpent's Skull #3: City of Seven Spears",
       date: "2010-11-01",
       pages: 96,
@@ -833,8 +756,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8h6h",
       type: "ap",
     },
-    {
-      _id: "PZO9040",
+    PZO9040: {
       name: "Serpent's Skull #4: Vaults of Madness",
       date: "2010-12-01",
       pages: 96,
@@ -842,8 +764,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8dde",
       type: "ap",
     },
-    {
-      _id: "PZO9041",
+    PZO9041: {
       name: "Serpent's Skull #5: The Thousand Fangs Below",
       date: "2011-01-01",
       pages: 96,
@@ -851,8 +772,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ddf",
       type: "ap",
     },
-    {
-      _id: "PZO9042",
+    PZO9042: {
       name: "Serpent's Skull #6: Sanctum of the Serpent God",
       date: "2011-02-01",
       pages: 96,
@@ -860,16 +780,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g3i",
       type: "ap",
     },
-    {
-      _id: "PZO9000-8E",
+    "PZO9000-8E": {
       name: "Carrion Crown Player's Guide",
       date: "2011-03-01",
       pages: 15,
       url: "https://paizo.com/products/btpy8j0q",
       type: "pg",
     },
-    {
-      _id: "PZO9043",
+    PZO9043: {
       name: "Carrion Crown #1: The Haunting of Harrowstone",
       abbr: "CC-1",
       date: "2011-03-01",
@@ -878,8 +796,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7a",
       type: "ap",
     },
-    {
-      _id: "PZO9044",
+    PZO9044: {
       name: "Carrion Crown #2: Trial of the Beast",
       abbr: "CC-2",
       date: "2011-04-01",
@@ -888,8 +805,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7b",
       type: "ap",
     },
-    {
-      _id: "PZO9045",
+    PZO9045: {
       name: "Carrion Crown #3: Broken Moon",
       abbr: "CC-3",
       date: "2011-05-01",
@@ -898,8 +814,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7c",
       type: "ap",
     },
-    {
-      _id: "PZO9046",
+    PZO9046: {
       name: "Carrion Crown #4: Wake of the Watcher",
       abbr: "CC-4",
       date: "2011-06-01",
@@ -908,8 +823,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7d",
       type: "ap",
     },
-    {
-      _id: "PZO9047",
+    PZO9047: {
       name: "Carrion Crown #5: Ashes at Dawn",
       abbr: "CC-5",
       date: "2011-07-01",
@@ -918,8 +832,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7e",
       type: "ap",
     },
-    {
-      _id: "PZO9048",
+    PZO9048: {
       name: "Carrion Crown #6: Shadows of Gallowspire",
       abbr: "CC-6",
       date: "2011-07-01",
@@ -928,16 +841,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8g7t",
       type: "ap",
     },
-    {
-      _id: "PZO9000-9E",
+    "PZO9000-9E": {
       name: "Jade Regent Player's Guide",
       date: "2011-07-27",
       pages: 28,
       url: "https://paizo.com/products/btpy8mh3",
       type: "pg",
     },
-    {
-      _id: "PZO9049",
+    PZO9049: {
       name: "Jade Regent #1: The Brinewall Legacy",
       date: "2011-08-01",
       pages: 96,
@@ -945,8 +856,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8j35",
       type: "ap",
     },
-    {
-      _id: "PZO9050",
+    PZO9050: {
       name: "Jade Regent #2: Night of Frozen Shadows",
       date: "2011-09-01",
       pages: 96,
@@ -954,8 +864,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8jrr",
       type: "ap",
     },
-    {
-      _id: "PZO9051",
+    PZO9051: {
       name: "Jade Regent #3: The Hungry Storm",
       date: "2011-10-01",
       pages: 96,
@@ -963,8 +872,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8kgv",
       type: "ap",
     },
-    {
-      _id: "PZO9052",
+    PZO9052: {
       name: "Jade Regent #4: Forest of Spirits",
       date: "2011-11-01",
       pages: 96,
@@ -972,8 +880,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8l2h",
       type: "ap",
     },
-    {
-      _id: "PZO9053",
+    PZO9053: {
       name: "Jade Regent #5: Tide of Honor",
       date: "2012-01-01",
       pages: 96,
@@ -981,8 +888,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mh0",
       type: "ap",
     },
-    {
-      _id: "PZO9054",
+    PZO9054: {
       name: "Jade Regent #6: The Empty Throne",
       date: "2012-02-01",
       pages: 96,
@@ -990,16 +896,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mh1",
       type: "ap",
     },
-    {
-      _id: "PZO9000-10E",
+    "PZO9000-10E": {
       name: "Skull and Shackles Player's Guide",
       date: "2012-02-01",
       pages: 30,
       url: "https://paizo.com/products/btpy8rwc",
       type: "pg",
     },
-    {
-      _id: "PZO9055",
+    PZO9055: {
       name: "Skull & Shackles #1: The Wormwood Mutiny",
       date: "2012-02-01",
       pages: 96,
@@ -1007,8 +911,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mh2",
       type: "ap",
     },
-    {
-      _id: "PZO9056",
+    PZO9056: {
       name: "Skull & Shackles #2: Raiders of the Fever Sea",
       date: "2012-03-01",
       pages: 96,
@@ -1016,8 +919,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8moe",
       type: "ap",
     },
-    {
-      _id: "PZO9057",
+    PZO9057: {
       name: "Skull & Shackles #3: Tempest Rising",
       date: "2012-04-01",
       pages: 96,
@@ -1025,8 +927,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mof",
       type: "ap",
     },
-    {
-      _id: "PZO9058",
+    PZO9058: {
       name: "Skull & Shackles #4: Island of Empty Eyes",
       date: "2012-05-01",
       pages: 96,
@@ -1034,8 +935,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8mog",
       type: "ap",
     },
-    {
-      _id: "PZO9059",
+    PZO9059: {
       name: "Skull & Shackles #5: The Price of Infamy",
       date: "2012-06-01",
       pages: 96,
@@ -1043,8 +943,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8moh",
       type: "ap",
     },
-    {
-      _id: "PZO9060",
+    PZO9060: {
       name: "Skull & Shackles #6: From Hell's Heart",
       date: "2012-07-01",
       pages: 96,
@@ -1052,16 +951,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8moi",
       type: "ap",
     },
-    {
-      _id: "PZO1002-PGE",
-      name: "Rise of the Runelords Anniversary Edition Player's Guide",
-      date: "2012-07-01",
-      pages: 17,
-      url: "https://paizo.com/products/btpy8tgl",
-      type: "pg",
-    },
-    {
-      _id: "PZO1002",
+    PZO1002: {
       name: "Rise of the Runelords Anniversary Edition",
       abbr: "RotRAE",
       date: "2012-07-01",
@@ -1070,16 +960,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8tc0",
       type: "ap",
     },
-    {
-      _id: "PZO9000-11E",
+    "PZO9000-11E": {
       name: "Shattered Star Player's Guide",
       date: "2012-08-01",
       pages: 12,
       url: "https://paizo.com/products/btpy8txj",
       type: "pg",
     },
-    {
-      _id: "PZO9061",
+    PZO9061: {
       name: "Shattered Star #1: Shards of Sin",
       date: "2012-08-01",
       pages: 96,
@@ -1087,8 +975,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8tmh",
       type: "ap",
     },
-    {
-      _id: "PZO9062",
+    PZO9062: {
       name: "Shattered Star #2: Curse of the Lady's Light",
       date: "2012-09-01",
       pages: 96,
@@ -1096,8 +983,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8run",
       type: "ap",
     },
-    {
-      _id: "PZO9063",
+    PZO9063: {
       name: "Shattered Star #3: The Asylum Stone",
       date: "2012-10-01",
       pages: 96,
@@ -1105,8 +991,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8sds",
       type: "ap",
     },
-    {
-      _id: "PZO9064",
+    PZO9064: {
       name: "Shattered Star #4: Beyond the Doomsday Door",
       date: "2012-11-01",
       pages: 96,
@@ -1114,8 +999,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8t35",
       type: "ap",
     },
-    {
-      _id: "PZO9065",
+    PZO9065: {
       name: "Shattered Star #5: Into the Nightmare Rift",
       date: "2012-12-01",
       pages: 96,
@@ -1123,8 +1007,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8tdh",
       type: "ap",
     },
-    {
-      _id: "PZO9066",
+    PZO9066: {
       name: "Shattered Star #6: The Dead Heart of Xin",
       date: "2013-01-01",
       pages: 96,
@@ -1132,16 +1015,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8tvr",
       type: "ap",
     },
-    {
-      _id: "PZO9000-12E",
+    "PZO9000-12E": {
       name: "Reign of Winter Player's Guide",
       date: "2013-02-01",
       pages: 14,
       url: "https://paizo.com/products/btpy8x1t",
       type: "pg",
     },
-    {
-      _id: "PZO9067",
+    PZO9067: {
       name: "Reign of Winter #1: The Snows of Summer",
       date: "2013-02-01",
       pages: 96,
@@ -1149,8 +1030,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ubg",
       type: "ap",
     },
-    {
-      _id: "PZO9068",
+    PZO9068: {
       name: "Reign of Winter #2: The Shackled Hut",
       date: "2013-03-01",
       pages: 96,
@@ -1158,8 +1038,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8uwz",
       type: "ap",
     },
-    {
-      _id: "PZO9069",
+    PZO9069: {
       name: "Reign of Winter #3: Maiden, Mother, Crone",
       date: "2013-04-01",
       pages: 96,
@@ -1167,8 +1046,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8xbz",
       type: "ap",
     },
-    {
-      _id: "PZO9070",
+    PZO9070: {
       name: "Reign of Winter #4: The Frozen Stars",
       date: "2013-05-01",
       pages: 96,
@@ -1176,8 +1054,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8vss",
       type: "ap",
     },
-    {
-      _id: "PZO9071",
+    PZO9071: {
       name: "Reign of Winter #5: Rasputin Must Die!",
       date: "2013-06-01",
       pages: 96,
@@ -1185,8 +1062,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8wbv",
       type: "ap",
     },
-    {
-      _id: "PZO9072",
+    PZO9072: {
       name: "Reign of Winter #6: The Witch Queen's Revenge",
       date: "2013-07-01",
       pages: 96,
@@ -1194,16 +1070,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8wve",
       type: "ap",
     },
-    {
-      _id: "PZO9000-13E",
+    "PZO9000-13E": {
       name: "Wrath of the Righteous Player's Guide",
       date: "2013-08-09",
       pages: 14,
       url: "https://paizo.com/products/btpy919c",
       type: "pg",
     },
-    {
-      _id: "PZO9073",
+    PZO9073: {
       name: "Wrath of the Righteous #1: The Worldwound Incursion",
       date: "2013-08-01",
       pages: 96,
@@ -1211,8 +1085,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8x8e",
       type: "ap",
     },
-    {
-      _id: "PZO9074",
+    PZO9074: {
       name: "Wrath of the Righteous #2: Sword of Valor",
       date: "2013-09-01",
       pages: 96,
@@ -1220,8 +1093,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8xsi",
       type: "ap",
     },
-    {
-      _id: "PZO9075",
+    PZO9075: {
       name: "Wrath of the Righteous #3: Demon's Heresy",
       date: "2013-10-01",
       pages: 96,
@@ -1229,8 +1101,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8yor",
       type: "ap",
     },
-    {
-      _id: "PZO9076",
+    PZO9076: {
       name: "Wrath of the Righteous #4: The Midnight Isles",
       date: "2013-12-01",
       pages: 96,
@@ -1238,8 +1109,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8z6x",
       type: "ap",
     },
-    {
-      _id: "PZO9077",
+    PZO9077: {
       name: "Wrath of the Righteous #5: Herald of the Ivory Labyrinth",
       date: "2014-01-01",
       pages: 96,
@@ -1247,8 +1117,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy909v",
       type: "ap",
     },
-    {
-      _id: "PZO9078",
+    PZO9078: {
       name: "Wrath of the Righteous #6: City of Locusts",
       date: "2014-02-01",
       pages: 96,
@@ -1256,16 +1125,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy921g",
       type: "ap",
     },
-    {
-      _id: "PZO9000-14E",
+    "PZO9000-14E": {
       name: "Mummy's Mask Player's Guide",
       date: "2014-03-01",
       pages: 14,
       url: "https://paizo.com/products/btpy94z3",
       type: "pg",
     },
-    {
-      _id: "PZO9079",
+    PZO9079: {
       name: "Mummy's Mask #1: The Half-Dead City",
       date: "2014-03-01",
       pages: 96,
@@ -1273,8 +1140,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy94qz",
       type: "ap",
     },
-    {
-      _id: "PZO9080",
+    PZO9080: {
       name: "Mummy's Mask #2: Empty Graves",
       date: "2014-04-01",
       pages: 96,
@@ -1282,8 +1148,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy94vv",
       type: "ap",
     },
-    {
-      _id: "PZO9081",
+    PZO9081: {
       name: "Mummy's Mask #3: Shifting Sands",
       date: "2014-05-01",
       pages: 96,
@@ -1291,8 +1156,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy94qb",
       type: "ap",
     },
-    {
-      _id: "PZO9082",
+    PZO9082: {
       name: "Mummy's Mask #4: Secrets of the Sphinx",
       date: "2014-06-01",
       pages: 96,
@@ -1300,8 +1164,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9386",
       type: "ap",
     },
-    {
-      _id: "PZO9083",
+    PZO9083: {
       name: "Mummy's Mask #5: The Slave Trenches of Hakotep",
       date: "2014-07-01",
       pages: 96,
@@ -1309,8 +1172,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy97at",
       type: "ap",
     },
-    {
-      _id: "PZO9084",
+    PZO9084: {
       name: "Mummy's Mask #6: Pyramid of the Sky Pharaoh",
       date: "2014-07-01",
       pages: 96,
@@ -1318,16 +1180,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy97av",
       type: "ap",
     },
-    {
-      _id: "PZO9000-15E",
+    "PZO9000-15E": {
       name: "Iron Gods Player's Guide",
       date: "2014-08-05",
       pages: 12,
       url: "https://paizo.com/products/btpy98lf",
       type: "pg",
     },
-    {
-      _id: "PZO9085",
+    PZO9085: {
       name: "Iron Gods #1: Fires of Creation",
       date: "2014-08-01",
       pages: 96,
@@ -1335,8 +1195,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95br",
       type: "ap",
     },
-    {
-      _id: "PZO9086",
+    PZO9086: {
       name: "Iron Gods #2: Lords of Rust",
       date: "2014-09-01",
       pages: 96,
@@ -1344,8 +1203,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95bs",
       type: "ap",
     },
-    {
-      _id: "PZO9087",
+    PZO9087: {
       name: "Iron Gods #3: The Choking Tower",
       date: "2014-10-01",
       pages: 96,
@@ -1353,8 +1211,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95bt",
       type: "ap",
     },
-    {
-      _id: "PZO9088",
+    PZO9088: {
       name: "Iron Gods #4: Valley of the Brain Collectors",
       date: "2014-11-01",
       pages: 96,
@@ -1362,8 +1219,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95bu",
       type: "ap",
     },
-    {
-      _id: "PZO9089",
+    PZO9089: {
       name: "Iron Gods #5: Palace of Fallen Stars",
       date: "2014-12-01",
       pages: 96,
@@ -1371,8 +1227,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95bv",
       type: "ap",
     },
-    {
-      _id: "PZO9090",
+    PZO9090: {
       name: "Iron Gods #6: The Divinity Drive",
       date: "2015-01-01",
       pages: 96,
@@ -1380,16 +1235,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy95bw",
       type: "ap",
     },
-    {
-      _id: "PZO9000-16E",
+    "PZO9000-16E": {
       name: "Giantslayer Player's Guide",
       date: "2015-01-25",
       pages: 16,
       url: "https://paizo.com/products/btpy9bsv",
       type: "pg",
     },
-    {
-      _id: "PZO9091",
+    PZO9091: {
       name: "Giantslayer #1: Battle of Bloodmarch Hill",
       date: "2015-02-01",
       pages: 96,
@@ -1397,8 +1250,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy96ps",
       type: "ap",
     },
-    {
-      _id: "PZO9092",
+    PZO9092: {
       name: "Giantslayer #2: The Hill Giant's Pledge",
       date: "2015-04-01",
       pages: 96,
@@ -1406,8 +1258,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t4",
       type: "ap",
     },
-    {
-      _id: "PZO9093",
+    PZO9093: {
       name: "Giantslayer #3: Forge of the Giant God",
       date: "2015-05-01",
       pages: 96,
@@ -1415,8 +1266,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t5",
       type: "ap",
     },
-    {
-      _id: "PZO9094",
+    PZO9094: {
       name: "Giantslayer #4: Ice Tomb of the Giant Queen",
       date: "2015-06-01",
       pages: 96,
@@ -1424,8 +1274,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t6",
       type: "ap",
     },
-    {
-      _id: "PZO9095",
+    PZO9095: {
       name: "Giantslayer #5: Anvil of Fire",
       date: "2015-06-01",
       pages: 96,
@@ -1433,8 +1282,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t7",
       type: "ap",
     },
-    {
-      _id: "PZO9096",
+    PZO9096: {
       name: "Giantslayer #6: Shadow of the Storm Tyrant",
       date: "2015-07-01",
       pages: 96,
@@ -1442,16 +1290,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t8",
       type: "ap",
     },
-    {
-      _id: "PZO9000-17E",
+    "PZO9000-17E": {
       name: "Hell's Rebels Player's Guide",
       date: "2015-08-12",
       pages: 34,
       url: "https://paizo.com/products/btpy9g44",
       type: "pg",
     },
-    {
-      _id: "PZO9097",
+    PZO9097: {
       name: "Hell's Rebels #1: In Hell's Bright Shadow",
       date: "2015-09-01",
       pages: 96,
@@ -1459,8 +1305,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98t9",
       type: "ap",
     },
-    {
-      _id: "PZO9098",
+    PZO9098: {
       name: "Hell's Rebels #2: Turn of the Torrent",
       date: "2015-09-01",
       pages: 96,
@@ -1468,8 +1313,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98ta",
       type: "ap",
     },
-    {
-      _id: "PZO9099",
+    PZO9099: {
       name: "Hell's Rebels #3: Dance of the Damned",
       date: "2015-10-01",
       pages: 96,
@@ -1477,8 +1321,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98tb",
       type: "ap",
     },
-    {
-      _id: "PZO90100",
+    PZO90100: {
       name: "Hell's Rebels #4: A Song of Silver",
       date: "2015-12-01",
       pages: 128,
@@ -1486,8 +1329,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98tf",
       type: "ap",
     },
-    {
-      _id: "PZO90101",
+    PZO90101: {
       name: "Hell's Rebels #5: The Kintargo Contract",
       date: "2016-01-01",
       pages: 96,
@@ -1495,8 +1337,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy98td",
       type: "ap",
     },
-    {
-      _id: "PZO90102",
+    PZO90102: {
       name: "Hell's Rebels #6: Breaking the Bones of Hell",
       date: "2016-01-01",
       pages: 96,
@@ -1504,16 +1345,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9i8d",
       type: "ap",
     },
-    {
-      _id: "PZO9000-18E",
+    "PZO9000-18E": {
       name: "Hell's Vengeance Player's Guide",
       date: "2016-02-25",
       pages: 20,
       url: "https://paizo.com/products/btpy9jva",
       type: "pg",
     },
-    {
-      _id: "PZO90103",
+    PZO90103: {
       name: "Hell's Vengeance #1: The Hellfire Compact",
       date: "2016-02-01",
       pages: 96,
@@ -1521,8 +1360,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9gds",
       type: "ap",
     },
-    {
-      _id: "PZO90104",
+    PZO90104: {
       name: "Hell's Vengeance #2: Wrath of Thrune",
       date: "2016-03-01",
       pages: 96,
@@ -1530,8 +1368,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9h32",
       type: "ap",
     },
-    {
-      _id: "PZO90105",
+    PZO90105: {
       name: "Hell's Vengeance #3: The Inferno Gate",
       date: "2016-04-01",
       pages: 96,
@@ -1539,8 +1376,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9hj9",
       type: "ap",
     },
-    {
-      _id: "PZO90106",
+    PZO90106: {
       name: "Hell's Vengeance #4: For Queen & Empire",
       date: "2016-05-01",
       pages: 96,
@@ -1548,8 +1384,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9ics",
       type: "ap",
     },
-    {
-      _id: "PZO90107",
+    PZO90107: {
       name: "Hell's Vengeance #5: Scourge of the Godclaw",
       date: "2016-06-01",
       pages: 96,
@@ -1557,8 +1392,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9ips",
       type: "ap",
     },
-    {
-      _id: "PZO90108",
+    PZO90108: {
       name: "Hell's Vengeance #6: Hell Comes to Westcrown",
       date: "2016-08-01",
       pages: 96,
@@ -1566,16 +1400,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9jd0",
       type: "ap",
     },
-    {
-      _id: "PZO9000-19E",
+    "PZO9000-19E": {
       name: "Strange Aeons Player's Guide",
       date: "2016-08-17",
       pages: 12,
       url: "https://paizo.com/products/btpy9nrw",
       type: "pg",
     },
-    {
-      _id: "PZO90109",
+    PZO90109: {
       name: "Strange Aeons #1: In Search of Sanity",
       date: "2016-08-01",
       pages: 96,
@@ -1583,8 +1415,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9k5o",
       type: "ap",
     },
-    {
-      _id: "PZO90110",
+    PZO90110: {
       name: "Strange Aeons #2: The Thrushmoor Terror",
       date: "2016-09-01",
       pages: 96,
@@ -1592,8 +1423,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9l3g",
       type: "ap",
     },
-    {
-      _id: "PZO90111",
+    PZO90111: {
       name: "Strange Aeons #3: Dreams of the Yellow King",
       date: "2016-11-01",
       pages: 96,
@@ -1601,8 +1431,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9mbj",
       type: "ap",
     },
-    {
-      _id: "PZO90112",
+    PZO90112: {
       name: "Strange Aeons #4: The Whisper Out of Time",
       date: "2016-12-01",
       pages: 96,
@@ -1610,8 +1439,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9n12",
       type: "ap",
     },
-    {
-      _id: "PZO90113",
+    PZO90113: {
       name: "Strange Aeons #5: What Grows Within",
       date: "2017-01-01",
       pages: 96,
@@ -1619,8 +1447,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9nd3",
       type: "ap",
     },
-    {
-      _id: "PZO90114",
+    PZO90114: {
       name: "Strange Aeons #6: Black Stars Beckon",
       date: "2017-02-01",
       pages: 96,
@@ -1628,16 +1455,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9nd9",
       type: "ap",
     },
-    {
-      _id: "PZO9000-20E",
+    "PZO9000-20E": {
       name: "Ironfang Invasion Player's Guide",
       date: "2017-03-16",
       pages: 12,
       url: "https://paizo.com/products/btpy9sc5",
       type: "pg",
     },
-    {
-      _id: "PZO90115",
+    PZO90115: {
       name: "Ironfang Invasion #1: Trail of the Hunted",
       date: "2017-03-01",
       pages: 96,
@@ -1645,8 +1470,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9npj",
       type: "ap",
     },
-    {
-      _id: "PZO90116",
+    PZO90116: {
       name: "Ironfang Invasion #2: Fangs of War",
       date: "2017-03-01",
       pages: 96,
@@ -1654,8 +1478,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9npk",
       type: "ap",
     },
-    {
-      _id: "PZO90117",
+    PZO90117: {
       name: "Ironfang Invasion #3: Assault on Longshadow",
       date: "2017-04-01",
       pages: 96,
@@ -1663,8 +1486,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9p1h",
       type: "ap",
     },
-    {
-      _id: "PZO90119",
+    PZO90118: {
       name: "Ironfang Invasion #4: Siege of Stone",
       date: "2017-05-01",
       pages: 96,
@@ -1672,8 +1494,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9pn4",
       type: "ap",
     },
-    {
-      _id: "PZO90119",
+    PZO90119: {
       name: "Ironfang Invasion #5: Prisoners of the Blight",
       date: "2017-06-01",
       pages: 96,
@@ -1681,8 +1502,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9npn",
       type: "ap",
     },
-    {
-      _id: "PZO90120",
+    PZO90120: {
       name: "Ironfang Invasion #6: Vault of the Onyx Citadel",
       date: "2017-07-01",
       pages: 96,
@@ -1690,16 +1510,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9pno",
       type: "ap",
     },
-    {
-      _id: "PZO9000-21E",
+    "PZO9000-21E": {
       name: "Ruins of Azlant Player's Guide",
       date: "2017-08-03",
       pages: 16,
       url: "https://paizo.com/products/btpy9uir",
       type: "pg",
     },
-    {
-      _id: "PZO90121",
+    PZO90121: {
       name: "Ruins of Azlant #1: The Lost Outpost",
       date: "2017-08-01",
       pages: 96,
@@ -1707,8 +1525,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9qya",
       type: "ap",
     },
-    {
-      _id: "PZO90122",
+    PZO90122: {
       name: "Ruins of Azlant #2: Into the Shattered Continent",
       date: "2017-09-01",
       pages: 96,
@@ -1716,8 +1533,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9uk0",
       type: "ap",
     },
-    {
-      _id: "PZO90123",
+    PZO90123: {
       name: "Ruins of Azlant #3: The Flooded Cathedral",
       date: "2017-10-01",
       pages: 96,
@@ -1725,8 +1541,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9uk2",
       type: "ap",
     },
-    {
-      _id: "PZO90124",
+    PZO90124: {
       name: "Ruins of Azlant #4: City in the Deep",
       date: "2017-11-01",
       pages: 96,
@@ -1734,8 +1549,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9x2h",
       type: "ap",
     },
-    {
-      _id: "PZO90125",
+    PZO90125: {
       name: "Ruins of Azlant #5: Tower of the Drowned Dead",
       date: "2017-12-01",
       pages: 96,
@@ -1743,8 +1557,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9xa1",
       type: "ap",
     },
-    {
-      _id: "PZO90126",
+    PZO90126: {
       name: "Ruins of Azlant #6: Beyond the Veiled Past",
       date: "2017-12-01",
       pages: 96,
@@ -1752,16 +1565,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9xf0",
       type: "ap",
     },
-    {
-      _id: "PZO9000-22E",
+    "PZO9000-22E": {
       name: "War for the Crown Player's Guide",
       date: "2018-03-22",
       pages: 18,
       url: "https://paizo.com/products/btpya08v",
       type: "pg",
     },
-    {
-      _id: "PZO90127",
+    PZO90127: {
       name: "War for the Crown #1: Crownfall",
       date: "2018-02-01",
       pages: 96,
@@ -1769,8 +1580,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9zk7",
       type: "ap",
     },
-    {
-      _id: "PZO90128",
+    PZO90128: {
       name: "War for the Crown #2: Songbird, Scion, Saboteur",
       date: "2018-03-01",
       pages: 96,
@@ -1778,8 +1588,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpya04x",
       type: "ap",
     },
-    {
-      _id: "PZO90129",
+    PZO90129: {
       name: "War for the Crown #3: The Twilight Child",
       date: "2018-04-01",
       pages: 96,
@@ -1787,8 +1596,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpya0fi",
       type: "ap",
     },
-    {
-      _id: "PZO90130",
+    PZO90130: {
       name: "War for the Crown #4: City in the Lion's Eye",
       date: "2018-05-01",
       pages: 96,
@@ -1796,8 +1604,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9wmy",
       type: "ap",
     },
-    {
-      _id: "PZO90131",
+    PZO90131: {
       name: "War for the Crown #5: The Reaper's Right Hand",
       date: "2018-06-01",
       pages: 96,
@@ -1805,8 +1612,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9x04",
       type: "ap",
     },
-    {
-      _id: "PZO90132",
+    PZO90132: {
       name: "War for the Crown #6: The Six-Legend Soul",
       date: "2018-07-01",
       pages: 96,
@@ -1814,16 +1620,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9xdq",
       type: "ap",
     },
-    {
-      _id: "PZO9000-23E",
+    "PZO9000-23E": {
       name: "Return of the Runelords Player's Guide",
       date: "2018-09-05",
       pages: 14,
       url: "https://paizo.com/products/btq01su5",
       type: "pg",
     },
-    {
-      _id: "PZO90133",
+    PZO90133: {
       name: "Return of the Runelords #1: Secrets of Roderic's Cove",
       date: "2018-08-01",
       pages: 96,
@@ -1831,8 +1635,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9y26",
       type: "ap",
     },
-    {
-      _id: "PZO90134",
+    PZO90134: {
       name: "Return of the Runelords #2: It Came from Hollow Mountain",
       date: "2018-09-01",
       pages: 96,
@@ -1840,8 +1643,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9z14",
       type: "ap",
     },
-    {
-      _id: "PZO90135",
+    PZO90135: {
       name: "Return of the Runelords #3: Runeplague",
       date: "2018-10-01",
       pages: 96,
@@ -1849,8 +1651,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9zsl",
       type: "ap",
     },
-    {
-      _id: "PZO90136",
+    PZO90136: {
       name: "Return of the Runelords #4: Temple of the Peacock Spirit",
       date: "2018-11-01",
       pages: 96,
@@ -1858,8 +1659,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpya0b5",
       type: "ap",
     },
-    {
-      _id: "PZO90137",
+    PZO90137: {
       name: "Return of the Runelords #5: The City Outside of Time",
       date: "2018-12-01",
       pages: 96,
@@ -1867,8 +1667,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01vak",
       type: "ap",
     },
-    {
-      _id: "PZO90138",
+    PZO90138: {
       name: "Return of the Runelords #6: Rise of New Thassilon",
       date: "2019-01-01",
       pages: 96,
@@ -1876,16 +1675,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01w1w",
       type: "ap",
     },
-    {
-      _id: "PZO9000-24E",
+    "PZO9000-24E": {
       name: "Tyrant's Grasp Player's Guide",
       date: "2019-02-08",
       pages: 9,
       url: "https://paizo.com/products/btq01xdp",
       type: "pg",
     },
-    {
-      _id: "PZO90139",
+    PZO90139: {
       name: "Tyrant's Grasp #1: The Dead Roads",
       date: "2019-02-01",
       pages: 96,
@@ -1893,8 +1690,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01ws3",
       type: "ap",
     },
-    {
-      _id: "PZO90140",
+    PZO90140: {
       name: "Tyrant's Grasp #2: Eulogy for Roslar's Coffer",
       date: "2019-03-01",
       pages: 96,
@@ -1902,8 +1698,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01x4b",
       type: "ap",
     },
-    {
-      _id: "PZO90141",
+    PZO90141: {
       name: "Tyrant's Grasp #3: Last Watch",
       date: "2019-04-01",
       pages: 96,
@@ -1911,8 +1706,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01x4f",
       type: "ap",
     },
-    {
-      _id: "PZO90142",
+    PZO90142: {
       name: "Tyrant's Grasp #4: Gardens of Gallowspire",
       date: "2019-05-01",
       pages: 96,
@@ -1920,8 +1714,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01xj6",
       type: "ap",
     },
-    {
-      _id: "PZO90143",
+    PZO90143: {
       name: "Tyrant's Grasp #5: Borne by the Sun's Grace",
       date: "2019-06-01",
       pages: 96,
@@ -1929,8 +1722,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01znj",
       type: "ap",
     },
-    {
-      _id: "PZO90144",
+    PZO90144: {
       name: "Tyrant's Grasp #6: Midwives to Death",
       date: "2019-08-01",
       pages: 96,
@@ -1938,16 +1730,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01zno",
       type: "ap",
     },
-    {
-      _id: "PZO9500",
+    PZO9500: {
       name: "Hollow's Last Hope",
       date: "2007-06-01",
       pages: 16,
       level: 1,
       type: "module",
     },
-    {
-      _id: "PZO9501",
+    PZO9501: {
       name: "Crown of the Kobold King",
       date: "2007-06-01",
       pages: 32,
@@ -1955,8 +1745,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-048-3",
       type: "module",
     },
-    {
-      _id: "PZO9502",
+    PZO9502: {
       name: "Conquest of Bloodsworn Vale",
       date: "2007-07-01",
       pages: 32,
@@ -1964,8 +1753,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-049-0",
       type: "module",
     },
-    {
-      _id: "PZO9503",
+    PZO9503: {
       name: "Seven Swords of Sin",
       date: "2007-08-01",
       pages: 32,
@@ -1973,8 +1761,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-050-6",
       type: "module",
     },
-    {
-      _id: "PZO9504",
+    PZO9504: {
       name: "Gallery of Evil",
       date: "2007-09-01",
       pages: 32,
@@ -1982,8 +1769,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-051-3",
       type: "module",
     },
-    {
-      _id: "PZO9505",
+    PZO9505: {
       name: "Entombed with the Pharaohs",
       date: "2007-10-01",
       pages: 32,
@@ -1991,8 +1777,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-052-0",
       type: "module",
     },
-    {
-      _id: "PZO9500-TC1",
+    "PZO9500-TC1": {
       name: "Into the Haunted Forest",
       date: "2007-11-01",
       pages: 16,
@@ -2000,8 +1785,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-108-4",
       type: "module",
     },
-    {
-      _id: "PZO9506",
+    PZO9506: {
       name: "Carnival of Tears",
       date: "2007-11-01",
       pages: 32,
@@ -2009,8 +1793,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-055-1",
       type: "module",
     },
-    {
-      _id: "PZO9507",
+    PZO9507: {
       name: "Guardians of Dragonfall",
       date: "2007-12-01",
       pages: 32,
@@ -2018,8 +1801,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-056-8",
       type: "module",
     },
-    {
-      _id: "PZO9508",
+    PZO9508: {
       name: "Hangman's Noose",
       date: "2008-01-01",
       pages: 32,
@@ -2027,8 +1809,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-073-5",
       type: "module",
     },
-    {
-      _id: "PZO9509",
+    PZO9509: {
       name: "Crucible of Chaos",
       date: "2008-02-01",
       pages: 32,
@@ -2036,8 +1817,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-074-2",
       type: "module",
     },
-    {
-      _id: "PZO9510",
+    PZO9510: {
       name: "River into Darkness",
       date: "2008-03-01",
       pages: 32,
@@ -2045,8 +1825,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-075-9",
       type: "module",
     },
-    {
-      _id: "PZO9511",
+    PZO9511: {
       name: "The Demon Within",
       date: "2008-04-01",
       pages: 32,
@@ -2054,8 +1833,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-076-6",
       type: "module",
     },
-    {
-      _id: "PZO9512",
+    PZO9512: {
       name: "Flight of the Red Raven",
       date: "2008-05-01",
       pages: 32,
@@ -2063,16 +1841,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-101-5",
       type: "module",
     },
-    {
-      _id: "PZO9500-2",
+    "PZO9500-2": {
       name: "Revenge of the Kobold King",
       date: "2008-06-01",
       pages: 16,
       level: 5,
       type: "module",
     },
-    {
-      _id: "PZO9513",
+    PZO9513: {
       name: "Tower of the Last Baron",
       date: "2008-06-01",
       pages: 32,
@@ -2080,8 +1856,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-102-2",
       type: "module",
     },
-    {
-      _id: "PZO9514",
+    PZO9514: {
       name: "Treasure of Chimera Cove",
       date: "2008-10-01",
       pages: 32,
@@ -2089,8 +1864,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-119-0",
       type: "module",
     },
-    {
-      _id: "PZO9515",
+    PZO9515: {
       name: "Hungry Are the Dead",
       date: "2008-10-01",
       pages: 32,
@@ -2098,8 +1872,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-120-6",
       type: "module",
     },
-    {
-      _id: "PZO9516",
+    PZO9516: {
       name: "The Pact Stone Pyramid",
       date: "2008-11-01",
       pages: 32,
@@ -2107,8 +1880,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-145-9",
       type: "module",
     },
-    {
-      _id: "PZO9517",
+    PZO9517: {
       name: "Clash of the Kingslayers",
       date: "2009-01-01",
       pages: 32,
@@ -2116,8 +1888,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-125-1",
       type: "module",
     },
-    {
-      _id: "PZO9518",
+    PZO9518: {
       name: "Blood of Dragonscar",
       date: "2009-03-01",
       pages: 32,
@@ -2125,8 +1896,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-170-1",
       type: "module",
     },
-    {
-      _id: "PZO9519",
+    PZO9519: {
       name: "Beyond the Vault of Souls",
       date: "2009-07-01",
       pages: 32,
@@ -2134,8 +1904,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-174-9",
       type: "module",
     },
-    {
-      _id: "PZO9520NM",
+    PZO9520NM: {
       name: "Crypt of the Everflame",
       date: "2009-08-01",
       pages: 32,
@@ -2143,8 +1912,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-186-2",
       type: "module",
     },
-    {
-      _id: "PZO9521",
+    PZO9521: {
       name: "Carrion Hill",
       date: "2009-11-01",
       pages: 32,
@@ -2152,8 +1920,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-206-7",
       type: "module",
     },
-    {
-      _id: "PZO9522",
+    PZO9522: {
       name: "Masks of the Living God",
       date: "2009-12-01",
       pages: 32,
@@ -2161,8 +1928,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-207-4",
       type: "module",
     },
-    {
-      _id: "PZO9523",
+    PZO9523: {
       name: "Realm of the Fellnight Queen",
       date: "2010-02-01",
       pages: 32,
@@ -2170,8 +1936,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-224-1",
       type: "module",
     },
-    {
-      _id: "PZO9524",
+    PZO9524: {
       name: "City of Golden Death",
       date: "2010-04-01",
       pages: 32,
@@ -2179,8 +1944,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-225-8",
       type: "module",
     },
-    {
-      _id: "PZO9525",
+    PZO9525: {
       name: "From Shore to Sea",
       date: "2010-06-01",
       pages: 32,
@@ -2188,8 +1952,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-257-9",
       type: "module",
     },
-    {
-      _id: "PZO9500-4",
+    "PZO9500-4": {
       name: "Master of the Fallen Fortress",
       date: "2010-06-01",
       pages: 16,
@@ -2197,8 +1960,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-365-1",
       type: "module",
     },
-    {
-      _id: "PZO9526",
+    PZO9526: {
       name: "Curse of the Riven Sky",
       date: "2010-07-01",
       pages: 32,
@@ -2206,8 +1968,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-258-6",
       type: "module",
     },
-    {
-      _id: "PZO9527",
+    PZO9527: {
       name: "The Witchwar Legacy",
       date: "2010-09-01",
       pages: 32,
@@ -2215,8 +1976,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-279-1",
       type: "module",
     },
-    {
-      _id: "PZO9528",
+    PZO9528: {
       name: "The Godsmouth Heresy",
       date: "2010-12-01",
       pages: 32,
@@ -2224,8 +1984,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-280-7",
       type: "module",
     },
-    {
-      _id: "PZO9529",
+    PZO9529: {
       name: "Cult of the Ebon Destroyers",
       date: "2011-02-01",
       pages: 32,
@@ -2233,8 +1992,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-317-0",
       type: "module",
     },
-    {
-      _id: "PZO9530",
+    PZO9530: {
       name: "Tomb of the Iron Medusa",
       date: "2011-04-01",
       pages: 32,
@@ -2242,8 +2000,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-318-7",
       type: "module",
     },
-    {
-      _id: "PZO9531",
+    PZO9531: {
       name: "Academy of Secrets",
       date: "2011-06-01",
       pages: 32,
@@ -2251,16 +2008,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-343-9",
       type: "module",
     },
-    {
-      _id: "PZO9500-5",
+    "PZO9500-5": {
       name: "We Be Goblins!",
       date: "2011-06-01",
       pages: 16,
       level: 1,
       type: "module",
     },
-    {
-      _id: "PZO9532",
+    PZO9532: {
       name: "The Harrowing",
       date: "2011-07-01",
       pages: 32,
@@ -2268,8 +2023,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-355-2",
       type: "module",
     },
-    {
-      _id: "PZO9533",
+    PZO9533: {
       name: "Feast of Ravenmoor",
       date: "2011-09-01",
       pages: 32,
@@ -2277,8 +2031,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-367-5",
       type: "module",
     },
-    {
-      _id: "PZO9534",
+    PZO9534: {
       name: "The Ruby Phoenix Tournament",
       date: "2012-01-01",
       pages: 32,
@@ -2286,8 +2039,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-381-1",
       type: "module",
     },
-    {
-      _id: "PZO9535",
+    PZO9535: {
       name: "The Midnight Mirror",
       date: "2012-04-01",
       pages: 32,
@@ -2295,8 +2047,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-401-6",
       type: "module",
     },
-    {
-      _id: "PZO9536",
+    PZO9536: {
       name: "No Response from Deepmar",
       date: "2012-05-01",
       pages: 32,
@@ -2304,16 +2055,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-410-8",
       type: "module",
     },
-    {
-      _id: "PZO9500-6",
+    "PZO9500-6": {
       name: "Dawn of the Scarlet Sun",
       date: "2012-06-01",
       pages: 16,
       level: 5,
       type: "module",
     },
-    {
-      _id: "PZO9537",
+    PZO9537: {
       name: "The Moonscar",
       date: "2012-08-01",
       pages: 32,
@@ -2321,8 +2070,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-426-9",
       type: "module",
     },
-    {
-      _id: "PZO9538",
+    PZO9538: {
       name: "Murder's Mark",
       date: "2012-10-01",
       pages: 32,
@@ -2330,8 +2078,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-447-4",
       type: "module",
     },
-    {
-      _id: "PZO9539",
+    PZO9539: {
       name: "Broken Chains",
       date: "2013-03-01",
       pages: 32,
@@ -2339,8 +2086,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-461-0",
       type: "module",
     },
-    {
-      _id: "PZO9540",
+    PZO9540: {
       name: "Fangwood Keep",
       date: "2013-04-01",
       pages: 32,
@@ -2348,8 +2094,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-476-4",
       type: "module",
     },
-    {
-      _id: "PZO9541",
+    PZO9541: {
       name: "Doom Comes to Dustpawn",
       date: "2013-05-01",
       pages: 32,
@@ -2357,16 +2102,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-504-4",
       type: "module",
     },
-    {
-      _id: "PZO9500-7",
+    "PZO9500-7": {
       name: "We Be Goblins Too!",
       date: "2013-06-01",
       pages: 16,
       level: 3,
       type: "module",
     },
-    {
-      _id: "PZO9542",
+    PZO9542: {
       name: "The Dragon's Demand",
       date: "2013-07-01",
       pages: 64,
@@ -2374,8 +2117,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-527-3",
       type: "module",
     },
-    {
-      _id: "PZO9543",
+    PZO9543: {
       name: "Wardens of the Reborn Forge",
       date: "2013-12-01",
       pages: 64,
@@ -2383,8 +2125,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-555-6",
       type: "module",
     },
-    {
-      _id: "PZO9544",
+    PZO9544: {
       name: "Tears at Bitter Manor",
       date: "2014-03-01",
       pages: 64,
@@ -2392,16 +2133,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-613-3",
       type: "module",
     },
-    {
-      _id: "PZO9500-8",
+    "PZO9500-8": {
       name: "Risen from the Sands",
       date: "2014-06-01",
       pages: 16,
       level: 3,
       type: "module",
     },
-    {
-      _id: "PZO9545",
+    PZO9545: {
       name: "The Emerald Spire Superdungeon",
       date: "2014-06-01",
       pages: 160,
@@ -2409,8 +2148,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-655-3",
       type: "module",
     },
-    {
-      _id: "PZO9546",
+    PZO9546: {
       name: "Plunder & Peril",
       date: "2014-11-01",
       pages: 64,
@@ -2418,8 +2156,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-680-5",
       type: "module",
     },
-    {
-      _id: "PZO9547",
+    PZO9547: {
       name: "Daughters of Fury",
       date: "2015-02-01",
       pages: 64,
@@ -2427,16 +2164,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-706-2",
       type: "module",
     },
-    {
-      _id: "PZO9500-9",
+    "PZO9500-9": {
       name: "We Be Goblins Free!",
       date: "2015-06-01",
       pages: 16,
       level: 4,
       type: "module",
     },
-    {
-      _id: "PZO9548",
+    PZO9548: {
       name: "Feast of Dust",
       date: "2015-11-01",
       pages: 64,
@@ -2444,8 +2179,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-735-2",
       type: "module",
     },
-    {
-      _id: "PZO9549",
+    PZO9549: {
       name: "The House on Hook Street",
       date: "2015-12-01",
       pages: 64,
@@ -2453,8 +2187,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-790-1",
       type: "module",
     },
-    {
-      _id: "PZO9550",
+    PZO9550: {
       name: "Down the Blighted Path",
       date: "2016-02-01",
       pages: 64,
@@ -2462,8 +2195,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-815-1",
       type: "module",
     },
-    {
-      _id: "PZO9551",
+    PZO9551: {
       name: "Ire of the Storm",
       date: "2016-05-01",
       pages: 64,
@@ -2471,16 +2203,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-830-4",
       type: "module",
     },
-    {
-      _id: "PZO9500-10",
+    "PZO9500-10": {
       name: "We B4 Goblins!",
       date: "2016-06-01",
       pages: 16,
       level: 1,
       type: "module",
     },
-    {
-      _id: "PZO9552",
+    PZO9552: {
       name: "Gallows of Madness",
       date: "2016-08-01",
       pages: 64,
@@ -2488,8 +2218,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-854-0",
       type: "module",
     },
-    {
-      _id: "PZO9553",
+    PZO9553: {
       name: "Seers of the Drowned City",
       date: "2016-11-01",
       pages: 64,
@@ -2497,8 +2226,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-902-8",
       type: "module",
     },
-    {
-      _id: "PZOGENA001",
+    PZOGENA001: {
       name: "Heroes for Highdelve",
       date: "2017-08-01",
       pages: 20,
@@ -2506,24 +2234,21 @@ export class Sources extends Registry {
       isbn: "978-1-64078-002-6",
       type: "module",
     },
-    {
-      _id: "PZOGAUNTLET",
+    PZOGAUNTLET: {
       name: "The Gauntlet",
       date: "2018-05-01",
       pages: 16,
       level: 8,
       type: "module",
     },
-    {
-      _id: "PZO9500-12",
+    "PZO9500-12": {
       name: "We Be 5uper Goblins!",
       date: "2018-06-01",
       pages: 16,
       level: 6,
       type: "module",
     },
-    {
-      _id: "PZO9554",
+    PZO9554: {
       name: "Cradle of Night",
       date: "2018-12-01",
       pages: 64,
@@ -2531,24 +2256,21 @@ export class Sources extends Registry {
       isbn: "978-1-60125-991-2",
       type: "module",
     },
-    {
-      _id: "PZO9500-14",
+    "PZO9500-14": {
       name: "We Be Heroes?",
       date: "2019-06-01",
       pages: 16,
       level: 1,
       type: "module",
     },
-    {
-      _id: "PZO9402",
+    PZO9402: {
       name: "Elves of Golarion",
       date: "2008-10-01",
       isbn: "978-1-60125-143-5",
       legacy: true,
       type: "companion",
     },
-    {
-      _id: "PZO9403",
+    PZO9403: {
       name: "Osirion, Land of Pharaohs",
       date: "2008-12-01",
       isbn: "978-1-60125-144-2",
@@ -2556,45 +2278,39 @@ export class Sources extends Registry {
       legacy: true,
       type: "companion",
     },
-    {
-      _id: "PZO9405",
+    PZO9405: {
       name: "Taldor, Echoes of Glory",
       date: "2009-04-01",
       isbn: "978-1-60125-169-5",
       legacy: true,
       type: "companion",
     },
-    {
-      _id: "PZO9406",
+    PZO9406: {
       name: "Qadira, Gateway to the East",
       date: "2009-06-01",
       isbn: "978-1-60125-180-0",
       type: "companion",
     },
-    {
-      _id: "PZO9407",
+    PZO9407: {
       name: "Cheliax, Empire of Devils",
       date: "2009-08-01",
       isbn: "978-1-60125-191-6",
       tieIn: "Council of Thieves",
       type: "companion",
     },
-    {
-      _id: "PZO9408",
+    PZO9408: {
       name: "Dwarves of Golarion",
       date: "2009-12-01",
       isbn: "978-1-60125-204-3",
       type: "companion",
     },
-    {
-      _id: "PZO9409",
+    PZO9409: {
       name: "Andoran, Spirit of Liberty",
       date: "2010-01-01",
       isbn: "978-1-60125-205-0",
       type: "companion",
     },
-    {
-      _id: "PZO9410",
+    PZO9410: {
       name: "Adventurer's Armory",
       abbr: "AA",
       date: "2010-04-01",
@@ -2602,88 +2318,76 @@ export class Sources extends Registry {
       tieIn: "Kingmaker",
       type: "companion",
     },
-    {
-      _id: "PZO9411",
+    PZO9411: {
       name: "Gnomes of Golarion",
       date: "2010-05-01",
       isbn: "978-1-60125-223-4",
       type: "companion",
     },
-    {
-      _id: "PZO9412",
+    PZO9412: {
       name: "Sargava, the Lost Colony",
       date: "2010-06-01",
       isbn: "978-1-60125-255-5",
       type: "companion",
     },
-    {
-      _id: "PZO9413",
+    PZO9413: {
       name: "Orcs of Golarion",
       date: "2010-08-01",
       isbn: "978-1-60125-256-2",
       tieIn: "Serpent's Skull",
       type: "companion",
     },
-    {
-      _id: "PZO9414",
+    PZO9414: {
       name: "Inner Sea Primer",
       date: "2010-11-01",
       isbn: "978-1-60125-277-7",
       type: "companion",
     },
-    {
-      _id: "PZO9415",
+    PZO9415: {
       name: "Halflings of Golarion",
       date: "2011-01-01",
       isbn: "978-1-60125-278-4",
       type: "companion",
     },
-    {
-      _id: "PZO9416",
+    PZO9416: {
       name: "Faiths of Purity",
       date: "2011-04-01",
       isbn: "978-1-60125-314-9",
       tieIn: "Carrion Crown",
       type: "companion",
     },
-    {
-      _id: "PZO9417",
+    PZO9417: {
       name: "Humans of Golarion",
       date: "2011-06-01",
       isbn: "978-1-60125-315-6",
       type: "companion",
     },
-    {
-      _id: "PZO9418",
+    PZO9418: {
       name: "Faiths of Balance",
       date: "2011-07-01",
       isbn: "978-1-60125-316-3",
       type: "companion",
     },
-    {
-      _id: "PZO9419",
+    PZO9419: {
       name: "Goblins of Golarion",
       date: "2011-08-01",
       isbn: "978-1-60125-362-0",
       tieIn: "Jade Regent",
       type: "companion",
     },
-    {
-      _id: "PZO9420",
+    PZO9420: {
       name: "Faiths of Corruption",
       date: "2011-10-01",
       isbn: "978-1-60125-375-0",
       type: "companion",
     },
-    {
-      _id: "PZO9421",
+    PZO9421: {
       name: "Dragon Empires Primer",
       date: "2012-01-01",
       isbn: "978-1-60125-386-6",
       type: "companion",
     },
-    {
-      _id: "PZO9422",
+    PZO9422: {
       name: "Pirates of the Inner Sea",
       abbr: "PotIS",
       date: "2012-02-01",
@@ -2691,583 +2395,504 @@ export class Sources extends Registry {
       tieIn: "Skull & Shackles",
       type: "companion",
     },
-    {
-      _id: "PZO9423",
+    PZO9423: {
       name: "Blood of Fiends",
       date: "2012-04-01",
       isbn: "978-1-60125-423-8",
       type: "companion",
     },
-    {
-      _id: "PZO9424",
+    PZO9424: {
       name: "Blood of Angels",
       date: "2012-07-01",
       isbn: "978-1-60125-438-2",
       type: "companion",
     },
-    {
-      _id: "PZO9425",
+    PZO9425: {
       name: "Varisia, Birthplace of Legends",
       date: "2012-08-02",
       isbn: "978-1-60125-453-5",
       tieIn: "Shattered Star",
       type: "companion",
     },
-    {
-      _id: "PZO9426",
+    PZO9426: {
       name: "Knights of the Inner Sea",
       date: "2012-09-01",
       isbn: "978-1-60125-460-3",
       type: "companion",
     },
-    {
-      _id: "PZO9427",
+    PZO9427: {
       name: "Blood of the Night",
       date: "2012-12-06",
       isbn: "978-1-60125-470-2",
       type: "companion",
     },
-    {
-      _id: "PZO9428",
+    PZO9428: {
       name: "People of the North",
       date: "2013-01-22",
       isbn: "978-1-60125-475-7",
       type: "companion",
     },
-    {
-      _id: "PZO9429",
+    PZO9429: {
       name: "Animal Archive",
       date: "2013-02-13",
       isbn: "978-1-60125-488-7",
       tieIn: "Reign of Winter",
       type: "companion",
     },
-    {
-      _id: "PZO9430",
+    PZO9430: {
       name: "Dungeoneer's Handbook",
       abbr: "DHB",
       date: "2013-03-08",
       isbn: "978-1-60125-510-5",
       type: "companion",
     },
-    {
-      _id: "PZO9431",
+    PZO9431: {
       name: "Champions of Purity",
       date: "2013-04-16",
       isbn: "978-1-60125-511-2",
       type: "companion",
     },
-    {
-      _id: "PZO9432",
+    PZO9432: {
       name: "Kobolds of Golarion",
       date: "2013-06-13",
       isbn: "978-1-60125-512-9",
       type: "companion",
     },
-    {
-      _id: "PZO9433",
+    PZO9433: {
       name: "Quests & Campaigns",
       date: "2013-06-13",
       isbn: "978-1-60125-513-6",
       type: "companion",
     },
-    {
-      _id: "PZO9434",
+    PZO9434: {
       name: "Dragonslayer's Handbook",
       date: "2013-07-11",
       isbn: "978-1-60125-526-6",
       type: "companion",
     },
-    {
-      _id: "PZO9435",
+    PZO9435: {
       name: "Pathfinder Society Primer",
       date: "2013-07-11",
       isbn: "978-1-60125-534-1",
       type: "companion",
     },
-    {
-      _id: "PZO9436",
+    PZO9436: {
       name: "Faiths & Philosophies",
       date: "2013-08-19",
       isbn: "978-1-60125-543-3",
       tieIn: "Wrath of the Righteous",
       type: "companion",
     },
-    {
-      _id: "PZO9437",
+    PZO9437: {
       name: "Demon Hunter's Handbook",
       date: "2013-08-17",
       isbn: "978-1-60125-554-9",
       type: "companion",
     },
-    {
-      _id: "PZO9438",
+    PZO9438: {
       name: "Mythic Origins",
       date: "2013-09-25",
       isbn: "978-1-60125-569-3",
       type: "companion",
     },
-    {
-      _id: "PZO9439",
+    PZO9439: {
       name: "Blood of the Moon",
       date: "2013-10-21",
       isbn: "978-1-60125-578-5",
       type: "companion",
     },
-    {
-      _id: "PZO9440",
+    PZO9440: {
       name: "Magical Marketplace",
       abbr: "MM",
       date: "2013-12-11",
       isbn: "978-1-60125-600-3",
       type: "companion",
     },
-    {
-      _id: "PZO9441",
+    PZO9441: {
       name: "People of the Sands",
       date: "2014-01-09",
       isbn: "978-1-60125-601-0",
       type: "companion",
     },
-    {
-      _id: "PZO9442",
+    PZO9442: {
       name: "Bastards of Golarion",
       date: "2014-02-06",
       isbn: "978-1-60125-602-7",
       tieIn: "Mummy's Mask",
       type: "companion",
     },
-    {
-      _id: "PZO9443",
+    PZO9443: {
       name: "Champions of Balance",
       date: "2014-03-25",
       isbn: "978-1-60125-603-4",
       type: "companion",
     },
-    {
-      _id: "PZO9444",
+    PZO9444: {
       name: "Undead Slayer's Handbook",
       abbr: "USH",
       date: "2014-04-30",
       isbn: "978-1-60125-604-1",
       type: "companion",
     },
-    {
-      _id: "PZO9445",
+    PZO9445: {
       name: "Alchemy Manual",
       abbr: "AM",
       date: "2014-04-30",
       isbn: "978-1-60125-605-8",
       type: "companion",
     },
-    {
-      _id: "PZO9446",
+    PZO9446: {
       name: "The Harrow Handbook",
       date: "2014-05-28",
       isbn: "978-1-60125-650-8",
       type: "companion",
     },
-    {
-      _id: "PZO9447",
+    PZO9447: {
       name: "Blood of the Elements",
       date: "2014-06-25",
       isbn: "978-1-60125-654-6",
       type: "companion",
     },
-    {
-      _id: "PZO9448",
+    PZO9448: {
       name: "People of the River",
       date: "2014-07-25",
       isbn: "978-1-60125-666-9",
       type: "companion",
     },
-    {
-      _id: "PZO9449",
+    PZO9449: {
       name: "People of the Stars",
       date: "2014-08-14",
       isbn: "978-1-60125-674-4",
       tieIn: "Iron Gods",
       type: "companion",
     },
-    {
-      _id: "PZO9450",
+    PZO9450: {
       name: "Champions of Corruption",
       date: "2014-09-10",
       isbn: "978-1-60125-679-9",
       type: "companion",
     },
-    {
-      _id: "PZO9451",
+    PZO9451: {
       name: "Advanced Class Origins",
       date: "2014-10-22",
       isbn: "978-1-60125-689-8",
       type: "companion",
     },
-    {
-      _id: "PZO9452",
+    PZO9452: {
       name: "Ranged Tactics Toolbox",
       date: "2014-11-24",
       isbn: "978-1-60125-705-5",
       type: "companion",
     },
-    {
-      _id: "PZO9453",
+    PZO9453: {
       name: "Giant Hunter's Handbook",
       date: "2014-12-17",
       isbn: "978-1-60125-712-3",
       type: "companion",
     },
-    {
-      _id: "PZO9454",
+    PZO9454: {
       name: "Familiar Folio",
       abbr: "FF",
       date: "2015-01-28",
       isbn: "978-1-60125-731-4",
       type: "companion",
     },
-    {
-      _id: "PZO9455",
+    PZO9455: {
       name: "Melee Tactics Toolbox",
       date: "2015-03-25",
       isbn: "978-1-60125-732-1",
       tieIn: "Giant Slayer",
       type: "companion",
     },
-    {
-      _id: "PZO9456",
+    PZO9456: {
       name: "Heroes of the Wild",
       date: "2015-04-29",
       isbn: "978-1-60125-733-8",
       type: "companion",
     },
-    {
-      _id: "PZO9457",
+    PZO9457: {
       name: "Cohorts and Companions",
       date: "2015-05-27",
       isbn: "978-1-60125-734-5",
       type: "companion",
     },
-    {
-      _id: "PZO9458",
+    PZO9458: {
       name: "Monster Summoner's Handbook",
       date: "2015-06-24",
       isbn: "978-1-60125-758-1",
       type: "companion",
     },
-    {
-      _id: "PZO9459",
+    PZO9459: {
       name: "Dirty Tactics Toolbox",
       date: "2015-09-02",
       isbn: "978-1-60125-763-5",
       tieIn: "Hell's Rebels",
       type: "companion",
     },
-    {
-      _id: "PZO9460",
+    PZO9460: {
       name: "Heroes of the Streets",
       date: "2015-09-30",
       isbn: "978-1-60125-769-7",
       type: "companion",
     },
-    {
-      _id: "PZO9461",
+    PZO9461: {
       name: "Occult Origins",
       abbr: "OO",
       date: "2015-10-21",
       isbn: "978-1-60125-785-7",
       type: "companion",
     },
-    {
-      _id: "PZO9462",
+    PZO9462: {
       name: "Black Markets",
       abbr: "BM",
       date: "2015-10-21",
       isbn: "978-1-60125-789-5",
       type: "companion",
     },
-    {
-      _id: "PZO9463",
+    PZO9463: {
       name: "Weapon Master's Handbook",
       date: "2015-11-18",
       isbn: "978-1-60125-796-3",
       type: "companion",
     },
-    {
-      _id: "PZO9464",
+    PZO9464: {
       name: "Agents of Evil",
       date: "2015-12-16",
       isbn: "978-1-60125-801-4",
       type: "companion",
     },
-    {
-      _id: "PZO9465",
+    PZO9465: {
       name: "Arcane Anthology",
       abbr: "AA",
       date: "2016-01-27",
       isbn: "978-1-60125-814-4",
       type: "companion",
     },
-    {
-      _id: "PZO9466",
+    PZO9466: {
       name: "Blood of Shadows",
       date: "2016-02-24",
       isbn: "978-1-60125-820-5",
       tieIn: "Hell's Vengeance",
       type: "companion",
     },
-    {
-      _id: "PZO9467",
+    PZO9467: {
       name: "Armor Master's Handbook",
       date: "2016-04-27",
       isbn: "978-1-60125-829-8",
       type: "companion",
     },
-    {
-      _id: "PZO9468",
+    PZO9468: {
       name: "Magic Tactics Toolbox",
       date: "2016-05-25",
       isbn: "978-1-60125-838-0",
       type: "companion",
     },
-    {
-      _id: "PZO9469",
+    PZO9469: {
       name: "Spymaster's Handbook",
       date: "2016-06-29",
       isbn: "978-1-60125-844-1",
       type: "companion",
     },
-    {
-      _id: "PZO9470",
+    PZO9470: {
       name: "Legacy of Dragons",
       date: "2016-08-04",
       isbn: "978-1-60125-853-3",
       tieIn: "Strange Aeons",
       type: "companion",
     },
-    {
-      _id: "PZO9471",
+    PZO9471: {
       name: "Haunted Heroes Handbook",
       date: "2016-08-31",
       isbn: "978-1-60125-884-7",
       type: "companion",
     },
-    {
-      _id: "PZO9472",
+    PZO9472: {
       name: "Divine Anthology",
       date: "2016-09-28",
       isbn: "978-1-60125-894-6",
       type: "companion",
     },
-    {
-      _id: "PZO9473",
+    PZO9473: {
       name: "Blood of the Beast",
       date: "2016-11-16",
       isbn: "978-1-60125-901-1",
       type: "companion",
     },
-    {
-      _id: "PZO9474",
+    PZO9474: {
       name: "Paths of the Righteous",
       date: "2016-12-14",
       isbn: "978-1-60125-910-3",
       type: "companion",
     },
-    {
-      _id: "PZO9475",
+    PZO9475: {
       name: "Healer's Handbook",
       abbr: "HH",
       date: "2017-01-25",
       isbn: "978-1-60125-914-1",
       type: "companion",
     },
-    {
-      _id: "PZO9476",
+    PZO9476: {
       name: "Heroes of the High Court",
       date: "2017-02-22",
       isbn: "978-1-60125-920-2",
       type: "companion",
     },
-    {
-      _id: "PZO9477",
+    PZO9477: {
       name: "Psychic Anthology",
       date: "2017-02-22",
       isbn: "978-1-60125-928-8",
       type: "companion",
     },
-    {
-      _id: "PZO9478",
+    PZO9478: {
       name: "Monster Hunter's Handbook",
       date: "2017-03-29",
       isbn: "978-1-60125-933-2",
       tieIn: "Ironfang Invasion",
       type: "companion",
     },
-    {
-      _id: "PZO9479",
+    PZO9479: {
       name: "Heroes of the Darklands",
       date: "2017-04-26",
       isbn: "978-1-60125-936-3",
       type: "companion",
     },
-    {
-      _id: "PZO9480",
+    PZO9480: {
       name: "Legacy of the First World",
       date: "2017-05-31",
       isbn: "978-1-60125-941-7",
       type: "companion",
     },
-    {
-      _id: "PZO9481",
+    PZO9481: {
       name: "Adventurer's Armory 2",
       abbr: "AA2",
       date: "2017-06-28",
       isbn: "978-1-60125-945-5",
       type: "companion",
     },
-    {
-      _id: "PZO9482",
+    PZO9482: {
       name: "Blood of the Sea",
       date: "2017-07-26",
       isbn: "978-1-60125-955-4",
       type: "companion",
     },
-    {
-      _id: "PZO9483",
+    PZO9483: {
       name: "Elemental Master's Handbook",
       date: "2017-08-17",
       isbn: "978-1-60125-965-3",
       tieIn: "Ruins of Azlant",
       type: "companion",
     },
-    {
-      _id: "PZO9484",
+    PZO9484: {
       name: "Antihero's Handbook",
       date: "2017-09-20",
       isbn: "978-1-60125-973-8",
       type: "companion",
     },
-    {
-      _id: "PZO9485",
+    PZO9485: {
       name: "Blood of the Coven",
       date: "2017-10-18",
       isbn: "978-1-60125-982-0",
       type: "companion",
     },
-    {
-      _id: "PZO9486",
+    PZO9486: {
       name: "People of the Wastes",
       date: "2017-11-15",
       isbn: "978-1-60125-990-5",
       type: "companion",
     },
-    {
-      _id: "PZO9487",
+    PZO9487: {
       name: "Potions & Poisons",
       abbr: "P&P",
       date: "2017-12-13",
       isbn: "978-1-64078-000-2",
       type: "companion",
     },
-    {
-      _id: "PZO9488",
+    PZO9488: {
       name: "Disciple's Doctrine",
       date: "2018-01-31",
       isbn: "978-1-64078-011-8",
       type: "companion",
     },
-    {
-      _id: "PZO9489",
+    PZO9489: {
       name: "Merchant's Manifest",
       date: "2018-03-28",
       isbn: "978-1-64078-026-2",
       tieIn: "War for the Crown",
       type: "companion",
     },
-    {
-      _id: "PZO9490",
+    PZO9490: {
       name: "Blood of the Ancients",
       date: "2018-05-30",
       isbn: "978-1-64078-038-5",
       type: "companion",
     },
-    {
-      _id: "PZO9491",
+    PZO9491: {
       name: "Heroes from the Fringe",
       date: "2018-08-29",
       isbn: "978-1-64078-053-8",
       tieIn: "Return of the Runelords",
       type: "companion",
     },
-    {
-      _id: "PZO9492",
+    PZO9492: {
       name: "Plane-Hopper's Handbook",
       date: "2018-09-19",
       isbn: "978-1-64078-071-2",
       type: "companion",
     },
-    {
-      _id: "PZO9493",
+    PZO9493: {
       name: "Martial Arts Handbook",
       date: "2018-11-14",
       isbn: "978-1-64078-092-7",
       type: "companion",
     },
-    {
-      _id: "PZO9494",
+    PZO9494: {
       name: "Wilderness Origins",
       date: "2019-01-30",
       isbn: "978-1-64078-107-8",
       type: "companion",
     },
-    {
-      _id: "PZO9495",
+    PZO9495: {
       name: "Heroes of Golarion",
       date: "2019-03-27",
       isbn: "978-1-64078-120-7",
       tieIn: "Tyrant's Grasp",
       type: "companion",
     },
-    {
-      _id: "PZO9496",
+    PZO9496: {
       name: "Chronicle of Legends",
       date: "2019-05-29",
       isbn: "978-1-64078-136-8",
       type: "companion",
     },
-    {
-      _id: "PZO1106",
+    PZO1106: {
       name: "Pathfinder Chronicles: Guide to Korvosa",
       date: "2008-03-01",
       pages: 64,
       isbn: "978-1-60125-078-0",
       type: "setting",
     },
-    {
-      _id: "PZO1105",
+    PZO1105: {
       name: "Pathfinder Chronicles: Gazetteer",
       date: "2008-04-01",
       pages: 64,
       isbn: "978-1-60125-077-3",
       type: "setting",
     },
-    {
-      _id: "PZO1107",
+    PZO1107: {
       name: "Pathfinder Chronicles: Classic Monsters Revisited",
       date: "2008-04-01",
       pages: 64,
       isbn: "978-1-60125-079-7",
       type: "setting",
     },
-    {
-      _id: "PZO1108",
+    PZO1108: {
       name: "Pathfinder Chronicles: Guide to Darkmoon Vale",
       date: "2008-07-01",
       pages: 64,
       isbn: "978-1-60125-100-8",
       type: "setting",
     },
-    {
-      _id: "PZO1111",
+    PZO1111: {
       name: "Pathfinder Chronicles: Campaign Setting",
       date: "2008-08-01",
       pages: 256,
@@ -3275,56 +2900,49 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy84eo",
       type: "setting",
     },
-    {
-      _id: "PZO9202",
+    PZO9202: {
       name: "Pathfinder Chronicles: Gods and Magic",
       date: "2008-10-01",
       pages: 32,
       isbn: "978-1-60125-139-8",
       type: "setting",
     },
-    {
-      _id: "PZO9204",
+    PZO9204: {
       name: "Pathfinder Chronicles: Into the Darklands",
       date: "2008-11-01",
       pages: 64,
       isbn: "978-1-60125-140-4",
       type: "setting",
     },
-    {
-      _id: "PZO9205",
+    PZO9205: {
       name: "Pathfinder Chronicles: Guide to Absalom",
       date: "2008-12-01",
       pages: 64,
       isbn: "978-1-60125-141-1",
       type: "setting",
     },
-    {
-      _id: "PZO9207",
+    PZO9207: {
       name: "Pathfinder Chronicles: Dragons Revisited",
       date: "2009-03-01",
       pages: 64,
       isbn: "978-1-60125-165-7",
       type: "setting",
     },
-    {
-      _id: "PZO9208",
+    PZO9208: {
       name: "Pathfinder Chronicles: Dark Markets: A Guide to Katapesh",
       date: "2009-04-01",
       pages: 64,
       isbn: "978-1-60125-166-4",
       type: "setting",
     },
-    {
-      _id: "PZO9209",
+    PZO9209: {
       name: "Pathfinder Chronicles: The Great Beyond",
       date: "2009-05-01",
       pages: 64,
       isbn: "978-1-60125-167-1",
       type: "setting",
     },
-    {
-      _id: "PZO9210",
+    PZO9210: {
       name: "Pathfinder Chronicles: Dungeon Denizens Revisited",
       abbr: "DDR",
       date: "2009-05-01",
@@ -3333,8 +2951,7 @@ export class Sources extends Registry {
       type: "setting",
       legacy: true,
     },
-    {
-      _id: "PZO9211",
+    PZO9211: {
       name: "Pathfinder Chronicles: Seekers of Secrets",
       abbr: "SoS",
       date: "2009-10-01",
@@ -3342,48 +2959,42 @@ export class Sources extends Registry {
       isbn: "978-1-60125-178-7",
       type: "setting",
     },
-    {
-      _id: "PZO9213",
+    PZO9213: {
       name: "Pathfinder Chronicles: Princes of Darkness",
       date: "2009-10-01",
       pages: 64,
       isbn: "978-1-60125-189-3",
       type: "setting",
     },
-    {
-      _id: "PZO9214",
+    PZO9214: {
       name: "Pathfinder Chronicles: Cities of Golarion",
       date: "2009-11-01",
       pages: 64,
       isbn: "978-1-60125-178-7",
       type: "setting",
     },
-    {
-      _id: "PZO9216",
+    PZO9216: {
       name: "Pathfinder Chronicles: Classic Horrors Revisited",
       date: "2010-01-01",
       pages: 64,
       isbn: "978-1-60125-202-9",
       type: "setting",
     },
-    {
-      _id: "PZO9217E",
+    PZO9217E: {
       name: "Pathfinder Chronicles: Guide to the River Kingdoms",
       date: "2010-02-01",
       pages: 64,
       isbn: "978-1-60125-203-6",
       type: "setting",
     },
-    {
-      _id: "PZO9219",
+    PZO9219: {
       name: "Pathfinder Chronicles: NPC Guide",
       date: "2010-03-01",
       pages: 64,
       isbn: "978-1-60125-219-7",
       type: "setting",
     },
-    {
-      _id: "PZO9220",
+    PZO9220: {
       name: "Pathfinder Chronicles: Classic Treasures Revisited",
       date: "2010-04-01",
       pages: 64,
@@ -3391,8 +3002,7 @@ export class Sources extends Registry {
       type: "setting",
       url: "https://paizo.com/products/btpy8dmn",
     },
-    {
-      _id: "PZO9221",
+    PZO9221: {
       name: "Pathfinder Chronicles: Faction Guide",
       abbr: "FG", //  PCh:FG
       date: "2010-05-01",
@@ -3400,48 +3010,42 @@ export class Sources extends Registry {
       isbn: "978-1-60125-221-0",
       type: "setting",
     },
-    {
-      _id: "PZO9222",
+    PZO9222: {
       name: "Pathfinder Chronicles: Heart of the Jungle",
       date: "2010-06-01",
       pages: 64,
       isbn: "978-1-60125-247-0",
       type: "setting",
     },
-    {
-      _id: "PZO9223",
+    PZO9223: {
       name: "Pathfinder Chronicles: City of Strangers",
       date: "2010-07-01",
       pages: 64,
       isbn: "978-1-60125-248-7",
       type: "setting",
     },
-    {
-      _id: "PZO9227",
+    PZO9227: {
       name: "Misfit Monsters Redeemed",
       date: "2010-11-01",
       pages: 64,
       isbn: "978-1-60125-270-8",
       type: "setting",
     },
-    {
-      _id: "PZO9225",
+    PZO9225: {
       name: "Lords of Chaos",
       date: "2010-12-01",
       pages: 64,
       isbn: "978-1-60125-250-0",
       type: "setting",
     },
-    {
-      _id: "PZO9229",
+    PZO9229: {
       name: "Lost Cities of Golarion",
       date: "2011-01-01",
       pages: 64,
       isbn: "978-1-60125-272-2",
       type: "setting",
     },
-    {
-      _id: "PZO9226",
+    PZO9226: {
       name: "The Inner Sea World Guide",
       abbr: "ISWG",
       date: "2011-03-01",
@@ -3450,40 +3054,35 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy8ief",
       type: "setting",
     },
-    {
-      _id: "PZO9231",
+    PZO9231: {
       name: "Rule of Fear",
       date: "2011-04-01",
       pages: 64,
       isbn: "978-1-60125-301-9",
       type: "setting",
     },
-    {
-      _id: "PZO9232",
+    PZO9232: {
       name: "Rival Guide",
       date: "2011-05-01",
       pages: 64,
       isbn: "978-1-60125-302-6",
       type: "setting",
     },
-    {
-      _id: "PZO9233",
+    PZO9233: {
       name: "Undead Revisited",
       date: "2011-06-01",
       pages: 64,
       isbn: "978-1-60125-303-3",
       type: "setting",
     },
-    {
-      _id: "PZO9234",
+    PZO9234: {
       name: "Dungeons of Golarion",
       date: "2011-07-01",
       pages: 64,
       isbn: "978-1-60125-304-0",
       type: "setting",
     },
-    {
-      _id: "PZO9235",
+    PZO9235: {
       name: "Pathfinder Society Field Guide",
       abbr: "PSFG",
       date: "2011-07-01",
@@ -3491,104 +3090,91 @@ export class Sources extends Registry {
       isbn: "978-1-60125-305-7",
       type: "setting",
     },
-    {
-      _id: "PZO9237",
+    PZO9237: {
       name: "Inner Sea Magic",
       date: "2011-07-01",
       pages: 64,
       isbn: "978-1-60125-360-6",
       type: "setting",
     },
-    {
-      _id: "PZO9238",
+    PZO9238: {
       name: "Lands of the Linnorm Kings",
       date: "2011-10-01",
       pages: 64,
       isbn: "978-1-60125-365-1",
       type: "setting",
     },
-    {
-      _id: "PZO9239",
+    PZO9239: {
       name: "Horsemen of the Apocalypse",
       date: "2011-11-01",
       pages: 64,
       isbn: "978-1-60125-373-6",
       type: "setting",
     },
-    {
-      _id: "PZO9240",
+    PZO9240: {
       name: "Dragon Empires Gazetteer",
       date: "2011-12-01",
       pages: 64,
       isbn: "978-1-60125-379-8",
       type: "setting",
     },
-    {
-      _id: "PZO9241",
+    PZO9241: {
       name: "Mythical Monsters Revisited",
       date: "2012-01-01",
       pages: 64,
       isbn: "978-1-60125-384-2",
       type: "setting",
     },
-    {
-      _id: "PZO9243",
+    PZO9243: {
       name: "Distant Worlds",
       date: "2012-02-01",
       pages: 64,
       isbn: "978-1-60125-403-0",
       type: "setting",
     },
-    {
-      _id: "PZO9244",
+    PZO9244: {
       name: "Isles of the Shackles",
       date: "2012-04-01",
       pages: 64,
       isbn: "978-1-60125-408-5",
       type: "setting",
     },
-    {
-      _id: "PZO9245",
+    PZO9245: {
       name: "Giants Revisited",
       date: "2012-05-01",
       pages: 64,
       isbn: "978-1-60125-412-2",
       type: "setting",
     },
-    {
-      _id: "PZO9246",
+    PZO9246: {
       name: "Lost Kingdoms",
       date: "2012-06-01",
       pages: 64,
       isbn: "978-1-60125-415-3",
       type: "setting",
     },
-    {
-      _id: "PZO9248",
+    PZO9248: {
       name: "Magnimar, City of Monuments",
       date: "2012-07-01",
       pages: 64,
       isbn: "978-1-60125-446-7",
       type: "setting",
     },
-    {
-      _id: "PZO9249",
+    PZO9249: {
       name: "Paths of Prestige",
       date: "2012-08-01",
       pages: 64,
       isbn: "978-1-60125-451-1",
       type: "setting",
     },
-    {
-      _id: "PZO9250",
+    PZO9250: {
       name: "Artifacts & Legends",
       date: "2012-09-01",
       pages: 64,
       isbn: "978-1-60125-458-0",
       type: "setting",
     },
-    {
-      _id: "PZO9251",
+    PZO9251: {
       name: "Inner Sea Bestiary",
       abbr: "ISB",
       date: "2012-11-01",
@@ -3596,104 +3182,91 @@ export class Sources extends Registry {
       isbn: "978-1-60125-468-9",
       type: "setting",
     },
-    {
-      _id: "PZO9252",
+    PZO9252: {
       name: "Mystery Monsters Revisited",
       date: "2012-12-01",
       pages: 64,
       isbn: "978-1-60125-473-3",
       type: "setting",
     },
-    {
-      _id: "PZO9253",
+    PZO9253: {
       name: "Irrisen, Land of Eternal Winter",
       date: "2013-01-01",
       pages: 64,
       isbn: "978-1-60125-486-3",
       type: "setting",
     },
-    {
-      _id: "PZO9255",
+    PZO9255: {
       name: "Chronicle of the Righteous",
       date: "2013-05-01",
       pages: 64,
       isbn: "978-1-60125-506-8",
       type: "setting",
     },
-    {
-      _id: "PZO9256",
+    PZO9256: {
       name: "Fey Revisited",
       date: "2013-05-01",
       pages: 64,
       isbn: "978-1-60125-507-5",
       type: "setting",
     },
-    {
-      _id: "PZO9257",
+    PZO9257: {
       name: "Castles of the Inner Sea",
       date: "2013-06-01",
       pages: 64,
       isbn: "978-1-60125-508-2",
       type: "setting",
     },
-    {
-      _id: "PZO9258",
+    PZO9258: {
       name: "Dragons Unleashed",
       date: "2013-06-01",
       pages: 64,
       isbn: "978-1-60125-525-9",
       type: "setting",
     },
-    {
-      _id: "PZO9259",
+    PZO9259: {
       name: "The Worldwound",
       date: "2013-07-01",
       pages: 64,
       isbn: "978-1-60125-532-7",
       type: "setting",
     },
-    {
-      _id: "PZO9261",
+    PZO9261: {
       name: "Demons Revisited",
       date: "2013-08-01",
       pages: 64,
       isbn: "978-1-60125-552-5",
       type: "setting",
     },
-    {
-      _id: "PZO9262",
+    PZO9262: {
       name: "Mythic Realms",
       date: "2013-09-01",
       pages: 64,
       isbn: "978-1-60125-567-9",
       type: "setting",
     },
-    {
-      _id: "PZO9263",
+    PZO9263: {
       name: "Towns of the Inner Sea",
       date: "2013-10-01",
       pages: 64,
       isbn: "978-1-60125-576-1",
       type: "setting",
     },
-    {
-      _id: "PZO9264",
+    PZO9264: {
       name: "Inner Sea NPC Codex",
       date: "2013-12-01",
       pages: 64,
       isbn: "978-1-60125-594-5",
       type: "setting",
     },
-    {
-      _id: "PZO9265",
+    PZO9265: {
       name: "Osirion, Legacy of Pharaohs",
       date: "2014-01-01",
       pages: 64,
       isbn: "978-1-60125-595-2",
       type: "setting",
     },
-    {
-      _id: "PZO9267",
+    PZO9267: {
       name: "Inner Sea Gods",
       abbr: "ISG",
       date: "2014-04-01",
@@ -3702,8 +3275,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy94wj",
       type: "setting",
     },
-    {
-      _id: "PZO9268",
+    PZO9268: {
       name: "Inner Sea Combat",
       abbr: "ISC",
       date: "2014-05-01",
@@ -3711,16 +3283,14 @@ export class Sources extends Registry {
       isbn: "978-1-60125-598-3",
       type: "setting",
     },
-    {
-      _id: "PZO9269",
+    PZO9269: {
       name: "Occult Mysteries",
       date: "2014-05-01",
       pages: 64,
       isbn: "978-1-60125-649-2",
       type: "setting",
     },
-    {
-      _id: "PZO9270",
+    PZO9270: {
       name: "Numeria, Land of Fallen Stars",
       abbr: "NLFS",
       date: "2014-06-01",
@@ -3728,8 +3298,7 @@ export class Sources extends Registry {
       isbn: "978-1-60125-653-9",
       type: "setting",
     },
-    {
-      _id: "PZO9272",
+    PZO9272: {
       name: "Technology Guide",
       abbr: "TG",
       date: "2014-08-01",
@@ -3737,80 +3306,70 @@ export class Sources extends Registry {
       isbn: "978-1-60125-672-0",
       type: "setting",
     },
-    {
-      _id: "PZO9273",
+    PZO9273: {
       name: "Undead Unleashed",
       date: "2014-09-01",
       pages: 64,
       isbn: "978-1-60125-677-5",
       type: "setting",
     },
-    {
-      _id: "PZO9274",
+    PZO9274: {
       name: "Ships of the Inner Sea",
       date: "2014-10-01",
       pages: 64,
       isbn: "978-1-60125-702-4",
       type: "setting",
     },
-    {
-      _id: "PZO9275",
+    PZO9275: {
       name: "Lost Treasures",
       date: "2014-12-01",
       pages: 64,
       isbn: "978-1-60125-703-1",
       type: "setting",
     },
-    {
-      _id: "PZO9276",
+    PZO9276: {
       name: "Belkzen, Hold of the Orc Hordes",
       date: "2015-02-01",
       pages: 64,
       isbn: "978-1-60125-710-9",
       type: "setting",
     },
-    {
-      _id: "PZO9278",
+    PZO9278: {
       name: "Tombs of Golarion",
       date: "2015-03-01",
       pages: 64,
       isbn: "978-1-60125-720-8",
       type: "setting",
     },
-    {
-      _id: "PZO9279",
+    PZO9279: {
       name: "Andoran, Birthplace of Freedom",
       date: "2015-05-01",
       pages: 64,
       isbn: "978-1-60125-721-5",
       type: "setting",
     },
-    {
-      _id: "PZO9283",
+    PZO9283: {
       name: "Inner Sea Monster Codex",
       date: "2015-06-01",
       pages: 64,
       isbn: "978-1-60125-752-9",
       type: "setting",
     },
-    {
-      _id: "PZO9281",
+    PZO9281: {
       name: "Hell Unleashed",
       date: "2015-07-01",
       pages: 64,
       isbn: "978-1-60125-757-4",
       type: "setting",
     },
-    {
-      _id: "PZO9284",
+    PZO9284: {
       name: "Occult Bestiary",
       date: "2015-09-01",
       pages: 64,
       isbn: "978-1-60125-767-3",
       type: "setting",
     },
-    {
-      _id: "PZO9280",
+    PZO9280: {
       name: "Inner Sea Races",
       abbr: "ISR",
       date: "2015-09-01",
@@ -3819,200 +3378,175 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9g9v",
       type: "setting",
     },
-    {
-      _id: "PZO9285",
+    PZO9285: {
       name: "Distant Shores",
       date: "2015-10-01",
       pages: 64,
       isbn: "978-1-60125-787-1",
       type: "setting",
     },
-    {
-      _id: "PZO9286",
+    PZO9286: {
       name: "Occult Realms",
       date: "2015-11-01",
       pages: 64,
       isbn: "978-1-60125-794-9",
       type: "setting",
     },
-    {
-      _id: "PZO9287",
+    PZO9287: {
       name: "Cheliax, The Infernal Empire",
       date: "2015-12-01",
       pages: 64,
       isbn: "978-1-60125-799-4",
       type: "setting",
     },
-    {
-      _id: "PZO9289",
+    PZO9289: {
       name: "Darklands Revisited",
       date: "2016-02-01",
       pages: 64,
       isbn: "978-1-60125-819-9",
       type: "setting",
     },
-    {
-      _id: "PZO9290",
+    PZO9290: {
       name: "Inner Sea Faiths",
       date: "2016-03-01",
       pages: 96,
       isbn: "978-1-60125-825-0",
       type: "setting",
     },
-    {
-      _id: "PZO9291",
+    PZO9291: {
       name: "Heaven Unleashed",
       date: "2016-04-01",
       pages: 64,
       isbn: "978-1-60125-828-1",
       type: "setting",
     },
-    {
-      _id: "PZO9292",
+    PZO9292: {
       name: "Inner Sea Intrigue",
       date: "2016-05-01",
       pages: 64,
       isbn: "978-1-60125-837-3",
       type: "setting",
     },
-    {
-      _id: "PZO9293",
+    PZO9293: {
       name: "Path of the Hellknight",
       date: "2016-06-01",
       pages: 64,
       isbn: "978-1-60125-843-4",
       type: "setting",
     },
-    {
-      _id: "PZO9295",
+    PZO9295: {
       name: "Planes of Power",
       date: "2016-09-01",
       pages: 64,
       isbn: "978-1-60125-883-0",
       type: "setting",
     },
-    {
-      _id: "PZO9296",
+    PZO9296: {
       name: "Inner Sea Temples",
       date: "2016-10-01",
       pages: 64,
       isbn: "978-1-60125-893-9",
       type: "setting",
     },
-    {
-      _id: "PZO9297",
+    PZO9297: {
       name: "Horror Realms",
       date: "2016-11-01",
       pages: 64,
       isbn: "978-1-60125-900-4",
       type: "setting",
     },
-    {
-      _id: "PZO9298",
+    PZO9298: {
       name: "The First World, Realm of the Fey",
       date: "2016-12-01",
       pages: 64,
       isbn: "978-1-60125-909-7",
       type: "setting",
     },
-    {
-      _id: "PZO9299",
+    PZO9299: {
       name: "Qadira, Jewel of the East",
       date: "2017-01-01",
       pages: 64,
       isbn: "978-1-60125-912-7",
       type: "setting",
     },
-    {
-      _id: "PZO92101",
+    PZO92101: {
       name: "Lands of Conflict",
       date: "2017-02-01",
       pages: 64,
       isbn: "978-1-60125-927-1",
       type: "setting",
     },
-    {
-      _id: "PZO92102",
+    PZO92102: {
       name: "Aquatic Adventures",
       date: "2017-06-01",
       pages: 64,
       isbn: "978-1-60125-944-8",
       type: "setting",
     },
-    {
-      _id: "PZO92105",
+    PZO92105: {
       name: "Taldor, the First Empire",
       date: "2017-12-01",
       pages: 64,
       isbn: "978-1-60125-999-8",
       type: "setting",
     },
-    {
-      _id: "PZO92107",
+    PZO92107: {
       name: "Inner Sea Taverns",
       date: "2018-02-01",
       pages: 64,
       isbn: "978-1-64078-016-3",
       type: "setting",
     },
-    {
-      _id: "PZO92108",
+    PZO92108: {
       name: "Nidal, Land of Shadows",
       date: "2018-04-01",
       pages: 64,
       isbn: "978-1-64078-033-0",
       type: "setting",
     },
-    {
-      _id: "PZO92109",
+    PZO92109: {
       name: "Distant Realms",
       date: "2018-06-01",
       pages: 64,
       isbn: "978-1-64078-046-0",
       type: "setting",
     },
-    {
-      _id: "PZO92111",
+    PZO92111: {
       name: "Sandpoint, Light of the Lost Coast",
       date: "2018-10-01",
       pages: 64,
       isbn: "978-1-64078-080-4",
       type: "setting",
     },
-    {
-      _id: "PZO92104",
+    PZO92104: {
       name: "Construct Handbook",
       date: "2018-11-01",
       pages: 64,
       isbn: "978-1-60125-989-9",
       type: "setting",
     },
-    {
-      _id: "PZO92112",
+    PZO92112: {
       name: "Faiths of Golarion",
       date: "2018-12-01",
       pages: 64,
       isbn: "978-1-64078-099-6",
       type: "setting",
     },
-    {
-      _id: "PZO92114",
+    PZO92114: {
       name: "Concordance of Rivals",
       date: "2019-04-01",
       pages: 64,
       isbn: "978-1-64078-127-6",
       type: "setting",
     },
-    {
-      _id: "PZO92116",
+    PZO92116: {
       name: "Druma, Profit and Prophecy",
       date: "2019-08-01",
       pages: 64,
       isbn: "978-1-64078-141-2",
       type: "setting",
     },
-    {
-      _id: "DYN0031-E",
+    "DYN0031-E": {
       name: "Worldscape #1",
       date: "2016-10-16",
       pages: 32,
@@ -4020,8 +3554,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9oco",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0032-E",
+    "DYN0032-E": {
       name: "Worldscape #2",
       date: "2016-11-16",
       pages: 32,
@@ -4029,8 +3562,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9oza",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0033-E",
+    "DYN0033-E": {
       name: "Worldscape #3",
       date: "2016-12-21",
       pages: 32,
@@ -4038,8 +3570,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9qcq",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0034-E",
+    "DYN0034-E": {
       name: "Worldscape #4",
       date: "2017-01-25",
       pages: 32,
@@ -4047,8 +3578,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9qcu",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0035-E",
+    "DYN0035-E": {
       name: "Worldscape #5",
       date: "2017-02-22",
       pages: 32,
@@ -4056,8 +3586,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9qcy",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0036-E",
+    "DYN0036-E": {
       name: "Worldscape #6",
       date: "2017-04-05",
       pages: 32,
@@ -4065,8 +3594,7 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btpy9sgk",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0046-HC",
+    "DYN0046-HC": {
       name: "Spiral of Bones",
       date: "2019-02-09",
       pages: 136,
@@ -4075,16 +3603,14 @@ export class Sources extends Registry {
       url: "https://paizo.com/products/btq01x8j",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "DYN0010-A",
+    "DYN0010-A": {
       name: "Pathfinder Comics #10",
       date: "2013-10-23",
       pages: 32,
       type: "comic",
       publisher: "Dynamite Entertainment",
     },
-    {
-      _id: "ZOGWK0001",
+    ZOGWK0001: {
       name: "Thornkeep",
       date: "2013-01",
       isbn: "978-1-60125-519-8",
@@ -4093,17 +3619,17 @@ export class Sources extends Registry {
       type: "module",
       url: "https://paizo.com/products/btpy8tb0",
     },
-    {
-      _id: "PZO9000-S",
+    "PZO9000-S": {
       name: "Rise of the Runelords Player's Guide",
       date: "2007-08",
       isbn: "978-1-60125-059-9",
       pages: 16,
       publisher: "Paizo",
+      legacy: true,
       type: "pg",
       url: "https://paizo.com/products/btpy8bd9",
     },
-  ]);
+  });
 }
 
 /**

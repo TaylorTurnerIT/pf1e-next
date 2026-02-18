@@ -37,15 +37,21 @@ export class Concentration extends Registry {
   /** @inheritDoc */
   static model = ConcentrationAction;
 
-  static _defaultData = /** @type {pf1.registry.actions.ConcentrationAction[]} */ ([
-    { _id: "damage", baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]" },
-    { _id: "spell" },
-    { _id: "grappled" },
-    { _id: "motion" },
-    { _id: "weather" },
-    { _id: "defensive", baseDC: "15[Base] + @sl[Spell Level] * 2" },
-    { _id: "entangled", baseDC: "15[Base] + @sl[Spell Level]" },
-  ]);
+  static _defaultData = /** @type {const} */ ({
+    damage: {
+      baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]",
+    },
+    spell: {},
+    grappled: {},
+    motion: {},
+    weather: {},
+    defensive: {
+      baseDC: "15[Base] + @sl[Spell Level] * 2",
+    },
+    entangled: {
+      baseDC: "15[Base] + @sl[Spell Level]",
+    },
+  });
 }
 
 /**

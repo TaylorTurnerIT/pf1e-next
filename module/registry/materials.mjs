@@ -211,21 +211,18 @@ export class Materials extends Registry {
   static model = Material;
 
   /** @inheritdoc */
-  static _defaultData = /** @type {const} */ ([
-    {
-      _id: "cloth",
+  static _defaultData = /** @type {const} */ ({
+    cloth: {
       hardness: 0,
       healthPerInch: 2,
       healthMultiplier: 0.07,
     },
-    {
-      _id: "leather",
+    leather: {
       hardness: 2,
       healthPerInch: 5,
       healthMultiplier: 0.17,
     },
-    {
-      _id: "adamantine",
+    adamantine: {
       baseMaterial: ["steel"],
       hardness: 20,
       healthPerInch: 40,
@@ -250,8 +247,7 @@ export class Materials extends Registry {
         heavyArmor: 15_000,
       },
     },
-    {
-      _id: "alchemicalSilver",
+    alchemicalSilver: {
       shortName: "PF1.Materials.Types.silver",
       baseMaterial: ["steel"],
       hardness: 8,
@@ -278,8 +274,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 180,
       },
     },
-    {
-      _id: "angelSkin",
+    angelSkin: {
       baseMaterial: ["leather"],
       hardness: 5,
       healthPerInch: 5,
@@ -301,8 +296,7 @@ export class Materials extends Registry {
         mediumArmor: 2_000,
       },
     },
-    {
-      _id: "aszite",
+    aszite: {
       addon: true,
       allowed: {
         lightBlade: false,
@@ -323,8 +317,7 @@ export class Materials extends Registry {
         multiplier: 1.1,
       },
     },
-    {
-      _id: "blackwood",
+    blackwood: {
       baseMaterial: ["wood"],
       hardness: 7,
       healthPerInch: 10,
@@ -339,8 +332,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "blightQuartz",
+    blightQuartz: {
       addon: true,
       allowed: {
         buckler: false,
@@ -360,8 +352,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 2_500,
       },
     },
-    {
-      _id: "bloodCrystal",
+    bloodCrystal: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 10,
@@ -384,8 +375,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 1_500,
       },
     },
-    {
-      _id: "caphorite",
+    caphorite: {
       baseMaterial: ["steel"],
       // No official hardness stat
       // No official hp per inch stat
@@ -407,8 +397,7 @@ export class Materials extends Registry {
         ammunition: 10,
       },
     },
-    {
-      _id: "coldIron",
+    coldIron: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -420,8 +409,7 @@ export class Materials extends Registry {
         },
       },
     },
-    {
-      _id: "cryptstone",
+    cryptstone: {
       baseMaterial: ["stone", "steel", "wood"],
       hardness: 10,
       healthPerInch: 30,
@@ -444,8 +432,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 500,
       },
     },
-    {
-      _id: "darkleafCloth",
+    darkleafCloth: {
       baseMaterial: ["leather", "cloth"],
       hardness: 10,
       healthPerInch: 20,
@@ -475,8 +462,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "darkwood",
+    darkwood: {
       baseMaterial: ["wood"],
       hardness: 5,
       healthPerInch: 10,
@@ -491,8 +477,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "dragonhide",
+    dragonhide: {
       baseMaterial: ["leather"],
       hardness: 10,
       healthPerInch: 10, // Typically ½ and 1 inch thick
@@ -509,8 +494,7 @@ export class Materials extends Registry {
         multiplier: 2,
       },
     },
-    {
-      _id: "druchite",
+    druchite: {
       addon: true,
       allowed: {
         buckler: false,
@@ -531,8 +515,7 @@ export class Materials extends Registry {
         heavyArmor: 2_000,
       },
     },
-    {
-      _id: "eelHide",
+    eelHide: {
       baseMaterial: ["leather"],
       hardness: 2,
       healthPerInch: 5,
@@ -557,8 +540,7 @@ export class Materials extends Registry {
         mediumArmor: 1_800,
       },
     },
-    {
-      _id: "elysianBronze",
+    elysianBronze: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -580,8 +562,7 @@ export class Materials extends Registry {
         heavyArmor: 3_000,
       },
     },
-    {
-      _id: "fireForgedSteel",
+    fireForgedSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -604,8 +585,7 @@ export class Materials extends Registry {
         heavyArmor: 3_000,
       },
     },
-    {
-      _id: "frostForgedSteel",
+    frostForgedSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -628,8 +608,7 @@ export class Materials extends Registry {
         heavyArmor: 3_000,
       },
     },
-    {
-      _id: "glaucite",
+    glaucite: {
       baseMaterial: ["steel"],
       hardness: 15,
       healthPerInch: 30,
@@ -643,8 +622,7 @@ export class Materials extends Registry {
         multiplier: 1.5,
       },
     },
-    {
-      _id: "greenwood",
+    greenwood: {
       baseMaterial: ["wood"],
       hardness: 5,
       healthPerInch: 10,
@@ -663,8 +641,7 @@ export class Materials extends Registry {
         heavyArmor: 150,
       },
     },
-    {
-      _id: "griffonMane",
+    griffonMane: {
       baseMaterial: ["cloth"],
       hardness: 1,
       healthPerInch: 4,
@@ -686,8 +663,7 @@ export class Materials extends Registry {
         lightArmor: 200,
       },
     },
-    {
-      _id: "heatstonePlating",
+    heatstonePlating: {
       addon: true,
       allowed: {
         lightBlade: false,
@@ -708,8 +684,7 @@ export class Materials extends Registry {
         bonusPerPound: 0.2,
       },
     },
-    {
-      _id: "horacalcum",
+    horacalcum: {
       baseMaterial: ["steel"],
       hardness: 15,
       healthPerInch: 30,
@@ -733,8 +708,7 @@ export class Materials extends Registry {
         heavyArmor: 60_000,
       },
     },
-    {
-      _id: "inubrix",
+    inubrix: {
       baseMaterial: ["steel"],
       hardness: 5,
       healthPerInch: 10,
@@ -758,9 +732,7 @@ export class Materials extends Registry {
       },
     },
     /* This is added for completenss' sake, but it's not an applicable material outside of constructs.
-    {
-      _id: "irespanBasalt",
-      baseMaterial: ["stone"],
+    "irespanBasalt": {      baseMaterial: ["stone"],
       allowed: {
         lightBlade: false,
         oneHandBlade: false,
@@ -780,8 +752,7 @@ export class Materials extends Registry {
       },
     },
     */
-    {
-      _id: "lazurite",
+    lazurite: {
       addon: true,
       allowed: {
         lightBlade: false,
@@ -799,8 +770,7 @@ export class Materials extends Registry {
         heavyArmor: 3_500,
       },
     },
-    {
-      _id: "liquidGlass",
+    liquidGlass: {
       baseMaterial: ["glass", "steel", "wood", "stone"], // BUG: Does not actually state base material
       hardness: 10,
       healthPerInch: 10,
@@ -815,8 +785,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 800,
       },
     },
-    {
-      _id: "livingSteel",
+    livingSteel: {
       baseMaterial: ["steel"],
       hardness: 15,
       healthPerInch: 35,
@@ -835,8 +804,7 @@ export class Materials extends Registry {
         heavyArmor: 1_500,
       },
     },
-    {
-      _id: "mithral",
+    mithral: {
       baseMaterial: ["steel"],
       treatedAs: "alchemicalSilver",
       hardness: 15,
@@ -863,8 +831,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "nexavaranSteel",
+    nexavaranSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -877,8 +844,7 @@ export class Materials extends Registry {
         },
       },
     },
-    {
-      _id: "noqual",
+    noqual: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -908,8 +874,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "paueliel",
+    paueliel: {
       baseMaterial: ["wood"],
       hardness: 7,
       healthPerInch: 10,
@@ -924,8 +889,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    {
-      _id: "pyresteel",
+    pyresteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 15,
@@ -937,8 +901,7 @@ export class Materials extends Registry {
         multiplier: 2,
       },
     },
-    {
-      _id: "siccatite",
+    siccatite: {
       baseMaterial: ["steel"],
       hardness: 10, // Not officially statted
       healthPerInch: 30, // Not officially statted
@@ -960,8 +923,7 @@ export class Materials extends Registry {
         heavyArmor: 6_000,
       },
     },
-    {
-      _id: "silversheen",
+    silversheen: {
       baseMaterial: ["steel"],
       treatedAs: "alchemicalSilver",
       hardness: 10, // Not officially statted
@@ -985,8 +947,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 750,
       },
     },
-    {
-      _id: "singingSteel",
+    singingSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 20,
@@ -1016,8 +977,7 @@ export class Materials extends Registry {
         heavyArmor: 12_000,
       },
     },
-    {
-      _id: "spireSteel",
+    spireSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -1040,13 +1000,11 @@ export class Materials extends Registry {
         heavyArmor: 3_000,
       },
     },
-    {
-      _id: "steel",
+    steel: {
       hardness: 10,
       healthPerInch: 30,
     },
-    {
-      _id: "sunsilk",
+    sunsilk: {
       addon: true,
       allowed: {
         lightBlade: false,
@@ -1064,8 +1022,7 @@ export class Materials extends Registry {
         heavyArmor: 6_000,
       },
     },
-    {
-      _id: "sunsilver",
+    sunsilver: {
       baseMaterial: ["steel"],
       treatedAs: "alchemicalSilver",
       hardness: 8,
@@ -1076,8 +1033,7 @@ export class Materials extends Registry {
         perPound: 25,
       },
     },
-    {
-      _id: "throneglass",
+    throneglass: {
       baseMaterial: ["glass", "steel", "wood", "stone"], // BUG: Does not actually state base material
       hardness: 10, // "as durable as steel"
       healthPerInch: 30, // "as durable as steel"
@@ -1097,8 +1053,7 @@ export class Materials extends Registry {
         twoHandWeapon: 13_000,
       },
     },
-    {
-      _id: "viridium",
+    viridium: {
       baseMaterial: ["steel"],
       hardness: 5,
       healthPerInch: 30, // Not officially statted
@@ -1120,8 +1075,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 200,
       },
     },
-    {
-      _id: "voidglass",
+    voidglass: {
       baseMaterial: ["glass", "steel"],
       hardness: 10,
       healthPerInch: 30,
@@ -1137,8 +1091,7 @@ export class Materials extends Registry {
         heavyArmor: 4_500,
       },
     },
-    {
-      _id: "whipwood",
+    whipwood: {
       baseMaterial: ["wood"],
       hardness: 5,
       healthPerInch: 10,
@@ -1160,8 +1113,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 500,
       },
     },
-    {
-      _id: "wyroot",
+    wyroot: {
       baseMaterial: ["wood"],
       hardness: 5,
       healthPerInch: 10,
@@ -1176,14 +1128,12 @@ export class Materials extends Registry {
         heavyArmor: false,
       },
     },
-    {
-      _id: "bone",
+    bone: {
       primitive: true,
       hardness: 5, // Actually half of whatever the base material is for weapons, 5 is true for armor
       healthPerInch: null, // Same as base material
     },
-    {
-      _id: "bronze",
+    bronze: {
       primitive: true,
       hardness: 9,
       healthPerInch: 30, // Not officially statted, but speaks of steel
@@ -1191,16 +1141,14 @@ export class Materials extends Registry {
         buckler: false,
       },
     },
-    {
-      _id: "glass",
+    glass: {
       primitive: true,
       hardnessMultiplier: 0.5,
       allowed: {
         buckler: false,
       },
     },
-    {
-      _id: "gold",
+    gold: {
       primitive: true,
       hardnessMultiplier: 0.5,
       allowed: {
@@ -1213,8 +1161,7 @@ export class Materials extends Registry {
         multiplier: 1.5,
       },
     },
-    {
-      _id: "obsidian",
+    obsidian: {
       primitive: true,
       hardnessMultiplier: 0.5,
       allowed: {
@@ -1234,8 +1181,7 @@ export class Materials extends Registry {
         multiplier: 0.75,
       },
     },
-    {
-      _id: "stone",
+    stone: {
       primitive: true,
       hardnessMultiplier: 0.5,
       allowed: {
@@ -1248,14 +1194,12 @@ export class Materials extends Registry {
         multiplier: 0.75,
       },
     },
-    {
-      _id: "wood",
+    wood: {
       hardness: 5,
       healthPerInch: 10,
       dr: true,
     },
-    {
-      _id: "magic",
+    magic: {
       addon: true,
       intrinsic: true,
       allowed: {
@@ -1269,8 +1213,7 @@ export class Materials extends Registry {
       },
       dr: true,
     },
-    {
-      _id: "epic",
+    epic: {
       addon: true,
       intrinsic: true,
       allowed: {
@@ -1284,7 +1227,7 @@ export class Materials extends Registry {
       },
       dr: true,
     },
-  ]);
+  });
 }
 
 /**

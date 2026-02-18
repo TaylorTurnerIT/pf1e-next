@@ -38,9 +38,8 @@ export class CombatManeuvers extends Registry {
   static model = CombatManeuver;
 
   /** @inheritDoc */
-  static _defaultData = /** @type {pf1.registry.actions.CombatManeuver[]} */ ([
-    {
-      _id: "bullRush",
+  static _defaultData = /** @type {const} */ ({
+    bullRush: {
       img: "systems/pf1/icons/combat-maneuvers/bull-rush.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.92oFHAyXxVZgb4V1",
       activation: {
@@ -51,8 +50,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "dirtyTrick",
+    dirtyTrick: {
       img: "systems/pf1/icons/combat-maneuvers/dirty-trick.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.2lTrVmkxWufZ2E2m",
       activation: {
@@ -63,8 +61,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "disarm",
+    disarm: {
       img: "systems/pf1/icons/combat-maneuvers/disarm.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.0W3VutMpsWFhIUfU",
       activation: {
@@ -74,8 +71,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "drag",
+    drag: {
       img: "icons/svg/thrust.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.IcIMO9K23ZLw8YZJ",
       activation: {
@@ -86,8 +82,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "grapple",
+    grapple: {
       img: "systems/pf1/icons/conditions/grappled.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.I1StB58fdh0CLJPa",
       // The actual activation for grapple depends on the many branches of the grapple maneuver.
@@ -100,8 +95,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "overrun",
+    overrun: {
       img: "icons/svg/upgrade.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.x34laIDhRwY7DhI8",
       activation: {
@@ -112,8 +106,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "reposition",
+    reposition: {
       img: "systems/pf1/icons/combat-maneuvers/reposition.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.aFq4Ad49H61pGk74",
       activation: {
@@ -124,8 +117,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "steal",
+    steal: {
       img: "systems/pf1/icons/combat-maneuvers/steal.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.DsQz3kgcZeHojuhL",
       activation: {
@@ -136,8 +128,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "sunder",
+    sunder: {
       img: "systems/pf1/icons/combat-maneuvers/sunder.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.6sDyt3zmanEvuyCf",
       activation: {
@@ -147,8 +138,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-    {
-      _id: "trip",
+    trip: {
       img: "icons/svg/falling.svg",
       journal: "Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.p5NNzUAbHlLmZs2G",
       activation: {
@@ -158,7 +148,7 @@ export class CombatManeuvers extends Registry {
         },
       },
     },
-  ]);
+  });
 }
 
 /**

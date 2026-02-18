@@ -141,9 +141,8 @@ export class Conditions extends Registry {
   });
 
   /** @inheritdoc */
-  static _defaultData = [
-    {
-      _id: "bleed",
+  static _defaultData = /** @type {const} */ ({
+    bleed: {
       aliases: ["bleeding"],
       name: "PF1.Condition.bleed",
       texture: "systems/pf1/icons/conditions/bleed.svg",
@@ -154,8 +153,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "blind",
+    blind: {
       aliases: ["blinded", "blinding"],
       name: "PF1.Condition.blind",
       texture: "icons/svg/blind.svg",
@@ -176,8 +174,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "burning",
+    burning: {
       aliases: ["burn", "burned"],
       name: "PF1.Condition.burning",
       texture: "systems/pf1/icons/conditions/burning.svg",
@@ -185,8 +182,7 @@ export class Conditions extends Registry {
       showInAction: false,
       showInDefense: false,
     },
-    {
-      _id: "confused",
+    confused: {
       aliases: ["confuse", "confusing"],
       name: "PF1.Condition.confused",
       texture: "systems/pf1/icons/conditions/confused.svg",
@@ -196,8 +192,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "cowering",
+    cowering: {
       aliases: ["cower"],
       name: "PF1.Condition.cowering",
       texture: "systems/pf1/icons/conditions/cowering.svg",
@@ -217,8 +212,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "dazed",
+    dazed: {
       aliases: ["daze", "dazing"],
       name: "PF1.Condition.dazed",
       texture: "systems/pf1/icons/conditions/dazed.svg",
@@ -228,8 +222,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "dazzled",
+    dazzled: {
       aliases: ["dazzle", "dazzling"],
       name: "PF1.Condition.dazzled",
       texture: "systems/pf1/icons/conditions/dazzled.svg",
@@ -250,16 +243,14 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "dead",
+    dead: {
       name: "PF1.Condition.dead",
       texture: "icons/svg/skull.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.YvycF7bsU1hPm4pX",
       track: "dying",
       showInBuffsTab: false,
     },
-    {
-      _id: "deaf",
+    deaf: {
       aliases: ["deafen", "deafened", "deafening"],
       name: "PF1.Condition.deaf",
       texture: "icons/svg/deaf.svg",
@@ -281,8 +272,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "disabled",
+    disabled: {
       aliases: ["disable", "disabling"],
       statuses: ["staggered"],
       name: "PF1.Condition.disabled",
@@ -292,8 +282,7 @@ export class Conditions extends Registry {
       // TODO: Add card tag whenever any "strenuous" activity performed
       showInDefense: false,
     },
-    {
-      _id: "dying",
+    dying: {
       name: "PF1.Condition.dying",
       texture: "systems/pf1/icons/conditions/dying.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.zG6xEGMIerpbnND0",
@@ -312,8 +301,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "entangled",
+    entangled: {
       aliases: ["entangle", "entangling"],
       name: "PF1.Condition.entangled",
       texture: "icons/svg/net.svg",
@@ -334,8 +322,7 @@ export class Conditions extends Registry {
         // TODO: Tag any spellcasting to hint at potential need to roll concentration
       },
     },
-    {
-      _id: "exhausted",
+    exhausted: {
       aliases: ["exhaust", "exhausting"],
       name: "PF1.Condition.exhausted",
       texture: "systems/pf1/icons/conditions/exhausted.svg",
@@ -360,8 +347,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "fatigued",
+    fatigued: {
       aliases: ["fatigue", "fatiguing"],
       name: "PF1.Condition.fatigued",
       texture: "icons/svg/unconscious.svg",
@@ -386,8 +372,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "flatFooted",
+    flatFooted: {
       aliases: ["flatfooted"],
       name: "PF1.Condition.flatFooted",
       texture: "systems/pf1/icons/conditions/flat-footed.svg",
@@ -400,8 +385,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "frightened",
+    frightened: {
       aliases: ["frighten", "frightening"],
       name: "PF1.Condition.frightened",
       texture: "systems/pf1/icons/conditions/frightened.svg",
@@ -437,8 +421,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "grappled",
+    grappled: {
       aliases: ["grapple", "grappling"],
       name: "PF1.Condition.grappled",
       texture: "systems/pf1/icons/conditions/grappled.svg",
@@ -469,8 +452,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "helpless",
+    helpless: {
       name: "PF1.Condition.helpless",
       texture: "systems/pf1/icons/conditions/helpless.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.6dtCytJsNkO8Hwq4",
@@ -488,8 +470,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "incorporeal",
+    incorporeal: {
       name: "PF1.Condition.incorporeal",
       texture: "systems/pf1/icons/conditions/incorporeal.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.acqGBiMxTbXZ47zU",
@@ -513,16 +494,14 @@ export class Conditions extends Registry {
       showInAction: false,
       showInDefense: false,
     },
-    {
-      _id: "invisible",
+    invisible: {
       name: "PF1.Condition.invisible",
       texture: "icons/svg/invisible.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.Wr2ZWUZcyVWQ4GtX",
       // TODO: Display in attack card for potential contextual +2 that was missed
       showInDefense: false,
     },
-    {
-      _id: "nauseated",
+    nauseated: {
       aliases: ["nausea", "nauseating"],
       name: "PF1.Condition.nauseated",
       texture: "systems/pf1/icons/conditions/nauseated.svg",
@@ -532,8 +511,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "panicked",
+    panicked: {
       aliases: ["panic", "panicking"],
       name: "PF1.Condition.panicked",
       texture: "icons/svg/terror.svg",
@@ -568,8 +546,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "paralyzed",
+    paralyzed: {
       aliases: ["paralyze", "paralyzing"],
       statuses: ["helpless"], // Secondary statuses
       name: "PF1.Condition.paralyzed",
@@ -593,8 +570,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "petrified",
+    petrified: {
       aliases: ["petrify", "petrifying"],
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.petrified",
@@ -612,8 +588,7 @@ export class Conditions extends Registry {
       showInAction: false,
       showInDefense: false,
     },
-    {
-      _id: "pinned",
+    pinned: {
       aliases: ["pin", "pinning"],
       name: "PF1.Condition.pinned",
       texture: "systems/pf1/icons/conditions/pinned.svg",
@@ -647,8 +622,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "prone",
+    prone: {
       name: "PF1.Condition.prone",
       texture: "icons/svg/falling.svg",
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.VbagnIPQS523dwxa",
@@ -665,8 +639,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "shaken",
+    shaken: {
       aliases: ["shaking"],
       name: "PF1.Condition.shaken",
       texture: "systems/pf1/icons/conditions/shaken.svg",
@@ -702,8 +675,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "sickened",
+    sickened: {
       aliases: ["sick", "sickening"],
       name: "PF1.Condition.sickened",
       texture: "systems/pf1/icons/conditions/sickened.svg",
@@ -743,8 +715,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "sleep",
+    sleep: {
       aliases: ["sleeping, asleep"],
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
@@ -764,8 +735,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "squeezing",
+    squeezing: {
       aliases: ["squeeze"],
       name: "PF1.Condition.squeezing",
       texture: "systems/pf1/icons/conditions/squeezing.svg",
@@ -788,8 +758,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "stable",
+    stable: {
       aliases: ["stabilize", "stabilized"],
       name: "PF1.Condition.stable",
       texture: "systems/pf1/icons/conditions/stable.svg",
@@ -810,8 +779,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "staggered",
+    staggered: {
       aliases: ["stagger", "staggering"],
       name: "PF1.Condition.staggered",
       texture: "systems/pf1/icons/conditions/staggered.svg",
@@ -820,8 +788,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "stunned",
+    stunned: {
       aliases: ["stun", "stunning"],
       name: "PF1.Condition.stunned",
       texture: "icons/svg/stoned.svg",
@@ -841,8 +808,7 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "unconscious",
+    unconscious: {
       name: "PF1.Condition.unconscious",
       statuses: ["helpless"], // Secondary statuses
       texture: "systems/pf1/icons/conditions/unconscious.svg",
@@ -861,42 +827,37 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
-    {
-      _id: "burrow",
+    burrow: {
       aliases: ["burrowing", "burrowed"],
       name: "EFFECT.StatusBurrow",
       texture: "icons/svg/mole.svg",
       track: "movement",
     },
-    {
-      _id: "fly",
+    fly: {
       aliases: ["flying"],
       name: "EFFECT.StatusFlying",
       texture: "icons/svg/wing.svg",
       track: "movement",
     },
-    {
-      _id: "hover",
+    hover: {
       aliases: ["hovering"],
       name: "EFFECT.StatusHover",
       texture: "icons/svg/wingfoot.svg",
       track: "movement",
     },
-    {
-      _id: "swim",
+    swim: {
       aliases: ["swimming"],
       name: "EFFECT.StatusSwim",
       texture: "systems/pf1/icons/actions/swim.svg",
       track: "movement",
     },
-    {
-      _id: "climb",
+    climb: {
       aliases: ["climbing"],
       name: "EFFECT.StatusClimb",
       texture: "systems/pf1/icons/conditions/climbing.svg",
       track: "movement",
     },
-  ];
+  });
 
   /**
    * Get condition by ID, including any that have it as alias.
