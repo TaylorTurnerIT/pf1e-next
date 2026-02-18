@@ -32,7 +32,7 @@
   }
 
   input {
-    --input-border-color: transparent; // For uniform lack of borders
+    --input-border-color: transparent; /* For uniform lack of borders */
     --input-background-color: var(--input-background-color-alt);
   }
 
@@ -70,7 +70,7 @@
     align-items: center;
 
     > span {
-      //flex: 4;
+      /*flex: 4; */
     }
 
     &.number {
@@ -89,8 +89,8 @@
           --checkbox-size: var(--font-size-16);
           height: var(--checkbox-size);
           flex: 0 var(--checkbox-size);
-          //width: 16px;
-          //height: 16px;
+          /*width: 16px; */
+          /*height: 16px; */
           margin: 0;
           padding: 0;
         }
@@ -100,8 +100,8 @@
         color: var(--color-form-label-hover);
       }
 
-      margin: 0 4px; // Disentangle from edges
-      padding: 2px 0; // TODO: Find a way to use gap instead? Padding keeps clickable area decently sized however.
+      margin: 0 4px; /* Disentangle from edges */
+      padding: 2px 0; /* TODO: Find a way to use gap instead? Padding keeps clickable area decently sized however. */
     }
   }
 
@@ -113,7 +113,7 @@
 
     &[type="text"],
     &[type="number"] {
-      //border: 1px solid transparent;
+      /*border: 1px solid transparent; */
     }
 
     &.relative,
@@ -225,7 +225,7 @@
       &.value {
         flex: 0;
         text-align: right;
-        padding: 0 4px; // Align with inputs
+        padding: 0 4px; /* Align with inputs */
         line-height: 1.5;
 
         &.original {
@@ -249,7 +249,7 @@
 .pf1-v2.sheet.item .window-content.editable .sidebar {
   input {
     &:not(:disabled) {
-      pointer-events: all; // v13 hack, in case they don't remove over-generic disabling rule
+      pointer-events: all; /* v13 hack, in case they don't remove over-generic disabling rule */
 
       cursor: text;
 
@@ -267,6 +267,6 @@
 body.theme-dark .pf1-v2.sheet.item,
 .theme-dark.pf1-v2.sheet.item {
   .window-content > .sidebar {
-    --pf1-header-background: rgba(255, 255, 255, 0.07); // TODO: Use theme variable
+    --pf1-header-background: rgba(255, 255, 255, 0.07); /* TODO: Use theme variable */
   }
 }

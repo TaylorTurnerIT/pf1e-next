@@ -4,7 +4,7 @@
   max-height: calc(100% - 24px);
 
   .window-content {
-    // General
+    /* General */
 
     :is(
       .entry-selector,
@@ -46,7 +46,7 @@
         .item-name {
           flex: 1;
           text-align: left;
-          padding: 0; // Override Foundry padding
+          padding: 0; /* Override Foundry padding */
         }
 
         [data-item-id]:hover {
@@ -96,7 +96,7 @@
         flex: 0 0 100%;
       }
 
-      // Item Dropdown Summary in containers
+      /* Item Dropdown Summary in containers */
       .item-summary {
         flex: 0 0 100%;
         font-size: var(--font-size-12);
@@ -182,7 +182,7 @@
 
         color: var(--pf1-control-color);
 
-        border: unset; // Undo general style
+        border: unset; /* Undo general style */
 
         &.disabled {
           color: var(--color-text-inactive);
@@ -205,23 +205,23 @@
       .description-content {
         .editor {
           flex: 1;
-          min-height: 3rem; // To fit the edit button
+          min-height: 3rem; /* To fit the edit button */
 
           &.prosemirror {
-            min-height: 16ch; // Too high min height (e.g. 16rem) causes the layout to break
+            min-height: 16ch; /* Too high min height (e.g. 16rem) causes the layout to break */
           }
         }
       }
 
       .description-content {
-        // Ensure content is shown and scrollable
+        /* Ensure content is shown and scrollable */
         display: flex;
         flex-flow: column nowrap;
         overflow: hidden scroll;
         flex: 1;
 
         &:has(.editor.prosemirror) {
-          // Increase size when editor is active
+          /* Increase size when editor is active */
           flex: 3;
         }
       }

@@ -1,12 +1,12 @@
-// Fixes Vite behaviour on Windows
-// Why this fixes it? I don't know. Probably because this is not in any subfolder? Maybe?
-// This has absolutely no reason or need to exist except to deal with Vite transforming URLs despite being told not to do that
+/* Fixes Vite behaviour on Windows */
+/* Why this fixes it? I don't know. Probably because this is not in any subfolder? Maybe? */
+/* This has absolutely no reason or need to exist except to deal with Vite transforming URLs despite being told not to do that */
 :is(.pf1, .pf1-v2) {
-  // System assets
+  /* System assets */
   --icon-info: url("icons/misc/info.svg");
 
-  // Foundry assets
-  // ../../ escapes systems/pf1/
+  /* Foundry assets */
+  /* ../../ escapes systems/pf1/ */
   --icon-warning: url("../../icons/svg/hazard.svg");
   --pf1-sheet-background: url("../../ui/parchment.jpg") repeat;
 }

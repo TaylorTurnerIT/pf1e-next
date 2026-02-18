@@ -3,27 +3,27 @@
   outline: 1px dotted orange;
   background: rgba(0, 0, 0, 0.8);
 
-  text-align: center; // V13 makes these left-aligned
+  text-align: center; /* V13 makes these left-aligned */
 
-  // Copy of Foundry colors for apps
+  /* Copy of Foundry colors for apps */
   --color-underline-header: #782e22;
 
   code {
-    display: inline; // Fix Foundry turning it into block element
-    padding: unset; // Undo massive padding used by Foundry
+    display: inline; /* Fix Foundry turning it into block element */
+    padding: unset; /* Undo massive padding used by Foundry */
     padding: 0 3px;
-    color: var(--color-light-1, white); // Fix for v13 light theme
+    color: var(--color-light-1, white); /* Fix for v13 light theme */
   }
 
-  // Foundry corrections
+  /* Foundry corrections */
   :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--color-light-1); // Foundry draws the tooltip black on black on light theme
+    color: var(--color-light-1); /* Foundry draws the tooltip black on black on light theme */
     margin: 0.3rem 0;
 
     font-family: inherit;
   }
 
-  // Fix excess spacing caused by Foundry
+  /* Fix excess spacing caused by Foundry */
   p {
     &:first-child {
       margin-top: 0;
@@ -39,7 +39,7 @@
   }
 
   &.extended {
-    // Undo Foundry's excessive font styling
+    /* Undo Foundry's excessive font styling */
     --font-h4-size: var(--font-size-14);
     --font-h4: var(--font-primary);
     --font-h3-size: var(--font-size-16);
@@ -81,7 +81,7 @@
     }
 
     > :is(.path, .detail, .type, .value, .unit, .flavor) {
-      width: min-content; // Tooltip sometimes sizes incorrectly without this
+      width: min-content; /* Tooltip sometimes sizes incorrectly without this */
       white-space: nowrap;
     }
 
@@ -131,10 +131,10 @@
       color: silver;
 
       &::before {
-        //content: "[ ";
+        /*content: "[ "; */
       }
       &::after {
-        //content: " ]";
+        /*content: " ]"; */
       }
     }
 

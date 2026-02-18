@@ -1,15 +1,15 @@
-// Enriched link
+/* Enriched link */
 a.pf1-enriched {
   white-space: nowrap;
   word-break: break-all;
 
   user-select: none;
 
-  display: inline-block; // using inline causes the buttons to extend to the following white space
+  display: inline-block; /* using inline causes the buttons to extend to the following white space */
 
   &.pf1-enriched-content,
   &.pf1-enriched-button {
-    // border would cause overall size increase of the surrounding text block
+    /* border would cause overall size increase of the surrounding text block */
     outline: 1px solid var(--pf1-button-outline);
     border-radius: 5px;
     padding: 0 4px;
@@ -24,7 +24,7 @@ a.pf1-enriched {
     cursor: initial;
   }
 
-  // Enriched data
+  /* Enriched data */
   &.pf1-info {
     white-space: nowrap;
     word-break: break-all;
@@ -32,7 +32,7 @@ a.pf1-enriched {
     background-color: var(--pf1-bg-dark-0);
     padding: 0 3px;
     border-radius: 0.5em;
-    //outline: 1px solid var(--color-border-light-tertiary);
+    /*outline: 1px solid var(--color-border-light-tertiary); */
 
     cursor: initial;
 
@@ -58,7 +58,7 @@ a.pf1-enriched {
       --pf1-button-text: inherit;
 
       &:hover {
-        --pf1-button-text: black; // Without this it turns white against white on v13
+        --pf1-button-text: black; /* Without this it turns white against white on v13 */
       }
     }
   }

@@ -6,7 +6,7 @@
     > section {
       display: flex;
       flex-flow: column nowrap;
-      gap: 0.5rem; // TODO: Match gap elsewhere
+      gap: 0.5rem; /* TODO: Match gap elsewhere */
     }
 
     .form-group,
@@ -57,13 +57,13 @@
           height: initial;
 
           &.source {
-            //background-color: var(--pf1-source-nav-bg);
+            /*background-color: var(--pf1-source-nav-bg); */
             font-family: var(--font-primary);
             text-align: center;
             font-weight: bold;
 
             &.active {
-              //background-color: var(--pf1-source-nav-active-bg);
+              /*background-color: var(--pf1-source-nav-active-bg); */
             }
           }
         }
@@ -87,10 +87,10 @@
 
       a.control {
         flex: 0;
-        pointer-events: visible; // Undo Foundry disabling events under nav tabs
+        pointer-events: visible; /* Undo Foundry disabling events under nav tabs */
 
         &.disabled {
-          //pointer-events: none;
+          /*pointer-events: none; */
           cursor: initial;
           opacity: 0.6;
         }
@@ -106,7 +106,7 @@
 
     section.content {
       > .source {
-        //width: 100%;
+        /*width: 100%; */
       }
     }
 
@@ -120,7 +120,7 @@
       &:is(:read-only, :disabled) {
         border: 1px solid var(--pf1-source-border-inactive);
 
-        box-shadow: unset; // Remove Foundry styling
+        box-shadow: unset; /* Remove Foundry styling */
       }
     }
 
@@ -160,10 +160,10 @@
     }
 
     .tab {
-      gap: 3px; // Undo standard form's massive gap
+      gap: 3px; /* Undo standard form's massive gap */
     }
 
-    // Foundry doesn't style URL inputs, so we try to match default style here
+    /* Foundry doesn't style URL inputs, so we try to match default style here */
     input[type="url"] {
       height: var(--input-height);
       line-height: var(--input-height);
@@ -172,7 +172,7 @@
   }
 }
 
-// Tooltip
+/* Tooltip */
 #tooltip.pf1.source {
   p:last-child {
     margin-bottom: 0;
@@ -182,8 +182,8 @@
 form.application.pf1-v2.sheet.content-source-editor {
   .theme-dark &,
   &.themed.theme-dark {
-    //--pf1-source-nav-bg: yellow;
-    //--pf1-source-nav-active-bg: orange;
+    /*--pf1-source-nav-bg: yellow; */
+    /*--pf1-source-nav-active-bg: orange; */
 
     --pf1-source-text: var(--color-text-primary);
 

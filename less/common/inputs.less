@@ -29,15 +29,15 @@
   input,
   select,
   textarea {
-    //border: 1px solid var(--input-border-color, transparent);
+    /*border: 1px solid var(--input-border-color, transparent); */
     &[type="checkbox"] {
-      //border: none;
+      /*border: none; */
     }
 
     --input-box-shadow: 0 0 8px transparent;
-    //box-shadow: var(--input-box-shadow, 0 0 8px transparent);
+    /*box-shadow: var(--input-box-shadow, 0 0 8px transparent); */
 
-    // Transition more than just outline color
+    /* Transition more than just outline color */
     transition: border-color 0.5s, outline-color 0.5s, box-shadow 0.5s;
   }
 
@@ -54,7 +54,7 @@
 
   :is(input[type="checkbox"], input[type="radio"]) {
     &:is(:active, :focus-visible) {
-      border-color: red; //var(--pf1-v2-border-tertiary);
+      border-color: red; /*var(--pf1-v2-border-tertiary); */
 
       &:before {
         outline: unset;
@@ -101,7 +101,7 @@
     }
 
     &:disabled {
-      //--input-background-color: var(--pf1-v2-background-fade-15);
+      /*--input-background-color: var(--pf1-v2-background-fade-15); */
       border-color: transparent;
       color: var(--color-text-subtle);
     }
@@ -111,7 +111,7 @@
     background-color: var(--input-background-color);
     appearance: none;
     padding: 0 0.5rem;
-    //text-align: center;
+    /*text-align: center; */
   }
 
   input[type="checkbox"] {
@@ -128,7 +128,7 @@
     }
   }
 
-  // <select> is always read-only (in chrome?), so the following is separate from above
+  /* <select> is always read-only (in chrome?), so the following is separate from above */
   :is(
     input[type="text"],
     input[type="number"],
@@ -140,8 +140,8 @@
   ) {
     &:read-only {
       --input-background-color: var(--pf1-v2-background-fade-15);
-      //border-color: transparent;
-      //color: var(--color-text-subtle);
+      /*border-color: transparent; */
+      /*color: var(--color-text-subtle); */
     }
   }
 

@@ -1,6 +1,6 @@
 .application.pf1-v2.action-dialog {
   .window-content {
-    gap: 1rem; // separate buttons better from content
+    gap: 1rem; /* separate buttons better from content */
 
     > section {
       display: flex;
@@ -57,7 +57,7 @@
 
       .attack {
         display: flex;
-        height: 26px; // Match ammo select size
+        height: 26px; /* Match ammo select size */
 
         position: relative;
         overflow: visible;
@@ -94,7 +94,7 @@
       }
     }
 
-    // Ammo select
+    /* Ammo select */
     .ammo-select {
       background: var(--pf1-bg-dark-0);
 
@@ -135,14 +135,14 @@
     }
 
     ul.ammo-list {
-      // TODO: Convert into grid
+      /* TODO: Convert into grid */
       list-style: none;
       margin: 0;
       padding: 3px;
       margin: 3px;
       line-height: normal;
 
-      // Firefox 147 doesn't yet support anchor positioning
+      /* Firefox 147 doesn't yet support anchor positioning */
       top: anchor(bottom);
       left: min(anchor(left), calc(100vw - var(--width, 200px)));
 
@@ -170,7 +170,7 @@
       }
 
       li {
-        // TODO: Convert into subgrid
+        /* TODO: Convert into subgrid */
         display: flex;
         flex-flow: row nowrap;
         cursor: pointer;
@@ -218,7 +218,7 @@
             flex: 1 1 auto;
             text-overflow: ellipsis;
             overflow: hidden;
-            min-width: 0; // fix ellipsis
+            min-width: 0; /* fix ellipsis */
 
             &:first-child {
               padding-left: 3px;

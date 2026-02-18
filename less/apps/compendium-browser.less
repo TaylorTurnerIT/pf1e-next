@@ -17,10 +17,10 @@
       font-weight: normal;
     }
     h3 {
-      font-size: var(--font-size-16); // Restore previous font size
+      font-size: var(--font-size-16); /* Restore previous font size */
     }
     h4 {
-      font-size: var(--font-size-13); // Restore previous font size
+      font-size: var(--font-size-13); /* Restore previous font size */
     }
 
     .search-form {
@@ -130,7 +130,7 @@
               text-shadow: var(--pf1-compendium-filter-hover-shadow);
 
               > a {
-                // Don't highlight the filter
+                /* Don't highlight the filter */
                 text-shadow: none;
               }
             }
@@ -152,7 +152,7 @@
                 line-height: unset;
                 font-size: var(--font-size-12);
                 min-width: fit-content;
-                //max-width: 30%;
+                /*max-width: 30%; */
               }
 
               button {
@@ -183,8 +183,8 @@
                 }
 
                 > label {
-                  height: 100%; // Ensure clickable area is maximized
-                  align-content: center; // Fix position for above
+                  height: 100%; /* Ensure clickable area is maximized */
+                  align-content: center; /* Fix position for above */
                 }
 
                 transition: outline var(--transition-delay);
@@ -230,7 +230,7 @@
     .directory-container {
       flex: 1;
       max-height: 100%;
-      // Fix for v13
+      /* Fix for v13 */
       justify-content: flex-start;
       align-items: normal;
       gap: 0.3rem;
@@ -284,7 +284,7 @@
               display: none;
             }
             .detail-list {
-              //display: none;
+              /*display: none; */
             }
           }
         }
@@ -366,7 +366,7 @@
             display: flex;
             flex-flow: column nowrap;
 
-            overflow: hidden; // Needed for summary ellipsis to work
+            overflow: hidden; /* Needed for summary ellipsis to work */
           }
 
           &:hover {
@@ -382,12 +382,12 @@
             flex: 0 48px;
             width: 48px;
             height: 48px;
-            border: none; // Undo Foundry styling
+            border: none; /* Undo Foundry styling */
           }
 
           .entry-name {
             margin-bottom: 0;
-            border: unset; // Disable generic h4 style
+            border: unset; /* Disable generic h4 style */
           }
 
           .entry-source {
@@ -400,12 +400,12 @@
     }
 
     .scrollable {
-      --scroll-margin: 0; // Undo general Foundry styling
+      --scroll-margin: 0; /* Undo general Foundry styling */
     }
 
     ol {
-      margin: 0; // Undo general system styling
-      padding: 0; // Undo general Foundry styling
+      margin: 0; /* Undo general system styling */
+      padding: 0; /* Undo general Foundry styling */
     }
   }
 

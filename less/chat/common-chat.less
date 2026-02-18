@@ -2,9 +2,9 @@
 /*  Chat Cards
 /* ----------------------------------------- */
 
-// System messages
+/* System messages */
 .chat-message.pf1,
-// Legacy cards and others that can't embed the pf1 class in the root
+/* Legacy cards and others that can't embed the pf1 class in the root */
 .chat-message .pf1 {
   header {
     .item-name {
@@ -13,7 +13,7 @@
   }
 
   .identified-info header .item-name {
-    cursor: default; // GM-only identified info has no interaction
+    cursor: default; /* GM-only identified info has no interaction */
   }
 
   .summary {
@@ -28,7 +28,7 @@
 
     img {
       flex: 0 0 36px;
-      border: unset; // Undo Foundry's styling
+      border: unset; /* Undo Foundry's styling */
     }
 
     .item-name {
@@ -79,7 +79,7 @@
     .item-description,
     .action-description {
       p:empty {
-        // Undo Foundry's insistence <p> must have minimum size
+        /* Undo Foundry's insistence <p> must have minimum size */
         min-height: unset;
       }
     }
@@ -150,7 +150,7 @@
       .dice-roll,
       .dice-total {
         padding: 0;
-        cursor: initial; // Disable pointer implying interactivity
+        cursor: initial; /* Disable pointer implying interactivity */
       }
     }
   }
@@ -257,7 +257,7 @@
       display: flex;
       flex-flow: row nowrap;
       flex: 0 0 content;
-      outline: 1px solid black; // Outline doesn't use space unlike border
+      outline: 1px solid black; /* Outline doesn't use space unlike border */
       padding: 2px 0;
       align-items: center;
 
@@ -344,7 +344,7 @@
     }
 
     .attack-flavor {
-      // Icon signifying attack roll override
+      /* Icon signifying attack roll override */
       > i {
         color: red;
       }

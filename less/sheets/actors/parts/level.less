@@ -1,15 +1,15 @@
 .pf1-v2.actor.sheet .window-content {
-  // Default sheets
+  /* Default sheets */
   .hd-level {
     flex: 2 0 200px;
   }
 
-  // Trap & Haunt don't have HD level in a header
+  /* Trap & Haunt don't have HD level in a header */
   &.npc:is(.trap, .haunt) .hd-level {
     flex: 0;
   }
 
-  // Shared layout
+  /* Shared layout */
   .hd-level {
     gap: 3px;
 
@@ -73,7 +73,7 @@
     }
   }
 
-  // NPC Lite Sheet overrides
+  /* NPC Lite Sheet overrides */
   &.npc.lite {
     .hd-level {
       flex: 0;

@@ -11,14 +11,14 @@
     }
   }
 
-  margin: 0; // Eliminate browser styling of <dialog>
+  margin: 0; /* Eliminate browser styling of <dialog> */
 
   border-radius: 0.3rem;
   user-select: none;
 
-  line-height: normal; // Fixes odd jitter
+  line-height: normal; /* Fixes odd jitter */
 
-  padding: 0; // Fix for closing animation not closing fully
+  padding: 0; /* Fix for closing animation not closing fully */
 
   > section {
     display: flex;
@@ -60,13 +60,13 @@
 
       &.selected {
         .theme-light & {
-          background-color: rgba(135, 206, 250, 0.4); // lightskyblue with added transparency
+          background-color: rgba(135, 206, 250, 0.4); /* lightskyblue with added transparency */
           &:hover {
             background-color: steelblue;
           }
         }
         .theme-dark & {
-          background-color: rgba(70, 130, 180, 0.3); // steelblue with added transparency
+          background-color: rgba(70, 130, 180, 0.3); /* steelblue with added transparency */
           &:hover {
             background-color: rgba(70, 130, 180, 0.7);
           }
