@@ -1,0 +1,47 @@
+_id: izFlIPdU4a9yHBDm
+_key: '!items!izFlIPdU4a9yHBDm'
+_stats:
+  coreVersion: '13.350'
+img: systems/pf1/icons/skills/affliction_17.jpg
+name: Detect Undead
+system:
+  abilityType: sp
+  actions:
+    - _id: JDmUqQAyZGO4tByH
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: cone-shaped emanation
+      description: <p>@Embed[Compendium.pf1.spells.Item.aa0w7tk852iqn3ni inline=true]</p>
+      duration:
+        concentration: true
+        units: spec
+        value: concentration, up to 1 minute/level
+      measureTemplate:
+        area: emanation
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
+      name: Use
+      range:
+        units: ft
+        value: '60'
+      targets:
+        limit: ''
+  associations:
+    classes:
+      - Spiritualist
+  description:
+    value: >-
+      <p>At 5th level, a spiritualist's connection with the Ethereal Plane
+      becomes so strong that she can use detect undead at will as a spell-like
+      ability with a caster level equal to her spiritualist level.</p>
+  sources:
+    - id: PZO1132
+      pages: '75'
+  subType: classFeat
+type: feat
