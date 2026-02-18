@@ -23,9 +23,6 @@
   "excludes": [
     "**/*-lock.json",
     "**/.gitlab-ci.yml",
-    "**/node_modules",
-    "/dist",
-    "/foundry",
     "/docs/api",
     "/assets",
     "**/*.json",
