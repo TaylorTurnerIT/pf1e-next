@@ -29,13 +29,7 @@
   input,
   select,
   textarea {
-    /*border: 1px solid var(--input-border-color, transparent); */
-    &[type="checkbox"] {
-      /*border: none; */
-    }
-
     --input-box-shadow: 0 0 8px transparent;
-    /*box-shadow: var(--input-box-shadow, 0 0 8px transparent); */
 
     /* Transition more than just outline color */
     transition: border-color 0.5s, outline-color 0.5s, box-shadow 0.5s;
@@ -101,7 +95,6 @@
     }
 
     &:disabled {
-      /*--input-background-color: var(--pf1-v2-background-fade-15); */
       border-color: transparent;
       color: var(--color-text-subtle);
     }
@@ -111,7 +104,6 @@
     background-color: var(--input-background-color);
     appearance: none;
     padding: 0 0.5rem;
-    /*text-align: center; */
   }
 
   input[type="checkbox"] {
@@ -140,8 +132,6 @@
   ) {
     &:read-only {
       --input-background-color: var(--pf1-v2-background-fade-15);
-      /*border-color: transparent; */
-      /*color: var(--color-text-subtle); */
     }
   }
 

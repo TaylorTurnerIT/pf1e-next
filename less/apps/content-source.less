@@ -57,14 +57,9 @@
           height: initial;
 
           &.source {
-            /*background-color: var(--pf1-source-nav-bg); */
             font-family: var(--font-primary);
             text-align: center;
             font-weight: bold;
-
-            &.active {
-              /*background-color: var(--pf1-source-nav-active-bg); */
-            }
           }
         }
 
@@ -90,7 +85,6 @@
         pointer-events: visible; /* Undo Foundry disabling events under nav tabs */
 
         &.disabled {
-          /*pointer-events: none; */
           cursor: initial;
           opacity: 0.6;
         }
@@ -101,12 +95,6 @@
           line-height: 1.5;
           white-space: nowrap;
         }
-      }
-    }
-
-    section.content {
-      > .source {
-        /*width: 100%; */
       }
     }
 
@@ -182,9 +170,6 @@
 form.application.pf1-v2.sheet.content-source-editor {
   .theme-dark &,
   &.themed.theme-dark {
-    /*--pf1-source-nav-bg: yellow; */
-    /*--pf1-source-nav-active-bg: orange; */
-
     --pf1-source-text: var(--color-text-primary);
 
     --pf1-source-border: var(--pf1-tan);
