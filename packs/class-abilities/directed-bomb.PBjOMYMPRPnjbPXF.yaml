@@ -35,6 +35,7 @@ system:
         area: burst
         origin:
           center: true
+          self: false
         size: '15'
         type: cone
       name: Throw

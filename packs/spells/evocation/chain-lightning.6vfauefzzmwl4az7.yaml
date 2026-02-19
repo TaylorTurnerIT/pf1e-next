@@ -31,8 +31,6 @@ system:
         value: >-
           one primary target, plus one secondary target/level (each of which
           must be within 30 ft. of the primary target)
-  attackNotes:
-    - 'Max arcs: [[@cl]]'
   components:
     focus: true
     somatic: true
@@ -74,6 +72,10 @@ system:
     focus: >-
       a bit of fur; a piece of amber, glass, or a crystal rod; plus one silver
       pin per caster level
+  notes:
+    SZhapow2y9Thnzf7:
+      text: 'Max arcs: [[@cl]]'
+      type: footer
   school: evo
   sources:
     - id: PZO1110

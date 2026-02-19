@@ -30,8 +30,10 @@ system:
       thereafter, this bonus increases by 1, to a maximum of +5 at 16th
       level.</p><p><b>Special</b>: This feat counts as Arcane Strike for the
       purposes of prerequisites.</p>
-  effectNotes:
-    - +[[(1 + floor(@attributes.bab.total / 4))[1 + BAB/4]]] bonus
+  notes:
+    07nhVl4ygcxpWkuj:
+      text: +[[(1 + floor(@attributes.bab.total / 4))[1 + BAB/4]]] bonus
+      type: effect
   sources:
     - id: PZO9293
       pages: '21'

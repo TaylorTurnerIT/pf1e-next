@@ -42,11 +42,13 @@ system:
       area of a swarm requires a caster level check (DC 20 + spell level). Using
       skills that involve patience and concentration requires a DC 20 Will
       save.</p>
-  effectNotes:
-    - plus @Use[Distraction]
   links:
     supplements:
       - uuid: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
+  notes:
+    exkLzPG9IsiOHPsb:
+      text: plus @Use[Distraction]
+      type: effect
   sources:
     - id: PZO1112
       pages: '313'

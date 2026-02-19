@@ -48,8 +48,6 @@ system:
       damage is no longer divided between the subject and you, but damage
       already split is not reassigned to the subject.</p><p>If you and the
       subject of the spell move out of range of each other, the spell ends.</p>
-  effectNotes:
-    - '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
   learnedAt:
     class:
       cleric: 2
@@ -67,6 +65,10 @@ system:
   level: 2
   materials:
     focus: a pair of platinum rings worth 50 gp worn by both you and the target
+  notes:
+    XYFKyxplTcqNH3IL:
+      text: '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
+      type: effect
   school: abj
   sources:
     - id: PZO1110

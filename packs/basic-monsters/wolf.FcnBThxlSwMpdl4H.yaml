@@ -165,8 +165,10 @@ items:
           rules on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
-      effectNotes:
-        - plus @Use[Trip;as=auto]
+      notes:
+        JAZ938KbiwvlKTa0:
+          text: plus @Use[Trip;as=auto]
+          type: effect
       proficient: true
       subType: natural
       weaponGroups:

@@ -32,13 +32,15 @@ system:
       22; <strong>Cost</strong> 50
       gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
-  effectNotes:
-    - >-
-      Taking 5 pellets at once instantly cures all Strength damage caused by
-      radiation poisoning, but doesn't cure Strength damage caused by any other
-      effect.
   hp:
     base: 10
+  notes:
+    8fytfoK5l10Tn1Xw:
+      text: >-
+        Taking 5 pellets at once instantly cures all Strength damage caused by
+        radiation poisoning, but doesn't cure Strength damage caused by any
+        other effect.
+      type: effect
   price: 100
   sources:
     - id: PZO9089

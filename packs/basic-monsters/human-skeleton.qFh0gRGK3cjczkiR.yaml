@@ -416,11 +416,13 @@ items:
           range:
             units: melee
             value: '0'
-      attackNotes:
-        - '@Use[Claw#Secondary;speaker]'
       baseTypes:
         - Scimitar
       broken: true
+      notes:
+        pvC6Qpsw2xkWPA6t:
+          text: '@Use[Claw#Secondary;speaker]'
+          type: footer
       proficient: true
       subType: weapon
       weapon:

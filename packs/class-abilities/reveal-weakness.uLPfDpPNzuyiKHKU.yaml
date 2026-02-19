@@ -37,10 +37,12 @@ system:
       throws equal to 1/2 your caster level (minimum –1) for 1 round. You can
       use this ability a number of times per day equal to 3 + your Intelligence
       bonus.</p>
-  effectNotes:
-    - >-
-      That creature takes a penalty of [[-max(1,floor(@class.unlevel / 2))]] to
-      its AC and on saving throws.
+  notes:
+    mXiW7tshObCsngew:
+      text: >-
+        That creature takes a penalty of [[-max(1,floor(@class.unlevel / 2))]]
+        to its AC and on saving throws.
+      type: effect
   sources:
     - id: PZO9421
       pages: '29'

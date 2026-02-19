@@ -37,8 +37,6 @@ system:
       round.</p>
   descriptors:
     - mindAffecting
-  effectNotes:
-    - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
   learnedAt:
     bloodline:
       Impossible: 1
@@ -53,6 +51,10 @@ system:
     subDomain:
       Protean: 1
   level: 1
+  notes:
+    8c92autpf01PwWEp:
+      text: '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
+      type: effect
   school: enc
   sources:
     - id: PZO1110

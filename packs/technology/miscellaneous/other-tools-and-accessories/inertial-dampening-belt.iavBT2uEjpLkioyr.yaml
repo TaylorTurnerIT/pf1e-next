@@ -31,10 +31,12 @@ system:
       <strong>Cost</strong> 5,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, graviton lab</p>
-  effectNotes:
-    - Calculated charge cost base on height
   hp:
     base: 10
+  notes:
+    osRDD8g2YKihZgRG:
+      text: Calculated charge cost base on height
+      type: effect
   price: 10000
   sources:
     - id: PZO9272

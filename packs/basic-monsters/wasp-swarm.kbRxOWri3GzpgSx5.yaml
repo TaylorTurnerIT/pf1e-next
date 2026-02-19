@@ -177,8 +177,10 @@ items:
           the area of a swarm requires a caster level check (DC 20 + spell
           level). Using skills that involve patience and concentration requires
           a DC 20 Will save.</p>
-      effectNotes:
-        - plus @Use[Poison] and @Use[Distraction]
+      notes:
+        269I1uKNxezCc9l6:
+          text: plus @Use[Poison] and @Use[Distraction]
+          type: effect
       sources:
         - id: PZO1112
           pages: '313'

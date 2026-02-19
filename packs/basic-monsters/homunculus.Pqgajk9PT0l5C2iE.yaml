@@ -255,8 +255,6 @@ items:
           range:
             units: melee
           tag: bite
-      attackNotes:
-        - plus @Use[Poison]
       baseTypes:
         - Bite
       description:
@@ -267,6 +265,10 @@ items:
           rules on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
+      notes:
+        m66ojOwlvBGxjmOU:
+          text: plus @Use[Poison]
+          type: footer
       proficient: true
       subType: natural
       weaponGroups:

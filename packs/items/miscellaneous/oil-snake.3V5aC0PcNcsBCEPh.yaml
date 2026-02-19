@@ -24,6 +24,7 @@ system:
   sources:
     - id: PZO1132
       pages: '252'
+  subType: potion
   tags:
     - Alchemical Tools
 type: consumable

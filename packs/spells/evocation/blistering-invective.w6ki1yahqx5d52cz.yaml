@@ -51,8 +51,6 @@ system:
   descriptors:
     - fire
     - languageDependent
-  effectNotes:
-    - '@Skill[int;speaker]'
   learnedAt:
     class:
       alchemist: 2
@@ -62,6 +60,10 @@ system:
       mesmerist: 2
       skald: 2
   level: 2
+  notes:
+    kVyfmqpj44CBJraX:
+      text: '@Skill[int;speaker]'
+      type: effect
   school: evo
   sources:
     - id: PZO1118

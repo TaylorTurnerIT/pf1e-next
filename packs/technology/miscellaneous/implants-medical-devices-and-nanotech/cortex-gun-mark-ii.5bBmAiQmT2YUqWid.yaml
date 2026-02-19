@@ -58,10 +58,12 @@ system:
       DC 29; <strong>Cost</strong> 30,250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
-  effectNotes:
-    - Disposable after first use.
   hp:
     base: 10
+  notes:
+    yxc2gw0yA8UJ46ZE:
+      text: Disposable after first use.
+      type: effect
   price: 60500
   sources:
     - id: PZO9272

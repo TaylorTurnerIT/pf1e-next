@@ -68,11 +68,13 @@ system:
       <strong>Cost</strong> 70,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, nanotech lab</p>
-  effectNotes:
-    - See text for charge costs
   hardness: 10
   hp:
     base: 10
+  notes:
+    MUirDEYwT5Phgs84:
+      text: See text for charge costs
+      type: effect
   price: 140000
   properties:
     slf: true

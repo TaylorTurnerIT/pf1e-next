@@ -51,9 +51,6 @@ system:
       stones indirectly at a target (targeting DC 25). Heavy catapults have a
       hardness of 5 and 200 hit points. Heavy catapult stones cost 25 gp and
       weigh 90 pounds each.</p>
-  enh: null
-  equipped: true
-  hands: 1
   hardness: 5
   hp:
     base: 200

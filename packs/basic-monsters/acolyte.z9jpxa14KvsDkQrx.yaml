@@ -1863,7 +1863,6 @@ system:
       inUse: true
       kind: divine
       mode: prepared
-      psychic: false
   traits:
     ageCategory: adult
     size: med

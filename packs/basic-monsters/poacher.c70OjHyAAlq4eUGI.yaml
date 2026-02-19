@@ -817,6 +817,7 @@ items:
         base: 1
       identified: false
       price: 300
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -888,6 +889,7 @@ items:
       identified: false
       price: 50
       quantity: 2
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -955,6 +957,7 @@ items:
         base: 1
       identified: false
       price: 50
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -1326,9 +1329,11 @@ items:
             value: '0'
       baseTypes:
         - Handaxe
-      effectNotes:
-        - '@Use[Shield Bash#Attack;speaker]'
       masterwork: true
+      notes:
+        sENNQYc70otot7DL:
+          text: '@Use[Shield Bash#Attack;speaker]'
+          type: effect
       proficient: true
       subType: weapon
       weaponGroups:
@@ -1542,7 +1547,6 @@ system:
       inUse: true
       kind: divine
       mode: prepared
-      psychic: false
   traits:
     ageCategory: adult
     size: med

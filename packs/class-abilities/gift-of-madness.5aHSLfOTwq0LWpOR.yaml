@@ -38,8 +38,10 @@ system:
       compulsion effect.</p><p>At 7th level, the confusion lasts for a number of
       rounds equal to your oracle level.</p><p>You can use this ability a number
       of times per day equal to 3 + your Charisma modifier.</p>
-  effectNotes:
-    - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
+  notes:
+    0GYFKt9Zjh55Ih16:
+      text: '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
+      type: effect
   sources:
     - id: PZO1117
       pages: '54'

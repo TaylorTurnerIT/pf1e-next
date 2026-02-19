@@ -62,6 +62,7 @@ system:
         color: '#b0b0b0'
         origin:
           center: true
+          self: false
         size: '10'
         type: circle
       name: Fog Cloud

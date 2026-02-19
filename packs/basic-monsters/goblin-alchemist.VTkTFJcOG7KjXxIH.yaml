@@ -1204,6 +1204,7 @@ items:
         base: 1
       identified: false
       price: 50
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -1876,7 +1877,6 @@ system:
       inUse: true
       kind: alchemy
       mode: prepared
-      psychic: false
   traits:
     ageCategory: adult
     languages:

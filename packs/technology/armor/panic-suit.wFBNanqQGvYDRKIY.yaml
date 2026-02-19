@@ -40,11 +40,13 @@ system:
       <strong>Cost</strong> 1,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
       Technological Arms and Armor}, military lab</p>
-  effectNotes:
-    - disposable once all charges are consumed
   equipmentSubtype: mediumArmor
   hp:
     base: 10
+  notes:
+    rZdyT6yZAmHU6JJx:
+      text: disposable once all charges are consumed
+      type: effect
   price: 2000
   slot: armor
   sources:

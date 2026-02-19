@@ -55,8 +55,6 @@ system:
       its most recent action or because it has just been attacked).</p>
   descriptors:
     - mindAffecting
-  effectNotes:
-    - '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
   learnedAt:
     bloodline:
       Impossible: 4
@@ -84,6 +82,10 @@ system:
   level: 4
   materials:
     value: three nutshells
+  notes:
+    eu3PmTzrQIFcSy5r:
+      text: '@Draw[Compendium.pf1.roll-tables.RollTable.NQ3T7rnXC5agjl6D]'
+      type: effect
   school: enc
   sources:
     - id: PZO1110

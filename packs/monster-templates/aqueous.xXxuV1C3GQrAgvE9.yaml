@@ -36,8 +36,8 @@ system:
       point</p></td></tr><tr><td><p>5-10</p></td><td><p>3/-</p></td><td><p>15</p></td><td><p>1d6</p></td></tr><tr><td><p>11+</p></td><td><p>5/-</p></td><td><p>20</p></td><td><p>2d6</p></td></tr></tbody></table>
   dr:
     - formula: >-
-        gte(@attributes.hd.total, 5) + min(2,
-        floor((@attributes.hd.total + 1) / 6)) * 2
+        gte(@attributes.hd.total, 5) + min(2, floor((@attributes.hd.total + 1) /
+        6)) * 2
   eres:
     - formula: 5 + min(3, floor((@attributes.hd.total + 7) / 6)) * 5
       types:

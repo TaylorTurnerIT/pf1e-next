@@ -27,10 +27,12 @@ system:
       <strong>Cost</strong> 250
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, nanotech lab</p>
-  effectNotes:
-    - Grants 10 charges.
   hp:
     base: 10
+  notes:
+    VbtitzFjh8GwgeVF:
+      text: Grants 10 charges.
+      type: effect
   price: 500
   sources:
     - id: PZO9272

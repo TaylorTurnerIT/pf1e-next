@@ -174,8 +174,6 @@ items:
           notes:
             effect:
               - 1 point of Constitution damage.
-      attackNotes:
-        - plus diseased
       description:
         value: >-
           <p>A stirge drains blood at the end of its turn if it is attached to a
@@ -183,6 +181,10 @@ items:
           dealt 4 points of Constitution damage, it detaches and flies off to
           digest the meal. If its victim dies before the stirge's appetite has
           been sated, the stirge detaches and seeks a new target.</p>
+      notes:
+        o7VnIDnZB6aqAoJM:
+          text: plus diseased
+          type: footer
       showInQuickbar: true
       sources:
         - id: PZO1112

@@ -32,8 +32,6 @@ system:
       save:
         description: Reflex negates
         type: ref
-  attackNotes:
-    - 'Depth: [[min(3, floor(@cl / 2)) * 10]] ft'
   components:
     focus: true
     somatic: true
@@ -73,6 +71,10 @@ system:
   level: 2
   materials:
     focus: miniature shovel costing 10 gp
+  notes:
+    uLyGW1XyMmVzmLsq:
+      text: 'Depth: [[min(3, floor(@cl / 2)) * 10]] ft'
+      type: footer
   school: con
   sources:
     - id: PZO1115

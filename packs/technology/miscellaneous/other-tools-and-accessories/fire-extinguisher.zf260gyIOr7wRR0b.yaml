@@ -62,10 +62,12 @@ system:
       <strong>Cost</strong> 3,000
       gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
       Technological Item}, production lab</p>
-  effectNotes:
-    - Only applies to creatures of fire subtype
   hp:
     base: 10
+  notes:
+    k9NiYl4NebHAOE88:
+      text: Only applies to creatures of fire subtype
+      type: effect
   price: 6000
   sources:
     - id: PZO9272

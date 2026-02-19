@@ -31,7 +31,7 @@ system:
         type: free
         unchained:
           type: nonaction
-      attackBonus: "-@sizeBonus[Caster's Size]"
+      attackBonus: '-@sizeBonus[Caster''s Size]'
       bab: '@cl'
       name: Aid Another
   components:

@@ -52,11 +52,11 @@ system:
   links:
     supplements:
       - level: 2
-        uuid: Compendium.pf1.class-abilities.I1jekz0MhTB9eBO3
+        uuid: Compendium.pf1.class-abilities.Item.I1jekz0MhTB9eBO3
       - level: 8
-        uuid: Compendium.pf1.class-abilities.IAeyujyPMotxLAYF
+        uuid: Compendium.pf1.class-abilities.Item.IAeyujyPMotxLAYF
       - level: 15
-        uuid: Compendium.pf1.class-abilities.UqXkF4tWmWpYIa9A
+        uuid: Compendium.pf1.class-abilities.Item.UqXkF4tWmWpYIa9A
   sources:
     - id: PZO1118
       pages: '21'

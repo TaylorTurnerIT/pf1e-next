@@ -24,6 +24,7 @@ system:
         area: burst
         origin:
           center: true
+          self: false
         size: '10'
         type: circle
       name: Use

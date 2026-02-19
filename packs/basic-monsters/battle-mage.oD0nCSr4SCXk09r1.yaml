@@ -883,6 +883,7 @@ items:
         base: 1
       identified: false
       price: 300
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -2480,7 +2481,6 @@ system:
       inUse: true
       kind: arcane
       mode: prepared
-      psychic: false
   traits:
     ageCategory: adult
     ci:

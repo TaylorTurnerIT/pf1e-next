@@ -24,8 +24,6 @@ system:
       range:
         units: ft
         value: '20'
-  attackNotes:
-    - Maximum of two animals per day can be drawn from the bag.
   aura:
     school: con
   cl: 3
@@ -56,6 +54,10 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
+  notes:
+    S1otWfsCpbB32Hbb:
+      text: Maximum of two animals per day can be drawn from the bag.
+      type: footer
   price: 8500
   proficient: true
   scriptCalls:

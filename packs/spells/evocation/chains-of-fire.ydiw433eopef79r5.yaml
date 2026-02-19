@@ -31,8 +31,6 @@ system:
         value: >-
           one primary target, plus one secondary target/level (each of which
           must be within 30 ft. of the primary target)
-  attackNotes:
-    - 'Max arcs: [[@cl]]'
   components:
     focus: true
     somatic: true
@@ -55,6 +53,10 @@ system:
   level: 6
   materials:
     focus: a drop of oil and a small piece of flint
+  notes:
+    i4RsCBjsBfRwcpJb:
+      text: 'Max arcs: [[@cl]]'
+      type: footer
   school: evo
   sources:
     - id: PZO1121

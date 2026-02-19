@@ -44,8 +44,6 @@ system:
       uses:
         cost: '0'
         spellPointCost: '0'
-  attackNotes:
-    - 'Depth: [[min(3, floor(@cl / 2)) * 10]] ft'
   components:
     material: true
     somatic: true
@@ -80,6 +78,10 @@ system:
   materials:
     gpValue: 10
     value: powered diamond dust worth 10 gp
+  notes:
+    aWTldH7ggevBuRCR:
+      text: 'Depth: [[min(3, floor(@cl / 2)) * 10]] ft'
+      type: footer
   school: con
   sources:
     - id: PZO9468

@@ -65,6 +65,7 @@ system:
         color: '#cc7228'
         origin:
           center: true
+          self: false
         size: '10'
         type: circle
       name: Incendiary Cloud

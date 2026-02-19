@@ -20,7 +20,7 @@ system:
         unchained:
           cost: 2
           type: action
-      attackBonus: "-@sizeBonus[Caster's Size]"
+      attackBonus: '-@sizeBonus[Caster''s Size]'
       bab: '@cl'
       damage:
         parts:

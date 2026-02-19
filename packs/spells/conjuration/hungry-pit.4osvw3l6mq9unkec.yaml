@@ -56,8 +56,6 @@ system:
       uses:
         cost: '0'
         spellPointCost: '0'
-  attackNotes:
-    - 'Depth: [[min(10, floor(@cl / 2)) * 10]] ft'
   components:
     focus: true
     somatic: true
@@ -86,6 +84,10 @@ system:
   level: 5
   materials:
     focus: miniature shovel costing 10 gp
+  notes:
+    2h0PaGiMnBuXgJiz:
+      text: 'Depth: [[min(10, floor(@cl / 2)) * 10]] ft'
+      type: footer
   school: con
   sources:
     - id: PZO1115

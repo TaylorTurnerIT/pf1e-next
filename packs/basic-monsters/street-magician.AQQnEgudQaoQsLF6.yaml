@@ -588,6 +588,7 @@ items:
       identified: false
       price: 50
       quantity: 2
+      subType: potion
       unidentified:
         name: Potion
       uses:
@@ -2596,7 +2597,6 @@ system:
       inUse: true
       kind: arcane
       mode: prepared
-      psychic: false
     spelllike:
       ability: int
       arcaneSpellFailure: true
@@ -2614,7 +2614,6 @@ system:
         '1':
           base: 1
       mode: prepared
-      psychic: false
   traits:
     ageCategory: adult
     languages:

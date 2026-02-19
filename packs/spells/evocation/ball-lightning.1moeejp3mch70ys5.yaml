@@ -67,8 +67,6 @@ system:
       uses:
         cost: '0'
         spellPointCost: '0'
-  attackNotes:
-    - '-4 penalty to the save for creatures wearing metal armor.'
   components:
     divineFocus: 2
     material: true
@@ -108,6 +106,10 @@ system:
   level: 4
   materials:
     value: a small iron ring
+  notes:
+    CKP9kOo4XdpMf4uj:
+      text: '-4 penalty to the save for creatures wearing metal armor.'
+      type: footer
   school: evo
   sources:
     - id: PZO1115
