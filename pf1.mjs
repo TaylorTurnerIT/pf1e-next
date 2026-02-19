@@ -371,10 +371,13 @@ function markDeprecations() {
   Object.defineProperties(pf1.components, {
     ItemAction: {
       get() {
-        foundry.utils.logCompatibilityWarning("pf1.components.Action is deprecated in favor of pf1.components.Action", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
-        });
+        foundry.utils.logCompatibilityWarning(
+          "pf1.components.ItemAction is deprecated in favor of pf1.components.Action",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
         return pf1.components.Action;
       },
     },
