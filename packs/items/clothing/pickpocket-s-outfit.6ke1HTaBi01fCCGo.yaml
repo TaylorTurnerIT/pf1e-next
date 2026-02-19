@@ -13,7 +13,8 @@ system:
       normal:
         value: leather
   contextNotes:
-    - target: skill.slt
+    V0bz1VZSAQVsngC1:
+      target: skill.slt
       text: +[[2]] to hide small items on your body.
   description:
     value: >-

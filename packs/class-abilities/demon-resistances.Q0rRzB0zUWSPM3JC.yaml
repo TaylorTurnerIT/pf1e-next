@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: allSavingThrows
+    zw1AbVQvZbXaVr9A:
+      target: allSavingThrows
       text: +[[2 * min(2, floor((@class.level + 3) / 6))]] vs Poisons.
   description:
     value: >-

@@ -12,7 +12,8 @@ system:
       target: skill.ste
       type: competence
   contextNotes:
-    - target: skill.ste
+    VHwOyFLfPElNEtX4:
+      target: skill.ste
       text: >-
         @UUID[Compendium.pf1.class-abilities.Item.ytotO22rp5ji6rT1]{Hide in
         Plain Sight} as ranger in his favored terrain.

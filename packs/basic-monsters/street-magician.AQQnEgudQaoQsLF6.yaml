@@ -30,11 +30,14 @@ items:
           target: skill.per
           type: racial
       contextNotes:
-        - target: ac
-          text: +[[4]] Dodge vs Giants
-        - target: allSavingThrows
+        BEBvjdRLXJR34OxM:
+          target: allSavingThrows
           text: +[[2]] Racial vs Illusion Effects
-        - target: attack
+        HqzzRcliKzXpWfWR:
+          target: ac
+          text: +[[4]] Dodge vs Giants
+        tPhfndMdtC6lBBDN:
+          target: attack
           text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
       creatureSubtypes:
         - gnome

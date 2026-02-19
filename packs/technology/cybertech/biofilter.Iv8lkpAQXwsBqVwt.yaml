@@ -7,7 +7,8 @@ img: icons/commodities/tech/cylinder-blue.webp
 name: Biofilter
 system:
   contextNotes:
-    - target: fort
+    DFo5bLayu4Rvv7pQ:
+      target: fort
       text: >-
         +4 competence bonus on saving throws against disease and poison. When
         the user attempts such a saving throw, she rolls twice and takes the

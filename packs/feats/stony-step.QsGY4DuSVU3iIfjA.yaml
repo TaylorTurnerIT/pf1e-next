@@ -6,7 +6,8 @@ img: systems/pf1/icons/races/oread.png
 name: Stony Step
 system:
   contextNotes:
-    - target: landSpeed
+    q7lq3krTqTlJXUXn:
+      target: landSpeed
       text: >-
         Treat first @Distance[5 ft] of earth- or stone-based terrain as normal
         terrain.

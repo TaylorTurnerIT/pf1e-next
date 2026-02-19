@@ -12,7 +12,8 @@ system:
       target: allSavingThrows
       type: sacred
   contextNotes:
-    - target: allSavingThrows
+    ES8sjo0Eowtq67wy:
+      target: allSavingThrows
       text: >-
         +[[if(gte(@item.level, 10), (1 + floor(@item.level / 5)))] against
         curses, diseases, and poisons.

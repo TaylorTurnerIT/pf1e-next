@@ -14,7 +14,8 @@ system:
     - klo
     - per
   contextNotes:
-    - target: skill.dip
+    lCXjFxYdVPtkG01o:
+      target: skill.dip
       text: >-
         +[[max(1, floor(@class.level / 2)]] to negotiate the terms of an
         agreement.

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/tiring-critical.jpg
 name: Tiring Critical
 system:
   contextNotes:
-    - target: critical
+    rjPmyMzgbHuRIfD9:
+      target: critical
       text: Causes @Condition[fatigued]
   description:
     summary: Whenever you score a critical hit, the target is fatigued

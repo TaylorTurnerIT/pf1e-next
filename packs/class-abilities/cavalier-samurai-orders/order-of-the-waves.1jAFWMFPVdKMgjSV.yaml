@@ -14,7 +14,8 @@ system:
     - kge
     - per
   contextNotes:
-    - target: skill.kge
+    TnBRtfhcQMfbtmUK:
+      target: skill.kge
       text: >-
         +[[max(1, floor(@class.level / 2)]] if check involves finding an
         underwater location

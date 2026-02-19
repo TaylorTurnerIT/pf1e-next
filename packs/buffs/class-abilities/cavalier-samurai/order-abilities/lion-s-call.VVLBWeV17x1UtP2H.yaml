@@ -12,7 +12,8 @@ system:
       target: attack
       type: competence
   contextNotes:
-    - target: allSavingThrows
+    2VpaSMIDbd05SHA0:
+      target: allSavingThrows
       text: +[[0]] competence against fear
   description:
     instructions: >-

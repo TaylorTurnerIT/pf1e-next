@@ -11,10 +11,12 @@ system:
       target: cmb.bullRush
       type: untyped
   contextNotes:
-    - target: cmb.bullRush
-      text: No AoO
-    - target: cmd
+    g1gWdzSHjTItCypC:
+      target: cmd
       text: +[[2]] vs Bull Rush
+    oiXVKjiR5mpoKdoP:
+      target: cmb.bullRush
+      text: No AoO
   description:
     summary: +2 bonus on bull rush attempts, no attack of opportunity
     value: >-

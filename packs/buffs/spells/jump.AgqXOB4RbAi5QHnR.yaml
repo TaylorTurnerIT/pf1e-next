@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Jump
 system:
   contextNotes:
-    - target: skill.acr
+    K2QfG4KuJBShLjtc:
+      target: skill.acr
       text: +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]] to Jump.
   description:
     instructions: <p>Set item level to caster level.</p>

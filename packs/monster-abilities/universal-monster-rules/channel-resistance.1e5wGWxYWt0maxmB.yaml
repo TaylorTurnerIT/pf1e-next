@@ -8,7 +8,8 @@ name: Channel Resistance
 system:
   abilityType: ex
   contextNotes:
-    - target: allSavingThrows
+    u57vz3hDBNdKfjl5:
+      target: allSavingThrows
       text: +[[4]] to resist channel energy.
   description:
     instructions: >-

@@ -8,7 +8,8 @@ name: Fragile
 system:
   abilityType: ex
   contextNotes:
-    - target: fort
+    4cesgwllty3MubQv:
+      target: fort
       text: '@Condition[staggered] 1 round when failing.'
   description:
     value: >-

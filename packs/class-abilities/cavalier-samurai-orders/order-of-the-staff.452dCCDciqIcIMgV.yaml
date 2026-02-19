@@ -14,11 +14,13 @@ system:
     - kar
     - kna
   contextNotes:
-    - target: skill.kar
+    ZRGPviTkljFHrKDD:
+      target: skill.kar
       text: >-
         +[[max(1, floor(@class.level / 2)]] to identify spells cast by arcane
         spellcasters
-    - target: skill.kna
+    xnggYwhWwUIIv7CY:
+      target: skill.kna
       text: >-
         +[[max(1, floor(@class.level / 2)]] to identify spells cast by divine
         spellcasters

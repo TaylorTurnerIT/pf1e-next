@@ -19,7 +19,8 @@ system:
       - Investigator
       - Ninja
   contextNotes:
-    - target: skill.blf
+    kE9J5ZbtShWQkoZf:
+      target: skill.blf
       text: 'Honeyed Words: roll two dice and take the better result.'
   description:
     value: >-

@@ -7,7 +7,8 @@ img: icons/equipment/chest/collar-steel.webp
 name: Neck Guard
 system:
   contextNotes:
-    - target: ac
+    X0SKYLvKlvgGuue0:
+      target: ac
       text: +[[1]] stacking armor bonus against vampires.
   description:
     value: >-

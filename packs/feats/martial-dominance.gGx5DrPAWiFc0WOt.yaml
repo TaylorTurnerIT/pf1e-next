@@ -18,7 +18,8 @@ system:
       target: skill.int
       type: untyped
   contextNotes:
-    - target: critical
+    SpBHRTz1GxRwDZx5:
+      target: critical
       text: >-
         When confirming a critical hit, can @Skill[int#demoralize] target as
         immediate action through @Use[Martial Dominance;speaker]

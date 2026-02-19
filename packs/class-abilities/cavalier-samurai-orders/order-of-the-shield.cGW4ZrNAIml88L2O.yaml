@@ -14,7 +14,8 @@ system:
     - hea
     - klo
   contextNotes:
-    - target: skill.hea
+    pXPs1z6cFxU5B0jl:
+      target: skill.hea
       text: +[[max(1, floor(@class.level / 2)]] when used on other creatures.
   description:
     value: >-

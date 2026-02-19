@@ -16,7 +16,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: cmb.sunder
+    j1DOS2hqRxx9qN5E:
+      target: cmb.sunder
       text: +[[floor(@class.level / 2)]] on damage
   description:
     value: >-

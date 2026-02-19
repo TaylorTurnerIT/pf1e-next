@@ -45,7 +45,8 @@ system:
     - acr
     - klo
   contextNotes:
-    - target: skill.acr
+    C2mQAHGaRxUPu9Ly:
+      target: skill.acr
       text: +[[@abilities.str.mod + max(1, floor(@class.level / 2)]] to jump
   description:
     value: >-

@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/weapon_04.jpg
 name: Sundering Strike
 system:
   contextNotes:
-    - target: critical
+    V4xszf8F7KMsVB8w:
+      target: critical
       text: >-
         May sunder targets weapon as part of the critical hit, if confirmation
         roll exceeds targets CMD.

@@ -11,9 +11,11 @@ system:
       target: cmb.steal
       type: untyped
   contextNotes:
-    - target: cmb
+    gXNOJ3FDAWtDt4h8:
+      target: cmb
       text: No AoO
-    - target: cmd
+    lolTW2T20tG7gD6h:
+      target: cmd
       text: +[[2]] vs Steal
   description:
     summary: +2 bonus on steal attempts, no attack of opportunity

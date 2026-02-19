@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blood_12.jpg
 name: Dreadful Carnage
 system:
   contextNotes:
-    - target: attack
+    FCv6o17vGkub8lhJ:
+      target: attack
       text: >-
         When reducing an enemy to 0 or fewer hit points, make a free
         @Skill[int#demoralize] check against all enemies within @Distance[30

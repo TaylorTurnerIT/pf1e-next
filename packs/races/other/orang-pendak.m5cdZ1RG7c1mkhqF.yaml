@@ -20,12 +20,15 @@ system:
       target: int
       type: racial
   contextNotes:
-    - target: skill.clm
-      text: +[[2]] Racial in Jungles and Forests
-    - target: skill.ste
-      text: +[[2]] Racial in Jungles and Forests
-    - target: skill.han
+    EKWUvG6WUIShdkYb:
+      target: skill.han
       text: +[[4]] Racial vs. Apes and Monkeys
+    K5xZ3FslUTTCflIy:
+      target: skill.clm
+      text: +[[2]] Racial in Jungles and Forests
+    OpeNQwEhbPVU7qqC:
+      target: skill.ste
+      text: +[[2]] Racial in Jungles and Forests
   creatureSubtypes:
     - Orang-Pendak
   creatureTypes:

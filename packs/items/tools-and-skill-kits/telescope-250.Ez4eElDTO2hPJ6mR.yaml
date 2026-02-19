@@ -14,7 +14,8 @@ system:
           type: minute
       name: Assemble, disassemble or move significantly
   contextNotes:
-    - target: skill.per
+    yntsvLvKeJtG0hQJ:
+      target: skill.per
       text: >-
         +[[6]] Circumstance bonus to discern celestial bodies and on Knowledge
         (geography) checks to learn about the planets when used at night.

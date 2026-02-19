@@ -24,7 +24,8 @@ system:
         description: Fortitude, staggered
         type: fort
   contextNotes:
-    - target: critical
+    Ml7YRvjWgC3CflQ5:
+      target: critical
       text: '@Use[Stunning Critical;speaker]'
   description:
     summary: Whenever you score a critical hit, the target is stunned

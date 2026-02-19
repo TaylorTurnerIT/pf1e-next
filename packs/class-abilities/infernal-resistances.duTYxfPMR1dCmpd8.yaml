@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: allSavingThrows
+    KfofHHWDCK3Zm9Y3:
+      target: allSavingThrows
       text: +[[2 + if(gte(@class.unlevel, 9), 2)]] vs Poisons.
   description:
     value: >-

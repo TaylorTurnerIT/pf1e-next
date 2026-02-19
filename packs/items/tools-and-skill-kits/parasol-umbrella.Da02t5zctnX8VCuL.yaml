@@ -7,7 +7,8 @@ img: icons/commodities/cloth/cloth-green-stripe.webp
 name: Parasol, umbrella
 system:
   contextNotes:
-    - target: fort
+    LbEHe2pUdMmsK9TX:
+      target: fort
       text: +[[1]] circumstance on hourly save in heaty environments
   description:
     value: >-

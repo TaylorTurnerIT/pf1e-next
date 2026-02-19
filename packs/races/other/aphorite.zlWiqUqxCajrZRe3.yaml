@@ -20,7 +20,8 @@ system:
       target: dex
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    hzHf9L1mxGXf4VqU:
+      target: allSavingThrows
       text: +[[2]] vs Poison and Mind-affecting effects
   creatureSubtypes:
     - native

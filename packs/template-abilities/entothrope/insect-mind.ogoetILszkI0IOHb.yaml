@@ -8,7 +8,8 @@ name: Insect Mind
 system:
   abilityType: ex
   contextNotes:
-    - target: allSavingThrows
+    DwXVCXPTjTbFPULp:
+      target: allSavingThrows
       text: +[[4]] against mind-affecting effects while in human or hybrid form.
   description:
     value: >-

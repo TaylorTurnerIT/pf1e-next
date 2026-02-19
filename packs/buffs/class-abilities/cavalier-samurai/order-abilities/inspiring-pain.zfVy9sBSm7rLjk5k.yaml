@@ -7,9 +7,11 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Inspiring Pain
 system:
   contextNotes:
-    - target: meleeWeapon
+    iKs7hbv5q2GAVVH3:
+      target: meleeWeapon
       text: +[[2]] bonus on nonlethal weapon damage roll
-    - target: rangedWeapon
+    zuACRVChSg0l0kWD:
+      target: rangedWeapon
       text: +[[2]] bonus on nonlethal weapon damage roll
   description:
     value: >-

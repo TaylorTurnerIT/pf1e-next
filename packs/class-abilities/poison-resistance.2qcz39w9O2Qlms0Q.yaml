@@ -11,7 +11,8 @@ system:
       - Alchemist
       - Investigator
   contextNotes:
-    - target: allSavingThrows
+    Ru11X7bP2eXqVexw:
+      target: allSavingThrows
       text: +[[min(6, floor((@class.level + 1) / 3) * 2)]] vs poison
   description:
     value: >-

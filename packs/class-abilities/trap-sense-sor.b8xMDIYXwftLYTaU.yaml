@@ -9,12 +9,15 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: skill.per
-      text: +[[2]] to notice traps
-    - target: ref
-      text: +[[min(5, 1 + floor((@class.level - 3) / 4))]] vs traps
-    - target: ac
+    DlTxFOxJ4qw1eiYm:
+      target: ac
       text: +[[min(5, 1 + floor((@class.level - 3) / 4))]] dodge vs traps
+    RGbQqXdSobtbsxwG:
+      target: skill.per
+      text: +[[2]] to notice traps
+    tY8DdmWzdhBdMPk7:
+      target: ref
+      text: +[[min(5, 1 + floor((@class.level - 3) / 4))]] vs traps
   description:
     value: >-
       <p>At 3rd level, you develop a sixth sense that helps you avoid traps. You

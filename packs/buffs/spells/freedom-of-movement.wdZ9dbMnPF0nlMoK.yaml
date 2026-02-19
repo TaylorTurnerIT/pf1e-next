@@ -9,14 +9,18 @@ system:
   ci:
     - paralyze
   contextNotes:
-    - target: skill.esc
-      text: Automatically succeeds to escape a grapple or pin.
-    - target: cmb
-      text: Automatically succeeds to escape a grapple or pin.
-    - target: cmd
+    29dOruHhuhw0gUvh:
+      target: cmd
       text: Cannot be grappled.
-    - target: allSavingThrows
+    6fc8GIAmKEwBkWHJ:
+      target: cmb
+      text: Automatically succeeds to escape a grapple or pin.
+    OEk6zKKyScMnwOTQ:
+      target: allSavingThrows
       text: Immune to effects that impedes movement.
+    z7IjFIPc83E3PGeq:
+      target: skill.esc
+      text: Automatically succeeds to escape a grapple or pin.
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-

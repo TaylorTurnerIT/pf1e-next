@@ -12,7 +12,8 @@ system:
   ci:
     - petrify
   contextNotes:
-    - target: allSavingThrows
+    AcLKt6jw5RiPsh27:
+      target: allSavingThrows
       text: +[[4]] racial bonus on saves against poison.
   description:
     value: >-

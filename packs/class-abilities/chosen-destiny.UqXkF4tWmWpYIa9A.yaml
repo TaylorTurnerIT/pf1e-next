@@ -19,7 +19,8 @@ system:
     classes:
       - Samurai
   contextNotes:
-    - target: will
+    en8ECXYqS02wh9UG:
+      target: will
       text: Roll twice and take the better result on charm and compulsion effects
   description:
     value: >-

@@ -28,7 +28,8 @@ system:
       target: skill.umd
       type: racial
   contextNotes:
-    - target: skill.han
+    uRn6axOUD4eREzjV:
+      target: skill.han
       text: +[[4]] to Influence Rodents
   creatureSubtypes:
     - ratfolk

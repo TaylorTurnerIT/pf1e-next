@@ -13,25 +13,35 @@ system:
     - kar
     - kna
   contextNotes:
-    - target: skill.kar
+    4ABy3QIlypTcruCb:
+      target: skill.kpl
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kdu
+    DhaTbfIGopDzyHga:
+      target: skill.ken
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.ken
+    EOpCsZDsLqPhiWp3:
+      target: skill.kna
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kge
+    G9PR8SNczH9gk4OQ:
+      target: skill.kge
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.khi
+    H3Zw57fCYm9jgUlG:
+      target: skill.kre
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.klo
+    JjyTkZOOT8IeS6qY:
+      target: skill.khi
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kna
+    bYeSNbYe3q6XYaA9:
+      target: skill.klo
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kno
+    dTrq8D93p8fhWeEM:
+      target: skill.kar
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kpl
+    iTZgdVL4tjVkbNxe:
+      target: skill.kdu
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
-    - target: skill.kre
+    jv5nRuea3RD4jD58:
+      target: skill.kno
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
   description:
     value: >-

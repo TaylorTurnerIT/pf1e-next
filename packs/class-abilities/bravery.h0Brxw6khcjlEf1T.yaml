@@ -10,7 +10,8 @@ system:
     classes:
       - Fighter
   contextNotes:
-    - target: will
+    8o852MvQnKASJDU4:
+      target: will
       text: +[[floor((@class.level + 2) / 4)]] vs fear effects
   description:
     value: >-

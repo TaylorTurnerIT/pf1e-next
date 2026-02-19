@@ -12,7 +12,8 @@ system:
       target: skill.dip
       type: circumstance
   contextNotes:
-    - target: skill.dis
+    OpBwoBUb36QIOCbI:
+      target: skill.dis
       text: >-
         +[[2]] circumstance to appear as a geisha, noble, or other high standing
         member of Minkai society

@@ -14,7 +14,8 @@ system:
     - klo
     - lin
   contextNotes:
-    - target: skill.sen
+    aj8gHr1gFD1EL6GM:
+      target: skill.sen
       text: >-
         +[[max(1, floor(@class.level / 2)]] to determine whether someone is
         bluffing and to determine whether a creature’s behavior is being

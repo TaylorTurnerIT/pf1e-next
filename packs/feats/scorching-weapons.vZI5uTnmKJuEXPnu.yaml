@@ -15,7 +15,8 @@ system:
       target:
         value: Up to two held manufactured metallic weapons
   contextNotes:
-    - target: allSavingThrows
+    Il2IeV5aPJBKQWil:
+      target: allSavingThrows
       text: >-
         +[[2]] bonus vs. fire attacks and spells with the fire or light
         descriptor

@@ -12,9 +12,11 @@ system:
       target: skill.clm
       type: competence
   contextNotes:
-    - target: skill.acr
+    1nLAAjzRZFe2aXsO:
+      target: skill.acr
       text: +[[4]] Competence to Balance.
-    - target: cmd
+    z3lSfFBM8D9B20YJ:
+      target: cmd
       text: >-
         +[[4]] Competence vs Bull Rush, Drag, Reposition, and Trip. Immune to
         Disarm.

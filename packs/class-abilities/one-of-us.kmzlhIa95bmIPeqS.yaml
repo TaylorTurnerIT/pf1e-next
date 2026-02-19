@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: allSavingThrows
+    P2azrW1bfmfOrtpV:
+      target: allSavingThrows
       text: +[[4]] morale vs Spells and spell-like abilities cast by undead.
   description:
     value: >-

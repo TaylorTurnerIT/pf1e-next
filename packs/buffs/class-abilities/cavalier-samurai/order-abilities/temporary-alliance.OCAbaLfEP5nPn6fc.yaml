@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Temporary Alliance
 system:
   contextNotes:
-    - target: attack
-      text: +[[1]] competence on targets threatend by your allying cavalier/samurai.
-    - target: allSavingThrows
+    JJwDGPV5QcTgAfDo:
+      target: allSavingThrows
       text: >-
         +[[1]] competence when caster is threatend by your allying
         cavalier/samurai.
+    k6JE7zC50YctvwNx:
+      target: attack
+      text: +[[1]] competence on targets threatend by your allying cavalier/samurai.
   description:
     instructions: <p>Set item level to allying cavalier/samurai's level.</p>
     value: >-

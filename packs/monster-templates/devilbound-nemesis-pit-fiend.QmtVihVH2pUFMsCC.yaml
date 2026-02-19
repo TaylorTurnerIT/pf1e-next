@@ -28,7 +28,8 @@ system:
       target: str
       type: untyped
   contextNotes:
-    - target: allSavingThrows
+    FrlvhfwN4IrS6Okg:
+      target: allSavingThrows
       text: +[[4]] vs poison
   crOffset: '1'
   description:

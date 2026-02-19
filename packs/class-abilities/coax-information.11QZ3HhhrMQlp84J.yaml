@@ -12,14 +12,16 @@ system:
       - Investigator
       - Ninja
   contextNotes:
-    - target: skill.blf
-      text: >-
-        Coax Information: Bluff in place of Intimidate to force an opponent to
-        act friendly toward her.
-    - target: skill.dip
+    dIxlpJN8Kx3cfyGk:
+      target: skill.dip
       text: >-
         Coax Information: Diplomacy in place of Intimidate to force an opponent
         to act friendly toward her.
+    wnzAf2fwvx4uQPE1:
+      target: skill.blf
+      text: >-
+        Coax Information: Bluff in place of Intimidate to force an opponent to
+        act friendly toward her.
   description:
     value: >-
       <p>A character with this talent can use Bluff or Diplomacy in place of

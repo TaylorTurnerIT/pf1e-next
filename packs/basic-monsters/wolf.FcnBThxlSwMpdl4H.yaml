@@ -21,7 +21,8 @@ items:
         - ste
         - swm
       contextNotes:
-        - target: skill.sur
+        B6VFoDNTPUdZ7vBU:
+          target: skill.sur
           text: +[[4]] when tracking by scent.
       description:
         value: >-

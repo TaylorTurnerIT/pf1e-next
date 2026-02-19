@@ -12,7 +12,8 @@ system:
       target: attack
       type: sacred
   contextNotes:
-    - target: will
+    2m8D8lKYpFOl82pB:
+      target: will
       text: +[[1]] Sacred bonus vs Fear effects.
   description:
     instructions: <p>Set item level to caster level.</p>

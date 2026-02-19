@@ -20,7 +20,8 @@ system:
       target: str
       type: racial
   contextNotes:
-    - target: skill.ste
+    SM8NNtI9Lfx1BIEZ:
+      target: skill.ste
       text: +[[4]] Racial in Marshes and Forested Areas
   creatureSubtypes:
     - grippli

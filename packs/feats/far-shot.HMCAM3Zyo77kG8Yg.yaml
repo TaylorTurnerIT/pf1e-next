@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/far-shot.jpg
 name: Far Shot
 system:
   contextNotes:
-    - target: rangedWeapon
+    lqL1s8ibmsRFJlV2:
+      target: rangedWeapon
       text: Decrease ranged penalties by half.
   description:
     summary: Decrease ranged penalties by half

@@ -14,16 +14,21 @@ system:
           type: minute
       name: Don / remove
   contextNotes:
-    - target: cmb.bullRush
+    TZBxObIq1nQQCaen:
+      target: cmb.trip
       text: '-[[4]] on rough ice'
-    - target: cmb.drag
+    eWmslLgC1pAuGBkt:
+      target: cmb.drag
       text: '-[[4]] on rough ice'
-    - target: cmb.trip
-      text: '-[[4]] on rough ice'
-    - target: cmd
-      text: '-[[4]] on rough ice against bull rush, drag or trip maneuver'
-    - target: landSpeed
+    m2C5lrUynot5VRFk:
+      target: landSpeed
       text: full speed on level icy surfaces
+    nQcIBEVwjaPtN9Qk:
+      target: cmd
+      text: '-[[4]] on rough ice against bull rush, drag or trip maneuver'
+    xOeYYdi13cKlZlp6:
+      target: cmb.bullRush
+      text: '-[[4]] on rough ice'
   description:
     unidentified: >-
       <p>These honed metal blades are worn on boots to enable swift passage over

@@ -23,7 +23,8 @@ system:
         description: Fortitude, dazzled
         type: fort
   contextNotes:
-    - target: critical
+    qJu71Buvjhp3E1SP:
+      target: critical
       text: '@Use[Blinding Critical;speaker]'
   description:
     summary: Whenever you score a critical hit, the target is blinded

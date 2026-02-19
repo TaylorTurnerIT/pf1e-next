@@ -23,7 +23,8 @@ system:
         description: Fortitude, staggered for 1 round
         type: fort
   contextNotes:
-    - target: critical
+    peATFQFPDMfNC2cQ:
+      target: critical
       text: '@Use[Staggering Critical;speaker]'
   description:
     summary: Whenever you score a critical hit, the target is staggered

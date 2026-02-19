@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Seek Retribution
 system:
   contextNotes:
-    - target: attack
+    4cLn9PwTELE9VVBT:
+      target: attack
       text: >-
         +[[@abilities.cha.mod]] on weapon damage rolls against oathbreaking
         creature.

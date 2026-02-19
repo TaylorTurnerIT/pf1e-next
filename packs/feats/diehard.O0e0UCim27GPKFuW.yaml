@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/diehard.jpg
 name: Diehard
 system:
   contextNotes:
-    - target: conChecks
+    BPS3HoBRoQ2mmaRD:
+      target: conChecks
       text: You automatically stabilize.
   description:
     summary: Automatically stabilize and remain conscious below 0 hp

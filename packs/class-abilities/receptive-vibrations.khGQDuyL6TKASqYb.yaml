@@ -10,7 +10,8 @@ system:
     classes:
       - Wizard
   contextNotes:
-    - target: skill.per
+    Eaze34vwsGyLeWBq:
+      target: skill.per
       text: +[[floor(@class.unlevel / 2)]] bonus to avoid being surprised.
   description:
     value: >-

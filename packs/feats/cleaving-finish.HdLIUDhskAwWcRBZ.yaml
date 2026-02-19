@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/red_12.jpg
 name: Cleaving Finish
 system:
   contextNotes:
-    - target: meleeWeapon
+    e9WqHvzaJmLScXTL:
+      target: meleeWeapon
       text: >-
         If the target drops to 0 or less hit points, once per round, you can
         make another attack against an opponent in reach.

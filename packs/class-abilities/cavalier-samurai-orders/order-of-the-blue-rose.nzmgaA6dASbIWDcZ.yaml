@@ -14,7 +14,8 @@ system:
     - khi
     - kno
   contextNotes:
-    - target: skill.dip
+    VPWjBx0Uor2sn5Gt:
+      target: skill.dip
       text: >-
         +[[max(1, floor(@class.level / 2))]] to mediate a dispute between two
         parties that do not include him

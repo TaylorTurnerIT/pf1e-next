@@ -14,7 +14,8 @@ system:
     - khi
     - kno
   contextNotes:
-    - target: skill.kno
+    rWMHmNdARfn9Acw6:
+      target: skill.kno
       text: >-
         +[[if(@skills.kno.rank, max(1, floor(@class.level / 2)))]] if the nobles
         or politics of his land are involved

@@ -36,7 +36,8 @@ system:
       target: skill.clm
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    FY6xmjGZOXqZmVXC:
+      target: allSavingThrows
       text: +[[2]] Racial vs Fear
   creatureSubtypes:
     - halfling

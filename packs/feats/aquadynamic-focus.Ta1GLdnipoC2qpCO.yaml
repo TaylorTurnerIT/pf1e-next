@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blue_36.jpg
 name: Aquadynamic Focus
 system:
   contextNotes:
-    - target: meleeWeapon
+    35XWJGFdRentfRYw:
+      target: meleeWeapon
       text: >-
         No penalty for attack and damage rolls when fighting underwater with
         your weapon focus weapon.

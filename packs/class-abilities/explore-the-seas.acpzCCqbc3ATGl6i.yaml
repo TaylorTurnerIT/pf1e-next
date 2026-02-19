@@ -16,9 +16,11 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: init
+    P7PRWSVKUwZV7tP5:
+      target: skill.per
       text: +[[2]] morale bonus when exploring a new location underwater
-    - target: skill.per
+    V1E0cnlnIU391xjY:
+      target: init
       text: +[[2]] morale bonus when exploring a new location underwater
   description:
     value: >-

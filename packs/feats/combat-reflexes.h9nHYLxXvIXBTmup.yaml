@@ -14,7 +14,8 @@ system:
       img: systems/pf1/icons/feats/combat-reflexes.jpg
       name: Use
   contextNotes:
-    - target: attack
+    HcSjLnpsyXGSEHAb:
+      target: attack
       text: '[[@item.uses.value]] AoO available.'
   description:
     instructions: <p>Spend 1 charge after use. Charges tracks total AoOs.</p>

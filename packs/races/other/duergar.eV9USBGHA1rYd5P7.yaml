@@ -25,7 +25,8 @@ system:
       target: cha
       type: racial
   contextNotes:
-    - target: cmd
+    yV5yXBXmEfLRZJah:
+      target: cmd
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
   creatureSubtypes:
     - dwarf

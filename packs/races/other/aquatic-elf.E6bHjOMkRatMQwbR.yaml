@@ -26,12 +26,14 @@ system:
   classSkills:
     - swm
   contextNotes:
-    - target: allSavingThrows
+    Gf39fCSGLBKXFP1Z:
+      target: skill.spl
+      text: +[[2]] to Identify Magic Items
+    Yr9hmiatyqsci5iY:
+      target: allSavingThrows
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep
-    - target: skill.spl
-      text: +[[2]] to Identify Magic Items
   creatureSubtypes:
     - elf
     - aquatic

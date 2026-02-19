@@ -15,7 +15,8 @@ system:
       type: competence
   cl: 8
   contextNotes:
-    - target: concentration
+    SY9rGf7ddCfAp5iE:
+      target: concentration
       text: +[[5]] competence bonus to cast a spell defensively
   description:
     value: >-

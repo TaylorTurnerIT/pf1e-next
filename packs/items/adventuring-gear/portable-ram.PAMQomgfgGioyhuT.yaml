@@ -7,7 +7,8 @@ img: icons/weapons/maces/mace-skull-ram.webp
 name: Portable Ram
 system:
   contextNotes:
-    - target: strChecks
+    oT6iqrPdaatZHEgy:
+      target: strChecks
       text: |-
         +2 circumstance bonus to break open a door.
         A second person helping increases this bonus by +2.

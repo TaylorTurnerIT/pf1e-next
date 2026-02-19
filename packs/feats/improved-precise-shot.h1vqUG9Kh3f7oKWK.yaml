@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-precise-shot.jpg
 name: Improved Precise Shot
 system:
   contextNotes:
-    - target: attack
+    IwNNA3VxHGY9ecgE:
+      target: attack
       text: >-
         Ranged attacks ignore the AC bonus granted to targets by anything less
         than total cover, and the miss chance granted to targets by anything

@@ -10,11 +10,13 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: ac
+    6Ct0uzz11I5cQVD3:
+      target: ac
       text: >-
         +[[min(floor((@class.unlevel + 1) / 4), 5)]] during surprise rounds or
         unaware attacks.
-    - target: allSavingThrows
+    HtogsMxYsQVmAZK9:
+      target: allSavingThrows
       text: >-
         +[[min(floor((@class.unlevel + 1) / 4), 5)]] during surprise rounds or
         unaware attacks.

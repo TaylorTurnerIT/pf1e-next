@@ -11,10 +11,12 @@ system:
       target: cmb.grapple
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    ZnfM9iTHIs8PnyBs:
+      target: cmd
       text: +[[2]] vs Grapple
+    oumCI8xeTqFCeedM:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on grapple attempts, no attack of opportunity
     value: >-

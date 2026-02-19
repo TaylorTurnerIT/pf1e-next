@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/sickening-critical.jpg
 name: Sickening Critical
 system:
   contextNotes:
-    - target: critical
+    9ZoC1m64pUyrPPVh:
+      target: critical
       text: '@Condition[sickened] for [[1]] minute'
   description:
     summary: Whenever you score a critical hit, the target is sickened

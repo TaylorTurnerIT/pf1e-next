@@ -27,7 +27,8 @@ system:
       target: skill.ste
       type: racial
   contextNotes:
-    - target: skill.sur
+    6yAuUbSqaLxKrp1b:
+      target: skill.sur
       text: +[[6]] Racial to Follow Tracks
   crOffset: '2'
   description:

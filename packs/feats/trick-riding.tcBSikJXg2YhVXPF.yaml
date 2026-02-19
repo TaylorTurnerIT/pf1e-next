@@ -6,9 +6,11 @@ img: systems/pf1/icons/feats/animal-affinity.jpg
 name: Trick Riding
 system:
   contextNotes:
-    - target: skill.rid
+    AQ0gJ6drpu4jJCp6:
+      target: skill.rid
       text: No -[[5]] on riding bareback.
-    - target: skill.rid
+    PxhZaklfZ6OaFxVa:
+      target: skill.rid
       text: >-
         Automatically succeed on ride checks DC 15 or lower when wearing light
         or no armor.

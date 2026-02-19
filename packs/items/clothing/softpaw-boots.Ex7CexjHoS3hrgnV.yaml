@@ -12,7 +12,8 @@ system:
       target: skill.ste
       type: circumstance
   contextNotes:
-    - target: skill.ste
+    9Md6S7OWVDO96ICb:
+      target: skill.ste
       text: +2 DC to notice and follow your tracks
   description:
     value: >-

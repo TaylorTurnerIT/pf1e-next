@@ -24,7 +24,8 @@ system:
       type: resist
   cl: 14
   contextNotes:
-    - target: cl
+    HakPMxslaiwohm3z:
+      target: cl
       text: +[[2]] enhancement bonus made to overcome spell resistance
   description:
     value: >-

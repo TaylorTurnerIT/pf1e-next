@@ -12,9 +12,11 @@ system:
       target: skill.blf
       type: circumstance
   contextNotes:
-    - target: allSavingThrows
+    JAQHloxzyqY7qZkn:
+      target: allSavingThrows
       text: 50% chance to avoid gaze attacks
-    - target: attack
+    ew3afqjma3CADiDR:
+      target: attack
       text: 20% miss chance as other creatures count as concealed
   description:
     value: >-

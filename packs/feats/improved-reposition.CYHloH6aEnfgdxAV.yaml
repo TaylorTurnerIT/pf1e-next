@@ -11,10 +11,12 @@ system:
       target: cmb.reposition
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    PnRARwbPnmNJv62g:
+      target: cmd
       text: +[[2]] vs Reposition
+    wea1gNDwqUvmsjfY:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on reposition attempts, no attack of opportunity
     value: >-

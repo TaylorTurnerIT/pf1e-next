@@ -35,9 +35,11 @@ system:
     classes:
       - Kineticist
   contextNotes:
-    - target: conChecks
+    DxaTj2Fmmv6Z5LOs:
+      target: conChecks
       text: Can breathe underwater and is not affected by suffocation.
-    - target: concentration
+    L4LUO5tEuZzXvyAK:
+      target: concentration
       text: Can breathe underwater and does not need to roll to cast underwater.
   description:
     value: >-

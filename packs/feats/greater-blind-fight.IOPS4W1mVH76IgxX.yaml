@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/shadow_12.jpg
 name: Greater Blind-Fight
 system:
   contextNotes:
-    - target: melee
+    ll4fsNxkUAZtDBhC:
+      target: melee
       text: >-
         Ignore less than total concealment and treat total concealment as normal
         concealment.
-    - target: ac
+    ub4lFZ7rdreBgpbV:
+      target: ac
       text: >-
         Does not lose Dex to AC against pinpointed invisible/hidden attacker,
         and such attacker does not gain +[[2]] to hit.

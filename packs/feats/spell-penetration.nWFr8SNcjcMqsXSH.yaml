@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/spell-penetration.jpg
 name: Spell Penetration
 system:
   contextNotes:
-    - target: cl
+    f1RD3rCyxmNuLYzM:
+      target: cl
       text: +[[2]] spell penetration
   description:
     summary: +2 bonus on level checks to beat spell resistance

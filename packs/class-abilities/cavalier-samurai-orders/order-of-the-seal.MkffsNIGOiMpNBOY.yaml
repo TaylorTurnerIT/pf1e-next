@@ -14,7 +14,8 @@ system:
     - dev
     - lin
   contextNotes:
-    - target: skill.blf
+    NJlMzEa7DxlE2BCB:
+      target: skill.blf
       text: >-
         +[[max(1, floor(@class.level / 2)]] competence to conceal information
         about his sworn charge

@@ -18,12 +18,15 @@ system:
   classSkills:
     - fly
   contextNotes:
-    - target: skill.per
-      text: +[[2]] Racial to Perception in Dim Light or Darkness
-    - target: skill.ste
-      text: +[[2]] Racial to Stealth in Dim Light or Darkness
-    - target: allSavingThrows
+    3Wu2rb5XeLGqd6ad:
+      target: allSavingThrows
       text: +[[2]] Racial vs. Illusions
+    ERXvLChReekGPIcC:
+      target: skill.ste
+      text: +[[2]] Racial to Stealth in Dim Light or Darkness
+    hv5NuQfTjO5ahry6:
+      target: skill.per
+      text: +[[2]] Racial to Perception in Dim Light or Darkness
   creatureSubtypes:
     - Strix
   creatureTypes:

@@ -8,11 +8,14 @@ name: Incorporeal
 system:
   abilityType: ex
   contextNotes:
-    - target: cmd
-      text: Can't be tripped.
-    - target: cmd
+    WIbCfm9q5ThHGgby:
+      target: cmd
       text: Can't be grappled.
-    - target: cmb
+    kmrYK56kqneaXBXC:
+      target: cmd
+      text: Can't be tripped.
+    zdpq7G8ZtleJSJzd:
+      target: cmb
       text: Can't move or manipulate an opponent or its equipment.
   creatureSubtypes:
     - incorporeal

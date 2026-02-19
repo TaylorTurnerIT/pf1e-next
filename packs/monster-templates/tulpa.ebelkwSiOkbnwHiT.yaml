@@ -23,15 +23,20 @@ system:
       target: str
       type: untyped
   contextNotes:
-    - target: allSavingThrows
+    EiM4vxxLIwIGEnhC:
+      target: skill.sen
+      text: +[[8]] racial vs their creator
+    I0ZH9gjfMrJzZT4o:
+      target: skill.int
+      text: +[[8]] racial vs their creator
+    cm5h1XR9qinESpxt:
+      target: skill.dip
+      text: +[[8]] racial vs their creator
+    mjjwYnj80QXCp9y1:
+      target: allSavingThrows
       text: +[[4]] to resist mind-affecting effects
-    - target: skill.blf
-      text: +[[8]] racial vs their creator
-    - target: skill.dip
-      text: +[[8]] racial vs their creator
-    - target: skill.int
-      text: +[[8]] racial vs their creator
-    - target: skill.sen
+    yqCxe42xbuFcwgsw:
+      target: skill.blf
       text: +[[8]] racial vs their creator
   crOffset: '2'
   creatureSubtypes:

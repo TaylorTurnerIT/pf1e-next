@@ -14,7 +14,8 @@ system:
     - klo
     - sur
   contextNotes:
-    - target: skill.sur
+    KLRg775cNd54itFO:
+      target: skill.sur
       text: +[[max(1, floor(@class.level / 2)]] to avoid getting lost
   description:
     value: >-

@@ -95,9 +95,11 @@ system:
       type: insight
   cl: 12
   contextNotes:
-    - target: meleeWeapon
+    JKat9byEDnmJ42d7:
+      target: meleeWeapon
       text: +[[1]] Insight on attack and damage with alchemical items and bombs.
-    - target: rangedWeapon
+    tSHNl1Zy4953JLdg:
+      target: rangedWeapon
       text: +[[1]] Insight on attack and damage with alchemical items and bombs.
   description:
     instructions: >-

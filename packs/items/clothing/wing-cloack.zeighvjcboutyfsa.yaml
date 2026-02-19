@@ -16,7 +16,8 @@ system:
         units: inst
       name: Arrange wings
   contextNotes:
-    - target: skill.fly
+    z9T8qPV7pJdn8LqR:
+      target: skill.fly
       text: >-
         DC 15 check to fall safely from any height without taking falling
         damage, as if using feather fall.

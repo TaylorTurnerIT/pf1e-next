@@ -15,7 +15,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: cmd
+    twgoIQdq3BZXgsRJ:
+      target: cmd
       text: +4 bonus against bull rush, drag, grapple, reposition, and trip attempts
   description:
     value: >-

@@ -7,17 +7,20 @@ img: systems/pf1/icons/skills/green_23.jpg
 name: Swarm traits
 system:
   contextNotes:
-    - target: cmd
+    OznRZqzCPnSV5qpW:
+      target: ac
+      text: |-
+        Immune to flaking.
+        Immune to critical hits.
+    QSsdHdIAHoU0Ertr:
+      target: cmb
+      text: Cannot grapple.
+    mSRrwxPZt41NzchA:
+      target: cmd
       text: |-
         Cannot be tripped.
         Cannot be grappled.
         Cannot be bull rushed.
-    - target: ac
-      text: |-
-        Immune to flaking.
-        Immune to critical hits.
-    - target: cmb
-      text: Cannot grapple.
   description:
     value: >-
       <p>A swarm has no clear front or back and no discernable anatomy, so it is

@@ -38,7 +38,8 @@ system:
     classes:
       - Kineticist
   contextNotes:
-    - target: skill.acr
+    nXYZ280y9MkEuoPe:
+      target: skill.acr
       text: >-
         Always have a running start, +[[@class.unlevel]] to Jump, and double the
         distance from high or long jumps.

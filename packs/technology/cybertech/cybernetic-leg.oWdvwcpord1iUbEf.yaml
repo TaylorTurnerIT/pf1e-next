@@ -16,7 +16,8 @@ system:
       target: skill.acr
       type: circumstance
   contextNotes:
-    - target: cmd
+    qlgGBJUSsNQ14wOU:
+      target: cmd
       text: +5 against trip
   description:
     instructions: <p>Remove changes if only one leg is installed</p>

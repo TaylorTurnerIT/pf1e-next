@@ -32,7 +32,8 @@ system:
       target: skill.ste
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    0jbsRe20xOksk9E3:
+      target: allSavingThrows
       text: +[[@attributes.hd.total]] Racial vs Poison
   creatureSubtypes:
     - vishkanya

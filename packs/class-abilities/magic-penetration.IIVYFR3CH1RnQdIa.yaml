@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   contextNotes:
-    - target: cl
+    wEbSwh5hEiv3dyGJ:
+      target: cl
       text: >-
         +[[2 + if(gte(@class.unlevel, 9), 2)]] bonus to dispel or remove a magic
         effect

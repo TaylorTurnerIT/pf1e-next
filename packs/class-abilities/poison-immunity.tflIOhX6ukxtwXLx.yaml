@@ -11,7 +11,8 @@ system:
       - Alchemist
       - Investigator
   contextNotes:
-    - target: allSavingThrows
+    RLh9llKSyGoPA7kS:
+      target: allSavingThrows
       text: Immune to poison
   description:
     value: <p>The character becomes completely immune to poison.</p>

@@ -10,7 +10,8 @@ system:
     school: div
   cl: 5
   contextNotes:
-    - target: skill.spl
+    Gq7GTxWM2pkjWY5s:
+      target: skill.spl
       text: >-
         +[[5]] compentence bonus on Spellcraft checks to identify magic auras
         and items.

@@ -19,7 +19,8 @@ system:
       target: skill.dis
       type: untyped
   contextNotes:
-    - target: will
+    uhvuUz4gKSA9vcaM:
+      target: will
       text: +2 on Will saving throws to resist mind-reading spells and effects.
   description:
     value: >-

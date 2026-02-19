@@ -8,7 +8,8 @@ name: Mistsight
 system:
   abilityType: ex
   contextNotes:
-    - target: skill.per
+    4rC99a0M9fNle6vx:
+      target: skill.per
       text: >-
         Can see through fog, mist, murky water, and smoke as if they were
         perfectly clear.

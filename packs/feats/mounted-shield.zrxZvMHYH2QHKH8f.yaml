@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/ride-by-attack.jpg
 name: Mounted Shield
 system:
   contextNotes:
-    - target: skill.rid
+    BLf4WAdtB6ScSWnh:
+      target: skill.rid
       text: Add Shield Bonus when making Mounted Combat ride check.
   description:
     instructions: <p>Add a buff to your mount granting it the relevant AC bonus.</p>

@@ -14,7 +14,8 @@ system:
     - klo
     - kno
   contextNotes:
-    - target: skill.int
+    ZF1Y9cdBaTKFAGOo:
+      target: skill.int
       text: >-
         +[[max(1, floor(@class.level / 2)]] to force another creature to do what
         you say

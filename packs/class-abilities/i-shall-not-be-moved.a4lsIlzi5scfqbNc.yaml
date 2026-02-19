@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: cmd
+    kb39rAzSlR9SRJyc:
+      target: cmd
       text: >-
         +2 dodge to resist bull rush, overrun, reposition, and trip when not
         moving more than 5 feet.

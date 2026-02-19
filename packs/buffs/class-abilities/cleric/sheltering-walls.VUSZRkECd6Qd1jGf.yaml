@@ -16,9 +16,11 @@ system:
       target: ref
       type: untyped
   contextNotes:
-    - target: ac
+    Etx9hsERHIloyUrw:
+      target: ref
       text: +[[1]] when benefiting from cover
-    - target: ref
+    PVvykxX5byuQTbi9:
+      target: ac
       text: +[[1]] when benefiting from cover
   description:
     value: >-

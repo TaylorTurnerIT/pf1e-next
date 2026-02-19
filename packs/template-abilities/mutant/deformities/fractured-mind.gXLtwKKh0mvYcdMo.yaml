@@ -8,7 +8,8 @@ name: Fractured Mind
 system:
   abilityType: ex
   contextNotes:
-    - target: will
+    EVZ7jDkZ2Agsb30u:
+      target: will
       text: '@Condition[confused] on fail.'
   description:
     value: >-

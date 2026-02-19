@@ -28,7 +28,8 @@ system:
       target: strChecks
       type: circumstance
   contextNotes:
-    - target: skill.fly
+    ulecgGXpmGewnBST:
+      target: skill.fly
       text: Fly speed increases to 60 feet (average) in area of no gravity
   description:
     instructions: <p>Set poor maneuverability on actor.</p>

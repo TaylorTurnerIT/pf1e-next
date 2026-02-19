@@ -14,7 +14,8 @@ system:
     - kna
     - sur
   contextNotes:
-    - target: skill.sur
+    Gn1KLtENIe1mu2Uk:
+      target: skill.sur
       text: Can track with mount speed
   description:
     value: >-

@@ -34,12 +34,14 @@ system:
     classes:
       - Kineticist
   contextNotes:
-    - target: allSavingThrows
+    LRRWBWEuvAxKs7V1:
+      target: fort
+      text: Not effected by extremes of temperature as well as extremes of pressure
+    gRz8yeovt8E78LMc:
+      target: allSavingThrows
       text: >-
         Immune to harmful gases and vapors, including inhaled diseases and
         poisons and spells like cloudkill and stinking cloud
-    - target: fort
-      text: Not effected by extremes of temperature as well as extremes of pressure
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);

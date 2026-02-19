@@ -7,9 +7,11 @@ img: icons/magic/unholy/strike-body-life-soul-green.webp
 name: Spasms
 system:
   contextNotes:
-    - target: ref
+    hhikhRsR742f9EZR:
+      target: ref
       text: Can't take AoO or immediate actions on fail.
-    - target: ref
+    nkVrtHH4W2laCduh:
+      target: ref
       text: Loses Dex bonus to AC and checks on fail.
   description:
     value: >-

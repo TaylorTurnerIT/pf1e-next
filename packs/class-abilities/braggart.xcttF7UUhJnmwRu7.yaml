@@ -29,7 +29,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: melee
+    Dk6t5FXhjUg4dupw:
+      target: melee
       text: +[[2]] moral against demoralized targets.
   description:
     value: >-

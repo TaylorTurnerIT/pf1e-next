@@ -11,14 +11,16 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: attack
-      text: >-
-        +[[2]] on attack rolls when charging in the same direction as a current
-        that’s currently pushing you.
-    - target: attack
+    Qy7NcvIW9rY0rP9U:
+      target: attack
       text: >-
         +[[1]] on damage rolls for every 10 feet of the current’s speed (maximum
         +6 points of damage).
+    T5Nb0LlFMSnaSd8f:
+      target: attack
+      text: >-
+        +[[2]] on attack rolls when charging in the same direction as a current
+        that’s currently pushing you.
   description:
     value: >-
       <p>At 8th level, the cavalier gains a +2 bonus on attack rolls when

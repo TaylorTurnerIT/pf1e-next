@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/emerald_01.jpg
 name: Aquadynamic Shot
 system:
   contextNotes:
-    - target: rangedWeapon
+    7w0wmfp54QlmaGvt:
+      target: rangedWeapon
       text: Projectile attacks take a -[[1]] penalty per @Distance[5 ft] of water.
   description:
     summary: Halve penalties for using projectile weapons underwater

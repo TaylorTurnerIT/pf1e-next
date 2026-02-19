@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/arcane-armor-mastery.jpg
 name: Arcane Armor Mastery
 system:
   contextNotes:
-    - target: spellEffect
+    t66zCZHuc1NH7RTQ:
+      target: spellEffect
       text: >-
         [[-20]]% arcane spell failure. This bonus replaces Arcane Armor
         Training.

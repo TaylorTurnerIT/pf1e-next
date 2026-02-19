@@ -11,9 +11,11 @@ system:
       target: cmb.sunder
       type: untyped
   contextNotes:
-    - target: cmb
+    be96H1yDZLBozJVs:
+      target: cmb
       text: No AoO
-    - target: cmd
+    uggPSKLdSLPOskxk:
+      target: cmd
       text: +[[2]] vs Sunder
   description:
     summary: +2 bonus on sunder attempts, no attack of opportunity

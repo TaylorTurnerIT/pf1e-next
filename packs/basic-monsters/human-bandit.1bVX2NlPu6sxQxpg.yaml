@@ -172,7 +172,8 @@ items:
     name: Point-Blank Shot
     system:
       contextNotes:
-        - target: attack
+        oq5G0ZMeDPrIvdWI:
+          target: attack
           text: >-
             +1 bonus on attack and damage rolls with ranged weapons at ranges of
             up to 30 feet.

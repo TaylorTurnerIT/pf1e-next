@@ -12,7 +12,8 @@ system:
       target: skill.per
       type: circumstance
   contextNotes:
-    - target: allSavingThrows
+    CqizRp7BJ8hAks80:
+      target: allSavingThrows
       text: +4 resistance bonus on all saving throws against sonic effects
   description:
     instructions: <p>Remove changes if only one ear is installed</p>

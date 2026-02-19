@@ -10,11 +10,13 @@ system:
     classes:
       - Cavalier
   contextNotes:
-    - target: fort
+    0gSbKZ7z7eUSS3kN:
+      target: fort
       text: >-
         +[[@abilities.cha.mod]] against abilities and spells that have an area
         of effect.
-    - target: ref
+    pdN0ekFtcY07RexT:
+      target: ref
       text: >-
         +[[@abilities.cha.mod]] against abilities and spells that have an area
         of effect.

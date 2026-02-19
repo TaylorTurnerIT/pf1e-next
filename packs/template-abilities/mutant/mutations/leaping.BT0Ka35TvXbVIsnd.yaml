@@ -10,10 +10,12 @@ system:
   classSkills:
     - acr
   contextNotes:
-    - target: skill.acr
-      text: +[[10]] when jumping.
-    - target: skill.acr
+    U23hndNQxZskWGKn:
+      target: skill.acr
       text: Always count as running.
+    a8mdpWIY69sdBaPh:
+      target: skill.acr
+      text: +[[10]] when jumping.
   description:
     value: >-
       <p>The mutant gains Acrobatics as a class skill and a +10 bonus on

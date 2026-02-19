@@ -7,7 +7,8 @@ img: icons/equipment/head/hood-cloth-pink-red.webp
 name: Scarf, Pocketed
 system:
   contextNotes:
-    - target: skill.slt
+    JTLVF0BXluHAPIQ3:
+      target: skill.slt
       text: +[[4]] to hide objects on your body
   description:
     value: >-

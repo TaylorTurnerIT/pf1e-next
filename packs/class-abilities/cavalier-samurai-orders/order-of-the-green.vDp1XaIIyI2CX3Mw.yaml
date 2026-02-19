@@ -14,7 +14,8 @@ system:
     - kna
     - sur
   contextNotes:
-    - target: skill.sur
+    FzZAxGlM7Bm7p2Hm:
+      target: skill.sur
       text: >-
         +[[max(1, floor(@class.level / 2)]] to track foes of the aberration or
         undead type

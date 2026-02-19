@@ -7,10 +7,12 @@ img: systems/pf1/icons/skills/green_21.jpg
 name: Animal Focus (Snake)
 system:
   contextNotes:
-    - target: attack
-      text: +[[2 + floor((@item.level - 1) / 7) * 2]] to attacks of opportunity
-    - target: ac
+    4BUD2niar5W2W2OZ:
+      target: ac
       text: +[[2 + floor((@item.level - 1) / 7) * 2]] against attacks of opportunity
+    c3d98JP54n4WH7d5:
+      target: attack
+      text: +[[2 + floor((@item.level - 1) / 7) * 2]] to attacks of opportunity
   description:
     instructions: <p>Set item level to class level.</p>
     value: >-

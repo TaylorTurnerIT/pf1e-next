@@ -11,10 +11,12 @@ system:
       target: cmb.overrun
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    8DRw7pguEJH5LsDQ:
+      target: cmd
       text: +[[2]] vs Overrun
+    UheQ8gxjmmvc7t9m:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on overrun attempts, no attack of opportunity
     value: >-

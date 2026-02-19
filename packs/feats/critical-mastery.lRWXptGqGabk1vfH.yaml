@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/critical-mastery.jpg
 name: Critical Mastery
 system:
   contextNotes:
-    - target: effect
+    8YcaA0JtqtwJIQYc:
+      target: effect
       text: Apply two effects to your critical hits.
   description:
     summary: Apply two effects to your critical hits

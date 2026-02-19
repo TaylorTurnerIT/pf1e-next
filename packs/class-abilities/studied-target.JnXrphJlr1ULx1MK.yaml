@@ -17,22 +17,28 @@ system:
     classes:
       - Slayer
   contextNotes:
-    - target: skill.blf
-      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: skill.knowledge
-      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: skill.per
-      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: skill.sur
-      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: meleeWeapon
+    3G27Vn0VHmBmBtwa:
+      target: meleeWeapon
       text: >-
         +[[floor(@class.unlevel / 5) + 1]] to attack and damage against studied
         target
-    - target: rangedWeapon
+    EbggoiaEG54PzlZ1:
+      target: skill.knowledge
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
+    P9gsBWMyeOf4sj9A:
+      target: skill.sur
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
+    QvFROFOZwUFTDHM1:
+      target: rangedWeapon
       text: >-
         +[[floor(@class.unlevel / 5) + 1]] to attack and damage against studied
         target
+    o2F4S0QVnhOz1r4N:
+      target: skill.blf
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
+    p2XhHQBSZtCA9XwX:
+      target: skill.per
+      text: +[[floor(@class.unlevel / 5) + 1]] against studied target
   description:
     value: >-
       <p>A slayer can study an opponent he can see as a move action. The slayer

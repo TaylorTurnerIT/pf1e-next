@@ -16,7 +16,8 @@ system:
       target: wdamage
       type: competence
   contextNotes:
-    - target: allSavingThrows
+    3N9Fhr1PbUAt5XBy:
+      target: allSavingThrows
       text: >-
         +[[1 + max(0, floor((@item.level + 1) / 6))]] Morale vs Fear and Charm
         effects

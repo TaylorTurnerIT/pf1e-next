@@ -34,7 +34,8 @@ system:
       target: str
       type: enh
   contextNotes:
-    - target: cmd
+    Inb8i8eDI6adkxWx:
+      target: cmd
       text: +5 bonus to CMD against disarm
   description:
     value: >-

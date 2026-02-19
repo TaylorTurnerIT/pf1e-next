@@ -11,12 +11,15 @@ system:
       - Rogue (Unchained)
       - Barbarian (Unchained)
   contextNotes:
-    - target: ref
-      text: +[[max(1, floor(@class.unlevel / 3))]] vs Traps
-    - target: skill.per
-      text: +[[max(1, floor(@class.unlevel / 3))]] to avoid being surprised by a foe
-    - target: ac
+    80T0mAfUHbs9QdEq:
+      target: ac
       text: +[[max(1, floor(@class.unlevel / 3))]] vs attacks made by traps
+    BkcVYGXIgAKMbJjI:
+      target: ref
+      text: +[[max(1, floor(@class.unlevel / 3))]] vs Traps
+    hXKSwDCYMzKzvDwa:
+      target: skill.per
+      text: +[[max(1, floor(@class.unlevel / 3))]] to avoid being surprised by a foe
   description:
     value: >-
       <p>At 3rd level, the character gains a +1 bonus on <em>Reflex</em> saves

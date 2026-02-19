@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/weapon_04.jpg
 name: Disarming Strike
 system:
   contextNotes:
-    - target: critical
+    i9f5c0d8WnekV4nU:
+      target: critical
       text: >-
         On a critical hit with a melee weapon, if confirmation roll exceeds
         opponents CMD, opponent may be disarmed.

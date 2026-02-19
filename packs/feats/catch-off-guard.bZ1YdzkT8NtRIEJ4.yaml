@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/fork.jpg
 name: Catch Off-Guard
 system:
   contextNotes:
-    - target: attack
+    mkAg00RmPrEcr2sY:
+      target: attack
       text: >-
         Unarmed opponents are flat-footed against any attacks you make with an
         improvised melee weapon.

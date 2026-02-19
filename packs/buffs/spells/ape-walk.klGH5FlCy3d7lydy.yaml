@@ -12,7 +12,8 @@ system:
       target: climbSpeed
       type: untyped
   contextNotes:
-    - target: skill.acr
+    cC83HNJttvoQRGCN:
+      target: skill.acr
       text: >-
         If you have @Distance[10 ft;dual] to make a running start, you can long
         jump up to @Distance[10 ft;dual] without a check.

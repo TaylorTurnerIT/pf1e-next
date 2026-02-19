@@ -19,7 +19,8 @@ system:
           type: free
       name: Free
   contextNotes:
-    - target: critical
+    KECLl19e3Cjab3Ls:
+      target: critical
       text: >-
         Can impale opponent with confirmed critical hit with chosen weapon to
         deal extra damage each round opponent remains impaled.

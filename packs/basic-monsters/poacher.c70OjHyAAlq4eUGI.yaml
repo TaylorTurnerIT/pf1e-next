@@ -217,19 +217,26 @@ items:
           - Ranger
       class: ranger
       contextNotes:
-        - target: meleeWeapon
+        8QamIZ8ePIplxrLW:
+          target: skill.sen
           text: +[[2]] against Animals.
-        - target: rangedWeapon
+        CibvV6sqmYB5d10N:
+          target: skill.kna
           text: +[[2]] against Animals.
-        - target: skill.blf
+        EY78YvguZnrHBolZ:
+          target: meleeWeapon
           text: +[[2]] against Animals.
-        - target: skill.kna
+        S49SMykTsMqqPTvH:
+          target: skill.sur
           text: +[[2]] against Animals.
-        - target: skill.per
+        SVnRw1m9DiUo1aL1:
+          target: rangedWeapon
           text: +[[2]] against Animals.
-        - target: skill.sen
+        mNwVSry1rLiyd4J1:
+          target: skill.per
           text: +[[2]] against Animals.
-        - target: skill.sur
+        ysr3SlTuqoilP9t3:
+          target: skill.blf
           text: +[[2]] against Animals.
       description:
         value: >-
@@ -290,7 +297,8 @@ items:
           - Slayer
       class: ranger
       contextNotes:
-        - target: skill.sur
+        HSe2iqd0aksMhnS0:
+          target: skill.sur
           text: +[[max(1, floor(@class.unlevel / 2))]] to follow tracks
       description:
         value: >-
@@ -420,15 +428,20 @@ items:
           - Ranger
       class: ranger
       contextNotes:
-        - target: init
+        DwGXhr3y0QU9tEDh:
+          target: skill.kge
           text: +[[2]] in forests.
-        - target: skill.kge
+        RiF8nOyKgkjAFFi7:
+          target: init
           text: +[[2]] in forests.
-        - target: skill.per
+        ULqS9nPmrPF73559:
+          target: skill.ste
           text: +[[2]] in forests.
-        - target: skill.ste
+        ifTYGWJM65pn7kB8:
+          target: skill.sur
           text: +[[2]] in forests.
-        - target: skill.sur
+        v4nA2IT6yhWcBOrt:
+          target: skill.per
           text: +[[2]] in forests.
       description:
         value: >-

@@ -24,16 +24,19 @@ system:
       target: ac
       type: untyped
   contextNotes:
-    - target: allChecks
+    56h0KIc1PPcCPwG2:
+      target: skills
+      text: >-
+        Cannot use any Charisma-, Dexterity-, or Intelligence-based skills
+        (except Acrobatics, Fly, Intimidate, and Ride).
+    POyIDXWCtNrTCcCx:
+      target: allChecks
       text: >-
         Cannot use any Charisma-, Dexterity-, or Intelligence-based skills
         (except Acrobatics, Fly, Intimidate, and Ride) or any ability that
         requires patience or concentration.
-    - target: skills
-      text: >-
-        Cannot use any Charisma-, Dexterity-, or Intelligence-based skills
-        (except Acrobatics, Fly, Intimidate, and Ride).
-    - target: concentration
+    lGOPsDtjMWaTw7Ud:
+      target: concentration
       text: Cannot use any ability that requires patience or concentration.
   description:
     instructions: <p>Set item level to caster level.</p>

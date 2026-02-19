@@ -10,7 +10,8 @@ system:
     classes:
       - Monk
   contextNotes:
-    - target: allSavingThrows
+    NBBJKI3DRlFSeErr:
+      target: allSavingThrows
       text: Immune to poison.
   description:
     value: >-

@@ -7,7 +7,8 @@ name: Colour-Blighted
 system:
   acquired: true
   contextNotes:
-    - target: attack
+    jqTM11H9hcOxCI67:
+      target: attack
       text: >-
         +[[1]] to attack rolls and damage on creatures that do not exude the
         colors of a colour out of space.

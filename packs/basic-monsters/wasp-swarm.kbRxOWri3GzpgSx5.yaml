@@ -86,16 +86,19 @@ items:
     name: Swarm traits
     system:
       contextNotes:
-        - target: cmd
+        DezsUN4WToAKoudh:
+          target: cmd
           text: |-
             Cannot be tripped.
             Cannot be grappled.
             Cannot be bull rushed.
-        - target: ac
+        WcWSghuIi6DyL7vN:
+          target: ac
           text: |-
             Immune to flaking.
             Immune to critical hits.
-        - target: cmb
+        urm5PKYubPrLytcO:
+          target: cmb
           text: Cannot grapple.
       description:
         value: >-

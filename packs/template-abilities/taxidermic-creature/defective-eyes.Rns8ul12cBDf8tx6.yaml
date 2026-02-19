@@ -8,7 +8,8 @@ name: Defective Eyes
 system:
   abilityType: ex
   contextNotes:
-    - target: attack
+    Zj3Xl9jyFEouNT4T:
+      target: attack
       text: '[[/r d100]]{10%} miss chance'
   description:
     value: >-

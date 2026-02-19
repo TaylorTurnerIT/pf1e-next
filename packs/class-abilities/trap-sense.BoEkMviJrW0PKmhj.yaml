@@ -13,10 +13,12 @@ system:
       - Investigator
       - Slayer
   contextNotes:
-    - target: ref
-      text: +[[floor(@class.unlevel / 3)]] vs. traps
-    - target: ac
+    JJ0NsLIk5pxQy7Sa:
+      target: ac
       text: +[[floor(@class.unlevel / 3)]] dodge vs. traps
+    nXRlpKQ385bKsKPa:
+      target: ref
+      text: +[[floor(@class.unlevel / 3)]] vs. traps
   description:
     value: >-
       <p>At 3rd level, this character gains a +1 bonus on <em>Reflex</em> saves

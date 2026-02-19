@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/tabard-blue.jpg
 name: Artist's Poster
 system:
   contextNotes:
-    - target: skill.dip
+    J3vxpzVKTd0i2x6a:
+      target: skill.dip
       text: +[[1]] Circumstance to gather information about the poster's subject
   description:
     value: >-

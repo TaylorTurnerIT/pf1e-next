@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/tiring-critical.jpg
 name: Exhausting Critical
 system:
   contextNotes:
-    - target: critical
+    INL90C8Y3Gq8Op5f:
+      target: critical
       text: Causes @Condition[exhausted]
   description:
     summary: Whenever you score a critical hit, the target is exhausted

@@ -11,12 +11,14 @@ system:
   classSkills:
     - ste
   contextNotes:
-    - target: meleeSpell
+    1m1DWCeaXhojHuIV:
+      target: meleeSpell
       text: >-
         Incorporeal creatures take 75% damage from damaging spells, and they
         roll their saving throws twice and must take the lower result for non
         damaging spells.
-    - target: rangedSpell
+    clCZ1GRbzPDCUMDl:
+      target: rangedSpell
       text: >-
         Incorporeal creatures take 75% damage from damaging spells, and they
         roll their saving throws twice and must take the lower result for non

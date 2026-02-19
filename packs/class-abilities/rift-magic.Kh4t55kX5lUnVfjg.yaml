@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   contextNotes:
-    - target: cl
+    fYWvaWgcmjF7ILxT:
+      target: cl
       text: >-
         +4 bonus to overcome the spell resistance of chaotic outsiders and evil
         outsiders

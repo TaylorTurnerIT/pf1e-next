@@ -19,7 +19,8 @@ system:
       - Investigator
       - Ninja
   contextNotes:
-    - target: skill.dip
+    Co1DLsNBiQochhR4:
+      target: skill.dip
       text: 'Charmer: roll two dice and take the better result.'
   description:
     value: >-

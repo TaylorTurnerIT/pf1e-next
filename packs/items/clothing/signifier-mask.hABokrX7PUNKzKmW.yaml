@@ -7,12 +7,15 @@ img: icons/equipment/head/mask-carved-bird-grey-pink.webp
 name: Signifier Mask
 system:
   contextNotes:
-    - target: allSavingThrows
+    M8JHNYFnouZ5CxcO:
+      target: allSavingThrows
       text: +[[8]] circumstance on saving throws against vision-based effects.
-    - target: skill.per
-      text: '-[[4]] penalty on vision-based checks.'
-    - target: attack
+    hwB6BgTnvHQfPCkL:
+      target: attack
       text: Enemies count as concealed (20% miss chance)
+    tOgsNr7WX5Rv6Rto:
+      target: skill.per
+      text: '-[[4]] penalty on vision-based checks.'
   description:
     value: >-
       <p>The menacing, eyeless masks of the Hellknight signifers were first

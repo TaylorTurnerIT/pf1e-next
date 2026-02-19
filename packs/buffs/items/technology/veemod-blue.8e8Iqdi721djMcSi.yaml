@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Blue)
 system:
   contextNotes:
-    - target: ac
+    iyP4F4msT1mObWx5:
+      target: ac
       text: Cannot be flanked.
   description:
     value: >-

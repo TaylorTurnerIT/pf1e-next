@@ -14,7 +14,8 @@ system:
       - Rogue (Unchained)
       - Skald
   contextNotes:
-    - target: ac
+    mJhFn8rbacRQ208b:
+      target: ac
       text: Cannot be flanked
   description:
     value: >-

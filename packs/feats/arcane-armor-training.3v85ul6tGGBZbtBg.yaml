@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/arcane-armor-training.jpg
 name: Arcane Armor Training
 system:
   contextNotes:
-    - target: spellEffect
+    rQVPxzc4DK6Xeykr:
+      target: spellEffect
       text: '[[-10]]% arcane spell failure'
   description:
     summary: Reduce your arcane spell failure chance by 10%

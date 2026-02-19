@@ -11,7 +11,8 @@ system:
       - Monk
       - Monk (Unchained)
   contextNotes:
-    - target: allSavingThrows
+    Oyj8xv1vz59j3bVG:
+      target: allSavingThrows
       text: +[[2]] Bonus on saving throws against enchantment spells and effects
   description:
     value: >-

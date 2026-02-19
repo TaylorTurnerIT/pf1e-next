@@ -28,7 +28,8 @@ system:
       target: skill.sen
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    TzgS8YcwakYLzjg2:
+      target: allSavingThrows
       text: |-
         +[[4]] Racial vs Mind Affecting, Paralysis, Poison, Stun
         Immune to Disease, Sleep and Emotion-based Effects

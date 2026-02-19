@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/lunge.jpg
 name: Opening Volley
 system:
   contextNotes:
-    - target: ranged
+    UXr5vNtKXfyq5cqz:
+      target: ranged
       text: >-
         If this attack dealt damage, gain +[[4]] to hit with melee attacks
         against this target until end of next round.

@@ -22,7 +22,8 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: critical
+    LXzix8moPUWjEcSn:
+      target: critical
       text: Immediate @Skill[int] when done with a melee weapon.
   description:
     instructions: <p>Restore charge on combat start.</p>

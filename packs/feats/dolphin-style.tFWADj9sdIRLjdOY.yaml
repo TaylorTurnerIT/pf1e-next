@@ -6,9 +6,11 @@ img: icons/creatures/fish/fish-shark-swimming.webp
 name: Dolphin Style
 system:
   contextNotes:
-    - target: melee
+    0RGuLtPjIIenK9Zn:
+      target: melee
       text: Your melee attacks ignore AC gained from aid another.
-    - target: melee
+    n2Y692hfBG5cNRuA:
+      target: melee
       text: >-
         Gain a +[[1]] bonus to attacks against targets that are adjacent to at
         least two allies and not currently flanked by you.

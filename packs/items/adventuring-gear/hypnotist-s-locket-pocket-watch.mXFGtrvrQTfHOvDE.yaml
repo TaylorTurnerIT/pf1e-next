@@ -7,7 +7,8 @@ img: icons/magic/control/hypnosis-mesmerism-watch.webp
 name: Hypnotist’s locket (pocket watch)
 system:
   contextNotes:
-    - target: skill.dip
+    Ab93wJFnAJehYLc9:
+      target: skill.dip
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
     value: >-

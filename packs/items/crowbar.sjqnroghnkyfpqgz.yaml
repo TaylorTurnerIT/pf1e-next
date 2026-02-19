@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/pickaxe.jpg
 name: Crowbar
 system:
   contextNotes:
-    - target: strChecks
+    cKFLCcVqvuI96AS3:
+      target: strChecks
       text: +2 circumstance bonus to force open a door or chest.
   description:
     value: >-

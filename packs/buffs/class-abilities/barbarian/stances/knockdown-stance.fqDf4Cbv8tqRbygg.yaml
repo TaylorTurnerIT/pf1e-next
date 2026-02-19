@@ -24,7 +24,8 @@ system:
       range:
         units: melee
   contextNotes:
-    - target: attack
+    CdrNPl184sB8LwBz:
+      target: attack
       text: Free @Use[Knockdown Stance;speaker] once per round in place of attack.
   description:
     value: >-

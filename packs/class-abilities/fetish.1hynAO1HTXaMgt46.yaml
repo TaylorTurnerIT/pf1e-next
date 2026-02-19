@@ -15,7 +15,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: skill.spl
+    UDhPnCvNq5BYV2AB:
+      target: skill.spl
       text: +4 insight bonus to identify magic items permanently
   description:
     value: >-

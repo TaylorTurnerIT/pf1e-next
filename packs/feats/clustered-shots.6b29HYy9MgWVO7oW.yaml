@@ -6,7 +6,8 @@ img: icons/weapons/ammunition/arrows-fletching.webp
 name: Clustered Shots
 system:
   contextNotes:
-    - target: attack
+    n1CvmFxGo8XDkWtx:
+      target: attack
       text: >-
         Total the damage from all ranged hits to the same enemy before applying
         that opponent's damage reduction.

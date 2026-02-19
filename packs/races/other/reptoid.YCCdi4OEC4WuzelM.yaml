@@ -20,7 +20,8 @@ system:
       target: dex
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    nX8GtcNpgKG1RJhW:
+      target: allSavingThrows
       text: +[[2]] Racial bonus against mind-affecting effects and poison.
   creatureSubtypes:
     - shapechanger

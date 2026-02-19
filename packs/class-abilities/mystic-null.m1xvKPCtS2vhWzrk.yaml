@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   contextNotes:
-    - target: allSavingThrows
+    lcJngs0S2JtLCumx:
+      target: allSavingThrows
       text: >-
         +[[2 + if(gte(@class.unlevel, 11), 2)]] insight bonus against spells and
         spell-like abilities. At 7th level, this bonus also applies against

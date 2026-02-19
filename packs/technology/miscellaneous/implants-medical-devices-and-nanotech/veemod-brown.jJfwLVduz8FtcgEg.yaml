@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (brown)
 system:
   contextNotes:
-    - target: allSavingThrows
+    4Hp7l1zoYemlUrHl:
+      target: allSavingThrows
       text: +1 circumstance bonus on all saving throws against bright light
   description:
     value: >-

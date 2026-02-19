@@ -26,7 +26,8 @@ system:
     classes:
       - Wizard
   contextNotes:
-    - target: allSavingThrows
+    i1zEDt0qiB8Tb5po:
+      target: allSavingThrows
       text: >-
         +[[2 + floor(@class.unlevel / 5)]] insight bonus on saving throws
         against spells and spell-like abilities.

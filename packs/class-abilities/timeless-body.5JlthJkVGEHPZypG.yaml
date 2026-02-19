@@ -13,7 +13,8 @@ system:
       - Monk (Unchained)
       - Shifter
   contextNotes:
-    - target: allSavingThrows
+    r1E3LDzvcXToo0VM:
+      target: allSavingThrows
       text: The character cannot be magically aged.
   description:
     value: >-

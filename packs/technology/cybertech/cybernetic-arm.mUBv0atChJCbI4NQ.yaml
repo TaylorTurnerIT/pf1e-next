@@ -16,7 +16,8 @@ system:
       target: skill.clm
       type: circumstance
   contextNotes:
-    - target: cmd
+    yLJbQH5Qk4u62DcX:
+      target: cmd
       text: +5 bonus to CMD against disarming a weapon held with a cybernetic arm
   description:
     instructions: >-

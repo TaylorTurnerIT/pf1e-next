@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
 name: Filter Mask
 system:
   contextNotes:
-    - target: allSavingThrows
+    BwQP4p4Y1YuaIoxm:
+      target: allSavingThrows
       text: Immune to inhaled toxins or diseases
   description:
     value: >-

@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Brown)
 system:
   contextNotes:
-    - target: allSavingThrows
+    K5OgQQ5SBXbKVIK3:
+      target: allSavingThrows
       text: >-
         +[[1]] circumstance bonus against bright light effects that cause
         dazzling or blindness.

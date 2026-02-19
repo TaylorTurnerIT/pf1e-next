@@ -8,7 +8,8 @@ name: Wrist sheath
 system:
   carried: false
   contextNotes:
-    - target: skill.slt
+    K2lS9f9lsrwadjYp:
+      target: skill.slt
       text: >-
         +[[2]] vs Perception check of someone observing or frisking you
         regarding items in the sheath

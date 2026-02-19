@@ -32,7 +32,8 @@ system:
       target: ac
       type: untyped
   contextNotes:
-    - target: critical
+    MtmqsRpOCpVFL9hB:
+      target: critical
       text: Any critical threat is automatically confirmed.
   description:
     value: >-

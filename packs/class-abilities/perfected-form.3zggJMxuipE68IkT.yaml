@@ -25,7 +25,8 @@ system:
       - Cleric
       - Inquisitor
   contextNotes:
-    - target: allSavingThrows
+    ZdNWy4da0AXHcN7V:
+      target: allSavingThrows
       text: >-
         Perfected Form: +[[1 + floor(@class.unlevel / 5)]] sacred or profane
         bonus against polymorph effects

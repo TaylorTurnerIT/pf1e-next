@@ -14,7 +14,8 @@ system:
     - dis
     - kna
   contextNotes:
-    - target: skill.blf
+    ZXtspRvUAjFVvehT:
+      target: skill.blf
       text: +[[max(1, floor(@class.level / 2))]] to feint in combat
   description:
     value: >-

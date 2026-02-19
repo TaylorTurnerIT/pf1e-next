@@ -11,10 +11,12 @@ system:
       target: cmb.dirtyTrick
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    VdMqW7F0wNZGFpyr:
+      target: cmd
       text: +[[2]] vs Dirty Trick
+    wMsNQYPwv9p6NO6G:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on dirty trick attempts, no attack of opportunity
     value: >-

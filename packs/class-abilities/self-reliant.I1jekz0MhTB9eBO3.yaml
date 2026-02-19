@@ -10,9 +10,11 @@ system:
     classes:
       - Samurai
   contextNotes:
-    - target: conChecks
+    BmB6TFQKkcsDZMz7:
+      target: conChecks
       text: Roll twice to stabilize when below 0 HP
-    - target: will
+    wNfZH197AVMus1uM:
+      target: will
       text: >-
         Can reroll saving throw at the end of the second round if effect lasts
         longer than 1 round.

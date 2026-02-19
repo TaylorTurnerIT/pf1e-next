@@ -25,17 +25,23 @@ system:
       target: cha
       type: racial
   contextNotes:
-    - target: ac
-      text: +[[4]] Dodge vs Giants
-    - target: allSavingThrows
-      text: +[[2]] Racial vs Poisons, Spells and Spell-likes
-    - target: cmd
+    8jO8htONlaallBye:
+      target: cmd
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
-    - target: skill.apr
-      text: +[[2]] Racial to Appraise Items with Gems
-    - target: skill.per
+    BAj8jQXCtB3gNCU6:
+      target: skill.per
       text: +[[2]] to Notice Unusual Stonework
-    - target: attack
+    LBOVVWY8qz6eVGAr:
+      target: ac
+      text: +[[4]] Dodge vs Giants
+    SwcM2A9hG6EDpRhS:
+      target: allSavingThrows
+      text: +[[2]] Racial vs Poisons, Spells and Spell-likes
+    XMQBz3IGsOaspAFk:
+      target: skill.apr
+      text: +[[2]] Racial to Appraise Items with Gems
+    nlCoxtfbNtT1eQti:
+      target: attack
       text: +[[1]] Racial vs Humanoids (Orc, Goblinoid)
   creatureSubtypes:
     - dwarf

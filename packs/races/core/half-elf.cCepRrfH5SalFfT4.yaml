@@ -16,7 +16,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: allSavingThrows
+    AtYKBIE3309NzyeD:
+      target: allSavingThrows
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep

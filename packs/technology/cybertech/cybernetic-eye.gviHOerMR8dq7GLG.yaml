@@ -12,7 +12,8 @@ system:
       target: skill.per
       type: circumstance
   contextNotes:
-    - target: allSavingThrows
+    rUUd0zUxE2WS95tx:
+      target: allSavingThrows
       text: +4 resistance bonus on saving throws against blindness or visual effects
   description:
     value: >-

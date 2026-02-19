@@ -7,7 +7,8 @@ img: icons/equipment/head/hood-purple-mask.webp
 name: Filter Scarf
 system:
   contextNotes:
-    - target: allSavingThrows
+    7NrvfGKaQO6FRkS9:
+      target: allSavingThrows
       text: >-
         +[[1]] resistance vs. inhaled poisons and other airborne effects that
         require breathing

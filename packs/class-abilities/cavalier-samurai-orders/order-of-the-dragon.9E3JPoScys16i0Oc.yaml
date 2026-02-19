@@ -14,7 +14,8 @@ system:
     - per
     - sur
   contextNotes:
-    - target: skill.sur
+    WeFWC3WSXLjYdlPE:
+      target: skill.sur
       text: >-
         +[[max(1, floor(@class.level / 2))]] to provide food and water for his
         allies or to protect his allies from harsh weather.

@@ -14,11 +14,13 @@ system:
     - klo
     - kre
   contextNotes:
-    - target: skill.klo
+    J1EPj2ilytfKMVhB:
+      target: skill.klo
       text: >-
         [[if(@skills.klo.rank, max(1, floor(@class.level / 2)))]] the check
         involves his chosen settlement
-    - target: skill.kre
+    ktawDeAaWK8y0mDx:
+      target: skill.kre
       text: >-
         [[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] if the check
         involves a faith with a significant presence in his chosen settlement.

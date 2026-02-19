@@ -12,7 +12,8 @@ system:
       target: sac
       type: base
   contextNotes:
-    - target: ac
+    tsue0TsIYKz7zKbD:
+      target: ac
       text: +[[4]] against incorporeal touch attacks.
   description:
     instructions: <p>Set item level to caster level.</p>

@@ -11,7 +11,8 @@ system:
       - Monk
       - Monk (Unchained)
   contextNotes:
-    - target: allSavingThrows
+    BDnRcEkYxvMgF0Tc:
+      target: allSavingThrows
       text: immun to all diseases, including supernatural and magical diseases.
   description:
     value: >-

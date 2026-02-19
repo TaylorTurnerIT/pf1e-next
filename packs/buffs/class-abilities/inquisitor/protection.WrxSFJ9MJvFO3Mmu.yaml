@@ -12,7 +12,8 @@ system:
       target: ac
       type: sacred
   contextNotes:
-    - target: ac
+    iWZOKv4roNJsUUS5:
+      target: ac
       text: +[[1 + floor(@item.level / 5)]] against critical confirmation
   description:
     instructions: >-

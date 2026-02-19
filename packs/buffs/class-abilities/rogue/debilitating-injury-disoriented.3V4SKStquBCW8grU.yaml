@@ -12,7 +12,8 @@ system:
       target: attack
       type: untyped
   contextNotes:
-    - target: attack
+    k00IbYgqGDL6zRzL:
+      target: attack
       text: >-
         Takes an additional -[[floor((@item.level + 2) / 6) * 2]] to attack
         rolls against attacks made by the rogue.

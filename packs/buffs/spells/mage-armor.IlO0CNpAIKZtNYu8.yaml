@@ -12,7 +12,8 @@ system:
       target: aac
       type: base
   contextNotes:
-    - target: ac
+    LARPbl0LyE8LPqCq:
+      target: ac
       text: +[[4]] against incorporeal touch attacks.
   description:
     instructions: <p>Set item level to caster level.</p>

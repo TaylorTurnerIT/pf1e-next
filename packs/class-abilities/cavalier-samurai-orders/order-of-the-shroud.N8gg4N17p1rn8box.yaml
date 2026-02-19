@@ -14,7 +14,8 @@ system:
     - klo
     - kre
   contextNotes:
-    - target: skill.kre
+    WK7Ic6oRmiFLxQAc:
+      target: skill.kre
       text: >-
         [[if(@skills.klo.rank, max(1, floor(@class.level / 2)))]] haunts or
         undeads are involved.

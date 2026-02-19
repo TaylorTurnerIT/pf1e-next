@@ -15,7 +15,8 @@ system:
       target: nac
       type: untyped
   contextNotes:
-    - target: skill.ste
+    XdkU1Or1mJehfDhU:
+      target: skill.ste
       text: +[[4]] in Forests
   crOffset: '0'
   description:

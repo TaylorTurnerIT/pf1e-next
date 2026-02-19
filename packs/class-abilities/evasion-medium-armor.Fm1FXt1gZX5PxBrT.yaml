@@ -10,7 +10,8 @@ system:
     classes:
       - Ranger
   contextNotes:
-    - target: ref
+    ndnCcuMpzsM2TkmC:
+      target: ref
       text: Reflex halves becomes Reflex negates
   description:
     value: >-

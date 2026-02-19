@@ -13,7 +13,8 @@ system:
       normal:
         value: leather
   contextNotes:
-    - target: fort
+    RZzYshZBN4Yu4Qfy:
+      target: fort
       text: +[[5]] <b>Circumstance</b> vs cold weather effects
   description:
     value: >-

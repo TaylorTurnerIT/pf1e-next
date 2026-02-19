@@ -11,10 +11,12 @@ system:
       target: cmb.disarm
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    5pgxtojmIVxnfMu5:
+      target: cmd
       text: +[[2]] vs Disarm
+    9oIqSsKi3OlmOy1P:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on disarm attempts, no attack of opportunity
     value: >-

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/precise-shot.jpg
 name: Precise Shot
 system:
   contextNotes:
-    - target: attack
+    0sNsvyvoc8mfYMCA:
+      target: attack
       text: >-
         Shoot or throw ranged weapons at an opponent engaged in melee w/o taking
         the standard -4 penalty on your attack roll.

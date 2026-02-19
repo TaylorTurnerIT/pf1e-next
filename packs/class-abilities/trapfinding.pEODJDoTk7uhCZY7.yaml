@@ -17,7 +17,8 @@ system:
       target: skill.dev
       type: untyped
   contextNotes:
-    - target: skill.per
+    eUhkfCGlW9q8EiRC:
+      target: skill.per
       text: +[[max(1, floor(@class.unlevel / 2))]] vs Traps
   description:
     value: >-

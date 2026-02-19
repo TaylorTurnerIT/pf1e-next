@@ -10,11 +10,14 @@ system:
     classes:
       - Slayer
   contextNotes:
-    - target: skill.dis
+    IVu6LpbO2XdCA9Mx:
+      target: skill.int
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: skill.int
+    S1v2TEFQPJjpS90P:
+      target: skill.dis
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
-    - target: skill.ste
+    YT1zRt1oBWuZ9EDj:
+      target: skill.ste
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
   description:
     value: >-

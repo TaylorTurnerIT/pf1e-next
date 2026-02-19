@@ -13,7 +13,8 @@ system:
       - Rogue
       - Rogue (Unchained)
   contextNotes:
-    - target: ref
+    uBtS14C1NE0b1zR5:
+      target: ref
       text: Reflex halves becomes Reflex negates
   description:
     value: >-

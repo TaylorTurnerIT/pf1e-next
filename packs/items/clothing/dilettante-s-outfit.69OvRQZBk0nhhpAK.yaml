@@ -13,7 +13,8 @@ system:
       normal:
         value: leather
   contextNotes:
-    - target: skill.slt
+    7f3t3jE4EIwqVbO6:
+      target: skill.slt
       text: +[[2]] circumstance to conceal a small object on your body
   description:
     value: >-

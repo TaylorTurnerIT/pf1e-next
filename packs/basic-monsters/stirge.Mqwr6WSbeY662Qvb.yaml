@@ -138,7 +138,8 @@ items:
     system:
       abilityType: ex
       contextNotes:
-        - target: cmb
+        wxutjVpVbfSCGglW:
+          target: cmb
           text: +8 racial bonus to maintain grapple.
       description:
         value: >-

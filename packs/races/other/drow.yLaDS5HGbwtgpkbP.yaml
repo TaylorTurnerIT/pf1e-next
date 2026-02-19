@@ -24,7 +24,8 @@ system:
       target: skill.per
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    RC6uMiAPZr0cG69f:
+      target: allSavingThrows
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep

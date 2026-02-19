@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/athletic.jpg
 name: Enforcer
 system:
   contextNotes:
-    - target: meleeWeapon
+    ihsl12EVTym8tnDi:
+      target: meleeWeapon
       text: >-
         Free @Skill[int#demoralize] attempt against target of nonlethal damage.
         Target is shaken for rounds equal to damage. Critical hit frightens

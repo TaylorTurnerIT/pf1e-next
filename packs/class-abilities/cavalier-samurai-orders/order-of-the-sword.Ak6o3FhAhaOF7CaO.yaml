@@ -14,7 +14,8 @@ system:
     - kno
     - kre
   contextNotes:
-    - target: skill.sen
+    PlbIDDeAmd1WrOEb:
+      target: skill.sen
       text: +[[max(1, floor(@class.level / 2)]] competence to oppose a Bluff checks
   description:
     value: >-

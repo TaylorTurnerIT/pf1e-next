@@ -7,10 +7,12 @@ img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Daikyu of Commanding Presence
 system:
   contextNotes:
-    - target: allSavingThrows
-      text: +[[2]] morale against fear effects
-    - target: attack
+    mZXYupJn3NoUnkA5:
+      target: attack
       text: +[[1]] morale on attack rolls while charging
+    zYwwJNeLLYIPnMOn:
+      target: allSavingThrows
+      text: +[[2]] morale against fear effects
   description:
     instructions: <p>Set item level to duration in rounds.</p>
     value: >-

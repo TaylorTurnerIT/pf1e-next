@@ -7,7 +7,8 @@ img: icons/commodities/gems/gem-rough-cushion-orange-white.webp
 name: False Jewelry
 system:
   contextNotes:
-    - target: skill.slt
+    n8TZlAAQ5PeJr8dw:
+      target: skill.slt
       text: +[[8]] to hide a tiny object on your person
   description:
     value: >-

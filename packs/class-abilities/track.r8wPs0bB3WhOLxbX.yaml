@@ -14,7 +14,8 @@ system:
       - Shifter
       - Slayer
   contextNotes:
-    - target: skill.sur
+    Qw42GVgB5ETwjSiM:
+      target: skill.sur
       text: +[[max(1, floor(@class.unlevel / 2))]] to follow tracks
   description:
     value: >-

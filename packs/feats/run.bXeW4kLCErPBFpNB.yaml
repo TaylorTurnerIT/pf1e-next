@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/run.jpg
 name: Run
 system:
   contextNotes:
-    - target: skill.acr
+    TJupP8BOKm9NaPJJ:
+      target: skill.acr
       text: +[[4]] to jump after a running start
   description:
     summary: Run at 5 times your normal speed

@@ -24,13 +24,16 @@ system:
       target: skill.per
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    Hp6CRzU5zflkltrm:
+      target: allSavingThrows
       text: |-
         +[[2]] Racial vs Enchantment Effects
         Immune to Magic Sleep
-    - target: skill.spl
+    XrpYHOcXn9afwAm3:
+      target: skill.spl
       text: +[[2]] to Identify Magic Items
-    - target: cl
+    aR8EyyHlHic8YcSj:
+      target: cl
       text: +[[2]] to overcome Spell Resistance
   creatureSubtypes:
     - elf

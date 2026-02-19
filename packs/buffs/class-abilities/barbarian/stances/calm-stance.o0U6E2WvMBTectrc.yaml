@@ -28,9 +28,11 @@ system:
       target: ac
       type: untyped
   contextNotes:
-    - target: skills
+    SvUAp1KOTRj9ota1:
+      target: skills
       text: Calm Stance removes action restriction on skills while raging
-    - target: allChecks
+    mNA3niJ7d6t834Iq:
+      target: allChecks
       text: Calm Stance removes action restriction on abilities while raging
   description:
     value: >-

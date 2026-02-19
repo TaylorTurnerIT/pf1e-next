@@ -9,7 +9,8 @@ system:
   ci:
     - Flanking
   contextNotes:
-    - target: ac
+    FA1og9JZ2znwkpx4:
+      target: ac
       text: Takes +50% damage from area effects.
   description:
     instructions: <p>Add the immunities in the <strong>Details tab</strong>.</p>

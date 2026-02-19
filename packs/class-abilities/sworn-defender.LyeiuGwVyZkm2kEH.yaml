@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: allSavingThrows
+    pyb0mAbjq9k81Azz:
+      target: allSavingThrows
       text: >-
         +[[1]] morale to resist effects by creatures whose alignments are at
         least two steps away from his settlement’s alignment. This increases to

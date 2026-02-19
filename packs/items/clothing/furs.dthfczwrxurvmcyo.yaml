@@ -7,7 +7,8 @@ img: icons/equipment/shoulder/shoulderpad-fur-white.webp
 name: Furs
 system:
   contextNotes:
-    - target: fort
+    qSgaG8MdXR9BvLsq:
+      target: fort
       text: +[[2]] to resist cold weather. Does not stack with survival skill bonus.
   description:
     unidentified: >-

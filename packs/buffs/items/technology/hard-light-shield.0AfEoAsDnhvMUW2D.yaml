@@ -12,7 +12,8 @@ system:
       target: sac
       type: base
   contextNotes:
-    - target: ac
+    pnNAN9vIoZKwBLYp:
+      target: ac
       text: +[[2]] against touch AC from beam and ray attacks
   description:
     value: >-

@@ -22,7 +22,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: skill.dis
+    Mek6NsPlriekFcQm:
+      target: skill.dis
       text: +[[4]] to appear as its progenitor
   crOffset: '0'
   creatureTypes:

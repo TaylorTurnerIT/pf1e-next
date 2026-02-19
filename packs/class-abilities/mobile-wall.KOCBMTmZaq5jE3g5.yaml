@@ -16,7 +16,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: cmd
+    J3Ze72so31yeB33c:
+      target: cmd
       text: >-
         +[[floor((@class.level+2) / 4)]] against enemies trying to tumble
         through squares he threatens

@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   contextNotes:
-    - target: cmd
+    WxgeqE79EEeb8EKt:
+      target: cmd
       text: >-
         +4 bonus when resisting a bull rush or trip attempt while standing on
         the ground.

@@ -46,7 +46,8 @@ system:
     - fly
     - ste
   contextNotes:
-    - target: allSavingThrows
+    N6EfiR03V5D9VECv:
+      target: allSavingThrows
       text: +[[4]] against mind-affecting effects.
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   creatureTypes:

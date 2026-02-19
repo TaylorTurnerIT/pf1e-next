@@ -30,10 +30,12 @@ system:
       range:
         units: personal
   contextNotes:
-    - target: conChecks
-      text: +[[5]] morale bonus to assume hybrid or vermin form on new moon.
-    - target: conChecks
+    7p5LodcDLfOv2G1L:
+      target: conChecks
       text: '-[[5]] penalty to assume humanoid form on new moon.'
+    oooKg8dKXhBSTTtm:
+      target: conChecks
+      text: +[[5]] morale bonus to assume hybrid or vermin form on new moon.
   description:
     value: >-
       <p>All entothropes have three forms—a humanoid form, a vermin form, and a

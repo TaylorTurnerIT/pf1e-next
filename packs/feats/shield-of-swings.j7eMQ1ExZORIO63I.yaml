@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/gray_08.jpg
 name: Shield of Swings
 system:
   contextNotes:
-    - target: attack
+    D1IbWSbwEzQd2ghc:
+      target: attack
       text: >-
         Reduce damage of two-handed full attack by 1/2 to gain +[[4]] to AC and
         CMD until beginning of next turn.

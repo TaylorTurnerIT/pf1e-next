@@ -12,7 +12,8 @@ system:
       target: skill.dev
       type: circumstance
   contextNotes:
-    - target: skill.slt
+    3rxs9QnsvD0aToPp:
+      target: skill.slt
       text: +4 to conceal concealable thieves tools on your body
   description:
     value: >-

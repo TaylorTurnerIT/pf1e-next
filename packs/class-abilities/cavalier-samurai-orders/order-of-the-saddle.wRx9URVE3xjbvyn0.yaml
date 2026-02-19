@@ -14,7 +14,8 @@ system:
     - kna
     - per
   contextNotes:
-    - target: skill.sur
+    tzntmL9spey91KMa:
+      target: skill.sur
       text: >-
         +[[max(1, floor(@class.level / 2))]] to find food and water for herself
         and her mount.

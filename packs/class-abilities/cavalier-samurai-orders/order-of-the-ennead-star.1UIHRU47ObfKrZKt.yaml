@@ -14,7 +14,8 @@ system:
     - klo
     - per
   contextNotes:
-    - target: skill.per
+    tA5mjJJSZ5djN5Gc:
+      target: skill.per
       text: +[[max(1, floor(@class.level / 2)]] to act in a surprise round.
   description:
     value: >-

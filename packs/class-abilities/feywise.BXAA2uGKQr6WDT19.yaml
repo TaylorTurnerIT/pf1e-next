@@ -10,11 +10,14 @@ system:
     classes:
       - Oracle
   contextNotes:
-    - target: skill.per
+    Fh0MVzrZ6BrOrg06:
+      target: skill.sur
       text: +[[2]] bonus against fey.
-    - target: skill.sen
+    GH4ZbsKXrFc9XeYG:
+      target: skill.per
       text: +[[2]] bonus against fey.
-    - target: skill.sur
+    NIqf9NPiTS0IsnzL:
+      target: skill.sen
       text: +[[2]] bonus against fey.
   description:
     value: >-

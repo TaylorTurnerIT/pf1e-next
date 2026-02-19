@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/deadly-stroke.jpg
 name: Deadly Finish
 system:
   contextNotes:
-    - target: attack
+    Bu4OQNo7fx7SEYSE:
+      target: attack
       text: >-
         If target drops to -1 or fewer hit points, it must succeed at a
         Fortitude save (DC 15 + the damage dealt) or die.

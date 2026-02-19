@@ -13,7 +13,8 @@ system:
           type: free
       name: Use
   contextNotes:
-    - target: ac
+    S2NArwgapkOeY3zv:
+      target: ac
       text: >-
         Avoid [[1]] ranged attack per round. You must have at least one free
         hand.

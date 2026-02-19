@@ -24,12 +24,14 @@ system:
       target: ac
       type: untyped
   contextNotes:
-    - target: skills
+    2YH1sHf50Cy2h6DR:
+      target: allChecks
       text: >-
         A barbarian cannot use any Charisma-, Dexterity-, or Intelligence-based
         skills (except Acrobatics, Fly, Intimidate, and Ride) or any ability
         that requires patience or concentration while raging.
-    - target: allChecks
+    rFg2FtJtA3OKDxWB:
+      target: skills
       text: >-
         A barbarian cannot use any Charisma-, Dexterity-, or Intelligence-based
         skills (except Acrobatics, Fly, Intimidate, and Ride) or any ability

@@ -28,7 +28,8 @@ system:
       target: skill.ste
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    9WMh8TUpE5WBiIDb:
+      target: allSavingThrows
       text: +[[2]] Racial vs. Shadow Subschool
   creatureSubtypes:
     - wayang

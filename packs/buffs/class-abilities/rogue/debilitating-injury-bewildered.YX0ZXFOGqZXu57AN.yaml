@@ -12,7 +12,8 @@ system:
       target: ac
       type: untyped
   contextNotes:
-    - target: ac
+    bAz3LOU4GkqyqCqc:
+      target: ac
       text: >-
         Takes an additional -[[floor((@item.level + 2) / 6) * 2]] to AC against
         attacks made by the rogue.

@@ -17,7 +17,8 @@ system:
           type: action
       name: Use
   contextNotes:
-    - target: attack
+    ETeRDAc54ZEg5b9H:
+      target: attack
       text: >-
         On hit with power attack, swift action trip attempt through @Use[Felling
         Smash;speaker]

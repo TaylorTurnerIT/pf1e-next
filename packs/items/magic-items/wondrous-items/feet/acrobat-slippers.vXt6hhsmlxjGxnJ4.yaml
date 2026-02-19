@@ -10,18 +10,22 @@ system:
     school: trs
   cl: 3
   contextNotes:
-    - target: cmd
-      text: +[[2]] competence bonus to CMD against trip maneuvers.
-    - target: ref
+    7T5qbnQ5ATNA4qR5:
+      target: ref
       text: >-
         +[[2]] competence bonus on Reflex saves to avoid falling (including
         falling prone).
-    - target: skill.acr
+    7j4zRHQy8OuQlEfb:
+      target: skill.clm
+      text: Retains his Dexterity bonus to AC when climbing.
+    cHg8JzVOf8ZYfRGL:
+      target: cmd
+      text: +[[2]] competence bonus to CMD against trip maneuvers.
+    uKB32lz0iUYETCWF:
+      target: skill.acr
       text: >-
         Retains Dexterity bonus to AC when move on narrow surfaces or uneven
         ground without falling.
-    - target: skill.clm
-      text: Retains his Dexterity bonus to AC when climbing.
   description:
     unidentified: <p>These leather slippers have a supple gray color.</p>
     value: >-

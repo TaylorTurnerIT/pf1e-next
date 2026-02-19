@@ -427,13 +427,16 @@ items:
           target: skill.per
           type: racial
       contextNotes:
-        - target: allSavingThrows
+        Tza7BTk7AxipPWdN:
+          target: allSavingThrows
           text: |-
             +[[2]] Racial vs Enchantment Effects
             Immune to Magic Sleep
-        - target: skill.spl
+        n9MVO5WVZltVxfBr:
+          target: skill.spl
           text: +[[2]] to Identify Magic Items
-        - target: cl
+        tz6qOC1E2GKs6udU:
+          target: cl
           text: +[[2]] to overcome Spell Resistance
       creatureSubtypes:
         - elf
@@ -801,7 +804,8 @@ items:
     name: Point-Blank Shot
     system:
       contextNotes:
-        - target: attack
+        vIxbM41e8OTZfEIf:
+          target: attack
           text: >-
             +1 bonus on attack and damage rolls with ranged weapons at ranges of
             up to 30 feet.

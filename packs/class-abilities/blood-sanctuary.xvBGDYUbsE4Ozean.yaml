@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   contextNotes:
-    - target: allSavingThrows
+    qeolPzQCx6eZuilL:
+      target: allSavingThrows
       text: +2 bonus on saving throws against spells that he or an ally casts
   description:
     value: >-

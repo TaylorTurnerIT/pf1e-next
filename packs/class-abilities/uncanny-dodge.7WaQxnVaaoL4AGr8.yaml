@@ -14,14 +14,18 @@ system:
       - Rogue (Unchained)
       - Skald
   contextNotes:
-    - target: ac
-      text: Cannot be caught flat-footed.
-    - target: cmd
-      text: Cannot be caught flat-footed.
-    - target: ac
+    ImkN87j6iTdKqStP:
+      target: cmd
       text: Does not lose Dex bonus to AC if the attacker is invisible.
-    - target: cmd
+    leDfptnNLCyIJ57K:
+      target: ac
       text: Does not lose Dex bonus to AC if the attacker is invisible.
+    pzUE7ahoDiS0M0ia:
+      target: ac
+      text: Cannot be caught flat-footed.
+    uHEAXucUem1Cx6br:
+      target: cmd
+      text: Cannot be caught flat-footed.
   description:
     value: >-
       <p>This character gains the ability to react to danger before her senses

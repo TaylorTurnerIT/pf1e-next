@@ -10,9 +10,11 @@ system:
     classes:
       - Ninja
   contextNotes:
-    - target: skill.dis
+    JIJFTN1LaKXkLJGl:
+      target: skill.ste
       text: No Trace +[[floor(@class.unlevel / 3)]]
-    - target: skill.ste
+    tTTXl8RYv8CTnJuO:
+      target: skill.dis
       text: No Trace +[[floor(@class.unlevel / 3)]]
   description:
     value: >-

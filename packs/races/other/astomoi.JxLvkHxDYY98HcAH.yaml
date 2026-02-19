@@ -20,7 +20,8 @@ system:
       target: con
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    plFbT7XVQARTojNm:
+      target: allSavingThrows
       text: '-[[2]] vs Disease and Inhaled Poisons'
   creatureSubtypes:
     - astomoi

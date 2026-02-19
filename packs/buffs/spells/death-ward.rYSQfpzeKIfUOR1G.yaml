@@ -9,7 +9,8 @@ system:
   ci:
     - energyDrain
   contextNotes:
-    - target: allSavingThrows
+    MPuOJ4kUxUtadvNc:
+      target: allSavingThrows
       text: >-
         +[[4]] Morale vs death spells and magical death effects, even if a save
         is not normally allowed.

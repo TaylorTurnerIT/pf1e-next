@@ -10,7 +10,8 @@ system:
     classes:
       - Investigator
   contextNotes:
-    - target: attack
+    l6hekVowJvL4ndi0:
+      target: attack
       text: >-
         When hit a studied creature cannot make attacks of opportunity for 1
         round.

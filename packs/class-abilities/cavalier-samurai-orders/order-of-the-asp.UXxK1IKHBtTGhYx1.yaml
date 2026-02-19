@@ -14,7 +14,8 @@ system:
     - klo
     - slt
   contextNotes:
-    - target: skill.klo
+    ns16xwuD9qlQYsRN:
+      target: skill.klo
       text: >-
         +[[max(1, floor(@class.level / 2)]] if her patron or organization is
         involved.

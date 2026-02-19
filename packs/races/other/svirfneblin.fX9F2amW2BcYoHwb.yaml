@@ -44,7 +44,8 @@ system:
       target: skill.per
       type: racial
   contextNotes:
-    - target: attack
+    4iFw5YUoeTZycth2:
+      target: attack
       text: +[[1]] vs. Reptilian and Dwarf
   creatureSubtypes:
     - gnome

@@ -13,7 +13,8 @@ system:
       normal:
         value: leather
   contextNotes:
-    - target: fort
+    cl03kLn8LL2c7lmr:
+      target: fort
       text: >-
         +[[2]] to resist warm or hot weather. Does not stack with survival skill
         bonus.

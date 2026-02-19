@@ -14,7 +14,8 @@ system:
     - hea
     - kre
   contextNotes:
-    - target: skill.kre
+    hT8HuSNC6EVAbW7L:
+      target: skill.kre
       text: +[[max(1, floor(@class.level / 2)]] if check involves his choosen faith
   description:
     value: >-

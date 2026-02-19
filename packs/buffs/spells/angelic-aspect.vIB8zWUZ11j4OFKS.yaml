@@ -20,18 +20,23 @@ system:
       target: sensedv
       type: untyped
   contextNotes:
-    - target: ac
+    OoHnudpys8Y4aw1k:
+      target: ac
       text: +[[2]] Deflection vs Evil creatures.
-    - target: allSavingThrows
-      text: +[[2]] Resistance vs Evil creatures.
-    - target: will
-      text: +[[2]] Morale vs existing Enchantment [charm] and [compulsion] effects.
-    - target: ac
+    PgELC79m7k1pxDWK:
+      target: ac
       text: Bodily contact prevented by Evil summoned creatures.
-    - target: attack
+    ar03oVjq61qUwNLZ:
+      target: allSavingThrows
+      text: +[[2]] Resistance vs Evil creatures.
+    muQipR4IhZzhvuo6:
+      target: attack
       text: >-
         Your natural attacks and any weapons you wield count as Good-aligned for
         the purposes of overcoming damage reduction.
+    nZZQ7QsPgRfNRyD7:
+      target: will
+      text: +[[2]] Morale vs existing Enchantment [charm] and [compulsion] effects.
   description:
     instructions: >-
       <p>Set item level to caster level and alignment traits of your weapons to

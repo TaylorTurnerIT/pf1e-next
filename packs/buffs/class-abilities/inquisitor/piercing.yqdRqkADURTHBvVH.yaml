@@ -12,7 +12,8 @@ system:
       target: concentration
       type: sacred
   contextNotes:
-    - target: cl
+    ufuw6NMUnbFiuU5o:
+      target: cl
       text: +[[1 + floor(@item.level / 3)]] sacred to overcome spell resistance.
   description:
     instructions: >-

@@ -6,7 +6,8 @@ img: icons/environment/creatures/fish-swordfish-silver.webp
 name: Shark Tear
 system:
   contextNotes:
-    - target: attack
+    xYDFODZQXVbMNmlD:
+      target: attack
       text: +[[1]] attack and damage vs. bleeding creatures while in Shark Style
   description:
     instructions: <p>Add custom sense entry.</p>

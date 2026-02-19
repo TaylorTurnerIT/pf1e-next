@@ -23,7 +23,8 @@ system:
   baseTypes:
     - Armored Coat
   contextNotes:
-    - target: skill.ste
+    jGkU1Ptcg6F2BZhK:
+      target: skill.ste
       text: +[[2]] in snowy environments
   description:
     unidentified: >-

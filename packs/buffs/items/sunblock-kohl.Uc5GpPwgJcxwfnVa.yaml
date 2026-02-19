@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-blue.webp
 name: Sunblock Kohl
 system:
   contextNotes:
-    - target: allSavingThrows
+    I7l6h9OqOUUwN63P:
+      target: allSavingThrows
       text: >-
         +[[2]] circumstance against light-based effects that would dazzle or
         blind.

@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   contextNotes:
-    - target: allSavingThrows
+    CcUSplu2gSfIGzDB:
+      target: allSavingThrows
       text: +2 Insight bonus against all mind-affecting effects.
   description:
     value: >-

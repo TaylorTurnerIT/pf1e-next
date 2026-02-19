@@ -16,7 +16,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: cmb.disarm
+    pDrVtZ7HaVvuJiqA:
+      target: cmb.disarm
       text: Can automatically pick up the dropped item if at least one hand is free.
   description:
     value: >-

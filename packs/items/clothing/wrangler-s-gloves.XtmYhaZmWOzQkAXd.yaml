@@ -12,9 +12,11 @@ system:
       target: skill.dev
       type: untyped
   contextNotes:
-    - target: cmb.grapple
+    Nj6QUhxmum17PElI:
+      target: cmb.grapple
       text: DR 2/magic against attacks of opportunity provoked
-    - target: ref
+    soVpHyV9agFW8eOZ:
+      target: ref
       text: >-
         +[[1]] circumstance against defensive abilities that deal damage when
         you strike a creature with a nonreach weapon, unarmed strike, or natural

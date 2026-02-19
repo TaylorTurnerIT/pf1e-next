@@ -30,8 +30,6 @@ system:
       range:
         units: ft
         value: '60'
-      targets:
-        limit: ''
   associations:
     classes:
       - Spiritualist

@@ -6,7 +6,8 @@ img: icons/weapons/polearms/javelin-simple.webp
 name: Distance Thrower
 system:
   contextNotes:
-    - target: rangedWeapon
+    77OijTdCmaFsRvEJ:
+      target: rangedWeapon
       text: Reduce ranged penalties for thrown weapon by [[2]].
   description:
     summary: Reduce ranged penalties for thrown weapons by 2

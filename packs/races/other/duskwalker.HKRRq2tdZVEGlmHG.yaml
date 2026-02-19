@@ -28,7 +28,8 @@ system:
       target: skill.hea
       type: racial
   contextNotes:
-    - target: allSavingThrows
+    mYu0M38jxVr7rsoY:
+      target: allSavingThrows
       text: +[[2]] Racial vs. Negative Energy and Death effects
   creatureSubtypes:
     - native

@@ -11,10 +11,12 @@ system:
       target: cmb.drag
       type: untyped
   contextNotes:
-    - target: cmb
-      text: No AoO
-    - target: cmd
+    3jaUumAvYPn7Cab2:
+      target: cmd
       text: +[[2]] vs Drag
+    5GfCibSH1Et4mCUU:
+      target: cmb
+      text: No AoO
   description:
     summary: +2 bonus on drag attempts, no attack of opportunity
     value: >-

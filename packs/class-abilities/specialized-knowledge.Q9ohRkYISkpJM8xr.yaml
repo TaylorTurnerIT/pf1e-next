@@ -11,13 +11,15 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: skill.kar
-      text: >-
-        +[[if(@skills.kar.rank, max(1, floor(@class.level / 2)))]] if a book,
-        tome, scroll, or any other form of written knowledge is involved.
-    - target: skill.kre
+    Kal7tdINOXU5vuzD:
+      target: skill.kre
       text: >-
         +[[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] if a book,
+        tome, scroll, or any other form of written knowledge is involved.
+    zfFqrw88tuAZmSxy:
+      target: skill.kar
+      text: >-
+        +[[if(@skills.kar.rank, max(1, floor(@class.level / 2)))]] if a book,
         tome, scroll, or any other form of written knowledge is involved.
   description:
     instructions: <p>Delete context note for the skill not choosen.</p>

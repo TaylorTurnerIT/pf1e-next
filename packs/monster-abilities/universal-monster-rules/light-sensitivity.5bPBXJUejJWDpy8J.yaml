@@ -8,9 +8,11 @@ name: Light Sensitivity
 system:
   abilityType: ex
   contextNotes:
-    - target: skill.per
+    1dtrECo1aaR3YXp8:
+      target: skill.per
       text: '@Condition[dazzled] in bright sunlight'
-    - target: attack
+    Vx1Okiv71ncW0YUo:
+      target: attack
       text: '@Condition[dazzled] in bright sunlight'
   description:
     value: >-

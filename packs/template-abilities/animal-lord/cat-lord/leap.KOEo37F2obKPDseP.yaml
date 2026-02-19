@@ -8,10 +8,12 @@ name: Leap
 system:
   abilityType: ex
   contextNotes:
-    - target: skill.acr
-      text: +[[floor(@attributes.hd.total / 2)]] to jump.
-    - target: skill.acr
+    1hD3O5y8wEvTvXho:
+      target: skill.acr
       text: Always treated as if had a running start when jumping.
+    7WaQCIRTKFuHebNV:
+      target: skill.acr
+      text: +[[floor(@attributes.hd.total / 2)]] to jump.
   description:
     value: >-
       <p>A cat lord adds half its Hit Dice to all Acrobatics checks made to

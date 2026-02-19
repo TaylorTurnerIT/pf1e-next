@@ -15,7 +15,8 @@ system:
       target: bonusFeats
       type: untyped
   contextNotes:
-    - target: skill.spl
+    Gbt5AQC9GDUXVYC3:
+      target: skill.spl
       text: +[[2]] when crafting an item using metamagics
   description:
     instructions: >-

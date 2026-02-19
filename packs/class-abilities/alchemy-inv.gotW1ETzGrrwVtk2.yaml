@@ -10,14 +10,16 @@ system:
     classes:
       - Investigator
   contextNotes:
-    - target: skill.crf
-      text: >-
-        +[[@class.unlevel]] Competence bonus, when using Craft (alchemy) to
-        create an alchemical item.
-    - target: skill.crf
+    bPpqT1hBahhT9vhQ:
+      target: skill.crf
       text: >-
         The investigator can use Craft (alchemy) to identify potions as if using
         @UUID[Compendium.pf1.spells.Item.uqh87jz757r2cb7r]{detect magic}
+    uKpxIdkvsezSauay:
+      target: skill.crf
+      text: >-
+        +[[@class.unlevel]] Competence bonus, when using Craft (alchemy) to
+        create an alchemical item.
   description:
     value: >-
       <p>Investigators are highly trained in the creation of mundane alchemical

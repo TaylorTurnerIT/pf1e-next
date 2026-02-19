@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/weapon_40.jpg
 name: Close-Quarters Thrower
 system:
   contextNotes:
-    - target: rangedWeapon
+    kAl8QLF8VZJEyPjp:
+      target: rangedWeapon
       text: >-
         Does not provoke AoO with chosen thrown weapon when attacking while
         threatened.

@@ -24,7 +24,8 @@ system:
       target: skill.clm
       type: racial
   contextNotes:
-    - target: skill.ste
+    zfJXjKCa3gDbkcYP:
+      target: skill.ste
       text: +[[4]] Racial in Forests
   creatureSubtypes:
     - leshy

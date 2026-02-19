@@ -14,7 +14,8 @@ system:
     - hea
     - kre
   contextNotes:
-    - target: skill.kre
+    fkAYuxxKrTTqCpJo:
+      target: skill.kre
       text: >-
         [[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] when making
         checks to identify members of religious faiths or religious

@@ -7,12 +7,14 @@ img: icons/creatures/birds/corvid-call-sound-blue.webp
 name: Lycanthropic Empathy
 system:
   contextNotes:
-    - target: skill.dip
-      text: +[[4]] to alter animal's attitude when not afflicted.
-    - target: skill.dip
+    aIxijXAlsieYHDC2:
+      target: skill.dip
       text: >-
         +[[4]] to alter animal's attitude when afflicted and in animal or hybrid
         form.
+    jntFDt2rc8MtXeaD:
+      target: skill.dip
+      text: +[[4]] to alter animal's attitude when not afflicted.
   description:
     value: >-
       <p>In any form, natural lycanthropes can communicate and empathize with

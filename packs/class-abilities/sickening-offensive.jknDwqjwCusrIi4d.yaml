@@ -10,7 +10,8 @@ system:
     classes:
       - Investigator
   contextNotes:
-    - target: attack
+    KkLalIEhubxcdUat:
+      target: attack
       text: When hit a studied creature is sickened for 1 round
   description:
     value: >-

@@ -6,9 +6,11 @@ img: systems/pf1/icons/feats/blind-fight.jpg
 name: Blind-Fight
 system:
   contextNotes:
-    - target: attack
+    ovA4iSc5VuvC7QRw:
+      target: attack
       text: Reroll miss chances for concealment
-    - target: ac
+    vEJy1tBUxNerNBqH:
+      target: ac
       text: Invisible attacker gets no advantages related to hitting you in melee
   description:
     summary: Reroll miss chances for concealment

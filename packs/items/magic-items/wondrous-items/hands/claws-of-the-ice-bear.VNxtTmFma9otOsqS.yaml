@@ -55,11 +55,13 @@ system:
     - Spiked Gauntlet
   cl: 3
   contextNotes:
-    - target: skill.acr
+    I6mZjWRPATdTMI4Z:
+      target: skill.acr
       text: >-
         +[[2]] competence when using hands to aid movement and no penalty for
         icy surface
-    - target: skill.clm
+    SfKhQGAv4bWTGHw6:
+      target: skill.clm
       text: >-
         +[[2]] competence when using hands to aid movement and no penalty for
         icy surface

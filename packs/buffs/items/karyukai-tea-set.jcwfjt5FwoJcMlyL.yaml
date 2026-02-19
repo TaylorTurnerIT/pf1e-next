@@ -7,9 +7,11 @@ img: icons/tools/cooking/mortar-herbs-yellow.webp
 name: Karyukai Tea Set
 system:
   contextNotes:
-    - target: allSavingThrows
+    DyRs9SVI3LJvgmqf:
+      target: allSavingThrows
       text: +[[4]] morale against poison
-    - target: allSavingThrows
+    tYYEqAFl62n56MnL:
+      target: allSavingThrows
       text: +[[4]] morale against fear effects
   description:
     instructions: >-

@@ -8,7 +8,8 @@ name: Freeze
 system:
   abilityType: ex
   contextNotes:
-    - target: skill.ste
+    djRCgsQuqVeUJ8js:
+      target: skill.ste
       text: Can take 20 to hide in plain sight as this kind of inanimate object.
   description:
     value: >-

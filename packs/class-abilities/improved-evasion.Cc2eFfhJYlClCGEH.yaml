@@ -12,7 +12,8 @@ system:
       - Monk (Unchained)
       - Ranger
   contextNotes:
-    - target: ref
+    CfGHanQ2amhkotA0:
+      target: ref
       text: 'Improved Evasion: Reflex halves even if save fails'
   description:
     value: >-

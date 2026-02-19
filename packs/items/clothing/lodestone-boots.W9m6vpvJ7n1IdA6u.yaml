@@ -7,13 +7,16 @@ img: icons/equipment/feet/boots-armored-studded-steel.webp
 name: Lodestone boots
 system:
   contextNotes:
-    - target: skill.clm
-      text: +[[4]] circumstance on magnetic surface
-    - target: strChecks
+    46r1cDWx1yMKy7XZ:
+      target: strChecks
       text: >-
         +[[4]] circumstance on magnetic surface to not get blown away by strong
         wind
-    - target: fort
+    oVgUBXrvjX1zXpm6:
+      target: skill.clm
+      text: +[[4]] circumstance on magnetic surface
+    s4Ut9TVzGgQPBvm9:
+      target: fort
       text: >-
         +[[4]] circumstance on magnetic surface to not get blown away by strong
         wind

@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/gray_08.jpg
 name: Pushing Assault
 system:
   contextNotes:
-    - target: meleeWeapon
+    gShDHNyaeAmJlMLL:
+      target: meleeWeapon
       text: >-
         When hitting smaller creature with two-handed power attack, may forgo
         additional damage to push creature @Distance[5 ft], or @Distance[10 ft]

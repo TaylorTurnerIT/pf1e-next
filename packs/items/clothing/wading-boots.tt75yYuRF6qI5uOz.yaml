@@ -7,7 +7,8 @@ img: icons/equipment/feet/boots-folded-leather-brown.webp
 name: Wading boots
 system:
   contextNotes:
-    - target: skill.pro
+    SEm88FCng1LmH8bQ:
+      target: skill.pro
       text: +[[1]] circumstance bonus while fishing in shallow water.
   description:
     value: >-

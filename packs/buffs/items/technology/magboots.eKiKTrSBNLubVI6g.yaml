@@ -7,7 +7,8 @@ img: icons/equipment/feet/boots-armored-studded-steel.webp
 name: Magboots
 system:
   contextNotes:
-    - target: skill.clm
+    fD2xKIkVxWfROxrC:
+      target: skill.clm
       text: +[[10]] circumstance bonus while climbing scaling metal surfaces.
   description:
     value: >-

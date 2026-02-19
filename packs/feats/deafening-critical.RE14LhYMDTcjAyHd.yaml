@@ -23,7 +23,8 @@ system:
         description: Fortitude, deafened for 1 round
         type: fort
   contextNotes:
-    - target: critical
+    GPlQP7ZJ5TmoWiuP:
+      target: critical
       text: '@Use[Deafening Critical;speaker]'
   description:
     summary: Whenever you score a critical hit, the target is deafened

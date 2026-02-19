@@ -12,7 +12,8 @@ system:
       target: attack
       type: morale
   contextNotes:
-    - target: allSavingThrows
+    3DajzFFVByr3Mz59:
+      target: allSavingThrows
       text: +[[1]] Morale vs Fear effects
   description:
     instructions: <p>Set item level to caster level.</p>

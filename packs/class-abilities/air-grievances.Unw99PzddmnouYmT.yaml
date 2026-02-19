@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   contextNotes:
-    - target: skill.int
+    vPlEA1eH7nqbQZth:
+      target: skill.int
       text: +[[floor(@class.level / 2)]] to demoralize
   description:
     value: >-

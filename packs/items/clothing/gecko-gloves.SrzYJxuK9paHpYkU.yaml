@@ -12,7 +12,8 @@ system:
       target: skill.clm
       type: circumstance
   contextNotes:
-    - target: skill.clm
+    3id73Ye2ZmM5ZW0q:
+      target: skill.clm
       text: can climb with one hand with -[[5]]
   description:
     value: >-

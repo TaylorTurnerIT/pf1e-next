@@ -12,7 +12,8 @@ system:
       target: skill.per
       type: untyped
   contextNotes:
-    - target: allSavingThrows
+    JcZvxdqLQp0N7dJd:
+      target: allSavingThrows
       text: +[[8]] vs sight based attacks
   description:
     unidentified: >-

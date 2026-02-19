@@ -13,7 +13,8 @@ system:
     - per
     - sur
   contextNotes:
-    - target: skill.per
+    ftFdndP76gJIQRHG:
+      target: skill.per
       text: >-
         +[[max(1, floor(@class.level / 2)]] to detect invisible creatures or
         objects.

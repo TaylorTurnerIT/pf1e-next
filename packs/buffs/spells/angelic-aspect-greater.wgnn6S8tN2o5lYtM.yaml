@@ -22,13 +22,8 @@ system:
   ci:
     - petrify
   contextNotes:
-    - target: ac
-      text: >-
-        +[[2]] Deflection vs Evil creatures. Allies within 20 feet (6 meters)
-        have +[[4]] Deflection vs Evil Enemies.
-
-        Bodily contact prevented by Evil summoned creatures.
-    - target: allSavingThrows
+    HdsZauznxBSLirgd:
+      target: allSavingThrows
       text: >-
         +[[2]] Resistance vs Evil creatures. Allies within 20 feet (6 meters)
         have +[[4]] Resistance vs Evil Enemies.
@@ -37,7 +32,15 @@ system:
 
         You and allies within 20 feet (6 meters) are immune to spells of 3rd
         level or lower.
-    - target: will
+    qTh29eIj4mpueRik:
+      target: ac
+      text: >-
+        +[[2]] Deflection vs Evil creatures. Allies within 20 feet (6 meters)
+        have +[[4]] Deflection vs Evil Enemies.
+
+        Bodily contact prevented by Evil summoned creatures.
+    yLHHZOfpGKJqWmVP:
+      target: will
       text: +[[2]] Morale vs existing Enchantment, [charm] and [compulsion] effects.
   description:
     instructions: >-

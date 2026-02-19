@@ -7,7 +7,8 @@ img: icons/equipment/feet/shoes-collared-leather-blue.webp
 name: Cushioned Inserts
 system:
   contextNotes:
-    - target: conChecks
+    LspJT22qHDGyRLCm:
+      target: conChecks
       text: +[[1]] to avoid nonlethal damage from a forced march
   description:
     value: >-

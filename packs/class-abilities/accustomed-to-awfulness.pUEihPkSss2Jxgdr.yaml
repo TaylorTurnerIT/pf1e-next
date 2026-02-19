@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   contextNotes:
-    - target: allSavingThrows
+    X82gBaWroJd70B0j:
+      target: allSavingThrows
       text: +[[4]] against effects that cause nausea or disease.
   description:
     instructions: <p>Update immunities at level 9 and remove context note</p>

@@ -11,9 +11,11 @@ system:
       target: cmb.trip
       type: untyped
   contextNotes:
-    - target: cmb
+    nVIA195F9RUOxHOG:
+      target: cmb
       text: No AoO
-    - target: cmd
+    wbFlNJ8nUfpWsLWN:
+      target: cmd
       text: +[[2]] vs Trip
   description:
     summary: +2 bonus on trip attempts, no attack of opportunity

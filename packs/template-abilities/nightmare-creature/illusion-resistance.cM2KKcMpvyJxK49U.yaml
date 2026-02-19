@@ -8,9 +8,11 @@ name: Illusion Resistance
 system:
   abilityType: ex
   contextNotes:
-    - target: allSavingThrows
+    Ony36TmFBf2GxY9n:
+      target: allSavingThrows
       text: Automatically disbelieves illusions.
-    - target: allSavingThrows
+    u3tB6QCZ6Me3AkhT:
+      target: allSavingThrows
       text: +[[4]] to resist illusion effects.
   description:
     value: >-

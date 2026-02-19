@@ -9,13 +9,17 @@ system:
   changeFlags:
     - lowLightVision
   contextNotes:
-    - target: ac
-      text: +[[2]] Deflection vs Evil creatures.
-    - target: allSavingThrows
-      text: +[[2]] Resistance vs Evil creatures.
-    - target: will
+    l88z61YeAi2yGiBD:
+      target: will
       text: +[[2]] Morale vs existing Enchantment [charm] and [compulsion] effects.
-    - target: ac
+    mUMnTs6Mc243jWic:
+      target: ac
+      text: +[[2]] Deflection vs Evil creatures.
+    smiybjU2BsRl4Ea5:
+      target: allSavingThrows
+      text: +[[2]] Resistance vs Evil creatures.
+    zrFlkTGh8QkeGUHK:
+      target: ac
       text: Bodily contact prevented by Evil summoned creatures.
   description:
     instructions: <p>Set item level to caster level.</p>

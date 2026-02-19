@@ -14,7 +14,8 @@ system:
     - kna
     - sur
   contextNotes:
-    - target: skill.sur
+    5RVtxHd0Kk3RlkW5:
+      target: skill.sur
       text: +[[max(1, floor(@class.level / 2))]] to follow tracks
   description:
     value: >-

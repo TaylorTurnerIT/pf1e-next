@@ -14,7 +14,8 @@ system:
     - dev
     - ste
   contextNotes:
-    - target: skill.dev
+    UwGgYoB6dxCaz4lG:
+      target: skill.dev
       text: >-
         +[[if(@skills.dev.rank, max(1, floor(@class.level / 2)))]] to sabotage,
         jam, or destroy a device

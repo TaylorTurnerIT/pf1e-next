@@ -11,7 +11,8 @@ system:
     classes:
       - Familiar
   contextNotes:
-    - target: ref
+    z1gb61i8sM9YNArK:
+      target: ref
       text: 'Evasion: Reflex halves becomes Reflex negates'
   description:
     value: >-

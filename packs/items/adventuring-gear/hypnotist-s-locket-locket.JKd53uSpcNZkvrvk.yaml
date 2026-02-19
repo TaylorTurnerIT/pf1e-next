@@ -7,7 +7,8 @@ img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
 name: Hypnotist’s locket (locket)
 system:
   contextNotes:
-    - target: skill.dip
+    UVhSR0SnpRuzfjTs:
+      target: skill.dip
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
     value: >-

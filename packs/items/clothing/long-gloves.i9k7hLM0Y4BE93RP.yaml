@@ -7,7 +7,8 @@ img: icons/equipment/hand/glove-belted-leather-blue.webp
 name: Long gloves
 system:
   contextNotes:
-    - target: allSavingThrows
+    KBO7oXvCdLY8PYth:
+      target: allSavingThrows
       text: +[[4]] circumstance against contact poisons on objects touched
   description:
     value: >-

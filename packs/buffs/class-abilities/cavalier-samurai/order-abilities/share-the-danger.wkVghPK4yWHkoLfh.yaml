@@ -12,7 +12,8 @@ system:
       target: ac
       type: deflection
   contextNotes:
-    - target: ac
+    c9Q5sd3XqXGePkUi:
+      target: ac
       text: Attack damage is split between ally and Samurai/Cavalier.
   description:
     instructions: <p>Set item level to allying cavalier/samurai's Charisma modifier.</p>

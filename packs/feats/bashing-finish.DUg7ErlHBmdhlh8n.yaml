@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/weapon_14.jpg
 name: Bashing Finish
 system:
   contextNotes:
-    - target: critical
+    0n8cniqqU1u3yfKb:
+      target: critical
       text: >-
         Free shield bash against the same target using the same bonus as the
         critical hit.
