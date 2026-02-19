@@ -260,6 +260,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     context.actionType = action.actionType;
     context.isHealing = context.actionType === "heal";
     context.hasDamage = action.hasDamage;
+    context.isHarmful = context.hasDamage && action.actionType !== "heal";
+    context.isHarmless = !context.isHarmful;
     context.isCombatManeuver = action.isCombatManeuver;
     context.canCrit = action.hasAttack && action.ability?.critRange > 0 && action.ability?.critMult > 1;
     // Can have crit and non-crit damage, or simply show them if they've been defined.

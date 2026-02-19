@@ -387,8 +387,10 @@
 <div class="form-group stacked">
   <div class="form-fields">
     <label class="checkbox">
-      <input type="checkbox" name="save.harmless" {{checked (and (not hasDamage) action.save.harmless)}} {{disabled hasDamage}}>
-      {{#if hasDamage}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
+      <input type="checkbox" name="save.harmless"
+        {{#if isHarmless}}{{checked action.save.harmless}}{{/if}}
+        {{disabled isHarmful}}>
+      {{#if isHarmful}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
       {{localize "PF1.Harmless"}}
     </label>
   </div>

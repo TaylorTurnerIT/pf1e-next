@@ -555,6 +555,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.damage.nonCritParts ??= [];
     this.extraAttacks ??= {};
     this.save ??= {};
+    this.save.harmless ??= false;
     this.notes ??= {};
     this.notes.effect ??= [];
     this.notes.footer ??= [];
@@ -1015,7 +1016,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @type {boolean}
    */
   get hasDamage() {
-    return !!this.damage.parts?.length;
+    return this.damage.parts?.length > 0;
   }
 
   /**
