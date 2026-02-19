@@ -56,7 +56,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       // Changes tab
       changes: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemChange), { required: false }),
       changeFlags: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-      contextNotes: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
+      contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
         required: false,
       }),
 
@@ -190,7 +190,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Make sure stuff remains an array
     // TODO: Obsolete this
-    const keepPaths = ["contextNotes", "scriptCalls", "actions", "changes"];
+    const keepPaths = ["scriptCalls", "actions", "changes"];
 
     const oldData = this.toObject();
     for (const path of keepPaths) {
@@ -461,6 +461,17 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       source.held = "1h";
     }
 
+    // @since PFv NEXT
+    // Convert ContextNote[] into Record<string,ContextNote>
+    if (Array.isArray(source.contextNotes)) {
+      const notes = {};
+      for (const note of source.contextNotes) {
+        const id = foundry.utils.randomID();
+        notes[id] = note;
+      }
+      source.contextNotes = notes;
+    }
+
     return super.migrateData(source);
   }
 
@@ -485,7 +496,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     // Context notes
-    if (!source.contextNotes?.length) delete source.contextNotes;
+    if (foundry.utils.isEmpty(source.contextNotes)) delete source.contextNotes;
     //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));
 
     // Script calls
@@ -671,7 +682,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this.tags ??= new Set();
     this.sources ??= [];
     if ("contextNotes" in this.schema.fields) {
-      this.contextNotes ??= [];
+      this.contextNotes ??= {};
     }
     if ("scriptCalls" in this.schema.fields) {
       this.scriptCalls ??= [];

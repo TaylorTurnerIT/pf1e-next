@@ -2219,8 +2219,8 @@ export class ActorPF extends ActorBasePF {
    */
   get allNotes() {
     return this.items
-      .filter((item) => item.isActive && item.system.contextNotes?.length > 0)
-      .map((item) => ({ notes: item.system.contextNotes, item }));
+      .filter((item) => item.isActive && !foundry.utils.isEmpty(item.system.contextNotes))
+      .map((item) => ({ notes: Object.values(item.system.contextNotes), item }));
   }
 
   /**

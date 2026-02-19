@@ -352,7 +352,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
         title: game.i18n.format("PF1.Application.SpellbookManager.DeleteBook", { name: book.label }),
         icon: "fa-solid fa-trash",
       },
-      classes: ["pf1-v2", "delete-spellbook"],
+      classes: ["pf1-v2", "delete-prompt", "delete-spellbook"],
       content: content.join("\n"),
       modal: true, // Prevent other interactions until this dialog is resolved,
     });

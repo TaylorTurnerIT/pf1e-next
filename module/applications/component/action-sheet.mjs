@@ -691,7 +691,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             title: game.i18n.format("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-card-note"],
+          classes: ["pf1-v2", "delete-prompt", "delete-card-note"],
           content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -744,8 +744,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             title: game.i18n.format("PF1.Conditionals.Delete.Title", {
               conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
             }),
+            icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-change"],
+          classes: ["pf1-v2", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -802,8 +803,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             title: game.i18n.format("PF1.Conditionals.Modifiers.Delete.Title", {
               conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
             }),
+            icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-change"],
+          classes: ["pf1-v2", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });

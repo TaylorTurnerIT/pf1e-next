@@ -25,7 +25,7 @@ declare module "./base-item-model.mjs" {
     changes?: Array<ItemChange>;
     changeFlags?: Set<ChangeFlag>;
     scriptCalls?: Array<ItemScriptCall>;
-    contextNotes?: Array<ContextNote>;
+    contextNotes?: Record<string, ContextNote>;
     flags: {
       boolean: Set<Slug>;
       dictionary: Record<Slug, FreeText | number>;

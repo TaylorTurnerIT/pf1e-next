@@ -140,7 +140,7 @@
     </li>
 
     {{#each contextNotes}}
-    <li class="item context-note flexrow" data-note="{{@key}}">
+    <li class="item context-note flexrow" data-key="{{@key}}">
       <div class="item-name flexrow">
         <textarea class="context-note-text context-text" name="system.contextNotes.{{@key}}.text" placeholder="{{localize "PF1.Notes"}}">{{{text}}}</textarea>
       </div>

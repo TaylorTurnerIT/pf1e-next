@@ -425,12 +425,16 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Prepare stuff for items with context notes
     if (system.contextNotes) {
-      context.contextNotes = system.contextNotes;
       const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
-      for (const n of context.contextNotes) {
-        const target = noteTargets[n.target];
-        n.isValid = !!target;
-        n.label = target?.label ?? n.target;
+      context.contextNotes = {};
+      for (const [key, note] of Object.entries(system.contextNotes)) {
+        const target = noteTargets[note.target];
+        context.contextNotes[key] = {
+          ...note,
+          note,
+          isValid: !!target,
+          label: target?.label ?? note.target,
+        };
       }
     }
 
@@ -1443,8 +1447,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }) },
-          classes: ["pf1-v2", "delete-script-call"],
+          window: {
+            title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }),
+            icon: "fa-solid fa-trash",
+          },
+          classes: ["pf1-v2", "delete-prompt", "delete-script-call"],
           content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2051,8 +2058,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize("PF1.Links.Delete.Title") },
-          classes: ["pf1-v2", "delete-change"],
+          window: {
+            title: game.i18n.localize("PF1.Links.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
+          classes: ["pf1-v2", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2414,8 +2424,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize("PF1.Changes.Delete.Title") },
-          classes: ["pf1-v2", "delete-change"],
+          window: {
+            title: game.i18n.localize("PF1.Changes.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
+          classes: ["pf1-v2", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2451,9 +2464,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateContextNote(event, target) {
     event.preventDefault();
 
-    const contextNotes = this.item.toObject().system.contextNotes || [];
-    contextNotes.push(pf1.components.ContextNote.schema.getInitialValue());
-    const updateData = { "system.contextNotes": contextNotes };
+    const updateData = { "system.contextNotes": { [foundry.utils.randomID()]: { text: "" } } };
 
     this.item.update(updateData);
   }
@@ -2470,29 +2481,32 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onDeleteContextNote(event, target) {
     if (!this.isEditable) return;
 
-    const li = target.closest(".context-note[data-note]");
-    const noteIndex = Number(li.dataset.note);
+    const li = target.closest(".context-note[data-key]");
+    const { key } = li.dataset;
 
-    /** @type {Array<string>} */
-    const contextNotes = this.item.toObject().system.contextNotes || [];
-    contextNotes.splice(noteIndex, 1);
-    const updateData = { "system.contextNotes": contextNotes };
+    const note = this.item.system.contextNotes?.[key];
+    if (!note) throw new Error(`Context note with key "${key}" not found!`);
 
     // TODO (#3392): this logic is repeated a lot and could be refactored
     /** @type {boolean} */
     const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const effectiveSkipDialog = !note?.text || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.localize("PF1.ContextNotes.Delete.Title") },
-          classes: ["pf1-v2", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p>`,
+          window: {
+            title: game.i18n.localize("PF1.ContextNotes.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
+          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${note?.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 
     if (!confirmed) return;
 
+    const updateData = { "system.contextNotes": { [`-=${key}`]: null } };
     this.item.update(updateData);
   }
 
@@ -2509,10 +2523,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!this.isEditable) return;
 
+    const li = target.closest(".context-note[data-key]");
+    const { key } = li.dataset;
+    const note = this.item.system.contextNotes[key];
+    if (!note) throw new Error(`Context note with key "${key}" not found!`);
+
     // Prepare categories and changes to display
-    const li = target.closest(".context-note[data-note]");
-    const noteIndex = Number(li.dataset.note);
-    const note = this.item.system.contextNotes[noteIndex];
     const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
       actor: this.item.actor,
       item: this.item,
@@ -2538,8 +2554,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!result) return;
 
-    const updateData = {};
-    updateData[`system.contextNotes.${noteIndex}.target`] = result;
+    const updateData = { [`system.contextNotes.${key}.target`]: result };
     this.item.update(updateData);
   }
 
@@ -2642,7 +2657,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.format("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-card-note"],
+          classes: ["pf1-v2", "delete-prompt", "delete-card-note"],
           content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2683,24 +2698,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ui.notifications.error(err, { console: true });
       return; // Do not close
     }
-  }
-
-  /**
-   * Override to disable `validate({clean:true})` that makes preUpdate handler transforms fail by no longer receiving needed data.
-   *
-   * @hidden
-   * @override
-   *
-   * Synced with v13.351
-   */
-  _prepareSubmitData(event, form, formData, updateData) {
-    const submitData = this._processFormData(event, form, formData);
-    if (updateData) {
-      foundry.utils.mergeObject(submitData, updateData, { performDeletions: true });
-      foundry.utils.mergeObject(submitData, updateData, { performDeletions: false });
-    }
-    this.document.validate({ changes: submitData, clean: false, fallback: false });
-    return submitData;
   }
 
   /**
@@ -2745,11 +2742,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       material.addon = Object.entries(material.addon)
         .filter(([_, chosen]) => chosen)
         .map(([key]) => key);
-    }
-
-    // HACK: Prevent data validation error in _prepareSubmitData
-    if (formData.system?.contextNotes) {
-      formData.system.contextNotes = Object.values(formData.system.contextNotes);
     }
 
     return formData;
