@@ -33,7 +33,7 @@ export class ClassModel extends BaseItemModel {
     const { FormulaField } = pf1.models.fields;
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "base" }),
       // Class specific
       level: new fields.NumberField({ integer: true, min: 0, initial: 1, nullable: false }),
       hd: new fields.NumberField({ integer: true, min: 0, initial: 8, nullable: false }), // HD size

@@ -25,8 +25,8 @@ export class WeaponModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema({ subType: "simple" }),
-      weaponSubtype: new fields.StringField({ initial: "light" }),
+      ...super.defineSchema({ subType: "misc" }),
+      weaponSubtype: new fields.StringField(),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       masterwork: new fields.BooleanField({ ...optional }),
       nonhumanoid: new fields.BooleanField({ ...optional }),
@@ -163,6 +163,7 @@ export class WeaponModel extends PhysicalItemModel {
 
     this.subType ||= "simple";
     this.weaponSubtype ??= "light";
+
     this.hands ??= 1;
     this.held ??= "1h";
     this.enh ??= null;

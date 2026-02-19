@@ -26,7 +26,7 @@ export class ImplantModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "cybertech" }),
       implant: new fields.NumberField({ min: 0, integer: true, ...optional }), // Implant cost
       install: new fields.NumberField({ min: 0, integer: true, ...optional }), // Install DC
       implanted: new fields.BooleanField({ ...optional }),

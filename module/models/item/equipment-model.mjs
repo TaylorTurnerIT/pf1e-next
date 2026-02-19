@@ -27,7 +27,7 @@ export class EquipmentModel extends PhysicalItemModel {
     const schema = {
       ...super.defineSchema({ subType: "armor" }),
       slot: new fields.StringField({ initial: "slotless" }),
-      equipmentSubtype: new fields.StringField({ initial: "lightArmor" }),
+      equipmentSubtype: new fields.StringField(), // Armor & shield type
       masterwork: new fields.BooleanField({ ...optional }),
       nonhumanoid: new fields.BooleanField({ ...optional }),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency

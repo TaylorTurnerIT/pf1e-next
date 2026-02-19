@@ -26,7 +26,7 @@ export class AttackModel extends ActionItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ subType: "misc" }),
       weapon: new fields.SchemaField(
         {
           category: new fields.StringField({ ...optional }),
@@ -140,6 +140,8 @@ export class AttackModel extends ActionItemModel {
     this.held ??= "1h";
     this.masterwork ??= false;
     this.enh ??= null;
+
+    this.subType ||= "misc";
 
     // Init weapon-like type if missing
     if (this.subType === "weapon") {
