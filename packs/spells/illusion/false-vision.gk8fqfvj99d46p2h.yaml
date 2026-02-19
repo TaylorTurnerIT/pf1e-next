@@ -21,7 +21,6 @@ system:
         area: emanation
         origin:
           center: true
-          self: false
         size: '40'
         type: circle
       name: Use

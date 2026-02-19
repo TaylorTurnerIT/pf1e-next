@@ -49,7 +49,6 @@ system:
         area: spread
         origin:
           center: true
-          self: false
         size: '20'
         type: circle
       name: Area

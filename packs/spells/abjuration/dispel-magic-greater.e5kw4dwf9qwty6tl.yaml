@@ -32,9 +32,6 @@ system:
         units: inst
       measureTemplate:
         area: burst
-        origin:
-          center: false
-          self: false
         size: '20'
         type: circle
       name: Area Dispel

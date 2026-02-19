@@ -24,9 +24,6 @@ system:
         value: 1 + @class.level
       effect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
       measureTemplate:
-        origin:
-          center: false
-          self: false
         size: '10'
         type: rect
       name: Use

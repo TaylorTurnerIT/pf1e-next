@@ -39,9 +39,6 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
-        origin:
-          center: false
-          self: false
         size: '40'
         type: circle
       name: Study point of origin or termination

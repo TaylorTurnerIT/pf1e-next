@@ -51,7 +51,6 @@ system:
         area: burst
         origin:
           center: true
-          self: false
         size: '15'
         type: circle
       name: Scatter
