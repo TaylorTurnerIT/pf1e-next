@@ -37,6 +37,7 @@ system:
   tags:
     - Order Ability
     - Order of the Warrior
+    - Order of the Black Daimyo
   uses:
     maxFormula: '1'
     per: day

@@ -44,7 +44,17 @@ system:
       level.</p><p>@Embed[Compendium.pf1.class-abilities.RH5bdKw5rLcGpqLh
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.xzTIam3Cx9JH5GNs
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.WppcImIjlm7GI4wx
-      inline=true]</p>
+      inline=true]</p><h2>Order of the Black Daimyo</h2><p>While samurai who
+      follow the order of the warrior typically adhere to the principles of
+      bravery and duty in order to live a life that emphasizes honor, there
+      exist others who are motivated by more selfish goals. These evil samurai
+      follow the order of the Black Daimyo, and may be vicious warlords or
+      warriors in the service to some ruthless lord. They usually worship
+      General Susumu, the patron god of sadistic samurai, and they uphold the
+      virtues of violence and pride above all other things.</p><p>Samurai of the
+      order of the Black Daimyo function exactly like samurai of the order of
+      the warrior—they simply pursue war and glory instead of honor and
+      heroism.</p>
   links:
     supplements:
       - level: 2
@@ -56,9 +66,12 @@ system:
   sources:
     - id: PZO1118
       pages: '21'
+    - id: PZO9421
+      pages: '25'
   subType: classFeat
   tags:
     - Samurai Order
     - Cavalier Order
     - Order of the Warrior
+    - Order of the Black Daimyo
 type: feat

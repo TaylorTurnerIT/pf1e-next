@@ -36,6 +36,7 @@ system:
   tags:
     - Order Ability
     - Order of the Warrior
+    - Order of the Black Daimyo
   uses:
     maxFormula: floor((@class.level + 2) / 4)
     per: day
