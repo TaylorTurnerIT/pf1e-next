@@ -47,16 +47,16 @@ declare module "./action.mjs" {
       };
     };
     measureTemplate: {
-      type: string;
-      size: string;
+      type?: "circle" | "rect" | "cone" | "ray";
+      size?: string;
       area?: keyof typeof pf1.config.areaExpansion;
       origin?: {
         self: boolean;
         center: boolean;
       };
-      count: string;
-      color: string;
-      texture: string;
+      count?: string;
+      color?: string;
+      texture?: string;
     };
     bab: string;
     attackName: string;

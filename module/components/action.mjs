@@ -147,8 +147,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           area: new fields.StringField({ ...optionalString }),
           origin: new fields.SchemaField(
             {
-              self: new fields.BooleanField({ required: true, initial: false }),
-              center: new fields.BooleanField({ required: true, initial: false }),
+              self: new fields.BooleanField({ ...optional }),
+              center: new fields.BooleanField({ ...optional }),
             },
             { ...optional }
           ),
@@ -583,6 +583,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.alignments.good ??= null;
     this.alignments.evil ??= null;
     this.flags ??= {};
+
+    this.measureTemplate ??= {};
+    if (this.measureTemplate.type) {
+      this.measureTemplate.origin ??= {};
+      this.measureTemplate.origin.self ??= false;
+      this.measureTemplate.origin.center ??= false;
+    }
 
     const item = this.item;
     if (!item?.system) return; // Item has not been prepared yet
@@ -2542,8 +2549,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (!source.attackBonus) delete source.attackBonus;
     if (!source.critConfirmBonus) delete source.critConfirmBonus;
     if (source.measureTemplate) {
-      if (source.measureTemplate.count?.length === 0) delete source.measureTemplate.count;
-      if (!source.measureTemplate?.type) delete source.measureTemplate;
+      if (source.measureTemplate?.type) {
+        if (source.measureTemplate.count?.length === 0) delete source.measureTemplate.count;
+        if (source.measureTemplate.origin) {
+          if (source.measureTemplate.origin.self === false) delete source.measureTemplate.origin.self;
+          if (source.measureTemplate.origin.center === false) delete source.measureTemplate.origin.center;
+          if (foundry.utils.isEmpty(source.measureTemplate.origin)) delete source.measureTemplate.origin;
+        }
+      } else {
+        delete source.measureTemplate;
+      }
     }
     if (!source.extraAttacks?.type) delete source.extraAttacks;
 
