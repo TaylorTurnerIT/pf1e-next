@@ -32,19 +32,14 @@ export class ActionItemSheetPF extends ItemSheetPF {
 
     switch (group) {
       case "links":
-        if (pf1.const.chargeSharingItems.has(this.item.type)) {
-          if (!this.item.links.charges) {
+        // Add charges tab if allowed
+        if ("uses" in this.item.system.schema.fields && "per" in this.item.system.schema.fields.uses.fields) {
+          // Not inheriting charges and is valid item type for sharing
+          if (!this.item.links.charges && pf1.const.chargeSharingItems.has(this.item.type)) {
             config.initial = "charges";
+            // As second tab
+            config.tabs.splice(1, 0, { id: "charges", label: "PF1.Links.charges.Label" });
           }
-        }
-
-        // Remove charges for items without them or not allowed to share them
-        if (
-          !pf1.const.chargeSharingItems.has(this.item.type) ||
-          !this.item.system.schema.fields.uses ||
-          this.item.links.charges
-        ) {
-          config.tabs.findSplice((t) => t.id === "charges");
         }
         break;
     }

@@ -148,9 +148,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     },
     links: {
       tabs: [
-        { id: "children", label: "PF1.Links.children.Label" },
-        { id: "charges", label: "PF1.Links.charges.Label" },
         { id: "supplements", label: "PF1.Links.supplements.Label" },
+        { id: "children", label: "PF1.Links.children.Label" },
       ],
     },
   };
@@ -170,7 +169,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Activate more reasonable default links sub-tab per item type.
     switch (group) {
       case "links":
-        config.initial = "children";
+        config.initial = "supplements";
         break;
       case "primary": {
         config.initial = "description";
