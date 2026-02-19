@@ -117,10 +117,10 @@ if (process.argv[1] === __filename) {
       },
     })
     .command({
-      command: "compile",
+      command: "compile [packs...]",
       describe: `Compile yaml files from source into Foundry database.`,
-      handler: async () => {
-        await compileAllPacks();
+      handler: async (argv) => {
+        await compilePacks(argv.packs);
       },
     })
     .help()
@@ -823,9 +823,10 @@ function enforceTemplate(object, template, options = {}) {
 /**
  * Compiles all directories in {@link PACK_SRC} into dbs in {@link PACK_CACHE}
  *
+ * @param {string[]} packs
  * @returns {Promise<void>}
  */
-async function compileAllPacks() {
+async function compilePacks(packs = null) {
   await mkdir(resolveCache());
 
   const cacheDirEntries = await fsp.readdir(resolveCache());
@@ -840,8 +841,15 @@ async function compileAllPacks() {
 
   const sourceDirEntries = await fsp.readdir(resolveSource(), { withFileTypes: true });
   const dirs = sourceDirEntries.filter((f) => f.isDirectory());
+  const knownPacks = dirs.map((d) => d.name);
 
-  return Promise.all(dirs.map((d) => d.name).map((d) => compilePack(d)));
+  if (packs?.length) {
+    packs = packs.filter((p) => knownPacks.includes(p));
+  } else {
+    packs = knownPacks;
+  }
+
+  return Promise.all(packs.map((d) => compilePack(d)));
 }
 
 /**
