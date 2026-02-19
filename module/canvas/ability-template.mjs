@@ -8,7 +8,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
   /** @type {boolean} */
   #isHexagonal = canvas.grid.isHexagonal;
-  #isCone = this.document.t === "cone";
+  #isCone = this.document.t === CONST.MEASURED_TEMPLATE_TYPES.CONE;
   //#isRect = this.document.t === "rect";
 
   SNAP_MODE =
@@ -48,18 +48,18 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     // Additional type-specific data
     switch (type) {
-      case "cone":
+      case CONST.MEASURED_TEMPLATE_TYPES.CONE:
         templateData.angle = pf1.settings.measure
           ? game.canvas.grid.isHexagonal
             ? 60
             : CONFIG.MeasuredTemplate.defaults.angle
           : CONFIG.MeasuredTemplate.defaults.originalAngle;
         break;
-      case "rect":
+      case CONST.MEASURED_TEMPLATE_TYPES.RECTANGLE:
         templateData.distance = distance * Math.SQRT2;
         templateData.direction = 45;
         break;
-      case "ray":
+      case CONST.MEASURED_TEMPLATE_TYPES.RAY:
         templateData.width = CONFIG.MeasuredTemplate.defaults.width;
         break;
     }

@@ -232,7 +232,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
       gridSizeUnits = dimensions.distance;
 
     const getCenter = () => {
-      if (type !== "rect") return this.center;
+      if (type !== CONST.MEASURED_TEMPLATE_TYPES.RECTANGLE) return this.center;
       // Hack: Fix for Foundry bug where .center for rectangle template returns top-left corner instead.
       return {
         x: this.x + this.width / 2,
