@@ -2563,10 +2563,19 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (!source.extraAttacks?.type) delete source.extraAttacks;
 
     if (source.extraAttacks) {
-      if (!source.extraAttacks.formula) delete source.extraAttacks.formula;
-      if (!source.extraAttacks.count) delete source.extraAttacks.count;
-      if (!source.extraAttacks.label) delete source.extraAttacks.label;
-      if (!source.extraAttacks.manual?.length) delete source.extraAttacks.manual;
+      if (source.extraAttacks.type) {
+        if (source.extraAttacks.formula) {
+          if (!source.extraAttacks.formula.count) delete source.extraAttacks.formula.count;
+          if (!source.extraAttacks.formula.bonus) delete source.extraAttacks.formula.bonus;
+          if (!source.extraAttacks.formula.label) delete source.extraAttacks.formula.label;
+          if (foundry.utils.isEmpty(source.extraAttacks.formula)) delete source.extraAttacks.formula;
+        }
+        if (!source.extraAttacks.label) delete source.extraAttacks.label;
+        if (!source.extraAttacks.manual?.length) delete source.extraAttacks.manual;
+      } else {
+        // No type, the entire structure is pointless
+        delete source.extraAttacks;
+      }
     }
     if (source.save) {
       if (source.save.harmless === false) delete source.save.harmless;
@@ -2592,6 +2601,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (source.targets) {
       if (source.targets.enabled === true) delete source.targets.enabled;
+      if (source.targets.limit?.length === 0) delete source.targets.limit;
+      if (!source.targets.disposition) delete source.targets.disposition;
       if (foundry.utils.isEmpty(source.targets)) delete source.targets;
     }
 
