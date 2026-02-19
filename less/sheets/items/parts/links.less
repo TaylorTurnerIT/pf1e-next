@@ -53,6 +53,17 @@
 
       display: flex;
       flex-flow: column nowrap;
+
+      overflow: hidden;
+
+      > .tab {
+        overflow: hidden;
+      }
+
+      // <table> refuses to be scrollable
+      .scrolling {
+        overflow: hidden scroll;
+      }
     }
   }
 }
