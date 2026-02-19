@@ -1841,16 +1841,18 @@
 
     "CardNotes": {
       "effect": {
+        "One": "Effect Note",
         "Plural": "Effect Notes",
         "Hint": "Notes printed for each instance, e.g. for each individual attack about the effects of it."
       },
       "footer": {
+        "One": "Foot Note",
         "Plural": "Foot Notes",
         "Hint": "Notes printed at the bottom of a chat card only."
       },
       "Delete": {
         "Title": "Delete Card Note",
-        "Confirm": "Are you sure you want to delete card note with <em>{content}</em> from {item}?"
+        "Confirm": "Are you sure you want to delete this card note from {item}?"
       }
     },
     "CMDNotes": "CMD Notes",

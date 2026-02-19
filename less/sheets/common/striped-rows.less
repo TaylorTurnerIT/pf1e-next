@@ -1,5 +1,5 @@
 .pf1-v2 {
-  :where(.striped-rows, .item-list, .skills-list) {
+  :where(.striped-rows, .item-list, .skills-list):not(.no-stripes) {
     > * {
       &:nth-child(odd) {
         background-color: var(--pf1-item-list-bg);

@@ -190,7 +190,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Make sure stuff remains an array
     // TODO: Obsolete this
-    const keepPaths = ["attackNotes", "effectNotes", "contextNotes", "scriptCalls", "actions", "changes"];
+    const keepPaths = ["contextNotes", "scriptCalls", "actions", "changes"];
 
     const oldData = this.toObject();
     for (const path of keepPaths) {

@@ -16,25 +16,6 @@
       align-self: center;
     }
 
-    > .header {
-      display: flex;
-      flex-flow: row nowrap;
-
-      > label {
-        flex: 1;
-        margin: 0;
-        border: unset;
-      }
-
-      background-color: var(--table-header-bg-color);
-      color: var(--pf1-header-text);
-      text-shadow: var(--pf1-header-shadow);
-
-      > .add-entry {
-        white-space: nowrap;
-      }
-    }
-
     > .note-list {
       list-style: none;
       padding: 0;
@@ -47,6 +28,10 @@
       > li {
         display: flex;
         gap: 0.3em;
+      }
+
+      select {
+        flex: 0 12em;
       }
     }
 
@@ -66,8 +51,11 @@
     .item-list {
       overflow: visible;
     }
+
     .item-list-header {
       padding: 0; /* only desirable in normal item lists */
+
+      line-height: 1.5;
     }
   }
 }

@@ -115,6 +115,11 @@ export class ActionItemSheetPF extends ItemSheetPF {
       }
     }
 
+    context.choices.notes = {
+      footer: game.i18n.localize("PF1.CardNotes.footer.One"),
+      effect: game.i18n.localize("PF1.CardNotes.effect.One"),
+    };
+
     return context;
   }
 

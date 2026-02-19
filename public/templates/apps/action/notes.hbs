@@ -1,0 +1,30 @@
+{{#*inline "actionNotes"}}
+<ul class="card-notes item-list" data-name="{{name}}" data-tooltip="{{hint}}">
+  <li class="item-list-header">
+    <h3>{{localize title}}</h3>
+    <div class="controls">
+      <a class="add-entry" data-action="addCardNote" data-name="{{name}}"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddNote"}}</a>
+    </div>
+  </li>
+
+  {{#if notes.length}}
+  <ul class="note-list item-list">
+  {{#each notes}}
+    <li class="note" data-index="{{@index}}">
+      <input type="text" value="{{this}}" name="{{../name}}.{{@index}}">
+      <div class="controls entry" data-index="{{@index}}">
+        <a class="delete-entry" data-action="deleteCardNote" data-index="{{@index}}" data-name="{{../name}}" data-tooltip="PF1.Delete"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+      </div>
+    </li>
+  {{/each}}
+  </ul>
+  {{/if}}
+</ul>
+{{/inline}}
+
+<h3 class="form-header">{{localize "PF1.Notes"}}</h3>
+
+{{!-- Effect Notes --}}
+{{~> "actionNotes" name="notes.effect" title="PF1.CardNotes.effect.Plural" hint="PF1.CardNotes.effect.Hint" notes=action.notes.effect css="effect"}}
+{{!-- Footnotes --}}
+{{~> "actionNotes" name="notes.footer" title="PF1.CardNotes.footer.Plural" hint="PF1.CardNotes.footer.Hint" notes=action.notes.footer css="footnotes"}}

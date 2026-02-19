@@ -248,8 +248,7 @@ export class AttackModel extends ActionItemModel {
         actions: srcData.actions ?? [],
         material: srcData.material,
         alignments: srcData.alignments,
-        attackNotes: srcData.attackNotes ?? [],
-        effectNotes: srcData.effectNotes ?? [],
+        notes: srcData.notes,
       },
     };
 

@@ -456,12 +456,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    // Parse notes
-    if (system.attackNotes) {
-      const value = system.attackNotes;
-      foundry.utils.setProperty(context, "notes.attack", value);
-    }
-
     // Add item flags
     this._prepareItemFlags(context);
 
@@ -2611,11 +2605,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateCardNote(event, target) {
     event.preventDefault();
 
-    const { name } = target.dataset;
-
-    const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
-    notes.push("");
-    const updateData = { [name]: notes };
+    const newId = foundry.utils.randomID();
+    const updateData = { [`system.notes.${newId}`]: { type: "footer" } };
 
     this.item.update(updateData);
   }
@@ -2634,24 +2625,25 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     event.preventDefault();
 
-    const { name, action } = target.dataset;
+    const { key } = target.dataset;
 
-    /** @type {Array<string>} */
-    const notes = foundry.utils.getProperty(this.item.toObject(), name) ?? [];
-    const toDeleteNote = notes[Number(target.dataset.index)];
-    notes.splice(Number(target.dataset.index), 1);
-    const updateData = { [name]: notes };
+    const toDeleteNote = this.item.system.notes[key];
+    const updateData = { [`system.notes.-=${key}`]: null };
 
     // TODO (#3392): this logic is repeated a lot and could be refactored
     /** @type {boolean} */
     const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = toDeleteNote?.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const effectiveSkipDialog =
+      toDeleteNote.text.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.format("PF1.CardNotes.Delete.Title") },
+          window: {
+            title: game.i18n.format("PF1.CardNotes.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
           classes: ["pf1-v2", "delete-card-note"],
-          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { content: toDeleteNote, item: this.item.name })}</p>`,
+          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 

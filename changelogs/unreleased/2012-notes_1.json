@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ Item `attackNotes` and `effectNotes` arrays are now combined in `notes` record.",
+  "type": "API",
+  "issue": "2012"
+}

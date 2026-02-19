@@ -882,10 +882,14 @@ export class ActionUse {
         notes.push(...(await actor.getContextNotesParsed(subTarget, { rollData })));
       }
     }
+
     // Add item notes
-    if (this.item?.system.attackNotes) {
-      notes.push(...this.item.system.attackNotes.map((text) => ({ text })));
+    if (this.item?.system.notes) {
+      for (const note of Object.values(this.item?.system.notes)) {
+        if (note.type === "footer") notes.push({ text: note.text });
+      }
     }
+
     // Add action notes
     if (this.action.notes.footer) {
       notes.push(...this.action.notes.footer.map((text) => ({ text })));

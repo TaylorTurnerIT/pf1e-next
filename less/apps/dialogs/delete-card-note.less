@@ -1,0 +1,35 @@
+dialog.pf1-v2.delete-card-note .dialog-content {
+  > p {
+    text-align: center;
+  }
+
+  blockquote {
+    position: relative;
+
+    border: 1px dashed var(--color-border);
+    border-radius: 0.3rem;
+
+    padding: 0.3rem;
+    margin: 0 1rem;
+
+    &::before {
+      font-size: var(--font-size-28);
+      content: "“";
+      position: absolute;
+      top: -0.5ch;
+      left: 0;
+      color: var(--color-text-subtle);
+      line-height: 1;
+    }
+
+    &::after {
+      font-size: var(--font-size-28);
+      content: "”";
+      position: absolute;
+      bottom: -1.5ch;
+      right: 0.5ch;
+      color: var(--color-text-subtle);
+      line-height: 1;
+    }
+  }
+}

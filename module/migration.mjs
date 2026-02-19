@@ -7,18 +7,33 @@ export * as mitigation from "./migration/mitigation.mjs";
 
 /** @import {SystemData,UpdateData,ItemData} from "./migration" */
 
+const PRIMARY_ACTORS = ["character", "npc"];
+const SECONDARY_ACTORS = ["vehicle", "haunt", "trap"];
+const PHYSICAL_ITEMS = ["weapon", "equipment", "loot", "implant", "container", "consumable"];
+const ACTION_ITEMS = ["attack", "feat", "spell", "weapon", "equipment", "loot", "implant", "consumable"];
+
+/** @returns {string[]} */
+function getItemTypes() {
+  return Object.keys(game.system.documentTypes.Item);
+}
+/** @returns {string[]} */
+function getActorTypes() {
+  return Object.keys(game.system.documentTypes.Actor);
+}
+
 /**
  * If coming from older versions than the key, client must commit soft migrations for defined documents.
  *
  * These are merged together if jumping versions.
  */
 const MUST_COMMIT = /** @type {const} */ ({
-  11.5: { Actor: ["trap", "haunt", "vehicle"] },
+  11.5: { Actor: [...SECONDARY_ACTORS] },
   "12.0": {
     // .attributes.spells.spellbooks -> .spells & other changes
-    Actor: ["character", "npc"],
+    Actor: [...PRIMARY_ACTORS],
     // .links.classAssociations -> .links.supplements
-    Item: ["class"],
+    // .effectNotes & .attackNotes -> .notes
+    Item: ["class", ...ACTION_ITEMS],
   },
 });
 

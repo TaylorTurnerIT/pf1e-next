@@ -35,8 +35,7 @@ export class AmmoModel extends PhysicalItemModel {
 
     // Ammo does not have actions or related data
     delete schema.actions;
-    delete schema.effectNotes;
-    delete schema.attackNotes;
+    delete schema.notes;
     delete schema.contextNotes;
     delete schema.showInQuickbar;
     delete schema.showInCombat;

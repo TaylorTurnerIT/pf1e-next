@@ -61,8 +61,7 @@ export class ContainerModel extends PhysicalItemModel {
 
     // Containers do not have actions or related data
     delete schema.actions;
-    delete schema.effectNotes;
-    delete schema.attackNotes;
+    delete schema.notes;
     delete schema.showInQuickbar;
     delete schema.showInCombat;
 

@@ -86,6 +86,7 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/apps/action/template.hbs",
   "systems/pf1/templates/apps/action/conditionals.hbs",
   "systems/pf1/templates/apps/action/targets.hbs",
+  "systems/pf1/templates/apps/action/notes.hbs",
 
   // Item description headers
   "systems/pf1/templates/items/headers/spell-header.hbs",

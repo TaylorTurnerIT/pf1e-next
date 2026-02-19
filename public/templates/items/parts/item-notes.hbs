@@ -1,21 +1,25 @@
-<div class="card-notes {{css}} item-list" data-name="{{name}}" data-tooltip="{{hint}}">
+<ul class="card-notes {{css}} item-list">
   <li class="item-list-header">
-    <h3>{{localize title}}</h3>
+    <h3>{{localize "PF1.Notes"}}</h3>
     <div class="controls">
-      <a class="add-entry" data-action="addCardNote" data-name="{{name}}"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddNote"}}</a>
+      <a class="add-entry" data-action="addCardNote">
+        <i class="fa-solid fa-plus fa-fw" inert></i>
+        {{localize "PF1.AddNote"}}
+      </a>
     </div>
   </li>
 
-  {{#if notes.length}}
-  <ul class="note-list item-list">
-  {{#each notes}}
-    <li class="note" data-index="{{@index}}">
-      <input type="text" value="{{this}}" name="{{../name}}.{{@index}}">
-      <div class="controls entry" data-index="{{@index}}">
-        <a class="delete-entry" data-action="deleteCardNote" data-index="{{@index}}" data-name="{{../name}}" data-tooltip="PF1.Delete"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+  <ul class="note-list item-list no-stripes">
+  {{#each system.notes}}
+    <li class="note" data-key="{{@key}}">
+      <input type="text" value="{{text}}" name="system.notes.{{@key}}.text" required>
+      <select name="system.notes.{{@key}}.type" data-tooltip="PF1.CardNotes.{{type}}.Hint">
+        {{selectOptions @root.choices.notes selected=type blank=false}}
+      </select>
+      <div class="controls entry" data-key="{{@key}}">
+        <a class="delete-entry" data-action="deleteCardNote" data-key="{{@key}}" data-tooltip="PF1.Delete"><i class="fa-solid fa-minus fa-fw" inert></i></a>
       </div>
     </li>
   {{/each}}
   </ul>
-  {{/if}}
-</div>
+</ul>

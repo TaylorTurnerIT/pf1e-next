@@ -687,9 +687,12 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
-          window: { title: game.i18n.format("PF1.CardNotes.Delete.Title") },
+          window: {
+            title: game.i18n.format("PF1.CardNotes.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
           classes: ["pf1-v2", "delete-card-note"],
-          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { content: toDeleteNote, item: this.action.name })}</p>`,
+          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 

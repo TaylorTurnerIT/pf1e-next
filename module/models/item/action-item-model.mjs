@@ -19,15 +19,13 @@ export class ActionItemModel extends BaseItemModel {
       ...super.defineSchema(initialData),
       showInQuickbar: new fields.BooleanField({ ...optional }),
       showInCombat: new fields.BooleanField({ ...optional }),
-      // TODO: Convert to notes.effect and notes.footer
-      effectNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
-        required: false,
-        initial: undefined,
-      }),
-      attackNotes: new fields.ArrayField(new fields.HTMLField({ required: false, initial: undefined }), {
-        required: false,
-        initial: undefined,
-      }),
+      notes: new fields.TypedObjectField(
+        new fields.SchemaField({
+          text: new fields.HTMLField(),
+          type: new fields.StringField({ choices: ["footer", "effect"], initial: "footer" }),
+        }),
+        { ...optional }
+      ),
       // TODO: Convert to TOF
       actions: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.Action), { required: false }),
     };
@@ -35,12 +33,32 @@ export class ActionItemModel extends BaseItemModel {
     return schema;
   }
 
+  static migrateData(source) {
+    // Added with PF1 vNEXT
+    if ((source.notes === undefined && source.attackNotes?.length) || source.effectNotes?.length) {
+      source.notes = {};
+
+      for (const text of source.attackNotes ?? []) {
+        source.notes[foundry.utils.randomID()] = { text, type: "footer" };
+      }
+      for (const text of source.effectNotes ?? []) {
+        source.notes[foundry.utils.randomID()] = { text, type: "effect" };
+      }
+    }
+
+    return super.migrateData(source);
+  }
+
   /** @override */
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.actions ??= [];
-
+    if ("actions" in this.schema.fields) {
+      this.actions ??= [];
+    }
+    if ("notes" in this.schema.fields) {
+      this.notes ??= {};
+    }
     if ("ammo" in this.schema.fields) {
       this.ammo ??= {};
     }
@@ -60,8 +78,9 @@ export class ActionItemModel extends BaseItemModel {
       delete source.actions;
     }
 
-    if (!source.effectNotes?.length) delete source.effectNotes;
-    if (!source.attackNotes?.length) delete source.attackNotes;
+    if (source.notes) {
+      if (foundry.utils.isEmpty(source.notes)) delete source.notes;
+    }
 
     super.pruneData(source);
   }
@@ -127,5 +146,37 @@ export class ActionItemModel extends BaseItemModel {
    */
   get addonMaterial() {
     return this.material?.addon || new Set();
+  }
+
+  /**
+   * @deprecated
+   */
+  get attackNotes() {
+    foundry.utils.logCompatibilityWarning(
+      "ActionItemModel#attackNotes is deprecated in favor of ActionItemModel#notes",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return Object.values(this.notes)
+      .filter((n) => n.type === "footer")
+      .map((n) => n.text);
+  }
+
+  /**
+   * @deprecated
+   */
+  get effectNotes() {
+    foundry.utils.logCompatibilityWarning(
+      "ActionItemModel#effectNotes is deprecated in favor of ActionItemModel#notes",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return Object.values(this.notes)
+      .filter((n) => n.type === "effect")
+      .map((n) => n.text);
   }
 }
