@@ -1390,6 +1390,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   async update(updateData, context = {}) {
     updateData = foundry.utils.expandObject(updateData);
 
+    // Reset image if it's the same as parent item, allowing inheritance.
+    if (updateData.img?.length && updateData.img === this.item?.img) updateData.img = "";
+
     delete updateData._id; // Prevent ID drift
 
     const diff = this.updateSource(updateData, { dryRun: true });
