@@ -163,6 +163,11 @@ declare global {
      * Overrides
      */
     overrides: object;
+
+    /**
+     * Declares whether the action targets tokens.
+     */
+    useTargets: boolean;
   }
 
   /**

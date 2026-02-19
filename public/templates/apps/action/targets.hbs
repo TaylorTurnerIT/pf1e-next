@@ -6,6 +6,7 @@
   </div>
 </div>
 
+{{#if action.hasTargets}}
 {{!-- Template Targeting Disposition --}}
 <div class="form-group">
   <label>{{localize "PF1.Application.Action.Targets.disposition.Label"}}</label>
@@ -25,3 +26,4 @@
     {{formInput fields.targets.fields.limit value=source.targets.limit placeholder=(localize "PF1.Infinite")}}
   </div>
 </div>
+{{/if}}

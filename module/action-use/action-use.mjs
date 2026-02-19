@@ -207,7 +207,6 @@ export class ActionUse {
     formData["primary-attack"] ??= useOptions.primaryAttack;
     formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
     formData["measure-template"] ??= useOptions.measureTemplate;
-    formData.targets ??= useOptions.targets;
     formData["haste-attack"] ??= useOptions.haste ?? this.actor.changeFlags.has("haste");
     formData.manyshot ??= useOptions.manyshot ?? this.actor.changeFlags.has("manyshot");
     formData["rapid-shot"] ??= useOptions.rapidShot ?? this.actor.changeFlags.has("rapidShot");
@@ -283,9 +282,6 @@ export class ActionUse {
 
     // Use measure template
     if (formData["measure-template"] != null) this.shared.useMeasureTemplate = formData["measure-template"];
-
-    // Use targets
-    if (formData.targets != null) this.shared.useTargets = formData.targets;
 
     // Set held type
     const held = formData.held || rollData.action.held || rollData.item.held || "1h";
@@ -1917,6 +1913,7 @@ export class ActionUse {
       return; // Action was cancelled
     }
 
+    shared.useTargets ??= this.action.hasTargets;
     if (shared.useTargets && canvas.scene) {
       await this.getTargets();
     }
