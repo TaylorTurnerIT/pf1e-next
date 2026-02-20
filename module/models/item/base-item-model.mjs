@@ -490,7 +490,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (foundry.utils.isEmpty(source.changes)) {
         delete source.changes;
       } else {
-        for (const ch of source.changes) pf1.components.ItemChange.pruneData(ch);
+        for (const ch of Object.values(source.changes)) {
+          pf1.components.ItemChange.pruneData(ch);
+        }
       }
     }
 
